@@ -25,6 +25,7 @@ use crate::{
     upstream::LocalUpstream,
 };
 pub use admission::Limits;
+pub(crate) use inputs::input_names;
 pub(crate) use admission::read_media;
 pub(crate) use admission::{Kind as ImageKind, owner_matches_for, store_for, store_media_for};
 pub use catalog::catalog;

@@ -3,9 +3,9 @@ import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from 'reka
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
 
-defineProps<{ canCopy: boolean; canRemember: boolean; remembered: boolean; canPlay: boolean; playing: boolean; memories?: string[]; matchedLore?: string[];
+defineProps<{ canQuote?: boolean; canCopy: boolean; canRemember: boolean; remembered: boolean; canPlay: boolean; playing: boolean; memories?: string[]; matchedLore?: string[];
   canRegenerate?: boolean; canContinue?: boolean; canEdit?: boolean; canIllustrate?: boolean; illustrating?: boolean; canDelete?: boolean; canTruncate?: boolean; canFork?: boolean; storyDisabled?: boolean; replyMissing?: boolean }>()
-const emit = defineEmits<{ copy: []; remember: []; play: []; regenerate: []; continue: []; edit: []; illustrate: []; delete: []; truncate: []; fork: [] }>()
+const emit = defineEmits<{ quote: []; copy: []; remember: []; play: []; regenerate: []; continue: []; edit: []; illustrate: []; delete: []; truncate: []; fork: [] }>()
 </script>
 
 <template>
@@ -14,6 +14,7 @@ const emit = defineEmits<{ copy: []; remember: []; play: []; regenerate: []; con
       <button class="message-actions-trigger" type="button" aria-label="消息操作"><ArchiveIcon name="chevron-down" /></button>
     </template>
     <template #default="{ run }">
+      <DropdownMenuItem v-if="canQuote" class="chat-more-item" @select="run(() => emit('quote'))"><ArchiveIcon name="history-back" /><span>引用到输入框</span></DropdownMenuItem>
       <DropdownMenuItem v-if="canCopy" class="chat-more-item" @select="run(() => emit('copy'))"><ArchiveIcon name="copy" /><span>复制</span></DropdownMenuItem>
       <DropdownMenuItem v-if="canRemember" class="chat-more-item" :disabled="remembered" @select="run(() => emit('remember'))">
         <ArchiveIcon :name="remembered ? 'success' : 'pin'" /><span>{{ remembered ? '已记住' : '记住这句话' }}</span>

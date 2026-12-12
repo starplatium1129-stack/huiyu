@@ -1,4 +1,4 @@
-import { computed, shallowRef } from 'vue'
+import { computed, onScopeDispose, shallowRef } from 'vue'
 import { drawingPreviewUrl, nextDrawingProgress } from '@/utils/drawingFeedback'
 import type { TaskRecord } from '../../../types/tasks'
 import type { AnimaPublicJob } from '@/types/anima'
@@ -16,6 +16,7 @@ import { mossArtworkMetadata, mossArtworkRecipe } from '@/application/artwork/mo
 import { taskArtworkId } from '@/application/artwork/taskResultIdentity'
 import { blobArtworkResult, archiveTaskResult } from './taskArtwork'
 import { useTrackedTask } from '@/composables/useTaskCenter'
+import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { newTaskRequestDraft, readTaskRequestDraft, type TaskRequestDraft } from '@/storage/taskRequestDraft'
 import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/storage/requestDraft'
@@ -263,12 +264,23 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
     await clearRequestDraft(options.slot, owned); guard(owned)
     request.value = null; task.value = null; return null
   }
-  useTrackedTask(() => ({ kind: 'image', title: options.family === 'manga' ? '漫画化' : options.family === 'moss' ? 'MOSS 创作' : 'Qwen 创作',
+  const mediaSession = imageMediaSession()
+  function taskRoute() {
+    if (options.family === 'manga') return '/gallery'
+    const query = options.family === 'moss' ? 'engine=moss' : 'editor=qwen'
+    const id = task.value?.taskId || request.value?.taskId
+    return `/prompt-builder?${query}${id ? `&job=${encodeURIComponent(id)}` : ''}`
+  }
+  const tracked = useTrackedTask(() => ({ kind: 'image', title: options.family === 'manga' ? '漫画化' : options.family === 'moss' ? 'MOSS 创作' : 'Qwen 创作',
     status: !settled.value ? 'running' : task.value?.status === 'succeeded' ? 'succeeded' : task.value?.status === 'cancelled' ? 'cancelled' : 'failed',
     message: task.value ? imageTaskMessage(task.value) : '接收状态待确认，请查询原操作',
     progress: typeof task.value?.metadata.progress === 'number' ? task.value.metadata.progress : null,
-    route: options.family === 'qwen' ? `/prompt-builder?editor=qwen${task.value ? `&job=${encodeURIComponent(task.value.taskId)}` : ''}` : options.family === 'manga' ? '/gallery' : '/prompt-builder',
+    route: taskRoute(),
+    // Only a validated receipt can reattach an abandoned view, never a saved request alone.
+    directImageReceipt: options.family === 'moss' && task.value ? JSON.stringify([mediaSession, options.family, task.value.taskId]) : undefined,
   }), { cancel }, () => !!request.value || !!task.value)
+  // A kept-alive canvas disposes its engine scope before the route unmounts.
+  if (tracked) onScopeDispose(tracked.detachBinding)
   return { task, request, settled, unresolved, accept, release, resolve,
     restore() { check(); const saved = readTaskRequestDraft(options.slot); if (saved && (!options.kinds.includes(saved.kind) || saved.transport !== 'direct')) throw new Error('原任务属于另一连接，请回原连接核对'); request.value = saved; check(); return saved },
     async submit(kind: TaskRequestDraft['kind'], input: Record<string, unknown>, context?: Record<string, unknown>, details?: Record<string, unknown>, cancelled = () => false) {

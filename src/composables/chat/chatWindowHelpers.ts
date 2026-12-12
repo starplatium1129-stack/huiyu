@@ -109,9 +109,9 @@ export function useChatMessageArrival(messages: () => readonly ChatMessage[], th
 }
 
 /** Keep a reader's position while replies stream; only follow when already at the end. */
-export function useConversationReading(element: Ref<HTMLElement | undefined | null>, hasMessages: () => boolean, character: Ref<string>) {
+export function useConversationReading(element: Ref<HTMLElement | undefined | null>, hasMessages: () => boolean, character: Ref<string>, followThreshold = 96) {
   const following = ref(true)
-  let followFrame = 0
+  let followFrame = 0, followedTop = -1
   function cancelFollow() { cancelAnimationFrame(followFrame); followFrame = 0 }
   function scheduleFollow() {
     if (!element.value || document.hidden || !following.value || followFrame) return
@@ -119,14 +119,24 @@ export function useConversationReading(element: Ref<HTMLElement | undefined | nu
       followFrame = 0
       const el = element.value
       // Intermediate smooth-scroll events would be mistaken for the reader moving away.
-      if (el && following.value) el.scrollTo({ top: hasMessages() ? el.scrollHeight : 0, behavior: 'instant' })
+      if (el && following.value) {
+        el.scrollTo({ top: hasMessages() ? el.scrollHeight : 0, behavior: 'instant' })
+        followedTop = el.scrollTop
+      }
     })
   }
   const changes = new MutationObserver(scheduleFollow)
   function onScroll() {
     const el = element.value
     if (!el) return
-    following.value = el.scrollHeight - el.scrollTop - el.clientHeight < 96
+    const near = el.scrollHeight - el.scrollTop - el.clientHeight < followThreshold
+    // A wrap/resize can land between scrollTo and its native scroll event.
+    // An unchanged offset is our own delayed event, not a reader scrolling up.
+    if (!near && following.value && el.scrollTop === followedTop && hasMessages()) {
+      scheduleFollow()
+      return
+    }
+    following.value = near
     if (!following.value) cancelFollow()
   }
   function pause() { following.value = false; cancelFollow() }
@@ -136,6 +146,7 @@ export function useConversationReading(element: Ref<HTMLElement | undefined | nu
     scheduleFollow()
   }
   watch(element, (el, old) => {
+    followedTop = -1
     old?.removeEventListener('scroll', onScroll)
     changes.disconnect()
     cancelFollow()
@@ -153,7 +164,7 @@ export function useConversationReading(element: Ref<HTMLElement | undefined | nu
     changes.disconnect()
     cancelFollow()
   })
-  return { showLatest: computed(() => !following.value), following, pause, latest }
+  return { showLatest: computed(() => !following.value), following, pause, latest, scheduleFollow }
 }
 
 /** Focused full room owns the animated presentation; the pet resumes when it leaves. */

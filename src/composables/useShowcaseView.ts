@@ -119,7 +119,9 @@ export function useShowcaseView() {
   watch([settledQuery, scope, typeFilter, charFilter, ratingFilter, albumSelection], () => { visibleCount.value = PAGE_SIZE })
   watch(typeFilter, () => { charFilter.value = 'all' })
 
-  function norm(s: string) { return String(s || '').trim().toLocaleLowerCase('zh-CN') }
+  // Chinese uses the default Unicode case mapping; avoid resolving a locale
+  // for every field on the first search and when stories arrive.
+  function norm(s: string) { return s.trim().toLowerCase() }
   function ratingLabel(v: string) { return LABELS[v] || v || '未分级' }
   function typeLabel(v: string) { return TYPE_LABELS[v] || '场景' }
   const characterLabels = computed(() => {
@@ -134,22 +136,32 @@ export function useShowcaseView() {
     ratingFilter.value === 'all' ? '' : ratingLabel(ratingFilter.value),
   ].filter(Boolean).join(' · ') || '类型、角色与分级')
   const searchTerm = computed(() => norm(settledQuery.value))
-  const searching = computed(() => !!searchTerm.value)
+  const searching = computed(() => route.path === '/showcase' && !!searchTerm.value)
   const storyIndex = shallowRef<ReadonlyMap<string, string> | null>(null)
-  watch([searching, runtimeResourceIdentity], ([active, identity], previous, cleanup) => {
+  let storyRevision = -1
+  watch([searching, runtimeResourceIdentity, assets.catalogueRevision], ([active, identity, revision], previous, cleanup) => {
     if (previous?.[1] !== identity) storyIndex.value = null
-    if (!active || storyIndex.value) return
+    if (!active || !entries.value.length || (storyIndex.value && storyRevision === revision)) return
     const controller = new AbortController()
     cleanup(() => controller.abort())
     void readShowcaseStories(AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)]))
-      .then(rows => { if (!controller.signal.aborted) storyIndex.value = rows })
+      .then(rows => {
+        if (controller.signal.aborted || identity !== runtimeResourceIdentity() || revision !== assets.catalogueRevision.value) return
+        storyRevision = revision
+        storyIndex.value = rows
+      })
+      // Keep the last verified stories in this workspace and retry next search.
       .catch(() => {})
   }, { immediate: true })
-  const searchIndex = computed(() => searching.value ? new Map(entries.value.map(entry => [entry.id, {
-    title: norm(entry.title), id: norm(entry.id),
-    text: norm([entry.id, entry.title, storyIndex.value?.get(entry.id) ?? entry.story, entry.category, entry.displayName || '', charLabel(entry.char), ratingLabel(entry.rating), typeLabel(entry.type)].join(' ')),
-  }])) : null)
-  watch(searching, active => { if (!active) void searchIndex.value }, { flush: 'sync' })
+  // One lazy index per view, in the same order as the wall. Clearing the
+  // input doesn't rebuild thousands of documents for the next search.
+  const searchIndex = computed(() => {
+    const stories = storyIndex.value
+    return orderedEntries.value.map(entry => ({
+      title: norm(entry.title), id: norm(entry.id),
+      text: norm([entry.id, entry.title, stories?.get(entry.id) ?? entry.story, entry.category, entry.displayName || '', charLabel(entry.char), ratingLabel(entry.rating), typeLabel(entry.type)].join(' ')),
+    }))
+  })
   const hasFilters = computed(() => Boolean(selectedAlbum.value || searchQuery.value.trim() || scope.value !== 'all' || typeFilter.value !== 'all' || charFilter.value !== 'all' || ratingFilter.value !== 'all'))
   function thumbSrc(entry: ShowcaseEntry) {
     return assets.thumbUrl(entry.id)
@@ -190,22 +202,29 @@ export function useShowcaseView() {
   const characterOptions = computed(() => allCharOptions.value.map(option => ({ value: option.v, label: option.l })))
 
   const filtered = computed(() => {
-    const term = searchTerm.value
+    const source = orderedEntries.value, term = searchTerm.value
+    const album = albumEntryIds.value, featuredOnly = scope.value === 'featured'
+    const type = typeFilter.value, character = charFilter.value, rating = ratingFilter.value
+    if (!term && !album && !featuredOnly && type === 'all' && character === 'all' && rating === 'all') return source
     const index = term ? searchIndex.value : null
-    const matches = orderedEntries.value.filter(e => {
-      if (albumEntryIds.value && !albumEntryIds.value.has(e.id)) return false
-      if (scope.value === 'featured' && !featured.value.has(e.id) && !artistFeatureState(e)) return false
-      if (typeFilter.value !== 'all' && e.type !== typeFilter.value) return false
-      if (charFilter.value !== 'all' && e.char !== charFilter.value) return false
-      if (ratingFilter.value !== 'all' && e.rating !== ratingFilter.value) return false
-      return !term || index?.get(e.id)?.text.includes(term)
-    })
-    if (!term) return matches
-    return matches.map(entry => {
-      const indexed = index!.get(entry.id)!
-      const score = indexed.title === term ? 3 : indexed.title.includes(term) ? 2 : indexed.id.includes(term) ? 1 : 0
-      return { entry, score }
-    }).sort((a, b) => b.score - a.score).map(({ entry }) => entry)
+    // Four stable buckets preserve catalogue order within each match rank.
+    const exact: ShowcaseEntry[] = [], titles: ShowcaseEntry[] = [], ids: ShowcaseEntry[] = [], rest: ShowcaseEntry[] = []
+    for (let i = 0; i < source.length; i++) {
+      const entry = source[i]!
+      if (album && !album.has(entry.id)) continue
+      if (featuredOnly && !featured.value.has(entry.id) && !artistFeatureState(entry)) continue
+      if (type !== 'all' && entry.type !== type) continue
+      if (character !== 'all' && entry.char !== character) continue
+      if (rating !== 'all' && entry.rating !== rating) continue
+      if (!index) { rest.push(entry); continue }
+      const doc = index[i]!
+      if (!doc.text.includes(term)) continue
+      if (doc.title === term) exact.push(entry)
+      else if (doc.title.includes(term)) titles.push(entry)
+      else if (doc.id.includes(term)) ids.push(entry)
+      else rest.push(entry)
+    }
+    return index ? exact.concat(titles, ids, rest) : rest
   })
   const paged = computed(() => filtered.value.slice(0, visibleCount.value))
   const listRoot = ref<HTMLElement | null>(null)

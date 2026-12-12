@@ -142,6 +142,29 @@ impl TaskRecord {
         task_priority(&self.metadata)
     }
 
+    pub fn native_queue_epoch(&self) -> Option<&str> {
+        self.metadata.get("nativeGpuQueueEpoch")?.as_str().filter(|epoch| !epoch.is_empty())
+    }
+    pub fn unsubmitted_native(&self) -> bool {
+        self.provider == "native"
+            && self.native_queue_epoch().is_some()
+            && !matches!(self.kind, TaskKind::Batch | TaskKind::Generation | TaskKind::Video)
+            && self.status == TaskStatus::Queued
+            && self.submission_intent_at.is_none()
+            && self.submission_observed_at.is_none()
+            && self.upstream_id.is_none()
+            && self.cancel_requested_at.is_none()
+            && !self.upstream_settled
+            && self.result_state == ResultState::None
+            && self.result_refs.is_empty()
+            && !self.metadata.contains_key("nativeWorker")
+    }
+    pub fn awaiting_native_resume(&self) -> bool {
+        self.unsubmitted_native()
+            && self.recovery_state == RecoveryState::Interrupted
+            && self.error_code.as_deref() == Some("TASK_AWAITING_RESUME")
+    }
+
     pub fn is_legacy_webui(&self) -> bool {
         self.kind == TaskKind::Generation && self.provider == "webui"
     }
@@ -388,6 +411,9 @@ pub enum TaskCommand {
     },
     #[serde(rename = "task.cancel", rename_all = "camelCase")]
     Cancel { request_key: String },
+    // Only a validated, explicit runtime action may renew a queue reservation.
+    #[serde(skip)]
+    ResumeNative { task_id: String, expected_revision: i64 },
     // Runtime recovery can settle a retired provider without an upstream confirmation.
     #[serde(skip)]
     RetireWebui { task_id: String },

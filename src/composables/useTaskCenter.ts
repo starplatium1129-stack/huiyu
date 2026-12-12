@@ -21,6 +21,7 @@ export interface TaskSummary {
   progress?: number | null
   route: string
   resultRoute?: string
+  directImageReceipt?: string
   backend?: { kind: 'video' | 'video-batch'; id: string }
 }
 export interface TaskRecord extends TaskSummary { id: string; createdAt: number; updatedAt: number }
@@ -31,7 +32,7 @@ export const runtimeTaskOpenRequest = ref(0)
 const storageError = ref('')
 const actions = shallowReactive(new Map<string, TaskControls>())
 const pageActiveCount = computed(() => tasks.value.filter(task => task.status === 'running' && !task.backend && actions.has(task.id)).length)
-const activeCount = computed(() => (runtimeTasksEnabled.value || hasRuntimeTasks() ? runtimeTaskActiveCount.value
+const activeCount = computed(() => runtimeTaskActiveCount.value + (runtimeTasksEnabled.value || hasRuntimeTasks() ? 0
   : tasks.value.filter(task => task.status === 'running' && task.backend).length) + pageActiveCount.value)
 registerTaskActivity(() => activeCount.value > 0)
 let loading: Promise<void> | undefined
@@ -168,6 +169,10 @@ export async function readBrowserTaskRecords(): Promise<TaskRecord[]> {
 
 /** Reattach an owner to its persisted backend identity instead of creating a duplicate. */
 function findBackendTask(summary: TaskSummary) {
+  if (summary.kind === 'image' && summary.directImageReceipt) {
+    return tasks.value.find(task => task.kind === 'image' && !task.backend && !actions.has(task.id)
+      && task.directImageReceipt === summary.directImageReceipt && task.route === summary.route)
+  }
   return summary.backend && tasks.value.find(task => task.backend?.kind === summary.backend?.kind && task.backend?.id === summary.backend?.id)
 }
 export function useTaskCenter() {
@@ -204,6 +209,9 @@ export function useTrackedTask(source: () => TaskSummary, controls: TaskControls
   }, summary => {
     if (!summary) { release(); return }
     const prior = tasks.value.find(task => task.id === id)
+    if (prior?.directImageReceipt && prior.directImageReceipt !== summary.directImageReceipt) {
+      release(); id = ''; previous = 'idle'
+    }
     if (prior?.backend && (!summary.backend || summary.backend.id !== prior.backend.id || summary.backend.kind !== prior.backend.kind)) {
       forgetTaskControls(id, controls); id = ''; previous = 'idle'
     }
@@ -218,7 +226,7 @@ export function useTrackedTask(source: () => TaskSummary, controls: TaskControls
       forgetTaskControls(id, controls); id = restored.id; previous = restored.status
     }
     if (!id && summary.status !== 'running') { previous = summary.status; return }
-    if (!id || !tasks.value.some(task => task.id === id) || (!summary.backend && summary.status === 'running' && previous !== 'running' && previous !== 'idle')) {
+    if (!id || !tasks.value.some(task => task.id === id) || (!restored && !summary.backend && summary.status === 'running' && previous !== 'running' && previous !== 'idle')) {
       if (id) { const old = tasks.value.find(task => task.id === id); if (old?.resultRoute && !old.resultRoute.startsWith('/gallery')) updateTask(id, { resultRoute: undefined }); forgetTaskControls(id, controls) }
       id = createTask(summary, controls)
     } else updateTask(id, summary)

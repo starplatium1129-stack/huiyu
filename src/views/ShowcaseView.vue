@@ -155,7 +155,7 @@ import ArtworkViewerStage, { prewarmArtworkViewer } from '@/components/gallery/A
 import { scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 import GalleryVirtualRows from '@/components/gallery/GalleryVirtualRows.vue'
 import { buildMasonryGroups, useMasonryColumns } from '@/composables/gallery/useGalleryListMotion'
-import type { ShowcaseEntry } from '@/utils/showcaseManifest'
+import { showcasePreviewDimensions, type ShowcaseEntry } from '@/utils/showcaseManifest'
 import ShowcaseAlbums from '@/components/showcase/ShowcaseAlbums.vue'
 import ShowcaseSampleCard from '@/components/showcase/ShowcaseSampleCard.vue'
 import ShowcaseLoadingGrid from '@/components/showcase/ShowcaseLoadingGrid.vue'
@@ -191,8 +191,10 @@ watch(listRoot, (grid, _, onCleanup) => {
   }], 120))
 })
 const { columnCount } = useMasonryColumns(listRoot)
-const showcaseRatio = (entry: ShowcaseEntry) =>
-  (entry.thumbWidth || entry.width || 3) / (entry.thumbHeight || entry.height || 4)
+function showcaseRatio(entry: ShowcaseEntry) {
+  const size = showcasePreviewDimensions(entry)
+  return size ? size.width / size.height : .75
+}
 const showcaseRows = computed(() =>
   buildMasonryGroups([{ key: 'showcase', items: paged.value }], showcaseRatio, columnCount.value)[0]!.rows)
 const showcaseEager = computed(() => new Set(paged.value.slice(0, 6).map(entry => entry.id)))
@@ -245,13 +247,14 @@ const showcaseEager = computed(() => new Set(paged.value.slice(0, 6).map(entry =
 .showcase-load-status > span { flex:1; min-width:0; overflow-wrap:anywhere; }
 .showcase-load-status .btn { flex:0 0 auto; }
 
-/* 按原始比例分配行宽：横图获得更多空间，同一行画面等高；DOM 与键盘顺序不变。 */
+/* 虚拟行仍负责分组、测高和末行宽度；实际分配行宽时，直接采用卡片解码后的比例。
+   预留两侧边框；同比放大权重，避免单张竖图的 flex-grow 小于 1 时再次缩窄。 */
+.showcase-image-browse :deep(.gallery-row-card) { display:contents; }
+.showcase-image-browse :deep(.sample) { flex:calc(var(--sample-grow,.75) * 100) 1 2px; }
+
+/* 加载骨架尚无虚拟行。 */
 .showcase-grid { --showcase-row-height:calc(340px * var(--desktop-layout-scale,1)); display:flex; flex-wrap:wrap; gap:var(--workspace-panel-gap,var(--s-4)); align-items:start; }
-.showcase-grid > :deep(.sample),.showcase-grid > :deep(.showcase-skeleton-card) { flex:var(--sample-grow,.75) 1 calc(var(--showcase-row-height,320px) * var(--sample-grow,.75)); max-width:100%; }
-.showcase-grid > :deep(.sample:nth-child(n+9)) { content-visibility:auto; contain-intrinsic-size:auto none auto calc(var(--showcase-row-height, 340px) + 76px); }
-@supports not (content-visibility: auto) {
-  .showcase-grid > :deep(.sample:nth-child(n+9)) { contain:layout style paint; }
-}
+.showcase-grid > :deep(.showcase-skeleton-card) { flex:var(--sample-grow,.75) 1 calc(var(--showcase-row-height,320px) * var(--sample-grow,.75)); max-width:100%; }
 /* 最后一行保留正常画幅，不把孤立样张拉成一整屏。 */
 .showcase-grid::after { content:''; flex:1000000 1 0; }
 .load-wrap { @apply tw:flex tw:justify-center; margin:var(--s-6) 0; }

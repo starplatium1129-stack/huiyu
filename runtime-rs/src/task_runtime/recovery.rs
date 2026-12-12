@@ -438,6 +438,16 @@ impl TaskRuntime {
         cancellation: &mut RecoveryState,
     ) -> Result<crate::execution::Observation> {
         if task.provider == "native" && task.kind != TaskKind::Batch {
+            if matches!(providers::ProviderRoute::from(task.kind), providers::ProviderRoute::Image(_))
+                && self.images.is_remote()
+            {
+                // Remote image jobs also say "native". A missing remote receipt
+                // must never fall through to the local filesystem or PID probe.
+                let id = self.recovered_remote_job(task).ok_or_else(|| {
+                    ApiError::new(409, "REMOTE_REQUEST_UNKNOWN", "尚未取得远程任务回执")
+                })?;
+                return self.query_provider(task.kind, id, principal).await;
+            }
             // A live child whose termination is unconfirmed is not a restart.
             // Preserve its authoritative unsettled observation before recovery.
             let gateway = task.upstream_id.as_deref().or_else(|| {
@@ -452,6 +462,9 @@ impl TaskRuntime {
                     Err(error) => return Err(error),
                 }
             }
+            if self.local_image(task) && task.submission_intent_at.is_none() {
+                return self.check_queued_image(storage, task).await;
+            }
             let observation = self
                 .provider
                 .recover_task(
@@ -459,9 +472,13 @@ impl TaskRuntime {
                     &mut cancellation.single,
                 )
                 .await?;
-            if !task.kind.is_manga()
-                || observation.error_code.as_deref() != Some("NATIVE_RESTART_INTERRUPTED")
-            {
+            if observation.error_code.as_deref() != Some("NATIVE_RESTART_INTERRUPTED") {
+                return Ok(observation);
+            }
+            if self.local_image(task) {
+                return self.native_interrupted(storage, task, observation).await;
+            }
+            if !task.kind.is_manga() {
                 return Ok(observation);
             }
         }
@@ -498,4 +515,309 @@ fn recovery_timeout() -> ApiError {
         "TASK_RECOVERY_TIMEOUT",
         "Task recovery observation timed out; retry the original task",
     )
+}
+
+#[cfg(test)]
+mod restart_tests {
+    use super::*;
+    use crate::{generation::{Config, native::Settings}, upstream::LocalUpstream};
+    use std::{fs, path::Path};
+
+    const OWNER: &str = "owner";
+    const JOB: &str = "0123456789abcdef0123456789abcdef";
+
+    fn runtime(root: &Path, policy: &str) -> Arc<TaskRuntime> {
+        configured(root, |s| s.adapter_memory_policy = policy.into())
+    }
+
+    fn configured(root: &Path, configure: impl FnOnce(&mut Settings)) -> Arc<TaskRuntime> {
+        let config = Config {
+            legacy_sd_host: "http://127.0.0.1:7860".into(),
+            comfy_host: "http://127.0.0.1:8188".into(),
+            ai_workspace_root: root.join("ai"),
+            runtime_root: root.join("runtime"),
+        };
+        fs::create_dir_all(&config.runtime_root).unwrap();
+        let mut settings = Settings::discovered(&config.ai_workspace_root).0;
+        configure(&mut settings);
+        fs::write(config.runtime_root.join("config.json"), json!({"inference":settings}).to_string()).unwrap();
+        let cancel = CancellationToken::new();
+        let transport = LocalUpstream::new();
+        let images = Arc::new(crate::images::ImageService::new(config.clone(), transport.clone(), cancel.clone()).unwrap());
+        let native = images.native_bootstrap();
+        let provider = Arc::new(GenerationService::new(config.clone(), transport.clone(), cancel.clone(), native.clone()).unwrap());
+        let video = Arc::new(crate::video::VideoService::new(config, transport, cancel.clone(), native).unwrap());
+        Arc::new(TaskRuntime::new(provider, images, video, cancel).unwrap())
+    }
+
+    fn legacy(runtime: &TaskRuntime, storage: &Storage, key: &str) -> TaskRecord {
+        let input = json!({"inferenceEngine":"native","family":"anima","modelId":"anima","seed":42,
+            "prompt":"test","sampler":"euler","scheduler":"simple","width":512,"height":512});
+        serde_json::from_value(json!({
+            "taskId": key, "workspaceId":storage.workspace_id(), "principalId":OWNER, "requestKey": key,
+            "requestFingerprint":runtime.fingerprint.hash(&input), "kind":"anima","provider":"native",
+            "providerFingerprint":runtime.binding_for(TaskKind::Anima), "status":"queued","recoveryState":"normal",
+            "revision":0,"runtimeEpoch":storage.runtime_epoch(),"createdAt":now(),"updatedAt":now(),
+            "executionDeadline":now()+100000,"upstreamSettled":false,"input":input,"inputMediaRefs":[],
+            "resultState":"none","resultRefs":[],"deliveryState":"unseen",
+            "metadata":{"context":{},"nativeGpuQueueEpoch":storage.runtime_epoch()},
+            "checkpoint":{"gatewayJobId":JOB,"provider":"native","effectiveInput":input}
+        })).unwrap()
+    }
+
+    async fn accept(storage: &Storage, record: TaskRecord) -> Result<Value> {
+        storage.task(TaskCommand::Accept{record:Box::new(record),retry_of:None}, OWNER).await
+    }
+
+    #[tokio::test]
+    async fn queued_unsubmitted_image_survives_startup() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("workspace");
+        let before = Storage::open(path.clone(), "restart-test".into(), true).await.unwrap();
+        let service = runtime(dir.path(), "offload");
+        accept(&before, legacy(&service, &before, "queued")).await.unwrap();
+        before.close().await.unwrap();
+        let storage = Storage::open(path, "restart-test".into(), false).await.unwrap();
+        service.ensure_recovered(&storage, OWNER).await.unwrap();
+        let task = TaskRuntime::get(&storage, OWNER, "queued").await.unwrap();
+        assert_eq!(task.error_code.as_deref(), Some("TASK_AWAITING_RESUME"));
+        assert_eq!(task.status, TaskStatus::Queued);
+        assert_eq!(task.recovery_state, TaskRecoveryState::Interrupted);
+        assert!(!task.upstream_settled && task.submission_intent_at.is_none());
+        assert!(!service.owns(&storage, "queued"));
+        assert_eq!(task.request_key, "queued");
+        // Even callers that both read the interrupted revision get just one
+        // durable dispatch claim, independently of the in-process mutex.
+        let claim = || storage.task(TaskCommand::ResumeNative {
+            task_id: task.task_id.clone(), expected_revision: task.revision,
+        }, OWNER);
+        let (first, second) = tokio::join!(claim(), claim());
+        assert_ne!(first.is_ok(), second.is_ok());
+        assert_eq!(first.err().or(second.err()).unwrap().code, "REVISION_CONFLICT");
+        service.close().await;
+        storage.close().await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn policy_change_can_collect_matching_legacy_result() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("workspace");
+        let before = Storage::open(path.clone(), "restart-test".into(), true).await.unwrap();
+        let old = runtime(dir.path(), "offload");
+        let mut task = legacy(&old, &before, "submitted");
+        task.submission_intent_at = Some(now());
+        task.submission_observed_at = Some(now());
+        task.upstream_id = Some(JOB.into());
+        task.status = TaskStatus::Running;
+        accept(&before, task).await.unwrap();
+        old.close().await;
+        before.close().await.unwrap();
+        let storage = Storage::open(path, "restart-test".into(), false).await.unwrap();
+        let service = runtime(dir.path(), "resident");
+        let output = dir.path().join(format!("runtime/outputs/anima/native-{JOB}.png"));
+        fs::create_dir_all(output.parent().unwrap()).unwrap();
+        image::RgbImage::new(128,128).save(&output).unwrap();
+        let stage = |owner: &str| fs::write(output.with_extension("json"),json!({"id":JOB,"owner":owner,
+            "bytes":fs::metadata(&output).unwrap().len(),"metadata":{"id":JOB,"modelId":"anima"},
+            "input":{"family":"anima"}}).to_string()).unwrap();
+        stage("other");
+        assert_eq!(accept(&storage, legacy(&service, &storage, "new")).await.unwrap_err().code,"TASK_PROVIDER_BUSY");
+        service.ensure_recovered(&storage, OWNER).await.unwrap();
+        let foreign = TaskRuntime::get(&storage, OWNER, "submitted").await.unwrap();
+        assert_eq!(foreign.recovery_state, TaskRecoveryState::Unknown);
+        assert!(!foreign.upstream_settled && output.exists());
+        stage(OWNER);
+        service.reconcile(&storage, OWNER, "submitted").await.unwrap();
+        let task = TaskRuntime::get(&storage, OWNER, "submitted").await.unwrap();
+        assert_eq!(task.error_code, None);
+        assert_eq!(task.status, TaskStatus::Succeeded);
+        assert!(task.upstream_settled);
+        assert_eq!(task.result_refs.len(), 1);
+        assert!(storage.media(&task.result_refs[0].alias).await.is_ok());
+        assert_eq!(accept(&storage, legacy(&service, &storage, "new")).await.unwrap()["created"],true);
+        service.close().await;
+        storage.close().await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn manual_resume_restores_the_original_and_runs_once_on_cpu() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("workspace");
+        let name = "aics_anima_input_0123456789abcdef.png";
+        let file = dir.path().join("ai/inference/input").join(name);
+        fs::create_dir_all(file.parent().unwrap()).unwrap();
+        image::RgbImage::new(128, 128).save(&file).unwrap();
+        let original = fs::read(&file).unwrap();
+        let paused = dir.path().join("runtime/state/native-gpu-queue.json");
+        fs::create_dir_all(paused.parent().unwrap()).unwrap();
+        fs::write(&paused, "true").unwrap();
+        let before = Storage::open(path.clone(), "restart-test".into(), true).await.unwrap();
+        let old = runtime(dir.path(), "offload");
+        let request = json!({"kind":"manga","requestKey":"once","input":{"operation":"lite","initImage":name}});
+        let receipt = old.submit(before.clone(), OWNER.into(), request.clone()).await.unwrap();
+        let id = receipt["taskId"].as_str().unwrap();
+        let queued = wait_for(&before, id, |t| t.checkpoint.is_some()).await;
+        assert!(queued.submission_intent_at.is_none());
+        assert_eq!(queued.input_media_refs.len(), 1);
+        assert_eq!(old.images.get_status("manga-screen").await.unwrap()["pending"], 1);
+        assert!(queued.metadata.contains_key("nativeTaskProof"));
+        // Close the ledger before shutting down the paused worker, preserving
+        // exactly the durable state that an abrupt exit would have left.
+        before.close().await.unwrap();
+        old.shutdown.cancel();
+        old.close().await;
+        fs::write(&file, b"stale working copy").unwrap();
+        fs::write(&paused, "false").unwrap();
+        let storage = Storage::open(path, "restart-test".into(), false).await.unwrap();
+        let service = runtime(dir.path(), "offload");
+        service.ensure_recovered(&storage, OWNER).await.unwrap();
+        let task = TaskRuntime::get(&storage, OWNER, id).await.unwrap();
+        assert!(task.awaiting_native_resume(), "{:?}", task.error_code);
+        assert_eq!(service.images.get_status("manga-screen").await.unwrap()["pending"], 0);
+        assert_eq!(fs::read(&file).unwrap(), b"stale working copy");
+        let resume = || service.resume(storage.clone(), OWNER.into(), id.into());
+        let (first, second) = tokio::join!(resume(), resume());
+        assert!(first.is_ok() || second.is_ok(), "{first:?} {second:?}");
+        let done = wait_for(&storage, id, |t| t.upstream_settled).await;
+        assert_eq!(done.status, TaskStatus::Succeeded, "{:?}", done.error_code);
+        assert!(done.submission_intent_at.is_some());
+        assert_eq!(done.request_key, "once");
+        assert_eq!(done.input, queued.input);
+        assert_eq!(done.result_refs.len(), 1);
+        assert_eq!(fs::read(file).unwrap(), original);
+        let media = storage.media(&done.result_refs[0].alias).await.unwrap();
+        let png = image::load_from_memory(&fs::read(media.path).unwrap()).unwrap();
+        // Lite adds round_ties_even(60 * 128 / 1024) = 8px on each side.
+        assert_eq!((png.width(), png.height()), (144, 144));
+        assert_eq!(service.submit(storage.clone(), OWNER.into(), request.clone()).await.unwrap()["taskId"], id);
+        assert_eq!(resume().await.unwrap_err().code, "TASK_RESUME_UNSAFE");
+        let mut control = request;
+        control["requestKey"] = "fresh-control".into();
+        let fresh = service.submit(storage.clone(), OWNER.into(), control).await.unwrap();
+        let rendered = wait_for(&storage, fresh["taskId"].as_str().unwrap(), |t| t.upstream_settled).await;
+        assert_eq!(rendered.status, TaskStatus::Succeeded);
+        assert_eq!(rendered.result_refs[0].sha256, done.result_refs[0].sha256);
+        service.shutdown.cancel();
+        service.close().await;
+        storage.close().await.unwrap();
+    }
+
+    async fn wait_for(storage: &Storage, id: &str, predicate: impl Fn(&TaskRecord) -> bool) -> TaskRecord {
+        tokio::time::timeout(Duration::from_secs(15), async {
+            loop {
+                let task = TaskRuntime::get(storage, OWNER, id).await.unwrap();
+                if predicate(&task) {
+                    return task;
+                }
+                assert!(!task.upstream_settled, "unexpected settlement: {:?}", task.error_code);
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        }).await.unwrap()
+    }
+
+    #[tokio::test]
+    async fn frozen_inputs_identity_and_cancellation_are_not_replayable() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("workspace");
+        let before = Storage::open(path.clone(), "restart-test".into(), true).await.unwrap();
+        let service = runtime(dir.path(), "offload");
+        let mut missing = legacy(&service, &before, "missing");
+        Arc::make_mut(&mut missing.input).insert("initImage".into(), "aics_anima_input_0123456789abcdef.png".into());
+        Arc::make_mut(missing.checkpoint.as_mut().unwrap())["effectiveInput"] = json!(missing.input);
+        accept(&before, missing).await.unwrap();
+        let mut changed = legacy(&service, &before, "changed");
+        changed.provider_fingerprint = "different-installation".into();
+        accept(&before, changed).await.unwrap();
+        let mut foreign = legacy(&service, &before, "foreign");
+        Arc::make_mut(foreign.checkpoint.as_mut().unwrap())["remoteFamily"] = "anima".into();
+        accept(&before, foreign).await.unwrap();
+        accept(&before, legacy(&service, &before, "cancelled")).await.unwrap();
+        before.task(TaskCommand::Cancel { request_key:"cancelled".into() }, OWNER).await.unwrap();
+        before.close().await.unwrap();
+        let storage = Storage::open(path, "restart-test".into(), false).await.unwrap();
+        service.ensure_recovered(&storage, OWNER).await.unwrap();
+        for id in ["missing", "changed", "foreign", "cancelled"] {
+            let task = TaskRuntime::get(&storage, OWNER, id).await.unwrap();
+            assert!(!task.awaiting_native_resume());
+            assert!(task.submission_intent_at.is_none());
+            assert_eq!(service.resume(storage.clone(), OWNER.into(), id.into()).await.unwrap_err().code, "TASK_RESUME_UNSAFE");
+        }
+        assert_eq!(TaskRuntime::get(&storage, OWNER, "missing").await.unwrap().error_code.as_deref(), Some("TASK_RESUME_UNSAFE"));
+        assert_eq!(TaskRuntime::get(&storage, OWNER, "changed").await.unwrap().error_code.as_deref(), Some("PROVIDER_IDENTITY_CHANGED"));
+        assert_eq!(TaskRuntime::get(&storage, "other", "foreign").await.unwrap_err().code, "TASK_NOT_FOUND");
+        assert_eq!(service.images.get_status("manga-screen").await.unwrap()["pending"], 0);
+        service.close().await;
+        storage.close().await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn lost_remote_receipt_never_falls_back_to_local_recovery() {
+        let dir = tempfile::tempdir().unwrap();
+        let storage = Storage::open(dir.path().join("workspace"), "restart-test".into(), true).await.unwrap();
+        let endpoint = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let service = configured(dir.path(), |s| {
+            s.engine = "remote".into();
+            s.remote_key = "0".repeat(64);
+            s.remote_url = format!("http://{}", endpoint.local_addr().unwrap());
+        });
+        let mut task = legacy(&service, &storage, "remote");
+        task.metadata.remove("nativeGpuQueueEpoch");
+        Arc::make_mut(task.checkpoint.as_mut().unwrap())["remoteFamily"] = "anima".into();
+        task.submission_intent_at = Some(now());
+        task.status = TaskStatus::Submitting;
+        accept(&storage, task).await.unwrap();
+        // Original remote endpoint goes offline after accepting the request.
+        drop(endpoint);
+        service.ensure_recovered(&storage, OWNER).await.unwrap();
+        let task = TaskRuntime::get(&storage, OWNER, "remote").await.unwrap();
+        assert!(!task.upstream_settled && task.recovery_state == TaskRecoveryState::Unknown);
+        assert_eq!(service.resume(storage.clone(), OWNER.into(), "remote".into()).await.unwrap_err().code, "TASK_RESUME_UNSAFE");
+        service.close().await;
+        storage.close().await.unwrap();
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn old_worker_holds_admission_until_exit_even_after_cancel() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("workspace");
+        let before = Storage::open(path.clone(), "restart-test".into(), true).await.unwrap();
+        let old = runtime(dir.path(), "offload");
+        let mut worker = std::process::Command::new("sleep").arg("30").spawn().unwrap();
+        let mut gateway = std::process::Command::new("true").spawn().unwrap();
+        gateway.wait().unwrap();
+        let mut task = legacy(&old, &before, "worker");
+        let owner = old.native_proof(&task).unwrap();
+        task.metadata.insert("nativeTaskProof".into(), json!(owner));
+        task.metadata.insert("nativeWorker".into(), json!({
+            "owner":owner,"job":JOB,"epoch":before.runtime_epoch(),
+            "pid":worker.id(),"gatewayPid":gateway.id()
+        }));
+        task.submission_intent_at = Some(now());
+        task.status = TaskStatus::Submitting;
+        accept(&before, task).await.unwrap();
+        accept(&before, legacy(&old, &before, "queued")).await.unwrap();
+        old.close().await;
+        before.close().await.unwrap();
+        let storage = Storage::open(path, "restart-test".into(), false).await.unwrap();
+        let service = runtime(dir.path(), "resident");
+        service.ensure_recovered(&storage, OWNER).await.unwrap();
+        let task = TaskRuntime::get(&storage, OWNER, "worker").await.unwrap();
+        assert_eq!(task.error_code.as_deref(), Some("NATIVE_EXIT_UNCONFIRMED"));
+        assert!(!task.upstream_settled);
+        assert_eq!(service.reconcile(&storage, OWNER, "worker").await.unwrap()["revision"], task.revision);
+        assert_eq!(service.resume(storage.clone(), OWNER.into(), "worker".into()).await.unwrap_err().code, "TASK_RESUME_UNSAFE");
+        assert_eq!(TaskRuntime::get(&storage, OWNER, "queued").await.unwrap().error_code.as_deref(), Some("PROVIDER_IDENTITY_CHANGED"));
+        service.cancel(storage.clone(), OWNER.into(), "worker".into()).await.unwrap();
+        assert_eq!(accept(&storage, legacy(&service, &storage, "new")).await.unwrap_err().code, "TASK_PROVIDER_BUSY");
+        worker.kill().unwrap();
+        worker.wait().unwrap();
+        let done = service.reconcile(&storage, OWNER, "worker").await.unwrap();
+        assert_eq!(done["status"], "cancelled");
+        assert_eq!(done["upstreamSettled"], true);
+        assert_eq!(accept(&storage, legacy(&service, &storage, "new")).await.unwrap()["created"], true);
+        service.shutdown.cancel();
+        service.close().await;
+        storage.close().await.unwrap();
+    }
 }

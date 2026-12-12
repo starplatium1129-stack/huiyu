@@ -1,3 +1,4 @@
+import type { ChatHistoryWrite } from '@/storage/chatHistorySource'
 import type { ChatSceneState } from '@/utils/chatSceneState'
 import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage } from '@/composables/chat/chatStorageState'
@@ -34,8 +35,7 @@ export async function illustrateChatMessage(options: {
   recentMessages: readonly Pick<ChatMessage, 'content'>[]
   sceneState?: ChatSceneState
   storage: {
-    save(): boolean | undefined
-    attachMessageImage(char: string, branch: string, mid: string, image: CompanionChatImage): boolean
+    attachMessageImage(char: string, branch: string, mid: string, image: CompanionChatImage): ChatHistoryWrite | undefined
   }
   signal: AbortSignal
   report?: (message: string) => void
@@ -117,9 +117,13 @@ export async function illustrateChatMessage(options: {
   }
 
   signal.throwIfAborted()
-  if (!storage.attachMessageImage(characterId, branchId, targetMessage.mid, image)) {
+  const written = storage.attachMessageImage(characterId, branchId, targetMessage.mid, image)
+  if (!written) {
     throw new Error('插画已生成，但未能写入该条消息记录，请到作品册查看。')
   }
-  await retainCompanionImageMessage(storage, result.taskId)
+  await retainCompanionImageMessage(written, {
+    characterId, branch: branchId, targetMid: targetMessage.mid, checkCurrent: () => signal.throwIfAborted(),
+    taskId: result.taskId, images: [image],
+  })
   return image
 }

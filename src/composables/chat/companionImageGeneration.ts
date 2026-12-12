@@ -4,7 +4,7 @@ import { ref, toRaw } from 'vue'
 import { apiClient } from '@/api/client'
 import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
 import { submitRuntimeTask, waitForRuntimeTask, getRuntimeTaskByKey, cancelRuntimeTaskKey, runtimeResultPath, taskMessage, type TaskRecord } from '@/api/runtimeTasks'
-import { hasRuntimeTaskSession, runtimeTaskDraftSlot } from '@/platform/desktop/runtime'
+import { getDesktopWindowRole, hasRuntimeTaskSession, runtimeTaskDraftSlot } from '@/platform/desktop/runtime'
 import { chatProfile } from '@/storage/chatProfile'
 import { CHAR_PROMPT, usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { useSceneStore } from '@/stores/sceneStore'
@@ -17,6 +17,7 @@ import { initialAnimaState } from '@/composables/generation/useAnimaSession'
 import { animaRequestPayload, closestSupportedSize, ANIMA_LORA_BY_CHARACTER, type AnimaStatusResponse, type AnimaSubmission } from '@/composables/generation/animaSessionContract'
 import { buildAnimaRequest, nativeAnimaRequestBlocker } from '@/composables/generation/animaRequest'
 import { useUnifiedPromptAssembly, type UnifiedPromptAssemblyState } from '@/composables/useUnifiedPromptAssembly'
+import { checkCompanionImageTask, companionImageBusy, companionImageStopped, syncCompanionImageReceipt } from '@/composables/tasks/companionImageReceipt'
 import { archiveTaskResult } from '@/composables/tasks/taskArtwork'
 import { interrogateImage } from '@/api/interrogateImage'
 import type { InterrogateResult } from '@/types/generation'
@@ -121,7 +122,6 @@ interface CompanionImageResult {
   taskId: string; resultPath: string; output: string; character: string; description: string
   imageId?: string; artworkId?: string
 }
-let busy = false
 
 async function prepare(args: CompanionImageArgs, options: { referenceImage?: string | Readonly<MediaSource>; signal: AbortSignal; report?: (message: string) => void }): Promise<AnimaSubmission> {
   const { signal, report } = options
@@ -206,18 +206,21 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
 }): Promise<CompanionImageResult> {
   if (!isLocalStudioHost()) throw new Error('桌宠绘图工具仅限本机直连使用')
   const slot = runtimeTaskDraftSlot(COMPANION_IMAGE_REQUEST_KEY)
-  if (busy) throw new Error('桌宠正在处理上一张图片，请等待完成或先停止')
+  if (companionImageBusy.value) throw new Error('桌宠正在处理上一张图片，请等待完成或先停止')
   options.signal.throwIfAborted()
-  busy = true
+  companionImageBusy.value = true
+  syncCompanionImageReceipt()
   const signal = AbortSignal.any([options.signal, AbortSignal.timeout(10 * 60 * 1000)])
   let draft: ImageRequestDraft | null = null, cancellation: Promise<unknown> | null = null
   let preparingOwner: TempResultOwner | undefined, resumed = false
+  let confirmedStop: string | undefined
   let labels = [options.character, args.character, args.description]
   const checkOwner = () => {
     if (slot !== runtimeTaskDraftSlot(COMPANION_IMAGE_REQUEST_KEY)) throw new Error('绘图所属工作区已变化，请回到原连接')
     if (draft) assertRequestOwner(draft, true)
     else if (!preparingOwner || !sameTempResultOwner(preparingOwner)) throw new Error('绘图准备所属工作区已变化，请回到原连接')
   }
+  const recoveryPlace = getDesktopWindowRole() === 'companion' ? '桌宠设置的「更多」页' : '任务中心'
   const forget = async () => { if (draft) await clearRequestDraft(slot, draft) }
   const requestCancel = () => {
     // Leaving, switching characters and observation timeouts do not cancel execution.
@@ -225,7 +228,9 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
     cancellation = Promise.resolve().then(async () => {
       checkOwner()
       const task = await cancelRuntimeTaskKey(draft!.key)
-      if (!task || task.status === 'cancelled' && task.upstreamSettled && task.recoveryState === 'normal') await forget()
+      checkOwner()
+      if (task) checkCompanionImageTask(draft!, task)
+      if (!draft!.resultId && (!task || companionImageStopped(task))) await forget()
     })
     void cancellation.catch(() => {})
   }
@@ -257,7 +262,7 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
     let task: TaskRecord
     if (draft.submitted) {
       const existing = await getRuntimeTaskByKey(draft.key, signal)
-      if (!existing) throw new Error('原请求接收状态尚未确认，请先在任务中心核对；不会重复生成')
+      if (!existing) throw new Error(`原请求接收状态尚未确认，请先在${recoveryPlace}核对；不会重复生成`)
       task = existing
     } else {
       draft.submitted = true
@@ -269,11 +274,21 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
           animaRequestPayload(draft.submission.request), draft.key, draft.submission.context as Record<string, unknown>, { signal, onSubmitting: checkOwner })
       } catch (error) {
         if (!signal.aborted && error instanceof TaskSubmissionRejected && error.requestKey === draft.key) await forget()
+        if (getDesktopWindowRole() === 'companion' && error instanceof Error && 'code' in error && error.code === 'TASK_ACCEPTANCE_UNKNOWN') {
+          throw new Error(`原请求接收状态尚未确认，请在${recoveryPlace}核对；不会重复生成。`, { cause: error })
+        }
         throw error
       }
     }
-    const done = await waitForRuntimeTask(task.taskId, signal, current => options.report?.(taskMessage(current)))
+    checkOwner()
+    checkCompanionImageTask(draft, task)
+    const done = await waitForRuntimeTask(task.taskId, signal, current => {
+      checkCompanionImageTask(draft!, current)
+      if (companionImageStopped(current)) confirmedStop = current.taskId
+      options.report?.(taskMessage(current))
+    })
     signal.throwIfAborted(); checkOwner()
+    checkCompanionImageTask(draft, done)
     draft.resultId = done.taskId
     await writeRequestDraft(slot, draft)
     options.report?.('图片已生成，正在保存到作品册…')
@@ -297,15 +312,16 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
       if (draft && !draft.submitted) await forget()
       if (cancellation) {
         try { await cancellation }
-        catch { throw new Error('已停止等待，但取消状态尚未确认，请到任务中心核对原任务') }
+        catch { throw new Error(`已停止等待，但取消状态尚未确认，请到${recoveryPlace}核对原任务`) }
       }
       throw new DOMException('已停止查看，原图片请求身份仍会在下次绘图时核对', 'AbortError')
     }
-    if (error instanceof AcceptedTaskTerminalError) await forget()
+    if (error instanceof AcceptedTaskTerminalError && error.taskId === confirmedStop && !draft?.resultId) await forget()
     throw error
   } finally {
     signal.removeEventListener('abort', requestCancel)
-    busy = false
+    companionImageBusy.value = false
+    syncCompanionImageReceipt()
   }
 }
 

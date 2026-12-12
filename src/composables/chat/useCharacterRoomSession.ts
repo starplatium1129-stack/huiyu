@@ -57,16 +57,16 @@ export function useCharacterRoomSession(
   }
 
   const storage = useChatStorage((message) => setError(message, 'warning', 9000))
-  if (presentation) {
-    try {
-      const preferences = readChatPreferences()
-      if (preferences) Object.assign(storage.state.settings, {
-        autoVoice: preferences.autoVoice,
-        live2dOutfits: { ...storage.state.settings.live2dOutfits, ...preferences.live2dOutfits },
-      })
-    } catch { /* The regular chat admission reports corrupted preferences. */ }
-    if (getCompanionCharacterConfig(presentation.character)) storage.state.active = presentation.character
-  }
+  // Stage sync snapshots autoplay before async history hydration. Read the
+  // saved switch in both the room and companion, leaving first-run audio off.
+  try {
+    const preferences = readChatPreferences()
+    if (preferences) {
+      storage.state.settings.autoVoice = preferences.autoVoice
+      if (presentation) storage.state.settings.live2dOutfits = { ...storage.state.settings.live2dOutfits, ...preferences.live2dOutfits }
+    }
+  } catch { /* The regular chat admission reports corrupted preferences. */ }
+  if (presentation && getCompanionCharacterConfig(presentation.character)) storage.state.active = presentation.character
   const conversationStarted = ref(!presentation)
   const initialStorage = presentation ? presentation.startConversation.then(async () => {
     if (disposed) return

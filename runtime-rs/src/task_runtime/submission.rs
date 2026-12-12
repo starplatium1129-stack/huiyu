@@ -177,6 +177,9 @@ impl TaskRuntime {
                 record.metadata.insert(crate::task_contract::SCHEDULER_PRIORITY_METADATA.into(), json!(priority));
             }
             record.metadata.insert("nativeGpuQueueEpoch".into(), json!(storage.runtime_epoch()));
+            if let Some(proof) = self.native_proof(&record) {
+                record.metadata.insert("nativeTaskProof".into(), json!(proof));
+            }
         }
         if let Some(source) = &retry_of {
             record

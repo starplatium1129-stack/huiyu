@@ -23,7 +23,7 @@
           <button type="submit" class="btn btn-primary btn-sm" :disabled="!editDraft.trim() || storyDisabled">保存</button>
         </div>
       </form>
-      <div v-else class="message-bubbles">
+      <div v-else ref="bubbleList" class="message-bubbles">
         <div v-for="(text, index) in bubbles" :key="index" class="message-bubble"
           v-content-motion:up="(index === 0 ? arrival : streaming) ? `${message.mid}:${index}` : false">
           <ChatMessageText v-if="text" :text="text" :streaming="streaming" :regex-rules="regexRules" />
@@ -38,7 +38,8 @@
       <span v-if="message.matchedLore?.length" class="message-note">命中世界书：{{ message.matchedLore.join(' · ') }}</span>
       <ChatReplyVariants v-if="message.variants?.length" :message="message" :disabled="storyDisabled" @select="emit('select-variant', $event)" />
     </div>
-    <ChatMessageActions :can-copy="Boolean(message.content)" :can-remember="message.role === 'user' && Boolean(message.mid)"
+    <ChatMessageActions :can-quote="!editing && Boolean(message.content)" @quote="quoteVisibleText"
+      :can-copy="Boolean(message.content)" :can-remember="message.role === 'user' && Boolean(message.mid)"
       :remembered="remembered" :can-play="message.role === 'assistant' && Boolean(message.mid && hasAudio(message.mid))"
       :playing="playing" :memories="message.recalledMemories" :matched-lore="message.matchedLore"
       :can-regenerate="canRegenerate" :can-continue="canContinue" :can-edit="canEdit && Boolean(message.content)"
@@ -93,6 +94,7 @@ const props = defineProps<{
 }>()
 const bubbles = computed(() => chatMessageBubbles(props.message, props.disableBubbleSplit))
 const emit = defineEmits<{
+  quote: [text: string]
   copy: [text: string]
   remember: [message: ChatMessage]
   play: [mid: string]
@@ -105,6 +107,14 @@ const emit = defineEmits<{
   fork: []
   'select-variant': [mid: string]
 }>()
+
+const bubbleList = ref<HTMLElement>()
+function quoteVisibleText() {
+  // Quote the displayed text after RP filtering, never hidden reasoning,
+  // attachment URLs, tool metadata or a link's underlying destination.
+  const blocks = bubbleList.value?.querySelectorAll('.chat-message-rich > :is(p, pre, blockquote)')
+  if (blocks) emit('quote', Array.from(blocks, block => block.textContent).join(' ').replace(/\s+/g, ' ').trim())
+}
 
 const editing = ref(false)
 const editDraft = ref('')

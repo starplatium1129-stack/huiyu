@@ -164,6 +164,12 @@ async fn attempt(
     let video = plan.input["mediaKind"] == "video";
     let worker_id = request["id"].as_str().ok_or_else(protocol_error)?;
     let mut worker = inner.native.take_worker(&plan.settings, &plan.input).await?;
+    if let Some(hooks) = &job.hooks
+        && let Err(error) = hooks.native_worker(job.id.clone(), worker.process.pid().unwrap_or(0)).await
+    {
+        worker.stop().await?;
+        return Err(error);
+    }
     *worker.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
     // Do not interrupt a partially written JSONL request with another command.
     // The stdin reader operates independently of loading and CUDA execution.

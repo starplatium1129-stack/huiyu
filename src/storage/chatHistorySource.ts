@@ -1,3 +1,4 @@
+import type { ChatState } from '@/types/chatState'
 import {
   profileRuntimeActive, readProfileJson, subscribeProfileKey, writeProfileChatHistory,
 } from '../platform/web/profileStorage.ts'
@@ -20,9 +21,19 @@ export function createChatHistorySource(key: string) {
     decode,
     read: () => decode(token()),
     write(value: string, characters?: readonly string[]) {
-      writeProfileChatHistory(value, characters)
-      return token()
+      const commit = { value: null as unknown }
+      const receipt = writeProfileChatHistory(value, characters, commit)
+      function committedMessages(character: string, branch: string) {
+        if (receipt.state !== 'confirmed') return
+        const state = decode(commit.value) as ChatState | null
+        const room = state?.conversations?.[character]
+        return room?.activeId === branch ? state?.histories?.[character]
+          : room?.branches.find(item => item.id === branch)?.messages
+      }
+      return { token: token(), receipt, committedMessages }
     },
     subscribe(listener: () => void) { return subscribeProfileKey(key, listener) },
   }
 }
+
+export type ChatHistoryWrite = ReturnType<ReturnType<typeof createChatHistorySource>['write']>

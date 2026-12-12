@@ -175,6 +175,12 @@ pub(super) async fn manga_rewrite(
             false, false, Some(files.clone()), cancel, spec["modelArgs"].as_str(), &plan.settings.loras_root,
             &[], &inner.config.runtime_root).await?),
     };
+    if let Some(hooks) = &job.hooks
+        && let Err(error) = hooks.native_worker(job.id.clone(), server.pid).await
+    {
+        server.stop().await?;
+        return Err(error);
+    }
     let used_worker = server.uses_worker();
     let result = if used_worker {
         #[cfg(windows)]
@@ -512,6 +518,9 @@ pub(super) async fn run_attempt(
     let mut completed_inference = false;
     let mut server_retired = false;
     let value = async {
+        if !is_wan && !is_h3 && let Some(hooks) = &job.hooks {
+            hooks.native_worker(job.id.clone(), server.pid).await?;
+        }
         let (raw_runtime, png) = if is_wan || is_h3 {
             (execute_video(
                 &inner.native,
@@ -580,6 +589,9 @@ pub(super) async fn run_attempt(
                     )
                     .await?;
                     server_retired = false;
+                    if let Some(hooks) = &job.hooks {
+                        hooks.native_worker(job.id.clone(), server.pid).await?;
+                    }
                     execute_image(
                         inner,
                         &mut server,

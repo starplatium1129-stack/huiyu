@@ -63,6 +63,15 @@ impl Service {
             )),
         }
     }
+    pub(crate) fn runtime_identity(&self) -> Option<String> {
+        let root = self.inner.config.runtime_root.canonicalize().ok()?;
+        let id = crate::file_identity::path(&root, true).ok()?;
+        // Directory link counts change as new output directories are created.
+        Some(crate::storage::json_fingerprint(&json!([
+            root.to_str()?, id.dev.to_string(), id.ino.to_string()
+        ])))
+    }
+
     /// Keep the historical fingerprint keys and values so older Comfy tasks can resume.
     /// An address alone cannot prove that a restarted server owns an old prompt.
     pub(crate) fn provider_identity(&self, unbound_epoch: &str) -> Value {

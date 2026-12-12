@@ -28,6 +28,8 @@ import type {
 
 export function useChatConversation(options: ChatConversationOptions) {
   const inputText = ref('')
+  let inputRevision = 0
+  watch(inputText, () => { inputRevision++ }, { flush: 'sync' })
   const streamingMid = ref('')
   const replyAnnouncement = ref('')
   let turnState = initialChatTurnState
@@ -117,20 +119,44 @@ export function useChatConversation(options: ChatConversationOptions) {
       text: restricted ? user.content.replace(/\s*\[图片\]\s*$/, '').trim() : user.content }
   }
 
-  function beginUserTurn(text: string, imageUrl: string | undefined, customText?: string, sendOptions: CompanionChatSendOptions = {}) {
-    const characterId = options.activeChar.value, messages = options.storage.messages(characterId)
+  async function beginUserTurn(request: NonNullable<typeof requestEffect>, text: string, imageUrl: string | undefined,
+    customText?: string, sendOptions: CompanionChatSendOptions = {}) {
+    const { ticket, controller } = request
+    const characterId = ticket.owner.character, messages = options.storage.messages(characterId)
+    const revision = inputRevision, reset = chatResetRevision()
     const greeting = options.selectedGreeting?.() || options.currentCharacter.value.greeting
-    if (!messages.length && greeting) {
-      messages.push({ role: 'assistant', content: greeting, mid: createMessageId(), stopped: false })
-    }
+    const greetingMid = !messages.length && greeting ? createMessageId() : undefined
+    if (greetingMid) messages.push({ role: 'assistant', content: greeting, mid: greetingMid, stopped: false })
     const user: ChatMessage = { role: 'user', content: imageUrl || sendOptions.image ? `${text || '（发送了图片）'} [图片]` : text,
       mid: createMessageId(), stopped: false, ...(sendOptions.image ? { images: [{ ...sendOptions.image }] } : {}) }
     messages.push(user)
     options.storage.trim(characterId)
     const assistant = createAssistant()
     messages.push(assistant)
-    options.storage.save(true, true, [characterId])
-    if (customText === undefined) {
+    const written = options.storage.saveMessages(characterId)
+    const current = () => !disposed && canAdvanceChatTurn(turnState, ticket)
+      && sameChatTurnOwner(ticket.owner, ownerFor(options.activeChar.value)) && chatResetRevision() === reset
+    try {
+      if (!written) throw new Error('聊天记录未能写入')
+      if (written.receipt.state !== 'confirmed') {
+        options.setBusy(true)
+        await abortableTask(() => written.receipt.confirm(), controller.signal)
+      }
+      if (!current() || !options.storage.messages(characterId).includes(assistant)
+        || !written.committedMessages(characterId, ticket.owner.branch)?.some(item => item.mid === user.mid)) {
+        throw new Error('对话已变化')
+      }
+    } catch {
+      // Roll back only this attempt, never a newer turn or another room's draft.
+      for (let i = messages.length - 1; i >= 0; i--) {
+        const mid = messages[i].mid
+        if (mid === greetingMid || mid === user.mid || mid === assistant.mid) messages.splice(i, 1)
+      }
+      if (current()) options.onError('对话尚未确认保存，未发送给模型，请检查后重试。')
+      options.setBusy(false)
+      return
+    }
+    if (customText === undefined && revision === inputRevision) {
       draft.clear()
       inputText.value = ''
       options.storage.setDraft(characterId, '')
@@ -148,8 +174,10 @@ export function useChatConversation(options: ChatConversationOptions) {
       || (!options.chatReady.value && sendOptions.action !== 'generate-from-image')) return
     const request = reserveTurn()
     if (!request) return
-    try { await runTurn(request, beginUserTurn(text, imageUrl, customText, sendOptions), imageUrl, sendOptions) }
-    finally { releaseTurn(request.ticket) }
+    try {
+      const turn = await beginUserTurn(request, text, imageUrl, customText, sendOptions)
+      if (turn) await runTurn(request, turn, imageUrl, sendOptions)
+    } finally { releaseTurn(request.ticket) }
   }
 
   async function regenerateOrContinue(mid: string, keepWriting: boolean) {
@@ -253,10 +281,12 @@ export function useChatConversation(options: ChatConversationOptions) {
       async onDrawingBatch(id) {
         const { retainCompanionImageMessage } = await import('./companionChatTools')
         checkCurrent()
-        if (fallbackState.activeConnection.provider !== 'muse' || !turn.messages.some(message => message.drawingBatchId === id)) {
+        if (!turn.messages.some(message => message.drawingBatchId === id)) {
           turn.assistant.drawingBatchId = id
         }
-        await retainCompanionImageMessage(options.storage)
+        await retainCompanionImageMessage(options.storage.saveMessages(turn.characterId), {
+          characterId: turn.characterId, branch: turn.branch, checkCurrent, batchId: id, keepBatchDraft: true,
+        })
         checkCurrent()
         if (options.nearBottom()) options.scrollBottom()
       },
@@ -318,13 +348,17 @@ export function useChatConversation(options: ChatConversationOptions) {
       }
       if (sendOptions.action === 'generate-from-image') {
         enter('tool')
-        const { executeCompanionChatTool, retainCompanionImageMessage } = await abortableTask(() => import('./companionChatTools'), controller.signal)
+        const { executeCompanionChatTool, appendCompanionImages, retainCompanionImageMessage } = await abortableTask(() => import('./companionChatTools'), controller.signal)
         checkCurrent()
         const result = await executeCompanionChatTool('generate_image_from_reference', { character: turn.characterId, description: text }, toolContext)
         checkCurrent()
         turn.assistant.content = result.output
-        if (result.image) turn.assistant.images = [{ ...result.image }]
-        if (result.image) await retainCompanionImageMessage(options.storage, result.image.taskId)
+        if (result.image) {
+          appendCompanionImages(turn, [result.image])
+          await retainCompanionImageMessage(options.storage.saveMessages(turn.characterId), {
+            characterId: turn.characterId, branch: turn.branch, checkCurrent, taskId: result.image.taskId, images: [result.image],
+          })
+        }
         checkCurrent()
         replyAnnouncement.value = result.output
         options.voice.append(result.output)

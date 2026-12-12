@@ -62,6 +62,7 @@ export async function generateCompanionDrawingBatch(args: Record<string, unknown
   { background = false } = {}): Promise<CompanionToolResult> {
   const slot = runtimeTaskDraftSlot(COMPANION_DRAWING_BATCH_KEY)
   if (busy) throw new Error('正在处理上一批对话绘图')
+  if (background && !context.onDrawingBatch) throw new Error('未连接出图卡的保存入口，未提交绘图。')
   const { action = 'generate', ...input } = args
   if (action !== 'generate' && action !== 'preview' && action !== 'resume' && action !== 'cancel') throw new Error('批次操作无效')
   const signal = AbortSignal.any([context.signal, AbortSignal.timeout(30 * 60_000)])
@@ -124,6 +125,7 @@ export async function generateCompanionDrawingBatch(args: Record<string, unknown
     if (batch) await context.onDrawingBatch?.(id)
     if (background && batch) {
       // onDrawingBatch 持久化原对话之后才释放冻结的提交记录。
+      signal.throwIfAborted(); checkOwner(draft)
       await acknowledgeCompanionBatch(id)
       return { ok: true, drawingBatchId: id, output: recovering ? '已取回上次出图，本次新要求尚未提交。' : '' }
     }

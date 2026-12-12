@@ -1,15 +1,18 @@
 import { readTaskStatus } from '../taskStatusRead'
-import { getDesktopRuntime, onDesktopRuntime, hasRuntimeTasks } from '../../platform/desktop/runtime.ts'
+import { getDesktopRuntime, onDesktopRuntime, hasRuntimeTasks, hasRuntimeTaskSession, assertRuntimeTaskSession } from '../../platform/desktop/runtime.ts'
 import type { TaskSummary, TaskListScope, TaskPage } from '../../../types/tasks'
 import { runtimeTasksEnabled, runtimeTaskError, runtimeTaskActiveCount, pendingTaskRequests, mergeTasks, clearRuntimeTasks, resetRuntimeTaskWorkspace, summarizeTask } from '../../stores/runtimeTaskState'
-import { watch } from 'vue'
+import { ref, watch } from 'vue'
 import { observeWindowVisibility } from '../../platform/windowVisibility'
 import { epoch, assertTaskEpoch, request } from './transport'
 
+// A desktop room can submit tasks before the legacy artwork store migrates.
+// Reading that inbox does not transfer ownership of the direct workbench.
+export const runtimeTaskSessionReady = ref(false)
 let activeEpoch = '', activeWorkspace = '', activeRead = 0
 let readEpoch = '', readRevision = 0
 export async function refreshRuntimeTasks(signal?: AbortSignal): Promise<void> {
-  if (!hasRuntimeTasks()) return
+  if (!hasRuntimeTaskSession()) return
   const read = ++activeRead
   const expected = epoch()
   try {
@@ -46,6 +49,7 @@ async function requestTaskPage(scope: TaskListScope, options: TaskPageOptions): 
   if (!page || !Array.isArray(page.items) || !Number.isSafeInteger(page.throughRevision) || page.throughRevision < (options.after ?? 0)
     || (options.through !== undefined && page.throughRevision !== options.through)
     || (page.nextCursor !== null && (!Number.isSafeInteger(page.nextCursor) || page.nextCursor <= (options.after ?? 0) || (options.before !== undefined && page.nextCursor >= options.before)))) throw new Error('任务分页响应无效')
+  for (const task of page.items) assertRuntimeTaskSession(task)
   return page
 }
 /** A bounded history page is separate from the active-task subscription and its delta cursor. */
@@ -82,7 +86,7 @@ export function startRuntimeTaskPolling(): () => void {
     }
   }
   function reconcile(immediate = false) {
-    if ((!visible && !working()) || !runtimeTasksEnabled.value || getDesktopRuntime().connection !== 'ready') {
+    if ((!visible && !working()) || !runtimeTaskSessionReady.value || getDesktopRuntime().connection !== 'ready') {
       stopReading()
       return
     }
@@ -96,8 +100,10 @@ export function startRuntimeTaskPolling(): () => void {
   }
   const unsubscribe = onDesktopRuntime(state => {
     runtimeTasksEnabled.value = hasRuntimeTasks()
+    runtimeTaskSessionReady.value = hasRuntimeTaskSession()
     const next = epoch()
-    const workspace = state.bootstrap?.runtime?.workspace?.workspaceId || ''
+    const session = state.bootstrap?.runtime?.workspace
+    const workspace = session ? JSON.stringify([session.workspaceId, session.principalId]) : ''
     const changedWorkspace = Boolean(workspace && activeWorkspace && workspace !== activeWorkspace)
     if (changedWorkspace) { resetRuntimeTaskWorkspace(); readEpoch = ''; readRevision = 0 }
     if (workspace) activeWorkspace = workspace
@@ -106,7 +112,7 @@ export function startRuntimeTaskPolling(): () => void {
       activeEpoch = next
       activeRead++
       stopReading()
-      if (!runtimeTasksEnabled.value) clearRuntimeTasks()
+      if (!runtimeTaskSessionReady.value) clearRuntimeTasks()
     }
     reconcile(changed || timer === undefined)
   })

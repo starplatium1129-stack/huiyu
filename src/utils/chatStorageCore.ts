@@ -159,7 +159,8 @@ export function normalizeChatStorage(
         live2dEnabled: settings.live2dEnabled === true,
         live2dOutfit: live2dOutfits[active],
         live2dOutfits,
-        autoVoice: settings.autoVoice !== false,
+        // Match first use: saving another preference must not opt into audio.
+        autoVoice: settings.autoVoice === true,
         volume,
         drafts: normalizedDrafts,
       },

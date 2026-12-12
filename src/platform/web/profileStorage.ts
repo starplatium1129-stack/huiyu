@@ -125,7 +125,8 @@ function publishError(error: unknown) {
   failure = error
   window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: '本机资料尚未保存，请保持窗口打开并重新连接。' }))
 }
-function queueWrite(domain: ProfileDomain, key: string, value: unknown, session: boolean, changedCharacters?: readonly string[]): ProfileWriteReceipt {
+function queueWrite(domain: ProfileDomain, key: string, value: unknown, session: boolean,
+  changedCharacters?: readonly string[], historyCommit?: { value: unknown }): ProfileWriteReceipt {
   if (key === 'aics_chat_v1' && !historyLoaded || key === 'aics_chat_archive_v1' && !archiveLoaded) throw new Error('聊天资料尚未加载，原记录已保留。')
   changedCharacters = changedCharacters && [...changedCharacters]
   assertMaintenanceWritable()
@@ -167,6 +168,9 @@ function queueWrite(domain: ProfileDomain, key: string, value: unknown, session:
       check: () => { if (epoch !== generation) throw new Error('Profile authority changed') },
       revision: () => revisions.get(identity) ?? null,
       saved: saved => {
+        // A conflict may rebase the history onto a different branch or a clear.
+        // Capture this operation's acknowledged body, never a later optimistic write.
+        if (historyCommit) historyCommit.value = saved.value
         revisions.set(identity, saved.revision)
         // Successors retain this exact node. Publish the merged body along with
         // its revision before the queue advances, so their original delta is
@@ -415,8 +419,11 @@ function writeProfileValue(key: string, value: string | null, session = false): 
 export const writeProfileLocal = (key: string, value: string | null) => writeProfileValue(key, value)
 export const writeProfileDraft = (key: string, value: string | null) => writeProfileValue(key, value, true)
 /** The history snapshot carries unchanged characters from the original cached baseline. */
-export function writeProfileChatHistory(value: string, characters?: readonly string[]): ProfileWriteReceipt {
-  return port ? queueWrite('chat', 'aics_chat_v1', value, false, characters) : writeProfileLocal('aics_chat_v1', value)
+export function writeProfileChatHistory(value: string, characters?: readonly string[], commit?: { value: unknown }): ProfileWriteReceipt {
+  if (port) return queueWrite('chat', 'aics_chat_v1', value, false, characters, commit)
+  const receipt = writeProfileLocal('aics_chat_v1', value)
+  if (commit) commit.value = value
+  return receipt
 }
 /** Capture the current operations for these keys; preserve FIFO without waiting for unrelated successors. */
 export async function confirmProfileKeys(keys: readonly string[], session = false): Promise<void> {

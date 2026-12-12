@@ -153,6 +153,9 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       : '已恢复当前模型的推荐参数'
     return true
   }
+  // A failed status read must not erase the only link to a saved result on autosave.
+  const pendingDraftResult = ref<string | null>(null)
+  const draftResultTaskId = () => result.value?.taskId || task.value?.taskId || pendingDraftResult.value
   const persistDraft = async () => {
     clearTimeout(draftTimer)
     if (!draftActive || sourceChanged.value) return false
@@ -162,7 +165,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     draftStatus.value = '正在保存草稿…'
     try {
       await draftStorage.save({ form: { ...form }, randomSeed: randomSeed.value, resize: resize.value, parentId: parentId.value,
-        resultTaskId: result.value?.taskId || task.value?.taskId || null, source: source.value, references: references.value.map(value => ({ id: value.id, image: value.image })) })
+        resultTaskId: draftResultTaskId(), source: source.value, references: references.value.map(value => ({ id: value.id, image: value.image })) })
       rememberDirectSlot(form.modelId, form.mossSampler, true)
       if (version === draftVersion) { draftFailed.value = false; draftStatus.value = '草稿已保存，重新打开可继续' }
       return version === draftVersion && !lifetime.signal.aborted
@@ -333,11 +336,20 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     finally { importing.value = false }
   }
   async function observe() {
-    if (observing.value || !request.value && !task.value) return
+    if (observing.value || !request.value && !task.value && !pendingDraftResult.value) return
     observing.value = true; resultReadFailed.value = false; error.value = ''
     try {
       check()
-      const completed = await session.observe()
+      if (!request.value && !task.value && pendingDraftResult.value) {
+        const found = await session.load(pendingDraftResult.value)
+        check(); accept(found)
+      }
+      pendingDraftResult.value = null
+      // A full, validated completion receipt already identifies the PNG. Reopening
+      // a progress stream here can strand a finished image behind a silent stream.
+      const current = task.value
+      const completed = current?.status === 'succeeded' && session.settled.value && current.resultAvailable && current.outputs.includes(0)
+        ? current : await session.observe()
       if (!completed.outputs.includes(0)) throw new Error('任务尚无完整 PNG 结果')
       let blob: Blob
       try {
@@ -361,8 +373,11 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       resultBlob.value = blob; setUrl(resultUrl, blob); notice.value = '可导出或存入我的作品'
     } catch (cause) {
       if (!lifetime.signal.aborted) {
-        resultReadFailed.value = task.value?.status === 'succeeded' && terminal(task.value)
-        error.value = message(cause)
+        if (pendingDraftResult.value) notice.value = '上次成片暂未读取，已保留原任务编号：' + message(cause)
+        else {
+          resultReadFailed.value = task.value?.status === 'succeeded' && terminal(task.value)
+          error.value = message(cause)
+        }
       }
     }
     finally { observing.value = false }
@@ -462,7 +477,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   async function clearResult() {
     if (locked.value) return
     try {
-      await releaseRequest(); task.value = null; result.value = null; resultBlob.value = null; saved.value = false; setUrl(resultUrl, null)
+      await releaseRequest(); pendingDraftResult.value = null; task.value = null; result.value = null; resultBlob.value = null; saved.value = false; setUrl(resultUrl, null)
       void persistDraft()
     } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
   }
@@ -481,10 +496,8 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       if (!draft) throw new Error('旧草稿记录不存在，可保留恢复槽后保存当前创作')
       await releaseRequest(); task.value = null; result.value = null; resultBlob.value = null; setUrl(resultUrl, null)
       applyDraft(draft); draftRecoveryNeeded.value = false; draftRecoveryError.value = ''; draftActive = true
-      if (draft.resultTaskId) {
-        try { const found = await session.load(draft.resultTaskId); check(); accept(found); void observe() }
-        catch (cause) { check(); notice.value = '草稿已恢复，上次结果可到任务中心核对：' + message(cause) }
-      }
+      pendingDraftResult.value = draft.resultTaskId
+      if (pendingDraftResult.value) void observe()
     } catch (cause) { if (!lifetime.signal.aborted) draftRecoveryError.value = message(cause) }
     finally { importing.value = false }
   }
@@ -494,7 +507,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     try {
       check()
       await draftStorage.save({ form: { ...form }, randomSeed: randomSeed.value, resize: resize.value, parentId: parentId.value,
-        resultTaskId: result.value?.taskId || task.value?.taskId || null, source: source.value,
+        resultTaskId: draftResultTaskId(), source: source.value,
         references: references.value.map(value => ({ id: value.id, image: value.image })) }, true)
       check(); draftRecoveryNeeded.value = false; draftRecoveryError.value = ''; draftFailed.value = false; draftActive = true
       draftStatus.value = '当前创作已保存，旧草稿保留在恢复槽'
@@ -526,8 +539,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         }
       }
       if (!taskId && !artworkId && !task.value && !request.value && draft?.resultTaskId) {
-        try { const found = await session.load(draft.resultTaskId); check(); accept(found) }
-        catch (cause) { check(); notice.value = '上次结果未能读取，可到任务中心核对：' + message(cause) }
+        pendingDraftResult.value = draft.resultTaskId
       }
       if (taskId && !request.value) {
         const found = await session.load(taskId); check(); accept(found)
@@ -600,14 +612,14 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       draftActive = !restoredInputMissing.value && !draftRecoveryNeeded.value; ready.value = true
       rememberDirectSlot(form.modelId, form.mossSampler, false)
       if (draftActive) void persistDraft()
-      if (request.value || task.value) void observe()
+      if (request.value || task.value || pendingDraftResult.value) void observe()
       if (modelId) await modelCheck
     } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
     finally { initializing.value = false }
   }
   onScopeDispose(() => { stopRuntime(); clearTimeout(draftTimer); void persistDraft(); lifetime.abort(); setUrl(sourceUrl, null); setUrl(resultUrl, null); for (const value of references.value) URL.revokeObjectURL(value.url) })
   return { modelOptions, models, alignment, maxSize, form, selectMossSampler, resetModelDefaults, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, modelsChecked, statusError, task, request, result, resultUrl, resultBlob,
-    busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, canUpscale, upscaleResult, inputSize, progress, taskText, resultReadFailed,
+    busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, canUpscale, upscaleResult, inputSize, progress, taskText, resultReadFailed, pendingDraftResult,
     ready, initializing, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftFailed, persistDraft,
     continueResult, retryInputs, moveReference, refresh, loadSource, removeSource, addReferences, removeReference, run, cancel, observe, exportResult, archiveSnapshot, clearResult, initialize }
 }

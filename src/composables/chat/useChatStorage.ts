@@ -365,8 +365,10 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       : marker
     const snapshot = chatHistorySnapshot(state, legacySource, normalizeOptions, characters)
     const text = serializeChatStorage(snapshot)
-    synchronizedToken = historySource.write(text, characters)
+    const written = historySource.write(text, characters)
+    synchronizedToken = written.token
     synchronizedParsed = snapshot as unknown as Record<string, unknown>
+    return written
   }
 
   /** 把 localStorage 中其他窗口更新的历史合并进内存（按 mid 去重，零丢失）。 */
@@ -562,24 +564,28 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   }
 
   function save(mergeRemote = true, flushArchive = true, characters?: string[]) {
-    if (!canWrite()) { saveFailed = true; return false }
+    return Boolean(queueHistory(mergeRemote, flushArchive, characters))
+  }
+
+  function queueHistory(mergeRemote: boolean, flushArchive: boolean, characters?: string[]) {
+    if (!canWrite()) { saveFailed = true; return }
     for (const [key, value] of pendingPreferences) savePreference(key, value)
     try {
       // 2026-08-16 审计：写盘前先合并其他窗口的更新，避免单键 last-writer-wins
       // 覆盖掉另一窗口的新消息。clear() 传 false 跳过（清除意图优先）。
-      if (mergeRemote && !mergeRemoteIntoState()) return false
-      writeHistory(characters)
+      if (mergeRemote && !mergeRemoteIntoState()) return
+      const written = writeHistory(characters)
       rememberMessages(characters)
       if (flushArchive) void saveArchive()
-      saveFailed = false; return true
+      saveFailed = false; return written
     } catch {
       saveFailed = true
       onError('浏览器存储空间不足，本轮聊天可能无法长期保存。')
-      return false
     }
   }
 
-  const branchStorage = useChatBranches(state, canWrite, mergeRemoteIntoState, (merge, char) => save(merge, true, [char]), (source, target, forkMessageId, followingMessageIds) => {
+  const saveMessages = (char: string) => queueHistory(true, true, [char])
+  const branchStorage = useChatBranches(state, canWrite, mergeRemoteIntoState, (merge, char) => queueHistory(merge, true, [char]), (source, target, forkMessageId, followingMessageIds) => {
     archiveStorage.add(target, forkChatArchiveMessages(archive.value.archived[source] || [], forkMessageId, followingMessageIds))
     void saveArchive()
   })
@@ -698,7 +704,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   }
 
   return {
-    ...branchStorage, refresh: mergeRemoteIntoState, state, load, save, messages, neverConfigured, canWrite, writeBlocked, credentialsLoading, flushArchive: saveArchive,
+    ...branchStorage, refresh: mergeRemoteIntoState, state, load, save, saveMessages, messages, neverConfigured, canWrite, writeBlocked, credentialsLoading, flushArchive: saveArchive,
     setActive, setModel, setProvider, setApiSettings, reloadConnectionSettings, setWebSearchEnabled,
     setLive2dEnabled, live2dOutfit, setLive2dOutfit, setAutoVoice, setVolume, draft, setDraft, trim, clear,
     archiveCount, exportArchiveJson, exportArchiveMarkdown, importArchiveJson,

@@ -4,7 +4,13 @@ import type { ArtworkRepository } from '@/storage/artworkRepository'
 import type { CompanionChatImage } from '@/types/companion'
 import type { MediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { readWorkspaceMediaSource } from '@/platform/desktop/workspaceMediaRead'
-import { chatProfile } from '@/storage/chatProfile'
+import type { ChatHistoryWrite } from '@/storage/chatHistorySource'
+import type { ChatTurn } from './chatTurnExecution'
+import { MAX_CHAT_DRAWINGS } from '@/utils/chatStorageSchema'
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { runtimeTaskDraftSlot } from '@/platform/desktop/runtime'
+import { readRequestDraft } from '@/storage/requestDraft'
+import { COMPANION_DRAWING_BATCH_KEY, COMPANION_IMAGE_REQUEST_KEY } from '@/utils/storageKeys'
 import { chatResetRevision } from '@/storage/chatMaintenance'
 import { getCompanionCharacter } from '@/utils/companionRegistry'
 
@@ -39,23 +45,67 @@ export async function readCompanionImage(image: CompanionChatImage, repository: 
   })
 }
 
-/** Both image consumers hand off only after their chat message is durable. */
-export async function retainCompanionImageMessage(storage: { save(): boolean | undefined }, taskId?: string, batchId?: string) {
-  const reset = chatResetRevision()
-  const checkReset = () => {
-    if (reset !== chatResetRevision()) throw new DOMException('聊天内容已清空，原图片请求身份已保留', 'AbortError')
+/** A retry can recover an image already visible in an earlier, unconfirmed turn. */
+export function appendCompanionImages(turn: ChatTurn, images: readonly CompanionChatImage[]) {
+  const seen = new Set(turn.messages.filter(message => message.role === 'assistant')
+    .flatMap(message => message.images?.map(image => image.taskId || image.path) || []))
+  const added = images.filter(image => {
+    const key = image.taskId || image.path
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+  if (added.length) turn.assistant.images = [...turn.assistant.images || [], ...added].slice(-MAX_CHAT_DRAWINGS)
+  return added.length > 0
+}
+
+interface ImageDelivery {
+  characterId: string
+  branch: string
+  checkCurrent: () => void
+  images?: readonly CompanionChatImage[]
+  taskId?: string
+  batchId?: string
+  keepBatchDraft?: boolean
+  targetMid?: string
+}
+
+/** A drained outbox is not an acknowledgement. Conflict resolution can also
+ * commit a valid history that no longer contains this turn's attachment. */
+export async function retainCompanionImageMessage(written: ChatHistoryWrite | undefined, delivery: ImageDelivery) {
+  const { characterId, branch, taskId, batchId, images, targetMid } = delivery
+  if (!written) throw new Error('图片对话尚未保存，原请求身份已保留')
+  const reset = chatResetRevision(), connection = runtimeResourceIdentity()
+  const slot = batchId ? COMPANION_DRAWING_BATCH_KEY : taskId ? COMPANION_IMAGE_REQUEST_KEY : undefined
+  const key = slot && readRequestDraft(runtimeTaskDraftSlot(slot))?.key
+  const check = () => {
+    delivery.checkCurrent()
+    if (reset !== chatResetRevision() || connection !== runtimeResourceIdentity()
+      || slot && readRequestDraft(runtimeTaskDraftSlot(slot))?.key !== key) {
+      throw new DOMException('聊天或原图片请求已变化，未清除请求', 'AbortError')
+    }
   }
-  if (!storage.save()) throw new Error('图片对话尚未保存，原请求身份已保留')
-  await chatProfile.flush()
-  // A reset can retire the queued chat write without rejecting its flush.
-  checkReset()
+  try { await written.receipt.confirm() }
+  catch (cause) { throw new Error('图片对话尚未确认保存，请在原对话中重试。', { cause }) }
+  check()
+  const messages = written.committedMessages(characterId, branch)
+  const replies = messages?.flatMap(message => targetMid
+    ? [message, ...message.variants || []].filter(item => item.mid === targetMid)
+    : message.role === 'assistant' ? [message] : [])
+  if (!replies?.length || batchId && !replies.some(message => message.drawingBatchId === batchId)
+    || taskId && !replies.some(message => message.images?.some(image => image.taskId === taskId))
+    || images?.some(image => !replies.some(message => message.images?.some(item =>
+      image.taskId ? item.taskId === image.taskId : item.path === image.path)))) {
+    throw new Error('对话已变化，未确认图片已保存，原请求已保留。')
+  }
+  if (!key || delivery.keepBatchDraft) return
   if (batchId) {
     const { acknowledgeCompanionBatch } = await import('./companionDrawingBatch')
-    checkReset()
+    check()
     await acknowledgeCompanionBatch(batchId)
   } else if (taskId) {
     const { acknowledgeCompanionImage } = await import('./companionImageGeneration')
-    checkReset()
+    check()
     await acknowledgeCompanionImage(taskId)
   }
 }

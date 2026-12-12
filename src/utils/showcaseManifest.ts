@@ -79,6 +79,13 @@ export interface ShowcaseEntry {
   provenance?: ShowcaseProvenance
 }
 
+/** Never mix one thumbnail axis with the other axis of the original image. */
+export function showcasePreviewDimensions(entry: ShowcaseEntry | undefined) {
+  if (entry?.thumbWidth && entry.thumbHeight) return { width: entry.thumbWidth, height: entry.thumbHeight }
+  if (entry?.width && entry.height) return { width: entry.width, height: entry.height }
+  return undefined
+}
+
 export interface ShowcaseManifest {
   /** 场景数语义：只数 type === 'scene' 的条目 */
   sceneCount: number

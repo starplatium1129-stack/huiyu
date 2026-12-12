@@ -40,6 +40,29 @@ function Assert-OrdinaryPath([string]$Value, [switch]$AllowMissing) {
   }
   return $absolute
 }
+# Decide before pausing editors, and repeat on Apply. This is routing only:
+# the native importer owns the lease, verifies the entire package and checks the
+# exact journal target, phase and original resource/showcase baselines again.
+function Get-OfflineInstallPlan([string]$Root, [string]$ReleaseId, [string]$Sha256, [bool]$Direct, [bool]$Delta, [bool]$Directory) {
+  if ($Directory -and $Delta) { throw 'DIRECTORY_FULL_REQUIRED: Use the incremental ZIP instead.' }
+  $pending = Join-Path $Root 'offline-install-pending.json'
+  $recover = $Direct -and (Test-Path -LiteralPath $pending)
+  if ($recover) {
+    $path = Assert-OrdinaryPath $pending
+    $item = Get-Item -LiteralPath $path -Force
+    if ($item.PSIsContainer -or $item.Length -gt 16777216) { throw 'PENDING_TRANSACTION: Invalid recovery record.' }
+    try { $journal = [IO.File]::ReadAllText($path) | ConvertFrom-Json }
+    catch { throw 'PENDING_TRANSACTION: Unreadable recovery record.' }
+    if ($journal.schemaVersion -ne 1 -or $journal.kind -cne 'huiyu-offline-import' -or
+        $journal.releaseId -isnot [string] -or $journal.releaseId -cne $ReleaseId -or
+        $journal.releaseSha256 -isnot [string] -or $journal.releaseSha256 -cne $Sha256 -or
+        $journal.target.releaseSha256 -isnot [string] -or $journal.target.releaseSha256 -cne $Sha256 -or
+        $journal.phase -cnotin @('preparing','showcase-prepared','assets-installed','committed')) {
+      throw 'PENDING_TRANSACTION: Select the same approved release to resume the previous import.'
+    }
+  }
+  return @{ Mount=($Direct -and -not $Delta -and -not $recover); Recovery=$recover }
+}
 function Assert-EntryPath([string]$Name) {
   if (-not $Name -or $Name -match '[\\:%\x00-\x1f\x7f<>"|?*]' -or $Name.StartsWith('/')) { throw 'Unsafe ZIP path.' }
   foreach ($part in $Name.Split('/')) {
@@ -64,7 +87,8 @@ function Invoke-NativeImport([string]$Package, [switch]$Probe, [switch]$Preview)
   $arguments = @('offline-import', '--package-root', $Package, '--expected-release-sha256', $ExpectedReleaseSha256,
     '--app-root', $gateway, '--runtime-root', $runtimePath, '--apply')
   if ($ProgressState) { $arguments += '--cancel-stdin' }
-  if ($mountPackage) { $arguments += '--mount-directory' }
+  # Directory preview is metadata-only even if Apply will resume a full import.
+  if ($mountPackage -or $Preview) { $arguments += '--mount-directory' }
   if ($Preview) { $arguments = @($arguments | Where-Object { $_ -ne '--apply' }) }
   if ($Probe) { $arguments = @('offline-import', '--help') }
   $start = New-Object Diagnostics.ProcessStartInfo
@@ -205,11 +229,17 @@ try {
   if ($TrustedRelease -and $release.releaseId -cne $approved.id) { throw 'Trusted release identity mismatch.' }
   if ($release.schemaVersion -ne 1 -or $release.kind -ne 'huiyu-offline-release' -or -not $release.files) { throw 'Unsupported offline release.' }
   $storageRoot = [IO.Path]::GetFullPath((Join-Path (Split-Path $runtimePath -Parent) 'resource-packages')) + '\'
-  $fastExtract = $DirectMount -and $release.mode -ne 'delta'
-  $mountPackage = $isDirectory
+  $plan = Get-OfflineInstallPlan $runtimePath $release.releaseId $ExpectedReleaseSha256 $DirectMount ($release.mode -eq 'delta') $isDirectory
+  $mountPackage = $plan.Mount
   if ($isDirectory) {
-    if ($Apply) { Report-Progress 'connecting' 0 0; $result = Invoke-NativeImport $archivePath }
-    else { $result = Invoke-NativeImport $archivePath -Preview; $result | Add-Member -NotePropertyName trustedSource -NotePropertyValue $trustedSource }
+    if ($Apply) {
+      Report-Progress $(if ($mountPackage) { 'connecting' } else { 'installing' }) 0 0
+      $result = Invoke-NativeImport $archivePath
+    } else {
+      $result = Invoke-NativeImport $archivePath -Preview
+      $result | Add-Member -NotePropertyName trustedSource -NotePropertyValue $trustedSource
+      $result | Add-Member -NotePropertyName recoveryRequired -NotePropertyValue $plan.Recovery
+    }
     $result | ConvertTo-Json -Depth 8
     return
   }
@@ -239,7 +269,7 @@ try {
   if (-not $DirectMount -and ($ProgressState -or (($Apply -or $Verify) -and $release.mode -eq 'delta'))) { Invoke-NativeImport '' -Probe }
   # TEMP may use an 8.3 alias; the native importer requires the physical long path.
   $tempRoot = [IO.Path]::GetFullPath((Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Temp')) + '\'
-  if ($DirectMount -and $release.mode -ne 'delta') { $tempRoot = $storageRoot }
+  if ($mountPackage) { $tempRoot = $storageRoot }
   if ($Apply) {
     Check-Cancel
     if ($ResumeStaging) {
@@ -278,7 +308,7 @@ try {
         $target = [IO.Path]::GetFullPath((Join-Path $staging $entry.FullName.Replace('/', '\')))
         if (-not $target.StartsWith($staging + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'ZIP target escaped staging.' }
         $parent = [IO.Path]::GetDirectoryName($target)
-        if ($fastExtract) {
+        if ($mountPackage) {
           # This is a fresh owned directory and all ZIP names were checked above.
           # Use the native stream copy, then verify public assets when requested.
           if (-not $createdFolders.ContainsKey($parent)) {
@@ -322,7 +352,7 @@ try {
   }
   if (-not $Apply) {
     @{ ok=$true; mode='preview'; packageMode=$(if ($release.mode -eq 'delta') { 'delta' } else { 'full' }); baseReleaseId=$release.baseRelease.releaseId; releaseId=$release.releaseId; appVersion=$release.appVersion; files=$seen.Count;
-       bytes=$totalBytes; verified=[bool]$Verify; runtimeRoot=$runtimePath; installDir=$installPath;
+       bytes=$totalBytes; verified=[bool]$Verify; runtimeRoot=$runtimePath; installDir=$installPath; recoveryRequired=$plan.Recovery;
        releaseSha256=$ExpectedReleaseSha256; trustedSource=$trustedSource } | ConvertTo-Json
     return
   }
@@ -343,7 +373,6 @@ try {
   }
   if ($ProgressState) { $ProgressState.CanResume = $true }
   Check-Cancel
-  $mountPackage = $DirectMount -and $release.mode -ne 'delta'
   Report-Progress $(if ($mountPackage) { 'connecting' } else { 'installing' }) 0 0
   $result = Invoke-NativeImport $staging
   $complete = $true

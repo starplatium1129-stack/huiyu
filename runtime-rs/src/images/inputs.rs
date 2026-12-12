@@ -17,7 +17,7 @@ pub(super) struct Original {
 pub(super) fn cancelled() -> ApiError {
     ApiError::new(499, "CANCELLED", "图像操作已取消")
 }
-pub(super) fn input_names(input: &Value) -> Vec<&str> {
+pub(crate) fn input_names(input: &Value) -> Vec<&str> {
     let mut names: Vec<&str> = ["initImage", "maskImage", "penLines"]
         .iter()
         .filter_map(|key| input[*key].as_str())

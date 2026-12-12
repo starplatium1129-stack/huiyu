@@ -2,6 +2,8 @@ import type { TaskSummary } from '../../../types/tasks'
 
 export function taskMessage(task: TaskSummary): string {
   if (task.deliveryState === 'discarded') return '结果已移出收件箱，已入册作品保留。'
+  if (task.errorCode === 'PROVIDER_IDENTITY_CHANGED') return '推理服务或配置已更改，原任务已保留。请恢复原来的服务和配置，重启绘遇后重新核对。'
+  if (task.errorCode === 'NATIVE_EXIT_UNCONFIRMED') return '尚未确认原生进程退出，请稍后重新核对。如仍无法确认，请重启电脑后尽快重新核对。确认退出前会保留原任务，不会自动重发。'
   if (task.errorCode === 'NATIVE_RESTART_INTERRUPTED') return task.kind === 'manga' || task.kind === 'lineart'
     ? '原生处理因重启中断，未自动重跑。核对结束后可用已保存的原图和参数重试。待主力机验证。'
     : '原生处理因重启中断，未自动重跑。请返回入口重新发起；适配待主力机验证。'

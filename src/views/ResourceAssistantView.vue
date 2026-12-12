@@ -45,6 +45,8 @@ function useOfflineResourceAssistant() {
       ? '正在解压文件，此处显示整包解压进度。' : '正在合并资源与人物内容，请稍候。'
     if (value?.stage === 'preparing') return '保存当前编辑后，自动暂停桌宠与画室服务。请保持窗口打开。'
     if (complete.value) return value?.result?.directoryRoot ? '文件夹已接入。请保留在原位置，重启后即可使用。' : '角色图片、场景卡片与素材画册将在重启后可用。'
+    if (value?.stage === 'ready' && value.preview?.recoveryRequired) return '已匹配上次中断的资源包。将重新校验文件并继续导入，不会改为直接挂载。'
+    if (value?.stage === 'ready' && value.preview?.packageMode === 'delta') return '将校验已安装的基础版本，再合并增量素材。'
     if (value?.stage === 'ready') return value.preview?.sourceType === 'directory' ? '直接使用此文件夹，不复制图片，也不扫描整库。' : '解压到固定资源目录后直接使用，无需再次复制整包素材。'
     if (value?.stage === 'checking') return '读取官方发行清单，自动识别版本与安装位置。'
     if (value?.stage === 'cancelled') return value.canResume ? '已保留完整暂存，继续安装时可复用。' : '重新安装时会再次解压并校验资源包。'
@@ -158,7 +160,7 @@ const rawError = computed(() => state.value?.error || '')
           <div v-if="state?.preview" :key="state.preview.releaseId" class="installer-package" :data-complete="complete">
             <div class="installer-package-heading"><span class="installer-package-icon"><ArchiveIcon :name="complete ? 'success' : 'folder'" /></span><div><span class="installer-tag">{{ state.preview.packageMode === 'delta' ? '增量素材包' : '完整素材包' }}</span><strong>{{ state.preview.releaseId }}</strong></div><button v-if="!state.paused && !complete" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="state.preview.sourceType === 'directory' ? pickDirectory() : pick()">更换</button></div>
             <p class="installer-filename">{{ state.fileName }}</p>
-            <dl class="installer-metrics"><div><dt>资源文件</dt><dd>{{ state.preview.files.toLocaleString() }}<small> 项</small></dd></div><div><dt>解压后大小</dt><dd>{{ formatSetupBytes(state.preview.bytes) }}</dd></div><div><dt>使用方式</dt><dd>{{ state.preview.sourceType === 'directory' || state.result?.directoryRoot ? '直接使用目录' : state.canResume ? '复用解压内容' : '自动解压' }}</dd></div></dl>
+            <dl class="installer-metrics"><div><dt>资源文件</dt><dd>{{ state.preview.files.toLocaleString() }}<small> 项</small></dd></div><div><dt>解压后大小</dt><dd>{{ formatSetupBytes(state.preview.bytes) }}</dd></div><div><dt>使用方式</dt><dd>{{ state.preview.recoveryRequired ? '恢复上次导入' : state.preview.sourceType === 'directory' || state.result?.directoryRoot ? '直接使用目录' : state.canResume ? '复用解压内容' : '自动解压' }}</dd></div></dl>
             <p v-if="state.preview.packageMode === 'delta'" class="installer-baseline">需要基础版本 {{ state.preview.baseReleaseId }}</p>
           </div>
         </Transition>
@@ -169,13 +171,13 @@ const rawError = computed(() => state.value?.error || '')
         </div>
         <div v-if="issue" class="installer-notice" role="alert"><ArchiveIcon name="warning" /><div><strong>{{ issue }}</strong><details v-if="rawError && rawError !== issue"><summary>详细信息</summary><p>{{ rawError }}</p></details><button v-if="!state" class="btn btn-ghost btn-sm" type="button" @click="refresh">重新检查</button></div></div>
         <p v-if="complete && state?.result?.catalog?.included" class="installer-success" role="status"><ArchiveIcon name="success" /><span v-if="state.result.catalog.preservedNewer">素材已可用，人物与场景内容较新，已保留当前版本。</span><span v-else>人物与场景内容已同步{{ state.result.catalog.changed === undefined ? '' : `，更新 ${state.result.catalog.changed} 条记录` }}。</span></p>
-        <p v-if="state?.preview?.directoryRoot || state?.result?.directoryRoot" class="installer-source">素材位置：{{ state.result?.directoryRoot || state.preview?.directoryRoot }}（请保留原文件夹）</p>
+        <p v-if="state?.result?.directoryRoot || (state?.preview?.directoryRoot && !state.preview.recoveryRequired)" class="installer-source">素材位置：{{ state.result?.directoryRoot || state.preview?.directoryRoot }}（请保留原文件夹）</p>
         <details v-if="state?.preview" class="installer-location"><summary>安装位置与来源</summary><dl><dt>个人资源目录</dt><dd>{{ state.preview.runtimeRoot }}</dd><dt>发行来源</dt><dd>{{ state.preview.trustedSource }}</dd></dl></details>
         <footer class="installer-footer">
           <p><ArchiveIcon name="lock" />保留自定义作品与内容</p>
           <div class="installer-actions">
             <button v-if="state?.busy" v-show="state.phase !== 'choosing'" class="btn" :class="stopping ? 'btn-ghost' : 'btn-danger'" type="button" :aria-disabled="stopping || undefined" :aria-busy="stopping || undefined" @click="cancel">{{ stopping ? '正在停止…' : '停止安装' }}</button>
-            <template v-else><button v-if="state?.paused || complete" class="btn" :class="complete ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="busy" @click="finish"><ArchiveIcon name="send" />返回画室</button><button v-if="state?.preview && !complete" class="btn btn-primary" type="button" :disabled="!canInstall" @click="install"><ArchiveIcon name="download" />{{ state.preview.sourceType === 'directory' ? '直接使用此文件夹' : state.canResume || state.paused ? '继续安装' : '一键安装' }}</button></template>
+            <template v-else><button v-if="state?.paused || complete" class="btn" :class="complete ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="busy" @click="finish"><ArchiveIcon name="send" />返回画室</button><button v-if="state?.preview && !complete" class="btn btn-primary" type="button" :disabled="!canInstall" @click="install"><ArchiveIcon name="download" />{{ state.preview.recoveryRequired ? '继续导入' : state.preview.sourceType === 'directory' ? '直接使用此文件夹' : state.canResume || state.paused ? '继续安装' : '一键安装' }}</button></template>
           </div>
           <span v-if="state?.paused" class="installer-restart-note">返回画室将重启以生效。</span>
           <span v-else class="installer-restart-note">安装时自动保存，无需手动退出。</span>

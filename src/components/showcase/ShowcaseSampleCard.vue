@@ -37,7 +37,7 @@ import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import StudioFavoriteButton from '@/components/ui/StudioFavoriteButton.vue'
 import ShowcasePreviewSource from './ShowcasePreviewSource.vue'
 import { useOpacityLeave } from '@/composables/useOpacityLeave'
-import type { ShowcaseEntry } from '@/utils/showcaseManifest'
+import { showcasePreviewDimensions, type ShowcaseEntry } from '@/utils/showcaseManifest'
 import { cachedImageDimensions, rememberImageDimensions } from '@/utils/imageMedia'
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { computed, shallowRef, watch } from 'vue'
@@ -64,10 +64,7 @@ const naturalSize = shallowRef(cachedImageDimensions(thumbnailSrc.value))
 watch([() => props.entry.id, thumbnailSrc, runtimeResourceIdentity], ([, src]) => {
   naturalSize.value = cachedImageDimensions(src)
 })
-const dimensions = computed(() => {
-  const width = props.entry.thumbWidth || props.entry.width, height = props.entry.thumbHeight || props.entry.height
-  return naturalSize.value || (width && height ? { width, height } : { width: 3, height: 4 })
-})
+const dimensions = computed(() => naturalSize.value ?? showcasePreviewDimensions(props.entry) ?? { width: 3, height: 4 })
 const imageStyle = computed(() => ({ '--sample-ratio': `${dimensions.value.width} / ${dimensions.value.height}` }))
 const cardStyle = computed(() => ({ '--sample-grow': dimensions.value.width / dimensions.value.height }))
 function measureImage(event: Event) {

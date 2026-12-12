@@ -3,10 +3,12 @@ import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from 'reka
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
 
-defineProps<{ canImport?: boolean; importDisabled?: boolean }>()
+defineProps<{ canImport?: boolean; importDisabled?: boolean; compact?: boolean; clearLabel: string; mutationDisabled: boolean }>()
 const emit = defineEmits<{
   (e: 'import-card'): void
   (e: 'clear-all'): void
+  (e: 'clear-room'): void
+  (e: 'replay'): void
   (e: 'toggle-archive'): void
   (e: 'toggle-memory'): void
   (e: 'toggle-profile'): void
@@ -24,6 +26,15 @@ const emit = defineEmits<{
       </button>
     </template>
     <template #default="{ run }">
+      <template v-if="compact">
+        <DropdownMenuItem class="chat-more-item" :disabled="mutationDisabled" @select="run(() => emit('clear-room'))">
+          <ArchiveIcon name="broom" /><span>{{ clearLabel }}</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem v-if="canImport" class="chat-more-item" :disabled="mutationDisabled" @select="run(() => emit('replay'))">
+          <ArchiveIcon name="book" /><span>回放 / 成册</span>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator class="chat-more-separator" />
+      </template>
       <DropdownMenuLabel class="chat-more-label">房间与记忆</DropdownMenuLabel>
       <DropdownMenuItem v-if="canImport" class="chat-more-item" :disabled="importDisabled" @select="run(() => emit('import-card'))">
         <ArchiveIcon name="character" /><span>导入角色卡（PNG / JSON）</span>

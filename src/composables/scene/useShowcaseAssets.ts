@@ -1,7 +1,7 @@
-import { computed, markRaw, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, watch } from 'vue'
+import { computed, markRaw, onActivated, onDeactivated, onScopeDispose, readonly, ref, shallowRef, watch } from 'vue'
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { readResponse } from '@/api/client'
-import { canonicalShowcaseId, parseShowcaseManifest, type ShowcaseEntry } from '@/utils/showcaseManifest'
+import { canonicalShowcaseId, parseShowcaseManifest, showcasePreviewDimensions, type ShowcaseEntry } from '@/utils/showcaseManifest'
 
 /** Reference pages share the revalidated catalogue and keep verified covers on return. */
 export function useMoodReferences(enabled?: () => boolean) {
@@ -12,6 +12,7 @@ export function useMoodReferences(enabled?: () => boolean) {
 // Keep catalogue identity across page visits, without retaining images or page instances.
 // Revalidate on entry; only changed records or an explicit upload change image URLs.
 const catalogue = shallowRef<ReadonlyMap<string, ShowcaseEntry>>(new Map())
+const catalogueRevision = ref(0)
 // Older published blueprint samples repeated the character prefix. Resolve
 // their declared records rather than guessing image filenames or changing IDs.
 const blueprintAliases = computed(() => {
@@ -109,7 +110,11 @@ async function readCatalogue(signal: AbortSignal, fresh: boolean, refreshImages:
   // Asset lookup rejects ambiguous IDs. The journal retains the manifest parser's first valid row.
   const counts = new Map<unknown, number>()
   for (const item of raw.entries as Array<{ id?: unknown } | null>) counts.set(item?.id, (counts.get(item?.id) ?? 0) + 1)
+  const before = catalogue.value
   updateCatalogue(entries, counts, refreshImages)
+  // Stories are outside the card index. An explicit successful refresh can
+  // replace them even when every published card retained its identity.
+  if (before !== catalogue.value || fresh || refreshImages) catalogueRevision.value = revision
   snapshot = { etag: response.headers.get('etag'), entries: entries.map(entry => catalogue.value.get(entry.id) ?? entry) }
   publishedRequest = revision
   return snapshot.entries
@@ -211,7 +216,7 @@ export function useShowcaseAssets(
       ? `/scene-showcase/${path}?v=${versions.value.get(entry.id) ?? sessionVersion.value}` : ''
   }
   return {
-    loading, error, reload,
+    loading, error, reload, catalogueRevision: readonly(catalogueRevision),
     refresh: () => reload(true, true),
     entries: computed(() => Object.freeze([...catalogue.value.values()])),
     entryFor: (id: string): Readonly<ShowcaseEntry> | undefined => catalogueEntry(id),
@@ -221,11 +226,7 @@ export function useShowcaseAssets(
     hasShowcase: (id: string) => Boolean(catalogueEntry(id)),
     hasPublicScene: (id: string) => { const entry = catalogueEntry(id); return entry?.type === 'scene' && entry.rating === 'All' },
     dimensions: (id: string) => { const entry = catalogueEntry(id); return entry?.width && entry.height ? { width: entry.width, height: entry.height } : undefined },
-    thumbDimensions: (id: string) => {
-      const entry = catalogueEntry(id)
-      const width = entry?.thumbWidth || entry?.width, height = entry?.thumbHeight || entry?.height
-      return width && height ? { width, height } : undefined
-    },
+    thumbDimensions: (id: string) => showcasePreviewDimensions(catalogueEntry(id)),
     invalidateAsset: (id: string) => {
       const key = catalogueEntry(id)?.id ?? id
       versions.value = new Map(versions.value).set(key, Math.max(Date.now(), (versions.value.get(key) ?? sessionVersion.value) + 1))

@@ -6,7 +6,10 @@ import type { TaskRecord, TaskSubmission, TaskSummary } from '../../../types/tas
 import { runtimeMangaRetryKey, markTaskRequestSubmitting, releaseUnsubmittedTaskRequest, mergeTasks, rememberTask, forgetTaskRequest } from '../../stores/runtimeTaskState'
 import { epoch, assertTaskEpoch, request } from './transport'
 
-function remember(task: TaskRecord): TaskRecord { return rememberTask(task, epoch()) }
+function remember(task: TaskRecord): TaskRecord {
+  assertRuntimeTaskSession(task)
+  return rememberTask(task, epoch())
+}
 interface TaskObservation { signal?: AbortSignal; onSubmitting?: () => void }
 /** Acceptance is one POST followed only by lookups in the same runtime session. */
 async function acceptedTaskRequest(path: string, body: unknown, key: string, observation: TaskObservation,

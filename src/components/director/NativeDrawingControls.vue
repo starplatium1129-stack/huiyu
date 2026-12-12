@@ -314,6 +314,7 @@ function editOriginal() {
           <button class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="state.preserveAndSaveDraft()">保存当前参数</button>
         </template>
         <p v-if="state.notice.value">{{ state.notice.value }}</p>
+        <button v-if="state.pendingDraftResult.value && !state.observing.value" class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="state.observe()">重新读取上次成片</button>
         <p v-if="state.draftFailed.value" role="alert">{{ state.draftStatus.value }}</p>
         <button v-if="state.draftFailed.value" class="btn btn-ghost btn-sm" type="button" @click="state.persistDraft()">重试保存</button>
       </div>

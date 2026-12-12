@@ -52,6 +52,9 @@ impl TaskRuntime {
                     self.start_recovery(store.clone(), owner.into())?;
                     if task.status == TaskStatus::Queued
                         && task.recovery_state == TaskRecoveryState::Interrupted
+                        // Restart recovery of an accepted still must not turn
+                        // this project poll into a second implicit dispatcher.
+                        && task.metadata.get("nativeManualResume") != Some(&Value::Bool(true))
                         && task.cancel_requested_at.is_none()
                         && task.submission_intent_at.is_none()
                         && !task.upstream_settled

@@ -37,14 +37,7 @@ pub(super) fn accept(
             // A previous process with an unresolved submission or any other provider still owns its guard.
             let queued = incoming.provider == "native"
                 && incoming.metadata.get("nativeGpuQueueEpoch").and_then(Value::as_str) == Some(c.epoch.as_str());
-            let blocked: Option<String> = c.db.query_row(
-                "SELECT task_id FROM tasks WHERE upstream_settled=0 AND (?1=0 OR provider!='native'
-                 OR json_extract(record_json,'$.metadata.nativeGpuQueueEpoch') IS NULL
-                 OR (json_extract(record_json,'$.submissionIntentAt') IS NOT NULL
-                     AND (json_extract(record_json,'$.metadata.nativeGpuQueueEpoch')!=?2
-                          OR json_extract(record_json,'$.recoveryState') IN ('unknown','reconciling'))))
-                 LIMIT 1", params![queued,c.epoch], |r| r.get(0)).optional()?;
-            if blocked.is_some() { return Err(conflict("TASK_PROVIDER_BUSY", "Provider has unfinished work; reconcile it before submitting").not_accepted()); }
+            admission(c, queued)?;
         }
         let mut task = incoming;
         if let Some(at) = cancellation {
@@ -79,5 +72,50 @@ pub(super) fn accept(
         let mut result = json!({"task": null, "created": true});
         result["task"] = value;
         Ok(result)
+    })
+}
+
+// Resume and acceptance must see the same GPU fence. A queued row without an
+// intent does not own the old worker, but an unresolved neighbour still can.
+fn admission(c: &Context, queued: bool) -> Result<()> {
+    let blocked: Option<String> = c.db.query_row(
+        "SELECT task_id FROM tasks WHERE upstream_settled=0 AND (?1=0 OR provider!='native'
+         OR json_extract(record_json,'$.metadata.nativeGpuQueueEpoch') IS NULL
+         OR ((json_extract(record_json,'$.submissionIntentAt') IS NOT NULL
+              OR json_extract(record_json,'$.submissionObservedAt') IS NOT NULL
+              OR json_extract(record_json,'$.upstreamId') IS NOT NULL
+              OR json_extract(record_json,'$.metadata.nativeWorker') IS NOT NULL)
+             AND (json_extract(record_json,'$.metadata.nativeGpuQueueEpoch')!=?2
+                  OR json_extract(record_json,'$.recoveryState') IN ('unknown','reconciling'))))
+         LIMIT 1", params![queued,c.epoch], |r| r.get(0)).optional()?;
+    if blocked.is_some() { return Err(conflict("TASK_PROVIDER_BUSY", "Provider has unfinished work; reconcile it before submitting").not_accepted()); }
+    Ok(())
+}
+
+pub(super) fn resume_native(
+    c: &mut Context,
+    principal: &str,
+    id: &str,
+    expected_revision: i64,
+) -> Result<Value> {
+    c.transaction(|c| {
+        let mut task = require(c, principal, id)?;
+        if task.revision != expected_revision {
+            return Err(conflict("REVISION_CONFLICT", "Task changed during resume"));
+        }
+        if task.workspace_id != c.workspace_id || task.principal_id != principal
+            || task.task_id != id || !task.awaiting_native_resume()
+        {
+            return Err(conflict("TASK_RESUME_UNSAFE", "原任务已变化，请先重新核对"));
+        }
+        admission(c, true)?;
+        task.metadata.insert("nativeGpuQueueEpoch".into(), json!(c.epoch));
+        // Dispatch creates a fresh queue ticket. A previous unsubmitted
+        // gateway handle is not the new execution's identity.
+        task.metadata.remove("gatewayJobId");
+        task.metadata.remove("nativeManualResume");
+        task.recovery_state = crate::task_contract::RecoveryState::Normal;
+        task.error_code = None;
+        write(c, task)
     })
 }

@@ -41,16 +41,58 @@
 .room-volume span { @apply tw:inline-flex tw:items-baseline tw:gap-s-1; }
 .room-volume small { @apply tw:text-muted tw:text-label-xs; }
 .room-volume-slider { @apply tw:w-[108px] tw:min-w-0; }
-.room-surface .chat-list { @apply tw:p-s-4; padding-inline:clamp(var(--s-3),3cqi,var(--s-6)); gap:var(--s-4); scrollbar-gutter:stable; @apply tw:min-h-0; overscroll-behavior:contain; background:var(--bg-surface); }
+/* The log owns scrolling. Its content can grow independently of the composer. */
+.room-surface .chat-list {
+  padding:var(--s-4) clamp(var(--s-3),3cqi,var(--s-6));
+  scrollbar-gutter:stable;
+  scroll-behavior:auto;
+  scroll-padding-block-end:calc(var(--control-height) + var(--s-5));
+  min-height:0;
+  overscroll-behavior:contain;
+  background:color-mix(in srgb,var(--character-accent) 4%,var(--bg-base));
+}
+.room-surface .chat-list:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.room-messages { display:flex; flex:1 0 auto; flex-direction:column; gap:var(--s-3); min-inline-size:0; }
+.room-messages > button { align-self:center; }
 .room-surface .chat-empty { flex-shrink:0; width:100%; max-width:540px; margin:auto; padding:var(--s-4); color:var(--text-primary); font:400 var(--fs-body)/var(--lh-body) var(--font-sans); }
 .room-surface .chat-empty-greeting { text-align:start; }
-.chat-page.room-surface .message { max-width:min(86%,720px); align-items:flex-end; flex-shrink:0; gap:var(--s-2); animation:none; }
-.chat-page.room-surface .message-bubble { padding:var(--s-3); font:400 var(--fs-body)/var(--lh-body) var(--font-sans); border:1px solid transparent; border-radius:var(--r-lg) var(--r-lg) var(--r-lg) var(--r-sm); background:var(--bg-base); box-shadow:none; }
-.chat-page.room-surface .message.user .message-bubble { border-radius:var(--r-lg) var(--r-lg) var(--r-sm) var(--r-lg); background:var(--bg-elevated); color:var(--text-primary); }
+/* A run of one speaker shares an avatar and a compact edge, even when a
+   single model reply is split across several bubbles. Keep each row's menu. */
+.chat-page.room-surface .message { max-width:min(88%,720px); align-items:flex-end; flex-shrink:0; gap:var(--s-2); animation:none; }
+.room-messages .message:is(.assistant + .assistant,.user + .user) { margin-block-start:calc(var(--s-1) - var(--s-3)); }
+.room-messages .assistant:has(+ .assistant) .message-avatar { visibility:hidden; }
+.chat-page.room-surface .message-bubbles { max-width:100%; }
+.chat-page.room-surface .message-bubble {
+  padding:var(--s-2) var(--s-3);
+  font:400 var(--fs-body)/var(--lh-body) var(--font-sans);
+  color:var(--text-primary);
+  overflow-wrap:anywhere;
+  border:1px solid var(--border-soft);
+  border-radius:var(--r-xl);
+  background:var(--bg-surface);
+  box-shadow:none;
+}
+.chat-page.room-surface .message.user .message-bubble {
+  border-color:color-mix(in srgb,var(--character-accent) 26%,var(--border-soft));
+  background:color-mix(in srgb,var(--character-accent) 30%,var(--bg-surface));
+  border-end-end-radius:var(--r-sm);
+}
+.chat-page.room-surface .message.assistant .message-bubble { border-end-start-radius:var(--r-sm); }
+.chat-page.room-surface .assistant + .assistant .message-bubble:first-child,
+.chat-page.room-surface .assistant .message-bubble + .message-bubble { border-start-start-radius:var(--r-sm); }
+.chat-page.room-surface .user + .user .message-bubble:first-child { border-start-end-radius:var(--r-sm); }
 .chat-page.room-surface .message:not(.user) .message-bubble::before { display:none; }
 .chat-page.room-surface .message.streaming:not([data-has-copy]) .message-bubble::after { display:none; }
 .chat-page.room-surface .message.speaking .message-bubble { border-color:var(--border-soft); box-shadow:none; }
-.room-surface .chat-composer { --conversation-compose-fill:var(--bg-base); flex-shrink:0; padding:var(--s-3) var(--s-4); border-top:1px solid var(--border-soft); background:var(--bg-surface); }
+.room-surface .chat-composer {
+  --conversation-compose-fill:var(--bg-surface);
+  flex-shrink:0;
+  padding:var(--s-2) var(--s-4) max(var(--s-3),env(safe-area-inset-bottom));
+  border-top:0;
+  background:color-mix(in srgb,var(--character-accent) 4%,var(--bg-base));
+}
+.room-surface .chat-composer .conversation-compose-dock { border-radius:var(--r-xl); }
+.room-surface .chat-composer #room-chat-submit { border-radius:var(--r-pill); }
 .chat-page.room-surface .chat-input { display:block; width:100%; min-width:0; min-height:var(--control-height); max-height:120px; padding:var(--s-2); resize:none; border:0; border-radius:0; background:transparent; color:var(--text-primary); font:400 var(--fs-body)/var(--lh-label) var(--font-sans); box-shadow:none; }
 @supports (field-sizing:content) { .chat-page.room-surface .chat-input { field-sizing:content; height:auto; } }
 .chat-page.room-surface .chat-input:focus { outline:none; box-shadow:none; }
@@ -77,7 +119,32 @@
 .room-card-errors summary { cursor:pointer; }
 .room-setup-icon { display:grid; place-items:center; width:28px; height:28px; flex:none; border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-surface); }
 .room-setup-icon .archive-icon { width:16px; height:16px; }
-.room-latest { @apply tw:self-center tw:shrink-0 tw:mb-s-2; }
+/* The catch-up control has no layout footprint. It never covers the input. */
+.room-jump { position:relative; flex:none; height:0; }
+.room-latest {
+  position:absolute;
+  inset-block-end:var(--s-3);
+  inset-inline-end:var(--s-4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--s-2);
+  min-inline-size:var(--control-height);
+  min-block-size:var(--control-height);
+  padding:0 var(--s-2);
+  border:1px solid var(--border-soft);
+  border-radius:var(--r-pill);
+  background:var(--bg-surface);
+  box-shadow:var(--shadow-md);
+  color:var(--text-primary);
+  font:600 var(--fs-label)/var(--lh-label) var(--font-sans);
+  cursor:pointer;
+}
+.room-latest span { padding-inline-start:var(--s-2); }
+.room-latest .archive-icon { width:18px; height:18px; }
+.room-latest:has(span) { background:color-mix(in srgb,var(--character-accent) 28%,var(--bg-surface)); }
+.room-latest:hover { border-color:var(--accent); }
+.room-latest:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .room-current-line { @apply tw:overflow-auto tw:max-h-[160px]; padding: 0 var(--s-5); @apply tw:text-primary; line-height: 1.85; }
 .room-current-line p { margin: var(--s-3) 0; @apply tw:whitespace-pre-wrap; }
 .room-surface.room-immersive .chat-layout { @apply tw:relative tw:block; }
@@ -100,6 +167,7 @@
 .room-chat-meta-row { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); min-inline-size:0; }
 .room-chat-caption { display:inline-flex; align-items:center; gap:var(--s-1); padding-inline:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-xs); }
 .room-affection-pill { display:inline-flex; align-items:center; gap:4px; max-width:100%; padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-base); color:var(--text-secondary); font:500 var(--fs-label-xs)/var(--lh-label) var(--font-sans); cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.room-affection-pill > span { overflow:hidden; text-overflow:ellipsis; }
 .room-affection-pill:hover { color:var(--text-primary); background:var(--bg-hover); border-color:var(--border-strong); }
 .room-affection-pill:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 .room-affection-pill .archive-icon { width:12px; height:12px; color:var(--accent); flex:none; --icon-stroke:var(--icon-stroke-xs); }
@@ -116,9 +184,24 @@
 .room-surface .room-chat-actions .btn[aria-pressed='true'] { color:var(--text-primary); background:var(--bg-elevated); }
 .room-surface .room-chat-actions .btn .archive-icon { transition:transform var(--motion-route) var(--spring-soft); }
 .room-chat-actions .archive-icon { width:18px; height:18px; }
-@container room-conversation (max-width:390px) {
+.room-surface .companion-picker-trigger { padding-inline:var(--s-1); border-color:transparent; background:transparent; }
+.room-surface .companion-picker-trigger:hover { background:var(--bg-hover); }
+.room-surface .room-chat-channel { gap:0; }
+.room-surface .room-chat-caption { padding-inline:var(--s-1); white-space:nowrap; }
+@container room-conversation (max-width:559px) {
+  .room-surface .conversation-head { padding-inline:var(--s-2); gap:var(--s-1); }
+  .room-surface .room-chat-actions { gap:0; }
+  .room-surface .room-chat-identity { gap:var(--s-1); }
+  .room-surface .room-chat-meta-row { gap:var(--s-1); flex-wrap:nowrap; }
+  .room-surface .room-chat-avatar { width:32px; height:32px; }
+}
+@container room-conversation (max-width:350px) {
   .room-surface .room-chat-avatar { display:none; }
-  .room-surface .room-chat-actions .btn { width:var(--control-height-sm); min-height:var(--control-height-sm); }
+}
+@media (pointer:coarse) {
+  .room-surface .room-chat-actions .btn,.room-surface .message-actions-trigger,.chat-page.room-surface .hold-talk-btn,.room-latest { min-inline-size:44px; min-block-size:44px; }
+  .room-surface .message-actions-trigger { margin-top:0; }
+  .room-surface .companion-picker-trigger,.room-surface .character-controls > summary { min-height:44px; }
 }
 .room-empty-avatar { display:block; width:72px; height:72px; margin:0 auto 16px; object-fit:contain; }
 .room-welcome-art { position:relative; isolation:isolate; display:grid; place-items:center; width:96px; height:96px; margin:0 auto var(--s-4); }
@@ -189,20 +272,46 @@
   .room-surface .character-controls > summary { padding:var(--s-2); border-radius:var(--r-md); background:var(--bg-surface); }
   .chat-page.room-surface .character-controls-panel { top:calc(100% + var(--s-2)); bottom:auto; left:auto; right:0; width:min(340px,calc(100vw - var(--s-5))); max-height:min(520px,calc(100dvh - var(--desktop-chrome-height,0px) - var(--app-navigation-visible-height,80px) - var(--room-stage-height) - var(--s-7) - var(--s-4))); }
   .room-surface .conversation-head { padding:8px 10px; }
-  .chat-page.room-surface .message { max-width:94%; }
-  .room-surface .chat-list,.room-surface .chat-composer { padding:12px; }
+  .chat-page.room-surface .message { max-width:100%; gap:var(--s-1); }
+  .room-surface .message-avatar { width:28px; height:28px; }
+  .room-surface .chat-list { scrollbar-gutter:auto; padding:var(--s-3) var(--s-2); }
+  .room-surface .chat-composer { padding:var(--s-2) var(--s-2) max(var(--s-2),env(safe-area-inset-bottom)); }
   .room-surface .character-info > .btn { min-height:40px; }
-  .room-surface .live2d-enable-cta { min-height:40px; }
-  .room-surface:not(.room-immersive) .live2d-enable-cta { top:8px; bottom:auto; }
+  .room-surface:not(.room-immersive) .live2d-enable-cta { top:8px; bottom:auto; padding-block:var(--s-1); min-height:44px; }
   .room-surface:not(.room-immersive) .portrait-stage:is([data-character='nene'],[data-character='natsume']):not(.live2d-ready) :is(.live2d-enable-cta,.avatar-status) { top:var(--s-2); right:var(--s-2); bottom:auto; left:auto; max-width:calc(100% - var(--room-portrait-width) - var(--s-4)); margin:0; transform:none; }
   .room-surface.room-immersive .character-info { top:0; bottom:auto; }
   .room-surface.room-immersive .character-controls-panel { top:100%; bottom:auto; }
 }
 @media (max-width:759px) and (max-height:600px) {
   .chat-page.room-surface:not(.room-immersive) { --room-stage-height:104px; }
-  .room-surface:not(.room-immersive) .live2d-enable-cta { padding:var(--s-2); }
-  .room-surface:not(.room-immersive) .conversation-head { min-height:56px; }
+  .room-surface:not(.room-immersive) .live2d-enable-cta { padding-inline:var(--s-2); }
+  .room-surface:not(.room-immersive) .conversation-head { min-height:56px; padding-block:var(--s-1); }
+  .chat-page.room-surface .chat-input { max-height:clamp(var(--control-height),15dvh,88px); }
   .room-surface:not(.room-immersive) .room-setup { flex-direction:row; align-items:center; gap:var(--s-2); margin:var(--s-2); padding:var(--s-2); }
+}
+/* Preserve the wooden frame but reclaim the decorative canopy and ground
+   on short viewports where they would displace the editor. */
+@media (max-width:759px) and (max-height:700px) {
+  :root[data-theme-style='terraria'] .page-root:has(.room-surface) { padding:0; --nav-menu-top-extra:0px; }
+  :root[data-theme-style='terraria'] .page-root:has(.room-surface)::before,
+  :root[data-theme-style='terraria'] .page-root:has(.room-surface)::after { display:none; }
+}
+/* Landscape phones and a raised keyboard: share one rail instead of stacking
+   the character controls over the reading area. */
+@media (max-width:759px) and (max-height:500px) {
+  .chat-page.room-surface:not(.room-immersive) { --room-stage-height:64px; --room-portrait-width:min(34%,96px); padding-block:var(--s-1); }
+  .room-surface:not(.room-immersive) .character-card { flex-direction:row; }
+  .room-surface:not(.room-immersive) .portrait-stage { min-width:0; }
+  .room-surface:not(.room-immersive) .character-card[data-character]:not(:has(.live2d-ready)) .character-info { position:relative; inset:auto; max-width:none; padding:0; }
+  .room-surface .chat-list { padding-block:var(--s-1); }
+  .room-latest { inset-block-end:var(--s-1); }
+}
+@media (max-width:759px) and (max-height:420px) {
+  :root[data-theme-style='terraria'] .page-root:has(.room-surface) > .page-main { border-block-width:0; }
+  .chat-page.room-surface:not(.room-immersive),.room-surface:not(.room-immersive) .conversation-head { padding-block:0; }
+  .room-surface .chat-layout { gap:var(--s-1); }
+  .room-surface .chat-composer { padding-block:0 max(var(--s-1),env(safe-area-inset-bottom)); }
+  .chat-page.room-surface .chat-input { max-height:var(--control-height); }
 }
 @media (max-height:600px) {
   .room-surface:not(.room-immersive) .room-welcome-art { display:none; }

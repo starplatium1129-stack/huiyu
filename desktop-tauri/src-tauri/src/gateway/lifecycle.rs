@@ -83,9 +83,13 @@ impl GatewaySupervisor {
     /// Interrupted offline import freezes future starts without terminating a
     /// possibly live writer. The importer still acquires its workspace lease.
     pub async fn maintenance_idle(&self) -> Result<(), String> {
-        self.stopping.store(true, Ordering::SeqCst);
         let _start_guard = self.start_lock.lock().await;
+        self.stopping.store(true, Ordering::SeqCst);
         self.stop_generation.fetch_add(1, Ordering::SeqCst);
+        // An attached gateway has no retained child handle to prove its exit.
+        if !self.owns_gateway() && self.authenticated_port.recover_lock().is_some() {
+            return Err("MAINTENANCE_REQUIRES_OWNED_GATEWAY".into());
+        }
         let mut slot = self.child.recover_lock();
         if let Some(child) = slot.as_mut() {
             if child.process.try_wait().map_err(|_| "MAINTENANCE_CHILD_WAIT")?.is_none() {
@@ -100,8 +104,10 @@ impl GatewaySupervisor {
 
     /// Only an authenticated positive drain receipt permits deployment.
     pub async fn maintenance_stop(&self) -> Result<(), String> {
-        self.stopping.store(true, Ordering::SeqCst);
+        // The standalone assistant can finish verification while startup is
+        // still in flight. Let that start settle instead of cancelling its child.
         let _start_guard = self.start_lock.lock().await;
+        self.stopping.store(true, Ordering::SeqCst);
         self.stop_generation.fetch_add(1, Ordering::SeqCst);
         if !self.owns_gateway() { return Err("MAINTENANCE_REQUIRES_OWNED_GATEWAY".into()); }
         let request = self.shutdown_request()?;

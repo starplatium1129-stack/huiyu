@@ -31,7 +31,7 @@ try {
   $shell.EndInvoke($handle) | Out-Null
   if (-not $Apply -and $state.Result.ok -and -not $state.Error -and $state.Result.sourceType -ne 'directory') {
     $tempRoot = Join-Path (Split-Path $RuntimeRoot -Parent) 'resource-packages'
-    if ($state.Result.packageMode -eq 'delta') { $tempRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Temp' }
+    if ($state.Result.packageMode -eq 'delta' -or $state.Result.recoveryRequired) { $tempRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Temp' }
     $retained = if (Test-Path -LiteralPath $tempRoot -PathType Container) { Get-ChildItem -LiteralPath $tempRoot -Filter 'huiyu-offline-import-*.resume.json' -File | Sort-Object LastWriteTimeUtc -Descending } else { @() }
     foreach ($file in $retained) {
       try {
@@ -50,8 +50,8 @@ try {
       } catch { continue }
     }
   }
-  # Full packages stay in their extracted directory; assets are read on demand.
-  # Incremental packages retain the existing transactional import path.
+  # Only fresh full packages mount in place. Incremental or interrupted
+  # transactional imports resume from the original transaction staging area.
   Send-Record @{ type='result'; result=$state.Result; error=$state.Error;
     staging=$state.Staging; canResume=$state.CanResume; cancelled=[bool]$state.Cancel }
 } catch {

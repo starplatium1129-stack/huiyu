@@ -70,6 +70,7 @@
           </div>
           <div class="companion-pop-group" data-preference-pane="more">
             <strong>工作台</strong>
+            <CompanionImageRecovery compact />
             <StudioTooltip content="打开绘图画室（Ctrl+Shift+A）">
               <button type="button" class="companion-pop-item" @click="desktopBridge ? desktopBridge.openAtelier() : $router.push('/prompt-builder')"><ArchiveIcon name="palette" /><span>打开绘图画室</span></button>
             </StudioTooltip>
@@ -313,6 +314,7 @@ const ChatTurnIndicator = defineAsyncComponent(() => import('@/components/ChatTu
 const CompanionOrbitMenu = defineAsyncComponent(() => import('@/components/CompanionOrbitMenu.vue'))
 const CompanionClipboardCard = defineAsyncComponent(() => import('@/components/CompanionClipboardCard.vue'))
 const CompanionImportRecovery = defineAsyncComponent(() => import('@/components/CompanionImportRecovery.vue'))
+const CompanionImageRecovery = defineAsyncComponent(() => import('@/components/tasks/CompanionImageRecovery.vue'))
 const CompanionImportRecoveryDialog = defineAsyncComponent(() => import('@/components/CompanionImportRecoveryDialog.vue'))
 const AppearanceLaunchers = defineAsyncComponent(() => import('@/components/AppearanceLaunchers.vue'))
 import '@/assets/css/companion.css'

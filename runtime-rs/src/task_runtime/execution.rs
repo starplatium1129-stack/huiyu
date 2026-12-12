@@ -240,7 +240,7 @@ impl TaskRuntime {
             let known = current.recovery_state == TaskRecoveryState::Normal;
             return clear_collection_diagnostic(storage, principal, id, current, known).await;
         }
-        if current.provider_fingerprint != self.binding_for(current.kind) {
+        if !self.can_observe(&current) {
             self.jobs.lock().unwrap().remove(&identity(storage, id));
             return patch(
                 storage,

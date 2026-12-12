@@ -13,7 +13,14 @@ impl TaskRuntime {
         if task.is_legacy_webui() {
             return Err(crate::generation::webui_retired());
         }
+        let local = self.local_image(&task);
+        let revision = task.revision;
         if task.submission_intent_at.is_some()
+            || task.submission_observed_at.is_some()
+            || task.upstream_id.is_some()
+            || (local && (!task.awaiting_native_resume() || !self.can_observe(&task)))
+            || (task.provider == "native" && !local && matches!(ProviderRoute::from(task.kind), ProviderRoute::Image(_))
+                && (!self.images.is_remote() || task.native_queue_epoch().is_some()))
             || task.cancel_requested_at.is_some()
             || task.status != TaskStatus::Queued
             || task.upstream_settled
@@ -25,7 +32,7 @@ impl TaskRuntime {
                 "仅同一提供方中从未提交且未取消的排队任务可以恢复",
             ));
         }
-        {
+        let guard = {
             let mut jobs = self.jobs.lock().unwrap();
             let binding = jobs
                 .entry(identity(&storage, &id))
@@ -33,8 +40,16 @@ impl TaskRuntime {
             if binding.dispatching || binding.watching {
                 return Ok(task.into_value()?);
             }
+            let guard = if local {
+                Some(binding.operation.clone().try_lock_owned().map_err(|_| {
+                    ApiError::new(409, "TASK_ACTION_BUSY", "任务正在核对，请稍后重试")
+                })?)
+            } else {
+                None
+            };
             binding.dispatching = true;
-        }
+            guard
+        };
         let (reply, received) = tokio::sync::oneshot::channel();
         let runtime = self.clone();
         self.tracker.spawn(async move {
@@ -44,61 +59,78 @@ impl TaskRuntime {
                 principal: principal.clone(),
                 id: id.clone(),
             };
-            let preparation = match ProviderRoute::from(task.kind) {
-                ProviderRoute::Generation => runtime
-                    .provider
-                    .resume_prepared(
-                        Value::Object(task.input.as_ref().clone()),
-                        &task.provider,
-                        runtime.shutdown.child_token(),
-                    )
-                    .await
-                    .map(Preparation::Generation),
-                ProviderRoute::Image(_) => runtime
-                    .images
-                    .resume_prepared(
-                        Value::Object(task.input.as_ref().clone()),
-                        &hooks,
-                        runtime.shutdown.child_token(),
-                    )
-                    .await
-                    .map(Preparation::Image),
-                ProviderRoute::Video => runtime
-                    .video
-                    .resume_prepared(
-                        Value::Object(task.input.as_ref().clone()),
-                        &hooks,
-                        runtime.shutdown.child_token(),
-                    )
-                    .await
-                    .map(Preparation::Video),
-                ProviderRoute::Batch => runtime
-                    .video
-                    .prepare_batch_resumed(
-                        Value::Object(task.input.as_ref().clone()),
-                        &hooks,
-                        runtime.shutdown.child_token(),
-                    )
-                    .await
-                    .map(Preparation::Batch),
-            };
+            let preparation = async {
+                if local && runtime.check_queued_image(&storage, &task).await?.unknown {
+                    return Err(ApiError::new(409, "TASK_RESUME_UNSAFE", "原任务或受保护素材不完整"));
+                }
+                let prepared = match ProviderRoute::from(task.kind) {
+                    ProviderRoute::Generation => runtime
+                        .provider
+                        .resume_prepared(
+                            Value::Object(task.input.as_ref().clone()),
+                            &task.provider,
+                            runtime.shutdown.child_token(),
+                        )
+                        .await
+                        .map(Preparation::Generation),
+                    ProviderRoute::Image(_) => runtime
+                        .images
+                        .resume_prepared(
+                            Value::Object(task.input.as_ref().clone()),
+                            &hooks,
+                            runtime.shutdown.child_token(),
+                        )
+                        .await
+                        .map(Preparation::Image),
+                    ProviderRoute::Video => runtime
+                        .video
+                        .resume_prepared(
+                            Value::Object(task.input.as_ref().clone()),
+                            &hooks,
+                            runtime.shutdown.child_token(),
+                        )
+                        .await
+                        .map(Preparation::Video),
+                    ProviderRoute::Batch => runtime
+                        .video
+                        .prepare_batch_resumed(
+                            Value::Object(task.input.as_ref().clone()),
+                            &hooks,
+                            runtime.shutdown.child_token(),
+                        )
+                        .await
+                        .map(Preparation::Batch),
+                }?;
+                let receipt = if local {
+                    if !prepared.uses_native_queue() || prepared.input().as_object() != Some(task.input.as_ref()) {
+                        return Err(ApiError::new(409, "TASK_RESUME_UNSAFE", "恢复后的推理参数与原任务不一致"));
+                    }
+                    storage.task(TaskCommand::ResumeNative {
+                        task_id: id.clone(),
+                        expected_revision: task.revision,
+                    }, &principal).await?
+                } else {
+                    task.into_value()?
+                };
+                Ok((prepared, receipt))
+            }.await;
+            drop(guard);
             match preparation {
-                Ok(prepared) => {
-                    let _ = reply.send(task.into_value().map_err(ApiError::from));
+                Ok((prepared, receipt)) => {
+                    let _ = reply.send(Ok(receipt));
                     runtime.dispatch(storage, principal, id, prepared).await;
                 }
                 Err(error) => {
-                    let _ = patch(
-                        &storage,
-                        &principal,
-                        &id,
-                        TaskPatch {
-                            recovery_state: Some(TaskRecoveryState::Interrupted),
+                    // A busy queue or transient model error remains manually
+                    // resumable. Never overwrite a racing cancellation or intent.
+                    if !local || error.code == "TASK_RESUME_UNSAFE" {
+                        let state = if local { TaskRecoveryState::Unknown } else { TaskRecoveryState::Interrupted };
+                        let _ = storage.patch_task(&id, revision, TaskPatch {
+                            recovery_state: Some(state),
                             error_code: Some(Some(error.code.clone())),
                             ..Default::default()
-                        },
-                    )
-                    .await;
+                        }, &principal).await;
+                    }
                     runtime
                         .jobs
                         .lock()

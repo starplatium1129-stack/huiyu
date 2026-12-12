@@ -343,8 +343,13 @@ pub(in crate::generation) mod recovery {
         }
         let record: Value =
             serde_json::from_slice(&tokio::fs::read(&record_path).await?).map_err(|_| invalid())?;
+        let frozen = &task.checkpoint.unwrap()["effectiveInput"];
         if record["owner"].as_str() != Some(task.principal_id)
+            || (frozen["family"].is_string() && frozen["family"] != record["input"]["family"])
+            || (frozen["modelId"].is_string() && record["metadata"]["modelId"].is_string()
+                && frozen["modelId"] != record["metadata"]["modelId"])
             || record["id"] != task.checkpoint.unwrap()["gatewayJobId"]
+            || (record["metadata"]["id"].is_string() && record["metadata"]["id"] != record["id"])
             || !record["metadata"].is_object()
         {
             return Err(invalid());

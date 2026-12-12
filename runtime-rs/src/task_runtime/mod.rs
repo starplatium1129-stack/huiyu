@@ -5,6 +5,7 @@ mod hooks;
 mod image_batch_artwork;
 mod image_batches;
 mod manga;
+mod native_recovery;
 mod media;
 mod providers;
 mod recovery;
@@ -45,6 +46,7 @@ pub struct TaskRuntime {
     studio_workers: Mutex<HashMap<String, Arc<tokio::sync::Notify>>>,
     exports: studio_export::Exports,
     fingerprint: Fingerprint,
+    native_installation: Option<String>,
     unbound_epoch: String,
     jobs: Mutex<HashMap<String, JobBinding>>,
     events: tokio::sync::broadcast::Sender<String>,
@@ -98,6 +100,7 @@ impl TaskRuntime {
         shutdown: CancellationToken,
     ) -> Result<Self> {
         Ok(Self {
+            native_installation: provider.runtime_identity(),
             provider,
             images,
             video,
@@ -154,6 +157,8 @@ impl TaskRuntime {
         storage
             .task_record(id, principal)
             .await?
+            .filter(|task| task.workspace_id == storage.workspace_id()
+                && task.principal_id == principal && task.task_id == id)
             .ok_or_else(|| ApiError::new(404, "TASK_NOT_FOUND", "Task does not exist"))
     }
     fn check_running(&self) -> Result<()> {
@@ -265,14 +270,16 @@ impl TaskRuntime {
         self.tracker.wait().await;
     }
     fn binding_for(&self, kind: TaskKind) -> String {
-        let provider = match providers::ProviderRoute::from(kind) {
+        self.fingerprint.hash(&self.provider_identity(kind))
+    }
+    fn provider_identity(&self, kind: TaskKind) -> Value {
+        match providers::ProviderRoute::from(kind) {
             providers::ProviderRoute::Image(_) => self.images.provider_identity(&self.unbound_epoch),
             providers::ProviderRoute::Video | providers::ProviderRoute::Batch => {
                 self.video.provider_identity(&self.unbound_epoch)
             }
             providers::ProviderRoute::Generation => self.provider.provider_identity(&self.unbound_epoch),
-        };
-        self.fingerprint.hash(&provider)
+        }
     }
     fn job(&self, storage: &Storage, id: &str) -> Option<String> {
         self.jobs

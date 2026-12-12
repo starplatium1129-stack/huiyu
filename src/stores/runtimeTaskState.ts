@@ -30,9 +30,15 @@ export const runtimeTasksEnabled = ref(false)
 export const runtimeTaskError = ref('')
 export const runtimeTaskActiveCount = computed(() => taskRecords.value.filter(task => !task.upstreamSettled).length)
 const unresolvedTaskRequests = new Map<string, { key: string; kind: TaskRecord['kind']; submitting: boolean }>()
-export const pendingTaskRequests = ref<Array<{ key: string; kind: TaskRecord['kind'] }>>([])
+export const companionImageReceipt = shallowRef<{ key: string; kind: 'anima' | 'creative'; identity: string } | null>(null)
+export const pendingRetries = ref<Array<{ key: string; kind: TaskRecord['kind'] }>>([])
+export const pendingTaskRequests = computed(() => {
+  const receipt = companionImageReceipt.value
+  if (!receipt || taskRecords.value.some(task => task.requestKey === receipt.key && task.kind === receipt.kind)) return pendingRetries.value
+  return [...pendingRetries.value, { key: receipt.key, kind: receipt.kind }]
+})
 const publishPendingRequests = () => {
-  pendingTaskRequests.value = [...unresolvedTaskRequests.values()].filter(request => request.submitting).map(({ key, kind }) => ({ key, kind }))
+  pendingRetries.value = [...unresolvedTaskRequests.values()].filter(request => request.submitting).map(({ key, kind }) => ({ key, kind }))
 }
 
 function needsUpdate(current: TaskSummary | undefined, task: TaskSummary): boolean {
@@ -106,5 +112,6 @@ export function clearRuntimeTasks(): void { taskRecords.value = [] }
 export function resetRuntimeTaskWorkspace(): void {
   clearRuntimeTasks()
   unresolvedTaskRequests.clear()
-  pendingTaskRequests.value = []
+  pendingRetries.value = []
+  companionImageReceipt.value = null
 }

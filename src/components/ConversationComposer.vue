@@ -41,6 +41,12 @@ defineProps<{ density: 'compact' | 'room'; hasTools: boolean }>()
 .conversation-compose-tools { grid-area:tools; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-1); min-inline-size:0; }
 .conversation-compose-commit { grid-area:commit; display:flex; align-items:center; }
 .conversation-compose[data-density='compact'] .conversation-compose-dock { border-radius:var(--r-md); }
+@container chat-composer (min-width:220px) {
+  .conversation-compose[data-density='room'] .conversation-compose-dock[data-tools] {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"tools editor commit";
+  }
+}
 @container chat-composer (min-width:400px) {
   .conversation-compose-dock[data-tools] {
     grid-template-columns:auto minmax(0,1fr) auto;

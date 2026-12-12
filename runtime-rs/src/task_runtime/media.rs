@@ -7,7 +7,7 @@ use std::{
     path::Path,
     sync::LazyLock,
 };
-use tokio::sync::Semaphore;
+use tokio::{io::AsyncWriteExt, sync::Semaphore};
 
 static HASHERS: LazyLock<Arc<Semaphore>> = LazyLock::new(|| Arc::new(Semaphore::new(2)));
 
@@ -104,13 +104,12 @@ pub(super) async fn persist(
     Ok(())
 }
 
-pub(super) async fn restore(
+async fn protected_input(
     storage: &Storage,
     principal: &str,
     id: &str,
     name: &str,
-    path: &Path,
-) -> Result<bool> {
+) -> Result<Option<(String, crate::storage::OpenedMedia)>> {
     let record = storage
         .request(
             json!({"kind":"task.input.get","taskId":id,"name":name}),
@@ -118,33 +117,70 @@ pub(super) async fn restore(
         )
         .await?;
     if record.is_null() {
-        return Ok(false);
+        return Ok(None);
     }
-    let source = storage.media(text(&record, "alias")?).await?;
-    if record["sha256"] != source.sha256 || record["bytes"] != source.total_bytes {
+    let alias = Target::Input(name.into()).alias(id);
+    if record["alias"] != alias {
+        return Err(ApiError::new(409, "TASK_INPUT_INVALID", "Frozen input alias changed"));
+    }
+    let source = storage.open_media(&alias).await?;
+    if record["sha256"] != source.media.sha256 || record["bytes"] != source.media.total_bytes
+        || record["mime"] != source.media.mime
+    {
         return Err(ApiError::new(
             409,
             "TASK_INPUT_INVALID",
             "Frozen task input is inconsistent",
         ));
     }
+    Ok(Some((alias, source)))
+}
+
+// Check committed aliases and the actual protected bytes without restoring a
+// single file or reserving the GPU on startup.
+pub(super) async fn has_inputs(storage: &Storage, task: &TaskRecord, names: &[&str]) -> Result<bool> {
+    if names.len() != task.input_media_refs.len() {
+        return Ok(false);
+    }
+    for name in names {
+        let Some((alias, _)) = protected_input(storage, &task.principal_id, &task.task_id, name).await? else {
+            return Ok(false);
+        };
+        if !task.input_media_refs.contains(&alias) {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+pub(super) async fn restore(
+    storage: &Storage,
+    principal: &str,
+    id: &str,
+    name: &str,
+    path: &Path,
+) -> Result<bool> {
+    let Some((alias, mut source)) = protected_input(storage, principal, id, name).await? else {
+        return Ok(false);
+    };
     let parent = path
         .parent()
         .ok_or_else(|| ApiError::invalid("Input destination has no parent"))?;
     tokio::fs::create_dir_all(parent).await?;
-    let mut input = tokio::fs::File::open(&source.path).await?;
     let (output, pending) = tempfile::NamedTempFile::new_in(parent)?.into_parts();
     let mut output = tokio::fs::File::from_std(output);
-    let bytes = tokio::io::copy(&mut input, &mut output).await?;
-    if bytes != source.total_bytes {
+    let bytes = tokio::io::copy(&mut source.file, &mut output).await?;
+    if bytes != source.media.total_bytes {
         return Err(ApiError::new(
             409,
             "TASK_INPUT_INVALID",
             "Frozen task input copy was incomplete",
         ));
     }
+    output.flush().await?;
     output.sync_all().await?;
     drop(output);
+    storage.finish_media(&alias, source).await?;
     pending
         .persist(path)
         .map_err(|error| ApiError::from(error.error))?;

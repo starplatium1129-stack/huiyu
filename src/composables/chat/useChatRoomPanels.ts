@@ -1,4 +1,4 @@
-import { computed, nextTick, onScopeDispose, provide, ref, watch, type Ref } from 'vue'
+import { computed, nextTick, onScopeDispose, provide, ref, shallowRef, watch, type Ref } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -193,14 +193,37 @@ const HISTORY_WINDOW_SIZE = 120
 const HISTORY_PAGE_SIZE = 60
 
 /** Bound mounted rows without trimming the conversation used by export or story edits. */
-export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null>, messages: Ref<ChatMessage[]>, context: Ref<string>) {
+export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null>, messages: Ref<ChatMessage[]>, context: Ref<string>, streamingMid: Ref<string>) {
   const fixedStart = ref<number | null>(null)
   const tailStart = computed(() => Math.max(0, messages.value.length - HISTORY_WINDOW_SIZE))
   const start = computed(() => Math.min(fixedStart.value ?? tailStart.value, tailStart.value))
   const visibleMessages = computed(() => messages.value.slice(start.value, start.value + HISTORY_WINDOW_SIZE))
   const hasEarlier = computed(() => start.value > 0)
   const hasLater = computed(() => start.value + HISTORY_WINDOW_SIZE < messages.value.length)
-  const reading = useConversationReading(element, () => messages.value.length > 0, context)
+  // A small intentional scroll up must pause even in the middle of a stream.
+  const reading = useConversationReading(element, () => messages.value.length > 0, context, 6)
+  const showLatest = computed(() => hasLater.value || reading.showLatest.value)
+  const historyContent = ref<HTMLElement>()
+  useResizeObserver([element, historyContent], () => {
+    if (!hasLater.value) reading.scheduleFollow()
+  })
+
+  // Remember the visible history once, not once per token. Loading an older page,
+  // editing or removing a message must not look like a new incoming reply.
+  const paused = shallowRef<{ known: Set<string>; streaming: string; length: number }>()
+  watch(showLatest, away => {
+    paused.value = away ? {
+      known: new Set(messages.value.map(message => message.replyId || message.mid)),
+      streaming: streamingMid.value, length: messages.value.at(-1)?.content.length || 0,
+    } : undefined
+  }, { flush: 'sync' })
+  const hasNewReply = computed(() => {
+    if (!paused.value) return false
+    const last = messages.value.at(-1)
+    if (last?.role !== 'assistant' || !last.content && !last.images?.length && !last.drawingBatchId) return false
+    return !paused.value.known.has(last.replyId || last.mid)
+      || last.mid === paused.value.streaming && last.content.length > paused.value.length
+  })
   const paging = ref(false)
   let generation = 0
   watch(reading.following, following => {
@@ -215,6 +238,11 @@ export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null
     paging.value = false
     fixedStart.value = null
     await reading.latest()
+  }
+
+  function jumpToLatest() {
+    element.value?.focus({ preventScroll: true })
+    void latest()
   }
 
   async function page(direction: -1 | 1) {
@@ -244,7 +272,7 @@ export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null
   }
 
   return { visibleMessages, hasEarlier, hasLater, paging, latest,
-    showLatest: computed(() => hasLater.value || reading.showLatest.value),
+    historyContent, showLatest, hasNewReply, jumpToLatest,
     loadEarlier: () => page(-1), loadLater: () => page(1) }
 }
 

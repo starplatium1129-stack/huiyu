@@ -318,7 +318,7 @@ export function useVoice(options: {
     finishTurn,
     stop,
     destroy,
-    playMessage: engine.playMessage,
+    playMessage: (mid: string) => engine.playMessage(mid, ownsTurn(mid)),
     hasAudio: engine.hasAudio,
     cachedAudio: engine.cachedAudio,
     clearMessages: engine.clearMessages,

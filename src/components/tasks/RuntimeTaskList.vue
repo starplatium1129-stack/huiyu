@@ -4,7 +4,7 @@
     <p v-if="runtimeTaskError || feedback || historyError" role="status">{{ feedback || historyError || runtimeTaskError }}</p>
     <p v-if="historyLoading" role="status">正在读取任务历史…</p>
     <div v-content-motion="selected" class="runtime-task-items tw:grid tw:gap-s-3 tw:min-h-0">
-    <article v-for="pending in pendingTaskRequests" :key="pending.key" class="runtime-task tw:p-s-4 tw:rounded-lg"><strong>提交结果待确认</strong><p>保留了这次操作的编号；查询不会重新生成。</p><button class="btn btn-ghost" :disabled="refreshing" :aria-busy="refreshing" @click="refresh">{{ refreshing ? '查询中…' : '查询接收状态' }}</button><button class="btn btn-ghost" :disabled="!canCancelKey(pending.key)" :aria-busy="cancellingKeys.has(pending.key)" @click="cancelKey(pending.key)">{{ cancellingKeys.has(pending.key) ? '正在取消…' : '取消这次提交' }}</button></article>
+    <article v-for="pending in pendingRetries" :key="pending.key" class="runtime-task tw:p-s-4 tw:rounded-lg"><strong>提交结果待确认</strong><p>保留了这次操作的编号；查询不会重新生成。</p><button class="btn btn-ghost" :disabled="refreshing" :aria-busy="refreshing" @click="refresh">{{ refreshing ? '查询中…' : '查询接收状态' }}</button><button class="btn btn-ghost" :disabled="!canCancelKey(pending.key)" :aria-busy="cancellingKeys.has(pending.key)" @click="cancelKey(pending.key)">{{ cancellingKeys.has(pending.key) ? '正在取消…' : '取消这次提交' }}</button></article>
     <article v-for="{ task, stopping, busy, label, progress, message } in rows" :key="task.taskId" :id="cardId(task.taskId)" tabindex="-1" class="runtime-task tw:p-s-4 tw:rounded-lg" :data-state="task.status" :data-stopping="stopping || undefined" :data-attention="task.recoveryState !== 'normal' || undefined">
       <header><strong>{{ titles[task.kind] }}{{ locatedId === task.taskId ? ' · 已定位' : '' }}</strong><span>{{ label }}</span></header>
       <p>{{ message }}</p>
@@ -16,7 +16,7 @@
         <button v-if="task.resultRefs.length && task.deliveryState !== 'discarded'" class="btn btn-primary" :aria-expanded="active && expanded === task.taskId" :aria-controls="`${resultRegionId}-${task.taskId}`" @click="expanded = expanded === task.taskId ? '' : task.taskId">{{ expanded === task.taskId ? '收起结果' : '查看结果' }}</button>
         <button v-if="!task.upstreamSettled" class="btn" :class="stopping ? 'btn-ghost' : 'btn-danger'" :aria-disabled="busy || undefined" :aria-busy="operations.get(task.taskId) === 'cancel' || undefined" @click="act(task, stopping ? 'reconcile' : 'cancel')">{{ operations.get(task.taskId) === 'cancel' ? '正在请求停止…' : stopping ? '核对停止状态' : '停止任务' }}</button>
         <button v-if="!stopping && task.deliveryState !== 'discarded' && task.errorCode !== 'WEBUI_STOP_CONFIRMED' && (task.recoveryState !== 'normal' || task.resultState === 'unavailable')" class="btn btn-ghost" :aria-disabled="busy || undefined" @click="act(task, 'reconcile')">重新核对</button>
-        <button v-if="task.status === 'queued' && !task.submissionIntentAt && !stopping" class="btn btn-ghost" :disabled="busy" @click="act(task, 'resume')">{{ task.kind === 'manga' || task.kind === 'lineart' ? '继续处理' : '继续生成' }}</button>
+        <button v-if="canResume(task)" class="btn btn-ghost" :disabled="busy" @click="act(task, 'resume')">{{ task.kind === 'manga' || task.kind === 'lineart' ? '继续处理' : '继续生成' }}</button>
         <button v-if="task.retryTaskId" class="btn btn-ghost" :disabled="!!locating" :aria-busy="locating === task.retryTaskId" @click="openRelated(task.retryTaskId)">{{ locating === task.retryTaskId ? '正在定位…' : '查看重试任务' }}</button>
         <button v-else-if="canRetry(task)" class="btn btn-primary" :disabled="busy || pendingRetry(task)" :aria-busy="operations.get(task.taskId) === 'retry'" @click="retry(task)">{{ operations.get(task.taskId) === 'retry' ? '正在准备重试…' : pendingRetry(task) ? '重试接收待确认' : '重试此任务' }}</button>
         <button v-if="task.errorCode === 'BATCH_AWAITING_EXPLICIT_CONTINUE'" class="btn btn-ghost" :disabled="busy" @click="act(task, 'continue')">继续剩余分镜</button>
@@ -56,7 +56,7 @@ import {
   getRuntimeTaskByKey, taskMessage, cancelRuntimeTask, cancelRuntimeTaskKey, actOnRuntimeTask,
   confirmWebuiTaskStopped, markRuntimeTask,
 } from '@/api/runtimeTasks'
-import { pendingTaskRequests, runtimeTasks, summarizeTask, runtimeTaskError } from '@/stores/runtimeTaskState'
+import { pendingRetries, runtimeTasks, summarizeTask, runtimeTaskError } from '@/stores/runtimeTaskState'
 import { assertRuntimeTaskSession, getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
 import type { TaskPage, TaskSummary } from '../../../types/tasks'
 
@@ -229,7 +229,7 @@ function useMangaTaskRetry(options: {
   const canRetry = (task: TaskSummary) => (task.kind === 'manga' || task.kind === 'lineart')
     && task.provider === 'native' && task.status === 'failed' && task.upstreamSettled
     && task.recoveryState === 'normal' && !task.cancelRequestedAt
-  const pendingRetry = (task: TaskSummary) => pendingTaskRequests.value.some(request => request.key === `manga-retry:${task.taskId}`)
+  const pendingRetry = (task: TaskSummary) => pendingRetries.value.some(request => request.key === `manga-retry:${task.taskId}`)
   async function locate(task: TaskSummary, visit: TaskBrowseVisit) {
     if (!await visit.reveal(task)) return
     await nextTick()
@@ -298,6 +298,11 @@ watch([() => props.active, runtimeTaskOpenRequest], ([active, request]) => {
 const filters = [{ id: 'all', label: '全部任务' }, { id: 'active', label: '进行中' }, { id: 'attention', label: '待处理' }, { id: 'inbox', label: '结果收件箱' }] as const
 const titles = { generation: 'WAI 绘图', anima: 'Anima 绘图', creative: 'Krea 2 绘图', qwen: 'Qwen 图像创作', keyframe: '关键帧编辑', moss: 'MOSS 图像创作', manga: '漫画化', lineart: '独立线稿', video: '视频创作', batch: '分镜短片' }
 const workspaceLabels: Record<TaskSummary['kind'], string> = { generation: '去绘图', anima: '去绘图', creative: '去绘图', qwen: '打开 Qwen 工作台', keyframe: '打开项目工作台', moss: '打开 MOSS 工作台', manga: '前往我的作品', lineart: '前往我的作品', video: '打开视频工作台', batch: '打开分镜工作台' }
+// Non-batch native jobs include remote images and work still waiting for a GPU.
+// Their resume action requires an explicit interrupted receipt from the runtime.
+const canResume = (task: TaskSummary) => task.status === 'queued' && !task.upstreamSettled
+  && task.submissionIntentAt == null && task.submissionObservedAt == null && task.cancelRequestedAt == null
+  && (task.kind === 'batch' || task.provider !== 'native' || task.recoveryState === 'interrupted' && task.errorCode === 'TASK_AWAITING_RESUME')
 const rows = computed(() => visible.value.map(task => {
   const action = operations.value.get(task.taskId)
   const stopping = !task.upstreamSettled && (task.status === 'cancelling' || task.cancelRequestedAt != null)
@@ -323,7 +328,7 @@ async function refresh() {
     // Explicit queries also find accepted retries outside the overview window.
     const settled = await refreshQueue.enqueue(() => {
       const history = refreshHistory()
-      return Promise.allSettled([...pendingTaskRequests.value.map(request => getRuntimeTaskByKey(request.key)), refreshRuntimeTasks(), history])
+      return Promise.allSettled([...pendingRetries.value.map(request => getRuntimeTaskByKey(request.key)), refreshRuntimeTasks(), history])
     }, { timeoutMs: TASK_REFRESH_TIMEOUT_MS })
     const failed = settled.find((item): item is PromiseRejectedResult => item.status === 'rejected')
     if (failed) token.commit(() => { feedback.value = failed.reason instanceof Error ? failed.reason.message : '部分任务状态暂时无法读取。' })
@@ -344,7 +349,7 @@ async function act(task: TaskSummary, action: 'cancel' | 'reconcile' | 'resume' 
   // Reserve only this task's button until the API's own readback deadline.
   // A slow concat must not delay stopping a different task, and a local
   // queue timeout would not stop the already-issued mutation.
-  if (operations.value.has(task.taskId)) return
+  if (operations.value.has(task.taskId) || action === 'resume' && !canResume(task)) return
   const identity = runtimeResourceIdentity()
   const current = () => runtimeResourceIdentity() === identity
   operations.value.set(task.taskId, action === 'resolve-webui' ? 'confirm-webui' : action)

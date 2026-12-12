@@ -48,6 +48,10 @@ pub trait ExecutionHooks: Send + Sync {
     fn checkpoint(&self, value: Value) -> BoxFuture<'_, Result<()>>;
     fn submitting(&self, provider: String) -> BoxFuture<'_, Result<()>>;
     fn observed(&self, id: String, metadata: Value) -> BoxFuture<'_, Result<()>>;
+    /// Durable single-image jobs record the actual worker before its first request.
+    fn native_worker(&self, _id: String, _pid: u32) -> BoxFuture<'_, Result<()>> {
+        Box::pin(async { Ok(()) })
+    }
     fn execution_metadata(&self, _metadata: Value) -> BoxFuture<'_, Result<()>> {
         Box::pin(async { Ok(()) })
     }

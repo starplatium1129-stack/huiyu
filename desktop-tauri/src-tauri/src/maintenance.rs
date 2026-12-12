@@ -159,26 +159,45 @@ pub async fn prepare_update(app: &AppHandle) -> Result<String, String> {
     Ok(id)
 }
 
-/// The assistant has its own bundled window; ordinary editors stay sealed until
-/// normal restart, while the same save/drain handshake releases the runtime lease.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ResourceHandoff { Editors, Standalone, Recovery }
+
+fn resource_handoff<'a>(standalone: bool, pending: bool, labels: impl Iterator<Item = &'a str>) -> ResourceHandoff {
+    // Neither an empty snapshot nor a hidden editor proves an assistant-only launch.
+    if !labels.eq(["resource-assistant"]) { return ResourceHandoff::Editors; }
+    if pending { ResourceHandoff::Recovery }
+    else if standalone { ResourceHandoff::Standalone }
+    else { ResourceHandoff::Editors }
+}
+
+/// Only a standalone assistant has no editor to flush. A normal cold start
+/// still launches a gateway and needs its authenticated drain and exit proof.
 pub async fn prepare_resources(app: &AppHandle) -> Result<(), String> {
     let mut nonce = [0u8; 16];
     SystemRandom::new().fill(&mut nonce).map_err(|_| "MAINTENANCE_RANDOM")?;
     let id = nonce.iter().map(|byte| format!("{byte:02x}")).collect::<String>();
-    if crate::resource_assistant::recovery_pending(app)
-        && app.webview_windows().keys().all(|label| label == "resource-assistant") {
-        {
-            let host = app.state::<MaintenanceHost>(); let mut handoff = host.handoff.recover_lock();
-            if handoff.is_some() { return Err("MAINTENANCE_BUSY".into()); }
-            *handoff = Some(Handoff { id:id.clone(), phase:"draining", acknowledgements:BTreeMap::new() });
-        }
-        let gateway = app.state::<crate::gateway::GatewaySupervisor>();
-        if let Err(error) = gateway.maintenance_idle().await {
-            complete(app, &id, "blocked", &error); return Err(error);
-        }
-        return Ok(());
+    let standalone = std::env::args().any(|arg| arg == "--resource-assistant");
+    let route = || resource_handoff(standalone, crate::resource_assistant::recovery_pending(app),
+        app.webview_windows().keys().map(String::as_str));
+    let mode = route();
+    if mode == ResourceHandoff::Editors { return prepare_shutdown(app, &id).await; }
+    {
+        let host = app.state::<MaintenanceHost>(); let mut handoff = host.handoff.recover_lock();
+        if handoff.is_some() { return Err("MAINTENANCE_BUSY".into()); }
+        *handoff = Some(Handoff { id:id.clone(), phase:"draining", acknowledgements:BTreeMap::new() });
     }
-    prepare_shutdown(app, &id).await
+    // Recheck after sealing admission and after the asynchronous drain: a
+    // window already being built must never slip past the editor handshake.
+    if route() != mode {
+        complete(app, &id, "cancelled", "MAINTENANCE_UI_NOT_READY");
+        return Err("MAINTENANCE_UI_NOT_READY".into());
+    }
+    drain(app, &id, mode).await?;
+    if route() != mode {
+        complete(app, &id, "blocked", "MAINTENANCE_UI_NOT_READY");
+        return Err("MAINTENANCE_UI_NOT_READY".into());
+    }
+    Ok(())
 }
 
 pub fn update_failed(app: &AppHandle, id: &str) {
@@ -224,8 +243,16 @@ async fn prepare_shutdown(app: &AppHandle, id: &str) -> Result<(), String> {
         let mut handoff = host.handoff.recover_lock();
         handoff.as_mut().filter(|state| state.id == id).ok_or("MAINTENANCE_CANCELLED")?.phase = "draining";
     }
+    drain(app, id, ResourceHandoff::Editors).await
+}
+
+async fn drain(app: &AppHandle, id: &str, mode: ResourceHandoff) -> Result<(), String> {
     let Some(gateway) = app.try_state::<crate::gateway::GatewaySupervisor>() else { complete(app, id, "blocked", "MAINTENANCE_GATEWAY_MISSING"); return Err("MAINTENANCE_GATEWAY_MISSING".into()); };
-    if let Err(error) = gateway.maintenance_stop().await { complete(app, id, "blocked", &error); return Err(error); }
+    let stopped = match mode {
+        ResourceHandoff::Recovery => gateway.maintenance_idle().await,
+        ResourceHandoff::Standalone | ResourceHandoff::Editors => gateway.maintenance_stop().await,
+    };
+    if let Err(error) = stopped { complete(app, id, "blocked", &error); return Err(error); }
     // Stop admission stays closed until exit. A late stopped-event retry cannot
     // resurrect Live2D while the runtime drains or the OS tears down windows.
     let renderer_app = app.clone();
@@ -248,4 +275,23 @@ pub fn desktop_maintenance_ack(window: WebviewWindow, request_id: String, ok: bo
         *slot = Some(if ok { Ok(()) } else { Err(reason) });
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod resource_tests {
+    use super::{resource_handoff, ResourceHandoff::*};
+
+    #[test]
+    fn sole_assistant_is_not_an_editor_or_an_idle_gateway_receipt() {
+        let assistant = ["resource-assistant"];
+        assert_eq!(resource_handoff(true, false, assistant.into_iter()), Standalone);
+        assert_eq!(resource_handoff(false, true, assistant.into_iter()), Recovery);
+        assert_eq!(resource_handoff(false, false, assistant.into_iter()), Editors);
+        assert_eq!(resource_handoff(true, true, std::iter::empty()), Editors);
+        for label in ["atelier", "companion", "companion-chat", "unknown"] {
+            for pending in [false, true] {
+                assert_eq!(resource_handoff(true, pending, ["resource-assistant", label].into_iter()), Editors);
+            }
+        }
+    }
 }

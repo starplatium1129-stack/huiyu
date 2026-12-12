@@ -1,3 +1,4 @@
+import type { ChatHistoryWrite } from '@/storage/chatHistorySource'
 import { createMessageId } from '@/config/characters'
 import { captureChatConversations, chatBranchArchiveKey, emptyChatConversation } from '@/utils/chatArchive'
 import {
@@ -8,7 +9,7 @@ import { invalidateStorySummaryCoverage } from '@/utils/chatStorySummary'
 import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage, ChatState } from './chatStorageState'
 
-export function useChatBranches(state: ChatState, canWrite: () => boolean, refresh: () => boolean, save: (merge: boolean, char: string) => boolean | undefined,
+export function useChatBranches(state: ChatState, canWrite: () => boolean, refresh: () => boolean, save: (merge: boolean, char: string) => ChatHistoryWrite | undefined,
   copyArchive: (source: string, target: string, forkMessageId: string, followingMessageIds: string[]) => void) {
   const regenerations = new Map<string, { branch: string; history: ChatMessage[] }>()
   const conversation = (char: string) => state.conversations[char] ||= emptyChatConversation(state.histories[char] || [])
@@ -135,24 +136,26 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     }
     rollback(char, before); return false
   }
-  function attachMessageImage(char: string, branch: string, mid: string, image: CompanionChatImage): boolean {
-    if (!canWrite() || !Object.hasOwn(state.histories, char) || !refresh()) return false
+  function attachMessageImage(char: string, branch: string, mid: string, image: CompanionChatImage): ChatHistoryWrite | undefined {
+    if (!canWrite() || !Object.hasOwn(state.histories, char) || !refresh()) return
     const current = conversation(char)
     const isActive = current.activeId === branch
     const history = isActive ? state.histories[char] : current.branches.find(item => item.id === branch)?.messages
     const target = history?.find(message => message.mid === mid || message.variants?.some(variant => variant.mid === mid))
-    if (!target) return false
+    if (!target) return
     const variant = target.variants?.find(item => item.mid === mid)
     const existing = (target.mid === mid ? target.images : variant?.images) || []
-    if (existing.some(item => item.path === image.path || (image.imageId && item.imageId === image.imageId))) return true
+    if (existing.some(item => (image.taskId && item.taskId === image.taskId)
+      || item.path === image.path || (image.imageId && item.imageId === image.imageId))) return save(false, char)
     const before = snapshot(char)
     const images = [...existing, { ...image }].slice(-MAX_CHAT_DRAWINGS)
     if (target.mid === mid) target.images = images
     if (variant) variant.images = [...images]
     if (isActive) syncActiveBranch(char)
     bumpRevision(char)
-    if (save(false, char)) return true
-    rollback(char, before); return false
+    const written = save(false, char)
+    if (!written) rollback(char, before)
+    return written
   }
   function prepareRegeneration(char: string, mid: string): ChatMessage | null {
     if (!canWrite()) return null

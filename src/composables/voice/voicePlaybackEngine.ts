@@ -107,7 +107,9 @@ export function createVoicePlaybackEngine(options: {
   } = options
 
   let queue: QueuedClip[] = []
-  let playing = false
+  let current: QueuedClip | null = null
+  let replayToken: symbol | null = null
+  let replayTail: { last: ReplayClip; resolve: (ok: boolean) => void } | null = null
   let currentAudio: AudioWithSource | null = null
   let replayAudio: AudioWithSource | null = null
   let currentPcm: VoicePcmStream | null = null
@@ -153,9 +155,8 @@ export function createVoicePlaybackEngine(options: {
     audioContext = null; analyser = null; gainNode = null
   }
 
-  function isPlaying() { return playing }
-  function isPlayingOrQueued() { return Boolean(playing || queue.length) }
-  function isBusy() { return Boolean(playing || queue.length || replayAudio) }
+  function isPlaying() { return Boolean(current || replayToken) }
+  function isPlayingOrQueued() { return Boolean(isPlaying() || queue.length) }
 
   function observeStream(item: QueuedClip) {
     if (!item.stream || item.observed) return
@@ -167,7 +168,7 @@ export function createVoicePlaybackEngine(options: {
   }
 
   function prefetch() {
-    const next = playing ? queue[0] : undefined
+    const next = current ? queue[0] : undefined
     if (!next || next.speechText) return
     if (next.stream) { observeStream(next); return }
     if (!next.audio) { next.audio = createAudio(next.url); next.audio.load() }
@@ -246,11 +247,17 @@ export function createVoicePlaybackEngine(options: {
     pump(sess); prefetch()
   }
 
+  // A successful restart includes the queued suffix, not just the replayed prefix.
+  function settleReplayTail(ok: boolean, item?: QueuedClip) {
+    if (!replayTail || (ok && replayTail.last !== item?.recorded)) return
+    replayTail.resolve(ok); replayTail = null
+  }
+
   function pump(sess: number) {
-    if (playing || !queue.length || sess !== getSession()) return
+    if (isPlaying() || !queue.length || sess !== getSession()) return
     const item = queue.shift()
     if (!item) return
-    playing = true
+    current = item
     onSpeaking(false); onExpression('neutral'); stopLipSync()
     if (item.speechText) {
       const speech = playSystemSpeech({
@@ -259,7 +266,7 @@ export function createVoicePlaybackEngine(options: {
         language: item.speechLanguage || 'zh',
         volume,
         onStarted: () => {
-          if (sess === getSession()) {
+          if (sess === getSession() && current === item) {
             onExpression(item.emotion); onSpeaking(true, item.mid); onStatus('系统朗读中…')
           }
         },
@@ -269,8 +276,9 @@ export function createVoicePlaybackEngine(options: {
       cancelPlayback = speech.cancel
       onStatus('系统朗读中…'); notifyActivity()
       void speech.result.then(reason => {
-        if (sess !== getSession()) return
-        cancelPlayback = null; playing = false; stopLipSync()
+        if (sess !== getSession() || current !== item) return
+        cancelPlayback = null; current = null; stopLipSync()
+        settleReplayTail(reason === 'ended', item)
         if (reason === 'play-error') onError('系统朗读失败，可在控制室「语音配置」切换语音引擎。')
         if (!queue.length || reason !== 'ended') {
           onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '')
@@ -282,7 +290,7 @@ export function createVoicePlaybackEngine(options: {
     if (item.stream && audioContext && analyser) {
       const stream = item.stream
       let streamStarted = false
-      let degradedToFull = false
+      let degradedToFull = false, streamFailed = false
       currentPcm = stream; observeStream(item)
       cancelPlayback = () => stream.cancel()
       onStatus('语音合成中…'); notifyActivity()
@@ -306,11 +314,13 @@ export function createVoicePlaybackEngine(options: {
         if (item.recorded && !item.recorded.url && messageAudio.get(item.mid)?.includes(item.recorded)) {
           item.recorded.url = item.url
         }
+        streamFailed = true
         onError('一句配音失败：' + voiceErrorMessage(e))
       })
         .finally(() => {
           if (sess !== getSession() || currentPcm !== stream) return
-          currentPcm = null; playing = false; cancelPlayback = null
+          currentPcm = null; current = null; cancelPlayback = null
+          if (!degradedToFull) settleReplayTail(!streamFailed, item)
           if (!queue.length && !degradedToFull) { onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '') }
           pump(sess); prefetch(); notifyActivity()
         })
@@ -331,13 +341,14 @@ export function createVoicePlaybackEngine(options: {
     void playback.result.then(reason => {
       if (sess !== getSession() || currentAudio !== audio) return
       cancelPlayback = null
-      currentAudio = null; playing = false; stopLipSync()
+      currentAudio = null; current = null; stopLipSync()
       // Only a loading/network failure gets one retry. An interrupted sentence
       // that already started must never be synthesized and spoken from the top.
       if (reason === 'load-error' && item.retryLeft !== 0) {
         onStatus('语音加载失败，重试…')
         queue.unshift({ ...item, audio: undefined, retryLeft: (item.retryLeft ?? 1) - 1 })
       } else {
+        settleReplayTail(reason === 'ended', item)
         const message = playbackError(reason)
         if (message) onError(message)
         if (!queue.length || reason !== 'ended') {
@@ -348,13 +359,29 @@ export function createVoicePlaybackEngine(options: {
     })
   }
 
-  async function playMessage(mid: string): Promise<boolean> {
-    const clips = (messageAudio.get(mid) || []).filter(clip => Boolean(clip.url || clip.speechText))
+  async function playMessage(mid: string, resumeTurn = false): Promise<boolean> {
+    const recorded = messageAudio.get(mid)
+    if (!recorded || !hasAudio(mid)) return false
+    // Replay only the admitted prefix. A prefetched sentence may already have
+    // a blob, but it still belongs to the live queue, as do later translations.
+    const waiting = resumeTurn && queue[0]?.recorded
+    const end = waiting ? recorded.indexOf(waiting) : recorded.length
+    if (end <= 0) return false
+    if (resumeTurn && current?.mid === mid && current.stream && current.recorded && !current.recorded.url) {
+      // A user-requested restart may retry the current sentence, never its partial PCM.
+      current.recorded.url = current.url
+    }
+    const clips = recorded.slice(0, end).filter(clip => Boolean(clip.url || clip.speechText))
     if (!clips.length) return false
-    stopForReplay(); ensureAudioContext()
-    const rs = getSession(); let succeeded = true
+    if (resumeTurn) interruptPlayback()
+    else stopForReplay()
+    ensureAudioContext()
+    const rs = getSession(), token = Symbol()
+    replayToken = token
+    const ownsReplay = () => replayToken === token && rs === getSession()
+    let succeeded = true
     for (const clip of clips) {
-      if (rs !== getSession()) return false
+      if (!ownsReplay()) return false
       if (clip.speechText) {
         onSpeaking(false); onExpression('neutral'); stopLipSync(); onStatus('重播系统朗读…'); notifyActivity()
         const speech = playSystemSpeech({
@@ -363,7 +390,7 @@ export function createVoicePlaybackEngine(options: {
           language: clip.speechLanguage || 'zh',
           volume,
           onStarted: () => {
-            if (rs === getSession()) {
+            if (ownsReplay()) {
               onExpression(clip.emotion || 'neutral'); onSpeaking(true, mid); onStatus('重播中…')
             }
           },
@@ -372,7 +399,7 @@ export function createVoicePlaybackEngine(options: {
         })
         cancelReplay = speech.cancel
         const reason = await speech.result
-        if (rs !== getSession()) return false
+        if (!ownsReplay()) return false
         cancelReplay = null
         if (reason !== 'ended') { succeeded = false; if (reason === 'play-error') onError('系统朗读失败。'); break }
         continue
@@ -384,18 +411,23 @@ export function createVoicePlaybackEngine(options: {
       replayAudio = audio; attachAnalyser(audio)
       onSpeaking(false); onExpression('neutral'); stopLipSync(); onStatus('正在加载重播语音…'); notifyActivity()
       const playback = playVoiceAudio(audio, {
-        onStarted: () => { if (rs === getSession() && replayAudio === audio) { onExpression(clip.emotion || 'neutral'); onSpeaking(true, mid); onStatus('重播中…'); startLipSync() } },
-        onSlow: () => { if (rs === getSession() && replayAudio === audio) onStatus('重播语音加载较慢，继续等待…') },
+        onStarted: () => { if (ownsReplay() && replayAudio === audio) { onExpression(clip.emotion || 'neutral'); onSpeaking(true, mid); onStatus('重播中…'); startLipSync() } },
+        onSlow: () => { if (ownsReplay() && replayAudio === audio) onStatus('重播语音加载较慢，继续等待…') },
         onCleanup: release,
       })
       cancelReplay = playback.cancel
       const reason = await playback.result
-      if (rs !== getSession()) return false
+      if (!ownsReplay()) return false
       if (replayAudio === audio) { replayAudio = null; cancelReplay = null }
       if (reason !== 'ended') { succeeded = false; const message = playbackError(reason); if (message) onError(message); break }
     }
-    if (rs === getSession()) { replayAudio = null; onSpeaking(false, mid); onExpression('neutral'); onStatus(''); stopLipSync(); notifyActivity() }
-    return succeeded && rs === getSession()
+    if (!ownsReplay()) return false
+    replayToken = null; replayAudio = null; onSpeaking(false, mid); onExpression('neutral')
+    onStatus(hasPending() ? '语音合成中…' : ''); stopLipSync()
+    const last = queue.at(-1)?.recorded
+    const result = succeeded && last ? new Promise<boolean>(resolve => { replayTail = { last, resolve } }) : succeeded
+    pump(rs); prefetch(); notifyActivity()
+    return result
   }
 
   function hasAudio(mid: string) { return Boolean(messageAudio.get(mid)?.some(clip => Boolean(clip.url || clip.speechText))) }
@@ -404,18 +436,23 @@ export function createVoicePlaybackEngine(options: {
     mids.forEach(mid => { const c = messageAudio.get(mid) || []; c.forEach(cl => replayCache.remove(cl)); messageAudio.delete(mid) })
   }
 
-  function stopPlayback(opts: { preserveMessageAudio?: boolean; silent?: boolean } = {}) {
+  function interruptPlayback() {
+    replayToken = null; settleReplayTail(false)
     cancelPlayback?.(); cancelPlayback = null
     cancelReplay?.(); cancelReplay = null
     cancelSystemSpeech()
+    if (currentAudio) { currentAudio.pause(); removeAudioSource(currentAudio); currentAudio.removeAttribute('src') }
+    if (replayAudio) { replayAudio.pause(); removeAudioSource(replayAudio); replayAudio.removeAttribute('src') }
+    currentPcm = null; currentAudio = null; replayAudio = null; current = null; stopLipSync()
+    onSpeaking(false); onExpression('neutral')
+  }
+
+  function stopPlayback(opts: { preserveMessageAudio?: boolean; silent?: boolean } = {}) {
+    interruptPlayback()
     queue.forEach(it => {
       it.stream?.cancel()
       if (it.audio) { it.audio.pause(); it.audio.removeAttribute('src'); it.audio.load() }
     }); queue = []
-    if (currentAudio) { currentAudio.pause(); removeAudioSource(currentAudio); currentAudio.removeAttribute('src') }
-    if (replayAudio) { replayAudio.pause(); removeAudioSource(replayAudio); replayAudio.removeAttribute('src') }
-    currentPcm = null; currentAudio = null; replayAudio = null; playing = false; stopLipSync()
-    onSpeaking(false); onExpression('neutral')
     if (!opts.silent) onStatus('')
     if (!opts.preserveMessageAudio) clearMessages([...messageAudio.keys()])
   }
@@ -429,7 +466,7 @@ export function createVoicePlaybackEngine(options: {
     ensureAudioContext,
     isPlaying,
     isPlayingOrQueued,
-    isBusy,
+    isBusy: isPlayingOrQueued,
     enqueueSynthesized,
     playMessage,
     hasAudio,

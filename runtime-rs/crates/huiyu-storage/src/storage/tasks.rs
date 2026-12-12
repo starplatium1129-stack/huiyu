@@ -166,6 +166,9 @@ pub(super) fn execute_command(
             expected_revision,
             patch: change,
         } => Ok(patch_record(c, principal, &task_id, expected_revision, *change)?.into_value()?),
+        TaskCommand::ResumeNative { task_id, expected_revision } => {
+            accept::resume_native(c, principal, &task_id, expected_revision)
+        }
         TaskCommand::Cancel { request_key } => cancel(c, principal, &request_key),
         TaskCommand::RetireWebui { task_id } => resolve_webui(c, principal, &task_id, None),
         TaskCommand::ResolveWebui {

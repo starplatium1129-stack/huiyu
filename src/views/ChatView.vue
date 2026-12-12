@@ -109,7 +109,7 @@
           </aside>
         </template>
       </Suspense>
-      <section class="conversation-card" :class="{ 'has-room-bg': Boolean(roomBackground.imageUrl.value) }" data-route-arrive v-content-motion:up="activeChar" :aria-label="immersive ? '当前对话' : '完整对话'">
+      <section ref="conversationCard" class="conversation-card" :class="{ 'has-room-bg': Boolean(roomBackground.imageUrl.value) }" data-route-arrive v-content-motion:up="activeChar" :aria-label="immersive ? '当前对话' : '完整对话'">
         <div
           v-if="roomBackground.imageUrl.value"
           class="room-bg-layer"
@@ -132,16 +132,17 @@
             </div>
           </div>
           <div class="room-chat-actions">
-            <StudioTooltip content="RP 预设与参数"><button class="btn btn-ghost room-rp-trigger" type="button" aria-label="RP 预设与参数" :aria-pressed="roomPanel === 'rp' || rpActive" @click="openRoomPanel('rp')"><ArchiveIcon name="wand" /></button></StudioTooltip>
+            <StudioTooltip v-if="!compactHeader" content="RP 预设与参数"><button class="btn btn-ghost room-rp-trigger" type="button" aria-label="RP 预设与参数" :aria-pressed="roomPanel === 'rp' || rpActive" @click="openRoomPanel('rp')"><ArchiveIcon name="wand" /></button></StudioTooltip>
             <StudioTooltip :content="immersive ? '展开对话' : '专注陪伴'"><button class="btn btn-ghost" type="button" :aria-label="immersive ? '展开对话' : '专注陪伴'" :aria-pressed="immersive" @click="toggleImmersive"><ArchiveIcon :name="immersive ? 'chat' : 'moon'" /></button></StudioTooltip>
-            <StudioTooltip :content="clearLabel"><button class="btn btn-ghost" type="button" :aria-label="clearLabel" :aria-busy="clearBusy" :disabled="busy || storyBusy || chatMutationBusy" @click="clearCharacterConversation"><ArchiveIcon name="broom" /></button></StudioTooltip>
-            <StudioTooltip v-if="isLocalHost" content="回放 / 成册">
+            <StudioTooltip v-if="!compactHeader" :content="clearLabel"><button class="btn btn-ghost" type="button" :aria-label="clearLabel" :aria-busy="clearBusy" :disabled="busy || storyBusy || chatMutationBusy" @click="clearCharacterConversation"><ArchiveIcon name="broom" /></button></StudioTooltip>
+            <StudioTooltip v-if="isLocalHost && !compactHeader" content="回放 / 成册">
               <button type="button" class="btn btn-ghost" aria-label="回放 / 成册" aria-haspopup="dialog"
                 :disabled="busy || storyBusy || chatMutationBusy" @click="openStoryReplay"><ArchiveIcon name="book" /></button>
             </StudioTooltip>
             <StudioTooltip content="聊天设置"><button class="btn btn-ghost chat-settings-trigger" type="button" aria-label="聊天设置" @click="openRoomPanel('settings')"><ArchiveIcon name="gear" /></button></StudioTooltip>
             <Suspense>
-              <ChatActionsMenu :can-import="isLocalHost" :import-disabled="cardImportLocked" @import-card="cardFile?.click()" @clear-all="clearAllMemory" @toggle-archive="openRoomPanel('archive')" @toggle-memory="openRoomPanel('memory')" @toggle-profile="openRoomPanel('profile')" @toggle-rp="openRoomPanel('rp')" @toggle-cards="openRoomPanel('cards')" @toggle-lorebooks="openRoomPanel('lorebooks')" />
+              <ChatActionsMenu :compact="compactHeader" :clear-label="clearLabel" :mutation-disabled="busy || storyBusy || chatMutationBusy"
+                @clear-room="clearCharacterConversation" @replay="openStoryReplay" :can-import="isLocalHost" :import-disabled="cardImportLocked" @import-card="cardFile?.click()" @clear-all="clearAllMemory" @toggle-archive="openRoomPanel('archive')" @toggle-memory="openRoomPanel('memory')" @toggle-profile="openRoomPanel('profile')" @toggle-rp="openRoomPanel('rp')" @toggle-cards="openRoomPanel('cards')" @toggle-lorebooks="openRoomPanel('lorebooks')" />
               <template #fallback><button class="btn btn-ghost" type="button" aria-label="正在准备更多聊天操作" aria-busy="true" disabled><ArchiveIcon name="menu" /></button></template>
             </Suspense>
           </div>
@@ -164,53 +165,60 @@
           <button v-else-if="chatProvider === 'strata'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">管理本地千问</button>
           <button v-else class="btn btn-primary btn-sm" type="button" @click="apiSettingsOpen = true; openRoomPanel('settings')">选择模型</button>
         </div>
-        <div v-if="!immersive" class="chat-list" :class="{ 'is-following': !showLatest }" ref="chatListRef" role="log" aria-live="off" :aria-busy="busy" aria-label="对话记录">
-          <div v-if="!currentMessages.length" class="chat-empty">
-            <div class="room-welcome-art" aria-hidden="true"><RuntimeImage class="room-empty-avatar" :src="avatar" alt="" /></div>
-            <h2 class="room-empty-title">和{{ currentCharacter.name }}聊一会儿</h2>
-            <div class="chat-empty-greeting">
-              <ChatMessageText :text="selectedGreeting" :regex-rules="rpSettings.rpState.value.regexRules" />
+        <div v-if="!immersive" class="chat-list" :class="{ 'is-following': !showLatest }" ref="chatListRef" role="log"
+          tabindex="0" :aria-keyshortcuts="currentMessages.length ? 'End' : undefined" @keydown.end.exact.self="onHistoryEnd" aria-live="off" :aria-busy="busy" aria-label="对话记录">
+          <div ref="historyContent" class="room-messages">
+            <div v-if="!currentMessages.length" class="chat-empty">
+              <div class="room-welcome-art" aria-hidden="true"><RuntimeImage class="room-empty-avatar" :src="avatar" alt="" /></div>
+              <h2 class="room-empty-title">和{{ currentCharacter.name }}聊一会儿</h2>
+              <div class="chat-empty-greeting">
+                <ChatMessageText :text="selectedGreeting" :regex-rules="rpSettings.rpState.value.regexRules" />
+              </div>
+              <div v-if="currentGreetings.length > 1" class="room-greeting-switcher" role="group" aria-label="切换开场白">
+                <button type="button" class="btn btn-ghost btn-sm" aria-label="上一条开场白" @click="cycleGreeting(-1)">
+                  <ArchiveIcon class="room-greeting-prev" name="chevron-down" /><span>上一条</span>
+                </button>
+                <span class="room-greeting-count">{{ greetingIndex + 1 }} / {{ currentGreetings.length }}</span>
+                <button type="button" class="btn btn-ghost btn-sm" aria-label="下一条开场白" @click="cycleGreeting(1)">
+                  <span>下一条</span><ArchiveIcon class="room-greeting-next" name="chevron-down" />
+                </button>
+              </div>
+              <div class="chat-starters" role="group" aria-label="对话开场建议">
+                <button v-for="starter in currentCharacter.starters" :key="starter" class="room-starter" type="button" @click="chooseStarter(starter)">
+                  <span class="room-starter-copy">{{ starter }}</span><ArchiveIcon class="room-starter-arrow" name="chevron-down" />
+                </button>
+              </div>
             </div>
-            <div v-if="currentGreetings.length > 1" class="room-greeting-switcher" role="group" aria-label="切换开场白">
-              <button type="button" class="btn btn-ghost btn-sm" aria-label="上一条开场白" @click="cycleGreeting(-1)">
-                <ArchiveIcon class="room-greeting-prev" name="chevron-down" /><span>上一条</span>
-              </button>
-              <span class="room-greeting-count">{{ greetingIndex + 1 }} / {{ currentGreetings.length }}</span>
-              <button type="button" class="btn btn-ghost btn-sm" aria-label="下一条开场白" @click="cycleGreeting(1)">
-                <span>下一条</span><ArchiveIcon class="room-greeting-next" name="chevron-down" />
-              </button>
-            </div>
-            <div class="chat-starters" role="group" aria-label="对话开场建议">
-              <button v-for="starter in currentCharacter.starters" :key="starter" class="room-starter" type="button" @click="chooseStarter(starter)">
-                <span class="room-starter-copy">{{ starter }}</span><ArchiveIcon class="room-starter-arrow" name="chevron-down" />
-              </button>
-            </div>
+            <button v-if="hasEarlier" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadEarlier">更早消息</button>
+            <ChatMessageRow v-for="msg in visibleMessages" tabindex="-1" :key="msg.replyId || msg.mid" :message="msg" :avatar="avatar"
+              role="group" :aria-label="msg.role === 'user' ? '你的消息' : `${currentCharacter.name}的回复`"
+              :chibi="Boolean(companionChatAvatars[activeChar])" :streaming="msg.mid === streamingMid" :playing="msg.mid === playingMid"
+              :arrival="arrivingMessages.has(msg.mid)" :activity="msg.mid === streamingMid ? activityText : undefined"
+              :remembered="Boolean(msg.mid && messageRemembered(msg.mid))" :has-audio="voice.hasAudio"
+              :can-regenerate="chatReady && canRegenerateMessage(msg.mid)"
+              :can-continue="chatReady && msg.role === 'assistant' && Boolean(msg.content.trim()) && msg === lastMessage"
+              :can-edit="Boolean(msg.content)" :can-illustrate="isLocalHost && (!illustrateStatus || illustratingMid === msg.mid)"
+              :illustrating="illustratingMid === msg.mid" :can-delete="true" :can-truncate="true"
+              :disable-bubble-split="rpSettings.activePreset.value.disableBubbleSplit"
+              :regex-rules="rpSettings.rpState.value.regexRules"
+              :story-disabled="busy || storyBusy || chatMutationBusy || storage.writeBlocked.value"
+              @quote="quoteMessage" @copy="copyMessage" @remember="rememberMessage" @play="voice.playMessage($event)"
+              @regenerate="handleStoryAction({ kind: 'regenerate', messageId: msg.mid })"
+              @continue="handleStoryAction({ kind: 'continue', messageId: msg.mid })"
+              @edit="(messageId, content) => handleStoryAction({ kind: 'edit', messageId, content })"
+              @illustrate="illustrateMessage"
+              @delete="handleStoryAction({ kind: 'delete', messageId: msg.mid })"
+              @truncate="handleStoryAction({ kind: 'truncate', messageId: msg.mid })"
+              @fork="handleStoryAction({ kind: 'fork', messageId: msg.mid })"
+              @select-variant="handleStoryAction({ kind: 'select-variant', messageId: msg.mid, variantId: $event })" />
+            <button v-if="hasLater" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadLater">后续消息</button>
           </div>
-          <button v-if="hasEarlier" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadEarlier">更早消息</button>
-          <ChatMessageRow v-for="msg in visibleMessages" tabindex="-1" :key="msg.replyId || msg.mid" :message="msg" :avatar="avatar"
-            role="group" :aria-label="msg.role === 'user' ? '你的消息' : `${currentCharacter.name}的回复`"
-            :chibi="Boolean(companionChatAvatars[activeChar])" :streaming="msg.mid === streamingMid" :playing="msg.mid === playingMid"
-            :arrival="arrivingMessages.has(msg.mid)" :activity="msg.mid === streamingMid ? activityText : undefined"
-            :remembered="Boolean(msg.mid && messageRemembered(msg.mid))" :has-audio="voice.hasAudio"
-            :can-regenerate="chatReady && canRegenerateMessage(msg.mid)"
-            :can-continue="chatReady && msg.role === 'assistant' && Boolean(msg.content.trim()) && msg === lastMessage"
-            :can-edit="Boolean(msg.content)" :can-illustrate="isLocalHost && (!illustrateStatus || illustratingMid === msg.mid)"
-            :illustrating="illustratingMid === msg.mid" :can-delete="true" :can-truncate="true"
-            :disable-bubble-split="rpSettings.activePreset.value.disableBubbleSplit"
-            :regex-rules="rpSettings.rpState.value.regexRules"
-            :story-disabled="busy || storyBusy || chatMutationBusy || storage.writeBlocked.value"
-            @copy="copyMessage" @remember="rememberMessage" @play="voice.playMessage($event)"
-            @regenerate="handleStoryAction({ kind: 'regenerate', messageId: msg.mid })"
-            @continue="handleStoryAction({ kind: 'continue', messageId: msg.mid })"
-            @edit="(messageId, content) => handleStoryAction({ kind: 'edit', messageId, content })"
-            @illustrate="illustrateMessage"
-            @delete="handleStoryAction({ kind: 'delete', messageId: msg.mid })"
-            @truncate="handleStoryAction({ kind: 'truncate', messageId: msg.mid })"
-            @fork="handleStoryAction({ kind: 'fork', messageId: msg.mid })"
-            @select-variant="handleStoryAction({ kind: 'select-variant', messageId: msg.mid, variantId: $event })" />
-          <button v-if="hasLater" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadLater">后续消息</button>
         </div>
-        <button v-if="!immersive && showLatest" class="room-latest btn btn-ghost" type="button" @click="latest">最新消息</button>
+        <div v-if="!immersive && currentMessages.length && showLatest" class="room-jump">
+          <button class="room-latest" type="button" :aria-label="hasNewReply ? '有新回复，回到最新消息' : '回到最新消息'" @click="jumpToLatest">
+            <span v-if="hasNewReply">有新回复</span><ArchiveIcon name="chevron-down" />
+          </button>
+        </div>
         <div v-if="immersive" class="room-current-line" role="log" aria-live="off" :aria-busy="busy" aria-label="最近一句回复"><p>{{ currentLine }}</p></div>
         <div v-if="activityText && (immersive || speechSessionActive || !busy || lastAssistantMessage?.content || lastAssistantMessage?.drawingBatchId || !lastAssistantMessage)" class="room-chat-activity">
           <ChatTurnIndicator :label="activityText" :animated="busy" />
@@ -282,7 +290,7 @@ import { useRoute } from 'vue-router'
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, provide, ref, watch } from 'vue'
 import { takeStudioRoomHandoff, type StudioRoomHandoff } from '@/utils/studioLiveBridge'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { useTextareaAutosize } from '@vueuse/core'
+import { useResizeObserver, useTextareaAutosize } from '@vueuse/core'
 import { useCharacterRoomSession } from '@/composables/chat/useCharacterRoomSession'
 import { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'
 import type { CompanionChatImage } from '@/types/companion'
@@ -488,7 +496,12 @@ const {
 })
 const immersive = ref(false)
 const presentationSuspended = useRoomPresentation('room')
-const { visibleMessages, hasEarlier, hasLater, paging, showLatest, latest, loadEarlier, loadLater } = useChatHistoryWindow(chatListRef, currentMessages, computed(() => `${activeChar.value}:${branchId.value}`))
+const conversationCard = ref<HTMLElement>()
+const compactHeader = ref(false)
+useResizeObserver(conversationCard, ([entry]) => { compactHeader.value = entry.contentRect.width < 560 })
+const {
+  visibleMessages, hasEarlier, hasLater, paging, showLatest, latest, loadEarlier, loadLater, historyContent, hasNewReply, jumpToLatest,
+} = useChatHistoryWindow(chatListRef, currentMessages, computed(() => `${activeChar.value}:${branchId.value}`), streamingMid)
 const arrivingMessages = useChatMessageArrival(() => currentMessages.value, () => `${activeChar.value}:${branchId.value}`, () => busy.value)
 const currentLine = computed(() => {
   const reply = lastAssistantMessage.value
@@ -496,6 +509,27 @@ const currentLine = computed(() => {
 })
 function chooseStarter(text: string) { useStarter(text); void nextTick(() => inputRef.value?.focus()) }
 function toggleImmersive() { immersive.value = !immersive.value; if (!immersive.value) void latest() }
+function onHistoryEnd(event: KeyboardEvent) {
+  if (!currentMessages.value.length) return
+  event.preventDefault()
+  jumpToLatest()
+}
+function quoteMessage(text: string) {
+  const input = inputRef.value
+  if (!input) return
+  if (!text) { setError('这条消息没有可引用的正文。', 'info'); return }
+  const chars = Array.from(text)
+  const excerpt = chars.length > 140 ? chars.slice(0, 140).join('') + '…' : text
+  const next = `> ${excerpt}\n\n${inputText.value}`
+  if (next.length > input.maxLength) { setError('输入内容已接近上限，未添加引用。', 'info'); return }
+  inputText.value = next
+  onInputChange()
+  void nextTick(() => {
+    if (!input.isConnected || inputText.value !== next) return
+    input.focus({ preventScroll: true })
+    input.setSelectionRange(next.length, next.length)
+  })
+}
 async function copyMessage(content: string) {
   if (await copyText(content)) setError('已复制', 'info', 1800)
   else setError('复制失败，可以选中文字后复制。', 'warning')

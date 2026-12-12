@@ -15,7 +15,7 @@ import {
   streamErrorMessage,
 } from '../../utils/stream.ts'
 import type { ChatMessage, ChatProvider } from './chatStorageState'
-import { MAX_CHAT_DRAWINGS, parseCompanionChatImages } from '@/utils/chatStorageSchema'
+import { parseCompanionChatImages } from '@/utils/chatStorageSchema'
 import type { CompanionChatSendOptions } from '@/types/companion'
 import type { CompanionToolContext } from './companionChatTools'
 import { abortableTask } from '@/utils/abortableTask'
@@ -549,7 +549,7 @@ export async function executeChatToolRound(params: {
       ...(call.thoughtSignature ? { extra_content: { google: { thought_signature: call.thoughtSignature } } } : {}),
     })),
   })
-  const { executeSerializedCompanionChatTool, retainCompanionImageMessage } = await abortableTask(
+  const { executeSerializedCompanionChatTool, appendCompanionImages, retainCompanionImageMessage } = await abortableTask(
     () => import('./companionChatTools'),
     controller.signal,
   )
@@ -568,16 +568,14 @@ export async function executeChatToolRound(params: {
     checkCurrent()
     if (call.name !== 'search_web') usedTools.add(call.name)
     const images = parseCompanionChatImages(result.images ?? (result.image ? [result.image] : []))
-    if (images.length) {
-      const existing = turn.assistant.images || []
-      const added = images.filter(image => !existing.some(item => item.taskId === image.taskId && item.path === image.path))
-      if (added.length) {
-        turn.assistant.images = [...existing, ...added].slice(-MAX_CHAT_DRAWINGS)
-        if (!turn.assistant.content.trim() && !turn.assistant.drawingBatchId) turn.assistant.content = result.output
-      }
+    if (images.length && appendCompanionImages(turn, images) && !turn.assistant.content.trim() && !turn.assistant.drawingBatchId) {
+      turn.assistant.content = result.output
     }
     if (images.length || result.drawingBatchId) {
-      await retainCompanionImageMessage(options.storage, result.image?.taskId, result.drawingBatchId)
+      await retainCompanionImageMessage(options.storage.saveMessages(turn.characterId), {
+        characterId: turn.characterId, branch: turn.branch, checkCurrent, images,
+        taskId: result.image?.taskId, batchId: result.drawingBatchId,
+      })
       checkCurrent()
     }
     roundMessages.push({ role: 'tool', tool_call_id: call.id, content: call.name === 'search_web' ? result.output : result.output.slice(0, 60000) })

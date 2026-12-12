@@ -3,7 +3,7 @@ import { invokeHost, hostApi } from './hostApi'
 interface OfflinePreview {
   releaseId: string; packageMode: 'full' | 'delta'; baseReleaseId?: string
   files: number; bytes: number; runtimeRoot: string; trustedSource: string
-  sourceType?: 'directory'; directoryRoot?: string
+  sourceType?: 'directory'; directoryRoot?: string; recoveryRequired?: boolean
 }
 export interface OfflineInstallState {
   stage: 'idle' | 'checking' | 'ready' | 'preparing' | 'installing' | 'completed' | 'cancelled' | 'failed'
@@ -26,6 +26,7 @@ export async function readResourceAssistant(): Promise<OfflineInstallState> {
   if (value.preview !== null && (!object(value.preview) || typeof value.preview.releaseId !== 'string'
     || !['full', 'delta'].includes(String(value.preview.packageMode)) || !count(value.preview.files) || !count(value.preview.bytes)
     || typeof value.preview.runtimeRoot !== 'string' || typeof value.preview.trustedSource !== 'string'
+    || !(value.preview.recoveryRequired === undefined || typeof value.preview.recoveryRequired === 'boolean')
     || !(value.preview.sourceType === undefined || value.preview.sourceType === 'directory')
     || !(value.preview.directoryRoot === undefined || typeof value.preview.directoryRoot === 'string'))) throw new Error('资源包信息不完整，请重新选择。')
   if (value.result !== null && (!object(value.result) || typeof value.result.releaseId !== 'string'

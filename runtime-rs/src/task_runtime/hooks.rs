@@ -132,6 +132,28 @@ impl ExecutionHooks for Hooks {
             Ok(())
         })
     }
+    fn native_worker(&self, id: String, pid: u32) -> BoxFuture<'_, Result<()>> {
+        Box::pin(async move {
+            let task = TaskRuntime::get(&self.storage, &self.principal, &self.id).await?;
+            if !matches!(providers::ProviderRoute::from(task.kind), providers::ProviderRoute::Image(_)) {
+                return Ok(());
+            }
+            if task.submission_intent_at.is_none() || task.upstream_settled
+                || task.cancel_requested_at.is_some()
+                || task.native_queue_epoch() != Some(self.storage.runtime_epoch())
+                || native_recovery::gateway(&task) != Some(id.as_str())
+            {
+                return Err(ApiError::new(409, "TASK_RESUME_UNSAFE", "无法核对本机任务的进程归属"));
+            }
+            if let Some(owner) = task.metadata.get("nativeTaskProof") {
+                self.execution_metadata(json!({"nativeWorker":{
+                    "owner":owner,"job":id,"epoch":task.native_queue_epoch(),
+                    "pid":pid,"gatewayPid":std::process::id(),"boot":native_recovery::boot_marker(),
+                }})).await?;
+            }
+            Ok(())
+        })
+    }
     fn execution_metadata(&self, value: Value) -> BoxFuture<'_, Result<()>> {
         Box::pin(async move {
             patch(&self.storage, &self.principal, &self.id, TaskPatch {
