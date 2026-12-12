@@ -136,6 +136,14 @@ async fn perform(
             "Workspace session no longer matches this workspace",
         ));
     }
+    if let [owner, action] = path.as_slice()
+        && owner == "storage-diagnostics"
+    {
+        if !crate::security::is_direct_local(headers, peer.ip()) {
+            return Err(ApiError::new(403, "LOCAL_ONLY", "存储诊断仅供本机工作区使用"));
+        }
+        return crate::control::storage_diagnostics::perform(state, &storage, &session, method, action, &body).await;
+    }
     if path.first().is_some_and(|part| part == "companion-channels") {
         if !crate::security::is_direct_local(headers, peer.ip()) {
             return Err(ApiError::new(403, "LOCAL_ONLY", "桌宠消息连接仅供本机设置"));
@@ -158,10 +166,15 @@ async fn perform(
         && matches!(*method, Method::GET | Method::HEAD)
     {
         commands::text(&json!(&path[1]))?;
+        let version = query.get("v").map(String::as_str);
+        if let Some(tier) = query.get("tier") {
+            let tier = crate::storage::ThumbnailTier::parse(tier)?;
+            return media::thumbnail(&storage, headers, method, &path[1], tier, version).await;
+        }
         let width = query.get("width").map(|value| value.parse::<u64>()
             .map_err(|_| ApiError::invalid("Invalid derivative width"))).transpose()?;
         return media::derivative(
-            &storage, headers, method, &path[1], width, query.get("v").map(String::as_str),
+            &storage, headers, method, &path[1], width, version,
         ).await;
     }
     if path == ["video-images"] && method == Method::POST {

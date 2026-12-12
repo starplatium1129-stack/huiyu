@@ -1,6 +1,11 @@
 <template>
   <article class="chat-page room-surface" :class="{ 'room-immersive': immersive }" :data-character="activeChar" @dragover="cardImport.dragOver" @drop="dropRoomFiles">
     <h1 class="sr-only">角色聊天</h1>
+    <StoryAlbumDialog v-if="storyReplayMounted" v-model:open="storyReplayOpen" :messages="currentMessages"
+      :character-id="activeChar" :character-name="currentCharacter.name" :branch-id="branchId"
+      :user-name="userProfile.callName || '你'" :portrait="currentCharacter.image || avatar"
+      :background="roomBackground.entry.value?.enabled ? roomBackground.entry.value.image : undefined"
+      :background-url="roomBackground.imageUrl.value" :cached-audio="voice.cachedAudio" />
     <input v-if="isLocalHost" ref="cardFile" type="file" accept=".json,.png" multiple hidden @change="cardImport.choose" />
     <Teleport to="body">
       <dialog ref="roomPanelDialog" class="room-tools-dialog" :aria-label="roomPanel ? roomPanelLabels[roomPanel] : undefined"
@@ -130,6 +135,10 @@
             <StudioTooltip content="RP 预设与参数"><button class="btn btn-ghost room-rp-trigger" type="button" aria-label="RP 预设与参数" :aria-pressed="roomPanel === 'rp' || rpActive" @click="openRoomPanel('rp')"><ArchiveIcon name="wand" /></button></StudioTooltip>
             <StudioTooltip :content="immersive ? '展开对话' : '专注陪伴'"><button class="btn btn-ghost" type="button" :aria-label="immersive ? '展开对话' : '专注陪伴'" :aria-pressed="immersive" @click="toggleImmersive"><ArchiveIcon :name="immersive ? 'chat' : 'moon'" /></button></StudioTooltip>
             <StudioTooltip :content="clearLabel"><button class="btn btn-ghost" type="button" :aria-label="clearLabel" :aria-busy="clearBusy" :disabled="busy || storyBusy || chatMutationBusy" @click="clearCharacterConversation"><ArchiveIcon name="broom" /></button></StudioTooltip>
+            <StudioTooltip v-if="isLocalHost" content="回放 / 成册">
+              <button type="button" class="btn btn-ghost" aria-label="回放 / 成册" aria-haspopup="dialog"
+                :disabled="busy || storyBusy || chatMutationBusy" @click="openStoryReplay"><ArchiveIcon name="book" /></button>
+            </StudioTooltip>
             <StudioTooltip content="聊天设置"><button class="btn btn-ghost chat-settings-trigger" type="button" aria-label="聊天设置" @click="openRoomPanel('settings')"><ArchiveIcon name="gear" /></button></StudioTooltip>
             <Suspense>
               <ChatActionsMenu :can-import="isLocalHost" :import-disabled="cardImportLocked" @import-card="cardFile?.click()" @clear-all="clearAllMemory" @toggle-archive="openRoomPanel('archive')" @toggle-memory="openRoomPanel('memory')" @toggle-profile="openRoomPanel('profile')" @toggle-rp="openRoomPanel('rp')" @toggle-cards="openRoomPanel('cards')" @toggle-lorebooks="openRoomPanel('lorebooks')" />
@@ -301,6 +310,7 @@ import {
 
 const CompanionCharacterPicker = defineAsyncComponent(() => import('@/components/CompanionCharacterPicker.vue'))
 const ChatCardPortrait = defineAsyncComponent(() => import('@/components/ChatCardPortrait.vue'))
+const StoryAlbumDialog = defineAsyncComponent(() => import('@/components/story/StoryAlbumDialog.vue'))
 const ChatStoryPicker = defineAsyncComponent(() => import('@/components/ChatStoryPicker.vue'))
 const ChatMessageRow = defineAsyncComponent(() => import('@/components/ChatMessageRow.vue'))
 const ChatCharacterStage = defineAsyncComponent(() => import('@/components/ChatCharacterStage.vue'))
@@ -398,6 +408,14 @@ const rpActive = computed(() => {
 const affectionScore = computed(() => Math.round(affection.getScore(activeChar.value)))
 const affectionLevel = computed(() => affection.getLevelInfo(activeChar.value))
 const roomBackground = useChatRoomBackground(activeChar)
+const storyReplayMounted = ref(false), storyReplayOpen = ref(false)
+function openStoryReplay() {
+  if (!isLocalHost || busy.value || storyBusy.value || chatMutationBusy.value) return
+  voice.stop({ preserveMessageAudio: true, silent: true, preservePreparation: true })
+  storyReplayMounted.value = true
+  storyReplayOpen.value = true
+}
+watch([activeChar, branchId], () => { storyReplayOpen.value = false })
 provide('huiyu-set-room-bg', (image: CompanionChatImage) => {
   roomBackground.setBackground(image)
   setError('已设为当前角色聊天室背景。', 'info', 2500)

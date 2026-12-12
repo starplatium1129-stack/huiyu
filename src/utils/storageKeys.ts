@@ -28,6 +28,7 @@ export const SPEECH_INPUT_KEY = 'aics_speech_input_v1'
 /** 绘图页引擎选择；键名保持不变以兼容已保存的 Anima 偏好。 */
 export const DRAW_ENGINE_KEY = 'aics_draw_engine'
 export const DIRECTOR_LAYOUT_KEY = 'aics_director_layout_v1'
+export const STUDIO_DOCK_LAYOUT_KEY = 'aics_studio_dock_layout_v1'
 export const THEME_KEY = 'aics_theme'
 export const DESKTOP_START_PAGE_KEY = 'aics_desktop_start_page'
 export const DESKTOP_LAST_PAGE_KEY = 'aics_desktop_last_page'
@@ -46,6 +47,7 @@ export const CHAT_RP_SETTINGS_KEY = 'aics_chat_rp_v1'
 export const CHAT_SCENE_STATE_KEY = 'aics_chat_scene_state_v1'
 export const CHAT_CARD_SPRITES_KEY = 'aics_chat_card_sprites_v1'
 export const CHAT_ROOM_BG_KEY = 'aics_chat_room_bg_v1'
+export const CHAT_HISTORY_STORAGE_VERSION = 4
 export const CHAT_LOREBOOKS_KEY = 'aics_chat_lorebooks_v1'
 export const CHAT_STORY_SUMMARY_KEY = 'aics_chat_story_summary_v1'
 /** 高频偏好单独保存，避免每次输入或调音量重写聊天历史。 */
@@ -185,7 +187,7 @@ const LIVE_LOCAL_KEYS = [
   SPEECH_INPUT_KEY,
   DRAW_ENGINE_KEY,
   NATIVE_RUNNER_MODE_KEY,
-  DIRECTOR_LAYOUT_KEY,
+  DIRECTOR_LAYOUT_KEY, STUDIO_DOCK_LAYOUT_KEY,
   GUEST_GUIDE_DISMISSED_KEY,
   AUTO_SAVE_TO_GALLERY_KEY,
   GALLERY_FILTER_PRESETS_KEY,

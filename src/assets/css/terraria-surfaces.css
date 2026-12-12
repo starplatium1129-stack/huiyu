@@ -1,4 +1,9 @@
 :root[data-theme-style='terraria'] {
+  --surface-popover-image: var(--terraria-paper);
+  --surface-popover-size: auto, 256px 256px;
+  --frame-popover-radius: 0px;
+  --border-popover: 3px solid var(--terraria-soil);
+  --elevation-popover: inset 0 0 0 1px var(--terraria-edge), 2px 2px 0 var(--terraria-outline);
   --terraria-rail:8.5rem;
   --terraria-on-wood:#fff3cf;
   --terraria-action:#2e6b29;
@@ -16,8 +21,9 @@
   image-rendering:pixelated;
 }
 :root[data-theme-style='terraria'][data-theme='light']:not(.companion-desktop):not(:has(.companion-dialogue-window)) body { background-blend-mode:normal; }
+/* Preserve photo interpolation; authored pixel marks opt in through the frame token. */
 :root[data-theme-style='terraria'] body img,
-:root[data-theme-style='terraria'] body canvas { image-rendering:auto; }
+:root[data-theme-style='terraria'] body canvas { image-rendering:var(--frame-image-interpolation, auto); }
 :root[data-theme-style='terraria'] body :is(h1,h2,h3,.hero-title) { font-family:var(--font-display); font-weight:700; letter-spacing:0; }
 :root[data-theme-style='terraria'] body .archive-icon { stroke-linecap:square; stroke-linejoin:miter; shape-rendering:crispEdges; }
 :root[data-theme-style='terraria'] .page-root { padding:96px 20px 68px; }
@@ -87,6 +93,7 @@
 :root[data-theme-style='terraria'] body .btn-primary { background:var(--terraria-action); color:var(--terraria-on-wood); border-color:var(--terraria-outline); }
 :root[data-theme-style='terraria'] body .btn-primary:hover { background:var(--terraria-action-hover); }
 :root[data-theme-style='terraria'] body :is(.btn,.app-theme-toggle):active { transform:none; box-shadow:inset 0 1px 0 var(--glass-highlight); }
+:root[data-theme-style='terraria'] body .studio-action-link:is(:hover,:active) { transform:none; }
 :root[data-theme-style='terraria'] body :is(input:not([type='checkbox']):not([type='radio']):not([type='range']),textarea,select,.studio-select-trigger,.studio-segments,.animated-selection,.studio-search,.browse-toolbar,.gallery-toolbar,.appearance-segments) { border-radius:0; }
 :root[data-theme-style='terraria'] body :is(.browse-toolbar,.gallery-toolbar,.appearance-segments,.studio-segments) {
   border:2px solid var(--terraria-soil); background:var(--bg-deep); box-shadow:inset 0 0 0 1px var(--terraria-edge);

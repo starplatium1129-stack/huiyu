@@ -18,6 +18,7 @@ type Theme = [string, Tokens];
 // 而 SPA 加载的是 src/assets/css/design-system.css —— 门槛在审计一棵死树。
 const css = sources.read(sources.DESIGN_SYSTEM);
 const lightCss = sources.read('src/assets/css/light-theme.css');
+const lightSurfaceCss = sources.read('src/assets/css/light-surfaces.css');
 const terrariaCss = sources.read('src/assets/css/terraria-theme.css');
 
 function hexToRgb(hex: string | undefined): RGB {
@@ -202,7 +203,7 @@ function characterThemes(): Theme[] {
       ...tokens,
       ...base,
       ...inline,
-      ...(theme.endsWith('light') ? block(':root[data-theme="light"] .pb', lightCss) : {}),
+      ...(theme.endsWith('light') ? block(':root[data-theme="light"] .pb', lightSurfaceCss) : {}),
     }];
   }));
 }

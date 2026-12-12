@@ -70,6 +70,7 @@ pub(super) fn parse_sampling(body: &Value) -> Result<SamplingOptions> {
         max_tokens,
         frequency_penalty: bounded_float(&sampling["frequencyPenalty"], -2.0, 2.0, "Frequency Penalty")?,
         presence_penalty: bounded_float(&sampling["presencePenalty"], -2.0, 2.0, "Presence Penalty")?,
+        dry_multiplier: bounded_float(&sampling["dryMultiplier"], 0.0, 4.0, "DRY Multiplier")?,
     })
 }
 

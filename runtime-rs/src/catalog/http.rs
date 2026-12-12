@@ -39,6 +39,15 @@ pub fn router() -> Router<AppState> {
             },
         ))
 }
+pub(crate) fn fixture_routes() -> Router<AppState> {
+    Router::new()
+        .route("/api/catalog", get(list))
+        .route("/api/catalog/stats", get(stats))
+        .route("/api/catalog/record", get(detail))
+        .route("/api/catalog/character", get(character))
+        .route("/api/catalog/blueprints", get(blueprints))
+}
+
 fn authorize(app: &AppState, headers: &HeaderMap, peer: std::net::SocketAddr) -> Result<()> {
     if !security::is_direct_local(headers, peer.ip()) {
         return Err(ApiError::new(403, "LOCAL_ONLY", "内容管理仅允许本机访问"));

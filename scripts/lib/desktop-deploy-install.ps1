@@ -176,7 +176,7 @@ if (-not $StartupRepair) {
   $catalogRaw = @()
   try {
     $ErrorActionPreference = 'Continue'
-    $catalogRaw = @(& node @catalogArguments 2>&1 | ForEach-Object { $_.ToString() })
+    $catalogRaw = @(& node --disable-warning=ExperimentalWarning @catalogArguments 2>&1 | ForEach-Object { $_.ToString() })
     $catalogExitCode = $LASTEXITCODE
   } finally { $ErrorActionPreference = $previousPreference }
   if ($catalogExitCode -ne 0) {

@@ -46,6 +46,8 @@ pub(super) struct Worker {
     event_line: Vec<u8>,
     png_frame: Option<PngFrame>,
     allow_png: bool,
+    shared: Option<Arc<super::shared_frames::Slot>>,
+    raw_encode: Option<JoinHandle<Result<Arc<Vec<u8>>>>>,
     stderr: JoinHandle<()>,
     pub idle: CancellationToken,
     model: String,
@@ -82,6 +84,10 @@ impl Worker {
     fn spawn(engine: &Engine, settings: &Settings, model: &str, family: &str) -> Result<Self> {
         let mut command = settings.worker_command();
         let allow_png = matches!(family, "anima" | "moss-image");
+        command.env_remove("HUIYU_PRIVATE_FRAME_SLOT");
+        let shared = (allow_png && std::env::var_os("HUIYU_EXPERIMENTAL_SHARED_FRAMES").as_deref() == Some(std::ffi::OsStr::new("1")))
+            .then(super::shared_frames::Slot::open).and_then(std::result::Result::ok).map(Arc::new);
+        if let Some(slot) = &shared { command.env("HUIYU_PRIVATE_FRAME_SLOT",slot.path()); }
         command.env("HUIYU_RESULT_PNG_PIPE", if allow_png { "1" } else { "0" });
         command
             .arg("--serve")
@@ -113,6 +119,8 @@ impl Worker {
             event_line: Vec::with_capacity(4096),
             png_frame: None,
             allow_png,
+            shared,
+            raw_encode: None,
             stderr,
             idle: CancellationToken::new(),
             model: model.into(),
@@ -154,7 +162,14 @@ impl Worker {
         Ok(event)
     }
     pub(super) fn begin_result(&mut self, event: &Value, output: &std::path::Path) -> Result<()> {
-        if let Some(length) = event.get("pngBytes") {
+        if let Some(raw) = event.get("rawFrame") {
+            if event.get("pngBytes").is_some() || event.get("outputPath").is_some() || self.raw_encode.is_some() {
+                return Err(protocol_error());
+            }
+            let shape = super::shared_frames::Shape::parse(raw)?;
+            let slot = self.shared.clone().ok_or_else(protocol_error)?;
+            self.raw_encode = Some(tokio::task::spawn_blocking(move || slot.encode(shape)));
+        } else if let Some(length) = event.get("pngBytes") {
             if !self.allow_png || event.get("outputPath").is_some() {
                 return Err(protocol_error());
             }
@@ -166,6 +181,11 @@ impl Worker {
     }
 
     pub(super) async fn read_png(&mut self) -> Result<Option<Arc<Vec<u8>>>> {
+        if let Some(encoding) = &mut self.raw_encode {
+            let done = encoding.await;
+            self.raw_encode = None;
+            return done.map_err(|_| protocol_error())?.map(Some);
+        }
         if let Some(frame) = &mut self.png_frame {
             // The frame and its cursor survive cancellation of the caller.
             frame.read(&mut self.output).await?;

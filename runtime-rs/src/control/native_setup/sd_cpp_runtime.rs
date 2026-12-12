@@ -150,8 +150,22 @@ fn vulkan_loader_present() -> bool {
 }
 
 pub(super) fn support_reasons(hardware: &Value, variant: &SdCppVariant) -> Vec<String> {
+    support_reasons_for(
+        hardware,
+        variant,
+        cfg!(all(windows, target_arch = "x86_64")),
+        vulkan_loader_present,
+    )
+}
+
+fn support_reasons_for(
+    hardware: &Value,
+    variant: &SdCppVariant,
+    is_windows_x64: bool,
+    has_vulkan_loader: impl FnOnce() -> bool,
+) -> Vec<String> {
     let mut reasons = Vec::new();
-    if !cfg!(all(windows, target_arch = "x86_64")) {
+    if !is_windows_x64 {
         reasons.push("零 Python 原生核心目前提供 Windows x64 预编译包".into());
     }
     if hardware["windowsBuild"]
@@ -176,7 +190,7 @@ pub(super) fn support_reasons(hardware: &Value, variant: &SdCppVariant) -> Vec<S
         }
     } else if nvidia_devices == 0 && other_devices == 0 {
         reasons.push("未检测到可用显卡设备，请检查显卡驱动后点击重新检查".into());
-    } else if !vulkan_loader_present() {
+    } else if !has_vulkan_loader() {
         reasons.push("未检测到系统 Vulkan 运行库（vulkan-1.dll），请更新显卡驱动后重新检查".into());
     }
     reasons
@@ -1219,7 +1233,11 @@ pub(super) mod tests {
         let v_nv = select_variant(&nvidia).unwrap();
         assert_eq!(v_nv.variant, "cuda12");
         assert_eq!(v_nv.backend, "cuda0");
-        assert!(support_reasons(&nvidia, &v_nv).is_empty());
+        assert!(support_reasons_for(&nvidia, &v_nv, true, || panic!("CUDA should not probe Vulkan")).is_empty());
+        assert_eq!(support_reasons_for(&nvidia, &v_nv, false, || true).len(), 1);
+        if !cfg!(all(windows, target_arch = "x86_64")) {
+            assert!(!support_reasons(&nvidia, &v_nv).is_empty());
+        }
 
         let amd = json!({
             "windowsBuild": 22631,
@@ -1229,7 +1247,8 @@ pub(super) mod tests {
         let v_amd = select_variant(&amd).unwrap();
         assert_eq!(v_amd.variant, "vulkan");
         assert_eq!(v_amd.backend, "vulkan0");
-        assert!(support_reasons(&amd, &v_amd).is_empty());
+        assert!(support_reasons_for(&amd, &v_amd, true, || true).is_empty());
+        assert_eq!(support_reasons_for(&amd, &v_amd, true, || false).len(), 1);
     }
 
     #[test]

@@ -17,7 +17,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
 import { useVisualActivity } from '@/composables/useVisualActivity'
 import { registerParticleFrame } from '@/utils/particleScheduler'
-import { generationOrbitPose, visibleGenerationPigment } from '@/utils/generationPalette'
+import { generationOrbitPose, type GenerationOrbitPose, visibleGenerationPigment } from '@/utils/generationPalette'
 
 const props = defineProps<{ progress: number | null; palette?: readonly string[] }>()
 const host = ref<HTMLElement | null>(null)
@@ -219,9 +219,12 @@ function draw() {
   ctx.globalAlpha = 1
 }
 
-function snapshot() { return generationOrbitPose(width, height, concentration, clock / 1000, rotation) }
+function snapshot(out?: GenerationOrbitPose) { return generationOrbitPose(width, height, concentration, clock / 1000, rotation, out) }
 function setOpacity(opacity: number) {
-  if (surface.value && surface.value.style.opacity !== String(opacity)) surface.value.style.opacity = String(opacity)
+  const target = surface.value
+  if (!target) return
+  const value = String(opacity)
+  if (target.style.opacity !== value) target.style.opacity = value
 }
 defineExpose({ snapshot, setOpacity })
 

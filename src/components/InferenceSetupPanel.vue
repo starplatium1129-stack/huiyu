@@ -31,6 +31,7 @@
         <small v-if="showModelModes && !zeroPythonMode">用于 Anima LLLite / 区域控制 / pi-H3 2 步 DWD / Krea 2</small>
         <label for="native-model-download">{{ modelLabel }}</label>
         <StudioSelect id="native-model-download" :model-value="modelId" :label="modelLabel" :options="modelOptions" :disabled="locked" @update:model-value="chooseModel" />
+        <small v-if="modelVramRecommendation">建议显存 {{ modelVramRecommendation }} GiB（非启动限制，实际占用随画幅与运行方式变化）</small>
         <small v-if="plan.supported && selectedModel?.zeroPython">{{ modelId === 'anima-base-v1.0-sdcpp' ? '入门推荐 · ' : '' }}零 Python 原生核心 · {{ plan.runtime.installed ? '运行库已就绪' : `运行库下载 ${formatSetupBytes(plan.runtime.downloadBytes)}` }}</small>
         <small v-if="selectedModel?.reusesExistingWeights && !selectedModel.installed" role="status">{{ zeroPythonMode
           ? '已检测到本机旧版主权重，准备时将原地零拷贝复用，仅补齐共享组件。'
@@ -234,6 +235,7 @@
 </template>
 
 <script setup lang="ts">
+import { engineSpec } from '../../types/engine-manifest.mts'
 import { computed, nextTick, onBeforeUpdate, onUpdated, ref, useId, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { animaUpscaleResourceId } from '@/config/animaHires'
@@ -298,6 +300,7 @@ function fillResourcePaths() {
   if (plan.value && !locked.value) emit('prepared', { python: props.configured.python, worker: props.configured.worker,
     modelsRoot: props.configured.modelsRoot, lorasRoot: plan.value.paths.lorasRoot })
 }
+const modelVramRecommendation = computed(() => engineSpec(modelId.value)?.vram.recommendedGiB)
 const modelName = computed(() => selectedModel.value?.label.split(' · ')[0] ?? 'Anima')
 const runtimeHardwareRequirement = computed(() => {
   if (plan.value?.runtime.backend === 'vulkan') return 'Windows x64 · 支持 Vulkan 的显卡（AMD / Intel / NVIDIA，免装 Python）'

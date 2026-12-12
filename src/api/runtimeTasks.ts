@@ -240,22 +240,20 @@ export function taskMessage(task: TaskSummary): string {
   if (task.status === 'failed') return '任务未完成，请检查生成环境后重新发起。'
   return ({ queued: '任务已接收。', submitting: '正在提交生成。', running: '正在生成，可切换页面。', succeeded: '正在收取结果。', cancelled: '任务已取消。' } as Record<string, string>)[task.status] || ''
 }
+type RuntimeTaskStreamResult = { kind: 'detail'; task: TaskRecord } | { kind: 'summary-complete' }
+
 async function tryWaitViaSse(
   id: string,
   signal: AbortSignal,
-  deadline: number,
   update: (task: TaskSummary) => void,
   options: { onDetail?: (task: TaskRecord) => void },
-): Promise<TaskRecord | null> {
-  if (Date.now() >= deadline) return null
+): Promise<RuntimeTaskStreamResult | null> {
   ensureAuthority()
   signal.throwIfAborted()
   const expected = epoch()
   const streamController = new AbortController()
   const onAbort = () => streamController.abort(signal.reason)
   signal.addEventListener('abort', onAbort, { once: true })
-  const remaining = Number.isFinite(deadline) ? Math.max(1, deadline - Date.now()) : undefined
-  const timer = remaining !== undefined ? setTimeout(() => streamController.abort(new Error('SSE_TIMEOUT')), remaining) : undefined
   let snapshotTimer: ReturnType<typeof setTimeout> | undefined
   const expectSnapshot = () => {
     clearTimeout(snapshotTimer)
@@ -323,7 +321,9 @@ async function tryWaitViaSse(
           throw new Error(taskMessage(task))
         }
         if (task.upstreamSettled) {
-          if (task.status === 'succeeded' && task.resultState === 'available') return detail ?? null
+          if (task.status === 'succeeded' && task.resultState === 'available') {
+            return detail ? { kind: 'detail', task: detail } : { kind: 'summary-complete' }
+          }
           throw new Error(taskMessage(task))
         }
         expectSnapshot()
@@ -335,12 +335,8 @@ async function tryWaitViaSse(
     assertTaskEpoch(expected)
     if (error instanceof AcceptedTaskTerminalError) throw error
     if (error instanceof ApiClientError && (error.code === 'RUNTIME_EPOCH_CHANGED' || error.kind === 'invalid-response')) throw error
-    if (streamController.signal.aborted && Date.now() >= deadline) {
-      throw new Error('本次查看已超时，任务仍保留在任务中心，可重新连接')
-    }
     return null
   } finally {
-    if (timer !== undefined) clearTimeout(timer)
     clearTimeout(snapshotTimer)
     signal.removeEventListener('abort', onAbort)
     await reader?.cancel().catch(() => {})
@@ -348,12 +344,34 @@ async function tryWaitViaSse(
   }
 }
 
+interface RuntimeTaskWaitOptions { timeoutMs?: number; runningIntervalMs?: number; onDetail?: (task: TaskRecord) => void }
 export async function waitForRuntimeTask(id: string, signal: AbortSignal, update: (task: TaskSummary) => void,
-  options: { timeoutMs?: number; runningIntervalMs?: number; onDetail?: (task: TaskRecord) => void } = {}): Promise<TaskRecord> {
-  const deadline = options.timeoutMs === undefined ? Infinity : Date.now() + options.timeoutMs
+  options: RuntimeTaskWaitOptions = {}): Promise<TaskRecord> {
+  signal.throwIfAborted()
+  if (options.timeoutMs === undefined || !Number.isFinite(options.timeoutMs)) return observeRuntimeTask(id, signal, update, options)
+  // One observation budget covers both transports and all retry delays.
+  // Expiry stops reading only; it never sends a cancellation for the task.
+  const timeout = new Error('本次查看已超时，任务仍保留在任务中心，可重新连接')
+  if (options.timeoutMs <= 0) throw timeout
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(timeout), options.timeoutMs)
+  const observation = AbortSignal.any([signal, controller.signal])
+  try {
+    return await observeRuntimeTask(id, observation, update, options)
+  } catch (error) {
+    observation.throwIfAborted()
+    throw error
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function observeRuntimeTask(id: string, signal: AbortSignal, update: (task: TaskSummary) => void,
+  options: RuntimeTaskWaitOptions): Promise<TaskRecord> {
   const expected = epoch()
-  const streamed = await tryWaitViaSse(id, signal, deadline, update, options)
-  if (streamed) return streamed
+  const streamed = await tryWaitViaSse(id, signal, update, options)
+  if (streamed?.kind === 'detail') return streamed.task
+  let needsFinalDetail = streamed?.kind === 'summary-complete'
   let consecutiveFailures = 0
   for (;;) {
     signal.throwIfAborted()
@@ -361,7 +379,10 @@ export async function waitForRuntimeTask(id: string, signal: AbortSignal, update
     let detail: TaskRecord | undefined
     let task: TaskSummary
     try {
-      detail = options.onDetail ? await getRuntimeTask(id, signal) : undefined
+      // A terminal SSE summary already establishes which task needs its recipe.
+      // Fetch that record directly, while still rechecking its current state.
+      detail = options.onDetail || needsFinalDetail ? await getRuntimeTask(id, signal) : undefined
+      needsFinalDetail = false
       task = detail ?? await getRuntimeTaskSummary(id, signal)
       if (!detail && task.upstreamSettled && task.status === 'succeeded' && task.resultState === 'available'
         && task.recoveryState !== 'unknown' && task.recoveryState !== 'interrupted') {
@@ -377,7 +398,7 @@ export async function waitForRuntimeTask(id: string, signal: AbortSignal, update
       const transient = error instanceof ApiClientError
         && (error.kind === 'network' || error.kind === 'timeout' || (error.kind === 'http' && error.status >= 500))
       if (!transient) throw error
-      if (++consecutiveFailures >= MAX_CONSECUTIVE_STATUS_FAILURES || Date.now() >= deadline) {
+      if (++consecutiveFailures >= MAX_CONSECUTIVE_STATUS_FAILURES) {
         // Stop observing, not the already accepted job. Its original key remains
         // the only identity used when the user reconnects.
         throw new Error('暂时无法读取任务进度。原任务已保留，连接恢复后可继续查看，不会重复提交。', { cause: error })
@@ -400,7 +421,6 @@ export async function waitForRuntimeTask(id: string, signal: AbortSignal, update
       if (task.status === 'succeeded' && task.resultState === 'available' && detail) return detail
       throw new Error(taskMessage(task))
     }
-    if (Date.now() >= deadline) throw new Error('本次查看已超时，任务仍保留在任务中心，可重新连接')
     await new Promise<void>((resolve, reject) => {
       const stop = () => { clearTimeout(timer); signal.removeEventListener('abort', stop); reject(new DOMException('停止查看', 'AbortError')) }
       const interval = task.status === 'running' && task.recoveryState === 'normal' ? options.runningIntervalMs ?? 1000 : 1000

@@ -90,6 +90,7 @@ onUnmounted(() => {
    snapshot and crossfades via compositor-safe opacity only (no gradient
    animation, no blur, no retired starfield, no permanent will-change). */
 .route-atmosphere {
+  display: var(--glass-atmosphere-display);
   height: min(72vh, 52rem);
 }
 .atmosphere-layer {
@@ -98,18 +99,12 @@ onUnmounted(() => {
   opacity: 0;
   transition: opacity 480ms var(--ease-out);
   background:
-    radial-gradient(ellipse min(48vw, 46rem) min(38vh, 30rem) at 6% 0%, color-mix(in srgb, var(--layer-aura, var(--accent-glow)) 36%, transparent), transparent 74%),
-    radial-gradient(ellipse min(38vw, 34rem) min(34vh, 26rem) at 96% 6%, color-mix(in srgb, var(--layer-aura-secondary, var(--archive-blue-soft)) 26%, transparent), transparent 74%),
-    radial-gradient(ellipse min(64vw, 56rem) min(22vh, 16rem) at 50% -4%, color-mix(in srgb, var(--glass-highlight) 85%, transparent), transparent 70%);
+    radial-gradient(ellipse min(48vw, 46rem) min(38vh, 30rem) at 6% 0%, color-mix(in srgb, var(--layer-aura, var(--accent-glow)) var(--glass-atmosphere-aura), transparent), transparent 74%),
+    radial-gradient(ellipse min(38vw, 34rem) min(34vh, 26rem) at 96% 6%, color-mix(in srgb, var(--layer-aura-secondary, var(--archive-blue-soft)) var(--glass-atmosphere-aura-secondary), transparent), transparent 74%),
+    radial-gradient(ellipse min(64vw, 56rem) min(22vh, 16rem) at 50% -4%, var(--glass-atmosphere-highlight), transparent var(--glass-atmosphere-highlight-stop));
 }
 .atmosphere-layer.is-active {
   opacity: 1;
-}
-:root[data-theme="light"] .atmosphere-layer {
-  background:
-    radial-gradient(ellipse min(48vw, 46rem) min(38vh, 30rem) at 6% 0%, color-mix(in srgb, var(--layer-aura, var(--accent-glow)) 24%, transparent), transparent 74%),
-    radial-gradient(ellipse min(38vw, 34rem) min(34vh, 26rem) at 96% 6%, color-mix(in srgb, var(--layer-aura-secondary, var(--archive-blue-soft)) 18%, transparent), transparent 74%),
-    radial-gradient(ellipse min(64vw, 56rem) min(22vh, 16rem) at 50% -4%, color-mix(in srgb, var(--bg-surface) 70%, transparent), transparent 72%);
 }
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) .atmosphere-layer { transition-duration: 120ms; }
@@ -119,8 +114,5 @@ onUnmounted(() => {
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .route-atmosphere { display: none; }
-}
-:global(:root:is([data-theme-style="terraria"], [data-fluid-effects="low"], [data-reduced-glass="true"]) .route-atmosphere) {
-  display: none;
 }
 </style>

@@ -304,6 +304,15 @@ pub(super) fn finish(
                 if let Some(reader) = &c.read_verification {
                     verified.remember_for_reads(reader);
                 }
+                // The receipt is already durable; prewarm is bounded and never
+                // awaits file decoding or persistence on the storage actor.
+                if value.get("artwork").is_some() {
+                    let mime = pending.output.media()["mime"].as_str().unwrap_or("");
+                    thumbnail::ladder::prewarm(
+                        c.derivatives.clone(), c.root.clone(), verified.hash().to_owned(),
+                        verified.stamp(), mime,
+                    );
+                }
                 c.media_verified = Some(verified);
             }
             let _ = pending.reply.send(Ok(value));

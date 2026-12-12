@@ -6,6 +6,18 @@
   --terraria-preview-panel:#f1e6c8;
 }
 :root[data-theme-style='terraria'] {
+  --frame-ornament-display: none;
+  --border-story-width: 2px;
+  --dock-toggle-column: 1/-1;
+  --dock-toggle-width: 100%;
+  --frame-editorial-accent-content: none;
+  --frame-status-dot-radius: 0px;
+  --frame-artwork-interpolation: pixelated;
+  --border-frame-lining: solid;
+  --border-frame-lining-radius: 0px;
+  --glass-action-surface: var(--bg-elevated);
+  --glass-action-filter: none;
+  --glass-atmosphere-display: none;
   --ink-base:#080f18;
   --bg-deep:#111d2a;
   --bg-base:#172638;

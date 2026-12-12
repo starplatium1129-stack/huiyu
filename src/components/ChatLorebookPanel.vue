@@ -177,6 +177,8 @@ import { confirmAction } from '@/composables/useConfirm'
 import { useChatRoomDismissGuard } from '@/composables/chat/chatWindowHelpers'
 import { listCompanionUiCharacters } from '@/utils/companionRegistry'
 import { downloadBlob } from '@/utils/artworkDownload'
+import { subscribeProfileKey } from '@/platform/web/profileStorage'
+import { CHAT_LOREBOOKS_KEY } from '@/utils/storageKeys'
 import {
   createBlankLorebook,
   createBlankLoreEntry,
@@ -244,7 +246,12 @@ function flushEdits() {
 }
 
 useChatRoomDismissGuard(flushEdits)
-onBeforeUnmount(flushEdits)
+const unsubscribe = subscribeProfileKey(CHAT_LOREBOOKS_KEY, () => {
+  if (pendingEdits) return
+  Object.assign(store, loadLorebookStore())
+  if (!store.books.some(book => book.id === selectedBookId.value)) selectedBookId.value = store.books[0]?.id || ''
+})
+onBeforeUnmount(() => { unsubscribe(); flushEdits() })
 
 function positionLabel(pos: LorebookPosition, depth: number): string {
   if (pos === 'before_char') return '设定前'

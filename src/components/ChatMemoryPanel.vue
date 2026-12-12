@@ -67,6 +67,7 @@
 import { computed, nextTick, onScopeDispose, reactive, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
+import { storySummaryBatch } from '@/utils/chatStorySummaryBatch'
 import { confirmAction } from '@/composables/useConfirm'
 import type { ChatProvider } from '@/composables/chat/chatStorageState'
 import type { ChatMemoryItem } from '@/utils/chatMemory'
@@ -78,6 +79,9 @@ import {
   requestStorySummary,
   saveStorySummary,
 } from '@/utils/chatStorySummary'
+
+import { subscribeProfileKey } from '@/platform/web/profileStorage'
+import { CHAT_STORY_SUMMARY_KEY } from '@/utils/storageKeys'
 
 export interface SummaryContext {
   provider: ChatProvider
@@ -118,7 +122,7 @@ let summaryDraftRevision = 0
 const canGenerateSummary = computed(() => Boolean(
   props.summaryContext
   && props.summaryContext.provider !== 'muse'
-  && props.summaryContext.messages.some(m => m.content.trim()),
+  && props.summaryContext.messages.some(m => typeof m.content === 'string' && m.content.trim()),
 ))
 
 watch(summaryDraft, () => { summaryDraftRevision++ }, { flush: 'sync' })
@@ -135,6 +139,17 @@ watch([() => props.characterId, branch], ([charId, activeBranch]) => {
   summaryMessage.value = ''
 }, { flush: 'sync' })
 
+const unsubscribeSummary = subscribeProfileKey(CHAT_STORY_SUMMARY_KEY, () => {
+  if (!props.characterId) return
+  const previous = summaryState.value, next = getStorySummary(props.characterId, branch.value)
+  if (next.text === previous.text && next.autoEnabled === previous.autoEnabled
+    && next.summarizedThroughMid === previous.summarizedThroughMid && next.updatedAt === previous.updatedAt) return
+  if (summaryDraft.value === previous.text) summaryDraft.value = next.text
+  summaryState.value = next
+  if (summaryAbort) { summaryAbort.abort(); summaryAbort = null; summaryGenerating.value = false }
+})
+onScopeDispose(unsubscribeSummary)
+
 function toggleAutoSummary(enabled: boolean) {
   if (!props.characterId) return
   const next = saveStorySummary(props.characterId, branch.value, { autoEnabled: enabled })
@@ -146,7 +161,6 @@ function saveManualSummary() {
   summaryDraftRevision++
   const next = saveStorySummary(props.characterId, branch.value, {
     text: summaryDraft.value,
-    summarizedThroughMid: props.summaryContext?.messages.at(-1)?.mid || summaryState.value.summarizedThroughMid,
   })
   summaryState.value = next
   summaryDraft.value = next.text
@@ -165,7 +179,18 @@ function clearBranchSummary() {
 async function generateSummaryNow() {
   const targetCharId = props.characterId, targetBranch = branch.value, context = props.summaryContext
   if (!targetCharId || !context || disposed || summaryGenerating.value) return
-  const lastMid = context.messages.at(-1)?.mid || ''
+  const saved = getStorySummary(targetCharId, targetBranch)
+  const draft = summaryDraft.value.trim()
+  const cursor = draft === saved.text ? saved.summarizedThroughMid : ''
+  let batch = storySummaryBatch(context.messages, cursor)
+  if (!batch.throughMid && cursor) {
+    const recent = context.messages.filter(m => typeof m.content === 'string' && m.content.trim()).slice(-8)
+    batch = { messages: storySummaryBatch(recent, '').messages, throughMid: cursor }
+  }
+  if (!batch.messages.length) {
+    summaryMessage.value = '暂无可归纳的文字消息。'
+    return
+  }
   const requestRevision = summaryDraftRevision
   summaryAbort?.abort()
   const controller = new AbortController()
@@ -178,13 +203,20 @@ async function generateSummaryNow() {
     const generated = await requestStorySummary({
       ...context,
       characterName: props.characterName,
-      existingSummary: summaryDraft.value.trim(),
+      existingSummary: draft,
+      messages: batch.messages,
       signal: controller.signal,
     })
     if (!isCurrent()) return
+    const latest = getStorySummary(targetCharId, targetBranch)
+    if (latest.text !== saved.text || latest.summarizedThroughMid !== saved.summarizedThroughMid) {
+      summaryMessage.value = '已有更新的摘要，已保留原记录。'
+      return
+    }
     const next = saveStorySummary(targetCharId, targetBranch, {
       text: generated,
-      summarizedThroughMid: lastMid,
+      summarizedThroughMid: batch.throughMid,
+      coverageVerified: true,
     })
     summaryState.value = next
     summaryDraft.value = next.text

@@ -1,7 +1,8 @@
-import type { ProfileDomain, ProfileRecord, ProfileSnapshot } from '../../../types/profile'
+import type { ProfileDomain, ProfilePort, ProfileRecord, ProfileSnapshot } from '../../../types/profile'
 import { createProfileWriteReceipt, type ProfileWriteReceipt } from './profileWriteReceipt.ts'
 export type { ProfileWriteReceipt } from './profileWriteReceipt.ts'
-import { CHAT_PREFERENCES_KEY, FEATURED_ARTISTS_KEY, assertChatJsonVersion } from '../../utils/storageKeys.ts'
+import { createProfileQueryCache, isDefinitiveProfileWriteRejection, sameProfileRevision } from '../desktop/profileQueryCache.ts'
+import { CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, FEATURED_ARTISTS_KEY, assertChatVersion } from '../../utils/storageKeys.ts'
 import { classifyMigrationKey } from './migrationClassification.ts'
 const profileDomainForKey = (key: string): ProfileDomain | null => {
   const domain = classifyMigrationKey('local', key)
@@ -10,19 +11,11 @@ const profileDomainForKey = (key: string): ProfileDomain | null => {
 import { assertMigrationWritable } from './migrationBarrier.ts'
 import { assertMaintenanceWritable } from '../maintenanceParticipants.ts'
 
-export interface ProfilePort {
-  readSettings(ifVersion?: string): Promise<ProfileSnapshot>
-  saveSetting(input: { operationId: string; key: string; value: string | null; expectedRevision: number | null }): Promise<ProfileRecord>
-  readChat(ifVersion?: string, ifArchiveVersion?: string, projection?: 'bootstrap' | 'history'): Promise<ProfileSnapshot>
-  readChatArchive(ifVersion?: string): Promise<ProfileSnapshot>
-  saveChatRecord(input: { operationId: string; key: string; value: unknown; baseValue?: unknown; changedCharacters?: readonly string[]; expectedRevision: number | null; expectedReset: string }): Promise<ProfileRecord>
-  resetChat(input: { operationId: string; expectedReset: string }): Promise<ProfileSnapshot>
-  readDrafts(windowId: string, ifVersion?: string): Promise<ProfileSnapshot>
-  saveDraft(input: { operationId: string; key: string; value: string | null; windowId?: string; expectedRevision: number | null; expectedReset: string }): Promise<ProfileRecord>
-}
+export type { ProfilePort } from '../../../types/profile'
 let port: ProfilePort | null = null
 let windowId = ''
 let generation = 0
+let cacheEpoch = ''
 let writeVersion = 0
 let refreshTail = Promise.resolve()
 let resetRevision = ''
@@ -33,7 +26,8 @@ let chatProjection: 'bootstrap' | 'history' = 'bootstrap'
 // Replace this object on every invalidation, even if the token was already
 // absent: a partial archive read must supersede an in-flight full refresh.
 let snapshotVersions: Partial<Record<ProfileDomain, string>> = {}
-const values = new Map<string, ProfileRecord>()
+const query = createProfileQueryCache()
+const values = query.records
 const optimisticRecords = new WeakSet<ProfileRecord>()
 const checkedChatVersions = new WeakMap<ProfileRecord, number>()
 let pending = Promise.resolve()
@@ -47,7 +41,8 @@ const outbox: Array<{
 const latestWrites = new Map<string, ProfileWriteReceipt>()
 let draining = false
 let connectionBlocked = false
-const recovery = new Map<string, { key: string; value: unknown; reason: 'chat-reset' | 'queue-conflict' }>()
+let legacyImportIncomplete = false
+const recovery = new Map<string, { key: string; value: unknown; reason: 'chat-reset' | 'queue-conflict' | 'write-rejected' }>()
 const queueConflictError = () => Object.assign(
   new Error('待处理队列已被其他窗口更新。请先导出未保存的内容，再刷新页面读取最新队列。'),
   { code: 'REVISION_CONFLICT' },
@@ -55,24 +50,24 @@ const queueConflictError = () => Object.assign(
 const cacheKey = (key: string, session: boolean) => `${session ? 'session' : 'local'}:${key}`
 
 function take(snapshot: ProfileSnapshot, session = false) {
-  for (const record of snapshot.records) values.set(cacheKey(record.key, session), structuredClone(record))
+  for (const record of snapshot.records) query.setConfirmed(cacheKey(record.key, session), record)
   resetRevision = snapshot.resetRevision
 }
 /** Bootstrap hydrates small records before mounting; once selected, runtime failures
  * never select the old browser records as an alternate writable authority. */
 async function installProfilePort(next: ProfilePort, id: string): Promise<void> {
   if (outbox.length) throw new Error('仍有未确认的资料保存，请先完成保存。')
-  const current = ++generation
+  const current = ++generation, epoch = next.cacheEpoch?.() ?? ''
   const [settings, chat, drafts] = await Promise.all([next.readSettings(), next.readChat(undefined, undefined, 'bootstrap'), next.readDrafts(id)])
-  if (current !== generation) throw new Error('Profile bootstrap was superseded')
+  if (current !== generation || epoch !== (next.cacheEpoch?.() ?? '')) throw new Error('本机资料已更换，请重新连接。')
   if (settings.resetRevision !== chat.resetRevision || drafts.resetRevision !== chat.resetRevision) throw new Error('聊天资料在同步期间被清空，请重新读取。')
-  values.clear(); take(settings); take(chat)
-  for (const record of drafts.records) values.set(cacheKey(record.key, !record.key.startsWith('aics_chat_draft_v1:') && !record.key.startsWith('aics-model-draft-') && record.key !== 'aics_pb_last_draft'), structuredClone(record))
+  values.clear(); query.confirmed.clear(); take(settings); take(chat)
+  for (const record of drafts.records) query.setConfirmed(cacheKey(record.key, !record.key.startsWith('aics_chat_draft_v1:') && !record.key.startsWith('aics-model-draft-') && record.key !== 'aics_pb_last_draft'), record)
   resetRevision = chat.resetRevision
   historyLoaded = false; archiveLoaded = false; historyFlight = undefined; chatProjection = 'bootstrap'
   archiveVersion = chat.archiveVersion
   snapshotVersions = { settings: settings.version, chat: chat.version, draft: drafts.version }
-  port = next; windowId = id; failure = null; latestWrites.clear()
+  port = next; windowId = id; cacheEpoch = epoch; failure = null; latestWrites.clear()
 }
 export function profileRuntimeActive(): boolean { return port !== null }
 /** Confirmed chat records are private clones. Cache only a successful check,
@@ -82,17 +77,23 @@ export function assertProfileChatVersion(key: string, current: number): boolean 
   if (key === 'aics_chat_v1' && !historyLoaded) throw new Error('聊天记录尚未加载，请稍后重试。')
   const record = values.get(cacheKey(key, false))
   if (!record || checkedChatVersions.get(record) === current) return true
-  const value = record.value
-  assertChatJsonVersion(value === undefined || value === null ? null : typeof value === 'string' ? value : JSON.stringify(value), current)
-  if (!optimisticRecords.has(record) || typeof value === 'string') checkedChatVersions.set(record, current)
+  assertChatVersion(query.json(cacheKey(key, false)), current)
+  if (!optimisticRecords.has(record) || typeof record.value === 'string') checkedChatVersions.set(record, current)
   return true
 }
 export function setProfileConnectionBlocked(blocked: boolean): void { connectionBlocked = blocked }
+export function setProfileLegacyImportIncomplete(incomplete: boolean): void { legacyImportIncomplete = incomplete }
+export function profileLegacyImportNotice(): string {
+  return legacyImportIncomplete ? '部分旧资料暂未迁入本机工作区，原件已保留。可重启后重试，或使用原有备份迁移。' : ''
+}
 export function hasPendingProfileWrites(): boolean { return outbox.length > 0 || draining }
 export function profileWriteStatus(): { blocked: boolean; pending: boolean; error: string } {
   return { blocked: connectionBlocked, pending: hasPendingProfileWrites(), error: failure instanceof Error ? failure.message : failure ? '本机资料尚未保存。' : '' }
 }
 export function profileRecoveryMessage(): string {
+  if ([...recovery.values()].some(entry => entry.reason === 'write-rejected')) {
+    return '本机拒绝了一项资料保存，已恢复上次确认的版本。未保存内容可以导出，其他资料仍可保存。'
+  }
   if ([...recovery.values()].some(entry => entry.reason === 'queue-conflict')) {
     return '待处理队列已被其他窗口更新，其他资料仍可保存。请先导出未保存的内容，再刷新页面读取最新队列。'
   }
@@ -138,12 +139,15 @@ function queueWrite(domain: ProfileDomain, key: string, value: unknown, session:
   const previous = values.get(identity)
   const queuedPredecessor = previous && optimisticRecords.has(previous)
   const mergedSetting = domain === 'settings' && (key === 'aics_scene_favorites' || key === 'aics_hidden_scenes'
-    || key === FEATURED_ARTISTS_KEY || key === CHAT_PREFERENCES_KEY)
+    || key === FEATURED_ARTISTS_KEY || key === CHAT_PREFERENCES_KEY
+    || key === CHAT_STORY_SUMMARY_KEY || key === CHAT_LOREBOOKS_KEY || key === CHAT_RP_SETTINGS_KEY
+    || key === CHAT_SCENE_STATE_KEY || key === 'atelier-desktop-appearance-v1')
   const optimistic = { key, value, revision: previous?.revision ?? 0 }
   optimisticRecords.add(optimistic)
   writeVersion++
   snapshotVersions = { ...snapshotVersions, [domain]: undefined }
   values.set(identity, optimistic)
+  query.notify([identity])
   // Confirmed chat records are private snapshots; conflict merges only read
   // their baseline. Optimistic values can still be edited by their caller.
   const baseValue: unknown = domain === 'chat' && previous && !optimisticRecords.has(previous)
@@ -171,18 +175,26 @@ function queueWrite(domain: ProfileDomain, key: string, value: unknown, session:
           Object.assign(optimistic, structuredClone(saved))
           checkedChatVersions.delete(optimistic)
         }
-        if (values.get(identity) === optimistic) values.set(identity, structuredClone(saved))
+        const confirmed = structuredClone(saved)
+        query.confirmed.set(identity, confirmed)
+        if (values.get(identity) === optimistic) {
+          values.set(identity, confirmed)
+          if (mergedSetting || domain === 'chat') query.notify([identity])
+        }
+        if (recovery.get(identity)?.reason === 'write-rejected') recovery.delete(identity)
       },
       recovered: chat => {
         recovery.set(identity, { key, value, reason: 'chat-reset' })
+        const removed: string[] = []
         for (const [entryId, record] of values) if (profileDomainForKey(record.key) === 'chat' || record.key.startsWith('aics_chat_draft_v1:')) {
-          values.delete(entryId); revisions.delete(entryId)
+          values.delete(entryId); query.confirmed.delete(entryId); revisions.delete(entryId); removed.push(entryId)
         }
         take(chat)
         historyLoaded = true; archiveLoaded = true; archiveVersion = values.get('local:aics_chat_archive_v1')?.version
         snapshotVersions = { ...snapshotVersions, chat: undefined, draft: undefined }
         for (const record of chat.records) revisions.set(cacheKey(record.key, false), record.revision)
-        window.dispatchEvent(new StorageEvent('storage', { key: 'aics_chat_v1' }))
+        query.notify([...removed, ...values.keys()])
+        dispatchStorageChange('aics_chat_v1')
         window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: '另一窗口已清空聊天，旧内容未重新写入；可导出本页未保存草稿。' }))
       },
     })
@@ -197,7 +209,22 @@ function drain() {
     try {
       while (outbox.length) {
         assertProfileWritable()
-        const entry = outbox[0], outcome = await entry.run()
+        const entry = outbox[0]
+        let outcome: Awaited<ReturnType<typeof entry.run>>
+        try { outcome = await entry.run() }
+        catch (error) {
+          if (!isDefinitiveProfileWriteRejection(error)) throw error
+          const retired = outbox.filter(item => item.identity === entry.identity)
+          for (let index = outbox.length - 1; index >= 0; index--) if (outbox[index].identity === entry.identity) outbox.splice(index, 1)
+          const { key, sendValue } = retired[retired.length - 1].operation
+          recovery.set(entry.identity, { key, value: sendValue, reason: 'write-rejected' })
+          for (const item of retired) item.delivery.failed(error, true)
+          latestWrites.delete(entry.identity)
+          query.rollback(entry.identity)
+          dispatchStorageChange(key)
+          window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: profileRecoveryMessage() }))
+          continue
+        }
         outbox.shift()
         if (outcome === 'confirmed') entry.delivery.confirmed()
         else if (outcome === 'recovered') entry.delivery.failed(new Error('另一窗口已清空聊天；本次内容保留在恢复草稿中，未重新写入。'), true)
@@ -232,6 +259,7 @@ export async function activateProfileStorage(next: ProfilePort, id: string): Pro
   connectionBlocked = false
   revisions.clear()
   for (const [key, record] of values) revisions.set(key, record.revision)
+  query.notify(values.keys())
 }
 export function refreshProfileStorage(domains: readonly ProfileDomain[] = ['settings', 'chat', 'draft']): Promise<void> {
   const current = refreshTail.catch(() => {}).then(() => readProfileStorage(domains))
@@ -242,13 +270,15 @@ async function readProfileStorage(domains: readonly ProfileDomain[]): Promise<vo
   if (!port) return
   await flushProfileWrites()
   const current = generation, writes = writeVersion, known = snapshotVersions, projection = chatProjection
+  const epoch = port.cacheEpoch?.() ?? '', sameEpoch = epoch === cacheEpoch
+  if (!sameEpoch) domains = ['settings', 'chat', 'draft']
   const unchanged = (domain: ProfileDomain): ProfileSnapshot => ({ records: [], revision: 0, resetRevision, version: known[domain], unchanged: true })
   const [settings, chat, drafts] = await Promise.all([
     domains.includes('settings') ? port.readSettings(known.settings) : unchanged('settings'),
     domains.includes('chat') ? port.readChat(known.chat, undefined, projection) : unchanged('chat'),
     domains.includes('draft') ? port.readDrafts(windowId, known.draft) : unchanged('draft'),
   ])
-  if (current !== generation) throw new Error('资料来源在读取期间变化，请重新连接。')
+  if (current !== generation || epoch !== (port.cacheEpoch?.() ?? '')) throw new Error('资料来源在读取期间变化，请重新连接。')
   // Only an actual concurrent write invalidates this read. Catch up after that
   // write instead of discarding another consumer's history admission silently.
   if (writes !== writeVersion || known !== snapshotVersions || outbox.length) return readProfileStorage(domains)
@@ -259,8 +289,7 @@ async function readProfileStorage(domains: readonly ProfileDomain[]): Promise<vo
   const archiveIdentity = cacheKey('aics_chat_archive_v1',false)
   const staleArchive = chat.archiveVersion !== undefined && chat.archiveVersion !== (values.get(archiveIdentity)?.version ?? archiveVersion)
   if (chat.resetRevision !== resetRevision || staleArchive) {
-    const identity = cacheKey('aics_chat_archive_v1',false)
-    values.delete(identity); revisions.delete(identity); archiveLoaded = false
+    values.delete(archiveIdentity); query.confirmed.delete(archiveIdentity); revisions.delete(archiveIdentity); archiveLoaded = false
   }
   if (chat.archiveVersion !== undefined) archiveVersion = chat.archiveVersion
   const snapshots = { settings, chat, draft: drafts }
@@ -271,34 +300,39 @@ async function readProfileStorage(domains: readonly ProfileDomain[]): Promise<vo
     if (record.key === 'aics_chat_archive_v1' || projection === 'bootstrap' && ['aics_chat_v1', 'aics_retired_companion_chat_v1'].includes(record.key)) return false
     return domain !== null && !snapshots[domain].unchanged
   }
-  const before = new Map([...values].map(([identity, record]) => [identity, record.value]))
-  for (const [identity, record] of values) if (changedDomain(record)) { values.delete(identity); revisions.delete(identity) }
+  const before = new Map(values)
+  for (const [identity, record] of values) if (changedDomain(record)) {
+    values.delete(identity); query.confirmed.delete(identity); revisions.delete(identity)
+  }
   if (!settings.unchanged) take(settings)
   if (!chat.unchanged) take(chat)
   for (const record of drafts.unchanged ? [] : drafts.records) {
     const session = !record.key.startsWith('aics_chat_draft_v1:') && !record.key.startsWith('aics-model-draft-') && record.key !== 'aics_pb_last_draft'
-    values.set(cacheKey(record.key, session), record)
+    query.setConfirmed(cacheKey(record.key, session), record)
   }
   // A reset between these three reads must not give old chat data a newer
   // reset fence. As before, the chat snapshot alone owns this token.
   resetRevision = chat.resetRevision
   if (projection === 'history' && domains.includes('chat')) historyLoaded = true
-  const changedKeys: string[] = []
+  const changed = new Map<string, string>()
   for (const [identity, record] of values) {
     if (!changedDomain(record)) continue
     revisions.set(identity, record.revision)
     const previous = before.get(identity)
-    // Most profiles already contain JSON text. Re-encoding both strings makes
-    // two escaped copies of large chat archives just to detect a change.
-    const changed = typeof previous === 'string' && typeof record.value === 'string'
-      ? previous !== record.value : JSON.stringify(previous) !== JSON.stringify(record.value)
-    if (changed) changedKeys.push(record.key)
+    if (sameEpoch && previous && !optimisticRecords.has(previous) && sameProfileRevision(previous, record)) {
+      query.setConfirmed(identity, previous)
+    } else changed.set(identity, record.key)
+  }
+  for (const [identity, record] of before) {
+    if (changedDomain(record) && !values.has(identity)) changed.set(identity, record.key)
   }
   // Listeners can synchronously queue writes; publish all CAS revisions and
   // versions first so their new invalidations are never overwritten.
+  cacheEpoch = epoch
   snapshotVersions = { settings: settings.version, chat: chat.version, draft: drafts.version }
-  if (staleArchive) changedKeys.push('aics_chat_archive_v1')
-  for (const key of changedKeys) window.dispatchEvent(new StorageEvent('storage', { key }))
+  if (staleArchive) changed.set(archiveIdentity, 'aics_chat_archive_v1')
+  query.notify(changed.keys())
+  for (const key of new Set(changed.values())) dispatchStorageChange(key)
 }
 /** Coalesce consumer admission; never expose an unloaded history as an empty one. */
 export async function ensureProfileChatHistory(): Promise<void> {
@@ -314,7 +348,7 @@ export async function ensureProfileChatHistory(): Promise<void> {
 }
 function createStorage(session: boolean): Storage {
   const native = () => session ? globalThis.sessionStorage : globalThis.localStorage
-  const currentKeys = () => [...new Set([...Array.from({ length: native().length }, (_, index) => native().key(index)!),
+  const currentKeys = () => [...new Set([...Array.from({ length: native().length }, (_, index) => native().key(index)!).filter(key => key && !profileDomainForKey(key)),
     ...[...values.keys()].filter(key => key.startsWith(session ? 'session:' : 'local:')).map(key => key.slice(session ? 8 : 6))])]
   return {
     get length() { return port ? currentKeys().length : native().length },
@@ -322,8 +356,7 @@ function createStorage(session: boolean): Storage {
     getItem(key) {
       if (!port || !profileDomainForKey(key)) return native().getItem(key)
       if (key === 'aics_chat_v1' && !historyLoaded) throw new Error('聊天记录尚未加载，请稍后重试。')
-      const value = values.get(cacheKey(key, session))?.value
-      return value === undefined || value === null ? null : typeof value === 'string' ? value : JSON.stringify(value)
+      return query.text(cacheKey(key, session))
     },
     setItem(key, value) {
       const domain = profileDomainForKey(key)
@@ -340,6 +373,32 @@ function createStorage(session: boolean): Storage {
 }
 export const profileLocalStorage = createStorage(false)
 export const profileDraftStorage = createStorage(true)
+
+const virtualEvents = new WeakSet<StorageEvent>()
+function dispatchStorageChange(key: string) {
+  const event = new StorageEvent('storage', { key })
+  virtualEvents.add(event)
+  window.dispatchEvent(event)
+}
+
+/** Consumers react per key without exposing runtime bodies on a window event.
+ * Pure web still receives the native cross-tab storage notification. */
+export function subscribeProfileKey(key: string, changed: () => void): () => void {
+  const unsubscribe = query.subscribe(cacheKey(key, false), changed)
+  const listener = (event: StorageEvent) => {
+    if (!port && !virtualEvents.has(event) && (event.key === key || event.key === null)) changed()
+  }
+  window.addEventListener('storage', listener)
+  return () => { unsubscribe(); window.removeEventListener('storage', listener) }
+}
+
+/** Read-only cache object. The desktop UI need not serialize/parse the entire
+ * history to retrieve the current snapshot or notice its revision changed. */
+export function readProfileJson(key: string): unknown {
+  if (!port || !profileDomainForKey(key)) return JSON.parse(globalThis.localStorage.getItem(key) || 'null')
+  if (key === 'aics_chat_v1' && !historyLoaded) throw new Error('聊天记录尚未加载，请稍后重试。')
+  return query.json(cacheKey(key, false))
+}
 
 /** Explicit mutations for new consumers. Storage setters above remain optimistic compatibility reads/writes. */
 function writeProfileValue(key: string, value: string | null, session = false): ProfileWriteReceipt {
@@ -376,7 +435,13 @@ function chatActions(): import('./profileOperations').ChatActions {
     isChat: key => profileDomainForKey(key) === 'chat',
     reset: snapshot => {
       writeVersion++; snapshotVersions = { ...snapshotVersions, chat: undefined, draft: undefined }
+      const removed: string[] = []
+      for (const [identity, record] of query.confirmed)
+        if (profileDomainForKey(record.key) === 'chat' || record.key.startsWith('aics_chat_draft_v1:')) {
+          removed.push(identity); query.confirmed.delete(identity)
+        }
       take(snapshot); historyLoaded = true; archiveLoaded = true; archiveVersion = values.get('local:aics_chat_archive_v1')?.version
+      query.notify([...removed, ...snapshot.records.map(record => cacheKey(record.key, false))])
     },
   }
 }

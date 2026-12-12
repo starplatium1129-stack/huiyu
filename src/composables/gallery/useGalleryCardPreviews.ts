@@ -3,7 +3,7 @@ import { artworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import type { ArtworkRecord } from '@/types/artwork'
 import { blobThumbDataUrl, cardPreviewImage } from '@/utils/imageThumb'
-import { readGalleryDerivative, safeImageUrl, sameArtworkMedia } from './galleryHelpers'
+import { readGalleryDerivative, readGalleryThumbnail, safeImageUrl, sameArtworkMedia } from './galleryHelpers'
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository'
 
 interface CardPreviewOptions {
@@ -50,7 +50,11 @@ export function useGalleryCardPreviews(options: CardPreviewOptions) {
   let observer: IntersectionObserver | undefined, resize: ResizeObserver | undefined
   let workers = 0, scanPending = false
   let densityQuery: MediaQueryList | undefined
-  const pixelWidth = (width: number) => Math.ceil(width * (window.devicePixelRatio || 1) * 1.06 / 560) * 560
+  const pixelWidth = (width: number) => {
+    const deviceWidth = width * (window.devicePixelRatio || 1) * 1.06
+    if (artworkRepository.getImageThumbnail) return deviceWidth <= 256 ? 256 : 560
+    return Math.ceil(deviceWidth / 560) * 560
+  }
   const wantedWidth = (id: string | number) => widths.get(id) || 560
   const retired = new Map<string | number, { timer: number; dispose: () => void }>()
   function flushRetired(id?: string | number) {
@@ -109,6 +113,28 @@ export function useGalleryCardPreviews(options: CardPreviewOptions) {
         const complete = await repository.readArtwork(item.id, signal)
         if (!current()) return
         fallback = safeImageUrl(complete?.image_url) || (complete?.image_data?.startsWith('data:image/') ? complete.image_data : '')
+      }
+      if (item.image_id && repository.getImageThumbnail) {
+        // Managed previews stay bounded even at high DPR; the viewer alone
+        // owns decoding full-resolution originals.
+        const tier = width <= 256 ? 256 : 560
+        const preview = !brokenDerivatives.has(item.id)
+          ? await readGalleryThumbnail(repository, item.image_id, tier, signal).catch(() => null)
+          : null
+        if (!current()) { preview?.release(); return }
+        if (preview) {
+          releaseCardImage(item.id, true)
+          options.urls.set(id, preview.url)
+          satisfied.set(item.id, width)
+          cache.set(item.id, { bytes: preview.bytes, pixels: tier * tier, lease: preview })
+          trim()
+        } else if (thumbnail) {
+          satisfied.set(item.id, width)
+        } else {
+          // Legacy/custom codecs without thumbnails can still open in the viewer.
+          options.markMissing(item.id)
+        }
+        return
       }
       const canDerivative = Boolean(item.image_id && !brokenThumbnails.has(item.id) && !brokenDerivatives.has(item.id) && (repository.getImageDerivative || repository.getPreview))
       const wantThumbnail = Boolean(!thumbnail && item.image_id && !brokenThumbnails.has(item.id))
@@ -186,7 +212,7 @@ export function useGalleryCardPreviews(options: CardPreviewOptions) {
       // Show the card first, then persist its small thumbnail from the reduced
       // preview. This avoids decoding the full original a second time.
       if (!thumbnail && item.image_id && thumbnailSource) {
-        thumbnail = await blobThumbDataUrl(thumbnailSource)
+        thumbnail = await blobThumbDataUrl(thumbnailSource, 560, .82, signal)
         if (!current()) return
         if (thumbnail) {
           brokenThumbnails.delete(item.id)

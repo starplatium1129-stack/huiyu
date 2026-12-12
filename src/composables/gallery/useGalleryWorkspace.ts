@@ -1,4 +1,4 @@
-import { artworkFacts, createCharacterNameResolver, formatDate, readGalleryDerivative, sameArtworkMedia, sceneTitle as resolveSceneTitle, watchArtworkMedia } from './galleryHelpers';
+import { artworkFacts, createCharacterNameResolver, formatDate, readGalleryThumbnail, sameArtworkMedia, sceneTitle as resolveSceneTitle, watchArtworkMedia } from './galleryHelpers';
 import { useMasonryColumns, useGalleryListMotion } from '@/composables/gallery/useGalleryListMotion';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 import { useArtworkInfoDrawer } from '@/composables/useArtworkViewerSurface';
@@ -151,7 +151,7 @@ export function useGalleryWorkspace() {
     const route = useRoute();
     const router = useRouter();
 
-    const history = shallowRef<ArtworkRecord[]>([]), projects = ref<GalleryProject[]>([]);
+    const history = shallowRef<ArtworkRecord[]>([]), projects = shallowRef<GalleryProject[]>([]);
     const galleryLoading = ref(true), galleryIndexLoading = ref(false), galleryError = ref('');
     const infoOpen = ref(false);
     const idleMediaSuspended = ref(false);
@@ -327,8 +327,8 @@ export function useGalleryWorkspace() {
                 thumbsDirty = false;
                 // Watchers and mounting share one batch; a changed page reschedules
                 // its remaining reads without fetching the same missing preview twice.
-                const demanded = trashMode.value ? [] : collectionPreviewItems.value ?? (returnThumbIds.size
-                    ? viewportItems() : pagedVisible.value.slice(0, 12));
+                const demanded = trashMode.value ? [] : collectionPreviewItems.value ?? (repository.getImageThumbnail
+                    ? [] : returnThumbIds.size ? viewportItems() : pagedVisible.value.slice(0, 12));
                 const pending = demanded.filter(item => item.image_id && !thumbnailBlocked(item.id) && !sameArtworkMedia(visited.get(item.id), item) && !cardUrls.has(String(item.id)) && !thumbUrls.has(String(item.id))).map(item => ({ ...item }));
                 let index = 0;
                 async function worker() {
@@ -337,7 +337,7 @@ export function useGalleryWorkspace() {
                         const item = pending[index++];
                         visited.set(item.id, item);
                         try {
-                            const thumb = await readGalleryDerivative(repository, item.image_id!, undefined, signal);
+                            const thumb = await readGalleryThumbnail(repository, item.image_id!, 256, signal);
                             if (!mediaActive() || epoch !== imageEpoch || repository !== artworkRepository) { thumb?.release(); return; }
                             if (thumb && !thumbnailBlocked(item.id) && isMediaCurrent(item)) rememberThumbnail(item.id, thumb);
                             else thumb?.release();

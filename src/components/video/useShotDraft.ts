@@ -4,9 +4,10 @@ import type { ShotDraft } from './shotListTypes'
 import { blankReferenceCards, type ReferenceCard, type useReferenceCards } from './useReferenceCards'
 import { useVideoStore, type ShotSubmissionRecord } from '@/stores/videoStore'
 import { VIDEO_SHOTS_DRAFT_KEY } from '@/utils/storageKeys'
-import { registerVideoDraftCloseGuard } from '@/storage/videoDraftStorage'
+import { ownsVideoDraft, registerVideoDraftCloseGuard } from '@/storage/videoDraftStorage'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
+import { tempResultOwner } from '@/utils/tempResult'
 
 interface ShotDraftDeps {
   aspectRatio: Ref<VideoBatch['aspectRatio']>
@@ -30,6 +31,7 @@ export function useShotDraft(deps: ShotDraftDeps) {
   const { aspectRatio, quality, steps, linkLastFrame, identityCard, referenceCards, shots,
     batchError, selectCardCharacter, retryPendingFrames } = deps
   const videoStore = useVideoStore()
+  const owner = tempResultOwner()
 let restoringDraft = false
 let shotsDraftTimer = 0
 let saveFailed = false
@@ -47,6 +49,11 @@ watch(() => videoStore.shotsReloadVersion, () => {
 function persistShotsDraft(sourceActIds: readonly string[] = []): boolean {
   if (restoringDraft || disposed) return false
   window.clearTimeout(shotsDraftTimer); shotsDraftTimer = 0
+  if (!ownsVideoDraft(owner)) {
+    saveFailed = true
+    batchError.value = '分镜草稿所属工作区已变化，原内容仍在页面中；请回到原工作区保存'
+    return false
+  }
   const pendingIds = new Set(videoStore.pendingScenarioActs.map(act => act.importId))
   const receipts = [...new Set([...scenarioImportReceipts, ...sourceActIds])].filter(id => pendingIds.has(id))
   const ok = videoStore.saveShotsDraft({
@@ -95,9 +102,11 @@ async function beginShotSubmission(targets: ShotDraft[]): Promise<string[]> {
   targets.forEach(shot => submissionTokens.set(shot, crypto.randomUUID()))
   if (!persistShotsDraft()) throw new Error('镜头来源尚未保存，未提交生成')
   await videoStore.confirmDrafts([VIDEO_SHOTS_DRAFT_KEY])
+  if (!ownsVideoDraft(owner)) throw new Error('分镜草稿所属工作区已变化，未提交生成')
   return targets.map(shot => submissionTokens.get(shot)!)
 }
 async function recoverShotSubmission(tokens: string[], batchId?: string) {
+  if (!ownsVideoDraft(owner)) throw new Error('镜头来源所属工作区已变化，请回到原工作区核对')
   const positions = new Map(tokens.map((token, index) => [token, index]))
   const saved = videoStore.shotsDraft
   if (saved?.shots.some(shot => shot.submissionToken && positions.has(shot.submissionToken))) {
@@ -118,6 +127,7 @@ async function finishShotSubmission(targets: ShotDraft[]) {
 }
 // A reopened owner must adopt acceptance before its next autosave, even after edits/reorder.
 watch(() => videoStore.shotsDraft, (saved, previous) => {
+  if (!ownsVideoDraft(owner)) return
   const retained = new Set(saved?.shots.map(shot => shot.submissionToken))
   const removed = new Set(previous?.shots.map(shot => shot.submissionToken).filter(token => !retained.has(token)))
   const accepted = new Map(saved?.shots.filter(shot => shot.submissionToken && shot.submission)
@@ -147,6 +157,10 @@ watch(
 
 /** 先同步水合可编辑草稿；补读角色资料不覆盖身份描述，再重挂首帧。 */
 async function restoreShotsDraft() {
+  if (!ownsVideoDraft(owner)) {
+    batchError.value = '分镜草稿所属工作区已变化，请回到原工作区恢复'
+    return
+  }
   const draft = videoStore.shotsDraft
   scenarioImportReceipts = Array.isArray(draft?.scenarioImportReceipts)
     ? draft.scenarioImportReceipts.filter(id => typeof id === 'string' && id) : []
@@ -203,21 +217,21 @@ async function restoreShotsDraft() {
   // Restore committed originals, not runtime upload names (which expire).
   await Promise.all(referenceCards.value.map(async (card, index) => {
     if (card.characterId) await selectCardCharacter(card.characterId, index, card.outfitId || undefined, undefined, { preserveIdentity: true, preserveImages: true })
-    if (!disposed && revision === draftRevision && referenceCards.value[index] === card && card.images.length) void deps.retryReferences(index)
+    if (!disposed && ownsVideoDraft(owner) && revision === draftRevision && referenceCards.value[index] === card && card.images.length) void deps.retryReferences(index)
   }))
-  if (disposed || revision !== draftRevision) return
+  if (disposed || !ownsVideoDraft(owner) || revision !== draftRevision) return
   framesPending = true
   await resumeDraftFrames()
 }
 
 function resumeDraftFrames(): Promise<void> | undefined {
-  if (disposed || !active || !framesPending || frameRestore) return frameRestore ?? undefined
+  if (disposed || !active || !ownsVideoDraft(owner) || !framesPending || frameRestore) return frameRestore ?? undefined
   let interrupted = false
   const revision = draftRevision
   frameRestore = (async () => {
     const outcome = await retryPendingFrames()
     interrupted = outcome === null || revision !== draftRevision
-    if (disposed || !active || interrupted || !outcome) return
+    if (disposed || !active || !ownsVideoDraft(owner) || interrupted || !outcome) return
     framesPending = false
     if (outcome.remaining) batchError.value = `${outcome.remaining} 张首帧暂未挂载：镜头文本与图片引用已保留，可在镜头上重试或重新上传`
   })().finally(() => {

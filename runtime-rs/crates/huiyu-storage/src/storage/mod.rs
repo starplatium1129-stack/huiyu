@@ -10,6 +10,7 @@ pub use huiyu_core::canonical::fingerprint as json_fingerprint;
 pub fn portable_workspace_path(root: &std::path::Path, id: &str) -> Result<PathBuf> {
     schema::safe(root, format!("workspaces/{id}"))
 }
+pub mod disk_diagnostics;
 mod garbage;
 mod handle;
 mod image_batches;
@@ -55,6 +56,7 @@ pub use media::Media;
 pub use media::detected_mime;
 pub use tasks::{RecoveryPage, ResultReference};
 pub use thumbnail::{Derivative, DerivativeResponse};
+pub use thumbnail::ladder::{ThumbnailResponse, ThumbnailTier};
 pub use verification::{OpenedMedia, Staged};
 
 pub enum TaskMediaSource {
@@ -81,6 +83,7 @@ pub struct Storage {
 }
 enum Work {
     ResultVerified(String, Result<result_commit::Verified>),
+    DiskConversion(disk_diagnostics::PreparedConversion),
     RestoreVerified(String, Result<restore::Verification>),
     UploadFinished(String, Result<upload::file::Written>),
     MigrationVerified(String, Result<migration::verification::Outcome>),
@@ -286,6 +289,8 @@ impl Context {
                 | "profile.readSettings"
                 | "profile.readChat"
                 | "profile.readChatArchive"
+                | "profile.readLegacy"
+                | "profile.importLegacy"
                 | "profile.readDrafts"
                 | "profile.saveSetting"
                 | "profile.saveChatRecord"
@@ -453,6 +458,7 @@ fn is_read(kind: &str) -> bool {
             | "profile.readSettings"
             | "profile.readChat"
             | "profile.readChatArchive"
+            | "profile.readLegacy"
             | "profile.readDrafts"
             | "task.list"
             | "task.get"

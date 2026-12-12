@@ -45,8 +45,8 @@ export function visibleGenerationPigment(color: string, light: boolean): string 
     : channel + (255 - channel) * (target - luminance) / (255 - luminance))).join(' ')
 }
 
-interface GenerationOrbitPose { radius: number; formed: number; finishing: number; time: number; rotation: number }
-export interface GenerationOrbitSurface { snapshot: () => GenerationOrbitPose; setOpacity: (opacity: number) => void }
+export interface GenerationOrbitPose { radius: number; formed: number; finishing: number; time: number; rotation: number }
+export interface GenerationOrbitSurface { snapshot: (out?: GenerationOrbitPose) => GenerationOrbitPose; setOpacity: (opacity: number) => void }
 export function smoothGenerationPhase(start: number, end: number, value: number) {
   const t = Math.max(0, Math.min(1, (value - start) / (end - start)))
   return t * t * (3 - 2 * t)

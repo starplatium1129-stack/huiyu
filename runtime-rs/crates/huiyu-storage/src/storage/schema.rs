@@ -31,6 +31,11 @@ pub(super) fn safe(root: &Path, relative: impl AsRef<Path>) -> Result<PathBuf> {
     let mut current = PathBuf::new();
     for part in target.components() {
         current.push(part);
+        // A verbatim drive prefix is only a valid path once its root separator is appended.
+        #[cfg(windows)]
+        if matches!(part, Component::Prefix(prefix) if matches!(prefix.kind(), std::path::Prefix::VerbatimDisk(_))) {
+            continue;
+        }
         match fs::symlink_metadata(&current) {
             Ok(stat) if reparse(&stat) => {
                 return Err(conflict(
@@ -349,6 +354,7 @@ pub(super) fn open(
     super::tasks::initialize(&db)?;
     super::artwork_index::initialize(&db)?;
     super::profile::initialize_search(&db)?;
+    super::profile::initialize_legacy(&db)?;
     let mut context = database_context(
         db,
         root,
@@ -388,7 +394,7 @@ pub(super) fn open_reader(
     db.busy_timeout(std::time::Duration::from_secs(5))?;
     db.set_prepared_statement_cache_capacity(32);
     db.execute_batch(
-        "PRAGMA query_only=ON; PRAGMA cache_size=-4096;
+        "PRAGMA query_only=ON; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-4096;
          PRAGMA mmap_size=33554432; PRAGMA temp_store=MEMORY;",
     )?;
     verify_identity(&db, &workspace_id, VERSION)?;

@@ -201,7 +201,7 @@ impl Catalog {
     pub(super) fn initialize(&mut self) -> Result<()> {
         use rayon::prelude::*;
         let snapshot = self.options.source.join("data/catalog");
-        let has_snapshot = snapshot.join("manifest.json").exists();
+        let has_snapshot = huiyu_core::config::has_catalog_snapshot(&snapshot);
         let (records, retired) = if has_snapshot {
             snapshots::read(&snapshot)?
         } else {
@@ -210,10 +210,15 @@ impl Catalog {
         // Personal legacy data is the working authority, never proof of the
         // original defaults. Unknown baselines stay absent so imports preserve
         // those records instead of treating personal edits as untouched seeds.
-        let same_as_records = self.options.seed_source.is_none() && has_snapshot;
-        let separate_seeds = if let Some(source) = &self.options.seed_source {
+        let same_as_records = has_snapshot
+            && self.options.seed_source.as_ref().is_none_or(|source| {
+                snapshots::same_packed_bytes(&snapshot, &source.join("data/catalog"))
+            });
+        let separate_seeds = if let Some(source) = &self.options.seed_source
+            && !same_as_records
+        {
             let seed_snapshot = source.join("data/catalog");
-            if seed_snapshot.join("manifest.json").exists() {
+            if huiyu_core::config::has_catalog_snapshot(&seed_snapshot) {
                 Some(snapshots::read(&seed_snapshot)?)
             } else {
                 Some((legacy(source)?, Vec::new()))

@@ -1,3 +1,4 @@
+import { engineParameters } from '../../../types/engine-manifest.mts'
 import { computed, shallowRef, ref, watch, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
 import { acceptVideoRequest, cancelVideoRequest } from '@/api/videoRequests'
 import { WAN_720_MAX_SECONDS, WAN_A14B_VIDEO_MODEL, type WanResolution } from '@/api/videoApi'
@@ -148,7 +149,10 @@ export function useVideoModeOptions(
   })
 
   const durationOptions = computed<Array<VideoDefaults['duration']>>(() => {
-    const options = activeModel.value?.durations ?? (activeModel.value?.id === 'minimax-h3' ? [3, 5, 10, 15] : [3, 5])
+    const manifest = engineParameters.video.legacy
+    const base = Object.values(manifest.DURATIONS).map(entry => entry.seconds)
+    const durations = activeModel.value?.id === 'minimax-h3' ? [...base, ...manifest.H3_EXTRA_DURATIONS] : base
+    const options = activeModel.value?.durations ?? durations as Array<VideoDefaults['duration']>
     return wan.value && wanResolution.value === 720 ? options.filter(seconds => seconds <= WAN_720_MAX_SECONDS) : options
   })
   return { modes, aspectOptions, aspectSize, motionOptions, durationOptions, qualities, wan }

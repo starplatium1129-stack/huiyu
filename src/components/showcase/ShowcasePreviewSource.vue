@@ -114,13 +114,16 @@ async function createPreview(source: string, width: number, signal: AbortSignal)
     url.searchParams.set('preview', String(Math.min(width, 3360)))
     const response = await runtimeFetch(url.href, { signal: bounded, priority: 'low' } as RequestInit)
     if (!response.ok) throw new Error('样张预览暂不可用')
+    const providedWidth = Number(response.headers.get('X-Huiyu-Preview-Width'))
+    // Older/static-only gateways may ignore the range of display sizes.
+    // Keep the existing thumbnail without pulling the original into a card.
+    if (!(providedWidth > 0 && providedWidth <= width)) {
+      await response.body?.cancel().catch(() => {})
+      return
+    }
     const blob = await response.blob()
     bounded.throwIfAborted()
-    const providedWidth = Number(response.headers.get('X-Huiyu-Preview-Width'))
-    if (providedWidth > 0) return { blob, width: providedWidth }
-    // Earlier gateways ignore the size query and return the original.
-    const { cardPreviewImage } = await import('@/utils/imageThumb')
-    return await cardPreviewImage(blob, width, bounded)
+    return { blob, width: providedWidth }
   } finally {
     workers--
     for (const ready of waiting) ready()
@@ -166,7 +169,8 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
     if (!active || !visible || request || !image || !source.value) return
     const required = requiredWidth(), currentImage = image, currentSource = source.value
     if (!required || required <= currentImage.naturalWidth || required <= satisfied) return
-    const width = Math.min(3360, Math.ceil(required / 560) * 560)
+    const width = required <= 256 ? 256 : 560
+    if (currentImage.naturalWidth >= width) return
     if (failed >= width) return
     const controller = new AbortController()
     request = controller
@@ -180,14 +184,14 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
       lease = result
       previewReady.value = false
       previewSrc.value = result.url
-      satisfied = result.width < width || width === 3360 ? Infinity : result.width
+      satisfied = result.width < width || width === 560 ? Infinity : result.width
     }).catch(() => {
       if (!controller.signal.aborted && request === controller) failed = width
     }).finally(() => {
       if (request !== controller) return
       request = undefined
       // A larger layout may have arrived while the previous image was decoding.
-      if (!controller.signal.aborted && width < 3360 && requiredWidth() > width) requestPreview()
+      if (!controller.signal.aborted && width < 560 && requiredWidth() > width) requestPreview()
     })
   }
   function beginWatching() {

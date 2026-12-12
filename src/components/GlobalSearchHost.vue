@@ -78,7 +78,7 @@ watch(closeRequest, () => cancelPending(), { flush: 'sync' })
 watch(() => route.fullPath, () => cancelPending(), { flush: 'sync' })
 function onKeydown(event: KeyboardEvent) {
   if (panel.value || event.isComposing || event.keyCode === 229) return
-  const toggle = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k'
+  const toggle = (event.ctrlKey || event.metaKey) && event.shiftKey && !event.altKey && event.key.toLowerCase() === 'k'
   if (pending.value && (event.key === 'Escape' || toggle) && !event.repeat) {
     const restore = !event.defaultPrevented && !modalBlocked()
     cancelPending(restore)

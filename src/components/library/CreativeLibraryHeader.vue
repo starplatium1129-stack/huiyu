@@ -53,8 +53,7 @@ const current = computed(() => chapters[props.chapter])
 .creative-library-heading h1 { margin:0; color:var(--text-primary); font:500 clamp(1.65rem,2.3vw,var(--fs-display))/var(--lh-tight) var(--font-serif); }
 .library-reference-feedback { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3); margin:0 0 var(--s-4); color:var(--text-secondary); font-size:var(--fs-body-sm); overflow-wrap:anywhere; }
 .library-reference-feedback > span { min-width:0; flex:1 1 20rem; }
-.creative-library-mark { width:clamp(68px,7vw,96px); height:auto; aspect-ratio:1; flex:none; object-fit:contain; }
-:root[data-theme-style='terraria'] .creative-library-mark { image-rendering:pixelated; }
+.creative-library-mark { width:clamp(68px,7vw,96px); height:auto; aspect-ratio:1; flex:none; object-fit:contain; --frame-image-interpolation:var(--frame-artwork-interpolation); image-rendering:var(--frame-image-interpolation); }
 html body .creative-library-nav.studio-segments[role] {
   display:grid;
   width:min(100%,37rem);

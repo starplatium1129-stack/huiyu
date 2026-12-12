@@ -125,7 +125,23 @@ pub struct TaskRecord {
     pub step_index: Option<u64>,
 }
 
+/// Reserved ledger metadata for opt-in policy jobs. Legacy rows are foreground.
+pub const SCHEDULER_PRIORITY_METADATA: &str = "schedulerPriority";
+
+pub fn task_priority(metadata: &Map<String, Value>) -> huiyu_core::scheduling::TaskPriority {
+    use huiyu_core::scheduling::TaskPriority;
+    match metadata.get(SCHEDULER_PRIORITY_METADATA).and_then(Value::as_str) {
+        Some("speculative") => TaskPriority::Speculative,
+        Some("interactive") => TaskPriority::Interactive,
+        _ => TaskPriority::Foreground,
+    }
+}
+
 impl TaskRecord {
+    pub fn priority(&self) -> huiyu_core::scheduling::TaskPriority {
+        task_priority(&self.metadata)
+    }
+
     pub fn is_legacy_webui(&self) -> bool {
         self.kind == TaskKind::Generation && self.provider == "webui"
     }

@@ -217,11 +217,11 @@ onBeforeUnmount(() => { activeView = false; observer?.disconnect(); visible = fa
   max-height: calc(100dvh - var(--desktop-chrome-height, 0px) - 2 * var(--s-4));
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-media-dialog);
   border-radius: var(--r-xl);
   background: var(--bg-surface);
   color: var(--text-primary);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-lg);
+  box-shadow: var(--elevation-media-dialog);
 }
 .companion-chat-image-dialog.is-positioned { inset: auto; margin: 0; }
 .companion-chat-image-dialog.is-dragging { will-change: transform; }
@@ -234,8 +234,8 @@ onBeforeUnmount(() => { activeView = false; observer?.disconnect(); visible = fa
   -webkit-backdrop-filter: var(--glass-disabled, blur(8px));
   backdrop-filter: var(--glass-disabled, blur(8px));
 }
-:root:not([data-theme-style='terraria']) .companion-chat-image-dialog::before {
-  content: '';
+.companion-chat-image-dialog::before {
+  content: var(--frame-editorial-accent-content);
   position: absolute;
   inset: 0 0 auto;
   height: 2px;
@@ -351,11 +351,6 @@ onBeforeUnmount(() => { activeView = false; observer?.disconnect(); visible = fa
 }
 .companion-chat-image-dialog :deep(.zoomable-image-viewer) { min-width: 0; min-height: 0; height: 100%; border-radius: var(--r-md); }
 .companion-chat-image-dialog :deep(.zoomable-img) { max-height: 100%; }
-
-:root[data-theme='light'] .companion-chat-image-dialog {
-  border-color: var(--border-soft);
-  box-shadow: var(--shadow-glass-md);
-}
 :root[data-reduced-glass='true'] .companion-chat-image-dialog::backdrop {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;

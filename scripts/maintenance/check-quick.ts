@@ -6,6 +6,7 @@
  */
 
 import fs from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { desktopBuildEnvironment } from '../lib/desktop-build-environment.ts';
@@ -108,6 +109,8 @@ function single(task: CheckTask): TaskEntry {
 function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   const node = process.execPath;
   const env = desktopBuildEnvironment(ROOT);
+  // Rust catalog tests compare paths against their full Windows names.
+  if (process.platform === 'win32') env.TMP = env.TEMP = fs.realpathSync.native(tmpdir());
   const eslintBin = path.join(ROOT, 'node_modules/eslint/bin/eslint.js');
   const eslintCache = ['--cache', '--cache-location', path.join(ROOT, '.cache/eslint')];
   const vueTscBin = path.join(ROOT, 'node_modules/vue-tsc/bin/vue-tsc.js');

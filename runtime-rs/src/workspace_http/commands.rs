@@ -362,6 +362,13 @@ pub(super) fn command(
         ("POST", ["backups", id, "restore"]) => {
             json!({"kind": "restoreBackup", "operationId": operation()?, "backupId": route_op(id)?})
         }
+        ("GET", ["profile", "legacy"]) => json!({"kind": "profile.readLegacy"}),
+        ("POST", ["profile", "legacy"]) => {
+            let mut command = json!({"kind":"profile.importLegacy", "operationId":operation()?,
+                "key":text(&input["key"])?});
+            command["value"] = input["value"].take();
+            command
+        }
         ("GET", ["profile", domain @ ("settings" | "chat" | "drafts")])
         | ("GET", ["profile", domain @ "chat", "archive"]) => {
             let kind = if path.len() == 3 {

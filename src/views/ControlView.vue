@@ -50,6 +50,7 @@
               </div>
               <AsyncPanel v-else-if="item.id === 'control-services'" :loader="loadServices" skeleton="form" label="服务与连接" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-share'" :loader="loadShare" skeleton="form" label="分享与访问" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-storage'" :loader="loadStorage" skeleton="cards" label="存储与体检" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-logs'" :loader="loadLogs" skeleton="list" label="日志与排查" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
             </template>
           </div>
@@ -115,6 +116,7 @@ const controlSections: Array<{ id: string; group: string; label: string; icon: A
   { id: 'control-personalization', group: '偏好与管理', label: '外观与桌面', icon: 'palette' },
   { id: 'control-services', group: '偏好与管理', label: '服务与连接', icon: 'gear' },
   { id: 'control-share', group: '偏好与管理', label: '分享与访问', icon: 'upload' },
+  { id: 'control-storage', group: '偏好与管理', label: '存储与体检', icon: 'download' },
   { id: 'control-logs', group: '偏好与管理', label: '日志与排查', icon: 'book' },
 ]
 const aliases: Record<string, string> = {
@@ -204,6 +206,7 @@ const loadVoice = () => import('@/components/control/ControlVoicePanel.vue')
 const loadLibrary = () => import('@/components/ResourceLibraryPanel.vue')
 const loadServices = () => import('@/components/control/ControlServicesPanel.vue')
 const loadShare = () => import('@/components/control/ControlSharePanel.vue')
+const loadStorage = () => import('@/components/control/ControlStoragePanel.vue')
 const loadLogs = () => import('@/components/control/ControlLogsPanel.vue')
 const sectionLoaders: Record<string, AsyncPanelLoader> = {
   'control-setup': loadSetup,
@@ -212,6 +215,7 @@ const sectionLoaders: Record<string, AsyncPanelLoader> = {
   'control-library': loadLibrary,
   'control-services': loadServices,
   'control-share': loadShare,
+  'control-storage': loadStorage,
   'control-logs': loadLogs,
 }
 function prewarmSection(id: string) {

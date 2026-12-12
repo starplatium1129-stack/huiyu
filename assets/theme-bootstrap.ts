@@ -44,7 +44,12 @@ try {
 try {
   const savedTheme = localStorage.getItem('aics_theme');
   const selectedTheme = startupThemeMode ?? savedTheme;
-  const initialTheme = selectedTheme === 'dark' || selectedTheme === 'light' ? selectedTheme
+  const clock = new Date();
+  const localMinute = clock.getHours() * 60 + clock.getMinutes();
+  // Keep the classic first-paint script in step with terrariaDaylightTheme.
+  const pixelDaylight = selectedTheme === 'daylight' && document.documentElement.dataset.themeStyle === 'terraria';
+  const initialTheme = pixelDaylight ? (localMinute >= 360 && localMinute < 1110 ? 'light' : 'dark')
+    : selectedTheme === 'dark' || selectedTheme === 'light' ? selectedTheme
     : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.dataset.theme = initialTheme;
   document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.setAttribute('content', initialTheme);

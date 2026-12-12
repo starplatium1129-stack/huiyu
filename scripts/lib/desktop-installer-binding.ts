@@ -7,6 +7,7 @@ import path from 'node:path';
 import * as identity from './delivery-core.ts';
 import type { FileIdentity as SnapshotFile } from './delivery-core.ts';
 import * as safe from './delivery-paths.ts';
+import { CATALOG_PACK, LEGACY_CATALOG_MANIFEST } from './catalog-snapshot.ts';
 import { desktopBuildProfile, desktopHostExecutable } from './desktop-build-environment.ts';
 
 // Installer payloads are hundreds of MiB. Keep hash buffers bounded while still
@@ -38,7 +39,11 @@ export function verifyUpdaterSignature(executable: PathOrFileDescriptor, signatu
 type FileIdentity = Pick<SnapshotFile, 'path' | 'bytes' | 'sha256'>;
 type DeploymentManifest = { schemaVersion: 1; kind: 'desktop-installer-deployment'; sourceSha256: string; installer: FileIdentity; files: FileIdentity[] };
 const RESOURCE_PREFIX = 'desktop-tauri/src-tauri/resources/';
-const REQUIRED = ['ai-cg-studio-desktop.exe', 'gateway/huiyu-runtime.exe', 'gateway/native/libvips-42.dll', 'gateway/data/catalog/manifest.json'];
+const REQUIRED = ['ai-cg-studio-desktop.exe', 'gateway/huiyu-runtime.exe', 'gateway/native/libvips-42.dll'];
+const catalogSeeds = [CATALOG_PACK, LEGACY_CATALOG_MANIFEST].map(name => 'gateway/' + name);
+export function hasBoundCatalogSeed(paths: ReadonlySet<string>) {
+  return catalogSeeds.some(file => paths.has(file));
+}
 const digest = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 const manifestPath = (installer: string) => `${path.resolve(installer)}.deployment.json`;
 
@@ -73,7 +78,8 @@ export function installedBuildFiles(root: string, receipt: unknown) {
   files.push({ path: 'ai-cg-studio-desktop.exe', bytes: installedHost.length, sha256: digest(installedHost) });
   const icon = source.entries.find(entry => entry.path === 'desktop-tauri/src-tauri/icons/icon.ico');
   if (icon?.status === 'file') files.push({ path: 'huiyu-icon.ico', bytes: icon.bytes, sha256: icon.sha256 });
-  if (REQUIRED.some(file => !files.some(entry => entry.path === file))) throw Error('构建缺少宿主、后端、原生库或内容快照');
+  const names = new Set(files.map(entry => entry.path));
+  if (REQUIRED.some(file => !names.has(file)) || !hasBoundCatalogSeed(names)) throw Error('构建缺少宿主、后端、原生库或内容快照');
   validateFiles(files);
   return { source, files: files.sort((a, b) => a.path.localeCompare(b.path, 'en')), receipt };
 }
@@ -98,7 +104,8 @@ function validateManifest(manifest: DeploymentManifest, installer: string) {
   if (manifest.schemaVersion !== 1 || manifest.kind !== 'desktop-installer-deployment' || !identity.HASH.test(manifest.sourceSha256)
     || manifest.installer?.path?.toLowerCase() !== path.basename(installer).toLowerCase() || !Array.isArray(manifest.files) || !manifest.files.length) throw Error('安装校验清单格式无效');
   validateFiles([manifest.installer, ...manifest.files]);
-  if (REQUIRED.some(file => !manifest.files.some(entry => entry.path === file))) throw Error('安装校验清单缺少宿主、后端、原生库或内容快照');
+  const names = new Set(manifest.files.map(entry => entry.path));
+  if (REQUIRED.some(file => !names.has(file)) || !hasBoundCatalogSeed(names)) throw Error('安装校验清单缺少宿主、后端、原生库或内容快照');
 }
 
 function validateFiles(files: FileIdentity[]) {

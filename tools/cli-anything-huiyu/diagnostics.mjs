@@ -186,6 +186,15 @@ export async function help(commands, topics, json) {
   const selected = sub !== undefined
     ? (commands[name]?.subcommands && Object.hasOwn(commands[name].subcommands, sub) ? [[`${name} ${sub}`, commands[name].subcommands[sub]]] : (() => { throw new Error(`未知子命令：${name} ${sub}`) })())
     : (name ? [[name, commands[name]]] : Object.entries(commands))
+  const { imageParameterHelp, videoParameterHelp } = await import('./engines.mjs')
+  const descriptions = new Map([
+    ['draw', imageParameterHelp], ['batch', imageParameterHelp],
+    ['video', videoParameterHelp], ['video create', videoParameterHelp], ['video preview', videoParameterHelp],
+  ])
+  for (const entry of selected) {
+    const helpText = descriptions.get(entry[0])
+    if (helpText) entry[1] = { ...entry[1], about: `${entry[1].about} ${helpText}` }
+  }
   if (json) {
     const out = Object.fromEntries(selected)
     if (out.invoke) out.invoke = { ...out.invoke, tool: (await import('./tool.json', { with: { type: 'json' } })).default }

@@ -1,131 +1,9 @@
+import { storySummaryBatch } from '@/utils/chatStorySummaryBatch'
 import { computed, onBeforeUnmount, ref, watch, type Ref } from 'vue'
-import type { ChatSceneState } from '@/utils/chatSceneState'
-import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage } from '@/composables/chat/chatStorageState'
 import type { useChatStorage } from '@/composables/chat/useChatStorage'
 import type { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'
 import type { useChatProvider } from '@/composables/chat/useChatProvider'
-
-const EMOTION_VISUAL: Record<string, string> = {
-  happy: 'warm happy smile, bright expressive eyes',
-  gentle: 'soft affectionate smile, gentle relaxed gaze',
-  shy: 'blushing cheeks, shy flustered expression',
-  serious: 'focused serious expression, steady gaze',
-  sad: 'melancholic downcast expression, vulnerable eyes',
-  neutral: 'calm natural expression',
-}
-
-function buildIllustrationPrompt(args: {
-  appearanceTags?: string
-  emotion: string
-  sceneState?: ChatSceneState
-  contextHint?: string
-}): string {
-  const parts: string[] = ['cinematic anime cg illustration, expressive lighting, detailed background']
-  if (args.appearanceTags?.trim()) parts.push(args.appearanceTags.trim())
-  parts.push(EMOTION_VISUAL[args.emotion] || EMOTION_VISUAL.neutral)
-  if (args.sceneState?.mood) parts.push(`atmosphere matching ${args.sceneState.mood}`)
-  if (args.contextHint) parts.push(args.contextHint.slice(0, 180))
-  return parts.join(', ')
-}
-
-/** Heavy image generation & sprite modules stay dynamically imported to keep ChatView's static closure lean. */
-async function illustrateChatMessage(options: {
-  characterId: string
-  branchId: string
-  characterName: string
-  targetMessage: Pick<ChatMessage, 'mid' | 'content'>
-  recentMessages: readonly Pick<ChatMessage, 'content'>[]
-  sceneState?: ChatSceneState
-  storage: {
-    save(): boolean | undefined
-    attachMessageImage(char: string, branch: string, mid: string, image: CompanionChatImage): boolean
-  }
-  signal: AbortSignal
-  report?: (message: string) => void
-}): Promise<CompanionChatImage> {
-  const { characterId, branchId, characterName, targetMessage, recentMessages, sceneState, storage, signal, report } = options
-  const [
-    { inferEmotion },
-    { stripChatMarkupForSpeech },
-    { getCompanionCharacter },
-    { getCardSpriteRecord },
-    { extractStatusUpdate },
-    { generateCompanionImage },
-    { retainCompanionImageMessage },
-  ] = await Promise.all([
-    import('@/utils/stream'),
-    import('@/utils/chatMessageFormat'),
-    import('@/utils/companionRegistry'),
-    import('@/utils/chatCardSprites'),
-    import('@/utils/chatSceneState'),
-    import('./companionImageGeneration'),
-    import('./companionChatTools'),
-  ])
-  signal.throwIfAborted()
-  const companion = getCompanionCharacter(characterId)
-  const catalogId = companion?.catalogId
-  const isStudio = characterId === 'nene' || characterId === 'natsume'
-  const drawCharacter = isStudio ? characterId : catalogId || characterId
-  const unbound = !isStudio && !catalogId
-
-  const spriteRecord = characterId.startsWith('card-') ? getCardSpriteRecord(characterId) : undefined
-  if (unbound && !spriteRecord?.appearanceTags) {
-    throw new Error('这张未绑定的角色卡还没有外观标签，请先在「表情差分」中反推或填写英文外观特征，再生成剧情插画。')
-  }
-
-  const cleanText = stripChatMarkupForSpeech(targetMessage.content).slice(0, 260)
-  const statusHint = extractStatusUpdate(targetMessage.content)
-  const emotion = statusHint?.mood || inferEmotion(cleanText, characterId)
-  const recentSummary = recentMessages
-    .slice(-3)
-    .map(m => stripChatMarkupForSpeech(m.content).slice(0, 90))
-    .filter(Boolean)
-    .join(' / ')
-
-  const sceneLines = [
-    sceneState?.location ? `地点：${sceneState.location}` : '',
-    sceneState?.outfit ? `穿着：${sceneState.outfit}` : '',
-    recentSummary || cleanText,
-  ].filter(Boolean)
-
-  const visualDescription = buildIllustrationPrompt({
-    appearanceTags: spriteRecord?.appearanceTags,
-    emotion,
-    sceneState,
-    contextHint: cleanText,
-  })
-
-  report?.('正在为这段剧情绘制插画…')
-  const result = await generateCompanionImage(
-    {
-      character: drawCharacter,
-      description: `${characterName} 剧情插画：${sceneLines.join('；')}`.slice(0, 1200),
-      visualDescription,
-      allowUnbound: unbound,
-    },
-    {
-      character: characterId,
-      signal,
-      report,
-    },
-  )
-
-  const image: CompanionChatImage = {
-    path: result.resultPath,
-    name: `${characterName} · 剧情插画`,
-    taskId: result.taskId,
-    ...(result.imageId ? { imageId: result.imageId } : {}),
-    ...(result.artworkId ? { artworkId: result.artworkId } : {}),
-  }
-
-  signal.throwIfAborted()
-  if (!storage.attachMessageImage(characterId, branchId, targetMessage.mid, image)) {
-    throw new Error('插画已生成，但未能写入该条消息记录，请到作品册查看。')
-  }
-  await retainCompanionImageMessage(storage, result.taskId)
-  return image
-}
 
 type ChatProviderKind = ReturnType<typeof useChatProvider>['chatProvider']['value']
 type ChatSceneStateEntry = ReturnType<ReturnType<typeof useChatSceneState>['getSceneState']>
@@ -137,11 +15,11 @@ export async function buildChatExtraPayload(charId: string, activeBranchId: stri
     import('@/utils/chatUserPersonas'),
   ])
   const lorebooks = collectActiveLorebookPayload(charId)
-  const storySummary = getStorySummary(charId, activeBranchId).text
+  const summary = getStorySummary(charId, activeBranchId)
   const persona = toChatUserProfile(resolvePersonaForCharacter(charId))
   return {
     ...(lorebooks ? { lorebooks } : {}),
-    ...(storySummary ? { storySummary } : {}),
+    ...(summary.text.trim() ? { storySummary: summary.text, summarizedThroughMid: summary.summarizedThroughMid } : {}),
     userProfile: persona,
   }
 }
@@ -231,18 +109,22 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
       const keepRecent = Math.min(8, Math.floor(maxMessages / 2))
       const summarizeEnd = msgs.length - keepRecent
       if (summarizeEnd <= prevIdx + 9) return
-      const slice = msgs.slice(Math.max(0, prevIdx + 1), summarizeEnd)
+      const batch = storySummaryBatch(msgs, entry.summarizedThroughMid, summarizeEnd)
+      if (!batch.throughMid) return
       const summary = await requestStorySummary({
         ...memorySummaryContext.value,
         characterName: currentCharacter.value.name,
         existingSummary: entry.text,
-        messages: slice.map(m => ({ role: m.role, content: m.content })),
+        messages: batch.messages,
         signal: controller.signal,
       })
       if (controller.signal.aborted || !isCurrent()) return
+      const latest = getStorySummary(charId, completedBranchId)
+      if (!latest.autoEnabled || latest.text !== entry.text || latest.summarizedThroughMid !== entry.summarizedThroughMid) return
       saveStorySummary(charId, completedBranchId, {
         text: summary,
-        summarizedThroughMid: slice.at(-1)?.mid || entry.summarizedThroughMid,
+        summarizedThroughMid: batch.throughMid,
+        coverageVerified: true,
       })
       setError('已自动滚动更新前情提要。', 'info', 2500)
     } catch {
@@ -283,6 +165,8 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
     illustrateController = controller
     illustration.value = { branch: originBranch, mid: message.mid, status: '正在构思并绘制剧情插画…' }
     try {
+      const { illustrateChatMessage } = await import('./chatStoryIllustration')
+      controller.signal.throwIfAborted()
       await illustrateChatMessage({
         characterId,
         branchId: originBranch,

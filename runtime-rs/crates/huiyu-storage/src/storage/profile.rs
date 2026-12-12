@@ -3,7 +3,9 @@ use canonical::stringify;
 use rusqlite::{OptionalExtension, params};
 pub(in crate::storage) mod archive;
 mod chat_search;
+mod legacy;
 pub(super) use chat_search::initialize as initialize_search;
+pub(super) use legacy::initialize as initialize_legacy;
 pub(super) mod media_refs;
 pub(in crate::storage) mod messages;
 pub(super) mod search;
@@ -35,6 +37,10 @@ const SETTINGS: &[&str] = &[
     "aics_chat_search_v1",
     "aics_chat_volume_v1",
     "aics_chat_preferences_v1",
+    "aics_chat_story_summary_v1",
+    "aics_chat_lorebooks_v1",
+    "aics_chat_rp_v1",
+    "aics_chat_scene_state_v1",
     "aics_companion_live2d_v1",
     "aics_live2d_quality_v1",
     "aics_stage_framing_v1",
@@ -43,6 +49,7 @@ const SETTINGS: &[&str] = &[
     "aics_speech_input_v1",
     "aics_draw_engine",
     "aics_director_layout_v1",
+    "aics_studio_dock_layout_v1",
     "aics_guest_guide_dismissed",
     "aics_auto_save_to_gallery",
     "aics_gallery_filter_presets_v1",
@@ -316,6 +323,9 @@ fn snapshot(
 }
 pub(super) fn read_command(c: &Context, command: &Value) -> Result<Value> {
     let kind = string(command, "kind")?;
+    if kind == "profile.readLegacy" {
+        return legacy::missing(c);
+    }
     if kind == "profile.readChatArchive" {
         let known = command
             .get("ifVersion")
@@ -358,12 +368,16 @@ pub(super) fn read_command(c: &Context, command: &Value) -> Result<Value> {
 }
 pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Result<Value> {
     let kind = string(command, "kind")?;
+    if kind == "profile.importLegacy" {
+        return legacy::import(c, command);
+    }
     if matches!(kind, "profile.archiveMissing" | "profile.archiveChunk") {
         return archive::execute(c, command);
     }
     if matches!(
         kind,
         "profile.readChatArchive"
+            | "profile.readLegacy"
             | "profile.readSettings"
             | "profile.readChat"
             | "profile.readDrafts"

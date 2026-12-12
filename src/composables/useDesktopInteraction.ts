@@ -1,11 +1,13 @@
-import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { profileLocalStorage as localStorage, subscribeProfileKey } from '../platform/web/profileStorage.ts'
 import { nextTick, readonly, ref, watch } from 'vue'
 import type { Router } from 'vue-router'
 import { applyTheme, useTheme } from './useTheme'
 import { installActionPressFeedback } from './usePressRipple'
 import { THEME_SETTING } from '@/storage/settingsRepository'
+import { terrariaDaylightRefreshMs, terrariaDaylightTheme } from '@/utils/terrariaDaylight'
+import { applyThemeTokenPack, parseThemeTokenPack, type ThemeTokenPack } from './themeTokenPack'
 
-type ThemeMode = 'system' | 'dark' | 'light'
+type ThemeMode = 'system' | 'dark' | 'light' | 'daylight'
 type ThemeStyle = 'atelier' | 'terraria'
 type ThemePalette = 'default' | 'yozakura'
 type MotionMode = 'system' | 'full' | 'reduce'
@@ -19,6 +21,8 @@ const reducedGlass = ref(false)
 const glassMode = ref<GlassMode>('light')
 const glassTint = ref(35)
 const effectiveGlassMode = ref<GlassMode>('light')
+let customTokenPack: ThemeTokenPack | null = null
+let displayedTokenPack: ThemeTokenPack | null = null
 let initialized = false
 let lastAppearance: string | null | undefined
 
@@ -27,6 +31,15 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify({ theme: themeMode.value, style: themeStyle.value, palette: themePalette.value, motion: motionMode.value, reducedGlass: reducedGlass.value, glass: glassMode.value, glassTint: glassTint.value })) } catch { /* Optional preferences must never block the workspace. */ }
 }
 function normalizedGlassTint(value: unknown) { return typeof value === 'number' && Number.isFinite(value) ? Math.round(Math.max(0, Math.min(100, value))) : 35 }
+
+function syncThemeTokenPack(root: HTMLElement) {
+  if (!customTokenPack && !displayedTokenPack) return
+  applyThemeTokenPack(root, customTokenPack, {
+    allowDecoration: root.dataset.themeStyle === 'atelier' && root.dataset.reducedGlass !== 'true',
+    reducedMotion: root.dataset.reducedMotion === 'true',
+  })
+  displayedTokenPack = customTokenPack
+}
 
 function loadThemeStyle() {
   if (themeStyle.value === 'terraria') return Promise.all([
@@ -48,6 +61,7 @@ export function initializeDesktopPreferences() {
   let reading = false
   let lastLegacy: string | null | undefined
   let tintFrame = 0
+  let daylightTimer: ReturnType<typeof setTimeout> | undefined
   let tintSaveTimer: ReturnType<typeof setTimeout> | undefined
   function clearTintSave() {
     if (tintSaveTimer !== undefined) { clearTimeout(tintSaveTimer); tintSaveTimer = undefined }
@@ -59,15 +73,15 @@ export function initializeDesktopPreferences() {
   }
   function read() {
     reading = true
-    clearTintSave()
     try {
       const raw = localStorage.getItem(KEY)
       const legacy = localStorage.getItem(THEME_SETTING.key)
       if (raw === lastAppearance && legacy === lastLegacy) return false
+      clearTintSave()
       lastAppearance = raw
       lastLegacy = legacy
       const saved = JSON.parse(raw || 'null')
-      themeMode.value = ['system', 'dark', 'light'].includes(saved?.theme) ? saved.theme : legacy === 'dark' || legacy === 'light' ? legacy : 'system'
+      themeMode.value = ['system', 'dark', 'light', 'daylight'].includes(saved?.theme) ? saved.theme : legacy === 'dark' || legacy === 'light' ? legacy : 'system'
       themeStyle.value = saved?.style === 'terraria' ? 'terraria' : 'atelier'
       themePalette.value = saved?.palette === 'yozakura' ? 'yozakura' : 'default'
       motionMode.value = ['system', 'full', 'reduce'].includes(saved?.motion) ? saved.motion : 'system'
@@ -79,7 +93,16 @@ export function initializeDesktopPreferences() {
     return true
   }
   function apply() {
-    const palette = themeMode.value === 'system' ? dark.matches ? 'dark' : 'light' : themeMode.value
+    clearTimeout(daylightTimer)
+    daylightTimer = undefined
+    const followsDaylight = themeMode.value === 'daylight' && themeStyle.value === 'terraria'
+    const selected = themeMode.value
+    const now = new Date()
+    const palette = followsDaylight ? terrariaDaylightTheme(now)
+      : selected === 'dark' || selected === 'light' ? selected : dark.matches ? 'dark' : 'light'
+    if (followsDaylight) {
+      daylightTimer = setTimeout(apply, terrariaDaylightRefreshMs(now))
+    }
     applyingTheme = true
     if (theme.value !== palette) applyTheme(palette)
     applyingTheme = false
@@ -104,6 +127,7 @@ export function initializeDesktopPreferences() {
     effectiveGlassMode.value = lowGlass ? 'light' : glassMode.value
     if (root.dataset.glassMaterial !== effectiveGlassMode.value) root.dataset.glassMaterial = effectiveGlassMode.value
     root.style.setProperty('--glass-tint', String(glassTint.value / 100))
+    syncThemeTokenPack(root)
     if (motionChanged) window.dispatchEvent(new Event('atelier:motion-preference'))
     return loadThemeStyle()
   }
@@ -124,7 +148,13 @@ export function initializeDesktopPreferences() {
   watch(theme, value => { if (!applyingTheme) themeMode.value = value }, { flush: 'sync' })
   for (const query of [dark, reduce, contrast, transparency, forcedColors]) query.addEventListener('change', apply)
   function syncAppearance() { if (read()) apply() }
-  window.addEventListener('storage', event => { if (event.key === KEY || event.key === null) syncAppearance() })
+  function resumeDaylight() {
+    if (!document.hidden && themeStyle.value === 'terraria' && themeMode.value === 'daylight') apply()
+  }
+  document.addEventListener('visibilitychange', resumeDaylight)
+  window.addEventListener('focus', resumeDaylight)
+  subscribeProfileKey(KEY, syncAppearance)
+  subscribeProfileKey(THEME_SETTING.key, syncAppearance)
   window.addEventListener('huiyu:profile-sync-complete', syncAppearance)
   window.addEventListener('pagehide', flushTintSave)
   return appearanceReady
@@ -136,6 +166,11 @@ export function useDesktopPreferences() {
     glassMode: readonly(glassMode), effectiveGlassMode: readonly(effectiveGlassMode), glassTint: readonly(glassTint),
     setGlassMode(value: GlassMode) { glassMode.value = value === 'liquid' ? 'liquid' : 'light' },
     setGlassTint(value: number) { glassTint.value = normalizedGlassTint(value) },
+    /** Preview a validated, optional JSON pack. No implicit persistence or import. */
+    setThemeTokenPack(input: unknown) {
+      customTokenPack = input === null ? null : parseThemeTokenPack(input)
+      if (initialized) syncThemeTokenPack(document.documentElement)
+    },
     setThemeMode(value: ThemeMode) { themeMode.value = value },
     setThemeStyle(value: ThemeStyle) { themeStyle.value = value === 'terraria' ? 'terraria' : 'atelier' },
     setThemePalette(value: ThemePalette) { themePalette.value = value === 'yozakura' ? 'yozakura' : 'default' },

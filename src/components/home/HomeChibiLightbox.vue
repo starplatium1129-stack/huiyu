@@ -139,12 +139,8 @@ defineExpose({ open })
   padding: var(--s-3) var(--s-3) var(--s-4);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-md);
-  background: var(--bg-elevated);
+  background: var(--surface-polaroid-detail);
   box-shadow: inset 0 1px 0 var(--glass-highlight);
-}
-
-:root[data-theme='light'] .chibi-lightbox-polaroid {
-  background: var(--bg-base);
 }
 
 .chibi-lightbox-media {

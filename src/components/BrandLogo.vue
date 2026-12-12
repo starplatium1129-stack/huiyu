@@ -32,17 +32,12 @@
 
 <style scoped>
 .brand-logo {
-  --brand-mark: #F2A8BE;
-  --brand-ink: #FFF8F4;
+  --brand-mark: var(--frame-brand-mark);
+  --brand-ink: var(--frame-brand-ink);
   display: block;
   aspect-ratio: 132 / 48;
   user-select: none;
   pointer-events: none;
-}
-/* Terraria 木质顶栏始终为深木底。字标跟随文档已经显示的主题。 */
-:root[data-theme="light"]:not([data-theme-style="terraria"]) .brand-logo {
-  --brand-mark: #9B3E61;
-  --brand-ink: #211C30;
 }
 .brand-wordmark {
   fill: var(--brand-ink);

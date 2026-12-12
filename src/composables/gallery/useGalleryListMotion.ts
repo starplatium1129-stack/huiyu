@@ -122,6 +122,11 @@ export function useMasonryColumns(containerRef?: Ref<HTMLElement | null>) {
       resizeObserver = null
     }
   }
+  if (containerRef) watch(containerRef, () => {
+    if (!active) return
+    stop()
+    start()
+  }, { flush: 'post' })
   onMounted(start)
   onActivated(start)
   onDeactivated(stop)

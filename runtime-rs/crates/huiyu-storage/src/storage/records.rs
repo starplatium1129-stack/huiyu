@@ -317,8 +317,10 @@ fn soft_delete(
 }
 pub(super) fn mutate(c: &mut Context, principal: &str, command: &Value) -> Result<Value> {
     let kind = string(command, "kind")?;
-    c.transaction(|c| {
+    let mut deleted_media = BTreeSet::new();
+    let receipt = c.transaction(|c| {
         let (op,previous)=c.start_operation(principal,command)?; if let Some(receipt)=previous {return Ok(receipt)}
+        collect_delete_media(c, kind, command, &mut deleted_media)?;
         let revision=c.next_revision()?;
         let mut receipt=json!({"operationId":command["operationId"],"kind":kind,"revision":revision});
         match kind {
@@ -366,7 +368,47 @@ pub(super) fn mutate(c: &mut Context, principal: &str, command: &Value) -> Resul
             }
         }
         c.commit_operation(&op,&receipt)?; Ok(receipt)
-    })
+    })?;
+    // A cache failure must not turn a committed user deletion into a failed
+    // receipt. Permanent media GC also removes any derivatives left here.
+    for hash in deleted_media {
+        if c.db.query_row(
+            "SELECT NOT EXISTS(SELECT 1 FROM media_refs WHERE hash=? AND owner_kind='artwork')",
+            [&hash], |row| row.get::<_, bool>(0),
+        ).unwrap_or(false) {
+            if let Err(error) = c.derivatives.1.remove(&c.root, &hash) {
+                eprintln!("Unable to remove artwork thumbnail cache: {}", error.code);
+            }
+        }
+    }
+    Ok(receipt)
+}
+
+fn collect_delete_media(c: &Context, kind: &str, command: &Value, output: &mut BTreeSet<String>) -> Result<()> {
+    if kind == "purgeExpiredTrash" {
+        let mut select = c.db.prepare_cached(
+            "SELECT DISTINCT m.hash FROM trash t JOIN media_refs m ON m.owner_kind='trash' AND m.owner_id=t.artwork_key WHERE t.deleted_at<=?",
+        )?;
+        output.extend(select.query_map([now()-RETENTION], |row| row.get::<_, String>(0))?
+            .collect::<rusqlite::Result<Vec<_>>>()?);
+        return Ok(());
+    }
+    let entries: &[Value] = match kind {
+        "softDeleteArtwork" | "hardDeleteArtwork" => std::slice::from_ref(command),
+        "softDeleteArtworks" => command["items"].as_array().map(Vec::as_slice).unwrap_or(&[]),
+        "purgeTrash" => command["entries"].as_array().map(Vec::as_slice).unwrap_or(&[]),
+        _ => return Ok(()),
+    };
+    let mut select = c.db.prepare_cached(
+        "SELECT hash FROM media_refs WHERE owner_kind IN ('artwork','trash') AND owner_id=?",
+    )?;
+    for entry in entries.iter().take(200) {
+        if let Ok(key) = entity_key(&entry["id"]) {
+            output.extend(select.query_map([key], |row| row.get::<_, String>(0))?
+                .collect::<rusqlite::Result<Vec<_>>>()?);
+        }
+    }
+    Ok(())
 }
 fn purge_selected(c: &Context, command: &Value, receipt: &mut Value) -> Result<()> {
     let entries = command["entries"]

@@ -291,7 +291,7 @@ export function useMangaScreen(onSaved: () => void) {
         if (newRedraw && seed === lastRedraw.value?.seed) seed ^= 1
         recipeSnapshot.rewrite.seed = seed
       }
-      const blob = await prepareDrawingImage(source.value, resize.value, !!recipeSnapshot.rewrite && resizeInWorker.value); checkInput()
+      const blob = await prepareDrawingImage(source.value, resize.value, !!recipeSnapshot.rewrite && resizeInWorker.value, lifetime.signal); checkInput()
       if (cancelRequested) { notice.value = '已取消，尚未提交任务'; return }
       const name = await uploadMangaImage(blob, lifetime.signal); checkInput()
       if (cancelRequested) { notice.value = '已取消，尚未提交任务'; return }

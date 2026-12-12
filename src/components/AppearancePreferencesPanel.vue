@@ -17,6 +17,9 @@
         <RadioGroupItem v-for="choice in themeChoices" :key="choice.value" :value="choice.value"
           :data-value="choice.value" @focus="selectedTheme = choice.value">{{ choice.label }}</RadioGroupItem>
       </RadioGroupRoot>
+      <p v-if="themeStyle === 'terraria' && selectedTheme === 'daylight'" class="tw:m-0 tw:text-muted">
+        按本机时间：06:00–18:30 日光羊皮纸，其余时间篝火深夜。
+      </p>
     </fieldset>
     <fieldset v-if="themeStyle === 'atelier'" class="appearance-choice-field">
       <legend>画室配色</legend>
@@ -60,7 +63,8 @@
     <div><dt><kbd>F6</kbd> / <kbd>Shift F6</kbd></dt><dd>在导航与内容之间切换</dd></div>
     <div><dt><kbd>←</kbd> <kbd>→</kbd> / <kbd>Home</kbd> <kbd>End</kbd></dt><dd>主导航内移动焦点</dd></div>
     <div><dt><kbd>Enter</kbd></dt><dd>打开聚焦的导航页面</dd></div>
-    <div><dt><kbd>Ctrl / ⌘ K</kbd></dt><dd>搜索页面、角色、场景与作品</dd></div>
+    <div><dt><kbd>Ctrl / ⌘ K</kbd></dt><dd>导演指令</dd></div>
+    <div><dt><kbd>Ctrl / ⌘ + Shift + K</kbd> / <kbd>/</kbd></dt><dd>搜索页面、角色、场景与作品</dd></div>
     <div><dt><kbd>Tab</kbd> / <kbd>Shift Tab</kbd></dt><dd>依次访问操作与表单</dd></div>
     <div><dt><kbd>Esc</kbd></dt><dd>关闭当前弹窗</dd></div>
     <div><dt><kbd>Ctrl + / − / 0</kbd></dt><dd>{{ zoomAvailable ? '界面缩放 / 恢复 100%（自动保存）' : '浏览器缩放 / 恢复 100%' }}</dd></div>
@@ -85,17 +89,27 @@ defineProps<{ section: 'appearance' | 'keyboard' }>()
 const { themeMode, themeStyle, themePalette, motionMode, reducedGlass, setThemeMode, setThemeStyle, setThemePalette, setMotionMode, setReducedGlass } = useDesktopPreferences()
 // Select on roving focus so the preference and Tab stop stay aligned even when
 // keyup precedes Reka's deferred click after a short arrow-key press.
-const selectedTheme = computed({ get: () => themeMode.value, set: setThemeMode })
+const selectedTheme = computed({
+  get: () => themeStyle.value !== 'terraria' && themeMode.value === 'daylight' ? 'system' : themeMode.value,
+  set: setThemeMode,
+})
 const selectedStyle = computed({ get: () => themeStyle.value, set: setThemeStyle })
 const selectedPalette = computed({ get: () => themePalette.value, set: setThemePalette })
 const selectedMotion = computed({ get: () => motionMode.value, set: setMotionMode })
 const { available: zoomAvailable, zoom, error: zoomError, setZoom } = useDesktopZoom()
 const zoomId = useId()
-const themeChoices = [
+const studioThemeChoices = [
   { value: 'system', label: '跟随系统' },
   { value: 'light', label: '浅色' },
   { value: 'dark', label: '深色' },
 ] as const
+const pixelThemeChoices = [
+  { value: 'daylight', label: '跟随真实昼夜（自动）' },
+  { value: 'light', label: '日光羊皮纸' },
+  { value: 'dark', label: '篝火深夜' },
+  { value: 'system', label: '跟随系统' },
+] as const
+const themeChoices = computed(() => themeStyle.value === 'terraria' ? pixelThemeChoices : studioThemeChoices)
 const paletteChoices = [
   { value: 'default', label: '暖墨和纸' },
   { value: 'yozakura', label: '夜樱晴空' },

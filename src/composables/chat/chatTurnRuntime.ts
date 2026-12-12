@@ -1,3 +1,4 @@
+import { selectPromptHistory } from '@/utils/chatPromptHistory'
 import { inferEmotion, createMoodTagStream } from '@/utils/stream'
 import { supportsRoomTools } from '@/config/chatApi'
 import { hasChatUserProfile, type ChatUserProfile } from '@/storage/chatPreferences'
@@ -6,7 +7,7 @@ import { resolveActiveRpPreset, resolveEffectiveSampling, type ChatRpState } fro
 import { artworkRepository } from '@/storage/artworkRepository'
 import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import type { CompanionChatImage } from '@/types/companion'
-import { captureCompanionImageSource } from './chatTurnExecution'
+import { captureCompanionImageSource } from './chatTurnConnection'
 import type { ChatMessage, ChatProvider } from './chatStorageState'
 
 /** Regeneration reads the original question's media, never later assistant images. */
@@ -141,21 +142,16 @@ export function buildChatRequestBody(args: {
   const rawHistory = continueMode
     ? messages
     : messages.slice(0, useVision && imageUrls.length ? -2 : -1)
-  const boundedHistory: Array<{ role: 'user' | 'assistant'; content: string }> = []
-  let usedChars = 0
-  for (let index = rawHistory.length - 1; index >= 0 && boundedHistory.length < maxMessages; index -= 1) {
-    const message = rawHistory[index]
-    if (!message.content && message.drawingBatchId) continue
-    const content = message.content.slice(-16_000).replace(/^[\uDC00-\uDFFF]/u, '')
-    if (!content.trim()) continue
-    if (usedChars + content.length > maxChars && boundedHistory.length > 0) break
-    usedChars += content.length
-    boundedHistory.push({ role: message.role, content })
-  }
-  boundedHistory.reverse()
+  const boundedHistory = selectPromptHistory(rawHistory, { maxMessages, maxChars }, {
+    text: extraPayload?.storySummary,
+    summarizedThroughMid: extraPayload?.summarizedThroughMid,
+  })
 
   const activePreset = rpState ? resolveActiveRpPreset(rpState) : undefined
   const sampling = rpState ? resolveEffectiveSampling(rpState) : undefined
+  if (sampling && (connection.provider !== 'api' || (!hostMode && connection.apiModel !== 'huiyu-local'))) {
+    delete sampling.dryMultiplier
+  }
   const authorNote = rpState?.authorNotes[characterId]
   const activeNote = authorNote?.enabled && authorNote.text.trim()
     ? { text: authorNote.text.trim(), depth: authorNote.depth }

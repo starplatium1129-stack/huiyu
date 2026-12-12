@@ -43,6 +43,22 @@ export async function readGalleryDerivative(repository: ArtworkRepository, id: s
   return url?.startsWith('data:image/') ? { url, bytes: url.length * 2, release() {} } : null
 }
 
+/** Older desktop runtimes still serve their bounded binary derivative. */
+export async function readGalleryThumbnail(repository: ArtworkRepository, id: string, tier: 256 | 560,
+  signal?: AbortSignal): Promise<ArtworkDerivativeLease | null> {
+  if (repository.getImageThumbnail) {
+    const staged = await repository.getImageThumbnail(id, tier, signal).catch(error => {
+      signal?.throwIfAborted()
+      if (!repository.getImageDerivative) throw error
+      return null
+    })
+    if (staged) return staged
+    if (repository.getImageDerivative) return repository.getImageDerivative(id, undefined, signal)
+    return null
+  }
+  return readGalleryDerivative(repository, id, undefined, signal)
+}
+
 /** Legacy numeric IDs and their serialized references identify the same artwork. */
 export const artworkIdKey = (id: string | number): string => String(id).trim()
 

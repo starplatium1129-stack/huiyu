@@ -74,7 +74,7 @@ function imageIds(values: unknown): string[] {
 export function inspectStorageHealth(
   history: unknown,
   images: unknown,
-  options: { quota?: unknown } = {},
+  options: { quota?: unknown; protectedImageIds?: ReadonlySet<string> } = {},
 ): StorageHealthReport {
   const partition = quarantinePartition(history)
   const referenced = new Set(partition.good
@@ -83,7 +83,7 @@ export function inspectStorageHealth(
   const stored = imageIds(images)
   const storedSet = new Set(stored)
   const missingImageIds = [...referenced].filter(id => !storedSet.has(id))
-  const orphanImageIds = stored.filter(id => !referenced.has(id))
+  const orphanImageIds = stored.filter(id => !referenced.has(id) && !options.protectedImageIds?.has(id))
   return {
     ok: partition.badCount === 0 && missingImageIds.length === 0,
     historyCount: partition.good.length,
@@ -107,7 +107,7 @@ export function summarizeStorageHealth(report: StorageHealthReport): string {
   const parts = [`${report.historyCount} 条历史`, `${report.imageCount} 张图片`]
   if (report.quarantineCount) parts.push(`${report.quarantineCount} 条待隔离`)
   if (report.missingImageIds.length) parts.push(`${report.missingImageIds.length} 条缺图`)
-  if (report.orphanImageIds.length) parts.push(`${report.orphanImageIds.length} 张孤立图`)
+  if (report.orphanImageIds.length) parts.push(`${report.orphanImageIds.length} 张待核对图片`)
   if (report.quota && report.quota.quota > 0) {
     const percent = report.quota.ratio == null ? '?' : Math.round(report.quota.ratio * 100)
     parts.push(`容量 ${percent}% (${formatBytes(report.quota.usage)}/${formatBytes(report.quota.quota)})`)

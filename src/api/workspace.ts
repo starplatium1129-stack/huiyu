@@ -70,6 +70,8 @@ function resource(command: Record<string, unknown>): [string, string] {
     case 'migration.record': return ['POST', `${migration}/records/${encode(command.itemId)}`]
     case 'migration.recordChunk': return ['PUT', `${migration}/records/${encode(command.itemId)}/chunks`]
     case 'migration.media': return ['PUT', `${migration}/media/${encode(command.alias)}/chunks`]
+    case 'profile.readLegacy': return ['GET', '/profile/legacy']
+    case 'profile.importLegacy': return ['POST', '/profile/legacy']
     case 'profile.readSettings': return ['GET', '/profile/settings' + (command.ifVersion === undefined ? '' : `?ifVersion=${encode(command.ifVersion)}`)]
     case 'profile.saveSetting': return ['PUT', '/profile/settings']
     case 'profile.readChat': {
@@ -114,7 +116,7 @@ async function requestOnce<T>(command: Record<string, unknown>, signal?: AbortSi
   if (command.kind === 'profile.saveSetting') publishProfileChange('settings')
   else if (command.kind === 'profile.saveChatRecord') publishProfileChange('chat')
   else if (command.kind === 'profile.saveDraft') publishProfileChange('draft')
-  else if (command.kind === 'profile.resetChat') publishProfileChange()
+  else if (command.kind === 'profile.resetChat' || command.kind === 'profile.importLegacy' && result.result?.imported === true) publishProfileChange()
   return result.result as T
 }
 

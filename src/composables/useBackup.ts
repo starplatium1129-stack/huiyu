@@ -77,14 +77,20 @@ function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void)
         reply = await call('status')
       }
       if (reply.job?.operationId !== operation) throw new Error('备份回执编号不匹配')
-      settled = ['succeeded','failed','cancelled'].includes(reply.job.state)
+      settled = reply.job.state === 'failed' || reply.job.state === 'cancelled'
       if (reply.job.state === 'cancelled') { if (!disposed) flash('已取消完整备份操作，原工作区保留'); return }
       if (reply.job?.state !== 'succeeded' || !reply.job.result) throw new Error(reply.job?.error || '备份结果尚未确认，请保持程序打开并重试查询')
       if (action === 'import') {
+        // Keep the original operation queryable until its verified preview survives reload.
+        try { globalThis.localStorage.setItem(portableCandidateKey, JSON.stringify(reply.job.result)) }
+        catch { throw new Error('恢复副本已核验，但预览标记未能保存；原工作区未改动，可重试从原操作取回预览。') }
         candidate.value = reply.job.result
-        globalThis.localStorage.setItem(portableCandidateKey, JSON.stringify(candidate.value))
+        settled = true
         if (!disposed) flash(`完整备份已核验，共 ${candidate.value.mediaCount} 个媒体；可切换到恢复副本。`)
-      } else if (!disposed) flash(`完整备份已保存：${reply.job.result.path}`)
+      } else {
+        settled = true
+        if (!disposed) flash(`完整备份已保存：${reply.job.result.path}`)
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : '完整备份操作未完成'
       if (message.includes('WORKSPACE_JOB_NOT_FOUND')) settled = true
@@ -425,10 +431,12 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
 
   /** 存储体检：历史条数、图片体积、配额占用 */
   async function healthCheck(): Promise<string> {
+    let source: ReturnType<typeof captureBackupSource> | undefined
     try {
       if (desktopActive.value) { const message = await workspaceStorageHealth(); onFlash(message); return message }
       const { inspectStorageHealth, summarizeStorageHealth } = await import('@/utils/storageHealth')
-      const [{ history }, images] = await Promise.all([readWebBackupLibrary(), readWebBackupImages()])
+      source = captureBackupSource(new AbortController(), false)
+      const { history, images, referenced } = await readCleanupState(source.check)
       const bytes = (images || []).reduce((sum, r) => sum + (Number(r.size) || 0), 0)
       const mb = (bytes / 1024 / 1024).toFixed(1)
 
@@ -437,7 +445,8 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
         quota = await navigator.storage?.estimate?.() || null
       } catch {}
 
-      const report = inspectStorageHealth(history, images, { quota })
+      source.check()
+      const report = inspectStorageHealth(history, images, { quota, protectedImageIds: referenced })
       const msg = `存储体检：${summarizeStorageHealth(report)} · 图片 ${mb} MB`
         + (report.ok && !report.orphanImageIds.length ? ' · 正常' : '')
       onFlash(msg)
@@ -445,7 +454,7 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
     } catch (e) {
       onFlash('存储体检失败：' + errorMessage(e, '请检查浏览器存储'))
       return ''
-    }
+    } finally { source?.release() }
   }
 
   async function readCleanupState(check: () => void) {
@@ -453,7 +462,7 @@ export function useBackup(onFlash: (msg: string) => void = () => {}) {
     const { history, projects, trash, quarantine, images } = await readWebBackupCleanup()
     const referenced = collectImageReferences([history, projects, trash, quarantine, ...await readBrowserImageReferences(localStorage, sessionStorage, check), ...readArtworkCleanupImageReferences()])
     check()
-    return { referenced, images }
+    return { history, referenced, images }
   }
 
   /** Confirmation authorizes only these IDs, never later-created images. Acquire

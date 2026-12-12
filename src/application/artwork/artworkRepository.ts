@@ -66,6 +66,7 @@ export interface ArtworkRepository {
   getPreview?(id: string, width: number, signal?: AbortSignal): Promise<string | null>
   /** The consumer releases its share of the image URL once the image is retired. */
   getImageDerivative?(id: string, width?: number, signal?: AbortSignal): Promise<ArtworkDerivativeLease | null>
+  getImageThumbnail?(id: string, tier: 256 | 560, signal?: AbortSignal): Promise<ArtworkDerivativeLease | null>
   clearImageDerivatives?(): void
   setThumbnail(id: string, dataUrl: string): Promise<void>
   cacheThumbnail(id: string, blob: Blob): Promise<void>

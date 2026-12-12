@@ -4,6 +4,7 @@ import {
   applyReplyVariant, chatMessageKey, cloneChatMessages, mergeReplyVariants, replySnapshot,
   MAX_CHAT_DRAWINGS,
 } from '@/utils/chatStorageSchema'
+import { invalidateStorySummaryCoverage } from '@/utils/chatStorySummary'
 import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage, ChatState } from './chatStorageState'
 
@@ -93,7 +94,11 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     if (activeVariant) activeVariant.content = trimmed
     syncActiveBranch(char)
     bumpRevision(char)
-    if (save(false, char)) return true
+    if (save(false, char)) {
+      try { invalidateStorySummaryCoverage(char, branchId(char), before.history, index) }
+      catch { /* A summary preference write cannot roll back committed dialogue. */ }
+      return true
+    }
     rollback(char, before); return false
   }
   function deleteMessage(char: string, mid: string): boolean {
@@ -106,7 +111,11 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     history.splice(index, 1)
     syncActiveBranch(char)
     bumpRevision(char)
-    if (save(false, char)) return true
+    if (save(false, char)) {
+      try { invalidateStorySummaryCoverage(char, branchId(char), before.history, index) }
+      catch { /* A summary preference write cannot roll back committed dialogue. */ }
+      return true
+    }
     rollback(char, before); return false
   }
   function truncateFrom(char: string, mid: string): boolean {
@@ -119,7 +128,11 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     history.splice(index)
     syncActiveBranch(char)
     bumpRevision(char)
-    if (save(false, char)) return true
+    if (save(false, char)) {
+      try { invalidateStorySummaryCoverage(char, branchId(char), before.history, index) }
+      catch { /* A summary preference write cannot roll back committed dialogue. */ }
+      return true
+    }
     rollback(char, before); return false
   }
   function attachMessageImage(char: string, branch: string, mid: string, image: CompanionChatImage): boolean {
@@ -164,10 +177,10 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     applyReplyVariant(message, { mid: nextMid, content: prefix, stopped: false })
     return { message, prefix, previousMid, replyId: message.replyId }
   }
-  function finishRegeneration(char: string, replyId: string, previousMid: string, continuePrefix?: string) {
+  function finishRegeneration(char: string, replyId: string, previousMid: string, continuePrefix?: string, publish = true) {
     const key = `${char}::${replyId}`, active = regenerations.get(key)
     regenerations.delete(key)
-    if (!active || !canWrite()) return
+    if (!active || !publish || !canWrite()) return
     const target = active.history.find(message => chatMessageKey(message) === replyId)
     if (!target) return
     const unchangedContinue = continuePrefix !== undefined && target.content.trim() === continuePrefix.trim()

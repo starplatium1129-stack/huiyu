@@ -159,23 +159,34 @@ export function useVideoFrames(deps: VideoFramesDeps) {
     return blueprint ? (blueprint.promptProse || '').trim()
       || [blueprint.description, blueprint.action, blueprint.lighting].filter(Boolean).join('，') : ''
   }
+  async function applyVideoContext(ctx: VideoCtxPayload, owned = () => true) {
+    if (!available() || !ctx.imageId || !owned()) return false
+    // An explicit fill may reselect the same source; the normal pending inbox
+    // still deduplicates replay through its persisted import marker.
+    clearFrame(first); clearFrame(last)
+    deps.selectedMode.value = 'image'; deps.aspectRatio.value = 'original'
+    if (deps.status.value?.provider !== 'native' && deps.status.value?.models.some(model => model.id === 'minimax-h3')) deps.selectedModelId.value = 'minimax-h3'
+    deps.prompt.value = composeVideoPrompt(ctx); first.id.value = ctx.imageId
+    await deps.persistImportedCtx(ctx.imageId)
+    return available() && owned()
+  }
   async function consumeVideoCtx() {
     if (!available()) return
     const ctx = videoStore.pendingImageCtx
     if (!ctx?.imageId) return
-    if (videoStore.videoDraft?.importSourceImageId !== ctx.imageId) {
-      clearFrame(first); clearFrame(last)
-      deps.selectedMode.value = 'image'; deps.aspectRatio.value = 'original'
-      if (deps.status.value?.provider !== 'native' && deps.status.value?.models.some(model => model.id === 'minimax-h3')) deps.selectedModelId.value = 'minimax-h3'
-      deps.prompt.value = composeVideoPrompt(ctx); first.id.value = ctx.imageId
-    }
     const version = ++contextVersion
     const current = () => available() && version === contextVersion && videoStore.pendingImageCtx === ctx
     try {
+      if (videoStore.videoDraft?.importSourceImageId !== ctx.imageId) await applyVideoContext(ctx, current)
       // A matching optimistic draft is not proof of persistence. Flush it again.
-      await deps.persistImportedCtx(ctx.imageId)
+      else await deps.persistImportedCtx(ctx.imageId)
       if (!current()) return
-      if (!videoStore.consumeImageCtx(ctx)) deps.statusError.value = '视频草稿已保存，导入待办更新失败；请重新进入页面重试'
+      // The draft is durable; showing its frame need not wait for the inbox acknowledgement.
+      void videoStore.consumeImageCtx(ctx).then(consumed => {
+        if (!consumed && current()) {
+          deps.statusError.value = '视频草稿已保存，导入待办尚未确认；请回到原工作区后重新进入页面重试'
+        }
+      })
     } catch {
       if (current()) deps.statusError.value = '视频草稿尚未写稳，绘图导入待办已保留；请保持原工作区连接并重试'
     }
@@ -240,7 +251,7 @@ export function useVideoFrames(deps: VideoFramesDeps) {
   })
   return {
     videoImageUrl: first.preview.url, lastFrameUrl: last.preview.url, uploadingImage, hasFirstFrame, hasLastFrame,
-    consumeVideoCtx, restorePreviews, handleFrameFile, resolveSubmitFrames,
+    consumeVideoCtx, applyVideoContext, restorePreviews, handleFrameFile, resolveSubmitFrames,
     clearFirstFrame: () => clearFrame(first), clearLastFrame: () => clearFrame(last),
   }
 }

@@ -10,6 +10,7 @@ import { createRequire } from 'node:module'
 import { fileURLToPath, URL } from 'node:url'
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
+import { heavyPackagesInModules, type ChunkHeavyPackages } from './scripts/maintenance/first-screen-deps'
 
 const runtimeRequire = createRequire(import.meta.url)
 const startupAssets = ['favicon.svg', 'logo.svg', 'logo-light.svg', 'theme-bootstrap.js']
@@ -330,6 +331,21 @@ function chatCardPresentation(): Plugin {
   }
 }
 
+/** Vite's manifest lacks original module IDs after chunk coalescing. */
+function firstScreenModuleInventory(): Plugin {
+  return {
+    name: 'huiyu-first-screen-module-inventory',
+    apply: 'build',
+    generateBundle(_output, bundle) {
+      const chunks: ChunkHeavyPackages = {}
+      for (const [file, entry] of Object.entries(bundle)) {
+        if (entry.type === 'chunk') chunks[file] = heavyPackagesInModules(entry.moduleIds)
+      }
+      this.emitFile({ type: 'asset', fileName: '.vite/first-screen-deps.json', source: JSON.stringify(chunks) })
+    },
+  }
+}
+
 function featureChunk(id: string) {
   // 框架单独成块：应用代码改动不该让 Vue/Router/Pinia 的缓存一起失效
   if (id.includes('node_modules/vue/') ||
@@ -389,6 +405,7 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     tailwindcss(),
     vue(),
     dataVersionPlugin(),
+    firstScreenModuleInventory(),
     chatCardPresentation(),
     manualStylesPlugin(tailwindCache),
     ...(mode === 'desktop' ? [] : [guestShareBuild(tailwindCache)]),

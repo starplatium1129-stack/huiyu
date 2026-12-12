@@ -45,7 +45,7 @@
         <p id="qwen-size-help" class="qwen-hint">每边 512–{{ maxSize }} px，为 {{ alignment }} 的倍数。大画幅会增加显存与内存占用。</p>
         <details class="qwen-advanced"><StudioDisclosureSummary>高级参数 · {{ turbo ? '8 步 · CFG 1' : `${form.steps} 步` }} · {{ randomSeed ? '随机种子' : '固定种子' }}</StudioDisclosureSummary><div class="qwen-advanced-body"><template v-if="!turbo">
           <div class="qwen-field"><label for="qwen-negative">负向描述（可选）</label><textarea class="textarea" id="qwen-negative" v-model="form.negative" rows="2" maxlength="8000" :disabled="locked" spellcheck="false" autocorrect="off" autocapitalize="off" /></div>
-          <div class="qwen-pair"><div class="qwen-field"><label for="qwen-steps">步数</label><input class="input" id="qwen-steps" v-model.number="form.steps" type="number" min="1" max="100" :disabled="locked" /></div><div v-if="form.negative.trim()" class="qwen-field"><label for="qwen-cfg">CFG</label><input class="input" id="qwen-cfg" v-model.number="form.cfg" type="number" min="1.1" max="20" step="0.1" :disabled="locked" /></div></div>
+          <div class="qwen-pair"><div class="qwen-field"><label for="qwen-steps">步数</label><input class="input" id="qwen-steps" v-model.number="form.steps" type="number" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :disabled="locked" /></div><div v-if="form.negative.trim()" class="qwen-field"><label for="qwen-cfg">CFG</label><input class="input" id="qwen-cfg" v-model.number="form.cfg" type="number" :min="engineLimits.controls.qwenNegativeCfgMin" :max="engineLimits.cfg.max" step="0.1" :disabled="locked" /></div></div>
         </template>
         <p v-else class="qwen-hint">Turbo 使用固定 8 步、CFG 1，无负向描述。</p>
         <StudioCheckbox v-model:checked="randomSeed" :disabled="locked" label="每次随机种子">每次随机种子</StudioCheckbox>
@@ -59,6 +59,8 @@
   </article>
 </template>
 <script setup lang="ts">
+import { engineParameters } from '../../../types/engine-manifest.mts'
+const engineLimits = engineParameters.nativeImage
 import { computed, nextTick, onMounted, onScopeDispose, ref, watch } from 'vue'
 import { isNavigationFailure, NavigationFailureType, onBeforeRouteLeave, useRoute, useRouter, RouterLink, type RouteLocationNormalized } from 'vue-router'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'

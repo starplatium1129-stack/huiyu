@@ -1,0 +1,694 @@
+//! Workspace-owned disk inspection. A preview never mutates disk and a user
+//! selection consists of generated IDs, never frontend-supplied paths.
+mod convert;
+pub use convert::Conversion;
+pub(super) use convert::Prepared as PreparedConversion;
+
+use super::{Storage, media, schema};
+use crate::{
+    error::{ApiError, Result},
+    file_identity,
+};
+use rusqlite::{Connection, OpenFlags};
+use serde::Serialize;
+use sha2::{Digest, Sha256};
+use std::{
+    collections::{BTreeMap, HashMap, HashSet},
+    fs::{self, File, Metadata},
+    io::Read,
+    path::{Component, Path, PathBuf},
+    time::{Duration, SystemTime},
+};
+
+const MAX_DEPTH: usize = 24;
+const MAX_ENTRIES: usize = 250_000;
+const THUMBNAILS: &[&str] = &[
+    "artwork-ladder-v1",
+    "thumbnails-v1",
+    "thumbnails-rust-v1",
+    "thumbnails-rust-v2",
+    "thumbnails-rust-vips-v1",
+    "previews-rust-v1",
+    "previews-rust-v2",
+    "previews-rust-vips-v1",
+];
+
+#[derive(Clone)]
+struct Row {
+    relative: PathBuf,
+    bytes: u64,
+    category: &'static str,
+}
+
+#[derive(Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct Category {
+    bytes: u64,
+    files: usize,
+    largest: Vec<SizeRow>,
+}
+
+#[derive(Serialize)]
+struct SizeRow {
+    path: String,
+    bytes: u64,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DiskOverview {
+    categories: BTreeMap<&'static str, Category>,
+    total_bytes: u64,
+    total_files: usize,
+    partial: bool,
+}
+
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Candidate {
+    pub id: String,
+    pub path: String,
+    pub bytes: u64,
+    pub reason: &'static str,
+}
+
+#[derive(Clone)]
+pub struct PinnedCandidate {
+    pub public: Candidate,
+    relative: PathBuf,
+    identity: file_identity::FileId,
+    version: file_identity::Version,
+}
+
+#[derive(Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DiskCleanupReceipt {
+    pub removed: Vec<String>,
+    pub converted: Vec<String>,
+    pub skipped: Vec<String>,
+    pub freed_bytes: u64,
+}
+
+fn unsafe_path() -> ApiError {
+    ApiError::invalid("存储项目不在受管路径内或已被替换")
+}
+
+fn reparse(meta: &Metadata) -> bool {
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        if meta.file_attributes() & 0x400 != 0 {
+            return true;
+        }
+    }
+    meta.file_type().is_symlink()
+}
+
+fn managed_path(root: &Path, relative: &Path) -> Result<PathBuf> {
+    if relative.as_os_str().is_empty()
+        || !relative
+            .components()
+            .all(|p| matches!(p, Component::Normal(_)))
+    {
+        return Err(unsafe_path());
+    }
+    let path = schema::safe(root, relative)?;
+    if fs::symlink_metadata(&path).is_ok_and(|meta| reparse(&meta)) {
+        return Err(unsafe_path());
+    }
+    Ok(path)
+}
+
+fn db(root: &Path) -> Result<Connection> {
+    for suffix in ["-wal", "-shm"] {
+        managed_path(root, Path::new(&format!("huiyu.sqlite3{suffix}")))?;
+    }
+    let db = Connection::open_with_flags(
+        managed_path(root, Path::new("huiyu.sqlite3"))?,
+        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
+    )?;
+    db.busy_timeout(Duration::from_millis(200))?;
+    Ok(db)
+}
+
+fn inspect(
+    root: &Path,
+    relative: &Path,
+) -> Result<(Metadata, file_identity::FileId, file_identity::Version)> {
+    let path = managed_path(root, relative)?;
+    let file = File::open(&path)?;
+    let meta = file.metadata()?;
+    let identity = file_identity::file(&file)?;
+    let current = managed_path(root, relative)?;
+    if file_identity::path(&current, false)? != file_identity::opened(&file)? {
+        return Err(unsafe_path());
+    }
+    Ok((meta, identity, file_identity::Version::of(&file)?))
+}
+
+fn kind(path: &Path, media_mimes: &HashMap<String, String>) -> Option<&'static str> {
+    let name = path.file_name()?.to_str()?;
+    if path.starts_with("inference/models") || path.starts_with("inference/loras") {
+        Some("models")
+    } else if path.starts_with("media/objects") {
+        match media_mimes.get(name).map(String::as_str) {
+            Some(mime) if mime.starts_with("image/") => Some("artwork"),
+            Some(mime) if mime.starts_with("video/") => Some("video"),
+            Some(_) | None => Some("otherMedia"),
+        }
+    } else if path.starts_with("cache")
+        || path.starts_with("media/staging")
+        || path.starts_with("temp")
+    {
+        Some("cache")
+    } else if path.starts_with("logs") {
+        Some("logs")
+    } else if matches!(
+        name,
+        "huiyu.sqlite3"
+            | "huiyu.sqlite3-wal"
+            | "huiyu.sqlite3-shm"
+            | "catalog.sqlite"
+            | "catalog.sqlite-wal"
+            | "catalog.sqlite-shm"
+    ) {
+        Some("database")
+    } else {
+        None
+    }
+}
+
+fn collect(
+    root: &Path,
+    prefix: &Path,
+    mimes: &HashMap<String, String>,
+) -> Result<(Vec<Row>, bool)> {
+    let mut folders = vec![(prefix.to_owned(), 0usize)];
+    let mut rows = Vec::new();
+    let mut visited = 0;
+    let mut partial = false;
+    while let Some((directory, depth)) = folders.pop() {
+        if depth > MAX_DEPTH {
+            partial = true;
+            continue;
+        }
+        let resolved = managed_path(root, &directory)?;
+        let entries = match fs::read_dir(resolved) {
+            Ok(entries) => entries,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(error.into()),
+        };
+        for entry in entries {
+            let entry = entry?;
+            visited += 1;
+            if visited > MAX_ENTRIES {
+                return Ok((rows, true));
+            }
+            let path = directory.join(entry.file_name());
+            let metadata = fs::symlink_metadata(entry.path())?;
+            if reparse(&metadata) {
+                continue;
+            }
+            if metadata.is_dir() {
+                folders.push((path, depth + 1));
+            } else if metadata.is_file()
+                && let Some(category) = kind(&path, mimes)
+            {
+                rows.push(Row {
+                    relative: path,
+                    bytes: metadata.len(),
+                    category,
+                });
+            }
+        }
+    }
+    Ok((rows, partial))
+}
+
+fn inspect_all(root: &Path) -> Result<(Vec<Row>, bool)> {
+    let db = db(root)?;
+    let mimes: HashMap<String, String> = db
+        .prepare("SELECT hash,mime FROM media_objects")?
+        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    // Independent top-level trees are walked in parallel, but no untrusted
+    // directory, symlink, junction, or sibling workspace is visited.
+    let prefixes = [
+        "media",
+        "inference/models",
+        "inference/loras",
+        "cache",
+        "logs",
+        "temp",
+    ];
+    let mut rows = Vec::new();
+    let mut partial = false;
+    for batch in prefixes.chunks(3) {
+        std::thread::scope(|scope| -> Result<()> {
+            let work: Vec<_> = batch
+                .iter()
+                .map(|&prefix| {
+                    let mimes = &mimes;
+                    scope.spawn(move || collect(root, Path::new(prefix), mimes))
+                })
+                .collect();
+            for task in work {
+                let (group, capped) = task.join().map_err(|_| super::unavailable())??;
+                rows.extend(group);
+                partial |= capped;
+            }
+            Ok(())
+        })?;
+    }
+    for name in [
+        "huiyu.sqlite3",
+        "huiyu.sqlite3-wal",
+        "huiyu.sqlite3-shm",
+        "catalog.sqlite",
+        "catalog.sqlite-wal",
+        "catalog.sqlite-shm",
+    ] {
+        let relative = Path::new(name);
+        if let Ok(metadata) = fs::symlink_metadata(managed_path(root, relative)?)
+            && metadata.is_file()
+            && !reparse(&metadata)
+        {
+            rows.push(Row {
+                relative: relative.into(),
+                bytes: metadata.len(),
+                category: "database",
+            });
+        }
+    }
+    Ok((rows, partial))
+}
+
+fn reference_exists(db: &Connection, hash: &str) -> Result<bool> {
+    Ok(db.prepare_cached(
+        "SELECT EXISTS(SELECT 1 FROM media_refs WHERE hash=?1) OR EXISTS(SELECT 1 FROM leases WHERE hash=?1) OR EXISTS(SELECT 1 FROM media_objects WHERE hash=?1)",
+    )?.query_row([hash], |row| row.get(0))?)
+}
+
+fn old_enough(meta: &Metadata, days: u64) -> bool {
+    meta.modified()
+        .ok()
+        .and_then(|modified| SystemTime::now().duration_since(modified).ok())
+        .is_some_and(|age| age >= Duration::from_secs(days * 86_400))
+}
+
+fn reason(db: &Connection, path: &Path, meta: &Metadata) -> Result<Option<&'static str>> {
+    let components: Vec<_> = path.iter().filter_map(|s| s.to_str()).collect();
+    let candidate = match components.as_slice() {
+        ["cache", cache, name] if THUMBNAILS.contains(cache) => {
+            let Some((stem, extension)) = name.rsplit_once('.') else {
+                return Ok(None);
+            };
+            if !matches!(extension, "jpg" | "webp" | "img") {
+                return Ok(None);
+            }
+            let (hash, tier) = stem.split_once('-').unwrap_or((stem, "560"));
+            if media::valid_hash(hash)
+                && matches!(
+                    tier,
+                    "256" | "560" | "1120" | "1680" | "2240" | "3360" | "4480" | "8192"
+                )
+                && !reference_exists(db, hash)?
+            {
+                Some("orphanThumbnail")
+            } else {
+                None
+            }
+        }
+        ["temp", name]
+            if name.starts_with("huiyu-") && name.ends_with(".tmp") && old_enough(meta, 7) =>
+        {
+            Some("expiredTemp")
+        }
+        ["logs", name]
+            if ["gateway", "control", "tunnel"].iter().any(|kind| {
+                name.strip_prefix(&format!("{kind}.log."))
+                    .is_some_and(|suffix| {
+                        !suffix.is_empty() && suffix.bytes().all(|b| b.is_ascii_digit())
+                    })
+            }) && old_enough(meta, 30) =>
+        {
+            Some("rotatedLog")
+        }
+        _ => None,
+    };
+    Ok(candidate)
+}
+
+fn preview(root: &Path) -> Result<(Vec<PinnedCandidate>, bool)> {
+    let db = db(root)?;
+    let (rows, partial) = inspect_all(root)?;
+    let mut pending = Vec::new();
+    for Row { relative, .. } in rows
+        .into_iter()
+        .filter(|row| matches!(row.category, "cache" | "logs"))
+    {
+        if pending.len() >= 200 {
+            return Ok((pending, true));
+        }
+        let Some((meta, identity, version, reason)) = (|| -> Result<_> {
+            let path = managed_path(root, &relative)?;
+            let meta = fs::symlink_metadata(path)?;
+            let Some(reason) = reason(&db, &relative, &meta)? else {
+                return Ok(None);
+            };
+            let (meta, identity, version) = inspect(root, &relative)?;
+            Ok((identity.links == 1).then_some((meta, identity, version, reason)))
+        })()?
+        else {
+            continue;
+        };
+        pending.push(PinnedCandidate {
+            public: Candidate {
+                id: uuid::Uuid::new_v4().to_string(),
+                path: relative.to_string_lossy().into(),
+                bytes: meta.len(),
+                reason,
+            },
+            relative,
+            identity,
+            version,
+        });
+    }
+    Ok((pending, partial))
+}
+
+fn same(root: &Path, db: &Connection, row: &PinnedCandidate) -> Result<bool> {
+    let (meta, identity, version) = inspect(root, &row.relative)?;
+    Ok(identity == row.identity
+        && version == row.version
+        && meta.len() == row.public.bytes
+        && reason(db, &row.relative, &meta)? == Some(row.public.reason))
+}
+
+fn apply(
+    root: &Path,
+    rows: Vec<PinnedCandidate>,
+    selected: Vec<String>,
+) -> Result<DiskCleanupReceipt> {
+    if selected.is_empty() || selected.len() > 200 {
+        return Err(ApiError::invalid("确认清理必须选择 1–200 项"));
+    }
+    let choices: HashSet<_> = selected.iter().map(String::as_str).collect();
+    if choices.len() != selected.len()
+        || !choices
+            .iter()
+            .all(|id| rows.iter().any(|r| r.public.id == *id))
+    {
+        return Err(ApiError::invalid("清理选择与预览不一致"));
+    }
+    let db = db(root)?;
+    let mut receipt = DiskCleanupReceipt::default();
+    for row in rows
+        .into_iter()
+        .filter(|r| choices.contains(r.public.id.as_str()))
+    {
+        if same(root, &db, &row).unwrap_or(false)
+            && managed_path(root, &row.relative)
+                .ok()
+                .is_some_and(|p| fs::remove_file(p).is_ok())
+        {
+            receipt.freed_bytes += row.public.bytes;
+            receipt.removed.push(row.public.id);
+        } else {
+            receipt.skipped.push(row.public.id);
+        }
+    }
+    Ok(receipt)
+}
+
+#[derive(Serialize)]
+pub struct Duplicate {
+    files: Vec<String>,
+    bytes: u64,
+}
+
+#[derive(Default)]
+pub struct DiskSources {
+    pub models: Option<PathBuf>,
+    pub runtime: Option<PathBuf>,
+}
+
+fn supplemental_models(
+    root: &Path,
+    external: Option<&Path>,
+) -> Result<(Option<PathBuf>, Vec<Row>, bool)> {
+    let Some(external) = external
+        .and_then(|p| p.canonicalize().ok())
+        .filter(|p| p != root)
+    else {
+        return Ok((None, Vec::new(), false));
+    };
+    let mut rows = Vec::new();
+    let mut partial = false;
+    for folder in ["inference/models", "inference/loras"] {
+        let (batch, capped) = collect(&external, Path::new(folder), &HashMap::new())?;
+        rows.extend(batch);
+        partial |= capped;
+    }
+    Ok((Some(external), rows, partial))
+}
+fn display(row: &Row, scope: &str) -> String {
+    format!("{scope}{}", row.relative.to_string_lossy())
+}
+
+fn duplicates(root: &Path, extra: Option<&Path>) -> Result<(Vec<Duplicate>, bool)> {
+    let (rows, mut partial) = inspect_all(root)?;
+    let (external, additional, capped) = supplemental_models(root, extra)?;
+    partial |= capped;
+    let mut sizes = BTreeMap::<u64, Vec<(&Path, Row, &str)>>::new();
+    for (base, group, prefix) in [
+        (root, rows, ""),
+        (
+            external.as_deref().unwrap_or(root),
+            additional,
+            "<MODEL_DIR>/",
+        ),
+    ] {
+        for row in group
+            .into_iter()
+            .filter(|r| matches!(r.category, "models" | "cache") && r.bytes != 0)
+        {
+            sizes
+                .entry(row.bytes)
+                .or_default()
+                .push((base, row, prefix));
+        }
+    }
+    let mut remaining = 32u64 << 30;
+    let mut duplicate = Vec::new();
+    for (bytes, group) in sizes.into_iter().filter(|(_, group)| group.len() > 1) {
+        let mut hashes: HashMap<[u8; 32], Vec<(String, file_identity::FileId)>> = HashMap::new();
+        for (base, row, prefix) in group {
+            if bytes > remaining {
+                partial = true;
+                continue;
+            }
+            let path = managed_path(base, &row.relative)?;
+            let mut file = File::open(path)?;
+            let id = file_identity::file(&file)?;
+            let version = file_identity::Version::of(&file)?;
+            let mut sha = Sha256::new();
+            let mut buffer = vec![0; 256 * 1024];
+            let mut remaining_input = (&mut file).take(bytes.saturating_add(1));
+            let mut count = 0u64;
+            loop {
+                let read = remaining_input.read(&mut buffer)?;
+                if read == 0 {
+                    break;
+                }
+                sha.update(&buffer[..read]);
+                count += read as u64;
+            }
+            if count != bytes
+                || version != file_identity::Version::of(&file)?
+                || inspect(base, &row.relative)?.1 != id
+            {
+                partial = true;
+                continue;
+            }
+            remaining -= bytes;
+            hashes
+                .entry(sha.finalize().into())
+                .or_default()
+                .push((display(&row, prefix), id));
+        }
+        for mut files in hashes.into_values() {
+            files.sort_by(|a, b| a.0.cmp(&b.0));
+            if files.iter().skip(1).any(|(_, id)| id != &files[0].1) {
+                duplicate.push(Duplicate {
+                    files: files.into_iter().map(|(name, _)| name).collect(),
+                    bytes,
+                });
+            }
+        }
+    }
+    duplicate.sort_by(|a, b| {
+        b.bytes
+            .cmp(&a.bytes)
+            .then_with(|| a.files[0].cmp(&b.files[0]))
+    });
+    partial |= duplicate.len() > 100;
+    duplicate.truncate(100);
+    Ok((duplicate, partial))
+}
+
+async fn blocking<T: Send + 'static>(
+    work: impl FnOnce() -> Result<T> + Send + 'static,
+) -> Result<T> {
+    tokio::task::spawn_blocking(work)
+        .await
+        .map_err(|_| super::unavailable())?
+}
+
+impl Storage {
+    pub async fn disk_overview(&self) -> Result<DiskOverview> {
+        self.disk_overview_for(DiskSources::default()).await
+    }
+    pub async fn disk_overview_for(&self, sources: DiskSources) -> Result<DiskOverview> {
+        let root = self.root.clone();
+        blocking(move || {
+            let (rows, mut partial) = inspect_all(&root)?;
+            let (_, models, capped) = supplemental_models(&root, sources.models.as_deref())?;
+            partial |= capped;
+            let mut logs = Vec::new();
+            let mut database = Vec::new();
+            if let Some(runtime) = sources.runtime.and_then(|p| p.canonicalize().ok()) {
+                if runtime.as_path() != root.as_path() {
+                    let (found, capped) = collect(&runtime, Path::new("logs"), &HashMap::new())?;
+                    logs = found;
+                    partial |= capped;
+                }
+                for file in [
+                    "content/catalog.sqlite",
+                    "content/catalog.sqlite-wal",
+                    "content/catalog.sqlite-shm",
+                ] {
+                    let relative = Path::new(file);
+                    if let Ok(meta) = fs::symlink_metadata(managed_path(&runtime, relative)?)
+                        && meta.is_file()
+                        && !reparse(&meta)
+                    {
+                        database.push(Row {
+                            relative: relative.into(),
+                            bytes: meta.len(),
+                            category: "database",
+                        });
+                    }
+                }
+            }
+            let groups = [
+                (rows, ""),
+                (models, "<MODEL_DIR>/"),
+                (logs, "<RUNTIME_DIR>/"),
+                (database, "<RUNTIME_DIR>/"),
+            ];
+            let mut categories = BTreeMap::<_, Category>::new();
+            let mut totals = (0_u64, 0);
+            for (rows, prefix) in groups {
+                for row in rows {
+                    let category = categories.entry(row.category).or_default();
+                    category.bytes += row.bytes;
+                    category.files += 1;
+                    totals.0 += row.bytes;
+                    totals.1 += 1;
+                    category.largest.push(SizeRow {
+                        path: display(&row, prefix),
+                        bytes: row.bytes,
+                    });
+                    category
+                        .largest
+                        .sort_by(|a, b| b.bytes.cmp(&a.bytes).then_with(|| a.path.cmp(&b.path)));
+                    category.largest.truncate(8);
+                }
+            }
+            Ok(DiskOverview {
+                categories,
+                total_bytes: totals.0,
+                total_files: totals.1,
+                partial,
+            })
+        })
+        .await
+    }
+    pub async fn disk_cleanup_preview(&self) -> Result<(Vec<PinnedCandidate>, bool)> {
+        let root = self.root.clone();
+        blocking(move || preview(&root)).await
+    }
+    pub async fn disk_cleanup_apply(
+        &self,
+        rows: Vec<PinnedCandidate>,
+        selected: Vec<String>,
+    ) -> Result<DiskCleanupReceipt> {
+        let root = self.root.clone();
+        blocking(move || apply(&root, rows, selected)).await
+    }
+    pub async fn disk_duplicates(&self) -> Result<(Vec<Duplicate>, bool)> {
+        self.disk_duplicates_for(None).await
+    }
+    pub async fn disk_duplicates_for(
+        &self,
+        models: Option<PathBuf>,
+    ) -> Result<(Vec<Duplicate>, bool)> {
+        let root = self.root.clone();
+        blocking(move || duplicates(&root, models.as_deref())).await
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn overview_and_dry_run_classify_without_deleting_and_pin_selected_candidates() {
+        let root = tempfile::tempdir().unwrap();
+        let storage = Storage::open(root.path().to_owned(), "disk-fixture".into(), true)
+            .await
+            .unwrap();
+        let models = root.path().join("inference/models");
+        let thumbs = root.path().join("cache/artwork-ladder-v1");
+        fs::create_dir_all(&models).unwrap();
+        fs::create_dir_all(&thumbs).unwrap();
+        fs::write(models.join("test.safetensors"), b"fixture").unwrap();
+        fs::write(models.join("duplicate.safetensors"), b"fixture").unwrap();
+        let orphan = thumbs.join(format!("{}-256.webp", "c".repeat(64)));
+        let raced = thumbs.join(format!("{}-560.webp", "d".repeat(64)));
+        fs::write(&orphan, b"orphan").unwrap();
+        fs::write(&raced, b"stale").unwrap();
+        let result = serde_json::to_value(storage.disk_overview().await.unwrap()).unwrap();
+        assert_eq!(result["categories"]["models"]["bytes"], 14);
+        assert_eq!(result["categories"]["cache"]["bytes"], 11);
+        let (duplicates, _) = storage.disk_duplicates().await.unwrap();
+        assert_eq!(duplicates.len(), 1);
+        assert_eq!(duplicates[0].files.len(), 2);
+
+        let (plan, _) = storage.disk_cleanup_preview().await.unwrap();
+        assert_eq!(plan.len(), 2);
+        assert!(orphan.is_file() && raced.is_file(), "dry run changed files");
+        fs::write(&raced, b"replacement").unwrap();
+        let selected = plan.iter().map(|row| row.public.id.clone()).collect();
+        let receipt = storage.disk_cleanup_apply(plan, selected).await.unwrap();
+        assert_eq!(receipt.removed.len(), 1);
+        assert_eq!(receipt.skipped.len(), 1);
+        assert_eq!(receipt.freed_bytes, 6);
+        assert!(!orphan.exists() && raced.exists() && models.join("test.safetensors").exists());
+        storage.close().await.unwrap();
+    }
+
+    #[test]
+    fn traversal_and_path_replacement_are_not_managed_candidates() {
+        let root = tempfile::tempdir().unwrap();
+        assert!(managed_path(root.path(), Path::new("../outside")).is_err());
+        #[cfg(unix)]
+        {
+            let outside = tempfile::tempdir().unwrap();
+            std::os::unix::fs::symlink(outside.path(), root.path().join("cache")).unwrap();
+            assert!(managed_path(root.path(), Path::new("cache/test.webp")).is_err());
+            assert!(fs::read_dir(outside.path()).unwrap().next().is_none());
+        }
+    }
+}

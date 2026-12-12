@@ -1,13 +1,12 @@
 use super::*;
 use crate::generation::truthy;
 
-const MIN_SIDE: u64 = 512;
-const MAX_SIDE: u64 = 1536;
-const ANIMA_SIZE_STEP: u64 = 16;
-const ANIMA_MAX_PIXELS: u64 = 1_850_000;
+fn dimensions() -> &'static Value {
+    &crate::engine_manifest::parameters("anima")["dimensions"]
+}
 
 pub(super) fn anima_size_limits() -> Value {
-    json!({"min": MIN_SIDE, "max": MAX_SIDE, "step": ANIMA_SIZE_STEP, "maxPixels": ANIMA_MAX_PIXELS})
+    dimensions().clone()
 }
 
 pub(super) fn number(
@@ -120,7 +119,10 @@ pub fn validate(body: &Value, family: &str) -> Result<Value> {
     } else {
         Value::Null
     };
-    let dimension = |key: &str| number(&body[key], key, MIN_SIDE as f64, MAX_SIDE as f64, true);
+    let limits = dimensions();
+    let dimension = |key: &str| number(
+        &body[key], key, limits["min"].as_f64().unwrap(), limits["max"].as_f64().unwrap(), true,
+    );
     let width = dimension("width")?;
     let height = dimension("height")?;
     let w = width.as_u64().unwrap();
@@ -133,14 +135,15 @@ pub fn validate(body: &Value, family: &str) -> Result<Value> {
     {
         return Err(error("INVALID_PARAMETER", "不支持的输出尺寸"));
     }
-    if !krea && (w % ANIMA_SIZE_STEP != 0 || h % ANIMA_SIZE_STEP != 0) {
+    let step = limits["step"].as_u64().unwrap();
+    if !krea && (w % step != 0 || h % step != 0) {
         return Err(error("INVALID_PARAMETER", "Anima 画幅宽高必须是 16 的倍数"));
     }
-    if !krea && w * h > ANIMA_MAX_PIXELS {
+    if !krea && w * h > limits["maxPixels"].as_u64().unwrap() {
         return Err(error("INVALID_PARAMETER", "输出尺寸超过允许面积"));
     }
     let validate_limit = |key: &str, value: &Value| {
-        let limit = &contract["PARAMETER_LIMITS"][key];
+        let limit = &crate::engine_manifest::parameters("anima")[key];
         number(
             value,
             key,

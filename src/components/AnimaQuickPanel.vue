@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { engineParameters } from '../../types/engine-manifest.mts'
+const engineLimits = engineParameters.anima
 import { computed, useId } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { AnimaGenerationState } from '@/types/anima'
@@ -206,15 +208,15 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
         </div>
         <div class="anima-field anima-field--slider">
           <label :for="idOf('steps')">采样步数</label>
-          <StudioSlider v-model="steps" :min="1" :max="60" :step="1" compact :show-value="false"
+          <StudioSlider v-model="steps" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :step="1" compact :show-value="false"
             class="anima-slider" aria-label="采样步数滑块" :disabled="busy || fixedSampling" />
-          <input :id="idOf('steps')" v-model.number="steps" type="number" min="1" max="60" class="input input-sm anima-num" :disabled="busy || fixedSampling" />
+          <input :id="idOf('steps')" v-model.number="steps" type="number" :min="engineLimits.steps.min" :max="engineLimits.steps.max" class="input input-sm anima-num" :disabled="busy || fixedSampling" />
         </div>
         <div class="anima-field anima-field--slider">
           <label :for="idOf('cfg')">引导强度 <small>CFG</small></label>
-          <StudioSlider v-model="cfg" :min="state.family === 'krea2' ? 0 : 0.5" :max="10" :step="0.5" compact :show-value="false"
+          <StudioSlider v-model="cfg" :min="state.family === 'krea2' ? engineLimits.controls.kreaCfgMin : engineLimits.cfg.min" :max="engineLimits.cfg.max" :step="0.5" compact :show-value="false"
             class="anima-slider" aria-label="引导强度滑块" :disabled="busy || fixedSampling" />
-          <input :id="idOf('cfg')" v-model.number="cfg" type="number" :min="state.family === 'krea2' ? 0 : 0.5" max="10" step="0.5" class="input input-sm anima-num" :disabled="busy || fixedSampling" />
+          <input :id="idOf('cfg')" v-model.number="cfg" type="number" :min="state.family === 'krea2' ? engineLimits.controls.kreaCfgMin : engineLimits.cfg.min" :max="engineLimits.cfg.max" step="0.5" class="input input-sm anima-num" :disabled="busy || fixedSampling" />
         </div>
       </div>
 
