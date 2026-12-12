@@ -19,13 +19,12 @@ const baseOfDrawing = new URL('composables/generation/', base)
 const terminalUrl = new URL('application/artwork/taskResultIdentity.ts', base).href
 const mocks: Record<string, string> = {
   'storage/requestDraft.ts': 'export const assertRequestOwner = () => {}, writeRequestDraft = (_, value) => deps().write(value), clearRequestDraft = () => deps().write(null)',
-  'platform/web/profileStorage.ts': 'export const confirmProfileKeys = async () => {}',
   'platform/desktop/runtime.ts': 'export const hasRuntimeTasks = () => true',
   'platform/desktop/hostApi.ts': 'export const isLocalStudioHost = () => false',
   'platform/runtimeUrl.ts': 'export const runtimeResourceIdentity = () => "local"',
   'utils/tempResult.ts': 'export const readTempResult = () => null, resolveTempResultOwner = () => {}, sameTempResultOwner = () => true',
   'utils/storageKeys.ts': 'export const IMAGE_REQUEST_DRAFT_KEY = "drawing"',
-  'storage/imageRequestDraft.ts': 'export const readImageRequestDraft = () => deps().read(), newImageRequestDraft = submission => ({ key: "frozen-key", transport: "runtime", submitted: false, submission })',
+  'storage/imageRequestDraft.ts': 'export const confirmImageRequestDraft = async () => {}, readImageRequestDraft = () => deps().read(), newImageRequestDraft = submission => ({ key: "frozen-key", transport: "runtime", submitted: false, submission })',
   'api/directImageApi.ts': 'export class DirectRequestRejected extends Error {} export const assertDirectImageRuntime = () => {}, cancelDirectImageRequest = () => {}, waitForDirectImageJob = () => {}, fetchResultImage = () => {}, acceptDirectImageRequest = () => {}',
   'api/runtimeTasks.ts': 'export const cancelRuntimeTaskKey = (key, signal) => deps().cancel(key, signal), submitRuntimeTask = (_, input, key) => deps().submit(key, input), getRuntimeTaskByKey = key => deps().lookup(key), waitForRuntimeTask = (...args) => deps().observe(...args), fetchRuntimeResult = () => new Blob(["png"]), runtimeResultPath = () => "output", taskMessage = task => task.status',
   'utils/runtimeTaskResult.ts': 'export const runtimeImageMetadata = task => ({ id: task.taskId, seed: 1 }), runtimeTaskResultContext = () => null',

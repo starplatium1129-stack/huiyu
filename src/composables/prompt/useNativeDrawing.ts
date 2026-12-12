@@ -105,7 +105,9 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   })
   const busy = computed(() => !!preparingSubmission.value || !!session.value && (session.value.busy.value || session.value.unresolved.value || session.value.importing.value || session.value.cancelling.value))
   const locked = computed(() => !session.value || session.value.locked.value)
-  useSdCppPrewarm(() => {
+  const canPrewarm = () => mode.value === 'moss' ? !busy.value && !locked.value
+    : !workspace.generationBusy.value && !workspace.animaSession.hasPending.value && !workspace.inpaintOpen.value
+  const warming = useSdCppPrewarm(() => {
     if (route.path !== '/prompt-builder' || !active.value) return null
     if (!mode.value) {
       const anima = workspace.animaState.value
@@ -122,8 +124,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
     try {
       return { family: 'moss', modelId: model.id, ...mossCanvas() }
     } catch { return null }
-  }, () => mode.value === 'moss' ? !busy.value && !locked.value
-    : !workspace.generationBusy.value && !workspace.animaSession.hasPending.value && !workspace.inpaintOpen.value)
+  }, canPrewarm)
   function mossLayoutDraft(automatic = false) {
     const description = usingMossTaskPrompt.value ? session.value?.form.prompt ?? '' : mossDescription.value
     const plan = usingMossTaskPrompt.value ? null : workspace.mossPlan.value
@@ -340,7 +341,8 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   onDeactivated(() => { active.value = false; dispose() })
   onActivated(() => { if (!active.value) { active.value = true; void initialize() } })
   onScopeDispose(dispose)
-  return { mode, session, recipe, mossLayout, staleMossLayout, usingMossTaskPrompt, mossLayoutDraft, applyMossLayout, busy, locked, blocked, size, sizeLocked, setSize: (value: string) => { size.value = value }, sizes, presentation, generate, cancel, initialize, saveBeforeSwitch }
+  const prewarming = computed(() => warming.value && canPrewarm())
+  return { mode, session, recipe, mossLayout, staleMossLayout, usingMossTaskPrompt, mossLayoutDraft, applyMossLayout, busy, locked, prewarming, blocked, size, sizeLocked, setSize: (value: string) => { size.value = value }, sizes, presentation, generate, cancel, initialize, saveBeforeSwitch }
 }
 export type NativeDrawing = ReturnType<typeof useNativeDrawing>
 
@@ -462,10 +464,10 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
     engineNeedsPreparation: computed(() => enabled.value && !!state.value?.modelsChecked.value
       && !state.value.statusError.value && !state.value.selected.value?.available),
     engineConnected: computed(() => enabled.value ? !!state.value?.selected.value?.available : workspace.animaState.value.online),
-    engineStatusText: computed(() => !enabled.value ? workspace.engineStatusText.value
+    engineStatusText: computed(() => !enabled.value ? (native.prewarming.value ? '正在预热，可直接生成' : workspace.engineStatusText.value)
       : !state.value?.modelsChecked.value ? '正在检查绘图模型…'
         : state.value?.statusError.value || state.value?.selected.value?.unavailableReason
-        || (state.value?.selected.value?.available ? '绘图模型已就绪' : '原生模型待准备')),
+        || (native.prewarming.value ? '正在预热，可直接生成' : state.value?.selected.value?.available ? '绘图模型已就绪' : '原生模型待准备')),
     generationBusy: computed(() => workspace.generationBusy.value || native.busy.value),
     generationError: computed(() => enabled.value ? state.value?.error.value || '' : workspace.generationError.value),
     generationStopped: computed(() => enabled.value ? state.value?.task.value?.status === 'cancelled' : workspace.generationStopped.value),

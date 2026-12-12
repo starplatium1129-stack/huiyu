@@ -28,7 +28,7 @@
               <button class="badge" :class="engineOnline && engineConnected ? 'badge-online' : 'badge-offline'" type="button"
                 @click="recheckEngineConnection">
                 <ArchiveIcon :name="engineOnline && engineConnected ? 'success' : 'warning'" />
-                <span>{{ drawEngineLabel }} {{ workspace.engineChecking.value ? '正在检查' : engineOnline ? engineConnected ? '已连接' : '待启动' : '未连接' }}</span>
+                <span>{{ drawEngineLabel }} {{ workspace.engineChecking.value ? '正在检查' : native.prewarming.value ? '预热中' : engineOnline ? engineConnected ? '已连接' : '待启动' : '未连接' }}</span>
               </button>
             </StudioTooltip>
             <RouterLink v-if="!workspace.engineChecking.value && (!engineOnline || workspace.preparedModelPending.value)" class="api-recovery-link" :to="drawingSetupRoute">绘图配置</RouterLink>

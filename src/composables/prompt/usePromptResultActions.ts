@@ -14,9 +14,8 @@ import { hasRuntimeTasks, isRuntimeTaskId } from '@/platform/desktop/runtime'
 import type { ArtworkRecord } from '@/types/artwork'
 import type { ResultRestoreOwner } from '@/composables/generation/animaSessionContract'
 import type { VideoTransferImage, VideoTransferOwner } from '@/composables/useVideoBridge'
-import { confirmProfileKeys } from '@/platform/web/profileStorage'
+import { confirmShotHandoff } from '@/storage/videoDraftStorage'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { VIDEO_SHOTS_CONTEXT_KEY } from '@/utils/storageKeys'
 import { tempResultOwner } from '@/utils/tempResult'
 import { runtimeFetch } from '@/platform/runtimeUrl'
 
@@ -427,7 +426,7 @@ async function createPromptVideoActions(flash: PromptVideoBridgeDeps['flash'], s
   async function goToShots(push: (path: string) => Promise<unknown> | void, owner: VideoTransferOwner) {
     checkVideoTransfer(owner)
     if (!readShotsCount()) { flash('还没有加入任何镜头：先出图，再点「加入分镜」'); return }
-    await confirmProfileKeys([VIDEO_SHOTS_CONTEXT_KEY], true)
+    await confirmShotHandoff()
     checkVideoTransfer(owner)
     await push('/video-studio?mode=shots')
   }

@@ -28,7 +28,7 @@
     <section class="inspector-size-section"><slot name="size" /></section>
     <section class="inspector-style-section"><slot name="style" /></section>
     <details class="inspector-route inspector-advanced" @toggle="onAdvancedToggle">
-      <StudioDisclosureSummary data-spring-button><span data-press-content class="inspector-detail-label"><span><ArchiveIcon name="gear" />{{ pb.directorMode === 'pro' ? '采样与细节' : '高级调整' }}</span><small>{{ generationPresetSummary || `${animaState.steps} 步 · CFG ${animaState.cfg}` }}</small></span></StudioDisclosureSummary>
+      <StudioDisclosureSummary data-spring-button><span data-press-content class="inspector-detail-label"><span><ArchiveIcon name="gear" />{{ pb.directorMode === 'pro' ? '采样与细节' : '画面微调' }}</span><small>{{ generationPresetSummary || `${animaState.steps} 步 · CFG ${animaState.cfg}` }}</small></span></StudioDisclosureSummary>
       <div data-disclosure-content class="inspector-advanced-body">
         <DrawingRunnerSwitch v-if="hasDualRunnerModes" :model-id="animaState.modelId" :models="animaState.models"
           :busy="generationBusy" @select="chooseRunnerModel" />

@@ -30,7 +30,6 @@ const terminalUrl = new URL('application/artwork/taskResultIdentity.ts', base).h
 const mocks: Record<string, string> = {
   'storage/requestDraft.ts':
     'export const assertRequestOwner = () => {}, writeRequestDraft = (_, value) => deps().write(value), clearRequestDraft = () => deps().write(null)',
-  'platform/web/profileStorage.ts': 'export const confirmProfileKeys = async () => {}',
   'platform/desktop/runtime.ts': 'export const hasRuntimeTasks = () => true',
   'platform/desktop/hostApi.ts': 'export const isLocalStudioHost = () => false',
   'platform/runtimeUrl.ts': 'export const runtimeResourceIdentity = () => "local"',
@@ -38,7 +37,7 @@ const mocks: Record<string, string> = {
     'export const readTempResult = () => null, resolveTempResultOwner = () => {}, sameTempResultOwner = () => true',
   'utils/storageKeys.ts': 'export const IMAGE_REQUEST_DRAFT_KEY = "drawing"',
   'storage/imageRequestDraft.ts':
-    'export const readImageRequestDraft = () => deps().read(), newImageRequestDraft = submission => ({ key: deps().nextKey(), transport: "runtime", submitted: false, submission })',
+    'export const confirmImageRequestDraft = async () => {}, readImageRequestDraft = () => deps().read(), newImageRequestDraft = submission => ({ key: deps().nextKey(), transport: "runtime", submitted: false, submission })',
   'api/directImageApi.ts':
     'export class DirectRequestRejected extends Error {} export const assertDirectImageRuntime = () => {}, cancelDirectImageRequest = () => {}, waitForDirectImageJob = () => {}, fetchResultImage = () => {}, acceptDirectImageRequest = () => {}',
   'api/runtimeTasks.ts':

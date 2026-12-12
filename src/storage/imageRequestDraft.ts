@@ -1,5 +1,7 @@
+import { confirmProfileKeys } from '@/platform/web/profileStorage'
+import { IMAGE_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { newRequestDraft, readRequestDraft, type RequestDraft } from './requestDraft'
-import type { AnimaSubmission } from '@/composables/generation/animaSessionContract'
+import type { AnimaSubmission } from '@/types/animaSubmission'
 
 /** A window's frozen image intent. Submitted means POST may have happened. */
 export interface ImageRequestDraft extends RequestDraft {
@@ -26,4 +28,8 @@ export function readImageRequestDraft(slot: string): ImageRequestDraft | null {
 }
 export function newImageRequestDraft(submission: AnimaSubmission, runtime: boolean): ImageRequestDraft {
   return { ...newRequestDraft(runtime), submission: JSON.parse(JSON.stringify(submission)) as AnimaSubmission }
+}
+
+export function confirmImageRequestDraft() {
+  return confirmProfileKeys([IMAGE_REQUEST_DRAFT_KEY], true)
 }

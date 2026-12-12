@@ -10,10 +10,8 @@ import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import type { TaskSummary } from '../../../types/tasks'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { withArtworkStaging } from '@/storage/artworkSession'
-import { TEMP_RESULT_KEY } from '@/utils/storageKeys'
-import { confirmProfileKeys } from '@/platform/web/profileStorage'
 import {
-  clearTempResult,
+  clearTempResult, confirmTempResult,
   readTempResult,
   resolveTempResultOwner,
   sameTempResultOwner,
@@ -73,7 +71,7 @@ export async function releaseTempResult(input: {
     || latest?.imageId !== record?.imageId || latest?.pendingCommit?.operationId !== record?.pendingCommit?.operationId) return
   const mutation = state.claim()
   if (!clearTempResult()) throw new Error('临时成片清除尚未写入，恢复指针已保留')
-  await confirmProfileKeys([TEMP_RESULT_KEY], true)
+  await confirmTempResult()
   if (repository !== artworkRepository || !sameTempResultOwner(owner)) return
   if (mutation === state.mutation() && !readTempResult()) state.cleared()
   // Absence cannot prove that an admitted append worker has stopped. Normal

@@ -1,3 +1,4 @@
+import { LIVE_ANIMA_MODEL } from '@/config/animaPreview'
 import {
   computed, inject, reactive, toRef, type ComputedRef, type InjectionKey, type Ref, nextTick,
   onActivated, onBeforeUnmount, onDeactivated, ref, shallowRef, watch, type Component,
@@ -445,7 +446,7 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
     inpaintProvider: computed(() => animaState.value.provider),
     inpaintActiveModelId: computed(() => animaState.value.modelId),
     inpaintLiveModelAvailable: computed(() => animaState.value.models.some(model =>
-      model.id === 'anima-miaomiao-8step-v1.0-sdcpp' && model.available === true && model.zeroPython === true)),
+      model.id === LIVE_ANIMA_MODEL && model.available === true && model.zeroPython === true)),
     inpaintAvailableLoras: computed(() => (animaState.value.allLoras ?? animaState.value.loras)
       .filter(lora => lora.available !== false)
       .map(lora => lora.id)),

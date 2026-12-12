@@ -9,7 +9,7 @@ import { COLOR_MOODS } from '@/config/promptConstants'
 import { type ScenarioCharacter, scenarioCastPrompt } from '@/config/scenarios'
 import { isCompanionDrawingPath, parseCompanionDrawingDraft } from '@/utils/chatStorageSchema'
 import { defaultOutfit, findBlueprint as findPopularBlueprint, findCharacter as findPopularCharacter, findOutfit, type SceneBlueprint } from '@/utils/popularContent'
-import type { PromptDraftRecovery } from './usePromptWorkspace'
+import type { PromptDraftRecovery } from './usePromptDraftRecovery'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 

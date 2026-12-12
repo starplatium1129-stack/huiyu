@@ -5,7 +5,7 @@ import type {
   DirectorControlSources, DirectorControlValues, CharKey, Selections, CastFormation, CastMember,
   DraftReferenceInput, DraftOutfitOverride,
 } from '@/types/prompt'
-import { profileLocalStorage as localStorage, writeProfileLocal } from '../../platform/web/profileStorage.ts'
+import { readPromptDraft, writePromptDraft } from '../../platform/web/promptDraft.ts'
 import type { ProfileWriteReceipt } from '@/platform/web/profileWriteReceipt'
 import { onScopeDispose, ref, watch, type Ref, type ComputedRef } from 'vue'
 import {
@@ -58,7 +58,6 @@ export interface PromptDraftState {
 export function usePromptDraft(state: PromptDraftState) {
   const { subject, story, visualDescription, char, sceneId, activeScene, selections, colorMood, manualTags, outfitOverride, referenceInput, randomVariation, artistStyleIds, sceneBaseStory, directorMode, sdParams, sdParamsTouched, projectId, dataReady, flash } = state
   // ── Draft persistence ────────────────────────────────────────────────────
-  const DRAFT_KEY = 'aics_pb_last_draft'
   let draftTimer: ReturnType<typeof setTimeout> | null = null
   let restoreRevision = 0, disposed = false
   let restoreFailed = false
@@ -82,7 +81,7 @@ export function usePromptDraft(state: PromptDraftState) {
       // A failed/unknown write keeps its original operation. New edits alone
       // admit a successor; an older acknowledgement cannot mark them saved.
       if (!latestWrite || latestWrite.revision !== editRevision) {
-        latestWrite = { revision: editRevision, receipt: writeProfileLocal(DRAFT_KEY, JSON.stringify(snapshotDraft())) }
+        latestWrite = { revision: editRevision, receipt: writePromptDraft(snapshotDraft()) }
       }
       const write = latestWrite, owner = draftOwner
       const current = () => !disposed && latestWrite === write && editRevision === write.revision && !draftTimer && sameTempResultOwner(owner)
@@ -181,7 +180,7 @@ export function usePromptDraft(state: PromptDraftState) {
       if (disposed || !isCurrent()) return false
       const owner = tempResultOwner()
       if (draftOwner && !sameTempResultOwner(draftOwner) && (draftTimer || draftSaveState.value === 'pending' || draftSaveState.value === 'failed')) return false
-      raw = localStorage.getItem(DRAFT_KEY)
+      raw = readPromptDraft()
       if (!raw) { draftOwner = owner; restoreFailed = false; return false }
       const fingerprint = () => {
         const { updatedAt: _updatedAt, ...draft } = snapshotDraft()
@@ -201,7 +200,7 @@ export function usePromptDraft(state: PromptDraftState) {
         await state.loadPopularCatalog()
       }
       if (disposed || revision !== restoreRevision || !isCurrent() || !sameTempResultOwner(owner)
-        || localStorage.getItem(DRAFT_KEY) !== raw || fingerprint() !== before) return false
+        || readPromptDraft() !== raw || fingerprint() !== before) return false
       const restored = restorePromptDraft(state, raw)
       if (!restored) throw new Error('已有草稿的结构无法恢复')
       draftOwner = owner; editRevision++; latestWrite = undefined

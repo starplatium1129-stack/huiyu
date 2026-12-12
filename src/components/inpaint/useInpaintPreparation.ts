@@ -1,12 +1,13 @@
 import { onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import type { InpaintSubmitPayload } from '../AnimaInpaintModal.vue'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import type { SubscribeRuntimeChange } from '@/platform/desktop/connection'
 
 type Draft = Omit<InpaintSubmitPayload, 'imageBlob' | 'maskBlob'> & { painted: boolean }
 
 /** Own the asynchronous image/mask reads before the generation controller takes over. */
 export function useInpaintPreparation(deps: {
+  subscribeRuntime: SubscribeRuntimeChange
   open(): boolean
   sourceRevision(): number
   ready(): boolean
@@ -30,7 +31,7 @@ export function useInpaintPreparation(deps: {
     cancel()
     deps.error('图片连接已变化，请重新确认后换装')
   }
-  const stopRuntime = onDesktopRuntime(invalidatePreparation)
+  const stopRuntime = deps.subscribeRuntime(invalidatePreparation)
   watch(imageMediaSession, invalidatePreparation, { flush: 'sync' })
   watch([deps.open, deps.sourceRevision], cancel, { flush: 'sync' })
   onDeactivated(cancel)

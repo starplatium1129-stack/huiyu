@@ -77,7 +77,7 @@ function mockCanvasRuntime(t: TestContext) {
   const hooks = registerHooks({
     resolve(name, context, next) {
       if (name.startsWith('@/')) name = new URL(name.slice(2) + '.ts', base).href
-      if (context.parentURL?.startsWith(base.href) && name.startsWith('.') && !name.endsWith('.ts')) name += '.ts'
+      if (context.parentURL?.startsWith(base.href) && name.startsWith('.') && !/\.m?ts$/.test(name)) name += '.ts'
       return next(name, context)
     },
     load(url, context, next) {
@@ -121,12 +121,12 @@ test('only a settled change of drawing model can replace an idle context across 
     t.mock.timers.tick(ms)
     await setImmediate()
   }
-  await advance(1499)
+  await advance(219)
   assert.equal(requests.length, 0)
   await advance(1)
   assert.equal(requests[0]!.body.modelSwitch, undefined)
   current.value = { ...anima, width: 896 }
-  await advance(1500)
+  await advance(220)
   assert.equal(requests[1]!.body.modelSwitch, undefined)
   current.value = null
   await advance(100)

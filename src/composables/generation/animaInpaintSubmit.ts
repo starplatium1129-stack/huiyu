@@ -1,6 +1,7 @@
+import { LIVE_ANIMA_MODEL } from '@/config/animaPreview'
 import { resolveInpaintRequestBinding } from './useAnimaSession'
 import type { AnimaSubmission } from './animaSessionContract'
-import { apiClient } from '@/api/client'
+import { uploadAnimaImage } from '@/api/animaImageUpload'
 import { escapeKnownLiteralTags } from '@/utils/promptPrimitives.ts'
 import { formatPromptForEngine } from '@/utils/promptPolicy'
 import { endfieldAnimaBinding } from '@/utils/loraCatalog'
@@ -47,33 +48,10 @@ export async function submitAnimaInpaint(snapshot: InpaintSubmissionSnapshot, co
   if (maskBlocker) throw new Error(maskBlocker)
   const source = workspaceMediaSource(snapshot.payload.imageBlob)
   flash(wholeImage ? '正在准备原图与整图重绘…' : '正在准备原图与智能换装…')
-  const uploadJson = await apiClient.request<{ ok: boolean; name: string; error?: string }>(source ? '/api/workspace/anima-images' : '/api/anima/images/raw', {
-    method: 'POST',
-    ...(source ? { body: { source: 'workspace', alias: source.alias, sha256: source.sha256, bytes: source.bytes } }
-      : { headers: { 'Content-Type': 'application/octet-stream' }, body: snapshot.payload.imageBlob }),
-    signal,
-    timeoutMs: 30_000,
-  })
-  signal.throwIfAborted()
-  if (source) assertWorkspaceMediaAuthority(source.authority)
-  if (!uploadJson.ok || !uploadJson.name) {
-    throw new Error((uploadJson as { error?: string }).error || '原图上传失败')
-  }
-
-  const initImage = uploadJson.name
-  let maskImage: string | undefined
-  if (snapshot.payload.maskBlob) {
-    const maskJson = await apiClient.request<{ ok: boolean; name: string; error?: string }>('/api/anima/images/raw', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/octet-stream' },
-      body: snapshot.payload.maskBlob,
-      signal,
-      timeoutMs: 30_000,
-    })
-    signal.throwIfAborted()
-    if (!maskJson.ok || !maskJson.name) throw new Error((maskJson as { error?: string }).error || '遮罩上传失败')
-    maskImage = maskJson.name
-  }
+  const initImage = await uploadAnimaImage(snapshot.payload.imageBlob, signal, '原图上传失败')
+  const maskImage = snapshot.payload.maskBlob
+    ? await uploadAnimaImage(snapshot.payload.maskBlob, signal, '遮罩上传失败', true)
+    : undefined
 
   // All values below come from the submission snapshot. Uploading the source
   // image and resolving a mask may yield to the event loop; the creator can
@@ -86,10 +64,10 @@ export async function submitAnimaInpaint(snapshot: InpaintSubmissionSnapshot, co
   const desiredSize = snapshot.payload.targetWidth && snapshot.payload.targetHeight
     ? `${snapshot.payload.targetWidth}x${snapshot.payload.targetHeight}`
     : `${snapshot.model.width}x${snapshot.model.height}`
-  const is8Step = snapshot.model.modelId === 'anima-miaomiao-8step-v1.0-sdcpp'
+  const is8Step = snapshot.model.modelId === LIVE_ANIMA_MODEL
   const refineModel = snapshot.payload.preferRefineModel && is8Step
     ? snapshot.model.models.find(m => m.id === 'anima-miaomiao-v1.6-sdcpp' && m.available !== false)
-      ?? snapshot.model.models.find(m => m.family === 'anima' && m.available !== false && m.id !== 'anima-miaomiao-8step-v1.0-sdcpp')
+      ?? snapshot.model.models.find(m => m.family === 'anima' && m.available !== false && m.id !== LIVE_ANIMA_MODEL)
     : undefined
   const targetModelId = refineModel?.id ?? snapshot.model.modelId
   const binding = resolveInpaintRequestBinding(

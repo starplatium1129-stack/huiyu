@@ -1,3 +1,4 @@
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { ApiClientError } from '@/api/client'
 import { ref, readonly, onUnmounted, getCurrentInstance, type Ref } from 'vue'
 import { legacySdResultFacts, type LegacySdResultInput } from '@/application/artwork/taskResultHistory'
@@ -108,9 +109,14 @@ export function useLegacySdTasks() {
     void import('@/platform/web/generationSession').then(api => api.cancelWebGeneration(jobId)).catch(() => {})
   }
 
+  let statusVersion = 0
   async function checkStatus(): Promise<boolean> {
+    const version = ++statusVersion, owner = runtimeResourceIdentity()
+    const stale = () => version !== statusVersion || owner !== runtimeResourceIdentity()
     const { readWebGenerationStatus } = await import('@/platform/web/generationSession')
+    if (stale()) return false
     const value = await readWebGenerationStatus()
+    if (stale()) return false
     online.value = value.online
     if (value.checkpoint !== undefined) checkpoint.value = value.checkpoint
     if (value.models) models.value = value.models
@@ -255,6 +261,7 @@ export function useLegacySdTasks() {
 
   /** Unmount stops observation and releases owned URLs; explicit cancel owns DELETE. */
   function dispose() {
+    statusVersion++
     // Persisted batch plans own their accepted IDs; page disposal releases only observation.
     abortCtrl?.abort()
     abortCtrl = null

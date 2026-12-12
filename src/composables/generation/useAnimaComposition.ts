@@ -5,9 +5,9 @@ import type {
 } from '@/types/anima'
 import type { AnimaSubmission } from './animaSessionContract'
 import type { useAnimaSession } from './useAnimaSession'
-import { apiClient } from '@/api/client'
+import { uploadAnimaImage } from '@/api/animaImageUpload'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 
@@ -144,16 +144,8 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
     try {
       const controls: AnimaCompositionRequest = {}
       if (selected) {
-        const source = workspaceMediaSource(selected.blob)
-        const uploaded = await apiClient.request<{ ok: boolean; name: string }> (source ? '/api/workspace/anima-images' : '/api/anima/images/raw', {
-          method: 'POST', signal: active.signal, timeoutMs: 30_000,
-          ...(source ? { body: { source: 'workspace', alias: source.alias, sha256: source.sha256, bytes: source.bytes } }
-            : { body: selected.blob, headers: { 'Content-Type': 'application/octet-stream' } }),
-        })
-        if (!current()) return
-        if (source) assertWorkspaceMediaAuthority(source.authority)
-        if (!uploaded.ok || !uploaded.name) throw new Error('草图上传未完成，请重试。')
-        controls.sketchControl = { image: uploaded.name, ...settings }
+        const image = await uploadAnimaImage(selected.blob, active.signal, '草图上传未完成，请重试。')
+        controls.sketchControl = { image, ...settings }
       }
       if (!current()) return
       if (frozenRegions.length) controls.regions = frozenRegions
@@ -171,7 +163,7 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
     }
   }
   const stopContext = watch(bindings.contextKey, () => { imageRevision++; reading.value = false; cancelPreparation() }, { flush: 'sync' })
-  const stopRuntime = onDesktopRuntime(() => { if (controller && preparedRuntime !== runtimeResourceIdentity()) cancelPreparation() })
+  const stopRuntime = onRuntimeChange(() => { if (controller && preparedRuntime !== runtimeResourceIdentity()) cancelPreparation() })
   const releaseMaintenance = registerMaintenanceParticipant(() => {
     if (reading.value || controller || sketch.value || regions.value.length) throw new Error('构图草稿仅保留在当前页面，请先移除草图与区域，再切换工作区。')
   })

@@ -1,13 +1,15 @@
+import { LIVE_ANIMA_MODEL } from '@/config/animaPreview'
+import { directModels } from '../../../types/direct-models.mts'
 import { onDeactivated, onScopeDispose, ref, watch } from 'vue'
-import { apiClient } from '@/api/client'
+import { uploadAnimaImage } from '@/api/animaImageUpload'
 import { acceptDirectImageRequest, cancelDirectImageRequest, fetchResultImage, waitForDirectImageJob } from '@/api/directImageApi'
 import { useSdCppPrewarm } from '@/composables/prompt/useSdCppPrewarm'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { PreviewQueue } from './previewQueue'
 
-export const LIVE_ANIMA_MODEL = 'anima-miaomiao-8step-v1.0-sdcpp'
+// Interactive previews use eight steps even when the full render preset uses more.
+const { cfg, sampler, scheduler } = directModels[LIVE_ANIMA_MODEL]
 
 interface Draft {
   width: number
@@ -33,17 +35,8 @@ interface PreviewDeps {
   promote?(blob: Blob): void
 }
 
-async function upload(blob: Blob, signal: AbortSignal): Promise<string> {
-  const source = workspaceMediaSource(blob)
-  const result = await apiClient.request<{ ok: boolean; name: string }>(source ? '/api/workspace/anima-images' : '/api/anima/images/raw', {
-    method: 'POST', signal, timeoutMs: 30_000,
-    ...(source ? { body: { source: 'workspace', alias: source.alias, sha256: source.sha256, bytes: source.bytes } }
-      : { headers: { 'Content-Type': 'application/octet-stream' }, body: blob }),
-  })
-  if (source) assertWorkspaceMediaAuthority(source.authority)
-  signal.throwIfAborted()
-  if (!result.ok || !result.name) throw new Error('预览图片准备失败')
-  return result.name
+function upload(blob: Blob, signal: AbortSignal) {
+  return uploadAnimaImage(blob, signal, '预览图片准备失败')
 }
 
 // Turn the stroke alpha into ink for image-to-image guidance. The original
@@ -68,6 +61,7 @@ async function sketch(base: Blob, mask: Blob, size: Draft): Promise<Blob> {
 export function useLiveInpaintPreview(deps: PreviewDeps) {
   const enabled = ref(false), sketchMode = ref(false), compare = ref(false)
   const previewUrl = ref(''), status = ref(''), busy = ref(false)
+  const failure = ref('')
   let result: Blob | null = null
   let lastUsedLora = false
   let source: { revision: number; session: string; name: string } | null = null
@@ -103,11 +97,14 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
   }, error => {
     busy.value = false
     release()
-    status.value = error instanceof Error ? error.message : '预览失败，请重新落笔'
+    source = null
+    failure.value = error instanceof Error && error.message ? error.message : '没有收到可用的预览图片'
+    status.value = sketchMode.value ? '试画失败，草图已保留。可继续修改或切回局部重绘。' : '试画失败，原图和遮罩已保留，可继续重绘。'
   })
 
   function reset() {
     queue.clear()
+    failure.value = ''
     release()
     source = null
     busy.value = false
@@ -115,6 +112,7 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
   }
 
   async function render(draft: Draft, draw: boolean, signal: AbortSignal) {
+    status.value = draw ? '正在准备草图…' : '正在准备原图和遮罩…'
     const session = imageMediaSession(), revision = deps.revision()
     const mask = await deps.mask()
     signal.throwIfAborted()
@@ -142,17 +140,22 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
     let submitted = false, settled = false
     lastUsedLora = Boolean(draft.loraId)
     try {
+      status.value = '正在提交试画…'
       const job = await acceptDirectImageRequest('anima', {
-        modelId: LIVE_ANIMA_MODEL, steps: 8, cfg: 1, sampler: 'euler', scheduler: 'normal',
+        modelId: LIVE_ANIMA_MODEL, steps: 8, cfg, sampler, scheduler,
         width: draft.width, height: draft.height, prompt: draft.prompt, negative: draft.negative,
         seed: draft.seed ?? seed, teaCache: false, initImage, denoisingStrength: draft.strength,
         ...(maskImage ? { maskImage, growMaskBy: draft.grow } : {}),
         ...(draft.loraId ? { loraId: draft.loraId, ...(typeof draft.loraStrength === 'number' ? { loraStrength: draft.loraStrength } : {}) } : {}),
       }, key, { signal, interactive: true, onSubmitting: () => { submitted = true } })
+      signal.throwIfAborted()
+      status.value = '试画已提交，等待出图…'
       const complete = await waitForDirectImageJob('anima', job.id, signal, {
         timeoutMs: 180_000, intervalMs: 90, immediate: true,
       })
       settled = true
+      signal.throwIfAborted()
+      status.value = '正在读取试画…'
       return await fetchResultImage(complete.resultUrl, signal)
     } finally {
       // Cancel by the original request key even if the submit reply was lost.
@@ -183,14 +186,16 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
 
   watch([enabled, sketchMode, deps.stroke, deps.painting, deps.draft], () => {
     queue.clear()
+    failure.value = ''
     release()
     busy.value = false
-    if (!enabled.value || !deps.available() || deps.painting()) return
+    if (!enabled.value || !deps.available()) return
+    if (deps.painting()) { status.value = '松笔后开始试画'; return }
     const draft = deps.draft(), draw = sketchMode.value
     if (!draft?.prompt) { status.value = '先写下希望看到的内容'; return }
     if (!deps.stroke()) { status.value = '画一笔，松开后预览'; return }
     busy.value = true
-    status.value = '正在试画…'
+    status.value = '等待试画…'
     queue.schedule(signal => render(draft, draw, signal))
   }, { flush: 'sync' })
 
@@ -208,5 +213,5 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
   }
   onDeactivated(() => { enabled.value = false; reset() })
   onScopeDispose(reset)
-  return { enabled, sketchMode, previewUrl, status, busy, compare, apply, promote }
+  return { enabled, sketchMode, previewUrl, status, failure, busy, compare, apply, promote }
 }

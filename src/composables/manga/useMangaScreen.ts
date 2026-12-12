@@ -7,7 +7,7 @@ import {
   fetchMangaTaskResult, mangaTaskView,
 } from '@/api/mangaApi'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import {
   inspectDrawingImage, drawingInputSize, prepareDrawingImage, readDrawingSource, type DrawingImage,
   downloadDrawingPng,
@@ -37,7 +37,7 @@ export function useMangaScreen(onSaved: () => void) {
   const inputOwner = imageMediaSession()
   let owner = inputOwner, inputCurrent = true
   // A reconnect must not revive preparation that crossed a disconnected visit.
-  const stopRuntime = onDesktopRuntime(() => {
+  const stopRuntime = onRuntimeChange(() => {
     if (inputOwner !== imageMediaSession()) inputCurrent = false
   })
   watch(imageMediaSession, session => { if (session !== inputOwner) inputCurrent = false }, { flush:'sync' })

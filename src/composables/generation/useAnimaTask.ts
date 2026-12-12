@@ -1,5 +1,4 @@
 import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/storage/requestDraft'
-import { confirmProfileKeys } from '@/platform/web/profileStorage'
 import { computed, ref, toRaw, type Ref } from 'vue'
 import type { ApiClient } from '@/api/client'
 import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
@@ -9,7 +8,7 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { readTempResult, resolveTempResultOwner, sameTempResultOwner } from '@/utils/tempResult'
 import { IMAGE_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
-import { newImageRequestDraft, readImageRequestDraft, type ImageRequestDraft } from '@/storage/imageRequestDraft'
+import { confirmImageRequestDraft, newImageRequestDraft, readImageRequestDraft, type ImageRequestDraft } from '@/storage/imageRequestDraft'
 import type { AnimaGenerationState, AnimaPublicJob, AnimaResult } from '@/types/anima'
 import type { TaskRecord } from '../../../types/tasks'
 import { nativeAnimaRequestBlocker, automaticMaskBlocker } from './animaRequest'
@@ -192,7 +191,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
           assertRequestOwner(draft, hasRuntimeTasks())
           // A prior failed removal may look absent in the optimistic cache.
           // Confirm that same queued write before treating absence as retired.
-          await confirmProfileKeys([IMAGE_REQUEST_DRAFT_KEY], true)
+          await confirmImageRequestDraft()
           assertRequestOwner(draft, hasRuntimeTasks())
           const stored = readImageRequestDraft(IMAGE_REQUEST_DRAFT_KEY)
           if (stored && stored.key !== draft.key) {

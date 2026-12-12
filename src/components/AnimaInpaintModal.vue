@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { LIVE_ANIMA_MODEL } from '@/config/animaPreview'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 
@@ -199,7 +201,7 @@ function handlePromotePreview(previewBlob: Blob) {
   })
 }
 
-const { enabled: live, sketchMode, previewUrl, status: previewStatus, busy: previewBusy, compare: showOriginal, apply: applyPreview, promote: promotePreview } =
+const { enabled: live, sketchMode, previewUrl, status: previewStatus, failure: previewFailure, busy: previewBusy, compare: showOriginal, apply: applyPreview, promote: promotePreview } =
   useLiveInpaintPreview({
     available: () => canPreview.value,
     revision: () => sourceRevision.value,
@@ -232,7 +234,7 @@ const { enabled: live, sketchMode, previewUrl, status: previewStatus, busy: prev
   })
 
 watch([() => props.open, canPreview, () => props.activeModelId], ([open, ready, activeId]) => {
-  if (open && ready && activeId === 'anima-miaomiao-8step-v1.0-sdcpp' && !live.value) {
+  if (open && ready && activeId === LIVE_ANIMA_MODEL && !live.value) {
     live.value = true
   }
 }, { immediate: true })
@@ -275,6 +277,7 @@ function captureDraft() {
 }
 
 const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
+  subscribeRuntime: onRuntimeChange,
   open: () => props.open, sourceRevision: () => sourceRevision.value,
   ready: () => imageReady.value, busy: () => Boolean(props.submitting),
   capture: captureDraft, getBlob, maskBlob,
@@ -361,7 +364,7 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
               </div>
               <div v-if="canPreview" class="live-tools" :class="{ 'is-active': live }">
                 <div class="live-tools-row">
-                  <ToggleSwitch v-model="live" label="松笔试画">松笔试画 · 8-Step</ToggleSwitch>
+                  <ToggleSwitch v-model="live" label="松笔试画">松笔试画 · 8 步</ToggleSwitch>
                   <template v-if="live">
                     <div class="studio-segments studio-segments--compact" role="group" aria-label="试画方式">
                       <AnimatedSelection />
@@ -370,8 +373,12 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
                     </div>
                     <ToggleSwitch v-if="liveLoraCandidate" v-model="liveLoraEnabled" :label="`试画挂载${liveLoraLabel}`">{{ liveLoraLabel }}</ToggleSwitch>
                   </template>
-                  <span v-if="live" class="live-status" role="status" :aria-busy="previewBusy">{{ previewStatus || '涂抹后松手约 1.2 秒预览' }}</span>
+                  <span v-if="live" class="live-status" role="status">{{ previewStatus || '涂抹后松笔即可预览' }}</span>
                 </div>
+                <details v-if="live && previewFailure" class="live-issue">
+                  <summary>查看试画失败原因</summary>
+                  <p>{{ previewFailure }}</p>
+                </details>
                 <div v-if="live && previewUrl" class="live-tools-actions">
                   <button class="btn btn-quiet btn-sm" type="button" :aria-pressed="showOriginal" @click="showOriginal = !showOriginal">{{ showOriginal ? '看试画' : '看原图' }}</button>
                   <button class="btn btn-ghost btn-sm" type="button" @click="applyPreview">用作底图继续画</button>
@@ -622,6 +629,9 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
 .live-tools.is-active { background:var(--bg-elevated); border-top-color:var(--border-strong); }
 .live-tools-row { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) var(--s-3); }
 .live-tools-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:var(--s-2); padding-top:var(--s-2); border-top:1px solid var(--border-soft); }
+.live-issue { overflow-wrap:anywhere; font-size:var(--fs-label); color:var(--text-secondary); }
+.live-issue summary { cursor:pointer; color:var(--text-primary); }
+.live-issue p { margin:var(--s-1) 0 0; }
 .live-status { flex:1 1 8rem; min-width:0; text-align:right; overflow-wrap:anywhere; color:var(--text-secondary); font-size:var(--fs-label-xs); }
 .mask-canvas.hidden,.hidden-file-input { display:none; }
 .brush-cursor-indicator { position:absolute; inset:0 auto auto 0; z-index:var(--z-raised); width:var(--brush-diameter,32px); height:var(--brush-diameter,32px); pointer-events:none; border:1.5px solid var(--on-art-primary); border-radius:50%; background:var(--on-art-fill); box-shadow:0 0 4px var(--art-scrim); transform:translate(var(--cursor-x,-100px),var(--cursor-y,-100px)) translate(-50%,-50%); }

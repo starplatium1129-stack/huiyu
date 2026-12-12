@@ -1,4 +1,4 @@
-import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
+import { directorPreferences } from '@/storage/directorPreferences'
 import { computed, getCurrentInstance, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, onScopeDispose, ref, watch, type Ref } from 'vue';
 import type { RouteLocationNormalizedLoaded, Router } from 'vue-router';
 import { applyGeneratedSceneSettings, useDirectorDerived } from '@/composables/scene/directorScenes';
@@ -11,7 +11,7 @@ import type { Scene } from '@/stores/promptBuilderStore';
 import { kreaStyleFields, kreaStylesFromState } from '@/utils/kreaStyleSelection';
 import { readHiddenScenes, recordSceneUsage, rememberRecent } from '@/utils/sceneUX';
 import type { usePromptDeepLink } from './usePromptDeepLink';
-import type { PromptDraftRecovery } from './usePromptWorkspace';
+import type { PromptDraftRecovery } from './usePromptDraftRecovery';
 import type { useTempResult } from './useTempResult';
 import type { usePromptVideoBridge } from './usePromptResultActions';
 
@@ -132,7 +132,6 @@ interface PromptLifecycleDeps extends
     route: RouteLocationNormalizedLoaded;
     draftRecovery: PromptDraftRecovery;
     router: Router;
-    DIRECTOR_MODE_KEY: string;
     syncAnimaCharacter: ReturnType<typeof useAnimaSession>['syncCharacter'];
     animaSession: Pick<ReturnType<typeof useAnimaSession>, 'startStatusPolling' | 'stopStatusPolling' | 'pauseStatusPolling' | 'restorePending' | 'recover'>;
     livePrompt: ReturnType<typeof useUnifiedPromptAssembly>['positivePrompt'];
@@ -142,7 +141,7 @@ interface PromptLifecycleDeps extends
 }
 
 /** Installed once by the workspace owner, independent of how its view exposes panels. */
-export function usePromptLifecycle({ draftRecovery, router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd, DIRECTOR_MODE_KEY, pb, sceneCollection, applyDeepLink, hasFailedDeepLink, route, displayResultUrl, restoreTempResult, sdSize, refreshManagedRoute, restorePopularDraft, engineOnline, livePrompt, callGenerate, effectiveNegative, updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories, popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession, getRestoreOwner }: PromptLifecycleDeps): () => Promise<void> {
+export function usePromptLifecycle({ draftRecovery, router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd, pb, sceneCollection, applyDeepLink, hasFailedDeepLink, route, displayResultUrl, restoreTempResult, sdSize, refreshManagedRoute, restorePopularDraft, engineOnline, livePrompt, callGenerate, effectiveNegative, updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories, popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession, getRestoreOwner }: PromptLifecycleDeps): () => Promise<void> {
     // A newer visit owns setup; KeepAlive deactivation only retains jobs already started.
     let disposed = false;
     let viewActive = true;
@@ -241,7 +240,7 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         // 会让网关反复探测 ComfyUI（2.5s 超时 + 磁盘资源检查），纯属浪费。
         if (drawEngine.value !== 'sd')
             animaSession.startStatusPolling();
-        const savedMode = localStorage.getItem(DIRECTOR_MODE_KEY);
+        const savedMode = directorPreferences.mode();
         if (restoreMode && (savedMode === 'pro' || savedMode === 'basic')) {
             pb.directorMode = savedMode;
             sceneCollection.value = savedMode === 'pro' ? 'all' : 'core';
@@ -339,7 +338,7 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         pb.artistStyleIds, pb.colorMood, pb.subject, pb.sdParams, pb.sdParamsTouched, pb.projectId, sdSize.value], saveWorkspaceDraft, { deep: true });
     watch([livePrompt, effectiveNegative], () => updateAnimaPromptState(), { immediate: true });
     watch(() => pb.directorMode, mode => {
-        localStorage.setItem(DIRECTOR_MODE_KEY, mode);
+        directorPreferences.saveMode(mode);
         if (mode === 'pro' && drawEngine.value !== 'sd') {
             syncAnimaCharacter();
         }

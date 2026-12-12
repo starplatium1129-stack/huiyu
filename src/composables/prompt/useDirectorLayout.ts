@@ -6,14 +6,11 @@ import {
 } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import { cancelFrame, frame } from 'motion'
-import { saveSettingValue } from '@/storage/settingWrites'
-import { profileLocalStorage } from '@/platform/web/profileStorage'
+import { directorPreferences } from '@/storage/directorPreferences'
 import { DIRECTOR_LAYOUT_KEY } from '@/utils/storageKeys'
 import { confirmAction } from '@/composables/useConfirm'
 
 const loadDataTools = () => import('@/components/PromptDataTools.vue')
-
-const INTERROGATE_ASSIST_KEY = 'aics_interrogate_assist_v1'
 
 export function useDrawingWorkspaceControls(params: {
   workspace: ReturnType<typeof useDrawingCanvas>
@@ -90,12 +87,12 @@ export function useDrawingWorkspaceControls(params: {
   const interrogateMode = computed(() => drawEngine.value === 'krea2' || drawEngine.value === 'moss' && pb.isUnbound ? 'caption' : 'tag')
   const interrogateSubjectMode = computed<'free' | 'bound'>(() => pb.isUnbound ? 'free' : 'bound')
   const interrogateAssist = ref(false)
-  try { interrogateAssist.value = localStorage.getItem(INTERROGATE_ASSIST_KEY) === '1' } catch { /* Storage can be unavailable. */ }
+  try { interrogateAssist.value = directorPreferences.assist() } catch { /* Storage can be unavailable. */ }
   const interrogateLayout = computed(() => interrogateAssist.value
     && (drawEngine.value === 'moss' || drawEngine.value === 'anima' && !pb.isUnbound))
   function setInterrogateAssist(value: boolean) {
     interrogateAssist.value = value
-    try { localStorage.setItem(INTERROGATE_ASSIST_KEY, value ? '1' : '0') } catch { /* Keep the current session usable. */ }
+    try { directorPreferences.saveAssist(value) } catch { /* Keep the current session usable. */ }
   }
 
   const drawingHasContent = computed(() => !!(pb.castRequiresNoLora && (drawEngine.value === 'moss' || drawEngine.value === 'anima')
@@ -245,7 +242,7 @@ function parseDirectorLayout(raw: string | null): LayoutPreference {
   } catch { return defaults() }
 }
 
-function readPreferences() { return parseDirectorLayout(profileLocalStorage.getItem(DIRECTOR_LAYOUT_KEY)) }
+function readPreferences() { return parseDirectorLayout(directorPreferences.layout()) }
 
 /** Remember rail preferences; actual widths always fit the current CSS viewport. */
 export function useDirectorLayout(root: Ref<HTMLElement | null>) {
@@ -321,7 +318,7 @@ export function useDirectorLayout(root: Ref<HTMLElement | null>) {
   }
   watch([root, settledWidths], paintWidths, { flush: 'post' })
   function save() {
-    void saveSettingValue(DIRECTOR_LAYOUT_KEY, JSON.stringify(preferences.value))
+    void directorPreferences.saveLayout(preferences.value)
   }
   function measure() {
     if (!observing || !root.value?.isConnected) return

@@ -206,21 +206,28 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
             <StudioTooltip content="生成随机种子" anchor><button type="button" class="btn btn-ghost btn-icon btn-sm" aria-label="生成随机种子" :disabled="busy" @click="randomSeed"><ArchiveIcon name="refresh" /></button></StudioTooltip>
           </div>
         </div>
-        <div class="anima-field anima-field--slider">
-          <label :for="idOf('steps')">采样步数</label>
-          <StudioSlider v-model="steps" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :step="1" compact :show-value="false"
-            class="anima-slider" aria-label="采样步数滑块" :disabled="busy || fixedSampling" />
-          <input :id="idOf('steps')" v-model.number="steps" type="number" :min="engineLimits.steps.min" :max="engineLimits.steps.max" class="input input-sm anima-num" :disabled="busy || fixedSampling" />
-        </div>
-        <div class="anima-field anima-field--slider">
-          <label :for="idOf('cfg')">引导强度 <small>CFG</small></label>
-          <StudioSlider v-model="cfg" :min="state.family === 'krea2' ? engineLimits.controls.kreaCfgMin : engineLimits.cfg.min" :max="engineLimits.cfg.max" :step="0.5" compact :show-value="false"
-            class="anima-slider" aria-label="引导强度滑块" :disabled="busy || fixedSampling" />
-          <input :id="idOf('cfg')" v-model.number="cfg" type="number" :min="state.family === 'krea2' ? engineLimits.controls.kreaCfgMin : engineLimits.cfg.min" :max="engineLimits.cfg.max" step="0.5" class="input input-sm anima-num" :disabled="busy || fixedSampling" />
-        </div>
+        <p v-if="fixedSampling" class="anima-fixed-recipe">
+          <strong>模型固定采样</strong>
+          <span>{{ steps }} 步 · CFG {{ cfg }}</span>
+          <span v-if="isSdCppModel && state.family === 'anima'">{{ samplerLabel }} · {{ schedulerLabel }}</span>
+        </p>
+        <template v-else>
+          <div class="anima-field anima-field--slider">
+            <label :for="idOf('steps')">采样步数</label>
+            <StudioSlider v-model="steps" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :step="1" compact :show-value="false"
+              class="anima-slider" aria-label="采样步数滑块" :disabled="busy" />
+            <input :id="idOf('steps')" v-model.number="steps" type="number" :min="engineLimits.steps.min" :max="engineLimits.steps.max" class="input input-sm anima-num" :disabled="busy" />
+          </div>
+          <div class="anima-field anima-field--slider">
+            <label :for="idOf('cfg')">引导强度 <small>CFG</small></label>
+            <StudioSlider v-model="cfg" :min="state.family === 'krea2' ? engineLimits.controls.kreaCfgMin : engineLimits.cfg.min" :max="engineLimits.cfg.max" :step="0.5" compact :show-value="false"
+              class="anima-slider" aria-label="引导强度滑块" :disabled="busy" />
+            <input :id="idOf('cfg')" v-model.number="cfg" type="number" :min="state.family === 'krea2' ? engineLimits.controls.kreaCfgMin : engineLimits.cfg.min" :max="engineLimits.cfg.max" step="0.5" class="input input-sm anima-num" :disabled="busy" />
+          </div>
+        </template>
       </div>
 
-      <details v-if="isSdCppModel && state.family === 'anima'" class="inspector-route">
+      <details v-if="!fixedSampling && isSdCppModel && state.family === 'anima'" class="inspector-route">
         <StudioDisclosureSummary>
           <span>采样器与调度器</span>
           <span class="anima-summary-pill">{{ samplerLabel + ' · ' + schedulerLabel }}</span>
@@ -228,11 +235,11 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
         <div class="anima-pair anima-route-controls" data-disclosure-content>
           <div class="anima-field anima-form-field">
             <label :for="idOf('sampler')">采样器</label>
-            <StudioSelect :id="idOf('sampler')" v-model="sampler" label="采样器" :disabled="busy || fixedSampling" :options="sdCppSamplerOptions" />
+            <StudioSelect :id="idOf('sampler')" v-model="sampler" label="采样器" :disabled="busy" :options="sdCppSamplerOptions" />
           </div>
           <div class="anima-field anima-form-field">
             <label :for="idOf('scheduler')">调度器</label>
-            <StudioSelect :id="idOf('scheduler')" v-model="scheduler" label="调度器" :disabled="busy || fixedSampling" :options="sdCppSchedulerOptions" />
+            <StudioSelect :id="idOf('scheduler')" v-model="scheduler" label="调度器" :disabled="busy" :options="sdCppSchedulerOptions" />
           </div>
         </div>
       </details>
@@ -336,6 +343,8 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
 .anima-body { display:grid; gap:var(--s-3); min-width:0; container-type:inline-size; }
 .anima-setup-link { justify-self:start; white-space:normal; text-align:left; }
 /* Fields share one reading plane; the shared input styles own control geometry. */
+.anima-fixed-recipe { display:flex; flex-wrap:wrap; gap:var(--s-1) var(--s-2); align-items:center; margin:0; font-size:var(--fs-label); color:var(--text-secondary); }
+.anima-fixed-recipe strong { color:var(--text-primary); }
 .anima-parameter-grid { display:grid; gap:var(--s-3); min-width:0; }
 .anima-field { display:grid; align-items:center; gap:var(--s-2); min-width:0; }
 .anima-field--slider { grid-template-columns:minmax(5.5rem,max-content) minmax(48px,1fr) 4rem; }

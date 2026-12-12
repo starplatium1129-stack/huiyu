@@ -9,7 +9,7 @@ import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
 import { animaResultUpscaleSettings, type AnimaPixelUpscaler } from '@/config/animaHires'
 import { animaArtistTag } from '@/config/artistStyles'
 import { CHAR_PROMPT, LIGHTING, SHOT, STUDIO_PROMPT_SUBJECTS } from '@/config/promptConstants'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { isActiveDrawEngine, type DrawEngine } from '@/storage/settingsRepository'
@@ -118,7 +118,7 @@ export function useResultRestoreOwner(route: RouteLocationNormalizedLoaded) {
     const next = imageMediaSession()
     if (next !== restoreMediaSession) { restoreMediaSession = next; renewRestoreVisit() }
   }
-  const stopRestoreRuntime = onDesktopRuntime(refreshRestoreMedia)
+  const stopRestoreRuntime = onRuntimeChange(refreshRestoreMedia)
   watch(runtimeResourceIdentity, refreshRestoreMedia, { flush: 'sync' })
   watch(() => JSON.stringify([route.path, route.query]), renewRestoreVisit, { flush: 'sync' })
   onActivated(() => { interrogateActive = true; if (restoreVisit.signal.aborted) restoreVisit = new AbortController() })

@@ -6,12 +6,13 @@ import type { InpaintSubmitPayload } from '@/components/AnimaInpaintModal.vue'
 import type { InpaintSubmissionSnapshot } from './animaInpaintSubmit'
 import { automaticMaskBlocker, nativeAnimaRequestBlocker } from './animaRequest'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import type { SubscribeRuntimeChange } from '@/platform/desktop/connection'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
 
 export interface AnimaInpaintDeps {
+  subscribeRuntime: SubscribeRuntimeChange
   pb: PromptBuilderStore
   drawEngine: Ref<DrawEngine>
   animaState: AnimaSession['state']
@@ -58,7 +59,7 @@ export function useAnimaInpaint(deps: AnimaInpaintDeps) {
     cancelInpaintPreparation(true)
     pb.flash('图片连接已变化，请重新确认后换装')
   }
-  const stopRuntime = onDesktopRuntime(invalidatePreparation)
+  const stopRuntime = deps.subscribeRuntime(invalidatePreparation)
   watch(imageMediaSession, invalidatePreparation, { flush: 'sync' })
   watch(inpaintOpen, open => { if (!open) cancelInpaintPreparation() }, { flush: 'sync' })
   watch(drawEngine, () => { cancelInpaintPreparation(true); clearInpaintOriginal() }, { flush: 'sync' })

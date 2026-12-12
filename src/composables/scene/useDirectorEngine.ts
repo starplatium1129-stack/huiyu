@@ -179,14 +179,17 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     return animaState.value.checkMsg || `${drawEngineLabel.value} 未连接`
   })
 
+  let connectionCheck = 0
   async function recheckEngineConnection() {
+    const check = ++connectionCheck, engine = drawEngine.value
     if (drawEngine.value === 'sd') {
       const ok = await sd.checkStatus()
+      if (check !== connectionCheck || drawEngine.value !== engine) return
       flash(ok ? 'SD 已重新连接' : 'SD 仍未连接，请检查控制面板')
       return
     }
     await refreshAnimaBackend()
-    flash(animaState.value.checkMsg)
+    if (check === connectionCheck && drawEngine.value === engine) flash(animaState.value.checkMsg)
   }
   const generationPresetSummary = computed(() => {
     if (drawEngine.value === 'sd') {

@@ -1,9 +1,10 @@
-import type { KreaStyleLoraSelection } from '@/types/generation'
+import type { AnimaRequest } from '@/types/animaSubmission'
+export type { AnimaRequest, AnimaSubmission } from '@/types/animaSubmission'
 import { readKreaStyles, kreaStyleFields, kreaStyleSnapshot } from '@/utils/kreaStyleSelection'
 import type { ApiClient } from '@/api/client'
 import type {
   AnimaGenerationState, AnimaOption, AnimaSizeLimits, ComfyNodeReadiness, AnimaResult,
-  AnimaResultContext, AnimaSketchControl, AnimaPromptRegion, AnimaJobMetadata, AnimaPublicJob,
+  AnimaResultContext, AnimaJobMetadata, AnimaPublicJob,
 } from '@/types/anima'
 import type { CharKey } from '@/stores/promptBuilderStore'
 import { ANIMA_HIRES_PRESET } from '@/config/animaHires'
@@ -60,45 +61,6 @@ export interface AnimaStatusResponse {
   error?: string
 }
 
-export interface AnimaRequest {
-  prompt: string
-  negative: string
-  profileId: string
-  modelId: string
-  loraId: string | null
-  loraStrength: number | null
-  width: number
-  height: number
-  steps: number
-  cfg: number
-  sampler?: string
-  scheduler?: string
-  seed?: number
-  character: string | null
-  styleLoraId?: string
-  styleLoraStrength?: number
-  styleLoras?: KreaStyleLoraSelection[]
-  hiresFix?: boolean
-  hiresOnly?: boolean
-  ultraSharpClassic?: boolean
-  hiresScale?: number
-  hiresDenoise?: number
-  hiresSteps?: number
-  hiresCfg?: number
-  hiresUpscaler?: AnimaGenerationState['hiresUpscaler']
-  /** Native: omitted is automatic, false disables, true requires a matching accepted profile. */
-  teaCache?: boolean
-  teaCacheThresh?: number
-  initImage?: string
-  maskImage?: string
-  maskPrompt?: string
-  maskThreshold?: number
-  denoisingStrength?: number
-  growMaskBy?: number
-  sketchControl?: AnimaSketchControl
-  regions?: AnimaPromptRegion[]
-}
-
 export interface AnimaSessionOptions {
   getCharacter: () => CharKey
   isPopular: () => boolean
@@ -119,13 +81,6 @@ export interface AnimaSessionOptions {
 export interface ResultRestoreOwner {
   signal: AbortSignal
   current(): boolean
-}
-
-/** A detached submission recipe; preparing tools and hires never reread the form. */
-export interface AnimaSubmission {
-  family: 'anima' | 'krea2'
-  request: AnimaRequest
-  context: AnimaResultContext | null
 }
 
 export const ANIMA_LORA_BY_CHARACTER = {

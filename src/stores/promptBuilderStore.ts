@@ -1,6 +1,6 @@
 import { resolveModelProfile, type ModelProfile, normalizeKey } from '@/utils/promptPolicy'
 import {
-  type SDParams, cloneReferenceInput, isSDParamKey, type DraftRandomVariation,
+  type SDParams, isSDParamKey, type DraftRandomVariation,
 } from '@/utils/promptBuilderPersistence'
 import type {
   DraftReferenceInput, DraftOutfitOverride, DirectorControlSource, DirectorControlSources,
@@ -198,40 +198,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
   const curation = computed(() => sceneStore.curation)
   const loraMeta = computed(() => parsePromptLoras(sceneStore.loras))
   const tags = computed(() => parsePromptTags(sceneStore.tags))
-  const { manualTags, tagDictionary, addManualTag: addTag, toggleManualTag: toggleTag } = usePromptTags(() => tags.value, flash)
-
-  // Explicit user edits take ownership; later reference replacement must not erase them.
-  function releaseReferenceTag(input: string) {
-    if (!referenceInput.value) return
-    const key = normalizeKey(tagDictionary.value.canonicalize(input))
-    const nextTags = referenceInput.value.tags.filter(tag => normalizeKey(tagDictionary.value.canonicalize(tag)) !== key)
-    referenceInput.value = cloneReferenceInput(referenceInput.value, nextTags)
-  }
-  function addManualTag(input: string) {
-    releaseSuppressedTag(input)
-    const outcome = addTag(input)
-    if (outcome !== 'duplicate') releaseReferenceTag(input)
-    return outcome
-  }
-  function releaseSuppressedTag(input: string) {
-    if (!outfitOverride.value?.suppressedTags?.length) return
-    const key = normalizeKey(tagDictionary.value.canonicalize(input))
-    if (!outfitOverride.value.suppressedTags.some(tag => normalizeKey(tag) === key)) return
-    outfitOverride.value = { ...outfitOverride.value, suppressedTags: outfitOverride.value.suppressedTags.filter(tag => normalizeKey(tag) !== key) }
-  }
-  function toggleManualTag(input: string) { releaseSuppressedTag(input); releaseReferenceTag(input); toggleTag(input) }
-  watch([() => [...manualTags.value], tagDictionary], () => {
-    if (!referenceInput.value) return
-    const canonicalize = tagDictionary.value.canonicalize
-    const current = new Set([...manualTags.value].map(normalizeKey))
-    referenceInput.value = cloneReferenceInput({
-      ...referenceInput.value,
-      tags: referenceInput.value.tags.map(canonicalize).filter(tag => current.has(normalizeKey(tag))),
-      characterTokens: referenceInput.value.characterTokens?.map(canonicalize),
-      copyrightTokens: referenceInput.value.copyrightTokens?.map(canonicalize),
-    })
-  }, { flush: 'sync' })
-
+  const { manualTags, tagDictionary, addManualTag, addManualTags, toggleManualTag } = usePromptTags(() => tags.value, flash, referenceInput, outfitOverride)
   const characters = computed(() => parsePromptCharacters(sceneStore.drawingProfiles))
   const popularCharacters = computed(() => sceneStore.popularCharacters)
   const loadPopularCatalog = sceneStore.loadPopularCharacters
@@ -431,7 +398,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     focusMode, directorMode, sceneSearch, sceneTheme, lastRecommendedSize,
     activeScene, charPrompt, loraLine, emotionPrompt, filteredScenes, currentCuratedArtistStyles,
     setChar, setStory, setShot, setLighting, setComposition,
-    setColorMood, toggleManualTag, addManualTag, setArtistStyleIds, loadScene, clearScene, flash,
+    setColorMood, toggleManualTag, addManualTag, addManualTags, setArtistStyleIds, loadScene, clearScene, flash,
     setOutfitOverride, clearOutfitOverride, clearReferenceInput, clearRandomVariation,
     snapshotStyleLayers, restoreStyleLayers,
     restoreDirectorState, clearInheritedDirectorValues,
