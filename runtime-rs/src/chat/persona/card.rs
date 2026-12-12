@@ -1,3 +1,5 @@
+mod literals;
+
 use super::{HISTORY_LIMIT, length};
 pub(in crate::chat) use huiyu_catalog::card::CardData;
 use huiyu_catalog::card::{LoreEntry, Lorebook};
@@ -140,14 +142,16 @@ fn key_matches(haystack: &str, folded: &str, key: &str, entry: &LoreEntry) -> bo
     }
 }
 
-fn entry_matches(entry: &LoreEntry, haystack: &str, folded: &str) -> bool {
+fn entry_matches(entry: &LoreEntry, haystack: &str, folded: &str, hits: Option<&literals::Hits>) -> bool {
     if entry.constant {
         return true;
     }
+    let matches = |key: &str| hits.and_then(|hits| hits.matches(entry,key))
+        .unwrap_or_else(||key_matches(haystack,folded,key,entry));
     let primary = entry
         .keys
         .iter()
-        .any(|key| key_matches(haystack, folded, key, entry));
+        .any(|key| matches(key));
     if !primary {
         return false;
     }
@@ -155,7 +159,7 @@ fn entry_matches(entry: &LoreEntry, haystack: &str, folded: &str) -> bool {
         return entry
             .secondary_keys
             .iter()
-            .any(|key| key_matches(haystack, folded, key, entry));
+            .any(|key| matches(key));
     }
     true
 }
@@ -224,6 +228,7 @@ pub(in crate::chat) fn match_lore(
         .unwrap_or(4000)
         .clamp(500, 16000);
 
+    let matcher = literals::compile(&pool);
     let max_rounds = if recursive { 3 } else { 1 };
     let mut scan_text = base_text;
     let mut selected_indices: Vec<usize> = Vec::new();
@@ -233,12 +238,13 @@ pub(in crate::chat) fn match_lore(
 
     for _round in 0..max_rounds {
         let folded = scan_text.to_lowercase();
+        let hits = matcher.as_ref().map(|scan| scan(&scan_text,&folded));
         let mut newly_added = String::new();
         for (idx, entry) in pool.iter().enumerate() {
             if seen.contains(&idx) {
                 continue;
             }
-            if entry_matches(entry, &scan_text, &folded) {
+            if entry_matches(entry, &scan_text, &folded, hits.as_ref()) {
                 let content = entry.content.trim();
                 let explicit_title = entry.comment.trim().to_lowercase();
                 if seen_text.contains(content)
@@ -319,5 +325,64 @@ mod anti_repetition_tests {
         assert_eq!(selected.iter().map(|l|l.content.as_str()).collect::<Vec<_>>(), ["new cue"]);
         let wide: Lorebook = serde_json::from_value(json!({"scan_depth": 5, "entries":entries})).unwrap();
         assert!(match_lore(Some(&wide), None, &ctx).iter().any(|l| l.content == "old cue"));
+    }
+}
+
+#[cfg(test)]
+mod multi_pattern_tests {
+    use super::*;
+    use std::time::{Duration, Instant};
+
+    fn fixture() -> Vec<LoreEntry> {
+        let mut entries = (0..200).map(|index| {
+            serde_json::from_value(serde_json::json!({"keys":[format!("KEY{index:03}")],"content":"entry","case_sensitive":false})).unwrap()
+        }).collect::<Vec<_>>();
+        entries.extend([
+            serde_json::from_value(serde_json::json!({"keys":["cat"],"whole_words":true,"content":"word"})).unwrap(),
+            serde_json::from_value(serde_json::json!({"keys":["/KEY19[0-9]/i"],"content":"regex"})).unwrap(),
+            serde_json::from_value(serde_json::json!({"keys":["片段"],"content":"unicode"})).unwrap(),
+            serde_json::from_value(serde_json::json!({"keys":["KEY030"],"secondary_keys":["not-present"],"selective":true,"content":"conditional"})).unwrap(),
+        ]);
+        entries
+    }
+
+    #[test]
+    fn cached_matcher_preserves_literal_overlap_regex_case_and_whole_words() {
+        let entries = fixture();
+        let entries = entries.iter().collect::<Vec<_>>();
+        let matcher = literals::compile(&entries).unwrap();
+        for text in ["xcat CAT catch cat_", "Key000 key099 KEY199 片段", "key030 not-present", "cat cat-cat"] {
+            let folded = text.to_lowercase();
+            let matches = matcher(text, &folded);
+            for entry in &entries {
+                assert_eq!(entry_matches(entry,text,&folded,None),entry_matches(entry,text,&folded,Some(&matches)), "{text} {:?}",entry.keys);
+            }
+        }
+    }
+
+    #[test]
+    #[ignore = "run explicitly for a local timing comparison"]
+    fn lorebook_microbenchmark() {
+        let entries = fixture();
+        let entries = entries.iter().collect::<Vec<_>>();
+        let text = " The old stage was quiet and empty. ".repeat(280) + "key199 key030";
+        let folded = text.to_lowercase();
+        let run = |kind: bool| {
+            let mut elapsed = Duration::ZERO;
+            let mut expected = 0;
+            for _ in 0..400 {
+                let started = Instant::now();
+                let scan = kind.then(||literals::compile(&entries).unwrap());
+                let hits = scan.as_ref().map(|scan|scan(&text,&folded));
+                expected += entries.iter().filter(|entry|entry_matches(entry,&text,&folded,hits.as_ref())).count();
+                elapsed += started.elapsed();
+            }
+            (elapsed,expected)
+        };
+        let _ = literals::compile(&entries).unwrap();
+        let old = run(false);
+        let new = run(true);
+        assert_eq!(old.1,new.1);
+        eprintln!("lorebook 10 KiB / 204 entries / 400 scans: legacy {:?}, cached Aho-Corasick {:?}",old.0,new.0);
     }
 }

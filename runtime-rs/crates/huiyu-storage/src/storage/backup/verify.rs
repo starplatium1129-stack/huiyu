@@ -123,11 +123,15 @@ pub(super) fn verify_snapshot_inventory<'a>(
 pub(super) fn verify_snapshot(c: &Files, root: &Path, manifest: &Value) -> Result<()> {
     let inventory = verify_snapshot_inventory(c, root, manifest)?;
     let total = inventory.len() as u64;
-    for (index, entry) in inventory.into_iter().enumerate() {
-        c.progress("verifying-media", index as u64, total);
+    // Keep the streamed public SHA-256 verification unchanged, but admit a
+    // small fixed window of independent media files at a time.
+    use rayon::prelude::*;
+    for (batch, group) in inventory.chunks(4).enumerate() {
+        c.progress("verifying-media", (batch * 4) as u64, total);
         c.check_cancel()?;
-        verify_snapshot_media(c, root, entry)?;
+        group.par_iter().try_for_each(|entry| verify_snapshot_media(c, root, entry))?;
     }
+    c.progress("verifying-media", total, total);
     Ok(())
 }
 pub(super) fn verify_snapshot_media(c: &Files, root: &Path, entry: &Value) -> Result<()> {

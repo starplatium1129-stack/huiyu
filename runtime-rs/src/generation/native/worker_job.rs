@@ -239,7 +239,7 @@ async fn attempt(
                         png = worker.read_png().await?;
                         runtime_observation = observations::capture(&event["nativeRuntime"]);
                         if png.is_some() {
-                            runtime_observation["imageTransport"] = json!("python-png-pipe");
+                            runtime_observation["imageTransport"] = json!(if event.get("rawFrame").is_some() { "python-shared-frame" } else { "python-png-pipe" });
                         }
                         if plan.input["h3Decoder"] == "dwd" && runtime_observation["h3Decoder"] != "dwd" {
                             return Err(ApiError::new(502, "H3_DWD_UNVERIFIED", "工作进程没有返回两步 DWD 采样及像素解码记录"));

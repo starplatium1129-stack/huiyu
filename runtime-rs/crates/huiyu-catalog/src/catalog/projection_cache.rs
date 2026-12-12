@@ -83,7 +83,7 @@ enum Read {
     Hit(Projection),
     Wait,
     Unprojected,
-    Encode(Identity, Vec<u8>),
+    Encode(Identity, Bytes, bool),
 }
 
 impl ProjectionCache {
@@ -136,23 +136,31 @@ impl ProjectionCache {
                     // Don't pin a database snapshot while waiting for a flight.
                     return Ok(Read::Wait);
                 }
+                let stamp = projection_snapshot::identity(&identity.0, &identity.1);
+                if let Some(bytes) = projection_snapshot::read(&options.database, name, &stamp) {
+                    transaction.commit()?;
+                    return Ok(Read::Encode(identity, bytes, false));
+                }
                 let Some(raw) = catalog.projection_bytes(name)? else {
                     return Ok(Read::Unprojected);
                 };
                 transaction.commit()?;
-                Ok(Read::Encode(identity, raw))
+                Ok(Read::Encode(identity, Bytes::from(raw), true))
             })?;
-            let (identity, raw) = match read {
+            let (identity, bytes, persist) = match read {
                 Read::Hit(projection) => return Ok(Some(projection)),
                 Read::Unprojected => return Ok(None),
                 Read::Wait => {
                     guard = Some(flight.lock().unwrap());
                     continue;
                 }
-                Read::Encode(identity, raw) => (identity, raw),
+                Read::Encode(identity, bytes, persist) => (identity, bytes, persist),
             };
             // Compress after returning the connection to readers.
-            let bytes = Bytes::from(raw);
+            if persist {
+                let stamp = projection_snapshot::identity(&identity.0, &identity.1);
+                let _ = projection_snapshot::write(&options.database, name, &stamp, &bytes);
+            }
             let vary = bytes.len() >= 32 * 1024;
             let packed = if accepts_gzip && vary {
                 let mut encoder =

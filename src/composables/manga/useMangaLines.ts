@@ -1,3 +1,4 @@
+import { normalizeMangaPreview } from '../../utils/mangaPixelPreview'
 import { computed, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
 import {
   mangaManifest, type MangaJob, type MangaLinePolarity, fetchMangaTaskResult, mangaLineIndex,
@@ -16,14 +17,7 @@ async function previewMangaLines(image: DrawingImage, polarity: MangaLinePolarit
     if (!ctx) throw new Error('无法预览导入线稿，请重新打开窗口')
     ctx.fillStyle = polarity === 'black-on-white' ? '#fff' : '#000'
     ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(bitmap, 0, 0)
-    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
-    for (let i = 0; i < pixels.data.length; i += 4) {
-      const gray = (pixels.data[i]! + pixels.data[i + 1]! + pixels.data[i + 2]!) / 3
-      const value = polarity === 'black-on-white' ? gray : 255 - gray
-      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = Math.round(value)
-    }
-    ctx.putImageData(pixels, 0, 0)
-    return await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('线稿预览编码失败')), 'image/png'))
+    return await normalizeMangaPreview(canvas, ctx, polarity !== 'black-on-white')
   } finally { bitmap.close() }
 }
 /** Imported previews have no task; retain their upload identity on save retries. */

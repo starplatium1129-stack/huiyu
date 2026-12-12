@@ -20,7 +20,7 @@ impl SnapshotIdentity {
     fn matches(&self, directory: &Path) -> Result<bool> {
         let digest = |name: &str| -> Result<[u8; 32]> {
             let bytes = std::fs::read(directory.join(name))?;
-            Ok(Sha256::digest(&bytes).into())
+            Ok(*blake3::hash(&bytes).as_bytes())
         };
         if self.manifest != digest("manifest.json")? {
             return Ok(false);
@@ -62,7 +62,7 @@ fn read_snapshot(
     let manifest_bytes = std::fs::read(directory.join("manifest.json"))?;
     let want_hash = identity.is_some();
     if let Some(identity) = identity.as_deref_mut() {
-        identity.manifest = Sha256::digest(&manifest_bytes).into();
+        identity.manifest = *blake3::hash(&manifest_bytes).as_bytes();
     }
     let mut manifest: Value = serde_json::from_slice(&manifest_bytes)?;
     if manifest["version"] != 1 {
@@ -90,7 +90,7 @@ fn read_snapshot(
             let bytes = std::fs::read(directory.join(&name))?;
             let record: Record = serde_json::from_slice(&bytes)?;
             validation::key(&record.kind, &record.id)?;
-            let digest = want_hash.then(|| Sha256::digest(&bytes).into());
+            let digest = want_hash.then(|| *blake3::hash(&bytes).as_bytes());
             Ok((name, record, digest))
         })
         .collect::<Result<Vec<_>>>()?;

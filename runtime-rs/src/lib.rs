@@ -11,6 +11,7 @@ mod desktop_tools;
 mod execution;
 mod fast_trust;
 mod fixture;
+pub mod frame_operator;
 mod generation;
 mod guest_share;
 mod host;

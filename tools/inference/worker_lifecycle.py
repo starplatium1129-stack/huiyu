@@ -46,6 +46,34 @@ def pipe_png_enabled(stream):
     return os.environ.get("HUIYU_RESULT_PNG_PIPE") == "1" and hasattr(stream, "buffer")
 
 
+def store_shared_frame(image):
+    """Optional private RGB(A) slot. Failure leaves the PNG paths available."""
+    path = os.environ.get("HUIYU_PRIVATE_FRAME_SLOT")
+    if not path or isinstance(image, bytes) or getattr(image, "info", None):
+        return None
+    if getattr(image, "mode", None) not in ("RGB", "RGBA"):
+        return None
+    try:
+        import mmap
+        import stat
+        width, height = image.size
+        channels = 3 if image.mode == "RGB" else 4
+        size = width * height * channels
+        if not (0 < width <= 4096 and 0 < height <= 4096 and 0 < size <= 32 * 1024 * 1024):
+            return None
+        fd = os.open(path, os.O_RDWR | os.O_NOFOLLOW)
+        with os.fdopen(fd, "r+b") as slot:
+            info = os.fstat(slot.fileno())
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                    or info.st_mode & 0o077 or info.st_size < size or info.st_nlink != 1):
+                return None
+            with mmap.mmap(slot.fileno(), size, access=mmap.ACCESS_WRITE) as view:
+                view[:] = image.tobytes()
+        return dict(version=1, width=width, height=height, channels=channels, bytes=size)
+    except (OSError, ValueError, MemoryError, AttributeError):
+        return None
+
+
 def emit_png(stream, job_id, png, **values):
     if not 0 < len(png) <= 32 * 1024 * 1024:
         raise WorkerError("INVALID_MODEL_OUTPUT", "PNG result exceeds the transport limit")

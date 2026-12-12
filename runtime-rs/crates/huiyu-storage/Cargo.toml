@@ -25,5 +25,6 @@ futures-util.workspace = true
 image.workspace = true
 lru.workspace = true
 regex.workspace = true
+rayon.workspace = true
 chrono.workspace = true
 tempfile.workspace = true

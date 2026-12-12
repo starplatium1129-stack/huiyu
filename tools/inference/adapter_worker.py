@@ -147,6 +147,7 @@ def generate(job, control, prepared, *, resident=None):
     references = None
     success = False
     result_png = None
+    shared_frame = None
     try:
         if spec.get("workflow") == "ref2va":
             control.stage("preparing_image")
@@ -288,9 +289,13 @@ def generate(job, control, prepared, *, resident=None):
         control.stage("saving")
         if spec["family"] == "moss-image" and _lifecycle().pipe_png_enabled(control.stream):
             from io import BytesIO
-            with BytesIO() as encoded:
-                media.png(output.images[0], encoded, data, Error)
-                result_png = encoded.getvalue()
+            from PIL import Image
+            pixels = Image.fromarray(media.pixels(output.images[0], data, (3, 4), Error))
+            shared_frame = _lifecycle().store_shared_frame(pixels)
+            if shared_frame is None:
+                with BytesIO() as encoded:
+                    pixels.save(encoded, format="PNG", compress_level=2)
+                    result_png = encoded.getvalue()
         else:
             media.png(output.images[0], job["outputPath"], data, Error)
         control.check()
@@ -318,7 +323,9 @@ def generate(job, control, prepared, *, resident=None):
         cache.finish(success and not owned)
         if success:
             control.check()
-            if result_png is not None:
+            if shared_frame is not None:
+                emit(control.stream, job["id"], "result", rawFrame=shared_frame, nativeRuntime=observation)
+            elif result_png is not None:
                 _lifecycle().emit_png(control.stream, job["id"], result_png, nativeRuntime=observation)
             else:
                 emit(control.stream, job["id"], "result", outputPath=job["outputPath"], nativeRuntime=observation)

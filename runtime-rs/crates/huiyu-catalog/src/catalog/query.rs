@@ -335,7 +335,7 @@ impl Catalog {
         }
         // Facets and the unfiltered total share one scan and one revision.
         // Warm unfiltered pagination needs neither another count nor a full scan.
-        let (publish_generation, (facets, unfiltered_total)) = match cached {
+        let (publish_generation, (facets, unfiltered_total, counts)) = match cached {
             Some((_, Some(value), _)) => (None, value),
             Some((generation, None, _)) => {
                 (Some(generation), self.facets(first_kind, second_kind)?)
@@ -347,7 +347,12 @@ impl Catalog {
         {
             self.ranked_page(&filter, &values, groups, additional, page, size)?
         } else {
-            let total: i64 = if narrowed {
+            let indexed_count = if search.is_empty() && query.created_from.is_empty() && query.created_to.is_empty() {
+                counts.count([&query.character,&query.category,&query.rating])
+            } else { None };
+            let total: i64 = if let Some(total) = indexed_count {
+                total
+            } else if narrowed {
                 self.connection.query_row(
                     &format!("SELECT count(*) FROM content_records WHERE {filter}"),
                     rusqlite::params_from_iter(&values),
@@ -395,8 +400,7 @@ impl Catalog {
             cache.publish(
                 generation,
                 &query.kind,
-                value.facets.clone(),
-                unfiltered_total,
+                (value.facets.clone(), unfiltered_total, counts),
             )?;
         }
         Ok(value)
@@ -490,12 +494,13 @@ impl Catalog {
         Ok((items, total, selected_page))
     }
 
-    fn facets(&self, first_kind: &str, second_kind: &str) -> Result<(Arc<Value>, i64)> {
+    fn facets(&self, first_kind: &str, second_kind: &str) -> Result<facet_cache::Facets> {
         let mut facets = self.connection.prepare("SELECT character_id,category,rating,count(*) FROM content_records WHERE kind IN (?1,?2) AND deleted=0 GROUP BY character_id,category,rating")?;
         let mut characters = std::collections::BTreeSet::new();
         let mut categories = std::collections::BTreeSet::new();
         let mut ratings = std::collections::BTreeSet::new();
         let mut total = 0;
+        let mut counts = facet_cache::Filters::default();
         let mut rows = facets.query([first_kind, second_kind])?;
         while let Some(row) = rows.next()? {
             let character = text_column(row, 0)?;
@@ -503,6 +508,7 @@ impl Catalog {
             let rating = text_column(row, 2)?;
             let count = row.get::<_, i64>(3)?;
             total += count;
+            counts.add([character,category,rating],count);
             if !character.is_empty() && !characters.contains(character) {
                 characters.insert(character.to_owned());
             }
@@ -517,7 +523,7 @@ impl Catalog {
         value["characters"] = characters.into_iter().map(Value::String).collect();
         value["categories"] = categories.into_iter().map(Value::String).collect();
         value["ratings"] = ratings.into_iter().map(Value::String).collect();
-        Ok((Arc::new(value), total))
+        Ok((Arc::new(value), total, Arc::new(counts)))
     }
     pub fn history(&self, kind: &str, id: &str) -> Result<Value> {
         validation::key(kind, id)?;
