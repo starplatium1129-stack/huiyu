@@ -62,9 +62,9 @@
   }
   &:where(:active:not(:focus-visible):not(:has(:focus-visible,button:active,a:active)):not(:disabled):not([aria-disabled='true']):not([data-disabled])) {
     --control-content-scale:var(--control-feedback-press);
-    --control-content-duration:var(--control-feedback-duration,var(--motion-press));
-    --control-content-ease:var(--spring-soft);
-    &::before { opacity:1; transform:scale(var(--control-feedback-press)); transition-duration:var(--control-feedback-duration,var(--motion-press)); transition-timing-function:var(--spring-soft); }
+    --control-content-duration:var(--control-feedback-duration,var(--motion-press-in));
+    --control-content-ease:var(--ease-out);
+    &::before { opacity:1; transform:scale(var(--control-feedback-press)); transition-duration:var(--control-content-duration); transition-timing-function:var(--control-content-ease); }
   }
   &:focus-visible {
     outline:none; box-shadow:var(--focus-shadow, 0 0 0 2px var(--focus-color, var(--text-secondary)));
@@ -97,8 +97,8 @@
   &:where(:active:not(:focus-visible):not(:disabled):not([aria-disabled='true']):not([data-disabled])) {
     --button-label-scale:var(--control-feedback-press);
     & > :where(span, small):not(:where([data-press-content], [aria-hidden], [role='status'], .sr-only, .studio-control-label, .studio-control-icon, .archive-icon, .u008-icons, .u008-label, .directory-label, .mode-title)) {
-      transition-duration:var(--control-feedback-duration,var(--motion-press));
-      transition-timing-function:var(--spring-soft);
+      transition-duration:var(--control-content-duration);
+      transition-timing-function:var(--control-content-ease);
     }
   }
 }

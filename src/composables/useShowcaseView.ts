@@ -267,14 +267,18 @@ export function useShowcaseView() {
     }
     // Normal reopen uses the same decoded resource. Only a failed image needs a retry key.
     if (viewerImageFailed.value) viewerVersion.value++
+    // The surface observes activation synchronously. Publish the artwork first
+    // so an empty initial ID cannot discard the captured thumbnail.
+    currentId.value = id
     viewerClosing.value = false
     viewerMounted.value = true
-    currentId.value = id
     viewerImageFailed.value = false
     // Opening after the computed entry has rendered avoids relying on a same-card
     // close/reopen value change, which is not guaranteed during dialog teardown.
     void nextTick(() => {
-      if (viewerMounted.value && !viewerClosing.value && currentId.value === id && currentEntry.value && dialogEl.value && !unmounted && viewActive && route.path === '/showcase') {
+      // The gallery owns card transitions inside an already open dialog.
+      if (dialogEl.value && !dialogEl.value.open && viewerMounted.value && !viewerClosing.value
+        && currentId.value === id && currentEntry.value && !unmounted && viewActive && route.path === '/showcase') {
         viewerMotion.open()
       }
     })

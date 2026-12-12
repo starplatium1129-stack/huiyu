@@ -28,7 +28,14 @@ const themes = [
 ] as const
 
 type Json = Record<string, unknown>
-type Snapshot = { name: string; image: Buffer }
+type PageTiming = {
+  firstContentfulPaintMs: number | null
+  loadMs: number
+  longFrames: number | null
+  longestFrameMs: number | null
+  blockingMs: number | null
+}
+type Snapshot = { name: string; image: Buffer; timing?: PageTiming }
 const json = (item: unknown): Json => item !== null && typeof item === 'object' ? item as Json : {}
 
 function options(args: string[]) {
@@ -38,6 +45,7 @@ function options(args: string[]) {
     const key = args[i]!
     if (seen.has(key)) throw new Error(`Duplicate option: ${key}`)
     seen.add(key)
+    if (key === '--performance') continue
     if (key === '--update-baseline') { update = true; continue }
     if (key !== '--output' && key !== '--baseline') throw new Error(`Unknown option: ${key}`)
     const value = args[++i]
@@ -46,7 +54,7 @@ function options(args: string[]) {
     else baseline = resolve(value)
   }
   if (update && !baseline) throw new Error('--update-baseline requires --baseline')
-  return { output, baseline, update }
+  return { output, baseline, update, performance: seen.has('--performance') }
 }
 
 function contains(parent: string, child: string): boolean {
@@ -189,7 +197,7 @@ async function fixturePort(logs: string[], child: ChildProcess) {
   }, 20000)
 }
 
-async function screenshot(devtools: string, origin: URL, route: Route, theme: typeof themes[number]): Promise<Snapshot> {
+async function screenshot(devtools: string, origin: URL, route: Route, theme: typeof themes[number], measure: boolean): Promise<Snapshot> {
   const remote = await fetch(devtools + '/json/new?about:blank', { method: 'PUT', signal: AbortSignal.timeout(5000) })
   if (!remote.ok) throw new Error('Cannot open a headless Chromium page')
   const target = json(await remote.json())
@@ -234,6 +242,20 @@ async function screenshot(devtools: string, origin: URL, route: Route, theme: ty
       return images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.currentSrc || img.src)
     })()`)
     if (broken.length) throw new Error(`Broken images: ${broken.slice(0, 8).join(', ')}`)
+    // Read buffered entries before screenshot polling. Unsupported metrics
+    // stay null so an older engine cannot report a false zero.
+    const timing = measure ? await page.evaluate<PageTiming>(`(() => {
+      const frames = PerformanceObserver.supportedEntryTypes.includes('long-animation-frame')
+        ? performance.getEntriesByType('long-animation-frame') : null
+      const fcp = performance.getEntriesByName('first-contentful-paint', 'paint')[0]
+      return {
+        firstContentfulPaintMs: fcp ? Math.round(fcp.startTime) : null,
+        loadMs: Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd),
+        longFrames: frames?.length ?? null,
+        longestFrameMs: frames?.length ? Math.round(Math.max(...frames.map(f => f.duration))) : null,
+        blockingMs: frames ? Math.round(frames.reduce((sum, f) => sum + f.blockingDuration, 0)) : null
+      }
+    })()`) : undefined
     let previous: string | undefined
     const stable = await poll('stable screenshot pixels', async () => {
       if (page.network.size || Date.now() - page.lastNetworkChange < 200) return undefined
@@ -244,7 +266,7 @@ async function screenshot(devtools: string, origin: URL, route: Route, theme: ty
       return undefined
     }, 5000)
     if (page.errors.length) throw new Error([...new Set(page.errors)].slice(0, 10).join('\n'))
-    return { name, image: Buffer.from(stable, 'base64') }
+    return { name, image: Buffer.from(stable, 'base64'), timing }
   } catch (error) {
     throw new Error(`${name}: ${error instanceof Error ? error.message : String(error)}`)
   } finally {
@@ -346,7 +368,7 @@ async function main() {
     for (const theme of themes) for (const route of routes) {
       let snapshot: Snapshot
       try {
-        snapshot = await screenshot(devtools, origin, route, theme)
+        snapshot = await screenshot(devtools, origin, route, theme, args.performance)
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error)
         failures.push(message)
@@ -360,6 +382,15 @@ async function main() {
         if (!expected?.equals(snapshot.image)) differences.push(snapshot.name)
       }
       console.log(`PASS ${theme.id} ${route}`)
+    }
+    if (args.performance) {
+      const report = {
+        browser: json(await (await fetch(devtools + '/json/version')).json()).Browser,
+        width, height, gpu: false, reducedMotion: true,
+        pages: snapshots.map(({ name, timing }) => ({ name, ...timing })),
+        failures,
+      }
+      await atomicFile(join(output, 'performance.json'), Buffer.from(JSON.stringify(report, null, 2) + '\n'))
     }
     if (failures.length) throw new Error(`Fixture visual smoke failed: ${failures.length}/${themes.length * routes.length} pages`)
     if (differences.length) throw new Error(`Baseline missing or different: ${differences.join(', ')}`)

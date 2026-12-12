@@ -140,7 +140,7 @@ const viewerLabel = computed(() => props.alt ? `${props.alt}查看器` : '图片
 
 .zoom-transform-layer {
   transform-origin: center center;
-  /* Wheel, keyboard and drag follow input directly; dblclick/toolbar buttons use FluidSpring push-in zoom. */
+  /* The viewport owns wheel, pan and zoom motion. CSS transitions would lag behind input. */
 }
 
 /* The content always fits this viewport, including low-resolution previews.

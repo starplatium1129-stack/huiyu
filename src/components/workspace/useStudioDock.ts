@@ -53,14 +53,22 @@ export function provideStudioDock(host: Ref<HTMLElement | null>, ready: () => bo
       receiverVersion.value++
     }
   }
-  function measure() { viewport.value = window.innerWidth; hostWidth.value = host.value?.clientWidth || viewport.value }
+  function measure() {
+    viewport.value = window.innerWidth
+    // ResizeObserver delivers the host width before paint. A synchronous
+    // clientWidth read here would lay out the entire newly mounted workspace.
+    if (!observer) hostWidth.value = host.value?.clientWidth || viewport.value
+  }
   function start() {
     if (active) return
-    active = true; measure()
+    active = true
     if (typeof ResizeObserver !== 'undefined' && host.value) {
-      observer = new ResizeObserver(entries => { if (entries[0] && active) hostWidth.value = entries[0].contentRect.width })
+      observer = new ResizeObserver((entries, source) => {
+        if (entries[0] && active && source === observer) hostWidth.value = entries[0].contentRect.width
+      })
       observer.observe(host.value)
     }
+    measure()
     window.addEventListener('resize', measure)
   }
   function stop() {

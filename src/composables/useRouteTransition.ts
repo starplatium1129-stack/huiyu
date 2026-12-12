@@ -2,20 +2,19 @@ import { nextTick, onActivated, onDeactivated, onMounted, onScopeDispose, watch 
 import { useRoute } from 'vue-router'
 import { navigationRelation, type NavigationRelation } from '@/router/navigationItems'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
-import { cssTimeToMilliseconds } from '@/utils/motionPreference'
 import { markUiFluidityForPath } from '@/utils/uiFluidityMeasurement'
 
 const MAX_STAGGER_SURFACES = 4
-const STAGGER_DELAY_MS = [0, 24, 48, 72] as const
-const ENTER_OFFSET_X = 14
-const ENTER_OFFSET_Y = 10
-const LEAVE_OFFSET_X = 10
-const LEAVE_OFFSET_Y = 6
+const ENTER_OFFSET_X = 10
+const ENTER_OFFSET_Y = 8
 /** Critically-damped route arrival frequency (Hz): crisp desktop glide without bouncing text. */
 const ROUTE_SPRING_FREQUENCY = 2.8
-const DEFAULT_ROUTE_DURATION = 460
-const DEFAULT_ROUTE_EASING = 'cubic-bezier(.22, 1, .36, 1)'
+// Match --motion-route and --ease-out in design/tokens.css. Reading computed
+// styles during Vue's enter hook forces synchronous layout of the new page.
+const ROUTE_DURATION = 460
+const ROUTE_EASING = 'cubic-bezier(.22, 1, .36, 1)'
 const REDUCED_FADE_DURATION = 110
+const QUICK_SWITCH_MS = 220
 
 let cachedRouteCurve: { samples: number[]; duration: number } | undefined
 
@@ -62,9 +61,14 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
   const route = useRoute()
   let relation: NavigationRelation = { axis: 'vertical', direction: 0 }
   let hasNavigated = false
+  let lastNavigation = -Infinity
+  let quickSwitch = false
   let leaveScrollY = 0
   watch(() => route.path, (to, from) => {
     if (from && from !== to) {
+      const now = performance.now()
+      quickSwitch = now - lastNavigation < QUICK_SWITCH_MS
+      lastNavigation = now
       hasNavigated = true
       relation = navigationRelation(from, to)
       leaveScrollY = typeof window !== 'undefined' ? window.scrollY : 0
@@ -75,21 +79,8 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
   const leaving = new Map<HTMLElement, () => void>()
   let focusReturn: { origin: Element; href: string | null } | undefined
   let stopPreferences: (() => void) | undefined
-  let timing: { duration: number; easing: string } | undefined
   let focusFrame = 0
   let pendingFocus: Element | undefined
-
-  function readTiming() {
-    if (timing) return timing
-    if (typeof document === 'undefined') {
-      return { duration: DEFAULT_ROUTE_DURATION, easing: DEFAULT_ROUTE_EASING }
-    }
-    const tokens = getComputedStyle(document.documentElement)
-    const duration = cssTimeToMilliseconds(tokens.getPropertyValue('--motion-route'))
-    const easing = tokens.getPropertyValue('--ease-out').trim() || DEFAULT_ROUTE_EASING
-    timing = { duration: duration > 0 ? duration : DEFAULT_ROUTE_DURATION, easing }
-    return timing
-  }
 
   function finishLeave(root: HTMLElement) {
     const cleanup = leaving.get(root)
@@ -167,11 +158,10 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
     const surfaceContainer = isControlPage ? root.querySelector<HTMLElement>('#control-main') : outerTarget
     if (!path || !outerTarget?.animate || document.hidden) { finish(); return }
 
-    const { duration, easing } = readTiming()
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || quickSwitch) {
       effects.push(outerTarget.animate(
-        [{ opacity: 0.65 }, { opacity: 1 }],
-        { duration: REDUCED_FADE_DURATION, easing: 'ease-out' },
+        [{ opacity: quickSwitch ? 0.84 : 0.65 }, { opacity: 1 }],
+        { duration: quickSwitch ? 90 : REDUCED_FADE_DURATION, easing: 'ease-out' },
       ))
       arrival = { root, finish, accelerate }
       root.addEventListener('pointerdown', accelerate, true)
@@ -180,17 +170,17 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
       return
     }
 
-    const fadeDuration = Math.min(isShell ? 240 : 220, Math.max(150, Math.round(duration * 0.48)))
+    const fadeDuration = Math.round(ROUTE_DURATION * (isShell ? 0.48 : 0.35))
     // Keep outer route/shell animation to opacity only so sticky chrome and fixed tools retain viewport context.
     effects.push(outerTarget.animate(
       [{ opacity: 0 }, { opacity: 1 }],
-      { duration: fadeDuration, easing, fill: 'both' },
+      { duration: fadeDuration, easing: ROUTE_EASING, fill: 'both' },
     ))
 
     const surfaces = (!isPageRoot && surfaceContainer) ? collectArrivalSurfaces(surfaceContainer) : []
     if (surfaces.length) {
       const { samples, duration: springDuration } = routeArrivalCurve()
-      const travelDuration = Math.min(springDuration, Math.max(260, Math.round(duration * 0.78)))
+      const travelDuration = Math.min(springDuration, Math.round(ROUTE_DURATION * 0.58))
       const manga = document.documentElement.dataset.themeStyle === 'manga'
       const horizontal = !isControlPage && relation.axis === 'horizontal' && relation.direction !== 0
       for (let index = 0; index < surfaces.length; index++) {
@@ -199,12 +189,11 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
         const startX = horizontal ? relation.direction * (manga ? 22 : ENTER_OFFSET_X) : manga ? 6 : 0
         const startY = horizontal ? (manga ? 4 + index * 2 : 0) : (relation.direction < 0 ? -8 : ENTER_OFFSET_Y) + index * 2
         const frames = samples.map(progress => ({
-          opacity: Math.min(1, 0.48 + 0.52 * Math.min(1, progress * 1.4)),
           translate: `${((1 - progress) * startX).toFixed(2)}px ${((1 - progress) * startY).toFixed(2)}px`,
         }))
         effects.push(surface.animate(frames, {
           duration: travelDuration,
-          delay: manga ? index * 36 : STAGGER_DELAY_MS[index] ?? 0,
+          delay: index * (manga ? 22 : 12),
           fill: 'both',
           easing: 'linear',
         }))
@@ -230,21 +219,21 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
     focusReturn = origin && root.contains(origin) && origin.matches(':focus-visible')
       ? { origin, href: origin.closest<HTMLAnchorElement>('a[href]')?.href ?? null } : undefined
     onEnterCancelled(root)
-    finishLeave(root)
+    // Only the immediately previous view may overlap the new one. Release
+    // older KeepAlive views before starting another crossfade.
+    finishAllLeaves()
     root.inert = true
 
     const canAnimateLeave = isShell
       ? (root.classList.contains('control-page') || root.classList.contains('page-root'))
       : root.classList.contains('route-view')
-    if (!canAnimateLeave || !root.animate || document.hidden || prefersReducedMotion()) {
+    if (quickSwitch || !canAnimateLeave || !root.animate || document.hidden || prefersReducedMotion()) {
       done()
       return
     }
 
-    const { duration, easing } = readTiming()
-    const leaveDuration = Math.min(isShell ? 190 : 165, Math.max(120, Math.round(duration * 0.36)))
+    const leaveDuration = isShell ? 165 : 120
     const capturedScrollY = leaveScrollY
-    const currentRelation = relation
     let cleaned = false
     let effect: Animation | undefined
 
@@ -270,20 +259,10 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
       })
     }
 
-    const leaveEndX = !isShell && currentRelation.axis === 'horizontal' && currentRelation.direction !== 0
-      ? -currentRelation.direction * LEAVE_OFFSET_X : 0
-    const leaveEndY = isShell
-      ? 0
-      : (leaveEndX !== 0 ? 0 : (currentRelation.direction < 0 ? LEAVE_OFFSET_Y : -LEAVE_OFFSET_Y))
-    const keyframes: Keyframe[] = leaveEndX || leaveEndY
-      ? [
-          { opacity: 1, translate: '0px 0px' },
-          { opacity: 0, translate: `${leaveEndX}px ${leaveEndY}px` },
-        ]
-      : [{ opacity: 1 }, { opacity: 0 }]
-
     try {
-      effect = root.animate(keyframes, { duration: leaveDuration, easing, fill: 'both' })
+      effect = root.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: leaveDuration, easing: ROUTE_EASING, fill: 'both',
+      })
       void effect.finished.then(cleanup, cleanup)
     } catch {
       cleanup()
@@ -296,9 +275,7 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
 
   function start() {
     if (stopPreferences) return
-    timing = undefined
     stopPreferences = listenMotionChanges(() => {
-      timing = undefined
       if (document.hidden || prefersReducedMotion()) {
         arrival?.finish()
         finishAllLeaves()

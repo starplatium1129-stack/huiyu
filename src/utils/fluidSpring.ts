@@ -7,7 +7,7 @@ export const SURFACE_FREQUENCY = Math.sqrt(SURFACE_SPRING.stiffness / SURFACE_SP
 export const SURFACE_DAMPING = SURFACE_SPRING.damping / (2 * Math.sqrt(SURFACE_SPRING.stiffness * SURFACE_SPRING.mass))
 export const SELECTION_SPRING = { frequency: 3.7, damping: .78 } as const
 export const TOGGLE_SPRING = { frequency: 2.9, damping: .78 } as const
-export const GALLERY_SPRING = { frequency: 2.5, damping: .88 } as const
+export const GALLERY_SPRING = { frequency: 3.5, damping: .93 } as const
 
 /** Adapt Motion's generator to the mutable presentation captured by WAAPI owners. */
 export class FluidSpring {
@@ -39,8 +39,13 @@ export class FluidSpring {
 }
 
 /** Use Motion's shared frame loop; hidden/reduced motion settles, disposal is terminal. */
-export function createFluidMotion(values: number[], write: (values: number[]) => void, frequency = 5, damping = 1) {
-  const springs = values.map(value => new FluidSpring(value, frequency, damping))
+export function createFluidMotion(values: number[], write: (values: number[]) => void, frequency = 5, damping = 1,
+  velocities?: readonly number[]) {
+  const springs = values.map((value, index) => {
+    const axis = new FluidSpring(value, frequency, damping)
+    axis.velocity = velocities?.[index] ?? 0
+    return axis
+  })
   let scheduled = false, last: number | null = null
   let active = false, disposed = false, revision = 0
   let complete: (() => void) | undefined

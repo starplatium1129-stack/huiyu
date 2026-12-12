@@ -72,7 +72,8 @@
       <RouterLink v-else class="btn btn-primary" to="/scene-explorer">去逛灵感场景</RouterLink>
     </ArchiveStatePanel>
 
-    <div v-else ref="listRoot" data-route-arrive :aria-busy="manifestLoading">
+    <div v-else ref="listRoot" data-route-arrive :aria-busy="manifestLoading"
+      @pointerenter.once="prewarmArtworkViewer" @focusin.once="prewarmArtworkViewer">
       <GalleryVirtualRows :rows="showcaseRows" :ratio-of="showcaseRatio" :enabled="paged.length > 24">
         <template #default="{ item: entry }">
           <ShowcaseSampleCard :entry="entry" :src="thumbSrc(entry)" :full-src="assets.imageUrl(entry.id)"
@@ -141,7 +142,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import '@/assets/css/viewer.css'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import AtelierEmptyArt from '@/components/visual/AtelierEmptyArt.vue'
@@ -150,7 +151,8 @@ import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
-import ArtworkViewerStage from '@/components/gallery/ArtworkViewerStage.vue'
+import ArtworkViewerStage, { prewarmArtworkViewer } from '@/components/gallery/ArtworkViewerStage.vue'
+import { scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 import GalleryVirtualRows from '@/components/gallery/GalleryVirtualRows.vue'
 import { buildMasonryGroups, useMasonryColumns } from '@/composables/gallery/useGalleryListMotion'
 import type { ShowcaseEntry } from '@/utils/showcaseManifest'
@@ -182,6 +184,12 @@ const {
   destinationError, retryDestination, workspaceTarget,
   openViewer, toggleOriginalViewer, closeViewer, openRandom, resetFromControl, loadManifest,
 } = useShowcaseView()
+// Warm only the viewer code once the grid exists. Originals still load on demand.
+watch(listRoot, (grid, _, onCleanup) => {
+  if (grid) onCleanup(scheduleIdlePrewarm([() => {
+    if (grid.isConnected) prewarmArtworkViewer()
+  }], 120))
+})
 const { columnCount } = useMasonryColumns(listRoot)
 const showcaseRatio = (entry: ShowcaseEntry) =>
   (entry.thumbWidth || entry.width || 3) / (entry.thumbHeight || entry.height || 4)

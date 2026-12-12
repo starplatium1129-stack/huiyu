@@ -15,7 +15,8 @@
 <script setup lang="ts">
 import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import { frame, cancelFrame } from 'motion'
-import { createFluidMotion, SELECTION_SPRING } from '@/utils/fluidSpring'
+import { createContentSpring, createFluidMotion, SELECTION_SPRING, type ContentSpring } from '@/utils/fluidSpring'
+import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 import { canUseLiquidGlassMotion } from '@/utils/fluidGlass'
 
 const props = withDefaults(defineProps<{
@@ -36,6 +37,8 @@ const highlight = ref<HTMLElement | null>(null)
 let resize: ResizeObserver | undefined
 let mutations: MutationObserver | undefined
 let fluid: ReturnType<typeof createFluidMotion> | undefined
+let underline: ContentSpring | undefined
+let stopUnderlineListener: (() => void) | undefined
 let settlingScrub = false
 let suspended = false
 let globalListenersBound = false
@@ -199,7 +202,14 @@ function paintScrubPose([x, y, width, height, sheen, sheenX]: ScrubPose, baseW: 
     highlight.value.style.transform = `translateX(${sheenX}%)`
   }
 }
+function clearUnderline() {
+  underline?.cancel()
+  underline = undefined
+  stopUnderlineListener?.()
+  stopUnderlineListener = undefined
+}
 function disposeMotion() {
+  clearUnderline()
   fluid?.dispose()
   fluid = undefined
   settlingScrub = false
@@ -378,7 +388,10 @@ function resized(entries: ResizeObserverEntry[]) {
   measurement = control && width && height
     ? { control, x: control.offsetLeft, y: control.offsetTop, width, height }
     : null
-  frame.render(render)
+  // Plain underlines are absolute. Start them before this paint without
+  // waiting for another frame or moving the tab's focus target.
+  if (props.variant === 'underline' && !props.stretch) render()
+  else frame.render(render)
 }
 function observeControls() {
   if (!parent) return
@@ -407,6 +420,22 @@ function mutated(records: MutationRecord[]) {
   if (records.some(record => record.type === 'childList')) observeControls()
   refreshLayout()
 }
+function moveUnderline(el: HTMLElement, from: Measurement | null, to: Measurement) {
+  const { x, y, width, height } = to
+  // The resting style is also the fallback on interruption or reduced motion.
+  el.style.transform = `translate3d(${x}px,${y}px,0)`
+  if (!from || from.control === to.control || prefersReducedMotion()) { clearUnderline(); return }
+  // The browser interpolates the line. Retarget the same spring so a second
+  // selection takes over at the current position and velocity.
+  underline ??= createContentSpring(el, [from.x, from.y, from.width, from.height],
+    ([left, top, w, h]) => ({
+      transform: `translate3d(${left}px,${top}px,0) scale(${w / destination!.width},${h / destination!.height})`,
+    }), { frequency: 5, damping: .93 })
+  stopUnderlineListener ??= listenMotionChanges(() => {
+    if (document.hidden || prefersReducedMotion()) clearUnderline()
+  })
+  underline.to([x, y, width, height], clearUnderline)
+}
 function render() {
   const el = indicator.value
   if (!el || suspended || document.hidden) return
@@ -426,6 +455,10 @@ function render() {
   el.style.width = width + 'px'
   el.style.height = height + 'px'
   el.style.opacity = '1'
+  if (props.variant === 'underline' && !props.stretch) {
+    moveUnderline(el, previous, measurement)
+    return
+  }
   fluid ??= createFluidMotion([x, y, width, height], ([left, top, width, height]) => {
     if (!destination) return
     const { x: targetX, y: targetY, width: baseWidth, height: baseHeight } = destination

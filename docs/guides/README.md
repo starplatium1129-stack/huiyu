@@ -4,6 +4,7 @@
 - [独立推理](independent-inference.md)
 - [Anima 免 Python 画质与速度对齐记录](anima-sdcpp-parity.md)
 - [Anima 显卡计算与无损 PNG 实测](anima-ada-performance.md)
+- [整片导出、MOSS 间歇出图与页面性能实测](studio-performance.md)
 - [界面渲染与模块拆分计划](render-and-dependency-plan.md)
 - [离线素材](offline-resources.md)
 - [远程与试玩](remote-and-muse.md)

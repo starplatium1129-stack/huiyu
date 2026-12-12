@@ -26,7 +26,9 @@
           </KeepAlive>
         </Transition>
       </RouterView>
-      <StudioDockPanel v-if="dock.visible.value" class="page-dock" @close="closeDock" />
+      <div v-if="dock.visible.value || keepDock" ref="dockPanel" class="page-dock">
+        <StudioDockPanel @close="closeDock" />
+      </div>
     </main>
     <footer class="site-footer tw:relative tw:z-(--z-raised) tw:text-center tw:text-body-sm tw:text-muted">
       <!-- 全站唯一一枚画册奥付朱印 -->
@@ -61,6 +63,7 @@ import '@/assets/css/workspace-layout.css'
 import '@/assets/css/fluid-workspaces.css'
 import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 import { useRouteTransition } from '@/composables/useRouteTransition'
+import { usePanelMotion } from '@/composables/usePanelMotion'
 import { useNavigationFeedback } from '@/composables/useNavigationFeedback'
 import AppNav from './AppNav.vue'
 import RouteAtmosphere from './visual/RouteAtmosphere.vue'
@@ -79,6 +82,11 @@ const currentRoute = useRoute()
 const StudioDockPanel = defineAsyncComponent(() => import('./workspace/StudioDockPanel.vue'))
 const main = ref<HTMLElement | null>(null), dockToggle = ref<HTMLButtonElement | null>(null)
 const dock = provideStudioDock(main, () => !startupProfilePending.value)
+const dockPanel = ref<HTMLElement | null>(null)
+const keepDock = usePanelMotion(
+  () => dockPanel.value, () => dock.visible.value,
+  () => dock.eligible.value ? dock.width.value : null, 'right',
+)
 async function closeDock() { dock.close(); await nextTick(); dockToggle.value?.focus({ preventScroll: true }) }
 function isCanvas(event: DragEvent) {
   return event.target instanceof Element && !event.target.closest('#studio-dock')
@@ -102,7 +110,15 @@ const currentYear = new Date().getFullYear()
 .page-main {
   overflow-x: clip;
 }
-.page-dock { grid-area:1 / 2; }
+.page-dock { display:grid; grid-area:1 / 2; min-width:0; }
+.page-dock[data-panel-leaving] {
+  position:absolute;
+  grid-area:auto;
+  inset:0 0 0 auto;
+  width:var(--panel-exit-width);
+  z-index:var(--z-raised);
+  pointer-events:none;
+}
 .dock-toggle { white-space:nowrap; grid-column:var(--dock-toggle-column,auto); width:var(--dock-toggle-width,auto); }
 @media (min-width:1440px) {
   .page-main[data-studio-dock] { grid-template-columns:minmax(0,1fr) var(--studio-dock-width); }

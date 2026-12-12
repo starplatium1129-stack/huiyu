@@ -1,6 +1,6 @@
 import { cssTimeToMilliseconds, listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 import { FluidSpring } from '@/utils/fluidSpring'
-import { useMediaQuery } from '@vueuse/core'
+import { useEventListener, useMediaQuery } from '@vueuse/core'
 import { useFocusTrap } from './useFocusTrap'
 import {
   nextTick, onDeactivated, onUnmounted, shallowRef, watch, computed, type Ref,
@@ -37,20 +37,22 @@ function imageRect(image: HTMLImageElement): ImageRect {
 function safeOrigin(image: HTMLImageElement | null): Origin | null {
   if (!image?.isConnected || !image.complete || !image.naturalWidth) return null
   // Never turn a blurred/restricted thumbnail into an unfiltered floating copy.
-  for (let node: HTMLElement | null = image; node; node = node.parentElement) {
-    const style = getComputedStyle(node)
-    if (style.filter && style.filter !== 'none' || style.visibility === 'hidden' || style.display === 'none' || Number(style.opacity || 1) === 0) return null
-  }
   const fullRect = imageRect(image), rect = { ...fullRect }
   // Keep both the painted image mapping and its aperture. Shrinking the image
   // into the visible rectangle would reveal cropped edge pixels at handoff.
-  for (let node = image.parentElement; node; node = node.parentElement) {
-    const style = getComputedStyle(node), box = node.getBoundingClientRect()
-    if (/(hidden|clip|auto|scroll)/.test(style.overflowX || style.overflow)) {
+  for (let node: HTMLElement | null = image; node; node = node.parentElement) {
+    const style = getComputedStyle(node)
+    if (style.filter && style.filter !== 'none' || style.visibility === 'hidden' || style.display === 'none' || Number(style.opacity || 1) === 0) return null
+    if (node === image) continue
+    const clipX = /(hidden|clip|auto|scroll)/.test(style.overflowX || style.overflow)
+    const clipY = /(hidden|clip|auto|scroll)/.test(style.overflowY || style.overflow)
+    if (!clipX && !clipY) continue
+    const box = node.getBoundingClientRect()
+    if (clipX) {
       const right = Math.min(rect.left + rect.width, box.right)
       rect.left = Math.max(rect.left, box.left); rect.width = Math.max(0, right - rect.left)
     }
-    if (/(hidden|clip|auto|scroll)/.test(style.overflowY || style.overflow)) {
+    if (clipY) {
       const bottom = Math.min(rect.top + rect.height, box.bottom)
       rect.top = Math.max(rect.top, box.top); rect.height = Math.max(0, bottom - rect.top)
     }
@@ -155,6 +157,8 @@ function useImageOriginTransition(options: { proxyPixelBudget: number }) {
     let clipped = Boolean(source.clipPath)
     let fromClip = direction === 'enter' ? source.clipPath || UNCLIPPED : UNCLIPPED
     if (flight?.target === target && flight.host === host) {
+      // Keep the interpolated pose actually on screen. The analytic curve
+      // supplies velocity only, since it can differ between native keyframes.
       from = flight.proxy.getBoundingClientRect()
       if (flight.trajectory) {
         const path = flight.trajectory, elapsed = Math.max(0, Number(flight.animation?.currentTime) || 0) / 1000
@@ -163,7 +167,6 @@ function useImageOriginTransition(options: { proxyPixelBudget: number }) {
           axis.velocity = path.velocity[index]; axis.to(path.to[index]); axis.step(elapsed)
           return axis
         })
-        from = { left: axes[0].value, top: axes[1].value, width: axes[2].value, height: axes[3].value }
         velocity = axes.map(axis => axis.velocity)
       }
       clipped ||= flight.clipped
@@ -316,17 +319,21 @@ export function useArtworkInfoDrawer(options: {
   const compact = useMediaQuery('(max-width: 900px)')
   const hidden = computed(() => compact.value && !options.open.value)
 
-  function close(event?: MouseEvent | KeyboardEvent) {
-    options.viewer.value?.toggleAttribute('data-info-instant', !event)
-    options.open.value = false
-  }
-  function toggle(event?: MouseEvent | KeyboardEvent) {
+  function close() { options.open.value = false }
+  function toggle(_event?: MouseEvent | KeyboardEvent) {
     if (!options.active() || !compact.value) return
-    options.viewer.value?.toggleAttribute('data-info-instant', !event)
     // Both mouse and keyboard opening return to the same visible launcher.
     if (!options.open.value) options.trigger.value?.focus({ preventScroll: true })
     options.open.value = !options.open.value
   }
+
+  // The focus trap makes the stage inert. The drawer scrim belongs to the
+  // viewer itself, so consume its click before a native dialog can close too.
+  useEventListener(options.viewer, 'click', event => {
+    if (event.target !== options.viewer.value || !compact.value || !options.open.value || !options.active()) return
+    event.stopImmediatePropagation()
+    close()
+  }, { capture: true })
 
   const { returnFocus } = useFocusTrap(options.panel, () => options.active() && compact.value && options.open.value, {
     initialFocus: options.closeButton, onEscape: close, lockScroll: false,
@@ -375,16 +382,14 @@ interface ViewerOptions {
 /** Viewer-only choreography stays outside ordinary form/popover dependencies.
  * The surface owns every effect, including partial setup and interrupted exits. */
 const animateLayers: SurfaceLayers = (el, opacity, timing, target, add) => {
+  // Individual translate composes with existing centering and press transforms.
+  // Share the samples without forcing style resolution after every animate().
+  const fade = opacity.map(({ opacity: value }) => ({ opacity: Math.max(0, Math.min(1, (value - .24) / .76)) }))
+  const lift = fade.map(({ opacity }) => ({ opacity, translate: `0 ${(1 - opacity) * 10}px` }))
   for (const part of el.querySelectorAll<HTMLElement>('.viewer-info,.viewer-close,.viewer-nav,.viewer-mode-switch,.viewer-info-toggle,.viewer-compare-toggle,.viewer-position,.zoom-toolbar,.gallery-orbit-caption,[data-viewer-chrome]')) {
-    const base = getComputedStyle(part).transform
-    const frames = opacity.map(({ opacity: value }) => {
-      const progress = Math.max(0, Math.min(1, (value - .24) / .76))
-      // The narrow information drawer keeps owning its horizontal transform.
-      return { opacity: progress, ...(part.matches('.viewer-info') ? {} : {
-        transform: `${base === 'none' ? '' : base} translateY(${(1 - progress) * 10}px)`,
-      }) }
-    })
-    add(part.animate(frames, timing))
+    const info = part.classList.contains('viewer-info')
+    if (info && part.inert) continue
+    add(part.animate(info ? fade : lift, timing))
   }
   // Neighbor covers leave with the scrim. A missing return origin keeps a plain
   // image fade; the source-to-image proxy itself remains opaque during flight.

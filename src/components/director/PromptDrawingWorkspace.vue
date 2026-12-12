@@ -348,6 +348,7 @@ import {
 import { peekAsyncPanel, prefetchAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
 import { useDirectorLayout, useDrawingWorkspaceControls } from '@/composables/prompt/useDirectorLayout'
+import { usePanelMotion } from '@/composables/usePanelMotion'
 import DirectorResizeHandle from '@/components/director/DirectorResizeHandle.vue'
 import DirectorLayoutControls from '@/components/director/DirectorLayoutControls.vue'
 import DeferredDialogHost from '@/components/director/DeferredDialogHost.vue'
@@ -472,6 +473,19 @@ const {
   openMaterials, openRecovery, toggleLayout, closeCompactMaterials,
   resetLayout, editDescription, focusDescription, clearCanvasResult,
 } = useDrawingWorkspaceControls({ workspace, layoutRoot, stagePanel, directorLayout })
+const animateRails = () => directorLayout.desktop.value && !pb.focusMode && !directorLayout.dragging.value
+usePanelMotion(
+  () => layoutRoot.value?.querySelector<HTMLElement>('#drawing-materials') ?? null,
+  () => materialsVisible.value,
+  () => !animateRails() ? null : directorLayout.compact.value ? 'compact' : directorLayout.materialsWidth.value,
+  'left',
+)
+usePanelMotion(
+  () => layoutRoot.value?.querySelector<HTMLElement>('#drawing-inspector') ?? null,
+  () => inspectorVisible.value,
+  () => animateRails() ? directorLayout.inspectorWidth.value : null,
+  'right',
+)
 function onSelectDirectorMode(value: AcceptableValue | AcceptableValue[]) {
   if (value === 'basic' || value === 'pro') setDirectorMode(value)
 }

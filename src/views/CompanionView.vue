@@ -276,7 +276,7 @@
         @update:model-value="workspaceInput = $event"
       />
 
-      <CompanionOrbitMenu v-if="desktopBridge && petGestures.controlsOpen.value" :open="petGestures.controlsOpen.value" :character-id="activeChar"
+      <CompanionOrbitMenu v-if="desktopBridge && orbitVisited" :open="petGestures.controlsOpen.value" :character-id="activeChar"
         :pinned="alwaysOnTop"
         :controls="characterStageRef?.petControls" :set-expression="characterStageRef?.setPetExpression"
         @close="petGestures.controlsOpen.value = false" @settings="settingsOpen = true" @appearance="openAppearance"
@@ -449,7 +449,13 @@ onMounted(() => { if (desktopBridge) stopDismiss = companionWindow.on('dismiss',
 onUnmounted(() => stopDismiss?.())
 const settingsVisited = ref(false)
 watch(settingsOpen, open => { if (open) settingsVisited.value = true }, { flush: 'sync' })
-watch(petGestures.controlsOpen, open => { if (!open) settingsOpen.value = false })
+// Keep the transition owner after first use. Its inner v-if releases the wheel
+// after the exit and restores focus before the controls become inert.
+const orbitVisited = ref(false)
+watch(petGestures.controlsOpen, open => {
+  if (open) orbitVisited.value = true
+  else settingsOpen.value = false
+})
 watch(desktopStageActive, active => {
   if (desktopBridge && !active) {
     petGestures.controlsOpen.value = false

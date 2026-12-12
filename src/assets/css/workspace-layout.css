@@ -1,5 +1,8 @@
 @reference "./tailwind.css";
 
+/* The exit width belongs to the moving panel only, never its form controls. */
+@property --panel-exit-width { syntax:"<length-percentage>"; inherits:false; initial-value:100%; }
+
 /* The two async browse grids can turn a viewport-height shell into a scroll
    page. Reserve the gutter and keep the footer below the first viewport. */
 :root:has(.page-root) { scrollbar-gutter: stable; }

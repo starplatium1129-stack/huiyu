@@ -157,11 +157,11 @@
 /* Anchor buttons retain contrasting primary/danger ink over the global link hover. */
 a.btn-primary, a.btn-primary:hover, a.btn-primary:active { @apply tw:text-inverse; }
 a.btn-danger, a.btn-danger:hover, a.btn-danger:active { @apply tw:text-danger-text; }
-/* 按压反馈：起手即时软弹下压（120ms），松手走 --spring-press-duration 丝滑回弹。 */
+/* 按下快速到位，松手才回弹。 */
 .btn:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
   box-shadow: none;
   transform: var(--control-press-transform, scale(var(--press-scale)));
-  transition-duration: var(--motion-press);
+  transition-duration: var(--motion-press-in);
   transition-timing-function: var(--ease-out);
 }
 .btn-primary:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible)::before {

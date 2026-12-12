@@ -12,12 +12,13 @@
         <ArchiveIcon :name="item.icon" /><span class="studio-control-label">{{ item.label }}</span>
       </button></TabsTrigger>
     </TabsList>
-    <!-- 首次选中才挂载 TabsContent（避免首屏同步创建所有隐藏面板的 Presence），之后保留输入、搜索与选中状态。 -->
+    <!-- 预热或选中后保留面板和输入。用 v-show 控制显隐，避免在挂载时同步测量退出动画。 -->
     <template v-for="item in sections" :key="item.id">
-      <TabsContent v-if="visited.has(item.id) || warmed.has(item.id)" :value="item.id" force-mount as-child><div v-show="active === item.id" :id="`material-${item.id}`"
+      <div v-if="visited.has(item.id) || warmed.has(item.id)" v-show="active === item.id" :id="`material-${item.id}`"
+        role="tabpanel" tabindex="0" data-orientation="horizontal" :data-state="active === item.id ? 'active' : 'inactive'"
         v-content-motion:up="active === item.id" class="material-content" :aria-labelledby="`material-tab-${item.id}`">
         <DeferredPanel :active="visible && active === item.id" :warm="visible && warmed.has(item.id)"><slot :name="item.id" :active="visible && active === item.id" /></DeferredPanel>
-      </div></TabsContent>
+      </div>
     </template>
     <div class="material-footer"><slot name="footer" /></div>
   </section></TabsRoot>
@@ -26,7 +27,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch, nextTick } from 'vue'
 import DeferredPanel from './DeferredPanel.vue'
-import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import ArchiveIcon, { type ArchiveIconName } from '../visual/ArchiveIcon.vue'
 import AnimatedSelection from '../visual/AnimatedSelection.vue'
 import { scrollBehavior } from '@/utils/motionPreference'

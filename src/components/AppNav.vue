@@ -104,7 +104,7 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
   const reduced = useMotionPreference()
   let frame = 0, attached = false
   let observer: MutationObserver | undefined
-  let layout: ResizeObserver | undefined, scrollRange = 0
+  let layout: ResizeObserver | undefined
   let position = 0, viewportWidth = window.innerWidth
   let headerTop = 0, headerHeight = 0, headerBottom = 0, headerTopDirty = true, pointerHeld = false
   function reveal() { hidden.value = false }
@@ -120,8 +120,10 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
     if (pinned || expanded() || keyboardFocus || pointerHeld || y <= 20) hidden.value = false
     else if (y > 60) hidden.value = true
     if (progress.value) {
-      if (!pinned) scrollRange = Math.max(0, document.documentElement.scrollHeight - innerHeight)
-      progress.value.style.transform = `scaleX(${pinned ? 0 : Math.min(1, y / Math.max(1, scrollRange))})`
+      // At the top (including pinned pages) progress is already known.
+      // Reading scrollHeight here would lay out a still-mounting route.
+      const ratio = y > 0 ? Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight)) : 0
+      progress.value.style.transform = `scaleX(${ratio})`
     }
   }
   function schedule() { if (attached && !frame) frame = requestAnimationFrame(update) }
@@ -201,7 +203,7 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
     pointerHeld = false
     document.removeEventListener('keydown', onKey, true)
     observer?.disconnect(); observer = undefined
-    layout?.disconnect(); layout = undefined; scrollRange = 0
+    layout?.disconnect(); layout = undefined
     reveal()
   }
   watch(path, () => { releasePointer(); schedule() }, { flush:'post' })

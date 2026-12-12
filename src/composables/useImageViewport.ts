@@ -198,8 +198,10 @@ export function useViewerImage(props: Readonly<{
     requestSrc, onImageLoad, onImageError, upgradeImage, onFullImageError, retryImage }
 }
 
-/** Film push-in spring for discrete dblclick / button zoom actions. */
+/** Shared by zoom and the short glide after releasing a magnified image. */
 const ZOOM_SPRING = { frequency: 5.2, damping: 0.92 } as const
+const PAN_GLIDE_SECONDS = .06
+const MAX_GLIDE_PX = 120
 
 /** Own the fitted image geometry; pointer moves update only the transformed layer. */
 export function useImageViewport(
@@ -212,8 +214,10 @@ export function useImageViewport(
   let x = 0, y = 0
   let liveX = 0, liveY = 0, liveScale = 1
   let geometry = { width: 0, height: 0, viewportWidth: 0, viewportHeight: 0 }
-  let pan: { target: HTMLElement; id: number; startX: number; startY: number; x: number; y: number; ratioX: number; ratioY: number } | null = null
+  let pan: { target: HTMLElement; id: number; lastX: number; lastY: number; time: number;
+    vx: number; vy: number; ratioX: number; ratioY: number } | null = null
   let zoomSpring: ReturnType<typeof createFluidMotion> | undefined
+  let wheelRemainder = 0, lastWheel = -Infinity
   let observer: ResizeObserver | null = null, active = false
   const ZOOM_STEP = 0.25, KEYBOARD_PAN_STEP = 32
 
@@ -258,7 +262,7 @@ export function useImageViewport(
     if (deferPaint) frame.render(paint)
     else paint()
   }
-  function animateTo(nextX: number, nextY: number, nextScale: number) {
+  function animateTo(nextX: number, nextY: number, nextScale: number, velocities?: readonly number[]) {
     cancelFrame(paint)
     const clamped = clampOffsets(nextX, nextY, nextScale)
     x = clamped.x; y = clamped.y; scale.value = nextScale
@@ -268,9 +272,12 @@ export function useImageViewport(
       return
     }
     zoomSpring ??= createFluidMotion([liveX, liveY, liveScale], ([nx, ny, ns]) => {
-      liveX = nx; liveY = ny; liveScale = ns
-      paintTransform(nx, ny, ns)
-    }, ZOOM_SPRING.frequency, ZOOM_SPRING.damping)
+      const boundedScale = Math.max(limits.minScale ?? 1, Math.min(limits.maxScale ?? 4, ns))
+      const bounded = clampOffsets(nx, ny, boundedScale)
+      if (liveX === bounded.x && liveY === bounded.y && liveScale === boundedScale) return
+      liveX = bounded.x; liveY = bounded.y; liveScale = boundedScale
+      paintTransform(liveX, liveY, liveScale)
+    }, ZOOM_SPRING.frequency, ZOOM_SPRING.damping, velocities)
     const current = zoomSpring
     current.to([x, y, scale.value], false, () => {
       if (zoomSpring === current) {
@@ -320,6 +327,7 @@ export function useImageViewport(
   }
   function resetZoom() { applyReset(true) }
   function resetImage() {
+    wheelRemainder = 0
     applyReset(false)
     geometry = { width: 0, height: 0, viewportWidth: 0, viewportHeight: 0 }
   }
@@ -361,8 +369,19 @@ export function useImageViewport(
   }
   function handleWheel(event: WheelEvent) {
     if (!event.deltaY) return
-    interruptSpring(true)
-    setScale(scale.value + (event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP), event, false)
+    // Accumulate against the requested zoom, never a partially painted frame.
+    // A wheel notch keeps its 25% step. Small trackpad deltas move proportionally.
+    const pixels = event.deltaMode === 0 ? event.deltaY : Math.sign(event.deltaY) * 100
+    if (event.timeStamp - lastWheel > 160 || Math.abs(pixels) >= 100) wheelRemainder = 0
+    lastWheel = event.timeStamp
+    const delta = -Math.max(-1, Math.min(1, pixels / 100)) * ZOOM_STEP
+    const target = Math.max(1, Math.min(limits.maxScale ?? 4, scale.value + delta + wheelRemainder))
+    // Carry sub-percent movement through this gesture, so many small events
+    // have the same effect as one larger event even at the fitted size.
+    const rounded = Math.round(target * 100) / 100
+    const next = rounded <= 1.01 ? 1 : rounded
+    wheelRemainder = target - next
+    if (next !== scale.value) setScale(next, event, true)
   }
   function onKeydown(event: KeyboardEvent) {
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey || event.target !== event.currentTarget) return
@@ -389,7 +408,8 @@ export function useImageViewport(
     refreshBounds()
     const rect = viewport.value?.getBoundingClientRect()
     if (!rect?.width || !rect.height || !geometry.width) return
-    pan = { target: event.currentTarget, id: event.pointerId, startX: event.clientX, startY: event.clientY, x, y,
+    pan = { target: event.currentTarget, id: event.pointerId, lastX: event.clientX, lastY: event.clientY,
+      time: event.timeStamp, vx: 0, vy: 0,
       ratioX: geometry.viewportWidth / rect.width, ratioY: geometry.viewportHeight / rect.height }
     pan.target.setPointerCapture(event.pointerId)
     pan.target.focus({ preventScroll: true })
@@ -398,12 +418,36 @@ export function useImageViewport(
   }
   function onPan(event: PointerEvent) {
     if (!pan || event.pointerId !== pan.id) return
-    x = pan.x + (event.clientX - pan.startX) * pan.ratioX
-    y = pan.y + (event.clientY - pan.startY) * pan.ratioY
+    const previousX = x, previousY = y
+    x += (event.clientX - pan.lastX) * pan.ratioX
+    y += (event.clientY - pan.lastY) * pan.ratioY
+    pan.lastX = event.clientX; pan.lastY = event.clientY
     // Pointer samples share one painted frame; settled/keyboard operations stay immediate.
     constrain(true)
+    // Measure actual travel after clamping. Pushing against an edge must not
+    // build up speed or require a dead stretch before reversing direction.
+    const elapsed = event.timeStamp - pan.time
+    if (elapsed > 0) {
+      const weight = 1 - Math.exp(-elapsed / 35)
+      const velocity = (previous: number, distance: number) =>
+        (previous * distance > 0 ? previous * (1 - weight) : 0) + distance * 1000 / elapsed * weight
+      pan.vx = velocity(pan.vx, x - previousX)
+      pan.vy = velocity(pan.vy, y - previousY)
+      pan.time = event.timeStamp
+    }
   }
-  function stopPan(event: PointerEvent) { if (event.pointerId === pan?.id) releasePan() }
+  function stopPan(event: PointerEvent) {
+    if (!pan || event.pointerId !== pan.id) return
+    const { vx, vy, time } = pan
+    releasePan()
+    if (event.type !== 'pointerup' || event.timeStamp - time > 70 || !active || document.hidden || prefersReducedMotion()) return
+    const speed = Math.hypot(vx, vy)
+    if (speed < 100) return
+    const travel = Math.min(PAN_GLIDE_SECONDS, MAX_GLIDE_PX / speed)
+    const end = clampOffsets(x + vx * travel, y + vy * travel, scale.value)
+    if (end.x === x && end.y === y) return
+    animateTo(end.x, end.y, scale.value, [(end.x - x) / PAN_GLIDE_SECONDS, (end.y - y) / PAN_GLIDE_SECONDS, 0])
+  }
   function observe() {
     observer?.disconnect()
     if (!active) return

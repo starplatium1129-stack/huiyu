@@ -2,7 +2,6 @@ import { onDeactivated, onUnmounted } from 'vue'
 import { createFluidMotion, FluidSpring } from '@/utils/fluidSpring'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 import { cssTimeToMilliseconds } from '@/utils/motionPreference'
-import { SURFACE_DAMPING, SURFACE_FREQUENCY } from '@/utils/fluidSpring'
 
 /** 全屏与超大图查看器类名清单 */
 const FLUID_FULLSCREEN_SELECTORS = [
@@ -70,6 +69,10 @@ function compositedMotion(el: HTMLElement, panel: HTMLElement, initial: Presenta
       const opacity = [{ opacity: fade.value }]
       for (let frame = 0; frame < 120 && (!sample.settled || !fade.settled); frame++) {
         progress.push(sample.step(1 / 60)); opacity.push({ opacity: fade.step(1 / 60) })
+        // Release an invisible menu without waiting for subpixel spring travel.
+        // Dialog scrims and thumbnail flights have their own, longer timelines.
+        if (!layered && !(el instanceof HTMLDialogElement) && targets[0] === 0
+          && fade.value <= 1 / 255 && fade.velocity <= 0) break
       }
       const transforms = transform ? progress.map(value => ({ transform: transform(value) })) : null
       const timing = { duration: Math.max(1, (progress.length - 1) * 1000 / 60), fill: 'both' as const, easing: 'linear' }
@@ -84,7 +87,7 @@ function compositedMotion(el: HTMLElement, panel: HTMLElement, initial: Presenta
           // Adapted from 04c57ab62b9713872ebbf68988dff1836ed3d764; MIT notice: assets/licenses/inspira-ui.txt.
           const style = getComputedStyle(el)
           effects.push(el.animate([{ opacity: backdropOpacity }, { opacity: spring.target }], {
-            ...timing, duration: cssTimeToMilliseconds(style.getPropertyValue('--motion-surface')),
+            ...timing, duration: Math.min(timing.duration, cssTimeToMilliseconds(style.getPropertyValue('--motion-surface'))),
             easing: style.getPropertyValue('--ease-out').trim(), pseudoElement: '::backdrop',
           }))
         }
@@ -148,15 +151,21 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
     // Reduced motion settles per operation; don't permanently freeze a surface
     // created while that preference is enabled when the user turns it off later.
     const stationary = imageTransition || isFullscreenViewer || !options.animatePanel && rect.width >= 640 && rect.height >= 400
-    const spring = options.small ? SURFACE_FREQUENCY : isFullscreenViewer ? 3.2 : 2.6
-    const damping = options.small ? SURFACE_DAMPING : 1
+    const tooltip = options.small && panel.classList.contains('studio-tooltip')
+    const spring = tooltip ? 8 : options.small ? 5.6 : isFullscreenViewer ? 3.2 : 4.35
+    const damping = options.small && !tooltip ? .92 : 1
 
     // Even an identity transform changes the containing block for fixed children.
-    const style = getComputedStyle(panel)
-    const x = options.small ? parseFloat(style.getPropertyValue('--surface-enter-x')) || 0 : 0
-    const y = options.small ? parseFloat(style.getPropertyValue('--surface-enter-y')) || 0 : 12
-    const scale = options.small ? parseFloat(style.getPropertyValue('--surface-enter-scale')) || .95 : .965
-    const transform = stationary ? undefined : (progress: number) => `translate(${(1 - progress) * x}px,${(1 - progress) * y}px) scale(${scale + (1 - scale) * progress})`
+    // Reka may flip data-side after mount. Leave direction in CSS so the
+    // running keyframes follow the resolved side, including after a resize.
+    const scale = options.small ? parseFloat(getComputedStyle(panel).getPropertyValue('--surface-enter-scale')) || .965 : .975
+    const transform = stationary ? undefined : (progress: number) => {
+      const remaining = 1 - progress
+      const shift = options.small
+        ? `translate(calc(var(--surface-enter-x, 0px) * ${remaining}), calc(var(--surface-enter-y, 0px) * ${remaining}))`
+        : `translateY(${remaining * 8}px)`
+      return `${shift} scale(${scale + (1 - scale) * progress})`
+    }
     const promote = () => {
       // Promote only while moving. rAF style writes otherwise keep large,
       // newly opened forms on the main-thread paint path.
@@ -189,7 +198,10 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
     const existing = motions.get(element)
     if (existing) {
       const state = existing.motion.capture()
-      if (state.value >= 1 && state.velocity === 0 && (state.opacity ?? 1) >= 1) dispose(element)
+      if (state.value >= 1 && state.velocity === 0 && (state.opacity ?? 1) >= 1) {
+        dispose(element)
+        if (!options.layers) { done(); return }
+      }
     }
     const current = surface(element, { value: 0, velocity: 0 })
     current.motion.to([1], false, () => { current.restore(); done() })
@@ -199,7 +211,12 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
     const existing = motions.get(element)
     if (existing) {
       const state = existing.motion.capture()
-      if (state.value <= 0 && state.velocity === 0 && (state.opacity ?? 0) <= 0) dispose(element)
+      if (state.value <= 0 && state.velocity === 0 && (state.opacity ?? 0) <= 0) {
+        dispose(element)
+        // The image can already be moving before the viewer backdrop advances.
+        // Its return flight still needs the exit layer even at zero opacity.
+        if (!options.layers) { done(); return }
+      }
     }
     surface(element, { value: 1, velocity: 0 }).motion.to([0], false, done)
   }

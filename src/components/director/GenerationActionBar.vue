@@ -18,11 +18,12 @@
           @click="activate"
           @keydown="ignoreHeldActivation"
         >
-          <span class="generation-action-icon" aria-hidden="true">
+          <span class="generation-action-icon" aria-hidden="true" :class="{ 'is-completing': completing }"
+            @animationend.self="completing = false" @animationcancel.self="completing = false">
             <ArchiveIcon :name="action.icon" />
             <span v-if="cancellationPending" class="generation-stop-spinner" />
           </span>
-          <span class="generation-action-caption" aria-hidden="true">
+          <span class="generation-action-caption" data-press-content aria-hidden="true">
             <span>{{ action.text }}</span>
           </span>
           <strong v-if="showProgress && progressValue !== null" class="generation-percent" aria-hidden="true">{{ progressValue }}%</strong>
@@ -49,9 +50,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onActivated, onDeactivated, ref } from 'vue'
+import { computed, onActivated, onDeactivated, ref, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
-import { DRAWING_IMPACT_MS, suppressAccidentalStop } from '@/utils/drawingFeedback'
+import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 import { prefersReducedMotion } from '@/utils/motionPreference'
 import type { AnimaSizeLimits } from '@/types/anima'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -149,7 +150,6 @@ function ignoreHeldActivation(event: KeyboardEvent) {
 }
 function activate(event: MouseEvent) {
   if (cancellationPending.value) return
-  const button = event.currentTarget as HTMLButtonElement
   if (status.value === 'reading') return
   if (status.value === 'review' || status.value === 'retry-result') props.presentation.review()
   else if (cancelling.value || props.busy) {
@@ -157,9 +157,6 @@ function activate(event: MouseEvent) {
     emit('cancel')
   } else {
     lastGenerate = event.timeStamp
-    if (!prefersReducedMotion() && typeof button.animate === 'function') {
-      button.animate([{ transform: 'scale(.985)' }, { transform: 'scale(1)' }], { duration: DRAWING_IMPACT_MS, easing: 'steps(1,end)' })
-    }
     emit('generate')
   }
 }
@@ -174,9 +171,16 @@ const emit = defineEmits<{
 // with the retained workspace; scrolling itself never updates reactive layout.
 const generationBar = ref<HTMLElement | null>(null)
 const sizeActive = ref(true)
+const completing = ref(false)
+// Only a live completion gets the checkmark motion. Restoring an existing
+// result or reactivating a cached workspace must not announce it again.
+watch(status, (next, previous) => {
+  completing.value = next === 'success' && (previous === 'drawing' || previous === 'reading' || previous === 'preparing')
+    && sizeActive.value && !document.hidden && !prefersReducedMotion()
+})
 useResizeObserver(() => sizeActive.value ? generationBar.value : null, ([entry]) => {
   if (entry && sizeActive.value) emit('resize', entry.borderBoxSize[0].blockSize)
 }, { box: 'border-box' })
 onActivated(() => { sizeActive.value = true })
-onDeactivated(() => { sizeActive.value = false })
+onDeactivated(() => { sizeActive.value = false; completing.value = false })
 </script>

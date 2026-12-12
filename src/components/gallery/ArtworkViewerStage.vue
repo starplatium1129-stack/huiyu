@@ -19,16 +19,25 @@
   </section>
 </template>
 
-<script setup lang="ts" generic="T extends Pick<ArtworkRecord, 'id' | 'width' | 'height' | 'image_width' | 'image_height' | 'actual'>">
-import { computed, shallowRef, type Component } from 'vue'
-import type { ArtworkRecord } from '@/types/artwork'
-import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { loadAsyncPanel, peekAsyncPanel } from '@/utils/asyncPanelCache'
-import '@/assets/css/viewer.css'
-import '@/assets/css/gallery-viewer.css'
+<script lang="ts">
+import type { Component } from 'vue'
+import { loadAsyncPanel, peekAsyncPanel, prefetchAsyncPanel } from '@/utils/asyncPanelCache'
 
 const loadGalleryOrbitStage = () => import('./GalleryOrbitStage.vue') as Promise<{ default: Component }>
 const loadZoomableImageViewer = () => import('@/components/visual/ZoomableImageViewer.vue') as Promise<{ default: Component }>
+
+export function prewarmArtworkViewer() {
+  prefetchAsyncPanel(loadGalleryOrbitStage, 'gallery:orbit-stage')
+  prefetchAsyncPanel(loadZoomableImageViewer, 'gallery:zoomable-viewer')
+}
+</script>
+
+<script setup lang="ts" generic="T extends Pick<ArtworkRecord, 'id' | 'width' | 'height' | 'image_width' | 'image_height' | 'actual'>">
+import { computed, shallowRef } from 'vue'
+import type { ArtworkRecord } from '@/types/artwork'
+import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import '@/assets/css/viewer.css'
+import '@/assets/css/gallery-viewer.css'
 
 const initialOrbitStage = peekAsyncPanel(loadGalleryOrbitStage, 'gallery:orbit-stage')
 const initialZoomableViewer = peekAsyncPanel(loadZoomableImageViewer, 'gallery:zoomable-viewer')

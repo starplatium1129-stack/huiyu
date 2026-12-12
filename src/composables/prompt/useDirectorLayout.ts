@@ -271,12 +271,20 @@ export function useDirectorLayout(root: Ref<HTMLElement | null>) {
   let observer: ResizeObserver | null = null
   let observing = false
   const scrollPositions = new Map<HTMLElement, { left: number; top: number }>()
+  function forgetRemovedSurfaces() {
+    for (const surface of scrollPositions.keys()) {
+      if (!root.value?.contains(surface)) scrollPositions.delete(surface)
+    }
+  }
   // KeepAlive retains the rails, but detaching their DOM can clamp scrollTop.
   // Remember real active scrolls before detachment; hidden layout changes do not
   // replace the reading position, and restoration never animates or delays input.
   useEventListener(root, 'scroll', event => {
     const surface = event.target
     if (observing && surface instanceof HTMLElement) {
+      // Replacing panels during a long editing session can detach whole
+      // scrolled subtrees without ever deactivating the drawing workspace.
+      if (!scrollPositions.has(surface)) forgetRemovedSurfaces()
       scrollPositions.set(surface, { left: surface.scrollLeft, top: surface.scrollTop })
     }
   }, { capture: true })
@@ -438,6 +446,7 @@ export function useDirectorLayout(root: Ref<HTMLElement | null>) {
   }
   function stopObserving() {
     observing = false
+    forgetRemovedSurfaces()
     finish()
     suppressClick = suppressDoubleClick = false
     observer?.disconnect()
@@ -450,8 +459,8 @@ export function useDirectorLayout(root: Ref<HTMLElement | null>) {
   onMounted(observe)
   onActivated(() => {
     observe()
+    forgetRemovedSurfaces()
     for (const [surface, position] of scrollPositions) {
-      if (!root.value?.contains(surface)) { scrollPositions.delete(surface); continue }
       surface.scrollLeft = position.left
       surface.scrollTop = position.top
     }

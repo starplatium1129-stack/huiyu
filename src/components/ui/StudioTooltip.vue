@@ -205,10 +205,14 @@ watch([() => props.anchor, () => Boolean(props.content)], () => { stopObserver()
 .studio-tooltip-anchor[data-anchor]:focus-visible { outline: none; box-shadow: var(--focus-shadow, 0 0 0 2px var(--focus-color, var(--text-secondary))); border-radius: var(--r-md); }
 
 .studio-tooltip {
+  --surface-enter-x:0px;
   --surface-enter-y:3px;
   --surface-enter-scale:.98;
   transform-origin: var(--reka-tooltip-content-transform-origin, center);
 }
+.studio-tooltip[data-side='bottom'] { --surface-enter-y:-3px; }
+.studio-tooltip[data-side='left'] { --surface-enter-x:3px; --surface-enter-y:0px; }
+.studio-tooltip[data-side='right'] { --surface-enter-x:-3px; --surface-enter-y:0px; }
 /* Enter and leave share an interruptible surface; Reka releases semantics immediately. */
 :root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) .studio-tooltip[data-state] { animation:none; transition: none; }
 /* 渲染进 dialog 时要盖过弹窗内部最高层（--z-overlay 是弹窗层） */

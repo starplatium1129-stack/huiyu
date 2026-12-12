@@ -116,17 +116,18 @@
           :key="`${displayResultUrl}:${imageRetry}`"
           ref="resultImage"
           class="cg-image-target result-image"
-          :class="{ 'is-decoding': loadedResultUrl !== displayResultUrl }"
+          :class="{ 'is-decoding': loadedResultUrl !== displayResultUrl, 'is-arriving': resultArriving }"
           :src="resolveRuntimeUrl(displayResultUrl)"
           :crossorigin="runtimeResourceCors()"
           decoding="async"
           alt="当前生成的画面成片"
           @load="decodeResult"
           @error="onResultImageError"
+          @animationend.self="resultArriving = false"
+          @animationcancel.self="resultArriving = false"
         />
         </div>
       </div>
-      <div v-if="focusBurstActive" class="stage-result-arrival" :style="{ '--drawing-impact-duration': `${DRAWING_IMPACT_MS}ms` }" aria-hidden="true" @animationend="clearFocusBurst" />
     </div>
     </div>
     <DirectorResultTools
@@ -164,7 +165,7 @@ import { useVisualActivity } from '@/composables/useVisualActivity'
 import { usePressRipple } from '@/composables/usePressRipple'
 import type { GenerationPresentation } from '@/composables/prompt/promptPanelBindings'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
-import { createDrawingPreviewQueue, DRAWING_IMPACT_MS, DRAWING_RESULT_WAIT_DELAY_MS } from '@/utils/drawingFeedback'
+import { createDrawingPreviewQueue, DRAWING_RESULT_WAIT_DELAY_MS } from '@/utils/drawingFeedback'
 import { useInterrogate } from '@/composables/useInterrogate'
 import type { InterrogateResult, InterrogateSubjectMode } from '@/composables/useInterrogate'
 
@@ -221,23 +222,8 @@ const emptyStageQuote = computed(() => {
 const canvasViewport = ref<HTMLElement | null>(null)
 const { canPresent, canAnimate, lowEffects } = useVisualActivity(canvasViewport)
 const texturesEnabled = computed(() => canAnimate.value && !lowEffects.value)
-const focusBurstActive = ref(false)
-let focusBurstTimer: ReturnType<typeof setTimeout> | null = null
-function clearFocusBurst() {
-  focusBurstActive.value = false
-  if (focusBurstTimer !== null) {
-    clearTimeout(focusBurstTimer)
-    focusBurstTimer = null
-  }
-}
-function triggerFocusBurst() {
-  clearFocusBurst()
-  if (!canAnimate.value || lowEffects.value) return
-  focusBurstActive.value = true
-  focusBurstTimer = setTimeout(clearFocusBurst, 160)
-}
-onDeactivated(clearFocusBurst)
-onBeforeUnmount(clearFocusBurst)
+const resultArriving = ref(false)
+watch(texturesEnabled, enabled => { if (!enabled) resultArriving.value = false })
 const pressRipple = usePressRipple()
 const { playClear: dissolveResult, coveringResult } = useCanvasClearMotion(canvasViewport, texturesEnabled, () => props.displayResultUrl, () => props.generationBusy, () => props.inpaintCompareActive)
 
@@ -267,6 +253,7 @@ watch(() => props.generation.phase, phase => {
   if (phase === 'preparing' || phase === 'submitting' || phase === 'cancelling' || phase === 'failed' || phase === 'cancelled' || phase === 'idle') clearPreview()
 }, { flush: 'sync' })
 watch(() => props.displayResultUrl, () => {
+  resultArriving.value = false
   const [width, height] = (props.canvasSize || '').split('x').map(Number)
   resultAspect.value = width > 0 && height > 0 ? width / height : 1
   decodedSize.value = ''
@@ -300,7 +287,7 @@ const revealedResults = ref(new Set<string>())
 watch([loadedResultUrl, () => props.resultRevealUrl], ([loaded, reveal]) => {
   if (loaded && loaded === reveal && !props.inpaintCompareActive && !revealedResults.value.has(loaded)) {
     rememberResultReveal()
-    triggerFocusBurst()
+    resultArriving.value = texturesEnabled.value
   }
 })
 const waitingForResult = computed(() => retryingResult.value || props.generation.resultRead === 'reading' || Boolean(props.displayResultUrl
@@ -362,6 +349,7 @@ function rememberResultReveal() {
 // Do not postpone a completion animation until the user leaves history/comparison.
 watch(() => props.inpaintCompareActive, active => {
   if (!active) return
+  resultArriving.value = false
   clearPreview()
   if (props.displayResultUrl === props.resultRevealUrl) rememberResultReveal()
 })

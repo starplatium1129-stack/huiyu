@@ -13,12 +13,12 @@
     </TabsList>
     <!-- Each panel owns its scroll position. Mount on first visit/hover, then retain drafts and running tools. -->
     <template v-for="tab in tabs" :key="tab.id">
-      <TabsContent v-if="visited.has(tab.id) || warmed.has(tab.id)" :value="tab.id" force-mount as-child>
-        <section v-show="active === tab.id" v-content-motion:up="active === tab.id" :id="`inspector-${tab.id}`" :data-panel="tab.id"
-          class="inspector-scroll inspector-section" :aria-labelledby="`inspector-tab-${tab.id}`" tabindex="0">
-          <DeferredPanel :active="visible && active === tab.id" :warm="visible && warmed.has(tab.id)"><slot :name="tab.id" /></DeferredPanel>
-        </section>
-      </TabsContent>
+      <section v-if="visited.has(tab.id) || warmed.has(tab.id)" v-show="active === tab.id"
+        role="tabpanel" data-orientation="horizontal" :data-state="active === tab.id ? 'active' : 'inactive'"
+        v-content-motion:up="active === tab.id" :id="`inspector-${tab.id}`" :data-panel="tab.id"
+        class="inspector-scroll inspector-section" :aria-labelledby="`inspector-tab-${tab.id}`" tabindex="0">
+        <DeferredPanel :active="visible && active === tab.id" :warm="visible && warmed.has(tab.id)"><slot :name="tab.id" /></DeferredPanel>
+      </section>
     </template>
     <slot name="actions" />
   </TabsRoot>
@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { nextTick, reactive, ref, watch } from 'vue'
-import { TabsContent, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import DeferredPanel from './DeferredPanel.vue'
 import AnimatedSelection from '../visual/AnimatedSelection.vue'
 import ArchiveIcon from '../visual/ArchiveIcon.vue'

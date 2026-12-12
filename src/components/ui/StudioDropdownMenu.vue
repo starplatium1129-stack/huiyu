@@ -108,9 +108,11 @@ function onEscape(event: KeyboardEvent) {
   overscroll-behavior: contain;
   transform-origin: var(--reka-dropdown-menu-content-transform-origin, top right);
   --surface-enter-x: 0px;
-  --surface-enter-y: 4px;
+  --surface-enter-y: -4px;
 }
-.studio-dropdown-menu[data-side='top'] { --surface-enter-y: -4px; }
+.studio-dropdown-menu[data-side='top'] { --surface-enter-y: 4px; }
+.studio-dropdown-menu[data-side='left'] { --surface-enter-x: 4px; --surface-enter-y: 0px; }
+.studio-dropdown-menu[data-side='right'] { --surface-enter-x: -4px; --surface-enter-y: 0px; }
 :is(.studio-dropdown-label, .chat-more-label) { @apply tw:px-s-3 tw:py-s-2 tw:text-muted tw:text-label-xs; font-weight: 600; }
 :is(.studio-dropdown-item, .chat-more-item) {
   @apply tw:flex tw:items-center tw:gap-s-2 tw:min-h-[40px] tw:py-s-2 tw:px-s-3 tw:rounded-md tw:text-secondary tw:text-label tw:cursor-pointer;
