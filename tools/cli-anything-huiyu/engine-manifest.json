@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "engines": {
+    "anima": {
+      "id": "anima",
+      "kind": "image",
+      "name": "Anima",
+      "route": "anima",
+      "aliases": [],
+      "capabilities": [
+        "text",
+        "image",
+        "inpaint",
+        "characterLoRA"
+      ],
+      "parameters": "anima",
+      "modelSources": [
+        "imageCatalog",
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "moss-image": {
+      "id": "moss-image",
+      "kind": "image",
+      "name": "MOSS",
+      "route": "moss",
+      "aliases": [
+        "moss"
+      ],
+      "capabilities": [
+        "text",
+        "compositionReference"
+      ],
+      "parameters": "nativeImage",
+      "modelSources": [
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "qwen-image": {
+      "id": "qwen-image",
+      "kind": "image",
+      "name": "Qwen-Image 2.1",
+      "route": "qwen",
+      "aliases": [
+        "qwen"
+      ],
+      "capabilities": [
+        "text",
+        "image",
+        "outfitEdit"
+      ],
+      "parameters": "nativeImage",
+      "modelSources": [
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "krea2": {
+      "id": "krea2",
+      "kind": "image",
+      "name": "Krea 2",
+      "route": "creative",
+      "aliases": [
+        "creative"
+      ],
+      "capabilities": [
+        "text",
+        "image",
+        "styleLoRA"
+      ],
+      "parameters": "anima",
+      "modelSources": [
+        "imageCatalog",
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "keyframe": {
+      "id": "keyframe",
+      "kind": "image",
+      "name": "首尾帧创作",
+      "route": "keyframe",
+      "aliases": [],
+      "capabilities": [
+        "text",
+        "image",
+        "keyframe"
+      ],
+      "parameters": "keyframe",
+      "modelSources": [
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "manga-screen": {
+      "id": "manga-screen",
+      "kind": "image",
+      "name": "漫画网点",
+      "route": "manga",
+      "aliases": [
+        "manga"
+      ],
+      "capabilities": [
+        "postProcess"
+      ],
+      "parameters": "postProcess",
+      "modelSources": [],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "hunyuan-video-1.5": {
+      "id": "hunyuan-video-1.5",
+      "kind": "video",
+      "name": "HunyuanVideo 1.5",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "text",
+        "image",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "videoCatalog",
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "kandinsky-6-lite-distill": {
+      "id": "kandinsky-6-lite-distill",
+      "kind": "video",
+      "name": "Kandinsky 6.0 Lite Distill · 5 秒音视频",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "text",
+        "image",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "longcat-avatar-1.6": {
+      "id": "longcat-avatar-1.6",
+      "kind": "video",
+      "name": "LongCat-Video-Avatar 1.6 · 配音驱动",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "image",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "ltx-2.3": {
+      "id": "ltx-2.3",
+      "kind": "video",
+      "name": "LTX-2.3",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "text",
+        "image",
+        "first-last-frame",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "videoCatalog",
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "ltx-2.5-distilled": {
+      "id": "ltx-2.5-distilled",
+      "kind": "video",
+      "name": "LTX-2.5 Distilled · 8 步音视频",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "text",
+        "image",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "minimax-h3": {
+      "id": "minimax-h3",
+      "kind": "video",
+      "name": "MiniMax H3",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "text",
+        "image",
+        "first-last-frame",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "videoCatalog",
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": 16
+      }
+    },
+    "minimax-h3-ref2va": {
+      "id": "minimax-h3-ref2va",
+      "kind": "video",
+      "name": "MiniMax H3 · 参考图",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "reference",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "videoCatalog",
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "musetalk-1.5": {
+      "id": "musetalk-1.5",
+      "kind": "video",
+      "name": "MuseTalk 1.5 · 配音对口型",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "image",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "wan-animate-2": {
+      "id": "wan-animate-2",
+      "kind": "video",
+      "name": "Wan-Animate-2 · 14B 蒸馏动作驱动",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "image",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "wan2.2-14b": {
+      "id": "wan2.2-14b",
+      "kind": "video",
+      "name": "Wan 2.2 14B",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "text",
+        "image",
+        "first-last-frame",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "videoCatalog",
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "wan2.2-i2v-a14b-gguf": {
+      "id": "wan2.2-i2v-a14b-gguf",
+      "kind": "video",
+      "name": "Wan 2.2 首尾帧 A14B · GGUF Q4 + LightX2V",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "image",
+        "first-last-frame",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": null
+      }
+    },
+    "wan2.2-ti2v-5b": {
+      "id": "wan2.2-ti2v-5b",
+      "kind": "video",
+      "name": "Wan 2.2 TI2V 5B",
+      "route": "video",
+      "aliases": [],
+      "capabilities": [
+        "text",
+        "image",
+        "storyboard"
+      ],
+      "parameters": "video",
+      "modelSources": [
+        "videoCatalog",
+        "adapterCatalog"
+      ],
+      "vram": {
+        "minimumGiB": null,
+        "recommendedGiB": 16
+      }
+    }
+  },
+  "parameters": {
+    "anima": {
+      "steps": {
+        "min": 1,
+        "max": 60,
+        "integer": true
+      },
+      "cfg": {
+        "min": 0.5,
+        "max": 10,
+        "integer": false
+      },
+      "seed": {
+        "min": 0,
+        "max": 9007199254740991,
+        "integer": true
+      },
+      "teaCacheThresh": {
+        "min": 0,
+        "max": 1,
+        "integer": false
+      },
+      "denoisingStrength": {
+        "min": 0.1,
+        "max": 1,
+        "integer": false
+      },
+      "growMaskBy": {
+        "min": 0,
+        "max": 32,
+        "integer": true
+      },
+      "maskThreshold": {
+        "min": 0.05,
+        "max": 0.95,
+        "integer": false
+      },
+      "dimensions": {
+        "min": 512,
+        "max": 1536,
+        "step": 16,
+        "maxPixels": 1850000
+      },
+      "controls": {
+        "cfgStep": 0.5,
+        "kreaCfgMin": 0
+      }
+    },
+    "nativeImage": {
+      "steps": {
+        "min": 1,
+        "max": 100,
+        "integer": true
+      },
+      "cfg": {
+        "min": 0,
+        "max": 20,
+        "integer": false
+      },
+      "controls": {
+        "qwenNegativeCfgMin": 1.1,
+        "cfgStep": 0.1
+      }
+    },
+    "keyframe": {
+      "modelDefined": true
+    },
+    "postProcess": {},
+    "video": {
+      "modelDefined": true,
+      "legacy": {
+        "ASPECTS": {
+          "landscape": {
+            "width": 832,
+            "height": 480,
+            "label": "横屏 16:9"
+          },
+          "portrait": {
+            "width": 480,
+            "height": 832,
+            "label": "竖屏 9:16"
+          },
+          "square": {
+            "width": 640,
+            "height": 640,
+            "label": "方形 1:1"
+          }
+        },
+        "QUALITIES": {
+          "fast": {
+            "label": "快速",
+            "summary": "约 1—2 分钟/条 · 试镜与找方向",
+            "sizes": {
+              "landscape": {
+                "width": 608,
+                "height": 352
+              },
+              "portrait": {
+                "width": 352,
+                "height": 608
+              },
+              "square": {
+                "width": 448,
+                "height": 448
+              }
+            }
+          },
+          "standard": {
+            "label": "标准",
+            "summary": "约 2.5—4.5 分钟/条 · 日常主力（官方常规画布）",
+            "sizes": {
+              "landscape": {
+                "width": 832,
+                "height": 480
+              },
+              "portrait": {
+                "width": 480,
+                "height": 832
+              },
+              "square": {
+                "width": 640,
+                "height": 640
+              }
+            }
+          },
+          "fine": {
+            "label": "精细",
+            "summary": "约 3.5—6 分钟/条 · 16GB 上限档",
+            "sizes": {
+              "landscape": {
+                "width": 960,
+                "height": 544
+              },
+              "portrait": {
+                "width": 544,
+                "height": 960
+              },
+              "square": {
+                "width": 768,
+                "height": 768
+              }
+            }
+          }
+        },
+        "DURATIONS": {
+          "3": {
+            "seconds": 3,
+            "frames": 73
+          },
+          "5": {
+            "seconds": 5,
+            "frames": 121
+          }
+        },
+        "H3_EXTRA_DURATIONS": [
+          10,
+          15
+        ]
+      }
+    }
+  },
+  "parameterMapping": {
+    "steps": {
+      "cli": "steps",
+      "mcp": "steps"
+    },
+    "cfg": {
+      "cli": "cfg",
+      "mcp": "cfg"
+    },
+    "width": {
+      "cli": "width",
+      "mcp": "width"
+    },
+    "height": {
+      "cli": "height",
+      "mcp": "height"
+    },
+    "seed": {
+      "cli": "seed",
+      "mcp": "seed"
+    },
+    "teaCacheThresh": {
+      "cli": "tea-cache-thresh",
+      "mcp": "teaCacheThresh"
+    },
+    "denoisingStrength": {
+      "cli": "denoise",
+      "mcp": "denoisingStrength"
+    },
+    "maskThreshold": {
+      "cli": "mask-threshold",
+      "mcp": "maskThreshold"
+    },
+    "aspectRatio": {
+      "cli": "aspect-ratio",
+      "mcp": "aspectRatio"
+    },
+    "duration": {
+      "cli": "duration",
+      "mcp": "duration"
+    },
+    "mode": {
+      "cli": "mode",
+      "mcp": "mode"
+    },
+    "lastFrame": {
+      "cli": "last-frame",
+      "mcp": "lastFrame"
+    },
+    "modelId": {
+      "cli": "model",
+      "mcp": "modelId"
+    }
+  },
+  "modelSources": {
+    "imageCatalog": {
+      "path": "runtime-rs/src/images/catalog.json",
+      "modelTable": "MODELS",
+      "weightField": "file",
+      "variants": false
+    },
+    "adapterCatalog": {
+      "path": "tools/inference/adapter-models.json",
+      "modelTable": "models",
+      "weightField": "components",
+      "layoutFallback": "layouts",
+      "assetFallback": "keyframeAssets",
+      "managedFallback": "managed-adapter-models.json"
+    },
+    "videoCatalog": {
+      "path": "runtime-rs/src/video/catalog.json",
+      "modelTable": "MODEL_CATALOG",
+      "weightField": "requirements"
+    }
+  }
+}

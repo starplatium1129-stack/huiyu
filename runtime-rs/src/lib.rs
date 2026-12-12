@@ -8,6 +8,7 @@ mod chat;
 mod companion_channels;
 mod control;
 mod desktop_tools;
+mod engine_manifest;
 mod execution;
 mod fast_trust;
 mod fixture;

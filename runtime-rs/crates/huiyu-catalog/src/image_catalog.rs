@@ -3,6 +3,14 @@ use std::sync::LazyLock;
 pub static CATALOG: LazyLock<Value> = LazyLock::new(|| {
     let mut catalog: Value = serde_json::from_str(include_str!("../../../src/images/catalog.json"))
         .expect("catalog exported from pure Node sources");
+    let manifest: Value = serde_json::from_str(include_str!(
+        "../../../../tools/cli-anything-huiyu/engine-manifest.json"
+    )).expect("checked-in engine manifest");
+    let limits = manifest["parameters"]["anima"].as_object().expect("image limits");
+    catalog["contract"]["PARAMETER_LIMITS"] = Value::Object(
+        limits.iter().filter(|(_, v)| v.get("integer").is_some())
+            .map(|(k, v)| (k.clone(), v.clone())).collect()
+    );
     let endfield: Value =
         serde_json::from_str(include_str!("../../../src/images/endfield-lora.json"))
             .expect("Endfield LoRA manifest");
