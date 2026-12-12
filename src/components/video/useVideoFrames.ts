@@ -3,7 +3,7 @@ import { withArtworkStaging } from '@/storage/artworkSession'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { useOriginalImage } from '@/composables/useOriginalImage'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { registerMigrationArtworkSource } from '@/platform/web/migrationBarrier'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
@@ -240,7 +240,7 @@ export function useVideoFrames(deps: VideoFramesDeps) {
     session = next; stopOperations()
     if (available()) void restorePreviews()
   }
-  const stopRuntime = onDesktopRuntime(refreshSession)
+  const stopRuntime = onRuntimeChange(refreshSession)
   const stopResourceWatch = watch(runtimeResourceIdentity, refreshSession, { flush: 'sync' })
   onActivated(() => { active = true })
   onDeactivated(() => { active = false; stopOperations() })

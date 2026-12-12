@@ -3,8 +3,8 @@ import type { RouteLocationNormalizedLoaded, Router } from 'vue-router'
 import { cancelVideoJob, fetchVideoJob, WAN_A14B_VIDEO_MODEL, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoJob, type WanResolution } from '@/api/videoApi'
 import { generationTask } from '@/utils/generationTask'
 import { classifySDError } from '@/utils/sdError'
-import { flushProfileWrites } from '@/platform/web/profileStorage'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { flushVideoWrites } from '@/storage/videoDraftStorage'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { useVideoStore } from '@/stores/videoStore'
@@ -165,7 +165,7 @@ export function useVideoJobCommands(deps: VideoJobCommandsDeps) {
 
   // Keep the command signal current through the journal flush and first POST,
   // including the gap after frame preparation has already completed.
-  const stopSubmitRuntime = onDesktopRuntime(invalidateSubmission)
+  const stopSubmitRuntime = onRuntimeChange(invalidateSubmission)
   const stopSubmitSessionWatch = watch(runtimeResourceIdentity, invalidateSubmission, { flush: 'sync' })
 
   function abortSubmit(clear = false) {
@@ -215,7 +215,7 @@ export function useVideoJobCommands(deps: VideoJobCommandsDeps) {
       if (deps.videoStore.videoTask) {
         if (!videoRequestSettled(previousJob) || previousJob?.id !== deps.videoStore.videoTask.jobId) throw new Error('请先读取并核对旧视频任务')
         deps.videoStore.clearVideoTask()
-        await flushProfileWrites()
+        await flushVideoWrites()
       }
       if (deps.isDisposed() || !deps.isPageActive() || selection !== deps.getSelectionVersion()) return
       controller.signal.throwIfAborted()

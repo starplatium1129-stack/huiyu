@@ -1,3 +1,4 @@
+import { bestVideoModel, videoPromptCapabilities } from '../../application/studio/videoModels'
 import { computed, onBeforeUnmount, onMounted, onScopeDispose, ref, watch, onActivated, onDeactivated, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useStudioDockReceiver } from '@/components/workspace/useStudioDock'
@@ -5,8 +6,8 @@ import { resolveStudioDockVideoRecipe } from '@/components/workspace/studioDockV
 import { generationTask } from '@/utils/generationTask'
 import { useTrackedTask } from '@/composables/useTaskCenter'
 import {
-  fetchVideoJob, fetchVideoStatus, uploadVideoDriver, REFERENCE_VIDEO_MODEL, WAN_720_DURATION_LIMIT,
-  type DrivingInput, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoJob, type VideoModelStatus, type VideoStatusResponse, type WanResolution,
+  fetchVideoJob, fetchVideoStatus, uploadVideoDriver, WAN_720_DURATION_LIMIT,
+  type DrivingInput, type VideoAttention, type VideoDefaults, type VideoDriver, type VideoJob, type VideoStatusResponse, type WanResolution,
 } from '@/api/videoApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { classifySDError } from '@/utils/sdError'
@@ -140,18 +141,10 @@ export function useVideoWorkspace() {
     : activeModel.value)
   const modelNotice = ref('')
   const settingNotice = ref('')
-  function matchingModels(mode: StudioMode) {
-    return (status.value?.models ?? []).filter(model => model.executable
-      && (mode === 'shots' ? model.id === 'minimax-h3' : model.modes.includes(mode)))
-  }
-  function bestModel(candidates: VideoModelStatus[]) {
-    return candidates.find(model => model.available && !model.drivingInput)
-      ?? candidates.find(model => model.available)
-      ?? candidates.find(model => !model.drivingInput)
-      ?? candidates[0]
-  }
-  const readyAlternative = computed(() => bestModel(matchingModels(selectedMode.value)
-    .filter(model => model.available && model.id !== displayedModel.value?.id)))
+  const readyAlternative = computed(() => {
+    const model = bestVideoModel(status.value?.models ?? [], selectedMode.value, displayedModel.value?.id)
+    return model?.available ? model : undefined
+  })
   const h3 = useNativeH3Recipe(activeModel, videoAttention)
   const { choice: nativeH3Steps, lightVae: h3LightVae } = h3
   const { modes, aspectOptions, aspectSize, motionOptions, durationOptions, qualities, wan } =
@@ -169,11 +162,10 @@ export function useVideoWorkspace() {
     get: () => promptRecipes.value[recipeMode.value] ?? emptyRecipe,
     set: value => { promptRecipes.value = { ...promptRecipes.value, [recipeMode.value]: value } },
   })
-  const supportsGeneratedAudio = computed(() => activeModel.value?.supportsGeneratedAudio
-    ?? ['minimax-h3', REFERENCE_VIDEO_MODEL, 'ltx-2.3', 'ltx-2.5-distilled', 'kandinsky-6-lite-distill'].includes(selectedModelId.value))
-  const supportsDialogueAndMusic = computed(() => supportsGeneratedAudio.value && selectedModelId.value !== 'kandinsky-6-lite-distill')
-  const supportsNegative = computed(() => activeModel.value?.supportsNegative
-    ?? !['minimax-h3', REFERENCE_VIDEO_MODEL].includes(selectedModelId.value))
+  const capabilities = computed(() => videoPromptCapabilities(selectedModelId.value, activeModel.value))
+  const supportsGeneratedAudio = computed(() => capabilities.value.audio)
+  const supportsDialogueAndMusic = computed(() => capabilities.value.dialogueAndMusic)
+  const supportsNegative = computed(() => capabilities.value.negative)
   const promptContent = computed(() => hasVideoPromptContent(promptMode.value, promptRecipe.value, prompt.value))
   const promptSource = computed<VideoPromptSource>(() => ({
     prompt: prompt.value.trim(),
@@ -414,7 +406,7 @@ export function useVideoWorkspace() {
   function selectModelForMode() {
     const mode = selectedMode.value
     if (mode === 'shots' || activeModel.value?.modes.includes(mode) && activeModel.value.executable) return
-    const model = bestModel(matchingModels(mode))
+    const model = bestVideoModel(status.value?.models ?? [], mode)
     if (model) {
       selectedModelId.value = model.id
       modelNotice.value = `已切换到 ${model.label}。`

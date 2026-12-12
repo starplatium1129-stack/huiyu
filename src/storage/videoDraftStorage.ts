@@ -1,5 +1,6 @@
+import { VIDEO_CONTEXT_KEY, VIDEO_SHOTS_DRAFT_KEY, VIDEO_SHOTS_CONTEXT_KEY } from '@/utils/storageKeys'
 import { ref } from 'vue'
-import { profileDraftStorage, writeProfileDraft, confirmProfileKeys, hasPendingProfileWrites, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
+import { profileDraftStorage, writeProfileDraft, flushProfileWrites, confirmProfileKeys, hasPendingProfileWrites, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
 import { decodeVideoDraft } from './videoDraftCodec'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
 import { sameTempResultOwner, type TempResultOwner } from '@/utils/tempResult'
@@ -139,3 +140,22 @@ export function createVideoDraftStorage() {
   }
   return { issues, writeErrors, read, write, confirm, discard, exportOriginals, exportUnsaved, retryFailedWrites }
 }
+
+export function readVideoTaskHistory<T>(key: string, validate: (value: unknown) => value is T): { record: T | null; issue: string } {
+  try {
+    const raw = profileDraftStorage.getItem(key)
+    if (!raw) return { record: null, issue: '' }
+    const parsed: unknown = JSON.parse(raw)
+    if (!validate(parsed)) throw new Error('invalid')
+    return { record: parsed, issue: '' }
+  } catch { return { record: null, issue: '旧任务身份无法读取，记录已保留；请核对原任务，不能重复提交' } }
+}
+
+export function removeVideoTaskHistory(key: string): void {
+  try { profileDraftStorage.removeItem(key) } catch { /* 忽略 */ }
+}
+
+export const clearImageHandoff = () => writeProfileDraft(VIDEO_CONTEXT_KEY, null)
+export const confirmShotDraft = () => confirmProfileKeys([VIDEO_SHOTS_DRAFT_KEY], true)
+export const flushVideoWrites = () => flushProfileWrites()
+export const confirmShotHandoff = () => confirmProfileKeys([VIDEO_SHOTS_CONTEXT_KEY], true)

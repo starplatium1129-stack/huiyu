@@ -1,4 +1,4 @@
-import type { VideoCtxPayload, VideoDraftPayload, StagedScenarioAct, ShotsDraftPayload, ShotsDraftShot } from '@/stores/videoStore'
+import type { VideoCtxPayload, VideoDraftPayload, StagedScenarioAct, ShotsDraftPayload, ShotsDraftShot } from '@/types/videoDraft'
 import { readFirstFrameRequest, validVideoDriverName } from '@/application/studio/videoInputs'
 import type { FirstFrameRequest, VideoDriver } from '@/types/generation'
 import { readStoryOrigin } from '@/utils/artworkNavigation'

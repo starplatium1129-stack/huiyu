@@ -8,9 +8,9 @@ import { hasRuntimeTasks, isRuntimeTaskId } from '@/api/runtimeTasks'
 import { useVideoRequest, videoRequestSettled } from '@/composables/video/useVideoRequest'
 import { VIDEO_BATCH_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
-import { flushProfileWrites } from '@/platform/web/profileStorage'
+import { flushVideoWrites } from '@/storage/videoDraftStorage'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { useVideoStore, type ShotSubmissionRecord } from '@/stores/videoStore'
 import type { ShotDraft } from './shotListTypes'
 import type { ShotCastRef } from './useReferenceCards'
@@ -158,7 +158,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     showBatch(null); unboundTaskStatus.value = 'interrupted'
     const targets = shots.value.slice()
     const controller = new AbortController(), mediaSession = imageMediaSession()
-    const stopRuntime = onDesktopRuntime(() => { if (mediaSession !== imageMediaSession()) controller.abort(new Error('首帧连接已变化，请重新挂载后提交')) })
+    const stopRuntime = onRuntimeChange(() => { if (mediaSession !== imageMediaSession()) controller.abort(new Error('首帧连接已变化，请重新挂载后提交')) })
     batchError.value = ''
     ownsTrackedTask.value = true
     try {
@@ -171,7 +171,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       controller.signal.throwIfAborted()
       check()
       if (disposed || !pageActive || !ownsQueueView(operations.value, ticket)) return
-      if (videoStore.shotsBatch) { videoStore.clearShotsBatch(); await flushProfileWrites() }
+      if (videoStore.shotsBatch) { videoStore.clearShotsBatch(); await flushVideoWrites() }
       if (disposed || !pageActive || !ownsQueueView(operations.value, ticket)) return
       const value = await submission.submit(input, controller.signal, undefined, { tokens })
       if (!('shots' in value)) throw new Error('原分镜请求类型不符')

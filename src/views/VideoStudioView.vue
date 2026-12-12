@@ -52,7 +52,10 @@
       <p v-if="selectedMode === 'shots' && displayedModel && environmentState === 'missing'" class="video-toolbar-notice">
         {{ displayedModel.reason || '原生分镜批量需要已导入的 MiniMax H3 量化权重。' }}
       </p>
-      <p class="video-toolbar-notice" role="status">{{ modelNotice }}</p>
+      <p class="video-toolbar-notice" role="status">
+        {{ modelNotice }}
+        <span v-if="status?.incompatibleModelCount">已跳过 {{ status.incompatibleModelCount }} 个参数不兼容的视频模型。</span>
+      </p>
     </div>
     <VideoEnvironmentDrawer
       ref="environmentPanel"
@@ -144,12 +147,8 @@
 
         <section id="video-workbench" class="video-panel video-details-panel">
           <div class="video-panel-heading">
-            <h2>提示词工作台</h2>
+            <h2>{{ themeStyle === 'manga' ? '写下这一幕' : '镜头脚本' }}</h2>
           </div>
-
-          <VideoPromptWorkbench :key="promptMode" v-model="promptRecipe" :mode="promptMode"
-            :supports-audio="supportsGeneratedAudio" :supports-dialogue-and-music="supportsDialogueAndMusic"
-            :disabled="submitting" />
 
           <div id="video-brief" class="field video-brief">
             <div class="video-brief-heading">
@@ -172,6 +171,10 @@
               spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
             <small v-if="referenceInsertError && selectedMode === 'reference'" class="video-inline-message error" role="alert">{{ referenceInsertError }}</small>
           </div>
+
+          <VideoPromptWorkbench :key="promptMode" v-model="promptRecipe" :mode="promptMode"
+            :supports-audio="supportsGeneratedAudio" :supports-dialogue-and-music="supportsDialogueAndMusic"
+            :disabled="submitting" />
 
           <VideoPromptPreview :request="promptPreviewRequest" :model-label="activeModel?.label ?? ''" />
 
@@ -355,7 +358,9 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CornerFrame from '@/components/visual/CornerFrame.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
+import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 import { prefetchAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
+const { themeStyle } = useDesktopPreferences()
 const loadShotListEditor = () => import('@/components/video/ShotListEditor.vue')
 function prewarmShots() { prefetchAsyncPanel(loadShotListEditor, 'video:shots') }
 let stopShotsPrewarm = () => {}

@@ -1,3 +1,4 @@
+import { isReferenceSteps } from '@/application/studio/videoModels'
 import { engineParameters } from '../../../types/engine-manifest.mts'
 import { computed, shallowRef, ref, watch, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
 import { acceptVideoRequest, cancelVideoRequest } from '@/api/videoRequests'
@@ -25,7 +26,7 @@ export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>,
   const fourOnly = computed(() => needsFourSteps(attention?.value))
   const packed = computed(() => model.value?.family === 'minimax-h3' && model.value.turboSteps !== undefined)
   const supportsSteps = (steps: H3Steps) => steps === 2 ? !!model.value?.h3Dwd
-    : steps === 20 ? model.value?.h3StandardSteps === 20 : model.value?.turboSteps?.includes(steps) === true
+    : steps === 20 ? isReferenceSteps(model.value?.h3StandardSteps) : model.value?.turboSteps?.includes(steps) === true
   const defaultSteps = computed<H3Steps>(() => {
     if (fourOnly.value) return 4
     if (model.value?.h3Dwd) return 2
@@ -165,7 +166,7 @@ export const videoRequestSettled = (value: Result | null) => Boolean(value && va
 /** The submission journal owns admission; route selections only own presentation. */
 export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired?: (draft: TaskRequestDraft) => Promise<void>) {
   let lifetime = new AbortController()
-  let commandVersion = 0
+  let commandVersion = 0, readVersion = 0
   onDeactivated(() => lifetime.abort())
   onActivated(() => { if (lifetime.signal.aborted) lifetime = new AbortController() })
   onScopeDispose(() => lifetime.abort())
@@ -192,13 +193,20 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
     if (version !== commandVersion || request.value?.key !== owned.key) throw new DOMException('原视频读取已由新操作接管', 'AbortError')
     check(); assertRequestOwner(owned, hasRuntimeTasks())
   }
+  function keepTerminal(value: Result): Result | null {
+    const previous = verified.value
+    // Never suppress a fresh recovery warning or an explicitly resumed batch.
+    if (!previous || previous.id !== value.id || !videoRequestSettled(previous)
+      || previous.status === 'paused' || value.unknown || value.needsReview) return null
+    return ['queued', 'running', 'cancelling'].includes(value.status) ? previous : null
+  }
   async function accepted(value: Result, current: () => void) {
     current()
     // Re-observing an already-linked ID does not change the saved request.
     // The verified result should remain readable even if profile writes fail.
     if (request.value?.taskId === value.id) {
-      verified.value = value
-      return value
+      verified.value = keepTerminal(value) ?? value
+      return verified.value
     }
     const next = { ...request.value!, taskId: value.id }
     await writeRequestDraft(slot, next)
@@ -210,7 +218,10 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
   }
   function update(value: Result) {
     check()
-    if (request.value?.taskId === value.id) verified.value = value
+    if (request.value?.taskId !== value.id) return
+    if (keepTerminal(value)) return
+    readVersion++
+    verified.value = value
   }
   async function retire(owned: TaskRequestDraft, current: () => void) {
     current()
@@ -236,8 +247,11 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
     check()
     const owned = request.value
     if (!owned) return null
-    const observation = observeSignal(signal), version = commandVersion
-    const current = () => guard(owned, observation, version)
+    const observation = observeSignal(signal), version = commandVersion, read = ++readVersion
+    const current = () => {
+      guard(owned, observation, version)
+      if (read !== readVersion) throw new DOMException('已收到更新的视频状态', 'AbortError')
+    }
     try {
       current()
       return await accepted(await acceptVideoRequest(owned, { signal: observation, resume: true }), current)

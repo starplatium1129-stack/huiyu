@@ -3,7 +3,7 @@ import { uploadVideoImage,type VideoBatch,type VideoDefaults,type VideoQuality,t
 import { confirmAction } from '@/composables/useConfirm';
 import { artworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { useSceneStore } from '@/stores/sceneStore';
 import { useShotStoryboard } from './useShotStoryboard'
 import { computed,onActivated,onBeforeUnmount,onDeactivated,onMounted,ref,watch } from 'vue';
@@ -19,8 +19,7 @@ import { inferShotParams, useShotImport } from './useShotImport';
 import { useStudioDockReceiver } from '@/components/workspace/useStudioDock'
 import { resolveStudioDockVideoRecipe } from '@/components/workspace/studioDockVideoRecipe'
 import { useScenarioShotImport } from './useScenarioShotImport';
-import { VIDEO_SHOTS_DRAFT_KEY } from '@/utils/storageKeys';
-import { confirmProfileKeys } from '@/platform/web/profileStorage';
+import { confirmShotDraft } from '@/storage/videoDraftStorage';
 /** Owns workspace state and lifecycle; the view only binds presentation. */
 export function useShotWorkspace(props: {
     status: VideoStatusResponse | null;
@@ -75,7 +74,7 @@ export function useShotWorkspace(props: {
             shot.imageUrl = ''; shot.imageName = '';
         });
     }
-    const stopFramesRuntime = onDesktopRuntime(refreshFramesSession);
+    const stopFramesRuntime = onRuntimeChange(refreshFramesSession);
     watch(imageMediaSession, refreshFramesSession, { flush: 'sync' });
     onDeactivated(() => { invalidateFramePickers(); cancelFrameRequests(); });
     watch(() => [...shots.value], next => {
@@ -89,7 +88,7 @@ export function useShotWorkspace(props: {
     // ── 一键首帧（2026-08-23）：逐镜 Krea2 增强链路出图 → 上传受控文件 → 回填 ──
     const { firstFrameBusy, firstFrameProgress, generateFirstFrames } = useShotFirstFrames({
         shots, frameRequests,
-        persist: async () => { if (!persistShotsDraft()) throw new Error('首帧请求尚未保存，未提交生成。'); await confirmProfileKeys([VIDEO_SHOTS_DRAFT_KEY], true); },
+        persist: async () => { if (!persistShotsDraft()) throw new Error('首帧请求尚未保存，未提交生成。'); await confirmShotDraft(); },
         onError: (message) => { batchError.value = message; },
     });
     // ── 角色参考卡（Ref2VA）编排已下沉 useReferenceCards ─────────────────────
@@ -100,7 +99,7 @@ export function useShotWorkspace(props: {
         uploadVideoImage,
         confirmReferenceDraft: async () => {
             if (!persistShotsDraft()) throw new Error('参考图尚未写入草稿');
-            await confirmProfileKeys([VIDEO_SHOTS_DRAFT_KEY], true);
+            await confirmShotDraft();
         },
         onCardRemoved: index => { shots.value.forEach(shot => { shot.cast = removeCastSlot(shot.cast, index); }); },
     });
@@ -362,7 +361,7 @@ export function useShotWorkspace(props: {
                     if (shot.firstFrameRequest?.state !== 'pending') shot.firstFrameRequest = undefined;
                     attached = true;
                     if (!persistShotsDraft()) throw new Error('首帧已挂载，草稿尚未保存；请保留当前页面并重试保存。');
-                    await confirmProfileKeys([VIDEO_SHOTS_DRAFT_KEY], true);
+                    await confirmShotDraft();
                     if (sameSource() && workspaceCurrent(visit) && frameRequests.get(shot) === controller) batchError.value = '';
                 } finally {
                     // Page changes may release our unpublished image; a changed media session may not.
@@ -429,7 +428,7 @@ export function useShotWorkspace(props: {
             shots.value.push(shot);
             const inserted = shots.value.at(-1);
             if (!persistShotsDraft()) throw new Error('镜头已填入，但草稿尚未保存。请保持窗口打开并重试。');
-            await confirmProfileKeys([VIDEO_SHOTS_DRAFT_KEY], true);
+            await confirmShotDraft();
             if (admission.current() && workspaceCurrent(visit) && ctx.imageId) {
                 const index = inserted ? shots.value.indexOf(inserted) : -1;
                 if (index >= 0) void retryShotFrame(index);
@@ -491,7 +490,7 @@ export function useShotWorkspace(props: {
     async function openProjectImport() {
         try {
             if (!persistShotsDraft()) throw new Error('请先保存当前分镜草稿');
-            await confirmProfileKeys([VIDEO_SHOTS_DRAFT_KEY], true);
+            await confirmShotDraft();
             await router.push({ path: '/studio-projects', query: { import: 'storyboard' } });
         } catch (error) { batchError.value = error instanceof Error ? error.message : '分镜草稿交接失败'; }
     }

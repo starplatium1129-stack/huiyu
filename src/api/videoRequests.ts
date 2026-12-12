@@ -1,6 +1,8 @@
+import { isModelDuration, REFERENCE_VIDEO_MODEL, isReferenceSteps } from '../application/studio/videoModels'
+export { isVideoDuration } from '../application/studio/videoModels'
 import { isRecord } from '../utils/dataRecords.ts'
 import type {
-  VideoBatch, VideoBatchShot, VideoDefaults, VideoJob, VideoModelStatus, VideoQualityOption,
+  VideoBatch, VideoBatchShot, VideoDefaults, VideoJob, VideoQualityOption,
   VideoShotSize, VideoStoryboard, CreateVideoBatchInput, VideoQuality,
 } from './videoApi'
 import { ApiClientError } from './client'
@@ -36,10 +38,6 @@ export function isVideoCamera(value: unknown): value is VideoDefaults['camera'] 
 export function isVideoMotion(value: unknown): value is VideoDefaults['motion'] {
   return value === 'subtle' || value === 'natural' || value === 'expressive'
 }
-export function isVideoDuration(value: unknown): value is Exclude<VideoDefaults['duration'], 2> {
-  return value === 3 || value === 5 || value === 10 || value === 15
-}
-const isModelDuration = (value: unknown) => value === 2 || isVideoDuration(value)
 
 function isVideoJob(value: unknown): value is VideoJob & { metadata?: unknown } {
   if (!isRecord(value)) return false
@@ -66,33 +64,6 @@ function isVideoJob(value: unknown): value is VideoJob & { metadata?: unknown } 
     && isNullableText(value.code)
 }
 
-function isVideoModelStatus(value: unknown): value is VideoModelStatus {
-  if (!isRecord(value)) return false
-  return isNonEmptyText(value.id) && isText(value.label) && isText(value.family) && isText(value.tier)
-    && (value.engine === undefined || value.engine === 'sd-cpp')
-    && isText(value.summary) && typeof value.executable === 'boolean' && typeof value.available === 'boolean'
-    && isText(value.reason) && Array.isArray(value.modes)
-    && value.modes.every((mode: unknown) => ['text', 'image', 'first-last-frame', 'reference'].includes(String(mode)))
-    && (value.durations === undefined || Array.isArray(value.durations) && value.durations.length > 0 && value.durations.every(isModelDuration))
-    && (value.qualities === undefined || Array.isArray(value.qualities) && value.qualities.length > 0 && value.qualities.every(id => ['fast', 'standard', 'fine'].includes(id)))
-    && (value.supportsNegative === undefined || typeof value.supportsNegative === 'boolean')
-    && (value.supportsGeneratedAudio === undefined || typeof value.supportsGeneratedAudio === 'boolean')
-    && (value.turboSteps === undefined || ['minimax-h3', 'minimax-h3-ref2va', 'wan2.2-i2v-a14b-gguf'].includes(String(value.id))
-      && Array.isArray(value.turboSteps) && value.turboSteps.every(step => step === 4 || step === 8
-        || step === 2 && value.id === 'minimax-h3' && value.h3Dwd === true)
-      && new Set(value.turboSteps).size === value.turboSteps.length)
-    && (value.drivingInput === undefined || value.drivingInput === 'audio' || value.drivingInput === 'video')
-    && (value.attentionModes === undefined || Array.isArray(value.attentionModes) && value.attentionModes.length > 0
-      && value.attentionModes.every(mode => ['auto', 'sdpa', 'sage', 'flash2', 'h3-sol', 'h3-sla', 'h3-fused'].includes(mode)))
-    && (value.h3LightVae === undefined || ['minimax-h3', 'minimax-h3-ref2va'].includes(String(value.id)) && typeof value.h3LightVae === 'boolean')
-    && (value.h3StandardSteps === undefined || value.id === 'minimax-h3-ref2va' && value.h3StandardSteps === 20)
-    && (value.h3Dwd === undefined || value.id === 'minimax-h3' && typeof value.h3Dwd === 'boolean')
-    && (value.canvases == null || isRecord(value.canvases) && Object.values(value.canvases).every(size =>
-      Array.isArray(size) && size.length === 2 && size.every(n => Number.isSafeInteger(n) && n > 0)))
-    && Array.isArray(value.requirements) && value.requirements.every(isText)
-    && Array.isArray(value.missing) && value.missing.every(isText)
-}
-
 function isVideoQuality(value: unknown): value is VideoQualityOption {
   if (!isRecord(value)) return false
   return ['fast', 'standard', 'fine'].includes(String(value.id)) && isText(value.label) && isText(value.summary)
@@ -109,14 +80,14 @@ function isVideoDefaults(value: unknown): value is VideoDefaults {
     && ['fast', 'standard', 'fine'].includes(String(value.quality))
 }
 
-export function isVideoStatusResponse(value: unknown): boolean {
+export function isVideoStatusEnvelope(value: unknown): boolean {
   if (!isRecord(value)) return false
   return value.ok === true
     && (value.provider === undefined || value.provider === 'comfy' || value.provider === 'native')
     && typeof value.online === 'boolean'
     && isFiniteNumber(value.pending) && value.pending >= 0 && Number.isInteger(value.pending)
     && isFiniteNumber(value.maxPending) && value.maxPending > 0 && Number.isInteger(value.maxPending)
-    && Array.isArray(value.models) && value.models.every(isVideoModelStatus)
+    && Array.isArray(value.models)
     && Array.isArray(value.qualities) && value.qualities.every(isVideoQuality)
     && isVideoDefaults(value.defaults)
     && isRecord(value.t8) && typeof value.t8.available === 'boolean' && isText(value.t8.reason)
@@ -157,11 +128,16 @@ export function videoJobResponse(value: unknown, expectedId?: string): { ok: tru
     needsReview: job.needsReview === true || unknown || terminal && !upstreamSettled || job.status === 'succeeded' && !job.resultAvailable } }
 }
 
+// Match the native runner and checkpoint limits. An empty batch cannot finish.
+function isShotList(value: unknown): value is unknown[] {
+  return Array.isArray(value) && value.length > 0 && value.length <= 30
+}
+
 export function isVideoStoryboard(value: unknown): value is VideoStoryboard {
   if (!isRecord(value)) return false
   return isNonEmptyText(value.title) && isNonEmptyText(value.blueprintId) && isNonEmptyText(value.characterId)
     && Array.isArray(value.beats) && value.beats.every(isText)
-    && Array.isArray(value.shots) && value.shots.every((shot: unknown) => isRecord(shot)
+    && isShotList(value.shots) && value.shots.every((shot: unknown) => isRecord(shot)
       && isText(shot.prompt) && isNullableText(shot.dialogue)
       && (shot.shotSize === null || isVideoShotSize(shot.shotSize))
       && isVideoCamera(shot.camera)
@@ -200,7 +176,7 @@ function isVideoBatch(value: unknown): value is VideoBatch {
     && ['landscape', 'portrait', 'square'].includes(String(value.aspectRatio))
     && ['fast', 'standard', 'fine'].includes(String(value.quality))
     && (value.modelId === 'minimax-h3' && value.steps === 2 || value.steps === 4 || value.steps === 8
-      || value.modelId === 'minimax-h3-ref2va' && value.steps === 20)
+      || value.modelId === REFERENCE_VIDEO_MODEL && isReferenceSteps(value.steps))
     && typeof value.linkLastFrame === 'boolean'
     && isRecord(value.progress)
     && isFiniteNumber(value.progress.total) && value.progress.total >= 0 && Number.isInteger(value.progress.total)
@@ -208,7 +184,11 @@ function isVideoBatch(value: unknown): value is VideoBatch {
     && isFiniteNumber(value.progress.failed) && value.progress.failed >= 0 && Number.isInteger(value.progress.failed)
     && value.progress.succeeded + value.progress.failed <= value.progress.total
     && isFiniteNumber(value.createdAt) && value.createdAt > 0
-    && Array.isArray(value.shots) && value.shots.every(isVideoBatchShot)
+    && isShotList(value.shots) && value.shots.length === value.progress.total
+    && value.shots.every(isVideoBatchShot) && value.shots.every((shot, index) => shot.index === index + 1)
+    && value.shots.filter(shot => shot.status === 'succeeded').length === value.progress.succeeded
+    && value.shots.filter(shot => shot.status === 'failed').length === value.progress.failed
+    && (value.status !== 'done' || value.progress.succeeded === value.progress.total)
     && typeof value.concatAvailable === 'boolean'
     && isNullableText(value.concatUrl)
 }
@@ -331,9 +311,12 @@ function videoRetrySource(task: TaskRecord): VideoBatch['retrySource'] {
 }
 export function taskVideoBatch(task: TaskRecord): VideoBatch {
   const input = task.input
-  const entries = (Array.isArray(task.checkpoint?.shots) ? task.checkpoint.shots : input.shots || []) as unknown[]
+  const entries = task.checkpoint?.shots ?? input.shots
+  if (!isShotList(entries)) {
+    throw new ApiClientError('分镜列表为空或超出 30 镜，请在任务中心核对原任务。', { kind: 'invalid-response' })
+  }
   const shots = entries.map((value, position): VideoBatchShot => {
-    const item = record(value), shot = record(item.input)
+    const item = record(value), shot = record(item.input ?? item)
     const result = task.resultRefs.some(ref => ref.index === position)
     return { index: position + 1, status: result ? 'succeeded' : (text(item.status) || 'pending') as VideoBatchShot['status'],
       execution: videoJobExecution(task.provider, result ? 'succeeded' : text(item.status), item),
@@ -352,7 +335,8 @@ export function taskVideoBatch(task: TaskRecord): VideoBatch {
   const needsReview = unknown || task.resultState === 'unavailable' || terminal && !task.upstreamSettled
   return { id: task.taskId, retrySource: videoRetrySource(task), upstreamSettled: task.upstreamSettled, unknown, needsReview, status: task.status === 'succeeded' ? 'done' : task.status === 'cancelled' ? 'cancelled' : task.recoveryState !== 'normal' || task.status === 'failed' ? 'paused' : 'running',
     modelId: text(input.modelId), aspectRatio: text(input.aspectRatio) as VideoBatch['aspectRatio'], quality: text(input.quality) as VideoQuality,
-    steps: input.steps === 2 || input.steps === 4 ? input.steps : 8, linkLastFrame: input.linkLastFrame === true,
+    steps: input.modelId === REFERENCE_VIDEO_MODEL && isReferenceSteps(input.steps) ? input.steps
+      : input.steps === 2 || input.steps === 4 ? input.steps : 8, linkLastFrame: input.linkLastFrame === true,
     progress: { total: shots.length, succeeded: shots.filter(shot => shot.status === 'succeeded').length, failed: shots.filter(shot => shot.status === 'failed').length },
     createdAt: task.createdAt, shots, concatStage, concatAvailable, concatUrl: concatAvailable ? runtimeResultPath(task, shots.length) : null }
 }

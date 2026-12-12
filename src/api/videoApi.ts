@@ -1,25 +1,21 @@
 import { apiClient } from './client'
-import type { VideoInputMode, VideoPromptPreview, VideoPromptPreviewRequest } from '../../types/videoPrompt'
+import type { VideoPromptPreview, VideoPromptPreviewRequest } from '../../types/videoPrompt'
 import { validVideoDriverName } from '@/application/studio/videoInputs'
 import type { DrivingInput } from '@/types/generation'
 export type { DrivingInput, VideoDriver } from '@/types/generation'
 import { isRuntimeTaskId, cancelRuntimeTask, actOnRuntimeTask } from './runtimeTasks'
 import {
   taskVideoJob, readRuntimeVideoJob, taskVideoBatch, readRuntimeVideoBatch, videoBatchResponse, videoJobResponse,
-  isVideoStatusResponse, isVideoStoryboard,
+  isVideoStatusEnvelope, isVideoStoryboard,
 } from './videoRequests'
 
-export type VideoMode = VideoInputMode
-export const REFERENCE_VIDEO_MODEL = 'minimax-h3-ref2va'
-export const WAN_A14B_VIDEO_MODEL = 'wan2.2-i2v-a14b-gguf'
+import { readVideoModels } from '../application/studio/videoModels'
+import type { VideoModelStatus, VideoDefaults, VideoQuality, VideoAttention, H3Steps } from '../types/videoModels'
+export { REFERENCE_VIDEO_MODEL, WAN_A14B_VIDEO_MODEL } from '../application/studio/videoModels'
+export type { VideoMode, VideoDefaults, VideoModelStatus, VideoAttention, VideoQuality, H3Steps, H3StepChoice, WanResolution } from '../types/videoModels'
 export const WAN_720_MAX_SECONDS = 3
 export const WAN_720_DURATION_LIMIT = '720p 支持 2 或 3 秒，5 秒请选择 480p。'
-export type WanResolution = 480 | 720
 type VideoJobStatus = 'queued' | 'running' | 'cancelling' | 'succeeded' | 'failed' | 'cancelled'
-export type VideoQuality = 'fast' | 'standard' | 'fine'
-export type VideoAttention = 'auto' | 'sdpa' | 'sage' | 'flash2' | 'h3-sol' | 'h3-sla' | 'h3-fused'
-export type H3Steps = 2 | 4 | 8 | 20
-export type H3StepChoice = 'auto' | H3Steps
 export type H3Decoder = 'dwd' | 'lightvae' | 'original'
 
 export interface VideoQualityOption {
@@ -29,43 +25,6 @@ export interface VideoQualityOption {
   sizes: Record<string, string>
 }
 
-export interface VideoModelStatus {
-  id: string
-  engine?: 'sd-cpp'
-  label: string
-  family: string
-  tier: string
-  summary: string
-  executable: boolean
-  available: boolean
-  reason: string
-  modes: VideoMode[]
-  durations?: VideoDefaults['duration'][]
-  qualities?: VideoQuality[]
-  supportsNegative?: boolean
-  supportsGeneratedAudio?: boolean
-  drivingInput?: DrivingInput
-  attentionModes?: VideoAttention[]
-  turboSteps?: (2 | 4 | 8)[]
-  h3LightVae?: boolean
-  h3Dwd?: boolean
-  h3StandardSteps?: 20
-  defaults?: { steps?: H3Steps }
-  canvases?: Record<string, [number, number]> | null
-  requirements: string[]
-  missing: string[]
-}
-
-export interface VideoDefaults {
-  modelId: string
-  aspectRatio: 'landscape' | 'portrait' | 'square' | 'original'
-  /** H3 额外支持 10s/15s 长镜（训练区间 124–362 帧，16GB 真机已验证）。 */
-  duration: 2 | 3 | 5 | 10 | 15
-  camera: 'still' | 'push' | 'pull' | 'pan' | 'orbit'
-  motion: 'subtle' | 'natural' | 'expressive'
-  quality: VideoQuality
-}
-
 export interface VideoStatusResponse {
   ok: true
   provider?: 'comfy' | 'native'
@@ -73,6 +32,7 @@ export interface VideoStatusResponse {
   pending: number
   maxPending: number
   models: VideoModelStatus[]
+  incompatibleModelCount?: number
   qualities: VideoQualityOption[]
   defaults: VideoDefaults
   /** T8 双时钟加速路径状态（降级时前端应展示提示）。 */
@@ -123,12 +83,12 @@ export interface VideoImageUploadResponse {
 
 export function fetchVideoStatus(signal?: AbortSignal, modelId?: string): Promise<VideoStatusResponse> {
   const query = modelId ? '?' + new URLSearchParams({ modelId }).toString() : ''
-  return apiClient.request<VideoStatusResponse>('/api/video/status' + query, {
+  return apiClient.request<Omit<VideoStatusResponse, 'models' | 'incompatibleModelCount'> & { models: unknown[] }>('/api/video/status' + query, {
     cache: 'no-store',
     signal,
     timeoutMs: 8_000,
-    validate: isVideoStatusResponse,
-  })
+    validate: isVideoStatusEnvelope,
+  }).then(status => ({ ...status, ...readVideoModels(status.models) }))
 }
 
 export function previewVideoPrompt(body: VideoPromptPreviewRequest, signal: AbortSignal): Promise<VideoPromptPreview> {
