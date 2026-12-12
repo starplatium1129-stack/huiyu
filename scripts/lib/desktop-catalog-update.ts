@@ -9,6 +9,12 @@ import * as delivery from './delivery-paths.ts';
 const CATALOG_FILES = ['catalog.sqlite', 'catalog.sqlite-wal', 'catalog.sqlite-shm', 'catalog.identity.json'];
 const PIN_FILES = ['data/prompt-pinned-scenes.json', 'data/prompt-pinned-scenes.json.br', 'data/prompt-pinned-scenes.json.gz'];
 
+// Current installs split Resources and Engine. Legacy gateway installs keep
+// both the bundled data and the executable in the same directory.
+function engineRoot(app: string) {
+  return path.basename(app) === 'Resources' ? path.join(path.dirname(app), 'Engine') : app;
+}
+
 /** Explicitly adopt the bundled project snapshot after the user opts in.
  * Keep the whole old SQLite authority, including history and WAL, for recovery. */
 function adoptProjectCatalog(app: string, runtime: string, evidence: string, incoming: string, recordCount: number) {
@@ -33,7 +39,7 @@ function adoptProjectCatalog(app: string, runtime: string, evidence: string, inc
     .find((record: { kind: string; id: string }) => record.kind === 'document' && record.id === 'prompt-pinned-scenes');
   if (!snapshotPin || !isDeepStrictEqual(currentPin, snapshotPin.data)) throw Error('CATALOG_ADOPT_INVALID: 项目定稿基线与内容快照不一致');
   const run = (root: string, runtimeRoot: string, command: string, args: string[] = []) => {
-    const result = JSON.parse(execFileSync(path.join(app, 'huiyu-runtime.exe'),
+    const result = JSON.parse(execFileSync(path.join(engineRoot(app), 'huiyu-runtime.exe'),
       ['catalog', command, '--root', root, '--seed-root', app, '--runtime-root', runtimeRoot, ...args],
       { encoding: 'utf8', windowsHide: true, timeout: 120_000, maxBuffer: 64 * 1024 * 1024 }));
     if (result.ok !== true) throw Error(`内容库${command}失败：${JSON.stringify(result)}`);
@@ -109,8 +115,7 @@ function pinsAlreadyInstalled(app: string, content: string) {
 
 function isLocalBuild(app: string) {
   try {
-    const engine = path.basename(app) === 'Resources' ? path.join(path.dirname(app), 'Engine') : app;
-    return delivery.readJson(engine, 'rust-runtime-build.json').value.buildProfile === 'desktop-local';
+    return delivery.readJson(engineRoot(app), 'rust-runtime-build.json').value.buildProfile === 'desktop-local';
   } catch {
     return false;
   }
@@ -127,7 +132,7 @@ function updateCatalog(app: string, runtime: string, adopt = false) {
   const bundled = JSON.stringify({ version: 1, records, retired: source.retired });
   const content = path.join(runtime, 'content');
   const run = (command: string, args: string[] = [], source = content) => {
-    const result = JSON.parse(execFileSync(path.join(app, 'huiyu-runtime.exe'),
+    const result = JSON.parse(execFileSync(path.join(engineRoot(app), 'huiyu-runtime.exe'),
       ['catalog', command, '--root', source, '--seed-root', app, '--runtime-root', runtime, ...args],
       { encoding: 'utf8', windowsHide: true, timeout: 120_000, maxBuffer: 64 * 1024 * 1024 }));
     if (result.ok !== true) throw Error(`内容库${command}失败：${JSON.stringify(result)}`);
