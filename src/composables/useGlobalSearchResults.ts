@@ -7,7 +7,7 @@ import { useFocusTrap } from '@/composables/useFocusTrap'
 import { useGlobalSearchRequest, type SearchOpenSource } from '@/router/navigationRequests'
 import { useToast } from '@/composables/useToast'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { artworkTimestamp } from '@/application/artwork/artworkRepository'
 import type { ArtworkSearchSummary } from '@/types/artwork'
@@ -163,7 +163,7 @@ function useGlobalSearchWorks(open: Readonly<Ref<boolean>>, query: Readonly<Ref<
   }
 
   const source = shallowRef(imageMediaSession())
-  const stopRuntime = onDesktopRuntime(() => { source.value = imageMediaSession() })
+  const stopRuntime = onRuntimeChange(() => { source.value = imageMediaSession() })
   watch(imageMediaSession, session => { source.value = session }, { flush: 'sync' })
   watch([open, query, source], loadWorks, { flush: 'sync' })
   onScopeDispose(() => { stopRuntime(); resetWorks() })

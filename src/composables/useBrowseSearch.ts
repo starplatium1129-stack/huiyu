@@ -1,7 +1,7 @@
 import { onActivated, onDeactivated, onScopeDispose, readonly, ref, watch } from 'vue'
 
 /** Echo typing immediately; settle catalog work, but restore navigation and clears now. */
-export function useBrowseSearch(initial = '') {
+export function useBrowseSearch(initial = '', delayMs = 150) {
   const query = ref(initial)
   const settledQuery = ref(initial)
   let pending: ReturnType<typeof setTimeout> | undefined
@@ -12,7 +12,7 @@ export function useBrowseSearch(initial = '') {
     pending = setTimeout(() => {
       pending = undefined
       settledQuery.value = value
-    }, 150)
+    }, delayMs)
   }, { flush: 'sync' })
   function restoreQuery(value: string) {
     query.value = value

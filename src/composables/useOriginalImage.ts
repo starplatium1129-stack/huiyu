@@ -1,6 +1,6 @@
 import { onActivated, onDeactivated, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { createImageReadSlot } from '@/utils/imageMedia'
@@ -75,7 +75,7 @@ export function useOriginalImage() {
     release(); session.value = next
     if (hadOriginal) error.value = '图片连接已变化，请重新读取原图。'
   }
-  const stopRuntime = onDesktopRuntime(refreshSession)
+  const stopRuntime = onRuntimeChange(refreshSession)
   watch(runtimeResourceIdentity, refreshSession, { flush: 'sync' })
   onDeactivated(() => { attached = false; release() })
   onActivated(() => { attached = true })

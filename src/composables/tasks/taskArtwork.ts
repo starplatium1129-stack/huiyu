@@ -2,7 +2,7 @@ import type { ArtworkRecord } from '@/types/artwork'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { saveTaskResult } from '@/application/artwork/saveTaskResult'
 import { fetchRuntimeResult, getRuntimeTask, markRuntimeTask, runtimeResultPath } from '@/api/runtimeTasks'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 
 export async function archiveTaskResult(taskId: string, index = 0, repository: ArtworkRepository = artworkRepository, signal?: AbortSignal) {
@@ -12,7 +12,7 @@ export async function archiveTaskResult(taskId: string, index = 0, repository: A
     if (repository !== artworkRepository || imageMediaSession() !== expected)
       controller.abort(new Error('作品库或任务会话已变化，请回到原工作区核对入册'))
   }
-  const stopRuntime = onDesktopRuntime(checkOwner)
+  const stopRuntime = onRuntimeChange(checkOwner)
   const check = () => {
     checkOwner()
     requestSignal.throwIfAborted()

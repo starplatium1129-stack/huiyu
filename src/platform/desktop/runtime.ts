@@ -1,35 +1,21 @@
 import { configureApiTransport, type FetchImplementation } from '../../api/client.ts'
 import { setRuntimeOrigin, setRuntimeFetch, resolveRuntimeUrl } from '../runtimeUrl.ts'
 import { readDesktopBootstrap } from './bootstrap.ts'
-import type { DesktopBootstrap } from '../../../types/desktop-bootstrap.ts'
 import { hostApi } from './hostApi.ts'
 import { observeWindowVisibility } from '../windowVisibility'
 import { COMPANION_TASK_DRAFT_PREFIX } from '../../utils/storageKeys.ts'
 import type { TaskSummary } from '../../../types/tasks'
 
-export type DesktopConnectionState = { connection: 'starting' | 'ready' | 'unavailable'; bootstrap: DesktopBootstrap | null }
-let state: DesktopConnectionState = { connection: 'starting', bootstrap: null }
-const listeners = new Set<(state: DesktopConnectionState) => void>()
+import { state, clearRuntimeListeners, publish, desktopRuntimeIdentity, getDesktopRuntime, onDesktopRuntime } from './connection.ts'
+export { desktopRuntimeIdentity, getDesktopRuntime, onDesktopRuntime, type DesktopConnectionState } from './connection.ts'
 let refreshPending: Promise<void> | null = null
 let refreshSequence = 0
 let epochController = new AbortController()
 let runtimeSetup: { stop: () => void; ready: Promise<void> } | undefined
-export function getDesktopRuntime(): DesktopConnectionState { return state }
-export function desktopRuntimeIdentity(bootstrap = state.bootstrap): string {
-  const runtime = bootstrap?.runtime, workspace = runtime?.workspace
-  return JSON.stringify([bootstrap?.sourceProfileId, runtime?.origin, runtime?.runtimeEpoch,
-    workspace?.workspaceId, workspace?.principalId, workspace?.runtimeEpoch, workspace?.generation])
-}
 export function getDesktopWindowRole() {
   const label = state.bootstrap?.windowRole ?? hostApi()?.window.getCurrentWindow().label
   if (label === 'atelier' || label === 'companion' || label === 'companion-chat') return label
 }
-export function onDesktopRuntime(listener: (value: DesktopConnectionState) => void): () => void {
-  listeners.add(listener); listener(state)
-  return () => listeners.delete(listener)
-}
-function publish(next: DesktopConnectionState) { state = next; for (const listener of listeners) listener(state) }
-
 export const desktopRuntimeFetch: FetchImplementation = async (input, init = {}) => {
   const bootstrap = state.bootstrap
   if (!bootstrap?.runtime || state.connection !== 'ready') throw new Error('本地运行时尚未连接')
@@ -150,7 +136,7 @@ export function initializeDesktopRuntime() {
     // A pending host handshake belongs to this lifetime, not a later initialization.
     refreshSequence++; refreshPending = null
     clearTimeout(timer); stopVisibility(); stopRenewal()
-    unlisten.splice(0).forEach(remove => remove()); epochController.abort(); listeners.clear()
+    unlisten.splice(0).forEach(remove => remove()); epochController.abort(); clearRuntimeListeners()
   }
   runtimeSetup = { stop, ready }
   return runtimeSetup

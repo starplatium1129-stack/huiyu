@@ -54,7 +54,7 @@ import { characterArtApi } from '@/api/characterArtApi'
 import { characterArtManifest, characterArtEntry } from '@/platform/characterArtState'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
 function useCharacterArtManager(initialId: () => string | undefined) {
@@ -90,7 +90,7 @@ function useCharacterArtManager(initialId: () => string | undefined) {
     ready.value = false; fileReady.value = false; feedback.value = ''
     error.value = '连接已变化，请重新读取并重新选择图片；原候选仍保留，已发出的保存需回到原来源核对'
   }
-  const stopRuntime = onDesktopRuntime(syncSource)
+  const stopRuntime = onRuntimeChange(syncSource)
   const stopResource = watch(runtimeResourceIdentity, syncSource, { flush: 'sync' })
 
   function discard() {

@@ -1,4 +1,4 @@
-import { desktopRuntimeIdentity, getDesktopRuntime } from './desktop/runtime'
+import { desktopRuntimeIdentity, getDesktopRuntime } from './desktop/connection'
 import { runtimeResourceIdentity } from './runtimeUrl'
 
 /** Media admission and reading share the complete session; Web reads remain valid. */

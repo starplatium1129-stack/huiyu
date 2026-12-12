@@ -106,9 +106,11 @@ function writeTempResult(record: TempResultRecord): boolean {
   }
 }
 
+export const confirmTempResult = () => confirmProfileKeys([TEMP_RESULT_KEY], true)
+
 export async function writeTempResultDurable(record: TempResultRecord): Promise<void> {
   if (!writeTempResult(record)) throw new Error('临时成片身份未写入，入册尚未提交；请检查空间与2MiB工作区正文限制后重试')
-  await confirmProfileKeys([TEMP_RESULT_KEY], true)
+  await confirmTempResult()
 }
 
 export function clearTempResult(): boolean {

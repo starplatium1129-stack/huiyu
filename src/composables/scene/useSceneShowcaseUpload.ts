@@ -13,7 +13,7 @@ import { confirmAction } from '@/composables/useConfirm'
 import { useHomeHeroes, type HeroEntry } from '@/composables/useHomeHeroes'
 import { useShowcaseAssets } from './useShowcaseAssets'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { catalogShowcaseId } from '@/utils/showcaseManifest'
 
@@ -178,7 +178,7 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
     showcaseError.value = true
     showcaseFeedback.value = '连接已变化，请重新选择目标和图片；已发出的保存需回到原来源核对'
   }
-  const stopRuntime = onDesktopRuntime(syncSource)
+  const stopRuntime = onRuntimeChange(syncSource)
   const stopResource = watch(runtimeResourceIdentity, syncSource, { flush: 'sync' })
   let heroRequest: AbortController | undefined
   let uploadRequest: AbortController | undefined
