@@ -60,6 +60,7 @@ pub(super) async fn wait(
     let mut pending = ids(context)?;
     while !pending.is_empty() {
         runtime.check_running()?;
+        let mut settled = runtime.settled.subscribe();
         let mut unfinished = Vec::new();
         for id in pending {
             let dependency = lookup(storage, principal, id).await?;
@@ -82,10 +83,8 @@ pub(super) async fn wait(
         }
         pending = unfinished;
         if !pending.is_empty() {
-            tokio::select! {
-                _ = runtime.shutdown.cancelled() => return Err(ApiError::new(503,"TASK_RUNTIME_CLOSED","任务调度已停止")),
-                _ = tokio::time::sleep(std::time::Duration::from_secs(2)) => {}
-            }
+            let keys: Vec<_> = pending.iter().map(|id| identity(storage, id)).collect();
+            runtime.wait_for_settlement(&mut settled, |key| keys.iter().any(|k| k == key)).await?;
         }
         let current = TaskRuntime::get(storage, principal, &task.task_id).await?;
         if current.cancel_requested_at.is_some() || current.upstream_settled {

@@ -1,64 +1,14 @@
 use super::*;
 use std::{
-    collections::VecDeque,
     path::{Path, PathBuf},
     sync::Mutex as SyncMutex,
 };
 
 pub(crate) const MAX_PENDING: usize = 64;
 
-#[derive(Clone)]
-struct Entry {
-    id: String,
-    model: String,
-    sequence: u64,
-    keyframe: bool,
-}
-
-#[derive(Default)]
-struct Schedule {
-    waiting: VecDeque<Entry>,
-    active: Option<Entry>,
-    previous: Option<String>,
-    resident: Option<String>,
-    sequence: u64,
-    group_through: Option<u64>,
-    paused: bool,
-}
-
-impl Schedule {
-    fn next(&self) -> Option<usize> {
-        self.waiting.front()?;
-        let Some(previous) = &self.previous else {
-            return Some(self.waiting.iter().position(|e| e.keyframe).unwrap_or(0));
-        };
-        let Some(other) = self.waiting.iter().position(|e| &e.model != previous) else {
-            return Some(0);
-        };
-        let through = self.group_through.unwrap_or(u64::MAX);
-        Some(
-            self.waiting
-                .iter()
-                .position(|e| &e.model == previous && e.sequence <= through)
-                .unwrap_or(other),
-        )
-    }
-
-    fn select(&mut self, index: usize) -> Option<Entry> {
-        let entry = self.waiting.remove(index)?;
-        if self.previous.as_ref() != Some(&entry.model) {
-            self.previous = Some(entry.model.clone());
-            self.group_through = None;
-        } else if self.waiting.iter().any(|e| e.model != entry.model) {
-            // Drain the whole already-admitted group. Later arrivals cannot
-            // continually extend it in front of the oldest different model.
-            self.group_through.get_or_insert(self.sequence);
-        } else {
-            self.group_through = None;
-        }
-        Some(entry)
-    }
-}
+mod schedule;
+use schedule::{Entry, Schedule};
+use huiyu_core::scheduling::TaskPriority;
 
 pub(super) struct Queue {
     state: SyncMutex<Schedule>,
@@ -89,18 +39,21 @@ impl Queue {
         }))
     }
 
-    pub fn enqueue(self: &Arc<Self>, id: &str, input: &Value) -> Ticket {
+    pub fn enqueue(self: &Arc<Self>, id: &str, input: &Value, priority: TaskPriority) -> Ticket {
         let mut state = self.state.lock().unwrap_or_else(|error| error.into_inner());
-        state.sequence = state.sequence.saturating_add(1);
-        let sequence = state.sequence;
         state.waiting.push_back(Entry {
             id: id.into(),
             model: model(input).into(),
-            sequence,
+            priority,
             keyframe: input["family"] == "keyframe",
+            queued: std::time::Instant::now(),
+            bypassed: 0,
         });
+        let dispatchable = !state.paused && state.active.is_none();
         drop(state);
-        self.changed.notify_waiters();
+        if dispatchable {
+            self.changed.notify_waiters();
+        }
         Ticket {
             queue: self.clone(),
             id: id.into(),
@@ -108,15 +61,8 @@ impl Queue {
     }
 
     pub fn order(&self) -> Vec<String> {
-        let state = self.state.lock().unwrap_or_else(|error| error.into_inner());
-        let mut ids: Vec<_> = state.active.iter().map(|e| e.id.clone()).collect();
-        let mut pending = Schedule {
-            waiting: state.waiting.clone(),
-            previous: state.previous.clone(),
-            sequence: state.sequence,
-            group_through: state.group_through,
-            ..Schedule::default()
-        };
+        let mut pending = self.state.lock().unwrap_or_else(|error| error.into_inner()).clone();
+        let mut ids: Vec<_> = pending.active.take().into_iter().map(|e| e.id).collect();
         while let Some(entry) = pending.next().and_then(|index| pending.select(index)) {
             ids.push(entry.id);
         }
@@ -125,9 +71,9 @@ impl Queue {
 
     pub fn resident(&self, model: Option<String>) {
         let mut state = self.state.lock().unwrap_or_else(|error| error.into_inner());
-        if model.is_none() && state.active.is_none() && state.waiting.is_empty() {
-            state.previous = None;
-            state.group_through = None;
+        if state.active.is_none() && state.waiting.is_empty() {
+            state.previous.clone_from(&model);
+            state.streak = 0;
         }
         state.resident = model;
     }
@@ -137,7 +83,15 @@ impl Queue {
 
     pub fn snapshot(&self, blocked: bool) -> Value {
         let state = self.state.lock().unwrap_or_else(|error| error.into_inner());
+        let next = state.next().map(|i| &state.waiting[i]);
         json!({"concurrency":1,"paused":state.paused,"blocked":blocked,"waiting":state.waiting.len(),
+            "nextModel":next.map(|e| &e.model),
+            "nextPriority":next.map(|e| e.priority),
+            "oldestWaitMs":state.waiting.front().map(|e| e.queued.elapsed().as_millis()),
+            "lastWaitMs":state.last_wait_ms,
+            "lastRunMs":state.last_run_ms,
+            "slotWaitMs":state.selected.map(|at| at.elapsed().as_millis()),
+            "activeRunMs":state.started.map(|at| at.elapsed().as_millis()),
             "residentModel":state.resident,"activeModel":state.active.as_ref().map(|entry| &entry.model)})
     }
 
@@ -176,6 +130,7 @@ impl Ticket {
     pub async fn acquire(
         &self,
         engine: &Engine,
+        execution: &Execution,
         token: &CancellationToken,
     ) -> Result<OwnedSemaphorePermit> {
         loop {
@@ -196,6 +151,7 @@ impl Ticket {
                     && state.waiting.get(index).is_some_and(|entry| entry.id == self.id)
                     && let Some(entry) = state.select(index)
                 {
+                    state.selected = Some(std::time::Instant::now());
                     state.active = Some(entry);
                     break;
                 }
@@ -205,10 +161,23 @@ impl Ticket {
                 _ = notified => {}
             }
         }
+        // Only the selected job can supersede a warm-up. Later arrivals,
+        // paused tickets and unmet dependencies must not cancel its handoff.
+        if !token.is_cancelled() && let Execution::Native(plan) = execution {
+            engine.align_prewarm(plan, token).await?;
+        }
         tokio::select! {
             biased;
             _ = token.cancelled() => Err(closed()),
-            slot = engine.slot.clone().acquire_owned() => slot.map_err(|_| worker::release_error()),
+            slot = engine.slot.clone().acquire_owned() => {
+                let permit = slot.map_err(|_| worker::release_error())?;
+                let mut state = self.queue.state.lock().unwrap_or_else(|error| error.into_inner());
+                let now = std::time::Instant::now();
+                state.last_wait_ms = state.active.as_ref().map(|e| now.duration_since(e.queued).as_millis());
+                state.selected = None;
+                state.started = Some(now);
+                Ok(permit)
+            },
         }
     }
 }
@@ -221,16 +190,23 @@ impl Drop for Ticket {
             .as_ref()
             .is_some_and(|entry| entry.id == self.id)
         {
+            if let Some(started) = state.started.take() {
+                state.last_run_ms = Some(started.elapsed().as_millis());
+            }
+            state.selected = None;
             state.active = None;
             if state.waiting.is_empty() && state.resident.is_none() {
                 state.previous = None;
-                state.group_through = None;
+                state.streak = 0;
             }
         } else {
             state.waiting.retain(|entry| entry.id != self.id);
         }
+        let dispatchable = !state.paused && state.active.is_none() && !state.waiting.is_empty();
         drop(state);
-        self.queue.changed.notify_waiters();
+        if dispatchable {
+            self.queue.changed.notify_waiters();
+        }
     }
 }
 
@@ -248,8 +224,8 @@ mod tests {
             pause_file: PathBuf::new(),
         });
         let result = catch_unwind(AssertUnwindSafe(|| {
-            let _waiting = queue.enqueue("waiting", &Value::Null);
-            let _active = queue.enqueue("active", &json!({"family": "keyframe"}));
+            let _waiting = queue.enqueue("waiting", &Value::Null, TaskPriority::Foreground);
+            let _active = queue.enqueue("active", &json!({"family": "keyframe"}), TaskPriority::Foreground);
             let mut state = queue.state.lock().unwrap_or_else(|error| error.into_inner());
             state.active = state.next().and_then(|index| state.select(index));
             assert_eq!(
@@ -265,7 +241,7 @@ mod tests {
         );
         assert!(queue.state.is_poisoned());
         assert!(queue.order().is_empty());
-        let retry = queue.enqueue("retry", &Value::Null);
+        let retry = queue.enqueue("retry", &Value::Null, TaskPriority::Foreground);
         assert_eq!(queue.order(), ["retry"]);
         drop(retry);
         assert!(queue.order().is_empty());

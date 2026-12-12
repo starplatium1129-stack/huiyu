@@ -122,15 +122,7 @@ pub(super) async fn save(
         ("id", json!(id)),
         ("image_id", json!(alias)),
         ("timestamp", json!(task.created_at)),
-        (
-            "engine",
-            json!(match task.kind {
-                TaskKind::Creative => "krea2",
-                TaskKind::Qwen => "qwen-image",
-                TaskKind::Moss => "moss-image",
-                _ => "anima",
-            }),
-        ),
+        ("engine", json!(providers::batch_engine(task.kind))),
         ("provider", json!(task.provider)),
         ("taskId", json!(task.task_id)),
         ("outputIndex", json!(0)),

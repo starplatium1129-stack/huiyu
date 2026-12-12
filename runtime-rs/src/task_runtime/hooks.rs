@@ -10,7 +10,7 @@ pub(super) struct Hooks {
     pub id: String,
 }
 impl ExecutionHooks for Hooks {
-    fn ready_to_queue(&self) -> BoxFuture<'_, Result<()>> {
+    fn ready_to_queue(&self) -> BoxFuture<'_, Result<huiyu_core::scheduling::TaskPriority>> {
         Box::pin(async move {
             let runtime = self.runtime.upgrade().ok_or_else(|| {
                 ApiError::new(503, "TASK_RUNTIME_CLOSED", "任务调度已停止")
@@ -22,7 +22,7 @@ impl ExecutionHooks for Hooks {
             {
                 return Err(ApiError::new(499, "CANCELLED", "排队任务已取消"));
             }
-            Ok(())
+            Ok(task.priority())
         })
     }
     fn observation_changed(&self) {

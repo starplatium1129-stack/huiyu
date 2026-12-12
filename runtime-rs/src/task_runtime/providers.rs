@@ -24,6 +24,29 @@ impl From<TaskKind> for ProviderRoute {
     }
 }
 
+// Only these image tasks can be created from a drawing batch snapshot.
+// Old SD plans did not carry an engine and use the Anima fallback.
+const BATCH_IMAGES: [TaskKind; 4] = [
+    TaskKind::Anima,
+    TaskKind::Creative,
+    TaskKind::Qwen,
+    TaskKind::Moss,
+];
+
+pub(super) fn batch_kind(engine: Option<&str>) -> TaskKind {
+    BATCH_IMAGES
+        .into_iter()
+        .find(|&kind| matches!(ProviderRoute::from(kind), ProviderRoute::Image(id) if Some(id) == engine))
+        .unwrap_or(TaskKind::Anima)
+}
+
+pub(super) fn batch_engine(kind: TaskKind) -> &'static str {
+    match ProviderRoute::from(kind) {
+        ProviderRoute::Image(id) if BATCH_IMAGES.contains(&kind) => id,
+        _ => "anima",
+    }
+}
+
 pub(super) enum Preparation {
     Generation(crate::generation::Prepared),
     Image(crate::images::Prepared),

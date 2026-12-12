@@ -36,6 +36,7 @@
         </div>
       </section>
 
+      <GpuQueueStatus v-if="desktop && active" />
       <CompanionQqPanel v-if="desktop" :active="active" />
       <CompanionWeChatPanel v-if="desktop" :active="active" />
 
@@ -119,6 +120,7 @@ import { computed, type Ref } from 'vue'
 import SchemaFormRenderer from '@/components/schema-ui/SchemaFormRenderer.vue'
 import { voiceProfileFieldSchema } from './voiceProfileFields'
 import type { UiFormValues } from '../../../types/uiSchema'
+import GpuQueueStatus from './GpuQueueStatus.vue'
 import CompanionQqPanel from './CompanionQqPanel.vue'
 import CompanionWeChatPanel from './CompanionWeChatPanel.vue'
 import { isDesktopHost } from '@/platform/initializePlatform'

@@ -1,3 +1,4 @@
+import { gpuQueue, type GpuQueue } from './gpuQueue'
 import { isRecord as object } from '../utils/dataRecords.ts'
 import { apiClient } from './client'
 import {
@@ -123,14 +124,7 @@ export interface StudioVideoBoard {
   templateWarnings?: string[]
   exports?: StudioExportRecord[]
 }
-export interface GpuQueue {
-  paused: boolean
-  waiting: number
-  activeModel: string | null
-  residentModel: string | null
-  blocked: boolean
-  concurrency: 1
-}
+export { gpuQueue, type GpuQueue } from './gpuQueue'
 export interface StudioVideoPort {
   kind: 'desktop' | 'browser'
   journalKey: string
@@ -353,27 +347,6 @@ export function decodeStudioVideoBoard(value: unknown, projectId: string): Studi
   return value as unknown as StudioVideoBoard
 }
 
-export async function gpuQueue(signal: AbortSignal, paused?: boolean): Promise<GpuQueue> {
-  const value = await apiClient.request<GpuQueue & { ok: true }>('/api/generation/gpu-queue', {
-    method: paused === undefined ? 'GET' : 'PUT',
-    body: paused === undefined ? undefined : { paused },
-    signal,
-    cache: 'no-store',
-    cachePolicy: 'bypass',
-    timeoutMs: 15_000,
-  })
-  if (
-    value.ok !== true ||
-    value.concurrency !== 1 ||
-    typeof value.paused !== 'boolean' ||
-    !integer(value.waiting, 0) ||
-    !nullableId(value.activeModel) ||
-    !nullableId(value.residentModel) ||
-    typeof value.blocked !== 'boolean'
-  )
-    throw new Error('本机 GPU 队列状态无效。')
-  return value
-}
 export function captureStudioVideoApi(projectId: string): StudioVideoPort | null {
   const state = getDesktopRuntime(),
     workspace = state.bootstrap?.runtime?.workspace

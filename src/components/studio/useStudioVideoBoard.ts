@@ -136,7 +136,8 @@ export function useStudioVideoBoard(props: BoardProps) {
     clearTimeout(timer)
     if (!active || !api || document.hidden) return
     const exporting = board.value?.exports?.some((item) => item.status === 'running' || item.status === 'queued')
-    timer = setTimeout(observe, activeShots.value.size || exporting || pending.value ? 2500 : 10_000)
+    const processing = queue.value?.activeModel || (queue.value?.waiting && !queue.value.paused && !queue.value.blocked)
+    timer = setTimeout(observe, activeShots.value.size || exporting || pending.value || processing ? 2500 : 10_000)
   }
   async function observe() {
     if (!api || !active || document.hidden || observer || busy.value) return

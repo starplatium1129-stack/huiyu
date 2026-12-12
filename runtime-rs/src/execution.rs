@@ -42,8 +42,8 @@ pub trait ExecutionHooks: Send + Sync {
     fn observation_changed(&self) {}
     /// Hint only: transient step/stage progress updated in memory.
     fn progress_changed(&self) {}
-    fn ready_to_queue(&self) -> BoxFuture<'_, Result<()>> {
-        Box::pin(async { Ok(()) })
+    fn ready_to_queue(&self) -> BoxFuture<'_, Result<huiyu_core::scheduling::TaskPriority>> {
+        Box::pin(async { Ok(Default::default()) })
     }
     fn checkpoint(&self, value: Value) -> BoxFuture<'_, Result<()>>;
     fn submitting(&self, provider: String) -> BoxFuture<'_, Result<()>>;

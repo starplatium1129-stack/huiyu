@@ -48,6 +48,7 @@ pub struct TaskRuntime {
     unbound_epoch: String,
     jobs: Mutex<HashMap<String, JobBinding>>,
     events: tokio::sync::broadcast::Sender<String>,
+    settled: tokio::sync::broadcast::Sender<String>,
     tracker: TaskTracker,
     closed: AtomicBool,
     shutdown: CancellationToken,
@@ -108,6 +109,7 @@ impl TaskRuntime {
             unbound_epoch: uuid::Uuid::new_v4().to_string(),
             jobs: Mutex::new(HashMap::new()),
             events: tokio::sync::broadcast::channel(256).0,
+            settled: tokio::sync::broadcast::channel(128).0,
             tracker: TaskTracker::new(),
             closed: AtomicBool::new(false),
             shutdown,
@@ -118,6 +120,26 @@ impl TaskRuntime {
     }
     pub fn notify_task_event(&self, id: &str) {
         let _ = self.events.send(id.to_owned());
+    }
+    // A wake is only a hint. Re-read the durable record on lag or timeout.
+    // Keep per-step preview events out of batch and dependency scheduling.
+    async fn wait_for_settlement(
+        &self,
+        events: &mut tokio::sync::broadcast::Receiver<String>,
+        matches: impl Fn(&str) -> bool,
+    ) -> Result<()> {
+        let changed = async {
+            while let Ok(key) = events.recv().await {
+                if matches(&key) {
+                    break;
+                }
+            }
+        };
+        tokio::select! {
+            _ = self.shutdown.cancelled() => self.check_running(),
+            _ = changed => Ok(()),
+            _ = tokio::time::sleep(std::time::Duration::from_secs(2)) => Ok(()),
+        }
     }
     pub fn owns(&self, storage: &Storage, id: &str) -> bool {
         !self.closed.load(Ordering::Acquire)

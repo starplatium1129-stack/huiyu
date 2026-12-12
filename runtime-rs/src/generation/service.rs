@@ -14,9 +14,11 @@ pub(super) async fn submit(
     }
     // Image/video services have already protected the admitted originals.
     // Dependency waits own neither a GPU slot nor a provider submission intent.
-    if prepared.provider() == "native" && let Some(hooks) = &hooks {
-        hooks.ready_to_queue().await?;
-    }
+    let priority = if prepared.provider() == "native" && let Some(hooks) = &hooks {
+        hooks.ready_to_queue().await?
+    } else {
+        Default::default()
+    };
     snapshots::initialize(inner.clone()).await?;
     let job = jobs::create(prepared, owner, hooks);
     inner
@@ -49,7 +51,7 @@ pub(super) async fn submit(
         return jobs::public(&job).await;
     }
     if job.provider == "native" {
-        native::submit(inner.clone(), job.clone()).await;
+        native::submit(inner.clone(), job.clone(), priority).await;
     } else {
         comfy::submit(inner.clone(), job.clone()).await?;
     }

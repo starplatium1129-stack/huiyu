@@ -92,7 +92,11 @@ impl Engine {
         self.queue.order()
     }
     pub(super) fn queue_status(&self) -> Value {
-        self.queue.snapshot(self.slot.is_closed())
+        let mut status = self.queue.snapshot(self.slot.is_closed());
+        status["prewarming"] = self.prewarm.lock().unwrap_or_else(|e| e.into_inner()).is_some().into();
+        status["comfyLeased"] = self.comfy_leased.load(Ordering::SeqCst).into();
+        status["sdCppLoads"] = self.sd_cpp_loads.load(Ordering::Relaxed).into();
+        status
     }
     pub(super) async fn pause(&self, paused: bool) -> Result<Value> {
         self.queue.set_paused(paused).await?;
@@ -186,7 +190,6 @@ impl Service {
         if self.inner.native.admission.is_closed() {
             return Err(worker::release_error());
         }
-        self.inner.native.cancel_different_prewarm(&plan);
         Ok(Prepared {
             input: plan.input.as_ref().clone(),
             execution: Execution::Native(Box::new(plan)),
@@ -195,7 +198,11 @@ impl Service {
         })
     }
 }
-pub(super) async fn submit(inner: Arc<Inner>, job: Arc<Job>) {
+pub(super) async fn submit(
+    inner: Arc<Inner>,
+    job: Arc<Job>,
+    priority: huiyu_core::scheduling::TaskPriority,
+) {
     let token = inner.cancel.child_token();
     inner
         .native
@@ -208,14 +215,9 @@ pub(super) async fn submit(inner: Arc<Inner>, job: Arc<Job>) {
         token.cancel();
     }
     let worker = inner.clone();
-    let ticket = inner.native.queue.enqueue(&job.id, &job.input);
-    if !token.is_cancelled()
-        && let Execution::Native(plan) = &job.execution
-    {
-        inner.native.request_prewarm_handoff(plan);
-    }
+    let ticket = inner.native.queue.enqueue(&job.id, &job.input, priority);
     inner.tasks.spawn(async move {
-        let slot = ticket.acquire(&worker.native, &token).await;
+        let slot = ticket.acquire(&worker.native, &job.execution, &token).await;
         match slot {
             Ok(slot) => {
                 job.started_at.store(now(), Ordering::Relaxed);

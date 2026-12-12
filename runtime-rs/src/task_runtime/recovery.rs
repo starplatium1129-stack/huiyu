@@ -382,7 +382,15 @@ impl TaskRuntime {
                     && task.cancel_requested_at.is_none()
                     && task.error_code.is_none()
             });
-            let delay = if running.is_some_and(|task| last_revision == Some(task.revision)) {
+            // Native queue transitions signal the watcher directly. Keep a
+            // bounded fallback for a lost signal without polling every ticket.
+            let stable_queue = observed.as_ref().is_ok_and(|task| {
+                live && task.provider == "native" && task.status == TaskStatus::Queued
+                    && task.cancel_requested_at.is_none() && task.error_code.is_none()
+                    && task.recovery_state == TaskRecoveryState::Normal
+                    && last_revision == Some(task.revision)
+            });
+            let delay = if stable_queue || running.is_some_and(|task| last_revision == Some(task.revision)) {
                 STABLE_FOLLOW_INTERVAL
             } else {
                 FOLLOW_INTERVAL

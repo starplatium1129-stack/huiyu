@@ -98,6 +98,7 @@ impl TaskRuntime {
             let key = job["requestKey"]
                 .as_str()
                 .ok_or_else(|| ApiError::invalid("Missing batch request identity"))?;
+            let mut settled = self.settled.subscribe();
             let existing = storage.task_record_by_request(key, principal).await?;
             let task = if let Some(task) = existing {
                 if cancelling && !task.upstream_settled && task.cancel_requested_at.is_none() {
@@ -135,16 +136,11 @@ impl TaskRuntime {
                         principal,
                     )
                     .await?;
-                let kind = match input["snapshot"]["engine"].as_str() {
-                    Some("krea2") => TaskKind::Creative,
-                    Some("qwen-image") => TaskKind::Qwen,
-                    Some("moss-image") => TaskKind::Moss,
-                    _ => TaskKind::Anima,
-                };
+                let kind = providers::batch_kind(input["snapshot"]["engine"].as_str());
                 let request = json!({"kind":kind,
                     "requestKey":key,"input":input["taskInput"],"context":input["snapshot"]["context"]});
                 match self
-                    .submit(storage.clone(), principal.into(), request)
+                    .submit_prioritized(storage.clone(), principal.into(), request, huiyu_core::scheduling::TaskPriority::Interactive)
                     .await
                 {
                     Ok(value) => serde_json::from_value::<TaskRecord>(value)?,
@@ -249,7 +245,10 @@ impl TaskRuntime {
                 .await?;
             // Only an in-flight task needs another polling interval. A committed
             // terminal item can advance immediately; conflicts keep the backoff.
-            if !terminal || !written {
+            if !terminal && written {
+                let key = identity(storage, &task.task_id);
+                self.wait_for_settlement(&mut settled, |id| id == key).await?;
+            } else if !written {
                 self.batch_pause().await?;
             }
         }
@@ -263,7 +262,7 @@ impl TaskRuntime {
         index: usize,
         patch: Value,
     ) -> Result<bool> {
-        // This loop always backs off for a live item. If another window
+        // Live items wait for settlement or a bounded timeout. If another window
         // changes its plan after this snapshot, the next read still sees it;
         // an identical live patch does not need a revision-checked write.
         if matches!(patch["status"].as_str(), Some("accepted" | "running"))

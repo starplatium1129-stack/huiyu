@@ -152,6 +152,7 @@ impl TaskRuntime {
                 key,
                 fingerprint,
                 context,
+                priority: huiyu_core::scheduling::TaskPriority::Foreground,
                 retry_of: Some(id.into()),
             },
         )

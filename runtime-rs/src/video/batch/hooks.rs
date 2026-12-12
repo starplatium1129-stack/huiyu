@@ -10,12 +10,12 @@ impl ExecutionHooks for ShotHooks {
             hooks.observation_changed();
         }
     }
-    fn ready_to_queue(&self) -> BoxFuture<'_, Result<()>> {
+    fn ready_to_queue(&self) -> BoxFuture<'_, Result<huiyu_core::scheduling::TaskPriority>> {
         Box::pin(async move {
             if let Some(hooks) = &self.batch.hooks {
                 hooks.ready_to_queue().await?;
             }
-            Ok(())
+            Ok(huiyu_core::scheduling::TaskPriority::Interactive)
         })
     }
     fn execution_metadata(&self, value: Value) -> BoxFuture<'_, Result<()>> {

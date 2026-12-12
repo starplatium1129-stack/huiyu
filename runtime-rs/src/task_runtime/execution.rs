@@ -96,7 +96,9 @@ impl TaskRuntime {
         if let Ok(current) = Self::get(&storage, &principal, &id).await
             && current.upstream_settled
         {
-            self.jobs.lock().unwrap().remove(&identity(&storage, &id));
+            let key = identity(&storage, &id);
+            self.jobs.lock().unwrap().remove(&key);
+            let _ = self.settled.send(key);
         }
         let notification = {
             let mut jobs = self.jobs.lock().unwrap();
@@ -222,7 +224,9 @@ impl TaskRuntime {
                     .await?;
                 serde_json::from_value(retired)?
             };
-            self.jobs.lock().unwrap().remove(&identity(storage, id));
+            let key = identity(storage, id);
+            self.jobs.lock().unwrap().remove(&key);
+            let _ = self.settled.send(key);
             return Ok(task);
         }
         if current.upstream_settled

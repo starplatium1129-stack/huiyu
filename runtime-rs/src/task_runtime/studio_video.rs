@@ -352,7 +352,7 @@ impl TaskRuntime {
         let context = json!({"studioRunId":run["id"], "dependsOnTaskIds":dependencies,
             "projectId":run["projectId"], "shotId":run["shotId"], "templateId":run["templateId"], "templateVersion":run["templateVersion"]});
         let request = json!({"kind":"video", "requestKey":key, "input":input,"context":context});
-        self.submit(storage.clone(), principal.into(), request)
+        self.submit_prioritized(storage.clone(), principal.into(), request, huiyu_core::scheduling::TaskPriority::Interactive)
             .await
     }
 }

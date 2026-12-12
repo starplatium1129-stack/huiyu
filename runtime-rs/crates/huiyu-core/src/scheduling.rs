@@ -51,9 +51,11 @@ impl TaskStep {
 }
 
 type QueueKey = (TaskPriority, u64);
+const MAX_FOREGROUND_BURST: u8 = 4;
 #[derive(Default)]
 struct State {
     next: u64,
+    foreground_burst: u8,
     waiting: BTreeMap<QueueKey, CancellationToken>,
     active: BTreeMap<QueueKey, CancellationToken>,
 }
@@ -167,17 +169,32 @@ impl PreemptiveTaskQueue {
                 if local_cancel.is_cancelled() {
                     return Err(TaskRunError::Cancelled);
                 }
-                let first = state
-                    .waiting
-                    .iter()
-                    .find(|(_, token)| !token.is_cancelled());
-                if state.active.len() < shared.slots
-                    && first.is_some_and(|(key, _)| *key == ticket.key)
-                {
-                    state.waiting.remove(&ticket.key);
-                    state.active.insert(ticket.key, local_cancel.clone());
-                    shared.changed.notify_waiters();
-                    return Ok(ticket);
+                if state.active.len() < shared.slots {
+                    let first = state.waiting.iter().find(|(_, token)| !token.is_cancelled());
+                    // Only user work ages. Speculative warm-ups remain expendable.
+                    let interactive = state
+                        .waiting
+                        .range((TaskPriority::Interactive, 0)..(TaskPriority::Speculative, 0))
+                        .find(|(_, token)| !token.is_cancelled());
+                    let selected = if state.foreground_burst >= MAX_FOREGROUND_BURST {
+                        interactive.or(first)
+                    } else {
+                        first
+                    };
+                    if selected.is_some_and(|(key, _)| *key == ticket.key) {
+                        state.foreground_burst = if priority == TaskPriority::Foreground
+                            && interactive.is_some()
+                        {
+                            state.foreground_burst + 1
+                        } else {
+                            0
+                        };
+                        state.waiting.remove(&ticket.key);
+                        state.active.insert(ticket.key, local_cancel.clone());
+                        drop(state);
+                        shared.changed.notify_waiters();
+                        return Ok(ticket);
+                    }
                 }
             }
             tokio::select! {
@@ -219,7 +236,17 @@ impl PreemptiveTaskQueue {
                 let _ = tokio::time::timeout(self.0.grace, &mut future).await;
                 if requested.is_cancelled() { Err(TaskRunError::Cancelled) } else { Err(TaskRunError::Preempted) }
             }
-            value = &mut future => Ok(value),
+            // Cancellation can race between polling the first branch and
+            // polling work that itself completes in response to cancellation.
+            value = &mut future => {
+                if requested.is_cancelled() {
+                    Err(TaskRunError::Cancelled)
+                } else if local.is_cancelled() {
+                    Err(TaskRunError::Preempted)
+                } else {
+                    Ok(value)
+                }
+            },
         }
     }
 }

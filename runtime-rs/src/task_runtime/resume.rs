@@ -1,3 +1,4 @@
+use super::providers::ProviderRoute;
 use super::*;
 
 impl TaskRuntime {
@@ -43,8 +44,8 @@ impl TaskRuntime {
                 principal: principal.clone(),
                 id: id.clone(),
             };
-            let preparation = match task.kind {
-                TaskKind::Generation => runtime
+            let preparation = match ProviderRoute::from(task.kind) {
+                ProviderRoute::Generation => runtime
                     .provider
                     .resume_prepared(
                         Value::Object(task.input.as_ref().clone()),
@@ -53,13 +54,7 @@ impl TaskRuntime {
                     )
                     .await
                     .map(Preparation::Generation),
-                TaskKind::Anima
-                | TaskKind::Creative
-                | TaskKind::Qwen
-                | TaskKind::Keyframe
-                | TaskKind::Moss
-                | TaskKind::Manga
-                | TaskKind::Lineart => runtime
+                ProviderRoute::Image(_) => runtime
                     .images
                     .resume_prepared(
                         Value::Object(task.input.as_ref().clone()),
@@ -68,7 +63,7 @@ impl TaskRuntime {
                     )
                     .await
                     .map(Preparation::Image),
-                TaskKind::Video => runtime
+                ProviderRoute::Video => runtime
                     .video
                     .resume_prepared(
                         Value::Object(task.input.as_ref().clone()),
@@ -77,7 +72,7 @@ impl TaskRuntime {
                     )
                     .await
                     .map(Preparation::Video),
-                TaskKind::Batch => runtime
+                ProviderRoute::Batch => runtime
                     .video
                     .prepare_batch_resumed(
                         Value::Object(task.input.as_ref().clone()),

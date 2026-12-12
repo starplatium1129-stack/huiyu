@@ -183,8 +183,9 @@
         <div>
           <strong>本机 GPU 队列</strong>
           <p v-if="queue" class="studio-caption">
-            {{ queue.blocked ? '等待核对上一个 GPU 任务' : queue.paused ? '已暂停接续任务' : '按模型串行执行' }} ·
-            等待 {{ queue.waiting }} 项<span v-if="queue.activeModel"> · 正在运行 {{ queue.activeModel }}</span>
+            {{ queue.blocked ? '等待核对上一个 GPU 任务' : queue.paused ? '已暂停接续任务' : '单项优先，按模型轮换' }} ·
+            等待 {{ queue.waiting }} 项<span v-if="queue.activeModel"> · {{ queue.activeRunMs === null ? '准备中' : '正在运行' }} {{ queue.activeModel }}</span>
+            <span v-if="queue.nextModel"> · 预计下一项 {{ queue.nextModel }}</span>
           </p>
           <p v-else class="studio-caption">{{ queueError || '正在读取队列…' }}</p>
         </div>

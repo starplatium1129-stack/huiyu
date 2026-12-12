@@ -1,10 +1,12 @@
 use super::*;
+use huiyu_core::scheduling::TaskPriority;
 
 pub(super) struct Submission {
     pub kind: TaskKind,
     pub key: String,
     pub fingerprint: String,
     pub context: Value,
+    pub priority: TaskPriority,
     pub retry_of: Option<String>,
 }
 
@@ -13,7 +15,17 @@ impl TaskRuntime {
         self: &Arc<Self>,
         storage: Storage,
         principal: String,
+        request: Value,
+    ) -> Result<Value> {
+        self.submit_prioritized(storage, principal, request, TaskPriority::Foreground).await
+    }
+
+    pub(super) async fn submit_prioritized(
+        self: &Arc<Self>,
+        storage: Storage,
+        principal: String,
         mut request: Value,
+        priority: TaskPriority,
     ) -> Result<Value> {
         self.check_running().map_err(ApiError::not_accepted)?;
         let key = request["requestKey"]
@@ -97,6 +109,7 @@ impl TaskRuntime {
                     .get_mut("context")
                     .map(Value::take)
                     .unwrap_or(json!({})),
+                priority,
                 retry_of: None,
             },
         )
@@ -116,6 +129,7 @@ impl TaskRuntime {
             key,
             fingerprint,
             context,
+            priority,
             retry_of,
         } = submission;
         let task_id = uuid::Uuid::new_v4().to_string();
@@ -159,6 +173,9 @@ impl TaskRuntime {
             step_index: None,
         };
         if prepared.uses_native_queue() {
+            if priority != TaskPriority::Foreground {
+                record.metadata.insert(crate::task_contract::SCHEDULER_PRIORITY_METADATA.into(), json!(priority));
+            }
             record.metadata.insert("nativeGpuQueueEpoch".into(), json!(storage.runtime_epoch()));
         }
         if let Some(source) = &retry_of {
