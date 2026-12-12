@@ -94,6 +94,7 @@ export interface StudioVideoRun {
   gpuRetry?: { attempt: number; reason: string; width: number; height: number; cause?: string | null } | null
 }
 export interface StudioExportOptions {
+  preferNvenc?: boolean
   upscale: boolean
   interpolate: boolean
   useShotAudio: boolean
@@ -104,6 +105,7 @@ export interface StudioExportInput {
   options: StudioExportOptions
 }
 export interface StudioExportRecord {
+  metadata?: { videoMode?: string; videoEncoder?: string; exportSeconds?: number } | null
   id: string
   projectId: string
   status: StudioVideoRun['status']
@@ -273,6 +275,7 @@ function validRun(run: unknown, projectId: string) {
 function validExportOptions(options: unknown) {
   return (
     object(options) &&
+    (options.preferNvenc === undefined || typeof options.preferNvenc === 'boolean') &&
     typeof options.upscale === 'boolean' &&
     typeof options.interpolate === 'boolean' &&
     typeof options.useShotAudio === 'boolean'

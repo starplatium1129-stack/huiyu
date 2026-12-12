@@ -58,6 +58,8 @@ pub(super) async fn compose(
                     let stage = match event["stage"].as_str() {
                         Some("probe") => "正在读取片段",
                         Some("normalize") => "正在统一画幅和帧率",
+                        Some("fallback") => "显卡编码不可用，正在改用 CPU",
+                        Some("encode") => "正在编码镜头",
                         Some("dependencies") => "正在加载 CPU 增强组件",
                         Some("decode") => "正在拆分镜头画面",
                         Some("audio") => "正在对齐配音",
@@ -105,6 +107,8 @@ pub(super) async fn compose(
                         "videoCodec",
                         "audioCodec",
                         "videoMode",
+                        "videoEncoder",
+                        "exportSeconds",
                         "audioMode",
                         "upscaler",
                         "interpolator",

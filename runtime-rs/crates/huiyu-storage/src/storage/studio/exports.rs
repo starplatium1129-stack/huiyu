@@ -14,6 +14,8 @@ struct Options {
     upscale: bool,
     interpolate: bool,
     use_shot_audio: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    prefer_nvenc: bool,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]

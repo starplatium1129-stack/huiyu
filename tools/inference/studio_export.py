@@ -1,4 +1,4 @@
-"""Local CPU assembly for frozen, ordered studio shot versions. Protocol uses one JSON object per line."""
+"""Local assembly for frozen, ordered studio shot versions. Protocol uses one JSON object per line."""
 import io
 import json
 import math
@@ -10,6 +10,7 @@ import time
 # Frozen media must be self-contained; playlist demuxers can request other files.
 MEDIA_FORMATS = "mov,matroska,webm,avi,mpegts,mpeg,m4v,asf,wav,w64,mp3,flac,ogg,aac,aiff"
 ENCODE = ["-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "4"]
+NVENC = ["-c:v", "h264_nvenc", "-preset", "p6", "-pix_fmt", "nv12", "-rc", "vbr", "-cq", "24", "-b:v", "0"]
 PRIVATE_OUTPUT = ["-map_metadata", "-1", "-map_chapters", "-1", "-movflags", "+faststart"]
 LOCAL = ["-protocol_whitelist", "file,pipe"]
 MEDIA = [*LOCAL, "-format_whitelist", MEDIA_FORMATS]
@@ -92,7 +93,11 @@ class Session:
                                     key, _, raw = line.strip().partition(b"=")
                                     if key == b"out_time_us" and raw.isdigit():
                                         progress(int(raw) / 1_000_000)
-                        self.cancelled.wait(.12)
+                        # Wake immediately on exit, even for short probes and remuxes.
+                        try:
+                            process.wait(timeout=.12)
+                        except subprocess.TimeoutExpired:
+                            pass
                 self.check()
                 if process.returncode:
                     end = errors.seek(0, 2)
@@ -417,7 +422,8 @@ def request(value):
     if value.get("op") != "compose" or not isinstance(shots, list) or not 1 <= len(shots) <= 256:
         raise ExportError("STUDIO_EXPORT_INVALID_INPUT", "需要按时间线排序的分镜列表。")
     keys = {"upscale", "interpolate", "useShotAudio"}
-    if not isinstance(options, dict) or options.keys() != keys or any(type(options[k]) is not bool for k in keys):
+    if (not isinstance(options, dict) or options.keys() not in (keys, keys | {"preferNvenc"})
+            or any(type(v) is not bool for v in options.values())):
         raise ExportError("STUDIO_EXPORT_INVALID_INPUT", "导出选项必须明确指定超分、插帧和分镜配音。")
     paths = []
     for shot in shots:
@@ -433,7 +439,27 @@ def request(value):
     return paths, options, target, models
 
 
-def staged_video(session, tools, work, clip, i, canvas, fps, count, copy, audio_copy, enhance, interpolate, update):
+class NvencUnavailable(ExportError):
+    pass
+
+
+def encode_video(session, work, args, encoder, output, progress):
+    try:
+        session.run([*args, *encoder, *PRIVATE_OUTPUT, str(output)], work, ffmpeg=True, progress=progress)
+    except ExportError as exc:
+        # An encoder name can also occur in a muxer error. Only retry a
+        # failure attributed to NVENC, never a write error or cancellation.
+        diagnostic = str(exc).lower()
+        if (encoder is NVENC and exc.code == "STUDIO_EXPORT_TOOL_FAILED"
+                and any(key in diagnostic for key in ("[h264_nvenc @", "unknown encoder 'h264_nvenc'",
+                                                       "nvencodeapi", "nvcuda.dll", "libcuda.so",
+                                                       "h264_nvenc] error while opening encoder"))
+                and "no space left" not in diagnostic):
+            raise NvencUnavailable(exc.code, str(exc)) from exc
+        raise
+
+
+def staged_video(session, tools, work, clip, i, canvas, fps, count, copy, audio_copy, enhance, interpolate, update, encoder):
     import tempfile
     output = work / f"video-{i:04d}.mp4"
     source = [tools[0], *MEDIA, "-i", str(clip["path"]), "-map", f"0:{clip['video']['index']}"]
@@ -444,11 +470,10 @@ def staged_video(session, tools, work, clip, i, canvas, fps, count, copy, audio_
         return output
     vf = frame_filter(clip, canvas, fps, count)
     if enhance.net is None and not interpolate:
-        session.run([*source, "-an", "-filter_threads", "2", "-vf", vf, "-frames:v", str(count),
-                     *ENCODE, *PRIVATE_OUTPUT, str(output)], work, ffmpeg=True,
-                    progress=lambda sec: update("normalize", min(1, sec / float(clip["duration"]))))
+        encode_video(session, work, [*source, "-an", "-filter_threads", "2", "-vf", vf, "-frames:v", str(count)],
+                     encoder, output, lambda sec: update("normalize", min(1, sec / float(clip["duration"]))))
         return output
-    # Only one shot's frame sequence exists at a time; every subprocess is CPU-only.
+    # Only one shot's frame sequence exists at a time. Enhancement stays on CPU.
     with tempfile.TemporaryDirectory(prefix="frames-", dir=work) as directory:
         temporary = Path(directory)
         frames = temporary / "source"
@@ -472,9 +497,9 @@ def staged_video(session, tools, work, clip, i, canvas, fps, count, copy, audio_
             start = .5 if interpolate else .1
             enhance.upscale(pictures, next_frames, session, lambda x: update("upscale", start + (.9-start)*x))
             frames = next_frames
-        session.run([tools[0], "-framerate", str(fps), "-i", str(frames / "%08d.png"),
-                     "-an", "-frames:v", str(count), *ENCODE, *PRIVATE_OUTPUT, str(output)],
-                    work, ffmpeg=True, progress=lambda sec: update("encode", min(1, .9 + .1*sec/float(clip["duration"]))))
+        encode_video(session, work, [tools[0], "-framerate", str(fps), "-i", str(frames / "%08d.png"),
+                     "-an", "-frames:v", str(count)], encoder, output,
+                     lambda sec: update("encode", min(1, .9 + .1*sec/float(clip["duration"]))))
     return output
 
 
@@ -527,10 +552,24 @@ def verify(session, tools, work, output, size, fps, frames, duration, audio, on_
 
 
 def compose(session, data):
-    import hashlib
-    import tempfile
+    started = time.monotonic()
     paths, options, target, models = request(data)
     tools = binaries()
+    encoder = NVENC if options.get("preferNvenc") else ENCODE
+    try:
+        meta = assemble(session, paths, options, target, models, tools, encoder)
+    except NvencUnavailable:
+        # A concat must not mix encoder headers. All partials were private and
+        # have been discarded. Keep the same task, deadline and frozen inputs.
+        session.progress("fallback", 1, len(paths), session.value)
+        meta = assemble(session, paths, options, target, models, tools, ENCODE)
+    meta["exportSeconds"] = round(time.monotonic() - started, 3)
+    return {"outputPath": data["outputPath"], "metadata": meta}
+
+
+def assemble(session, paths, options, target, models, tools, encoder):
+    import hashlib
+    import tempfile
     total = len(paths)
     with tempfile.TemporaryDirectory(prefix=".huiyu-export-", dir=target.parent) as temporary:
         work = Path(temporary)
@@ -556,7 +595,7 @@ def compose(session, data):
             count = num_frames(clip["video"]) if copy else max(1, nearest(clip["duration"] * base_fps))
             duration = clip["duration"] if copy else _frac(count, 1)/base_fps
             videos.append(staged_video(session, tools, work, clip, i, canvas, base_fps, count, copy, direct_audio,
-                                       enhance, options["interpolate"], progress))
+                                       enhance, options["interpolate"], progress, encoder))
             lengths.append(duration)
             elapsed += duration
             frames += count * (2 if options["interpolate"] else 1)
@@ -567,16 +606,36 @@ def compose(session, data):
                 samples = cumulative_samples
         session.progress("concat", total, total, .85)
         video_list = concat_list(work, "video.ffconcat", videos, lengths)
-        inputs = [*LOCAL, "-f", "concat", "-safe", "1", "-i", str(video_list)]
-        if audio:
-            audio_list = concat_list(work, "audio.ffconcat", audio)
-            inputs += [*LOCAL, "-f", "concat", "-safe", "1", "-i", str(audio_list)]
-            sound = ["-map", "1:a:0", "-c:a", "aac", "-b:a", "192k"]
-        else:
-            sound = ["-map", "0:a:0", "-c:a", "copy"] if direct_audio else ["-an"]
+        def mux(output, preserve_timestamps=False):
+            # With the original audio still in the segments the first AAC
+            # packet can start before zero. Keep the video's own zero origin.
+            inputs = ["-copyts"] if preserve_timestamps else []
+            inputs += [*LOCAL, "-f", "concat", "-safe", "1", "-i", str(video_list)]
+            if audio:
+                audio_list = concat_list(work, "audio.ffconcat", audio)
+                inputs += [*LOCAL, "-f", "concat", "-safe", "1", "-i", str(audio_list)]
+                sound = ["-map", "1:a:0", "-c:a", "aac", "-b:a", "192k"]
+            else:
+                sound = ["-map", "0:a:0", "-c:a", "copy"] if direct_audio else ["-an"]
+            session.run([tools[0], *inputs, "-map", "0:v:0", "-c:v", "copy", *sound, *PRIVATE_OUTPUT, str(output)],
+                        work, ffmpeg=True, progress=lambda sec: session.progress("concat", total, total, .85+.06*min(1, sec/float(elapsed))))
         output = work / "movie.mp4"
-        session.run([tools[0], *inputs, "-map", "0:v:0", "-c:v", "copy", *sound, *PRIVATE_OUTPUT, str(output)],
-                    work, ffmpeg=True, progress=lambda sec: session.progress("concat", total, total, .85+.06*min(1, sec/float(elapsed))))
+        try:
+            mux(output)
+        except ExportError as exc:
+            # AAC priming packets can overlap at a cut even with matching stream metadata.
+            if not direct_audio or exc.code != "STUDIO_EXPORT_TOOL_FAILED" or "non-monotonic dts" not in str(exc).lower():
+                raise
+            direct_audio = False
+            offset = _frac(0)
+            for i, (clip, duration) in enumerate(zip(clips, lengths), 1):
+                session.progress("audio", i, total, session.value)
+                offset += duration
+                end = nearest(offset * 48000)
+                audio.append(staged_audio(session, tools, work, clip, i, end-samples))
+                samples = end
+            output = work / "aligned.mp4"
+            mux(output, preserve_timestamps=True)
         session.progress("verify", total, total, .92)
         meta = verify(session, tools, work, output, size, final_fps, frames, elapsed, wanted_audio,
                       lambda x: session.progress("verify", total, total, .93+.06*x))
@@ -588,14 +647,13 @@ def compose(session, data):
         meta.update(sha256=digest.hexdigest(), bytes=output.stat().st_size, shotCount=total,
                     videoMode="stream-copy" if copy else "encode", audioMode="stream-copy" if direct_audio else
                     ("aligned-aac" if wanted_audio else "none"), upscaler=enhance.upscaler, interpolator=enhance.interpolator,
-                    device="cpu")
+                    videoEncoder=None if copy else encoder[1],
+                    device="cuda" if not copy and encoder is NVENC else "cpu")
         session.check()
         # Both paths are on the same volume. Publication never replaces a file,
         # even when two host operations accidentally name the same destination.
         (os.rename if os.name == "nt" else os.link)(output, target)
-        # Echo the host's spelling after writing the resolved path. Windows can
-        # represent the same private TEMP directory with either an 8.3 or long name.
-        return {"outputPath": data["outputPath"], "metadata": meta}
+        return meta
 
 
 def main():

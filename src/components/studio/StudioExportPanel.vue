@@ -60,6 +60,10 @@
             ><input v-model="options.useShotAudio" type="checkbox" :disabled="busy" />使用各镜头绑定的配音</label
           >
           <small>分辨率和帧率以所选第一镜为基准。没有绑定配音的镜头保留原声。</small>
+          <label class="studio-video-check">
+            <input v-model="options.preferNvenc" type="checkbox" :disabled="busy" />优先用 NVIDIA 显卡加速编码
+          </label>
+          <small>能直接拼接时保留原画面。显卡编码可能改变细节和文件大小，不可用时自动改用 CPU。</small>
         </fieldset>
         <p v-if="issue" id="studio-export-issue" class="studio-caption">{{ issue }}</p>
         <button
@@ -78,6 +82,12 @@
             <small>{{ time.format(record.createdAt) }}</small>
           </div>
           <p v-if="record.message">{{ record.message }}</p>
+          <small v-if="record.status === 'succeeded' && encodingLabel(record)">
+            {{ encodingLabel(record) }}
+            <template v-if="typeof record.metadata?.exportSeconds === 'number'">
+              · 合成用时 {{ record.metadata.exportSeconds.toFixed(2) }} 秒
+            </template>
+          </small>
           <template v-if="working(record)">
             <progress :max="1" :value="record.progress ?? undefined" aria-label="整片导出进度" />
             <small v-if="record.progress !== null">{{ Math.round(record.progress * 100) }}%</small>
@@ -155,6 +165,12 @@ const props = defineProps<{
 }>()
 defineEmits<{ cancel: [record: StudioExportRecord] }>()
 const options = reactive<StudioExportOptions>({ upscale: false, interpolate: false, useShotAudio: true })
+function encodingLabel(record: StudioExportRecord) {
+  if (record.metadata?.videoMode === 'stream-copy') return '直接拼接画面'
+  if (record.metadata?.videoEncoder === 'h264_nvenc') return 'NVIDIA 硬件编码'
+  if (record.metadata?.videoEncoder === 'libx264') return record.options.preferNvenc ? '显卡编码不可用，已改用 CPU' : 'CPU 编码'
+  return ''
+}
 const excluded = ref<string[]>([]),
   limit = ref(6),
   playing = ref('')
@@ -190,6 +206,7 @@ function start() {
     audio: shot.audioVersionId,
   }))
   const settings = { ...options }
+  if (!settings.preferNvenc) delete settings.preferNvenc
   void props.submit(async () => {
     if (!(await props.saveShot())) throw new Error('请先保存当前镜头。')
     const snapshot = await props.repo.getProject(props.data.project.id)
