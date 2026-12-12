@@ -141,6 +141,11 @@ pub(super) async fn execute(service: Arc<Service>, batch: Arc<Batch>, mut first:
 }
 async fn pause(batch: &Batch, index: usize, e: ApiError, unknown: bool) {
     let mut state = batch.state.lock().await;
+    // The cancel command owns settlement once it has claimed this run.
+    // A late provider failure must not turn a confirmed cancel back into a pause.
+    if state.status != "running" {
+        return;
+    }
     state.status = if state.cancel.is_cancelled() && !unknown {
         "cancelled"
     } else {
@@ -160,6 +165,9 @@ async fn pause(batch: &Batch, index: usize, e: ApiError, unknown: bool) {
 }
 async fn finish(batch: &Batch) {
     let mut state = batch.state.lock().await;
+    if state.status != "running" {
+        return;
+    }
     state.status = if state.shots.iter().all(|s| s.status == "succeeded") {
         "done"
     } else if state
@@ -175,7 +183,9 @@ async fn finish(batch: &Batch) {
     drop(state);
     if batch.save().await.is_err() {
         let mut s = batch.state.lock().await;
-        s.status = "paused".into();
-        s.error_code = Some("BATCH_CHECKPOINT_FAILED".into());
+        if !s.cancel.is_cancelled() {
+            s.status = "paused".into();
+            s.error_code = Some("BATCH_CHECKPOINT_FAILED".into());
+        }
     }
 }

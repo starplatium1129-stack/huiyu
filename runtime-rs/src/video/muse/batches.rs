@@ -108,7 +108,16 @@ pub(super) async fn cancel_batch(
             state.host.check_running()?;
             let service = video_service(&state)?;
             let owner = generation::request_owner(&headers, peer, &query);
-            let mut batch = service.cancel_batch(&id, &owner).await?;
+            // The peer can disconnect after cancellation has claimed the batch.
+            // Keep settlement and checkpointing alive independently of HTTP.
+            let runtime = service.clone();
+            let principal = owner.clone();
+            let mut batch = generation::receipts::Requests::run_owned(
+                &service.tasks,
+                async move { runtime.cancel_batch(&id, &principal).await },
+                || error(503, "VIDEO_CANCEL_UNKNOWN", "分镜取消结果未知，请查询原任务"),
+            )
+            .await?;
             enrich_batch(&muse, service, &owner, &mut batch, &state.shutdown).await;
             Ok(json!({"batch": batch}))
         }

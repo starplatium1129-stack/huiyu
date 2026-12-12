@@ -6,15 +6,18 @@ impl Service {
             let mut s = batch.state.lock().await;
             s.cancel_generation = s.cancel_generation.wrapping_add(1);
             s.cancel.cancel();
-            if s.status == "done" {
-                return Ok(batch_public_after_unlock(s, &batch, self).await);
+            if s.status == "done" || (s.status == "cancelled" && !s.unknown) {
+                drop(s);
+                return Ok(batch.public(self).await);
             }
             s.status = "cancelling".into();
             let mut ids = Vec::new();
             for shot in &mut s.shots {
-                if shot.status == "pending" {
+                if shot.status == "pending" || (shot.status == "queued" && shot.intent.is_none()) {
                     shot.status = "cancelled".into()
-                } else if let Some(id) = &shot.gateway
+                }
+                // A queued shot can already own a gateway reservation.
+                if let Some(id) = &shot.gateway
                     && shot.status != "succeeded"
                 {
                     ids.push(id.clone());
@@ -25,17 +28,21 @@ impl Service {
         for id in ids {
             let _ = self.cancel(&id, owner).await;
         }
-        let settled = self.reconcile_live(&batch).await?;
+        // A failed probe must not leave a batch permanently "cancelling".
+        let observation = self.reconcile_live(&batch).await;
+        let settled = matches!(observation, Ok(true));
         {
             let mut s = batch.state.lock().await;
             if s.cancel_generation != generation {
-                return Ok(batch_public_after_unlock(s, &batch, self).await);
+                drop(s);
+                return Ok(batch.public(self).await);
             }
             s.status = if settled { "cancelled" } else { "paused" }.into();
             s.unknown = !settled;
             s.error_code = (!settled).then(|| "BATCH_UPSTREAM_UNKNOWN".into());
         }
         batch.save().await?;
+        observation?;
         Ok(batch.public(self).await)
     }
     pub(super) async fn reconcile_live(&self, batch: &Batch) -> Result<bool> {
@@ -133,9 +140,15 @@ impl Service {
                         "当前分镜操作尚未结束，请稍后再继续",
                     )
                 })?;
-                if batch.state.lock().await.status != "paused" {
-                    return Err(error(409, "BATCH_RESUME_UNSAFE", "分镜尚未完成核对"));
-                }
+                // Cancellation does not take the runner gate. Snapshot its generation
+                // and recheck before publishing any restored input or new token.
+                let generation = {
+                    let s = batch.state.lock().await;
+                    if s.status != "paused" {
+                        return Err(error(409, "BATCH_RESUME_UNSAFE", "分镜尚未完成核对"));
+                    }
+                    s.cancel_generation
+                };
                 if !self.reconcile_live(&batch).await? {
                     return Err(error(
                         409,
@@ -183,7 +196,7 @@ impl Service {
                         resume::restore_one(&self.config, name, h.as_ref(), &cancel).await?;
                     }
                 }
-                if let Some((index, tail, output)) = link {
+                let restored = if let Some((index, tail, output)) = link {
                     let name = if let Some(name) = tail {
                         Some(name)
                     } else if let Some(output) = output {
@@ -193,21 +206,26 @@ impl Service {
                     } else {
                         None
                     };
-                    if let Some(name) = name {
-                        let mut s = batch.state.lock().await;
+                    name.map(|name| (index, name))
+                } else {
+                    None
+                };
+                {
+                    let mut s = batch.state.lock().await;
+                    if cancel.is_cancelled() || self.shutdown.is_cancelled()
+                        || s.cancel_generation != generation || s.status != "paused"
+                    {
+                        return Err(error(499, "VIDEO_BATCH_CANCELLED", "继续操作已取消"));
+                    }
+                    if let Some((index, name)) = restored {
                         s.shots[index - 1].tail = Some(name.clone());
-                        let key = if generation::truthy(&s.shots[index].input["image"]) && s.shots[index].input["image"] != name {
+                        let input = &mut s.shots[index].input;
+                        let key = if generation::truthy(&input["image"]) && input["image"] != name {
                             "lastFrame"
                         } else {
                             "image"
                         };
-                        s.shots[index].input[key] = json!(name);
-                    }
-                }
-                {
-                    let mut s = batch.state.lock().await;
-                    if cancel.is_cancelled() {
-                        return Err(error(499, "VIDEO_BATCH_CANCELLED", "继续操作已取消"));
+                        input[key] = json!(name);
                     }
                     for shot in &mut s.shots {
                         if shot.intent.is_none() {
@@ -219,7 +237,14 @@ impl Service {
                     s.unknown = false;
                     s.error_code = None;
                 }
-                batch.save().await?;
+                if let Err(e) = batch.save().await {
+                    let mut s = batch.state.lock().await;
+                    if s.cancel_generation == generation && s.status == "running" {
+                        s.status = "paused".into();
+                        s.error_code = Some("BATCH_CHECKPOINT_FAILED".into());
+                    }
+                    return Err(e);
+                }
                 drop(_gate);
                 self.kick(batch.clone(), None);
             }
@@ -407,12 +432,4 @@ impl Service {
             }
         }
     }
-}
-async fn batch_public_after_unlock(
-    s: tokio::sync::MutexGuard<'_, State>,
-    batch: &Batch,
-    service: &Service,
-) -> Value {
-    drop(s);
-    batch.public(service).await
 }
