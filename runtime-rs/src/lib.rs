@@ -29,6 +29,7 @@ mod security;
 mod speech_input;
 mod static_files;
 mod task_runtime;
+pub use task_runtime::strategy::TaskStrategy;
 mod tasks_http;
 mod upstream;
 mod video;

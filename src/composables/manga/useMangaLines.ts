@@ -3,7 +3,6 @@ import { computed, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
 import {
   mangaManifest, type MangaJob, type MangaLinePolarity, fetchMangaTaskResult, mangaLineIndex,
 } from '@/api/mangaApi'
-import { grayLinePixels } from '@/workers/imagePixels'
 import { downloadDrawingPng, inspectDrawingImage, type DrawingImage } from '../../utils/drawingImage'
 import { blobArtworkResult } from '../tasks/taskArtwork'
 import type { ArtworkRecord } from '@/types/artwork'
