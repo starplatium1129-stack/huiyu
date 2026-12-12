@@ -177,10 +177,10 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     applyReplyVariant(message, { mid: nextMid, content: prefix, stopped: false })
     return { message, prefix, previousMid, replyId: message.replyId }
   }
-  function finishRegeneration(char: string, replyId: string, previousMid: string, continuePrefix?: string) {
+  function finishRegeneration(char: string, replyId: string, previousMid: string, continuePrefix?: string, publish = true) {
     const key = `${char}::${replyId}`, active = regenerations.get(key)
     regenerations.delete(key)
-    if (!active || !canWrite()) return
+    if (!active || !publish || !canWrite()) return
     const target = active.history.find(message => chatMessageKey(message) === replyId)
     if (!target) return
     const unchangedContinue = continuePrefix !== undefined && target.content.trim() === continuePrefix.trim()

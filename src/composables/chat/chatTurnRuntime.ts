@@ -7,7 +7,7 @@ import { resolveActiveRpPreset, resolveEffectiveSampling, type ChatRpState } fro
 import { artworkRepository } from '@/storage/artworkRepository'
 import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import type { CompanionChatImage } from '@/types/companion'
-import { captureCompanionImageSource } from './chatTurnExecution'
+import { captureCompanionImageSource } from './chatTurnConnection'
 import type { ChatMessage, ChatProvider } from './chatStorageState'
 
 /** Regeneration reads the original question's media, never later assistant images. */
