@@ -117,6 +117,7 @@ const paletteChoices = [
 const styleChoices = [
   { value: 'atelier', label: '绘遇画室' },
   { value: 'terraria', label: '泰拉瑞亚' },
+  { value: 'manga', label: '漫绘' },
 ] as const
 const motionChoices = [
   { value: 'system', label: '跟随系统' },

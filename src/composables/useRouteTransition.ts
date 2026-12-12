@@ -191,18 +191,20 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
     if (surfaces.length) {
       const { samples, duration: springDuration } = routeArrivalCurve()
       const travelDuration = Math.min(springDuration, Math.max(260, Math.round(duration * 0.78)))
+      const manga = document.documentElement.dataset.themeStyle === 'manga'
       const horizontal = !isControlPage && relation.axis === 'horizontal' && relation.direction !== 0
       for (let index = 0; index < surfaces.length; index++) {
         const surface = surfaces[index]!
-        const startX = horizontal ? relation.direction * ENTER_OFFSET_X : 0
-        const startY = horizontal ? 0 : (relation.direction < 0 ? -8 : ENTER_OFFSET_Y) + index * 2
+        // A shallow diagonal stagger recalls the slanted gutters on the cover.
+        const startX = horizontal ? relation.direction * (manga ? 22 : ENTER_OFFSET_X) : manga ? 6 : 0
+        const startY = horizontal ? (manga ? 4 + index * 2 : 0) : (relation.direction < 0 ? -8 : ENTER_OFFSET_Y) + index * 2
         const frames = samples.map(progress => ({
           opacity: Math.min(1, 0.48 + 0.52 * Math.min(1, progress * 1.4)),
           translate: `${((1 - progress) * startX).toFixed(2)}px ${((1 - progress) * startY).toFixed(2)}px`,
         }))
         effects.push(surface.animate(frames, {
           duration: travelDuration,
-          delay: STAGGER_DELAY_MS[index] ?? 0,
+          delay: manga ? index * 36 : STAGGER_DELAY_MS[index] ?? 0,
           fill: 'both',
           easing: 'linear',
         }))

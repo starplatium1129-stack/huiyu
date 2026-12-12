@@ -21,6 +21,8 @@ type Route = keyof typeof containers
 const routes = Object.keys(containers) as Route[]
 const themes = [
   { id: 'atelier-liquid', style: 'atelier', theme: 'light', glass: 'liquid' },
+  { id: 'manga-light', style: 'manga', theme: 'light', glass: 'light' },
+  { id: 'manga-dark', style: 'manga', theme: 'dark', glass: 'light' },
   { id: 'terraria-light', style: 'terraria', theme: 'light', glass: 'light' },
   { id: 'terraria-dark', style: 'terraria', theme: 'dark', glass: 'light' },
 ] as const

@@ -146,17 +146,8 @@ const GUIDANCE: Record<string, Record<string, string>> = {
   tension: {'色相':'紫蓝 / 深紫 / 冷调','光照':'月光 / 逆光 / 暗调','氛围':'神秘 / 距离 / 梦幻','天气':'夜晚 / 雾 / 雨'},
   warmth: {'色相':'暖橙 / 橘红 / 米黄','光照':'夜灯 / 烛光 / 室内暖光','氛围':'安全感 / 家庭 / 治愈','天气':'夜晚 / 秋雨'},
 }
-import moodJoyArt from '@/assets/illustrations/mood-joy.webp'
-import moodLoveArt from '@/assets/illustrations/mood-love.webp'
-import moodCalmArt from '@/assets/illustrations/mood-calm.webp'
-import moodSadArt from '@/assets/illustrations/mood-sad.webp'
-import moodTensionArt from '@/assets/illustrations/mood-tension.webp'
-import moodWarmthArt from '@/assets/illustrations/mood-warmth.webp'
-const MOOD_ARTS: Record<string, string> = {
-  joy: moodJoyArt, love: moodLoveArt, calm: moodCalmArt,
-  sad: moodSadArt, tension: moodTensionArt, warmth: moodWarmthArt,
-}
-const MOODS = COLOR_MOODS.map(mood => ({ ...mood, palette: mood.colors, mapping: GUIDANCE[mood.id], art: MOOD_ARTS[mood.id] || moodCalmArt }))
+import { moodIllustration } from '@/components/library/moodArt'
+const MOODS = COLOR_MOODS.map(mood => ({ ...mood, palette: mood.colors, mapping: GUIDANCE[mood.id], art: moodIllustration(mood.id) }))
 
 const route = useRoute(), router = useRouter()
 function routeMood() { return MOODS.find(mood => mood.id === route.query.mood) ?? null }

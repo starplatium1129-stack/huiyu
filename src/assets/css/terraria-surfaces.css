@@ -188,3 +188,24 @@
   :root[data-theme-style='terraria'] body :is(.page-root > .nav,.control-page .nav,.control-rail,.companion-chat-titlebar,.companion-toolbar,.companion-desktop-float) { background:Canvas !important; }
   :root[data-theme-style='terraria'] .nav :is(a,button,.nav-brand-note) { color:CanvasText; }
 }
+
+/* Keep pixel chrome on the outside of the desk. Repeated choices share one frame. */
+:root[data-theme-style=terraria] body {
+  & .pb.atelier-workspace :is(.material-heading,.canvas-heading,.inspector-heading),
+  & .conversation-card .conversation-head {
+    background:var(--bg-elevated); border-bottom:2px solid var(--terraria-soil);
+  }
+  & .page-main :is(.studio-segments,.workbench-categories) { background:var(--bg-deep); border:1px solid var(--terraria-edge); }
+  & .page-main .studio-segments :is(button,a):not([aria-pressed=true],[data-state=on],[aria-current=page]) { box-shadow:none; }
+  & .pb .inspector-scroll :is(.field-label,.size-chip-label), & .workbench-preset-text strong { font-size:max(.93rem,var(--fs-label)); }
+  & .video-studio .video-brief { margin-top:0; border:0; padding-top:0; }
+  & .video-studio .workbench-preset:not(:hover,:focus-visible) { box-shadow:none; border:1px solid var(--border-strong); }
+  & .video-studio .video-queue-empty:not(:has(button)) {
+    background:linear-gradient(to top,var(--art-scrim) 22%,transparent),url('../illustrations/terraria-forest.webp') center / cover;
+    image-rendering:pixelated; color:var(--on-art-primary); justify-content:end; min-height:230px;
+  }
+  & .video-studio .video-queue-empty:not(:has(button)) :is(strong,.archive-icon) { color:var(--on-art-primary); }
+  & .room-surface .room-starter { border-left:3px solid var(--accent); }
+  & .page-main .gallery-active-filters { gap:var(--s-2); }
+  & .control-page .control-feature-badge { border-radius:0; }
+}

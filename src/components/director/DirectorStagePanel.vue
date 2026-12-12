@@ -76,7 +76,7 @@
           </div>
         </div>
         <div v-else class="stage-idle stage-idle-guide">
-          <AtelierEmptyArt :character="emptyCharacterId" class="atelier-canvas-illustration" />
+          <AtelierEmptyArt :variant="themeStyle === 'terraria' ? 'auto' : 'illustration'" :character="emptyCharacterId" class="atelier-canvas-illustration" />
           <div class="stage-placeholder-title">{{ emptyStageTitle }}</div>
           <p class="stage-character-quote">「{{ emptyStageQuote }}」</p>
           <div class="stage-placeholder-copy">
@@ -152,6 +152,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AtelierEmptyArt from '@/components/visual/AtelierEmptyArt.vue'
 import CornerFrame from '@/components/visual/CornerFrame.vue'
 import ImageCompareSlider from '@/components/visual/ImageCompareSlider.vue'
+import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 import GenerationParticles from '@/components/visual/GenerationParticles.vue'
 import BorderBeam from '@/components/visual/BorderBeam.vue'
 import DirectorSceneReference from './DirectorSceneReference.vue'
@@ -196,6 +197,7 @@ const props = defineProps<{
 }>()
 
 const pb = usePromptBuilderStore()
+const { themeStyle } = useDesktopPreferences()
 const emptyCharacterId = computed(() => pb.subject.kind === 'popular' ? pb.subject.characterId : pb.char)
 const activePopularChar = computed(() => {
   const subject = pb.subject

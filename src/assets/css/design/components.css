@@ -160,7 +160,7 @@ a.btn-danger, a.btn-danger:hover, a.btn-danger:active { @apply tw:text-danger-te
 /* 按压反馈：起手即时软弹下压（120ms），松手走 --spring-press-duration 丝滑回弹。 */
 .btn:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
   box-shadow: none;
-  transform: var(--control-press-transform, scale(0.968));
+  transform: var(--control-press-transform, scale(var(--press-scale)));
   transition-duration: var(--motion-press);
   transition-timing-function: var(--ease-out);
 }

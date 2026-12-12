@@ -1,5 +1,5 @@
 /* Cushioned tactile press scale; reduced-motion and keyboard focus reset to none. */
-:root { --control-press-transform: scale(0.968); }
+:root { --control-press-transform: scale(var(--press-scale)); }
 /* Magic UI's click-origin ripple, kept below text and bounded to one short pulse.
    A separate clipped surface preserves the button's focus ring and hit target. */
 .studio-press-ripple { position:relative; isolation:isolate; }

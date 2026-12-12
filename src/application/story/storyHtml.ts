@@ -68,11 +68,11 @@ document.addEventListener('keydown',event=>{
 render()
 `
 
-export interface StoryHtmlAppearance { style: 'atelier' | 'terraria'; theme: 'light' | 'dark' }
+export interface StoryHtmlAppearance { style: 'atelier' | 'terraria' | 'manga'; theme: 'light' | 'dark' }
 
 /** Only encodes explicit local assets. The embedded player never performs network requests. */
 export function renderStoryHtml(chapter: StoryChapter, assets: Readonly<Record<string, string>>, appearance?: StoryHtmlAppearance): string {
-  const style = appearance?.style === 'terraria' ? 'terraria' : 'atelier'
+  const style = appearance?.style === 'terraria' || appearance?.style === 'manga' ? appearance.style : 'atelier'
   const theme = appearance?.theme === 'light' ? 'light' : 'dark'
   const verified = decodeStoryChapter(chapter)
   const data = Object.create(null) as Record<string, string>
@@ -108,6 +108,7 @@ details li{margin:.3rem 0}.hide-controls .actions,.hide-controls details,.hide-c
 body[data-theme=light]{background:#fcf3e4;color:#27212c}body[data-theme=light] .stage{background:#f1e0c7}
 body[data-theme=light] .panel,body[data-theme=light] .actions button,body[data-theme=light] details button{background:#fff6e5;border-color:#856849}
 body[data-theme=light] .meta{color:#594966}
+body[data-style=manga] :is(.stage,.panel,button){border:2px solid currentColor;border-radius:4px;box-shadow:3px 3px currentColor}
 body[data-style=terraria] :is(.stage,.panel,button){border-radius:0;border-width:2px}
 body[data-style=terraria][data-theme=dark]{background:#11201a;color:#f5efce}
 body[data-style=terraria][data-theme=dark] :is(.stage,.panel,.actions button,details button){background:#23372c;border-color:#b89155}

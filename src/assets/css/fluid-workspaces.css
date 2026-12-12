@@ -1,4 +1,5 @@
 @reference "./tailwind.css";
+@import "./atelier-surfaces.css";
 /* Page-level material hierarchy. Art stays on its existing canvas; chrome floats
    above opaque reading surfaces. html makes these rules independent of lazy CSS
    load order without overriding page-specific state selectors. */

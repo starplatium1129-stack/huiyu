@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, useAttrs, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
-import { useModalPortalHost } from '@/composables/useModalPortalHost'
+import { handleDismissEscape, useModalPortalHost } from '@/composables/useModalPortalHost'
 import { usePageScrollLock } from '@/composables/useFocusTrap'
 import StudioToggleIcon from '@/components/ui/StudioToggleIcon.vue'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
@@ -231,20 +231,6 @@ function onEscape(event: KeyboardEvent) {
   event.stopPropagation()
   open.value = false
 }
-function onDismissEscape(event: KeyboardEvent | CustomEvent<{ originalEvent?: KeyboardEvent }>) {
-  // Reka also handles Escape at window level, after the trigger/content handler.
-  const customDetail = 'detail' in event && typeof event.detail === 'object' && event.detail !== null
-    ? (event.detail as { originalEvent?: KeyboardEvent })
-    : null
-  const orig = customDetail?.originalEvent ?? (event instanceof KeyboardEvent ? event : null)
-  if (orig?.isComposing || orig?.keyCode === 229) {
-    event.preventDefault()
-    orig?.preventDefault?.()
-    return
-  }
-  event.stopPropagation?.()
-  orig?.stopPropagation?.()
-}
 // class 落在外层包裹上，便于页面按上下文控制宽度与布局；其余属性（data-*、
 // aria-*）连同 id 一起加到可见 trigger。布局与外观由共享 class 负责，style 不透传。
 // title 转为 hint 由 StudioTooltip 接管，不再透传给原生 trigger 产生原生提示。
@@ -309,7 +295,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
           @open-auto-focus="onOpenAutoFocus"
           @keydown.capture="pointerOpened = false"
           @keydown.esc="onEscape"
-          @escape-key-down="onDismissEscape"
+          @escape-key-down="handleDismissEscape"
           @close-auto-focus="onCloseAutoFocus"
         >
           <div v-if="searchable" class="studio-select-search" @pointerdown.stop @pointermove.stop>

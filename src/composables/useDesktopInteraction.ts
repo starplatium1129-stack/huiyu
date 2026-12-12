@@ -8,7 +8,10 @@ import { terrariaDaylightRefreshMs, terrariaDaylightTheme } from '@/utils/terrar
 import { applyThemeTokenPack, parseThemeTokenPack, type ThemeTokenPack } from './themeTokenPack'
 
 type ThemeMode = 'system' | 'dark' | 'light' | 'daylight'
-type ThemeStyle = 'atelier' | 'terraria'
+type ThemeStyle = 'atelier' | 'terraria' | 'manga'
+function readThemeStyle(value: unknown): ThemeStyle {
+  return value === 'terraria' || value === 'manga' ? value : 'atelier'
+}
 type ThemePalette = 'default' | 'yozakura'
 type MotionMode = 'system' | 'full' | 'reduce'
 export type GlassMode = 'light' | 'liquid'
@@ -42,6 +45,8 @@ function syncThemeTokenPack(root: HTMLElement) {
 }
 
 function loadThemeStyle() {
+  if (themeStyle.value === 'manga') return import('@/assets/css/manga-theme.css')
+    .catch(error => console.warn('漫绘主题样式加载失败，可刷新后重试', error))
   if (themeStyle.value === 'terraria') return Promise.all([
     import('@/assets/css/terraria-theme.css'),
     import('@/assets/css/terraria-surfaces.css'),
@@ -82,7 +87,7 @@ export function initializeDesktopPreferences() {
       lastLegacy = legacy
       const saved = JSON.parse(raw || 'null')
       themeMode.value = ['system', 'dark', 'light', 'daylight'].includes(saved?.theme) ? saved.theme : legacy === 'dark' || legacy === 'light' ? legacy : 'system'
-      themeStyle.value = saved?.style === 'terraria' ? 'terraria' : 'atelier'
+      themeStyle.value = readThemeStyle(saved?.style)
       themePalette.value = saved?.palette === 'yozakura' ? 'yozakura' : 'default'
       motionMode.value = ['system', 'full', 'reduce'].includes(saved?.motion) ? saved.motion : 'system'
       reducedGlass.value = saved?.reducedGlass === true
@@ -120,7 +125,7 @@ export function initializeDesktopPreferences() {
       root.dataset.reducedMotion = reduced
     }
     const userLowEffects = reducedGlass.value || contrast.matches || transparency.matches || forcedColors.matches
-    const lowGlass = themeStyle.value === 'terraria' || userLowEffects
+    const lowGlass = themeStyle.value !== 'atelier' || userLowEffects
     if (root.dataset.reducedGlass !== String(lowGlass)) root.dataset.reducedGlass = String(lowGlass)
     const effects = userLowEffects ? 'low' : 'full'
     if (root.dataset.fluidEffects !== effects) root.dataset.fluidEffects = effects
@@ -172,7 +177,7 @@ export function useDesktopPreferences() {
       if (initialized) syncThemeTokenPack(document.documentElement)
     },
     setThemeMode(value: ThemeMode) { themeMode.value = value },
-    setThemeStyle(value: ThemeStyle) { themeStyle.value = value === 'terraria' ? 'terraria' : 'atelier' },
+    setThemeStyle(value: ThemeStyle) { themeStyle.value = readThemeStyle(value) },
     setThemePalette(value: ThemePalette) { themePalette.value = value === 'yozakura' ? 'yozakura' : 'default' },
     setMotionMode(value: MotionMode) { motionMode.value = value },
     setReducedGlass(value: boolean) { reducedGlass.value = value },

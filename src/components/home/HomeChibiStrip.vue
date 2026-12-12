@@ -73,6 +73,7 @@ function openLightbox(entry: ChibiPolaroidEntry, event: MouseEvent) {
 }
 </script>
 
+<style scoped src="./chibiStamp.css"></style>
 <style scoped>
 .camp-chibi-bubble {
   box-sizing: border-box;
@@ -191,24 +192,6 @@ function openLightbox(entry: ChibiPolaroidEntry, event: MouseEvent) {
   object-position: center 35%;
 }
 
-.chibi-stamp {
-  position: absolute;
-  top: var(--s-2);
-  right: var(--s-2);
-  padding: 2px 8px;
-  border: 1.5px solid color-mix(in srgb, var(--stamp-color) 76%, transparent);
-  outline: 1px dashed color-mix(in srgb, var(--stamp-color) 42%, transparent);
-  outline-offset: -4px;
-  border-radius: var(--r-xs);
-  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
-  color: var(--stamp-color);
-  font: 700 var(--fs-mono-xs)/1.3 var(--font-mono);
-  letter-spacing: 0.14em;
-  transform: rotate(8deg);
-  pointer-events: none;
-  box-shadow: var(--shadow-sm);
-}
-
 .chibi-polaroid[data-character='natsume'] .chibi-stamp {
   transform: rotate(-7deg);
 }
@@ -300,12 +283,6 @@ function openLightbox(entry: ChibiPolaroidEntry, event: MouseEvent) {
   .chibi-polaroid {
     border-color: ButtonText;
     box-shadow: none;
-  }
-  .chibi-stamp {
-    background: Canvas;
-    color: CanvasText;
-    border-color: CanvasText;
-    outline-color: CanvasText;
   }
 }
 </style>

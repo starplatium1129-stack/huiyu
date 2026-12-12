@@ -63,8 +63,9 @@ async function refreshCamp() {
   emit('featured', campCompanion(affection, counts))
   const loadArt = async () => {
     let total: number
-    if (artwork.readGalleryCatalog) {
-      const catalog = await artwork.readGalleryCatalog(request.signal)
+    const readCounts = artwork.readGalleryCounts ?? artwork.readGalleryCatalog
+    if (readCounts) {
+      const catalog = await readCounts(request.signal)
       total = catalog.total
       for (const row of catalog.characters) counts[row.id] = row.count
     } else {

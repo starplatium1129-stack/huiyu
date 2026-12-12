@@ -11,7 +11,7 @@
     --control-feedback-enter:1;
     --control-feedback-shift:0px;
     --control-feedback-zoom:1;
-    --control-feedback-press:1;
+    --press-scale:1; --press-card-scale:1; --control-feedback-press:1;
     --control-hover-lift:0px;
   }
 }
@@ -20,7 +20,7 @@
   --control-feedback-enter:1;
   --control-feedback-shift:0px;
   --control-feedback-zoom:1;
-  --control-feedback-press:1;
+  --press-scale:1; --press-card-scale:1; --control-feedback-press:1;
   --control-hover-lift:0px;
 }
 @media (forced-colors:active) {
@@ -48,7 +48,7 @@
   .preferences-heading button,.reply-actions button,.companion-chat-image-open,.companion-chat-image-retry,
   .companion-picker-trigger,.orbit-option,.orbit-option-list button,.orbit-selection > header button
 ) {
-  position:relative; isolation:isolate; border-radius:var(--r-md); --control-press-transform:none; --control-feedback-press:.98; --control-feedback-enter:.985;
+  position:relative; isolation:isolate; border-radius:var(--r-md); --control-press-transform:none; --control-feedback-press:var(--press-scale); --control-feedback-enter:.985;
   --control-content-scale:none; --control-content-duration:var(--control-feedback-duration,var(--spring-press-duration)); --control-content-ease:var(--spring-press-ease);
   &::before {
     content:''; display:block; position:absolute; z-index:-1; inset:0; border:1px solid var(--control-feedback-edge,var(--control-hover-edge)); border-radius:inherit;
@@ -84,7 +84,7 @@
   transition:scale var(--control-content-duration,var(--control-feedback-duration,var(--spring-press-duration))) var(--control-content-ease,var(--spring-press-ease));
 }
 :where([data-control-surface='chip']) { border-radius:var(--r-pill); }
-:where([data-control-surface='card']) { border-radius:var(--r-lg); --control-feedback-press:.99; }
+:where([data-control-surface='card']) { border-radius:var(--r-lg); --control-feedback-press:var(--press-card-scale); }
 .studio-control-label { display:inline-block; }
 /* Plain button and disclosure labels also respond to a press. Keep the label's
    own transform and the button's hit box intact. Icon/label components above
@@ -183,7 +183,7 @@
 :where(.studio-select-item,.studio-dropdown-item,.chat-more-item):where([data-highlighted]:not([data-disabled]))::before { opacity:1; transform:none; }
 /* Media keeps its frame and hit area stationary while the inner picture responds. */
 :where(.catalog-sample-card,.catalog-hero-card,a.study-image,.companion-chat-image-open,.batch-thumb-btn) {
-  --control-feedback-zoom:1.06; --control-feedback-press:.98;
+  --control-feedback-zoom:1.06; --control-feedback-press:var(--press-scale);
   & img { transition:transform var(--control-feedback-duration,var(--motion-art-hover)) var(--spring-soft); }
   @media (hover:hover) and (pointer:fine) { &:where(:hover:not(:focus-visible):not(:disabled)) img { transform:scale(var(--control-feedback-zoom)); } }
   &:where(:active:not(:focus-visible):not(:disabled)) img { transform:scale(var(--control-feedback-press)); transition-duration:var(--control-feedback-duration,var(--motion-press)); }

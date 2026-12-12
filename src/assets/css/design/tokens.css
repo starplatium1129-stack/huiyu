@@ -220,6 +220,8 @@
      语义 token 按交互目的命名，避免同一个 "fast" 同时承担按压、浮层和路由。
      按用途复用语义 token，消除双轨硬编码数值。 */
   --motion-press: 120ms;
+  --press-scale: .98;
+  --press-card-scale: .99;
   --motion-hover: 240ms;
   --motion-control: 280ms;
   --motion-surface: 380ms;

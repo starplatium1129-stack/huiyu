@@ -39,7 +39,7 @@ onDeactivated(() => { burst.value = false })
 .u022-dot i + i { width:3px; height:3px; background:var(--accent-violet); animation-name:u022-fly2; }
 .u022:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 @keyframes u022-life { from,to { opacity:1; } }
-@keyframes u022-beat { 0%,100% { transform:scale(1); } 18% { transform:scale(.72); } 48% { transform:scale(1.24); } 70% { transform:scale(.94); } }
+@keyframes u022-beat { 0%,100% { transform:scale(1); } 16%,22% { transform:scale(.78); } 48% { transform:scale(1.24); } 70% { transform:scale(.94); } }
 @keyframes u022-ring { from { transform:scale(.3); opacity:1; } to { transform:scale(1.4); opacity:0; } }
 @keyframes u022-fly { from { opacity:1; transform:translate(0,-16px) scale(1); } to { opacity:0; transform:translate(0,-34px) scale(.2); } }
 @keyframes u022-fly2 { from { opacity:1; transform:translate(3px,-14px) scale(1); } to { opacity:0; transform:translate(6px,-30px) scale(.2); } }

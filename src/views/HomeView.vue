@@ -3,15 +3,21 @@
     <section class="container home-opening tw:pt-s-4" aria-label="画室序章">
       <div class="home-hero" :data-muse="homeMuse" :data-immediate="heroImmediate" @keydown.capture="heroImmediate = true" @pointerdown.capture="heroImmediate = false">
         <div class="hero-copy" data-route-arrive>
-          <h1 class="hero-title">把喜欢的角色，<span class="hero-title-accent">画进你的故事。</span></h1>
+          <div v-if="manga" class="manga-imprint" aria-hidden="true">
+            <span>绘遇</span> STORY BOOK <b>／ 0{{ homeMuse === 'nene' ? 1 : 2 }}</b>
+          </div>
+          <p v-if="themeStyle === 'atelier'" class="atelier-signature" aria-hidden="true">
+            <ArchiveIcon name="spark" /> 绘遇 <span></span> 创作手帖
+          </p>
+          <h1 class="hero-title">把喜欢的角色，<span class="hero-title-accent">画进你的故事。<svg v-if="manga" aria-hidden="true" viewBox="0 0 360 20" preserveAspectRatio="none"><path d="M4 15 Q142 -2 353 7 Q204 6 87 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
           <div class="ctas tw:flex tw:flex-wrap tw:gap-s-3">
             <StudioActionLink id="continueCta" :to="continueLink.to" class="btn-primary" :icon="continueIconName" :label="continueLink.label" />
           </div>
           <p class="continue-hint" v-if="continueHint">{{ continueHint }}</p>
           <div class="hero-muses studio-segments" data-fluid-glass role="group" aria-label="首页角色视觉">
             <AnimatedSelection />
-            <button type="button" :aria-pressed="homeMuse === 'nene'" @click="selectMuse('nene', $event)"><span class="muse-marker muse-marker-nene" aria-hidden="true"></span> 绫地宁宁</button>
-            <button type="button" :aria-pressed="homeMuse === 'natsume'" @click="selectMuse('natsume', $event)"><span class="muse-marker muse-marker-natsume" aria-hidden="true"></span> 四季夏目</button>
+            <button type="button" :aria-pressed="homeMuse === 'nene'" @click="selectMuse('nene', $event)"><img v-if="themeStyle !== 'terraria'" src="@/assets/illustrations/nene-avatar-256.webp" alt="" width="34" height="34" /><span v-else class="muse-marker muse-marker-nene" aria-hidden="true"></span> 绫地宁宁</button>
+            <button type="button" :aria-pressed="homeMuse === 'natsume'" @click="selectMuse('natsume', $event)"><img v-if="themeStyle !== 'terraria'" src="@/assets/illustrations/natsume-avatar-256.webp" alt="" width="34" height="34" /><span v-else class="muse-marker muse-marker-natsume" aria-hidden="true"></span> 四季夏目</button>
           </div>
         </div>
         <aside class="hero-orbit" data-route-arrive :class="{ 'has-fallback': heroFailed && !displayedMuse }" :data-portrait-dir="museDirection" :aria-label="`${portraitName}的角色视觉`" :aria-busy="!heroFailed && !heroLoaded">
@@ -40,6 +46,15 @@
         </aside>
       </div>
     </section>
+
+    <nav v-if="manga" class="container manga-chapters" aria-label="画室章节">
+      <RouterLink v-for="(entry,index) in creationEntries" :key="entry.id" :to="entry.to"
+        :style="{ '--panel': index }" :title="entry.action">
+        <img :src="entryPreviews.get(entry.art) || entry.art" alt="" decoding="async" draggable="false" />
+        <span aria-hidden="true">0{{ index + 1 }}</span>
+        <strong>{{ entry.title }} <ArchiveIcon name="chevron-down" /></strong>
+      </RouterLink>
+    </nav>
 
     <!-- 最近创作 -->
     <section class="container home-section home-resume" data-route-arrive v-if="recentWorks.length || recentWorksLoading || recentWorksError">
@@ -131,10 +146,10 @@
     <!-- 画室章节入口（主创作章节 + 资料与收藏附页） -->
     <section ref="atelierSection" class="container home-section home-atelier" aria-labelledby="home-atelier-title" data-reveal>
       <div class="home-section-head">
-        <h2 id="home-atelier-title" data-screentone-furniture>画室章节</h2>
+        <h2 id="home-atelier-title" data-screentone-furniture>{{ manga ? '资料与作品' : '画室章节' }}</h2>
         <RouterLink to="/guide" class="link">使用指南 →</RouterLink>
       </div>
-      <div class="atelier-entries">
+      <div v-if="!manga" class="atelier-entries">
         <StudioIllustratedCard v-for="entry in creationEntries" :key="entry.id" :to="entry.to" :title="entry.title" :action="entry.action" :lead="entry.id === 'make'">
           <template #art><img v-if="artworkReady.entries" :srcset="entrySrcset(entry.art)" sizes="(max-width: 1000px) 46vw, min(33vw, 520px)" :src="entry.art" width="1536" height="1024" alt="" loading="lazy" decoding="async" draggable="false" /></template>
         </StudioIllustratedCard>
@@ -163,7 +178,7 @@ import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import StudioIllustratedCard from '@/components/ui/StudioIllustratedCard.vue'
 
-import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { readPromptDraft } from '@/platform/web/promptDraft'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
 import { ref, reactive, computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, onDeactivated, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
@@ -196,6 +211,7 @@ import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 const HomePixelCamp = defineAsyncComponent(() => import('@/components/home/HomePixelCamp.vue'))
 const { themeStyle } = useDesktopPreferences()
 const campFeatured = ref<CampCharacter | null>(null)
+const manga = computed(() => themeStyle.value === 'manga')
 const showPixelCamp = computed(() => themeStyle.value === 'terraria' && isLocalStudioHost())
 import StudioActionLink from '@/components/ui/StudioActionLink.vue'
 import StudioSkeleton from '@/components/ui/StudioSkeleton.vue'
@@ -260,7 +276,6 @@ const paletteSpot = useThemeIllustration(paletteOriginal, 'palette')
 const modelSpot = useThemeIllustration(modelOriginal, 'model')
 const collectionSpot = useThemeIllustration(collectionOriginal, 'collection')
 
-const DRAFT_KEY = 'aics_pb_last_draft'
 
 const continueIconName = ref<ArchiveIconName>('spark')
 const continueLink = ref({ to: '/scene-explorer', label: '选场景，开始创作' })
@@ -396,7 +411,7 @@ function readDraft(value: string | null): { updatedAt: number; sceneId?: string;
 }
 
 function initContinueDraft() {
-  const draft = readDraft(localStorage.getItem(DRAFT_KEY))
+  const draft = readDraft(readPromptDraft())
   if (!draft || (!draft.sceneId && !draft.story)) return false
   const title = draft.sceneTitle || draft.story || '未完成创作'
   const characters = Array.from(title)

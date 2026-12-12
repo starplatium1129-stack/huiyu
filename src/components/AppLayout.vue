@@ -9,6 +9,7 @@
       </template>
     </AppNav>
     <RouteAtmosphere />
+    <MangaInkFeedback v-if="themeStyle === 'manga'" />
     <GuestGuide v-if="!startupProfilePending" />
     <!-- 必须是真的 <main>：skip-link 指向这里，之前是 div，跳转链接落在一个普通容器上 -->
     <main id="main" ref="main" class="page-main tw:relative tw:z-(--z-raised) tw:flex-1 tw:min-w-0 tw:grid" tabindex="-1"
@@ -58,6 +59,7 @@
 <script setup lang="ts">
 import '@/assets/css/workspace-layout.css'
 import '@/assets/css/fluid-workspaces.css'
+import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 import { useRouteTransition } from '@/composables/useRouteTransition'
 import { useNavigationFeedback } from '@/composables/useNavigationFeedback'
 import AppNav from './AppNav.vue'
@@ -71,6 +73,8 @@ import ArchiveIcon from './visual/ArchiveIcon.vue'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { startupProfilePending } from '@/platform/startupProfile'
 
+const { themeStyle } = useDesktopPreferences()
+const MangaInkFeedback = defineAsyncComponent(() => import('./visual/MangaInkFeedback.vue'))
 const currentRoute = useRoute()
 const StudioDockPanel = defineAsyncComponent(() => import('./workspace/StudioDockPanel.vue'))
 const main = ref<HTMLElement | null>(null), dockToggle = ref<HTMLButtonElement | null>(null)

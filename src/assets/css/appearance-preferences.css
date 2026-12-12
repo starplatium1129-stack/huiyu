@@ -58,7 +58,7 @@
 .appearance-fields label { @apply tw:grid tw:gap-s-2 tw:text-secondary tw:text-label; }
 .appearance-choice-field { @apply tw:min-w-0 tw:m-0 tw:p-0; border: 0; }
 .appearance-choice-field legend { @apply tw:mb-s-2 tw:p-0 tw:text-secondary tw:text-label tw:font-semibold; }
-.appearance-style-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-3); }
+.appearance-style-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s-3); }
 .appearance-style-choices button { display:grid; gap:var(--s-2); min-width:0; padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-surface); color:var(--text-primary); text-align:left; cursor:pointer; }
 .appearance-style-choices button[aria-checked='true'] { border-color:var(--border-strong); background:var(--bg-elevated); }
 .appearance-style-choices strong { font:600 var(--fs-label)/var(--lh-label) var(--font-sans); }
@@ -88,4 +88,16 @@ html[data-reduced-glass="true"] .appearance-dialog::backdrop { backdrop-filter: 
   .appearance-dialog, .appearance-segments, .appearance-check, .appearance-close { color: CanvasText; background: Canvas; border: 1px solid CanvasText; box-shadow: none; }
   .appearance-segments button[aria-checked="true"] { outline: 2px solid Highlight; }
   .appearance-dialog::backdrop { backdrop-filter: none; }
+}
+
+.appearance-style-preview.manga {
+  background:url('../illustrations/nene-natsume-summer-outing-header-1024.webp') center 35% / cover;
+  border:2px solid var(--text-primary);
+  border-radius:2px;
+  box-shadow:2px 2px var(--accent);
+}
+@media (max-width:480px) {
+  .appearance-style-choices { gap:var(--s-1); }
+  .appearance-style-choices button { padding:var(--s-1); }
+  .appearance-style-label { gap:0; flex-wrap:wrap; }
 }

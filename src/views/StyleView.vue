@@ -25,12 +25,18 @@
       <article v-for="(m, moodIndex) in MOODS" :key="m.id" class="style-mood-card" :style="{ '--mood-color': m.colors[1] }" :data-character="perspective !== 'all' ? perspective : undefined">
         <RuntimeImage :src="referenceUrl(m.sceneId)" v-slot="{ image, loaded, failed }">
           <div class="style-sample-frame" :class="{ 'is-failed': failed }">
-            <RouterLink class="style-sample" :to="'/showcase?scene=' + m.sceneId" :aria-label="'查看' + m.name + '氛围参考'">
+            <RouterLink class="style-sample"
+              :to="!image.src && !loading && !failed ? { path: '/color-script', query: { mood: m.id } } : '/showcase?scene=' + m.sceneId"
+              :aria-label="'查看' + m.name + (!image.src && !loading && !failed ? '配色示意' : '氛围参考')">
               <img v-if="image.src && !failed" v-bind="image" :class="{ ready: loaded }" :alt="m.sampleTitle + ' · 氛围参考'" width="560" height="818"
                 :loading="moodIndex === 0 ? 'eager' : 'lazy'" :fetchpriority="moodIndex === 0 ? 'high' : 'auto'" decoding="async" />
-              <span v-if="!loaded" class="style-sample-missing" role="status">
+              <template v-if="!image.src && !loading && !failed">
+                <img class="ready style-tone-study" :src="moodIllustration(m.id)" alt="" loading="lazy" decoding="async" />
+                <span class="style-study-label">配色示意</span>
+              </template>
+              <span v-else-if="!loaded" class="style-sample-missing" role="status">
                 <span class="style-palette-proof" aria-hidden="true"><MoodPaletteFan :colors="m.colors" /></span>
-                <span>{{ failed ? '参考图片加载失败' : image.src ? '正在载入画页…' : loading ? '正在翻开画册…' : '氛围参考暂未连接' }}</span><small v-if="failed || (!image.src && !loading)">仍可选用下方配色</small>
+                <span>{{ failed ? '参考图片加载失败' : image.src ? '正在载入画页…' : '正在翻开画册…' }}</span><small v-if="failed">仍可选用下方配色</small>
               </span>
             </RouterLink>
             <button v-if="failed" class="btn btn-ghost btn-sm style-sample-retry" type="button" :aria-label="'重新读取' + m.name + '氛围参考图'" @click="retryCover(m.sceneId, $event)"><ArchiveIcon name="refresh" />重新读取</button>
@@ -90,6 +96,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import '@/assets/css/mood.css'
+import { moodIllustration } from '@/components/library/moodArt'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import CreativeLibraryHeader from '@/components/library/CreativeLibraryHeader.vue'
@@ -216,6 +223,12 @@ useScrollReveal()
 .style-sample { position:relative; @apply tw:block; aspect-ratio:4 / 3; @apply tw:overflow-hidden; background:var(--bg-elevated); }
 .style-sample img { @apply tw:w-full tw:h-full tw:object-cover; object-position:center 12%; @apply tw:block; opacity:0; transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-art-hover) var(--spring-soft); }
 .style-sample img.ready { opacity:1; }
+.style-sample img.style-tone-study { object-position:center; }
+.style-study-label {
+  position:absolute; inset:auto auto var(--s-3) var(--s-3);
+  padding:4px 10px; border-radius:var(--r-md);
+  background:var(--art-scrim); color:var(--on-art-primary); font-size:var(--fs-label-sm);
+}
 .style-sample::after { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--on-art-primary) 18%,transparent),transparent 65%); opacity:0; transition:opacity var(--motion-route) var(--ease-out); }
 .style-sample-missing { position:absolute; inset:0; @apply tw:h-full tw:p-s-4 tw:flex tw:flex-col tw:items-center tw:justify-center tw:gap-s-2 tw:text-secondary tw:text-center tw:text-body-sm; background:linear-gradient(150deg,color-mix(in srgb,var(--mood-color) 14%,var(--bg-surface)),var(--bg-elevated)); }
 /* An unfinished artbook leaf keeps its actual palette, without posing as a CG. */

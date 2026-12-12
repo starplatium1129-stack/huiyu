@@ -94,25 +94,8 @@ onDeactivated(() => {
 defineExpose({ open })
 </script>
 
+<style scoped src="./chibiStamp.css"></style>
 <style scoped>
-.chibi-stamp {
-  position: absolute;
-  top: var(--s-2);
-  right: var(--s-2);
-  padding: 2px 8px;
-  border: 1.5px solid color-mix(in srgb, var(--stamp-color) 76%, transparent);
-  outline: 1px dashed color-mix(in srgb, var(--stamp-color) 42%, transparent);
-  outline-offset: -4px;
-  border-radius: var(--r-xs);
-  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
-  color: var(--stamp-color);
-  font: 700 var(--fs-mono-xs)/1.3 var(--font-mono);
-  letter-spacing: 0.14em;
-  transform: rotate(8deg);
-  pointer-events: none;
-  box-shadow: var(--shadow-sm);
-}
-
 .chibi-index {
   color: var(--text-muted);
   font: 500 var(--fs-mono-xs)/var(--lh-flush) var(--font-mono);
@@ -199,12 +182,4 @@ defineExpose({ open })
   letter-spacing: 0.03em;
 }
 
-@media (forced-colors: active) {
-  .chibi-stamp {
-    background: Canvas;
-    color: CanvasText;
-    border-color: CanvasText;
-    outline-color: CanvasText;
-  }
-}
 </style>
