@@ -5,7 +5,7 @@ import {
 import { CHAT_PREFERENCES_KEY, CHAT_USER_PROFILE_KEY, CHAT_ROOM_BG_KEY } from '../utils/storageKeys.ts'
 import { normalizeChatConnection, type ChatStorageOptions } from '@/utils/chatStorageCore'
 import { STORAGE_VERSION } from '@/config/characters'
-import type { ChatState } from '@/composables/chat/chatStorageState'
+import type { ChatState } from '@/types/chatState'
 import {
   parseChatPreferences, chatPreferencesFromState, type ChatPreferences, parseCompanionChatImage,
 } from '@/utils/chatStorageSchema'

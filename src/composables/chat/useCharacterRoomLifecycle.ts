@@ -1,4 +1,4 @@
-import { flushProfileWrites } from '@/platform/web/profileStorage'
+import { chatProfile } from '@/storage/chatProfile'
 import { textOnlyChatProvider } from '@/config/chatApi'
 import { canRegenerateChatMessage } from '@/utils/chatStorageSchema'
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch, type ComputedRef, type Ref, nextTick, onScopeDispose } from 'vue'
@@ -15,7 +15,7 @@ import type { CharacterPetControls } from '@/composables/chat/useCharacterStageB
 import { clearStoredChatContent, chatResetRevision } from '@/storage/chatMaintenance'
 import { confirmAction } from '@/composables/useConfirm'
 import { withChatTurn, useChatRegenerationEligibility } from './chatWindowHelpers'
-import { CHAT_TURN_KEY } from '@/utils/storageKeys'
+import { notifyChatPlayback } from '@/storage/chatWindowState'
 import type { CompanionChatSendOptions, ChatStoryAction } from '@/types/companion'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { usePolling } from '@/composables/usePolling'
@@ -60,7 +60,7 @@ async function editChatStory(options: StoryActionOptions, action: ChatStoryActio
   if (action.kind === 'select-variant' && target!.mid === action.variantId) { acknowledge(true); return }
   if (acknowledge(true) === false) return
   options.stopVoice()
-  try { localStorage.setItem(CHAT_TURN_KEY, String(Date.now())) } catch { /* Playback coordination is optional. */ }
+  notifyChatPlayback()
   let changed = true, forked = false
   if (action.kind === 'switch-branch') changed = storage.switchBranch(character, action.branchId)
   else if (action.kind === 'edit') changed = storage.editMessage(character, target!.mid, action.content)
@@ -74,7 +74,7 @@ async function editChatStory(options: StoryActionOptions, action: ChatStoryActio
     if (changed && action.kind === 'select-variant') changed = storage.selectVariant(character, target!.mid, action.variantId)
   }
   if (!changed) { options.notice('剧情操作未能保存，原内容已保留，请重试。', 'warning'); return }
-  await flushProfileWrites()
+  await chatProfile.flush()
   if (!current() || activeChar.value !== character) return
   if (action.kind === 'regenerate') await options.regenerateMessage(target!.mid)
   else if (action.kind === 'continue') await options.continueMessage(target!.mid)
@@ -335,7 +335,7 @@ export function useCharacterRoomLifecycle(options: {
         return
       }
       if (acknowledge(true) === false) { setError('未能接收，请检查连接。'); return }
-      try { localStorage.setItem(CHAT_TURN_KEY, String(Date.now())) } catch { /* optional playback coordination */ }
+      notifyChatPlayback()
       await sendMessage(text, imageUrl, sendOptions)
     }, () => { acknowledge(false); if (!isDisposed()) setError('另一个聊天窗口正在回复，草稿已保留。请等回复结束，或在那个窗口停止。', 'info') })
       .catch(() => { if (!acknowledged) acknowledge(false); if (!isDisposed()) setError('本次对话未能完成，请保留当前内容并重试。') })

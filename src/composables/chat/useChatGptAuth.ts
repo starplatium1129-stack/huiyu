@@ -31,7 +31,7 @@ export function useChatGptAuth(onStatusChange?: () => void) {
   let disposed = false
   let pollTimer = 0
   let statusRevision = 0
-  let queuedRefresh = false
+  let queuedRefresh: boolean | undefined
   let welcomeDismissed = false
   const controller = new AbortController()
   let modelsController: AbortController | null = null
@@ -117,7 +117,7 @@ export function useChatGptAuth(onStatusChange?: () => void) {
   async function refreshStatus(loadModelsIfEmpty = false) {
     if (disposed || !isLocalStudioHost()) return
     if (loadingStatus.value) {
-      queuedRefresh ||= loadModelsIfEmpty
+      queuedRefresh = queuedRefresh || loadModelsIfEmpty
       return
     }
     const revision = statusRevision
@@ -136,9 +136,10 @@ export function useChatGptAuth(onStatusChange?: () => void) {
       }
     } finally {
       loadingStatus.value = false
-      if (queuedRefresh) {
-        queuedRefresh = false
-        void refreshStatus(true)
+      if (queuedRefresh !== undefined) {
+        const load = queuedRefresh
+        queuedRefresh = undefined
+        void refreshStatus(load)
       }
     }
   }
@@ -338,12 +339,14 @@ export function useChatGptAuth(onStatusChange?: () => void) {
     welcomeOpen.value = false
     welcomeDismissed = true
     if (disposed || !isLocalStudioHost()) return
+    const revision = statusRevision
     try {
       const next = await chatApi.confirmChatGptWelcome({ signal: controller.signal })
-      if (!disposed) {
-        applyStatus(next)
-        broadcastChange()
-      }
+      if (disposed) return
+      // A delayed welcome receipt can describe an account or model already replaced.
+      if (revision === statusRevision && !acting.value) applyStatus(next)
+      else void refreshStatus()
+      broadcastChange()
     } catch { /* local dismissal already applied */ }
   }
 

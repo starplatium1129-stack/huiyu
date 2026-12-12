@@ -1,6 +1,5 @@
 import { computed, onBeforeUnmount, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
-import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
-import { STAGE_FRAMING_KEY } from '@/utils/storageKeys'
+import { readStageFrame, saveStageFrame, type Framing } from '@/storage/stageFraming'
 import type { CharacterConfig } from '@/config/characters'
 import { useAnime25DStage } from '@/composables/useAnime25DStage'
 import {
@@ -79,7 +78,6 @@ function useCharacterPetControls(character: () => string, runtime: PetRuntime) {
   return { petControls, playPetMotion, setPetExpression }
 }
 
-type Framing = { zoom: number; x: number; y: number }
 
 /** Room defaults are calibrated independently; other surfaces keep their own framing. */
 function defaultStageFraming(character: string, surface: StageSurface): Framing {
@@ -104,14 +102,13 @@ export function useStageFraming(character: Ref<string>, surface: () => StageSurf
   const framing = ref<Framing>(defaults())
   function read() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STAGE_FRAMING_KEY) || '{}')[`${surface()}:${character.value}`]
+      const saved = readStageFrame(`${surface()}:${character.value}`)
       framing.value = normalizeFraming(saved, defaults())
     } catch { framing.value = defaults() }
   }
   function save() {
     try {
-      const all = JSON.parse(localStorage.getItem(STAGE_FRAMING_KEY) || '{}')
-      localStorage.setItem(STAGE_FRAMING_KEY, JSON.stringify({ ...all, [`${surface()}:${character.value}`]: framing.value }))
+      saveStageFrame(`${surface()}:${character.value}`, framing.value)
     } catch { /* Storage may be unavailable; the current view remains adjustable. */ }
   }
   function update(field: keyof Framing, value: number) {

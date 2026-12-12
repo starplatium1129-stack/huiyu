@@ -5,7 +5,7 @@ import type { CompanionChatImage } from '@/types/companion'
 import type { MediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 
 export interface ChatConnectionOptions {
@@ -105,7 +105,7 @@ export function captureCompanionImageSource(raw: CompanionChatImage | undefined,
   function checkOwner() {
     if (repository !== artworkRepository || session !== imageMediaSession()) controller.abort()
   }
-  const stopRuntime = onDesktopRuntime(checkOwner)
+  const stopRuntime = onRuntimeChange(checkOwner)
   function check() {
     checkOwner()
     signal.throwIfAborted()

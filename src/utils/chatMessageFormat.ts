@@ -1,4 +1,4 @@
-type ChatInlineToken =
+export type ChatInlineToken =
   | { type: 'text'; text: string }
   | { type: 'link'; text: string; href: string }
   | { type: 'strong'; text: string }

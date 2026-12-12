@@ -1,6 +1,6 @@
 import { companionPerformance } from '@/config/companionPerformances'
 import type { useVoice } from './useVoice'
-import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { readBehaviorConfig, saveBehaviorConfig } from '@/storage/companionPreferences'
 import { computed, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { usePolling } from './usePolling'
@@ -13,7 +13,7 @@ import { hostApi, isNativeDesktopOrigin } from '@/platform/desktop/hostApi'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { pickCompanionLine } from '@/config/characters'
 import {
-  pickEnvironmentGreeting, createCompanionBehavior, normalizeCompanionConfig,
+  pickEnvironmentGreeting, createCompanionBehavior,
   type CompanionReminder, createCompanionEventDetector, EVENT_NOTIFY_TITLE, EVENT_ROUTE,
   type CompanionDetectedEvent, type CompanionTaskSnapshot,
 } from '@/utils/companionBehavior'
@@ -196,16 +196,8 @@ export function useCompanionBehaviorRuntime(deps: CompanionBehaviorRuntimeDeps) 
   let greetedSlotKey = ''
   let alive = true
 
-  function readBehaviorConfig() {
-    try {
-      return normalizeCompanionConfig(JSON.parse(localStorage.getItem(COMPANION_BEHAVIOR_KEY) || 'null'))
-    } catch {
-      return normalizeCompanionConfig(null)
-    }
-  }
-
   function persistBehaviorConfig() {
-    try { localStorage.setItem(COMPANION_BEHAVIOR_KEY, JSON.stringify(behavior.config())) } catch { /* 隐私模式忽略 */ }
+    try { saveBehaviorConfig(behavior.config()) } catch { /* 隐私模式忽略 */ }
   }
 
   function syncReminders() {

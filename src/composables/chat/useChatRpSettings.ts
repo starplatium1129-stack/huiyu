@@ -1,6 +1,5 @@
 import { computed, onScopeDispose, ref } from 'vue'
-import { subscribeProfileKey } from '@/platform/web/profileStorage'
-import { CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY } from '@/utils/storageKeys'
+import { chatProfile } from '@/storage/chatProfile'
 import {
   BUILTIN_CHAT_RP_PRESETS,
   loadChatRpState,
@@ -33,7 +32,7 @@ export function useChatRpSettings() {
   }
 
   if (typeof window !== 'undefined')
-    onScopeDispose(subscribeProfileKey(CHAT_RP_SETTINGS_KEY, () => { rpState.value = loadChatRpState() }))
+    onScopeDispose(chatProfile.onRolePlay(() => { rpState.value = loadChatRpState() }))
 
   const allPresets = computed(() => [...BUILTIN_CHAT_RP_PRESETS, ...rpState.value.customPresets])
   const activePreset = computed(() => resolveActiveRpPreset(rpState.value))
@@ -142,7 +141,7 @@ export function useChatSceneState() {
   const store = ref<ChatSceneStateStore>(loadChatSceneStates())
 
   if (typeof window !== 'undefined')
-    onScopeDispose(subscribeProfileKey(CHAT_SCENE_STATE_KEY, () => { store.value = loadChatSceneStates() }))
+    onScopeDispose(chatProfile.onScenes(() => { store.value = loadChatSceneStates() }))
 
   function getSceneState(characterId: string): ChatSceneState {
     return store.value[characterId] || { location: '', outfit: '', mood: '', updatedAt: 0 }

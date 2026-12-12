@@ -3,7 +3,7 @@ import { loadChatCharacterProfiles } from '../../utils/chatCardApi'
 import { catalogApi } from '@/api/catalogApi'
 import { isLocalStudioHost } from '../../platform/desktop/hostApi'
 import { computed, ref, watch, type Ref } from 'vue'
-import { confirmProfileKeys, flushProfileWrites } from '@/platform/web/profileStorage'
+import { chatProfile } from '@/storage/chatProfile'
 import {
   DEFAULT_COMPANION_CHARACTER_ID,
   getCompanionCharacter,
@@ -260,7 +260,7 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
     const reset = chatResetRevision()
     try {
       saveChatUserProfile(profile)
-      await flushProfileWrites()
+      await chatProfile.flush()
       // Reset conflicts can resolve the flush after retiring the old write.
       if (reset !== chatResetRevision()) { resetMemoryState(); return false }
       userProfile.value = loadChatUserProfile(true)
@@ -286,12 +286,12 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
       revision = ++memoryRevision
       chatMemory.value = next
       // Keep the rollback point for each acknowledged edit, even if a later write fails in the same flush.
-      const confirmation = confirmProfileKeys([CHAT_MEMORY_KEY]).then(() => {
+      const confirmation = chatProfile.confirmMemory().then(() => {
         if (reset !== chatResetRevision() || revision <= confirmedMemoryRevision) return
         confirmedMemoryRevision = revision
         confirmedMemory = next
       })
-      const [receipt] = await Promise.allSettled([confirmation, flushProfileWrites()])
+      const [receipt] = await Promise.allSettled([confirmation, chatProfile.flush()])
       if (reset !== chatResetRevision()) { resetMemoryState(); return false }
       if (receipt.status === 'rejected') throw receipt.reason
       if (!storage.canWrite()) return false

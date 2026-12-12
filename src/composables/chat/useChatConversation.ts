@@ -4,7 +4,7 @@ import { chatApiPreset, supportsRoomTools, textOnlyChatProvider } from '@/config
 import { isAbortError } from '../../utils/stream.ts'
 import { isLocalStudioHost } from '../../platform/desktop/hostApi.ts'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
-import { flushProfileWrites, profileRuntimeActive } from '@/platform/web/profileStorage'
+import { chatProfile } from '@/storage/chatProfile'
 import { chatResetRevision } from '@/storage/chatMaintenance'
 import { withChatTurn, createChatDraftPersistence } from './chatWindowHelpers'
 import { confirmAction } from '@/composables/useConfirm'
@@ -582,9 +582,9 @@ export function useChatConversationClear(options: {
     const character = activeChar.value, branch = storage.branchId(character), id = key(character, branch)
     let intent = pending.get(id)
     // An explicit whole-chat reset supersedes an old retry, not a new clear request.
-    if (intent && (intent.reset !== chatResetRevision() || intent.runtime !== profileRuntimeActive())) { pending.delete(id); return }
+    if (intent && (intent.reset !== chatResetRevision() || intent.runtime !== chatProfile.active())) { pending.delete(id); return }
     if (!storage.canWrite() || (!intent && !storage.messages(character).length)) return
-    const reset = chatResetRevision(), runtime = profileRuntimeActive(), expectedVisit = visit
+    const reset = chatResetRevision(), runtime = chatProfile.active(), expectedVisit = visit
     const selection = storage.state.conversations[character]?.selectionRevision
     const viewingTarget = () => alive && visit === expectedVisit && activeChar.value === character
       && storage.branchId(character) === branch && storage.state.conversations[character]?.selectionRevision === selection
@@ -596,10 +596,10 @@ export function useChatConversationClear(options: {
           message: '将清空当前剧情的对话记录并重新开始。其他剧情和历史归档会保留，此操作无法撤销。',
           confirmLabel: '清空对话', danger: true, signal: confirmation.signal,
         })
-        if (!confirmed || !viewingTarget() || reset !== chatResetRevision() || runtime !== profileRuntimeActive()) return
+        if (!confirmed || !viewingTarget() || reset !== chatResetRevision() || runtime !== chatProfile.active()) return
       }
       await withChatTurn(async () => {
-        if (!alive || options.isBusy() || !storage.refresh() || reset !== chatResetRevision() || runtime !== profileRuntimeActive()) return
+        if (!alive || options.isBusy() || !storage.refresh() || reset !== chatResetRevision() || runtime !== chatProfile.active()) return
         if (!intent) {
           if (!viewingTarget()) return
           const mids = storage.messages(character).map(message => message.mid).filter(Boolean)
@@ -614,11 +614,11 @@ export function useChatConversationClear(options: {
           storage.setDraft(character, '')
           options.clearAudio(mids)
         }
-        await flushProfileWrites()
+        await chatProfile.flush()
         if (pending.get(id) !== intent) return
         if (!storage.refresh()) { forgetSuperseded(); return }
         pending.delete(id)
-        if (reset !== chatResetRevision() || runtime !== profileRuntimeActive() || historyRevision(character) !== intent.revision) { forgetSuperseded(); return }
+        if (reset !== chatResetRevision() || runtime !== chatProfile.active() || historyRevision(character) !== intent.revision) { forgetSuperseded(); return }
         if (viewingTarget()) options.notice('此前清空已确认，后续对话和输入已保留。', 'info', 3000)
       }, () => {
         if (viewingTarget()) options.notice('另一个聊天窗口正在回复，请等回复结束后再确认清空。', 'info')

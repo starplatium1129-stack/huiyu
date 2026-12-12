@@ -1,4 +1,5 @@
-import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { loadInitialState, saveAffection, type AffectionStoreState } from '@/storage/companionAffection'
+export { readCompanionAffectionActivity } from '@/storage/companionAffection'
 import { ref } from 'vue'
 import {
   COMPANION_AFFECTION_KEY,
@@ -10,54 +11,12 @@ import {
   type AffectionMotionEntry,
 } from '@/utils/companionAffection'
 
-interface CharacterAffectionState {
-  score: number
-  lastInteractedAt?: number
-}
-
-type AffectionStoreState = Record<string, CharacterAffectionState>
-
 const DEFAULT_SCORES: Record<string, number> = {
   natsume: 15,
   nene: 25,
 }
 
 const state = ref<AffectionStoreState>(loadInitialState())
-
-function loadInitialState(strict = false): AffectionStoreState {
-  if (typeof globalThis.localStorage === 'undefined') return {}
-  try {
-    const raw = localStorage.getItem(COMPANION_AFFECTION_KEY)
-    if (!raw) return {}
-    const parsed = JSON.parse(raw)
-    if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
-      return Object.fromEntries(Object.entries(parsed).flatMap(([key, entry]) => {
-        const item = entry as Partial<CharacterAffectionState> | null
-        return item && typeof item.score === 'number' && Number.isFinite(item.score)
-          ? [[key, { score: Math.max(0, Math.min(100, item.score)), lastInteractedAt: Number(item.lastInteractedAt) || undefined }]] : []
-      }))
-    }
-    if (strict) throw new Error('好感度存储格式无效')
-  } catch (err) {
-    if (strict) throw err
-    console.warn('[useCompanionAffection] Failed to load affection state:', err)
-  }
-  return {}
-}
-
-/** Camp counters need only aggregate interaction metadata, never chat text. */
-export function readCompanionAffectionActivity() { return loadInitialState(true) }
-
-function saveState() {
-  if (typeof globalThis.localStorage === 'undefined') return false
-  try {
-    localStorage.setItem(COMPANION_AFFECTION_KEY, JSON.stringify(state.value))
-    return true
-  } catch (err) {
-    console.warn('[useCompanionAffection] Failed to save affection state:', err)
-    return false
-  }
-}
 
 if (typeof window !== 'undefined') window.addEventListener('storage', event => {
   if (event.key === null || event.key === COMPANION_AFFECTION_KEY) state.value = loadInitialState()
@@ -86,7 +45,7 @@ export function useCompanionAffection() {
         lastInteractedAt: Date.now(),
       },
     }
-    if (!saveState()) {
+    if (!saveAffection(state.value)) {
       state.value = previous
       return 0
     }

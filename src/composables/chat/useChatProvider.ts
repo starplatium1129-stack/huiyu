@@ -1,3 +1,4 @@
+import { loadSavedStrataProfile, saveStrataProfile } from '@/storage/chatWindowState'
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { computed, getCurrentScope, onScopeDispose, ref, watch, type Ref } from 'vue'
 import { useChatStorage, type ChatState } from './useChatStorage.ts'
@@ -31,14 +32,6 @@ type ChatStorage = ReturnType<typeof useChatStorage>
 interface ChatProviderOptions {
   storage: ChatStorage
   isBusy: Ref<boolean>
-}
-
-function loadSavedStrataProfile(): string {
-  try {
-    return (localStorage.getItem(CHAT_STRATA_PROFILE_KEY) || '').trim()
-  } catch {
-    return ''
-  }
 }
 
 export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
@@ -323,7 +316,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     strataProfiles.value = result.profiles
     if (strataProfile.value && result.profiles.length > 0 && !result.profiles.some(p => p.id === strataProfile.value)) {
       strataProfile.value = ''
-      try { localStorage.removeItem(CHAT_STRATA_PROFILE_KEY) } catch { /* 隐私模式忽略 */ }
+      try { saveStrataProfile('') } catch { /* 隐私模式忽略 */ }
     }
     strataReady.value = result.ready
   }
@@ -335,8 +328,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     strataProfile.value = next
     strataError.value = ''
     try {
-      if (next) localStorage.setItem(CHAT_STRATA_PROFILE_KEY, next)
-      else localStorage.removeItem(CHAT_STRATA_PROFILE_KEY)
+      saveStrataProfile(next)
     } catch { /* 隐私模式忽略 */ }
     void refreshStrataStatus()
   }

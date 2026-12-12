@@ -3,7 +3,7 @@ import type { CompanionDesktopBridge } from '@/types/desktop'
 import type { CompanionChatImage } from '@/types/companion'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { workspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource'
 import { imageFormat, withImageMime } from '@/utils/imageMedia'
 import { imageForInspection } from '@/utils/companionVision'
@@ -132,7 +132,7 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
     // Keep the selected Blob, but never revive its upload or cached alias on reconnect.
     stopSending()
   }
-  const stopRuntime = onDesktopRuntime(refreshSession)
+  const stopRuntime = onRuntimeChange(refreshSession)
   watch(imageMediaSession, refreshSession, { flush: 'sync' })
   onMounted(() => {
     if (options.bridge) clipboardSubscription = options.bridge.onClipboardImage(png => {

@@ -1,3 +1,4 @@
+import { claimPresentation, releasePresentation, presentationRemaining } from '@/storage/chatWindowState'
 import { computed, inject, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, onScopeDispose, onUnmounted, ref, shallowRef, watch, type InjectionKey, type Ref } from 'vue'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
@@ -169,12 +170,11 @@ export function useRoomPresentation(surface: 'room' | 'companion') {
         const active = !document.hidden && document.hasFocus()
         suspended.value = !active
         if (active) {
-          localStorage.setItem(ROOM_PRESENTATION_KEY, JSON.stringify({ id, ts: Date.now() }))
+          claimPresentation(id)
           timer = window.setTimeout(update, heartbeat)
-        } else if (JSON.parse(localStorage.getItem(ROOM_PRESENTATION_KEY) || 'null')?.id === id) localStorage.removeItem(ROOM_PRESENTATION_KEY)
+        } else releasePresentation(id)
       } else {
-        const record = JSON.parse(localStorage.getItem(ROOM_PRESENTATION_KEY) || 'null')
-        const remaining = Number(record?.ts ?? 0) + expiry - Date.now()
+        const remaining = presentationRemaining(expiry)
         suspended.value = remaining > 0
         // Storage events deliver renewals. A single wake-up covers an owner
         // that disappears without releasing the presentation.
@@ -205,7 +205,7 @@ export function useRoomPresentation(surface: 'room' | 'companion') {
     window.removeEventListener('storage', onStorage)
     document.removeEventListener('visibilitychange', update)
     if (surface === 'room') {
-      try { if (JSON.parse(localStorage.getItem(ROOM_PRESENTATION_KEY) || 'null')?.id === id) localStorage.removeItem(ROOM_PRESENTATION_KEY) } catch { /* unavailable */ }
+      try { releasePresentation(id) } catch { /* unavailable */ }
     }
   }
   onMounted(start)

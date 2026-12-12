@@ -2,12 +2,13 @@ import { companionWindow, getDesktopCapabilities } from '../../platform/desktop/
 import { textOnlyChatProvider } from '@/config/chatApi'
 import type { CompanionDesktopBridge, CompanionWindowMove } from '../../types/desktop'
 import { useCompanionInput } from './useCompanionInput'
-import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
+import { readLive2dOverride, saveLive2dOverride } from '@/storage/companionPreferences'
+import { publishCompanionLiveState } from '@/storage/companionLiveState'
 
 import { useCharacterRoomSession } from './useCharacterRoomSession.ts';
 import { useConversationReading, useRoomPresentation } from './chatWindowHelpers';
 import {
-  isChatRelayCancelled, publishChatReceipt, type CompanionChatLiveState,
+  isChatRelayCancelled, publishChatReceipt,
 } from '../../utils/companionChatRelay.ts'
 import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
 import type { CompanionChatCommand } from '@/types/companion'
@@ -31,7 +32,6 @@ function resolveCompanionPresence(input: CompanionPresenceInput) {
   return { kind, label: PRESENCE_LABELS[kind], live: kind !== 'quiet' && kind !== 'available' }
 }
 import { scrollBehavior } from '../../utils/motionPreference.ts';
-import { COMPANION_CHAT_LIVE_KEY,COMPANION_LIVE2D_KEY } from '../../utils/storageKeys.ts';
 import { computed,onMounted,onUnmounted,ref,watch } from 'vue';
 import { loadCompanionDirectory, savedCompanionCharacter } from '@/router/companionResources'
 
@@ -365,7 +365,7 @@ export function useCompanionWorkspace() {
         if (!desktopBridge)
             return;
         try {
-            localStorage.setItem(COMPANION_CHAT_LIVE_KEY, JSON.stringify({
+            publishCompanionLiveState({
                 busy: busy.value || storyBusy.value,
                 thinking: Boolean(thinkingActivity.value || toolActivity.value),
                 toolActivity: toolActivity.value,
@@ -376,7 +376,7 @@ export function useCompanionWorkspace() {
                 textOnly: textOnlyChatProvider(chatProvider.value, strataVision.value),
                 chatError: chatError.value,
                 ts: Date.now(),
-            } satisfies CompanionChatLiveState));
+            });
         }
         catch { /* 隐私模式忽略 */ }
     }
@@ -458,8 +458,7 @@ export function useCompanionWorkspace() {
         if (!desktopBridge)
             return null;
         try {
-            const value = localStorage.getItem(COMPANION_LIVE2D_KEY);
-            return value == null ? null : value === 'true';
+            return readLive2dOverride();
         }
         catch {
             return null;
@@ -470,7 +469,7 @@ export function useCompanionWorkspace() {
             desktopLive2dOverride.value = enabled;
             desktopBridge.setLive2dEnabled(enabled);
             try {
-                localStorage.setItem(COMPANION_LIVE2D_KEY, String(enabled));
+                saveLive2dOverride(enabled);
             }
             catch { /* 隐私模式忽略 */ }
         }

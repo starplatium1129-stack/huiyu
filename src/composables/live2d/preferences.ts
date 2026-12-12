@@ -1,10 +1,7 @@
-import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
+import { readQuality, writeQuality } from '@/storage/live2dPreferences'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { LIVE2D_QUALITY_KEY, normalizeLive2DQuality } from '@/live2d/types'
 
-function readQuality() {
-  try { return normalizeLive2DQuality(localStorage.getItem(LIVE2D_QUALITY_KEY)) } catch { return 'original' as const }
-}
 const quality = ref(readQuality())
 
 export function useLive2DPreferences() {
@@ -17,7 +14,7 @@ export function useLive2DPreferences() {
     quality,
     setQuality(value: unknown) {
       quality.value = normalizeLive2DQuality(value)
-      try { localStorage.setItem(LIVE2D_QUALITY_KEY, quality.value) } catch { /* session-only in restricted storage */ }
+      try { writeQuality(quality.value) } catch { /* session-only in restricted storage */ }
     },
   }
 }

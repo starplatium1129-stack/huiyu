@@ -4,7 +4,7 @@ import type { ArtworkRepository } from '@/storage/artworkRepository'
 import type { CompanionChatImage } from '@/types/companion'
 import type { MediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { readWorkspaceMediaSource } from '@/platform/desktop/workspaceMediaRead'
-import { flushProfileWrites } from '@/platform/web/profileStorage'
+import { chatProfile } from '@/storage/chatProfile'
 import { chatResetRevision } from '@/storage/chatMaintenance'
 import { getCompanionCharacter } from '@/utils/companionRegistry'
 
@@ -46,7 +46,7 @@ export async function retainCompanionImageMessage(storage: { save(): boolean | u
     if (reset !== chatResetRevision()) throw new DOMException('聊天内容已清空，原图片请求身份已保留', 'AbortError')
   }
   if (!storage.save()) throw new Error('图片对话尚未保存，原请求身份已保留')
-  await flushProfileWrites()
+  await chatProfile.flush()
   // A reset can retire the queued chat write without rejecting its flush.
   checkReset()
   if (batchId) {

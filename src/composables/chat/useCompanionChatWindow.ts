@@ -1,7 +1,8 @@
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { createChatDraftPersistence, useChatRegenerationEligibility, useConversationReading } from './chatWindowHelpers'
-import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
+import { readBehaviorConfig } from '@/storage/companionPreferences'
+import { readCompanionLiveState } from '@/storage/companionLiveState'
 
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, onUnmounted, reactive, ref, watch, type Ref } from 'vue'
 import { usePolling } from '../usePolling.ts'
@@ -15,12 +16,12 @@ import { useChatStorage } from './useChatStorage.ts'
 import { useVoiceInput, useManualSpeechHold, createSpeechSession } from '../useSpeechConversation.ts'
 import { isSpeechInputReady, normalizeSpeechInputConfig, type SpeechInputConfig } from '../../utils/speechInputConfig.ts'
 import { useSpeechInputConfig } from '../useSpeechInputConfig.ts'
-import { createCompanionBehavior, normalizeCompanionConfig } from '../../utils/companionBehavior.ts'
+import { createCompanionBehavior } from '../../utils/companionBehavior.ts'
 import { CHAT_RESET_KEY, CHAT_USER_PROFILE_KEY, COMPANION_BEHAVIOR_KEY, COMPANION_CHAT_LIVE_KEY } from '../../utils/storageKeys.ts'
 import { loadChatUserProfile } from '@/storage/chatPreferences'
 
 import {
-  relayChatCommand, relayChatTurn, decodeCompanionChatLiveState, type CompanionChatLiveState,
+  relayChatCommand, relayChatTurn, type CompanionChatLiveState,
 } from '../../utils/companionChatRelay.ts'
 import type { ChatStoryAction } from '@/types/companion'
 import { useCompanionChatAttachments } from './useCompanionChatAttachments'
@@ -155,20 +156,10 @@ const speechButtonText = computed(() => {
   return '按住说话'
 })
 
-function readBehaviorConfig() {
-  try {
-    return normalizeCompanionConfig(JSON.parse(localStorage.getItem(COMPANION_BEHAVIOR_KEY) || 'null'))
-  } catch {
-    return normalizeCompanionConfig(null)
-  }
-}
-
 function readLive() {
   try {
     const previousCharacter = activeChar.value
-    const snapshot = decodeCompanionChatLiveState(
-      JSON.parse(localStorage.getItem(COMPANION_CHAT_LIVE_KEY) || 'null'), liveState,
-    )
+    const snapshot = readCompanionLiveState(liveState)
     if (!snapshot) return
     Object.assign(liveState, snapshot)
     if (liveInitialized && previousCharacter !== activeChar.value) {

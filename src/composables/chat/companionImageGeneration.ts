@@ -5,7 +5,7 @@ import { apiClient } from '@/api/client'
 import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
 import { submitRuntimeTask, waitForRuntimeTask, getRuntimeTaskByKey, cancelRuntimeTaskKey, runtimeResultPath, taskMessage, type TaskRecord } from '@/api/runtimeTasks'
 import { hasRuntimeTaskSession, runtimeTaskDraftSlot } from '@/platform/desktop/runtime'
-import { refreshProfileStorage } from '@/platform/web/profileStorage'
+import { chatProfile } from '@/storage/chatProfile'
 import { CHAR_PROMPT, usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { useSceneStore } from '@/stores/sceneStore'
 import { newImageRequestDraft, readImageRequestDraft, type ImageRequestDraft } from '@/storage/imageRequestDraft'
@@ -128,7 +128,7 @@ async function prepare(args: CompanionImageArgs, options: { referenceImage?: str
   const pb = usePromptBuilderStore()
   report?.('正在读取工作台的绘图设置…')
   const [, status] = await Promise.all([
-    Promise.all([refreshProfileStorage(), pb.dataReady ? Promise.resolve() : pb.loadData()]),
+    Promise.all([chatProfile.refresh(), pb.dataReady ? Promise.resolve() : pb.loadData()]),
     apiClient.request<AnimaStatusResponse>('/api/creative/status', { cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 10_000, signal, validate: value => value.ok === true }),
   ])
   signal.throwIfAborted()
