@@ -1,14 +1,15 @@
+import { buildDirectImageRequest, directImageEngines } from '@/application/engines/directImageRequest'
 import { computed, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import { qwenStatus, uploadQwenImage, readQwenTaskInput, mossStatus } from '@/api/directModelApi'
-import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOSS_SAMPLING, mossSamplingDefaults, mossModels, qwenModels, qwenFixedSampling,
+import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOSS_SAMPLING, mossSamplingDefaults, qwenModels, qwenFixedSampling, qwenSteps, qwenStandardSteps,
   isMossAcceleration, isMossSampler, validMossSpectrumFlexWindow, type DirectImageModelStatus, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
 import { effectiveMossTextPrecision, effectiveMossWeightPrecision } from '@/application/artwork/mossArtworkMetadata'
-import { compileMossPrompt, MOSS_NEGATIVE, MOSS_REALSKIN_NEGATIVE, mossDefaultNegative } from '@/utils/mossPrompt'
+import { MOSS_NEGATIVE, MOSS_REALSKIN_NEGATIVE, mossDefaultNegative } from '@/utils/mossPrompt'
 import { createImageTaskArchiver, imageTaskArtworkId, useImageTaskSession } from '@/composables/tasks/useImageTaskSession'
 import { imageTaskSettled as terminal, imageTaskMessage, imageTaskProgress, fetchImageTaskResult, type ImageTask } from '@/api/runtimeTasks'
 import { MOSS_REQUEST_DRAFT_KEY, QWEN_REQUEST_DRAFT_KEY, QWEN_EDITOR_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import {
   inspectDrawingImage, drawingInputSize, prepareDrawingImage, type DrawingImage, downloadDrawingPng,
 } from '@/utils/drawingImage'
@@ -18,12 +19,11 @@ import { artworkRepository } from '@/storage/artworkRepository'
 
 const message = (cause: unknown) => cause instanceof Error ? cause.message : '操作未完成，请重试'
 export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
-  const moss = mode === 'moss', family = moss ? 'moss-image' : 'qwen-image'
-  const modelOptions = moss ? mossModels : qwenModels, label = moss ? 'MOSS' : 'Qwen'
+  const moss = mode === 'moss'
+  const { family, label, modelOptions, alignment, maxSize } = directImageEngines[mode]
   const slot = editor ? QWEN_EDITOR_REQUEST_DRAFT_KEY : moss ? MOSS_REQUEST_DRAFT_KEY : QWEN_REQUEST_DRAFT_KEY
-  const alignment = moss ? 16 : 32, maxSize = moss ? 1536 : 2816
   const form = reactive({ modelId: moss ? MOSS_MODEL_ID : 'qwen-image-2.1-turbo', prompt: '', negative: moss ? MOSS_NEGATIVE : '',
-    width: moss ? 768 : 1024, height: moss ? 1280 : 1024, steps: moss ? MOSS_SAMPLING.euler.steps : 40, cfg: moss ? MOSS_SAMPLING.euler.cfg : 4, seed: 0,
+    width: moss ? 768 : 1024, height: moss ? 1280 : 1024, steps: moss ? MOSS_SAMPLING.euler.steps : qwenStandardSteps, cfg: moss ? MOSS_SAMPLING.euler.cfg : 4, seed: 0,
     mossSampler: 'euler' as MossSampler,
     mossAcceleration: MOSS_DEFAULT_ACCELERATION as MossAcceleration, mossTextPrecision: 'auto' as 'auto' | 'bf16' | 'fp8' | 'int8', mossCompile: false,
     mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
@@ -113,7 +113,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
           mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
         })
       } else if (!qwenFixedSampling(modelId)) {
-        form.steps = 40
+        form.steps = qwenSteps(modelId)
         form.cfg = 4
       }
     } finally {
@@ -140,7 +140,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         Object.assign(form, {
           width: 1024,
           height: 1024,
-          steps: turbo.value ? 8 : 40,
+          steps: qwenSteps(form.modelId),
           cfg: 4,
         })
       }
@@ -180,7 +180,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   let cancelled = false
   const invalidateSource = () => { if (imageMediaSession() !== owner) sourceChanged.value = true }
   // Workspace and connection publications are not Vue refs; reconnect cannot revive this visit.
-  const stopRuntime = onDesktopRuntime(invalidateSource)
+  const stopRuntime = onRuntimeChange(invalidateSource)
   watch(imageMediaSession, invalidateSource, { flush: 'sync' })
   const check = () => {
     lifetime.signal.throwIfAborted()
@@ -384,39 +384,10 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     busy.value = true; cancelled = false; error.value = ''; notice.value = ''
     try {
       check()
-      if (!modelOptions.some(model => model.value === form.modelId) || form.prompt.trim().length > 12000 || (recipe?.negative ?? form.negative).length > 8000) throw new Error('模型或提示词参数无效')
-      if (![form.width, form.height].every(n => Number.isInteger(n) && n >= 512 && n <= maxSize && n % alignment === 0)) throw new Error(`宽高需为 512—${maxSize} 内的 ${alignment} 倍数`)
-      if (!randomSeed.value && (!Number.isInteger(form.seed) || form.seed < 0 || form.seed > 2147483647)) throw new Error('种子需为 0—2147483647 的整数')
-      const negative = turbo.value ? '' : (recipe?.negative ?? form.negative).trim()
-      if (!turbo.value && (!Number.isInteger(form.steps) || form.steps < 1 || form.steps > 100
-        || !moss && negative && (!Number.isFinite(form.cfg) || form.cfg <= 1 || form.cfg > 20))) throw new Error('步数需为 1—100；有负向描述时 CFG 需大于 1 且不超过 20')
-      if (moss && (!Number.isFinite(form.cfg) || form.cfg < 0 || form.cfg > 20)) throw new Error('CFG 需为 0—20 内的数值')
-      if (moss && form.mossSampler === 'er-sde' && !selected.value?.mossErSde) throw new Error('当前后端尚未提供 ER-SDE 预览，请选择 Euler 或更新后端')
-      if (moss && (!isMossAcceleration(form.mossAcceleration)
-        || form.mossAcceleration === 'spectrum' && !selected.value?.mossSpectrum
-        || form.mossAcceleration === 'spectrum-adaptive' && !selected.value?.mossAdaptiveSpectrum)) throw new Error('当前后端不支持所选预测模式，请更换缓存加速模式')
-      if (moss && (!validMossSpectrumFlexWindow(form.mossSpectrumFlexWindow)
-        || form.mossAcceleration !== 'off' && !selected.value?.mossFlexWindow)) throw new Error('请选择 0–2 之间的 Spectrum 加速强度，并确认后端支持窗口调节')
-      if (moss && (!['auto', 'bf16', 'fp8', 'int8'].includes(form.mossTextPrecision)
-        || form.mossTextPrecision === 'bf16' && selected.value?.mossTextBf16Ready === false
-        || form.mossTextPrecision === 'fp8' && !selected.value?.mossFp8
-        || form.mossTextPrecision === 'int8' && !selected.value?.mossTextInt8Ready)) throw new Error('请选择已准备好的 MOSS 文本编码器')
-      if (moss && (typeof form.mossCompile !== 'boolean' || form.mossCompile && !selected.value?.mossCompile)) throw new Error('当前后端尚未提供 MOSS 编译，请更新并重启或关闭内核编译')
-      if (moss && (!['auto', 'fp16', 'int8'].includes(form.mossWeightPrecision)
-        || form.mossWeightPrecision === 'fp16' && !selected.value?.mossFp16Ready
-        || form.mossWeightPrecision === 'int8' && !selected.value?.mossInt8Ready)) throw new Error('所选主模型权重未准备，请选择自动或已导入的精度')
-      const compiled = moss && !recipe ? compileMossPrompt(form.prompt, negative, form) : { prompt: form.prompt.trim(), negative }
-      if (compiled.prompt.length > 12000) throw new Error('编译后的提示词超过 12000 字符，请精简描述')
-      if (moss && (source.value || references.value.length)) throw new Error('MOSS 当前仅支持文生图，请移除编辑输入')
-      const input: Record<string, unknown> = { modelId: form.modelId, ...compiled,
-        ...(moss ? { mossAcceleration: form.mossAcceleration,
-          ...(selected.value?.mossErSde ? { mossSampler: form.mossSampler } : {}),
-          ...(selected.value?.mossFlexWindow ? { mossSpectrumFlexWindow: form.mossSpectrumFlexWindow } : {}),
-          mossTextPrecision: form.mossTextPrecision === 'auto' && !selected.value?.zeroPython
-            ? (selected.value?.mossTextInt8Ready ? 'int8' : 'bf16') : form.mossTextPrecision,
-          mossCompile: form.mossCompile, mossWeightPrecision: form.mossWeightPrecision } : {}),
-        width: form.width, height: form.height, steps: turbo.value ? 8 : form.steps, cfg: moss || negative ? form.cfg : 1,
-        ...(randomSeed.value ? {} : { seed: form.seed }) }
+      const input = buildDirectImageRequest(mode, form, {
+        selected: selected.value, randomSeed: randomSeed.value, recipe,
+        hasImages: Boolean(source.value || references.value.length),
+      })
       await releaseRequest(); task.value = null
       if (source.value) {
         const blob = await prepareDrawingImage(source.value, resize.value); check()

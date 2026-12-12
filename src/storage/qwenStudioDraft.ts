@@ -1,8 +1,9 @@
+import type { DirectImageDraftForm as QwenForm } from '@/types/directImageForm'
 import { profileLocalStorage, writeProfileLocal } from '@/platform/web/profileStorage'
 import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 import { artworkRepository } from './artworkRepository'
 import { inspectDrawingImage, type DrawingImage } from '@/utils/drawingImage'
-import { qwenModels, mossModels, isMossAcceleration, isMossSampler, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, validMossSpectrumFlexWindow, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
+import { qwenModels, mossModels, isMossAcceleration, isMossSampler, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, validMossSpectrumFlexWindow } from '@/config/directImageModels'
 
 // Registered model-draft namespace: profile media_refs recursively retains imageId.
 // All mounted instances hand off through one queue. A fullPath remount must
@@ -13,16 +14,6 @@ function activeKey(key: string, selectionKey: string, recoveryKey: string) {
   if (selected === null) return key
   if (selected !== key && selected !== recoveryKey) throw new Error('Qwen 草稿入口无法读取，原记录已保留')
   return selected
-}
-interface QwenForm {
-  modelId: string; prompt: string; negative: string; width: number; height: number; steps: number; cfg: number; seed: number
-  mossAcceleration?: MossAcceleration; mossTextPrecision?: 'auto' | 'bf16' | 'fp8' | 'int8'; mossCompile?: boolean
-  mossSpectrumFlexWindow?: number
-  mossSampler?: MossSampler
-  mossWeightPrecision?: 'auto' | 'fp16' | 'int8'
-  mossLayout?: string
-  mossLayoutContext?: string
-  mossUseTaskPrompt?: boolean
 }
 export interface QwenDraftState {
   form: QwenForm; randomSeed: boolean; resize: boolean; parentId: string | number | null

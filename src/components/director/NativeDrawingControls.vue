@@ -143,11 +143,11 @@ function editOriginal() {
 
       <section class="native-readiness" :data-state="readinessState" aria-label="模型准备状态">
         <div class="native-readiness-head">
-          <span class="native-status-pill" :data-state="readinessState">
+          <span class="native-status-pill" :data-state="readinessState" role="status">
             <span class="native-status-dot" aria-hidden="true"></span>
-            {{ readinessState === 'ready' ? '已就绪' : readinessState === 'checking' ? '正在检查…' : readinessState === 'error' ? '检查异常' : '未就绪' }}
+            {{ readinessState === 'ready' ? (drawing.prewarming.value ? '预热中' : '已就绪') : readinessState === 'checking' ? '正在检查…' : readinessState === 'error' ? '检查异常' : '未就绪' }}
           </span>
-          <span v-if="readinessState === 'ready'" class="native-speed-tag">{{ mossSpeedSummary }}</span>
+          <span v-if="readinessState === 'ready'" class="native-speed-tag">{{ drawing.prewarming.value ? '可直接生成' : mossSpeedSummary }}</span>
           <div class="native-readiness-actions">
             <RouterLink v-if="readinessState === 'unavailable'" class="btn btn-ghost btn-sm" :to="{ path: '/control', query: { engine: 'native', model: state.form.modelId } }">准备模型</RouterLink>
             <StudioTooltip content="重新检查模型状态" anchor>
@@ -212,8 +212,8 @@ function editOriginal() {
 
       <details class="inspector-route">
         <StudioDisclosureSummary>
-          <span>高级调整</span>
-          <span class="native-summary-meta">{{ state.turbo.value ? '8 步' : `${state.form.steps} 步 · CFG ${state.form.cfg}` }} · {{ state.randomSeed.value ? '随机' : '固定' }}</span>
+          <span>{{ state.turbo.value ? '尺寸与种子' : '尺寸与采样' }}</span>
+          <span class="native-summary-meta">{{ state.turbo.value ? '固定 ' + state.form.steps + ' 步' : `${state.form.steps} 步 · CFG ${state.form.cfg}` }} · {{ state.randomSeed.value ? '随机' : '固定' }}</span>
         </StudioDisclosureSummary>
         <div class="native-advanced" data-disclosure-content>
           <DrawingRunnerSwitch v-if="hasDualRunnerModes" :model-id="state.form.modelId" :models="runnerModels"

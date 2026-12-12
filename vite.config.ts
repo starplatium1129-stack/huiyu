@@ -1,3 +1,4 @@
+import { LIVE_ANIMA_MODEL } from './src/config/animaPreview'
 import { build, defineConfig, type Plugin, type ResolvedConfig, type UserConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
@@ -400,7 +401,28 @@ function featureChunk(id: string) {
 export default defineConfig(async ({ mode }): Promise<UserConfig> => {
   const projectRoot = realpathSync.native(fileURLToPath(new URL('.', import.meta.url)))
   const tailwindCache = createTailwindComponentCache(projectRoot)
+  // Studio controls read the same catalog as the Rust and Python
+  // adapters. Keep runner inventories, hashes and other families out of JS.
+  const directModelCatalog: Plugin = {
+    name: 'studio-model-catalog',
+    enforce: 'pre',
+    load(id) {
+      if (!id.endsWith('/tools/inference/adapter-models.json')) return
+      const catalog = JSON.parse(readFileSync(id, 'utf8'))
+      const imageFields = ['family', 'runner', 'label', 'licenseUrl', 'alignment', 'maxSize', 'steps', 'cfg',
+        'distilled', 'negative', 'edit', 'mossPreview']
+      const models: Record<string, unknown> = {}
+      for (const [key, spec] of Object.entries<Record<string, unknown>>(catalog.models)) {
+        const fields = key === LIVE_ANIMA_MODEL ? ['cfg', 'sampler', 'scheduler']
+          : spec.media === 'video' ? ['media', 'negative', 'audio', 'drivingInput', 'steps']
+          : spec.family === 'moss-image' || spec.family === 'qwen-image' ? imageFields : null
+        if (fields) models[key] = Object.fromEntries(fields.map(field => [field, spec[field]]))
+      }
+      return JSON.stringify({ models })
+    },
+  }
   const plugins = [
+    directModelCatalog,
     componentTailwindPlugin(tailwindCache),
     tailwindcss(),
     vue(),

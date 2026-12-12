@@ -1,8 +1,31 @@
+import { directModels as models } from '../../types/direct-models.mts'
+import { engineParameters } from '../../types/engine-manifest.mts'
+
+export const directLimits = engineParameters.nativeImage
+export function validDirectSize(value: unknown, spec: { alignment: number; maxSize: number }): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 512 &&
+    value <= spec.maxSize && value % spec.alignment === 0
+}
+export function validDirectSteps(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= directLimits.steps.min && value <= directLimits.steps.max
+}
+export function validDirectCfg(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= directLimits.cfg.min && value <= directLimits.cfg.max
+}
+
+function qwenOption<T extends keyof typeof models & `qwen-${string}`>(value: T, label: string) {
+  const spec = models[value]
+  return { value, label: `${label} · ${spec.steps} 步`, fixedSampling: spec.distilled, spec }
+}
 export const qwenModels = [
-  { value: 'qwen-image-2.1-turbo', label: 'Qwen-Image 2.1 Turbo · 8 步', fixedSampling: true },
-  { value: 'qwen-image-2.1', label: 'Qwen-Image 2.1 · 40 步', fixedSampling: false },
-  { value: 'qwen-image-2.1-manga-int8', label: 'QWEN-Manga · Turbo INT8 · 8 步', fixedSampling: true },
+  qwenOption('qwen-image-2.1-turbo', 'Qwen-Image 2.1 Turbo'),
+  qwenOption('qwen-image-2.1', 'Qwen-Image 2.1'),
+  qwenOption('qwen-image-2.1-manga-int8', 'QWEN-Manga · Turbo INT8'),
 ] as const
+export const qwenStandardSteps = models['qwen-image-2.1'].steps
+export function qwenSteps(id: string) {
+  return qwenModels.find(model => model.value === id)?.spec.steps ?? qwenStandardSteps
+}
 
 export const qwenFixedSampling = (id: string) => qwenModels.some(model => model.value === id && model.fixedSampling)
 
@@ -10,27 +33,32 @@ export const MOSS_MODEL_ID = 'moss-miaomiao-base-v1.1'
 export type MossSampler = 'euler' | 'er-sde'
 export const isMossSampler = (value: unknown): value is MossSampler =>
   value === 'euler' || value === 'er-sde'
-export const MOSS_SAMPLING = { euler: { steps: 50, cfg: 3.5 }, 'er-sde': { steps: 25, cfg: 2.5 } } as const
+const sampling = ({ steps, cfg }: { steps: number; cfg: number }) => ({ steps, cfg })
+export const MOSS_SAMPLING = {
+  euler: sampling(models[MOSS_MODEL_ID]),
+  'er-sde': sampling(models[MOSS_MODEL_ID].mossPreview),
+}
 export function mossSamplingDefaults(modelId: string, sampler: MossSampler) {
-  if (sampler === 'euler' && modelId.startsWith('moss-miaomiao-realskin-')) return { steps: 50, cfg: 3 }
-  return MOSS_SAMPLING[sampler]
+  const model = mossModels.find(entry => entry.value === modelId)?.spec
+  if (!model) return MOSS_SAMPLING[sampler]
+  return sampling(sampler === 'euler' ? model : model.mossPreview)
 }
 export type MossAcceleration = 'off' | 'spectrum' | 'spectrum-adaptive'
 export const MOSS_DEFAULT_ACCELERATION = 'spectrum'
 export const MOSS_DEFAULT_FLEX_WINDOW = 0
 export const isMossAcceleration = (value: unknown): value is MossAcceleration =>
   value === 'off' || value === 'spectrum' || value === 'spectrum-adaptive'
-const mossV11License = 'https://civitai.com/models/3015023?modelVersionId=3434952'
-const mossV10License = 'https://civitai.com/models/3015023?modelVersionId=3422319'
-const mossRealSkinLicense = 'https://civitai.com/models/2026594?modelVersionId=3433017'
+function mossOption<T extends keyof typeof models & `moss-${string}`>(value: T) {
+  const spec = models[value]
+  return { value, label: spec.label, licenseUrl: spec.licenseUrl, spec }
+}
 export const mossModels = [
-  { value: MOSS_MODEL_ID, label: 'MiaoMiao Harem MOSS · BASE v1.1', licenseUrl: mossV11License },
-  { value: 'moss-miaomiao-base-v1.0', label: 'MiaoMiao Harem MOSS · BASE v1.0', licenseUrl: mossV10License },
-  { value: 'moss-image-base-sdcpp', label: 'MOSS Image Base · 免 Python 原生',
-    licenseUrl: 'https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base/blob/85975793d8b3d432f1b6e27f352abaa4c2a4c0d3/LICENSE' },
-  { value: 'moss-miaomiao-base-v1.1-sdcpp', label: 'MiaoMiao Harem MOSS · BASE v1.1 · 免 Python 原生', licenseUrl: mossV11License },
-  { value: 'moss-miaomiao-realskin-v1.0-sdcpp', label: 'MiaoMiao RealSkin MOSS 1.0 · 免 Python 原生', licenseUrl: mossRealSkinLicense },
-  { value: 'moss-miaomiao-base-v1.0-sdcpp', label: 'MiaoMiao Harem MOSS · BASE v1.0 · 免 Python 原生', licenseUrl: mossV10License },
+  mossOption(MOSS_MODEL_ID),
+  mossOption('moss-miaomiao-base-v1.0'),
+  mossOption('moss-image-base-sdcpp'),
+  mossOption('moss-miaomiao-base-v1.1-sdcpp'),
+  mossOption('moss-miaomiao-realskin-v1.0-sdcpp'),
+  mossOption('moss-miaomiao-base-v1.0-sdcpp'),
 ] as const
 
 export const validMossSpectrumFlexWindow = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 2

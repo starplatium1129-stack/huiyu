@@ -1,5 +1,5 @@
 import {
-  isMossAcceleration,
+  isMossAcceleration, validDirectSize, validDirectSteps, validDirectCfg,
   mossModels,
   qwenModels,
   validMossSpectrumFlexWindow,
@@ -43,13 +43,11 @@ function readAll(): StoredDirectMemory {
 function isValidDirectMemory(mode: 'qwen' | 'moss', modelId: string, value: unknown): value is DirectModelMemory {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const allowedModels = mode === 'moss' ? mossModels : qwenModels
-  if (!allowedModels.some(item => item.value === modelId)) return false
+  const spec = allowedModels.find(item => item.value === modelId)?.spec
+  if (!spec) return false
   const entry = value as Record<string, unknown>
-  const alignment = mode === 'moss' ? 16 : 32
-  const maxSize = mode === 'moss' ? 1536 : 2816
-  if (![entry.width, entry.height].every(n => typeof n === 'number' && Number.isInteger(n) && n >= 512 && n <= maxSize && n % alignment === 0)) return false
-  if (typeof entry.steps !== 'number' || !Number.isInteger(entry.steps) || entry.steps < 1 || entry.steps > 100) return false
-  if (typeof entry.cfg !== 'number' || !Number.isFinite(entry.cfg) || entry.cfg < 0 || entry.cfg > 20) return false
+  if (!validDirectSize(entry.width, spec) || !validDirectSize(entry.height, spec)) return false
+  if (!validDirectSteps(entry.steps) || !validDirectCfg(entry.cfg)) return false
   if (mode === 'moss') {
     if (entry.mossAcceleration !== undefined && !isMossAcceleration(entry.mossAcceleration)) return false
     if (entry.mossSpectrumFlexWindow !== undefined && !validMossSpectrumFlexWindow(entry.mossSpectrumFlexWindow)) return false
