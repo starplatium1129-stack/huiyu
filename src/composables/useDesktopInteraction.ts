@@ -4,8 +4,9 @@ import type { Router } from 'vue-router'
 import { applyTheme, useTheme } from './useTheme'
 import { installActionPressFeedback } from './usePressRipple'
 import { THEME_SETTING } from '@/storage/settingsRepository'
+import { terrariaDaylightRefreshMs, terrariaDaylightTheme } from '@/utils/terrariaDaylight'
 
-type ThemeMode = 'system' | 'dark' | 'light'
+type ThemeMode = 'system' | 'dark' | 'light' | 'daylight'
 type ThemeStyle = 'atelier' | 'terraria'
 type ThemePalette = 'default' | 'yozakura'
 type MotionMode = 'system' | 'full' | 'reduce'
@@ -48,6 +49,7 @@ export function initializeDesktopPreferences() {
   let reading = false
   let lastLegacy: string | null | undefined
   let tintFrame = 0
+  let daylightTimer: ReturnType<typeof setTimeout> | undefined
   let tintSaveTimer: ReturnType<typeof setTimeout> | undefined
   function clearTintSave() {
     if (tintSaveTimer !== undefined) { clearTimeout(tintSaveTimer); tintSaveTimer = undefined }
@@ -67,7 +69,7 @@ export function initializeDesktopPreferences() {
       lastAppearance = raw
       lastLegacy = legacy
       const saved = JSON.parse(raw || 'null')
-      themeMode.value = ['system', 'dark', 'light'].includes(saved?.theme) ? saved.theme : legacy === 'dark' || legacy === 'light' ? legacy : 'system'
+      themeMode.value = ['system', 'dark', 'light', 'daylight'].includes(saved?.theme) ? saved.theme : legacy === 'dark' || legacy === 'light' ? legacy : 'system'
       themeStyle.value = saved?.style === 'terraria' ? 'terraria' : 'atelier'
       themePalette.value = saved?.palette === 'yozakura' ? 'yozakura' : 'default'
       motionMode.value = ['system', 'full', 'reduce'].includes(saved?.motion) ? saved.motion : 'system'
@@ -79,7 +81,16 @@ export function initializeDesktopPreferences() {
     return true
   }
   function apply() {
-    const palette = themeMode.value === 'system' ? dark.matches ? 'dark' : 'light' : themeMode.value
+    clearTimeout(daylightTimer)
+    daylightTimer = undefined
+    const followsDaylight = themeMode.value === 'daylight' && themeStyle.value === 'terraria'
+    const selected = themeMode.value
+    const now = new Date()
+    const palette = followsDaylight ? terrariaDaylightTheme(now)
+      : selected === 'dark' || selected === 'light' ? selected : dark.matches ? 'dark' : 'light'
+    if (followsDaylight) {
+      daylightTimer = setTimeout(apply, terrariaDaylightRefreshMs(now))
+    }
     applyingTheme = true
     if (theme.value !== palette) applyTheme(palette)
     applyingTheme = false
@@ -124,6 +135,11 @@ export function initializeDesktopPreferences() {
   watch(theme, value => { if (!applyingTheme) themeMode.value = value }, { flush: 'sync' })
   for (const query of [dark, reduce, contrast, transparency, forcedColors]) query.addEventListener('change', apply)
   function syncAppearance() { if (read()) apply() }
+  function resumeDaylight() {
+    if (!document.hidden && themeStyle.value === 'terraria' && themeMode.value === 'daylight') apply()
+  }
+  document.addEventListener('visibilitychange', resumeDaylight)
+  window.addEventListener('focus', resumeDaylight)
   window.addEventListener('storage', event => { if (event.key === KEY || event.key === null) syncAppearance() })
   window.addEventListener('huiyu:profile-sync-complete', syncAppearance)
   window.addEventListener('pagehide', flushTintSave)
