@@ -10,7 +10,7 @@ import { voiceErrorMessage } from '../useVoicePreparation.ts'
 const MAX_REPLAY_MESSAGES = 8
 const MAX_REPLAY_BYTES = 16 * 1024 * 1024
 interface ReplayCacheClip { url: string }
-interface ReplayCacheEntry { mid: string; url: string; fallback: string; bytes: number; pinned: boolean; removed: boolean }
+interface ReplayCacheEntry { mid: string; url: string; fallback: string; blob: Blob; bytes: number; pinned: boolean; removed: boolean }
 
 class VoiceReplayCache {
   private entries = new Map<ReplayCacheClip, ReplayCacheEntry>()
@@ -19,7 +19,7 @@ class VoiceReplayCache {
   remember(mid: string, clip: ReplayCacheClip, blob: Blob, fallback: string) {
     clip.url = fallback
     if (blob.size > MAX_REPLAY_BYTES) return
-    const entry = { mid, url: URL.createObjectURL(blob), fallback, bytes: blob.size, pinned: false, removed: false }
+    const entry = { mid, url: URL.createObjectURL(blob), fallback, blob, bytes: blob.size, pinned: false, removed: false }
     clip.url = entry.url
     this.entries.set(clip, entry); this.bytes += entry.bytes
     while (this.bytes > MAX_REPLAY_BYTES || new Set([...this.entries.values()].map(value => value.mid)).size > MAX_REPLAY_MESSAGES) {
@@ -27,6 +27,11 @@ class VoiceReplayCache {
       if (!oldest) break
       this.remove(oldest[0])
     }
+  }
+
+  /** Detached references to already collected WAVs; never fetch a TTS fallback URL. */
+  blobs(mid: string): Blob[] {
+    return [...this.entries.values()].filter(entry => entry.mid === mid && !entry.removed).map(entry => entry.blob)
   }
 
   // Removing a message during replay must not revoke its currently playing URL.
@@ -428,6 +433,7 @@ export function createVoicePlaybackEngine(options: {
     enqueueSynthesized,
     playMessage,
     hasAudio,
+    cachedAudio: (mid: string) => replayCache.blobs(mid),
     clearMessages,
     setVolume,
     stopPlayback,
