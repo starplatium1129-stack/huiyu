@@ -312,7 +312,10 @@ async function main() {
   if (baseline && (contains(output, baseline) || contains(baseline, output))) {
     throw new Error('Screenshot output and baseline must be separate directories')
   }
-  const browserProfile = await mkdtemp(join(tmpdir(), 'huiyu-visual-'))
+  // Windows 8.3 aliases fail the catalog's canonical path check.
+  const temporary = await realpath(tmpdir())
+  if (process.platform === 'win32') process.env.TMP = process.env.TEMP = temporary
+  const browserProfile = await mkdtemp(join(temporary, 'huiyu-visual-'))
   const runtimePath = process.env.HUIYU_FIXTURE_RUNTIME || join(root, 'runtime-rs', 'target', 'debug', process.platform === 'win32' ? 'huiyu-runtime.exe' : 'huiyu-runtime')
   const chromium = process.env.HUIYU_CHROMIUM || (process.platform === 'win32' ? 'chrome.exe' : 'chromium')
   const runtimeLog: string[] = [], browserLog: string[] = []

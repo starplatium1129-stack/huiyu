@@ -31,6 +31,11 @@ pub(super) fn safe(root: &Path, relative: impl AsRef<Path>) -> Result<PathBuf> {
     let mut current = PathBuf::new();
     for part in target.components() {
         current.push(part);
+        // A verbatim drive prefix is only a valid path once its root separator is appended.
+        #[cfg(windows)]
+        if matches!(part, Component::Prefix(prefix) if matches!(prefix.kind(), std::path::Prefix::VerbatimDisk(_))) {
+            continue;
+        }
         match fs::symlink_metadata(&current) {
             Ok(stat) if reparse(&stat) => {
                 return Err(conflict(
