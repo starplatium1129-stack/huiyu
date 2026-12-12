@@ -5,7 +5,7 @@ import { onActivated, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import type { ArtworkRecord } from '@/types/artwork'
 import { blobThumbDataUrl } from '@/utils/imageThumb'
 import { createImageReadSlot } from '@/utils/imageMedia'
@@ -26,7 +26,7 @@ function refreshSession() {
   if (next === mediaSession) return
   mediaSession = next; mediaVisit.value++; stopReads()
 }
-const stopRuntime = onDesktopRuntime(refreshSession)
+const stopRuntime = onRuntimeChange(refreshSession)
 watch(runtimeResourceIdentity, refreshSession, { flush: 'sync' })
 function clear() {
   clearThumbnails()

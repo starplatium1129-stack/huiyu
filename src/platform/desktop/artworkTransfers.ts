@@ -1,4 +1,4 @@
-import type { GalleryCatalog, GalleryCursor, GalleryPage, GalleryQuery } from '../../application/artwork/galleryQuery.ts'
+import type { GalleryCatalog, GalleryCounts, GalleryCursor, GalleryPage, GalleryQuery } from '../../application/artwork/galleryQuery.ts'
 import type { ArtworkImportAccess, ArtworkImportCommand, ArtworkImportInput, ArtworkImportOutcome } from '../../application/artwork/localImageImport.ts'
 import { PendingMediaUploadError } from '../../application/artwork/mediaUpload.ts'
 import { WorkspaceRequestError } from '../../api/workspace.ts'
@@ -55,8 +55,14 @@ export function createDesktopGalleryReads(request: Request, session: () => strin
     if (new Set(items.map(item => String(item.id).trim())).size !== items.length) throw new Error('作品分页含重复记录')
     return { ...page, items }
   }
-  async function readGalleryCatalog(signal: AbortSignal): Promise<GalleryCatalog> {
-    const catalog = await read<Omit<GalleryCatalog, 'covers'> & { covers: unknown[] }>({ kind: 'readGalleryCatalog' }, signal)
+  async function readGalleryCounts(signal: AbortSignal): Promise<GalleryCounts> {
+    const { total, characters } = await read<GalleryCounts>({ kind: 'readGalleryCatalog', projection: 'counts' }, signal)
+    if (!Number.isSafeInteger(total) || total < 0 || !Array.isArray(characters)
+      || characters.some(row => typeof row?.id !== 'string' || !Number.isSafeInteger(row.count) || row.count < 0)) throw new Error('作品统计无效')
+    return { total, characters }
+  }
+  async function readGalleryCatalog(signal: AbortSignal, projection?: 'filters'): Promise<GalleryCatalog> {
+    const catalog = await read<Omit<GalleryCatalog, 'covers'> & { covers: unknown[] }>({ kind: 'readGalleryCatalog', projection }, signal)
     version(catalog)
     const buckets = [catalog.tags, ...Object.values(catalog.generation)]
     if (![catalog.total, catalog.favoriteCount].every(n => Number.isSafeInteger(n) && n >= 0)
@@ -98,7 +104,7 @@ export function createDesktopGalleryReads(request: Request, session: () => strin
     if (session() !== identity) throw new Error('作品库连接已变化，请重新读取')
     return preview
   }
-  return { readGalleryPage, readGalleryCatalog, readRecentHistory, getPreview }
+  return { readGalleryPage, readGalleryCatalog, readGalleryCounts, readRecentHistory, getPreview }
 }
 
 interface ImportOperation {

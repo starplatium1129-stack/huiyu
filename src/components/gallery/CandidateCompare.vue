@@ -23,7 +23,7 @@
 </template>
 <script setup lang="ts">
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { KREA_STYLE_RECIPES, findStyleRecipe } from '@/config/kreaStyleRecipes'
@@ -174,7 +174,7 @@ function useCandidateMedia() {
     if (!detail || !sameArtworkMedia(source, item) || source?._galleryRevision !== item._galleryRevision) return item
     return { ...detail, ...item, favorite: item.favorite, reviewState: item.reviewState, _gallerySummary: false }
   }
-  const stopRuntime = onDesktopRuntime(refreshSession)
+  const stopRuntime = onRuntimeChange(refreshSession)
   const stopResources = watch(runtimeResourceIdentity, refreshSession, { flush: 'sync' })
   onScopeDispose(() => { disposed = true; stopRuntime(); stopResources(); release() })
   return { urls, reading, errors, revisions, detailFor, beginVisit, admit, load, retry, cancel, release }

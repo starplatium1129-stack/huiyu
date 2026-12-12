@@ -5,13 +5,13 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
-import { conditionText, normalizeGalleryFilterSnapshot, recordedCondition, recordedSeed, UNRECORDED_CONDITION, type GalleryFilterSnapshot, type GalleryGenerationConditions, type GenerationFilterField } from '@/composables/gallery/galleryGenerationConditions'
+import { conditionText, normalizeGalleryFilterSnapshot, recordedCondition, recordedSeed, UNRECORDED_CONDITION, type GalleryFilterSnapshot, type GalleryGenerationConditions, type GenerationFilterField, type GenerationOptions } from '@/application/artwork/galleryGenerationConditions'
 import { GALLERY_FILTER_NAME_LIMIT, galleryFilterPreferences, type GalleryFilterPreset } from '@/storage/galleryFilterPreferences'
 import { GALLERY_FILTER_PRESETS_KEY } from '@/utils/storageKeys'
 
 const conditions = defineModel<GalleryGenerationConditions>('conditions', { required: true })
 const props = defineProps<{
-  options: Record<GenerationFilterField, { value: string; label: string }[]>
+  options: GenerationOptions
   filterCount: number
   snapshot: GalleryFilterSnapshot
   hasActive: boolean
@@ -33,9 +33,18 @@ function updateCondition(field: GenerationFilterField, value: string | number) {
 }
 function toggleMissingSeed() { updateCondition('seed', conditions.value.seed === UNRECORDED_CONDITION ? '' : UNRECORDED_CONDITION) }
 const presets = ref<GalleryFilterPreset[]>([]), busy = ref(false), error = ref(''), message = ref('')
+const skipped = ref(0)
 function reloadPresets() {
-  try { presets.value = galleryFilterPreferences.read(); error.value = '' }
-  catch (cause) { error.value = cause instanceof Error ? cause.message : String(cause) }
+  try {
+    const state = galleryFilterPreferences.readState()
+    presets.value = state.presets
+    skipped.value = state.skipped
+    error.value = ''
+  } catch (cause) {
+    presets.value = []
+    skipped.value = 0
+    error.value = cause instanceof Error ? cause.message : String(cause)
+  }
 }
 reloadPresets()
 onActivated(reloadPresets)
@@ -109,6 +118,7 @@ async function save() { if (await savePreset(presetName.value)) presetName.value
         <input id="gallery-filter-name" v-model="presetName" class="input" :maxlength="GALLERY_FILTER_NAME_LIMIT" :disabled="busy" autocomplete="off" placeholder="例如：Anima 收藏竖图" required />
         <button class="btn btn-ghost" type="submit" :disabled="busy || !hasActive || !presetName.trim()">{{ busy ? '正在保存…' : '保存当前组合' }}</button>
       </form>
+      <p v-if="skipped" class="generation-note" role="status">有 {{ skipped }} 条组合暂时无法读取，原始记录已保留。</p>
       <p v-if="message" class="generation-note" role="status">{{ message }}</p>
       <p v-if="error" class="generation-error" role="alert">{{ error }}</p>
       </template>

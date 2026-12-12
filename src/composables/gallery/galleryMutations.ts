@@ -10,7 +10,7 @@ import { storageWriteMessage } from '@/utils/storageKeys';
 import { ArtworkMutationUnconfirmedError, ArtworkTrashConflictError } from '@/application/artwork/artworkMutationOutcome';
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl';
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities';
-import { onDesktopRuntime } from '@/platform/desktop/runtime';
+import { onRuntimeChange } from '@/platform/desktop/connection';
 import { imageMediaSession } from '@/platform/imageMediaSession';
 import { artworkRepository } from '@/storage/artworkRepository';
 import { buildArtworkFileName } from '@/utils/artworkDownload';
@@ -479,7 +479,7 @@ export function useGalleryExports({ current, stamp, sceneTitle, characterName, s
                 controller.abort(new Error('图片连接已变化，请重新下载原图'));
             }
         }
-        const stopRuntime = onDesktopRuntime(checkSource);
+        const stopRuntime = onRuntimeChange(checkSource);
         const stopResources = watch(runtimeResourceIdentity, checkSource, { flush: 'sync' });
         const check = () => { checkSource(); controller.signal.throwIfAborted(); };
         const canNotify = () => !disposed && viewActive && downloadController === controller;

@@ -352,6 +352,7 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
     async readLibrarySnapshot() { const [history, projects] = await Promise.all([readHistory(), readProjects()]); return { history, projects } },
     readGalleryPage: (...args) => galleryReads().then(reader => reader.readGalleryPage(...args)),
     readGalleryCatalog: (...args) => galleryReads().then(reader => reader.readGalleryCatalog(...args)),
+    readGalleryCounts: signal => galleryReads().then(reader => reader.readGalleryCounts(signal)),
     getPreview: (...args) => galleryReads().then(reader => reader.getPreview(...args)),
     ...media,
     getWorkspaceMediaReference(alias) {

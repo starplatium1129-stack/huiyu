@@ -5,7 +5,7 @@ import type { ArtworkRecord } from '@/types/artwork'
 import type { GalleryCatalog, GalleryCursor, GalleryQuery } from '@/application/artwork/galleryQuery';
 import { artworkRepository } from '@/storage/artworkRepository';
 import { imageMediaSession } from '@/platform/imageMediaSession';
-import { onDesktopRuntime } from '@/platform/desktop/runtime';
+import { onRuntimeChange } from '@/platform/desktop/connection';
 import { artworkIdKey, artworkTags, dayGroup, searchHaystack } from './galleryHelpers';
 import { buildMasonryGroups, type MasonryGroup } from './useGalleryListMotion';
 import {
@@ -17,7 +17,11 @@ import {
   UNASSIGNED_CHARACTER_ID,
   type GalleryProject,
 } from './galleryStorage';
-import { artworkGenerationConditions, emptyGenerationConditions, GENERATION_FILTER_FIELDS, generationConditionOptions, generationConditionLabel, matchesGenerationConditions, normalizeGalleryFilterSnapshot, normalizeGenerationConditions, type GalleryFilterSnapshot } from './galleryGenerationConditions';
+import {
+  indexGalleryFilters, emptyGenerationConditions, GENERATION_FILTER_FIELDS, GENERATION_OPTION_FIELDS,
+  generationConditionLabel, normalizeGalleryFilterSnapshot, normalizeGenerationConditions,
+  type GalleryFilterSnapshot, type GalleryMatches, type GenerationOptions,
+} from '@/application/artwork/galleryGenerationConditions';
 import { useBrowseSearch } from '@/composables/useBrowseSearch';
 
 const QUERY_PAGE_SIZE = 24;
@@ -38,7 +42,7 @@ function useGalleryQuery(options: {
     if (identity === imageMediaSession()) return;
     identity = imageMediaSession(); cancel(); options.loading.value = false; options.error.value = '作品库连接已变化，请重新读取'; catalog.value = null; cursor.value = null; total.value = 0; options.history.value = []; options.projects.value = [];
   }
-  const stopRuntime = onDesktopRuntime(invalidate);
+  const stopRuntime = onRuntimeChange(invalidate);
   watch(imageMediaSession, invalidate, { flush: 'sync' });
   function read(reset: boolean, refreshCatalog: boolean, retain = QUERY_PAGE_SIZE): Promise<boolean> {
     if (!enabled.value || !options.active()) return Promise.resolve(false);
@@ -54,10 +58,13 @@ function useGalleryQuery(options: {
       && !query.favoriteOnly && !query.projectId && !query.characterId && !query.search && !query.tag
       && !Object.values(query.generation ?? {}).some(Boolean);
     let firstPaint = false;
+    const readDirectory = () => Promise.all([
+      source.repository.readGalleryCatalog!(abort.signal, 'filters'), source.repository.readProjects(),
+    ]);
     options.reading.value = true; options.loading.value = !options.history.value.length; options.error.value = '';
     const operation = (async () => {
       try {
-        const [page, initialDirectory, initialProjects] = await Promise.all([
+        const [page, initial] = await Promise.all([
           source.repository.readGalleryPage!(query, firstCursor, abort.signal, Math.min(QUERY_MAX_PAGE_SIZE, Math.max(QUERY_PAGE_SIZE, retain))).then(page => {
             // The page already carries its own validated revision. Show it
             // while the slower directory is still aggregating facet counts.
@@ -70,36 +77,33 @@ function useGalleryQuery(options: {
             }
             return page;
           }),
-          refreshCatalog ? source.repository.readGalleryCatalog!(abort.signal) : null,
-          refreshCatalog ? source.repository.readProjects() : null,
+          refreshCatalog ? readDirectory() : null,
         ]);
-        let directory = initialDirectory, projects = initialProjects;
         if (!current()) return false;
-        if (!refreshCatalog && (!catalog.value || catalog.value.revision !== page.revision || catalog.value.projectsVersion !== page.projectsVersion)) {
-          [directory, projects] = await Promise.all([source.repository.readGalleryCatalog!(abort.signal), source.repository.readProjects()]);
-          if (!current()) return false;
-        }
+        const stale = catalog.value?.revision !== page.revision || catalog.value?.projectsVersion !== page.projectsVersion;
+        const [directory, projects] = initial ?? (stale ? await readDirectory() : []);
+        if (!current()) return false;
         if (directory && (directory.revision !== page.revision || directory.projectsVersion !== page.projectsVersion))
           throw new Error('作品库在读取期间发生变更，请重新读取');
-        if (reset && page.items.length < retain) {
-          const ids = new Set(page.items.map(item => String(item.id).trim()));
-          while (page.items.length < retain && page.nextCursor) {
-            const limit = Math.min(QUERY_MAX_PAGE_SIZE, retain - page.items.length);
-            const next = await source.repository.readGalleryPage!(query, page.nextCursor, abort.signal, limit);
-            if (!current()) return false;
-            for (const item of next.items) {
-              const id = String(item.id).trim();
-              if (ids.has(id)) throw new Error('作品分页含重复记录，请重新读取');
-              ids.add(id);
-            }
-            page.items.push(...next.items); page.nextCursor = next.nextCursor;
-          }
-        }
+        // Refresh and select-all share one ID check and publish only a complete set.
         const previous = reset ? [] : options.history.value;
         const ids = new Set(previous.map(item => String(item.id).trim()));
-        if (page.items.some(item => ids.has(String(item.id).trim()))) throw new Error('作品分页含重复记录，请重新读取');
-        if (!firstPaint) options.history.value = [...previous, ...page.items];
-        total.value = page.total; cursor.value = page.nextCursor;
+        const items = previous.slice();
+        let chunk = page;
+        for (;;) {
+          for (const item of chunk.items) {
+            const id = String(item.id).trim();
+            if (ids.has(id)) throw new Error('作品分页含重复记录，请重新读取');
+            ids.add(id);
+            items.push(item);
+          }
+          if (!chunk.nextCursor || items.length >= retain) break;
+          const limit = Math.min(QUERY_MAX_PAGE_SIZE, retain - items.length);
+          chunk = await source.repository.readGalleryPage!(query, chunk.nextCursor, abort.signal, limit);
+          if (!current() || (!reset && options.history.value !== previous)) return false;
+        }
+        if (!firstPaint || chunk !== page) options.history.value = items;
+        total.value = page.total; cursor.value = chunk.nextCursor;
         if (directory) catalog.value = directory;
         if (projects) { publishingProjects = true; try { projectRead.publish(galleryProjects(projects)); } finally { publishingProjects = false; } }
         return true;
@@ -119,7 +123,7 @@ function useGalleryQuery(options: {
   async function more() { return !hasMore.value || await read(false, false); }
   async function all() {
     const query = JSON.stringify(options.query()), source = imageMediaSession();
-    while (hasMore.value) if (!await read(false, false, QUERY_MAX_PAGE_SIZE) || query !== JSON.stringify(options.query()) || source !== imageMediaSession()) return false;
+    while (hasMore.value) if (!await read(false, false, Infinity) || query !== JSON.stringify(options.query()) || source !== imageMediaSession()) return false;
     return !options.error.value;
   }
   async function refresh() {
@@ -137,6 +141,15 @@ function useGalleryQuery(options: {
 }
 
 const generationQueryKeys = { engine: 'gEngine', model: 'gModel', outfit: 'gOutfit', seed: 'gSeed', size: 'gSize', reviewState: 'gState' } as const;
+
+// Only the extra zero-match option depends on the selection. Keep the sorted menu across edits.
+function prepareMenu(source: GalleryMatches | GalleryCatalog['tags'] = [], label = (value: string) => value) {
+  const keys = Array.isArray(source) ? new Set(source.map(row => row.value)) : source;
+  const rows = Array.isArray(source) ? source.slice() : Array.from(source, ([value, group]) => ({ value, count: group.length }));
+  const option = (value: string, count: number) => ({ value, label: `${label(value)} · ${count}` });
+  const menu = rows.sort((a, b) => b.count - a.count || a.value.localeCompare(b.value)).map(({ value, count }) => option(value, count));
+  return (selected: string) => !selected || keys.has(selected) ? menu : [...menu, option(selected, 0)];
+}
 
 interface UseGalleryFiltersOptions {
   history: Ref<ArtworkRecord[]>;
@@ -174,38 +187,24 @@ export function useGalleryFilters(options: UseGalleryFiltersOptions) {
   const query = useGalleryQuery({ history, projects, loading: options.loading, reading: options.indexLoading, error: options.loadError,
     query: () => ({ favoriteOnly: favoriteOnly.value, projectId: projectFilter.value, characterId: characterFilter.value,
       search: settledQuery.value, tag: tagFilter.value, generation: { ...generationConditions.value } }), active: () => isViewActive?.() !== false });
-  const generationIndex = computed(() => new Map(history.value.map(item => [item, artworkGenerationConditions(item)])));
-  const recordedGenerationOptions = computed(() => generationConditionOptions(generationIndex.value.values(), emptyGenerationConditions()));
-  const generationOptions = computed(() => Object.fromEntries(GENERATION_FILTER_FIELDS.map(field => {
-    const options = query.enabled.value ? (query.catalog.value?.generation[field] || [])
-      .toSorted((a, b) => b.count - a.count || a.value.localeCompare(b.value))
-      .map(item => ({ value: item.value, label: `${generationConditionLabel(field, item.value)} · ${item.count}` }))
-      : recordedGenerationOptions.value[field], selected = generationConditions.value[field];
-    // Recorded counts are positive; the only zero entry is "missing", which
-    // sorts before all "v:" values. An unknown selection therefore appends.
-    return [field, !selected || options.some(option => option.value === selected) ? options
-      : [...options, { value: selected, label: `${generationConditionLabel(field, selected)} · 0` }]];
-  })) as ReturnType<typeof generationConditionOptions>);
-  const generationFilterCount = computed(() => GENERATION_FILTER_FIELDS.filter(field => generationConditions.value[field]).length);
-  const filterSnapshot = computed<GalleryFilterSnapshot>(() => ({
-    favoriteOnly: favoriteOnly.value, projectFilter: projectFilter.value, searchQuery: searchQuery.value.trim(),
-    tagFilter: tagFilter.value, characterFilter: characterFilter.value, generation: { ...generationConditions.value },
-  }));
-  const tagOptions = computed(() => {
-    const counts = new Map<string, number>();
-    if (query.enabled.value) for (const item of query.catalog.value?.tags || []) counts.set(item.value, item.count);
-    else for (const item of history.value) for (const tag of artworkTags(item)) counts.set(tag, (counts.get(tag) || 0) + 1);
-    if (tagFilter.value && !counts.has(tagFilter.value)) counts.set(tagFilter.value, 0);
-    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([value, count]) => ({ value, label: `${value} · ${count}` }));
-  });
-
-  /* ---------- 派生数据 ---------- */
-  // Sorting and prompt normalization depend on library metadata, not the current
-  // query. Keep these separate so each keystroke only scans the prepared rows.
   const sortedHistory = computed(() => history.value
     .map(item => ({ item, timestamp: artworkTimestamp(item) }))
     .sort((a, b) => b.timestamp - a.timestamp)
     .map(entry => entry.item));
+  const local = computed(() => query.enabled.value ? null : indexGalleryFilters(sortedHistory.value, artworkTags));
+  const generationMenus = computed(() => GENERATION_OPTION_FIELDS.map(field => ({
+    field, menu: prepareMenu(local.value?.[field] ?? query.catalog.value?.generation[field], value => generationConditionLabel(field, value)),
+  })));
+  const generationOptions = computed(() => Object.fromEntries(generationMenus.value.map(({ field, menu }) =>
+    [field, menu(generationConditions.value[field])])) as GenerationOptions);
+  const tagMenu = computed(() => prepareMenu(local.value?.tags ?? query.catalog.value?.tags));
+  const tagOptions = computed(() => tagMenu.value(tagFilter.value));
+  const filterSnapshot = computed<GalleryFilterSnapshot>(() => ({
+    favoriteOnly: favoriteOnly.value, projectFilter: projectFilter.value, searchQuery: searchQuery.value.trim(),
+    tagFilter: tagFilter.value, characterFilter: characterFilter.value, generation: { ...generationConditions.value },
+  }));
+
+  /* ---------- 派生数据 ---------- */
   const selectedProject = computed(() => projects.value.find(item => item.id === projectFilter.value));
   const smartRule = computed(() => selectedProject.value?.smartRule);
   const smartMatcher = computed(() => smartRule.value ? createSmartAlbumMatcher(smartRule.value, projects.value) : null);
@@ -217,29 +216,43 @@ export function useGalleryFilters(options: UseGalleryFiltersOptions) {
   // when the cached gallery stays mounted. Nonempty keystrokes reuse the index.
   watch(searching, active => { if (!active) void searchIndex.value; }, { flush: 'sync' });
   const projectIds = computed(() => {
-    const project = projects.value.find(item => item.id === projectFilter.value);
+    const project = selectedProject.value;
     return project && !project.smartRule ? new Set(project.history_ids.map(artworkIdKey)) : null;
   });
+  // Only combined filters need membership lookups. Replacing the index releases them.
+  const memberships = new WeakMap<ArtworkRecord[], Set<ArtworkRecord>>();
+  function members(group: ArtworkRecord[]) {
+    if (!memberships.has(group)) memberships.set(group, new Set(group));
+    return memberships.get(group)!;
+  }
   const visible = computed(() => {
     if (query.enabled.value) return history.value;
-    const favorites = favoriteOnly.value, tag = tagFilter.value;
-    const ids = projectFilter.value ? projectIds.value : null;
+    if (projectFilter.value && !selectedProject.value) return [];
+    const groups: ArtworkRecord[][] = [];
+    for (const field of GENERATION_FILTER_FIELDS) {
+      const value = generationConditions.value[field];
+      if (value) groups.push(local.value![field].get(value) ?? []);
+    }
+    if (tagFilter.value) groups.push(local.value!.tags.get(tagFilter.value) ?? []);
+    groups.sort((a, b) => a.length - b.length);
+    const candidates = groups.shift() ?? sortedHistory.value;
+    if (!candidates.length) return [];
+    const remaining = groups.map(members);
+    const favorites = favoriteOnly.value, character = characterFilter.value;
+    const ids = projectFilter.value ? projectIds.value : null, matchesSmart = smartMatcher.value;
     const terms = settledQuery.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const index = searching.value ? searchIndex.value : null;
-    const generation = generationFilterCount.value ? generationIndex.value : null;
-    const matchesSmart = smartMatcher.value;
-    return sortedHistory.value.filter(item => {
-      if (projectFilter.value && !selectedProject.value) return false;
-      if (matchesSmart && !matchesSmart(item, index?.get(item))) return false;
-      if (characterFilter.value) {
-        const ids = artworkCharacterIds(item);
-        if (characterFilter.value === UNASSIGNED_CHARACTER_ID ? ids.length > 0 : !ids.includes(characterFilter.value)) return false;
+    const search = searchIndex.value;
+    if (!remaining.length && !favorites && !character && !ids && !matchesSmart && !search) return candidates;
+    return candidates.filter(item => {
+      if (!remaining.every(group => group.has(item))) return false;
+      if (matchesSmart && !matchesSmart(item, search?.get(item))) return false;
+      if (character) {
+        const roles = artworkCharacterIds(item);
+        if (character === UNASSIGNED_CHARACTER_ID ? roles.length > 0 : !roles.includes(character)) return false;
       }
       if (favorites && !item.favorite) return false;
       if (ids && !ids.has(artworkIdKey(item.id))) return false;
-      if (tag && !artworkTags(item).includes(tag)) return false;
-      if (generation && !matchesGenerationConditions(generation.get(item)!, generationConditions.value)) return false;
-      return !index || terms.every(term => index.get(item)!.includes(term));
+      return !search || terms.every(term => search.get(item)!.includes(term));
     });
   });
 
@@ -313,60 +326,32 @@ export function useGalleryFilters(options: UseGalleryFiltersOptions) {
     if (queryRestorePending) restoreFiltersFromQuery();
   }
 
-  let syncTimer: ReturnType<typeof setTimeout> | null = null;
+  let syncTimer: ReturnType<typeof setTimeout> | undefined;
+  function cleanupFilterSync() { clearTimeout(syncTimer); syncTimer = undefined; }
+  onScopeDispose(cleanupFilterSync);
 
   function syncFiltersToQuery() {
-    if (route.path !== '/gallery' || (isViewActive && !isViewActive())) return;
-    const q = route.query;
-    const fav = q.fav === '1';
-    const project = typeof q.project === 'string' ? q.project : '';
-    const term = typeof q.q === 'string' ? q.q : '';
-    const tag = typeof q.tag === 'string' ? q.tag : '';
-    const character = typeof q.character === 'string' ? q.character : '';
-    if (fav === favoriteOnly.value && project === projectFilter.value && character === characterFilter.value && term === searchQuery.value.trim() && tag === tagFilter.value
-      && GENERATION_FILTER_FIELDS.every(field => (q[generationQueryKeys[field]] || '') === generationConditions.value[field])) {
-      cleanupFilterSync();
-      return;
-    }
-    if (syncTimer)
-      clearTimeout(syncTimer);
+    cleanupFilterSync();
+    if (route.path !== '/gallery' || isViewActive?.() === false) return;
+    const snapshot = filterSnapshot.value;
+    const values: Record<string, string> = {
+      fav: snapshot.favoriteOnly ? '1' : '', project: snapshot.projectFilter, character: snapshot.characterFilter,
+      q: snapshot.searchQuery, tag: snapshot.tagFilter,
+    };
+    for (const field of GENERATION_FILTER_FIELDS) values[generationQueryKeys[field]] = snapshot.generation[field];
+    const changes = Object.entries(values);
+    if (changes.every(([key, value]) => (route.query[key] || '') === value)) return;
     syncTimer = setTimeout(() => {
-      syncTimer = null;
-      if (route.path !== '/gallery' || (isViewActive && !isViewActive())) return;
+      syncTimer = undefined;
+      if (route.path !== '/gallery' || isViewActive?.() === false) return;
       const query: LocationQueryRaw = { ...route.query };
-      for (const field of GENERATION_FILTER_FIELDS) {
-        if (generationConditions.value[field]) query[generationQueryKeys[field]] = generationConditions.value[field];
-        else delete query[generationQueryKeys[field]];
+      for (const [key, value] of changes) {
+        if (value) query[key] = value;
+        else delete query[key];
       }
-      if (tagFilter.value) query.tag = tagFilter.value;
-      else delete query.tag;
-      if (characterFilter.value) query.character = characterFilter.value;
-      else delete query.character;
-      if (favoriteOnly.value)
-        query.fav = '1';
-      else
-        delete query.fav;
-      if (projectFilter.value)
-        query.project = projectFilter.value;
-      else
-        delete query.project;
-      const next = searchQuery.value.trim();
-      if (next)
-        query.q = next;
-      else
-        delete query.q;
       void router.replace({ query, hash: route.hash });
     }, 300);
   }
-
-  function cleanupFilterSync() {
-    if (syncTimer) {
-      clearTimeout(syncTimer);
-      syncTimer = null;
-    }
-  }
-  onScopeDispose(cleanupFilterSync);
-
   let pageFrame = 0;
   let pageDisposed = false;
   function cancelPageFill() { cancelAnimationFrame(pageFrame); pageFrame = 0; }

@@ -61,7 +61,7 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
     match string(command, "kind")? {
         "searchChatMemories" => super::profile::search::memories(c, command),
         "readGalleryPage" => super::gallery::read(c, command),
-        "readGalleryCatalog" => super::gallery::catalog(c),
+        "readGalleryCatalog" => super::gallery::catalog(c, &command["projection"]),
         "readArtworkExportPage" => super::artwork_export::page(c, command),
         "readArtworkRecentIndex" => super::recent::read(c, command),
         "getArtwork" => Ok(artwork(c, &entity_key(&command["id"])?)?.unwrap_or(Value::Null)),

@@ -3,7 +3,7 @@ import type { ArtworkOrganizationRequest, ArtworkOrganizationReceipt, ArtworkOrg
 import type { ArtworkProjectDraft } from './projects.ts'
 import type { SmartAlbumDraft, SmartAlbumRemoval } from './smartAlbums.ts'
 import type { ArtworkImportAccess, ArtworkImportCommand, ArtworkImportInput, ArtworkImportOutcome } from './localImageImport.ts'
-import type { GalleryCatalog, GalleryCursor, GalleryPage, GalleryQuery } from './galleryQuery.ts'
+import type { GalleryCatalog, GalleryCounts, GalleryCursor, GalleryPage, GalleryQuery } from './galleryQuery.ts'
 
 /** Original project identity and unknown fields survive the storage boundary. */
 export interface ArtworkProjectRecord {
@@ -50,7 +50,8 @@ export interface ArtworkRepository {
   readLibrarySnapshot(): Promise<ArtworkLibrarySnapshot>
   /** Desktop authority filters/counts without transferring the complete library. */
   readGalleryPage?(query: GalleryQuery, cursor: GalleryCursor | null, signal: AbortSignal, limit?: number): Promise<GalleryPage>
-  readGalleryCatalog?(signal: AbortSignal): Promise<GalleryCatalog>
+  readGalleryCatalog?(signal: AbortSignal, projection?: 'filters'): Promise<GalleryCatalog>
+  readGalleryCounts?(signal: AbortSignal): Promise<GalleryCounts>
   readRecentHistory(signal?: AbortSignal, limit?: number): Promise<ArtworkRecord[]>
   /** Detached id/scene/character/favorite/timestamp only; legacy rows may predate artwork IDs. */
   readPreferenceHistory(): Promise<unknown[]>

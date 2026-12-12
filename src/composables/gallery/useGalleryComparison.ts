@@ -1,6 +1,6 @@
 import { computed, onActivated, onDeactivated, onUnmounted, ref, shallowRef, watch, type ComputedRef, type Ref } from 'vue';
 import { imageMediaSession } from '@/platform/imageMediaSession';
-import { onDesktopRuntime } from '@/platform/desktop/runtime';
+import { onRuntimeChange } from '@/platform/desktop/connection';
 import { artworkRepository } from '@/storage/artworkRepository';
 import { resolveRuntimeUrl, runtimeResourceCors, runtimeResourceIdentity } from '@/platform/runtimeUrl';
 import { captureGallerySource } from './galleryStorage';
@@ -94,7 +94,7 @@ export function useGalleryComparison(options: UseGalleryComparisonOptions) {
   });
   let linkSession = imageMediaSession();
   function invalidateLinks() { if (linkSession !== imageMediaSession()) { linkSession = imageMediaSession(); releaseParent(); releaseLinks(); } }
-  const stopRuntime = onDesktopRuntime(invalidateLinks);
+  const stopRuntime = onRuntimeChange(invalidateLinks);
   watch(imageMediaSession, invalidateLinks, { flush: 'sync' });
   function releaseLinks() { linkRead?.abort(); comparisonRead?.abort(); parentLookup?.abort(); linkedRecords.value = null; linkedParent.value = null; }
   // A filtered/off-page parent must not depend on having visited its wall card.
@@ -452,7 +452,7 @@ export function useGalleryComparisonFlow(options: UseGalleryComparisonFlowOption
     if (await refreshComparisonRecords(isCurrent) && isCurrent()) comparisonNeedsRead.value = false;
   }
 
-  const stopComparisonRuntime = onDesktopRuntime(refreshComparisonSession);
+  const stopComparisonRuntime = onRuntimeChange(refreshComparisonSession);
   const stopComparisonResources = watch(runtimeResourceIdentity, refreshComparisonSession, { flush: 'sync' });
   // Filter URL sync replaces query too. Watch the two values independently so
   // it cannot reload/remount the wall and detach an open viewer's focus target.

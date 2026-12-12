@@ -273,7 +273,7 @@ pub(super) fn command(
             }
             command
         }
-        ("GET", ["gallery", "catalog"]) => json!({"kind":"readGalleryCatalog"}),
+        ("GET", ["gallery", "catalog"]) => json!({"kind":"readGalleryCatalog","projection":query.get("projection")}),
         ("GET", ["artworks", id]) => json!({"kind": "getArtwork", "id": route_id(id, query)?}),
         ("POST", ["artworks", "lookup"]) => {
             let mut command = json!({"kind": "getArtworks", "ids": array(&input["ids"], true)?.iter().map(entity_id).collect::<Result<Vec<_>>>()?});

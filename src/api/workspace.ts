@@ -31,7 +31,7 @@ function resource(command: Record<string, unknown>): [string, string] {
       return ['GET', '/artwork-recent-index' + (query.size ? '?' + query : '')]
     }
     case 'readGalleryPage': return ['POST', '/gallery/query']
-    case 'readGalleryCatalog': return ['GET', '/gallery/catalog']
+    case 'readGalleryCatalog': return ['GET', '/gallery/catalog' + (command.projection ? '?projection=' + encode(command.projection) : '')]
     case 'readArtworkExportPage': return ['GET', '/artwork-export?' + new URLSearchParams(Object.entries(command).filter(([key,value]) => key !== 'kind' && value !== undefined).map(([key,value]) => [key,String(value)]))]
     case 'getArtwork': return ['GET', entity]
     case 'getArtworks': return ['POST', '/artworks/lookup']

@@ -5,7 +5,7 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioToggleIcon from '@/components/ui/StudioToggleIcon.vue'
 import type { SmartAlbumRule } from '@/application/artwork/smartAlbums'
 import { UNASSIGNED_CHARACTER_ID } from '@/composables/gallery/galleryStorage'
-import { emptyGenerationConditions, GENERATION_FILTER_FIELDS, generationConditionLabel, type GalleryFilterSnapshot, type GenerationFilterField } from '@/composables/gallery/galleryGenerationConditions'
+import { emptyGenerationConditions, GENERATION_FILTER_FIELDS, generationConditionLabel, type GalleryFilterSnapshot, type GenerationFilterField, type GenerationOptions } from '@/application/artwork/galleryGenerationConditions'
 
 const panels = shallowRef<{ collection: typeof import('./GalleryCollectionFilters.vue')['default']; generation: typeof import('./GalleryGenerationFilters.vue')['default'] } | null>(null)
 const loading = ref(false), loadError = ref(false)
@@ -28,7 +28,7 @@ const props = defineProps<{
   projects: { value: string; label: string }[]
   characters: { value: string; label: string }[]
   tags: { value: string; label: string }[]
-  generationOptions: Record<GenerationFilterField, { value: string; label: string }[]>
+  generationOptions: GenerationOptions
   smartRule?: SmartAlbumRule
   characterName: (id: string) => string
   disabled: boolean

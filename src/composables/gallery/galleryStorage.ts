@@ -2,7 +2,7 @@ import { artworkRepository } from '@/storage/artworkRepository'
 import type { useGalleryWorkspace } from './useGalleryWorkspace'
 import { parseSmartAlbumRule, type SmartAlbumRule } from '@/application/artwork/smartAlbums'
 import { toRaw, watch, type Ref } from 'vue'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { ArtworkRecord } from '@/types/artwork'
@@ -92,7 +92,7 @@ export function captureGallerySource() {
     if (repository !== artworkRepository || session !== imageMediaSession()) current = false
     return current
   }
-  const stopRuntime = onDesktopRuntime(isCurrent)
+  const stopRuntime = onRuntimeChange(isCurrent)
   const stopResources = watch(runtimeResourceIdentity, isCurrent, { flush: 'sync' })
   return { repository, session, isCurrent, release: () => { stopRuntime(); stopResources() } }
 }

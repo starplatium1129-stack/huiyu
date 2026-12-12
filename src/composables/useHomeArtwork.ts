@@ -2,7 +2,7 @@ import { useDevicePixelRatio, useIntersectionObserver, useResizeObserver } from 
 import { artworkRepository } from '@/storage/artworkRepository'
 import { artworkTimestamp } from '@/application/artwork/artworkRepository'
 import type { ArtworkRecord } from '@/types/artwork'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onActivated, onDeactivated, onScopeDispose, shallowRef, toRaw, watch, nextTick, onUnmounted, reactive, readonly, ref, type Ref } from 'vue'
 import { apiClient } from '@/api/client'
@@ -118,7 +118,7 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
     clearCovers(); recentWorks.value = []
     error.value = '作品来源已变化，请重新读取最近创作。'
   }
-  const stopRuntime = onDesktopRuntime(refreshSource)
+  const stopRuntime = onRuntimeChange(refreshSource)
   watch(runtimeResourceIdentity, refreshSource, { flush: 'sync' })
   async function load() {
     if (disposed) return

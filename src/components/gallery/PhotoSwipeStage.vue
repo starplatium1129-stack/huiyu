@@ -15,7 +15,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { safeImageUrl, sameArtworkMedia } from '@/composables/gallery/galleryHelpers'
 import { prefersReducedMotion } from '@/utils/motionPreference'
-import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { ArtworkRecord } from '@/types/artwork'
@@ -69,7 +69,7 @@ function refreshMediaSession() {
   // Reconnection with identical source fields must not revive an old decode.
   dispose()
 }
-const stopRuntime = onDesktopRuntime(refreshMediaSession)
+const stopRuntime = onRuntimeChange(refreshMediaSession)
 watch(runtimeResourceIdentity, refreshMediaSession, { flush: 'sync' })
 function start() {
   dispose()
