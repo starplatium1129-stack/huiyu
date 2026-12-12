@@ -1,11 +1,20 @@
 <template>
   <div class="page-root tw:relative tw:isolate tw:min-h-screen tw:flex tw:flex-col">
     <RouterLink class="skip-link" :to="{ query: currentRoute.query, hash: '#main' }" @click="focusMain">跳到主要内容</RouterLink>
-    <AppNav />
+    <AppNav>
+      <template #workspace-tool>
+        <button v-if="dock.eligible.value" ref="dockToggle" class="btn btn-ghost btn-sm dock-toggle" type="button"
+          aria-label="创作副面板" :aria-expanded="dock.visible.value" :aria-controls="dock.visible.value ? 'studio-dock' : undefined"
+          @click="dock.toggle"><ArchiveIcon name="gallery" /><span>副面板</span></button>
+      </template>
+    </AppNav>
     <RouteAtmosphere />
     <GuestGuide v-if="!startupProfilePending" />
     <!-- 必须是真的 <main>：skip-link 指向这里，之前是 div，跳转链接落在一个普通容器上 -->
-    <main id="main" class="page-main tw:relative tw:z-(--z-raised) tw:flex-1 tw:min-w-0 tw:grid" tabindex="-1" :aria-busy="startupProfilePending || !!pendingPath || undefined">
+    <main id="main" ref="main" class="page-main tw:relative tw:z-(--z-raised) tw:flex-1 tw:min-w-0 tw:grid" tabindex="-1"
+      :aria-busy="startupProfilePending || !!pendingPath || undefined" :data-studio-dock="dock.visible.value || undefined"
+      :data-dock-dragging="dock.dragging.value || undefined" :style="dock.visible.value ? { '--studio-dock-width': dock.width.value + 'px' } : undefined"
+      @dragover.capture="overCanvas" @drop.capture="dropOnCanvas">
       <StudioPageSkeleton v-if="startupProfilePending" class="startup-profile-skeleton" variant="home" label="正在连接本机资料…" />
       <RouterView v-else v-slot="{ Component, route }">
         <Transition appear :css="false" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave" @enter-cancelled="onEnterCancelled" @leave-cancelled="onLeaveCancelled">
@@ -16,6 +25,7 @@
           </KeepAlive>
         </Transition>
       </RouterView>
+      <StudioDockPanel v-if="dock.visible.value" class="page-dock" @close="closeDock" />
     </main>
     <footer class="site-footer tw:relative tw:z-(--z-raised) tw:text-center tw:text-body-sm tw:text-muted">
       <!-- 全站唯一一枚画册奥付朱印 -->
@@ -55,11 +65,22 @@ import RouteAtmosphere from './visual/RouteAtmosphere.vue'
 import GuestGuide from './GuestGuide.vue'
 import StudioPageSkeleton from './ui/StudioPageSkeleton.vue'
 import { useRoute } from 'vue-router'
-import { computed } from 'vue'
+import { computed, defineAsyncComponent, nextTick, ref } from 'vue'
+import { provideStudioDock } from './workspace/useStudioDock'
+import ArchiveIcon from './visual/ArchiveIcon.vue'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { startupProfilePending } from '@/platform/startupProfile'
 
 const currentRoute = useRoute()
+const StudioDockPanel = defineAsyncComponent(() => import('./workspace/StudioDockPanel.vue'))
+const main = ref<HTMLElement | null>(null), dockToggle = ref<HTMLButtonElement | null>(null)
+const dock = provideStudioDock(main, () => !startupProfilePending.value)
+async function closeDock() { dock.close(); await nextTick(); dockToggle.value?.focus({ preventScroll: true }) }
+function isCanvas(event: DragEvent) {
+  return event.target instanceof Element && !event.target.closest('#studio-dock')
+}
+function overCanvas(event: DragEvent) { if (isCanvas(event)) dock.over(event) }
+function dropOnCanvas(event: DragEvent) { if (isCanvas(event)) dock.drop(event) }
 const documentationUrl = computed(() => resolveRuntimeUrl('/docs/index.html'))
 function focusMain() { document.getElementById('main')?.focus({ preventScroll: true }) }
 const { onBeforeEnter, onEnter, onLeave, onEnterCancelled, onLeaveCancelled } = useRouteTransition()
@@ -77,6 +98,15 @@ const currentYear = new Date().getFullYear()
 .page-main {
   overflow-x: clip;
 }
+.page-dock { grid-area:1 / 2; }
+.dock-toggle { white-space:nowrap; }
+@media (min-width:1440px) {
+  .page-main[data-studio-dock] { grid-template-columns:minmax(0,1fr) var(--studio-dock-width); }
+  .page-main[data-studio-dock] .route-view[data-route-leaving='true'] { width:calc(100% - var(--studio-dock-width)); }
+  .page-main[data-dock-dragging] > .route-view { outline:2px dashed var(--focus-color); outline-offset:-2px; }
+  :root[data-theme-style='terraria'] .dock-toggle { grid-column:1/-1; width:100%; }
+}
+@media (max-width:1439px) { .page-dock,.dock-toggle { display:none; } }
 .route-view {
   grid-area: 1 / 1;
 }

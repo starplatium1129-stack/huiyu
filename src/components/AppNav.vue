@@ -52,6 +52,7 @@
           <span class="nav-search-content" data-press-content><ArchiveIcon name="clap" /><span class="nav-search-label">导演</span><kbd aria-hidden="true">{{ directorShortcut }}</kbd></span>
         </button>
         <TaskCenterButton />
+        <slot name="workspace-tool" />
         <span class="nav-utility-divider" aria-hidden="true"></span>
         <AppThemeToggle />
         <AppSoundToggle />

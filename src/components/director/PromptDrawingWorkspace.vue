@@ -362,6 +362,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import GenerationActionBar from '@/components/director/GenerationActionBar.vue'
 import GenerationSizePicker from '@/components/director/GenerationSizePicker.vue'
+import { useStudioDockReceiver } from '@/components/workspace/useStudioDock'
 import { usePromptWorkspace } from '@/composables/prompt/usePromptWorkspace'
 import { useDrawingCanvas } from '@/composables/prompt/useNativeDrawing'
 
@@ -413,6 +414,12 @@ onUnmounted(() => stopDirectorIdlePrewarm())
 
 const workspace = useDrawingCanvas(usePromptWorkspace())
 const { native, engineConnected } = workspace
+const dockReady = () => workspace.draftReady.value && workspace.pb.dataReady && !workspace.generationBusy.value
+  && (!native.mode.value || !native.locked.value) && !workspace.preparedModelPending.value
+useStudioDockReceiver('/prompt-builder', {
+  ready: dockReady,
+  apply: (recipe, admission) => workspace.applyDockRecipe(recipe, admission.signal, () => admission.current() && dockReady()),
+})
 const { reuseRequest, reuseBusy, reuseLoading, reuseError, retryReuse, applyReuse, cancelReuse } = workspace.historyReuse
 const stagePanel = ref<InstanceType<typeof DirectorStagePanel> | null>(null)
 const actionBarHeight = ref(0)

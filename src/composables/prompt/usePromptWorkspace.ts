@@ -1,3 +1,5 @@
+import { artworkRepository } from '@/storage/artworkRepository'
+import { dockArtworkIdentity, type StudioDockRecipe } from '@/components/workspace/studioDockContract'
 import {
   useGeneratedSceneCapture, usePromptVideoBridge, snapshotResult, useCompareSnapshots,
   type CompareSide, type ResultSnapshot,
@@ -530,6 +532,61 @@ export function usePromptWorkspace() {
         updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories,
         popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession,
     });
+    /** Fill the current canvas through its normal scene/subject actions; never
+     * change the route, submit generation, or copy another engine's settings. */
+    async function applyDockRecipe(selection: StudioDockRecipe, signal: AbortSignal, owns: () => boolean) {
+        const readDraft = () => JSON.stringify({ ...pb.snapshotDraft(), updatedAt: undefined })
+        const before = readDraft(), settingsRevision = animaSession.getSettingsRevision()
+        const repository = artworkRepository
+        const current = () => owns() && !signal.aborted && !generationBusy.value && repository === artworkRepository
+            && before === readDraft() && settingsRevision === animaSession.getSettingsRevision()
+        const check = () => {
+            if (!current()) throw new Error('读取期间画布已变化，原编辑未被替换。')
+        }
+        check()
+        const artwork = selection.kind === 'artwork' ? await repository.readArtwork(selection.artworkId, signal) : null
+        check()
+        if (selection.kind === 'artwork' && !artwork) throw new Error('这件作品已不在作品册。')
+        const identity = selection.kind === 'blueprint' ? { ...selection, kind: 'popular' as const }
+            : artwork ? dockArtworkIdentity(artwork) : null
+        if (identity?.kind === 'popular' || selection.kind === 'blueprint') {
+            const source = selection.kind === 'blueprint' ? selection : identity
+            if (!source || !('characterId' in source)) return false
+            if (source.blueprintId) await pb.loadPopularCharacter(source.characterId)
+            else await pb.loadPopularCatalog()
+            check()
+            const character = pb.popularCharacters.find(item => item.id === source.characterId)
+            const outfit = character?.outfits.find(item => item.id === source.outfitId)
+            const blueprint = source.blueprintId ? pb.sceneBlueprints.find(scene => scene.id === source.blueprintId && scene.characterId === source.characterId) : null
+            if (!character || !outfit || source.blueprintId && !blueprint) throw new Error('原角色、服装或场景已变更，当前画布未修改。')
+            selectPopularSource('popular')
+            pb.setPopularSubject(character.id, outfit.id, blueprint?.id ?? null, { outfitExplicit: true })
+            if (blueprint) {
+                selectBlueprint(blueprint)
+                // Original artworks may document a deliberate outfit override.
+                if (artwork && blueprint.outfitId && blueprint.outfitId !== outfit.id)
+                    pb.setPopularSubject(character.id, outfit.id, blueprint.id, { outfitExplicit: true })
+            } else pb.clearRandomVariation()
+        } else {
+            const sceneId = selection.kind === 'scene' ? selection.sceneId : artwork?.scene
+            const scene = typeof sceneId === 'string' ? pb.scenes.find(item => item.id === sceneId) : undefined
+            if (selection.kind === 'scene' && !scene) throw new Error('场景已不在画室目录，当前画布未修改。')
+            const studioChar = identity?.kind === 'studio' ? identity.character : undefined
+            if (!scene && !studioChar && !artwork?.story && !artwork?.visualDescription && !artwork?.prompt)
+                throw new Error('原作品未记录可复用的角色或场景配方。')
+            if (pb.isPopular || pb.isUnbound) selectPopularSource('studio')
+            if (studioChar) pb.setChar(studioChar)
+            if (scene) selectScene(scene)
+            else pb.clearScene()
+        }
+        if (artwork) {
+            if (typeof artwork.story === 'string' && artwork.story.trim()) pb.setStory(artwork.story)
+            if (typeof artwork.visualDescription === 'string' && artwork.visualDescription.trim()) pb.visualDescription = artwork.visualDescription
+            else if (!artwork.story && pb.isUnbound && typeof artwork.prompt === 'string') pb.visualDescription = artwork.prompt
+        }
+        syncManagedRoute()
+        return true
+    }
     return {
         capturedScene, capturingScene, captureScene, closeSceneCapture, historyReuse, deepLinkError, retryingDeepLink, retryDeepLink,
         pb, displayResultUrl, resultRevealUrl, currentCharacterThemeStyle, sd,
@@ -544,7 +601,7 @@ export function usePromptWorkspace() {
         handleInterrogateResult, handleInterrogateError, genBarSize, animaBarSizes, generationPresetSummary, generateBlockReason,
         cancelGeneration, outfitOverridden, sdQueue,
         materialBindings, renderBindings, styleBindings, healthBindings, deliveryBindings, dialogBindings, compositionBindings, mossPlan: unified.mossPlan,
-        nativeHistoryRecipe, draftReady: computed(() => draftRecovery.initialized),
+        nativeHistoryRecipe, applyDockRecipe, draftReady: computed(() => draftRecovery.initialized),
         recipePreviewContext: { engine: drawEngine, kreaStyleRecipeId: () => animaState.value.kreaStyleRecipeId, animaRequest: () => engine.buildAnimaRequest(true) },
     };
 }
