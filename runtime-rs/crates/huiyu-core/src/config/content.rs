@@ -12,7 +12,7 @@ pub(super) fn prepare(app: &Path, root: &Path, packaged: bool) -> Result<()> {
     if root.exists() {
         if !root.is_dir()
             || !(root.join("data/scenes/manifest.json").is_file()
-                || root.join("data/catalog/manifest.json").is_file()
+                || super::has_catalog_snapshot(&root.join("data/catalog"))
                 || root.join("catalog.sqlite").is_file())
         {
             return Err(ApiError::new(
@@ -39,7 +39,7 @@ pub(super) fn prepare(app: &Path, root: &Path, packaged: bool) -> Result<()> {
             .map_err(std::io::Error::other)?;
         pool.install(|| copy_tree(&app.join("data"), &staged.join("data")))?;
         if !(staged.join("data/scenes/manifest.json").is_file()
-            || staged.join("data/catalog/manifest.json").is_file())
+            || super::has_catalog_snapshot(&staged.join("data/catalog")))
         {
             return Err(ApiError::new(
                 503,

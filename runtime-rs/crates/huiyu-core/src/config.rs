@@ -12,6 +12,15 @@ use std::{
     path::{Component, PathBuf},
 };
 
+pub const CATALOG_SEED_FILE: &str = "seed.sqlite";
+
+pub fn has_catalog_snapshot(directory: &std::path::Path) -> bool {
+    // Presence rather than validity: a malformed pack must not trigger legacy fallback.
+    ["manifest.json", CATALOG_SEED_FILE]
+        .iter()
+        .any(|name| directory.join(name).symlink_metadata().is_ok())
+}
+
 #[derive(Clone, Debug)]
 pub struct Config {
     pub app_root: PathBuf,

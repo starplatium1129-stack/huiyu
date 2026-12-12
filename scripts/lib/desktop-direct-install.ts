@@ -61,10 +61,11 @@ function checkPlan(input: unknown, installDir: string): Plan {
     names.add(file.path.toLowerCase());
   }
   for (const required of [hostPath, iconPath, 'gateway/huiyu-runtime.exe', 'gateway/installer-resource-cleanup.exe',
-    'gateway/native/libvips-42.dll', 'gateway/bundled-resource-inventory.json', 'gateway/data/catalog/manifest.json']) {
+    'gateway/native/libvips-42.dll', 'gateway/bundled-resource-inventory.json']) {
     if (!names.has(required)) throw Error(`本机部署清单缺少 ${required}`);
   }
   const exactNames = new Set(input.files.map((file: InstallFile) => file.path));
+  if (!installer.hasBoundCatalogSeed(exactNames)) throw Error('本机部署清单缺少内容快照');
   if (new Set(input.changed).size !== input.changed.length || input.changed.some(name => !exactNames.has(name))) {
     throw Error('本机部署改动清单未绑定到已核验文件');
   }
