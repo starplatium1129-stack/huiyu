@@ -213,7 +213,6 @@ function remove(id: string) {
 .story-album-note, .story-album-error { margin: 0; }
 .story-album-note { color: var(--text-secondary); }
 .story-album-error { color: var(--danger-text); }
-:global(:root[data-theme-style='terraria']) .story-album-title { border-radius: 0; }
 /* Keep the dialog name in the accessibility tree while hiding its chrome for screenshots. */
 :global(.story-album-capture .studio-dialog-header) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 :global(.story-album-capture .studio-dialog-body) { padding: 0; }

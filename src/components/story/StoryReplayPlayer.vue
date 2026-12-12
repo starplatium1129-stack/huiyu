@@ -144,7 +144,7 @@ function handleKey(event: KeyboardEvent) {
 
 <style scoped>
 .story-player { display: grid; gap: var(--s-3); }
-.story-stage { position: relative; isolation: isolate; min-height: clamp(20rem, 57vh, 36rem); overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--border-strong); background: var(--bg-base); }
+.story-stage { position: relative; isolation: isolate; min-height: clamp(20rem, 57vh, 36rem); overflow: hidden; border-radius: var(--r-lg); border: var(--border-story-width, 1px) solid var(--border-strong); background: var(--bg-base); }
 .story-stage > img { position: absolute; pointer-events: none; }
 .story-backdrop { inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .story-portrait { inset: 0 0 auto auto; width: min(58%, 440px); height: 76%; object-fit: contain; object-position: bottom; z-index: -1; }
@@ -153,7 +153,7 @@ function handleKey(event: KeyboardEvent) {
 .story-illustrations:has(img:nth-child(3)) img { height: calc(50% - var(--s-1)); }
 .story-advance { display: flex; align-items: end; width: 100%; min-height: inherit; background: transparent; border: 0; padding: var(--s-4); color: var(--text-primary); font: inherit; text-align: start; cursor: pointer; }
 .story-advance:focus-visible { outline: 2px solid var(--focus-color); outline-offset: -2px; }
-.story-bubble { display: grid; gap: var(--s-1); width: 100%; padding: var(--s-3); border-radius: var(--r-lg); border: 1px solid var(--border-strong); background: var(--bg-surface); box-shadow: var(--shadow-card); }
+.story-bubble { display: grid; gap: var(--s-1); width: 100%; padding: var(--s-3); border-radius: var(--r-lg); border: var(--border-story-width, 1px) solid var(--border-strong); background: var(--bg-surface); box-shadow: var(--shadow-card); }
 .story-line { display: block; min-height: 2em; max-height: 24vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .story-bubble small, .story-position, .story-hint { color: var(--text-secondary); }
 .story-controls { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
@@ -161,6 +161,4 @@ function handleKey(event: KeyboardEvent) {
 .story-history ol { max-height: 13rem; overflow: auto; padding-inline-start: var(--s-5); }
 .story-history li button { text-align: start; gap: var(--s-2); }
 .story-history li button[aria-current] { color: var(--accent); }
-:global(:root[data-theme-style='terraria']) .story-stage,
-:global(:root[data-theme-style='terraria']) .story-bubble { border-width: 2px; border-radius: 0; }
 </style>

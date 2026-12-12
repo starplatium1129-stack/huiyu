@@ -288,5 +288,4 @@ onScopeDispose(() => { preparation?.abort(); outfits?.abort(); videoStatus?.abor
 .director-steps { margin: 0; padding-inline-start: var(--s-5); }
 .director-steps li + li { margin-block-start: var(--s-1); }
 .director-steps a, .director-steps button { margin-inline-start: var(--s-2); }
-:global(:root[data-theme-style='terraria']) .director-instruction { border-radius: 0; }
 </style>

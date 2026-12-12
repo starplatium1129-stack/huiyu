@@ -99,12 +99,11 @@ const currentYear = new Date().getFullYear()
   overflow-x: clip;
 }
 .page-dock { grid-area:1 / 2; }
-.dock-toggle { white-space:nowrap; }
+.dock-toggle { white-space:nowrap; grid-column:var(--dock-toggle-column,auto); width:var(--dock-toggle-width,auto); }
 @media (min-width:1440px) {
   .page-main[data-studio-dock] { grid-template-columns:minmax(0,1fr) var(--studio-dock-width); }
   .page-main[data-studio-dock] .route-view[data-route-leaving='true'] { width:calc(100% - var(--studio-dock-width)); }
   .page-main[data-dock-dragging] > .route-view { outline:2px dashed var(--focus-color); outline-offset:-2px; }
-  :root[data-theme-style='terraria'] .dock-toggle { grid-column:1/-1; width:100%; }
 }
 @media (max-width:1439px) { .page-dock,.dock-toggle { display:none; } }
 .route-view {

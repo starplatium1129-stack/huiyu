@@ -81,7 +81,7 @@ onScopeDispose(() => finish())
 
 <style scoped>
 .studio-dock { color:var(--text-primary); min-width:0; padding:var(--s-2) var(--s-2) var(--s-2) 0; position:relative; }
-.studio-dock-surface { position:sticky; top:calc(var(--desktop-chrome-height, 0px) + var(--app-navigation-visible-height, 0px) + var(--s-2)); display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; max-height:calc(100dvh - var(--desktop-chrome-height, 0px) - var(--app-navigation-visible-height, 0px) - var(--s-4)); min-height:15rem; background:var(--glass-fill, var(--bg-surface)); border:1px solid var(--glass-edge, var(--border-soft)); border-radius:var(--r-lg); box-shadow:var(--shadow-glass-md); }
+.studio-dock-surface { position:sticky; top:calc(var(--desktop-chrome-height, 0px) + var(--app-navigation-visible-height, 0px) + var(--s-2)); display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; max-height:calc(100dvh - var(--desktop-chrome-height, 0px) - var(--app-navigation-visible-height, 0px) - var(--s-4)); min-height:15rem; background-color:var(--surface-popover-fill); background-image:var(--surface-popover-image); background-size:var(--surface-popover-size); border:var(--border-popover); border-radius:var(--frame-popover-radius); box-shadow:var(--elevation-popover); }
 .studio-dock-header { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); padding:var(--s-4) var(--s-3) var(--s-2); }
 .studio-dock-header h2,.studio-dock-hint,.studio-dock-feedback { margin:0; }
 .studio-dock-header h2 { font-size:var(--fs-title-sm); line-height:var(--lh-tight); }
@@ -97,7 +97,6 @@ onScopeDispose(() => finish())
 @media (hover:hover) { .studio-dock-resize:hover { background:var(--border-soft); } }
 /* Pixel-only furniture uses the existing paper and wood tokens; neither theme
    relies on a backdrop blur, including nested popup/tab controls. */
-:root[data-theme-style='terraria'] .studio-dock-surface { background-color:var(--bg-surface); background-image:var(--terraria-paper); background-size:auto,256px 256px; border:2px solid var(--terraria-soil); box-shadow:var(--shadow-md); border-radius:var(--r-sm); }
 @media (forced-colors:active) {
   .studio-dock-tabs button[aria-pressed="true"] { border-color:SelectedItem; color:SelectedItem; }
   .studio-dock-resize:focus-visible { outline:2px solid Highlight; }

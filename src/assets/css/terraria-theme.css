@@ -7,6 +7,9 @@
 }
 :root[data-theme-style='terraria'] {
   --frame-ornament-display: none;
+  --border-story-width: 2px;
+  --dock-toggle-column: 1/-1;
+  --dock-toggle-width: 100%;
   --frame-editorial-accent-content: none;
   --frame-status-dot-radius: 0px;
   --frame-artwork-interpolation: pixelated;
