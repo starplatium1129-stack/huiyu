@@ -3,7 +3,7 @@
                           "89-real"
                       ],
     "files":  {
-                  "stable-diffusion.dll":  "2ce6dc07b88255d8aa6b242e5e229d5ef1164437ec49d12ea63224faaf051c32",
-                  "huiyu-cuda-ext.dll":  "11ce2c59b2ea22b3e86237a3458e33cf0909a9f1bf1688619532b0949f8e0bfa"
+                  "stable-diffusion.dll":  "278e309299fb8b74aefc3c65cd2c098429ce8aca645d5db2ef2d0b4ba3698c6a",
+                  "huiyu-cuda-ext.dll":  "34fee03a34013e11592ab004e1e810c5d3bccfeaa1e371a4fe84b1eccbfd141b"
               }
 }

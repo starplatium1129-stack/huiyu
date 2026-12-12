@@ -10,7 +10,7 @@ use super::{anima_inpaint, anima_rcas, set_progress, set_stage, upscale};
 use super::leases::{invalid_lora, parse_lora_prompt};
 use super::media::{encode_fast_mask, encode_fast_png, encode_hires_input_file, open_still_image, pad_image_gray};
 use super::server::{
-    CommitTracker, FailureContext, HttpFailure, MOSS_STAGED_TTL_SECS, SYNC_JSON_LIMIT, SdCppServer, WeightPlacement,
+    CommitTracker, FailureContext, HttpFailure, SYNC_JSON_LIMIT, SdCppServer, WeightPlacement,
     WorkerResponse, accepted_job_path, build_failure, cancel_server_job, cuda_free_bytes, encode_worker_json, job_error_message,
     job_poll_path, read_job_preview,
 };
@@ -274,7 +274,8 @@ pub(super) async fn execute_image(
     standalone_upscale: Option<(Value, image::RgbImage)>,
     cancel: &CancellationToken,
 ) -> Result<(Value, Option<Arc<Vec<u8>>>)> {
-    let prewarm_handoff = server.pending_anima_handoff.take().is_some();
+    let prewarm_handoff = server.pending_handoff.take().is_some();
+    let weights_reused = reused && !prewarm_handoff && !server.staged_weights_expired();
     let data = &request["input"];
     let model_id = data["modelId"].as_str().unwrap_or("");
     let h3_image = model_id == "minimax-h3-image-q4";
@@ -461,8 +462,8 @@ pub(super) async fn execute_image(
         "modelSha256": diff_sha,
         "memoryPolicy": if server.identity.placement.resident() { "resident" } else { "offload" },
         "modelIdentityScope": "full-byte-chunk-sha256",
-        "weightReuse": reused && !prewarm_handoff,
-        "modelReused": reused && !prewarm_handoff,
+        "weightReuse": weights_reused,
+        "modelReused": weights_reused,
         "contextId": server.context_id,
         "loadCount": server.loads,
         "workerPid": server.pid,
@@ -494,11 +495,11 @@ pub(super) async fn execute_image(
     if spec["family"] == "moss-image" {
         observation["mossWeightPlacement"] = json!(match server.identity.placement {
             WeightPlacement::MossResident => "resident",
-            WeightPlacement::MossStaged => "staged",
+            WeightPlacement::MossCompact | WeightPlacement::MossStaged => "staged",
             _ => "disk",
         });
-        if server.identity.placement == WeightPlacement::MossStaged {
-            observation["mossWeightIdleSeconds"] = json!(MOSS_STAGED_TTL_SECS);
+        if let Some(ttl) = server.identity.placement.moss_ttl_secs() {
+            observation["mossWeightIdleSeconds"] = json!(ttl);
         }
         observation["mossAcceleration"] = if payload["cache_mode"] == "spectrum" {
             let steps = payload["sample_params"]["sample_steps"].as_u64().unwrap_or(50);

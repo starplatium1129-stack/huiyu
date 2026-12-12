@@ -1888,3 +1888,260 @@ index 327300c..58bfca3 100644
  }  // namespace sd_sample
  
  #endif  // __SD_RUNTIME_SAMPLE_CACHE_H__
+diff --git a/src/dgl/ops/image.cpp b/src/dgl/ops/image.cpp
+index be40bd9..009ffe9 100644
+--- a/src/dgl/ops/image.cpp
++++ b/src/dgl/ops/image.cpp
+@@ -18,8 +18,11 @@
+ #include "stb_image.h"
+ #define STB_IMAGE_WRITE_STATIC
+ #define STB_IMAGE_WRITE_IMPLEMENTATION
+ #define STBIW_WINDOWS_UTF8
++// Keep STB's filters and the original DGL/infotext chunks. Only replace Deflate.
++extern "C" unsigned char* sd_png_deflate(unsigned char*, int, int*, int);
++#define STBIW_ZLIB_COMPRESS sd_png_deflate
+ #include "stb_image_write.h"
+
+ #ifdef SD_USE_WEBP
+ #include <webp/decode.h>
+diff --git a/thirdparty/zip.c b/thirdparty/zip.c
+index 030c9a6..6998c02 100644
+--- a/thirdparty/zip.c
++++ b/thirdparty/zip.c
+@@ -39,8 +39,23 @@
+ #define USE_EXTERNAL_MZCRC
+ #include "miniz.h"
+ #include "zip.h"
+
++// Reuse miniz in this translation unit. Its heap allocator matches STBIW_FREE.
++#include <limits.h>
++unsigned char *sd_png_deflate(unsigned char *data, int length, int *written, int quality) {
++  (void)quality;
++  size_t size = 0;
++  const mz_uint flags = tdefl_create_comp_flags_from_zip_params(2, 15, MZ_DEFAULT_STRATEGY);
++  unsigned char *compressed = (unsigned char *)tdefl_compress_mem_to_heap(data, (size_t)length, &size, flags);
++  if (!compressed || size > INT_MAX) {
++    mz_free(compressed);
++    return NULL;
++  }
++  *written = (int)size;
++  return compressed;
++}
++
+ #ifdef _MSC_VER
+ #include <io.h>
+
+ #define ftruncate(fd, sz) (-(_chsize_s((fd), (sz)) != 0))
+diff --git a/src/model/vae/auto_encoder_kl.hpp b/src/model/vae/auto_encoder_kl.hpp
+index afdc2a9..0327deb 100644
+--- a/src/model/vae/auto_encoder_kl.hpp
++++ b/src/model/vae/auto_encoder_kl.hpp
+@@ -2,13 +2,40 @@
+ #define __SD_MODEL_VAE_AUTO_ENCODER_KL_HPP__
+
+ #include <cinttypes>
++#include <cstdlib>
+ #include "core/ggml_tensor_utils.h"
++#include "core/ggml_extensions.h"
+ #include "model/vae/vae.hpp"
+
+ /*================================================== AutoEncoderKL ===================================================*/
+
+ #define VAE_GRAPH_SIZE 20480
+
++// A contiguous image tile is one frame. Reuse the frame kernel without
++// changing the FLUX.2 tile grid, group statistics or activation.
++class TileGroupNorm32 : public GroupNorm32 {
++    const bool fuse;
++public:
++    TileGroupNorm32(int64_t channels, bool fuse) : GroupNorm32(channels), fuse(fuse) {}
++
++    ggml_tensor* forward_silu(GGMLRunnerContext* ctx, ggml_tensor* x) {
++#ifndef SD_USE_UPSTREAM_GGML
++        const char* disabled = std::getenv("GGML_CUDA_DISABLE_FUSION");
++        if (fuse && (!disabled || !std::atoi(disabled)) && ctx->backend && sd_backend_is_cuda_family(ctx->backend) && !ctx->weight_adapter &&
++            x->ne[3] == 1 && x->ne[2] == num_channels && ggml_is_contiguous(x) && (x->ne[0] * x->ne[1]) % 1024 == 0) {
++            auto* frame = ggml_reshape_4d(ctx->ggml_ctx, x, x->ne[0], x->ne[1], 1, num_channels);
++            const SDVAEFrameNormParams norm{num_groups, eps};
++            ggml_tensor* inputs[] = {frame, params.at("weight"), params.at("bias")};
++            sd_ggml_register_extensions(ctx->backend);
++            auto* result = ggml_ext_op_create(ctx->ggml_ctx, sd_ggml_vae_frame_norm_op(), inputs, 3, &norm);
++            if (result && ggml_backend_supports_op(ctx->backend, result))
++                return ggml_reshape_4d(ctx->ggml_ctx, result, x->ne[0], x->ne[1], num_channels, 1);
++        }
++#endif
++        return ggml_silu_inplace(ctx->ggml_ctx, forward(ctx, x));
++    }
++};
++
+ class ResnetBlock : public UnaryBlock {
+ protected:
+     int64_t in_channels;
+@@ -16,14 +43,15 @@ protected:
+
+ public:
+     ResnetBlock(int64_t in_channels,
+-                int64_t out_channels)
++                int64_t out_channels,
++                bool fuse_norm = false)
+         : in_channels(in_channels),
+           out_channels(out_channels) {
+         // temb_channels is always 0
+-        blocks["norm1"] = std::shared_ptr<GGMLBlock>(new GroupNorm32(in_channels));
++        blocks["norm1"] = std::shared_ptr<GGMLBlock>(new TileGroupNorm32(in_channels, fuse_norm));
+         blocks["conv1"] = std::shared_ptr<GGMLBlock>(new Conv2d(in_channels, out_channels, {3, 3}, {1, 1}, {1, 1}));
+
+-        blocks["norm2"] = std::shared_ptr<GGMLBlock>(new GroupNorm32(out_channels));
++        blocks["norm2"] = std::shared_ptr<GGMLBlock>(new TileGroupNorm32(out_channels, fuse_norm));
+         blocks["conv2"] = std::shared_ptr<GGMLBlock>(new Conv2d(out_channels, out_channels, {3, 3}, {1, 1}, {1, 1}));
+
+         if (out_channels != in_channels) {
+@@ -34,19 +62,16 @@ public:
+     ggml_tensor* forward(GGMLRunnerContext* ctx, ggml_tensor* x) override {
+         // x: [N, in_channels, h, w]
+         // t_emb is always None
+-        auto norm1 = std::dynamic_pointer_cast<GroupNorm32>(blocks["norm1"]);
++        auto norm1 = std::dynamic_pointer_cast<TileGroupNorm32>(blocks["norm1"]);
+         auto conv1 = std::dynamic_pointer_cast<Conv2d>(blocks["conv1"]);
+-        auto norm2 = std::dynamic_pointer_cast<GroupNorm32>(blocks["norm2"]);
++        auto norm2 = std::dynamic_pointer_cast<TileGroupNorm32>(blocks["norm2"]);
+         auto conv2 = std::dynamic_pointer_cast<Conv2d>(blocks["conv2"]);
+
+-        auto h = x;
+-        h      = norm1->forward(ctx, h);
+-        h      = ggml_silu_inplace(ctx->ggml_ctx, h);  // swish
++        auto h = norm1->forward_silu(ctx, x);
+         h      = conv1->forward(ctx, h);
+         // return h;
+
+-        h = norm2->forward(ctx, h);
+-        h = ggml_silu_inplace(ctx->ggml_ctx, h);  // swish
++        h = norm2->forward_silu(ctx, h);
+         // dropout, skip for inference
+         h = conv2->forward(ctx, h);
+
+@@ -370,6 +395,7 @@ public:
+ // ldm.modules.diffusionmodules.model.Decoder
+ class Decoder : public GGMLBlock {
+ protected:
++    const bool fuse_norm;
+     int ch                   = 128;
+     int out_ch               = 3;
+     std::vector<int> ch_mult = {1, 2, 4, 4};
+@@ -395,7 +421,7 @@ protected:
+         if (video_decoder) {
+             return std::shared_ptr<GGMLBlock>(new VideoResnetBlock(in_channels, out_channels, video_kernel_size));
+         } else {
+-            return std::shared_ptr<GGMLBlock>(new ResnetBlock(in_channels, out_channels));
++            return std::shared_ptr<GGMLBlock>(new ResnetBlock(in_channels, out_channels, fuse_norm));
+         }
+     }
+
+@@ -407,8 +433,9 @@ public:
+             int z_channels,
+             bool use_linear_projection = false,
+             bool video_decoder         = false,
+-            int video_kernel_size      = 3)
+-        : ch(ch),
++            int video_kernel_size      = 3,
++            bool fuse_norm             = false)
++        : fuse_norm(fuse_norm), ch(ch),
+           out_ch(out_ch),
+           ch_mult(ch_mult),
+           num_res_blocks(num_res_blocks),
+@@ -439,7 +466,7 @@ public:
+             }
+         }
+
+-        blocks["norm_out"] = std::shared_ptr<GGMLBlock>(new GroupNorm32(block_in));
++        blocks["norm_out"] = std::shared_ptr<GGMLBlock>(new TileGroupNorm32(block_in, fuse_norm));
+         blocks["conv_out"] = get_conv_out(block_in, out_ch, {3, 3}, {1, 1}, {1, 1});
+     }
+
+@@ -453,7 +480,7 @@ public:
+         auto mid_block_1 = std::dynamic_pointer_cast<ResnetBlock>(blocks["mid.block_1"]);
+         auto mid_attn_1  = std::dynamic_pointer_cast<AttnBlock>(blocks["mid.attn_1"]);
+         auto mid_block_2 = std::dynamic_pointer_cast<ResnetBlock>(blocks["mid.block_2"]);
+-        auto norm_out    = std::dynamic_pointer_cast<GroupNorm32>(blocks["norm_out"]);
++        auto norm_out    = std::dynamic_pointer_cast<TileGroupNorm32>(blocks["norm_out"]);
+         auto conv_out    = std::dynamic_pointer_cast<Conv2d>(blocks["conv_out"]);
+
+         // conv_in
+@@ -487,8 +514,7 @@ public:
+             }
+         }
+
+-        h = norm_out->forward(ctx, h);
+-        h = ggml_silu_inplace(ctx->ggml_ctx, h);  // nonlinearity/swish
++        h = norm_out->forward_silu(ctx, h);
+         h = conv_out->forward(ctx, h);            // [N, out_ch, h*8, w*8]
+         return h;
+     }
+@@ -564,7 +590,8 @@ public:
+                                                                    dd_config.num_res_blocks,
+                                                                    dd_config.z_channels,
+                                                                    use_linear_projection,
+-                                                                   use_video_decoder));
++                                                                   use_video_decoder,
++                                                                   3, version == VERSION_MOSS_IMAGE));
+         if (use_quant) {
+             blocks["post_quant_conv"] = std::shared_ptr<GGMLBlock>(new Conv2d(dd_config.z_channels,
+                                                                               embed_dim,
+diff --git a/src/model_loader.cpp b/src/model_loader.cpp
+index 442bd12..0717d21 100644
+--- a/src/model_loader.cpp
++++ b/src/model_loader.cpp
+@@ -1,6 +1,7 @@
+ #include <algorithm>
+ #include <atomic>
+ #include <chrono>
++#include <condition_variable>
+ #include <cinttypes>
+ #include <cstdarg>
+ #include <cstdlib>
+@@ -1227,6 +1228,8 @@ bool ModelLoader::load_tensors(on_new_tensor_cb_t on_new_tensor_cb,
+         std::atomic<bool> failed(false);
+         std::vector<std::thread> workers;
+         std::mutex backend_tensor_set_mutex;
++        std::mutex progress_mutex;
++        std::condition_variable progress_changed;
+
+         for (int i = 0; i < n_threads; ++i) {
+             workers.emplace_back([&, file_path, is_zip]() {
+@@ -1255,6 +1258,12 @@ bool ModelLoader::load_tensors(on_new_tensor_cb_t on_new_tensor_cb,
+                 while (true) {
+                     int64_t t0, t1;
+                     size_t idx = tensor_idx.fetch_add(1);
++                    if (log_progress && idx + 1 == tensors_to_process.size()) {
++                        // Final tensor dispatched. Join the workers immediately rather
++                        // than sleeping through the next 200 ms progress interval.
++                        std::lock_guard<std::mutex> guard(progress_mutex);
++                        progress_changed.notify_one();
++                    }
+                     if (idx >= tensors_to_process.size() || failed) {
+                         break;
+                     }
+@@ -1364,7 +1373,11 @@ bool ModelLoader::load_tensors(on_new_tensor_cb_t on_new_tensor_cb,
+                             convert_buf = (char*)dst_tensor->data;
+                         }
+                     } else {
+-                        read_buffer.resize(std::max(tensor_storage.nbytes(), tensor_storage.nbytes_to_read()));
++                        // Reuse each thread's largest scratch buffer. Resizing it down
++                        // for a bias then up for a matrix zero-filled the matrix again.
++                        const size_t bytes = std::max(tensor_storage.nbytes(), tensor_storage.nbytes_to_read());
++                        if (read_buffer.size() < bytes)
++                            read_buffer.resize(bytes);
+                         read_buf   = (char*)read_buffer.data();
+                         target_buf = read_buf;
+
+@@ -1446,7 +1459,9 @@ bool ModelLoader::load_tensors(on_new_tensor_cb_t on_new_tensor_cb,
+                                   static_cast<int>(total_tensors_to_process),
+                                   bytes_processed.load(),
+                                   elapsed_seconds);
+-            std::this_thread::sleep_for(std::chrono::milliseconds(total_tensors_to_process <= 4 ? 10 : 200));
++            std::unique_lock<std::mutex> lock(progress_mutex);
++            progress_changed.wait_for(lock, std::chrono::milliseconds(total_tensors_to_process <= 4 ? 10 : 200),
++                                      [&] { return tensor_idx.load() >= tensors_to_process.size() || failed.load(); });
+         }
+
+         for (auto& w : workers) {

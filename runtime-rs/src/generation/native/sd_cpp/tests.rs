@@ -7,10 +7,11 @@ use super::payload::{
     lightx2v_sigmas, moss_official_sigmas, moss_output_corrupted, set_image_vae_tiling,
     wan_tile_pixels,
 };
+use super::moss_memory::{MossMemory, moss_activation_reserve, moss_staged_budget_gib};
 use super::server::{
-    GIB, MossMemory, PreviewCursor, ServerIdentity, WeightPlacement, accepted_job_path,
+    GIB, PreviewCursor, ServerIdentity, WeightPlacement, accepted_job_path,
     anima_activation_reserve, fit_anima_budget, job_error_message, job_poll_path,
-    moss_activation_reserve, moss_staged_budget_gib, parse_wan_log_metrics, server_args, should_use_anima_int8,
+    parse_wan_log_metrics, server_args, should_use_anima_int8,
     should_use_resident_vram, should_use_sage_attn, valid_job_id,
 };
 use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
@@ -91,7 +92,7 @@ fn anima_prewarm_auto_reserves_activation_memory_and_caps_offload_to_available_v
 
 #[test]
 fn moss_runtime_budget_follows_free_vram_and_reserves_space_for_the_canvas() {
-    use WeightPlacement::{Disk, MossResident, MossStaged};
+    use WeightPlacement::{Disk, MossCompact, MossResident, MossStaged};
     assert_eq!(moss_activation_reserve(&json!({"width":768,"height":1280})), GIB);
     assert_eq!(moss_activation_reserve(&json!({"width":1536,"height":1536})), 2 * GIB);
     let select = |preferred, free: Option<u64>, reserve| MossMemory::fit(
@@ -102,7 +103,7 @@ fn moss_runtime_budget_follows_free_vram_and_reserves_space_for_the_canvas() {
     assert_eq!(select(MossStaged, Some(13), 2), MossMemory { placement: MossStaged, budget_gib: 11 });
     assert_eq!(select(MossResident, Some(15), 1), MossMemory { placement: MossResident, budget_gib: 8 });
     assert_eq!(select(MossResident, Some(14), 2), MossMemory { placement: MossStaged, budget_gib: 12 });
-    assert_eq!(select(MossStaged, Some(9), 2), MossMemory { placement: Disk, budget_gib: 7 });
+    assert_eq!(select(MossStaged, Some(9), 2), MossMemory { placement: MossCompact, budget_gib: 6 });
     assert_eq!(select(Disk, Some(1), 2), MossMemory { placement: Disk, budget_gib: 1 });
 }
 
@@ -280,7 +281,7 @@ fn moss_placement_respects_adapter_policy_and_preserves_int8_weights() {
     assert_eq!(choose("cuda0", "offload", 16), MossStaged);
     assert_eq!(choose("cuda0", "resident", 16), MossResident);
     assert_eq!(choose("cuda0", "resident", 12), MossStaged);
-    assert_eq!(choose("cuda0", "resident", 8), Disk);
+    assert_eq!(choose("cuda0", "resident", 8), MossCompact);
     assert_eq!(choose("vulkan0", "resident", 16), Disk);
     assert_eq!(WeightPlacement::moss("cuda0", "resident", None, Some(24 << 30)), Disk);
     assert_eq!(WeightPlacement::moss("cuda0", "resident", Some(6_000_000_000), Some(24 << 30)), Disk);
@@ -768,6 +769,15 @@ fn file_lease_pins_file_and_detects_validity() {
         );
     }
     drop(lease);
+    // A failed component must drop every successful sibling's lease too.
+    let mut files = BTreeMap::new();
+    assert!(super::leases::verify_components(&files, &cancel).is_err());
+    files.insert("diffusion-model".into(), (file_path.clone(), expected));
+    let other = temp.path().join("encoder.bin");
+    std::fs::write(&other, b"unexpected contents").unwrap();
+    files.insert("llm".into(), (other, "0".repeat(64)));
+    let error = super::leases::verify_components(&files, &cancel).err().expect("bad encoder hash");
+    assert_eq!(error.code, "MODEL_INVALID");
     // After dropping lease, writes succeed again.
     assert!(std::fs::OpenOptions::new().write(true).open(&file_path).is_ok());
 }

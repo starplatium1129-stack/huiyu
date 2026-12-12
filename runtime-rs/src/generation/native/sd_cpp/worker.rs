@@ -98,7 +98,7 @@ impl Launch {
         }
         if identity.placement.resident() {
             context["eager_load"] = json!(true);
-        } else if identity.placement == WeightPlacement::MossStaged {
+        } else if identity.placement.moss_ttl_secs().is_some() {
             // Reclaim the text encoder when the DiT needs its memory while keeping
             // mmap streaming without forced disk-only offload.
             context["max_vram"] = json!(format!("{}={}", identity.backend, identity.budget_gib));
@@ -142,8 +142,7 @@ impl Launch {
             backend: identity.backend.clone(),
             context,
             loras,
-            weight_residency_ttl_secs: (identity.placement == WeightPlacement::MossStaged)
-                .then_some(super::server::MOSS_STAGED_TTL_SECS),
+            weight_residency_ttl_secs: identity.placement.moss_ttl_secs(),
         })
     }
 }

@@ -1147,10 +1147,98 @@ index d77ab3b..6c6ab20 100644
                      break;
                  case SIGMOID:
 diff --git a/src/core/cuda/cute_attention.cu b/src/core/cuda/cute_attention.cu
-index 2ded988..01afbd6 100644
+index 2ded988..d87c59a 100644
 --- a/src/core/cuda/cute_attention.cu
 +++ b/src/core/cuda/cute_attention.cu
-@@ -555,8 +555,9 @@ static bool attention_preferred(ggml_backend_dev_t, const ggml_tensor* node, voi
+@@ -50,11 +50,9 @@
+ #include "core/ggml_extensions.h"
+ #include "ggml-ext.h"
+
+-static __device__ __forceinline__ float sd_warp_max(float v) {
+-    for (int mask = 16; mask > 0; mask >>= 1)
+-        v = fmaxf(v, __shfl_xor_sync(0xffffffff, v, mask));
+-    return v;
+-}
++#define SD_CUDA_VENDOR_CUDA 1
++#include "ada_h256.cuh"
++
+ namespace sd_fattn_cute {
+     using namespace cute;
+     template <bool A_in_regs = false, bool B_in_regs = false, typename Tensor0, typename Tensor1, typename Tensor2, typename Tensor3, typename Tensor4, typename TiledMma, typename TiledCopyA, typename TiledCopyB, typename ThrCopyA, typename ThrCopyB>
+@@ -373,14 +371,6 @@ namespace sd_fattn_cute {
+     }
+ }
+
+-static __device__ __forceinline__ float convrot_h4_cuda(float a, float b, float c, float d, int index) {
+-    a = index == 3 ? -a : a;
+-    b = index == 2 ? -b : b;
+-    c = index == 1 ? -c : c;
+-    d = index == 0 ? -d : d;
+-    return __fadd_rn(__fadd_rn(__fadd_rn(a, b), c), d);
+-}
+-
+ template <bool Gated>
+ static __global__ void quantize_attention(const half* src, int8_t* dst, float* scales, int64_t k, int64_t rows, float input_scale, float input_bias, const float* gates, int head_shift) {
+     const int64_t row = blockIdx.x;
+@@ -408,36 +398,10 @@ static __global__ void quantize_attention(const half* src, int8_t* dst, float* s
+                 }
+                 v[j] = value * (1.0f / 16.0f);
+             }
+-            // One logical warp owns H256, keeping every butterfly in registers.
+-#pragma unroll
+-            for (int stride = 1; stride <= 4; stride *= 4) {
+-                const int base = lane & ~(3 * stride);
++            sd_cuda::sd_convrot::rotate_h256(v, lane);
+ #pragma unroll
+-                for (int j = 0; j < 8; ++j) {
+-                    const float a = __shfl_sync(0xffffffff, v[j], base, 32);
+-                    const float b = __shfl_sync(0xffffffff, v[j], base + stride, 32);
+-                    const float c = __shfl_sync(0xffffffff, v[j], base + 2 * stride, 32);
+-                    const float d = __shfl_sync(0xffffffff, v[j], base + 3 * stride, 32);
+-                    v[j]          = convrot_h4_cuda(a, b, c, d, (lane / stride) % 4);
+-                }
+-            }
+-#pragma unroll
+-            for (int j = 0; j < 8; j += 2) {
+-                const float a = __shfl_sync(0xffffffff, v[j], lane % 16, 32);
+-                const float b = __shfl_sync(0xffffffff, v[j], lane % 16 + 16, 32);
+-                const float c = __shfl_sync(0xffffffff, v[j + 1], lane % 16, 32);
+-                const float d = __shfl_sync(0xffffffff, v[j + 1], lane % 16 + 16, 32);
+-                v[j]          = convrot_h4_cuda(a, b, c, d, lane / 16);
+-                v[j + 1]      = convrot_h4_cuda(a, b, c, d, 2 + lane / 16);
+-            }
+-#pragma unroll
+-            for (int j = 0; j < 2; ++j) {
+-                const float a = v[j], b = v[j + 2], c = v[j + 4], d = v[j + 6];
+-#pragma unroll
+-                for (int t = 0; t < 4; ++t) {
+-                    values[group * group_size + (j + 2 * t) * 32 + lane] = convrot_h4_cuda(a, b, c, d, t);
+-                }
+-            }
++            for (int j = 0; j < 8; ++j)
++                values[group * group_size + j * 32 + lane] = v[j];
+         }
+         __syncthreads();
+     }
+@@ -445,7 +409,7 @@ static __global__ void quantize_attention(const half* src, int8_t* dst, float* s
+     for (int64_t i = tid; i < k; i += blockDim.x) {
+         local_max = fmaxf(local_max, fabsf(values[i]));
+     }
+-    local_max      = sd_warp_max(local_max);
++    local_max      = sd_cuda::sd_convrot::warp_reduce_max<32>(local_max);
+     const int lane = tid & 31;
+     const int warp = tid >> 5;
+     if (lane == 0) {
+@@ -455,7 +419,7 @@ static __global__ void quantize_attention(const half* src, int8_t* dst, float* s
+
+     if (warp == 0) {
+         local_max = lane < blockDim.x / 32 ? maxima[lane] : 0.0f;
+-        local_max = sd_warp_max(local_max);
++        local_max = sd_cuda::sd_convrot::warp_reduce_max<32>(local_max);
+         if (lane == 0) {
+             maxima[0] = local_max / 127.0f;
+             if (scales != nullptr) {
+@@ -555,8 +519,9 @@ static bool attention_preferred(ggml_backend_dev_t, const ggml_tensor* node, voi
          return q->ne[1] >= 512 && k->ne[1] >= 512;
      if (q->ne[0] == 80 || q->ne[0] == 96 || q->ne[0] == 112)
          return false;
@@ -1160,9 +1248,9 @@ index 2ded988..01afbd6 100644
 +        return q->ne[1] >= 2048 && k->ne[1] >= 256;
 +    return q->ne[1] >= 4096 && k->ne[1] >= 4096;
  }
- 
+
  static bool attention_selected(ggml_backend_dev_t device, const ggml_tensor* node) {
-@@ -651,12 +652,21 @@ static int attention_match(ggml_backend_dev_t device, const ggml_cgraph* graph,
+@@ -651,12 +616,21 @@ static int attention_match(ggml_backend_dev_t device, const ggml_cgraph* graph,
          return 0;
      int offset = 0;
      if (ggml_ext_op_get(graph_node(graph, first)) == sd_ggml_i8_op()) {
@@ -1189,7 +1277,7 @@ index 2ded988..01afbd6 100644
      } else if (graph_node(graph, first)->op == GGML_OP_RMS_NORM) {
          offset = attention_hidden_rope_offset(graph, first);
          if (!offset) {
-@@ -717,6 +727,10 @@ static void attention_optimize(ggml_backend_dev_t device, ggml_cgraph* graph, vo
+@@ -717,6 +691,10 @@ static void attention_optimize(ggml_backend_dev_t device, ggml_cgraph* graph, vo
                                                       graph_node(graph, rope - 1), graph_node(graph, rope)) &&
                  sd_cuda::hidden_rope_head_major(query, graph_node(graph, rope - 3), graph_node(graph, rope))) {
                  ggml_ext_graph_delay(graph, rope - 3, j - rope + 4, i);
@@ -1200,7 +1288,7 @@ index 2ded988..01afbd6 100644
              } else if (sd_cuda::rope_fusion_supports(graph_node(graph, j - 2), graph_node(graph, j - 1), query)) {
                  if (j >= 4 && sd_cuda_i8_rope_supports(device, graph_node(graph, j - 4), graph_node(graph, j - 3), graph_node(graph, j - 2), graph_node(graph, j - 1), query) &&
                      ggml_ext_graph_delay(graph, j - 4, 5, i))
-@@ -814,6 +828,9 @@ static ggml_status attention_execute(const ggml_ext_execution_context* execution
+@@ -814,6 +792,9 @@ static ggml_status attention_execute(const ggml_ext_execution_context* execution
          if (i == 0 && plan.index >= 4 && nodes[0]->op == GGML_OP_RMS_NORM) {
              if (sd_cuda::hidden_rope_launch(stream, nodes, work[0], true, scale) != cudaSuccess)
                  return GGML_STATUS_FAILED;
@@ -1210,7 +1298,7 @@ index 2ded988..01afbd6 100644
          } else if (i == 0 && plan.index == 5) {
              if (sd_cuda_i8_rope_launch(stream, nodes, work[0], scale) != cudaSuccess)
                  return GGML_STATUS_FAILED;
-@@ -869,7 +886,7 @@ static ggml_status attention_execute(const ggml_ext_execution_context* execution
+@@ -869,7 +850,7 @@ static ggml_status attention_execute(const ggml_ext_execution_context* execution
              error = attention_launch<112, true>(context, p, q->ne[3]);
              break;
          case 128:
@@ -1219,6 +1307,22 @@ index 2ded988..01afbd6 100644
                              properties.major == 8 && properties.minor == 9
                          ? attention_launch<128, true, true>(context, p, q->ne[3])
                          : attention_launch<128>(context, p, q->ne[3]);
+@@ -891,6 +872,15 @@ static ggml_status attention_execute(const ggml_ext_execution_context* execution
+         auto* packed = static_cast<int8_t*>(dst->data);
+         if (rows != padded_rows && cudaMemsetAsync(packed + width * rows, 0, width * (padded_rows - rows), stream) != cudaSuccess)
+             return GGML_STATUS_FAILED;
++        // Pack non-gated Anima and MOSS attention in registers without a shared row.
++        if (!gates && (width == 2048 || width == 3072) && properties.major == 8 && properties.minor == 9 &&
++            sd_cuda::sd_convrot::h256_aligned(work[3], packed, rows)) {
++            using namespace sd_cuda::sd_convrot;
++            auto pack = width == 3072 ? h256_register<3072, Input::Plain, half> : h256_register<2048, Input::Plain, half>;
++            pack<<<rows, width / 16, 0, stream>>>(work[3], packed, reinterpret_cast<float*>(packed + width * padded_rows),
++                                                 nullptr, nullptr, 0.f, nullptr, scale, bias);
++            return cudaGetLastError() == cudaSuccess ? GGML_STATUS_SUCCESS : GGML_STATUS_FAILED;
++        }
+         auto quantize = gates ? quantize_attention<true> : quantize_attention<false>;
+         if (cudaFuncSetAttribute(quantize, cudaFuncAttributeMaxDynamicSharedMemorySize,
+                                  int(properties.sharedMemPerBlockOptin - 128)) != cudaSuccess)
 diff --git a/src/core/cuda/i8_gated_residual.cu b/src/core/cuda/i8_gated_residual.cu
 index fd71f3b..97f0da6 100644
 --- a/src/core/cuda/i8_gated_residual.cu

@@ -3,10 +3,10 @@
 use super::super::{Engine, Job, RunFiles, adapters, output, protocol_error};
 #[cfg(windows)]
 use super::{ada, anima_convrot};
-use super::{release_upscaler, set_stage};
+use super::{moss_memory::MossMemory, release_upscaler, set_stage};
 use super::leases::{
     FileLease, LoraIdentity, WeightIdentity, acquire_file_lease, invalid_lora, stage_loras,
-    verify_runtime_dir, verify_unlocked_leases,
+    verify_components, verify_runtime_dir, verify_unlocked_leases,
 };
 use super::media::encode_preview_jpeg;
 use crate::{
@@ -64,6 +64,12 @@ pub(in super::super) struct ServerIdentity {
     pub(super) text_encoder_cpu: bool,
 }
 
+#[derive(Clone, Copy)]
+pub(super) enum PendingHandoff {
+    Anima { minimum: u64 },
+    Moss,
+}
+
 pub(in super::super) struct SdCppServer {
     process: OwnedProcess,
     #[cfg(windows)]
@@ -80,7 +86,7 @@ pub(in super::super) struct SdCppServer {
     pub(super) completed: u64,
     pub(super) last_image_at: Option<Instant>,
     pub(super) prewarmed: bool,
-    pub(super) pending_anima_handoff: Option<u64>,
+    pub(super) pending_handoff: Option<PendingHandoff>,
     pub(in super::super) idle: CancellationToken,
     pub(in super::super) model: String,
     pub(in super::super) model_loaded: bool,
@@ -107,7 +113,7 @@ impl SdCppServer {
     pub(in super::super) fn is_moss(&self) -> bool {
         matches!(
             self.identity.placement,
-            WeightPlacement::MossStaged | WeightPlacement::MossResident
+            WeightPlacement::MossCompact | WeightPlacement::MossStaged | WeightPlacement::MossResident
         ) || adapters::model(&self.identity.model_id)
             .is_some_and(|spec| spec["family"] == "moss-image")
     }
@@ -115,7 +121,7 @@ impl SdCppServer {
     /// Release GPU weights while keeping the worker process, loaded DLLs, and
     /// host mmap warm for fast cross-model switching.
     pub(in super::super) async fn unload_vram(&mut self) -> bool {
-        if self.pending_anima_handoff.is_some() {
+        if self.pending_handoff.is_some() {
             // A worker that has not run a job has no warm weights to park.
             return false;
         }
@@ -135,12 +141,13 @@ impl SdCppServer {
 
     fn matches(&self, identity: &ServerIdentity) -> bool {
         self.identity == *identity
-            && (self.completed > 0 || self.prewarmed || self.worker_cancelled())
+            && (self.completed > 0 || self.prewarmed || self.worker_cancelled()
+                || matches!(self.pending_handoff, Some(PendingHandoff::Moss)))
             && self.leases.iter().all(FileLease::valid)
     }
 
     pub(in super::super) fn can_reuse(&self, identity: &ServerIdentity, policy: ReusePolicy) -> bool {
-        if let Some(minimum) = self.pending_anima_handoff {
+        if let Some(PendingHandoff::Anima { minimum }) = self.pending_handoff {
             // A configured process doesn't have resident weights yet. Preserve
             // foreground's usual fit check, not the loaded-worker reserve check.
             return self.identity == *identity
@@ -152,26 +159,28 @@ impl SdCppServer {
                 }
                 && self.leases.iter().all(FileLease::valid);
         }
+        // MOSS handoff has a configured budget but no weights. The same refit
+        // below handles both first use and an expired staged worker.
         let mut effective = identity.clone();
         let permit = match policy {
             ReusePolicy::Exact => return self.matches(identity),
             ReusePolicy::Anima(reserve) if self.identity.placement.resident() =>
                 cuda_free_bytes(&identity.backend).is_none_or(|free| free >= reserve),
             ReusePolicy::Anima(_) => true,
-            ReusePolicy::Moss { reserve, total } => cuda_free_bytes(&identity.backend).is_none_or(|free| {
+            ReusePolicy::Moss { reserve, total } => {
+                let available = cuda_free_bytes(&identity.backend);
                 let may_have_unloaded = !self.model_loaded
                     || self.identity.placement == WeightPlacement::Disk
-                    || (self.identity.placement == WeightPlacement::MossStaged
-                        && self.last_image_at.is_none_or(|at| at.elapsed() >= Duration::from_secs(MOSS_STAGED_TTL_SECS)));
+                    || self.staged_weights_expired();
                 if may_have_unloaded {
                     // The old process can outlive the staged weights. Refit before
                     // reloading into that process with a stale, fixed startup cap.
-                    let fitted = MossMemory::fit(identity.placement, identity.budget_gib, total, Some(free), reserve);
+                    let fitted = MossMemory::fit(identity.placement, identity.budget_gib, total, available, reserve);
                     self.identity.placement == fitted.placement && self.identity.budget_gib == fitted.budget_gib
                 } else {
-                    free >= reserve
+                    available.is_none_or(|free| free >= reserve)
                 }
-            }),
+            }
         };
         effective.placement = self.identity.placement;
         effective.budget_gib = self.identity.budget_gib;
@@ -695,6 +704,7 @@ pub(super) fn should_use_anima_int8(spec: &Value, backend: &str, _has_loras: boo
 pub(super) enum WeightPlacement {
     Disk,
     AnimaResident,
+    MossCompact,
     MossStaged,
     MossResident,
 }
@@ -702,20 +712,6 @@ pub(super) enum WeightPlacement {
 impl WeightPlacement {
     pub(super) fn resident(self) -> bool {
         matches!(self, Self::AnimaResident | Self::MossResident)
-    }
-
-    pub(super) fn moss(backend: &str, policy: &str, diffusion_bytes: Option<u64>, vram: Option<u64>) -> Self {
-        // Only the registered ~5 GiB native ConvRot models fit these budgets. The
-        // CUDA driver reports slightly less than the card's nominal capacity.
-        pub(super) const GIB: u64 = 1 << 30;
-        if !backend.starts_with("cuda") || !matches!(diffusion_bytes, Some(1..=5_500_000_000)) {
-            return Self::Disk;
-        }
-        match (policy, vram.unwrap_or(0)) {
-            ("resident", bytes) if bytes >= 15 * GIB => Self::MossResident,
-            ("resident" | "offload", bytes) if bytes >= 11 * GIB => Self::MossStaged,
-            _ => Self::Disk,
-        }
     }
 }
 
@@ -751,8 +747,6 @@ pub(super) fn anima_minimum_vram(model_id: &str, diffusion_bytes: u64, int8_fuse
 }
 
 pub(super) const GIB: u64 = 1 << 30;
-pub(super) const MOSS_STAGED_TTL_SECS: u64 = 30;
-const MOSS_RESIDENT_WEIGHTS_GIB: u64 = 14;
 
 #[derive(Clone, Copy)]
 pub(in super::super) enum ReusePolicy {
@@ -811,12 +805,12 @@ pub(super) fn server_args(
     let mut args = vec!["--backend".into(), backend_arg];
     if placement.resident() {
         args.extend(["--eager-load".into(), "--mmap".into()]);
-    } else if placement == WeightPlacement::MossStaged {
+    } else if let Some(ttl) = placement.moss_ttl_secs() {
         // Reclaim the text encoder when the DiT needs its memory, then keep
         // reusable weights briefly between consecutive requests.
         args.extend([
             "--max-vram".into(), format!("{backend}={budget_gib}"),
-            "--mmap".into(), "--weight-residency-ttl".into(), MOSS_STAGED_TTL_SECS.to_string(),
+            "--mmap".into(), "--weight-residency-ttl".into(), ttl.to_string(),
         ]);
     } else {
         args.extend([
@@ -877,6 +871,47 @@ async fn stop_and_return(mut server: SdCppServer, err: ApiError) -> Result<SdCpp
     Err(err)
 }
 
+// The same validation runs ahead of GPU admission for an Anima warm-up
+// and again at launch. Only the launch retains the leases for inference.
+pub(super) fn verify_inputs<T: Send>(
+    runner: &Path,
+    installed: &adapters::SdCppInstalledVariant,
+    components: &BTreeMap<String, (PathBuf, String)>,
+    cancel: &CancellationToken,
+    after_runtime: impl FnOnce() -> T + Send,
+) -> Result<(Vec<FileLease>, T)> {
+    let runner_dir = runner.parent().ok_or_else(protocol_error)?;
+    let weights = cancel.child_token();
+    let (runtime, models) = rayon::join(
+        || -> Result<_> {
+            let (verified, leases) = verify_runtime_dir(runner_dir, installed, "sd-server.exe", cancel)
+                .inspect_err(|_| weights.cancel())?;
+            if verified != runner {
+                weights.cancel();
+                return Err(ApiError::new(503, "MODEL_INVALID", "原生执行器路径与已校验的 sd-server.exe 不一致。"));
+            }
+            Ok((leases, after_runtime()))
+        },
+        || verify_components(components, &weights),
+    );
+    let (mut leases, extra) = runtime?;
+    leases.extend(models?);
+    Ok((leases, extra))
+}
+
+#[cfg(windows)]
+pub(super) fn prepare_anima_pack(
+    components: &BTreeMap<String, (PathBuf, String)>,
+    leases: &[FileLease],
+    cancel: &CancellationToken,
+) -> Option<FileLease> {
+    let (path, sha) = components.get("diffusion-model")?;
+    let source = leases.iter().find(|lease| lease.path == *path)?;
+    let cache = path.parent()?.join(".convrot-cache");
+    std::fs::create_dir_all(&cache).ok()?;
+    anima_convrot::prepare(source, sha, &cache, cancel)
+}
+
 pub(super) async fn spawn_server(
     engine: &Engine,
     job: Option<&Job>,
@@ -916,35 +951,36 @@ pub(super) async fn spawn_server(
     let placement = identity.placement;
     let cancel_hash = cancel.clone();
     let hash_task = tokio::task::spawn_blocking(move || -> Result<_> {
-        let runner_dir = runner.parent().ok_or_else(|| ApiError::new(503, "MODEL_INCOMPLETE", "原生执行器目录无效。"))?;
-        let (verified_runner, mut leases) = verify_runtime_dir(runner_dir, &installed_variant, "sd-server.exe", &cancel_hash)?;
-        if verified_runner != runner {
-            return Err(ApiError::new(503, "MODEL_INVALID", "原生执行器路径与已校验的 sd-server.exe 不一致。"));
-        }
-        for (path, expected) in components_to_verify.values() {
-            leases.push(acquire_file_lease(path, expected, &cancel_hash)?);
-        }
-        // Verify every input before spending time or disk space on a derived file.
+        #[cfg(windows)]
+        let runner_dir = runner.parent().ok_or_else(protocol_error)?;
+        #[cfg(windows)]
+        let accelerator = |packed| ada::verified_runner(
+            &cache_root, runner_dir, &installed_variant, placement, packed, &cancel_hash,
+        );
+        // MOSS can verify its accelerator alongside the weights. Anima
+        // needs the packing result first. Both require the stock runner.
+        let (mut leases, early) = verify_inputs(
+            &runner, &installed_variant, &components_to_verify, &cancel_hash,
+            || {
+                #[cfg(windows)]
+                if !pack_anima { return accelerator(false); }
+                None::<(PathBuf, Vec<FileLease>)>
+            },
+        )?;
         #[cfg(windows)]
         let packed = if pack_anima {
-            components_to_verify.get("diffusion-model").and_then(|(path, sha)| {
-                let source = leases.iter().find(|lease| lease.path == *path)?;
-                let pack_cache = path.parent().map(|dir| dir.join(".convrot-cache")).unwrap_or_else(|| cache_root.clone());
-                let _ = std::fs::create_dir_all(&pack_cache);
-                anima_convrot::prepare(source, sha, &pack_cache, &cancel_hash)
-            })
+            prepare_anima_pack(&components_to_verify, &leases, &cancel_hash)
         } else { None };
         #[cfg(not(windows))]
         let packed: Option<FileLease> = None;
         #[cfg(windows)]
-        let (verified_runner, ada_kernels) = match ada::verified_runner(
-            &cache_root, runner_dir, &installed_variant, placement, packed.is_some(), &cancel_hash,
-        ) {
+        let early = if pack_anima { accelerator(packed.is_some()) } else { early };
+        let (verified_runner, ada_kernels) = match early {
             Some((runner, kernel_leases)) => {
                 leases.extend(kernel_leases);
                 (runner, true)
             }
-            None => (verified_runner, false),
+            None => (runner, false),
         };
         #[cfg(windows)]
         let png_server = (!use_worker && matches!(installed_variant.runtime_id.as_str(),
@@ -957,7 +993,7 @@ pub(super) async fn spawn_server(
             ))
             .flatten();
         #[cfg(not(windows))]
-        let (ada_kernels, png_server): (_, Option<FileLease>) = (false, None);
+        let png_server: Option<FileLease> = None;
         Ok((verified_runner, leases, components_to_verify, packed, ada_kernels, png_server))
     });
     let (verified_runner, leases, mut launch_components, packed, ada_kernels, png_server) = tokio::select! {
@@ -1127,7 +1163,7 @@ pub(super) async fn spawn_server(
         completed: 0,
         last_image_at: None,
         prewarmed: false,
-        pending_anima_handoff: None,
+        pending_handoff: None,
         idle: CancellationToken::new(),
         model: identity.model_id,
         model_loaded: false,
@@ -1359,55 +1395,6 @@ fn available_commit() -> Option<u64> {
 #[cfg(not(windows))]
 fn available_commit() -> Option<u64> {
     None
-}
-
-pub(super) fn moss_activation_reserve(input: &Value) -> u64 {
-    let width = input["width"].as_u64().unwrap_or(1024);
-    let height = input["height"].as_u64().unwrap_or(1024);
-    if width.saturating_mul(height) > 1536 * 1024 { 2 * GIB } else { GIB }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) struct MossMemory {
-    pub(super) placement: WeightPlacement,
-    pub(super) budget_gib: u64,
-}
-
-impl MossMemory {
-    pub(super) fn fit(
-        preferred: WeightPlacement,
-        default_budget: u64,
-        total: Option<u64>,
-        available: Option<u64>,
-        reserve: u64,
-    ) -> Self {
-        let ceiling = moss_staged_budget_gib(total, default_budget);
-        let Some(available) = available else {
-            return Self {
-                placement: preferred,
-                budget_gib: if preferred == WeightPlacement::MossStaged { ceiling } else { default_budget },
-            };
-        };
-        let free_for_weights = available.saturating_sub(reserve) / GIB;
-        if preferred == WeightPlacement::MossResident && free_for_weights >= MOSS_RESIDENT_WEIGHTS_GIB {
-            return Self { placement: preferred, budget_gib: default_budget };
-        }
-        if matches!(preferred, WeightPlacement::MossResident | WeightPlacement::MossStaged)
-            && free_for_weights >= default_budget
-        {
-            return Self { placement: WeightPlacement::MossStaged, budget_gib: ceiling.min(free_for_weights) };
-        }
-        Self { placement: WeightPlacement::Disk, budget_gib: default_budget.min(free_for_weights.max(1)) }
-    }
-}
-
-pub(super) fn moss_staged_budget_gib(vram_bytes: Option<u64>, default_gib: u64) -> u64 {
-    const GIB: u64 = 1 << 30;
-    if vram_bytes.is_some_and(|bytes| bytes >= 15 * GIB) {
-        default_gib.max(12)
-    } else {
-        default_gib
-    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

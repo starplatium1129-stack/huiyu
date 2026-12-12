@@ -19,6 +19,7 @@ pub(super) struct Flight {
     loras: Vec<Value>,
     intent: PrewarmIntent,
     token: CancellationToken,
+    files_ready: CancellationToken,
     foreground: Arc<AtomicBool>,
 }
 
@@ -56,22 +57,27 @@ impl Engine {
         flight.is_some()
     }
 
-    pub(super) fn cancel_different_prewarm(&self, plan: &Plan) {
-        let flight = self.prewarm.lock().unwrap_or_else(|error| error.into_inner());
-        if let Some(flight) = flight.as_ref().filter(|flight| flight.model != plan.input["modelId"] || flight.loras != plan.loras) {
-            flight.token.cancel();
-        }
-    }
-
-    pub(super) fn request_prewarm_handoff(&self, plan: &Plan) {
-        if !plan.sd_cpp || plan.input["hiresOnly"] == true || plan.input["mediaKind"] == "video" {
-            return;
-        }
-        let flight = self.prewarm.lock().unwrap_or_else(|error| error.into_inner());
-        if let Some(flight) = flight.as_ref().filter(|flight| {
-            flight.model == plan.input["modelId"] && flight.loras == plan.loras
-        }) {
+    pub(super) async fn align_prewarm(&self, plan: &Plan, cancel: &CancellationToken) -> Result<()> {
+        let (ready, stop) = {
+            let current = self.prewarm.lock().unwrap_or_else(|error| error.into_inner());
+            let Some(flight) = current.as_ref() else { return Ok(()) };
+            if flight.model != plan.input["modelId"] || flight.loras != plan.loras {
+                flight.token.cancel();
+                return Ok(());
+            }
+            if !plan.sd_cpp || plan.input["hiresOnly"] == true || plan.input["mediaKind"] == "video" {
+                return Ok(());
+            }
             flight.foreground.store(true, Ordering::Release);
+            if flight.files_ready.is_cancelled() { return Ok(()); }
+            (flight.files_ready.clone(), flight.token.clone().drop_guard())
+        };
+        // Wait without the mutex or GPU permit. Dropping the selected ticket
+        // must also stop the CPU conversion it has taken over.
+        tokio::select! {
+            biased;
+            _ = cancel.cancelled() => Err(closed()),
+            _ = ready.cancelled() => { stop.disarm(); Ok(()) }
         }
     }
 }
@@ -88,11 +94,14 @@ impl Service {
         let token = owner.cancel.child_token();
         let _disconnect = token.clone().drop_guard();
         let foreground = Arc::new(AtomicBool::new(false));
+        let ready = CancellationToken::new();
+        let files_ready = ready.clone().drop_guard();
         let flight = Flight {
             model: plan.input["modelId"].clone(),
             loras: plan.loras.clone(),
             intent,
             token: token.clone(),
+            files_ready: ready,
             foreground: foreground.clone(),
         };
         let guard = {
@@ -110,6 +119,31 @@ impl Service {
         };
         self.inner.tasks.spawn(async move {
             let _guard = guard;
+            // A cold Anima conversion can outlast an entire GPU warm-up.
+            // Give it a separate bounded window. Dropping this guard also
+            // wakes an attached job on errors, disconnection or shutdown.
+            #[cfg(windows)]
+            {
+                if token.is_cancelled() || owner.closed.load(Ordering::Relaxed)
+                    || !owner.native.idle_for_prewarm()
+                    || owner.native.owns_gpu() && intent == PrewarmIntent::Background
+                {
+                    return Ok(json!({"state":"busy"}));
+                }
+                let preparation = sd_cpp::prepare_anima_weights(&plan, &token);
+                match tokio::time::timeout(Duration::from_secs(120), preparation).await {
+                    Ok(Ok(true)) => {}
+                    Ok(Err(error)) if !token.is_cancelled() => return Err(error),
+                    _ => {
+                        token.cancel();
+                        return Ok(json!({"state":"skipped"}));
+                    }
+                }
+            }
+            drop(files_ready);
+            if foreground.load(Ordering::Acquire) {
+                return Ok(json!({"state":"handoff"}));
+            }
             let Ok(slot) = owner.native.slot.clone().try_acquire_owned() else { return Ok(json!({"state":"busy"})); };
             let control = owner.control.read().unwrap().upgrade();
             let has_resident = owner.native.owns_gpu();
@@ -143,7 +177,7 @@ mod tests {
         use PrewarmIntent::*;
         let flight = |model: &str, intent| Flight {
             model: json!(model), loras: vec![], intent, token: CancellationToken::new(),
-            foreground: Arc::new(AtomicBool::new(false)),
+            files_ready: CancellationToken::new(), foreground: Arc::new(AtomicBool::new(false)),
         };
         let main = flight("anima-miaomiao-v1.6-sdcpp", Background);
         let moss = flight("moss-miaomiao-base-v1.1-sdcpp", ModelSwitch);

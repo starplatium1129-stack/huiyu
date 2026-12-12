@@ -11,6 +11,7 @@ mod anima_rcas;
 mod ffi_upscale;
 mod leases;
 mod media;
+mod moss_memory;
 mod payload;
 mod prewarm;
 mod server;
@@ -44,12 +45,16 @@ use payload::{
     graph_budget, h3_turbo_prompt, image_payload, run_moss_upscale, upscale_anima_result,
     wan_tile_pixels,
 };
+#[cfg(windows)]
+pub(super) use prewarm::prepare_anima_weights;
 pub(super) use prewarm::prewarm_sd_cpp;
 pub(crate) use server::{cuda_free_bytes, cuda_vram_bytes};
 pub(super) use server::{ReusePolicy, SdCppServer, ServerIdentity};
+pub(super) use moss_memory::wait_for_moss_pressure;
+use moss_memory::{MossMemory, moss_activation_reserve};
 use server::{
-    MossMemory, WeightPlacement, anima_activation_reserve, anima_minimum_vram, fit_anima_budget,
-    moss_activation_reserve, should_use_anima_int8, should_use_resident_vram, spawn_server,
+    WeightPlacement, anima_activation_reserve, anima_minimum_vram, fit_anima_budget,
+    should_use_anima_int8, should_use_resident_vram, spawn_server,
 };
 
 pub(super) async fn release_upscaler() {
@@ -449,8 +454,9 @@ pub(super) async fn run_attempt(
                 fit_anima_budget(&mut identity, available, anima_minimum_vram(model_id, weights, int8_fused), reserve);
             }
             if spec["family"] == "moss-image" {
-                // Ensure no standby CUDA worker is holding VRAM before fitting MOSS.
-                let _ = inner.native.retire_standby().await;
+                // take_sd_cpp retires standby workers on MOSS transitions. Reclaim
+                // the previous upscaler too, before measuring the new model's budget.
+                if upscaler_resident() { release_upscaler().await; }
                 // Read free memory after any previous worker has exited.
                 let available = moss_reserve.and_then(|_| cuda_free_bytes(&identity.backend));
                 let fitted = MossMemory::fit(

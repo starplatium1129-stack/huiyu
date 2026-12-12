@@ -549,6 +549,25 @@ pub(super) async fn verify_unlocked_leases(leases: &[FileLease], cancel: &Cancel
     }
 }
 
+/// Verify each complete locked file independently, preserving manifest order
+/// and deterministic error priority even when the largest file finishes last.
+pub(super) fn verify_components(
+    components: &BTreeMap<String, (PathBuf, String)>,
+    cancel: &CancellationToken,
+) -> Result<Vec<FileLease>> {
+    use rayon::prelude::*;
+
+    if components.is_empty() {
+        return Err(ApiError::new(503, "MODEL_INCOMPLETE", "缺少原生组件声明。"));
+    }
+    let files: Vec<_> = components.values().collect();
+    files.into_par_iter()
+        .map(|(path, expected)| acquire_file_lease(path, expected, cancel))
+        .collect::<Vec<_>>()
+        .into_iter()
+        .collect()
+}
+
 pub(super) fn verify_runtime_dir(
     runner_dir: &Path,
     installed_variant: &adapters::SdCppInstalledVariant,

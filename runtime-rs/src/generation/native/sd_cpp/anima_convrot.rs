@@ -21,10 +21,53 @@ const MAX_PACKED: u64 = 3 << 30;
 const MAX_WIDE_PACKED: u64 = 5 << 30;
 const MAX_HEADER: usize = 512 * 1024;
 
+// SHA-256 of the deterministic v1 file for each verified source, measured
+// with the original scalar converter. A different profile can validate an
+// existing file without the original profile's signed receipt. Never use a
+// digest supplied by the checkpoint directory itself.
+fn pinned_digest(source_sha: &str) -> Option<&'static str> {
+    Some(match source_sha {
+        // anima-base-v1.0-sdcpp
+        "bd43b7cffe1ed1153d9c41e7beb2f18cb1273eafbaa3af3edd6a173dc90a006e" => {
+            "2af136d32f1fa00f836e7f25e56d608d4e6fd9bdb3b030634f02f1dfd7ea47f7"
+        }
+        // anima-miaomiao-2.9b-beta1.1-sdcpp
+        "1ebb6820fa4095b2ea391850b06f7e2091eb603212229b36285a6e09d3a609d3" => {
+            "ec532e6cae63733fcb1ae1192946c359e7ea3d28cff970d4d367b3736debd84c"
+        }
+        // anima-miaomiao-3d-2.9b-v1.0-sdcpp
+        "ace7e45e31085ef664f72400677512d1c49f2b60447d0632158821d5955cdf0d" => {
+            "01331d1fb4f3ae26adafde099a55aa9fbc458cea3d1b259e34d245f9869bd3fa"
+        }
+        // anima-miaomiao-8step-v1.0-sdcpp
+        "10760718321f82577f648893416655fb979a8026cdd8977fd74a9ac998e1314a" => {
+            "793ae5d3ce7ca73cffb65da90f8ce521645da99037c572ea37c873a45fb22b07"
+        }
+        // anima-miaomiao-pvc-2.9b-v1.0-sdcpp
+        "e4220c54ae47bb5f040c2eb2544b76b3271880e3486d36105dc4dd9097fe9728" => {
+            "51513946b29e243bff7bc6ff10c55f0207ff4e8e627e8e40f9d297ab1662cd37"
+        }
+        // anima-miaomiao-v1.6-sdcpp
+        "6bbb6b6785b4eb0df467658ce47f5f52f1d11fe992b1375b3c67ff02becf193b" => {
+            "8cfc0a00526d5a0950c6de85a3eb0aba1a451072c6d7aebbb583761fe7d11527"
+        }
+        _ => return None,
+    })
+}
+
 // GGML Q8_0 rounds halfway cases away from zero, stores a half scale per
 // 32 weights, then CUDA's requantize.cu rounds the rotated rows to nearest
 // even. Skipping either rounding step changes images for the same seed.
 fn pack_row(raw: &[u8], bf16: bool, values: &mut [f32], output: &mut [u8]) -> f32 {
+    #[cfg(target_arch = "x86_64")]
+    if is_x86_feature_detected!("avx2") && is_x86_feature_detected!("f16c") {
+        // SAFETY: both required instruction sets are checked at runtime.
+        return unsafe { pack_row_avx2(raw, bf16, values, output) };
+    }
+    pack_row_scalar(raw, bf16, values, output)
+}
+
+fn pack_row_scalar(raw: &[u8], bf16: bool, values: &mut [f32], output: &mut [u8]) -> f32 {
     for (block, bytes) in values.chunks_exact_mut(32).zip(raw.chunks_exact(64)) {
         for (v, pair) in block.iter_mut().zip(bytes.chunks_exact(2)) {
             let bits = u16::from_le_bytes([pair[0], pair[1]]);
@@ -41,11 +84,30 @@ fn pack_row(raw: &[u8], bf16: bool, values: &mut [f32], output: &mut [u8]) -> f3
             *v = (*v * inverse).round() * scaled;
         }
     }
-    // Four H4 butterflies per group. Preserve the device's addition order.
-    for stride in [1, 4, 16, 64] {
-        for group in values.chunks_exact_mut(4 * stride) {
+    rotate(values);
+    let max = values.iter().map(|v| v.abs()).fold(0.0, f32::max);
+    let inverse = if max > 0.0 { 127.0 / max } else { 0.0 };
+    for (byte, value) in output.iter_mut().zip(values) {
+        *byte = (*value * inverse).round_ties_even() as i8 as u8;
+    }
+    max / 127.0
+}
+
+// Each stride is a compile-time constant so LLVM can vectorize independent
+// butterflies without reassociating the four additions within a result.
+#[inline(always)]
+fn rotate(values: &mut [f32]) {
+    #[inline(always)]
+    fn pass<const N: usize>(values: &mut [f32]) {
+        let stride = N / 4;
+        for group in values.as_chunks_mut::<N>().0 {
             for i in 0..stride {
-                let [a, b, c, d] = [0, 1, 2, 3].map(|j| group[i + stride * j]);
+                let (a, b, c, d) = (
+                    group[i],
+                    group[i + stride],
+                    group[i + 2 * stride],
+                    group[i + 3 * stride],
+                );
                 group[i] = a + b + c - d;
                 group[i + stride] = a + b - c + d;
                 group[i + 2 * stride] = a - b + c + d;
@@ -53,10 +115,83 @@ fn pack_row(raw: &[u8], bf16: bool, values: &mut [f32], output: &mut [u8]) -> f3
             }
         }
     }
-    let max = values.iter().map(|v| v.abs()).fold(0.0, f32::max);
-    let inverse = if max > 0.0 { 127.0 / max } else { 0.0 };
-    for (byte, value) in output.iter_mut().zip(values) {
-        *byte = (*value * inverse).round_ties_even() as i8 as u8;
+    pass::<4>(values);
+    pass::<16>(values);
+    pass::<64>(values);
+    pass::<256>(values);
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,f16c")]
+fn pack_row_avx2(raw: &[u8], bf16: bool, values: &mut [f32], output: &mut [u8]) -> f32 {
+    use std::arch::x86_64::*;
+
+    let sign = _mm256_set1_ps(-0.0);
+    let zero = _mm256_setzero_ps();
+    let max_lane = |v: __m256| {
+        // SAFETY: both types are exactly eight f32 lanes, with no invalid bit patterns.
+        unsafe { std::mem::transmute::<__m256, [f32; 8]>(v) }
+            .into_iter()
+            .fold(0.0, f32::max)
+    };
+    for (block, bytes) in values
+        .as_chunks_mut::<32>()
+        .0
+        .iter_mut()
+        .zip(raw.as_chunks::<64>().0)
+    {
+        let mut peak = zero;
+        let mut inputs = [zero; 4];
+        for (input, lane) in inputs.iter_mut().zip(bytes.as_chunks::<16>().0) {
+            // SAFETY: the slice was split into complete 16-byte arrays. No alignment required.
+            let bits = unsafe { _mm_loadu_si128(lane.as_ptr().cast()) };
+            *input = if bf16 {
+                _mm256_castsi256_ps(_mm256_slli_epi32::<16>(_mm256_cvtepu16_epi32(bits)))
+            } else {
+                _mm256_cvtph_ps(bits)
+            };
+            peak = _mm256_max_ps(_mm256_andnot_ps(sign, *input), peak);
+        }
+        let scale = max_lane(peak) / 127.0;
+        let inv = _mm256_set1_ps(if scale > 0.0 { scale.recip() } else { 0.0 });
+        let factor = _mm256_set1_ps(f16::from_f32(scale).to_f32() / 16.0);
+        for (dst, input) in block.as_chunks_mut::<8>().0.iter_mut().zip(inputs) {
+            // Compare the fraction explicitly. Adding 0.5 first can round a
+            // value just below the halfway point up to the next integer.
+            let x = _mm256_mul_ps(input, inv);
+            let abs = _mm256_andnot_ps(sign, x);
+            let whole = _mm256_floor_ps(abs);
+            let up = _mm256_cmp_ps::<_CMP_GE_OQ>(_mm256_sub_ps(abs, whole), _mm256_set1_ps(0.5));
+            let rounded = _mm256_add_ps(whole, _mm256_and_ps(up, _mm256_set1_ps(1.0)));
+            let signed = _mm256_or_ps(rounded, _mm256_and_ps(x, sign));
+            // SAFETY: dst holds exactly 8 f32 values.
+            unsafe { _mm256_storeu_ps(dst.as_mut_ptr(), _mm256_mul_ps(signed, factor)) };
+        }
+    }
+    rotate(values);
+    let mut peak = zero;
+    for lane in values.as_chunks::<8>().0 {
+        // SAFETY: each lane is an unaligned-loadable [f32; 8].
+        let x = unsafe { _mm256_loadu_ps(lane.as_ptr()) };
+        peak = _mm256_max_ps(_mm256_andnot_ps(sign, x), peak);
+    }
+    let max = max_lane(peak);
+    let inv = _mm256_set1_ps(if max > 0.0 { 127.0 / max } else { 0.0 });
+    for (dst, lane) in output
+        .as_chunks_mut::<8>()
+        .0
+        .iter_mut()
+        .zip(values.as_chunks::<8>().0)
+    {
+        // SAFETY: read eight f32 values, then store only the low eight packed bytes.
+        unsafe {
+            let x = _mm256_mul_ps(_mm256_loadu_ps(lane.as_ptr()), inv);
+            let finite = _mm256_and_ps(x, _mm256_cmp_ps::<_CMP_ORD_Q>(x, x));
+            let q = _mm256_cvttps_epi32(_mm256_round_ps::<_MM_FROUND_TO_NEAREST_INT>(finite));
+            let shorts =
+                _mm_packs_epi32(_mm256_castsi256_si128(q), _mm256_extracti128_si256::<1>(q));
+            _mm_storel_epi64(dst.as_mut_ptr().cast(), _mm_packs_epi16(shorts, shorts));
+        }
     }
     max / 127.0
 }
@@ -143,6 +278,7 @@ fn pack(
     mut input: &File,
     output: &mut File,
     budget: u64,
+    expected: Option<&str>,
     cancel: &CancellationToken,
 ) -> Option<String> {
     input.rewind().ok()?;
@@ -159,25 +295,31 @@ fn pack(
     if file_bytes > budget {
         return None;
     }
-    let mut hash = aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256);
+    // Known outputs need only the mandatory read-back hash. For all other
+    // models compute the reference digest while streaming, as before.
+    let mut hash = expected
+        .is_none()
+        .then(|| aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256));
     let mut emit = |data: &[u8]| {
         output.write_all(data).ok()?;
-        hash.update(data);
+        if let Some(hash) = &mut hash {
+            hash.update(data);
+        }
         Some(())
     };
     emit(&(header.len() as u64).to_le_bytes())?;
     emit(&header)?;
-    let mut weights = Vec::new();
+    const PACK_READ_BYTES: usize = 8 << 20;
+    raw.resize(PACK_READ_BYTES, 0);
+    let mut weights = vec![0; PACK_READ_BYTES / 2];
     let mut scales = Vec::new();
     // Large projections still write row-major weights, then every row
     // scale. Only the current row group needs to stay in memory.
-    const PACK_READ_BYTES: usize = 8 << 20;
     for tensor in tensors {
         if cancel.is_cancelled() {
             return None;
         }
         let Some((width, bf16)) = tensor.project else {
-            raw.resize(tensor.bytes.min(PACK_READ_BYTES), 0);
             let mut remaining = tensor.bytes;
             while remaining > 0 {
                 if cancel.is_cancelled() {
@@ -201,9 +343,9 @@ fn pack(
             }
             let end = (first + rows_per_chunk).min(rows);
             let count = end - first;
-            raw.resize(count * row_bytes, 0);
-            input.read_exact(&mut raw).ok()?;
-            weights.resize(count * width, 0);
+            let raw = &mut raw[..count * row_bytes];
+            let weights = &mut weights[..count * width];
+            input.read_exact(raw).ok()?;
             weights
                 .par_chunks_exact_mut(width)
                 .zip(scales[first * 4..end * 4].par_chunks_exact_mut(4))
@@ -215,17 +357,48 @@ fn pack(
                         scale.copy_from_slice(&pack_row(input, bf16, scratch, row).to_le_bytes());
                     },
                 );
-            emit(&weights)?;
+            emit(weights)?;
         }
         emit(&scales)?;
         emit(QUANT)?;
     }
-    Some(hex::encode(hash.finish().as_ref()))
+    match hash {
+        Some(hash) => Some(hex::encode(hash.finish().as_ref())),
+        None => expected.map(str::to_owned),
+    }
 }
 
 fn cache_path(cache: &Path, source_sha: &str) -> Option<PathBuf> {
     (source_sha.len() == 64 && source_sha.bytes().all(|b| b.is_ascii_hexdigit()))
         .then(|| cache.join(format!("{CACHE_PREFIX}-{source_sha}.safetensors")))
+}
+
+// Hold the read-only file and its ancestors through hashing and receipt
+// publication. For a new file also guard the writer-to-reader rename gap.
+fn verify_pack(
+    path: &Path,
+    source_sha: &str,
+    expected: &str,
+    published_id: Option<file_identity::FileId>,
+    cancel: &CancellationToken,
+) -> Option<FileLease> {
+    let (mut file, _parents) = open_pinned_file(path).ok()?;
+    let id = file_identity::file(&file).ok()?;
+    if id.links != 1
+        || published_id.is_some_and(|wanted| id != wanted)
+        || !(1..=MAX_WIDE_PACKED + MAX_HEADER as u64 + 8).contains(&file.metadata().ok()?.len())
+    {
+        return None;
+    }
+    let stamp = fast_trust::Fingerprint::of(&file).ok()?;
+    if fast_trust::full_sha256(&mut file, cancel).ok()? != expected
+        || cancel.is_cancelled()
+        || fast_trust::Fingerprint::of(&file).ok()? != stamp
+    {
+        return None;
+    }
+    fast_trust::record_graph(path, expected, &stamp, source_sha);
+    acquire_trusted_graph_lease(path, source_sha)
 }
 
 /// Share only across identical verified checkpoints. A failed conversion
@@ -241,14 +414,20 @@ pub(super) fn prepare(
     }
     let path = cache_path(cache, source_sha)?;
     let _pins = onnx_runtime::pin_parents(&path).ok()?;
+    let expected = pinned_digest(source_sha);
     match fs::symlink_metadata(&path) {
         Ok(m) if m.is_file() && !onnx_runtime::reparse(&m) => {
-            if let Some(hit) = acquire_trusted_graph_lease(&path, source_sha) {
+            if let Some(hit) = acquire_trusted_graph_lease(&path, source_sha)
+                .or_else(|| verify_pack(&path, source_sha, expected?, None, cancel))
+            {
                 return Some(hit);
             }
         }
         Err(e) if e.kind() == io::ErrorKind::NotFound => {}
         _ => return None,
+    }
+    if cancel.is_cancelled() {
+        return None;
     }
     // Older runtimes shared one slot. Keep it read-only and reuse it only
     // when its receipt and file identity match this exact source.
@@ -271,23 +450,19 @@ pub(super) fn prepare(
                 .open(p)
         })
         .ok()?;
-    let sha = pack(source.handle()?, temp.as_file_mut(), budget, cancel)?;
+    let sha = pack(
+        source.handle()?,
+        temp.as_file_mut(),
+        budget,
+        expected,
+        cancel,
+    )?;
     if cancel.is_cancelled() {
         return None;
     }
     let id = file_identity::file(temp.as_file()).ok()?;
     drop(temp.persist(&path).ok()?);
-    let (mut published, _parents) = open_pinned_file(&path).ok()?;
-    // Reopen read-only before recording trust. Cover the gap between closing
-    // the writer and acquiring a lease, including in-place modifications.
-    if file_identity::file(&published).ok()? != id
-        || fast_trust::full_sha256(&mut published, cancel).ok()? != sha
-    {
-        return None;
-    }
-    let stamp = fast_trust::Fingerprint::of(&published).ok()?;
-    fast_trust::record_graph(&path, &sha, &stamp, source_sha);
-    acquire_trusted_graph_lease(&path, source_sha)
+    verify_pack(&path, source_sha, &sha, Some(id), cancel)
 }
 
 #[cfg(test)]
@@ -449,6 +624,18 @@ mod tests {
         assert_eq!(packed.identity(), hit.identity());
         let original = packed.identity().cloned();
         drop((hit, packed));
+
+        // A fresh profile must rely on an independent reference digest.
+        let copy = temp.path().join("untrusted.safetensors");
+        fs::copy(&cached, &copy).unwrap();
+        let digest = fast_trust::full_sha256(&mut File::open(&copy).unwrap(), &cancel).unwrap();
+        assert!(verify_pack(&copy, &sha, &"0".repeat(64), None, &cancel).is_none());
+        assert!(acquire_trusted_graph_lease(&copy, &sha).is_none());
+        assert!(verify_pack(&copy, &sha, &digest, None, &stopped).is_none());
+        assert!(verify_pack(&copy, &sha, &digest, None, &cancel).is_some());
+        fs::write(&copy, b"tampered").unwrap();
+        assert!(verify_pack(&copy, &sha, &digest, None, &cancel).is_none());
+        assert!(acquire_trusted_graph_lease(&copy, &sha).is_none());
 
         let mut other_bytes = bytes.clone();
         *other_bytes.last_mut().unwrap() = 1;

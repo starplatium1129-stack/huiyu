@@ -1,0 +1,153 @@
+//! Placement for the manifest-pinned ~5 GiB MOSS ConvRot checkpoints.
+//! Keep the same compute library when switching from streaming to staged weights.
+use super::server::{GIB, SdCppServer, WeightPlacement, cuda_free_bytes};
+use serde_json::Value;
+use std::time::{Duration, Instant};
+
+const RESIDENT_GIB: u64 = 14;
+// Measured separately from the canvas reserve. A 6 GiB cap fits the DiT,
+// its workspace and tiled decode, without pinning the whole text encoder.
+const COMPACT_GIB: u64 = 6;
+
+impl WeightPlacement {
+    pub(super) fn moss(
+        backend: &str,
+        policy: &str,
+        diffusion_bytes: Option<u64>,
+        vram: Option<u64>,
+    ) -> Self {
+        if !backend.starts_with("cuda") || !matches!(diffusion_bytes, Some(1..=5_500_000_000)) {
+            return Self::Disk;
+        }
+        match (policy, vram.unwrap_or(0)) {
+            ("resident", bytes) if bytes >= 15 * GIB => Self::MossResident,
+            ("resident" | "offload", bytes) if bytes >= 11 * GIB => Self::MossStaged,
+            // A nominal 8 GiB card reports slightly less. Require a live free-memory
+            // sample in fit() before using this mode, including on a larger busy card.
+            ("resident" | "offload", bytes) if bytes >= 7 * GIB => Self::MossCompact,
+            _ => Self::Disk,
+        }
+    }
+
+    pub(super) fn moss_ttl_secs(self) -> Option<u64> {
+        match self {
+            Self::MossStaged => Some(30),
+            Self::MossCompact => Some(12),
+            _ => None,
+        }
+    }
+}
+
+pub(super) fn moss_activation_reserve(input: &Value) -> u64 {
+    let width = input["width"].as_u64().unwrap_or(1024);
+    let height = input["height"].as_u64().unwrap_or(1024);
+    if width.saturating_mul(height) > 1536 * 1024 {
+        2 * GIB
+    } else {
+        GIB
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct MossMemory {
+    pub(super) placement: WeightPlacement,
+    pub(super) budget_gib: u64,
+}
+
+impl MossMemory {
+    pub(super) fn fit(
+        preferred: WeightPlacement,
+        default_budget: u64,
+        total: Option<u64>,
+        available: Option<u64>,
+        reserve: u64,
+    ) -> Self {
+        use WeightPlacement::{Disk, MossCompact, MossResident, MossStaged};
+        let ceiling = moss_staged_budget_gib(total, default_budget);
+        let Some(available) = available else {
+            // Retain the normal device defaults without a live reading.
+            // Compact mode always needs a confirmed amount of free VRAM.
+            return Self {
+                placement: if preferred == MossCompact {
+                    Disk
+                } else {
+                    preferred
+                },
+                budget_gib: if preferred == MossStaged {
+                    ceiling
+                } else {
+                    default_budget
+                },
+            };
+        };
+        let free = available.saturating_sub(reserve) / GIB;
+        if preferred == MossResident && free >= RESIDENT_GIB {
+            return Self {
+                placement: preferred,
+                budget_gib: default_budget,
+            };
+        }
+        if matches!(preferred, MossResident | MossStaged) && free >= default_budget {
+            return Self {
+                placement: MossStaged,
+                budget_gib: ceiling.min(free),
+            };
+        }
+        if matches!(preferred, MossResident | MossStaged | MossCompact) && free >= COMPACT_GIB {
+            return Self {
+                placement: MossCompact,
+                budget_gib: COMPACT_GIB,
+            };
+        }
+        Self {
+            placement: Disk,
+            budget_gib: default_budget.min(free.max(1)),
+        }
+    }
+}
+
+pub(super) fn moss_staged_budget_gib(vram_bytes: Option<u64>, default_gib: u64) -> u64 {
+    if vram_bytes.is_some_and(|bytes| bytes >= 15 * GIB) {
+        default_gib.max(12)
+    } else {
+        default_gib
+    }
+}
+
+impl SdCppServer {
+    pub(super) fn staged_weights_expired(&self) -> bool {
+        self.identity.placement.moss_ttl_secs().is_some_and(|ttl| {
+            self.last_image_at
+                .is_none_or(|at| at.elapsed() >= Duration::from_secs(ttl))
+        })
+    }
+
+    // Only poll while idle staged weights may still occupy the device. The
+    // normal idle token cancels this wait as soon as any job takes the worker.
+    pub(in super::super) fn staged_watch(&self) -> Option<(String, Instant)> {
+        let ttl = self.identity.placement.moss_ttl_secs()?;
+        let deadline = self.last_image_at? + Duration::from_secs(ttl);
+        Some((self.identity.backend.clone(), deadline))
+    }
+}
+
+pub(in super::super) async fn wait_for_moss_pressure(watch: Option<(String, Instant)>) {
+    if let Some((backend, deadline)) = watch {
+        let mut low = false;
+        while Instant::now() < deadline {
+            tokio::time::sleep(Duration::from_secs(1)).await;
+            if Instant::now() >= deadline {
+                break;
+            }
+            let Some(free) = cuda_free_bytes(&backend) else {
+                break;
+            };
+            if low && free < GIB {
+                return;
+            }
+            low = free < GIB;
+        }
+    }
+    // The process may still be reused after the SDK releases its weights.
+    std::future::pending::<()>().await
+}

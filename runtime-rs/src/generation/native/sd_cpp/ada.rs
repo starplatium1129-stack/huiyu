@@ -18,7 +18,8 @@ fn eligible(placement: WeightPlacement, prepacked: bool, capability: Option<(i32
         && match placement {
             WeightPlacement::AnimaResident => prepacked,
             WeightPlacement::MossStaged | WeightPlacement::MossResident => true,
-            WeightPlacement::Disk => false,
+            // Compact staging replaces disk streaming and keeps its original math.
+            WeightPlacement::MossCompact | WeightPlacement::Disk => false,
         }
 }
 
@@ -348,6 +349,10 @@ mod tests {
     fn verify_staged_ada_runner() {
         let cache = PathBuf::from(std::env::var_os("AICS_RUNTIME_ROOT").unwrap()).join("cache");
         let base = stock();
+        let extension = super::super::cuda_ext::DIRECTORY;
+        let split = cache.join(extension).is_dir()
+            && std::env::var_os("AICS_SDCPP_CUDA_EXT").as_deref() != Some(std::ffi::OsStr::new("0"));
+        let expected = if split { extension } else { DIRECTORY };
         let (runner, leases) = verified_runner(
             &cache,
             &cache.join(DIRECTORY),
@@ -360,12 +365,12 @@ mod tests {
         assert_eq!(
             runner,
             cache
-                .join(DIRECTORY)
+                .join(expected)
                 .join("sd-server.exe")
                 .canonicalize()
                 .unwrap()
         );
-        assert_eq!(leases.len(), base.server_files.len());
+        assert_eq!(leases.len(), base.server_files.len() + usize::from(split));
         assert!(leases.iter().all(FileLease::valid));
     }
 }

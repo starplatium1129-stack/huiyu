@@ -263,8 +263,7 @@ pub(super) fn capture(value: &Value) -> Value {
                 if value["prewarmed"].is_boolean() {
                     result["prewarmed"] = value["prewarmed"].clone();
                 }
-                if spec["family"] == "anima"
-                    && value["prewarmHandoff"] == true
+                if value["prewarmHandoff"] == true
                     && value["prewarmed"] == false
                     && value["weightReuse"] == false
                 {

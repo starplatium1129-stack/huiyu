@@ -520,6 +520,10 @@ impl Engine {
     }
     async fn retain_resident(inner: Arc<Inner>, mut resident: Resident, timeout: Duration) {
         let idle = resident.reset_idle();
+        let watch = match &resident {
+            Resident::SdCpp(server) => server.staged_watch(),
+            Resident::Python(_) => None,
+        };
         inner.native.queue.resident(resident.resident_model());
         *inner.native.worker.lock().await = Some(resident);
         let owner = inner.clone();
@@ -528,6 +532,7 @@ impl Engine {
                 _ = idle.cancelled() => return,
                 _ = owner.cancel.cancelled() => return,
                 _ = tokio::time::sleep(timeout) => {}
+                _ = super::sd_cpp::wait_for_moss_pressure(watch) => {}
             }
             // Submission can fail before take_worker cancels the old timer.
             // Wait for its GPU slot instead of abandoning idle cleanup, but

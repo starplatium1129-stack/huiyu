@@ -6,12 +6,31 @@
 namespace sd_cuda::sd_convrot {
     enum class Input { Plain, Gelu, LayerNorm, RmsNorm };
 
-    // Each half-warp owns one H256 group. Load four adjacent values per
-    // transaction. Stages 1 and 64 stay local, stages 4 and 16 use shuffles.
-    // Only one maximum per warp crosses shared memory.
-    template<int K, Input Mode>
-    static __global__ void h256_register(const float* __restrict__ src, int8_t* __restrict__ dst, float* scales,
-            const float* modulation = nullptr, const float* shift = nullptr, float eps = 0.f, const float* weight = nullptr) {
+    // Absolute maxima are non-negative, so their unsigned bit patterns have the same order.
+    static __device__ __forceinline__ float warp_peak(float value) {
+#if __CUDA_ARCH__ >= 800
+        return __uint_as_float(__reduce_max_sync(0xffffffffu, __float_as_uint(value)));
+#else
+        return warp_reduce_max<32>(value);
+#endif
+    }
+    // Half inputs from attention are rescaled in FP32 before the same H256 transform.
+    static __device__ __forceinline__ float4 load_input(const float* src, float, float) {
+        return *reinterpret_cast<const float4*>(src);
+    }
+    static __device__ __forceinline__ float4 load_input(const half* src, float scale, float bias) {
+        const auto* pairs = reinterpret_cast<const half2*>(src);
+        const float2 lo = __half22float2(pairs[0]), hi = __half22float2(pairs[1]);
+        return make_float4(__fmaf_rn(lo.x, scale, bias), __fmaf_rn(lo.y, scale, bias),
+                           __fmaf_rn(hi.x, scale, bias), __fmaf_rn(hi.y, scale, bias));
+    }
+
+    // Each half-warp owns one H256 group. Stages 1 and 64 stay local;
+    // stages 4 and 16 use shuffles. Only one maximum per warp needs shared memory.
+    template<int K, Input Mode, typename T = float>
+    static __global__ void h256_register(const T* __restrict__ src, int8_t* __restrict__ dst, float* scales,
+            const float* modulation = nullptr, const float* shift = nullptr, float eps = 0.f, const float* weight = nullptr,
+            float input_scale = 1.f, float input_bias = 0.f) {
         constexpr int threads = K / 16;
         static_assert(K % 512 == 0 && threads <= 1024);
         __shared__ float maxima[threads / 32];
@@ -20,25 +39,37 @@ namespace sd_cuda::sd_convrot {
         const size_t base = size_t(blockIdx.x) * K + (tid >> 4) * 256 + lane * 4;
         float mean = 0.f, inv_std = 1.f;
         if constexpr (Mode == Input::LayerNorm) {
-            // Match quantize's 1024 logical lanes before the warp reductions.
-            // For K=2560 only lanes 0..511 have a third element. Accumulating
-            // adjacent float4s instead changes both INT8 values and row scales.
+            // Preserve quantize's 1024-lane addition order, including K=2560's partial third stripe.
             static_assert(K == 2048 || K == 2560);
             __shared__ float2 sums[32];
+            // One thread handles four logical lanes. The warp's 16,8,4 offsets
+            // become 4,2,1 across threads. Finish offsets 2 and 1 in registers.
 #pragma unroll
-            for (int i = tid; i < 1024; i += threads) {
+            for (int i = tid * 4; i < 1024; i += threads * 4) {
                 const float* p = src + size_t(blockIdx.x) * K + i;
-                float sx = p[0] + p[1024];
-                float sx2 = __fmaf_rn(p[1024], p[1024], __fmul_rn(p[0], p[0]));
-                if constexpr (K == 2560) {
-                    if (i < 512) {
-                        sx += p[2048];
-                        sx2 = __fmaf_rn(p[2048], p[2048], sx2);
+                float2 v[4];
+#pragma unroll
+                for (int j = 0; j < 4; ++j) {
+                    const float a = p[j], b = p[1024 + j];
+                    float2 x = make_float2(a + b, __fmaf_rn(b, b, __fmul_rn(a, a)));
+                    if constexpr (K == 2560) {
+                        if (i < 512) {
+                            const float c = p[2048 + j];
+                            x.x += c;
+                            x.y = __fmaf_rn(c, c, x.y);
+                        }
                     }
+#pragma unroll
+                    for (int mask = 4; mask; mask >>= 1) {
+                        x.x += cuda_shuffle_xor(x.x, mask, 8);
+                        x.y += cuda_shuffle_xor(x.y, mask, 8);
+                    }
+                    v[j] = x;
                 }
-                const float2 pair = warp_reduce_sum(make_float2(sx, sx2));
-                if ((tid & 31) == 0)
-                    sums[i >> 5] = pair;
+                if ((tid & 7) == 0) {
+                    sums[i >> 5] = make_float2((v[0].x + v[2].x) + (v[1].x + v[3].x),
+                                                (v[0].y + v[2].y) + (v[1].y + v[3].y));
+                }
             }
             __syncthreads();
             const float2 total = warp_reduce_sum(sums[tid & 31]);
@@ -65,7 +96,7 @@ namespace sd_cuda::sd_convrot {
         float v[4][4];
 #pragma unroll
         for (int q = 0; q < 4; ++q) {
-            const float4 a = *reinterpret_cast<const float4*>(src + base + q * 64);
+            const float4 a = load_input(src + base + q * 64, input_scale, input_bias);
             float x[4] = {a.x, a.y, a.z, a.w};
 #pragma unroll
             for (int i = 0; i < 4; ++i) {
@@ -111,12 +142,12 @@ namespace sd_cuda::sd_convrot {
                 peak = fmaxf(peak, fabsf(v[q][i]));
             }
         }
-        peak = warp_reduce_max<32>(peak);
+        peak = warp_peak(peak);
         if ((tid & 31) == 0)
             maxima[tid >> 5] = peak;
         __syncthreads();
         const int idx = tid & 31;
-        const float scale = warp_reduce_max<32>(idx < threads / 32 ? maxima[idx] : 0.f) / 127.f;
+        const float scale = warp_peak(idx < threads / 32 ? maxima[idx] : 0.f) / 127.f;
         if (tid == 0)
             scales[blockIdx.x] = scale;
         const float inv = scale == 0.f ? 0.f : 1.f / scale;
