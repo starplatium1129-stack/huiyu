@@ -72,11 +72,16 @@
       <RouterLink v-else class="btn btn-primary" to="/scene-explorer">去逛灵感场景</RouterLink>
     </ArchiveStatePanel>
 
-    <div v-else ref="listRoot" data-route-arrive class="showcase-grid" :aria-busy="manifestLoading">
-      <ShowcaseSampleCard v-for="(entry, index) in paged" :key="entry.id" :entry="entry" :src="thumbSrc(entry)" :full-src="assets.imageUrl(entry.id)" :data-list-key="entry.id" :eager="index < 6"
-        :featured="featured.has(entry.id)" :artist-featured="artistFeatureState(entry)"
-        :character-label="charLabel(entry.char)" :rating-label="ratingLabel(entry.rating)"
-        @open="openViewer" @feature-artist="changeArtistFeature" />
+    <div v-else ref="listRoot" data-route-arrive :aria-busy="manifestLoading">
+      <GalleryVirtualRows :rows="showcaseRows" :ratio-of="showcaseRatio" :enabled="paged.length > 24">
+        <template #default="{ item: entry }">
+          <ShowcaseSampleCard :entry="entry" :src="thumbSrc(entry)" :full-src="assets.imageUrl(entry.id)"
+            :data-card-id="entry.id" :data-list-key="entry.id" :eager="showcaseEager.has(entry.id)"
+            :featured="featured.has(entry.id)" :artist-featured="artistFeatureState(entry)"
+            :character-label="charLabel(entry.char)" :rating-label="ratingLabel(entry.rating)"
+            @open="openViewer" @feature-artist="changeArtistFeature" />
+        </template>
+      </GalleryVirtualRows>
     </div>
 
     <div ref="loadSentinel" v-show="paged.length < filtered.length" class="load-wrap">
@@ -136,7 +141,7 @@
 </template>
 
 <script setup lang="ts">
-import { defineAsyncComponent, ref } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import '@/assets/css/viewer.css'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import AtelierEmptyArt from '@/components/visual/AtelierEmptyArt.vue'
@@ -146,6 +151,9 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import ArtworkViewerStage from '@/components/gallery/ArtworkViewerStage.vue'
+import GalleryVirtualRows from '@/components/gallery/GalleryVirtualRows.vue'
+import { buildMasonryGroups, useMasonryColumns } from '@/composables/gallery/useGalleryListMotion'
+import type { ShowcaseEntry } from '@/utils/showcaseManifest'
 import ShowcaseAlbums from '@/components/showcase/ShowcaseAlbums.vue'
 import ShowcaseSampleCard from '@/components/showcase/ShowcaseSampleCard.vue'
 import ShowcaseLoadingGrid from '@/components/showcase/ShowcaseLoadingGrid.vue'
@@ -174,6 +182,12 @@ const {
   destinationError, retryDestination, workspaceTarget,
   openViewer, toggleOriginalViewer, closeViewer, openRandom, resetFromControl, loadManifest,
 } = useShowcaseView()
+const { columnCount } = useMasonryColumns(listRoot)
+const showcaseRatio = (entry: ShowcaseEntry) =>
+  (entry.thumbWidth || entry.width || 3) / (entry.thumbHeight || entry.height || 4)
+const showcaseRows = computed(() =>
+  buildMasonryGroups([{ key: 'showcase', items: paged.value }], showcaseRatio, columnCount.value)[0]!.rows)
+const showcaseEager = computed(() => new Set(paged.value.slice(0, 6).map(entry => entry.id)))
 </script>
 
 <style scoped>

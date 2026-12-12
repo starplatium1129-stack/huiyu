@@ -1,3 +1,4 @@
+pub(super) mod ladder;
 mod queue;
 
 use super::{Storage, schema, string};
@@ -34,7 +35,7 @@ pub struct DerivativeResponse {
     pub image: Option<Derivative>,
 }
 
-pub(super) struct Cache(Mutex<CacheInner>);
+pub(super) struct Cache(Mutex<CacheInner>, pub(super) ladder::Ladder);
 
 struct CacheInner {
     entries: lru::LruCache<String, Derivative>,
@@ -46,7 +47,7 @@ impl Default for Cache {
         Self(Mutex::new(CacheInner {
             entries: lru::LruCache::new(NonZeroUsize::new(Self::MAX_ENTRIES).unwrap()),
             bytes: 0,
-        }))
+        }), ladder::Ladder::default())
     }
 }
 
@@ -390,7 +391,17 @@ fn encode(
     preserve_alpha: bool,
     cancel: &CancellationToken,
 ) -> Result<Option<Vec<u8>>> {
-    let reader = ImageReader::open(path)?.with_guessed_format()?;
+    encode_reader(std::io::BufReader::new(fs::File::open(path)?), max_width, preserve_alpha, false, cancel)
+}
+
+fn encode_reader(
+    stream: impl std::io::BufRead + std::io::Seek,
+    maximum: u32,
+    preserve_alpha: bool,
+    ladder: bool,
+    cancel: &CancellationToken,
+) -> Result<Option<Vec<u8>>> {
+    let reader = ImageReader::new(stream).with_guessed_format()?;
     let mut decoder = match reader.into_decoder() {
         Ok(decoder) => decoder,
         Err(image::ImageError::Unsupported(_)) => return Ok(None),
@@ -413,10 +424,18 @@ fn encode(
     let orientation = decoder.orientation().map_err(decode_error)?;
     let mut decoded = DynamicImage::from_decoder(decoder).map_err(decode_error)?;
     decoded.apply_orientation(orientation);
-    let width = decoded.width().min(max_width);
-    let height = ((f64::from(decoded.height()) * f64::from(width) / f64::from(decoded.width()))
-        .round() as u32)
-        .max(1);
+    let (width, height) = if ladder {
+        let basis = decoded.width().max(decoded.height());
+        let scale = f64::from(basis.min(maximum)) / f64::from(basis);
+        (
+            ((f64::from(decoded.width()) * scale).round() as u32).max(1),
+            ((f64::from(decoded.height()) * scale).round() as u32).max(1),
+        )
+    } else {
+        let width = decoded.width().min(maximum);
+        let height = ((f64::from(decoded.height()) * f64::from(width) / f64::from(decoded.width())).round() as u32).max(1);
+        (width, height)
+    };
     if cancel.is_cancelled() {
         return Ok(None);
     }
@@ -432,6 +451,15 @@ fn encode(
         return Ok(None);
     }
     let mut bytes = Vec::new();
+    if ladder {
+        // EXIF orientation has been applied; WebP stores the resized pixels,
+        // preserving translucency and never modifying the published original.
+        let rgba = resized.into_rgba8();
+        WebPEncoder::new_lossless(&mut bytes)
+            .encode(&rgba, width, height, image::ExtendedColorType::Rgba8)
+            .map_err(decode_error)?;
+        return Ok(Some(bytes));
+    }
     let rgb = if resized.color().has_alpha() {
         let rgba = resized.into_rgba8();
         if preserve_alpha && rgba.pixels().any(|pixel| pixel[3] != u8::MAX) {

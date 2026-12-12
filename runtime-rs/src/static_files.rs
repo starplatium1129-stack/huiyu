@@ -265,7 +265,7 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
     if path.starts_with("/scene-showcase/images/")
         && let Some(width) = url::form_urlencoded::parse(request.uri().query().unwrap_or_default().as_bytes())
             .find_map(|(key, value)| (key == "preview").then(|| value.parse::<u32>().ok()).flatten())
-            .filter(|width| [560, 1120, 1680, 2240, 2800, 3360].contains(width))
+            .filter(|width| [256, 560, 1120, 1680, 2240, 2800, 3360].contains(width))
     {
         return preview::serve(located.file, located.metadata, width, request.method() == Method::HEAD,
             request.headers().get("if-none-match").cloned(), false).await;

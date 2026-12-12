@@ -166,10 +166,15 @@ async fn perform(
         && matches!(*method, Method::GET | Method::HEAD)
     {
         commands::text(&json!(&path[1]))?;
+        let version = query.get("v").map(String::as_str);
+        if let Some(tier) = query.get("tier") {
+            let tier = crate::storage::ThumbnailTier::parse(tier)?;
+            return media::thumbnail(&storage, headers, method, &path[1], tier, version).await;
+        }
         let width = query.get("width").map(|value| value.parse::<u64>()
             .map_err(|_| ApiError::invalid("Invalid derivative width"))).transpose()?;
         return media::derivative(
-            &storage, headers, method, &path[1], width, query.get("v").map(String::as_str),
+            &storage, headers, method, &path[1], width, version,
         ).await;
     }
     if path == ["video-images"] && method == Method::POST {

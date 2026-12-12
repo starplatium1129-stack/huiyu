@@ -139,9 +139,9 @@ impl Catalog {
         connection.set_prepared_statement_cache_capacity(64);
         // Keep mmap disabled on Windows so external catalog replacement/restore never hits ERROR_USER_MAPPED_FILE.
         #[cfg(windows)]
-        connection.execute_batch("PRAGMA cache_size=-16384; PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY;")?;
+        connection.execute_batch("PRAGMA synchronous=NORMAL; PRAGMA cache_size=-16384; PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY;")?;
         #[cfg(not(windows))]
-        connection.execute_batch("PRAGMA cache_size=-16384; PRAGMA mmap_size=67108864; PRAGMA temp_store=MEMORY;")?;
+        connection.execute_batch("PRAGMA synchronous=NORMAL; PRAGMA cache_size=-16384; PRAGMA mmap_size=67108864; PRAGMA temp_store=MEMORY;")?;
         let schema: Option<String> = connection
             .query_row(
                 "SELECT value FROM catalog_meta WHERE key='schema'",
@@ -209,7 +209,7 @@ impl Catalog {
             ));
         }
         let indexed: bool = store.connection.query_row(
-            "SELECT (SELECT count(*) FROM sqlite_schema WHERE type='index' AND name IN ('catalog_browse','catalog_newest','catalog_order'))=3 AND NOT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='index' AND name='catalog_recent')",
+            "SELECT (SELECT count(*) FROM sqlite_schema WHERE type='index' AND name IN ('catalog_browse','catalog_newest','catalog_order','catalog_character_newest','catalog_character_updated'))=5 AND NOT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='index' AND name='catalog_recent')",
             [],
             |row| row.get(0),
         )?;
@@ -253,6 +253,8 @@ impl Catalog {
             CREATE INDEX IF NOT EXISTS catalog_newest ON content_records(kind,deleted,created_at DESC,sort_order,id);
             DROP INDEX IF EXISTS catalog_recent;
             CREATE INDEX IF NOT EXISTS catalog_order ON content_records(kind,deleted,sort_order,id);
+            CREATE INDEX IF NOT EXISTS catalog_character_newest ON content_records(kind,deleted,character_id,created_at DESC,sort_order,id);
+            CREATE INDEX IF NOT EXISTS catalog_character_updated ON content_records(kind,deleted,character_id,updated_at DESC,sort_order,id);
             CREATE TABLE IF NOT EXISTS content_seed (kind TEXT NOT NULL,id TEXT NOT NULL,record TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(kind,id));
             CREATE TABLE IF NOT EXISTS content_history (
                 sequence INTEGER PRIMARY KEY AUTOINCREMENT, batch TEXT NOT NULL,kind TEXT NOT NULL,id TEXT NOT NULL,

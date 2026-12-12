@@ -133,7 +133,7 @@
                 :selection-mode="selectMode" :selected="selectedIds.has(item.id)"
                 :confirming-delete="pendingDeleteId === item.id" :deleting="deletingIds.has(item.id)"
                 @select="toggleSelect(item.id, $event)" @open="openCardWithTransition(indexOf(item), $event)"
-                @pointerenter.passive="onCardHover(item, $event)" @pointerleave.passive="onCardLeave" @pointerdown.passive="onCardPress(item)"
+                @pointerenter.passive="onCardHover($event)" @pointerdown.passive="onCardPress"
                 @favorite="toggleFavorite(item)" @request-delete="pendingDeleteId = item.id" @cancel-delete="pendingDeleteId = null"
                 @delete="confirmDelete(item)" @measure="measure(item, $event)" @load="onHdLoad(item, $event)" @retry="retryCardImage(item)"
                 @thumbnail-error="discardBrokenThumbnail(item)" @image-error="discardBrokenDerivative(item)"
@@ -336,26 +336,11 @@ async function ensureViewerBundleReady() {
   ])
   viewerStageComp.value = stageMod.default
 }
-let hoverPrefetchTimer: ReturnType<typeof setTimeout> | undefined
-function onCardHover(item: ArtworkRecord, event: PointerEvent) {
-  if (event.pointerType === 'touch' || selectMode.value) return
-  prewarmViewerBundle()
-  clearTimeout(hoverPrefetchTimer)
-  hoverPrefetchTimer = setTimeout(() => {
-    hoverPrefetchTimer = undefined
-    prefetchViewerImage(item)
-  }, 65)
+function onCardHover(event: PointerEvent) {
+  if (event.pointerType !== 'touch' && !selectMode.value) prewarmViewerBundle()
 }
-function onCardLeave() {
-  clearTimeout(hoverPrefetchTimer)
-  hoverPrefetchTimer = undefined
-}
-function onCardPress(item: ArtworkRecord) {
-  if (selectMode.value) return
-  clearTimeout(hoverPrefetchTimer)
-  hoverPrefetchTimer = undefined
-  prewarmViewerBundle()
-  prefetchViewerImage(item)
+function onCardPress() {
+  if (!selectMode.value) prewarmViewerBundle()
 }
 function openCardWithTransition(index: number, event: MouseEvent) {
   void openFromCard(index, event, ensureViewerBundleReady)
@@ -365,7 +350,6 @@ onMounted(() => {
   stopGalleryPrewarm = scheduleIdlePrewarm([prewarmViewerBundle, prewarmAlbumOverview], 120, 60)
 })
 onUnmounted(() => {
-  clearTimeout(hoverPrefetchTimer)
   stopGalleryPrewarm()
 })
 const galleryEmptyArt = useThemeIllustration(galleryEmptyOriginal, 'collection')
@@ -392,7 +376,7 @@ const {
   galleryError, canMarkComparison, saveComparisonMarks, retryComparisonMarks, comparisonMarksMessage,
   comparisonMarksReading, history, resetGalleryFilters, masonryGroups, scheduleWallScan, retryCardImage,
   columnCount, pendingDeleteId, ratioOf, deleting, deletingIds, confirmDelete, sceneTitle, toggleFavorite,
-  toggleSelect, openViewer, prefetchViewerImage, indexOf, thumbUrls, measure, cardUrls, onHdLoad, missingImageIds, discardBrokenThumbnail, discardBrokenDerivative,
+  toggleSelect, openViewer, indexOf, thumbUrls, measure, cardUrls, onHdLoad, missingImageIds, discardBrokenThumbnail, discardBrokenDerivative,
   formatDate, stamp, hasMoreToRender, pagedVisible, viewerIndex, idleMediaSuspended, infoOpen, infoDrawerHidden,
   toggleInfoDrawer, closeInfoDrawer, closeViewer, compareMode, hasComparableImage, viewerUrl,
   viewerLoadFailed, retryViewerImage, neighborPreviews, parentImageUrl, parentImageLabel,

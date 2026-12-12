@@ -142,3 +142,58 @@ pub async fn stream(
     }
     Ok(response)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use axum::body::to_bytes;
+
+    #[tokio::test]
+    async fn opened_file_reads_only_requested_slice_and_head_keeps_headers() {
+        let bytes: Vec<u8> = (0..=255).cycle().take(192 * 1024).collect();
+        struct Fixture(PathBuf);
+        impl Drop for Fixture {
+            fn drop(&mut self) { let _ = std::fs::remove_file(&self.0); }
+        }
+        let fixture = Fixture(std::env::temp_dir().join(format!("huiyu-range-test-{}", uuid::Uuid::new_v4())));
+        std::fs::write(&fixture.0, &bytes).unwrap();
+        let request = "bytes=65533-131081";
+        for method in [Method::GET, Method::HEAD] {
+            let file = File::open(&fixture.0).await.unwrap();
+            let response = stream(
+                &method,
+                range(Some(request), bytes.len() as u64).unwrap(),
+                Source::Opened(file, CancellationToken::new()),
+                CancellationToken::new(),
+            )
+            .await
+            .unwrap();
+            assert_eq!(response.status(), StatusCode::PARTIAL_CONTENT);
+            assert_eq!(response.headers()["content-range"], "bytes 65533-131081/196608");
+            let content = to_bytes(response.into_body(), 128 * 1024).await.unwrap();
+            if method == Method::HEAD {
+                assert!(content.is_empty());
+            } else {
+                assert_eq!(content.as_ref(), &bytes[65533..=131081]);
+            }
+        }
+    }
+
+    #[tokio::test]
+    async fn immutable_buffer_supports_suffix_and_rejects_invalid_ranges() {
+        let bytes = Bytes::from_static(b"RIFF-example-WEBP");
+        let total = bytes.len() as u64;
+        let response = stream(
+            &Method::GET,
+            range(Some("bytes=-4"), total).unwrap(),
+            Source::Bytes(bytes),
+            CancellationToken::new(),
+        )
+        .await
+        .unwrap();
+        assert_eq!(response.headers()["accept-ranges"], "bytes");
+        assert_eq!(to_bytes(response.into_body(), 4).await.unwrap(), "WEBP");
+        let invalid = range(Some("bytes=100-"), total).err().unwrap();
+        assert_eq!(invalid.status(), StatusCode::RANGE_NOT_SATISFIABLE);
+    }
+}

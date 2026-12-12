@@ -93,6 +93,16 @@ impl Verified {
     pub(super) fn hash(&self) -> &str {
         &self.hash
     }
+    pub(super) fn stamp(&self) -> Stamp {
+        Stamp {
+            path: self.path.clone(),
+            native: self.native.clone(),
+            version: self.version.clone(),
+            bytes: self.bytes,
+            hash: self.hash.clone(),
+            mime: self.mime.clone(),
+        }
+    }
     pub(super) fn into_stamp(self) -> Stamp {
         Stamp {
             path: self.path,
@@ -149,6 +159,9 @@ impl Stamp {
             && self.mime.as_deref() == media["mime"].as_str()
     }
     pub(super) fn check(&self, root: &Path) -> Result<()> {
+        self.open_verified(root).map(drop)
+    }
+    pub(super) fn open_verified(&self, root: &Path) -> Result<File> {
         schema::safe(
             root,
             self.path
@@ -165,7 +178,7 @@ impl Stamp {
                 "Media object changed during migration verification",
             ));
         }
-        Ok(())
+        Ok(current)
     }
 }
 
