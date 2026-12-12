@@ -1,5 +1,6 @@
 <template>
-  <div class="panel step-panel advanced-decision expert-tag-panel" id="stepTags">
+  <div ref="workbench" class="panel step-panel advanced-decision expert-tag-panel" id="stepTags">
+    <TagListTooltip :root="workbench" />
     <section class="tag-browser" :aria-label="isOutfitLibrary ? '搜索与选择服装' : '搜索与选择词条'">
       <div class="tag-dictionary-heading">
         <strong v-if="isOutfitLibrary">服装库</strong>
@@ -21,16 +22,14 @@
       <DirectorOutfitLibrary v-if="isOutfitLibrary" v-content-motion:right :search="tagSearch" :tags="clothingTags"
         :tag-meaning="tagMeaning" :tag-description="tagDescription" :display-tag="displayTag" />
       <div v-else ref="tagResults" v-content-motion:right="tagCategory" class="tag-results">
-        <StudioTooltip v-for="tag in visibleTags" :key="tag.en" :content="tagDescription(tag)">
-          <button
+          <button v-for="tag in visibleTags" :key="tag.en" :data-tag-hint="tagDescription(tag)"
             type="button"
             :class="{ selected: pb.manualTags.has(tag.en) }"
             :aria-pressed="pb.manualTags.has(tag.en)"
             @click="pb.toggleManualTag(tag.en)">
             <ArchiveIcon name="success" class="tag-option-check" />
-            <strong>{{ tag._meaning }}</strong><small>{{ displayTagCached(tag.en) }}</small>
+            <strong>{{ tag.meaning }}</strong><small>{{ tag.label.value }}</small>
           </button>
-        </StudioTooltip>
         <div v-if="hiddenTagCount" :key="visibleTags.length" ref="tagLoadSentinel" class="workbench-load-sentinel" aria-hidden="true"></div>
         <div v-if="!visibleTags.length" class="tag-results-empty" role="status">
           <span>没有匹配的词条，试试其他关键词或分类。</span>
@@ -83,35 +82,40 @@
         <li
           v-for="(tag, index) in inputSuggestions"
           :id="`${suggestListboxId}-opt-${index}`"
-          :key="tag.canonicalTag"
+          :key="tag.en"
           class="tag-suggest-option"
-          :class="{ 'is-active': index === activeSuggestionIndex, 'is-selected': pb.manualTags.has(tag.canonicalTag) }"
+          :class="{ 'is-active': index === activeSuggestionIndex, 'is-selected': pb.manualTags.has(tag.en) }"
           role="option"
           :aria-selected="index === activeSuggestionIndex"
           @mousedown.prevent="applySuggestion(tag)"
           @mouseenter="activeSuggestionIndex = index"
         >
           <span class="tag-suggest-copy">
-            <strong>{{ tag.zhLabel || displayTag(tag.canonicalTag) }}</strong>
-            <small>{{ displayTag(tag.canonicalTag) }}</small>
+            <strong>{{ tag.cn || tag.label.value }}</strong>
+            <small>{{ tag.label.value }}</small>
           </span>
-          <ArchiveIcon v-if="pb.manualTags.has(tag.canonicalTag)" name="success" class="tag-suggest-check" />
+          <ArchiveIcon v-if="pb.manualTags.has(tag.en)" name="success" class="tag-suggest-check" />
         </li>
       </ul>
     </div>
-    <small class="tag-entry-hint">支持逗号、顿号或换行分隔，按回车添加；方向键可挑选词库建议。</small>
+    <div role="status" class="tag-entry-hint" v-if="feedback.length">
+      {{ feedback.at(-1) }}
+      <details v-if="feedback.length > 1">
+        <summary>查看替换记录</summary>
+        <div v-for="(line, index) in feedback.slice(0, -1)" :key="index">{{ line }}</div>
+      </details>
     </div>
-    <div v-if="pb.manualTags.size" class="manual-tags">
-      <StudioTooltip v-for="tag in pb.manualTags" :key="tag" :content="tagMeaning(tag)">
-        <span class="manual-tag" :data-weight-tier="isMoss ? 'normal' : tagWeightTier(tag)">
+    <small v-else class="tag-entry-hint">支持逗号、顿号或换行分隔，按回车添加；方向键可挑选词库建议。</small>
+    </div>
+    <div v-if="pb.manualTags.size" class="manual-tags" :class="{ 'manual-tags-long': manualRows.length > 48 }">
+        <span v-for="{ tag, meaning, label } in manualRows" :key="tag" :data-tag-hint="meaning" class="manual-tag" :data-weight-tier="isMoss ? 'normal' : tagWeightTier(tag)">
           <span class="manual-tag-text">
             <span class="manual-tag-en">{{ displayTag(tag) }}</span>
-            <span v-if="tagLabel(tag)" class="manual-tag-cn">{{ tagLabel(tag) }}</span>
+            <span v-if="label" class="manual-tag-cn">{{ label }}</span>
             <span v-if="isSuppressed(tag)" class="manual-tag-cn">暂不生效</span>
           </span>
           <button type="button" class="btn btn-quiet btn-sm btn-icon" :aria-label="'移除词条 ' + tag" @click="removeTag(tag, $event)"><ArchiveIcon name="close" /></button>
         </span>
-      </StudioTooltip>
     </div>
     <p v-if="pb.isPopular" class="popular-tags-note">热门角色不加载宁宁/夏目 LoRA 控制词；词库中的词条可用于专家模式微调。</p>
     </section>
@@ -119,14 +123,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onScopeDispose, useId, watch } from 'vue'
+import { ref, computed, useId, watch } from 'vue'
+import { useBrowseSearch } from '@/composables/useBrowseSearch'
 import { useIntersectionObserver } from '@vueuse/core'
-import { lookupKey, type PromptTagEntry, type PromptTagSource } from '@/utils/promptTagDictionary'
+import { lookupKey, type PromptTagSource as TagEntry } from '@/utils/promptTagDictionary'
 import { formatPromptForEngine, type DrawCapabilities, type ModelProfile } from '@/utils/promptPolicy'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { usePromptTagTools } from '@/composables/prompt/usePromptTagTools'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import TagListTooltip from './TagListTooltip.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import DirectorOutfitLibrary from '@/components/director/DirectorOutfitLibrary.vue'
@@ -139,14 +144,7 @@ import {
 } from '@/composables/scene/useDirectorCatalog'
 import '@/assets/css/director/components/DirectorTagWorkbench.css'
 
-type TagEntry = PromptTagSource
-
-interface IndexedTagEntry extends TagEntry {
-  _entry: PromptTagEntry
-  _meaning: string
-  _searchKeys: string[]
-}
-
+const workbench = ref<HTMLElement | null>(null)
 const pb = usePromptBuilderStore()
 const props = defineProps<{ promptFormat: DrawCapabilities['promptFormat'] | 'moss-layout'; modelProfile: ModelProfile | null }>()
 const isAnima = computed(() => props.promptFormat === 'anima-tags')
@@ -159,32 +157,19 @@ function displayTag(tag: string): string {
   return isAnima.value ? formatPromptForEngine(tag, 'anima', props.modelProfile?.exact_tokens || [], props.modelProfile?.exact_prefixes || []) : tag
 }
 const { tagMeaning, tagLabel, tagWeightTier, addTag } = usePromptTagTools(pb)
-const dictionaryTags = computed<IndexedTagEntry[]>(() => pb.tagDictionary.entries.map(tag => {
+const manualRows = computed(() => Array.from(pb.manualTags, tag => {
+  const meaning = tagMeaning(tag)
+  return { tag, meaning, label: tagLabel(tag, meaning) }
+}))
+const dictionaryTags = computed(() => pb.tagDictionary.entries.map(tag => {
   const meaning = tag.zhLabel || tag.canonicalTag.replace(/_/g, ' ')
-  const searchKeys = [tag.canonicalTag, tag.zhLabel || '', ...tag.aliases, tag.description || '', meaning].map(lookupKey)
+  const searchKeys = [tag.canonicalTag, tag.zhLabel, ...tag.aliases, tag.description].map(lookupKey)
   return {
     en: tag.canonicalTag, cn: tag.zhLabel, cat: tag.category, desc: tag.description,
     aliases: tag.aliases, source: tag.source, verification: tag.verification,
-    _entry: tag, _meaning: meaning, _searchKeys: searchKeys,
+    meaning, searchKeys, label: computed(() => displayTag(tag.canonicalTag)),
   }
 }))
-const displayLabelMap = computed(() => {
-  const map = new Map<string, string>()
-  const format = props.promptFormat
-  const exactTokens = props.modelProfile?.exact_tokens || []
-  const exactPrefixes = props.modelProfile?.exact_prefixes || []
-  const moss = format === 'moss-layout'
-  const anima = format === 'anima-tags'
-  for (const tag of dictionaryTags.value) {
-    if (moss) map.set(tag.en, tag.en.replace(/^\((.*):\s*-?\d+(?:\.\d+)?\)$/, '$1').replace(/_/g, ' '))
-    else if (anima) map.set(tag.en, formatPromptForEngine(tag.en, 'anima', exactTokens, exactPrefixes))
-    else map.set(tag.en, tag.en)
-  }
-  return map
-})
-function displayTagCached(tag: string): string {
-  return displayLabelMap.value.get(tag) ?? displayTag(tag)
-}
 const verifiedTagCount = computed(() => dictionaryTags.value.filter(tag => tag.source === 'gelbooru' && tag.verification?.canonicalTag === tag.en).length)
 const gelbooruDictionary = computed(() => verifiedTagCount.value > 0 && dictionaryTags.value.every(tag =>
   tag.source === 'huiyu/lora' || tag.source === 'gelbooru' && tag.verification?.canonicalTag === tag.en))
@@ -195,27 +180,10 @@ function tagDescription(tag: TagEntry): string {
     : tag.source === 'huiyu/lora' ? `${meaning}\n项目 LoRA 控制词` : meaning
 }
 
-const tagSearch = ref('')
-const debouncedTagSearch = ref('')
-let tagSearchTimer: ReturnType<typeof setTimeout> | undefined
-watch(tagSearch, value => {
-  if (tagSearchTimer !== undefined) {
-    clearTimeout(tagSearchTimer)
-    tagSearchTimer = undefined
-  }
-  if (!value.trim()) {
-    debouncedTagSearch.value = value
-    return
-  }
-  tagSearchTimer = setTimeout(() => {
-    tagSearchTimer = undefined
-    debouncedTagSearch.value = value
-  }, 100)
-})
-onScopeDispose(() => {
-  if (tagSearchTimer !== undefined) clearTimeout(tagSearchTimer)
-})
+const { query: tagSearch, settledQuery: debouncedTagSearch } = useBrowseSearch('', 100)
 const tagInputText = ref('')
+const feedback = ref<string[]>([])
+watch([tagInputText, () => pb.manualTags], () => { feedback.value = [] }, { flush: 'sync' })
 const tagInput = ref<HTMLInputElement | null>(null)
 const suggestListboxId = useId()
 const suggestFocused = ref(false)
@@ -238,13 +206,18 @@ function removeTag(tag: string, event: MouseEvent) {
   if (event.currentTarget === document.activeElement) focusTagInput()
   pb.toggleManualTag(tag)
 }
+type IndexedTag = (typeof dictionaryTags.value)[number]
+function tagMatcher(query: string) {
+  const words = query.trim().split(/\s+/).filter(Boolean).map(lookupKey)
+  return (tag: IndexedTag) => words.every(word => tag.searchKeys.some(key => key.includes(word)))
+}
 const inputSuggestions = computed(() => {
-  const query = tagInputText.value.trim(), suggestions: PromptTagEntry[] = []
+  const query = tagInputText.value.trim(), suggestions: IndexedTag[] = []
   if (!query || /[,，、\r\n]/.test(tagInputText.value)) return suggestions
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean).map(lookupKey)
+  const matches = tagMatcher(query)
   for (const tag of dictionaryTags.value) {
     if (isMoss.value && tag.source === 'huiyu/lora') continue
-    if (words.every(word => tag._searchKeys.some(field => field.includes(word)))) suggestions.push(tag._entry)
+    if (matches(tag)) suggestions.push(tag)
     if (suggestions.length === 12) break
   }
   return suggestions
@@ -262,9 +235,8 @@ watch(tagInputText, () => {
 const tagCategory = ref('all')
 const isOutfitLibrary = computed(() => tagCategory.value === 'Clothing')
 
-function applySuggestion(tag: PromptTagEntry) {
-  const outcome = pb.addManualTag(tag.canonicalTag)
-  if (outcome === 'duplicate') pb.flash(`词条「${tag.zhLabel || displayTag(tag.canonicalTag)}」已存在`)
+function applySuggestion(tag: IndexedTag) {
+  if (pb.addManualTag(tag.en) === 'duplicate') pb.flash(`词条「${tag.cn || tag.label.value}」已存在`)
   tagInputText.value = ''
   activeSuggestionIndex.value = -1
   suggestDismissed.value = false
@@ -278,18 +250,11 @@ function onTagBlur() {
 
 function onTagKeydown(event: KeyboardEvent) {
   if (event.isComposing || event.keyCode === 229) return
-  if (event.key === 'ArrowDown' && inputSuggestions.value.length) {
+  if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && inputSuggestions.value.length) {
     event.preventDefault()
     suggestDismissed.value = false
-    activeSuggestionIndex.value = (activeSuggestionIndex.value + 1) % inputSuggestions.value.length
-    return
-  }
-  if (event.key === 'ArrowUp' && inputSuggestions.value.length) {
-    event.preventDefault()
-    suggestDismissed.value = false
-    activeSuggestionIndex.value = activeSuggestionIndex.value <= 0
-      ? inputSuggestions.value.length - 1
-      : activeSuggestionIndex.value - 1
+    const index = activeSuggestionIndex.value, count = inputSuggestions.value.length
+    activeSuggestionIndex.value = event.key === 'ArrowDown' ? (index + 1) % count : index <= 0 ? count - 1 : index - 1
     return
   }
   if (event.key === 'Escape' && suggestionsVisible.value) {
@@ -301,15 +266,12 @@ function onTagKeydown(event: KeyboardEvent) {
   }
   if (event.key === 'Enter') {
     event.preventDefault()
-    if (suggestionsVisible.value && activeSuggestionIndex.value >= 0) {
-      const picked = inputSuggestions.value[activeSuggestionIndex.value]
-      if (picked) {
-        applySuggestion(picked)
-        return
-      }
-    }
-    addTag(event)
+    const picked = suggestionsVisible.value && inputSuggestions.value[activeSuggestionIndex.value]
+    if (picked) return applySuggestion(picked)
+    const messages: string[] = []
+    addTag(event, message => { messages.push(message) })
     tagInputText.value = ''
+    feedback.value = messages
     activeSuggestionIndex.value = -1
   }
 }
@@ -361,21 +323,23 @@ watch([tagSearch, tagCategory], () => {
 })
 
 const matchedTags = computed(() => {
-  const q = debouncedTagSearch.value.trim()
-  const words = q ? q.toLowerCase().split(/\s+/).filter(Boolean).map(lookupKey) : []
-  return tagCatalog.value.filter(tag => (tagCategory.value === 'all' || categoryForTag(tag) === tagCategory.value)
-    && (!words.length || words.every(word => tag._searchKeys.some(field => field.includes(word)))))
+  const category = tagCategory.value, query = debouncedTagSearch.value.trim()
+  if (category === 'all' && !query) return tagCatalog.value
+  const matches = tagMatcher(query)
+  return tagCatalog.value.filter(tag => (category === 'all' || categoryForTag(tag) === category) && matches(tag))
 })
 
 const visibleTags = computed(() => {
   // Selection changes only reorder the visible slice; they never repeat the search.
-  const selected: IndexedTagEntry[] = [], others: IndexedTagEntry[] = []
-  for (const tag of matchedTags.value) {
-    if (pb.manualTags.has(tag.en)) selected.push(tag)
-    else if (others.length < tagLimit.value) others.push(tag)
-    if (selected.length === tagLimit.value) break
+  const manual = pb.manualTags, limit = tagLimit.value, tags = matchedTags.value
+  if (!manual.size) return tags.slice(0, limit)
+  const selected: IndexedTag[] = [], others: IndexedTag[] = []
+  for (const tag of tags) {
+    if (manual.has(tag.en)) selected.push(tag)
+    else if (others.length < limit) others.push(tag)
+    if (selected.length === limit || (selected.length === manual.size && selected.length + others.length >= limit)) break
   }
-  return [...selected, ...others].slice(0, tagLimit.value)
+  return selected.concat(others.slice(0, limit - selected.length))
 })
 
 /** The rest remains reachable through the incremental display control. */

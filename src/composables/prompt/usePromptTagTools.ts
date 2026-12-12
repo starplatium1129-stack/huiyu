@@ -1,40 +1,78 @@
 import { createPromptTagDictionary, type PromptTagSource } from '@/utils/promptTagDictionary'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, type Ref } from 'vue'
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
-import { mutualGroupWithCategory } from '@/utils/promptPolicy'
+import type { DraftOutfitOverride, DraftReferenceInput } from '@/types/prompt'
+import { mutualGroupWithCategory, normalizeKey } from '@/utils/promptPolicy'
+import { cloneReferenceInput } from '@/utils/promptBuilderPersistence'
 import { wardrobeTokens } from '@/utils/wardrobeContent'
 import { everyNonEmpty } from '@/utils/concurrencyContract'
 
 /** All import paths (typing, random, WD14, drafts and Remix) share this state. */
-export function usePromptTags(catalog: () => readonly PromptTagSource[], flash: (message: string) => void) {
+export function usePromptTags(catalog: () => readonly PromptTagSource[], flash: (message: string) => void,
+  reference: Ref<DraftReferenceInput | null>, outfit: Ref<DraftOutfitOverride | null>) {
   const manualTags = ref(new Set<string>())
   const tagDictionary = computed(() => createPromptTagDictionary(catalog()))
-  watch([() => [...manualTags.value], tagDictionary], () => {
-    const next = new Set([...manualTags.value].map(tagDictionary.value.canonicalize).filter(Boolean))
-    if (next.size !== manualTags.value.size || [...next].some(tag => !manualTags.value.has(tag))) manualTags.value = next
+  watch([() => [...manualTags.value], tagDictionary], ([tags, { canonicalize }]) => {
+    const next = new Set(tags.map(canonicalize).filter(Boolean))
+    if (next.size !== tags.length || tags.some(tag => !next.has(tag))) { manualTags.value = next; return }
+    if (!reference.value) return
+    const current = new Set(tags.map(normalizeKey))
+    reference.value = cloneReferenceInput({
+      ...reference.value,
+      tags: reference.value.tags.map(canonicalize).filter(tag => current.has(normalizeKey(tag))),
+      characterTokens: reference.value.characterTokens?.map(canonicalize),
+      copyrightTokens: reference.value.copyrightTokens?.map(canonicalize),
+    })
   }, { flush: 'sync' })
 
-  function addManualTag(input: string): 'added' | 'replaced' | 'duplicate' {
-    const tag = tagDictionary.value.canonicalize(input)
+  // Resolve in input order, then publish once. Re-pasting an existing tag unmutes
+  // it, but only an actual edit takes ownership away from the reference image.
+  function edit(inputs: readonly string[], toggle = false, report = flash) {
+    const { canonicalize } = tagDictionary.value
+    const unmute = outfit.value?.suppressedTags?.length ? new Set<string>() : null
+    const claimed = reference.value ? new Set<string>() : null
     const next = new Set(manualTags.value)
-    if (!tag || next.has(tag)) return 'duplicate'
-    const incoming = mutualGroupWithCategory(tag)
-    const replaced = incoming ? [...next].filter(candidate => {
-      const existing = mutualGroupWithCategory(candidate)
-      return existing?.category === incoming.category && existing.group !== incoming.group
-    }) : []
-    replaced.forEach(candidate => next.delete(candidate))
-    next.add(tag)
-    manualTags.value = next
-    if (replaced.length) flash(`已用「${tag}」替换冲突词条「${replaced.join('、')}」`)
-    return replaced.length ? 'replaced' : 'added'
+    let added = 0, replaced = 0
+    for (const input of inputs) {
+      const tag = canonicalize(input)
+      unmute?.add(normalizeKey(tag))
+      if (!tag || (!toggle && next.has(tag))) continue
+      claimed?.add(normalizeKey(tag))
+      if (toggle && next.delete(tag)) continue
+      const incoming = mutualGroupWithCategory(tag)
+      if (incoming) {
+        const conflicts: string[] = []
+        for (const candidate of next) {
+          const hit = mutualGroupWithCategory(candidate)
+          if (hit?.category === incoming.category && hit.group !== incoming.group) {
+            conflicts.push(candidate)
+            next.delete(candidate)
+          }
+        }
+        if (conflicts.length) {
+          replaced++
+          report(`已用「${tag}」替换冲突词条「${conflicts.join('、')}」`)
+        }
+      }
+      next.add(tag)
+      added++
+    }
+    if (unmute && outfit.value?.suppressedTags) {
+      const suppressedTags = outfit.value.suppressedTags.filter(tag => !unmute.has(normalizeKey(tag)))
+      if (suppressedTags.length !== outfit.value.suppressedTags.length) outfit.value = { ...outfit.value, suppressedTags }
+    }
+    if (added || next.size !== manualTags.value.size) manualTags.value = next
+    if (claimed?.size && reference.value) reference.value = cloneReferenceInput(reference.value,
+      reference.value.tags.filter(tag => !claimed.has(normalizeKey(canonicalize(tag)))))
+    return { added, replaced, dup: inputs.length - added }
   }
-  function toggleManualTag(input: string) {
-    const tag = tagDictionary.value.canonicalize(input)
-    if (!manualTags.value.has(tag)) { addManualTag(tag); return }
-    manualTags.value = new Set([...manualTags.value].filter(value => value !== tag))
+  function addManualTag(input: string) {
+    const { replaced, added } = edit([input])
+    return replaced ? 'replaced' : added ? 'added' : 'duplicate'
   }
-  return { manualTags, tagDictionary, addManualTag, toggleManualTag }
+  const addManualTags = (inputs: readonly string[], report?: (message: string) => void) => edit(inputs, false, report)
+  function toggleManualTag(input: string) { edit([input], true) }
+  return { manualTags, tagDictionary, addManualTag, addManualTags, toggleManualTag }
 }
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
@@ -68,15 +106,14 @@ export function usePromptTagTools(pb: PromptBuilderStore) {
   }
 
   /** chip 里的中文释义；完全未知的词条不占位（字典未就绪时同样不占位） */
-  function tagLabel(tag: string): string {
-    const meaning = tagMeaning(tag)
+  function tagLabel(tag: string, meaning = tagMeaning(tag)): string {
     if (!/[\u4e00-\u9fa5]/.test(meaning)) return ''
     return meaning
   }
 
   // replaced 可能是被替换的旧服装族；提示始终描述当前 tokens，展示不回写生成词条。
   const outfitOverrideLabel = computed(() => {
-    const labels = (pb.outfitOverride?.tokens ?? []).map(tagLabel).filter(label => label && !/[a-z_]/i.test(label))
+    const labels = (pb.outfitOverride?.tokens ?? []).map(tag => tagLabel(tag)).filter(label => label && !/[a-z_]/i.test(label))
     return pb.outfitOverride?.label || [...new Set(labels)].slice(0, 3).join('、') || '新服装'
   })
 
@@ -104,32 +141,21 @@ export function usePromptTagTools(pb: PromptBuilderStore) {
    * ② 支持已登记别名解析（dof、jk、qipao），不推断站点间的同义词。
    * ③ 用幂等 add 而非 toggle：输入已有词条不再把它删掉。
    */
-  function addTag(e: Event) {
+  function addTag(e: Event, report = pb.flash) {
     if ((e as KeyboardEvent).isComposing || (e as KeyboardEvent).keyCode === 229) return
     const input = e.target as HTMLInputElement
-    const parts = input.value
-      .split(/[,，、\r\n]+/)
-      .map(s => s.trim())
-      .filter(Boolean)
+    const parts = input.value.split(/[,，、\r\n]+/).map(s => s.trim()).filter(Boolean)
     if (!parts.length) return
-    let added = 0
-    let dup = 0
-    let replaced = 0
-    for (const tag of parts) {
-      const resolved = pb.tagDictionary.canonicalize(tag)
-      const canonicalTag = resolved === tag && /^[\w\s-]+$/.test(tag) && tag !== 'BREAK'
+    const { canonicalize } = pb.tagDictionary
+    const { added, dup, replaced } = pb.addManualTags(parts.map(tag => {
+      const resolved = canonicalize(tag)
+      return resolved === tag && /^[\w\s-]+$/.test(tag) && tag !== 'BREAK'
         ? tag.replace(/\s+/g, '_').toLowerCase() : resolved
-      const outcome = pb.addManualTag(canonicalTag)
-      if (outcome === 'duplicate') dup++
-      else {
-        added++
-        if (outcome === 'replaced') replaced++
-      }
-    }
+    }), report)
     input.value = ''
-    if (replaced && parts.length > 1) pb.flash(`已处理 ${parts.length} 个输入，其中 ${replaced} 项替换了冲突词条，跳过重复 ${dup} 项；当前共 ${pb.manualTags.size} 个词条`)
-    else if (dup) pb.flash(`已添加 ${added} 个，跳过 ${dup} 个已存在`)
-    else if (added > 1) pb.flash(`已添加 ${added} 个词条`)
+    if (replaced && parts.length > 1) report(`已处理 ${parts.length} 个输入，其中 ${replaced} 项替换了冲突词条，跳过重复 ${dup} 项；当前共 ${pb.manualTags.size} 个词条`)
+    else if (dup) report(`已添加 ${added} 个，跳过 ${dup} 个已存在`)
+    else if (added > 1) report(`已添加 ${added} 个词条`)
   }
 
   function toggleOutfitBundle(tags: string[]) {
@@ -152,9 +178,8 @@ export function usePromptTagTools(pb: PromptBuilderStore) {
       else next.add(tag)
     })
     pb.manualTags = next
-    // Claim reference overlaps only after the atomic bundle update: these adds
-    // are duplicates, so they release ownership without per-tag conflicts.
-    if (!selected) tags.forEach(tag => pb.addManualTag(tag))
+    // Re-adding existing tags only unmutes them and preserves reference ownership.
+    if (!selected && pb.outfitOverride?.suppressedTags?.length) pb.addManualTags(tags)
   }
 
   return { addTag, tagMeaning, tagLabel, outfitOverrideLabel, tagWeightTier, toggleOutfitBundle }

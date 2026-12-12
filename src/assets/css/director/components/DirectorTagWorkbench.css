@@ -10,6 +10,19 @@
 .pb .clear-tags-btn:hover { color:var(--danger-text); }
 .pb .manual-tags { display:flex; flex-wrap:wrap; align-items:start; gap:var(--s-1); min-height:var(--control-height-sm); margin-bottom:var(--s-2); padding:var(--s-2); border:1px dashed var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
 .pb .manual-tag { display:inline-flex; align-items:center; gap:var(--s-1); min-width:0; max-width:100%; padding:2px; border:1px solid var(--border-strong); border-radius:var(--r-md); background:var(--bg-elevated); color:var(--text-primary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-sans); transition:border-color var(--motion-hover),background var(--motion-hover); }
+/* A stable track width keeps wrapped tags in order as offscreen content
+   becomes visible. All controls stay in the DOM for search and keyboard use. */
+@supports (content-visibility:auto) {
+  .pb .manual-tags-long {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,184px),1fr));
+  }
+  .pb .manual-tags-long > .manual-tag {
+    justify-content:space-between;
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto var(--control-height-sm);
+  }
+}
 .pb .manual-tag[data-weight-tier="boost"] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); box-shadow:0 0 8px color-mix(in srgb,var(--accent) 24%,transparent); }
 .pb .manual-tag[data-weight-tier="strong-boost"] { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 30%,var(--bg-surface)); box-shadow:0 0 12px color-mix(in srgb,var(--accent) 55%,transparent),inset 0 1px 0 var(--glass-specular); }
 .pb .manual-tag[data-weight-tier="reduce"] { border-color:color-mix(in srgb,var(--info-text) 32%,var(--border-soft)); background:color-mix(in srgb,var(--info) 8%,var(--bg-surface)); color:var(--info-text); }
