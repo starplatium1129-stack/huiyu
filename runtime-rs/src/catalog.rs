@@ -6,4 +6,4 @@ pub(crate) use huiyu_catalog::catalog::{
     ProjectionCache, Query, Reader, prompt_policy,
 };
 pub(crate) use cli::run as cli;
-pub(crate) use http::router;
+pub(crate) use http::{fixture_routes, router};
