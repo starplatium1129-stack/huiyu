@@ -40,6 +40,13 @@ pub(super) fn run(
 
     while let Some(work) = receiver.blocking_recv() {
         match work {
+            Work::DiskConversion(prepared) => {
+                if closing.is_empty() {
+                    context.cancel = Arc::new(AtomicBool::new(false));
+                    prepared.commit(&mut context);
+                }
+                else { let _ = prepared.reply.send(Err(unavailable())); }
+            }
             Work::MigrationVerified(id, result) => {
                 migration::verification::finish(&mut context, id, result);
             }

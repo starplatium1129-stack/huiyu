@@ -14,6 +14,7 @@ mod setup_download;
 mod setup_environment;
 use setup::setup_http;
 mod setup_verify;
+pub(crate) mod storage_diagnostics;
 mod voice_profiles;
 
 mod tunnel;
