@@ -3,15 +3,23 @@ import { computed, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
 import {
   mangaManifest, type MangaJob, type MangaLinePolarity, fetchMangaTaskResult, mangaLineIndex,
 } from '@/api/mangaApi'
+import { grayLinePixels } from '@/workers/imagePixels'
 import { downloadDrawingPng, inspectDrawingImage, type DrawingImage } from '../../utils/drawingImage'
 import { blobArtworkResult } from '../tasks/taskArtwork'
 import type { ArtworkRecord } from '@/types/artwork'
 import { createImageTaskArchiver } from '@/composables/tasks/useImageTaskSession'
 
 /** Local import preview only. Raw bytes and polarity are sent separately to the native worker. */
-async function previewMangaLines(image: DrawingImage, polarity: MangaLinePolarity): Promise<Blob> {
+async function previewMangaLines(image: DrawingImage, polarity: MangaLinePolarity, signal: AbortSignal): Promise<Blob> {
+  const inverted = polarity !== 'black-on-white'
+  const processed = await import('@/workers/offscreenImages').then(worker => worker.runOffscreenImage({
+    kind:'line-preview', blob:image.blob, width:image.width, height:image.height, inverted,
+  }, signal)).catch(() => null)
+  signal.throwIfAborted()
+  if (processed) return processed.blob
   const bitmap = await createImageBitmap(image.blob)
   try {
+    signal.throwIfAborted()
     const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('无法预览导入线稿，请重新打开窗口')
@@ -78,7 +86,7 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
       if (Math.max(image.width, image.height) > mangaManifest.maxInputSide || image.width * image.height > mangaManifest.maxInputPixels)
         throw new Error('线稿宽高不得超过 4096，总像素不超过 2097152；请先缩小后再导入')
       const selectedPolarity = polarity.value
-      const blob = await previewMangaLines(image, selectedPolarity)
+      const blob = await previewMangaLines(image, selectedPolarity, options.signal)
       options.checkInput(); if (current !== sequence) return false
       imported.value = image; inputBlob.value = blob; preparedPolarity.value = selectedPolarity
       inputResult.value = mangaLineResult(blob, {id:`import-${crypto.randomUUID()}`, width:image.width, height:image.height, name:image.name,

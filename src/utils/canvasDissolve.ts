@@ -1,4 +1,5 @@
 import { startCanvasTextureParticles } from './canvasTextureParticles'
+import { startWorkerTextureClear } from './workerTextureClear'
 import { registerParticleFrame } from './particleScheduler'
 
 const CANVAS_DURATION = 1480
@@ -41,6 +42,9 @@ function sizeBacking(canvas: HTMLCanvasElement, width: number, height: number, m
 export function startCanvasDissolve(image: HTMLImageElement, host: HTMLElement, profile: 'canvas' | 'thumbnail' = 'canvas',
   lifecycle?: { onHandoff?: () => void; onComplete?: () => void }): (() => void) | null {
   if (profile === 'canvas') {
+    const offscreen = startWorkerTextureClear(image, host, lifecycle,
+      handoff => startCanvasTextureParticles(image, host, handoff)?.stop ?? null)
+    if (offscreen) return offscreen
     const gpu = startCanvasTextureParticles(image, host, { ...lifecycle })
     if (gpu) return gpu.stop
   }

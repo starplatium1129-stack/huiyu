@@ -186,7 +186,7 @@ export function useGalleryCardPreviews(options: CardPreviewOptions) {
       // Show the card first, then persist its small thumbnail from the reduced
       // preview. This avoids decoding the full original a second time.
       if (!thumbnail && item.image_id && thumbnailSource) {
-        thumbnail = await blobThumbDataUrl(thumbnailSource)
+        thumbnail = await blobThumbDataUrl(thumbnailSource, 560, .82, signal)
         if (!current()) return
         if (thumbnail) {
           brokenThumbnails.delete(item.id)

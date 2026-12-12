@@ -1,6 +1,5 @@
 export { thumbKey } from './storageKeys.ts'
-
-
+import type { CardPreviewImage } from '../workers/imageWorkerProtocol.ts'
 
 /** 作品册缩略图：从已解码图片或 Blob 降采样成 JPEG dataURL（KV 缓存用）。 */
 
@@ -102,7 +101,11 @@ async function canvasThumb(
     canvas.width = canvas.height = 0
   }
   if (!blob) return ''
-  return await new Promise<string>(resolve => {
+  return readThumbDataUrl(blob)
+}
+
+function readThumbDataUrl(blob: Blob): Promise<string> {
+  return new Promise<string>(resolve => {
     const reader = new FileReader()
     const finish = (value: string) => {
       reader.onload = reader.onerror = reader.onabort = null
@@ -123,12 +126,17 @@ export async function jpegThumbDataUrl(img: HTMLImageElement, maxWidth = 560, qu
 }
 
 /** 从 Blob 解码并出缩略图；失败返回 ''（调用方忽略即可）。 */
-export async function blobThumbDataUrl(blob: Blob, maxWidth = 560, quality = 0.82): Promise<string> {
+export async function blobThumbDataUrl(blob: Blob, maxWidth = 560, quality = 0.82, signal?: AbortSignal): Promise<string> {
   if (decoding >= 2) return ''
   decoding++
   try {
     if (!await withinImageDecodeBudget(blob)) return ''
-    return await decodeThumb(blob, maxWidth, quality)
+    signal?.throwIfAborted()
+    const thumbnail = await import('../workers/offscreenImages.ts').then(worker => worker.runOffscreenImage({
+      kind:'thumbnail', blob, width:maxWidth, quality, format:'image/jpeg',
+    }, signal)).catch(() => null)
+    signal?.throwIfAborted()
+    return thumbnail ? await readThumbDataUrl(thumbnail.blob) : await decodeThumb(blob, maxWidth, quality)
   } catch { return '' }
   finally { decoding-- }
 }
@@ -163,12 +171,6 @@ async function decodeThumb(blob: Blob, maxWidth: number, quality: number): Promi
     img.onerror = () => { resolve(''); cleanup() }
     img.src = url
   })
-}
-
-interface CardPreviewImage {
-  blob: Blob
-  width: number
-  height: number
 }
 
 let previewDecodes = 0
@@ -207,6 +209,11 @@ export async function cardPreviewImage(blob: Blob, width: number, signal: AbortS
     const size = await imageSizeWithinDecodeBudget(blob)
     signal.throwIfAborted()
     if (!size) return null
+    const workerPreview = await import('../workers/offscreenImages.ts').then(worker => worker.runOffscreenImage({
+      kind:'thumbnail', blob, width, quality:.95, format:'image/webp', resizeDecode: Math.min(size.width, size.height) > width,
+    }, signal)).catch(() => null)
+    signal.throwIfAborted()
+    if (workerPreview) return workerPreview
     try {
       let bitmap: ImageBitmap | undefined
       // Either header edge can become the displayed width after EXIF rotation.

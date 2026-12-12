@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { Manifest } from 'vite';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
+import { firstScreenDependencyViolations, type ChunkHeavyPackages } from './first-screen-deps.ts';
 
 interface PageMapping { route: string; sources: string[]; unknown: string[] }
 
@@ -247,6 +248,7 @@ function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options:
     pages?: ReturnType<typeof pageBundleReport>;
     pageMeasurement?: { mode: string; unit: string; scope: string; manifestSha256: string; routerSha256: string };
     entryClosureJavaScript?: number;
+    firstScreen?: { javascript: number; files: string[]; excludedHeavyPackages: true };
   } = evaluateManifest(manifest, entry.key, sizeOf);
   const routerSource = fs.readFileSync(path.resolve(import.meta.dirname, '../../src/router/index.ts'), 'utf8');
   result.pages = pageBundleReport(manifest, readPageMappings(routerSource), sizeOf);
@@ -256,6 +258,17 @@ function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options:
     manifestSha256: createHash('sha256').update(fs.readFileSync(manifestPath)).digest('hex'),
     routerSha256: createHash('sha256').update(routerSource).digest('hex'),
   };
+  const homepage = result.pages.find(page => page.route === '/');
+  if (homepage?.pageJavaScript == null || homepage.status !== 'measured') {
+    throw new Error(`Homepage static closure could not be verified: ${homepage?.unknown.join(', ') ?? 'missing home route'}`);
+  }
+  const moduleInventoryPath = path.join(distDir, '.vite', 'first-screen-deps.json');
+  if (!fs.existsSync(moduleInventoryPath)) throw new Error(`Vite bundled-module inventory missing: ${moduleInventoryPath}`);
+  const inventory: ChunkHeavyPackages = JSON.parse(fs.readFileSync(moduleInventoryPath, 'utf8'));
+  const dependencyViolations = firstScreenDependencyViolations(homepage.javascriptFiles, inventory);
+  if (dependencyViolations.length) throw new Error(`Homepage lazy dependency boundary violated:\n${dependencyViolations.join('\n')}`);
+  result.firstScreen = { javascript: homepage.pageJavaScript, files: homepage.javascriptFiles, excludedHeavyPackages: true };
+
   if (result.routes.length < 12) {
     throw new Error(`Expected at least 12 lazy route chunks, found ${result.routes.length}`);
   }
@@ -307,6 +320,7 @@ function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options:
       + `entry CSS ${kib(entryCssBytes)} / ${kib(DEFAULT_BUDGETS.entryCss)}`,
     );
     const measured = result.pages.filter((page): page is typeof page & { pageJavaScript: number } => page.status === 'measured').sort((a, b) => b.pageJavaScript - a.pageJavaScript);
+    console.log(`Homepage static JS: ${kib(homepage.pageJavaScript)} across ${homepage.javascriptFiles.length} chunks; heavy packages verified lazy`);
     console.log(`Page JS union (report only): ${measured.length}/${result.pages.length} resolved; `
       + measured.slice(0, 3).map(page => `${page.route} ${kib(page.pageJavaScript)}`).join('; '));
     for (const page of result.pages.filter(page => page.status === 'unknown')) {
