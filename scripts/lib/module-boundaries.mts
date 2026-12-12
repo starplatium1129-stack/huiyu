@@ -40,6 +40,23 @@ export function boundaryViolation(filename: string, specifier: string, typeOnly 
     || application && (/^src\/platform\//.test(target) || target.startsWith('node:') || isBuiltin(target)))) {
     return 'Pure domain modules use data contracts and ports, never UI, state or platform implementations.'
   }
+  if (source.startsWith('src/api/') && /^src\/(?:views|components|composables)\//.test(target)) {
+    return 'API modules consume shared contracts from types/ instead of page or composable definitions.'
+  }
+  if (source.startsWith('src/api/tasks/') && /^src\/api\/runtimeTasks(?:\.|$)/.test(target)) {
+    return 'Task internals import sibling modules directly to prevent cycles through the public entry point.'
+  }
+  const feature = /^src\/composables\/(?:chat|gallery|video|generation|prompt|live2d)\//.test(source)
+    || /^src\/components\/(?:gallery|video)\//.test(source)
+    || /^src\/composables\/useCompanion(?:BehaviorRuntime|Affection)\.ts$/.test(source)
+    || source === 'src/stores/videoStore.ts' || source === 'src/views/HomeView.vue'
+  if (feature
+    && /^src\/platform\/web\/profileStorage(?:\.|$)/.test(target)) {
+    return 'Use a feature storage adapter for profile access, migration and write confirmation.'
+  }
+  if (source.startsWith('src/storage/') && /^src\/(?:views|components|stores|composables)\//.test(target)) {
+    return 'Storage must not depend on pages, composables or Pinia stores.'
+  }
   if (typeOnly) return null
   if (source === 'src/stores/promptBuilderStore.ts' && (/^src\/(?:storage|api|application)\//.test(target)
     || /^src\/platform\/web\/(?:imageStore|kvStore)(?:\.|$)/.test(target))) {
@@ -48,9 +65,6 @@ export function boundaryViolation(filename: string, specifier: string, typeOnly 
   if (/^src\/composables\/prompt\/usePrompt(?:Draft|SceneFilters)\.ts$/.test(source)
     && /^src\/(?:stores|storage|api|application)\//.test(target)) {
     return 'Drafts and scene filters receive explicit state; they cannot load the workbench or artwork services.'
-  }
-  if (source.startsWith('src/storage/') && /^src\/(?:views|components|stores)\//.test(target)) {
-    return 'Storage must not depend on pages or Pinia stores.'
   }
   return null
 }
