@@ -58,7 +58,6 @@ onScopeDispose(reset)
 .studio-action-link { justify-content:space-between; gap:var(--s-4); padding-inline:var(--s-4) var(--s-3); }
 /* Keep the link and focus ring stationary; only the inner arrow follows input. */
 :root .studio-action-link:is(:hover,:active) { transform:none; }
-:root[data-theme-style='terraria'] body .studio-action-link:is(:hover,:active) { transform:none; }
 .action-link-label { display:inline-flex; align-items:center; gap:var(--s-2); transition:transform var(--motion-press) var(--ease-out); }
 .action-link-label > .archive-icon { width:18px; height:18px; }
 .action-link-arrow { display:grid; place-items:center; flex:none; width:28px; height:28px; border-radius:50%; background:color-mix(in srgb,currentColor 12%,transparent); transition:transform var(--motion-control) var(--ease-out); }

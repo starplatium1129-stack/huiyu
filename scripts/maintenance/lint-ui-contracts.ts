@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'vue/compiler-sfc';
+import { parse as parseCss } from 'postcss';
 import * as sources from './style-sources.ts';
 
 export interface UiContractViolation {
@@ -73,6 +74,36 @@ export function checkNativeControls(relPath: string, source: string): UiContract
       line: lineNumber(source, baseOffset + match.index),
       detail: `Use StudioMediaPlayer instead of raw <${match[1]} controls>.`,
     });
+  }
+  return violations;
+}
+
+// Exceptions are deliberately exact (file + selector), not a file-level bypass.
+// When unavoidable pixel artwork/frame structure needs an exception, document
+// the reason here and keep ordinary color/shape/spacing in the theme tables.
+const THEME_BRANCH_EXCEPTIONS: ReadonlyMap<string, ReadonlyMap<string, string>> = new Map();
+const COMPONENT_THEME_BRANCH = /\[\s*data-(?:theme(?:-style|-palette)?|glass-material)(?=\s|[~|^$*]?=|\])/i;
+
+export function checkComponentThemeBranches(relPath: string, css: string, lineOffset = 0): UiContractViolation[] {
+  if (!/^src\/(?:components|views)\//.test(relPath)) return [];
+  const violations: UiContractViolation[] = [];
+  const permitted = THEME_BRANCH_EXCEPTIONS.get(relPath);
+  try {
+    const report = (target: string, line = 1) => {
+      const selector = target.replace(/\s+/g, ' ').trim();
+      if (!COMPONENT_THEME_BRANCH.test(selector) || permitted?.has(selector)) return;
+      violations.push({
+        rule: 'no-component-theme-branches',
+        file: relPath,
+        line: lineOffset + line,
+        detail: `Consume a semantic token instead of "${selector}". Structural exceptions require an exact selector and rationale.`,
+      });
+    };
+    const parsed = parseCss(css, { from: relPath });
+    parsed.walkRules(rule => report(rule.selector, rule.source?.start?.line));
+    parsed.walkAtRules('scope', rule => report(`@scope ${rule.params}`, rule.source?.start?.line));
+  } catch (error) {
+    violations.push({ rule: 'ui-contract-css-parse', file: relPath, line: lineOffset + 1, detail: String(error) });
   }
   return violations;
 }
@@ -260,13 +291,17 @@ export function collectUiContractViolations(rootDir = ROOT): UiContractViolation
   for (const relPath of existingFiles(sources.appCssFiles(rootDir), 'src/assets/css', 'application CSS files')) {
     violations.push(...checkCssContracts(relPath, fs.readFileSync(path.join(rootDir, relPath), 'utf8')));
   }
+  for (const relPath of sources.componentCssFiles(rootDir)) {
+    const raw = fs.readFileSync(path.join(rootDir, relPath), 'utf8');
+    violations.push(...checkCssContracts(relPath, raw), ...checkComponentThemeBranches(relPath, raw));
+  }
   for (const relPath of existingFiles(sources.sfcFiles(rootDir), 'src', 'Vue single-file components')) {
     const raw = fs.readFileSync(path.join(rootDir, relPath), 'utf8');
     violations.push(...checkNativeControls(relPath, raw));
     violations.push(...checkTailwindTemplateHygiene(relPath, raw));
     for (const styleMatch of raw.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
       const lineOffset = lineNumber(raw, styleMatch.index) - 1;
-      violations.push(...checkCssContracts(relPath, styleMatch[1], lineOffset));
+      violations.push(...checkCssContracts(relPath, styleMatch[1], lineOffset), ...checkComponentThemeBranches(relPath, styleMatch[1], lineOffset));
     }
   }
   for (const relPath of existingFiles(sources.utilityScriptFiles(rootDir), 'src', 'utility script files')) {

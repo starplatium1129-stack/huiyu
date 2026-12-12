@@ -9,6 +9,39 @@
    离线可用且不依赖 Google Fonts；这里只需声明 font-family。 */
 
 :root {
+  /* Semantic contract, v1. Prefer role-based tokens over palette literals.
+     Surface → reading faces; Frame → geometry/ornament; Border → edges;
+     Elevation → depth; Text/Accent → contrast and intent; Motion → timing;
+     Glass → material only. Theme tables override values, not component rules.
+     The CSS-wide 'initial' is an intentional fallback gate for values whose
+     final color or layout must resolve in the consumer's local scope. */
+  --surface-polaroid: var(--bg-elevated);
+  --surface-polaroid-detail: var(--bg-elevated);
+  --surface-popover-image: none;
+  --surface-popover-size: auto;
+  --surface-popover-fill: var(--bg-surface);
+  --frame-ornament-display: initial;
+  --frame-editorial-accent-content: '';
+  --frame-status-dot-radius: 50%;
+  --frame-popover-radius: var(--r-xl);
+  --frame-brand-mark: #F2A8BE;
+  --frame-brand-ink: #FFF8F4;
+  --frame-artwork-interpolation: auto;
+  --border-frame-lining: dashed;
+  --border-frame-lining-radius: calc(var(--r-lg) - 6px);
+  --border-media-dialog: var(--border-strong);
+  --border-popover: 1px solid var(--border-soft);
+  --elevation-media-dialog: inset 0 1px 0 var(--glass-highlight), var(--shadow-lg);
+  --elevation-polaroid: inset 0 1px 0 var(--glass-highlight), var(--shadow-md);
+  --elevation-popover: var(--shadow-lg);
+  --glass-action-surface: initial;
+  --glass-action-filter: var(--glass-disabled, blur(18px) saturate(180%));
+  --glass-atmosphere-display: block;
+  --glass-atmosphere-aura: 36%;
+  --glass-atmosphere-aura-secondary: 26%;
+  --glass-atmosphere-highlight: color-mix(in srgb, var(--glass-highlight) 85%, transparent);
+  --glass-atmosphere-highlight-stop: 70%;
+
   --ink-base: #0a0b0e;
   --bg-deep:       #0a0b0e;
   --bg-base:       #0e1014;
@@ -293,6 +326,16 @@
 
 /* Preserve the pixel theme's display face for Japanese ornament too. */
 :root[data-theme-style='terraria'] { --font-serif-jp:var(--font-display); }
+
+/* Contextual accent: descendants can provide character ink without resolving it
+   on :root. Only consumers explicitly opting in receive this semantic slot. */
+[data-token-accent] { --accent-contextual: var(--accent-contextual-night, var(--character-accent, var(--accent))); }
+:root[data-theme='light'] [data-token-accent] {
+  --accent-contextual: var(--accent-contextual-day, var(--character-ink, var(--accent)));
+}
+:root[data-theme-style='terraria'] [data-token-accent] {
+  --accent-contextual: var(--accent-contextual-neutral, var(--text-primary));
+}
 
 :root[data-windows-desktop]:not([data-theme-style='terraria']) {
   --font-sans:"Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;

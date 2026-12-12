@@ -508,7 +508,6 @@ watch(() => props.items.map(item => item.id), (items, previous) => { if (items.l
 :is(.art-viewer,.showcase-viewer) .gallery-orbit.is-dragging :is(.gallery-orbit-surface,.gallery-orbit-neighbor,.zoomable-image-viewer) { cursor:var(--cursor-grabbing, grabbing); }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-caption { display:grid; justify-items:center; gap:var(--s-1); min-width:0; padding-inline:var(--s-2); color:var(--text-secondary); }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-title { width:min(100%,560px); margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; color:var(--text-primary); font:600 var(--fs-body)/var(--lh-tight) var(--font-serif); }
-:root[data-theme-style='terraria'] :is(.art-viewer,.showcase-viewer) .gallery-orbit-title { font-family:var(--font-display); }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation { display:flex; align-items:center; gap:var(--s-3); width:min(100%,480px); box-sizing:border-box; padding:var(--s-1) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation span { flex:0 0 auto; font:500 var(--fs-mono-xs)/var(--lh-label) var(--font-mono); font-variant-numeric:tabular-nums; }
 :is(.art-viewer,.showcase-viewer) .gallery-orbit-navigation .gallery-orbit-slider { flex:1; min-width:0; }

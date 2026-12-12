@@ -5,6 +5,7 @@ import { applyTheme, useTheme } from './useTheme'
 import { installActionPressFeedback } from './usePressRipple'
 import { THEME_SETTING } from '@/storage/settingsRepository'
 import { terrariaDaylightRefreshMs, terrariaDaylightTheme } from '@/utils/terrariaDaylight'
+import { applyThemeTokenPack, parseThemeTokenPack, type ThemeTokenPack } from './themeTokenPack'
 
 type ThemeMode = 'system' | 'dark' | 'light' | 'daylight'
 type ThemeStyle = 'atelier' | 'terraria'
@@ -20,6 +21,8 @@ const reducedGlass = ref(false)
 const glassMode = ref<GlassMode>('light')
 const glassTint = ref(35)
 const effectiveGlassMode = ref<GlassMode>('light')
+let customTokenPack: ThemeTokenPack | null = null
+let displayedTokenPack: ThemeTokenPack | null = null
 let initialized = false
 let lastAppearance: string | null | undefined
 
@@ -28,6 +31,15 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify({ theme: themeMode.value, style: themeStyle.value, palette: themePalette.value, motion: motionMode.value, reducedGlass: reducedGlass.value, glass: glassMode.value, glassTint: glassTint.value })) } catch { /* Optional preferences must never block the workspace. */ }
 }
 function normalizedGlassTint(value: unknown) { return typeof value === 'number' && Number.isFinite(value) ? Math.round(Math.max(0, Math.min(100, value))) : 35 }
+
+function syncThemeTokenPack(root: HTMLElement) {
+  if (!customTokenPack && !displayedTokenPack) return
+  applyThemeTokenPack(root, customTokenPack, {
+    allowDecoration: root.dataset.themeStyle === 'atelier' && root.dataset.reducedGlass !== 'true',
+    reducedMotion: root.dataset.reducedMotion === 'true',
+  })
+  displayedTokenPack = customTokenPack
+}
 
 function loadThemeStyle() {
   if (themeStyle.value === 'terraria') return Promise.all([
@@ -115,6 +127,7 @@ export function initializeDesktopPreferences() {
     effectiveGlassMode.value = lowGlass ? 'light' : glassMode.value
     if (root.dataset.glassMaterial !== effectiveGlassMode.value) root.dataset.glassMaterial = effectiveGlassMode.value
     root.style.setProperty('--glass-tint', String(glassTint.value / 100))
+    syncThemeTokenPack(root)
     if (motionChanged) window.dispatchEvent(new Event('atelier:motion-preference'))
     return loadThemeStyle()
   }
@@ -152,6 +165,11 @@ export function useDesktopPreferences() {
     glassMode: readonly(glassMode), effectiveGlassMode: readonly(effectiveGlassMode), glassTint: readonly(glassTint),
     setGlassMode(value: GlassMode) { glassMode.value = value === 'liquid' ? 'liquid' : 'light' },
     setGlassTint(value: number) { glassTint.value = normalizedGlassTint(value) },
+    /** Preview a validated, optional JSON pack. No implicit persistence or import. */
+    setThemeTokenPack(input: unknown) {
+      customTokenPack = input === null ? null : parseThemeTokenPack(input)
+      if (initialized) syncThemeTokenPack(document.documentElement)
+    },
     setThemeMode(value: ThemeMode) { themeMode.value = value },
     setThemeStyle(value: ThemeStyle) { themeStyle.value = value === 'terraria' ? 'terraria' : 'atelier' },
     setThemePalette(value: ThemePalette) { themePalette.value = value === 'yozakura' ? 'yozakura' : 'default' },

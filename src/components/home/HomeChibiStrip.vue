@@ -88,6 +88,7 @@ function openLightbox(entry: ChibiPolaroidEntry, event: MouseEvent) {
 }
 
 .home-chibi-section {
+  display: var(--frame-ornament-display, block);
   margin-block: var(--s-7);
 }
 
@@ -153,12 +154,12 @@ function openLightbox(entry: ChibiPolaroidEntry, event: MouseEvent) {
   padding: var(--s-3) var(--s-3) var(--s-4);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
-  background: var(--bg-elevated);
+  background: var(--surface-polaroid);
   color: var(--text-primary);
   text-align: left;
   font: inherit;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-md);
+  box-shadow: var(--elevation-polaroid);
   transform: rotate(var(--polaroid-tilt, 0deg));
   transition: transform var(--motion-surface) var(--spring-soft), border-color var(--motion-hover) var(--ease-out);
 }
@@ -169,12 +170,6 @@ function openLightbox(entry: ChibiPolaroidEntry, event: MouseEvent) {
 
 .chibi-polaroid[data-character='natsume'] {
   --stamp-color: var(--natsume-amber);
-}
-
-:root[data-theme='light'] .chibi-polaroid {
-  background: var(--bg-surface);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-glass-md);
 }
 
 .chibi-photo-frame {
@@ -263,10 +258,6 @@ function openLightbox(entry: ChibiPolaroidEntry, event: MouseEvent) {
     transform: rotate(0deg) translateY(-4px);
     border-color: color-mix(in srgb, var(--stamp-color) 52%, var(--border-strong));
   }
-}
-
-:root[data-theme-style='terraria'] .home-chibi-section {
-  display: none;
 }
 
 @media (max-width: 960px) {

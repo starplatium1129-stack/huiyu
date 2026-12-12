@@ -1,6 +1,7 @@
 <template>
   <SwitchRoot
     class="toggle-switch"
+    data-token-accent
     :class="{ 'toggle-switch-icon-only': !hasSlotContent, 'is-pressing': pressing }"
     :data-character="character || undefined"
     :model-value="modelValue"
@@ -193,14 +194,12 @@ function onChange(value: boolean) {
 <style scoped>
 /* Adapted from Lucian #013 · MIT (c) 2026 Seokwoooo.
    Stretch the visual surface with transforms; Reka retains the switch state. */
-.toggle-switch { --toggle-press-scale:1.2; --toggle-active-track:var(--text-primary); position:relative; display:inline-flex; align-items:center; gap:var(--s-2); min-height:var(--control-height-sm); padding:0; border:0; border-radius:var(--r-sm); background:transparent; color:inherit; text-align:start; cursor:pointer; flex-shrink:0; font:inherit; line-height:1; }
+.toggle-switch { --toggle-press-scale:1.2; --toggle-active-track:var(--accent-contextual, var(--text-primary)); position:relative; display:inline-flex; align-items:center; gap:var(--s-2); min-height:var(--control-height-sm); padding:0; border:0; border-radius:var(--r-sm); background:transparent; color:inherit; text-align:start; cursor:pointer; flex-shrink:0; font:inherit; line-height:1; }
 .toggle-switch-icon-only { min-width:44px; min-height:44px; justify-content:center; }
 :root .toggle-switch:active { transform:none; }
-/* Atelier style: character-accent active track (>= 3:1 non-text contrast in dark & light); Terraria keeps original neutral ink. */
-:root:not([data-theme-style='terraria']) .toggle-switch { --toggle-active-track:var(--character-accent, var(--accent)); }
-:root[data-theme='light']:not([data-theme-style='terraria']) .toggle-switch { --toggle-active-track:var(--character-ink, var(--accent)); }
-:root:not([data-theme-style='terraria']) .toggle-switch[data-character='nene'] { --toggle-active-track:var(--nene-violet); }
-:root:not([data-theme-style='terraria']) .toggle-switch[data-character='natsume'] { --toggle-active-track:var(--natsume-amber); }
+/* Explicit character tracks use the same token in both atelier palettes. */
+.toggle-switch[data-character='nene'] { --accent-contextual-day:var(--nene-violet); --accent-contextual-night:var(--nene-violet); }
+.toggle-switch[data-character='natsume'] { --accent-contextual-day:var(--natsume-amber); --accent-contextual-night:var(--natsume-amber); }
 .toggle-slider { position:relative; display:inline-block; flex-shrink:0; width:40px; height:24px; border-radius:var(--r-pill); background:var(--bg-elevated); box-shadow:inset 0 0 0 1px var(--border-strong); touch-action:pan-y; }
 .toggle-fill { position:absolute; inset:0; border-radius:inherit; background:var(--toggle-active-track); box-shadow:inset 0 1px 0 var(--glass-highlight); opacity:0; }
 .toggle-knob { position:absolute; display:grid; place-items:center; width:18px; height:18px; left:3px; top:3px; transform:translateX(0); }
