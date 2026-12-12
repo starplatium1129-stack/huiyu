@@ -264,7 +264,10 @@ function compilerDigest(files: string[]) {
 
 function loadCompiler() {
   if (!loaded) {
-    const files = new Set([import.meta.filename, path.resolve(import.meta.dirname, '../../package.json')]);
+    // Staging can cache this shared import before the resolver hook is installed.
+    // Include it explicitly so the parent and fresh recipe workers hash the same inputs.
+    const files = new Set([import.meta.filename, require.resolve('./delivery-paths.ts'),
+      path.resolve(import.meta.dirname, '../../package.json')]);
     // CommonJS's module.children omits transitive ES module imports.
     const hooks = registerHooks({
       resolve(specifier, context, next) {
