@@ -127,7 +127,7 @@ export interface VoiceApiTestResult {
   bytes: number
   audioBase64: string
 }
-export interface VoicePrepareResult { ok: true; voice: string; translation: boolean; prepareMs?: number }
+export interface VoicePrepareResult { ok: true; voice: string; translation: boolean; prepared?: boolean; prepareMs?: number }
 export interface TranslateResult { sourceLanguage?: string; targetLanguage?: string; translation: string; segments?: unknown[] }
 export interface Live2DExtensionStatus {
   state: 'ready' | 'missing' | 'invalid'

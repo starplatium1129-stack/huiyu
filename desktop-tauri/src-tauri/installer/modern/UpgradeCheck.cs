@@ -43,12 +43,14 @@ namespace Huiyu.Upgrade {
         current = Path.GetDirectoryName(current);
       }
     }
-    public static void Verify(string directory, string registeredDirectory, string registeredVersion, bool webViewPresent, Requirements requirements) {
+    public static void Verify(string directory, string registeredDirectory, string registeredVersion, bool webViewPresent, Requirements requirements, bool migrate = false) {
       string root = Normal(directory);
       if (String.IsNullOrEmpty(registeredDirectory) || !String.Equals(root, Normal(registeredDirectory), StringComparison.OrdinalIgnoreCase))
         throw new IOException("轻量升级包需要已有的绘遇安装。" + FullPackage);
       Ordinary(root);
-      string executable = Path.Combine(root, "ai-cg-studio-desktop.exe");
+      string executable = Path.Combine(root, "Huiyu.exe");
+      bool legacy = !File.Exists(executable);
+      if (legacy) executable = Path.Combine(root, "ai-cg-studio-desktop.exe");
       if (!File.Exists(executable)) throw new IOException("原程序不完整。" + FullPackage);
       Ordinary(executable);
       Version installed, target;
@@ -62,14 +64,20 @@ namespace Huiyu.Upgrade {
         if (asset == null || String.IsNullOrEmpty(asset.path) || !seen.Add(asset.path) || asset.bytes < 0 || asset.sha256 == null || !System.Text.RegularExpressions.Regex.IsMatch(asset.sha256, "^[a-f0-9]{64}$"))
           throw new IOException("升级包资源条目无效。");
         var parts = asset.path.Split('/');
-        bool approvedPath = parts.Length >= 4 && parts[0] == "gateway" && parts[1] == "assets" && new [] { "characters", "live2d", "chibi", "dual-poses", "particles" }.Contains(parts[2]);
+        bool approvedPath = parts.Length >= 4 && parts[0] == "Resources" && parts[1] == "assets" && new [] { "characters", "live2d", "chibi", "dual-poses", "particles" }.Contains(parts[2]);
         if (requirements.schemaVersion == 2)
-          approvedPath = asset.path == "gateway/huiyu-runtime.exe" || parts.Length >= 3 && parts[0] == "gateway" && new [] { "assets", "data", "dist", "docs", "tools", "scripts", "native-licenses", "native" }.Contains(parts[1]);
+          approvedPath = asset.path == "Engine/huiyu-runtime.exe" || parts.Length >= 3 && (
+            parts[0] == "Resources" && new [] { "assets", "data", "dist", "docs", "scripts" }.Contains(parts[1]) ||
+            parts[0] == "Engine" && new [] { "native-licenses", "native", "Node" }.Contains(parts[1]) ||
+            parts[0] == "Tools");
         if (!approvedPath ||
-            parts.Any(p => String.IsNullOrEmpty(p) || p == "." || p == ".." || p.IndexOfAny(new [] { ':', '\\', '\0', '\r', '\n' }) >= 0 || p.EndsWith(".") || p.EndsWith(" ")))
+            parts.Any(p => String.IsNullOrEmpty(p) || p == "." || p == ".." || p.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || p.EndsWith(".") || p.EndsWith(" ")))
           throw new IOException("升级包资源路径无效。");
         string file = Path.GetFullPath(Path.Combine(root, asset.path.Replace('/', Path.DirectorySeparatorChar)));
         if (!file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new IOException("升级包资源路径越界。");
+        string destination = file;
+        if (legacy && !File.Exists(file) && asset.path.StartsWith("Resources/assets/", StringComparison.Ordinal))
+          file = Path.Combine(root, "gateway", asset.path.Substring("Resources/".Length).Replace('/', Path.DirectorySeparatorChar));
         if (!File.Exists(file)) throw new IOException("基础素材缺失。" + FullPackage);
         Ordinary(file);
         using (var stream = File.OpenRead(file)) {
@@ -77,6 +85,21 @@ namespace Huiyu.Upgrade {
           using (var sha = SHA256.Create()) {
             string hash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
             if (hash != asset.sha256) throw new IOException("基础素材已变化或损坏。" + FullPackage);
+          }
+          // The preview is read-only. Only the installer after its process check
+          // may copy verified bytes; never replace an existing target.
+          if (migrate && file != destination) {
+            string parent = root;
+            foreach (string part in parts.Take(parts.Length - 1)) {
+              parent = Path.Combine(parent, part);
+              Directory.CreateDirectory(parent);
+              Ordinary(parent);
+            }
+            stream.Position = 0;
+            using (var output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None)) {
+              try { stream.CopyTo(output); output.Flush(true); }
+              catch { output.Dispose(); File.Delete(destination); throw; }
+            }
           }
         }
       }
@@ -93,7 +116,7 @@ namespace Huiyu.Upgrade {
     }
     public static int Main(string[] args) {
       try {
-        if (args.Length != 1) throw new IOException("缺少升级安装位置。");
+        if (args.Length != 1 && !(args.Length == 2 && args[1] == "--migrate")) throw new IOException("缺少升级安装位置。");
         Requirements requirements;
         using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("UpgradeRequirements.json")) {
           if (stream == null) throw new IOException("升级资源清单缺失。");
@@ -110,7 +133,7 @@ namespace Huiyu.Upgrade {
             if (directory != null && version != foundVersion) throw new IOException("安装登记版本冲突。" + FullPackage);
             directory = found; version = foundVersion;
           }
-        Verify(args[0], directory, version, HasWebView(), requirements);
+        Verify(args[0], directory, version, HasWebView(), requirements, args.Length == 2);
         return 0;
       } catch (Exception error) {
         Console.OutputEncoding = System.Text.Encoding.UTF8;

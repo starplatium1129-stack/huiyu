@@ -228,7 +228,7 @@ export function useChatConversation(options: ChatConversationOptions) {
       mid: turn.assistant.mid,
       voice: turn.character.voice,
       character: turn.characterId,
-      deferPreparation: japaneseVoice,
+      directJapanese: japaneseVoice,
     }
     const ownsRequest = () => ownsChatTurn(turnState, ticket)
     const sameHistorySource = () => sameChatTurnOwner(ticket.owner, ownerFor(turn.characterId))

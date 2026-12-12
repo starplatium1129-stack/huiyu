@@ -105,10 +105,30 @@ async fn prepare(
         _ => {}
     }
     let value = payload::validate(&json!({"voice": voice, "text": "準備"}), &settings)?;
-    // Native speech and managed translation share memory. Leave speech warm;
-    // a request that needs translation can start it after retiring speech.
+    let background = input["background"] == true;
+    if background {
+        use crate::control::VoiceCoexistKind;
+        use config::Engine;
+        let allowed = match (settings.engine, &state.control) {
+            (Engine::GptSoVitsNative, Some(control)) => {
+                !service.voxcpm_ready()
+                    && control.can_prewarm_voice(VoiceCoexistKind::GptSoVits, service.native_ready()).await
+            }
+            (Engine::VoxCpm2, Some(control)) => {
+                !service.native_ready()
+                    && control.can_prewarm_voice(VoiceCoexistKind::VoxCpm2, service.voxcpm_ready()).await
+            }
+            (Engine::GptSoVits, _) => true,
+            _ => false,
+        };
+        if !allowed || service.speech.queue.status()["active"] != 0 {
+            return Ok(Json(json!({"ok":true, "prepared":false, "voice":voice,
+                "engineId":settings.engine.id(), "translation":false, "prepareMs":0})));
+        }
+    }
+    // Direct Japanese dialogue never needs the translation worker.
     let needs_translation =
-        input["translation"] == true && settings.engine != config::Engine::GptSoVitsNative;
+        !background && input["translation"] == true && settings.engine != config::Engine::GptSoVitsNative;
     let started = Instant::now();
     let translation = async {
         if needs_translation {

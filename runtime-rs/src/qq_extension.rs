@@ -38,7 +38,7 @@ fn bundle_directory(name: &str) -> bool {
 
 fn read_manifest(app: &Path) -> Option<Manifest> {
     let mut bytes = Vec::new();
-    fs::File::open(app.join(MANIFEST))
+    fs::File::open(huiyu_core::config::extension_root(app).join(MANIFEST))
         .ok()?
         .take(262_145)
         .read_to_end(&mut bytes)
@@ -81,7 +81,11 @@ impl Manifest {
     }
 
     fn verified(&self, root: &Path) -> bool {
-        if root.ancestors().any(|path| {
+        self.verified_tree(root, root)
+    }
+
+    fn verified_tree(&self, root: &Path, tree: &Path) -> bool {
+        if tree.ancestors().any(|path| {
             !fs::symlink_metadata(path)
                 .is_ok_and(|metadata| metadata.is_dir() && !reparse(&metadata))
         }) {
@@ -102,7 +106,7 @@ impl Manifest {
             })
             .collect();
         let cancel = CancellationToken::new();
-        let mut pending = vec![root.to_owned()];
+        let mut pending = vec![tree.to_owned()];
         while let Some(dir) = pending.pop() {
             let Ok(entries) = fs::read_dir(dir) else {
                 return false;
@@ -132,28 +136,41 @@ impl Manifest {
     }
 }
 
+fn bundled(app: &Path, manifest: Option<&Manifest>) -> Option<(PathBuf, PathBuf)> {
+    let extensions = huiyu_core::config::extension_root(app);
+    let node = if extensions == app {
+        app.join(NODE)
+    } else {
+        extensions.parent()?.join("Engine/Node/node.exe")
+    };
+    let worker = extensions.join(WORKER);
+    if !node.is_file() { return None; }
+    if worker.is_file() { return Some((node, worker)); }
+    // A pre-split installation may already own a complete SDK. Verify only
+    // its subtree (gateway also holds compatibility shims and user files).
+    let legacy = extensions.parent()?.join("gateway");
+    (extensions != app && manifest?.verified_tree(&legacy, &legacy.join("qq-sdk")))
+        .then(|| (node, legacy.join(WORKER)))
+}
+
 /// Resolve `(node.exe, sdk-worker.mjs)` for packaged desktop installs.
 /// Prefers a verified versioned extension; falls back to legacy bundled `app/qq-sdk` when present.
 pub(crate) fn resolve(app: &Path, workspace: &Path) -> Option<(PathBuf, PathBuf)> {
-    if let Some(manifest) = read_manifest(app) {
+    let manifest = read_manifest(app);
+    if let Some(manifest) = &manifest {
         let destination = manifest.destination(workspace);
         if manifest.verified(&destination) {
             return Some((destination.join(NODE), destination.join(WORKER)));
         }
     }
-    let bundled_node = app.join(NODE);
-    let bundled_worker = app.join(WORKER);
-    if bundled_node.is_file() && bundled_worker.is_file() {
-        return Some((bundled_node, bundled_worker));
-    }
-    None
+    bundled(app, manifest.as_ref())
 }
 
 pub(crate) fn view(app: &Path, workspace: &Path) -> Option<Value> {
     let manifest = read_manifest(app)?;
     let target = manifest.destination(workspace);
     let state = if manifest.verified(&target)
-        || (app.join(NODE).is_file() && app.join(WORKER).is_file())
+        || bundled(app, Some(&manifest)).is_some()
     {
         "ready"
     } else if fs::symlink_metadata(&target).is_ok() {
@@ -237,5 +254,18 @@ mod tests {
         assert_eq!(legacy_node, app.join(NODE));
         assert_eq!(legacy_worker, app.join(WORKER));
         assert_eq!(view(&app, &workspace).unwrap()["state"], "ready");
+
+        let resources = app.join("Resources");
+        let node = app.join("Engine/Node/node.exe");
+        fs::create_dir_all(node.parent().unwrap()).unwrap();
+        fs::write(&node, node_bytes).unwrap();
+        fs::write(app.join("Engine/huiyu-runtime.exe"), b"").unwrap();
+        fs::create_dir(app.join("Extensions")).unwrap();
+        fs::write(app.join("Extensions").join(MANIFEST), manifest.to_string()).unwrap();
+        let legacy = app.join("gateway");
+        fs::rename(&extension, &legacy).unwrap();
+        assert!(resolve(&resources, &workspace).is_none());
+        fs::write(legacy.join(WORKER), worker_bytes).unwrap();
+        assert_eq!(resolve(&resources, &workspace), Some((node, legacy.join(WORKER))));
     }
 }

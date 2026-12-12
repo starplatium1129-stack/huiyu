@@ -9,7 +9,7 @@ function Write-DesktopDuration([string]$Phase) {
   Write-Host ('[desktop:timing] {0}: {1:F2}s' -f $Phase, $phaseTimer.Elapsed.TotalSeconds)
   $phaseTimer.Restart()
 }
-$stageGateway = Join-Path $root 'desktop-tauri\src-tauri\resources\gateway'
+$stageGateway = Join-Path $root 'desktop-tauri\src-tauri\resources'
 $hostExecutable = $null
 # Validate selected source/build/distribution before drain and before restart.
 function Assert-CurrentBuildBinding {
@@ -115,13 +115,16 @@ if ($DirectInstall) {
     Start-Process -FilePath $setup.FullName -ArgumentList (@('/S') + $installerArgs) -WindowStyle Hidden -Wait -PassThru
   } else { Start-Process -FilePath $setup.FullName -ArgumentList $installerArgs -Wait -PassThru }
   if ($setupProcess.ExitCode -ne 0) { throw "安装程序失败，退出码 $($setupProcess.ExitCode)" }
+  $gatewayDir = Get-DesktopResourcesPath $installDir
 } else {
   Write-Host '[4/6] 同步已绑定的 Rust 静态资源 ...' -ForegroundColor Cyan
   # data precedes dist; copy only staged allowlisted content, never raw user data.
-  $directories = if ($StartupRepair) { @('docs') } else { @('data','assets','docs','tools','scripts\lib','native-licenses','dist') }
+  $directories = if ($StartupRepair) { @('Resources\docs') } else {
+    @('Resources\data','Resources\assets','Resources\docs','Tools','Resources\scripts\lib','Engine\native-licenses','Resources\dist','Extensions')
+  }
   foreach ($relative in $directories) {
     $source = Resolve-DesktopChildPath -Root $stageGateway -Relative $relative
-    $target = Resolve-DesktopChildPath -Root $gatewayDir -Relative $relative
+    $target = Resolve-DesktopChildPath -Root $installDir -Relative $relative
     if (-not (Test-Path -LiteralPath $source -PathType Container)) { throw "Missing staged resource: $relative" }
     if (Test-Path -LiteralPath $target) {
       if (@(Get-ChildItem -LiteralPath $target -Recurse -Force | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count -gt 0) { throw 'DESKTOP_LINK_UNSUPPORTED: 安装资源树含链接，拒绝穿过链接覆盖文件。' }
@@ -130,25 +133,23 @@ if ($DirectInstall) {
     Get-ChildItem -LiteralPath $source -Force | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $target -Recurse -Force }
   }
   if (-not $StartupRepair) {
-    foreach ($name in @('resource-layers.json','rust-runtime-build.json','native-dependencies.windows-x64.json','bundled-resource-inventory.json')) {
-      Copy-Item -LiteralPath (Resolve-DesktopChildPath $stageGateway $name) -Destination (Resolve-DesktopChildPath $gatewayDir $name) -Force
-    }
-    foreach ($name in @('python-extension.json','qq-extension.json','live2d-extension.json','sdcpp-accelerators.json')) {
-      $manifest = Resolve-DesktopChildPath $stageGateway $name
-      if (Test-Path -LiteralPath $manifest -PathType Leaf) {
-        Copy-Item -LiteralPath $manifest -Destination (Resolve-DesktopChildPath $gatewayDir $name) -Force
+    foreach ($name in @('Resources\resource-layers.json','Engine\rust-runtime-build.json','Engine\native-dependencies.windows-x64.json',
+        'System\Manifests\bundled-resource-inventory.json','Resources\remote-scene-recipes.sqlite')) {
+      $source = Resolve-DesktopChildPath $stageGateway $name
+      if (Test-Path -LiteralPath $source -PathType Leaf) {
+        Copy-Item -LiteralPath $source -Destination (Resolve-DesktopChildPath $installDir $name) -Force
       }
     }
   }
-  Copy-Item -LiteralPath (Join-Path $root 'desktop-tauri\src-tauri\icons\icon.ico') -Destination (Resolve-DesktopChildPath $installDir 'huiyu-icon.ico') -Force
+  Copy-Item -LiteralPath (Join-Path $root 'desktop-tauri\src-tauri\icons\icon.ico') -Destination (Resolve-DesktopChildPath $installDir 'System\Icons\Huiyu.ico') -Force
   if ($StartupRepair) {
     $shell = New-Object -ComObject WScript.Shell
-    $icon = Resolve-DesktopChildPath $installDir 'huiyu-icon.ico'
+    $icon = Resolve-DesktopChildPath $installDir 'System\Icons\Huiyu.ico'
     foreach ($directory in @([Environment]::GetFolderPath('CommonDesktopDirectory'),$profileDesktop,[Environment]::GetFolderPath('CommonPrograms'),$profilePrograms)) {
       if (-not $directory -or -not (Test-Path -LiteralPath $directory)) { continue }
       Get-ChildItem -LiteralPath $directory -Filter '*.lnk' -File -Recurse | ForEach-Object {
         $shortcut = $shell.CreateShortcut($_.FullName)
-        if ($shortcut.TargetPath -ieq (Join-Path $installDir 'ai-cg-studio-desktop.exe')) { $shortcut.IconLocation = "$icon,0"; $shortcut.Save() }
+        if ($shortcut.TargetPath -ieq (Get-DesktopHostPath $installDir)) { $shortcut.IconLocation = "$icon,0"; $shortcut.Save() }
       }
     }
   }

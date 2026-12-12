@@ -12,7 +12,7 @@ import type { Snapshot } from '../lib/delivery-core.ts';
 import { LocalResourceStage, stageRemoteSceneRecipes } from '../lib/desktop-local-resource-stage.ts';
 import { applyResourceProfile, includeAsset, profileTransformsAsset } from './desktop-resource-profile.ts';
 import * as safe from '../lib/delivery-paths.ts';
-import { pythonExtensionManifest, assertNativeDesktopFiles, bundledVoiceFiles } from '../lib/desktop-python-extension.ts';
+import { pythonExtensionManifest, assertNativeDesktopFiles, bundledVoiceFiles, voiceInstallPath } from '../lib/desktop-python-extension.ts';
 import { qqExtensionManifest } from '../lib/desktop-qq-extension.ts';
 import { live2dExtensionManifest } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, desktopAcceleratorManifest } from '../lib/desktop-sdcpp-distribution.ts';
@@ -114,9 +114,9 @@ function cachedLauncher(root: string, launcher: string, env: NodeJS.ProcessEnv) 
   }
 }
 
-function stageDesktopCli(root: string, gateway: string, io = directIO, _local = false) {
+function stageDesktopCli(root: string, destination: string, io = directIO) {
   const source = safe.resolveSafe(root, 'tools/cli-anything-huiyu');
-  const target = path.join(gateway, 'tools/cli-anything-huiyu');
+  const target = path.join(destination, 'Tools/CLI');
   io.directory(target);
   const pkg = safe.readJson(root, 'tools/cli-anything-huiyu/package.json').value as { files?: unknown };
   const pkgFiles = Array.isArray(pkg?.files) ? pkg.files.filter((f): f is string => typeof f === 'string') : [];
@@ -125,15 +125,42 @@ function stageDesktopCli(root: string, gateway: string, io = directIO, _local = 
   }
   const launcher = safe.resolveSafe(source, 'launcher.rs');
   const env = desktopBuildEnvironment(root);
-  const executable = path.join(target, 'cli-anything-huiyu.exe');
-  io.copy(cachedLauncher(root, launcher, env), executable);
+  const binary = cachedLauncher(root, launcher, env);
+  const bin = path.join(destination, 'Bin'), node = path.join(destination, 'Engine/Node');
+  io.directory(bin);
+  io.directory(node);
+  for (const name of ['huiyu-cli.exe', 'huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(binary, path.join(bin, name));
+  io.copy(safe.resolveSafe(root, 'node_modules/node-win-x64/bin/node.exe'), path.join(node, 'node.exe'));
+  io.copy(safe.resolveSafe(root, 'tools/qq/Node-LICENSE.txt'), path.join(node, 'Node-LICENSE.txt'));
+}
+// Exercise Node and the actual stdio entry point. --version is handled
+// entirely by the Rust launcher, so it cannot detect a missing runtime.
+function verifyDesktopCli(stage: string) {
+  const env = { ...process.env };
+  for (const key of Object.keys(env)) if (/^(?:HUIYU_CLI_|NODE_|MUSE_TOKEN)/i.test(key)) delete env[key];
+  const run = (name: string, args: string[], input = '') => execFileSync(path.join(stage, 'Bin', name), args,
+    { input, env, windowsHide: true, timeout: 15000, encoding: 'utf8', stdio: 'pipe' });
+  const help = JSON.parse(run('huiyu-cli.exe', ['--json', 'help', 'mcp']));
+  const config = JSON.parse(run('huiyu-cli.exe', ['--json', 'mcp-config']));
+  if (!help.commands?.mcp || config.mcpServers?.huiyu?.command !== path.join(stage, 'Bin/huiyu-mcp.exe')) throw Error('CLI staging check failed');
+  const messages = [
+    { id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'stage', version: '1' } } },
+    { method: 'notifications/initialized' },
+    { id: 2, method: 'tools/list' },
+    { id: 3, method: 'tools/call', params: { name: 'huiyu_query', arguments: { action: 'key' } } },
+  ];
+  const input = messages.map(message => JSON.stringify({ jsonrpc: '2.0', ...message }) + '\n').join('');
+  const replies = run('huiyu-mcp.exe', [], input).trim().split(/\r?\n/).map(line => JSON.parse(line));
+  const result = (id: number) => replies.find(reply => reply.id === id)?.result;
+  if (!result(1)?.serverInfo || !result(2)?.tools?.some((tool: { name: string }) => tool.name === 'huiyu_query')
+    || !result(3)?.structuredContent?.requestKey || result(3).isError) throw Error('MCP staging check failed');
 }
 function stageBundledVoiceFiles(root: string, gateway: string, io = directIO) {
   for (const name of bundledVoiceFiles) {
     const source = safe.resolveSafe(root, name);
     const entry = fs.statSync(source);
     if (!entry.isFile() || !entry.size) throw Error('Missing or empty bundled voice file: ' + name);
-    const target = path.join(gateway, name);
+    const target = path.join(gateway, voiceInstallPath(name));
     io.directory(path.dirname(target));
     io.copy(source, target);
   }
@@ -162,10 +189,10 @@ function stageSdCppAdaLibrary(root: string, gateway: string, io: StagingIO, logg
     logger(`[stage] sdcpp-ada skipped (no local stable-diffusion.dll matching ${expectedSha.slice(0, 12)})`);
     return;
   }
-  const targetDir = path.join(gateway, 'tools/inference/sdcpp-ada');
+  const targetDir = path.join(gateway, 'Tools/inference/sdcpp-ada');
   io.directory(targetDir);
   io.copy(matched, path.join(targetDir, 'stable-diffusion.dll'));
-  logger(`[stage] sdcpp-ada -> gateway/tools/inference/sdcpp-ada/stable-diffusion.dll (${expectedSha.slice(0, 12)})`);
+  logger(`[stage] sdcpp-ada -> Tools/inference/sdcpp-ada/stable-diffusion.dll (${expectedSha.slice(0, 12)})`);
 }
 function stageSdCppPngServer(root: string, gateway: string, io: StagingIO) {
   const dir = 'tools/inference/sdcpp-ada';
@@ -175,15 +202,16 @@ function stageSdCppPngServer(root: string, gateway: string, io: StagingIO) {
   if (!/^[a-f0-9]{64}$/.test(pin) || entry.status !== 'file' || entry.sha256 !== pin) {
     throw Error('Missing or mismatched pinned sd.cpp PNG server');
   }
-  io.directory(path.join(gateway, dir));
-  io.copy(safe.resolveSafe(root, rel), path.join(gateway, rel));
+  const installed = path.join(gateway, 'Tools/inference/sdcpp-ada');
+  io.directory(installed);
+  io.copy(safe.resolveSafe(root, rel), path.join(installed, 'sd-server-png.exe'));
   // Both the PNG server and the optional Ada DLL share the sd.cpp license.
-  io.copy(safe.resolveSafe(root, `${dir}/SDCPP-LICENSE.txt`), path.join(gateway, dir, 'SDCPP-LICENSE.txt'));
-  io.copy(safe.resolveSafe(root, `${dir}/png-server/THIRD_PARTY_LICENSES.txt`), path.join(gateway, dir, 'PNG-LICENSE.txt'));
+  io.copy(safe.resolveSafe(root, `${dir}/SDCPP-LICENSE.txt`), path.join(installed, 'SDCPP-LICENSE.txt'));
+  io.copy(safe.resolveSafe(root, `${dir}/png-server/THIRD_PARTY_LICENSES.txt`), path.join(installed, 'PNG-LICENSE.txt'));
 }
 
 function stageQqSdk(root: string, gateway: string, io = directIO) {
-  const qq = path.join(gateway, 'qq-sdk');
+  const qq = path.join(gateway, 'Extensions/qq-sdk');
   const modules = path.join(qq, 'node_modules');
   const sdkModule = safe.resolveSafe(root, 'node_modules/@tencent-connect/qqbot-nodejs');
   const sdkTarget = path.join(modules, '@tencent-connect/qqbot-nodejs');
@@ -191,8 +219,6 @@ function stageQqSdk(root: string, gateway: string, io = directIO) {
   const wsModule = path.dirname(resolveSdkDep.resolve('ws/package.json'));
   const wsTarget = path.join(modules, 'ws');
   io.directory(qq);
-  io.copy(safe.resolveSafe(root, 'node_modules/node-win-x64/bin/node.exe'), path.join(qq, 'node.exe'));
-  io.copy(safe.resolveSafe(root, 'tools/qq/Node-LICENSE.txt'), path.join(qq, 'Node-LICENSE.txt'));
   io.copy(safe.resolveSafe(root, 'scripts/maintenance/qq-sdk-worker.mjs'), path.join(qq, 'sdk-worker.mjs'));
   copyDir(path.join(sdkModule, 'dist'), path.join(sdkTarget, 'dist'), file => fs.statSync(file).isDirectory() || file.endsWith('.js'), io);
   copyDir(path.join(wsModule, 'lib'), path.join(wsTarget, 'lib'), undefined, io);
@@ -230,14 +256,14 @@ async function writeResourceInventory(stage: string) {
       else throw Error(`Bundled resource is not a regular file: ${file}`);
     }
   }
-  visit(path.join(stage, 'gateway'));
+  visit(stage);
   names.sort((a, b) => a.localeCompare(b, 'en'));
   const entries = await safe.fileEntriesParallel(stage, names);
   const files = entries.map(identity => {
     if (identity.status !== 'file') throw Error(`Cannot inventory bundled resource: ${identity.path}`);
     return { path: identity.path, bytes: identity.bytes, sha256: identity.sha256 };
   });
-  fs.writeFileSync(path.join(stage, 'gateway/bundled-resource-inventory.json'), resourceInventory(files));
+  fs.writeFileSync(path.join(stage, 'System/Manifests/bundled-resource-inventory.json'), resourceInventory(files));
 }
 function resourceInventory(files: { path: string; bytes: number; sha256: string }[]) {
   assertNativeDesktopFiles(files.map(file => file.path));
@@ -267,30 +293,36 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
   }
   fs.mkdirSync(path.dirname(stage), { recursive: true });
   const temporary = fs.mkdtempSync(`${stage}.tmp-${process.pid}-`);
-  const generated = path.join(temporary, 'gateway');
-  fs.mkdirSync(generated);
+  const generated = path.join(temporary, 'Resources');
+  const system = path.join(temporary, 'System');
+  const extensions = path.join(temporary, 'Extensions');
+  const engine = path.join(temporary, 'Engine');
+  for (const dir of [generated, extensions, engine, path.join(system, 'Manifests')]) fs.mkdirSync(dir, { recursive: true });
   const local = buildProfile === 'desktop-local';
   let incremental: LocalResourceStage | undefined;
   try {
     if (local && fs.existsSync(stage)) incremental = new LocalResourceStage(root, stage, temporary, options.source);
-    const gateway = incremental ? path.join(stage, 'gateway') : generated;
+    const destination = incremental ? stage : temporary;
+    const gateway = path.join(destination, 'Resources');
     const io: StagingIO = incremental
       ? { copy: incremental.copy.bind(incremental), directory: incremental.directory.bind(incremental) } : directIO;
     const assets: Array<{ rel: string; sourceBytes: number }> = [];
-    const report = copyRustPayload(root, generated, buildProfile, runtime);
-    fs.writeFileSync(path.join(generated, 'python-extension.json'), pythonExtensionManifest(root));
-    fs.writeFileSync(path.join(generated, 'qq-extension.json'), qqExtensionManifest(root));
-    fs.writeFileSync(path.join(generated, 'live2d-extension.json'), live2dExtensionManifest(root));
-    fs.writeFileSync(path.join(generated, acceleratorManifest), desktopAcceleratorManifest(root));
-    if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqSdk(root, gateway, io);
-    stageDesktopCli(root, gateway, io, local);
-    if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, gateway, io, logger);
-    stageSdCppPngServer(root, gateway, io);
-    io.copy(safe.resolveSafe(root, 'desktop-tauri/src-tauri/installer/generated/HuiyuResourceCleanup.exe'), path.join(gateway, 'installer-resource-cleanup.exe'));
+    const report = copyRustPayload(root, engine, buildProfile, runtime);
+    fs.writeFileSync(path.join(extensions, 'python-extension.json'), pythonExtensionManifest(root));
+    fs.writeFileSync(path.join(extensions, 'qq-extension.json'), qqExtensionManifest(root));
+    fs.writeFileSync(path.join(extensions, 'live2d-extension.json'), live2dExtensionManifest(root));
+    fs.writeFileSync(path.join(extensions, acceleratorManifest), desktopAcceleratorManifest(root));
+    if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqSdk(root, destination, io);
+    stageDesktopCli(root, destination, io);
+    if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, destination, io, logger);
+    stageSdCppPngServer(root, destination, io);
+    io.directory(path.join(destination, 'System/Installer'));
+    io.copy(safe.resolveSafe(root, 'desktop-tauri/src-tauri/installer/generated/HuiyuResourceCleanup.exe'), path.join(destination, 'System/Installer/ResourceCleanup.exe'));
     for (const source of ENTRIES) {
       const from = safe.resolveSafe(root, source);
       const assetStage = source === 'assets' ? incremental : undefined;
-      copyDir(from, path.join(gateway, source), (file, entry) => {
+      const to = source === 'tools' ? path.join(destination, 'Tools') : path.join(gateway, source);
+      copyDir(from, to, (file, entry) => {
         const rel = path.relative(from, file).split(path.sep);
         if (source === 'data' && !includeData(rel, file, catalogSnapshot, incremental ? entry : undefined)) return false;
         if(source==='tools'&&!includeTools(rel,file))return false;
@@ -313,18 +345,18 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
           });
         },
       } : io);
-      logger(`[stage] ${source} -> gateway/${source}`);
+      logger(`[stage] ${source} -> ${path.relative(destination, to)}`);
     }
     const scripts = path.join(gateway, 'scripts/lib'); io.directory(scripts);
     for (const name of ['managed-comfyui.ps1', 'prepare-ai-environment.ps1']) io.copy(safe.resolveSafe(root, `scripts/lib/${name}`), path.join(scripts, name));
-    stageBundledVoiceFiles(root, gateway, io);
+    stageBundledVoiceFiles(root, destination, io);
     if (incremental) {
       const staged = incremental;
       assets.sort((a, b) => a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0);
       await applyResourceProfile({ root, gatewayRoot: gateway, profile, local: {
         assets,
         readOriginal: name => staged.readSource(path.join(root, 'assets', name)),
-        readThumbnail: name => staged.stagedBytes('gateway/assets/' + name),
+        readThumbnail: name => staged.stagedBytes('Resources/assets/' + name),
         stageAsset: (name, bytes) => staged.write(path.join(gateway, 'assets', name), bytes),
         stageReport: bytes => staged.write(path.join(gateway, 'resource-layers.json'), bytes),
       } });
@@ -338,8 +370,8 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
       logger(`[stage] 远程场景配方 ${count} 条`);
     }
     if (incremental) {
-      copyDir(generated, gateway, undefined, io);
-      incremental.write(path.join(gateway, 'bundled-resource-inventory.json'), resourceInventory(incremental.inventory()));
+      for (const dir of ['Engine', 'Resources', 'Extensions', 'System']) copyDir(path.join(temporary, dir), path.join(stage, dir), undefined, io);
+      incremental.write(path.join(stage, 'System/Manifests/bundled-resource-inventory.json'), resourceInventory(incremental.inventory()));
     } else await writeResourceInventory(temporary);
     const after = runtimeBuild(root, buildProfile);
     if (after.receipt.source.sha256 !== report.source || after.receipt.binary.sha256 !== report.runtime.sha256) throw Error('Rust build changed during staging');
@@ -347,8 +379,10 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
       const result = incremental.publish();
       logger(`[stage] 增量暂存替换 ${result.written} 个文件，清理 ${result.removed} 个旧文件`);
     } else publishStage(temporary, stage, logger);
+    verifyDesktopCli(stage);
+    logger('[stage] CLI help, MCP configuration, handshake and local tool call verified');
     logger(`[stage] Rust payload staged; releaseReady=${report.releaseReady}`);
-    return { stage, runtimeExecutable: path.join(stage, 'gateway/huiyu-runtime.exe'), releaseReady: report.releaseReady, pending: report.pending };
+    return { stage, runtimeExecutable: path.join(stage, 'Engine/huiyu-runtime.exe'), releaseReady: report.releaseReady, pending: report.pending };
   } finally {
     if (!incremental?.requiresRecovery && fs.existsSync(temporary)) {
       fs.rmSync(safe.resolveSafe(root, path.relative(root, temporary)), { recursive: true, force: true });

@@ -9,7 +9,7 @@
 
 在执行下列任意动作前，**必须先用通俗中文向用户说明并等待确认**，严禁跳过或静默代点：
 
-1. **目录与空间确认**：确认桌面程序安装目录（默认 `C:\Program Files\AI-CG-Studio`）以及 AI 模型大文件工作区所在磁盘（通常需要 15–40 GB 空闲空间，强烈建议放在非 C 盘的 SSD）。
+1. **目录与空间确认**：确认桌面程序安装目录（全新安装默认 `C:\Program Files\HUIYU`，升级沿用原位置）以及 AI 模型大文件工作区所在磁盘（通常需要 15–40 GB 空闲空间，强烈建议放在非 C 盘的 SSD）。
 2. **UAC 提权弹窗**：Windows 安装程序需要管理员权限，拉起安装器后明确提醒用户在系统弹窗中点击“是”。
 3. **大体积模型下载**：原生推理运行库 + 单个底模通常在数 GB 至十几 GB，**必须先跑不带 `--yes` 的预览命令向用户报告精确下载体积与剩余空间**，获得确认后再加 `--yes` 执行。
 4. **开启本机连接与修改全局 MCP 配置**：启用本机 Muse 端口（`127.0.0.1:3211`）和写入用户的全局 MCP 配置文件（如 `~/.gemini/config/mcp_config.json`）前先征得用户同意；**严禁将 `HUIYU_CLI_TOKEN` 原文回显到聊天记录或公开日志中**。
@@ -60,7 +60,7 @@ $disks = Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -gt 0 } | S
 
 ## Stage 2｜下载、校验并安装 Windows 桌面端
 
-如果本机已存在 `C:\Program Files\AI-CG-Studio\gateway\tools\cli-anything-huiyu\cli-anything-huiyu.exe`，先确认用户是要直接配置现有安装还是升级到最新版。
+如果本机已有绘遇（新版入口为安装目录下的 `Bin\huiyu-cli.exe`），先确认用户是要直接配置现有安装还是升级到最新版。
 
 ### 2.1 查询 GitHub 最新发行版并下载安装包与校验文件
 
@@ -85,8 +85,10 @@ Start-Process -FilePath "$env:TEMP\huiyu-install\<安装包文件名>.exe" -Wait
 安装完成并打开绘遇桌面端后，使用随包自带的 CLI 入口（**无需用户单独安装 Node.js 或 Rust**）：
 
 ```powershell
-$CLI = "C:\Program Files\AI-CG-Studio\gateway\tools\cli-anything-huiyu\cli-anything-huiyu.exe"
-& $CLI --json --version
+$install = (Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AI-CG-Studio').InstallLocation.Trim('"')
+$CLI = Join-Path $install 'Bin\huiyu-cli.exe'
+if (-not (Test-Path -LiteralPath $CLI)) { $CLI = Join-Path $install 'gateway\tools\cli-anything-huiyu\cli-anything-huiyu.exe' }
+& $CLI --json help mcp
 & $CLI --json setup status
 ```
 
@@ -165,17 +167,13 @@ $remote = & $CLI --json setup remote --enable --reveal-key | ConvertFrom-Json
 
 ### 4.2 写入对应 AI 客户端的 MCP 配置
 
-所有主流客户端均使用同一套**零依赖原生 stdio MCP 入口**（直接指向桌面随包 `node.exe` + `cli.mjs mcp`，无外层包装子进程残留，随桌面端更新自动同步）：
+运行 `& $CLI mcp-config` 可生成按实际安装位置填写的配置模板。新版用 `Bin\huiyu-mcp.exe` 直接启动 stdio 服务，免装 QQ 和系统 Node.js。下方展示全新安装的默认位置，升级或自选目录请以模板为准。
 
 ```json
 {
   "mcpServers": {
     "huiyu": {
-      "command": "C:\\Program Files\\AI-CG-Studio\\gateway\\qq-sdk\\node.exe",
-      "args": [
-        "C:\\Program Files\\AI-CG-Studio\\gateway\\tools\\cli-anything-huiyu\\cli.mjs",
-        "mcp"
-      ],
+      "command": "C:\\Program Files\\HUIYU\\Bin\\huiyu-mcp.exe",
       "env": {
         "HUIYU_CLI_TOKEN": "<从 setup remote 获取的 64 位密钥>",
         "HUIYU_CLI_AGENT": "<你的助手名，如 antigravity / claude / codex / cursor>"

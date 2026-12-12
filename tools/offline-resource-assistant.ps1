@@ -198,7 +198,7 @@ foreach ($name in 'InstallDir','RuntimeRoot') {
 }
 $controls.BrowseInstall.Add_Click({
   $picker = New-Object Windows.Forms.FolderBrowserDialog
-  $picker.Description = '选择包含 gateway 文件夹的绘遇程序安装目录'
+  $picker.Description = '选择绘遇程序安装目录'
   try { if ($picker.ShowDialog() -eq 'OK') { $controls.InstallDir.Text = $picker.SelectedPath } } finally { $picker.Dispose() }
 })
 $controls.BrowseRuntime.Add_Click({

@@ -115,9 +115,9 @@ namespace Ayaki.Installer {
               UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = own
             })) { process.WaitForExit(); return process.ExitCode; }
         });
-        if (code == 1618 || code == 1603) throw new IOException("绘遇或资源任务仍在运行，或无法确认已退出。请保存工作，从托盘完全退出绘遇后重试。");
+        if (code == 1618 || code == 1603) throw new IOException("绘遇或资源任务仍在运行，或无法确认已退出。请保存工作，从托盘退出绘遇，断开绘遇 MCP，等待命令行和资源任务结束后重试。");
         if (code != 0) throw new IOException("卸载未完成（代码 " + code + "）。请检查目录权限，退出绘遇后重试。");
-        if (File.Exists(Path.Combine(target, "ai-cg-studio-desktop.exe"))) throw new IOException("应用程序文件仍被占用。请退出绘遇后重试。");
+        if (File.Exists(Path.Combine(target, "Huiyu.exe"))) throw new IOException("应用程序文件仍被占用。请退出绘遇后重试。");
         if (removeData) foreach (string root in DataRoots)
           if (Directory.Exists(root)) throw new IOException("程序已移除，但部分个人数据未清理完成。请检查目录权限或占用后重试。目录：" + root);
         UninstallComplete();

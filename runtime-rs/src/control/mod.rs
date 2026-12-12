@@ -35,6 +35,20 @@ use std::{
 };
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
+/// Only keep the CPU translator alongside the CUDA speech worker with ample
+/// physical and available memory. Unknown capacity keeps the old handoff.
+pub(crate) fn voice_memory_headroom() -> bool {
+    #[cfg(windows)]
+    {
+        const GIB: u64 = 1 << 30;
+        hardware::system_ram().is_some_and(|(total, free)| total >= 24 * GIB && free >= 6 * GIB)
+    }
+    #[cfg(not(windows))]
+    {
+        false
+    }
+}
+
 pub struct ControlService {
     voice: Arc<crate::voice::VoiceService>,
     chat: Arc<crate::chat::ChatService>,

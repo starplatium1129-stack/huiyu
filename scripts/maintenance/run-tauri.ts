@@ -80,8 +80,8 @@ async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, ar
   let hostExitCode = 0;
   // When gateway resources already exist on disk, Tauri's --no-bundle host build
   // only reads desktop-tauri/web and src-tauri, so it can overlap with huiyu-runtime
-  // compilation before stageResources() mutates resources/gateway.
-  const canOverlapHost = fs.existsSync(path.join(root, 'desktop-tauri/src-tauri/resources/gateway'));
+  // compilation before stageResources() mutates resources/Engine.
+  const canOverlapHost = fs.existsSync(path.join(root, 'desktop-tauri/src-tauri/resources/Engine'));
   await prepareTauri({
     root, buildProfile: 'desktop-local', source, buildWeb: true, direct,
     reuseUi: Boolean(reusedUi),

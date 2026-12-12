@@ -38,7 +38,7 @@ fn bundle_directory(name: &str) -> bool {
 
 fn read_manifest(app: &Path) -> Option<Manifest> {
     let mut bytes = Vec::new();
-    fs::File::open(app.join(MANIFEST)).ok()?.take(65_537).read_to_end(&mut bytes).ok()?;
+    fs::File::open(huiyu_core::config::extension_root(app).join(MANIFEST)).ok()?.take(65_537).read_to_end(&mut bytes).ok()?;
     if bytes.len() > 65_536 { return None; }
     let manifest: Manifest = serde_json::from_slice(&bytes).ok()?;
     let version: Vec<_> = manifest.version.split('.').collect();
@@ -114,7 +114,7 @@ pub(crate) fn root(app: &Path, workspace: &Path) -> PathBuf {
 
 pub(crate) fn require(app: &Path, workspace: &Path) -> Result<PathBuf> {
     let root = root(app, workspace);
-    if root == app && (app.join(MANIFEST).exists() || !root.join(WORKER).is_file()) {
+    if root == app && (huiyu_core::config::extension_root(app).join(MANIFEST).exists() || !root.join(WORKER).is_file()) {
         return Err(unavailable());
     }
     Ok(root)
@@ -132,7 +132,7 @@ pub(crate) fn managed_worker(path: &Path, workspace: &Path) -> bool {
 
 pub(crate) fn check_worker(app: &Path, worker: &Path) -> Result<()> {
     let Some(bundle) = worker.ancestors().nth(3) else { return Ok(()); };
-    if bundle == app && app.join(MANIFEST).exists() {
+    if bundle == app && huiyu_core::config::extension_root(app).join(MANIFEST).exists() {
         // Older installations may still have scripts at the old payload path.
         return Err(unavailable());
     }

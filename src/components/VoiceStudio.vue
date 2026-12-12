@@ -327,9 +327,7 @@ async function generateVoice() {
       return
     }
     if (!status.voices[payload.voice]) throw new Error('当前角色还没配置声线，请到控制室「语音配置」完成设置。')
-    // 预热失败不阻断合成；合成接口会返回可读的真实失败原因。
-    await voiceApi.prepare({ voice: payload.voice, translation: status.needsTranslation !== false && payload.language === 'ja' }, callOptions).catch(() => {})
-    if (!current()) return
+    // 台词已就绪。直接合成可命中音频缓存，也不会为已有日语台词启动翻译。
     const { blob, queueWaitMs } = await voiceApi.synthesize(payload, callOptions)
     if (!current()) return
     const nextUrl = URL.createObjectURL(blob)

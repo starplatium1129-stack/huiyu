@@ -5,17 +5,24 @@ function Get-DesktopInstallationProcesses {
   param([string]$InstallDir)
   $installRoot = [IO.Path]::GetFullPath($InstallDir)
   $executables = @(
+    (Join-Path $installRoot 'Huiyu.exe'),
+    (Join-Path $installRoot 'Engine\huiyu-runtime.exe'),
+    (Join-Path $installRoot 'Engine\Node\node.exe'),
+    (Join-Path $installRoot 'Bin\huiyu-cli.exe'),
+    (Join-Path $installRoot 'Bin\huiyu-mcp.exe'),
+    (Join-Path $installRoot 'Bin\cli-anything-huiyu.exe'),
+    (Join-Path $installRoot 'gateway\tools\cli-anything-huiyu\cli-anything-huiyu.exe'),
     (Join-Path $installRoot 'ai-cg-studio-desktop.exe'),
     (Join-Path $installRoot 'gateway\huiyu-runtime.exe'),
     (Join-Path $installRoot 'gateway\qq-sdk\node.exe')
   )
-  @(Get-Process -Name 'ai-cg-studio-desktop','huiyu-runtime','node' -ErrorAction SilentlyContinue |
+  @(Get-Process -Name 'Huiyu','huiyu-cli','huiyu-mcp','cli-anything-huiyu','ai-cg-studio-desktop','huiyu-runtime','node' -ErrorAction SilentlyContinue |
     Where-Object { $_.Path -and $executables -contains $_.Path })
 }
 
 function Get-DesktopMaintenanceIdentity {
   param([string]$InstallDir, [string]$ConfigRoot)
-  $hosts = @(Get-DesktopInstallationProcesses -InstallDir $InstallDir | Where-Object { $_.ProcessName -eq 'ai-cg-studio-desktop' })
+  $hosts = @(Get-DesktopInstallationProcesses -InstallDir $InstallDir | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
   if ($hosts.Count -gt 1) {
     throw "DESKTOP_DUPLICATE_HOSTS: 同一安装有多个宿主（PID $($hosts.Id -join ', ')）；请从托盘退出全部实例后重试。未向任何宿主发送请求。"
   }
@@ -26,7 +33,7 @@ function Get-DesktopMaintenanceIdentity {
   $file = Get-Item -LiteralPath $capability
   if ($file.Length -gt 4096 -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DESKTOP_MAINTENANCE_IDENTITY: 能力描述无效。' }
   $identity = Get-Content -LiteralPath $capability -Raw -Encoding UTF8 | ConvertFrom-Json
-  $expected = Join-Path ([IO.Path]::GetFullPath($InstallDir)) 'ai-cg-studio-desktop.exe'
+  $expected = Get-DesktopHostPath ([IO.Path]::GetFullPath($InstallDir))
   if ($identity.protocolVersion -ne 1 -or $identity.instanceId -notmatch '^[a-f0-9]{64}$' -or
       ($identity.hostPid -isnot [int] -and $identity.hostPid -isnot [long]) -or
       $identity.hostPid -le 0 -or $identity.hostPid -gt [int]::MaxValue -or $identity.executable -ine $expected -or
@@ -98,9 +105,12 @@ function Stop-DesktopForDeployment {
   param([string]$InstallDir, [string]$ConfigRoot)
   $installRoot = [IO.Path]::GetFullPath($InstallDir).TrimEnd('\', '/')
   $running = @(Get-DesktopInstallationProcesses -InstallDir $installRoot)
+  if (@($running | Where-Object { $_.ProcessName -in @('huiyu-cli','huiyu-mcp','cli-anything-huiyu') }).Count) {
+    throw '安装目录中的 CLI 或 MCP 正在使用，请先退出对应工具。'
+  }
   if ($running.Count -gt 0) {
     Write-Host "[desktop:auto] 检测到桌面端正在运行（PID $($running.Id -join ', ')），正在自动关闭 ..." -ForegroundColor Cyan
-    $hosts = @($running | Where-Object { $_.ProcessName -eq 'ai-cg-studio-desktop' })
+    $hosts = @($running | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
     if ($hosts.Count -eq 1) {
       try {
         $receipt = Invoke-DesktopMaintenance -InstallDir $installRoot -ConfigRoot $ConfigRoot -Command shutdown -TimeoutSeconds 12
@@ -117,7 +127,7 @@ function Stop-DesktopForDeployment {
       }
     }
 
-    $remainingHosts = @(Get-DesktopInstallationProcesses -InstallDir $installRoot | Where-Object { $_.ProcessName -eq 'ai-cg-studio-desktop' })
+    $remainingHosts = @(Get-DesktopInstallationProcesses -InstallDir $installRoot | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
     if ($remainingHosts.Count -gt 0) {
       foreach ($proc in $remainingHosts) {
         try { $null = $proc.CloseMainWindow() } catch { }
@@ -129,6 +139,9 @@ function Stop-DesktopForDeployment {
     }
 
     $remaining = @(Get-DesktopInstallationProcesses -InstallDir $installRoot)
+    if (@($remaining | Where-Object { $_.ProcessName -in @('huiyu-cli','huiyu-mcp','cli-anything-huiyu','node') }).Count) {
+      throw '命令行或扩展进程仍在使用安装文件，请退出对应工具后重试。'
+    }
     if ($remaining.Count -gt 0) {
       Write-Host "[desktop:auto] 正在结束残留桌面端进程（PID $($remaining.Id -join ', ')）..." -ForegroundColor Yellow
       foreach ($proc in $remaining) {
@@ -346,15 +359,10 @@ function Get-DesktopNsisHostSha256 {
 
 function Assert-DesktopRuntimeMatches {
   param([string]$StageGateway, [string]$InstallDir, [string]$HostExecutable)
-  $pairs = @(
-    @{ Source = $HostExecutable; Target = (Resolve-DesktopChildPath $InstallDir 'ai-cg-studio-desktop.exe'); NsisHost = $true },
-    @{ Source = (Resolve-DesktopChildPath $StageGateway 'huiyu-runtime.exe'); Target = (Resolve-DesktopChildPath $InstallDir 'gateway\huiyu-runtime.exe') },
-    @{ Source = (Resolve-DesktopChildPath $StageGateway 'installer-resource-cleanup.exe'); Target = (Resolve-DesktopChildPath $InstallDir 'gateway\installer-resource-cleanup.exe') },
-    @{ Source = (Resolve-DesktopChildPath $StageGateway 'native\libvips-42.dll'); Target = (Resolve-DesktopChildPath $InstallDir 'gateway\native\libvips-42.dll') }
-  )
-  $stagedQqNode = Resolve-DesktopChildPath $StageGateway 'qq-sdk\node.exe'
-  if (Test-Path -LiteralPath $stagedQqNode -PathType Leaf) {
-    $pairs += @{ Source = $stagedQqNode; Target = (Resolve-DesktopChildPath $InstallDir 'gateway\qq-sdk\node.exe') }
+  $pairs = @(@{ Source = $HostExecutable; Target = (Resolve-DesktopChildPath $InstallDir 'Huiyu.exe'); NsisHost = $true })
+  foreach ($name in @('Engine\huiyu-runtime.exe','Engine\native\libvips-42.dll','Engine\Node\node.exe',
+      'System\Installer\ResourceCleanup.exe','Bin\huiyu-cli.exe','Bin\huiyu-mcp.exe','Bin\cli-anything-huiyu.exe')) {
+    $pairs += @{ Source = (Resolve-DesktopChildPath $StageGateway $name); Target = (Resolve-DesktopChildPath $InstallDir $name) }
   }
   foreach ($pair in $pairs) {
     if (-not (Test-Path -LiteralPath $pair.Source -PathType Leaf) -or -not (Test-Path -LiteralPath $pair.Target -PathType Leaf)) { throw 'DESKTOP_FULL_INSTALL_REQUIRED: Rust runtime/native dependency missing; use -UseInstaller.' }
@@ -366,24 +374,24 @@ function Assert-DesktopRuntimeMatches {
 
 function Invoke-DesktopResourceCleanup {
   param([string]$Root, [string]$InstallDir, [string]$StageGateway, [switch]$InstalledFromPackage, [switch]$DirectFromBuild, [string]$InstallerPath)
-  $gateway = Join-Path $InstallDir 'gateway'
+  $gateway = $InstallDir
   if ($InstalledFromPackage) {
     $bound = Get-Content -LiteralPath "$InstallerPath.deployment.json" -Raw -Encoding UTF8 | ConvertFrom-Json
-    $inventoryBound = @($bound.files | Where-Object { $_.path -eq 'gateway/bundled-resource-inventory.json' }).Count -eq 1 -and
-      @($bound.files | Where-Object { $_.path -eq 'gateway/installer-resource-cleanup.exe' }).Count -eq 1
+    $inventoryBound = @($bound.files | Where-Object { $_.path -eq 'System/Manifests/bundled-resource-inventory.json' }).Count -eq 1 -and
+      @($bound.files | Where-Object { $_.path -eq 'System/Installer/ResourceCleanup.exe' }).Count -eq 1
     if (-not $inventoryBound) {
       Write-Host '[desktop:cleanup] 所选旧安装包没有资源清单，保留无法核验的旧文件。' -ForegroundColor Yellow
       return
     }
   } else {
-    $staged = Resolve-DesktopChildPath -Root $StageGateway -Relative 'bundled-resource-inventory.json'
-    $installed = Resolve-DesktopChildPath -Root $gateway -Relative 'bundled-resource-inventory.json'
+    $staged = Resolve-DesktopChildPath -Root $StageGateway -Relative 'System\Manifests\bundled-resource-inventory.json'
+    $installed = Resolve-DesktopChildPath -Root $gateway -Relative 'System\Manifests\bundled-resource-inventory.json'
     if ((Get-DesktopFileSha256 $staged) -ne (Get-DesktopFileSha256 $installed)) { throw 'DESKTOP_RESOURCE_INVENTORY: 已安装的资源清单与构建不一致，未清理旧文件。' }
   }
   # A verified portable manifest can bootstrap installations predating the ledger.
   $legacy = @()
   $directory = Join-Path $Root 'runtime\desktop-updates'
-  $ledger = Resolve-DesktopChildPath -Root $InstallDir -Relative '.huiyu-installed-resources.json'
+  $ledger = Resolve-DesktopChildPath -Root $InstallDir -Relative 'System\Manifests\installed-resources.json'
   if ((-not $DirectFromBuild -or -not (Test-Path -LiteralPath $ledger -PathType Leaf)) -and
       (Test-Path -LiteralPath $directory -PathType Container)) {
     foreach ($manifest in @(Get-ChildItem -LiteralPath $directory -Filter '*.deployment.json' -File)) {
@@ -400,7 +408,7 @@ function Invoke-DesktopResourceCleanup {
       $legacy += @($manifest.FullName, [string]$verified.manifestSha256)
     }
   }
-  $cleaner = Resolve-DesktopChildPath -Root $gateway -Relative 'installer-resource-cleanup.exe'
+  $cleaner = Resolve-DesktopChildPath -Root $gateway -Relative 'System\Installer\ResourceCleanup.exe'
   $previousPreference = $ErrorActionPreference
   try {
     $ErrorActionPreference = 'Continue'

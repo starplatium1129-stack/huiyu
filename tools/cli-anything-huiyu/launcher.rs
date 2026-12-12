@@ -64,13 +64,27 @@ fn try_fast_path() -> Option<i32> {
 }
 
 fn launch() -> io::Result<ExitStatus> {
-    let executable = env::current_exe()?;
-    let directory = executable.parent().ok_or_else(|| io::Error::other("缺少命令行目录"))?;
-    let mut cmd = Command::new(directory.join("../../qq-sdk/node.exe"));
+    let exe = env::current_exe()?;
+    let bin = exe.parent().ok_or_else(|| io::Error::other("缺少命令行目录"))?;
+    let root = if bin.ends_with("gateway/tools/cli-anything-huiyu") {
+        bin.ancestors().nth(3)
+    } else {
+        bin.parent()
+    }.ok_or_else(|| io::Error::other("缺少安装目录"))?;
+    let mcp = exe.file_stem().is_some_and(|name| name.eq_ignore_ascii_case("huiyu-mcp"));
+    let mut cmd = Command::new(root.join("Engine/Node/node.exe"));
     if env::var_os("NODE_COMPILE_CACHE").is_none() {
         cmd.env("NODE_COMPILE_CACHE", env::temp_dir().join("huiyu-cli-v8-cache"));
     }
-    cmd.arg(directory.join("cli.mjs")).args(env::args_os().skip(1)).status()
+    cmd.arg(root.join("Tools/CLI/cli.mjs"));
+    let mut args = env::args_os().skip(1).peekable();
+    if mcp && args.peek().is_none() {
+        cmd.arg("mcp");
+    }
+    if mcp || args.peek().is_some_and(|arg| arg == "mcp") {
+        cmd.env("HUIYU_MCP_PARENT_PID", process::id().to_string());
+    }
+    cmd.args(args).status()
 }
 
 fn main() {

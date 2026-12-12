@@ -47,7 +47,7 @@ pub(crate) fn simplify_path(path: PathBuf) -> PathBuf {
     }
 }
 
-/// 打包模式使用 resource_dir/gateway/huiyu-runtime.exe；缺失时启动失败。
+/// 新版将引擎和资源分开。保留旧安装包的 gateway 布局。
 /// dev 模式（cargo run / tauri dev）直接用仓库根。
 pub fn resolve_paths(app: &tauri::AppHandle) -> DesktopPaths {
     let resource_root = simplify_path(
@@ -63,6 +63,8 @@ pub fn resolve_paths(app: &tauri::AppHandle) -> DesktopPaths {
     );
 
     let resources_dir = resource_root.join("resources");
+    let engine = resource_root.join("Engine").join("huiyu-runtime.exe");
+    let split_layout = engine.is_file() || resource_root.join("Huiyu.exe").is_file();
     let gateway_candidates = [
         resource_root.join("gateway"), resources_dir.join("gateway"),
     ];
@@ -77,26 +79,28 @@ pub fn resolve_paths(app: &tauri::AppHandle) -> DesktopPaths {
     });
     // An installed layout missing its executable is a broken installation, never
     // permission to silently read this build machine's source tree or Node files.
-    let is_packaged = !is_cargo_target && (gateway_dir.join("huiyu-runtime.exe").is_file() || !cfg!(debug_assertions));
-    let app_root = if is_packaged { gateway_dir } else {
+    let is_packaged = !is_cargo_target && (split_layout || gateway_dir.join("huiyu-runtime.exe").is_file() || !cfg!(debug_assertions));
+    let app_root = if is_packaged && split_layout { resource_root.join("Resources") }
+    else if is_packaged { gateway_dir } else {
         simplify_path(std::fs::canonicalize(DEV_PROJECT_ROOT).unwrap_or_else(|_| PathBuf::from(DEV_PROJECT_ROOT)))
     };
-    let gateway_executable = if is_packaged { app_root.join("huiyu-runtime.exe") } else {
+    let gateway_executable = if is_packaged && split_layout { engine }
+    else if is_packaged { app_root.join("huiyu-runtime.exe") } else {
         let override_path = if cfg!(debug_assertions) { std::env::var_os("AICS_DESKTOP_RUNTIME_EXE").map(PathBuf::from) } else { None };
         select_dev_runtime(&app_root, override_path)
     };
-    // Assets/configuration are rooted at the gateway payload, not target/debug.
+    // The working directory is the read-only content root.
     let gateway_cwd = app_root.clone();
     let assets_root = first_existing(&[
         app_root.join("assets"),
         resources_dir.join("assets"),
         resource_root.join("assets"),
     ]);
-    let tools_root = first_existing(&[
+    let tools_root = if is_packaged && split_layout { resource_root.join("Tools") } else { first_existing(&[
         app_root.join("tools"),
         resources_dir.join("tools"),
         resource_root.join("tools"),
-    ]);
+    ]) };
     let runtime_root = config_root.join("gateway");
 
     let profile_root = crate::ui_entry::isolated_profile().unwrap_or_else(|| app.path().app_local_data_dir().expect("WebView profile directory is unavailable"));

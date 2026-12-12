@@ -109,7 +109,8 @@ function pinsAlreadyInstalled(app: string, content: string) {
 
 function isLocalBuild(app: string) {
   try {
-    return delivery.readJson(app, 'rust-runtime-build.json').value.buildProfile === 'desktop-local';
+    const engine = path.basename(app) === 'Resources' ? path.join(path.dirname(app), 'Engine') : app;
+    return delivery.readJson(engine, 'rust-runtime-build.json').value.buildProfile === 'desktop-local';
   } catch {
     return false;
   }

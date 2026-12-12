@@ -29,6 +29,7 @@ pub(super) struct JapaneseVoice {
     reading: bool,
     oversized: bool,
     speech: String,
+    emitted_prefix: usize,
 }
 
 impl JapaneseVoice {
@@ -51,23 +52,46 @@ impl JapaneseVoice {
                             });
                         }
                         // An empty block keeps the following text eligible for fallback speech.
-                        let content =
-                            if !self.oversized && Self::record_speech(&mut self.speech, text) {
-                                text.to_owned()
-                            } else {
-                                String::new()
-                            };
-                        events.push_back(Event::JapaneseSpeechChunk { content });
+                        let valid = !self.oversized && Self::record_speech(&mut self.speech, text);
+                        let remainder = if valid {
+                            self.buffer[self.emitted_prefix..index].trim()
+                        } else {
+                            ""
+                        };
+                        // A sentence already sent must not be spoken again or
+                        // marked as missing when only the closing tag arrives.
+                        if self.emitted_prefix == 0 || !remainder.is_empty() {
+                            events.push_back(Event::JapaneseSpeechChunk { content: remainder.to_owned() });
+                        }
                     }
                 } else {
                     display.push_str(&self.buffer[..index]);
                 }
                 self.buffer = self.buffer.split_off(index + marker.len());
                 self.reading = !self.reading;
+                self.emitted_prefix = 0;
                 self.oversized = false;
                 continue;
             }
             if self.reading && !self.oversized && self.buffer.len() <= MAX_CHARS * 4 + CLOSE.len() {
+                // Admit just the first complete sentence while the model writes
+                // the rest of the block. Keep the entire buffer for the transcript.
+                if speak && self.speech.is_empty() && self.emitted_prefix == 0
+                    && let Some((i, mark)) = self.buffer.char_indices().find(|(_, c)| matches!(c, '。' | '！' | '？' | '!' | '?'))
+                {
+                    let end = i + mark.len_utf8();
+                    let sentence = self.buffer[..end].trim();
+                    if (8..=56).contains(&sentence.encode_utf16().count())
+                        && sentence.chars().any(crate::voice::is_kana)
+                        && !sentence.contains('[')
+                    {
+                        if !display.is_empty() {
+                            events.push_back(Event::Token { content: std::mem::take(&mut display) });
+                        }
+                        events.push_back(Event::JapaneseSpeechChunk { content: sentence.to_owned() });
+                        self.emitted_prefix = end;
+                    }
+                }
                 break;
             }
             // A delimiter may straddle any upstream event. Keep only its

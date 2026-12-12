@@ -218,7 +218,7 @@ async function publishRelease(version: any, head: any, files: any) {
   for (const installer of installers) {
     publishCheckpoint = await binding.verifyDistributionParallel(workspaceRoot, installer, 'release', publishCheckpoint);
   }
-  assertNativeReleaseIntegrity(path.join(workspaceRoot, 'desktop-tauri/src-tauri/resources/gateway'));
+  assertNativeReleaseIntegrity(path.join(workspaceRoot, 'desktop-tauri/src-tauri/resources/Engine'));
   const expectedNames = FULL_ONLY ? [installerNames(version).full] : Object.values(installerNames(version));
   if (installers.some((file: string) => !expectedNames.includes(path.basename(file)))) throw Error('安装包名称或版本不匹配');
   for (const installer of installers) {
@@ -346,20 +346,20 @@ async function main() {
   if (!/SetCompressor \/SOLID "(?:zlib|lzma)"/.test(installerScript) || !installerScript.includes('!define INSTALLWEBVIEW2MODE "embedBootstrapper"') || installerScript.includes('Function GameCheckUpgradeResources')) {
     fail('发行需要带 WebView2 联网安装引导的压缩完整包（zlib 或 lzma）；本机升级包或旧安装包不可复用，请重新运行 release:desktop');
   }
-  if (PUBLISH) assertNativeReleaseIntegrity(path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway'));
+  if (PUBLISH) assertNativeReleaseIntegrity(path.join(ROOT, 'desktop-tauri/src-tauri/resources/Engine'));
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const updater = JSON.parse(fs.readFileSync(path.join(ROOT, 'desktop-tauri/src-tauri/tauri.conf.json'), 'utf8')).plugins.updater;
   const extensionFiles = [
     ...(await packPythonExtension(ROOT, OUT_DIR,
-      path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway/python-extension.json'))),
+      path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions/python-extension.json'))),
     ...(await packQqExtension(ROOT, OUT_DIR,
-      path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway/qq-extension.json'))),
+      path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions/qq-extension.json'))),
     ...(await packLive2dExtension(ROOT, OUT_DIR,
-      path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway/live2d-extension.json'))),
+      path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions/live2d-extension.json'))),
   ];
   const acceleratorFiles = releaseAccelerators(ROOT,
-    path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway', acceleratorManifest));
+    path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions', acceleratorManifest));
   if (SKIP_BUILD && !BUNDLE_ONLY) {
     const reusedFiles = await tryReuseSignedDistribution(version, updater.pubkey, verifiedBuild);
     if (reusedFiles) {

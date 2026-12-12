@@ -24,8 +24,19 @@ namespace Huiyu.Installer {
   // Both the ledger and embedded migration baseline contain packaged identities.
   // Unknown or locally modified files never become eligible by scanning.
   public static class ResourceCleanup {
-    const string Ledger = ".huiyu-installed-resources.json";
-    const string Current = "gateway/bundled-resource-inventory.json";
+    const string OldLedger = ".huiyu-installed-resources.json";
+    const string Ledger = "System/Manifests/installed-resources.json";
+    const string Current = "System/Manifests/bundled-resource-inventory.json";
+    const string OldCli = "gateway/tools/cli-anything-huiyu/";
+    static readonly HashSet<string> ManagedFiles = new HashSet<string>(new [] {
+      "Engine/huiyu-runtime.exe", "Engine/rust-runtime-build.json", "Engine/native-dependencies.windows-x64.json",
+      "Resources/remote-scene-recipes.sqlite", "Resources/resource-layers.json",
+      "Extensions/python-extension.json", "Extensions/qq-extension.json", "Extensions/live2d-extension.json", "Extensions/sdcpp-accelerators.json",
+      "Bin/huiyu-cli.exe", "Bin/huiyu-mcp.exe", "Bin/cli-anything-huiyu.exe", "System/Installer/ResourceCleanup.exe",
+      "gateway/huiyu-runtime.exe", "gateway/installer-resource-cleanup.exe", "gateway/rust-runtime-build.json",
+      "gateway/native-dependencies.windows-x64.json", "gateway/remote-scene-recipes.sqlite", "gateway/resource-layers.json",
+      "gateway/python-extension.json", "gateway/qq-extension.json", "gateway/live2d-extension.json", "gateway/sdcpp-accelerators.json"
+    }, StringComparer.OrdinalIgnoreCase);
     static readonly HashSet<string> ManagedDirectories = new HashSet<string>(
       new [] { "assets", "data", "dist", "docs", "tools", "scripts", "native", "native-licenses" }, StringComparer.OrdinalIgnoreCase);
     static readonly Regex Hash = new Regex("^[a-f0-9]{64}$", RegexOptions.CultureInvariant);
@@ -33,7 +44,12 @@ namespace Huiyu.Installer {
     static bool Managed(string relative) {
       if (String.IsNullOrEmpty(relative) || relative.IndexOf('\\') >= 0) return false;
       string[] parts = relative.Split('/');
-      if (parts.Length < 3 || !parts[0].Equals("gateway", StringComparison.OrdinalIgnoreCase) || !ManagedDirectories.Contains(parts[1])) return false;
+      if (ManagedFiles.Contains(relative)) return true;
+      if (parts.Length < 2 || !(parts[0] == "Tools" ||
+          parts.Length >= 3 && (parts[0] == "gateway" && ManagedDirectories.Contains(parts[1]) ||
+          parts[0] == "Resources" && new [] { "assets", "data", "dist", "docs", "scripts" }.Contains(parts[1]) ||
+          parts[0] == "Engine" && new [] { "native", "native-licenses", "Node" }.Contains(parts[1]) ||
+          parts[0] == "Extensions" && parts[1] == "qq-sdk"))) return false;
       return parts.All(p => !String.IsNullOrEmpty(p) && p != "." && p != ".." && !p.EndsWith(".") && !p.EndsWith(" ")
         && p.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && !p.Any(Char.IsControl));
     }
@@ -114,8 +130,7 @@ namespace Huiyu.Installer {
       } finally { if (File.Exists(temporary)) File.Delete(temporary); }
     }
     static void RemoveEmptyParents(string root, string file) {
-      string gateway = Path.Combine(root, "gateway");
-      for (string directory = Path.GetDirectoryName(file); directory != null && directory.StartsWith(gateway + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase); directory = Path.GetDirectoryName(directory)) {
+      for (string directory = Path.GetDirectoryName(file); directory != null && directory.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase); directory = Path.GetDirectoryName(directory)) {
         try { Ordinary(directory); Directory.Delete(directory, false); }
         catch (IOException) { break; }
         catch (UnauthorizedAccessException) { break; }
@@ -130,11 +145,14 @@ namespace Huiyu.Installer {
         var current = Read(Path.Combine(root, Current.Replace('/', Path.DirectorySeparatorChar)), false);
         var present = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var item in current.files) {
-          if (!Managed(item.path) && !item.path.StartsWith("gateway/", StringComparison.OrdinalIgnoreCase)) throw new IOException("当前资源路径无效。");
+          if (!Managed(item.path)) throw new IOException("当前资源路径无效。");
           if (!present.Add(item.path)) throw new IOException("当前资源清单包含重复路径。");
         }
         var previous = new List<ResourceFile>(Legacy().files);
         string ledger = Path.Combine(root, Ledger);
+        string oldLedger = Path.Combine(root, OldLedger);
+        bool migrating = File.Exists(oldLedger);
+        if (migrating) previous.AddRange(Read(oldLedger, false).files);
         if (File.Exists(ledger)) previous.AddRange(Read(ledger, false).files);
         for (int i = 1; i < args.Length; i += 2) previous.AddRange(Read(Path.GetFullPath(args[i]), true, args[i + 1]).files);
         var retained = new List<ResourceFile>(current.files);
@@ -149,12 +167,34 @@ namespace Huiyu.Installer {
           catch (UnauthorizedAccessException) { unchanged = false; }
           if (!unchanged) { retained.AddRange(group); preserved++; continue; }
           Ordinary(file);
+          // Keep existing agent configurations working without creating a
+          // legacy gateway tree on new installations. Only migrate known bytes.
+          if (group.Key == OldCli + "cli.mjs" || group.Key == OldCli + "cli-anything-huiyu.exe") {
+            string tmp = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try {
+              if (group.Key.EndsWith(".mjs")) File.WriteAllText(tmp, "import '../../../Tools/CLI/cli.mjs'\n");
+              else {
+                string launcher = Target(root, "Bin/cli-anything-huiyu.exe");
+                if (!SameFile(launcher, current.files.Where(f => f.path == "Bin/cli-anything-huiyu.exe"))) throw new IOException("命令行启动器校验失败。");
+                File.Copy(launcher, tmp);
+              }
+              File.Replace(tmp, file, null);
+            } finally { if (File.Exists(tmp)) File.Delete(tmp); }
+            continue;
+          }
           long size = new FileInfo(file).Length;
           File.Delete(file);
           removed++; bytes += size;
           RemoveEmptyParents(root, file);
         }
         Save(root, retained.GroupBy(item => item.path + "\n" + item.sha256, StringComparer.OrdinalIgnoreCase).Select(group => group.First()));
+        if (migrating) { Ordinary(oldLedger); File.Delete(oldLedger); }
+        string oldIcon = Path.Combine(root, "huiyu-icon.ico"), icon = Path.Combine(root, "System/Icons/Huiyu.ico");
+        if (migrating && File.Exists(oldIcon) && File.Exists(icon)) {
+          Ordinary(oldIcon); Ordinary(icon);
+          if (new FileInfo(oldIcon).Length == new FileInfo(icon).Length && File.ReadAllBytes(icon).SequenceEqual(File.ReadAllBytes(oldIcon)))
+            File.Delete(oldIcon);
+        }
         Console.WriteLine("已清理旧版随包文件 {0} 个（{1} 字节）；保留已更改或无法核验的文件 {2} 个。", removed, bytes, preserved);
         return 0;
       } catch (Exception error) {

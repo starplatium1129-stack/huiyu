@@ -84,7 +84,11 @@ namespace Ayaki.Installer {
       RefreshSpace();
       main.Click += async delegate { if (options.Uninstall) await BeginUninstall(); else if (complete) Launch(); else await BeginInstall(); };
       browse.Click += delegate {
-        try { string selected = FolderPicker.Pick(new WindowInteropHelper(View).Handle); if (selected != null) directory.Text = String.Equals(Path.GetFileName(selected.TrimEnd('\\')), "AI-CG-Studio", StringComparison.OrdinalIgnoreCase) ? selected : Path.Combine(selected, "AI-CG-Studio"); }
+        try { string selected = FolderPicker.Pick(new WindowInteropHelper(View).Handle); if (selected != null) {
+          string folder = Path.GetFileName(selected.TrimEnd('\\'));
+          directory.Text = String.Equals(folder, "HUIYU", StringComparison.OrdinalIgnoreCase) || String.Equals(folder, "AI-CG-Studio", StringComparison.OrdinalIgnoreCase)
+            ? selected : Path.Combine(selected, "HUIYU");
+        } }
         catch { ShowMessage("文件夹选择器暂不可用，也可以直接输入安装位置。", false); }
       };
       directory.TextChanged += delegate { RefreshSpace(); };
@@ -204,7 +208,7 @@ namespace Ayaki.Installer {
       cancellation = new CancellationTokenSource();
       try {
         int code = await InstallEngine.Run(options, new System.Progress<InstallProgress>(Progress), cancellation.Token);
-        if (code == 1618 || code == 1603) throw new IOException("绘遇或资源任务仍在运行，或无法确认程序已退出。请保存工作，从托盘菜单完全退出绘遇，等待资源任务结束，再点击重新尝试。");
+        if (code == 1618 || code == 1603) throw new IOException("绘遇或资源任务仍在运行，或无法确认程序已退出。请保存工作，从托盘菜单完全退出绘遇，断开正在使用的绘遇 MCP，等待命令行和资源任务结束后重试。");
         if (code == 17001) throw new IOException("WebView2 运行库安装未完成。请连接网络后重试，或先手动安装 WebView2，再重新运行安装包。");
         if (code != 0) throw new IOException("安装未完成（代码 " + code + "）。请确认已从托盘完全退出绘遇，再重试或检查安装位置。");
         SetComplete();
@@ -252,7 +256,7 @@ namespace Ayaki.Installer {
     }
     private void Launch() {
       if (options.Preview) { View.Close(); return; }
-      try { Process.Start(new ProcessStartInfo(Path.Combine(options.Directory, "ai-cg-studio-desktop.exe")) { UseShellExecute = true }); View.Close(); }
+      try { Process.Start(new ProcessStartInfo(Path.Combine(options.Directory, "Huiyu.exe")) { UseShellExecute = true }); View.Close(); }
       catch { ShowMessage("应用已安装，但暂未能打开。请从桌面或开始菜单启动。", true); }
     }
     private void Closing(object sender, CancelEventArgs e) {

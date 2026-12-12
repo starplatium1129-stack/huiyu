@@ -51,6 +51,15 @@ function visibleMcpTools() {
 
 // Zero-dependency stdio MCP Server (supports both NDJSON and Content-Length framing).
 export async function runMcpServer(dispatch, formatFailure) {
+  // Some Windows hosts terminate their direct stdio child without closing
+  // the inherited stdin pipe. Exit when our own launcher has gone away.
+  const parent = Number(process.env.HUIYU_MCP_PARENT_PID)
+  if (process.platform === 'win32' && parent === process.ppid && parent > 0) {
+    setInterval(() => {
+      try { process.kill(parent, 0) }
+      catch (error) { if (error.code === 'ESRCH') process.exit(0) }
+    }, 1000).unref()
+  }
   let framed = false
   const send = msg => {
     const body = JSON.stringify(msg)

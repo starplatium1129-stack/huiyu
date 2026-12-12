@@ -160,8 +160,12 @@ export function pythonExtensionManifest(root: string) {
   return JSON.stringify(inventory(root)) + '\n';
 }
 
+export function voiceInstallPath(name: string) {
+  return name.startsWith('tools/') ? 'Tools/' + name.slice(6) : 'Resources/' + name;
+}
+
 export function assertNativeDesktopFiles(paths: string[]) {
-  const voicePaths = new Set<string>(bundledVoiceFiles.map(name => 'gateway/' + name));
+  const voicePaths = new Set<string>(bundledVoiceFiles.map(voiceInstallPath));
   for (const name of voicePaths) {
     if (!paths.includes(name)) throw Error('Missing bundled desktop voice file: ' + name);
   }

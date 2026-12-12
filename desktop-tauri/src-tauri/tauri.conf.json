@@ -25,8 +25,13 @@
     "createUpdaterArtifacts": true,
     "externalBin": [],
     "resources": {
-      "resources/gateway": "gateway",
-      "icons/icon.ico": "huiyu-icon.ico"
+      "resources/Bin": "Bin",
+      "resources/Engine": "Engine",
+      "resources/Extensions": "Extensions",
+      "resources/Resources": "Resources",
+      "resources/System": "System",
+      "resources/Tools": "Tools",
+      "icons/icon.ico": "System/Icons/Huiyu.ico"
     },
     "windows": {
       "webviewInstallMode": {

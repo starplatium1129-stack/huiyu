@@ -148,7 +148,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
         single({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] }),
         single({ name: 'audit:orphans', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/detect-orphan-scripts.ts'), '--check'] }),
         rustRuntimeTask,
-        ...(fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/resources/gateway'))
+        ...(fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/resources/Engine'))
           ? [single({ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env })]
           : []),
       ],

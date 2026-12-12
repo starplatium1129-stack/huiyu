@@ -27,6 +27,8 @@
 
 ### 核心 API 速查
 
+桌面安装目录的 `Bin` 里有 `huiyu-cli.exe` 和 `huiyu-mcp.exe`，两者共用随包运行环境，无需安装 QQ。可在安装目录执行 `.\Bin\huiyu-cli.exe mcp-config` 生成当前路径的 MCP 配置模板。它不读取连接密钥，也不会修改助手配置。要在当前 PowerShell 窗口直接运行命令，可在安装目录执行 `$env:Path = "$(Join-Path $PWD 'Bin');$env:Path"`。
+
 Muse 和其他助手可使用 `cli-anything-huiyu` 统一操作远程绘图、图像反推、独立放大、短视频、语音、桌面与 QQ 通道、以及只读健康与作品册查询。原创角色与单图编译预览从 **1.8.0** 起支持。HTTPS 中转使用 `HUIYU_CLI_URL` 和 `MUSE_TOKEN`，任务通过 `batchKey` 交接。用 `--json errors <batchKey>` 查询生成与交付错误。只支持 HTTP 的助手可直接使用下表接口。
 
 | 用途 | 路径与方法 | 关键参数与说明 |

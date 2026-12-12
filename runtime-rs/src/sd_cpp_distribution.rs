@@ -64,7 +64,7 @@ fn parse(bytes: &[u8]) -> Option<Manifest> {
 
 pub(crate) fn manifest_bytes(app: &Path) -> Option<Vec<u8>> {
     let mut bytes = Vec::new();
-    File::open(app.join(MANIFEST)).ok()?.take(16_385).read_to_end(&mut bytes).ok()?;
+    File::open(huiyu_core::config::extension_root(app).join(MANIFEST)).ok()?.take(16_385).read_to_end(&mut bytes).ok()?;
     (bytes.len() <= 16_384).then_some(bytes)
 }
 

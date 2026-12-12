@@ -20,7 +20,7 @@ const VOICE_API_TIMEOUTS = {
 } as const
 
 interface VoiceCallOptions { signal?: AbortSignal }
-type VoicePreparePayload = Required<VoicePrepareRequest>
+type VoicePreparePayload = Required<Pick<VoicePrepareRequest, 'voice' | 'translation'>> & Pick<VoicePrepareRequest, 'background'>
 export type VoiceSynthesisPayload = Required<TtsRequest> & { consistency: 'locked' }
 interface VoiceAudioResult { blob: Blob; queueWaitMs: number }
 

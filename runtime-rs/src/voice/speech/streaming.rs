@@ -59,7 +59,12 @@ impl Speech {
                 "当前语音引擎使用完整音频播放",
             ));
         }
-        let key = self.cache_key(&value);
+        // Native token streaming and full-quality WAV can produce different
+        // waveforms. A chat preview must not replace a studio/CLI export.
+        let mut key = self.cache_key(&value);
+        if value.settings.engine == Engine::GptSoVitsNative {
+            key.insert_str(0, "pcm:");
+        }
         if let Some(response) = self.cached_response(&key, true) {
             return Ok(response);
         }

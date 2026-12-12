@@ -286,10 +286,11 @@ pub(super) enum Engine {
 }
 impl Engine {
     pub fn supports_pcm_streaming(self) -> bool {
-        // GPT-SoVITS token streaming varies by installed runtime/model version.
-        // Retain its adapter, but keep it gated until complete audio and sample
-        // format are verified; status and stale-client admission share this policy.
+        // Only the app-owned worker reports a sample rate on every frame.
+        // An external GPT service has no such contract.
         self == Self::VoxCpm2
+            || (self == Self::GptSoVitsNative
+                && env::var("AICS_GPT_SOVITS_STREAMING").as_deref() != Ok("0"))
     }
     pub fn id(self) -> &'static str {
         match self {

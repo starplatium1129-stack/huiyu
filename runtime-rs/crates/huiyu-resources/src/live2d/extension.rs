@@ -58,7 +58,7 @@ fn bundle_directory(name: &str) -> bool {
 
 fn read_manifest(app: &Path) -> Option<Manifest> {
     let mut bytes = Vec::new();
-    fs::File::open(app.join(MANIFEST))
+    fs::File::open(huiyu_core::config::extension_root(app).join(MANIFEST))
         .ok()?
         .take(524_289)
         .read_to_end(&mut bytes)

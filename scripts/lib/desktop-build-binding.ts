@@ -282,7 +282,7 @@ function buildSelection(root: string, includeBundle = true, profile: DesktopBuil
 function verifyRecordedInputs(root: string, sdkBefore: ReturnType<typeof sdkIdentity>, profile: DesktopBuildProfile) {
   const sdk = {root:sdkBefore.root,inputs:sdkInputSnapshot(sdkBefore.root)};
   if (sdk.inputs.sha256 !== sdkBefore.inputs.sha256) throw Error('构建期间 Cubism SDK 输入发生变化，请重新完整构建');
-  const runtime = JSON.parse(fs.readFileSync(path.join(root, 'desktop-tauri/src-tauri/resources/gateway/rust-runtime-build.json'), 'utf8'));
+  const runtime = JSON.parse(fs.readFileSync(path.join(root, 'desktop-tauri/src-tauri/resources/Engine/rust-runtime-build.json'), 'utf8'));
   if (desktopBuildProfile(runtime.buildProfile) !== profile || runtime.runtime?.path !== desktopRuntimeExecutable(profile)) throw Error('宿主与暂存后端的构建档位不一致，请完整重建');
   materializeNativeExecutable(root, desktopHostExecutable(profile));
   return sdk;
@@ -429,7 +429,7 @@ async function verifyDeployment(root:string,payload?:string){
 }
 async function deploymentPlan(root: string, options: { installDir?: string; installed?: boolean } = {}) {
   const installed = options.installed ?? (options.installDir
-    ? fs.existsSync(path.join(options.installDir, 'ai-cg-studio-desktop.exe'))
+    ? ['Huiyu.exe', 'ai-cg-studio-desktop.exe'].some(name => fs.existsSync(path.join(options.installDir!, name)))
     : undefined);
   if (installed === false) return { mode:'fresh', reason:'未检测到现有安装，需要发行完整包' };
   let receipt: ReturnType<typeof verifyBuild>;

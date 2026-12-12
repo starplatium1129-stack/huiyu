@@ -213,7 +213,7 @@ interface VoiceTurnMeta {
   mid: string
   voice: string
   character: string
-  deferPreparation: boolean
+  directJapanese: boolean
 }
 
 export const MAX_TOOL_ROUNDS = 4

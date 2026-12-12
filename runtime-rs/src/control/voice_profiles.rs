@@ -152,7 +152,7 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
     let app_root = service.config.app_root.clone();
     let checks = tokio::task::spawn_blocking(move || {
         let tools = crate::voice::tools_root(&app_root);
-        let packs_path = app_root.join("tools").join("voice").join("managed-voice-packs.json");
+        let packs_path = tools.join("voice").join("managed-voice-packs.json");
         let packs = std::fs::read(&packs_path)
             .ok()
             .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())

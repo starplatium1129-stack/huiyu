@@ -21,7 +21,7 @@ function customizeTemplate(source: any, background: any, uiFile: any) {
   let output = replaceOnce(source, '; Installer pages, must be ordered as they appear',
     `!define GAME_BACKGROUND "${escapePath(background)}"\n!define GAME_ASSET_DIR "${escapePath(path.dirname(background))}"\n!include "${escapePath(uiFile)}"\n\n; Installer pages, must be ordered as they appear`);
   output = replaceOnce(output, 'Section WebView2', `!include "${escapePath(path.join(path.dirname(uiFile), 'game-install-policy.nsh'))}"\n\nFunction GameReconcileResources
-  nsExec::ExecToStack /TIMEOUT=120000 '"$INSTDIR\\gateway\\installer-resource-cleanup.exe" "$INSTDIR"'
+  nsExec::ExecToStack /TIMEOUT=120000 '"$INSTDIR\\System\\Installer\\ResourceCleanup.exe" "$INSTDIR"'
   Pop $0
   Pop $1
   DetailPrint "$1"
@@ -48,23 +48,35 @@ FunctionEnd
   output = replaceOnce(output, '  reinst_uninstall:\n    HideWindow', '  reinst_uninstall:\n    Call GameCheckPreviousStopped\n    HideWindow');
   output = replaceOnce(output, '  !ifmacrodef NSIS_HOOK_POSTINSTALL', '  Call GameReconcileResources\n  Call GameCreateResourceShortcut\n\n  !ifmacrodef NSIS_HOOK_POSTINSTALL');
   output = replaceOnce(output, '  ; Remove shortcuts if not updating\n  ${If} $UpdateMode <> 1', '  ; Remove shortcuts if not updating\n  ${If} $UpdateMode <> 1\n    Call un.GameRemoveResourceShortcut');
-  output = replaceOnce(output, '  ; Delete uninstaller\n  Delete "$INSTDIR\\uninstall.exe"', '  ; Delete uninstaller and the installer-owned resource ledger\n  Delete "$INSTDIR\\uninstall.exe"\n  Delete "$INSTDIR\\.huiyu-installed-resources.json"');
+  output = replaceOnce(output, '  ; Delete uninstaller\n  Delete "$INSTDIR\\uninstall.exe"', '  ; Delete uninstaller and the installer-owned resource ledger\n  Delete "$INSTDIR\\uninstall.exe"\n  Delete "$INSTDIR\\System\\Manifests\\installed-resources.json"\n  RMDir "$INSTDIR\\System\\Manifests"\n  RMDir "$INSTDIR\\System"');
   output = replaceOnce(output, 'Name "${PRODUCTNAME}"', 'Name "${PRODUCTNAME}"\nCaption "绘遇 HUIYU · 安装"');
   output = replaceOnce(output, 'Function un.onInit', `!include "${escapePath(path.join(path.dirname(uiFile), 'game-modern-uninstall.nsh'))}"\n\nFunction un.onInit`);
   output = replaceOnce(output, 'FunctionEnd\n\nSection Uninstall', '  Call un.GameModernUninstall\nFunctionEnd\n\nSection Uninstall');
-  // Display branding is separate from PRODUCTNAME: that name is the legacy
-  // uninstall registry key and installation directory used by update discovery.
+  // Keep PRODUCTNAME as the legacy registry key. RestorePreviousInstallLocation
+  // still wins over the new default folder when updating an existing install.
+  output = replaceOnce(output, '!define MAINBINARYNAME "{{main_binary_name}}"', '!define MAINBINARYNAME "Huiyu"');
+  output = replaceOnce(output, '  File "${MAINBINARYSRCPATH}"', '  File "/oname=${MAINBINARYNAME}.exe" "${MAINBINARYSRCPATH}"');
+  for (const base of ['$PROGRAMFILES64', '$PROGRAMFILES', '$LOCALAPPDATA']) {
+    output = output.replaceAll('StrCpy $INSTDIR "' + base + '\\${PRODUCTNAME}"', 'StrCpy $INSTDIR "' + base + '\\HUIYU"');
+  }
   output = replaceOnce(output, 'WriteRegStr SHCTX "${UNINSTKEY}" "DisplayName" "${PRODUCTNAME}"', 'WriteRegStr SHCTX "${UNINSTKEY}" "DisplayName" "绘遇 · HUIYU"');
   output = replaceOnce(output, 'VIAddVersionKey "ProductName" "${PRODUCTNAME}"', 'VIAddVersionKey "ProductName" "绘遇 · HUIYU"');
   output = replaceOnce(output, 'VIAddVersionKey "FileDescription" "${PRODUCTNAME}"', 'VIAddVersionKey "FileDescription" "绘遇安装器"');
   output = output.replaceAll('${PRODUCTNAME}.lnk', '绘遇 HUIYU.lnk');
-  output = output.replace(/(CreateShortcut "[^"\n]+" "\$INSTDIR\\\$\{MAINBINARYNAME\}\.exe")/g, '$1 "" "$INSTDIR\\huiyu-icon.ico" 0');
+  output = output.replace(/(CreateShortcut "[^"\n]+" "\$INSTDIR\\\$\{MAINBINARYNAME\}\.exe")/g, '$1 "" "$INSTDIR\\System\\Icons\\Huiyu.ico" 0');
   output = replaceOnce(output, 'Function .onInstSuccess', 'Function .onInstSuccess\n  System::Call \'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)\'');
   // Rename only an existing shortcut targeting this installation. Preserve the
   // user's no-shortcut choice and never overwrite an unrelated named shortcut.
+  // Older links used a separate root icon. Refresh only our own legacy links.
+  output = output.replace(/^( +)!insertmacro SetShortcutTarget ("[^"\n]+") ("[^"\n]+")$/gm,
+    '$1${If} $OldMainBinaryName == "ai-cg-studio-desktop.exe"\n$1  CreateShortcut $2 $3 "" "$INSTDIR\\System\\Icons\\Huiyu.ico" 0\n$1  !insertmacro SetLnkAppUserModelId $2\n$1${Else}\n$1  !insertmacro SetShortcutTarget $2 $3\n$1${EndIf}');
   const migrateShortcut = (location: any) => `
   !insertmacro IsShortcutTarget "${location}\\\${PRODUCTNAME}.lnk" "$INSTDIR\\\${MAINBINARYNAME}.exe"
   Pop $0
+  \${If} $0 != 1
+    !insertmacro IsShortcutTarget "${location}\\\${PRODUCTNAME}.lnk" "$INSTDIR\\ai-cg-studio-desktop.exe"
+    Pop $0
+  \${EndIf}
   \${If} $0 = 1
     \${IfNot} \${FileExists} "${location}\\绘遇 HUIYU.lnk"
       Rename "${location}\\\${PRODUCTNAME}.lnk" "${location}\\绘遇 HUIYU.lnk"

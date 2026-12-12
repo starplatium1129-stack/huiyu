@@ -113,6 +113,13 @@ impl ControlService {
         )
     }
 
+    pub(crate) async fn can_prewarm_voice(&self, kind: VoiceCoexistKind, ready: bool) -> bool {
+        // A speculative warmup must never displace drawing or local chat.
+        (ready || voice_memory_headroom())
+            && self.can_coexist_voice_with_sd_cpp(kind, ready)
+            && self.managed_gpu_idle_for_prewarm().await
+    }
+
     pub(super) fn can_keep_voice_for_sd_cpp_image(&self) -> bool {
         let total = cuda_vram_bytes("cuda0");
         if self.voice.voxcpm_ready() {

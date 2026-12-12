@@ -1,6 +1,15 @@
 ; Product-only integration. Never stop a process from an installer: its owner
 ; must save work and exit normally. Unknown Restart Manager state also refuses.
 Var GamePreviousInstallDirectory
+!macro GameTrackFile target
+  ${If} ${FileExists} "${target}"
+    !insertmacro RestartManager_RegisterFile $R0 "${target}"
+    ${If} $0 != 0
+      StrCpy $R3 1603
+    ${EndIf}
+  ${EndIf}
+!macroend
+
 !macro GameRequireStopped installRoot
   Push $0
   Push $1
@@ -15,18 +24,16 @@ Var GamePreviousInstallDirectory
   ${If} $R0 == ""
     StrCpy $R3 1603
   ${Else}
-    ${If} ${FileExists} "${installRoot}\${MAINBINARYNAME}.exe"
-      !insertmacro RestartManager_RegisterFile $R0 "${installRoot}\${MAINBINARYNAME}.exe"
-      ${If} $0 != 0
-        StrCpy $R3 1603
-      ${EndIf}
-    ${EndIf}
-    ${If} ${FileExists} "${installRoot}\gateway\huiyu-runtime.exe"
-      !insertmacro RestartManager_RegisterFile $R0 "${installRoot}\gateway\huiyu-runtime.exe"
-      ${If} $0 != 0
-        StrCpy $R3 1603
-      ${EndIf}
-    ${EndIf}
+    !insertmacro GameTrackFile "${installRoot}\${MAINBINARYNAME}.exe"
+    !insertmacro GameTrackFile "${installRoot}\ai-cg-studio-desktop.exe"
+    !insertmacro GameTrackFile "${installRoot}\Engine\huiyu-runtime.exe"
+    !insertmacro GameTrackFile "${installRoot}\Engine\Node\node.exe"
+    !insertmacro GameTrackFile "${installRoot}\Bin\huiyu-cli.exe"
+    !insertmacro GameTrackFile "${installRoot}\Bin\huiyu-mcp.exe"
+    !insertmacro GameTrackFile "${installRoot}\Bin\cli-anything-huiyu.exe"
+    !insertmacro GameTrackFile "${installRoot}\gateway\huiyu-runtime.exe"
+    !insertmacro GameTrackFile "${installRoot}\gateway\qq-sdk\node.exe"
+    !insertmacro GameTrackFile "${installRoot}\Tools\cli-anything-huiyu\cli-anything-huiyu.exe"
     ${If} $R3 == 0
       System::Call 'RSTRTMGR::RmGetList(i R0, *i 0 r1, *i 0 r2, p 0, *i 0 r3) i .r0'
       ${If} $0 == ${ERROR_MORE_DATA}
@@ -44,7 +51,7 @@ Var GamePreviousInstallDirectory
   ${If} $R3 != 0
     SetErrorLevel $R3
     ${IfNot} ${Silent}
-      MessageBox MB_ICONEXCLAMATION "绘遇或资源任务仍在运行，或无法确认程序已退出。请先保存工作，从托盘菜单完全退出绘遇，等待资源任务结束，再重新运行安装或卸载。程序和个人内容尚未替换。"
+      MessageBox MB_ICONEXCLAMATION "绘遇或资源任务仍在运行，或无法确认程序已退出。请先保存工作，从托盘菜单完全退出绘遇，断开正在使用的绘遇 MCP，等待命令行和资源任务结束后重试。程序和个人内容尚未替换。"
     ${EndIf}
     Pop $R3
     Pop $R2
@@ -95,7 +102,7 @@ Function GameCreateResourceShortcut
   ${If} $NoShortcutMode == 1
     Return
   ${EndIf}
-  ${IfNot} ${FileExists} "$INSTDIR\gateway\tools\Install-OfflineResources.cmd"
+  ${IfNot} ${FileExists} "$INSTDIR\Tools\Install-OfflineResources.cmd"
     Return
   ${EndIf}
   StrCpy $R0 0
@@ -116,26 +123,30 @@ Function GameCreateResourceShortcut
   !else
     StrCpy $R1 "$SMPROGRAMS"
   !endif
-  ; Preserve existing links, including user changes or an unrelated collision.
+  ; Migrate only the helper that targeted our previous installation.
   ${If} ${FileExists} "$R1\绘遇 · 资源安装助手.lnk"
-    Return
+    !insertmacro IsShortcutTarget "$R1\绘遇 · 资源安装助手.lnk" "$INSTDIR\gateway\tools\Install-OfflineResources.cmd"
+    Pop $0
+    ${If} $0 != 1
+      Return
+    ${EndIf}
   ${EndIf}
   CreateDirectory "$R1"
   StrCpy $R2 $OUTDIR
-  SetOutPath "$INSTDIR\gateway\tools"
-  CreateShortcut "$R1\绘遇 · 资源安装助手.lnk" "$INSTDIR\gateway\tools\Install-OfflineResources.cmd" "" "$INSTDIR\huiyu-icon.ico" 0
+  SetOutPath "$INSTDIR\Tools"
+  CreateShortcut "$R1\绘遇 · 资源安装助手.lnk" "$INSTDIR\Tools\Install-OfflineResources.cmd" "" "$INSTDIR\System\Icons\Huiyu.ico" 0
   SetOutPath "$R2"
   ; Do not launch the helper here: this installer can run as another admin.
 FunctionEnd
 
 Function un.GameRemoveResourceShortcut
   !insertmacro MUI_STARTMENU_GETFOLDER Application $AppStartMenuFolder
-  !insertmacro IsShortcutTarget "$SMPROGRAMS\$AppStartMenuFolder\绘遇 · 资源安装助手.lnk" "$INSTDIR\gateway\tools\Install-OfflineResources.cmd"
+  !insertmacro IsShortcutTarget "$SMPROGRAMS\$AppStartMenuFolder\绘遇 · 资源安装助手.lnk" "$INSTDIR\Tools\Install-OfflineResources.cmd"
   Pop $0
   ${If} $0 == 1
     Delete "$SMPROGRAMS\$AppStartMenuFolder\绘遇 · 资源安装助手.lnk"
   ${EndIf}
-  !insertmacro IsShortcutTarget "$SMPROGRAMS\绘遇 · 资源安装助手.lnk" "$INSTDIR\gateway\tools\Install-OfflineResources.cmd"
+  !insertmacro IsShortcutTarget "$SMPROGRAMS\绘遇 · 资源安装助手.lnk" "$INSTDIR\Tools\Install-OfflineResources.cmd"
   Pop $0
   ${If} $0 == 1
     Delete "$SMPROGRAMS\绘遇 · 资源安装助手.lnk"

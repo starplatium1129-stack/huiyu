@@ -18,15 +18,14 @@ type Plan = {
 };
 
 const stage = 'desktop-tauri/src-tauri/resources';
-const hostPath = 'ai-cg-studio-desktop.exe';
+const hostPath = 'Huiyu.exe';
 const stagedHost = desktopHostExecutable('desktop-local');
-const iconPath = 'huiyu-icon.ico';
+const iconPath = 'System/Icons/Huiyu.ico';
 const deploymentId = /^[0-9a-f]{32}$/;
 const hashPattern = /^[0-9a-f]{64}$/;
-const gatewayFolders = new Set(['assets', 'data', 'dist', 'docs', 'native', 'native-licenses', 'qq-sdk', 'scripts', 'tools']);
-const gatewayFiles = new Set(['bundled-resource-inventory.json', 'huiyu-runtime.exe', 'installer-resource-cleanup.exe',
-  'native-dependencies.windows-x64.json', 'remote-scene-recipes.sqlite', 'resource-layers.json', 'rust-runtime-build.json',
-  'python-extension.json', 'qq-extension.json', 'live2d-extension.json', 'sdcpp-accelerators.json']);
+const managedFiles = new Set([...installer.REQUIRED, iconPath, 'Engine/native-dependencies.windows-x64.json', 'Engine/rust-runtime-build.json',
+  'Resources/remote-scene-recipes.sqlite', 'Resources/resource-layers.json', 'Extensions/python-extension.json',
+  'Extensions/qq-extension.json', 'Extensions/live2d-extension.json', 'Extensions/sdcpp-accelerators.json']);
 
 function exactRoot(raw: string) {
   const resolved = path.resolve(raw);
@@ -46,9 +45,7 @@ function isIdentity(item: unknown): item is InstallFile {
 
 function managed(relative: string) {
   if (safe.relative(relative) !== relative) return false;
-  const [gateway, name, child] = relative.split('/');
-  return relative === hostPath || relative === iconPath || (gateway === 'gateway'
-    && (child === undefined ? gatewayFiles.has(name) : gatewayFolders.has(name)));
+  return managedFiles.has(relative) || /^(?:Resources\/(?:assets|data|dist|docs|scripts)|Tools|Engine\/(?:native-licenses|native|Node)|Extensions\/qq-sdk)\//.test(relative);
 }
 
 function checkPlan(input: unknown, installDir: string): Plan {
@@ -60,9 +57,8 @@ function checkPlan(input: unknown, installDir: string): Plan {
     if (!isIdentity(file) || !managed(file.path) || names.has(file.path.toLowerCase())) throw Error('本机部署清单文件无效或重复');
     names.add(file.path.toLowerCase());
   }
-  for (const required of [hostPath, iconPath, 'gateway/huiyu-runtime.exe', 'gateway/installer-resource-cleanup.exe',
-    'gateway/native/libvips-42.dll', 'gateway/bundled-resource-inventory.json']) {
-    if (!names.has(required)) throw Error(`本机部署清单缺少 ${required}`);
+  for (const required of [...installer.REQUIRED, iconPath]) {
+    if (!names.has(required.toLowerCase())) throw Error(`本机部署清单缺少 ${required}`);
   }
   const exactNames = new Set(input.files.map((file: InstallFile) => file.path));
   if (!installer.hasBoundCatalogSeed(exactNames)) throw Error('本机部署清单缺少内容快照');

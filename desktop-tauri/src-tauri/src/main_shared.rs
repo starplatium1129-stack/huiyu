@@ -442,6 +442,9 @@ pub fn gateway_env(paths: &DesktopPaths, is_packaged: bool, workspace_root: Opti
     ];
     if is_packaged {
         env.push(("AICS_DESKTOP_PACKAGED".into(), "1".into()));
+        if let Some(engine) = paths.gateway_executable.parent().filter(|dir| dir.ends_with("Engine")) {
+            env.push(("AICS_VIPS_DYLIB_PATH".into(), engine.join("native/libvips-42.dll").to_string_lossy().into_owned()));
+        }
     }
     if paths.gateway_port_file.exists() {
         env.push(("AICS_DESKTOP_PRESERVE_ORIGIN".into(), "1".into()));

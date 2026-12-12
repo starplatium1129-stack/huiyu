@@ -12,8 +12,8 @@ import { timeDesktopBuild, desktopBuildProfile, desktopHostExecutable, desktopBu
 
 type Asset = { path: string; bytes: number; sha256: string };
 // Character pictures and particle grids change with content updates and ship in the upgrade.
-const RETAIN = /^gateway\/assets\/(?:live2d|chibi|dual-poses)\//;
-const LOCAL_RETAIN = /^gateway\/(?:(?:assets|data|dist|docs|tools|scripts|native-licenses|native)\/|huiyu-runtime\.exe$)/;
+const RETAIN = /^Resources\/assets\/(?:live2d|chibi|dual-poses)\//;
+const LOCAL_RETAIN = /^(?:Resources\/(?:assets|data|dist|docs|scripts)\/|Tools\/|Engine\/(?:(?:native-licenses|native|Node)\/|huiyu-runtime\.exe$))/;
 function once(source: string, from: string, to: string) {
   if (source.split(from).length !== 2) throw Error(`Upgrade template anchor drift: ${from.slice(0, 70)}`);
   return source.replace(from, to);
@@ -49,17 +49,16 @@ function upgradeScript(source: string, assets: Asset[], verifier: string, host: 
   const destination = text.match(/^OutFile "[^"]+"$/m);
   if (!binary || !destination) throw Error('Missing installer host/output declarations');
   text = once(text, binary[0], `!define MAINBINARYSRCPATH "${nsisPath(host)}"`);
-  // The derived host has a temporary basename; install it under the product name.
-  text = once(text, '  File "${MAINBINARYSRCPATH}"', '  File "/oname=${MAINBINARYNAME}.exe" "${MAINBINARYSRCPATH}"');
   text = once(text, destination[0], `OutFile "${nsisPath(output)}"`);
   return upgradeChecks(text, verifier);
 }
 
 function upgradeChecks(text: string, verifier: string) {
-  const check = `Function GameCheckUpgradeResources
+  const check = `Var GameUpgradeMode
+Function GameCheckUpgradeResources
   InitPluginsDir
   File "/oname=$PLUGINSDIR\\HuiyuUpgradeCheck.exe" "${nsisPath(verifier)}"
-  nsExec::ExecToStack /TIMEOUT=60000 '"$PLUGINSDIR\\HuiyuUpgradeCheck.exe" "$INSTDIR"'
+  nsExec::ExecToStack /TIMEOUT=180000 '"$PLUGINSDIR\\HuiyuUpgradeCheck.exe" "$INSTDIR" $GameUpgradeMode'
   Pop $0
   Pop $1
   \${If} $0 != 0
@@ -77,7 +76,8 @@ FunctionEnd
   // /UPDATE already bypasses the old uninstaller in pinned Tauri. Guard before
   // the reinstall page can run it, and again after directory selection.
   text = once(text, 'Function PageLeaveReinstall\n', 'Function PageLeaveReinstall\n  Call GameCheckUpgradeResources\n  StrCpy $WixMode 0\n  Goto reinst_done\n');
-  text = once(text, 'Section EarlyChecks\n', `${check}Section EarlyChecks\n  Call GameCheckUpgradeResources\n`);
+  const stopped = 'Section EarlyChecks\n  Call GameCheckStopped\n';
+  text = once(text, stopped, `${check}${stopped}  StrCpy $GameUpgradeMode "--migrate"\n  Call GameCheckUpgradeResources\n`);
   return text;
 }
 
@@ -146,13 +146,15 @@ export async function buildUpgradeInstaller(root: string, options: { installDir?
     const assets = await timeDesktopBuild('upgrade retained file selection', async () => {
       // The bundled Nene texture is re-encoded with the portraits; older releases
       // can have a different PNG at the same path.
-      if (!options.local) return resources.filter(entry => RETAIN.test(entry.path) && entry.path !== 'gateway/assets/live2d/nene/textures/texture_00.png');
-      const candidates = resources.filter(entry => LOCAL_RETAIN.test(entry.path));
+      if (!options.local) return resources.filter(entry => RETAIN.test(entry.path) && entry.path !== 'Resources/assets/live2d/nene/textures/texture_00.png');
+      const legacy = !fs.existsSync(path.join(options.installDir!, 'Huiyu.exe'));
+      const candidates = resources.filter(entry => legacy ? RETAIN.test(entry.path) : LOCAL_RETAIN.test(entry.path));
+      const existing = legacy ? candidates.map(item => ({ ...item, path: item.path.replace(/^Resources\//, 'gateway/') })) : candidates;
       // Missing, changed or unsafe files are never authorized for reuse. The
       // embedded verifier rechecks every retained byte immediately before writes.
-      const { mismatchPaths } = await compareInstalledFilesParallel(candidates, options.installDir!);
+      const { mismatchPaths } = await compareInstalledFilesParallel(existing, options.installDir!);
       const mismatches = new Set(mismatchPaths);
-      return candidates.filter(entry => !mismatches.has(entry.path));
+      return candidates.filter((_, index) => !mismatches.has(existing[index].path));
     });
     if (!assets.length) throw Error('Upgrade requires a nonempty retained asset inventory');
     const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
@@ -167,7 +169,7 @@ export async function buildUpgradeInstaller(root: string, options: { installDir?
       `/out:${verifier}`, `/reference:${path.join(framework, 'System.Runtime.Serialization.dll')}`,
       `/win32manifest:${path.join(root, 'desktop-tauri/src-tauri/installer/modern/app.manifest')}`,
       `/resource:${manifest},UpgradeRequirements.json`, path.join(root, 'desktop-tauri/src-tauri/installer/modern/UpgradeCheck.cs')], directory);
-    // The same read-only verifier runs again inside the installer before writes.
+    // The installer repeats verification before migrating legacy assets.
     // A local mismatch must stop before NSIS compression or wrapper generation.
     if (options.installDir) {
       await timeDesktopBuild('installed upgrade prerequisites', () => command(verifier, [path.resolve(options.installDir!)], directory));

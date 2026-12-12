@@ -25,9 +25,12 @@ function Get-DesktopDirectInstallEligibility {
   if ($installDir -notmatch '^[a-zA-Z]:\\.+') {
     return [pscustomobject]@{ Eligible = $false; InstalledVersion = ''; Reason = '安装路径不是本机子目录，需通过安装包处理' }
   }
-  $hostPath = Resolve-DesktopChildPath -Root $installDir -Relative 'ai-cg-studio-desktop.exe'
+  $hostPath = Resolve-DesktopChildPath -Root $installDir -Relative 'Huiyu.exe'
   $uninstaller = Resolve-DesktopChildPath -Root $installDir -Relative 'uninstall.exe'
   if (-not [IO.File]::Exists($hostPath)) {
+    if ([IO.File]::Exists((Resolve-DesktopChildPath -Root $installDir -Relative 'ai-cg-studio-desktop.exe'))) {
+      return [pscustomobject]@{ Eligible = $false; InstalledVersion = ''; Reason = '旧版目录需通过安装包迁移，并更新快捷方式和安装登记' }
+    }
     return [pscustomobject]@{ Eligible = $false; InstalledVersion = ''; Reason = '未检测到已安装的桌面宿主，需使用完整安装包' }
   }
   $installedVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo($hostPath).ProductVersion
@@ -94,7 +97,7 @@ function Select-CurrentFullInstaller {
 }
 function Complete-CurrentDeployment {
   $allProcesses = @(Get-DesktopInstallationProcesses -InstallDir $installDir)
-  $hosts = @($allProcesses | Where-Object { $_.ProcessName -eq 'ai-cg-studio-desktop' })
+  $hosts = @($allProcesses | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
   if ($hosts.Count -gt 1 -or ($hosts.Count -eq 0 -and $allProcesses.Count -gt 0)) {
     Write-Host "[desktop:auto] 检测到异常或重复桌面端实例（PID $($allProcesses.Id -join ', ')），正在自动清理 ..." -ForegroundColor Yellow
     Stop-DesktopForDeployment -InstallDir $installDir -ConfigRoot $configRoot
@@ -129,7 +132,7 @@ function Complete-CurrentDeployment {
 
 function Test-DirectDeploymentCurrent($Plan) {
   return $Plan.mode -eq 'current' -and
-    (Test-Path -LiteralPath (Join-Path $installDir '.huiyu-installed-resources.json') -PathType Leaf) -and
+    (Test-Path -LiteralPath (Join-Path $installDir 'System\Manifests\installed-resources.json') -PathType Leaf) -and
     -not ($SyncLocalModels -or $AdoptProjectCatalog -or $referenceIdList.Count)
 }
 
@@ -161,7 +164,10 @@ function Update-DesktopDeploymentScripts {
 
 Update-DesktopDeploymentScripts
 $productVersion = Get-DesktopProductVersion
-$installHost = Join-Path $installDir 'ai-cg-studio-desktop.exe'
+$installHost = Get-DesktopHostPath $installDir
+if (($ResourcesOnly -or $StartupRepair) -and [IO.Path]::GetFileName($installHost) -ne 'Huiyu.exe') {
+  throw '旧版安装需要先通过升级包迁移目录，之后可单独同步资源或修复快捷方式。'
+}
 $installationState = if (Test-Path -LiteralPath $installHost -PathType Leaf) { 'installed' } elseif ($installRegistered) { 'repair' } else { 'fresh' }
 $directEligibility = Get-DesktopDirectInstallEligibility
 $stateText = switch ($installationState) {
@@ -172,7 +178,7 @@ $stateText = switch ($installationState) {
   default { '未安装' }
 }
 $runningNow = @(Get-DesktopInstallationProcesses -InstallDir $installDir)
-$runningHosts = @($runningNow | Where-Object { $_.ProcessName -eq 'ai-cg-studio-desktop' })
+$runningHosts = @($runningNow | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
 $runningText = if ($runningHosts.Count) { "运行中（PID $($runningHosts.Id -join ', ')）" } elseif ($runningNow.Count) { '仅网关运行（宿主未运行）' } else { '未运行' }
 
 if (-not $DeferRestart) {
@@ -274,7 +280,7 @@ if (-not ($DirectInstall -or $UseInstaller -or $ResourcesOnly -or $StartupRepair
     Write-DeploymentLog "[desktop:auto] 选择：$modeText；原因：$combinedReason"
     switch ($plan.mode) {
       'current' {
-        $missingLedger = (Test-Path -LiteralPath (Join-Path $gatewayDir 'bundled-resource-inventory.json')) -and
+        $missingLedger = (Test-Path -LiteralPath (Join-Path $installDir 'System\Manifests\bundled-resource-inventory.json')) -and
           -not (Test-Path -LiteralPath (Join-Path $installDir '.huiyu-installed-resources.json'))
         if ($missingLedger -or $SyncLocalModels -or $AdoptProjectCatalog -or $referenceIdList.Count) {
           Write-Host '  ▸ 程序已是最新，转为资源同步以执行指定的维护操作。' -ForegroundColor Cyan

@@ -16,7 +16,7 @@
 | **Krea 2 绘图** | Krea 2 Turbo + Qwen3-VL 4B 编码器 + VAE | `/api/creative/status`，成功生成一张样张 |
 | **故事短片** | 原生运行环境、Wan 2.2 A14B 首尾帧模型或 MuseTalk 1.5 对白模型，以及导出用的 FFmpeg 和 ffprobe | 在「分镜视频」生成镜头并播放，桌面工作区可导出 MP4 |
 | **本地对话** | llama.cpp 受管环境 + GGUF 权重（或连接已有 Ollama） | 角色房间发送消息并正常收到流式回复 |
-| **中日翻译与配音** | M2M100 翻译模型 + GPT-SoVITS 或 VoxCPM2 环境与角色权重 | `/api/tts-status`，测试翻译与角色语音播放 |
+| **中日翻译与配音** | GPT-SoVITS 或 VoxCPM2 环境与角色权重，中文转日语时另需 M2M100 | `/api/tts-status`，测试翻译与角色语音播放 |
 
 ### 硬件显存分档建议
 | 标称显存 | 推荐配置 |
@@ -172,7 +172,7 @@ npm run wf -- models:download-h3 --models-root "D:\HuiyuAI\ComfyUI\models" --dwd
 
 在「创作项目」导入角色图和 PCM WAV，在分镜中绑定首帧和配音，选择「角色对白」。一个镜头使用一段最长 15 秒的配音。MuseTalk 按语音生成嘴型和口周小动作，输出为 25 帧/秒。对于唇线与口腔颜色清楚的插画，绘遇会使用原画的线条颜色绘制嘴型。正面、单人且嘴部清晰的参考图更容易定位人脸。角色走动、转身或需要运镜的镜头可以继续选 Wan。
 
-在源码或桌面资源的 `gateway` 目录按需准备模型。把路径换成控制室显示的原生模型目录。
+在源码根目录或桌面版安装目录按需准备模型。把路径换成控制室显示的原生模型目录。
 
 ```powershell
 python -I -B tools/inference/prepare_musetalk.py --models-root "D:\HuiyuAI\inference\models"
@@ -189,7 +189,8 @@ python -I -B tools/inference/studio_export_assets.py --models-root "D:\HuiyuAI\i
 
 - **M2M100 418M 翻译模型**：CPU 推理，约 1.94 GB。放置于 `Voice/models/translation/m2m100_418m`。
 - **角色配音**：支持 **VoxCPM2**（基座 + 角色 LoRA，推荐主力）与 **GPT-SoVITS**（角色双权重 `.ckpt` / `.pth` + 参考音频）。
-- **播放方式**：VoxCPM2 保留 PCM 分片即播，支持时以 48 kHz 混音后再适配设备采样率，避免逐片转换产生接缝噪声；待播分片复用原始 PCM，仍保留同样的回放 WAV。GPT-SoVITS（本机与 HTTP）先合成完整 WAV 再播放，首句可能稍慢。 本机完整 WAV 在原缓冲区校验包头后交给播放器，不复制音频样本。不同 GPT-SoVITS 运行环境的 token 流式格式尚未完成兼容验收，暂不启用，避免格式误判导致杂音或配音中断。
+- **日语直配**时，AI 先给日语台词，再给中文显示文本。等待回复时会在资源允许的情况下提前加载声线，直接用日语合成。只在需要把中文转成日语时加载翻译模型。
+- **播放方式**。VoxCPM2 和本机 GPT-SoVITS 支持 PCM 分片播放。若本机 GPT-SoVITS 版本不兼容，可在启动前设置 `AICS_GPT_SOVITS_STREAMING=0`，使用整句播放。HTTP 配音和工作室导出保留完整音频。
 - **状态短暂中断**：网络超时或状态返回无法解析时，正在朗读的一轮保持原播放模式；状态未确认前不启动新一轮。确认引擎离线、关闭、权限失效或切换服务后，停止这一轮剩余语音。
 - **朗读内容**：流式回复先剥离代码块和隐藏状态，再分段送入翻译和合成；代码块之后的正常对白仍会朗读。
 - **宁宁 & 夏目官方自训语音包**（固定托管于 [huiyu-assets](https://github.com/starplatium1129-stack/huiyu/releases/tag/huiyu-assets)，内置相对路径 `profiles.json` 与 6 情绪参考音频）：

@@ -129,7 +129,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     return observation === 'transient' && observedRuntime === delivery.runtime && delivery.runtime === runtimeResourceIdentity()
   }
 
-  function prepare(voice: string, needsTranslation = true): Promise<boolean> {
+  function prepare(voice: string, needsTranslation = true, background = false): Promise<boolean> {
     if (destroyed || !enabled()) return Promise.resolve(false)
     if (availability.value.engineId === 'off') return Promise.resolve(false)
     if (availability.value.engineId === 'system') {
@@ -142,19 +142,20 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     const translationReady = !effectiveTranslation || Boolean(availability.value.translation?.ready)
     const key = voice + ':' + effectiveTranslation
     if (preparing && prepareKey === key) return preparing
-    if (!preparing && availability.value.activeVoice === voice && translationReady) { prepareKey = key; return Promise.resolve(true) }
+    if (!background && !preparing && availability.value.activeVoice === voice && translationReady) { prepareKey = key; return Promise.resolve(true) }
     const revision = ++prepareRevision
     prepareController?.abort()
     prepareController = new AbortController()
     prepareKey = key
-    onStatus(effectiveTranslation ? '正在预热声线与翻译…' : '正在准备语音播放…')
-    preparing = voiceApi.prepare({ voice, translation: effectiveTranslation }, { signal: prepareController.signal }).then(() => {
-      if (revision !== prepareRevision || destroyed) return false
+    if (!background) onStatus(effectiveTranslation ? '正在预热声线与翻译…' : '正在准备语音播放…')
+    preparing = voiceApi.prepare({ voice, translation: effectiveTranslation, background }, { signal: prepareController.signal }).then(result => {
+      if (revision !== prepareRevision || destroyed || result.prepared === false || result.voice !== voice) return false
       availability.value.activeVoice = voice
-      if (effectiveTranslation) availability.value.translation = { ...(availability.value.translation ?? {}), ready: true }
-      onStatus(''); return true
+      if (result.translation) availability.value.translation = { ...(availability.value.translation ?? {}), ready: true }
+      if (!background) onStatus('')
+      return true
     }).catch((e) => {
-      if (revision === prepareRevision && !destroyed && !isAbortError(e)) {
+      if (!background && revision === prepareRevision && !destroyed && !isAbortError(e)) {
         if (e instanceof ApiClientError && ['COMFY_RELEASE_UNCONFIRMED', 'DRAWING_BUSY', 'VOICE_BUSY', 'TTS_UNAVAILABLE', 'TTS_FAILED', 'TERMINATION_UNCONFIRMED'].includes(e.code || '')) onError(e.message)
         else onStatus('声线会在首次播放时加载')
       }

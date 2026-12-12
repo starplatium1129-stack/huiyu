@@ -1,4 +1,8 @@
 @echo off
+if exist "%~dp0..\Huiyu.exe" (
+  start "" "%~dp0..\Huiyu.exe" --resource-assistant
+  exit /b
+)
 if exist "%~dp0..\..\ai-cg-studio-desktop.exe" (
   start "" "%~dp0..\..\ai-cg-studio-desktop.exe" --resource-assistant
   exit /b

@@ -125,7 +125,9 @@ if (-not $InstallDir) {
   # A bundled helper belongs to its own installation, even when another edition
   # has the uninstall registry entry. Standalone release attachments use discovery.
   $bundledRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-  if ((Split-Path $PSScriptRoot -Leaf) -eq 'tools' -and
+  if (Test-Path -LiteralPath (Join-Path (Split-Path $PSScriptRoot -Parent) 'Engine\huiyu-runtime.exe') -PathType Leaf) {
+    $InstallDir = Split-Path $PSScriptRoot -Parent
+  } elseif ((Split-Path $PSScriptRoot -Leaf) -eq 'tools' -and
       (Split-Path (Split-Path $PSScriptRoot -Parent) -Leaf) -eq 'gateway' -and
       (Test-Path -LiteralPath (Join-Path $bundledRoot 'gateway\huiyu-runtime.exe') -PathType Leaf)) {
     $InstallDir = $bundledRoot
@@ -138,11 +140,12 @@ if (-not $InstallDir) {
     ForEach-Object { (Get-ItemProperty -LiteralPath $_ -ErrorAction SilentlyContinue).InstallLocation } |
     Where-Object { $_ } | ForEach-Object { $_.Trim('"') } | Select-Object -Unique
   if (@($locations).Count -gt 1) { throw 'Multiple installations found; specify -InstallDir.' }
-  $InstallDir = if ($locations) { @($locations)[0] } else { 'C:\Program Files\AI-CG-Studio' }
+  $InstallDir = if ($locations) { @($locations)[0] } else { 'C:\Program Files\HUIYU' }
 }
 $installPath = Assert-OrdinaryPath $InstallDir
-$gateway = if ($GatewayRoot) { Assert-OrdinaryPath $GatewayRoot } else { Join-Path $installPath 'gateway' }
-$runtimeExe = Assert-OrdinaryPath $(if ($NativeExecutable) { $NativeExecutable } else { Join-Path $gateway 'huiyu-runtime.exe' })
+$splitLayout = -not $GatewayRoot -and (Test-Path -LiteralPath (Join-Path $installPath 'Engine\huiyu-runtime.exe') -PathType Leaf)
+$gateway = if ($GatewayRoot) { Assert-OrdinaryPath $GatewayRoot } elseif ($splitLayout) { Assert-OrdinaryPath (Join-Path $installPath 'Resources') } else { Join-Path $installPath 'gateway' }
+$runtimeExe = Assert-OrdinaryPath $(if ($NativeExecutable) { $NativeExecutable } elseif ($splitLayout) { Join-Path $installPath 'Engine\huiyu-runtime.exe' } else { Join-Path $gateway 'huiyu-runtime.exe' })
 if (-not $RuntimeRoot) { $RuntimeRoot = Join-Path $env:APPDATA 'com.aics.studio\gateway' }
 $runtimePath = Assert-OrdinaryPath $RuntimeRoot -AllowMissing
 $archivePath = Assert-OrdinaryPath $Archive

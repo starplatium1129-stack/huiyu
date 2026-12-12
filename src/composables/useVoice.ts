@@ -100,9 +100,10 @@ export function useVoice(options: {
     if (turn?.delivery && !deliveryFor(turn)) stop({ preserveMessageAudio: true })
   }
 
-  function startTurn(meta: { mid: string; voice: string; character: string; emotion?: string; deferPreparation?: boolean }) {
+  function startTurn(meta: { mid: string; voice: string; character: string; emotion?: string; directJapanese?: boolean; deferPreparation?: boolean }) {
     if (destroyed) return
-    stop({ preserveMessageAudio: true, silent: true, preservePreparation: !meta.deferPreparation && enabled() && preparation.matches(meta.voice, true) })
+    const translate = !meta.directJapanese && availability.value.needsTranslation !== false
+    stop({ preserveMessageAudio: true, silent: true, preservePreparation: !meta.deferPreparation && enabled() && preparation.matches(meta.voice, translate) })
     if (!meta.voice) return
     if (enabled()) engine.ensureAudioContext(); session++
     controller = new AbortController()
@@ -119,7 +120,8 @@ export function useVoice(options: {
       explicitEmotion: initialEmotion,
     }
     _lastEmotion = initialEmotion || 'neutral'; _neutralStreak = 0
-    if (!meta.deferPreparation) prepare(meta.voice, availability.value.needsTranslation !== false)
+    // Overlap voice loading with the chat request. Only unmatched Chinese text needs the translator.
+    if (!meta.deferPreparation) void prepare(meta.voice, translate, Boolean(meta.directJapanese))
     if (enabled() && !readyFor(meta.voice)) {
       if (availability.value.engineId === 'off') onStatus('语音朗读已关闭')
       else onStatus(availability.value.online || availability.value.available ? '当前角色声线未配置' : '语音服务未启动')

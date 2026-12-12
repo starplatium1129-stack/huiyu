@@ -84,6 +84,12 @@ def main() -> None:
                     engine.init_t2s_weights(str(gpt))
                     active = (str(gpt), str(sovits))
 
+                if operation == "prepare" and hasattr(engine, "set_ref_audio"):
+                    # Populate GPT-SoVITS' own prompt cache while chat is thinking.
+                    cache = getattr(engine, "prompt_cache", None)
+                    if isinstance(cache, dict) and cache.get("ref_audio_path") != str(reference):
+                        engine.set_ref_audio(str(reference))
+
                 if operation == "synthesize_stream":
                     import numpy as np
 
@@ -93,11 +99,16 @@ def main() -> None:
                     stream_payload["fixed_length_chunk"] = True
                     generator = engine.run(stream_payload)
                     total_bytes = 0
+                    stream_rate = None
+                    audible = False
                     try:
                         for rate, samples in generator:
                             arr = np.asarray(samples)
-                            if arr.ndim > 1:
-                                arr = arr[:, 0] if arr.shape[1] <= arr.shape[0] else arr[0]
+                            if arr.ndim == 2 and 1 in arr.shape:
+                                arr = arr.reshape(-1)
+                            if arr.ndim != 1 or (stream_rate is not None and stream_rate != int(rate)):
+                                raise RuntimeError("流式语音的声道或采样率不一致")
+                            stream_rate = int(rate)
                             if arr.size == 0:
                                 continue
                             if np.issubdtype(arr.dtype, np.floating):
@@ -105,8 +116,13 @@ def main() -> None:
                                     raise RuntimeError("语音模型生成了无效采样")
                                 pcm = np.clip(arr, -1.0, 1.0)
                                 pcm_bytes = (pcm * 32767.0).astype("<i2").tobytes()
+                            elif arr.dtype.kind == "i" and arr.dtype.itemsize == 2:
+                                pcm_bytes = arr.astype("<i2", copy=False).tobytes()
                             else:
-                                pcm_bytes = arr.astype("<i2").tobytes()
+                                raise RuntimeError("不支持的语音分片格式")
+                            audible = audible or bool(np.any(arr))
+                            if not audible and arr.size >= stream_rate:
+                                raise RuntimeError("语音模型未生成有效音频")
                             if not pcm_bytes:
                                 continue
                             total_bytes += len(pcm_bytes)
@@ -122,7 +138,7 @@ def main() -> None:
                             output.write(pcm_bytes)
                     finally:
                         generator.close()
-                    if total_bytes == 0:
+                    if total_bytes == 0 or not audible:
                         raise RuntimeError("语音模型未生成有效音频")
                     done_header = {"id": request_id, "event": "done", "bytes": 0}
                     output.write(json.dumps(done_header, ensure_ascii=False).encode("utf-8") + b"\n")

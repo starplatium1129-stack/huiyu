@@ -59,7 +59,7 @@ namespace Ayaki.Installer {
           catch (ArgumentException) { }
         }
       }
-      return new InstalledProduct { Directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "AI-CG-Studio"), Version = "" };
+      return new InstalledProduct { Directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "HUIYU"), Version = "" };
     }
     public static string NormalizeDirectory(string value) {
       if (String.IsNullOrWhiteSpace(value)) throw new ArgumentException("请输入安装位置。");
@@ -140,7 +140,7 @@ namespace Ayaki.Installer {
             if (process.ExitCode != 0) return process.ExitCode;
           }
           if (progress != null) progress.Report(new InstallProgress("verify", 0));
-          string app = Path.Combine(directory, "ai-cg-studio-desktop.exe");
+          string app = Path.Combine(directory, "Huiyu.exe");
           if (!File.Exists(app) || FileVersionInfo.GetVersionInfo(app).ProductVersion != PayloadInfo.Version) throw new IOException("安装结果未能确认，请重试或检查安装位置。");
           return 0;
         } finally {

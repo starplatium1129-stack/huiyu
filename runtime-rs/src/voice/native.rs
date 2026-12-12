@@ -260,6 +260,36 @@ impl Native {
         })
     }
 
+    fn park(self: &Arc<Self>, mut worker: Worker, slot: &mut Option<Worker>) {
+        worker.lifetime.operation.lock().unwrap().take();
+        worker.ready.store(true, Ordering::Release);
+        worker.idle = CancellationToken::new();
+        let idle = worker.idle.clone();
+        *slot = Some(worker);
+        let owner = self.clone();
+        self.tasks.spawn(async move {
+            // Keep a recently used voice between messages, but yield early
+            // under memory pressure. Drawing and shutdown can still retire it.
+            for minute in 1..=20 {
+                tokio::select! {
+                    _ = idle.cancelled() => return,
+                    _ = owner.cancel.cancelled() => return,
+                    _ = tokio::time::sleep(Duration::from_secs(60)) => {}
+                }
+                if minute >= 10 && !crate::control::voice_memory_headroom() {
+                    break;
+                }
+            }
+            let mut slot = owner.worker.lock().await;
+            if !idle.is_cancelled()
+                && let Some(worker) = slot.take()
+                && worker.process.stop().await.is_err()
+            {
+                owner.failed_release.store(true, Ordering::Release);
+            }
+        });
+    }
+
     pub async fn execute(
         self: &Arc<Self>,
         value: &Validated,
@@ -372,28 +402,7 @@ impl Native {
         };
         match result {
             Ok(audio) => {
-                worker.lifetime.operation.lock().unwrap().take();
-                worker.ready.store(true, Ordering::Release);
-                worker.idle = CancellationToken::new();
-                let idle = worker.idle.clone();
-                *slot = Some(worker);
-                drop(slot);
-                let owner = self.clone();
-                self.tasks.spawn(async move {
-                    tokio::select! {
-                        _ = idle.cancelled() => return,
-                        _ = owner.cancel.cancelled() => return,
-                        _ = tokio::time::sleep(Duration::from_secs(600)) => {}
-                    }
-                    let mut slot = owner.worker.lock().await;
-                    if !idle.is_cancelled() {
-                        if let Some(worker) = slot.take()
-                            && worker.process.stop().await.is_err()
-                        {
-                            owner.failed_release.store(true, Ordering::Release);
-                        }
-                    }
-                });
+                self.park(worker, &mut slot);
                 Ok(audio)
             }
             Err(error) => {
@@ -514,10 +523,19 @@ impl Native {
             let _permit = permit;
             let mut total_bytes = first_len;
             let mut finished_cleanly = false;
+            // Playback stops immediately. Give an interrupted short sentence a
+            // bounded chance to finish so the next reply can reuse its weights.
+            // Never interrupt a partial frame and then reuse the same pipe.
+            let drain_timeout = async {
+                worker_cancel.cancelled().await;
+                tokio::time::sleep(Duration::from_millis(1200)).await;
+            };
+            tokio::pin!(drain_timeout);
             loop {
                 let next_frame = tokio::select! {
                     biased;
-                    _ = worker_cancel.cancelled() => break,
+                    _ = owner.cancel.cancelled() => break,
+                    _ = &mut drain_timeout => break,
                     _ = tokio::time::sleep_until(deadline) => {
                         let _ = tx.try_send(Err(std::io::Error::new(
                             std::io::ErrorKind::TimedOut,
@@ -538,7 +556,7 @@ impl Native {
                     finished_cleanly = true;
                     break;
                 }
-                if reply["event"] != "chunk" {
+                if reply["event"] != "chunk" || reply["rate"].as_u64() != Some(u64::from(sample_rate)) {
                     let _ = tx.try_send(Err(std::io::Error::other("无效语音流帧")));
                     break;
                 }
@@ -558,47 +576,27 @@ impl Native {
                 let mut buf = vec![0u8; length];
                 let read_ok = tokio::select! {
                     biased;
-                    _ = worker_cancel.cancelled() => false,
+                    _ = owner.cancel.cancelled() => false,
+                    _ = &mut drain_timeout => false,
                     _ = tokio::time::sleep_until(deadline) => false,
                     res = worker.output.read_exact(&mut buf) => res.is_ok(),
                 };
                 if !read_ok {
                     break;
                 }
-                let sent = tokio::select! {
+                tokio::select! {
                     biased;
-                    _ = worker_cancel.cancelled() => false,
-                    _ = tokio::time::sleep_until(deadline) => false,
-                    res = tx.send(Ok(Bytes::from(buf))) => res.is_ok(),
-                };
-                if !sent {
-                    break;
+                    _ = owner.cancel.cancelled() => break,
+                    _ = worker_cancel.cancelled() => continue,
+                    _ = tokio::time::sleep_until(deadline) => break,
+                    res = tx.send(Ok(Bytes::from(buf))) => {
+                        if res.is_err() { worker_cancel.cancel(); }
+                    },
                 }
             }
             if finished_cleanly {
-                worker.lifetime.operation.lock().unwrap().take();
-                worker.ready.store(true, Ordering::Release);
-                worker.idle = CancellationToken::new();
-                let idle = worker.idle.clone();
-                *slot = Some(worker);
-                drop(slot);
-                producer_complete.store(true, Ordering::Release);
-                let idle_owner = owner.clone();
-                owner.tasks.spawn(async move {
-                    tokio::select! {
-                        _ = idle.cancelled() => return,
-                        _ = idle_owner.cancel.cancelled() => return,
-                        _ = tokio::time::sleep(Duration::from_secs(600)) => {}
-                    }
-                    let mut slot = idle_owner.worker.lock().await;
-                    if !idle.is_cancelled() {
-                        if let Some(worker) = slot.take()
-                            && worker.process.stop().await.is_err()
-                        {
-                            idle_owner.failed_release.store(true, Ordering::Release);
-                        }
-                    }
-                });
+                owner.park(worker, &mut slot);
+                producer_complete.store(!worker_cancel.is_cancelled(), Ordering::Release);
             } else if worker.process.stop().await.is_err() {
                 owner.failed_release.store(true, Ordering::Release);
             }

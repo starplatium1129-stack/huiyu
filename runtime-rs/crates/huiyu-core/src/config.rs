@@ -12,6 +12,15 @@ use std::{
     path::{Component, PathBuf},
 };
 
+/// Resolve bundled extension descriptors without changing the user's workspace.
+pub fn extension_root(app: &std::path::Path) -> PathBuf {
+    if app.ends_with("Resources") && let Some(root) = app.parent()
+        && root.join("Engine/huiyu-runtime.exe").is_file() {
+        return root.join("Extensions");
+    }
+    app.to_owned()
+}
+
 pub const CATALOG_SEED_FILE: &str = "seed.sqlite";
 
 pub fn has_catalog_snapshot(directory: &std::path::Path) -> bool {

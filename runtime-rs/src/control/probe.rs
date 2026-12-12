@@ -338,7 +338,7 @@ pub(super) mod hardware {
             } else {
                 Vec::new()
             };
-            let mut value = json!({"ramBytes":system_ram(),"devices":null,"otherDevices":null,"windowsBuild":windows_build()});
+            let mut value = json!({"ramBytes":system_ram().map(|(total, _)| total),"devices":null,"otherDevices":null,"windowsBuild":windows_build()});
             value["devices"] = Value::Array(devices);
             value["otherDevices"] = Value::Array(other_devices);
             value
@@ -433,7 +433,7 @@ pub(super) mod hardware {
     }
 
     #[cfg(windows)]
-    fn system_ram() -> Option<u64> {
+    pub(in super::super) fn system_ram() -> Option<(u64, u64)> {
         #[repr(C)]
         struct MemoryStatus {
             length: u32,
@@ -461,7 +461,7 @@ pub(super) mod hardware {
             virtual_available: 0,
             extended: 0,
         };
-        (unsafe { GlobalMemoryStatusEx(&mut status) } != 0).then_some(status.total)
+        (unsafe { GlobalMemoryStatusEx(&mut status) } != 0).then_some((status.total, status.available))
     }
 }
 

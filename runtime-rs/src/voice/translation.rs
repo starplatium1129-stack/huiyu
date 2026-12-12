@@ -123,7 +123,9 @@ impl Translation {
 
     pub async fn handoff_to_native(self: &Arc<Self>, deadline: Deadline) -> Result<Arc<Permit>> {
         let permit = self.enter(deadline).await?;
-        self.retire_managed(&permit).await?;
+        if !crate::control::voice_memory_headroom() {
+            self.retire_managed(&permit).await?;
+        }
         Ok(permit)
     }
 
@@ -177,6 +179,9 @@ impl Translation {
             return Err(cancelled());
         }
         remaining(deadline, Duration::MAX, translation_timeout)?;
+        if self.owned() && !crate::control::voice_memory_headroom() {
+            self.retire_native(permit).await?;
+        }
         if self.ready.load(Ordering::Relaxed) {
             return Ok(());
         }
@@ -217,7 +222,9 @@ impl Translation {
         }
     }
     async fn ensure_server(&self, deadline: Deadline, permit: &Permit) -> Result<()> {
-        self.retire_native(permit).await?;
+        if !crate::control::voice_memory_headroom() {
+            self.retire_native(permit).await?;
+        }
         if tokio::time::timeout_at(deadline, self.ping())
             .await
             .map_err(|_| translation_timeout())?

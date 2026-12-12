@@ -11,6 +11,7 @@ $workspace = [IO.Path]::GetFullPath($AIWorkspaceRoot)
 $runtimePath = [IO.Path]::GetFullPath($RuntimeRoot)
 $appRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $serverPath = Join-Path $appRoot 'tools\voxcpm-server.py'
+if ((Split-Path $appRoot -Leaf) -eq 'Resources') { $serverPath = Join-Path (Split-Path $appRoot -Parent) 'Tools\voxcpm-server.py' }
 $pythonPath = Join-Path $workspace 'VoxCPM-env\Scripts\python.exe'
 $configPath = Join-Path $runtimePath 'config.json'
 $pidFile = Join-Path $runtimePath 'state\managed-voxcpm2.pid'

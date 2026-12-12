@@ -61,10 +61,20 @@ if (-not $InstallDir) {
     } | Sort-Object -Unique
   if (@($locations).Count -gt 1) { throw "发现多个安装目录：$(($locations | ForEach-Object { "`n  $_" }) -join '')`n请用 -InstallDir 指定要修复的安装。" }
   $installRegistered = @($locations).Count -gt 0
-  $InstallDir = if ($locations) { @($locations)[0] } else { 'C:\Program Files\AI-CG-Studio' }
+  $InstallDir = if ($locations) { @($locations)[0] } else { 'C:\Program Files\HUIYU' }
 }
 $installDir = Resolve-DesktopInstallDirectory $InstallDir
-$gatewayDir = Join-Path $installDir 'gateway'
+function Get-DesktopHostPath([string]$Directory) {
+  $modern = Join-Path $Directory 'Huiyu.exe'
+  $old = Join-Path $Directory 'ai-cg-studio-desktop.exe'
+  if (-not [IO.File]::Exists($modern) -and [IO.File]::Exists($old)) { return $old }
+  return $modern
+}
+function Get-DesktopResourcesPath([string]$Directory) {
+  if ([IO.Path]::GetFileName((Get-DesktopHostPath $Directory)) -eq 'Huiyu.exe') { return (Join-Path $Directory 'Resources') }
+  return (Join-Path $Directory 'gateway')
+}
+$gatewayDir = Get-DesktopResourcesPath $installDir
 $configRoot = Join-Path $profileAppData 'com.aics.studio'
 . (Join-Path $root 'scripts\lib\desktop-deploy-guard.ps1')
 $script:DesktopStageNames = @{
@@ -362,7 +372,7 @@ $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.
 $isElevated = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 function Start-DesktopClientAndWait {
   param([string]$Prefix = '[6/6]')
-  $appPath = Join-Path $installDir 'ai-cg-studio-desktop.exe'
+  $appPath = Get-DesktopHostPath $installDir
   if (-not (Test-Path -LiteralPath $appPath -PathType Leaf)) { throw "未找到已安装的桌面端：$appPath" }
   Write-Host "$Prefix 启动桌面端并确认就绪 ..." -ForegroundColor Cyan
   Write-DeploymentLog "$Prefix 启动桌面端并确认就绪 ..."

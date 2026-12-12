@@ -75,7 +75,7 @@ Function GameDirectoryLeave
   ${NSD_GetText} $GamePath $INSTDIR
   System::Call 'shlwapi::PathIsRelativeW(w "$INSTDIR") i.r2'
   ${If} $2 != 0
-    MessageBox MB_ICONEXCLAMATION "请输入完整的安装路径，例如 D:\Apps\AI-CG-Studio。"
+    MessageBox MB_ICONEXCLAMATION "请输入完整的安装路径，例如 D:\Apps\HUIYU。"
     Abort
   ${EndIf}
   GetFullPathName $INSTDIR "$INSTDIR"
@@ -97,7 +97,7 @@ Function GameDirectoryLeave
   ${OrIf} $INSTDIR == $PROGRAMFILES
   ${OrIf} $INSTDIR == $PROGRAMFILES64
   ${OrIf} $INSTDIR == $PROFILE
-    MessageBox MB_ICONEXCLAMATION "请选择专门的应用文件夹，例如 D:\Apps\AI-CG-Studio。"
+    MessageBox MB_ICONEXCLAMATION "请选择专门的应用文件夹，例如 D:\Apps\HUIYU。"
     Abort
   ${EndIf}
 FunctionEnd
@@ -107,7 +107,7 @@ Function GameFinish
   StrCpy $GameStep "03  完成  /  已安装绘遇"
   Call GameCreatePage
   !insertmacro GameLabel 49% 28% 46% 10% "绘遇已就绪" $GameTitleFont Ink
-  !insertmacro GameLabel 49% 43% 46% 12% "安装完成，个人内容已保留。$\r$\n资源助手随程序交付：双击安装目录 gateway\tools 中的 Install-OfflineResources.cmd。" $GameFont Muted
+  !insertmacro GameLabel 49% 43% 46% 12% "安装完成，个人内容已保留。$\r$\n资源助手随程序交付：双击安装目录 Tools 中的 Install-OfflineResources.cmd。" $GameFont Muted
   ${NSD_CreateCheckbox} 49% 65% 46% 7% "创建桌面快捷方式"
   Pop $GameShortcut
   System::Call 'uxtheme::SetWindowTheme(p $GameShortcut,w "",w "")'

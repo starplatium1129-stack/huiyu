@@ -39,8 +39,12 @@ export function verifyUpdaterSignature(executable: PathOrFileDescriptor, signatu
 type FileIdentity = Pick<SnapshotFile, 'path' | 'bytes' | 'sha256'>;
 type DeploymentManifest = { schemaVersion: 1; kind: 'desktop-installer-deployment'; sourceSha256: string; installer: FileIdentity; files: FileIdentity[] };
 const RESOURCE_PREFIX = 'desktop-tauri/src-tauri/resources/';
-const REQUIRED = ['ai-cg-studio-desktop.exe', 'gateway/huiyu-runtime.exe', 'gateway/native/libvips-42.dll'];
-const catalogSeeds = [CATALOG_PACK, LEGACY_CATALOG_MANIFEST].map(name => 'gateway/' + name);
+const LEGACY_REQUIRED = ['ai-cg-studio-desktop.exe', 'gateway/huiyu-runtime.exe', 'gateway/native/libvips-42.dll'];
+export const REQUIRED = ['Huiyu.exe', 'Engine/huiyu-runtime.exe', 'Engine/native/libvips-42.dll',
+  'System/Installer/ResourceCleanup.exe', 'System/Manifests/bundled-resource-inventory.json',
+  'Bin/huiyu-cli.exe', 'Bin/huiyu-mcp.exe', 'Bin/cli-anything-huiyu.exe', 'Engine/Node/node.exe',
+  'Tools/CLI/cli.mjs', 'Tools/CLI/mcp.mjs', 'Tools/CLI/mcp-tools.json'];
+const catalogSeeds = [CATALOG_PACK, LEGACY_CATALOG_MANIFEST].map(name => 'Resources/' + name);
 export function hasBoundCatalogSeed(paths: ReadonlySet<string>) {
   return catalogSeeds.some(file => paths.has(file));
 }
@@ -65,6 +69,12 @@ export function installedHostBytes(root: string, expected: FileIdentity) {
   return bytes;
 }
 
+function completeInstallation(paths: Set<string>) {
+  if (paths.has('Huiyu.exe')) return REQUIRED.every(file => paths.has(file)) && hasBoundCatalogSeed(paths);
+  return LEGACY_REQUIRED.every(file => paths.has(file))
+    && [CATALOG_PACK, LEGACY_CATALOG_MANIFEST].some(seed => paths.has('gateway/' + seed));
+}
+
 export function installedBuildFiles(root: string, receipt: unknown) {
   if (!safe.object(receipt) || receipt.schemaVersion !== 1 || receipt.kind !== 'desktop-build-binding') throw Error('安装包构建回执无效');
   const source = identity.validateSnapshot(receipt.source);
@@ -75,11 +85,12 @@ export function installedBuildFiles(root: string, receipt: unknown) {
   const files: FileIdentity[] = build.entries.filter((entry): entry is SnapshotFile => entry.status === 'file' && entry.path.startsWith(RESOURCE_PREFIX))
     .map(entry => ({ path: entry.path.slice(RESOURCE_PREFIX.length), bytes: entry.bytes, sha256: entry.sha256 }));
   const installedHost = installedHostBytes(root, host);
-  files.push({ path: 'ai-cg-studio-desktop.exe', bytes: installedHost.length, sha256: digest(installedHost) });
+  const legacy = files.some(file => file.path === 'gateway/huiyu-runtime.exe');
+  files.push({ path: legacy ? 'ai-cg-studio-desktop.exe' : 'Huiyu.exe', bytes: installedHost.length, sha256: digest(installedHost) });
   const icon = source.entries.find(entry => entry.path === 'desktop-tauri/src-tauri/icons/icon.ico');
-  if (icon?.status === 'file') files.push({ path: 'huiyu-icon.ico', bytes: icon.bytes, sha256: icon.sha256 });
+  if (icon?.status === 'file') files.push({ path: legacy ? 'huiyu-icon.ico' : 'System/Icons/Huiyu.ico', bytes: icon.bytes, sha256: icon.sha256 });
   const names = new Set(files.map(entry => entry.path));
-  if (REQUIRED.some(file => !names.has(file)) || !hasBoundCatalogSeed(names)) throw Error('构建缺少宿主、后端、原生库或内容快照');
+  if (!completeInstallation(names)) throw Error('构建缺少宿主、后端、原生库或内容快照');
   validateFiles(files);
   return { source, files: files.sort((a, b) => a.path.localeCompare(b.path, 'en')), receipt };
 }
@@ -105,7 +116,7 @@ function validateManifest(manifest: DeploymentManifest, installer: string) {
     || manifest.installer?.path?.toLowerCase() !== path.basename(installer).toLowerCase() || !Array.isArray(manifest.files) || !manifest.files.length) throw Error('安装校验清单格式无效');
   validateFiles([manifest.installer, ...manifest.files]);
   const names = new Set(manifest.files.map(entry => entry.path));
-  if (REQUIRED.some(file => !names.has(file)) || !hasBoundCatalogSeed(names)) throw Error('安装校验清单缺少宿主、后端、原生库或内容快照');
+  if (!completeInstallation(names)) throw Error('安装校验清单缺少宿主、后端、原生库或内容快照');
 }
 
 function validateFiles(files: FileIdentity[]) {
@@ -164,7 +175,8 @@ export async function compareInstalledFilesParallel(files: FileIdentity[], insta
     const actual = actualFiles[index];
     return actual.status !== 'file' || actual.bytes !== file.bytes || actual.sha256 !== file.sha256;
   }).map(file => file.path);
-  const isRuntime = (file: string) => file === 'ai-cg-studio-desktop.exe' || file === 'gateway/huiyu-runtime.exe'
+  const isRuntime = (file: string) => file === 'Huiyu.exe' || /^(Bin|Engine|System\/Installer)\//.test(file)
+    || file === 'ai-cg-studio-desktop.exe' || file === 'gateway/huiyu-runtime.exe'
     || file === 'gateway/qq-sdk/node.exe' || file === 'gateway/installer-resource-cleanup.exe' || file.startsWith('gateway/native/');
   const runtimeMismatches = mismatches.filter(isRuntime);
   return {

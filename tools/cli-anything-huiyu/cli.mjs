@@ -27,6 +27,7 @@ const sp = s => s.split(' ')
 const DRAW_OPTS = sp('model upscale steps cfg sampler scheduler moss-sampler moss-acceleration style-lora seed variants width height grow-mask-by tea-cache style-lora-strength tea-cache-thresh moss-spectrum-flex-window denoise mask-threshold init-image ref mask mask-prompt sketch-file regions-file layout-file cast cast-file formation interaction style-loras')
 const commands = {
   invoke: { usage: '[--stream]', options: ['stream'], booleans: ['stream'], about: '读取 stdin 的 huiyu_drawing JSON（--stream 逐行 NDJSON 常驻批处理）；--json help invoke 看工具定义。' },
+  'mcp-config': { about: '按实际安装位置输出 MCP 配置模板，不读取密钥或修改客户端。' },
   mcp: { about: '启动标准 stdio MCP Server（零依赖 JSON-RPC 2.0，包含仅限本机的 huiyu_setup 工具）。' },
   version: { about: '输出当前 CLI 版本号（同 --version / -v）。' },
   status: { about: '检查出图机连接与中转在线状态。' },
@@ -371,6 +372,15 @@ async function execute(argv, session, json, compact) {
     delete values['no-semantic']
   }
   if (values['max-edge'] !== undefined) values['max-edge'] = (await load('muse.mjs')).intRange(values['max-edge'], 128, 768, '--max-edge')
+  if (name === 'mcp-config') {
+    const { fileURLToPath } = await import('node:url')
+    const { existsSync } = await import('node:fs')
+    const command = fileURLToPath(new URL('../../Bin/huiyu-mcp.exe', import.meta.url))
+    const entry = existsSync(command) ? { command } : { command: process.execPath, args: [fileURLToPath(import.meta.url), 'mcp'] }
+    const env = { HUIYU_CLI_TOKEN: '<本机连接密钥>', HUIYU_CLI_AGENT: 'assistant' }
+    process.stdout.write(JSON.stringify({ mcpServers: { huiyu: { ...entry, env } } }, null, json ? 0 : 2) + '\n')
+    return
+  }
   if (name === 'mcp') {
     const [{ runMcpServer }, { failure }] = await Promise.all([load('mcp.mjs'), load('diagnostics.mjs')])
     return runMcpServer(invokePayload, failure)
