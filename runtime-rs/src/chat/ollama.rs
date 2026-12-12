@@ -1,6 +1,7 @@
 use super::{
     Duration, Error, Result, persona, request_body,
     settings::Settings,
+    validation::SamplingOptions,
     stream::{Prepared, Protocol},
     transport::{self, Request, Transport},
     validation::Input,
@@ -200,6 +201,7 @@ impl Ollama {
         let top_p = input.sampling.top_p.unwrap_or(0.88);
         let mut body = json!({"model":selected,"stream":true,"think":false,"keep_alive":settings.keep_alive,
             "options":{"temperature":temperature,"top_p":top_p,"repeat_penalty":1.1,"num_predict":num_predict,"num_ctx":settings.num_context}});
+        apply_sampling_penalties(&mut body["options"], &input.sampling);
         body["messages"] = Value::Array(persona::single_system_messages(input.messages));
         let body = request_body::encode(body, admission, cancel).await?;
         let response = client
@@ -234,9 +236,39 @@ fn name(item: &Value) -> String {
             .unwrap_or(&item["model"]),
     )
 }
+fn apply_sampling_penalties(options: &mut Value, sampling: &SamplingOptions) {
+    if let Some(value) = sampling.frequency_penalty {
+        options["frequency_penalty"] = json!(value);
+    }
+    if let Some(value) = sampling.presence_penalty {
+        options["presence_penalty"] = json!(value);
+    }
+    if sampling.frequency_penalty.is_some() || sampling.presence_penalty.is_some() {
+        // Do not compound tuned penalties or defeat an explicit zero.
+        options["repeat_penalty"] = json!(1.0);
+    }
+}
+
 fn target(settings: &Settings, path: &str) -> Result<url::Url> {
     crate::upstream::local_url(&settings.ollama_host)
         .map_err(|_| Error::invalid("Ollama 地址无效"))?
         .join(path)
         .map_err(|_| Error::invalid("Ollama 地址无效"))
+}
+
+#[cfg(test)]
+mod sampler_tests {
+    use super::*;
+    #[test]
+    fn ollama_keeps_defaults_and_respects_explicit_zero() {
+        let mut options = json!({"repeat_penalty":1.1});
+        apply_sampling_penalties(&mut options, &SamplingOptions::default());
+        assert_eq!(options, json!({"repeat_penalty":1.1}));
+        let sampling = SamplingOptions {
+            frequency_penalty: Some(-0.1), presence_penalty: Some(0.0),
+            dry_multiplier: Some(1.5), ..SamplingOptions::default()
+        };
+        apply_sampling_penalties(&mut options, &sampling);
+        assert_eq!(options, json!({"repeat_penalty":1.0,"frequency_penalty":-0.1,"presence_penalty":0.0}));
+    }
 }

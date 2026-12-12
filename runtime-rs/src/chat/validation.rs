@@ -26,6 +26,7 @@ pub(in crate::chat) struct SamplingOptions {
     pub max_tokens: Option<u32>,
     pub frequency_penalty: Option<f64>,
     pub presence_penalty: Option<f64>,
+    pub dry_multiplier: Option<f64>,
 }
 
 pub(super) struct Input {
