@@ -85,6 +85,7 @@ import DeferredPanel from '@/components/director/DeferredPanel.vue'
 import type { TtsEngine } from '@/types/api'
 import { useToast } from '@/composables/useToast'
 import { voiceApi, type VoiceSynthesisPayload } from '@/api/voiceApi'
+import { buildChatTranslateRequest } from '@/utils/chatTranslateRequest'
 
 const props = defineProps<{
   /** 导演台角色切换时同步默认声线；用户仍可在本组件内手动改回来。 */
@@ -267,9 +268,11 @@ async function translateVoice() {
   const text = voiceCaption.value.trim()
   if (!text) { toast.warning('请先写下中文字幕'); return }
   const { callOptions, current, finish } = beginOperation('translate')
-  voiceStatus.value = '正在本机翻译成日语…'
+  voiceStatus.value = '正在使用当前聊天 AI 翻译成日语…'
   try {
-    const data = await voiceApi.translate(text, callOptions)
+    const request = await buildChatTranslateRequest(text)
+    if (!current()) return
+    const data = await voiceApi.translate(request, callOptions)
     if (!current()) return
     const translation = data.translation.trim()
     if (!translation) throw new Error('没有得到可用的日语译文')

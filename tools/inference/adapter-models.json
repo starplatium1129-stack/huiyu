@@ -1527,6 +1527,14 @@
                 "sha256": "effb1286095dbbd8b9c62300d99ace8d113ad43a53c35fc290d73d219d3e0bde"
               }
             ],
+            "turbo-4-768p": [
+              {
+                "path": "accelerators/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+                "bytes": 1956193000,
+                "sha256": "b4da466e43588004097dfbcde245ccc439c34a26bc997cb76a0b53a1d549ea0d",
+                "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/ff0edf44b7a96e1b1b4a0c84287dfe9f6a7d133e/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+              }
+            ],
             "turbo-4": [
               {
                 "path": "accelerators/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
@@ -1632,9 +1640,19 @@
         "audio": true,
         "sampleRate": 32000,
         "layout": "MiniMaxH3Ref2VA",
+        "referenceHd": {
+          "accelerator": "turbo-4-768p",
+          "videoShift": 6,
+          "canvases": {
+            "landscape": [1344, 768],
+            "portrait": [768, 1344],
+            "square": [768, 768]
+          }
+        },
         "qualities": [
           "fast",
-          "standard"
+          "standard",
+          "fine"
         ]
       },
     "minimax-h3": {

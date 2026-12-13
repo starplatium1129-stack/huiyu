@@ -8,7 +8,7 @@
           <article v-for="service in serviceCards" :key="service.key" :id="`control-service-${service.key}`" class="status-tile service-row"
             :class="{ 'service-required': requestedService === service.key }" :data-state="!statusUsable ? 'checking' : service.online ? 'on' : 'off'">
             <div class="service-row-copy"><h3 class="status-tile-head service-row-name"><ArchiveIcon :name="service.icon" />{{ service.name }}</h3><p class="status-tile-detail">{{ service.detail }}</p></div>
-            <strong>{{ startingService === service.key ? operationCancelling ? '取消中…' : '启动中…' : !statusUsable ? (statusError ? '待检测' : '检测中…') : service.online ? '已连接' : '未连接' }}</strong>
+            <strong>{{ serviceState(service.key, service.online) }}</strong>
             <div class="service-row-actions">
               <button v-if="startingService === service.key && canCancelOperation" class="btn btn-ghost btn-sm" type="button" :disabled="operationCancelling" @click="cancelOperation">{{ operationCancelling ? '正在取消…' : '取消启动' }}</button>
               <template v-if="service.key === 'llama'">
@@ -22,7 +22,7 @@
                 <RouterLink v-if="service.key === 'voice' && !service.online" to="/control?section=control-voice" class="btn btn-quiet btn-sm">环境与配置</RouterLink>
                 <StudioTooltip v-if="!service.online" anchor content="启动服务">
                   <button class="btn btn-sm" :class="requestedService === service.key ? 'btn-primary' : 'btn-ghost'" type="button"
-                    :disabled="!statusUsable || opBusy || service.online" @click="serviceAction(service.key, 'start')">启动</button>
+                    :disabled="!statusUsable || opBusy || service.online || recovering(service.key)" @click="serviceAction(service.key, 'start')">启动</button>
                 </StudioTooltip>
                 <StudioTooltip v-else anchor content="停止服务">
                   <button class="btn btn-danger btn-sm" type="button" :disabled="!statusUsable || opBusy || !service.online"
@@ -168,10 +168,26 @@ const localScriptVoiceMode = computed(() => ['gpt-sovits', 'voxcpm2'].includes(t
 const { serviceAction, switchMode, saveAutoStartVoice, saveConfig, savingConfig, configSaved, canCancelOperation, operationCancelling, cancelOperation, readExistingVoices, readingVoices } = actions
 const startingService = computed(() => operation.value?.status === 'running' && operation.value.kind.endsWith('-start') ? operation.value.kind.slice(0, -6) : '')
 function recheckStatus() { if (!serviceChecking.value && !opBusy.value) void pollStatus(true) }
-const ttsSelfHealing = computed(() => {
-  const service = selfHealing.value?.services?.tts
-  return Boolean(service && (service.restarting || service.attempt > 0))
-})
+function recovering(key: ControlService) {
+  const service = selfHealing.value?.services?.[key === 'voice' ? 'tts' : key]
+  return Boolean(service?.managed && service.restarting)
+}
+
+function serviceState(key: ControlService, online: boolean) {
+  if (startingService.value === key) return operationCancelling.value ? '取消中…' : '启动中…'
+  if (!statusUsable.value) return statusError.value ? '状态待确认' : '检测中…'
+  if (key === 'voice' && virtualVoiceMode.value) {
+    if (ttsEngine.value === 'off') return '已关闭'
+    if (ttsEngine.value === 'openai-tts') return online ? '已配置' : '待配置'
+    return online ? '可用' : '待检查'
+  }
+  if (online) return '已连接'
+  if (recovering(key)) return '自动恢复中'
+  if (key === 'llama') return llamaManaged.value ? '暂不可用' : '按需加载'
+  if (key === 'comfy' && !scripts.value.comfy) return '需手动连接'
+  if (key === 'voice' && localScriptVoiceMode.value && !scripts.value.voiceStart) return '待配置'
+  return key === 'ollama' ? '未连接' : '未启动或未连接'
+}
 const SERVICE_STOP_LABELS: Record<string, string> = {
   comfy: 'ComfyUI 绘图服务',
   voice: '角色语音服务',
@@ -206,7 +222,7 @@ const serviceCards = computed<Array<{ key: ControlService; name: string; icon: A
         ? (ttsOnline.value ? '云端接口已配置' : '待填写接口地址与模型')
         : ttsEngine.value === 'off'
           ? '已关闭语音朗读'
-          : (ttsSelfHealing.value ? '自动恢复中…' : `${voiceConfiguredCount.value} / 2 声线已配置`),
+          : `${voiceConfiguredCount.value} / 2 声线已配置`,
   },
   { key: 'ollama', name: 'Ollama 本地对话', icon: 'chat', online: ollamaOnline.value, detail: ollamaOnline.value ? ollamaMeta.value : '按需加载' },
 ])

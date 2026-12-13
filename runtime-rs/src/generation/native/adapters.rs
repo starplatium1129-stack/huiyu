@@ -842,6 +842,7 @@ pub(crate) struct Status<'a> {
     settings: &'a Settings,
     pub(crate) runtime_error: Option<ApiError>,
     pub(crate) sd_cpp_ready: bool,
+    pub(crate) ref2va_native_ready: bool,
 }
 
 impl<'a> Status<'a> {
@@ -853,6 +854,7 @@ impl<'a> Status<'a> {
             settings,
             runtime_error,
             sd_cpp_ready: sd_cpp_runtime_ready(&settings.models_root),
+            ref2va_native_ready: super::ref2va_native::runtime_ready(settings),
         }
     }
 
@@ -902,8 +904,20 @@ impl<'a> Status<'a> {
         let h3_sd_steps = if id == H3_VIDEO {
             h3_sd_steps_for_runtime(&settings.models_root, self.sd_cpp_ready)
         } else { vec![] };
-        let zero_python = !h3_sd_steps.is_empty() || use_sd_cpp(id, self.sd_cpp_ready);
-        let issue = if h3_sd_steps.is_empty() { self.issue(id, &path, zero_python) } else { None };
+        let ref2va_native = id == "minimax-h3-ref2va" && self.ref2va_native_ready;
+        let zero_python = !h3_sd_steps.is_empty() || use_sd_cpp(id, self.sd_cpp_ready)
+            || (ref2va_native && self.runtime_error.is_some());
+        let issue = if !h3_sd_steps.is_empty() {
+            None
+        } else if ref2va_native {
+            if within(&settings.models_root, &path).is_none() {
+                Some(format!("模型根目录内缺少 {id} 的模型文件夹"))
+            } else {
+                model_issue(&path, id)
+            }
+        } else {
+            self.issue(id, &path, zero_python)
+        };
         let keyframe = model["family"] == "keyframe";
         let lora = model["lora"] == true;
         let mut capabilities = json!({"txt2img":model["media"]=="image" && !keyframe,"img2img":model["edit"],"negative":model["negative"],
@@ -995,6 +1009,9 @@ impl<'a> Status<'a> {
         if zero_python && model["family"] == "moss-image" {
             status["mossInt8Ready"] = json!(issue.is_none());
         }
+        if ref2va_native {
+            status["ref2vaNativeReady"] = json!(true);
+        }
         status
     }
 }
@@ -1029,7 +1046,8 @@ pub(crate) async fn plan(
         return Err(ApiError::new(503, "NATIVE_MODEL_UNAVAILABLE", "所选 MiniMax H3 原生 Turbo 权重或执行器未就绪"));
     }
     let zero_python = (upscale && installed) || h3_steps.is_some() || use_sd_cpp(id, installed);
-    let adapter = if zero_python {
+    let ref2va_native = !zero_python && super::ref2va_native::selected(&input, settings);
+    let adapter = if zero_python || ref2va_native {
         settings.clone()
     } else {
         model_settings(settings, id)?
@@ -1049,7 +1067,7 @@ pub(crate) async fn plan(
     }
     let text_auto = !zero_python && input["mossTextPrecision"] == "auto";
     let (path, upscale_model_path, text_precision) = tokio::task::spawn_blocking(move || {
-        if !zero_python {
+        if !zero_python && !ref2va_native {
             validate_runtime(&inspected)?;
         }
         if upscale {

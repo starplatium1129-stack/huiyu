@@ -67,9 +67,8 @@ impl Settings {
     ) {
         let root = workspace.join("inference");
         let app = worker_app_root();
-        let app_worker = app.join(python_extension::WORKER);
         let worker = bundled_worker(&app, workspace, extension);
-        if path_eq(&self.worker, &app_worker) || python_extension::managed_worker(&self.worker, workspace) {
+        if managed_entry(&app, workspace, &self.worker) {
             self.worker = worker.clone();
         }
         if [root.join(python_relative()), root.join(managed_anima_runtime_id()).join(python_relative()),
@@ -353,6 +352,68 @@ pub(crate) fn load(config: &Config) -> Result<Settings> {
     settings.validate().map_err(|_| config_error())?;
     settings.environment_overrides = overrides;
     Ok(settings)
+}
+
+// Before the split into Engine/Resources/Extensions, setup persisted the
+// installer's gateway script. Only migrate that exact path for this install.
+fn managed_entry(app: &Path, workspace: &Path, worker: &Path) -> bool {
+    path_eq(worker, &app.join(python_extension::WORKER))
+        || python_extension::managed_worker(worker, workspace)
+        || (huiyu_core::config::extension_root(app) != app
+            && app.parent().is_some_and(|install|
+                path_eq(worker, &install.join("gateway").join(python_extension::WORKER))))
+}
+
+impl Settings {
+    pub(crate) fn refresh_missing_worker(&mut self, workspace: &Path) {
+        if self.environment_overrides.iter().any(|key| key == "worker") {
+            return;
+        }
+        let app = worker_app_root();
+        if !managed_entry(&app, workspace, &self.worker) {
+            return;
+        }
+        if self.worker.is_file() {
+            let pending = path_eq(&self.worker, &app.join(python_extension::WORKER))
+                && huiyu_core::config::extension_root(&app) != app;
+            let replacement = self.worker.ancestors().nth(3).is_some_and(|dir|
+                dir.extension().is_none() && dir.with_extension("repaired").is_dir());
+            if !pending && !replacement {
+                return;
+            }
+        }
+        let snapshot = Self::inspect_extension(workspace);
+        if snapshot.view.as_ref().is_some_and(|view| view["state"] == "ready") {
+            let overrides = &self.environment_overrides;
+            let mut repaired = self.clone();
+            repaired.fill_managed_python(workspace, Some(&snapshot));
+            self.worker = repaired.worker;
+            if !overrides.iter().any(|key| key == "python") {
+                self.python = repaired.python;
+            }
+            if !overrides.iter().any(|key| key == "adapterPython") {
+                self.adapter_python = repaired.adapter_python;
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn extension_migrates_only_this_installations_gateway() {
+    let temp = tempfile::tempdir().unwrap();
+    let app = temp.path().join("Resources");
+    let workspace = temp.path().join("AI");
+    let old = temp.path().join("gateway").join(python_extension::WORKER);
+    assert!(!managed_entry(&app, &workspace, &old));
+    std::fs::create_dir(temp.path().join("Engine")).unwrap();
+    std::fs::write(temp.path().join("Engine/huiyu-runtime.exe"), []).unwrap();
+    assert!(managed_entry(&app, &workspace, &old));
+    assert!(!managed_entry(&app, &workspace, &workspace.join("gateway").join(python_extension::WORKER)));
+}
+
+pub(super) fn app_root() -> PathBuf {
+    worker_app_root()
 }
 
 fn worker_app_root() -> PathBuf {

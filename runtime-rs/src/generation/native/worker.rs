@@ -54,6 +54,7 @@ pub(super) struct Worker {
     family: String,
     pub model_loaded: bool,
     settings: Settings,
+    ref2va: Option<Vec<std::fs::File>>,
 }
 struct PngFrame {
     bytes: Vec<u8>,
@@ -81,8 +82,15 @@ impl PngFrame {
 }
 
 impl Worker {
-    fn spawn(engine: &Engine, settings: &Settings, model: &str, family: &str) -> Result<Self> {
-        let mut command = settings.worker_command();
+    fn spawn(engine: &Engine, settings: &Settings, input: &Value) -> Result<Self> {
+        let model = queue::model(input);
+        let family = queue::family(input);
+        let (mut command, ref2va) = if super::ref2va_native::selected(input, settings) {
+            let (command, leases) = super::ref2va_native::command(settings)?;
+            (command, Some(leases))
+        } else {
+            (settings.worker_command(), None)
+        };
         let allow_png = matches!(family, "anima" | "moss-image");
         command.env_remove("HUIYU_PRIVATE_FRAME_SLOT");
         let shared = (allow_png && std::env::var_os("HUIYU_EXPERIMENTAL_SHARED_FRAMES").as_deref() == Some(std::ffi::OsStr::new("1")))
@@ -127,6 +135,7 @@ impl Worker {
             family: family.into(),
             model_loaded: false,
             settings: settings.clone(),
+            ref2va,
         })
     }
     pub async fn event(&mut self, id: &str) -> Result<Value> {
@@ -139,6 +148,9 @@ impl Worker {
             .read_until(b'\n', &mut self.event_line)
             .await?;
         if count == 0 {
+            if self.ref2va.is_some() {
+                return Err(ApiError::new(502, "H3_NATIVE_EXITED", "原生参考图视频引擎提前退出"));
+            }
             #[cfg(windows)]
             if !super::config::usable_python(&self.settings.python) {
                 return Err(ApiError::new(
@@ -397,7 +409,10 @@ impl Engine {
                         }
                     };
                     // Only the Anima protocol reuses shared components on a model change.
+                    let compatible = worker.ref2va.is_some()
+                        == super::ref2va_native::selected(input, settings);
                     if exited.is_none()
+                        && compatible
                         && worker.settings == *settings
                         && worker.family == family
                         && (worker.model == model || family == "anima")
@@ -418,7 +433,7 @@ impl Engine {
                 }
             }
         }
-        Worker::spawn(self, settings, model, family)
+        Worker::spawn(self, settings, input)
     }
     pub(super) async fn peek_sd_cpp_wan_budget(
         &self,

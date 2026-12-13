@@ -22,10 +22,12 @@ impl Speech {
     }
 
     pub async fn audio(self: &Arc<Self>, value: Validated, deadline: Deadline) -> Result<Response> {
-        if !matches!(
+        let use_buffered = matches!(
             value.settings.engine,
             Engine::GptSoVits | Engine::GptSoVitsNative | Engine::OpenAiTts
-        ) {
+        ) || (value.settings.engine == Engine::VoxCpm2
+            && self.voxcpm.native_available());
+        if !use_buffered {
             return self.stream(value, deadline).await;
         }
         let (bytes, content_type, cached) = self.buffered(value, deadline).await?;

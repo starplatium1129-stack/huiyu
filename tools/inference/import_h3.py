@@ -260,7 +260,7 @@ def register(source_root, models_root, apply, *, model_id="minimax-h3", discover
                        scope="converted-local-weights-sha256", representation=pack["format"],
                        sourceRevision=pack["revision"], sources=sources, files=files)
         (stage / "huiyu-model.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
-        discover = ("turbo-4", "turbo-8", "lightvae") if model_id == "minimax-h3-ref2va" else ("dwd",) if discover_dwd else ()
+        discover = pack["accelerators"] if model_id == "minimax-h3-ref2va" else ("dwd",) if discover_dwd else ()
         for kind in discover:
             rows = pack["accelerators"][kind]
             folder = source_root / "loras"

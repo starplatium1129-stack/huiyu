@@ -1,6 +1,9 @@
 use super::{
     config::Settings,
-    queue::{cancelled, speech_timeout},
+    native::NativePcmStream,
+    payload::Validated,
+    queue::{Permit, cancelled, speech_timeout},
+    voxcpm_native::VoxCpmNative,
 };
 use crate::{
     control::{ControlService, VoiceCoexistKind},
@@ -66,6 +69,7 @@ impl Drop for ManagedWorker {
 
 pub(super) struct VoxCpm {
     paths: RwLock<VoxCpmPaths>,
+    native: Arc<VoxCpmNative>,
     worker: tokio::sync::Mutex<Option<ManagedWorker>>,
     control: RwLock<Weak<ControlService>>,
     probes: Arc<HealthProbes>,
@@ -82,8 +86,10 @@ impl VoxCpm {
         probes: Arc<HealthProbes>,
         cancel: CancellationToken,
     ) -> Arc<Self> {
+        let native = VoxCpmNative::new(settings, cancel.child_token());
         Arc::new(Self {
             paths: RwLock::new(VoxCpmPaths::from(settings)),
+            native,
             worker: tokio::sync::Mutex::new(None),
             control: RwLock::new(Weak::new()),
             probes,
@@ -97,13 +103,33 @@ impl VoxCpm {
 
     pub fn update_paths(&self, settings: &Settings) {
         *self.paths.write().unwrap() = VoxCpmPaths::from(settings);
+        self.native.update_paths(settings);
     }
 
     pub fn bind_control(&self, control: &Arc<ControlService>) {
         *self.control.write().unwrap() = Arc::downgrade(control);
+        self.native.bind_control(control);
     }
 
-    pub fn files_present(&self) -> bool {
+    pub fn native_available(&self) -> bool {
+        self.native.available()
+    }
+
+    pub fn native_ready(&self) -> bool {
+        self.native.ready()
+    }
+
+    pub fn coexist_kind(&self) -> VoiceCoexistKind {
+        if self.python_ready() {
+            return VoiceCoexistKind::VoxCpm2;
+        }
+        if self.native.ready() || self.native.available() {
+            return self.native.coexist_kind();
+        }
+        VoiceCoexistKind::VoxCpm2
+    }
+
+    pub fn python_files_present(&self) -> bool {
         let paths = self.paths.read().unwrap().clone();
         !self.failed_release.load(Ordering::Acquire)
             && paths.python.is_file()
@@ -113,7 +139,11 @@ impl VoxCpm {
             && paths.config.is_file()
     }
 
-    pub fn ready(&self) -> bool {
+    pub fn files_present(&self) -> bool {
+        self.native_available() || self.python_files_present()
+    }
+
+    pub fn python_ready(&self) -> bool {
         if let Ok(mut slot) = self.worker.try_lock()
             && let Some(worker) = slot.as_ref()
         {
@@ -129,6 +159,41 @@ impl VoxCpm {
             }
         }
         self.ready.load(Ordering::Acquire)
+    }
+
+    pub fn ready(&self) -> bool {
+        self.native.ready() || self.python_ready()
+    }
+
+    pub async fn prepare_native(
+        &self,
+        value: &Validated,
+        permit: &Permit,
+        deadline: Deadline,
+    ) -> Result<()> {
+        self.retire_python().await?;
+        self.native.execute(value, permit, deadline, false).await?;
+        Ok(())
+    }
+
+    pub async fn synthesize_native(
+        &self,
+        value: &Validated,
+        permit: &Permit,
+        deadline: Deadline,
+    ) -> Result<Vec<u8>> {
+        self.retire_python().await?;
+        self.native.execute(value, permit, deadline, true).await
+    }
+
+    pub async fn start_native_stream(
+        &self,
+        value: &Validated,
+        permit: Permit,
+        deadline: Deadline,
+    ) -> Result<NativePcmStream> {
+        self.retire_python().await?;
+        self.native.start_stream(value, permit, deadline).await
     }
 
     pub async fn endpoint_ready(&self, host: &str, fresh: bool) -> Result<bool> {
@@ -370,7 +435,7 @@ impl VoxCpm {
         self.processes.spawn(&mut command)
     }
 
-    pub async fn retire(&self) -> Result<()> {
+    async fn retire_python(&self) -> Result<()> {
         let mut slot = self.worker.lock().await;
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
@@ -385,8 +450,14 @@ impl VoxCpm {
         Ok(())
     }
 
+    pub async fn retire(&self) -> Result<()> {
+        self.native.retire().await?;
+        self.retire_python().await
+    }
+
     pub async fn close(&self) {
         self.cancel.cancel();
+        self.native.close().await;
         self.processes.close().await;
         self.worker.lock().await.take();
         self.tasks.close();

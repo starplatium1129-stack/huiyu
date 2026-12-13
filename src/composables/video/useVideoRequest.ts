@@ -19,10 +19,11 @@ export const h3StepLabels = { 2: 'pi-H3 DWD · 2 步', 4: 'Turbo · 4 步', 8: '
 const needsFourSteps = (attention?: VideoAttention) => attention === 'h3-sla' || attention === 'h3-fused'
 
 /** Keep the user's choice separate from the default resolved for this machine. */
-export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>, attention?: Ref<VideoAttention>) {
+export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>, attention?: Ref<VideoAttention>, quality?: Ref<VideoDefaults['quality']>) {
   const preferredSteps = ref<H3StepChoice>('auto')
   const lightVae = ref(true)
   const notice = ref('')
+  const hd = computed(() => !!model.value?.h3HdCanvases && quality?.value === 'fine')
   const fourOnly = computed(() => needsFourSteps(attention?.value))
   const packed = computed(() => model.value?.family === 'minimax-h3' && model.value.turboSteps !== undefined)
   const supportsSteps = (steps: H3Steps) => steps === 2 ? !!model.value?.h3Dwd
@@ -47,7 +48,7 @@ export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>,
         : resetAttention ? '注意力改为自动，以匹配所选步数。' : ''
     },
   })
-  const steps = computed(() => choice.value === 'auto' ? defaultSteps.value : choice.value)
+  const steps = computed(() => hd.value ? 4 : choice.value === 'auto' ? defaultSteps.value : choice.value)
   function chooseAttention(value: VideoAttention) {
     if (!attention) return
     notice.value = ''
@@ -76,14 +77,14 @@ export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>,
     if (changes.length) notice.value = `${changes.join('，')}。`
   })
   const issue = computed(() => {
-    if (!packed.value) return ''
+    if (!packed.value || hd.value) return ''
     if (fourOnly.value && steps.value !== 4) return '当前稀疏注意力需要 4 步 Turbo，请切换采样配方或注意力。'
     if (!supportsSteps(steps.value)) return `${h3StepLabels[steps.value]}尚未就绪，请选择已安装的配方。`
     return ''
   })
   const input = computed<{ steps?: H3Steps; h3Decoder?: H3Decoder }>(() => {
     if (!packed.value) return {}
-    if (choice.value === 'auto' && !fourOnly.value) return {}
+    if (!hd.value && choice.value === 'auto' && !fourOnly.value) return {}
     if (steps.value === 2) return { steps: 2, h3Decoder: 'dwd' }
     return { steps: steps.value, h3Decoder: lightVae.value && model.value?.h3LightVae ? 'lightvae' : 'original' }
   })
@@ -134,7 +135,11 @@ export function useVideoModeOptions(
   })
 
   const qualities = computed(() => (status.value?.qualities ?? []).filter(item =>
-    (!activeModel.value?.qualities || activeModel.value.qualities.includes(item.id)) && (!wan.value || item.id !== 'fast')))
+    (!activeModel.value?.qualities || activeModel.value.qualities.includes(item.id)) && (!wan.value || item.id !== 'fast'))
+    .map(item => activeModel.value?.h3HdCanvases && item.id === 'fine'
+      ? { ...item, label: '高清 · 768p', sizes: Object.fromEntries(Object.entries(activeModel.value.h3HdCanvases)
+        .map(([key, size]) => [key, size.join(' × ')])) }
+      : item))
   const activeQuality = computed(() => qualities.value.find(item => item.id === quality.value))
 
   const aspectSize = computed(() => (id: string) => {

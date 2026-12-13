@@ -175,11 +175,16 @@ export function createVoicePlaybackEngine(options: {
     }).catch(() => {}) // Playback reports a prefetched failure once it owns this clip.
   }
 
+  let lastSpokenMid = ''
+
   function prefetch() {
-    const next = current ? queue[0] : undefined
-    if (!next || next.speechText) return
-    if (next.stream) { observeStream(next); return }
-    if (!next.audio) { next.audio = createAudio(next.url); next.audio.load() }
+    if (!current || !queue.length) return
+    const lookahead = current.source?.delivery.engineId === 'openai-tts' ? 2 : 1
+    for (const next of queue.slice(0, lookahead)) {
+      if (!next || next.speechText) continue
+      if (next.stream) { observeStream(next); continue }
+      if (!next.audio) { next.audio = createAudio(next.url); next.audio.load() }
+    }
   }
 
   function createAudio(url: string): AudioWithSource {
@@ -268,8 +273,12 @@ export function createVoicePlaybackEngine(options: {
     if (isPlaying() || !queue.length || sess !== getSession()) return
     const item = queue.shift()
     if (!item) return
+    const seamlessSameMessage = lastSpokenMid === item.mid
     current = item
-    onSpeaking(false); onExpression('neutral'); stopLipSync()
+    lastSpokenMid = item.mid
+    if (!seamlessSameMessage) {
+      onSpeaking(false); onExpression('neutral'); stopLipSync()
+    }
     if (item.speechText) {
       const speech = playSystemSpeech({
         text: item.speechText,
@@ -288,10 +297,12 @@ export function createVoicePlaybackEngine(options: {
       onStatus('系统朗读中…'); notifyActivity()
       void speech.result.then(reason => {
         if (sess !== getSession() || current !== item) return
-        cancelPlayback = null; current = null; stopLipSync()
+        cancelPlayback = null; current = null
         settleReplayTail(reason === 'ended', item)
-        if (reason === 'play-error') onError('系统朗读失败，可在控制室「语音配置」切换语音引擎。')
+        if (reason === 'play-error') onError('系统朗读失败，可在聊天页或控制室「语音配置」切换语音引擎。')
         if (!queue.length || reason !== 'ended') {
+          lastSpokenMid = ''
+          stopLipSync()
           onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '')
         }
         pump(sess); prefetch(); notifyActivity()
@@ -325,7 +336,10 @@ export function createVoicePlaybackEngine(options: {
           if (sess !== getSession() || currentPcm !== stream) return
           currentPcm = null; current = null; cancelPlayback = null
           if (!degradedToFull) settleReplayTail(!streamFailed, item)
-          if (!queue.length && !degradedToFull) { onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '') }
+          if (!queue.length && !degradedToFull) {
+            lastSpokenMid = ''
+            onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '')
+          }
           pump(sess); prefetch(); notifyActivity()
         })
       prefetch(); return
@@ -342,10 +356,11 @@ export function createVoicePlaybackEngine(options: {
     void playback.result.then(reason => {
       if (sess !== getSession() || currentAudio !== audio) return
       cancelPlayback = null
-      currentAudio = null; current = null; stopLipSync()
+      currentAudio = null; current = null
       // Only a loading/network failure gets one retry. An interrupted sentence
       // that already started must never be synthesized and spoken from the top.
       if (reason === 'load-error' && item.retryLeft !== 0) {
+        stopLipSync()
         onStatus('语音加载失败，重试…')
         queue.unshift({ ...item, audio: undefined, retryLeft: (item.retryLeft ?? 1) - 1 })
       } else {
@@ -353,6 +368,8 @@ export function createVoicePlaybackEngine(options: {
         const message = playbackError(reason)
         if (message) onError(message)
         if (!queue.length || reason !== 'ended') {
+          lastSpokenMid = ''
+          stopLipSync()
           onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '')
         }
       }
@@ -442,6 +459,7 @@ export function createVoicePlaybackEngine(options: {
   }
 
   function interruptPlayback() {
+    lastSpokenMid = ''
     replayClips = null; settleReplayTail(false)
     cancelPlayback?.(); cancelPlayback = null
     cancelReplay?.(); cancelReplay = null

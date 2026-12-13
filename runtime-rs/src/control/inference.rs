@@ -12,49 +12,200 @@ use serde::Deserialize;
 
 const GIB: u64 = 1 << 30;
 // 16 GB cards report ~15.5-15.99 GiB via CUDA; 24 GB cards report ~23.5-24.0 GiB.
-const GPT_SOVITS_COEXIST_TOTAL_BYTES: u64 = 15 * GIB;
-const GPT_SOVITS_COEXIST_FREE_BYTES: u64 = 3 * GIB;
-const VOXCPM_COEXIST_TOTAL_BYTES: u64 = 22 * GIB;
-const VOXCPM_COEXIST_FREE_BYTES: u64 = 6 * GIB;
+const GPT_SOVITS_COEXIST_TOTAL_VRAM_BYTES: u64 = 15 * GIB;
+const GPT_SOVITS_COEXIST_FREE_VRAM_BYTES: u64 = 3 * GIB;
+// 24 GB RAM hosts report ~23.5-23.9 GiB; 32 GB RAM hosts report ~31.5-31.9 GiB.
+const GPT_SOVITS_COEXIST_TOTAL_PHYS_BYTES: u64 = 23 * GIB;
+const GPT_SOVITS_COEXIST_LAUNCH_PHYS_BYTES: u64 = 4 * GIB;
+const GPT_SOVITS_COEXIST_KEEP_PHYS_BYTES: u64 = 2 * GIB;
+const GPT_SOVITS_COEXIST_LAUNCH_COMMIT_BYTES: u64 = 5 * GIB;
+const GPT_SOVITS_COEXIST_KEEP_COMMIT_BYTES: u64 = 3 * GIB;
+
+const VOXCPM_COMPACT_COEXIST_TOTAL_VRAM_BYTES: u64 = 15 * GIB;
+const VOXCPM_COMPACT_COEXIST_FREE_VRAM_BYTES: u64 = 3 * GIB;
+const VOXCPM_COMPACT_COEXIST_TOTAL_PHYS_BYTES: u64 = 23 * GIB;
+const VOXCPM_COMPACT_COEXIST_LAUNCH_PHYS_BYTES: u64 = 4 * GIB;
+const VOXCPM_COMPACT_COEXIST_KEEP_PHYS_BYTES: u64 = 2 * GIB;
+const VOXCPM_COMPACT_COEXIST_LAUNCH_COMMIT_BYTES: u64 = 5 * GIB;
+const VOXCPM_COMPACT_COEXIST_KEEP_COMMIT_BYTES: u64 = 3 * GIB;
+
+const VOXCPM_COEXIST_TOTAL_VRAM_BYTES: u64 = 22 * GIB;
+const VOXCPM_COEXIST_FREE_VRAM_BYTES: u64 = 6 * GIB;
+const VOXCPM_COEXIST_TOTAL_PHYS_BYTES: u64 = 30 * GIB;
+const VOXCPM_COEXIST_LAUNCH_PHYS_BYTES: u64 = 6 * GIB;
+const VOXCPM_COEXIST_KEEP_PHYS_BYTES: u64 = 3 * GIB;
+const VOXCPM_COEXIST_LAUNCH_COMMIT_BYTES: u64 = 8 * GIB;
+const VOXCPM_COEXIST_KEEP_COMMIT_BYTES: u64 = 4 * GIB;
+
+const VOICE_HEADROOM_MIN_PHYS_BYTES: u64 = 6 * GIB;
+const VOICE_HEADROOM_MIN_COMMIT_BYTES: u64 = 6 * GIB;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct HostMemorySnapshot {
+    pub(super) total_phys: u64,
+    pub(super) avail_phys: u64,
+    pub(super) avail_commit: u64,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct InferenceMemorySnapshot {
+    total_vram: Option<u64>,
+    free_vram: Option<u64>,
+    host: Option<HostMemorySnapshot>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct VoiceCoexistBudget {
+    min_total_vram: u64,
+    min_free_vram: u64,
+    min_total_phys: u64,
+    min_launch_phys: u64,
+    min_keep_phys: u64,
+    min_launch_commit: u64,
+    min_keep_commit: u64,
+}
+
+#[cfg(windows)]
+pub(super) fn host_memory_snapshot() -> Option<HostMemorySnapshot> {
+    #[repr(C)]
+    struct MemoryStatus {
+        length: u32,
+        load: u32,
+        total_phys: u64,
+        avail_phys: u64,
+        total_page: u64,
+        avail_page: u64,
+        total_virtual: u64,
+        avail_virtual: u64,
+        extended: u64,
+    }
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GlobalMemoryStatusEx(status: *mut MemoryStatus) -> i32;
+    }
+    let mut status = MemoryStatus {
+        length: std::mem::size_of::<MemoryStatus>() as u32,
+        load: 0,
+        total_phys: 0,
+        avail_phys: 0,
+        total_page: 0,
+        avail_page: 0,
+        total_virtual: 0,
+        avail_virtual: 0,
+        extended: 0,
+    };
+    (unsafe { GlobalMemoryStatusEx(&mut status) } != 0).then_some(HostMemorySnapshot {
+        total_phys: status.total_phys,
+        avail_phys: status.avail_phys,
+        avail_commit: status.avail_page,
+    })
+}
+
+#[cfg(not(windows))]
+pub(super) fn host_memory_snapshot() -> Option<HostMemorySnapshot> {
+    None
+}
+
+fn inference_memory_snapshot() -> InferenceMemorySnapshot {
+    InferenceMemorySnapshot {
+        total_vram: cuda_vram_bytes("cuda0"),
+        free_vram: cuda_free_bytes("cuda0"),
+        host: host_memory_snapshot(),
+    }
+}
+
+pub(super) fn voice_host_headroom(host: Option<HostMemorySnapshot>) -> bool {
+    host.is_some_and(|mem| {
+        mem.total_phys >= GPT_SOVITS_COEXIST_TOTAL_PHYS_BYTES
+            && mem.avail_phys >= VOICE_HEADROOM_MIN_PHYS_BYTES
+            && mem.avail_commit >= VOICE_HEADROOM_MIN_COMMIT_BYTES
+    })
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum VoiceCoexistKind {
     /// Local GPT-SoVITS (~1.5-2.5 GiB FP16 VRAM).
     GptSoVits,
-    /// Local VoxCPM2 (~4-5 GiB VRAM).
+    /// Native quantized VoxCPM2 (Q4_A32 + I8_ROW, <= 2.5 GiB VRAM; coexists on 16 GB cards).
+    VoxCpm2Compact,
+    /// Unquantized BF16 / Python VoxCPM2 (~4.8-5.1 GiB VRAM; requires 24 GB+ cards).
     VoxCpm2,
 }
 
 impl VoiceCoexistKind {
-    fn min_total_vram(self) -> u64 {
+    fn budget(self) -> VoiceCoexistBudget {
         match self {
-            Self::GptSoVits => GPT_SOVITS_COEXIST_TOTAL_BYTES,
-            Self::VoxCpm2 => VOXCPM_COEXIST_TOTAL_BYTES,
-        }
-    }
-
-    fn min_free_vram(self) -> u64 {
-        match self {
-            Self::GptSoVits => GPT_SOVITS_COEXIST_FREE_BYTES,
-            Self::VoxCpm2 => VOXCPM_COEXIST_FREE_BYTES,
+            Self::GptSoVits => VoiceCoexistBudget {
+                min_total_vram: GPT_SOVITS_COEXIST_TOTAL_VRAM_BYTES,
+                min_free_vram: GPT_SOVITS_COEXIST_FREE_VRAM_BYTES,
+                min_total_phys: GPT_SOVITS_COEXIST_TOTAL_PHYS_BYTES,
+                min_launch_phys: GPT_SOVITS_COEXIST_LAUNCH_PHYS_BYTES,
+                min_keep_phys: GPT_SOVITS_COEXIST_KEEP_PHYS_BYTES,
+                min_launch_commit: GPT_SOVITS_COEXIST_LAUNCH_COMMIT_BYTES,
+                min_keep_commit: GPT_SOVITS_COEXIST_KEEP_COMMIT_BYTES,
+            },
+            Self::VoxCpm2Compact => VoiceCoexistBudget {
+                min_total_vram: VOXCPM_COMPACT_COEXIST_TOTAL_VRAM_BYTES,
+                min_free_vram: VOXCPM_COMPACT_COEXIST_FREE_VRAM_BYTES,
+                min_total_phys: VOXCPM_COMPACT_COEXIST_TOTAL_PHYS_BYTES,
+                min_launch_phys: VOXCPM_COMPACT_COEXIST_LAUNCH_PHYS_BYTES,
+                min_keep_phys: VOXCPM_COMPACT_COEXIST_KEEP_PHYS_BYTES,
+                min_launch_commit: VOXCPM_COMPACT_COEXIST_LAUNCH_COMMIT_BYTES,
+                min_keep_commit: VOXCPM_COMPACT_COEXIST_KEEP_COMMIT_BYTES,
+            },
+            Self::VoxCpm2 => VoiceCoexistBudget {
+                min_total_vram: VOXCPM_COEXIST_TOTAL_VRAM_BYTES,
+                min_free_vram: VOXCPM_COEXIST_FREE_VRAM_BYTES,
+                min_total_phys: VOXCPM_COEXIST_TOTAL_PHYS_BYTES,
+                min_launch_phys: VOXCPM_COEXIST_LAUNCH_PHYS_BYTES,
+                min_keep_phys: VOXCPM_COEXIST_KEEP_PHYS_BYTES,
+                min_launch_commit: VOXCPM_COEXIST_LAUNCH_COMMIT_BYTES,
+                min_keep_commit: VOXCPM_COEXIST_KEEP_COMMIT_BYTES,
+            },
         }
     }
 }
 
 fn voice_coexist_total_ok(kind: VoiceCoexistKind, total_vram: Option<u64>) -> bool {
-    total_vram.is_some_and(|total| total >= kind.min_total_vram())
+    total_vram.is_some_and(|total| total >= kind.budget().min_total_vram)
+}
+
+fn voice_coexist_host_ok(
+    kind: VoiceCoexistKind,
+    host: Option<HostMemorySnapshot>,
+    worker_ready: bool,
+) -> bool {
+    let budget = kind.budget();
+    let min_phys = if worker_ready {
+        budget.min_keep_phys
+    } else {
+        budget.min_launch_phys
+    };
+    let min_commit = if worker_ready {
+        budget.min_keep_commit
+    } else {
+        budget.min_launch_commit
+    };
+    host.is_some_and(|mem| {
+        mem.total_phys >= budget.min_total_phys
+            && mem.avail_phys >= min_phys
+            && mem.avail_commit >= min_commit
+    })
 }
 
 fn voice_coexist_launch_ok(
     kind: VoiceCoexistKind,
-    total_vram: Option<u64>,
-    free_vram: Option<u64>,
+    snapshot: InferenceMemorySnapshot,
     worker_ready: bool,
 ) -> bool {
-    if !voice_coexist_total_ok(kind, total_vram) {
+    let budget = kind.budget();
+    if !voice_coexist_total_ok(kind, snapshot.total_vram) {
         return false;
     }
-    worker_ready || free_vram.is_some_and(|free| free >= kind.min_free_vram())
+    if !worker_ready && !snapshot.free_vram.is_some_and(|free| free >= budget.min_free_vram) {
+        return false;
+    }
+    voice_coexist_host_ok(kind, snapshot.host, worker_ready)
 }
 
 pub(super) fn routes() -> Router<crate::AppState> {
@@ -105,12 +256,7 @@ impl ControlService {
         {
             return false;
         }
-        voice_coexist_launch_ok(
-            kind,
-            cuda_vram_bytes("cuda0"),
-            cuda_free_bytes("cuda0"),
-            worker_ready,
-        )
+        voice_coexist_launch_ok(kind, inference_memory_snapshot(), worker_ready)
     }
 
     pub(crate) async fn can_prewarm_voice(&self, kind: VoiceCoexistKind, ready: bool) -> bool {
@@ -121,18 +267,18 @@ impl ControlService {
     }
 
     pub(super) fn can_keep_voice_for_sd_cpp_image(&self) -> bool {
-        let total = cuda_vram_bytes("cuda0");
+        let snapshot = inference_memory_snapshot();
         if self.voice.voxcpm_ready() {
-            return voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2, total);
+            return voice_coexist_launch_ok(self.voice.voxcpm_coexist_kind(), snapshot, true);
         }
         if self.voice.native_ready() {
-            return voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, total);
+            return voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, snapshot, true);
         }
         if self.voice.voxcpm_selected() {
-            return voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2, total);
+            return voice_coexist_launch_ok(self.voice.voxcpm_coexist_kind(), snapshot, false);
         }
         if self.voice.native_selected() {
-            return voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, total);
+            return voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, snapshot, false);
         }
         false
     }
@@ -184,11 +330,11 @@ impl ControlService {
     }
 
     pub(crate) async fn managed_gpu_idle_for_prewarm(&self) -> bool {
-        let total = cuda_vram_bytes("cuda0");
+        let snapshot = inference_memory_snapshot();
         let voice_blocks = (self.voice.native_ready()
-            && !voice_coexist_total_ok(VoiceCoexistKind::GptSoVits, total))
+            && !voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, snapshot, true))
             || (self.voice.voxcpm_ready()
-                && !voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2, total));
+                && !voice_coexist_launch_ok(self.voice.voxcpm_coexist_kind(), snapshot, true));
         !self.shutdown.is_cancelled()
             && !voice_blocks
             && !self.comfy_owned().await
@@ -570,7 +716,7 @@ mod muse_relay {
             let endpoint = url.join("/api/muse/connection").map_err(|_| invalid_response())?;
             let mut token = reqwest::header::HeaderValue::from_str(&token).map_err(|_| invalid_response())?;
             token.set_sensitive(true);
-            let mut response = reqwest::Client::builder()
+            let mut response = crate::http_client::tune_proxy(reqwest::Client::builder())
                 .redirect(reqwest::redirect::Policy::none())
                 .timeout(Duration::from_secs(5))
                 .build()
@@ -685,6 +831,24 @@ mod tailscale {
 mod coexist_tests {
     use super::*;
 
+    fn snapshot(
+        total_vram: Option<u64>,
+        free_vram: Option<u64>,
+        total_phys: u64,
+        avail_phys: u64,
+        avail_commit: u64,
+    ) -> InferenceMemorySnapshot {
+        InferenceMemorySnapshot {
+            total_vram,
+            free_vram,
+            host: Some(HostMemorySnapshot {
+                total_phys,
+                avail_phys,
+                avail_commit,
+            }),
+        }
+    }
+
     #[test]
     fn gpt_sovits_coexists_on_16gb_and_above_only() {
         // 8 GB and 12 GB cards stay exclusive.
@@ -704,19 +868,183 @@ mod coexist_tests {
     }
 
     #[test]
+    fn voxcpm2_compact_coexists_on_16gb_and_above() {
+        let gpu_12g = Some(12 * GIB);
+        let gpu_16g = Some(16_376 * 1024 * 1024);
+        assert!(!voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2Compact, None));
+        assert!(!voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2Compact, gpu_12g));
+        assert!(voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2Compact, gpu_16g));
+        assert!(voice_coexist_total_ok(VoiceCoexistKind::VoxCpm2Compact, Some(24 * GIB)));
+
+        // 16 GB GPU + 24 GB+ RAM + >= 3 GiB free VRAM allows compact quantized VoxCPM2 coexistence.
+        assert!(voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2Compact,
+            snapshot(gpu_16g, Some(3 * GIB), 24 * GIB, 4 * GIB, 5 * GIB),
+            false,
+        ));
+        // Reject cold start when < 3 GiB free VRAM remains.
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2Compact,
+            snapshot(gpu_16g, Some(2 * GIB), 32 * GIB, 16 * GIB, 24 * GIB),
+            false,
+        ));
+        // Already-warm compact VoxCPM2 stays coexistent while host memory stays healthy.
+        assert!(voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2Compact,
+            snapshot(gpu_16g, Some(2 * GIB), 32 * GIB, 10 * GIB, 10 * GIB),
+            true,
+        ));
+    }
+
+    #[test]
     fn voice_cold_start_requires_live_free_vram_headroom() {
         let gpu_16g = Some(16_376 * 1024 * 1024);
-        // Cold start with plenty of free VRAM -> coexist.
-        assert!(voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, gpu_16g, Some(5 * GIB), false));
+        let ample_32g = (32 * GIB, 16 * GIB, 24 * GIB);
+        // Cold start with plenty of free VRAM, RAM and commit -> coexist.
+        assert!(voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, Some(5 * GIB), ample_32g.0, ample_32g.1, ample_32g.2),
+            false,
+        ));
         // Cold start when sd.cpp left < 3 GiB free -> fall back to handoff.
-        assert!(!voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, gpu_16g, Some(2 * GIB), false));
-        assert!(!voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, gpu_16g, None, false));
-        // Already-warm GPT-SoVITS worker stays coexistent even if free VRAM is tight.
-        assert!(voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, gpu_16g, Some(2 * GIB), true));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, Some(2 * GIB), ample_32g.0, ample_32g.1, ample_32g.2),
+            false,
+        ));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, None, ample_32g.0, ample_32g.1, ample_32g.2),
+            false,
+        ));
+        // Already-warm GPT-SoVITS worker stays coexistent when host RAM and commit stay healthy.
+        assert!(voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, Some(2 * GIB), ample_32g.0, ample_32g.1, ample_32g.2),
+            true,
+        ));
 
         let gpu_24g = Some(24 * GIB);
-        assert!(voice_coexist_launch_ok(VoiceCoexistKind::VoxCpm2, gpu_24g, Some(6 * GIB), false));
-        assert!(!voice_coexist_launch_ok(VoiceCoexistKind::VoxCpm2, gpu_24g, Some(4 * GIB), false));
-        assert!(voice_coexist_launch_ok(VoiceCoexistKind::VoxCpm2, gpu_24g, Some(4 * GIB), true));
+        assert!(voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2,
+            snapshot(gpu_24g, Some(6 * GIB), ample_32g.0, ample_32g.1, ample_32g.2),
+            false,
+        ));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2,
+            snapshot(gpu_24g, Some(4 * GIB), ample_32g.0, ample_32g.1, ample_32g.2),
+            false,
+        ));
+        assert!(voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2,
+            snapshot(gpu_24g, Some(4 * GIB), ample_32g.0, ample_32g.1, ample_32g.2),
+            true,
+        ));
+    }
+
+    #[test]
+    fn voice_coexist_enforces_physical_ram_and_commit_budgets() {
+        let gpu_16g = Some(16_376 * 1024 * 1024);
+        let gpu_24g = Some(24 * GIB);
+
+        // Unknown host telemetry fails closed to exclusive handoff.
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            InferenceMemorySnapshot { total_vram: gpu_16g, free_vram: Some(8 * GIB), host: None },
+            true,
+        ));
+
+        // 16 GB RAM host cannot coexist even with a 16 GB GPU.
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, Some(8 * GIB), 16 * GIB, 10 * GIB, 16 * GIB),
+            false,
+        ));
+
+        // 24 GB RAM host allows GPT-SoVITS when physical RAM and commit have room,
+        // but rejects when either physical RAM or commit drops below threshold.
+        assert!(voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, Some(5 * GIB), 24 * GIB, 4 * GIB, 5 * GIB),
+            false,
+        ));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, Some(5 * GIB), 24 * GIB, 3 * GIB, 12 * GIB),
+            false,
+        ));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, Some(5 * GIB), 24 * GIB, 10 * GIB, 4 * GIB),
+            false,
+        ));
+        // Even a warm GPT-SoVITS worker yields when physical RAM (< 2 GiB) or commit (< 3 GiB) is exhausted.
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, Some(2 * GIB), 32 * GIB, GIB, 10 * GIB),
+            true,
+        ));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::GptSoVits,
+            snapshot(gpu_16g, Some(2 * GIB), 32 * GIB, 10 * GIB, 2 * GIB),
+            true,
+        ));
+
+        // VoxCPM2 requires 32 GB class RAM (~31.8 GiB) and tighter live RAM/commit headroom.
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2,
+            snapshot(gpu_24g, Some(8 * GIB), 24 * GIB, 12 * GIB, 16 * GIB),
+            false,
+        ));
+        assert!(voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2,
+            snapshot(gpu_24g, Some(8 * GIB), 31 * GIB, 6 * GIB, 8 * GIB),
+            false,
+        ));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2,
+            snapshot(gpu_24g, Some(8 * GIB), 31 * GIB, 5 * GIB, 12 * GIB),
+            false,
+        ));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2,
+            snapshot(gpu_24g, Some(8 * GIB), 31 * GIB, 12 * GIB, 7 * GIB),
+            false,
+        ));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2,
+            snapshot(gpu_24g, Some(4 * GIB), 31 * GIB, 2 * GIB, 10 * GIB),
+            true,
+        ));
+        assert!(!voice_coexist_launch_ok(
+            VoiceCoexistKind::VoxCpm2,
+            snapshot(gpu_24g, Some(4 * GIB), 31 * GIB, 10 * GIB, 3 * GIB),
+            true,
+        ));
+    }
+
+    #[test]
+    fn voice_host_headroom_checks_physical_ram_and_commit() {
+        assert!(!voice_host_headroom(None));
+        assert!(!voice_host_headroom(Some(HostMemorySnapshot {
+            total_phys: 16 * GIB,
+            avail_phys: 10 * GIB,
+            avail_commit: 16 * GIB,
+        })));
+        assert!(!voice_host_headroom(Some(HostMemorySnapshot {
+            total_phys: 32 * GIB,
+            avail_phys: 5 * GIB,
+            avail_commit: 20 * GIB,
+        })));
+        assert!(!voice_host_headroom(Some(HostMemorySnapshot {
+            total_phys: 32 * GIB,
+            avail_phys: 12 * GIB,
+            avail_commit: 5 * GIB,
+        })));
+        assert!(voice_host_headroom(Some(HostMemorySnapshot {
+            total_phys: 24 * GIB,
+            avail_phys: 6 * GIB,
+            avail_commit: 6 * GIB,
+        })));
     }
 }

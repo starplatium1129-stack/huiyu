@@ -11,6 +11,7 @@ use tokio_util::sync::CancellationToken;
 pub(super) struct Queue {
     name: &'static str,
     serial: Arc<Semaphore>,
+    cloud: Arc<Semaphore>,
     slots: Arc<Semaphore>,
 }
 pub(super) struct Reservation {
@@ -27,6 +28,7 @@ impl Queue {
         Self {
             name,
             serial: Arc::new(Semaphore::new(1)),
+            cloud: Arc::new(Semaphore::new(2)),
             slots: Arc::new(Semaphore::new(16)),
         }
     }
@@ -63,6 +65,30 @@ impl Queue {
             serial: Arc::new(serial),
         })
     }
+    /// Cloud TTS endpoints do not contend for local GPU memory; allow bounded parallel prefetch.
+    pub async fn enter_cloud(
+        &self,
+        reservation: Reservation,
+        cancel: &CancellationToken,
+        deadline: Deadline,
+        timeout: fn() -> ApiError,
+    ) -> Result<Permit> {
+        if cancel.is_cancelled() {
+            return Err(cancelled());
+        }
+        remaining(deadline, Duration::MAX, timeout)?;
+        let permit = tokio::select! {
+            biased;
+            _ = cancel.cancelled() => return Err(cancelled()),
+            _ = tokio::time::sleep_until(deadline) => return Err(timeout()),
+            result = self.cloud.clone().acquire_owned() => result.map_err(|_| cancelled())?,
+        };
+        Ok(Permit {
+            wait_ms: reservation.entered.elapsed().as_millis(),
+            _reservation: reservation,
+            serial: Arc::new(permit),
+        })
+    }
     pub fn status(&self) -> Value {
         let active = 1 - self.serial.available_permits();
         json!({"name": self.name, "active": active, "pending": (16 - self.slots.available_permits()).saturating_sub(active), "maxPending": 16})
@@ -90,7 +116,4 @@ pub(super) fn remaining(
 }
 pub(super) fn speech_timeout() -> ApiError {
     ApiError::new(504, "TTS_TIMEOUT", "语音请求超时")
-}
-pub(super) fn translation_timeout() -> ApiError {
-    ApiError::new(503, "TRANSLATION_TIMEOUT", "本地日语翻译超时")
 }

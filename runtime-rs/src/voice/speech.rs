@@ -9,7 +9,6 @@ use super::{
     config::{Engine, Settings},
     payload::Validated,
     queue::{Queue, Reservation, cancelled, remaining, speech_timeout},
-    translation::Translation,
 };
 use crate::{
     error::{ApiError, Result},
@@ -79,7 +78,7 @@ pub(super) struct Speech {
     settings: std::sync::RwLock<Arc<Settings>>,
     pub queue: Queue,
     transport: LocalUpstream,
-    http_client: reqwest::Client,
+    http_client: crate::http_client::DynamicClient,
     cancel: CancellationToken,
     active: Mutex<Active>,
     cache: Arc<Mutex<AudioCache>>,
@@ -93,15 +92,14 @@ impl Speech {
         transport: LocalUpstream,
         cancel: CancellationToken,
         probes: Arc<HealthProbes>,
-        translation: Arc<Translation>,
     ) -> Arc<Self> {
         let queue = Queue::new(settings.engine.id());
-        let native = super::native::Native::new(&settings, cancel.child_token(), translation);
+        let native = super::native::Native::new(&settings, cancel.child_token());
         let voxcpm = super::voxcpm::VoxCpm::new(&settings, probes.clone(), cancel.child_token());
-        let http_client = crate::http_client::tune_proxy(reqwest::Client::builder())
-            .connect_timeout(Duration::from_secs(15))
-            .build()
-            .unwrap_or_else(|_| reqwest::Client::new());
+        let http_client = crate::http_client::DynamicClient::try_new(|b| {
+            b.connect_timeout(Duration::from_secs(15)).build()
+        })
+        .expect("Initialize cloud voice HTTP client");
         Arc::new(Self {
             settings: std::sync::RwLock::new(settings),
             transport,
@@ -190,9 +188,13 @@ impl Speech {
         let vox = settings.engine == Engine::VoxCpm2;
         let wait = Duration::from_millis(1500);
         let (online, available) = if vox {
-            match self.voxcpm.endpoint_ready(&settings.tts_host, fresh).await {
-                Ok(online) => (online, online || self.voxcpm.files_present()),
-                Err(_) => (false, false),
+            if self.voxcpm.native_ready() {
+                (true, true)
+            } else {
+                match self.voxcpm.endpoint_ready(&settings.tts_host, fresh).await {
+                    Ok(online) => (online, online || self.voxcpm.files_present()),
+                    Err(_) => (false, self.voxcpm.native_available()),
+                }
             }
         } else {
             // The docs response confirms the API, while health distinguishes Vox.
@@ -311,7 +313,11 @@ impl Speech {
     }
     pub(super) fn timeout_for(&self, engine: Engine, warm_seconds: u64) -> Duration {
         if engine == Engine::VoxCpm2 && !self.voxcpm.ready() {
-            super::VOXCPM_COLD_TIMEOUT
+            if self.voxcpm.native_available() {
+                Duration::from_secs(warm_seconds.max(90))
+            } else {
+                super::VOXCPM_COLD_TIMEOUT
+            }
         } else {
             Duration::from_secs(warm_seconds)
         }

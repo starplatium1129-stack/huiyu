@@ -26,9 +26,10 @@ pub fn router(service: Arc<VoiceService>) -> Router<AppState> {
 async fn translate(
     State(state): State<AppState>,
     Extension(service): Extension<Arc<VoiceService>>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
     Json(input): Json<Value>,
 ) -> Result<Response> {
-    let deadline = Deadline::now() + Duration::from_secs(200);
     service.running(&state)?;
     let text = input["text"].as_str().unwrap_or("").trim();
     if text.is_empty() || text.encode_utf16().count() > 2000 {
@@ -38,23 +39,33 @@ async fn translate(
             "待翻译中文需在 1—2000 字之间",
         ));
     }
-    let result = service.translation.translate(text.into(), deadline).await?;
+    let chat = state.chat.as_ref().ok_or_else(|| {
+        ApiError::new(503, "CHAT_UNAVAILABLE", "当前环境未启用聊天 AI 服务")
+    })?;
+    let scope = state.shutdown.child_token();
+    let _guard = scope.clone().drop_guard();
+    let allow_local_only = security::is_direct_local(&headers, peer.ip());
+    let translated = tokio::time::timeout(
+        Duration::from_secs(120),
+        chat.translate_zh_ja(&state, text, Some(&input), allow_local_only, scope),
+    )
+    .await
+    .map_err(|_| ApiError::new(504, "TRANSLATION_TIMEOUT", "AI 日语翻译超时，请稍后重试"))??;
     #[derive(serde::Serialize)]
     #[serde(rename_all = "camelCase")]
-    struct TranslationBody<'a> {
+    struct TranslationBody {
         ok: bool,
         source_language: &'static str,
         target_language: &'static str,
-        translation: &'a Value,
-        segments: &'a Value,
+        translation: String,
+        segments: Vec<Value>,
     }
-    let empty_segments = Value::Array(Vec::new());
     Ok(Json(TranslationBody {
         ok: true,
         source_language: "zh",
         target_language: "ja",
-        translation: &result["translation"],
-        segments: result.get("segments").unwrap_or(&empty_segments),
+        translation: translated,
+        segments: Vec::new(),
     })
     .into_response())
 }
@@ -68,11 +79,8 @@ async fn status(
     if query.get("scope").is_some_and(|value| value == "room") {
         return Ok(Json(service.speech.status_observed(fresh).await));
     }
-    let (mut result, translation) = tokio::join!(
-        service.speech.status_observed(fresh),
-        service.translation.status(fresh)
-    );
-    result["translation"] = translation;
+    let mut result = service.speech.status_observed(fresh).await;
+    result["translation"] = json!({"ready": state.chat.is_some(), "mode": "chat-ai"});
     Ok(Json(result))
 }
 async fn prepare(
@@ -116,7 +124,9 @@ async fn prepare(
             }
             (Engine::VoxCpm2, Some(control)) => {
                 !service.native_ready()
-                    && control.can_prewarm_voice(VoiceCoexistKind::VoxCpm2, service.voxcpm_ready()).await
+                    && control
+                        .can_prewarm_voice(service.voxcpm_coexist_kind(), service.voxcpm_ready())
+                        .await
             }
             (Engine::GptSoVits, _) => true,
             _ => false,
@@ -126,19 +136,10 @@ async fn prepare(
                 "engineId":settings.engine.id(), "translation":false, "prepareMs":0})));
         }
     }
-    // Direct Japanese dialogue never needs the translation worker.
-    let needs_translation =
-        !background && input["translation"] == true && settings.engine != config::Engine::GptSoVitsNative;
     let started = Instant::now();
-    let translation = async {
-        if needs_translation {
-            service.translation.prepare(deadline).await?;
-        }
-        Ok::<_, ApiError>(())
-    };
-    tokio::try_join!(service.speech.prepare(&value, deadline), translation)?;
+    service.speech.prepare(&value, deadline).await?;
     Ok(Json(
-        json!({"ok": true, "voice": voice, "engineId": settings.engine.id(), "translation": needs_translation, "prepareMs": started.elapsed().as_millis()}),
+        json!({"ok": true, "voice": voice, "engineId": settings.engine.id(), "translation": false, "prepareMs": started.elapsed().as_millis()}),
     ))
 }
 async fn post_audio(

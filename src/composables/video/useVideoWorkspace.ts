@@ -1,3 +1,4 @@
+import { localModelIssue } from '@/application/engines/localModelIssue'
 import { bestVideoModel, videoPromptCapabilities } from '../../application/studio/videoModels'
 import { computed, shallowRef, onBeforeUnmount, onMounted, onScopeDispose, ref, watch, onActivated, onDeactivated, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -145,7 +146,20 @@ export function useVideoWorkspace() {
     const model = bestVideoModel(status.value?.models ?? [], selectedMode.value, displayedModel.value?.id)
     return model?.available ? model : undefined
   })
-  const h3 = useNativeH3Recipe(activeModel, videoAttention)
+  const h3 = useNativeH3Recipe(activeModel, videoAttention, quality)
+  // Default to HD on entering reference mode. Keep restored drafts and explicit choices on refresh.
+  let previousQuality: VideoDefaults['quality'] = 'standard'
+  let referenceQuality: VideoDefaults['quality'] | undefined
+  watch(activeModel, (current, previous) => {
+    if (!current || !previous || current.id === previous.id) return
+    if (current.h3HdCanvases) {
+      previousQuality = quality.value
+      quality.value = referenceQuality ?? 'fine'
+    } else if (previous.h3HdCanvases) {
+      referenceQuality = quality.value
+      quality.value = previousQuality
+    }
+  })
   const { choice: nativeH3Steps, lightVae: h3LightVae } = h3
   const { modes, aspectOptions, aspectSize, motionOptions, durationOptions, qualities, wan } =
     useVideoModeOptions(status, selectedMode, quality, activeModel, wanResolution)
@@ -193,7 +207,7 @@ export function useVideoWorkspace() {
   })
   const environmentLabel = computed(() => ({
     checking: '检测中', unconfirmed: '状态待确认', offline: 'ComfyUI 离线',
-    ready: '模型就绪', missing: nativeVideo.value ? '待准备' : '权重待安装',
+    ready: '模型就绪', missing: nativeVideo.value ? localModelIssue(displayedModel.value?.reason) : '权重待安装',
     planned: '配方待适配',
   })[environmentState.value])
   const h3Issue = computed(() => nativeVideo.value ? h3.issue.value : '')

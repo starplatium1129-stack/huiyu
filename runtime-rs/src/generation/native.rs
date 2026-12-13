@@ -20,6 +20,7 @@ mod prewarm;
 pub(crate) use prewarm::PrewarmIntent;
 pub(in crate::generation) use queue::recovery;
 pub(crate) mod sd_cpp;
+pub(crate) mod ref2va_native;
 mod worker;
 mod worker_job;
 use super::*;

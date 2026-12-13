@@ -302,7 +302,7 @@ pub(super) fn encode_preview_jpeg(encoded_b64: &str) -> Option<String> {
     (out.len() <= 96 * 1024).then(|| format!("data:image/jpeg;base64,{}", B64.encode(out)))
 }
 
-pub(super) fn resolve_ffmpeg() -> Result<PathBuf> {
+pub(in super::super) fn resolve_ffmpeg() -> Result<PathBuf> {
     if let Some(explicit) = std::env::var_os("HUIYU_NATIVE_FFMPEG").filter(|v| !v.is_empty()) {
         let path = PathBuf::from(explicit);
         if path.is_file() {

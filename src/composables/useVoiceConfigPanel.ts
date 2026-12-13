@@ -1,7 +1,7 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { controlApi } from '@/api/controlApi'
 import { voiceApi } from '@/api/voiceApi'
-import { useControlContext } from '@/composables/useControlContext'
+import { useOptionalControlContext } from '@/composables/useControlContext'
 import { cancelSystemSpeech, isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { loadChatCharacterProfiles } from '@/utils/chatCardApi'
@@ -25,8 +25,18 @@ function base64ToBlobUrl(base64: string, contentType: string): string {
   return URL.createObjectURL(new Blob([bytes], { type: contentType || 'audio/mpeg' }))
 }
 
-export function useVoiceConfigPanel() {
-  const { status, actions } = useControlContext()
+function fallbackErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error && error.message ? error.message : fallback
+}
+
+export function useVoiceConfigPanel(options?: {
+  defaultTargetChar?: string
+  onChanged?: () => void
+}) {
+  const control = useOptionalControlContext()
+  const status = control?.status ?? null
+  const actions = control?.actions ?? null
+  const readError = (error: unknown, fallback: string) => actions ? actions.errorMessage(error, fallback) : fallbackErrorMessage(error, fallback)
   const desktop = getDesktopCapabilities()
   const setupStatus = ref<VoiceSetupStatus | null>(null)
   const setupLoading = ref(false)
@@ -34,6 +44,7 @@ export function useVoiceConfigPanel() {
   const notice = ref('')
   const localError = ref('')
   const saving = ref(false)
+  const standaloneEngine = ref<TtsEngine>('system')
 
   const localEngine = ref<'gpt-sovits-native' | 'gpt-sovits' | 'voxcpm2'>('gpt-sovits-native')
   const apiBaseUrl = ref('')
@@ -49,7 +60,14 @@ export function useVoiceConfigPanel() {
   const testAudioUrl = ref('')
 
   const packFolderPath = ref('')
-  const packTargetChar = ref('auto')
+  const initialTarget = options?.defaultTargetChar?.trim()
+  const packTargetChar = ref(
+    initialTarget === 'nene' || initialTarget === 'natsume'
+      ? initialTarget
+      : initialTarget && !initialTarget.startsWith('card-')
+        ? `catalog:${initialTarget}`
+        : 'auto',
+  )
   const packPromptOverride = ref('')
   const packBusy = ref(false)
   const packPreview = ref<VoicePackImportResult | null>(null)
@@ -57,7 +75,7 @@ export function useVoiceConfigPanel() {
   const catalogCharacters = shallowRef<{ id: string; name: string; source?: string }[]>([])
   const systemPreviewBusy = ref<'nene' | 'natsume' | null>(null)
 
-  const currentEngine = computed<TtsEngine>(() => status.ttsEngine.value)
+  const currentEngine = computed<TtsEngine>(() => status ? status.ttsEngine.value : standaloneEngine.value)
   const currentEngineLabel = computed(() => ENGINE_LABELS[currentEngine.value] ?? currentEngine.value)
   const activeModeGroup = computed<'system' | 'openai-tts' | 'local' | 'off'>(() => {
     if (currentEngine.value === 'off' || currentEngine.value === 'system' || currentEngine.value === 'openai-tts') {
@@ -65,7 +83,7 @@ export function useVoiceConfigPanel() {
     }
     return 'local'
   })
-  const hasSavedApiKey = computed(() => Boolean((setupStatus.value?.ttsApi ?? status.ttsApi.value)?.hasApiKey))
+  const hasSavedApiKey = computed(() => Boolean((setupStatus.value?.ttsApi ?? status?.ttsApi.value)?.hasApiKey))
   const speechSupported = isSystemSpeechSupported()
 
   watch(currentEngine, value => {
@@ -87,12 +105,14 @@ export function useVoiceConfigPanel() {
   }
 
   let initialSynced = false
-  watch(() => status.ttsApi.value, cfg => {
-    if (!initialSynced && cfg) {
-      initialSynced = true
-      syncApiFields(cfg)
-    }
-  }, { immediate: true })
+  if (status) {
+    watch(() => status.ttsApi.value, cfg => {
+      if (!initialSynced && cfg) {
+        initialSynced = true
+        syncApiFields(cfg)
+      }
+    }, { immediate: true })
+  }
 
   function revokeTestAudio() {
     if (!testAudioUrl.value) return
@@ -106,10 +126,11 @@ export function useVoiceConfigPanel() {
     try {
       const data = await voiceApi.getSetupStatus()
       setupStatus.value = data
+      standaloneEngine.value = data.engineId
       syncApiFields(data.ttsApi)
       initialSynced = true
     } catch (error) {
-      setupError.value = actions.errorMessage(error, '读取语音环境状态失败')
+      setupError.value = readError(error, '读取语音环境状态失败')
     } finally {
       setupLoading.value = false
     }
@@ -171,7 +192,8 @@ export function useVoiceConfigPanel() {
     return groups
   })
 
-  function buildVoicesPayload(): Record<string, VoiceProfileView | undefined> {
+  function buildVoicesPayload(): Record<string, VoiceProfileView | undefined> | undefined {
+    if (!status) return undefined
     const last = status.lastStatus()
     const existing = (last?.restartRequired ? last.savedConfig?.voices : last?.voices) ?? {}
     return {
@@ -199,24 +221,35 @@ export function useVoiceConfigPanel() {
     }
   }
 
+  async function syncAfterVoiceMutation() {
+    const tasks: Promise<unknown>[] = [refreshSetup()]
+    if (status) tasks.push(status.pollStatus(true))
+    await Promise.allSettled(tasks)
+    options?.onChanged?.()
+  }
+
   async function applyEngine(engine: TtsEngine, extraApi?: TtsApiPatch) {
     saving.value = true
     notice.value = ''
     localError.value = ''
     try {
+      const voices = buildVoicesPayload()
       await controlApi.saveConfig({
-        sdHost: status.sdHost.value.trim(),
-        comfyHost: status.comfyHost.value.trim(),
-        ttsHost: status.ttsHost.value.trim(),
+        ...(status ? {
+          sdHost: status.sdHost.value.trim(),
+          comfyHost: status.comfyHost.value.trim(),
+          ttsHost: status.ttsHost.value.trim(),
+        } : {}),
         ttsEngine: engine,
         ...(extraApi ? { ttsApi: extraApi } : {}),
-        voices: buildVoicesPayload(),
+        ...(voices ? { voices } : {}),
       })
-      status.ttsEngine.value = engine
-      await Promise.allSettled([status.pollStatus(true), refreshSetup()])
+      if (status) status.ttsEngine.value = engine
+      standaloneEngine.value = engine
+      await syncAfterVoiceMutation()
       notice.value = `已切换为「${ENGINE_LABELS[engine]}」并立即生效，无需重启。`
     } catch (error) {
-      localError.value = actions.errorMessage(error, '保存语音配置失败')
+      localError.value = readError(error, '保存语音配置失败')
     } finally {
       saving.value = false
     }
@@ -309,7 +342,7 @@ export function useVoiceConfigPanel() {
       testAudioUrl.value = base64ToBlobUrl(result.audioBase64, result.contentType)
       notice.value = `试听音频生成成功（${Math.max(1, Math.round(result.bytes / 1024))} KB），请点击下方播放器试听。`
     } catch (error) {
-      localError.value = actions.errorMessage(error, '云端语音接口测试失败')
+      localError.value = readError(error, '云端语音接口测试失败')
     } finally {
       apiTesting.value = false
     }
@@ -324,7 +357,7 @@ export function useVoiceConfigPanel() {
         await scanOrApplyPack(false)
       }
     } catch (error) {
-      localError.value = actions.errorMessage(error, '打开文件夹选择器失败')
+      localError.value = readError(error, '打开文件夹选择器失败')
     }
   }
 
@@ -376,21 +409,30 @@ export function useVoiceConfigPanel() {
       }
       packPreview.value = result
       if (apply) {
-        status.ttsEngine.value = localEngine.value
+        if (status) status.ttsEngine.value = localEngine.value
+        standaloneEngine.value = localEngine.value
         const existing = buildVoicesPayload()
-        const merged: Record<string, VoiceProfileView | undefined> = { ...existing }
-        for (const [id, profile] of Object.entries(result.voices)) {
-          if (!profile) continue
-          merged[id] = { ...(existing[id] ?? {}), ...profile }
+        if (existing) {
+          const merged: Record<string, VoiceProfileView | undefined> = { ...existing }
+          for (const [id, profile] of Object.entries(result.voices)) {
+            if (!profile) continue
+            merged[id] = { ...(existing[id] ?? {}), ...profile }
+          }
+          await controlApi.saveConfig({
+            ...(status ? {
+              sdHost: status.sdHost.value.trim(),
+              comfyHost: status.comfyHost.value.trim(),
+              ttsHost: status.ttsHost.value.trim(),
+            } : {}),
+            ttsEngine: localEngine.value,
+            voices: merged,
+          })
+        } else {
+          // importPack(apply=true) already saved the scanned voice profiles on the host;
+          // only switch the active engine without clobbering untouched voice entries.
+          await controlApi.saveConfig({ ttsEngine: localEngine.value })
         }
-        await controlApi.saveConfig({
-          sdHost: status.sdHost.value.trim(),
-          comfyHost: status.comfyHost.value.trim(),
-          ttsHost: status.ttsHost.value.trim(),
-          ttsEngine: localEngine.value,
-          voices: merged,
-        })
-        await Promise.allSettled([status.pollStatus(true), refreshSetup()])
+        await syncAfterVoiceMutation()
         notice.value = `已导入声线并切换到「${ENGINE_LABELS[localEngine.value]}」，无需重启。`
       } else {
         const firstMissingPrompt = everyNonEmpty(Object.values(result.voices), profile => !profile?.promptText?.trim())
@@ -398,7 +440,7 @@ export function useVoiceConfigPanel() {
         notice.value = `已识别 ${result.detectedFiles.length} 个语音文件，确认后点击「导入并启用」。`
       }
     } catch (error) {
-      localError.value = actions.errorMessage(error, apply ? '导入语音包失败' : '扫描语音包失败')
+      localError.value = readError(error, apply ? '导入语音包失败' : '扫描语音包失败')
     } finally {
       packBusy.value = false
     }
@@ -411,10 +453,10 @@ export function useVoiceConfigPanel() {
     notice.value = ''
     try {
       await voiceApi.removeProfile(id)
-      await Promise.allSettled([status.pollStatus(true), refreshSetup()])
+      await syncAfterVoiceMutation()
       notice.value = `已移除声线「${id}」，不会删除本地权重文件。`
     } catch (error) {
-      localError.value = actions.errorMessage(error, '移除声线失败')
+      localError.value = readError(error, '移除声线失败')
     } finally {
       removingProfileId.value = ''
     }

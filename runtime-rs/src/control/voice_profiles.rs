@@ -168,9 +168,13 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
                 "voxcpmDir": ai_root.join("VoxCPM").is_dir(),
                 "voxcpmEnv": ai_root.join("VoxCPM-env").join("Scripts/python.exe").is_file(),
                 "voxcpmBaseModel": ai_root.join("Voice/models/pretrained/VoxCPM2/model.safetensors").is_file(),
+                "voxcpmAudioVaeSafetensors": ai_root.join("Voice/models/pretrained/VoxCPM2/audiovae.safetensors").is_file()
+                    && ai_root.join("Voice/models/pretrained/VoxCPM2/audiovae.safetensors.manifest.json").is_file(),
+                "voxcpmNativeQuantModel": crate::voice::voxcpm_native::native_quant_files_present(&ai_root.join("Voice/models/pretrained/VoxCPM2")),
+                "voxcpmNativeBin": crate::voice::voxcpm_native::discover_native_binary(&app_root, &ai_root).is_some(),
+                "sharedCudaRuntime": crate::native_runners::resolve_shared_cuda(&ai_root.join("inference/models"), &CancellationToken::new()).is_some(),
                 "voxcpmScript": tools.join("voxcpm-server.py").is_file(),
                 "voiceScript": app_root.join("scripts/lib/managed-voice.ps1").is_file(),
-                "translationScript": tools.join("translate-zh-ja.py").is_file(),
             },
             "packs": packs,
         })

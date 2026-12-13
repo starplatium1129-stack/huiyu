@@ -147,11 +147,6 @@ pub(super) struct Settings {
     pub tts_host: String,
     pub openai: OpenAiTtsConfig,
     pub profiles: HashMap<String, Arc<Profile>>,
-    pub translation_url: String,
-    pub translation_port: u16,
-    pub python: PathBuf,
-    pub script: PathBuf,
-    pub log: PathBuf,
     pub native_python: PathBuf,
     pub native_source: PathBuf,
     pub native_config: PathBuf,
@@ -163,10 +158,12 @@ pub(super) struct Settings {
     pub voxcpm_python: PathBuf,
     pub voxcpm_source: PathBuf,
     pub voxcpm_base_model: PathBuf,
+    pub voxcpm_model_dir: PathBuf,
     pub voxcpm_script: PathBuf,
     pub voxcpm_config: PathBuf,
     pub voxcpm_stdout_log: PathBuf,
     pub voxcpm_stderr_log: PathBuf,
+    pub voxcpm_native_log: PathBuf,
 }
 impl Settings {
     pub fn for_engine(self: &Arc<Self>, engine: Engine) -> Arc<Self> {
@@ -348,12 +345,6 @@ impl Settings {
                     .collect()
             })
             .unwrap_or_default();
-        let translation_port = env::var("TRANSLATE_PORT")
-            .ok()
-            .and_then(|s| s.parse::<f64>().ok())
-            .filter(|n| n.is_finite())
-            .map(|n| n.round().clamp(1024.0, 65535.0) as u16)
-            .unwrap_or(5310);
         let ai_root = &config.ai_workspace_root;
         let tools = tools_root(root);
         let has_local_profiles = profiles.values().any(|profile| profile.configured());
@@ -372,13 +363,6 @@ impl Settings {
             tts_host,
             openai: parse_openai_tts(&saved["ttsApi"]),
             profiles,
-            translation_port,
-            translation_url: format!("http://127.0.0.1:{translation_port}"),
-            python: env::var_os("TRANSLATION_PYTHON")
-                .map(PathBuf::from)
-                .unwrap_or_else(|| ai_root.join("GPT-SoVITS-env/python.exe")),
-            script: tools.join("translate-zh-ja.py"),
-            log: runtime.join("logs/translate.log"),
             native_python: ai_root.join("GPT-SoVITS-env/python.exe"),
             native_source: ai_root.join("GPT-SoVITS"),
             native_config: ai_root.join("Voice/config/tts_infer.yaml"),
@@ -390,10 +374,12 @@ impl Settings {
             voxcpm_python: ai_root.join("VoxCPM-env/Scripts/python.exe"),
             voxcpm_source: ai_root.join("VoxCPM/src"),
             voxcpm_base_model: ai_root.join("Voice/models/pretrained/VoxCPM2/model.safetensors"),
+            voxcpm_model_dir: ai_root.join("Voice/models/pretrained/VoxCPM2"),
             voxcpm_script: tools.join("voxcpm-server.py"),
             voxcpm_config: runtime.join("config.json"),
             voxcpm_stdout_log: runtime.join("logs/voxcpm2.stdout.log"),
             voxcpm_stderr_log: runtime.join("logs/voxcpm2.stderr.log"),
+            voxcpm_native_log: runtime.join("logs/voxcpm2-native.log"),
         }
     }
 }

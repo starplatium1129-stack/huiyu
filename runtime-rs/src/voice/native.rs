@@ -2,7 +2,6 @@ use super::{
     config::Settings,
     payload::Validated,
     queue::{Permit, cancelled, speech_timeout},
-    translation::Translation,
 };
 use crate::{
     control::{ControlService, VoiceCoexistKind},
@@ -32,7 +31,6 @@ const AUDIO_LIMIT: usize = 128 * 1024 * 1024;
 
 struct InFlight {
     _voice: Arc<OwnedSemaphorePermit>,
-    _translation: Arc<Permit>,
     _drawing: Option<OwnedSemaphorePermit>,
     _comfy: tokio::sync::OwnedMutexGuard<()>,
 }
@@ -94,7 +92,6 @@ pub(super) struct NativePcmStream {
 pub(super) struct Native {
     paths: RwLock<NativePaths>,
     worker: Arc<tokio::sync::Mutex<Option<Worker>>>,
-    translation: Arc<Translation>,
     control: RwLock<Weak<ControlService>>,
     processes: Arc<Processes>,
     tasks: TaskTracker,
@@ -103,15 +100,10 @@ pub(super) struct Native {
     failed_release: AtomicBool,
 }
 impl Native {
-    pub fn new(
-        settings: &Settings,
-        cancel: CancellationToken,
-        translation: Arc<Translation>,
-    ) -> Arc<Self> {
+    pub fn new(settings: &Settings, cancel: CancellationToken) -> Arc<Self> {
         Arc::new(Self {
             paths: RwLock::new(NativePaths::from(settings)),
             worker: Arc::new(tokio::sync::Mutex::new(None)),
-            translation,
             control: RwLock::new(Weak::new()),
             processes: Arc::default(),
             tasks: TaskTracker::new(),
@@ -303,7 +295,6 @@ impl Native {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        let translation = self.translation.handoff_to_native(deadline).await?;
         let control = self
             .control
             .read()
@@ -342,7 +333,6 @@ impl Native {
         worker.idle.cancel();
         *worker.lifetime.operation.lock().unwrap() = Some(InFlight {
             _voice: permit.serial.clone(),
-            _translation: translation,
             _drawing: drawing,
             _comfy: comfy,
         });
@@ -427,7 +417,6 @@ impl Native {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        let translation = self.translation.handoff_to_native(deadline).await?;
         let control = self
             .control
             .read()
@@ -464,7 +453,6 @@ impl Native {
         worker.idle.cancel();
         *worker.lifetime.operation.lock().unwrap() = Some(InFlight {
             _voice: permit.serial.clone(),
-            _translation: translation,
             _drawing: drawing,
             _comfy: comfy,
         });

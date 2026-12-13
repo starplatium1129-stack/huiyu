@@ -8,8 +8,8 @@ mod payload;
 mod queue;
 mod speech;
 pub(crate) use speech::{is_pcm_wave, pcm_video_frames};
-mod translation;
 mod voxcpm;
+pub(crate) mod voxcpm_native;
 
 use crate::{
     AppState,
@@ -29,7 +29,6 @@ pub(crate) const MUSE_TRANSPORT_TIMEOUT: Duration =
 
 pub struct VoiceService {
     speech: Arc<speech::Speech>,
-    translation: Arc<translation::Translation>,
     shutdown: CancellationToken,
     probes: Arc<HealthProbes>,
 }
@@ -55,23 +54,14 @@ impl VoiceService {
         let settings = Arc::new(settings);
         let transport = LocalUpstream::new();
         let probes = HealthProbes::new(transport.clone(), shutdown.clone());
-        let translation = translation::Translation::new(
-            settings.clone(),
-            transport.clone(),
-            shutdown.clone(),
-            probes.clone(),
-        );
         let speech = speech::Speech::new(
             settings,
             transport,
             shutdown.clone(),
             probes.clone(),
-            translation.clone(),
         );
-        translation.bind_native(&speech.native);
         Self {
             speech,
-            translation,
             shutdown,
             probes,
         }
@@ -80,26 +70,14 @@ impl VoiceService {
         let queue = self.speech.queue.status();
         json!({"running": queue["active"].as_u64().unwrap_or(0) > 0, "pending": queue["pending"]})
     }
-    pub(crate) fn translation_owned(&self) -> bool {
-        self.translation.owned()
-    }
     pub(crate) fn health_probes(&self) -> &Arc<HealthProbes> {
         &self.probes
-    }
-    pub(crate) async fn translation_status(&self, fresh: bool) -> Value {
-        self.translation.status(fresh).await
-    }
-    pub(crate) async fn prepare_translation(&self) -> Result<()> {
-        self.translation
-            .prepare(Deadline::now() + Duration::from_secs(200))
-            .await
     }
     pub async fn close(&self) {
         self.shutdown.cancel();
         self.speech.close();
         self.speech.native.close().await;
         self.speech.voxcpm.close().await;
-        self.translation.close().await;
         self.probes.close().await;
     }
     pub(crate) fn bind_control(&self, control: &Arc<crate::control::ControlService>) {
@@ -108,8 +86,7 @@ impl VoiceService {
     }
     pub(crate) fn reload(&self, config: &Config) {
         let next = Arc::new(Settings::load(config));
-        self.speech.update_settings(next.clone());
-        self.translation.update_settings(next);
+        self.speech.update_settings(next);
         self.probes.invalidate();
     }
     pub(crate) fn engine_id(&self) -> &'static str {
@@ -152,11 +129,6 @@ impl VoiceService {
                 response_format: response_format.to_owned(),
             },
             profiles: Default::default(),
-            translation_url: String::new(),
-            translation_port: 0,
-            python: Default::default(),
-            script: Default::default(),
-            log: Default::default(),
             native_python: Default::default(),
             native_source: Default::default(),
             native_config: Default::default(),
@@ -168,10 +140,12 @@ impl VoiceService {
             voxcpm_python: Default::default(),
             voxcpm_source: Default::default(),
             voxcpm_base_model: Default::default(),
+            voxcpm_model_dir: Default::default(),
             voxcpm_script: Default::default(),
             voxcpm_config: Default::default(),
             voxcpm_stdout_log: Default::default(),
             voxcpm_stderr_log: Default::default(),
+            voxcpm_native_log: Default::default(),
         };
         if !settings.openai.configured() {
             return Err(ApiError::invalid("请填写语音接口地址和模型名称"));
@@ -200,6 +174,12 @@ impl VoiceService {
     }
     pub(crate) fn voxcpm_ready(&self) -> bool {
         self.speech.voxcpm.ready()
+    }
+    pub(crate) fn voxcpm_native_ready(&self) -> bool {
+        self.speech.voxcpm.native_ready()
+    }
+    pub(crate) fn voxcpm_coexist_kind(&self) -> crate::control::VoiceCoexistKind {
+        self.speech.voxcpm.coexist_kind()
     }
     pub(crate) fn native_ready(&self) -> bool {
         self.speech.native.ready()
@@ -329,17 +309,13 @@ impl VoiceService {
                     (japanese.chars().take(500).collect(), "ja", "chat")
                 } else if kana_count >= 3 || all_kana {
                     (raw, "ja", "input")
+                } else if let Some(chat) = state.chat.as_ref() {
+                    let translated = chat
+                        .translate_zh_ja(state, &raw, None, true, cancel.child_token())
+                        .await?;
+                    (translated, "ja", "chat-ai")
                 } else {
-                    let result = self.translation.translate(raw, deadline).await?;
-                    let translated = result["translation"]
-                        .as_str()
-                        .map(str::trim)
-                        .filter(|s| !s.is_empty())
-                        .ok_or_else(|| {
-                            ApiError::new(503, "VOICE_TRANSLATION_FAILED", "语音日语翻译结果为空")
-                        })?
-                        .to_owned();
-                    (translated, "ja", "local-translation")
+                    (raw, "zh", "input")
                 }
             } else {
                 (raw, "zh", "input")

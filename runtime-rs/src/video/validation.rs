@@ -282,6 +282,9 @@ pub(super) fn validate_for(
             std::cmp::Ordering::Less => (resolution, long),
             std::cmp::Ordering::Equal => (square, square),
         }
+    } else if let Some(hd) = native.and_then(|spec| spec.get("referenceHd")).filter(|_| quality == "fine") {
+        let canvas = hd["canvases"].get(aspect).ok_or_else(|| invalid("高清参考图请选择横屏、竖屏或方形。"))?;
+        (canvas[0].as_u64().unwrap() as u32, canvas[1].as_u64().unwrap() as u32)
     } else if let Some(canvases) = native.and_then(|m| m.get("canvases")) {
         if quality != "standard" {
             return Err(invalid("该原生版本仅支持 standard 画质画布"));

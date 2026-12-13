@@ -24,11 +24,11 @@
             <span class="pb-character-subtitle">{{ currentCharacterLabel }}<template v-if="currentSceneTitle"> · {{ currentSceneTitle }}</template></span>
           </span>
           <div class="api-status">
-            <StudioTooltip :content="`${engineStatusText}；点击重新检测`">
+            <StudioTooltip :content="`${engineStatusText}；${workspace.engineNeedsPreparation.value ? '点击检查并修复本机扩展' : '点击重新检测'}`">
               <button class="badge" :class="engineOnline && engineConnected ? 'badge-online' : 'badge-offline'" type="button"
                 @click="recheckEngineConnection">
                 <ArchiveIcon :name="engineOnline && engineConnected ? 'success' : 'warning'" />
-                <span>{{ drawEngineLabel }} {{ workspace.engineChecking.value ? '正在检查' : native.prewarming.value ? '预热中' : engineOnline ? engineConnected ? '已连接' : '待启动' : '未连接' }}</span>
+                <span>{{ drawEngineLabel }} {{ workspace.engineChecking.value ? '正在检查' : native.prewarming.value ? '预热中' : engineOnline ? engineConnected ? '已连接' : '待启动' : workspace.engineNeedsPreparation.value ? localModelIssue(engineStatusText) : '未连接' }}</span>
               </button>
             </StudioTooltip>
             <RouterLink v-if="!workspace.engineChecking.value && (!engineOnline || workspace.preparedModelPending.value)" class="api-recovery-link" :to="drawingSetupRoute">绘图配置</RouterLink>
@@ -330,6 +330,7 @@
 </template>
 
 <script setup lang="ts">
+import { localModelIssue } from '@/application/engines/localModelIssue'
 import '@/assets/css/director.css'
 import '@/assets/css/director/components/DirectorStagePanel.css'
 import { imageMediaSession } from '@/platform/imageMediaSession'

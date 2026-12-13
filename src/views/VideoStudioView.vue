@@ -46,7 +46,7 @@
           <ArchiveIcon name="model" />环境诊断
         </button>
         <button ref="detectButton" class="btn btn-ghost" type="button" :aria-disabled="statusLoading" @click="!statusLoading && loadStatus()">
-          <ArchiveIcon name="refresh" />重新检测
+          <ArchiveIcon name="refresh" />{{ statusLoading ? '正在检测…' : nativeVideo && environmentState === 'missing' ? '检查并修复' : '重新检测' }}
         </button>
       </div>
       <p v-if="selectedMode === 'shots' && displayedModel && environmentState === 'missing'" class="video-toolbar-notice">
@@ -204,6 +204,7 @@
                 </span>
               </ToggleSwitch>
               <NativeH3RecipeFields v-if="nativeVideo && activeModel?.family === 'minimax-h3' && activeModel.turboSteps"
+                :hd="quality === 'fine' && !!activeModel.h3HdCanvases"
                 :model="activeModel" :default-steps="h3DefaultSteps" :issue="h3Issue" :disabled="submitting" v-model:choice="nativeH3Steps" v-model:light-vae="h3LightVae" />
               <div v-if="nativeVideo" class="field" :class="{ 'field--wide': attentionOptions.length <= 4 }">
                 <label :for="attentionOptions.length > 4 ? 'video-attention' : undefined" class="field-label">{{ activeModel?.id === 'minimax-h3' ? 'H3 生成加速' : '注意力加速' }}</label>
@@ -384,6 +385,7 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import TaskMediaDownload from '@/components/tasks/TaskMediaDownload.vue'
 import { useTaskCenter } from '@/composables/useTaskCenter'
+import { localModelIssue } from '@/application/engines/localModelIssue'
 import { useVideoWorkspace } from "@/composables/video/useVideoWorkspace"
 function openTaskCenter() { useTaskCenter().opened.value = true }
 const queuePanel = ref<HTMLElement | null>(null)
@@ -590,7 +592,7 @@ watch(referenceBusy, async busy => {
 })
 const referenceInputDisabled = computed(() => submitting.value || referenceBusy.value || referenceImages.value.length >= MAX_VIDEO_REFERENCES)
 const modelOptions = computed(() => (status.value?.models ?? []).filter(model => model.executable)
-  .map(model => ({ value: model.id, label: model.available ? model.label : `${model.label}（待准备）` })))
+  .map(model => ({ value: model.id, label: model.available ? model.label : `${model.label}（${localModelIssue(model.reason)}）` })))
 const recoveryLabel = computed(() => {
   switch (blocker.value?.action) {
     case 'environment': return '查看环境诊断'

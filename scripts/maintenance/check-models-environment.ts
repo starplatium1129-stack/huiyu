@@ -103,10 +103,6 @@ async function checkModels(appRoot: string, env: NodeJS.ProcessEnv = process.env
     const file = env.AICS_VIPS_DYLIB_PATH || (fs.existsSync(path.join(appRoot, 'native', entry.name)) ? path.join(appRoot, 'native', entry.name) : path.join(appRoot, entry.source))
     return inspectModelFile(path.dirname(file), path.basename(file), { path: entry.name, remotePath: '', repo: '', revision: '', bytes: entry.bytes, sha256: entry.sha256 }, hashes)
   }))
-  const translationRoot = path.resolve(env.AICS_TRANSLATION_MODEL || path.join(aiRoot, 'Voice/models/translation/m2m100_418m'))
-  const translationFiles = await Promise.all(['config.json', 'pytorch_model.bin', 'vocab.json', 'sentencepiece.bpe.model', 'tokenizer_config.json']
-    .map(relative => inspectModelFile(translationRoot, relative)))
-  const python = env.TRANSLATION_PYTHON || path.join(aiRoot, 'GPT-SoVITS-env/python.exe')
   let voiceConfig: { ttsEngine?: string; voices?: Record<string, { refAudioPath?: string; promptText?: string; gptWeightsPath?: string; sovitsWeightsPath?: string; loraWeightsPath?: string }> } = {}
   try { voiceConfig = JSON.parse(fs.readFileSync(path.join(runtimeRoot, 'config.json'), 'utf8')) || {} } catch {}
   const voiceEngine = voiceConfig.ttsEngine === 'voxcpm2' ? 'voxcpm2' : 'gpt-sovits'
@@ -127,7 +123,6 @@ async function checkModels(appRoot: string, env: NodeJS.ProcessEnv = process.env
     pixai, mangaLine, nativeFiles, imageModels, videoModels, loras,
     wai: await inspect('checkpoints/waiIllustriousSDXL_v170.safetensors'),
     waiLoras: await Promise.all(['ayachi_nene_v18_wd14.safetensors', 'shiki_natsume_v18_wd14.safetensors'].map(name => inspect(`loras/${name}`))),
-    translation: { directory: translationRoot, files: translationFiles, python: await inspectModelFile(path.dirname(python), path.basename(python)), pythonPackages: 'not-probed; torch, transformers and sentencepiece required' },
     voiceProfiles, ollama: { directory: ollamaRoot, blobs: directoryPresent(path.join(ollamaRoot, 'blobs')), manifests: directoryPresent(path.join(ollamaRoot, 'manifests')), modelUsability: 'not-probed; verify local model using ollama list' },
     onlineOnly: ['remote API models', 'Ollama cloud models', 'public sharing/tunnel', 'initial downloads and updates'] }
 }
@@ -135,7 +130,7 @@ async function checkModels(appRoot: string, env: NodeJS.ProcessEnv = process.env
 async function main(): Promise<void> {
   const args = process.argv.slice(2)
   if (args.includes('--help') || args.includes('--plan')) {
-    console.log('models:check [--json] [--verify-hashes]\nRead-only inventory: Rust model catalogs, PixAI files/environment paths, native DLLs, voice/translation, Ollama cache.\nPixAI checks AI/PixAI/onnx and the shared ONNX Runtime.\nSet AICS_APP_ROOT, AI_WORKSPACE_ROOT, AICS_TRANSLATION_MODEL as appropriate.\nCOMFYUI_MODELS_ROOT changes this scan only; runtime uses AI_WORKSPACE_ROOT/ComfyUI/models.\n--verify-hashes reads large weights. Does not load models, import Python packages, start services or certify inference.')
+    console.log('models:check [--json] [--verify-hashes]\nRead-only inventory: Rust model catalogs, PixAI files/environment paths, native DLLs, voice, Ollama cache.\nPixAI checks AI/PixAI/onnx and the shared ONNX Runtime.\nSet AICS_APP_ROOT, AI_WORKSPACE_ROOT as appropriate.\nCOMFYUI_MODELS_ROOT changes this scan only; runtime uses AI_WORKSPACE_ROOT/ComfyUI/models.\n--verify-hashes reads large weights. Does not load models, import Python packages, start services or certify inference.')
     return
   }
   if (args.some(arg => !['--json', '--verify-hashes'].includes(arg))) throw Error('Unknown models:check argument; use --help')

@@ -40,8 +40,8 @@ use tokio_util::sync::CancellationToken;
 pub(crate) use leases::{lora_path, parse_lora_prompt};
 pub(super) use leases::{WeightIdentity, reject_reparse_chain};
 use leases::{file_mtime_ns, identify_loras, resolve_resources};
-pub(super) use media::open_still_image;
-use media::{encode_fast_png, resolve_ffmpeg};
+pub(super) use media::{open_still_image, resolve_ffmpeg};
+use media::encode_fast_png;
 use payload::{
     ImagePassOutput, MOSS_CORRUPTED_OUTPUT_CODE, execute_image, execute_image_pass, execute_video,
     graph_budget, h3_turbo_prompt, image_payload, run_moss_upscale, upscale_anima_result,
@@ -51,6 +51,10 @@ use payload::{
 pub(super) use prewarm::prepare_anima_weights;
 pub(super) use prewarm::prewarm_sd_cpp;
 pub(crate) use server::{cuda_free_bytes, cuda_vram_bytes};
+#[cfg(windows)]
+pub(crate) fn cuda_capability() -> Option<(i32, i32)> {
+    server::cuda_device("cuda0").and_then(|device| device.capability)
+}
 pub(super) use server::{ReusePolicy, SdCppServer, ServerIdentity};
 pub(super) use moss_memory::wait_for_moss_pressure;
 use moss_memory::{MossMemory, moss_activation_reserve};

@@ -8,11 +8,16 @@ impl Speech {
         key: &str,
         deadline: Deadline,
     ) -> Result<(Bytes, String)> {
-        let mut permit = Some(
+        let is_cloud = value.settings.engine == Engine::OpenAiTts;
+        let mut permit = Some(if is_cloud {
+            self.queue
+                .enter_cloud(reservation, &self.cancel, deadline, speech_timeout)
+                .await?
+        } else {
             self.queue
                 .enter(reservation, &self.cancel, deadline, speech_timeout)
-                .await?,
-        );
+                .await?
+        });
         if let Some(audio) = self.cached_audio(key) {
             return Ok((audio.bytes, audio.content_type));
         }
@@ -37,40 +42,77 @@ impl Speech {
                 (audio, "audio/wav".to_owned())
             }
             Engine::GptSoVits | Engine::VoxCpm2 => {
-                let (response, held, deadline) = self
-                    .upstream(&value, permit.take().unwrap(), deadline)
-                    .await?;
-                permit = Some(held);
-                let mime = response
-                    .headers()
-                    .get("content-type")
-                    .and_then(|h| h.to_str().ok())
-                    .and_then(|raw| raw.split(';').next().map(str::trim))
-                    .filter(|m| m.starts_with("audio/"))
-                    .unwrap_or("audio/wav")
-                    .to_owned();
-                let mut stream = response.bytes_stream();
-                let mut bytes = Vec::new();
-                loop {
-                    let chunk = tokio::select! {
-                        biased;
-                        _ = self.cancel.cancelled() => return Err(cancelled()),
-                        _ = tokio::time::sleep_until(deadline) => return Err(speech_timeout()),
-                        chunk = stream.next() => chunk,
-                    };
-                    let Some(chunk) = chunk else { break };
-                    let chunk =
-                        chunk.map_err(|_| ApiError::new(502, "TTS_FAILED", "语音音频传输失败"))?;
-                    if bytes.len().saturating_add(chunk.len()) > AUDIO_LIMIT {
-                        return Err(ApiError::new(
-                            502,
-                            "TTS_AUDIO_TOO_LARGE",
-                            "生成的单句音频超过缓存播放上限",
-                        ));
+                let mut native_audio = None;
+                if settings.engine == Engine::VoxCpm2 && self.voxcpm.native_available() {
+                    self.native
+                        .retire(permit.as_ref().unwrap().serial.clone())
+                        .await?;
+                    match self
+                        .voxcpm
+                        .synthesize_native(&value, permit.as_ref().unwrap(), deadline)
+                        .await
+                    {
+                        Ok(audio) => {
+                            *self.active.lock().unwrap() = Active {
+                                voice: value.voice.clone(),
+                                lora: value.profile.lora_weights_path.clone(),
+                                ..Default::default()
+                            };
+                            native_audio = Some(audio);
+                        }
+                        Err(err)
+                            if self.voxcpm.python_files_present()
+                                && !matches!(
+                                    err.code.as_str(),
+                                    "ABORTED" | "TTS_TIMEOUT" | "TERMINATION_UNCONFIRMED"
+                                ) =>
+                        {
+                            eprintln!(
+                                "[voice] 原生 VoxCPM2 合成失败（{}），回退至 Python VoxCPM2",
+                                err.message
+                            );
+                        }
+                        Err(err) => return Err(err),
                     }
-                    bytes.extend_from_slice(&chunk);
                 }
-                (bytes, mime)
+                if let Some(audio) = native_audio {
+                    (audio, "audio/wav".to_owned())
+                } else {
+                    let (response, held, deadline) = self
+                        .upstream(&value, permit.take().unwrap(), deadline)
+                        .await?;
+                    permit = Some(held);
+                    let mime = response
+                        .headers()
+                        .get("content-type")
+                        .and_then(|h| h.to_str().ok())
+                        .and_then(|raw| raw.split(';').next().map(str::trim))
+                        .filter(|m| m.starts_with("audio/"))
+                        .unwrap_or("audio/wav")
+                        .to_owned();
+                    let mut stream = response.bytes_stream();
+                    let mut bytes = Vec::new();
+                    loop {
+                        let chunk = tokio::select! {
+                            biased;
+                            _ = self.cancel.cancelled() => return Err(cancelled()),
+                            _ = tokio::time::sleep_until(deadline) => return Err(speech_timeout()),
+                            chunk = stream.next() => chunk,
+                        };
+                        let Some(chunk) = chunk else { break };
+                        let chunk = chunk
+                            .map_err(|_| ApiError::new(502, "TTS_FAILED", "语音音频传输失败"))?;
+                        if bytes.len().saturating_add(chunk.len()) > AUDIO_LIMIT {
+                            return Err(ApiError::new(
+                                502,
+                                "TTS_AUDIO_TOO_LARGE",
+                                "生成的单句音频超过缓存播放上限",
+                            ));
+                        }
+                        bytes.extend_from_slice(&chunk);
+                    }
+                    (bytes, mime)
+                }
             }
         };
         if bytes.len() < 64 {

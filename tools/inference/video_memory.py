@@ -5,9 +5,11 @@ mapped = load_sibling("mapped_residency")
 memory = load_sibling("native_memory")
 GIB = 1024**3
 available_commit = memory.available_commit
+available_physical = memory.available_physical
+_HOST_PHYS_FLOOR = 2 * GIB
 
 
-def block_transfer_layout(record, *, fp8=False):
+def block_transfer_layout(record, *, fp8=False, file_stream=False):
     """Pack a block's immutable CPU views into one aligned device transfer."""
     import torch
     dtypes = (torch.int8, torch.bfloat16, torch.float32)
@@ -20,8 +22,13 @@ def block_transfer_layout(record, *, fp8=False):
                 or (not source.is_contiguous() and size > _BlockTransfer.page)):
             return None
         location = getattr(source.untyped_storage(), "_huiyu_file_slice", None)
-        order = (0, id(location[0]), location[1]) if location else (1, 0, 0)
-        data = memoryview(source.reshape(-1).view(torch.uint8).numpy()) if source.is_contiguous() else None
+        file_offset = location[1] + source.storage_offset() * source.element_size() if location else 0
+        order = (0, id(location[0]), file_offset) if location else (1, 0, 0)
+        if (file_stream and location is not None and not location[0].closed
+                and source.is_contiguous() and size >= mapped._FILE_STREAM_MIN_BYTES):
+            data = (location[0], file_offset)
+        else:
+            data = memoryview(source.reshape(-1).view(torch.uint8).numpy()) if source.is_contiguous() else None
         rows.append((order, tensor, source, data))
     rows.sort(key=lambda row: row[0])
     layout, end = [], 0
@@ -91,7 +98,13 @@ class _BlockTransfer:
                 while row < len(layout) and layout[row][0] < limit:
                     left, right, _, source, data = layout[row]
                     first, last = max(left, start), min(right, limit)
-                    if data is None and first == left and last == right:
+                    if isinstance(data, tuple):
+                        stream, file_offset = data
+                        mapped.read_file_slice(stream, file_offset + (first - left),
+                                               self.views[slot][first - start:last - start])
+                        if stats is not None and "fileStreamedBytes" in stats:
+                            stats["fileStreamedBytes"] += last - first
+                    elif data is None and first == left and last == right:
                         # Compact QKV LoRA is a strided diagonal of the mapped
                         # B matrix. Gather just its live weights into this page.
                         dest = self.pages[slot, first - start:last - start]
@@ -167,28 +180,37 @@ class Residency(mapped.Residency):
 
     def refresh_budget(self):
         budget = super().refresh_budget()
-        commit = available_commit()
-        if commit is not None:
+        host = memory.host_memory()
+        if host is not None:
             # CUDA's available bytes already exclude the complete activation
             # reserve. Windows commit also covers the driver, pinned buffers
             # and host allocations; these are not another full CUDA workspace.
             host_reserve = GIB if self.h3_blocks else GIB + self.activation_reserve
-            budget = min(budget, max(0, commit - host_reserve))
-            self.report.update(availableCommitBytes=commit, weightBudgetBytes=budget)
+            budget = min(budget, max(0, host.avail_commit - host_reserve))
+            if host.avail_phys < _HOST_PHYS_FLOOR:
+                budget = min(budget, max(0, host.avail_phys - GIB // 2))
+            self.report.update(availablePhysicalBytes=host.avail_phys, availableCommitBytes=host.avail_commit,
+                               weightBudgetBytes=budget)
         return budget
 
     def plan_video(self, data, control):
         pixels = self.sampling_pixels(data)
-        commit = available_commit()
+        if self.h3_blocks:
+            # Release clean checkpoint pages faulted during startup inspection
+            # (such as compact QKV LoRA probing) before measuring host headroom.
+            self.trim_working_set()
+        host = memory.host_memory()
         available = None
-        if commit is not None:
-            self.report["availableCommitBytes"] = commit
-            available = max(0, commit - GIB)
+        if host is not None:
+            self.report.update(availablePhysicalBytes=host.avail_phys, availableCommitBytes=host.avail_commit)
+            available = max(0, host.avail_commit - GIB)
             if self.h3_blocks:
                 # mapped.plan subtracts the device reserve after combining its
                 # limits. Compare dedicated capacity to a separate host ceiling,
                 # leaving half the remaining system commit for transient demand.
                 available = mapped.activation_reserve(pixels, False) + available // 2
+            if host.avail_phys < _HOST_PHYS_FLOOR:
+                available = min(available, max(0, host.avail_phys - GIB))
         desktop_room = self.desktop.room() if self.desktop else None
         if desktop_room is not None:
             available = desktop_room if available is None else min(available, desktop_room)
@@ -199,8 +221,10 @@ class Residency(mapped.Residency):
             self.prefetch_enabled = True
             self.hits_at_release = self.missed_releases = 0
             self.h3_stats = dict(plannedBlockBytes=0, peakHeldBlockBytes=0, blockHits=0,
-                                 uploadedTransformerBytes=0, pressureReleases=0, guardSkips=0,
-                                 prefetchHits=0, prefetchedBlockBytes=0, prefetchGuardSkips=0,
+                                 uploadedTransformerBytes=0, fileStreamedBytes=0,
+                                 workingSetTrims=self.working_set_trims, pressureReleases=0,
+                                 guardSkips=0, physGuardSkips=0, prefetchHits=0,
+                                 prefetchedBlockBytes=0, prefetchGuardSkips=0,
                                  completedMainPasses=0, pressureReleaseRounds=0, retentionPaused=False)
             packed_sizes = [r["transfer_layout"][0] for r in self.records if r.get("transfer_layout")]
             self.h3_stats["prefetchEligibleBlocks"] = len(packed_sizes)
@@ -234,7 +258,7 @@ class Residency(mapped.Residency):
                     if len(group.modules) == 1 and group.modules[0] in self.h3_blocks:
                         blocks[group.modules[0]] = record
                         record["h3_block"] = True
-                        record["transfer_layout"] = block_transfer_layout(record)
+                        record["transfer_layout"] = block_transfer_layout(record, file_stream=True)
                         original = group.offload_
                         def offload(record=record, original=original):
                             if self.active != "transformer" or not self.h3_stats:
@@ -313,29 +337,43 @@ class Residency(mapped.Residency):
         desktop_room = self.desktop.room()
         if desktop_room is not None:
             free = min(free, desktop_room)
-        return free, reusable, available_commit()
+        host = memory.host_memory()
+        return (free, reusable, host.avail_commit if host else None, host.avail_phys if host else None)
 
     def finish_block(self, record, headroom):
         target = self.h3_stats["plannedBlockBytes"]
         if not target or not self.can_retain:
             return
         import torch
-        free, reusable, commit = headroom
+        free, reusable, commit, phys = headroom
         size = record["bytes"]
         fresh = max(0, size - reusable)
+        if phys is not None and phys < _HOST_PHYS_FLOOR:
+            if self.trim_working_set():
+                self.h3_stats["workingSetTrims"] = self.working_set_trims
+                phys = available_physical()
         if "firstBlockHeadroom" not in self.h3_stats:
             self.h3_stats["firstBlockHeadroom"] = dict(freeBytes=free, availableCommitBytes=commit,
-                reusableCudaBytes=reusable, incomingBlockBytes=size)
-        if free < fresh + GIB // 4 or (commit is not None and commit < fresh + GIB):
+                availablePhysicalBytes=phys, reusableCudaBytes=reusable, incomingBlockBytes=size)
+        phys_low = phys is not None and phys < _HOST_PHYS_FLOOR
+        live = sum(group["bytes"] for group in self.held_blocks.values())
+        admitting = id(record) not in self.held_blocks and live + size <= target
+        # Only charge an incoming block's size when admitting a new resident
+        # block. Already-full steady state only evicts under true live pressure,
+        # so an active lookahead transfer does not falsely flush retained blocks.
+        vram_low = free < (fresh + GIB // 4 if admitting else GIB // 4)
+        commit_low = commit is not None and commit < (fresh + GIB if admitting else GIB // 2)
+        if vram_low or commit_low or phys_low:
             self.h3_stats["guardSkips"] += 1
+            if phys_low:
+                self.h3_stats["physGuardSkips"] += 1
             if self.held_blocks:
                 self.evict_for_pressure()
                 torch.cuda.empty_cache()
             return
         # Any completed block may fill the budget. A busy first block must
         # not permanently disable reuse after the refiner's workspace retires.
-        live = sum(group["bytes"] for group in self.held_blocks.values())
-        if id(record) not in self.held_blocks and live + size <= target:
+        if admitting:
             record["keep"] = True
             self.held_blocks[id(record)] = record
             self.h3_stats["peakHeldBlockBytes"] = max(self.h3_stats["peakHeldBlockBytes"], live + size)
@@ -350,23 +388,26 @@ class Residency(mapped.Residency):
             self.release_transfer()
             return
         try:
-            # The first pass also brings the mapped checkpoint pages back
-            # after text and VAE work. Its normal multithreaded CPU upload is
-            # faster on this cold working set than serially filling DMA pages.
+            # The first pass also brings the checkpoint into the OS Standby
+            # cache after text work. Keep pass 1 on direct file-stream upload
+            # and overlap async prefetch on subsequent passes.
             if (not self.h3_stats["completedMainPasses"] or not self.prefetch_enabled
                     or following["keep"] or not following["transfer_layout"]):
                 return
             size = following["transfer_layout"][0]
-            free, reusable, commit = headroom
+            free, reusable, commit, phys = headroom
             spare = self.transfer.spare if self.transfer else None
             fresh = 0 if spare and spare[0].numel() == size else max(0, size - reusable)
             pinned = 0 if self.transfer else 2 * _BlockTransfer.page
             commit_margin = GIB if fresh else GIB // 4
             held = sum(r["bytes"] for r in self.held_blocks.values())
             working = size + (0 if record["keep"] else record["bytes"])
+            phys_low = phys is not None and phys < pinned + _HOST_PHYS_FLOOR
             if (working + held > self.report["weightBudgetBytes"] or free < fresh + GIB // 4
-                    or (commit is not None and commit < fresh + pinned + commit_margin)):
+                    or (commit is not None and commit < fresh + pinned + commit_margin) or phys_low):
                 self.h3_stats["prefetchGuardSkips"] += 1
+                if phys_low:
+                    self.h3_stats["physGuardSkips"] += 1
                 self.release_transfer()
                 return
             if self.transfer is None:
@@ -415,20 +456,30 @@ class Residency(mapped.Residency):
             # and the partially uploaded current group remain intact.
             super().load_record(record)
 
-    def to_cuda(self, source, retain, *, mapped_pages=False):
+    def to_cuda(self, source, retain, *, mapped_pages=False, file_stream=False, preserve_dtype=None):
         if self.h3_blocks:
-            # Stream immutable packed INT8/NVFP4 views through bounded pinned
-            # buffers, including groups which are sent again on every step.
-            result = super().to_cuda(source, retain, mapped_pages=True)
-            if self.h3_stats and self.active == "transformer":
-                self.h3_stats["uploadedTransformerBytes"] += source.numel() * source.element_size()
+            # Stream immutable packed INT8/NVFP4/VAE weights directly from their
+            # file handles through bounded pinned buffers instead of faulting
+            # multi-GB read-only mmaps into the process working set.
+            result = super().to_cuda(source, retain, mapped_pages=False, file_stream=True,
+                                     preserve_dtype=preserve_dtype)
+            size = source.numel() * source.element_size()
+            if self.h3_stats:
+                if self.active == "transformer":
+                    self.h3_stats["uploadedTransformerBytes"] += size
+                location = getattr(source.untyped_storage(), "_huiyu_file_slice", None)
+                if location is not None and not location[0].closed and source.is_contiguous() and size >= mapped._FILE_STREAM_MIN_BYTES:
+                    self.h3_stats["fileStreamedBytes"] += size
             return result
-        return super().to_cuda(source, retain, mapped_pages=mapped_pages)
+        return super().to_cuda(source, retain, mapped_pages=mapped_pages, file_stream=file_stream,
+                               preserve_dtype=preserve_dtype)
 
     def observation(self):
         report = super().observation()
         if self.h3_stats:
-            report["h3BlockTransfers"] = dict(self.h3_stats)
+            stats = dict(self.h3_stats)
+            stats["workingSetTrims"] = self.working_set_trims
+            report["h3BlockTransfers"] = stats
         return report
 
     def enter(self, name):
@@ -443,19 +494,26 @@ class Residency(mapped.Residency):
             for record in self.records:
                 self.restore(record)
         super().enter(name)
+        if self.h3_stats:
+            self.h3_stats["workingSetTrims"] = self.working_set_trims
         if name in self.codecs:
             self.loaded_codec = name
             for tensor, source in self.codecs[name].items():
                 if self.control is not None:
                     self.control.check()
                 # The normal loader has already selected the execution dtype.
-                tensor.data = source.to(self.device)
+                if self.h3_blocks:
+                    tensor.data = self.to_cuda(source, True, preserve_dtype=True)
+                else:
+                    tensor.data = source.to(self.device)
 
     def offload_all(self):
         self.release_transfer()
         self.release_blocks()
         self.release_codec()
         super().offload_all()
+        if self.h3_stats:
+            self.h3_stats["workingSetTrims"] = self.working_set_trims
 
     def finish(self):
         self.release_transfer()
@@ -466,7 +524,15 @@ class Residency(mapped.Residency):
             # The post-forward hook can be skipped on cancellation or failure.
             for record in self.records:
                 self.restore(record)
+            self.release_staging()
         super().finish()
+        if self.h3_blocks:
+            import torch
+            if torch.cuda.is_initialized():
+                torch.cuda.empty_cache()
+            self.trim_working_set()
+            if self.h3_stats:
+                self.h3_stats["workingSetTrims"] = self.working_set_trims
 
     def close(self):
         from accelerate.hooks import remove_hook_from_module

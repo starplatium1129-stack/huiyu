@@ -8,6 +8,7 @@ pub(super) struct PackedH3 {
     sd_steps: Vec<u64>,
     dwd: bool,
     lightvae: bool,
+    reference_hd: bool,
     sla: bool,
     fused: bool,
 }
@@ -19,8 +20,21 @@ fn local_pack(root: &Path, id: &str) -> Option<PackedH3> {
         if installed("turbo-4") { steps.insert(0, 4); }
         if installed("turbo-8") { steps.push(8); }
     }
-    Some(PackedH3 { steps, dwd: installed("dwd"), lightvae: installed("lightvae"),
+    let reference_hd = id == catalog::REF2VA
+        && adapters::model(id)?["referenceHd"]["accelerator"].as_str().is_some_and(installed);
+    Some(PackedH3 { steps, reference_hd, dwd: installed("dwd"), lightvae: installed("lightvae"),
         sla: installed("sla"), fused: installed("fused"), ..Default::default() })
+}
+
+fn reference_hd(input: &Value) -> bool {
+    input["modelId"] == catalog::REF2VA && input["quality"] == "fine"
+}
+
+fn require_reference_hd(pack: Option<&PackedH3>) -> Result<()> {
+    if !pack.is_some_and(|p| p.reference_hd) {
+        return Err(error(400, "UNSUPPORTED_ACCELERATION", "高清加速包未就绪，请选择标准画质或准备 768p 四步加速包。"));
+    }
+    Ok(())
 }
 
 pub(super) async fn packed_h3(
@@ -54,6 +68,13 @@ pub(super) fn validate(
     supported(raw, spec)?;
     let explicit = raw.get("steps").or_else(|| raw.get("turboSteps"));
     let mut raw = raw.clone();
+    if reference_hd(&raw) {
+        require_reference_hd(pack)?;
+        if explicit.is_some_and(|n| validation::integer(n) != Some(4)) {
+            return Err(error(400, "UNSUPPORTED_ACCELERATION", "高清参考图使用 768p 四步采样，请切换到四步或自动。"));
+        }
+        raw["steps"] = json!(4);
+    }
     if let Some(alias) = raw.as_object_mut().and_then(|body| body.remove("turboSteps")) {
         if id != adapters::H3_VIDEO || explicit.is_some_and(|steps| steps != &alias) {
             return Err(error(400, "INVALID_PARAMETER", "turboSteps 仅用于 MiniMax H3，须与 steps 一致"));
@@ -90,7 +111,11 @@ pub(super) fn validate(
         }
         input["h3Decoder"] = raw.get("h3Decoder").cloned()
             .unwrap_or_else(|| json!(if input["steps"] == 2 { "dwd" } else if pack.lightvae { "lightvae" } else { "original" }));
-        input["h3VideoShift"] = json!(if id != catalog::REF2VA && input["steps"] == 4 && input["videoAttention"] != "h3-fused" { 6 } else { 12 });
+        input["h3VideoShift"] = if reference_hd(&input) {
+            spec["referenceHd"]["videoShift"].clone()
+        } else {
+            json!(if id != catalog::REF2VA && input["steps"] == 4 && input["videoAttention"] != "h3-fused" { 6 } else { 12 })
+        };
         input["nativeModelFormat"] = spec["localPack"]["format"].clone();
     }
     Ok(input)
@@ -210,6 +235,14 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
             || matches!(input["videoAttention"].as_str(), Some("h3-sla" | "h3-fused")) {
             return Err(error(400, "UNSUPPORTED_ACCELERATION", "pi-H3 DWD 需要 2 步，不能搭配 Turbo 解码器、SLA 或融合权重。"));
         }
+    } else if reference_hd(&input) {
+        require_reference_hd(pack)?;
+        let hd = &spec["referenceHd"];
+        let canvas = &hd["canvases"][input["aspectRatio"].as_str().unwrap_or("")];
+        if input["steps"] != 4 || input["h3VideoShift"] != hd["videoShift"]
+            || !canvas.is_array() || input["width"] != canvas[0] || input["height"] != canvas[1] {
+            return Err(error(409, "TASK_RESUME_UNSAFE", "此任务与高清参考图配方不匹配，请重新选择画质。"));
+        }
     } else if let Some(options) = pack.filter(|_| !sd_cpp).map(|p| &p.steps)
         && !input["steps"].as_u64().is_some_and(|n| options.contains(&n))
     {
@@ -233,7 +266,7 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
         Some(Some("dwd")) if wants_dwd => {}
         _ => return Err(error(400, "UNSUPPORTED_ACCELERATION", "所选 H3 视频解码器在本机未就绪")),
     }
-    if pack.is_some() && !sd_cpp {
+    if pack.is_some() && !sd_cpp && !reference_hd(&input) {
         // Jobs saved by the original importer used 12 for both adapter releases.
         if input.get("h3VideoShift").is_none() { input["h3VideoShift"] = json!(12); }
         if !matches!(input["h3VideoShift"].as_u64(), Some(12))
@@ -298,11 +331,11 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
             ));
         }
     }
-    if reference && (!spec["qualities"].as_array().is_some_and(|qualities| qualities.contains(&input["quality"]))
+    if reference && !reference_hd(&input) && (!spec["qualities"].as_array().is_some_and(|qualities| qualities.contains(&input["quality"]))
         || catalog::constants()["QUALITIES"][input["quality"].as_str().unwrap_or("")]["sizes"]
             .get(input["aspectRatio"].as_str().unwrap_or("")).is_none_or(|size|
                 size["width"] != input["width"] || size["height"] != input["height"])) {
-        return Err(error(400, "INVALID_PARAMETER", "原生 Ref2VA 支持快速或标准画质，以及横屏、竖屏或方形画幅。"));
+        return Err(error(400, "INVALID_PARAMETER", "参考图画幅与所选画质不匹配，请重新选择。"));
     }
     if spec["runner"] == "wan-a14b-sd"
         && (input["wanResolution"] == 720 || input["width"].as_u64().unwrap() * input["height"].as_u64().unwrap() >= 960 * 960)
@@ -381,9 +414,15 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
                     else if pack.dwd { "原生音视频，默认使用 pi-H3 DWD 两步生成" }
                     else if steps.contains(&8) { "原生音视频，可选 4 步或 8 步" } else { "原生音视频，4 步生成" });
                 if id == catalog::REF2VA {
+                    if pack.reference_hd {
+                        status["h3HdCanvases"] = spec["referenceHd"]["canvases"].clone();
+                    }
                     status["turboSteps"] = json!(steps.iter().filter(|&&n| n == 4 || n == 8).collect::<Vec<_>>());
                     status["h3StandardSteps"] = spec["steps"].clone();
                 }
+            }
+            if id == catalog::REF2VA && status.get("h3HdCanvases").is_none() {
+                status["qualities"].as_array_mut().unwrap().retain(|q| q != "fine");
             }
             if spec["runner"] == "wan-a14b-sd" {
                 status["summary"] = json!("单张首帧或首尾帧，双专家 LightX2V，分块视频解码");
@@ -392,6 +431,9 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
             }
             let environment = match spec["runner"].as_str() {
                 _ if status["engine"] == "sd-cpp" => "sd.cpp 原生视频执行器",
+                _ if id == catalog::REF2VA && status["ref2vaNativeReady"] == true && status["zeroPython"] == true => {
+                    "H3 CUDA 原生视频执行器"
+                }
                 Some("longcat-avatar") => "LongCat-Avatar 独立环境与官方源码",
                 Some("wan-a14b-sd") => "sd.cpp CUDA 原生视频执行器",
                 _ => "独立 adapters Python 环境",

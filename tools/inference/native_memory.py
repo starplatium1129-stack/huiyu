@@ -7,8 +7,11 @@ import copy
 import ctypes
 import os
 import time
-from collections import Counter
+from collections import Counter, namedtuple
 from functools import cache
+
+
+HostMemory = namedtuple("HostMemory", ("total_phys", "avail_phys", "total_commit", "avail_commit"))
 
 
 class _MemoryStatus(ctypes.Structure):
@@ -35,9 +38,53 @@ def _host_memory():
     return status if _memory_status_api()(ctypes.byref(status)) else None
 
 
-def available_commit():
+def host_memory():
     status = _host_memory()
-    return status.avail_page if status else None
+    if status is None:
+        return None
+    return HostMemory(status.total_phys, status.avail_phys, status.total_page, status.avail_page)
+
+
+def available_commit():
+    host = host_memory()
+    return host.avail_commit if host else None
+
+
+def available_physical():
+    host = host_memory()
+    return host.avail_phys if host else None
+
+
+@cache
+def _working_set_api():
+    kernel32 = ctypes.WinDLL("kernel32", winmode=0x800)
+    current = kernel32.GetCurrentProcess
+    current.argtypes = []
+    current.restype = ctypes.c_void_p
+    empty = getattr(kernel32, "K32EmptyWorkingSet", None)
+    if empty is not None:
+        empty.argtypes = [ctypes.c_void_p]
+        empty.restype = ctypes.c_int
+        return current, empty, None
+    trim = kernel32.SetProcessWorkingSetSize
+    trim.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_size_t]
+    trim.restype = ctypes.c_int
+    return current, None, trim
+
+
+def trim_working_set():
+    """Return clean file-backed and idle pages to the Windows Standby List."""
+    if os.name != "nt":
+        return False
+    try:
+        current, empty, trim = _working_set_api()
+        handle = current()
+        if empty is not None:
+            return bool(empty(handle))
+        limit = ctypes.c_size_t(-1).value
+        return bool(trim(handle, limit, limit))
+    except (OSError, AttributeError):
+        return False
 
 
 def pinned_page_bytes(maximum):
@@ -125,15 +172,17 @@ def cuda_room(device, *, reuse_limit, capacity=None):
     import torch
     free, total = torch.cuda.mem_get_info(device)
     board = desktop_memory(device).room()
-    commit = available_commit()
+    host = host_memory()
     stats = torch.cuda.memory.memory_stats_as_nested_dict(device)
     reserved = stats["reserved_bytes"]["all"]["current"]
     reusable = max(0, reserved - stats["active_bytes"]["all"]["current"] - stats["inactive_split_bytes"]["all"]["current"])
     quota = int(total * torch.cuda.get_per_process_memory_fraction(device)) - reserved
     if board is not None:
         free = min(free, board)
-    if commit is not None:
-        free = min(free, commit - 2 * 1024**3)
+    if host is not None:
+        free = min(free, host.avail_commit - 2 * 1024**3)
+        if host.avail_phys < 2 * 1024**3:
+            free = min(free, max(0, host.avail_phys - 1024**3))
     room = min(quota, free) + min(reusable, reuse_limit)
     if capacity is not None:
         room = min(room, capacity - stats["allocated_bytes"]["all"]["current"])

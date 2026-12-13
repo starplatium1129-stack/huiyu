@@ -147,6 +147,32 @@ impl Speech {
                 self.execute_native(value, &permit, deadline, false).await?;
                 return Ok(());
             }
+            if settings.engine == Engine::VoxCpm2 && self.voxcpm.native_available() {
+                self.native.retire(permit.serial.clone()).await?;
+                match self.voxcpm.prepare_native(value, &permit, deadline).await {
+                    Ok(()) => {
+                        *self.active.lock().unwrap() = Active {
+                            voice: value.voice.clone(),
+                            lora: value.profile.lora_weights_path.clone(),
+                            ..Default::default()
+                        };
+                        return Ok(());
+                    }
+                    Err(err)
+                        if self.voxcpm.python_files_present()
+                            && !matches!(
+                                err.code.as_str(),
+                                "ABORTED" | "TTS_TIMEOUT" | "TERMINATION_UNCONFIRMED"
+                            ) =>
+                    {
+                        eprintln!(
+                            "[voice] 原生 VoxCPM2 准备失败（{}），回退至 Python VoxCPM2",
+                            err.message
+                        );
+                    }
+                    Err(err) => return Err(err),
+                }
+            }
             // A profile without weight paths still needs a real reachability check.
             if settings.engine == Engine::GptSoVits
                 && self.status_for(settings, true).await["online"] != true
@@ -184,6 +210,7 @@ impl Speech {
         );
         let mut request = self
             .http_client
+            .current()
             .post(endpoint)
             .json(payload)
             .timeout(remaining(

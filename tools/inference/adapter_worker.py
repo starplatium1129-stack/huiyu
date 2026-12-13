@@ -65,7 +65,7 @@ def __getattr__(name):
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-def generate(job, control, prepared, *, resident=None):
+def generate(job, control, prepared, *, resident=None, ref2va_hook=None):
     import contextlib
 
     contract = sibling("adapter_contract")
@@ -204,6 +204,9 @@ def generate(job, control, prepared, *, resident=None):
                 observation["h3Conditioning"] = getattr(pipeline, "_huiyu_h3_conditioning", {})
                 observation["h3Modulation"] = sibling("h3_modulation").begin(transformer)
             observation["videoAcceleration"] = report
+            # In-process development hook only. Job data cannot supply code or executable paths.
+            if ref2va_hook is not None and spec.get("workflow") == "ref2va":
+                ref2va_hook(pipeline, data, control, report)
             rotary = sibling("h3_rotary").rotary(transformer) if local_steps is not None else contextlib.nullcontext()
             with torch.inference_mode(), acceleration.attention(transformer, control, report,
                     dwd=data.get("h3Decoder") == "dwd"), rotary as rotary_stats:

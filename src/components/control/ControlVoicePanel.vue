@@ -281,6 +281,13 @@ import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { useVoiceConfigPanel } from '@/composables/useVoiceConfigPanel'
 
+const props = defineProps<{
+  defaultTargetChar?: string
+}>()
+const emit = defineEmits<{
+  changed: []
+}>()
+
 const {
   setupStatus, setupLoading, setupError, notice, localError, saving,
   currentEngine, currentEngineLabel, activeModeGroup, localEngine, speechSupported, systemPreviewBusy,
@@ -290,7 +297,10 @@ const {
   profileEntries, removingProfileId,
   refreshSetup, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,
   pickPackFolder, scanOrApplyPack, removeVoiceProfile,
-} = useVoiceConfigPanel()
+} = useVoiceConfigPanel({
+  defaultTargetChar: props.defaultTargetChar,
+  onChanged: () => emit('changed'),
+})
 
 type VoiceModeId = 'system' | 'openai-tts' | 'local' | 'off'
 const voiceModes: readonly { id: VoiceModeId; icon: ArchiveIconName; title: string; tag: string; meta: string }[] = [
@@ -336,7 +346,6 @@ const missingAppFiles = computed(() => {
   }
   if (localEngine.value === 'voxcpm2' && checks.voxcpmScript === false) missing.push('voxcpm-server.py')
   if (localEngine.value === 'gpt-sovits' && checks.voiceScript === false) missing.push('managed-voice.ps1')
-  if (!checks.translationScript) missing.push('translate-zh-ja.py')
   return missing
 })
 const missingRuntimeItems = computed(() => {
@@ -362,7 +371,6 @@ const envChecks = computed(() => {
     { label: 'GPT-SoVITS 目录', ok: checks.gptSovitsDir, optional: false },
     { label: 'tts_infer.yaml', ok: checks.ttsInferConfig, optional: false },
     { label: '本机语音脚本', ok: checks.nativeScript ?? false, optional: localEngine.value !== 'gpt-sovits-native' },
-    { label: '翻译脚本', ok: checks.translationScript, optional: false },
     { label: 'VoxCPM 目录', ok: checks.voxcpmDir, optional: localEngine.value !== 'voxcpm2' },
     { label: 'VoxCPM Python', ok: checks.voxcpmEnv ?? false, optional: localEngine.value !== 'voxcpm2' },
     { label: 'VoxCPM2 基座模型', ok: checks.voxcpmBaseModel ?? false, optional: localEngine.value !== 'voxcpm2' },

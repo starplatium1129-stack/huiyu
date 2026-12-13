@@ -77,7 +77,17 @@ def resolve_local_h3(root, spec, data, local_steps, *, auto_steps):
     extras = load_sibling("import_h3").prepared_accelerators(root, data["modelId"]) if local_steps else {}
     if spec.get("workflow") == "ref2va":
         steps = data["steps"]
-        turbo = extras.get(f"turbo-{steps}")
+        hd = spec["referenceHd"]
+        hd_canvas = [data["width"], data["height"]] in hd["canvases"].values()
+        expected_shift = hd["videoShift"] if hd_canvas else 12
+        if hd_canvas and steps != 4:
+            raise AdapterError("UNSUPPORTED_ACCELERATION", "高清参考图需要 768p 四步加速包。")
+        data.setdefault("h3VideoShift", expected_shift)
+        if data["h3VideoShift"] != expected_shift:
+            raise AdapterError("INVALID_PARAMETER", "参考图采样参数与所选画质不匹配，请重新选择画质。")
+        turbo = extras.get(hd["accelerator"] if hd_canvas else f"turbo-{steps}")
+        if hd_canvas and not turbo:
+            raise AdapterError("UNSUPPORTED_ACCELERATION", "高清加速包未就绪，请选择标准画质或准备 768p 四步加速包。")
         if steps != spec["steps"] and not turbo:
             raise AdapterError("UNSUPPORTED_ACCELERATION", "请导入对应的 Ref2VA Turbo 权重，或使用标准采样。")
         if mode.startswith("h3-") or decoder == "dwd" or decoder == "lightvae" and "lightvae" not in extras:
@@ -86,9 +96,8 @@ def resolve_local_h3(root, spec, data, local_steps, *, auto_steps):
             data["_h3TurboSteps"] = steps
             data["_h3TurboPath"] = safe_file(root, root / turbo[0]["path"])
         data["_h3Packed"] = True
-        data.setdefault("h3VideoShift", 12)
-        if data["h3VideoShift"] != 12:
-            raise AdapterError("INVALID_PARAMETER", "Ref2VA 视频采样需要 shift 12。")
+        if hd_canvas:
+            data["_h3ReferenceShortEdge"] = min(data["width"], data["height"])
         return
     if auto_steps and local_steps:
         use_dwd = decoder == "dwd" or (decoder is None and "dwd" in extras and mode not in ("h3-sla", "h3-fused"))

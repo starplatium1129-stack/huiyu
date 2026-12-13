@@ -44,6 +44,11 @@ function supportsControls(value: Record<string, unknown>, id: string) {
     && new Set(steps).size === steps.length)
     && (value.h3LightVae === undefined || (adapter === 'h3' || adapter === 'reference') && typeof value.h3LightVae === 'boolean')
     && (value.h3StandardSteps === undefined || adapter === 'reference' && isReferenceSteps(value.h3StandardSteps))
+    && (value.h3HdCanvases === undefined || adapter === 'reference' && isRecord(value.h3HdCanvases)
+      && ['landscape', 'portrait', 'square'].every(key => {
+        const size = (value.h3HdCanvases as Record<string, unknown>)[key]
+        return Array.isArray(size) && size.length === 2 && size.every(n => Number.isSafeInteger(n) && n > 0)
+      }))
     && (value.h3Dwd === undefined || adapter === 'h3' && typeof value.h3Dwd === 'boolean')
 }
 

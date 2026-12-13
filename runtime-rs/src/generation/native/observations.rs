@@ -423,7 +423,8 @@ pub(super) fn capture(value: &Value) -> Value {
                 && value["h3DwdDecodeMs"].as_f64().is_some_and(|n| n.is_finite() && n >= 0.);
             let turbo = matches!(value["turboSteps"].as_u64(), Some(4 | 8));
             let reference = id == "minimax-h3-ref2va" && value["nativeModelFormat"] == "h3-ref2va-comfy-packed-v1"
-                && value["h3VideoShift"] == 12 && value["h3AudioShift"] == 3
+                && (value["h3VideoShift"] == 12 || value["h3VideoShift"] == 6 && value["turboSteps"] == 4 && value["h3Steps"] == 4)
+                && value["h3AudioShift"] == 3
                 && (value["h3Steps"] == 20 || turbo && value["h3Steps"] == value["turboSteps"])
                 && value["h3ReferenceImages"].as_u64().is_some_and(|n| (1..=9).contains(&n));
             if reference || id == "minimax-h3" && value["nativeModelFormat"] == "h3-comfy-packed-v1" && (dwd || turbo) {
@@ -431,6 +432,9 @@ pub(super) fn capture(value: &Value) -> Value {
                 if reference {
                     result["h3Steps"] = value["h3Steps"].clone();
                     result["h3ReferenceImages"] = value["h3ReferenceImages"].clone();
+                    if value["runner"] == "huiyu-h3-cuda" {
+                        result["runner"] = json!("huiyu-h3-cuda");
+                    }
                 }
                 if dwd {
                     for key in ["h3Decoder", "h3Sampler", "h3Steps", "h3DwdDecodeMs"] {

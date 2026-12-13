@@ -7,6 +7,22 @@ weights to new RAM or serialize them to a second checkpoint.
 from huiyu_worker_lifecycle import load_sibling
 
 memory = load_sibling("native_memory")
+_FILE_STREAM_MIN_BYTES = 1024**2
+_HOST_PHYS_FLOOR = 2 * 1024**3
+_HOST_PHYS_STREAM_THRESHOLD = 4 * 1024**3
+_HOST_COMMIT_RESERVE = 1024**3
+
+
+def read_file_slice(stream, offset, view):
+    """Read an exact byte range from an unbuffered file handle into a buffer view."""
+    stream.seek(offset)
+    total = len(view)
+    read = 0
+    while read < total:
+        chunk = stream.readinto(view[read:])
+        if not chunk:
+            raise OSError("Checkpoint ended during pinned weight upload")
+        read += chunk
 
 
 def activation_reserve(pixels, image_conditioned):
@@ -25,6 +41,7 @@ class Residency(memory.Residency):
         self.async_block_upload = async_block_upload
         self.staging = self.staging_views = None
         self.copy_events, self.copy_active, self.copy_index = [], [False, False], 0
+        self.working_set_trims = 0
         self.control = None
         self.retain_components = retain_components
         self.retention_requested = retain_components
@@ -151,13 +168,50 @@ class Residency(memory.Residency):
                                                mapped_pages=warm_text)
         record["loaded_once"] = True
 
-    def to_cuda(self, source, retain, *, mapped_pages=False):
+    def trim_working_set(self):
+        if memory.trim_working_set():
+            self.working_set_trims += 1
+            self.report["workingSetTrims"] = self.working_set_trims
+            return True
+        return False
+
+    def release_staging(self):
+        if self.staging is not None:
+            for event, active in zip(self.copy_events, self.copy_active):
+                if active:
+                    event.synchronize()
+            self.staging_views = self.staging = None
+            self.copy_events, self.copy_active, self.copy_index = [], [False, False], 0
+
+    def refresh_budget(self):
+        budget = super().refresh_budget()
+        host = memory.host_memory()
+        if host is not None:
+            if host.avail_phys < _HOST_PHYS_FLOOR:
+                self.trim_working_set()
+                host = memory.host_memory() or host
+            self.report.update(availablePhysicalBytes=host.avail_phys, availableCommitBytes=host.avail_commit)
+            budget = min(budget, max(0, host.avail_commit - _HOST_COMMIT_RESERVE))
+            if host.avail_phys < _HOST_PHYS_FLOOR:
+                budget = min(budget, max(0, host.avail_phys - 512 * 1024**2))
+            self.report["weightBudgetBytes"] = budget
+        return budget
+
+    def to_cuda(self, source, retain, *, mapped_pages=False, file_stream=False, preserve_dtype=None):
         import torch
-        mapped_pages = mapped_pages or (self.stream_mapped_dit and not retain)
+        mapped_pages = mapped_pages or (self.stream_mapped_dit and not retain and not file_stream)
         location = getattr(source.untyped_storage(), "_huiyu_file_slice", None)
+        file_ready = location is not None and not location[0].closed
+        if mapped_pages and not file_stream and file_ready:
+            avail_phys = memory.available_physical()
+            if avail_phys is not None and avail_phys < _HOST_PHYS_STREAM_THRESHOLD:
+                file_stream, mapped_pages = True, False
+        use_file_stream = file_stream and not mapped_pages
         size = source.numel() * source.element_size()
-        dtype = torch.bfloat16 if not self.preserve_dtype and source.dtype == torch.float16 else source.dtype
-        if not (retain or mapped_pages) or location is None or not source.is_contiguous() or size < 16 * 1024**2:
+        keep_dtype = self.preserve_dtype if preserve_dtype is None else preserve_dtype
+        dtype = torch.bfloat16 if not keep_dtype and source.dtype == torch.float16 else source.dtype
+        min_bytes = _FILE_STREAM_MIN_BYTES if use_file_stream else 16 * 1024**2
+        if not (retain or mapped_pages or use_file_stream) or not file_ready or not source.is_contiguous() or size < min_bytes:
             return source.to(device=self.device, dtype=dtype, non_blocking=False)
         # Like Comfy's fast-disk path, avoid faulting a complete mapped tensor
         # through CUDA's pageable-memory upload. Two bounded pinned buffers
@@ -172,16 +226,17 @@ class Residency(memory.Residency):
                 return source.to(device=self.device, dtype=dtype)
             self.staging_views = [memoryview(buffer.numpy()) for buffer in self.staging]
             self.copy_events = [torch.cuda.Event(), torch.cuda.Event()]
+            self.copy_active = [False, False]
+            self.copy_index = 0
         # Keep the originally opened file, including across drive-letter remaps;
         # never reopen an unprotected path halfway through a request.
         stream = location[0]
+        file_offset = location[1] + source.storage_offset() * source.element_size()
         if mapped_pages:
             # A streamed denoiser or warm text encoder revisits hot OS file
             # cache pages; copying from its read-only view avoids unbuffered
             # FileIO readinto syscalls while keeping transfers pinned.
             source_bytes = source.view(torch.uint8).reshape(-1)
-        else:
-            stream.seek(location[1] + source.storage_offset() * source.element_size())
         target = torch.empty_like(source, device=self.device)
         target_bytes = target.view(torch.uint8).reshape(-1)
         capacity = self.staging.shape[1]
@@ -195,12 +250,12 @@ class Residency(memory.Residency):
             count = min(size - offset, capacity)
             if mapped_pages:
                 self.staging[slot, :count].copy_(source_bytes[offset:offset + count])
-            elif stream.readinto(self.staging_views[slot][:count]) != count:
-                raise OSError("Checkpoint ended during pinned weight upload")
+            else:
+                read_file_slice(stream, file_offset + offset, self.staging_views[slot][:count])
             target_bytes[offset:offset + count].copy_(self.staging[slot, :count], non_blocking=True)
             self.copy_events[slot].record(torch.cuda.current_stream(self.device))
             self.copy_active[slot] = True
-        return target.to(dtype=dtype)
+        return target if target.dtype == dtype else target.to(dtype=dtype)
 
     @staticmethod
     def restore(record):
@@ -222,6 +277,7 @@ class Residency(memory.Residency):
         import torch
         if self.active == name:
             return
+        previous = self.active
         for record in self.records:
             # A warm prompt may encode around the live denoiser, but its text
             # weights must retire before sampling allocates joint-attention/FFN
@@ -238,6 +294,8 @@ class Residency(memory.Residency):
                     if hook.model is module:
                         hook.offload()
         torch.cuda.empty_cache()
+        if previous is not None:
+            self.trim_working_set()
         # Allocate retained weights before activations. Interleaving their long
         # lifetimes with short FFN buffers fragments Windows' CUDA allocator and
         # can spill to shared RAM even while live tensors fit in dedicated VRAM.
@@ -343,6 +401,14 @@ class Residency(memory.Residency):
         allocatable = memory.cuda_room(self.device, reuse_limit=0) if self.demand else free
         if available_bytes is not None:
             allocatable = min(allocatable, available_bytes)
+        host = memory.host_memory()
+        if host is not None:
+            if host.avail_phys < _HOST_PHYS_FLOOR:
+                self.trim_working_set()
+                host = memory.host_memory() or host
+            self.report.update(availablePhysicalBytes=host.avail_phys, availableCommitBytes=host.avail_commit)
+            if host.avail_phys < _HOST_PHYS_FLOOR:
+                allocatable = min(allocatable, max(0, host.avail_phys - 1024**3))
         capacity = allocatable + sum(t.numel() * t.element_size() for t in owned.values())
         if capacity_bytes is not None:
             capacity = min(capacity, capacity_bytes)
@@ -401,7 +467,9 @@ class Residency(memory.Residency):
             self.demand.executing.clear()
         for record in self.records:
             self.restore(record)
+        self.release_staging()
         super().offload_all()
+        self.trim_working_set()
 
     def observation(self):
         report = super().observation()
@@ -412,9 +480,7 @@ class Residency(memory.Residency):
         return report
 
     def close(self):
-        for event, active in zip(self.copy_events, self.copy_active):
-            if active:
-                event.synchronize()
+        self.release_staging()
         super().close()
         for hook in self.entry_hooks:
             hook.remove()
@@ -427,10 +493,9 @@ class Residency(memory.Residency):
         self.records.clear()
         if self.demand:
             self.demand.blocks.clear()
-        self.staging_views = self.staging = None
-        self.copy_events.clear()
         self.block_reserves.clear()
         self.control = None
+        self.trim_working_set()
 
 
 class QwenResidency(Residency):
@@ -445,9 +510,14 @@ class QwenResidency(Residency):
         if os.name == "nt":
             total = torch.cuda.get_device_properties(self.device).total_memory
             self.capacity = total - min(total // 4, 4 * 1024**3)
-            commit = memory.available_commit()
-            if commit is not None:
-                headroom = max(0, commit - 2 * 1024**3)
+            host = memory.host_memory()
+            if host is not None:
+                if host.avail_phys < _HOST_PHYS_FLOOR:
+                    self.trim_working_set()
+                    host = memory.host_memory() or host
+                headroom = max(0, host.avail_commit - 2 * 1024**3)
+                if host.avail_phys < _HOST_PHYS_FLOOR:
+                    headroom = min(headroom, max(0, host.avail_phys - 1024**3))
         super().plan(pixels, image_conditioned=image_conditioned, control=control, decode_pixels=decode_pixels,
                      available_bytes=headroom, capacity_bytes=self.capacity)
 
@@ -468,9 +538,14 @@ class QwenResidency(Residency):
         free, _ = torch.cuda.mem_get_info(device)
         reusable = torch.cuda.memory_reserved(device) - used
         available = min(self.capacity - used, free + reusable - 1024**3)
-        commit = memory.available_commit()
-        if commit is not None:
-            available = min(available, max(0, commit - 2 * 1024**3))
+        host = memory.host_memory()
+        if host is not None:
+            if host.avail_phys < _HOST_PHYS_FLOOR:
+                self.trim_working_set()
+                host = memory.host_memory() or host
+            if host.avail_phys < _HOST_PHYS_FLOOR:
+                return 0
+            available = min(available, max(0, host.avail_commit - 2 * 1024**3))
         # Limit growth to half the expired prefill arena after K/V staging.
         # The remaining slabs can be reused by the target's transient kernels.
         expired = max(0, reusable - prefix_layer_bytes - 2 * staging_layer_bytes)

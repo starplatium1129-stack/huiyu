@@ -17,6 +17,7 @@ async function main(): Promise<void> {
     console.log('Use --dwd to download only the optional pi-H3 2-step DWD adapter into loras/.')
     console.log('Use --ref2va for the separate reference-image transformer and shared H3 encoders/VAEs.')
     console.log('Use --ref2va-turbo for the optional native Ref2VA 4/8-step adapters. Import with import_h3.py --model-id minimax-h3-ref2va --accelerators <ComfyUI/models/loras>.')
+    console.log('Use --ref2va-hd alone for the 768p Ref2VA 4-step adapter. Import it with the same command and --apply.')
     console.log('models:download-h3 --models-root <ComfyUI/models> [--modelscope|--mirror] [--plan]\nSix exact workflow files, ~43.99 GB / 40.97 GiB. Default: pinned Comfy-Org Hugging Face source.\nRequires compatible ComfyUI, PyTorch cu130 and verified nodes/hardware. --plan performs no network/write.\nCtrl+C cancels; only verified bytes become final weights. Interrupted file restarts from zero.')
     return
   }
@@ -24,7 +25,7 @@ async function main(): Promise<void> {
     if (args[index] === '--models-root') {
       if (!args[index + 1] || args[index + 1]!.startsWith('--')) throw Error('--models-root requires a path')
       index++
-    } else if (!['--modelscope', '--mirror', '--plan', '--dwd', '--ref2va', '--ref2va-turbo'].includes(args[index]!)) throw Error(`Unknown argument: ${args[index]}`)
+    } else if (!['--modelscope', '--mirror', '--plan', '--dwd', '--ref2va', '--ref2va-turbo', '--ref2va-hd'].includes(args[index]!)) throw Error(`Unknown argument: ${args[index]}`)
   }
   if (args.includes('--modelscope') && args.includes('--mirror')) throw Error('Choose one model source')
   const index = args.indexOf('--models-root')
@@ -33,12 +34,16 @@ async function main(): Promise<void> {
   const source = args.includes('--mirror') ? 'mirror' : args.includes('--modelscope') ? 'modelscope' : 'official'
   const url = (entry: ModelFile) => h3Url(entry, source)
   const dwd = args.includes('--dwd')
-  const refTurbo = args.includes('--ref2va-turbo')
+  const hd = args.includes('--ref2va-hd')
+  const refTurbo = hd || args.includes('--ref2va-turbo')
   if ((dwd || refTurbo) && source === 'modelscope') throw Error('These optional adapters use pinned Hugging Face releases; choose the official source or --mirror')
   const reference = args.includes('--ref2va')
   if (dwd && (reference || refTurbo)) throw Error('Choose either --dwd or the Ref2VA assets')
   const refPack = adapterModels.models['minimax-h3-ref2va'].localPack.accelerators
-  const turboFiles = [refPack['turbo-4'][0]!, refPack['turbo-8'][0]!].map(asset => {
+  const turboFiles = [
+    ...(args.includes('--ref2va-turbo') ? [refPack['turbo-4'][0]!, refPack['turbo-8'][0]!] : []),
+    ...(hd ? [refPack['turbo-4-768p'][0]!] : []),
+  ].map(asset => {
     const [owner, repository, , revision, remotePath] = new URL(asset.url).pathname.slice(1).split('/')
     return { repo: `${owner}/${repository}`, revision: revision!, remotePath: remotePath!,
       path: `loras/${remotePath}`, bytes: asset.bytes, sha256: asset.sha256 }

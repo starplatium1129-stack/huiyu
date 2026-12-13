@@ -36,17 +36,9 @@ use std::{
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 /// Only keep the CPU translator alongside the CUDA speech worker with ample
-/// physical and available memory. Unknown capacity keeps the old handoff.
+/// physical memory and Windows commit headroom. Unknown capacity keeps the old handoff.
 pub(crate) fn voice_memory_headroom() -> bool {
-    #[cfg(windows)]
-    {
-        const GIB: u64 = 1 << 30;
-        hardware::system_ram().is_some_and(|(total, free)| total >= 24 * GIB && free >= 6 * GIB)
-    }
-    #[cfg(not(windows))]
-    {
-        false
-    }
+    inference::voice_host_headroom(inference::host_memory_snapshot())
 }
 
 pub struct ControlService {
@@ -87,10 +79,9 @@ pub struct ControlService {
 enum ServiceKind {
     Comfy,
     Voice,
-    Translation,
 }
 impl ServiceKind {
-    const ALL: [Self; 3] = [Self::Comfy, Self::Voice, Self::Translation];
+    const ALL: [Self; 2] = [Self::Comfy, Self::Voice];
 }
 
 #[derive(Default)]

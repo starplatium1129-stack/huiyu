@@ -25,7 +25,7 @@ def h3_reference_pipeline(pipeline_class, spec):
 def h3_references(paths, data, control, media, error):
     from PIL import ImageOps
     from diffusers.modular_pipelines.minimax_h3 import MiniMaxH3ImageReference
-    short_edge = min(data["width"], data["height"], 544)
+    short_edge = data.get("_h3ReferenceShortEdge", min(data["width"], data["height"], 544))
     result = []
     for index, path in enumerate(paths, 1):
         control.check()

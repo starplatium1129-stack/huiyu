@@ -159,17 +159,6 @@ impl ControlService {
         start: bool,
         op: &Value,
     ) -> Result<()> {
-        if kind == ServiceKind::Translation {
-            tokio::select! {result=self.voice.prepare_translation()=>result?,_=self.shutdown.cancelled()=>return Err(ApiError::new(499,"ABORTED","翻译恢复已取消"))};
-            if !self.online(kind, &Value::Null).await {
-                return Err(ApiError::new(
-                    502,
-                    "TRANSLATION_UNAVAILABLE",
-                    "翻译服务未通过健康检查",
-                ));
-            }
-            return Ok(());
-        }
         let settings = self.runtime_settings();
         if kind == ServiceKind::Voice {
             let engine = settings["ttsEngine"].as_str().unwrap_or("system");
@@ -456,7 +445,7 @@ impl ControlService {
                         } else {
                             let keep_drawing = engine == "voxcpm2"
                                 && service.can_coexist_voice_with_sd_cpp(
-                                    VoiceCoexistKind::VoxCpm2,
+                                    service.voice.voxcpm_coexist_kind(),
                                     service.voice.voxcpm_ready(),
                                 );
                             let _handoff = if keep_drawing {

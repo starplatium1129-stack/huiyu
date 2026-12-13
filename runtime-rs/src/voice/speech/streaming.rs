@@ -70,6 +70,27 @@ impl Speech {
         }
         match value.settings.engine {
             Engine::VoxCpm2 => {
+                if self.voxcpm.native_available() {
+                    match self
+                        .stream_voxcpm_native_pcm(&value, key.clone(), deadline)
+                        .await
+                    {
+                        Ok(resp) => return Ok(resp),
+                        Err(err)
+                            if self.voxcpm.python_files_present()
+                                && !matches!(
+                                    err.code.as_str(),
+                                    "ABORTED" | "TTS_TIMEOUT" | "TERMINATION_UNCONFIRMED"
+                                ) =>
+                        {
+                            eprintln!(
+                                "[voice] 原生 VoxCPM2 流式合成失败（{}），回退至 Python VoxCPM2",
+                                err.message
+                            );
+                        }
+                        Err(err) => return Err(err),
+                    }
+                }
                 value.payload["streaming_mode"] = true.into();
                 value.payload["media_type"] = "raw".into();
                 self.stream_inner(value, key, true, deadline).await
@@ -87,6 +108,45 @@ impl Speech {
                 "当前语音引擎未提供 PCM 分片",
             )),
         }
+    }
+
+    async fn stream_voxcpm_native_pcm(
+        self: &Arc<Self>,
+        value: &Validated,
+        cache_key: String,
+        deadline: Deadline,
+    ) -> Result<Response> {
+        let permit = self
+            .queue
+            .enter(
+                self.queue.reserve()?,
+                &self.cancel,
+                deadline,
+                speech_timeout,
+            )
+            .await?;
+        if let Some(mut response) = self.cached_response(&cache_key, true) {
+            response.headers_mut().insert(
+                "x-voice-queue-wait",
+                permit.wait_ms.to_string().parse().unwrap(),
+            );
+            response
+                .headers_mut()
+                .insert("x-accel-buffering", HeaderValue::from_static("no"));
+            return Ok(response);
+        }
+        let wait = permit.wait_ms;
+        self.native.retire(permit.serial.clone()).await?;
+        let native_stream = self
+            .voxcpm
+            .start_native_stream(value, permit, deadline)
+            .await?;
+        *self.active.lock().unwrap() = super::Active {
+            voice: value.voice.clone(),
+            lora: value.profile.lora_weights_path.clone(),
+            ..Default::default()
+        };
+        Ok(self.wrap_native_pcm_stream(native_stream, wait, cache_key, deadline))
     }
 
     async fn stream_native_pcm(
@@ -121,6 +181,16 @@ impl Speech {
             voice: value.voice.clone(),
             ..Default::default()
         };
+        Ok(self.wrap_native_pcm_stream(native_stream, wait, cache_key, deadline))
+    }
+
+    fn wrap_native_pcm_stream(
+        &self,
+        native_stream: super::super::native::NativePcmStream,
+        wait: u128,
+        cache_key: String,
+        deadline: Deadline,
+    ) -> Response {
         let sample_rate = native_stream.sample_rate;
         let first_chunk = native_stream.first_chunk;
         let mut rest = native_stream.rest;
@@ -230,7 +300,7 @@ impl Speech {
         response
             .headers_mut()
             .insert("x-accel-buffering", HeaderValue::from_static("no"));
-        Ok(response)
+        response
     }
     pub(super) async fn stream_inner(
         &self,

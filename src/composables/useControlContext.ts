@@ -289,6 +289,10 @@ export function provideControlContext() {
   return context
 }
 
+export function useOptionalControlContext(): ControlContext | null {
+  return inject(key, null)
+}
+
 export function useControlContext() {
   const context = inject(key)
   if (!context) throw new Error('Control panels must be inside the control room')

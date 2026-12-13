@@ -222,7 +222,9 @@ impl Service {
             .is_some_and(|control| control.comfy_start_available())
     }
     pub(crate) fn native_settings(&self) -> Result<native::Settings> {
-        Ok(self.inner.native_settings.clone())
+        let mut settings = self.inner.native_settings.clone();
+        settings.refresh_missing_worker(&self.inner.config.ai_workspace_root);
+        Ok(settings)
     }
     pub(crate) fn native_engine(&self) -> Arc<native::Engine> {
         self.inner.native.clone()

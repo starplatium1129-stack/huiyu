@@ -2,8 +2,6 @@ import { watch } from 'vue'
 import {
   SentenceBuffer, extractSpokenDialogue, inferEmotion, isAbortError,
 } from '../utils/stream.ts'
-import { voiceApi } from '../api/voiceApi.ts'
-import { ApiClientError } from '../api/client.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '../platform/desktop/connection.ts'
 import { VoicePcmStream } from './voicePcmStream.ts'
@@ -21,6 +19,16 @@ interface VoiceTurn {
   delivery: VoiceDelivery | null
   /** Explicit mood from [mood=...] protocol tag or companion performance cue. */
   explicitEmotion: string
+  /** Heuristic emotion inferred from the companion Chinese stream for Japanese voice fallback. */
+  hintEmotion: string
+}
+
+export interface VoiceTurnMetrics {
+  mid: string
+  turnStartAt: number
+  firstSentenceAt: number | null
+  firstPlayAt: number | null
+  interSentenceGapsMs: number[]
 }
 
 interface PreparedSentence {
@@ -53,13 +61,14 @@ export function useVoice(options: {
   // "诶…那个…" style fragments.
   // 单次合成最多 56 个 UTF-16 单元；接近上限时优先在逗号或空格处分段，
   // 使整段到达和逐字流入时的台词边界一致。
-  // 首句在句末累计 8 字即可放行，减少开场白首句等待延迟。
-  const sentenceBuffer = new SentenceBuffer({ minimumLength: 12, maximumLength: 56, firstThreshold: 8 })
+  // 首句在句末累计 4 字即可放行，让短自然开场尽快开播。
+  const sentenceBuffer = new SentenceBuffer({ minimumLength: 12, maximumLength: 56, firstThreshold: 4 })
   let session = 0, controller: AbortController | null = null
   let synthChain: Promise<void> = Promise.resolve()
   let pending = 0
   let turn: VoiceTurn | null = null, _lastEmotion = 'neutral', _neutralStreak = 0
-  let _warnedTranslation = false
+  let turnMetrics: VoiceTurnMetrics | null = null
+  let lastClipEndedAt = 0
   let destroyed = false
 
   const engine = createVoicePlaybackEngine({
@@ -71,7 +80,20 @@ export function useVoice(options: {
     notifyActivity,
     onStatus,
     onError,
-    onSpeaking,
+    onSpeaking: (speaking, mid) => {
+      const now = performance.now()
+      if (speaking && turnMetrics && mid === turnMetrics.mid) {
+        if (turnMetrics.firstPlayAt === null) {
+          turnMetrics.firstPlayAt = now
+        } else if (lastClipEndedAt > 0) {
+          turnMetrics.interSentenceGapsMs.push(Math.max(0, Math.round(now - lastClipEndedAt)))
+          lastClipEndedAt = 0
+        }
+      } else if (!speaking && turnMetrics && mid === turnMetrics.mid) {
+        lastClipEndedAt = now
+      }
+      onSpeaking(speaking, mid)
+    },
     onExpression,
     onMouth,
     onAudioLevel,
@@ -132,10 +154,19 @@ export function useVoice(options: {
       delivery: enabled() ? preparation.confirmedDelivery(meta.voice) : null,
       referenceEmotion: initialEmotion,
       explicitEmotion: initialEmotion,
+      hintEmotion: '',
     }
+    turnMetrics = {
+      mid: meta.mid,
+      turnStartAt: performance.now(),
+      firstSentenceAt: null,
+      firstPlayAt: null,
+      interSentenceGapsMs: [],
+    }
+    lastClipEndedAt = 0
     _lastEmotion = initialEmotion || 'neutral'; _neutralStreak = 0
-    // Overlap voice loading with the chat request. Only unmatched Chinese text needs the translator.
-    if (!meta.deferPreparation) void prepare(meta.voice, translate, Boolean(meta.directJapanese))
+    // Overlap foreground voice engine warmup with the chat request so the first spoken chunk does not wait on cold load.
+    if (!meta.deferPreparation) void prepare(meta.voice, translate, false)
     if (enabled() && !readyFor(meta.voice)) {
       if (availability.value.engineId === 'off') onStatus('语音朗读已关闭')
       else onStatus(availability.value.online || availability.value.available ? '当前角色声线未配置' : '语音服务未启动')
@@ -143,9 +174,16 @@ export function useVoice(options: {
   }
 
   function setTurnEmotion(emotion: string, explicit = false) {
-    if (!turn || !explicit) return
+    if (!turn) return
     const next = emotion.trim().toLowerCase()
     if (!next) return
+    if (!explicit) {
+      if (!turn.explicitEmotion && next !== 'neutral') {
+        turn.hintEmotion = next
+        if (!turn.referenceEmotion) turn.referenceEmotion = next
+      }
+      return
+    }
     turn.explicitEmotion = next
     turn.referenceEmotion = next
     _lastEmotion = next
@@ -163,14 +201,16 @@ export function useVoice(options: {
     const activeTurn = turn
     const delivery = activeTurn && deliveryFor(activeTurn)
     if (!activeTurn || !delivery?.needsTranslation) return
-    sentenceBuffer.push(text, true).forEach(sentence => enqueue(sentence, activeTurn, delivery, true))
+    // Let SentenceBuffer honor minimum/first sentence merging instead of chopping tiny chunks.
+    sentenceBuffer.push(text, false).forEach(sentence => enqueue(sentence, activeTurn, delivery, true))
   }
 
   function finishTurn() {
     const activeTurn = turn
     const delivery = activeTurn && deliveryFor(activeTurn)
     if (!activeTurn || !delivery) return
-    sentenceBuffer.push('', true).forEach(s => enqueue(s, activeTurn, delivery))
+    const flushAsJapanese = Boolean(delivery.needsTranslation && activeTurn.delivery?.needsTranslation)
+    sentenceBuffer.push('', true).forEach(s => enqueue(s, activeTurn, delivery, flushAsJapanese && /[ぁ-んァ-ヶ]/.test(s)))
   }
 
   function enqueue(sentence: string, meta: VoiceTurn, delivery: VoiceDelivery, directJapanese = false) {
@@ -181,13 +221,14 @@ export function useVoice(options: {
     // emotion locking stays strictly deterministic while translations run concurrently.
     const resolved = resolveSentenceEmotion(sentence, meta)
     if (!resolved) return
+    if (turnMetrics && turnMetrics.mid === meta.mid && turnMetrics.firstSentenceAt === null) {
+      turnMetrics.firstSentenceAt = performance.now()
+    }
     pending++; if (!engine.isPlaying()) onStatus('语音合成中…'); notifyActivity()
-    const prepared = translateResolvedSentence(resolved, meta, signal, directJapanese, delivery.needsTranslation)
-      .catch(e => { if (!isAbortError(e) && sess === session) onError('一句配音失败（不影响聊天）：' + voiceErrorMessage(e)); return null })
+    const prepared = prepareResolvedSentence(resolved, directJapanese)
     synthChain = synthChain.then(async () => {
-      const req = await prepared
-      if (!req || signal.aborted || !deliveryFor(meta)) return null
-      return synthesize(req, meta, signal, delivery)
+      if (signal.aborted || !deliveryFor(meta)) return null
+      return synthesize(prepared, meta, signal, delivery)
     }).then(item => {
       if (!item) return
       if (!deliveryFor(meta)) { item.stream?.cancel(); return }
@@ -217,8 +258,13 @@ export function useVoice(options: {
     } else {
       const rawEmotion = inferEmotion(cleaned, meta.character)
       if (rawEmotion === 'neutral') {
-        _neutralStreak++
-        emotion = _neutralStreak >= 3 ? 'neutral' : _lastEmotion
+        if (meta.hintEmotion) {
+          emotion = meta.hintEmotion
+          _neutralStreak = 0
+        } else {
+          _neutralStreak++
+          emotion = _neutralStreak >= 3 ? 'neutral' : _lastEmotion
+        }
       } else {
         _neutralStreak = 0
         emotion = rawEmotion
@@ -238,29 +284,14 @@ export function useVoice(options: {
     return { cleaned, emotion, lockedReference: meta.referenceEmotion || emotion }
   }
 
-  async function translateResolvedSentence(
+  function prepareResolvedSentence(
     resolved: { cleaned: string; emotion: string; lockedReference: string },
-    meta: VoiceTurn,
-    signal: AbortSignal,
     directJapanese: boolean,
-    needsTranslation: boolean,
-  ): Promise<PreparedSentence | null> {
+  ): PreparedSentence {
     const { cleaned, emotion, lockedReference } = resolved
-    let translated = '', translationFailed = false
-    if (!directJapanese && needsTranslation) {
-      try {
-        const result = await voiceApi.translate(cleaned, { signal })
-        translated = result.translation.replace(/\n+/g, '。').trim()
-      } catch (e) {
-        if (isAbortError(e) || (e instanceof ApiClientError && e.kind === 'aborted')) throw e
-        translationFailed = true
-      }
-      if (signal.aborted || meta.session !== session) return null
-      if (translationFailed && !_warnedTranslation) { _warnedTranslation = true; onError('日文翻译不可用，本次改用中文发音。') }
-    }
     return {
-      text: translated || cleaned,
-      language: directJapanese || translated ? 'ja' : 'zh',
+      text: cleaned,
+      language: directJapanese ? 'ja' : 'zh',
       emotion,
       referenceEmotion: lockedReference,
       consistency: 'locked',
@@ -338,5 +369,6 @@ export function useVoice(options: {
     cachedAudio: engine.cachedAudio,
     clearMessages: engine.clearMessages,
     setVolume: engine.setVolume,
+    lastTurnMetrics: () => turnMetrics ? { ...turnMetrics, interSentenceGapsMs: [...turnMetrics.interSentenceGapsMs] } : null,
   }
 }

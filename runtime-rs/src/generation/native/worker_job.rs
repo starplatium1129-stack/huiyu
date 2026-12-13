@@ -267,6 +267,7 @@ async fn attempt(
                             let decoder = if plan.input["h3Decoder"] == "lightvae" { "lightvae-lite-fp16" } else { "original" };
                             if runtime_observation["nativeModelFormat"] != plan.input["nativeModelFormat"]
                                 || runtime_observation["h3Decoder"] != decoder
+                                || runtime_observation["h3VideoShift"] != plan.input["h3VideoShift"]
                                 || runtime_observation["h3Steps"] != plan.input["steps"]
                                 || runtime_observation["h3ReferenceImages"] != json!(plan.input["references"].as_array().map_or(0, Vec::len)) {
                                 return Err(ApiError::new(502, "H3_REF2VA_UNVERIFIED", "工作进程没有返回匹配的原生参考图采样与解码记录"));

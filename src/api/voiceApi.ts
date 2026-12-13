@@ -15,7 +15,7 @@ import type {
 const VOICE_API_TIMEOUTS = {
   status: 10_000,
   prepare: 200_000,
-  translate: 200_000,
+  translate: 125_000,
   synthesize: 240_000,
 } as const
 
@@ -78,7 +78,7 @@ function isTranslation(value: ApiResponseObject): boolean {
 interface VoiceApi {
   getStatus(options?: VoiceCallOptions): Promise<TtsStatus>
   prepare(payload: VoicePreparePayload, options?: VoiceCallOptions): Promise<VoicePrepareResult>
-  translate(text: string, options?: VoiceCallOptions): Promise<TranslateResult>
+  translate(payload: string | TranslateRequest, options?: VoiceCallOptions): Promise<TranslateResult>
   synthesize(payload: VoiceSynthesisPayload, options?: VoiceCallOptions): Promise<VoiceAudioResult>
   getSetupStatus(options?: VoiceCallOptions): Promise<VoiceSetupStatus>
   importPack(payload: { folderPath: string; characterId?: string; displayName?: string; catalogId?: string; apply?: boolean }, options?: VoiceCallOptions): Promise<VoicePackImportResult>
@@ -99,8 +99,8 @@ export const voiceApi: VoiceApi = {
       timeoutMs: VOICE_API_TIMEOUTS.prepare, validate: isPrepare,
     })
   },
-  translate(text, options = {}) {
-    const body: TranslateRequest = { text }
+  translate(payload, options = {}) {
+    const body: TranslateRequest = typeof payload === 'string' ? { text: payload } : payload
     return apiClient.request<TranslateResult>('/api/translate', {
       method: 'POST', cache: 'no-store', body, signal: options.signal,
       timeoutMs: VOICE_API_TIMEOUTS.translate, validate: isTranslation,

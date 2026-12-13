@@ -23,9 +23,6 @@ impl ControlService {
         self.online_observed(kind, settings, true).await
     }
     async fn online_observed(&self, kind: ServiceKind, settings: &Value, fresh: bool) -> bool {
-        if kind == ServiceKind::Translation {
-            return self.voice.translation_status(fresh).await["ready"] == true;
-        }
         if kind == ServiceKind::Voice {
             match settings["ttsEngine"].as_str() {
                 Some("system") => return true,
@@ -40,6 +37,9 @@ impl ControlService {
             .as_str()
             .unwrap_or("");
         if kind == ServiceKind::Voice && settings["ttsEngine"] == "voxcpm2" {
+            if self.voice.voxcpm_native_ready() {
+                return true;
+            }
             return probes
                 .read(
                     host,
@@ -146,17 +146,16 @@ impl ControlService {
             return value;
         }
         let settings = self.runtime_settings();
-        let (comfy, tts, translation, mut result, llama) = tokio::join!(
+        let (comfy, tts, mut result, llama) = tokio::join!(
             self.online_observed(ServiceKind::Comfy, &settings, fresh),
             self.online_observed(ServiceKind::Voice, &settings, fresh),
-            self.online_observed(ServiceKind::Translation, &settings, fresh),
             self.ollama(&settings),
             self.llama_status()
         );
         result["sdOnline"] = json!(false);
         result["comfyOnline"] = json!(comfy);
         result["ttsOnline"] = json!(tts);
-        result["translationOnline"] = json!(translation);
+        result["translationOnline"] = json!(false);
         result["llama"] = llama;
         let inference = self.active_inference().ok();
         result["imageProvider"] = json!(inference.as_ref().map(|settings| &settings.engine));
@@ -187,12 +186,6 @@ impl ControlService {
         self.ollama(&self.runtime_settings()).await["ollamaOnline"] == true
     }
     pub(super) async fn watchdog(self: &Arc<Self>) {
-        {
-            let mut state = self.state.lock().unwrap();
-            let translation = &mut state.managed[ServiceKind::Translation as usize];
-            translation.owned = self.voice.translation_owned();
-            translation.desired = translation.owned;
-        }
         let selected = {
             let state = self.state.lock().unwrap();
             if state
@@ -230,13 +223,6 @@ impl ControlService {
                         .is_some_and(|op| op["status"] == "running")
                 {
                     continue;
-                }
-                if kind == ServiceKind::Translation {
-                    let health = Arc::make_mut(&mut state.health);
-                    if !health.is_object() {
-                        *health = json!({});
-                    }
-                    health["translationOnline"] = json!(healthy);
                 }
                 let entry = &mut state.managed[kind as usize];
                 if !entry.desired || !entry.owned {
@@ -300,7 +286,6 @@ impl ControlService {
         for (kind, name, online) in [
             (ServiceKind::Comfy, "comfy", "comfyOnline"),
             (ServiceKind::Voice, "tts", "ttsOnline"),
-            (ServiceKind::Translation, "translation", "translationOnline"),
         ] {
             let m = &state.managed[kind as usize];
             let healthy = state.health[online] == true;

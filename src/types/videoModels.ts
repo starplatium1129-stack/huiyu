@@ -29,6 +29,7 @@ export interface VideoModelStatus {
   h3LightVae?: boolean
   h3Dwd?: boolean
   h3StandardSteps?: 20
+  h3HdCanvases?: Record<string, [number, number]>
   defaults?: { steps?: H3Steps }
   canvases?: Record<string, [number, number]> | null
   requirements: string[]

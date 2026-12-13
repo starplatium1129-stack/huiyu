@@ -12,6 +12,21 @@ import json
 from huiyu_worker_lifecycle import load_sibling, settle_resources
 
 
+_GIB = 1024**3
+_HOST_PHYS_PRESSURE = 3 * _GIB
+_HOST_COMMIT_PRESSURE = 4 * _GIB
+_CONDITION_PHYS_FLOOR = 2 * _GIB
+
+
+def _host_memory_tight():
+    host = load_sibling("native_memory").host_memory()
+    return host is not None and (host.avail_phys < _HOST_PHYS_PRESSURE or host.avail_commit < _HOST_COMMIT_PRESSURE)
+
+
+def _trim_working_set():
+    load_sibling("native_memory").trim_working_set()
+
+
 def _copy_condition(value, device):
     import torch
     if isinstance(value, torch.Tensor):
@@ -66,6 +81,7 @@ class PipelineCache:
             # Hook registries can form cycles. Retire the old set and allocator
             # reserves before loading a different model, not after its first image.
             settle_resources(False)
+            _trim_working_set()
 
     @staticmethod
     def weight_scope(root, data, policy, styles):
@@ -141,6 +157,11 @@ class PipelineCache:
                     self.memory = load_sibling("native_memory").Residency(self.components, policy)
                 self.scope, self.identity = scope, identity
                 self.protection = protection
+                # Trim startup file-inspection pages before the first encoding stage.
+                _trim_working_set()
+            elif _host_memory_tight():
+                self.conditioning.clear()
+                _trim_working_set()
             control.check()
             # Weight/tokenizer components are shared; mutable solver/guidance
             # state is always constructed from the pre-inference configuration.
@@ -192,14 +213,26 @@ class PipelineCache:
             self.clear()
         elif self.memory is not None:
             self.memory.finish()
+            if _host_memory_tight():
+                self.memory.offload_all()
+                self.conditioning.clear()
+                settle_resources(False)
+            _trim_working_set()
 
     def offload_idle_images(self):
-        if (self.memory is not None and self.scope is not None and self.scope[2] == "offload"
-                and load_sibling("adapter_contract").model(self.scope[1])["family"] in ("qwen-image", "moss-image", "krea2")):
-            self.memory.offload_all()
-            settle_resources(False)
+        if self.memory is not None and self.scope is not None and self.scope[2] == "offload":
+            family = load_sibling("adapter_contract").model(self.scope[1])["family"]
+            if family in ("qwen-image", "moss-image", "krea2") or _host_memory_tight():
+                self.memory.offload_all()
+                if _host_memory_tight():
+                    self.conditioning.clear()
+                settle_resources(False)
+            _trim_working_set()
 
     def store_condition(self, key, value):
+        avail_phys = load_sibling("native_memory").available_physical()
+        if avail_phys is not None and avail_phys < _CONDITION_PHYS_FLOOR:
+            return
         size = _condition_bytes(value)
         if size <= 64 * 1024**2:
             while self.conditioning and (len(self.conditioning) >= 8

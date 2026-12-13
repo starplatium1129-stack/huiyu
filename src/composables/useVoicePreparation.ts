@@ -129,7 +129,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     return observation === 'transient' && observedRuntime === delivery.runtime && delivery.runtime === runtimeResourceIdentity()
   }
 
-  function prepare(voice: string, needsTranslation = true, background = false): Promise<boolean> {
+  function prepare(voice: string, _needsTranslation = false, background = false): Promise<boolean> {
     if (destroyed || !enabled()) return Promise.resolve(false)
     if (availability.value.engineId === 'off') return Promise.resolve(false)
     if (availability.value.engineId === 'system') {
@@ -138,20 +138,17 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
       return Promise.resolve(ok)
     }
     if (!readyFor(voice)) return Promise.resolve(false)
-    const effectiveTranslation = availability.value.needsTranslation === false ? false : needsTranslation
-    const translationReady = !effectiveTranslation || Boolean(availability.value.translation?.ready)
-    const key = voice + ':' + effectiveTranslation
+    const key = voice + ':false'
     if (preparing && prepareKey === key) return preparing
-    if (!background && !preparing && availability.value.activeVoice === voice && translationReady) { prepareKey = key; return Promise.resolve(true) }
+    if (!background && !preparing && availability.value.activeVoice === voice) { prepareKey = key; return Promise.resolve(true) }
     const revision = ++prepareRevision
     prepareController?.abort()
     prepareController = new AbortController()
     prepareKey = key
-    if (!background) onStatus(effectiveTranslation ? '正在预热声线与翻译…' : '正在准备语音播放…')
-    preparing = voiceApi.prepare({ voice, translation: effectiveTranslation, background }, { signal: prepareController.signal }).then(result => {
+    if (!background) onStatus('正在准备语音播放…')
+    preparing = voiceApi.prepare({ voice, translation: false, background }, { signal: prepareController.signal }).then(result => {
       if (revision !== prepareRevision || destroyed || result.prepared === false || result.voice !== voice) return false
       availability.value.activeVoice = voice
-      if (result.translation) availability.value.translation = { ...(availability.value.translation ?? {}), ready: true }
       if (!background) onStatus('')
       return true
     }).catch((e) => {
@@ -170,5 +167,5 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
   }
   function dispose() { destroyed = true; availabilityRevision++; cancelPreparation() }
   return { availability, refreshAvailability, readyFor, prepare, cancelPreparation, dispose, confirmedDelivery, mayRetainDelivery,
-    matches: (voice: string, translation: boolean) => prepareKey === voice + ':' + translation }
+    matches: (voice: string, _translation?: boolean) => prepareKey === voice + ':false' }
 }
