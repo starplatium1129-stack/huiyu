@@ -39,10 +39,10 @@
 ## 复现条件与启用范围
 
 - 上游版本为 `6f3aac65c75655a78a07201433b9410a669f3040`。单 DLL 对照以 [原版哈希](../../tools/inference/sdcpp-ada/stable-diffusion.sha256) 为准，新版以 [分离版清单](../../tools/inference/sdcpp-ada/cuda-ext/pins.json) 为准。基准工具仅连接本机。主机使用同一个 NVIDIA 驱动，没有锁频。
-- 模型为 `anima-miaomiao-8step-v1.0-sdcpp`，按[项目设置](../../tools/inference/adapter-models.json)实际跑 12 步。已有 ConvRot H256 INT8 预打包权重，Qwen3 0.6B，Qwen Image VAE，Euler，CFG 1，normal，按[原生实现](../../runtime-rs/src/generation/native/sd_cpp/payload.rs)给出自定义 sigma。开启 Flash Attention，CPU 随机源，批量 1，每 2 步投影预览，PNG，无额外锐化。
+- 模型为 `anima-miaomiao-8step-v1.0-sdcpp`，按[项目设置](../../tools/inference/adapter-models.json)实际跑 12 步。已有 ConvRot H256 INT8 预打包权重，Qwen3 0.6B，Qwen Image VAE，Euler，CFG 1，normal，按[原生实现](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/payload.rs)给出自定义 sigma。开启 Flash Attention，CPU 随机源，批量 1，每 2 步投影预览，PNG，无额外锐化。
 - 竖图每轮依次使用 40825、999、1000、1001、1002、1003，方图使用 1989、8086、1892、500、9000。每轮第一项用于首图统计。相同种子只在同一模型和尺寸下配对。
 - 正向提示词为 `masterpiece, best quality, landscape, alpine lake at sunrise, small wooden cottage, pine trees, clouds reflected in the water, soft morning light, painted illustration, no humans`。负向为 `blurry, low quality, text, watermark`。
 - 重建时使用与[独立推理说明](independent-inference.md)一致的干净上游源码和子模块，通过 [build-all.ps1](../../tools/inference/sdcpp-ada/build-all.ps1) 的 `-ApplyPatches -CudaExtension -Archs 89-real -RunCheck` 构建。核对实际产物哈希、画质和时间后才更新分离版清单。编译器、路径和链接时间可能改变哈希。已应用旧版补丁的源码不能直接叠加新版，重新取干净源码验证。
-- 本机只在项目运行目录下的 `cache/sd-cpp-cuda-ext-v1` 暂存配套文件。[运行时](../../runtime-rs/src/generation/native/sd_cpp/ada.rs)在设备、运行模式和所有文件校验通过时才选用。打包发行的单 DLL、本机已安装应用和其它机器未替换。若要退回原有选择逻辑，在启动运行时前设置 `AICS_SDCPP_CUDA_EXT=0`。正在运行的进程需重新启动才能读取新配置。
+- 本机只在项目运行目录下的 `cache/sd-cpp-cuda-ext-v1` 暂存配套文件。[运行时](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/ada.rs)在设备、运行模式和所有文件校验通过时才选用。打包发行的单 DLL、本机已安装应用和其它机器未替换。若要退回原有选择逻辑，在启动运行时前设置 `AICS_SDCPP_CUDA_EXT=0`。正在运行的进程需重新启动才能读取新配置。
 
 结论限于已测的本地出图请求。未据此推断其它显卡、驱动、模型、LoRA、局部重绘、高清修复或完整桌面交互都能获得相同收益。

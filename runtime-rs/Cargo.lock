@@ -1480,6 +1480,63 @@ dependencies = [
 ]
 
 [[package]]
+name = "huiyu-channels"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "chrono",
+ "futures-util",
+ "hex",
+ "hmac",
+ "huiyu-core",
+ "huiyu-storage",
+ "regex",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "url",
+]
+
+[[package]]
+name = "huiyu-chat"
+version = "0.1.0"
+dependencies = [
+ "aho-corasick",
+ "aws-lc-rs",
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "futures-util",
+ "huiyu-catalog",
+ "huiyu-core",
+ "huiyu-storage",
+ "lru",
+ "regex",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "url",
+ "uuid",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "huiyu-contracts"
+version = "0.1.0"
+dependencies = [
+ "serde_derive_internals",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "huiyu-core"
 version = "0.1.0"
 dependencies = [
@@ -1509,6 +1566,68 @@ dependencies = [
  "uuid",
  "windows-sys 0.61.2",
  "zip",
+]
+
+[[package]]
+name = "huiyu-inference"
+version = "0.1.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "base64 0.22.1",
+ "blake3",
+ "brotli 8.0.4",
+ "bytemuck",
+ "flate2",
+ "futures-util",
+ "half",
+ "hex",
+ "hmac",
+ "huiyu-catalog",
+ "huiyu-core",
+ "huiyu-media",
+ "huiyu-resources",
+ "huiyu-storage",
+ "image",
+ "libc",
+ "libloading 0.9.1",
+ "memmap2",
+ "ort",
+ "percent-encoding",
+ "png",
+ "pollster",
+ "rayon",
+ "regex",
+ "reqwest 0.13.5",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-tungstenite",
+ "tokio-util",
+ "unicode-normalization",
+ "url",
+ "uuid",
+ "wgpu",
+ "windows 0.62.2",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "huiyu-media"
+version = "0.1.0"
+dependencies = [
+ "futures-util",
+ "huiyu-catalog",
+ "huiyu-core",
+ "image",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+ "uuid",
 ]
 
 [[package]]
@@ -1544,58 +1663,49 @@ dependencies = [
 name = "huiyu-runtime"
 version = "0.1.0"
 dependencies = [
- "aho-corasick",
  "aws-lc-rs",
  "axum",
  "base64 0.22.1",
- "blake3",
  "brotli 8.0.4",
- "bytemuck",
  "chrono",
  "flate2",
  "futures-util",
- "half",
  "hex",
  "hmac",
  "http-body",
  "huiyu-catalog",
+ "huiyu-channels",
+ "huiyu-chat",
  "huiyu-core",
+ "huiyu-inference",
+ "huiyu-media",
  "huiyu-resources",
  "huiyu-storage",
  "image",
  "libc",
- "libloading 0.9.1",
  "lru",
- "memmap2",
  "mimalloc",
  "mime",
  "ort",
  "percent-encoding",
  "png",
- "pollster",
- "rayon",
  "regex",
  "reqwest 0.13.5",
  "rusqlite",
  "rustls",
  "rustxng",
- "ryu-js",
  "serde",
  "serde_json",
  "sha1",
  "sha2 0.10.9",
  "tempfile",
  "tokio",
- "tokio-tungstenite",
  "tokio-util",
  "tower-http",
  "unicode-normalization",
  "url",
  "uuid",
  "webpki-roots 1.0.12",
- "wgpu",
- "windows 0.62.2",
- "windows-sys 0.61.2",
 ]
 
 [[package]]

@@ -47,6 +47,7 @@
     "package:tauri": "node scripts/maintenance/run-tauri.ts build --ci --no-sign --bundles nsis",
     "audit:prompts": "node scripts/maintenance/audit-prompts.ts",
     "workflow": "node scripts/workflow.ts",
+    "contracts:generate": "node scripts/maintenance/run-rust-runtime.ts contracts",
     "wf": "node scripts/workflow.ts",
     "office:health": "node scripts/maintenance/office-health.ts",
     "scenes:build": "node scripts/maintenance/build-scenes.ts",

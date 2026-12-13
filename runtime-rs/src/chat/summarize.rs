@@ -146,7 +146,7 @@ pub(super) async fn summarize(
         let managed_auth = app.control.as_ref().map(|control| control.llama_auth());
         let prepared = if chatgpt_provider {
             responses::prepare(
-                &chat,
+                &chat.client,
                 settings,
                 input,
                 chatgpt_client_id.as_deref(),
@@ -156,7 +156,7 @@ pub(super) async fn summarize(
             .await?
         } else if input.api.is_some() {
             compatible::prepare(
-                &chat.transport,
+                &chat.client.transport,
                 settings,
                 input,
                 false,
@@ -166,8 +166,8 @@ pub(super) async fn summarize(
             )
             .await?
         } else {
-            chat.ollama
-                .prepare(&chat.transport, settings, input, Some(&admission), &scope)
+            chat.client.ollama
+                .prepare(&chat.client.transport, settings, input, Some(&admission), &scope)
                 .await?
         };
         let summary = stream::collect_text(prepared, scope.clone()).await?;

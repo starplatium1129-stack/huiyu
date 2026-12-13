@@ -74,7 +74,7 @@ async fn host_vision_route(settings: &Settings) -> Option<VisionRoute> {
 
 impl ChatService {
     async fn chatgpt_vision_route(&self, settings: &Settings) -> Option<VisionRoute> {
-        let (client_id, model, label) = self.chatgpt.vision_selection(settings).await?;
+        let (client_id, model, label) = self.client.chatgpt.vision_selection(settings).await?;
         Some(VisionRoute(Destination::ChatGpt {
             client_id,
             model,
@@ -135,7 +135,7 @@ impl ChatService {
                 Destination::ChatGpt { client_id, .. } => {
                     input.reasoning = "low".into();
                     responses::prepare(
-                        self,
+                        &self.client,
                         settings,
                         input,
                         Some(&client_id),
@@ -148,7 +148,7 @@ impl ChatService {
                     input.api = Some(validation::ApiSource::Personal(api));
                     let managed = app.control.as_ref().map(|control| control.llama_auth());
                     compatible::prepare(
-                        &self.transport,
+                        &self.client.transport,
                         settings,
                         input,
                         false,

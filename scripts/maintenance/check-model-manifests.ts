@@ -358,7 +358,7 @@ function check(): void {
 
   // The JSON declares models and layouts. Rust owns the Python entry points and packaged worker file list.
   for (const rust of [
-    'runtime-rs/src/generation/native/adapters.rs',
+    'runtime-rs/crates/huiyu-inference/src/generation/native/adapters.rs',
     'runtime-rs/src/control/native_setup.rs',
     'runtime-rs/src/control/native_setup/anima_models.rs',
     'runtime-rs/src/control/native_setup/image_models.rs',

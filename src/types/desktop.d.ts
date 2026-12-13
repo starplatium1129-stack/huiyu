@@ -1,3 +1,7 @@
+import type { StartupMode as DesktopStartupMode, ReadyKind as CompanionReadyKind,
+  OverlayRect as CompanionRect, AlphaMaskSnapshot as CompanionAlphaMask } from '../../types/runtime.generated'
+export type { DesktopStartupMode, CompanionReadyKind, CompanionRect, CompanionAlphaMask }
+
 interface DesktopAiWorkspace {
   root: string
   exists: boolean
@@ -5,10 +9,6 @@ interface DesktopAiWorkspace {
   restartRequired: boolean
 }
 
-export type DesktopStartupMode = 'companion' | 'atelier' | 'both' | 'tray'
-export type CompanionReadyKind = 'native' | 'static' | 'failed'
-export interface CompanionRect { x: number; y: number; width: number; height: number }
-export interface CompanionAlphaMask { rect: CompanionRect; maskWidth: number; maskHeight: number; data: number[] }
 interface CompanionViewportPoint { x: number; y: number }
 export type CompanionWindowMove =
   | { kind: 'menu' }

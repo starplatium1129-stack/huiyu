@@ -1,24 +1,15 @@
-mod compatible;
+mod chatgpt_http;
+use huiyu_chat::chat::{Client, Error, Result, compatible, local_persona, persona, request_body, responses, settings, stream, transport, validation};
 mod card_library;
-mod chatgpt;
 mod completion;
 mod channel_turn;
-pub(crate) use channel_turn::{
+pub(crate) use huiyu_channels::channel::{
     ChannelOwnerBond, ChannelProvider, ChannelReply, ChannelTool, ChannelTurnOptions,
 };
-mod local_persona;
 pub(crate) mod muse;
-mod ollama;
-mod persona;
-mod request_body;
-mod responses;
 mod search;
-mod settings;
 mod strata;
-mod stream;
 mod summarize;
-mod transport;
-mod validation;
 mod vision;
 pub(crate) use vision::VisionRoute;
 use summarize::summarize;
@@ -32,73 +23,13 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, post},
 };
-use serde::Serialize;
 use serde_json::{Value, json};
 use std::{net::SocketAddr, sync::Arc, time::Duration};
 use tokio::sync::OnceCell;
 
-type Result<T> = std::result::Result<T, Error>;
-#[derive(Debug)]
-struct Error {
-    status: StatusCode,
-    code: String,
-    message: String,
-    upstream: Option<Box<UpstreamFailure>>,
-}
-
-#[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
-struct UpstreamFailure {
-    status: u16,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    request_id: Option<String>,
-    body: Value,
-}
-
-impl Error {
-    fn new(status: u16, code: &str, message: impl Into<String>) -> Self {
-        Self {
-            status: StatusCode::from_u16(status).unwrap_or(StatusCode::SERVICE_UNAVAILABLE),
-            code: code.into(),
-            message: message.into(),
-            upstream: None,
-        }
-    }
-    fn invalid(message: impl Into<String>) -> Self {
-        Self::new(400, "INVALID_REQUEST", message)
-    }
-    fn stream(code: &str, message: &str) -> Self {
-        Self::new(503, code, message)
-    }
-}
-impl From<crate::error::ApiError> for Error {
-    fn from(error: crate::error::ApiError) -> Self {
-        Self::new(error.status.as_u16(), &error.code, error.message)
-    }
-}
-impl IntoResponse for Error {
-    fn into_response(self) -> Response {
-        let mut value = json!({"ok":false,"error":null,"msg":null,"code":null,"detail":""});
-        value["error"] = self.message.clone().into();
-        value["msg"] = self.message.into();
-        value["code"] = self.code.into();
-        if let Some(upstream) = self.upstream {
-            value["upstream"] = json!(upstream);
-        }
-        (
-            self.status,
-            [("cache-control", "no-store")],
-            Json(value),
-        )
-            .into_response()
-    }
-}
-
 pub struct ChatService {
     muse: muse::Connections,
-    chatgpt: chatgpt::ChatGptService,
-    transport: transport::Transport,
-    ollama: ollama::Ollama,
+    client: Arc<Client>,
     strata: strata::Strata,
     settings: OnceCell<settings::Settings>,
     search: search::WebSearch,
@@ -112,16 +43,14 @@ impl ChatService {
     pub fn new() -> Self {
         Self {
             muse: muse::Connections::default(),
-            chatgpt: chatgpt::ChatGptService::default(),
-            transport: transport::Transport::new(),
-            ollama: ollama::Ollama::new(),
+            client: Arc::new(Client::default()),
             strata: strata::Strata::default(),
             settings: OnceCell::new(),
             search: search::WebSearch::default(),
         }
     }
     pub fn queue_status(&self) -> Value {
-        self.ollama.queue_status()
+        self.client.ollama.queue_status()
     }
     async fn settings(&self, app: &AppState) -> &settings::Settings {
         self.settings
@@ -147,7 +76,7 @@ pub(crate) async fn chat_card_catalog_id(app: &AppState, id: &str) -> Option<Str
 pub fn router(service: Arc<ChatService>) -> Router<AppState> {
     Router::new()
         .merge(card_library::router())
-        .merge(chatgpt::router())
+        .merge(chatgpt_http::router())
         .route("/api/chat-status", get(status))
         .route("/api/chat/strata/status", get(strata::status))
         .route("/api/chat/strata/start", post(strata::start).layer(DefaultBodyLimit::max(1024)))
@@ -190,9 +119,9 @@ async fn status(
     if let Err(error) = running(&app) {
         return error.into_response();
     }
-    let data = chat
+    let data = chat.client
         .ollama
-        .status(&chat.transport, chat.settings(&app).await)
+        .status(&chat.client.transport, chat.settings(&app).await)
         .await;
     let mut response = Json(data).into_response();
     response
@@ -354,7 +283,7 @@ async fn chat(
         let managed_auth = app.control.as_ref().map(|control| control.llama_auth());
         let prepared = if chatgpt_provider {
             responses::prepare(
-                &chat,
+                &chat.client,
                 settings,
                 input,
                 chatgpt_client_id.as_deref(),
@@ -364,7 +293,7 @@ async fn chat(
             .await?
         } else if input.api.is_some() {
             compatible::prepare(
-                &chat.transport,
+                &chat.client.transport,
                 settings,
                 input,
                 !direct,
@@ -374,8 +303,8 @@ async fn chat(
             )
             .await?
         } else {
-            chat.ollama
-                .prepare(&chat.transport, settings, input, Some(&admission), &scope)
+            chat.client.ollama
+                .prepare(&chat.client.transport, settings, input, Some(&admission), &scope)
                 .await?
         };
         Ok(stream::response(
@@ -477,7 +406,7 @@ async fn inspect(
                 api.key = key;
             }
         }
-        let models = compatible::inspect(&chat.transport, &api)
+        let models = compatible::inspect(&chat.client.transport, &api)
             .await
             .map_err(|mut error| {
                 if error.status.is_server_error() {

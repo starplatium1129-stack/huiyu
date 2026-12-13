@@ -100,7 +100,7 @@ pub(super) async fn execute(service: Arc<Service>, batch: Arc<Batch>, mut first:
                 drop(state);
                 if link && let Some(output) = output {
                     let native = batch.input["inferenceEngine"] == "native";
-                    match transcode::tail(&service, &output, native, cancel.clone()).await {
+                    match transcode::tail(&service.transcode, |name| inputs::path(&service.config, name), &output, native, cancel.clone()).await {
                         Ok(name) => {
                             let mut state = batch.state.lock().await;
                             state.shots[index].tail = Some(name.clone());

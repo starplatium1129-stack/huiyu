@@ -2,7 +2,7 @@ mod collect;
 mod local;
 mod providers;
 mod streaming;
-mod wave;
+use huiyu_media::wave;
 pub(crate) use wave::{is_pcm_wave, pcm_video_frames};
 
 use super::{
@@ -30,18 +30,7 @@ use tokio_util::sync::CancellationToken;
 
 const SPECULATIVE_TTL: Duration = Duration::from_secs(30);
 
-pub(crate) struct SpeculativeVoiceRequest {
-    pub voice: String,
-    pub text: String,
-    pub language: String,
-    pub emotion: String,
-    pub reference_emotion: String,
-    pub consistency: String,
-    pub speed: f64,
-    pub session_id: Option<String>,
-    pub account_id: Option<String>,
-    pub character_id: Option<String>,
-}
+use super::SpeculativeVoiceRequest;
 
 struct ReadySpeculative {
     key: String,

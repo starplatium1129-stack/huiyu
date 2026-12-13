@@ -1,3 +1,5 @@
+import type { DesktopCommands } from '../../../types/runtime.generated'
+
 /** Exact bundled application origins; a hostname substring never grants access. */
 const ELECTRON_UI_ORIGIN = 'https://huiyu.localhost'
 const NATIVE_DESKTOP_ORIGINS: readonly string[] = Object.freeze([
@@ -29,6 +31,11 @@ export function invokeHost<T>(command: string, args?: Record<string, unknown>): 
   const host = hostApi()
   return host ? (args === undefined ? host.core.invoke<T>(command) : host.core.invoke<T>(command, args)) : Promise.reject(new Error('桌面能力不可用'))
 }
+
+export const invokeCommand: <K extends keyof DesktopCommands>(
+  command: K, ...params: DesktopCommands[K]['params']
+) => Promise<DesktopCommands[K]['result']> = invokeHost
+
 /** Subscribe before taking the first snapshot in the normal case. A host that
  * never acknowledges a listener must not keep the workspace on its skeleton. */
 export async function waitForStartupListeners(registration: Promise<unknown>): Promise<boolean> {

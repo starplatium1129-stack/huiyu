@@ -2,48 +2,7 @@ use super::*;
 use crate::error::{ApiError, Result as ApiResult};
 use tokio_util::sync::CancellationToken;
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub(crate) enum ChannelProvider {
-    #[default]
-    Default,
-    ChatGpt,
-}
-
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub(crate) enum ChannelOwnerBond {
-    #[default]
-    Default,
-    Close,
-    Intimate,
-}
-
-#[derive(Clone, Copy, Debug, Default)]
-pub(crate) struct ChannelTurnOptions<'a> {
-    pub drawing: bool,
-    pub voice: bool,
-    pub caption_only: bool,
-    pub in_group: bool,
-    pub ambient_group: bool,
-    pub is_owner: bool,
-    pub owner_bond: ChannelOwnerBond,
-    pub owner_call_name: &'a str,
-    pub owner_note: &'a str,
-    pub provider: ChannelProvider,
-    pub memories: &'a [String],
-    pub delivery_issue: Option<&'a str>,
-}
-
-pub(crate) struct ChannelTool {
-    pub id: String,
-    pub name: String,
-    pub arguments: String,
-    pub signature: Option<String>,
-}
-
-pub(crate) struct ChannelReply {
-    pub text: String,
-    pub tools: Vec<ChannelTool>,
-}
+use huiyu_channels::channel::*;
 
 impl ChatService {
     pub(crate) async fn channel_turn(
@@ -248,13 +207,13 @@ impl ChatService {
 
             let run_chatgpt = |msgs: Vec<Value>| async {
                 let prepared =
-                    responses::prepare(self, settings, make_input(None, msgs, "low"), None, None, cancel)
+                    responses::prepare(&self.client, settings, make_input(None, msgs, "low"), None, None, cancel)
                         .await?;
                 stream::collect_channel(prepared, cancel.clone()).await
             };
             let run_compatible = |selected_api: validation::ApiSource, msgs: Vec<Value>| async {
                 let prepared = compatible::prepare(
-                    &self.transport,
+                    &self.client.transport,
                     settings,
                     make_input(Some(selected_api), msgs, "off"),
                     false,
@@ -290,10 +249,10 @@ impl ChatService {
                 .await
                 .unwrap_or_else(|_| Err(Error::stream("UPSTREAM_TIMEOUT", "聊天模型回复超时")))
             } else {
-                let prepared = self
+                let prepared = self.client
                     .ollama
                     .prepare(
-                        &self.transport,
+                        &self.client.transport,
                         settings,
                         make_input(None, built_messages.clone(), "off"),
                         None,

@@ -124,12 +124,6 @@ async fn import(
 #[derive(Deserialize)]
 struct CardFilter { id: Option<String> }
 
-impl From<Error> for ApiError {
-    fn from(error: Error) -> Self {
-        Self::new(error.status.as_u16(), error.code, error.message)
-    }
-}
-
 fn desktop_error(error: ApiError) -> Error {
     Error::new(error.status.as_u16(), &error.code, error.message)
 }

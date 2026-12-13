@@ -118,6 +118,8 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   const contractTests = single({ name: 'test:contracts', cmd: node, args: ['--test', 'scripts/contracts/*.test.ts'] });
   const rustClippyArgs = ['clippy', '--manifest-path', 'runtime-rs/Cargo.toml', '--workspace', '--all-targets', '--', '-A', 'warnings', '-D', 'clippy::correctness'];
   const rustTestArgs = ['test', '--manifest-path', 'runtime-rs/Cargo.toml', '--workspace', '-q'];
+  const checkContracts = single({ name: 'check:rust-contracts', cmd: node,
+    args: [path.join(ROOT, 'scripts/maintenance/run-rust-runtime.ts'), 'contracts', '--check'] });
   const rustRuntimeTask: TaskEntry = {
     name: 'rust:runtime-rs',
     run: () => runSequence('rust:runtime-rs', [
@@ -147,6 +149,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
         single({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] }),
         single({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] }),
         single({ name: 'audit:orphans', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/detect-orphan-scripts.ts'), '--check'] }),
+        checkContracts,
         rustRuntimeTask,
         ...(fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/resources/Engine'))
           ? [single({ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env })]
@@ -203,6 +206,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   if (docsChanged) {
     tasks.push(single({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] }));
   }
+  if (runtimeRsChanged || tauriChanged || changed.includes('types/runtime.generated.ts')) tasks.push(checkContracts);
   if (runtimeRsChanged) {
     tasks.push(rustRuntimeTask);
   }

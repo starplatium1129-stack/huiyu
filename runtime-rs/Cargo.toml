@@ -9,6 +9,11 @@ license = "AGPL-3.0-or-later"
 
 [workspace]
 members = [
+    "crates/huiyu-contracts",
+    "crates/huiyu-channels",
+    "crates/huiyu-chat",
+    "crates/huiyu-inference",
+    "crates/huiyu-media",
     "crates/huiyu-core",
     "crates/huiyu-storage",
     "crates/huiyu-catalog",
@@ -24,6 +29,10 @@ publish = false
 license = "AGPL-3.0-or-later"
 
 [workspace.dependencies]
+huiyu-channels = { path = "crates/huiyu-channels" }
+huiyu-chat = { path = "crates/huiyu-chat" }
+huiyu-inference = { path = "crates/huiyu-inference" }
+huiyu-media = { path = "crates/huiyu-media" }
 huiyu-core = { path = "crates/huiyu-core" }
 huiyu-storage = { path = "crates/huiyu-storage" }
 huiyu-catalog = { path = "crates/huiyu-catalog" }
@@ -80,6 +89,10 @@ sevenz-rust2 = "0.25"
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Networking_WinHttp", "Win32_Security_Cryptography", "Win32_System_Memory", "Win32_System_Pipes", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 [dependencies]
+huiyu-channels.workspace = true
+huiyu-chat.workspace = true
+huiyu-inference.workspace = true
+huiyu-media.workspace = true
 huiyu-core.workspace = true
 huiyu-storage.workspace = true
 huiyu-catalog.workspace = true
@@ -101,39 +114,27 @@ hex.workspace = true
 base64.workspace = true
 uuid.workspace = true
 url.workspace = true
-ryu-js.workspace = true
 futures-util.workspace = true
 http-body.workspace = true
 mime.workspace = true
 percent-encoding.workspace = true
 image.workspace = true
-rayon.workspace = true
 lru.workspace = true
 png.workspace = true
 reqwest.workspace = true
 rustls.workspace = true
 webpki-roots.workspace = true
 aws-lc-rs.workspace = true
-tokio-tungstenite.workspace = true
 unicode-normalization.workspace = true
 regex.workspace = true
-aho-corasick.workspace = true
-blake3.workspace = true
-memmap2.workspace = true
 mimalloc = { workspace = true, optional = true }
 rustxng.workspace = true
 chrono.workspace = true
 libc.workspace = true
 tempfile.workspace = true
 
-[target.'cfg(windows)'.dependencies]
-half = "2.7"
-wgpu = { version = "27", default-features = false, features = ["dx12", "wgsl"] }
-pollster = "0.3"
-bytemuck = "1"
-libloading.workspace = true
-windows = { version = "0.62.2", default-features = false, features = ["Win32_Graphics_Dxgi"] }
-windows-sys.workspace = true
+[dev-dependencies]
+huiyu-inference = { workspace = true, features = ["test-support"] }
 
 [features]
 fast-allocator = ["dep:mimalloc"]

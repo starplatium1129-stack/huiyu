@@ -539,3 +539,22 @@ mod model_paths {
         Ok(path)
     }
 }
+
+impl crate::generation::InferenceControl for ControlService {
+    fn comfy_start_available(&self) -> bool {
+        ControlService::comfy_start_available(self)
+    }
+
+    fn ensure_comfy(self: Arc<Self>, cancel: &CancellationToken) -> futures_util::future::BoxFuture<'_, Result<()>> {
+        Box::pin(async move { ControlService::ensure_comfy(&self, cancel).await })
+    }
+    fn retire_voice_for_drawing_oom(&self) -> futures_util::future::BoxFuture<'_, Result<()>> {
+        Box::pin(ControlService::retire_voice_for_drawing_oom(self))
+    }
+    fn managed_gpu_idle_for_prewarm(&self) -> futures_util::future::BoxFuture<'_, bool> {
+        Box::pin(ControlService::managed_gpu_idle_for_prewarm(self))
+    }
+    fn ensure_native_drawing<'a>(&'a self, cancel: &'a CancellationToken, native_only: bool, allow_voice_coexist: bool) -> futures_util::future::BoxFuture<'a, Result<bool>> {
+        Box::pin(ControlService::ensure_native_drawing(self, cancel, native_only, allow_voice_coexist))
+    }
+}

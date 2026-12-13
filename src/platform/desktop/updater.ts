@@ -1,4 +1,5 @@
-import { hostApi, invokeHost, onHostEvent, offHostEvent } from './hostApi.ts'
+import type { UpdateCheck } from '../../../types/runtime.generated'
+import { hostApi, invokeCommand, invokeHost, onHostEvent, offHostEvent } from './hostApi.ts'
 
 const phases = ['idle', 'checking', 'downloading', 'verifying', 'cancelling', 'installing', 'cancelled', 'failed'] as const
 export interface DesktopUpdateState {
@@ -10,11 +11,6 @@ export interface DesktopUpdateState {
   errorText: string
   canCancel: boolean
   progress: number | null
-}
-
-interface UpdateCheck {
-  currentVersion: string
-  available: { version: string; notes: string } | null
 }
 
 function updateState(value: unknown): DesktopUpdateState {
@@ -46,12 +42,12 @@ export function getDesktopUpdater() {
   const host = hostApi()
   if (!host) return null
   return {
-    check: async (manual: boolean) => decodeUpdateCheck(await invokeHost<unknown>('desktop_update_check', { manual })),
+    check: async (manual: boolean) => decodeUpdateCheck(await invokeCommand('desktop_update_check', { manual })),
     current: async () => updateState(await invokeHost<unknown>('desktop_update_state')).currentVersion,
-    install: () => invokeHost<boolean>('desktop_update_install'),
-    cancel: () => invokeHost<boolean>('desktop_update_cancel'),
+    install: () => invokeCommand('desktop_update_install'),
+    cancel: () => invokeCommand('desktop_update_cancel'),
     reminder: (version: string, choice: 'later' | 'skip') => invokeHost<void>('desktop_update_reminder', { version, choice }),
-    openReleasePage: () => invokeHost<void>('desktop_update_release_page'),
+    openReleasePage: () => invokeCommand('desktop_update_release_page'),
     onFound: (listener: (version: string) => void) => onHostEvent<unknown>('desktop-update-found', value => { if (typeof value === 'string') listener(value) }),
     off: offHostEvent,
     observe(listener: (state: DesktopUpdateState) => void) {

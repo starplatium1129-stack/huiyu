@@ -9,51 +9,8 @@ use axum::{
     routing::post,
 };
 use base64::{Engine, engine::general_purpose::STANDARD};
-use hmac::{Hmac, Mac};
-use sha2::Sha256;
+use huiyu_channels::wechat::{Settings, Change, Message, tag, matches_tag};
 use std::net::SocketAddr;
-
-#[derive(Serialize, Deserialize)]
-struct Settings {
-    character: String,
-    enabled: bool,
-    drawing: bool,
-    token_hash: Option<String>,
-    pair_hash: Option<String>,
-    expires: u64,
-    owner: Option<(String, String)>,
-}
-
-impl Default for Settings {
-    fn default() -> Self {
-        Self {
-            character: "nene".into(),
-            enabled: false,
-            drawing: false,
-            token_hash: None,
-            pair_hash: None,
-            expires: 0,
-            owner: None,
-        }
-    }
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Change {
-    character: String,
-    enabled: bool,
-    drawing: bool,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct Message {
-    account: String,
-    peer: String,
-    id: String,
-    text: String,
-}
 
 pub(crate) fn router() -> Router<AppState> {
     Router::new().route(
@@ -299,16 +256,4 @@ fn settings_file(app: &AppState, storage: &Storage, principal: &str) -> PathBuf 
 }
 fn reset_turns(app: &AppState) {
     std::mem::take(&mut *app.channels.wechat_cancel.lock().unwrap()).cancel();
-}
-fn mac(value: &str) -> Hmac<Sha256> {
-    let mut mac = Hmac::<Sha256>::new_from_slice(b"huiyu-wechat-bridge").unwrap();
-    mac.update(value.as_bytes());
-    mac
-}
-fn tag(value: &str) -> String {
-    hex::encode(mac(value).finalize().into_bytes())
-}
-fn matches_tag(value: &str, tag: Option<&str>) -> bool {
-    tag.and_then(|tag| hex::decode(tag).ok())
-        .is_some_and(|tag| mac(value).verify_slice(&tag).is_ok())
 }

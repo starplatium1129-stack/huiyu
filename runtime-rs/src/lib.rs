@@ -9,23 +9,14 @@ mod companion_channels;
 mod control;
 mod desktop_tools;
 mod engine_manifest;
-mod execution;
-mod fast_trust;
 mod fixture;
-pub mod frame_operator;
-mod generation;
 mod guest_share;
 mod host;
 mod images;
 mod interrogate;
 mod maintenance;
-mod native_python;
-mod native_runners;
-mod onnx_runtime;
-mod python_extension;
 mod qq_extension;
 mod reference;
-mod sd_cpp_distribution;
 mod remote_content;
 mod security;
 mod speculative;
@@ -39,6 +30,12 @@ mod video;
 mod voice;
 mod workspace_http;
 
+use huiyu_inference::{
+    fast_trust, generation, native_python, native_runners, onnx_runtime, python_extension,
+    sd_cpp_distribution,
+};
+use huiyu_media::execution;
+pub use huiyu_media::frame_operator;
 use huiyu_core::{
     byte_buffer, collation, config, download_transport, error, extract_7z, file_identity, file_lock,
     file_paths, http_body, http_client, http_media, image_decode, native_images, processes,
@@ -161,7 +158,7 @@ pub(crate) fn router(state: AppState) -> Router {
         router = router.merge(voice::router(service.clone()));
     }
     if let Some(service) = &state.generation {
-        router = router.merge(generation::router(service.clone()));
+        router = router.merge(generation::router(service.clone(), state.host.clone()));
     }
     if let Some(service) = &state.live2d {
         router = router.merge(live2d::router(service.clone()).with_state(()));

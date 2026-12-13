@@ -30,8 +30,8 @@
 
 ## Reproduce locally
 
-Run `npm run typecheck`, `npm test`, and, in `runtime-rs`, `cargo test`.
-The isolated timing probes are `cargo test lorebook_microbenchmark -- --ignored --nocapture`
+Run `npm run typecheck`, `npm test`, and, in `runtime-rs`, `cargo test --workspace`.
+The isolated timing probes are `cargo test -p huiyu-chat lorebook_microbenchmark -- --ignored --nocapture`
 and `cargo test -p huiyu-catalog snapshot_microbenchmark -- --ignored --nocapture`.
 These are measurements, not CI timing assertions.
 

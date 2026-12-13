@@ -35,11 +35,9 @@ use tokio::{
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 const AUDIO_LIMIT: usize = 128 * 1024 * 1024;
-const EXECUTABLE_NAME: &str = if cfg!(windows) {
-    "huiyu-voxcpm2.exe"
-} else {
-    "huiyu-voxcpm2"
-};
+#[cfg(test)]
+use huiyu_inference::voxcpm::EXECUTABLE_NAME;
+use huiyu_inference::voxcpm::{disabled_by_env, discover_legacy_binary};
 
 struct InFlight {
     _voice: Arc<OwnedSemaphorePermit>,
@@ -89,34 +87,6 @@ impl From<&Settings> for NativeVoxPaths {
             stderr_log: settings.voxcpm_native_log.clone(),
         }
     }
-}
-
-fn disabled_by_env() -> bool {
-    env::var_os("AICS_VOXCPM_NATIVE").as_deref() == Some(OsStr::new("0"))
-}
-
-pub(crate) fn discover_legacy_binary(app_root: &Path, ai_root: &Path) -> Option<PathBuf> {
-    if disabled_by_env() {
-        return None;
-    }
-    if let Some(explicit) = env::var_os("AICS_VOXCPM_NATIVE_BIN") {
-        let p = PathBuf::from(explicit);
-        if p.is_file() {
-            return Some(p);
-        }
-        return None;
-    }
-    let candidates = [
-        ai_root
-            .join("Voice/runners/voxcpm-native")
-            .join(EXECUTABLE_NAME),
-        app_root.join("tools/voxcpm-native").join(EXECUTABLE_NAME),
-        app_root
-            .join("runtime/tmp/voxcpm-native")
-            .join(EXECUTABLE_NAME),
-        app_root.join("Engine").join(EXECUTABLE_NAME),
-    ];
-    candidates.into_iter().find(|p| p.is_file())
 }
 
 fn resolve_managed_runner(

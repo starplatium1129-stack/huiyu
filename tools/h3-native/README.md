@@ -69,7 +69,7 @@ $prompt = '参考图中的棕色头发的小女孩，保持发夹和花朵。白
 - 流式 MP4 命令行模式为 `huiyu-h3.exe --render-mp4 MODEL JOB DIR MiB FFMPEG [raw|capture] [auto|cuda|nvenc|cpu]`（`render.ps1` 默认使用，支持 `-Encoder`）。音频先解码常驻内存并通过本地命名管道送入 FFmpeg，LightVAE 窗口解码后直接在 CUDA 显存中转为 NV12 并通过 `nvEncodeAPI64.dll` 硬件编码 H.264，经内存管道由 FFmpeg `-c:v copy` 与 AAC 192k 同步封装为 `+faststart` MP4；无 NVENC 时自动经 NV12 内存管道回退至 CPU `libx264`。全程不在输出目录写入 `frames.rgb` 或 `audio.pcm`。开发诊断亦支持 `--encode MODEL OUTPUT_SAFETENSORS DIR W H FRAMES FFMPEG [auto|cuda|nvenc|cpu]`。
 - 桌面后台使用 `huiyu-h3.exe FFMPEG 0 --serve`（预算传 `0` 时按实时空闲显存自动保留 2560 MiB 余量，范围 2048–11264 MiB；可通过 `HUIYU_H3_VIDEO_ENCODER=auto|cuda|nvenc|cpu` 指定编码后端）。按任务 JSONL 发送阶段、四步进度、结果和就绪事件，支持宿主取消、`reclaim`/`unload` 回收与 `OUT_OF_MEMORY` 显存不足上报。保留文件锁和最近一次条件编码，任务间释放大块显存并在可用物理内存低于 3 GiB 时自动清理条件缓存。只有图像尺寸、顺序、预处理后像素和分词条件一致才复用相关编码。缓存不保存生成结果或随机流。宿主继续负责快照、进程树、超时、输出核验和任务发布。
 
-桌面正式集成通过 `runtime-rs/src/generation/native/ref2va_native.rs` 和 `scripts/lib/desktop-h3-distribution.ts` 接入：
+桌面正式集成通过 `runtime-rs/crates/huiyu-inference/src/generation/native/ref2va_native.rs` 和 `scripts/lib/desktop-h3-distribution.ts` 接入：
 
 - 扩展目录中的 `h3-native-runtime.json` 固定每个 CUDA 架构（`sm80`/`sm86`/`sm89`/`sm90`/`sm120`）可执行文件与可选 DLL 的尺寸、SHA-256 及 Brotli 压缩包哈希，支持原子解包安装和上一版本回滚（`active.json` / `previous.json`），进程存活期间持有 `FILE_SHARE_READ` 拒绝改写句柄。
 - 支持 1–9 张 PNG 参考图、320–1344 间 32 对齐的横竖方形画布，以及 73、124、243 帧四步 LightVAE 配方；不匹配的配方自动回落原 Python 适配器。设置 `AICS_H3_NATIVE=0` 可立即关闭原生路由。

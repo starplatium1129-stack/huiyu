@@ -7,7 +7,8 @@ mod native;
 mod payload;
 mod queue;
 mod speech;
-pub(crate) use speech::{SpeculativeVoiceRequest, is_pcm_wave, pcm_video_frames};
+use huiyu_chat::chat::stream::speculative_voice::{SpeculativeVoiceRequest, VoiceSink};
+pub(crate) use speech::{is_pcm_wave, pcm_video_frames};
 mod voxcpm;
 pub(crate) mod voxcpm_native;
 
@@ -42,9 +43,7 @@ pub(crate) struct ChannelSpeech<'a> {
     pub speed: Option<f64>,
 }
 
-pub(crate) fn is_kana(ch: char) -> bool {
-    matches!(ch, '\u{3041}'..='\u{3096}' | '\u{30A1}'..='\u{30F6}')
-}
+pub(crate) use huiyu_chat::chat::is_kana;
 
 impl VoiceService {
     pub fn new(config: &Config, shutdown: CancellationToken) -> Self {
@@ -92,14 +91,6 @@ impl VoiceService {
     }
     pub(crate) fn voxcpm_native_available(&self) -> bool {
         self.speech.voxcpm.native_available()
-    }
-    pub(crate) fn try_speculate_first_sentence(
-        &self,
-        req: SpeculativeVoiceRequest,
-        stream_cancel: CancellationToken,
-    ) {
-        self.speech
-            .try_speculate_first_sentence(req, stream_cancel);
     }
     pub(crate) fn cancel_speculative(&self, session_id: Option<&str>) {
         self.speech.cancel_speculative(session_id);
@@ -377,5 +368,20 @@ impl VoiceService {
             result = tokio::time::timeout_at(deadline, work) => result
                 .map_err(|_| ApiError::new(504, "VOICE_TIMEOUT", "语音合成超时，请稍后重试"))?,
         }
+    }
+}
+
+impl VoiceSink for VoiceService {
+    fn try_speculate_first_sentence(
+        &self,
+        req: SpeculativeVoiceRequest,
+        stream_cancel: CancellationToken,
+    ) {
+        self.speech
+            .try_speculate_first_sentence(req, stream_cancel);
+    }
+
+    fn cancel_speculative(&self, session_id: Option<&str>) {
+        VoiceService::cancel_speculative(self, session_id);
     }
 }

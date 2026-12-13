@@ -21,3 +21,7 @@ pub mod processes;
 pub mod search_semantics;
 pub mod scheduling;
 pub mod zip64;
+
+#[cfg(windows)]
+pub mod dpapi;
+pub mod speculative;
