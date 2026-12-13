@@ -1,3 +1,4 @@
+use super::aux_onnx::Auxiliary;
 use crate::{
     error::{ApiError, Result},
     onnx_runtime::{self, PinnedFile},
@@ -10,7 +11,7 @@ use tokio_util::sync::CancellationToken;
 
 const ID: &str = "manga-line-extraction-onnx";
 const GRAPH: &str = "manga-line-extraction/line-fp32.onnx";
-pub(super) type Cache = onnx_runtime::resident::Cache<(ort::session::Session, &'static str)>;
+pub(super) type Cache = onnx_runtime::resident::Cache<Auxiliary>;
 
 fn graph() -> &'static PinnedFile {
     onnx_runtime::auxiliary_model(ID)
@@ -42,25 +43,18 @@ pub(super) fn extract_pen_map(
     cancel: &CancellationToken,
 ) -> Result<(Vec<f32>, Value)> {
     let _verified = graph().verify(models_root, cancel)?;
-    let (padded_width, padded_height, pixels) = preprocess(image);
     onnx_runtime::stopped(cancel)?;
     if crate::fast_trust::strict() {
         cache.release();
     }
     let (pen, device) = cache.with(
         models_root,
-        || {
-            onnx_runtime::create_session(
-                models_root,
-                &models_root.join(GRAPH),
-                &graph().sha256,
-                onnx_runtime::ExecutionPreference::DirectMlThenCpu,
-                cancel,
-            )
-        },
-        |(session, device)| {
-            let pen = infer(session, image, padded_width, padded_height, pixels, cancel)?;
-            Ok((pen, *device))
+        || Auxiliary::load(models_root, graph(), cancel),
+        |session| {
+            let pen = session.infer(models_root, graph(), cancel, |session| {
+                infer(session, image, cancel)
+            })?;
+            Ok((pen, session.device))
         },
     )?;
     onnx_runtime::stopped(cancel)?;
@@ -75,18 +69,14 @@ pub(super) fn extract_pen_map(
 }
 
 fn infer(
-    session: &mut ort::session::Session,
+    session: &mut Auxiliary,
     image: &RgbImage,
-    padded_width: usize,
-    padded_height: usize,
-    pixels: Vec<f32>,
     cancel: &CancellationToken,
 ) -> Result<Vec<f32>> {
+    let (padded_width, padded_height, pixels) = preprocess(image);
     let input = Tensor::from_array(([1, 1, padded_height, padded_width], pixels))
         .map_err(onnx_runtime::ort_error)?;
-    let (options, _done) = onnx_runtime::run_options(cancel)?;
-    let result = session.run_with_options(ort::inputs!["image" => input], &options);
-    onnx_runtime::stopped(cancel)?;
+    let result = session.run(vec![("image", input.into_dyn())], "line", cancel)?;
     let invalid = || {
         ApiError::new(
             502,
@@ -94,10 +84,7 @@ fn infer(
             "MangaLine 返回的线稿尺寸或像素无效",
         )
     };
-    let result = result.map_err(onnx_runtime::ort_error)?;
     let (shape, values) = result
-        .get("line")
-        .ok_or_else(invalid)?
         .try_extract_tensor::<f32>()
         .map_err(onnx_runtime::ort_error)?;
     if &**shape != [1, 1, padded_height as i64, padded_width as i64]

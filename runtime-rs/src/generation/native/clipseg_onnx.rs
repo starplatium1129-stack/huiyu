@@ -1,5 +1,6 @@
-//! CPU CLIPSeg using the pinned ONNX export and local CLIP tokenizer files.
+//! CLIPSeg using the pinned ONNX export and local CLIP tokenizer files.
 //! The mask filters follow MASK_PROCESSING_LICENSE.txt, as in clipseg_mask.py.
+use super::aux_onnx::Auxiliary;
 use crate::{
     error::{ApiError, Result},
     onnx_runtime,
@@ -26,7 +27,7 @@ const CONTEXT: usize = 77;
 pub(super) type Cache = onnx_runtime::resident::Cache<Resident>;
 
 pub(super) struct Resident {
-    session: ort::session::Session,
+    pub(super) session: Auxiliary,
     tokenizer: Tokenizer,
 }
 
@@ -57,13 +58,26 @@ pub(crate) fn phrases(prompt: &str) -> Result<Vec<&str>> {
 }
 
 struct Tokenizer {
-    vocab: HashMap<String, i64>,
-    ranks: HashMap<(String, String), usize>,
-    bytes: [char; 256],
+    ids: Vec<i64>,
+    ranks: HashMap<[u32; 2], (usize, u32)>,
+    bytes: [[u32; 2]; 256],
 }
 
 impl Tokenizer {
     fn new(vocab: HashMap<String, i64>, merges: &str) -> Result<Self> {
+        // Intern intermediate pieces too. A partial vocabulary may only
+        // contain final words, so EOS cannot serve as a merge key.
+        let mut symbols = HashMap::new();
+        let mut ids = Vec::new();
+        let mut intern = |text: &str| {
+            if let Some(&symbol) = symbols.get(text) {
+                return symbol;
+            }
+            let symbol = ids.len() as u32;
+            symbols.insert(text.to_owned(), symbol);
+            ids.push(vocab.get(text).copied().unwrap_or(EOS));
+            symbol
+        };
         let mut ranks = HashMap::new();
         for (rank, line) in merges
             .lines()
@@ -74,7 +88,8 @@ impl Tokenizer {
             let mut pair = line.split_whitespace();
             match (pair.next(), pair.next(), pair.next()) {
                 (Some(left), Some(right), None) => {
-                    ranks.insert((left.to_owned(), right.to_owned()), rank);
+                    let key = [intern(left), intern(right)];
+                    ranks.insert(key, (rank, intern(&format!("{left}{right}"))));
                 }
                 _ => return Err(ApiError::invalid("CLIPSeg 分词合并表无效")),
             }
@@ -82,19 +97,19 @@ impl Tokenizer {
         let mut extension = 256;
         let bytes = std::array::from_fn(|byte| {
             let cp = byte as u32;
-            if (33..=126).contains(&cp) || (161..=172).contains(&cp) || (174..=255).contains(&cp) {
+            let c = if (33..=126).contains(&cp)
+                || (161..=172).contains(&cp)
+                || (174..=255).contains(&cp)
+            {
                 char::from_u32(cp).unwrap()
             } else {
                 let c = char::from_u32(extension).unwrap();
                 extension += 1;
                 c
-            }
+            };
+            [intern(&c.to_string()), intern(&format!("{c}</w>"))]
         });
-        Ok(Self {
-            vocab,
-            ranks,
-            bytes,
-        })
+        Ok(Self { ids, ranks, bytes })
     }
 
     fn encode(&self, text: &str) -> Result<Vec<i64>> {
@@ -111,41 +126,41 @@ impl Tokenizer {
             .collect::<String>()
             .to_lowercase();
         let mut ids = vec![BOS];
+        let mut pieces = Vec::new();
         for word in WORDS.find_iter(&normalized).map(|word| word.as_str()) {
             if word == "<|startoftext|>" || word == "<|endoftext|>" {
                 ids.push(if word == "<|startoftext|>" { BOS } else { EOS });
             } else {
-                let mut pieces: Vec<_> = word
-                    .bytes()
-                    .map(|byte| self.bytes[byte as usize].to_string())
-                    .collect();
-                pieces.last_mut().unwrap().push_str("</w>");
-                loop {
-                    let best = pieces
-                        .windows(2)
-                        .filter_map(|pair| {
-                            self.ranks
-                                .get(&(pair[0].clone(), pair[1].clone()))
-                                .map(|rank| (rank, pair))
-                        })
-                        .min_by_key(|(rank, _)| *rank)
-                        .map(|(_, pair)| (pair[0].clone(), pair[1].clone()));
-                    let Some((left, right)) = best else { break };
-                    let mut merged = Vec::with_capacity(pieces.len());
-                    let mut pieces_iter = pieces.into_iter().peekable();
-                    while let Some(mut piece) = pieces_iter.next() {
-                        if piece == left && pieces_iter.peek() == Some(&right) {
-                            piece.push_str(&pieces_iter.next().unwrap());
-                        }
-                        merged.push(piece);
-                    }
-                    pieces = merged;
-                }
-                ids.extend(
-                    pieces
-                        .iter()
-                        .map(|piece| self.vocab.get(piece).copied().unwrap_or(EOS)),
+                pieces.clear();
+                pieces.extend(
+                    word.bytes().enumerate().map(|(i, byte)| {
+                        self.bytes[byte as usize][usize::from(i + 1 == word.len())]
+                    }),
                 );
+                while let Some((_, pair, merged)) = pieces
+                    .windows(2)
+                    .filter_map(|p| {
+                        let pair = [p[0], p[1]];
+                        self.ranks
+                            .get(&pair)
+                            .map(|&(rank, merged)| (rank, pair, merged))
+                    })
+                    .min_by_key(|v| v.0)
+                {
+                    let (mut read, mut write) = (0, 0);
+                    while read < pieces.len() {
+                        if pieces[read..].starts_with(&pair) {
+                            pieces[write] = merged;
+                            read += 2;
+                        } else {
+                            pieces[write] = pieces[read];
+                            read += 1;
+                        }
+                        write += 1;
+                    }
+                    pieces.truncate(write);
+                }
+                ids.extend(pieces.iter().map(|&symbol| self.ids[symbol as usize]));
             }
             if ids.len() >= CONTEXT {
                 return Err(ApiError::invalid(
@@ -179,15 +194,38 @@ pub(super) fn generate_mask(
     if crate::fast_trust::strict() {
         cache.release();
     }
+    let graph = files
+        .iter()
+        .find(|file| file.path == GRAPH)
+        .expect("bundled CLIPSeg graph");
     cache.with(
         models_root,
-        || load(models_root, files, &leases, cancel),
-        |resident| infer(resident, image, &texts, threshold, grow, cancel),
+        || load(models_root, graph, files, &leases, cancel),
+        |resident| {
+            let tokens = texts
+                .iter()
+                .map(|phrase| resident.tokenizer.encode(phrase))
+                .collect::<Result<Vec<_>>>()?;
+            let average = resident
+                .session
+                .infer(models_root, graph, cancel, |session| {
+                    infer(session, image, &tokens, cancel)
+                })?;
+            logits_mask(
+                &average,
+                image.width(),
+                image.height(),
+                threshold,
+                grow,
+                cancel,
+            )
+        },
     )
 }
 
 fn load(
     root: &Path,
+    graph: &onnx_runtime::PinnedFile,
     files: &[onnx_runtime::PinnedFile],
     leases: &[onnx_runtime::FileLease],
     cancel: &CancellationToken,
@@ -205,42 +243,32 @@ fn load(
         vocab.ok_or_else(|| ApiError::invalid("缺少 CLIPSeg 词表"))?,
         &merges,
     )?;
-    let graph = files
-        .iter()
-        .find(|file| file.path == GRAPH)
-        .expect("bundled CLIPSeg graph");
-    let (session, _) =
-        onnx_runtime::create_session(
-            root,
-            &root.join(GRAPH),
-            &graph.sha256,
-            onnx_runtime::ExecutionPreference::CpuOnly,
-            cancel,
-        )?;
+    let session = Auxiliary::load(root, graph, cancel)?;
     Ok(Resident { session, tokenizer })
 }
 
 fn infer(
-    resident: &mut Resident,
+    session: &mut Auxiliary,
     image: &DynamicImage,
-    texts: &[&str],
-    threshold: f64,
-    grow: u32,
+    tokens: &[Vec<i64>],
     cancel: &CancellationToken,
-) -> Result<GrayImage> {
-    let tokens = texts
-        .iter()
-        .map(|phrase| resident.tokenizer.encode(phrase))
-        .collect::<Result<Vec<_>>>()?;
+) -> Result<Vec<f32>> {
     let pixels = preprocess(image);
     onnx_runtime::stopped(cancel)?;
     let mut average = vec![0.0; AREA];
     let length = tokens.iter().map(Vec::len).max().unwrap();
     for batch in tokens.chunks(4) {
-        let count = batch.len();
+        // The pinned decoder uses Squeeze without axes. For a singleton
+        // DirectML also drops the batch axis, conflicting with rank-3 logits.
+        // Duplicate that row and ignore its output in the reduction.
+        let count = if session.device == "directml" {
+            batch.len().max(2)
+        } else {
+            batch.len()
+        };
         let mut ids = vec![EOS; count * length];
         let mut attention = vec![0i64; count * length];
-        for (row, phrase) in batch.iter().enumerate() {
+        for (row, phrase) in batch.iter().cycle().take(count).enumerate() {
             let used = row * length..row * length + phrase.len();
             ids[used.clone()].copy_from_slice(phrase);
             attention[used].fill(1);
@@ -250,18 +278,16 @@ fn infer(
             Tensor::from_array(([count, length], attention)).map_err(onnx_runtime::ort_error)?;
         let pixels = Tensor::from_array(([count, 3, SIDE, SIDE], pixels.repeat(count)))
             .map_err(onnx_runtime::ort_error)?;
-        let (options, _done) = onnx_runtime::run_options(cancel)?;
-        let output = resident.session.run_with_options(
-            ort::inputs![
-                "input_ids" => ids, "attention_mask" => attention, "pixel_values" => pixels,
+        let output = session.run(
+            vec![
+                ("input_ids", ids.into_dyn()),
+                ("attention_mask", attention.into_dyn()),
+                ("pixel_values", pixels.into_dyn()),
             ],
-            &options,
-        );
-        onnx_runtime::stopped(cancel)?;
-        let output = output.map_err(onnx_runtime::ort_error)?;
+            "logits",
+            cancel,
+        )?;
         let (shape, logits) = output
-            .get("logits")
-            .ok_or_else(invalid_logits)?
             .try_extract_tensor::<f32>()
             .map_err(onnx_runtime::ort_error)?;
         if (&**shape != [count as i64, SIDE as i64, SIDE as i64]
@@ -270,7 +296,7 @@ fn infer(
         {
             return Err(invalid_logits());
         }
-        for row in logits.chunks_exact(AREA) {
+        for row in logits.chunks_exact(AREA).take(batch.len()) {
             for (sum, value) in average.iter_mut().zip(row) {
                 *sum += value;
             }
@@ -279,14 +305,7 @@ fn infer(
     for logit in &mut average {
         *logit /= tokens.len() as f32;
     }
-    logits_mask(
-        &average,
-        image.width(),
-        image.height(),
-        threshold,
-        grow,
-        cancel,
-    )
+    Ok(average)
 }
 
 fn preprocess(image: &DynamicImage) -> Vec<f32> {

@@ -787,22 +787,47 @@ fn print_screen(cover: &[f32], size: Size, pitch: f64) -> Vec<bool> {
         .collect();
     let xs = linear_axis(size.w);
     let ys = linear_axis(size.h);
+    let sample = |x: usize, y: usize| {
+        let mut hits = 0;
+        for sub_y in y * 3..(y + 1) * 3 {
+            let (top, bottom, fy) = ys[sub_y];
+            let top = &cover[top * size.w..][..size.w];
+            let bottom = &cover[bottom * size.w..][..size.w];
+            for sub_x in x * 3..(x + 1) * 3 {
+                let (left, right, fx) = xs[sub_x];
+                let a = top[left] * (1.0 - fx) + top[right] * fx;
+                let b = bottom[left] * (1.0 - fx) + bottom[right] * fx;
+                let spot = 0.5 + neg_half_cos_y[sub_y] * cos_x[sub_x];
+                hits += u8::from(spot < a * (1.0 - fy) + b * fy);
+            }
+        }
+        hits >= 5
+    };
+    #[cfg(windows)]
+    if super::postprocess::eligible(size.w, size.h) {
+        let mut params = vec![size.w as u32, size.h as u32];
+        for (&(index, _, weight), cosine) in xs
+            .iter()
+            .chain(&ys)
+            .zip(cos_x.iter().chain(&neg_half_cos_y))
+        {
+            params.extend([index as u32, weight.to_bits(), cosine.to_bits()]);
+        }
+        if let Some(result) = super::postprocess::screen(cover, &params) {
+            return result
+                .into_iter()
+                .enumerate()
+                .map(|(i, hit)| match hit {
+                    0 => false,
+                    1 => true,
+                    _ => sample(i % size.w, i / size.w),
+                })
+                .collect();
+        }
+    }
     size.rows(false, |y, row| {
         for (x, pixel) in row.iter_mut().enumerate() {
-            let mut hits = 0;
-            for sub_y in y * 3..(y + 1) * 3 {
-                let (top, bottom, fy) = ys[sub_y];
-                let top = &cover[top * size.w..][..size.w];
-                let bottom = &cover[bottom * size.w..][..size.w];
-                for sub_x in x * 3..(x + 1) * 3 {
-                    let (left, right, fx) = xs[sub_x];
-                    let a = top[left] * (1.0 - fx) + top[right] * fx;
-                    let b = bottom[left] * (1.0 - fx) + bottom[right] * fx;
-                    let spot = 0.5 + neg_half_cos_y[sub_y] * cos_x[sub_x];
-                    hits += u8::from(spot < a * (1.0 - fy) + b * fy);
-                }
-            }
-            *pixel = hits >= 5;
+            *pixel = sample(x, y);
         }
     })
 }

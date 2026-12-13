@@ -38,7 +38,7 @@
       "family": "anima",
       "directory": "models",
       "path": "clipseg-rd64-refined-onnx",
-      "description": "Anima 原生局部重绘的免 Python 文字自动蒙版（Xenova/clipseg-rd64-refined FP32 ONNX），配合轻量 ONNX Runtime 在 CPU 本地运行。",
+      "description": "Anima 原生局部重绘的免 Python 文字自动蒙版（Xenova/clipseg-rd64-refined FP32 ONNX），优先使用 DirectML 在本地运行，不可用时自动切换到 CPU。",
       "licenseUrl": "https://huggingface.co/CIDAS/clipseg-rd64-refined/blob/999e0328d9e10b484360c477313983f9afdd7050/README.md",
       "sourceUrl": "https://huggingface.co/Xenova/clipseg-rd64-refined/tree/924dc94f85f58739f353f94258b33bc47eae4862",
       "revision": "924dc94f85f58739f353f94258b33bc47eae4862",

@@ -80,6 +80,15 @@ pub(super) fn sharpen(
     if cancel.is_cancelled() {
         return Err(closed());
     }
+    #[cfg(windows)]
+    if let Some(output) =
+        super::super::postprocess::sharpen(pixels, width, height, channels, strength)
+    {
+        if cancel.is_cancelled() {
+            return Err(closed());
+        }
+        return Ok(output);
+    }
     let mut output = pixels.to_vec();
     let limits = &*LOBE_LIMIT;
     let stride = width * channels;

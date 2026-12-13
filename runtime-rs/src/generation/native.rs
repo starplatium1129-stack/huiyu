@@ -1,4 +1,5 @@
 mod shared_frames;
+mod aux_onnx;
 pub(crate) mod adapters;
 pub(crate) mod clipseg_onnx;
 mod config;
@@ -9,6 +10,8 @@ use output::input;
 mod model_layout;
 pub(crate) mod manga_line_onnx;
 mod manga_screen_rs;
+#[cfg(windows)]
+mod postprocess;
 pub(crate) use input::InputFile;
 use input::RunFiles;
 pub(crate) use model_layout::model_issue;
@@ -124,7 +127,8 @@ impl Engine {
     }
 
     fn auxiliary_gpu_in_use(&self) -> bool {
-        self.manga_line.active_or_resident(|(_, device)| *device == "directml")
+        self.manga_line.active_or_resident(|model| model.device == "directml")
+            || self.clipseg.active_or_resident(|model| model.session.device == "directml")
             || sd_cpp::upscaler_resident()
     }
 
