@@ -26,12 +26,12 @@ function stopReveal() {
   delete document.documentElement.dataset.themeReveal
 }
 
-function canReveal() {
+function canReveal(allowInsideDialog = false) {
   return !prefersReducedMotion() && !document.hidden &&
     !document.documentElement.classList.contains('companion-desktop') &&
     !window.matchMedia('(forced-colors: active)').matches &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !document.querySelector('dialog[open]') &&
+    (allowInsideDialog || !document.querySelector('dialog[open]')) &&
     Boolean(document.querySelector('#app[data-v-app]')) &&
     typeof document.startViewTransition === 'function'
 }
@@ -161,6 +161,73 @@ function setTheme(value: Theme, origin?: HTMLElement) {
     }).catch(() => { if (reveal === current) interrupt() })
     void transition.finished.then(interrupt, interrupt)
   } catch { interrupt() }
+}
+
+/** Run a circular View Transition reveal from an explicit pointer origin (style/palette switch). */
+export function runThemeReveal(origin: HTMLElement | null | undefined, commit: () => void | Promise<void>) {
+  const allowInsideDialog = Boolean(origin?.closest('dialog[open]'))
+  if (!origin?.isConnected || !canReveal(allowInsideDialog)) {
+    void commit()
+    return
+  }
+  stopReveal()
+  const rect = origin.getBoundingClientRect()
+  const x = rect.left + rect.width / 2
+  const y = rect.top + rect.height / 2
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  const root = document.documentElement
+  const style = getComputedStyle(root)
+  const duration = cssTimeToMilliseconds(style.getPropertyValue('--motion-theme-reveal'))
+  const easing = style.getPropertyValue('--ease-theme-reveal').trim()
+  if (!Number.isFinite(duration) || duration <= 0) {
+    void commit()
+    return
+  }
+  const circle = (size: number) => `circle(${size}px at ${x}px ${y}px)`
+  const interrupt = () => { if (reveal === current) stopReveal() }
+  const onPointerDown = () => interrupt()
+  const onMotion = () => { if (!canReveal(allowInsideDialog)) interrupt() }
+  const releaseMotion = listenMotionChanges(onMotion)
+  document.addEventListener('pointerdown', onPointerDown, true)
+  document.addEventListener('keydown', interrupt, true)
+  document.addEventListener('scroll', interrupt, true)
+  window.addEventListener('resize', interrupt)
+  window.addEventListener('pagehide', interrupt)
+  window.addEventListener('popstate', interrupt)
+  const current: ThemeReveal = {
+    target: requestedTheme,
+    origin,
+    retarget: interrupt,
+    release: () => {
+      releaseMotion()
+      document.removeEventListener('pointerdown', onPointerDown, true)
+      document.removeEventListener('keydown', interrupt, true)
+      document.removeEventListener('scroll', interrupt, true)
+      window.removeEventListener('resize', interrupt)
+      window.removeEventListener('pagehide', interrupt)
+      window.removeEventListener('popstate', interrupt)
+    },
+  }
+  reveal = current
+  root.dataset.themeReveal = ''
+  try {
+    const transition = current.transition = document.startViewTransition(async () => {
+      await commit()
+      await nextTick()
+    })
+    void transition.ready.then(() => {
+      if (reveal !== current) return
+      current.animation = root.animate(
+        { clipPath: [circle(0), circle(radius)] },
+        { duration, easing, fill: 'both', pseudoElement: '::view-transition-new(root)' },
+      )
+      void current.animation.finished.then(interrupt, interrupt)
+    }).catch(() => { if (reveal === current) interrupt() })
+    void transition.finished.then(interrupt, interrupt)
+  } catch {
+    interrupt()
+    void commit()
+  }
 }
 
 export function useTheme() {

@@ -71,6 +71,11 @@
   --font-serif:var(--font-display);
   --success-text:#b9e69e; --warning-text:#ffe29a; --danger-text:#ffc0b7; --info-text:#badfff;
   --desktop-titlebar-text:var(--text-secondary);
+  --pixel-step-hop:steps(2,end);
+  --pixel-step-fast:steps(3,end);
+  --pixel-step:steps(5,end);
+  --spark-pixel-a:var(--natsume-amber);
+  --spark-pixel-b:var(--accent);
 }
 :root[data-theme-style='terraria'][data-theme='light'] {
   --ink-base:#111a23;
@@ -103,4 +108,6 @@
   --terraria-soil:#916c42;
   --glass-highlight:rgba(255,255,235,.65);
   --success-text:#285c27; --warning-text:#79500e; --danger-text:#983536; --info-text:#25557d;
+  --spark-pixel-a:var(--terraria-grass);
+  --spark-pixel-b:var(--editorial-gold);
 }

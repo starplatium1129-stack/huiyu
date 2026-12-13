@@ -29,7 +29,7 @@
           <span class="tw:sr-only">{{ spot.label }}</span>
         </button>
       </div>
-      <div v-if="speech" class="camp-speech-bubble" role="status" aria-live="polite">
+      <div v-if="speech" :key="`${speech.speaker}:${speech.text}`" class="camp-speech-bubble" role="status" aria-live="polite">
         <span class="camp-speech-speaker">{{ speech.speaker }}</span>
         <span class="camp-speech-text">{{ speech.text }}</span>
       </div>

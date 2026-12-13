@@ -2,9 +2,9 @@
   <div v-if="section === 'appearance'" v-content-motion:up="section" class="appearance-fields">
     <fieldset class="appearance-choice-field">
       <legend>界面风格</legend>
-      <RadioGroupRoot v-model="selectedStyle" class="appearance-style-choices" aria-label="界面风格">
+      <RadioGroupRoot v-model="selectedStyle" class="appearance-style-choices" aria-label="界面风格" @keydown="pendingOrigin = null">
         <RadioGroupItem v-for="choice in styleChoices" :key="choice.value" :value="choice.value" :data-value="choice.value"
-          @focus="selectedStyle = choice.value">
+          @pointerdown="captureOrigin" @focus="selectedStyle = choice.value">
           <span class="appearance-style-preview" :class="choice.value" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="appearance-style-label"><strong>{{ choice.label }}</strong><ArchiveIcon v-if="selectedStyle === choice.value" name="success" /></span>
         </RadioGroupItem>
@@ -25,10 +25,10 @@
     </fieldset>
     <fieldset v-if="themeStyle === 'atelier'" class="appearance-choice-field">
       <legend>画室配色</legend>
-      <RadioGroupRoot v-model="selectedPalette" class="appearance-segments studio-segments" data-segment-keyboard="managed" aria-label="画室配色">
+      <RadioGroupRoot v-model="selectedPalette" class="appearance-segments studio-segments" data-segment-keyboard="managed" aria-label="画室配色" @keydown="pendingOrigin = null">
         <AnimatedSelection />
         <RadioGroupItem v-for="choice in paletteChoices" :key="choice.value" :value="choice.value"
-          :data-value="choice.value" @focus="selectedPalette = choice.value">{{ choice.label }}</RadioGroupItem>
+          :data-value="choice.value" @pointerdown="captureOrigin" @focus="selectedPalette = choice.value">{{ choice.label }}</RadioGroupItem>
       </RadioGroupRoot>
     </fieldset>
     <fieldset class="appearance-choice-field">
@@ -95,8 +95,17 @@ const selectedTheme = computed({
   get: () => themeStyle.value !== 'terraria' && themeMode.value === 'daylight' ? 'system' : themeMode.value,
   set: setThemeMode,
 })
-const selectedStyle = computed({ get: () => themeStyle.value, set: setThemeStyle })
-const selectedPalette = computed({ get: () => themePalette.value, set: setThemePalette })
+let pendingOrigin: HTMLElement | null = null
+function captureOrigin(event: PointerEvent) {
+  pendingOrigin = event.pointerType === 'mouse' && event.currentTarget instanceof HTMLElement ? event.currentTarget : null
+}
+function consumeOrigin() {
+  const origin = pendingOrigin
+  pendingOrigin = null
+  return origin
+}
+const selectedStyle = computed({ get: () => themeStyle.value, set: value => setThemeStyle(value, consumeOrigin()) })
+const selectedPalette = computed({ get: () => themePalette.value, set: value => setThemePalette(value, consumeOrigin()) })
 const selectedMotion = computed({ get: () => motionMode.value, set: setMotionMode })
 const { available: zoomAvailable, zoom, error: zoomError, setZoom } = useDesktopZoom()
 const zoomId = useId()

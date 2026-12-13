@@ -292,15 +292,8 @@
 @media (forced-colors:active) {
   :root[data-theme-style="manga"] body .video-studio .video-queue-empty { background:Canvas; color:CanvasText; }
 }
-
-@keyframes manga-spark {
-  0% { transform:translate(-50%,-50%) scale(.42) rotate(-14deg); opacity:0; }
-  20%, 32% { transform:translate(-50%,-50%) scale(.88) rotate(-4deg); opacity:1; }
-  100% { transform:translate(-50%,-50%) scale(1.08) rotate(5deg); opacity:0; }
-}
-.manga-ink-spark { display:none; }
-:root[data-theme-style="manga"][data-reduced-motion="false"] .manga-ink-spark {
-  position:fixed; display:block; width:86px; height:86px; pointer-events:none;
-  z-index:var(--z-toast); color:var(--accent); filter:drop-shadow(1px 1px var(--m-paper));
-  animation:manga-spark .36s var(--ease-out) both;
+:root[data-theme-style="manga"] .studio-dialog {
+  border:2px solid var(--m-ink);
+  border-radius:6px;
+  box-shadow:var(--m-shadow);
 }

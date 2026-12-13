@@ -5,7 +5,7 @@ import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPrefere
 import { markUiFluidityForPath } from '@/utils/uiFluidityMeasurement'
 
 const MAX_STAGGER_SURFACES = 4
-const ENTER_OFFSET_X = 10
+const ENTER_OFFSET_X = 16
 const ENTER_OFFSET_Y = 8
 /** Critically-damped route arrival frequency (Hz): crisp desktop glide without bouncing text. */
 const ROUTE_SPRING_FREQUENCY = 2.8
@@ -170,30 +170,60 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
       return
     }
 
-    const fadeDuration = Math.round(ROUTE_DURATION * (isShell ? 0.48 : 0.35))
+    const themeStyle = document.documentElement.dataset.themeStyle || 'atelier'
+    const terraria = themeStyle === 'terraria'
+    const manga = themeStyle === 'manga'
+    const fadeDuration = Math.round(ROUTE_DURATION * (isShell ? 0.48 : terraria ? 0.28 : 0.35))
     // Keep outer route/shell animation to opacity only so sticky chrome and fixed tools retain viewport context.
     effects.push(outerTarget.animate(
       [{ opacity: 0 }, { opacity: 1 }],
-      { duration: fadeDuration, easing: ROUTE_EASING, fill: 'both' },
+      { duration: fadeDuration, easing: terraria ? 'steps(4, end)' : ROUTE_EASING, fill: 'both' },
     ))
 
     const surfaces = (!isPageRoot && surfaceContainer) ? collectArrivalSurfaces(surfaceContainer) : []
     if (surfaces.length) {
       const { samples, duration: springDuration } = routeArrivalCurve()
-      const travelDuration = Math.min(springDuration, Math.round(ROUTE_DURATION * 0.58))
-      const manga = document.documentElement.dataset.themeStyle === 'manga'
+      const travelDuration = terraria ? 210 : Math.min(springDuration, Math.round(ROUTE_DURATION * (manga ? 0.58 : 0.64)))
       const horizontal = !isControlPage && relation.axis === 'horizontal' && relation.direction !== 0
       for (let index = 0; index < surfaces.length; index++) {
         const surface = surfaces[index]!
-        // A shallow diagonal stagger recalls the slanted gutters on the cover.
+        if (terraria) {
+          // 12-FPS pixel cadence: quantized integer pixel steps keep retro borders razor sharp.
+          const startX = horizontal ? relation.direction * 18 : 0
+          const startY = horizontal ? 0 : (relation.direction < 0 ? -12 : 14) + index * 4
+          effects.push(surface.animate(
+            [
+              { translate: `${startX}px ${startY}px`, opacity: 0.45 },
+              { translate: '0px 0px', opacity: 1 },
+            ],
+            {
+              duration: travelDuration,
+              delay: index * 34,
+              fill: 'both',
+              easing: 'steps(5, end)',
+            },
+          ))
+          continue
+        }
+        // Manga keeps slanted comic gutters; Atelier glides like turning an illustrated folio.
         const startX = horizontal ? relation.direction * (manga ? 22 : ENTER_OFFSET_X) : manga ? 6 : 0
-        const startY = horizontal ? (manga ? 4 + index * 2 : 0) : (relation.direction < 0 ? -8 : ENTER_OFFSET_Y) + index * 2
-        const frames = samples.map(progress => ({
-          translate: `${((1 - progress) * startX).toFixed(2)}px ${((1 - progress) * startY).toFixed(2)}px`,
-        }))
+        const startY = horizontal
+          ? (manga ? 4 + index * 2 : 3 + index * 2)
+          : (relation.direction < 0 ? (manga ? -8 : -12) : (manga ? ENTER_OFFSET_Y : 14)) + index * (manga ? 2 : 4)
+        const frames = samples.map(progress => {
+          const remaining = 1 - progress
+          const frame: Keyframe = {
+            translate: `${(remaining * startX).toFixed(2)}px ${(remaining * startY).toFixed(2)}px`,
+          }
+          if (!manga) {
+            const s = 0.988 + 0.012 * progress
+            frame.scale = `${s.toFixed(4)}`
+          }
+          return frame
+        })
         effects.push(surface.animate(frames, {
           duration: travelDuration,
-          delay: index * (manga ? 22 : 12),
+          delay: index * (manga ? 22 : 24),
           fill: 'both',
           easing: 'linear',
         }))

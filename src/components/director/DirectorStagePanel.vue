@@ -126,6 +126,21 @@
           @animationend.self="resultArriving = false"
           @animationcancel.self="resultArriving = false"
         />
+        <span
+          v-if="resultArriving && themeStyle === 'atelier'"
+          class="anime-cel-sheen anime-cel-sheen--overlay result-arrival-sheen"
+          aria-hidden="true"
+        />
+        <span
+          v-else-if="resultArriving && themeStyle === 'manga'"
+          class="fx-focus-lines is-bursting result-arrival-focus"
+          aria-hidden="true"
+        />
+        <span
+          v-else-if="resultArriving && themeStyle === 'terraria'"
+          class="result-arrival-pixel-glint"
+          aria-hidden="true"
+        />
         </div>
       </div>
     </div>

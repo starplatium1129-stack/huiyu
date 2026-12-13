@@ -9,6 +9,10 @@
   --folio-title:clamp(1.55rem,1.72vw,2.2rem);
   --folio-label:max(.925rem,var(--fs-label));
   --folio-ease:cubic-bezier(.22,.78,.18,1);
+  --atelier-reveal:cubic-bezier(.16,1,.3,1);
+  --atelier-pop:cubic-bezier(.28,1.32,.52,1);
+  --spark-accent:var(--editorial-gold);
+  &[data-theme-palette="yozakura"] { --spark-accent:var(--accent-violet); }
   --folio-paper:linear-gradient(120deg,var(--folio-tint),var(--bg-surface) 65%);
   --folio-halo:radial-gradient(ellipse at 14% 0%,var(--accent-soft),transparent 58%);
   & .page-root { background:var(--folio-halo) top / 100% 55vh no-repeat; }
@@ -255,31 +259,133 @@
   & .appearance-dialog .appearance-choice-field legend { font-size:var(--folio-label); color:var(--text-primary); }
 }
 
-/* One-shot transitions only. The active page remains interactive throughout. */
+/* One-shot editorial choreography. The active page remains interactive throughout. */
 @keyframes atelier-unfold {
-  from { opacity:0; transform:translateY(8px); }
-  to { opacity:1; transform:translateY(0); }
+  from { opacity:0; transform:translateY(10px) scale(.985); }
+  to { opacity:1; transform:none; }
+}
+@keyframes atelier-folio-rise {
+  from { opacity:0; transform:translateY(14px) scale(.985); }
+  to { opacity:1; transform:none; }
+}
+@keyframes atelier-editorial-in {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:none; }
 }
 @keyframes atelier-draw-line {
-  from { transform:scaleX(0); }
-  to { transform:scaleX(1); }
+  from { transform:scaleX(.02); opacity:.2; }
+  to { transform:scaleX(1); opacity:1; }
+}
+@keyframes atelier-star-glint {
+  0% { opacity:0; transform:rotate(-36deg) scale(.35); }
+  62% { opacity:1; transform:rotate(8deg) scale(1.14); }
+  100% { opacity:1; transform:none; }
+}
+@keyframes atelier-muse-select {
+  0% { transform:scale(.86) rotate(-8deg); }
+  58% { transform:scale(1.08) rotate(3deg); }
+  100% { transform:none; }
+}
+@keyframes atelier-icon-pop {
+  0% { transform:scale(.82) translateY(2px); }
+  62% { transform:scale(1.12) translateY(-1px); }
+  100% { transform:none; }
+}
+@keyframes atelier-cta-sheen {
+  0% { opacity:0; transform:translate3d(-115%,0,0) skewX(-18deg); }
+  24% { opacity:.62; }
+  74% { opacity:.38; }
+  100% { opacity:0; transform:translate3d(115%,0,0) skewX(-18deg); }
 }
 :root[data-theme-style=atelier][data-reduced-motion=false] {
-  & .atelier-signature span { transform-origin:left; animation:atelier-draw-line .54s var(--folio-ease) .12s backwards; }
-  & .hero-muses button img, & .nav-links > a .archive-icon, & .appearance-style-preview,
-  & .control-feature .control-forward-icon { transition:transform .32s var(--folio-ease); }
-  & .chat-empty .room-starter, & .stage-idle-guide .stage-quick-actions,
-  & .gallery-refinement .gallery-active-filters, & .workbench-presets .workbench-preset {
-    animation:atelier-unfold .29s var(--folio-ease) backwards;
+  /* Hero folio opening */
+  & .atelier-signature { animation:atelier-folio-rise .46s var(--atelier-reveal) backwards; }
+  & .atelier-signature .archive-icon { animation:atelier-star-glint .52s var(--atelier-pop) .06s backwards; }
+  & .atelier-signature span { transform-origin:left; animation:atelier-draw-line .58s var(--atelier-reveal) .14s backwards; }
+  & .home-hero .hero-title { animation:atelier-editorial-in .52s var(--atelier-reveal) .07s backwards; }
+  & .home-hero .ctas { animation:atelier-folio-rise .46s var(--atelier-reveal) .14s backwards; }
+  & .home-hero .continue-hint { animation:atelier-folio-rise .42s var(--atelier-reveal) .18s backwards; }
+  & .home-hero .hero-muses { animation:atelier-folio-rise .46s var(--atelier-reveal) .22s backwards; }
+  & .hero-muses button[aria-pressed=true] img { animation:atelier-muse-select .42s var(--atelier-pop) both; }
+  & .hero-muse-sheen { --cel-sheen-duration:540ms; }
+  &[data-theme-palette="yozakura"] .hero-muse-sheen { --on-art-sheen:color-mix(in srgb,var(--accent-violet) 42%,white); }
+
+  /* Home chapters & archive band staggered unveil */
+  & .atelier-entries > *,
+  & .tools-grid > * { animation:atelier-folio-rise .48s var(--atelier-reveal) backwards; }
+  & .atelier-entries > :nth-child(2), & .tools-grid > :nth-child(2) { animation-delay:48ms; }
+  & .atelier-entries > :nth-child(3), & .tools-grid > :nth-child(3) { animation-delay:96ms; }
+  & .atelier-entries > :nth-child(4), & .tools-grid > :nth-child(4) { animation-delay:144ms; }
+  & .atelier-entries > :nth-child(5) { animation-delay:192ms; }
+
+  /* Drawing stage & conversation room choreography */
+  & .pb .stage-idle-guide .atelier-canvas-illustration {
+    animation:atelier-folio-rise .52s var(--atelier-reveal) backwards;
+    transition:transform .48s var(--atelier-reveal),opacity var(--motion-surface) var(--ease-out);
   }
-  & :is(.chat-starters,.workbench-presets) > :nth-child(2) { animation-delay:40ms; }
-  & :is(.chat-starters,.workbench-presets) > :nth-child(3) { animation-delay:75ms; }
+  & .pb .stage-idle-guide .stage-placeholder-title { animation:atelier-folio-rise .44s var(--atelier-reveal) .06s backwards; }
+  & .pb .stage-idle-guide .stage-character-quote { animation:atelier-folio-rise .44s var(--atelier-reveal) .11s backwards; }
+  & .pb .stage-idle-guide .stage-quick-actions { animation:atelier-unfold .42s var(--atelier-reveal) .16s backwards; }
+  & .room-surface .chat-empty-greeting { animation:atelier-folio-rise .44s var(--atelier-reveal) backwards; }
+  & .chat-empty .room-starter,
+  & .gallery-refinement .gallery-active-filters,
+  & .workbench-presets .workbench-preset,
+  & .control-feature-grid .control-feature {
+    animation:atelier-unfold .36s var(--atelier-reveal) backwards;
+  }
+  & :is(.chat-starters,.workbench-presets,.control-feature-grid) > :nth-child(2) { animation-delay:45ms; }
+  & :is(.chat-starters,.workbench-presets,.control-feature-grid) > :nth-child(3) { animation-delay:90ms; }
+  & :is(.chat-starters,.workbench-presets,.control-feature-grid) > :nth-child(4) { animation-delay:135ms; }
+
+  /* Active nav icon pop & smooth silk transitions */
+  & .nav-links > a.active .archive-icon { animation:atelier-icon-pop .4s var(--atelier-pop) both; }
+  & .hero-muses button img,
+  & .nav-links > a .archive-icon,
+  & .appearance-style-preview,
+  & .control-feature,
+  & .control-feature .control-forward-icon,
+  & .room-starter,
+  & .room-starter-arrow,
+  & .scenario-card,
+  & .mood-card,
+  & .style-mood-card,
+  & .album-card {
+    transition:transform .38s var(--atelier-reveal);
+  }
+
+  /* Primary CTA cel-sheen sweep on hover (excludes loading spinner ::after) */
+  & :is(.page-main,.control-page) .btn-primary:not(:disabled,[aria-disabled=true],[data-loading],[aria-busy=true]) {
+    overflow:hidden;
+  }
+  & :is(.page-main,.control-page) .btn-primary:not(:disabled,[aria-disabled=true],[data-loading],[aria-busy=true])::after {
+    content:'';
+    position:absolute;
+    inset:-20% -35%;
+    pointer-events:none;
+    background:linear-gradient(108deg,transparent 34%,color-mix(in srgb,var(--on-art-sheen) 52%,transparent) 48%,var(--on-art-sheen) 52%,transparent 66%);
+    opacity:0;
+    transform:translate3d(-115%,0,0) skewX(-18deg);
+  }
+  &[data-theme-palette="yozakura"] :is(.page-main,.control-page) .btn-primary:not(:disabled,[aria-disabled=true],[data-loading],[aria-busy=true])::after {
+    background:linear-gradient(108deg,transparent 34%,color-mix(in srgb,var(--accent-violet) 38%,var(--on-art-sheen)) 50%,transparent 66%);
+  }
+
   @media(hover:hover) and (pointer:fine) {
-    & .nav-links > a:hover .archive-icon { transform:translateY(-2px); }
-    & .hero-muses button:hover img { transform:translateY(-2px) rotate(-6deg); }
-    & .hero-muses button:active img { transform:scale(.95); }
-    & .appearance-style-choices button:hover .appearance-style-preview { transform:translateY(-2px); }
-    & .control-feature:hover .control-forward-icon { transform:translateX(3px) rotate(-90deg); }
+    & :is(.page-main,.control-page) .btn-primary:not(:disabled,[aria-disabled=true],[data-loading],[aria-busy=true]):hover::after {
+      animation:atelier-cta-sheen .62s var(--atelier-reveal) both;
+    }
+    & .nav-links > a:hover .archive-icon { transform:translateY(-2px) scale(1.1) rotate(-4deg); }
+    & .hero-muses button:hover img { transform:translateY(-2px) scale(1.06) rotate(-7deg); }
+    & .hero-muses button:active img { transform:scale(.94); }
+    & .pb .stage-idle-guide:hover .atelier-canvas-illustration { transform:translateY(-5px) scale(1.024); }
+    & .room-starter:hover { transform:translateX(4px); }
+    & .room-starter:hover .room-starter-arrow { transform:translateX(4px) rotate(-90deg); }
+    & .appearance-style-choices button:hover .appearance-style-preview { transform:translateY(-3px) scale(1.025); }
+    & .control-feature:hover { transform:translateY(-3px); }
+    & .control-feature:hover .control-forward-icon { transform:translateX(4px) rotate(-90deg); }
+    & .home-page :is(.recent-card,.pop-card-mini):hover { transform:translateY(-4px); }
+    & .home-page .recent-card:hover .recent-cover img { transform:scale(1.055); }
+    & .page-main :is(.scenario-card,.mood-card,.style-mood-card,.album-card):hover { transform:translateY(-4px); }
   }
 }
 @media (forced-colors:active) {

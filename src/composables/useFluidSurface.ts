@@ -152,19 +152,38 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
     // created while that preference is enabled when the user turns it off later.
     const stationary = imageTransition || isFullscreenViewer || !options.animatePanel && rect.width >= 640 && rect.height >= 400
     const tooltip = options.small && panel.classList.contains('studio-tooltip')
-    const spring = tooltip ? 8 : options.small ? 5.6 : isFullscreenViewer ? 3.2 : 4.35
-    const damping = options.small && !tooltip ? .92 : 1
+    const themeStyle = document.documentElement.dataset.themeStyle || 'atelier'
+    const modalStyle = !options.small && !isFullscreenViewer ? themeStyle : null
+    const spring = tooltip ? 8
+      : options.small ? 5.6
+      : isFullscreenViewer ? 3.2
+      : modalStyle === 'terraria' ? 6.0
+      : modalStyle === 'manga' ? 5.2
+      : 4.1
+    const damping = options.small && !tooltip ? .92
+      : modalStyle === 'terraria' ? .96
+      : modalStyle === 'manga' ? .85
+      : modalStyle === 'atelier' ? .92
+      : 1
 
     // Even an identity transform changes the containing block for fixed children.
     // Reka may flip data-side after mount. Leave direction in CSS so the
     // running keyframes follow the resolved side, including after a resize.
-    const scale = options.small ? parseFloat(getComputedStyle(panel).getPropertyValue('--surface-enter-scale')) || .965 : .975
+    const scale = options.small
+      ? parseFloat(getComputedStyle(panel).getPropertyValue('--surface-enter-scale')) || .965
+      : modalStyle === 'terraria' ? .95 : modalStyle === 'manga' ? .956 : .968
     const transform = stationary ? undefined : (progress: number) => {
+      if (modalStyle === 'terraria') {
+        const stepped = Math.max(0, Math.min(1, Math.round(progress * 5) / 5))
+        const remaining = 1 - stepped
+        return `translateY(${Math.round(remaining * 10)}px) scale(${(scale + (1 - scale) * stepped).toFixed(3)})`
+      }
       const remaining = 1 - progress
       const shift = options.small
         ? `translate(calc(var(--surface-enter-x, 0px) * ${remaining}), calc(var(--surface-enter-y, 0px) * ${remaining}))`
-        : `translateY(${remaining * 8}px)`
-      return `${shift} scale(${scale + (1 - scale) * progress})`
+        : `translateY(${(remaining * (modalStyle === 'manga' ? 14 : 12)).toFixed(2)}px)`
+      const tilt = modalStyle === 'manga' ? ` rotate(${(-0.85 * remaining).toFixed(3)}deg)` : ''
+      return `${shift} scale(${(scale + (1 - scale) * progress).toFixed(4)})${tilt}`
     }
     const promote = () => {
       // Promote only while moving. rAF style writes otherwise keep large,

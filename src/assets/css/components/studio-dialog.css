@@ -176,6 +176,21 @@
   font-family: var(--font-display);
 }
 
+@keyframes studio-dialog-hairline-draw {
+  from { transform: scaleX(.12); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+:root[data-theme-style='atelier'][data-reduced-motion='false'] .studio-dialog[open]::before {
+  transform-origin: center;
+  animation: studio-dialog-hairline-draw .44s var(--ease-out) both;
+}
+
+:root[data-theme-style='manga'][data-reduced-motion='false'] .studio-dialog[open]::before {
+  transform-origin: left;
+  animation: studio-dialog-hairline-draw .32s var(--m-flip, var(--ease-out)) both;
+}
+
 @media (forced-colors: active) {
   .studio-dialog {
     background: Canvas;

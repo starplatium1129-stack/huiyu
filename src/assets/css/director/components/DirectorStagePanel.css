@@ -67,11 +67,44 @@
 }
 .pb .stage-feedback-enter-active,.pb .stage-feedback-leave-active { transition:opacity var(--motion-control) var(--ease-out); }
 .pb .stage-feedback-enter-from,.pb .stage-feedback-leave-to { opacity:0; }
-.pb .result-art-plane .result-image.is-arriving { animation:stage-result-arrival var(--motion-hover) var(--ease-out); }
+.pb .result-art-plane .result-image.is-arriving { animation:stage-result-arrival 460ms cubic-bezier(.16,1,.3,1) both; }
 @keyframes stage-result-arrival {
-  from { opacity:.45; }
-  to { opacity:1; }
+  from { opacity:.22; transform:scale(.978) translateY(6px); }
+  to { opacity:1; transform:none; }
 }
+@keyframes stage-result-arrival-terraria {
+  from { opacity:.2; transform:translateY(8px) scale(.96); }
+  to { opacity:1; transform:none; }
+}
+@keyframes stage-result-arrival-manga {
+  0% { opacity:.24; transform:scale(.96) rotate(-.8deg); }
+  65% { opacity:1; transform:scale(1.008) rotate(.15deg); }
+  100% { opacity:1; transform:none; }
+}
+@keyframes stage-result-pixel-glint {
+  0% { opacity:0; transform:scale(.92); }
+  25%, 55% { opacity:.9; transform:scale(1.02); }
+  100% { opacity:0; transform:scale(1.05); }
+}
+:root[data-theme-style='terraria'] .pb .result-art-plane .result-image.is-arriving {
+  animation:stage-result-arrival-terraria 340ms steps(5,end) both;
+}
+:root[data-theme-style='manga'] .pb .result-art-plane .result-image.is-arriving {
+  animation:stage-result-arrival-manga 380ms var(--m-flip,var(--ease-out)) both;
+}
+.pb .result-art-plane .result-arrival-sheen { --cel-sheen-duration:440ms; }
+.pb .result-art-plane .result-arrival-focus { border-radius:inherit; }
+.pb .result-art-plane .result-arrival-pixel-glint {
+  position:absolute; inset:0; z-index:var(--z-raised); pointer-events:none;
+  border:3px solid var(--editorial-gold);
+  animation:stage-result-pixel-glint 320ms steps(5,end) both;
+}
+@media (prefers-reduced-motion:reduce) {
+  :root:not([data-motion='full']) .pb .result-art-plane .result-image.is-arriving { animation:none; }
+  :root:not([data-motion='full']) .pb .result-art-plane :is(.result-arrival-sheen,.result-arrival-focus,.result-arrival-pixel-glint) { display:none; }
+}
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .pb .result-art-plane .result-image.is-arriving { animation:none; }
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .pb .result-art-plane :is(.result-arrival-sheen,.result-arrival-focus,.result-arrival-pixel-glint) { display:none; }
 .pb .stage-live-preview {
   position:absolute; inset:0; width:100%; height:100%; padding:var(--s-4); object-fit:contain;
   background:var(--bg-deep); z-index:var(--z-raised); pointer-events:none;

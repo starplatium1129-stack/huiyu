@@ -92,8 +92,7 @@
 }
 :root[data-theme-style='terraria'] body .btn-primary { background:var(--terraria-action); color:var(--terraria-on-wood); border-color:var(--terraria-outline); }
 :root[data-theme-style='terraria'] body .btn-primary:hover { background:var(--terraria-action-hover); }
-:root[data-theme-style='terraria'] body :is(.btn,.app-theme-toggle):active { transform:none; box-shadow:inset 0 1px 0 var(--glass-highlight); }
-:root[data-theme-style='terraria'] body .studio-action-link:is(:hover,:active) { transform:none; }
+:root[data-theme-style='terraria'] body :is(.btn,.app-theme-toggle,.sound-toggle,.appearance-style-choices button):active:not(:disabled,[aria-disabled='true']) { box-shadow:inset 0 1px 0 var(--glass-highlight); }
 :root[data-theme-style='terraria'] body :is(input:not([type='checkbox']):not([type='radio']):not([type='range']),textarea,select,.studio-select-trigger,.studio-segments,.animated-selection,.studio-search,.browse-toolbar,.gallery-toolbar,.appearance-segments) { border-radius:0; }
 :root[data-theme-style='terraria'] body :is(.browse-toolbar,.gallery-toolbar,.appearance-segments,.studio-segments) {
   border:2px solid var(--terraria-soil); background:var(--bg-deep); box-shadow:inset 0 0 0 1px var(--terraria-edge);
@@ -216,4 +215,82 @@
   & .room-surface .room-starter { border-left:3px solid var(--accent); }
   & .page-main .gallery-active-filters { gap:var(--s-2); }
   & .control-page .control-feature-badge { border-radius:0; }
+}
+
+/* 12-FPS pixel cadence: stepped RPG entrances and crisp 2px arcade press-down. */
+@keyframes terraria-pop-in {
+  0% { opacity:0; transform:translateY(10px) scale(.94); }
+  65% { opacity:1; transform:translateY(-2px) scale(1.015); }
+  100% { opacity:1; transform:none; }
+}
+@keyframes terraria-hero-drop {
+  0% { opacity:0; transform:translateY(14px); }
+  100% { opacity:1; transform:none; }
+}
+@keyframes terraria-icon-hop {
+  0% { transform:translateY(0); }
+  50% { transform:translateY(-4px); }
+  100% { transform:translateY(0); }
+}
+@keyframes terraria-slide-nudge {
+  0% { opacity:0; transform:translateX(-10px); }
+  100% { opacity:1; transform:none; }
+}
+:root[data-theme-style='terraria'][data-reduced-motion='false'] {
+  /* Hero, pixel camp & RPG panel arrivals */
+  & .home-hero { animation:terraria-hero-drop .3s var(--pixel-step) backwards; }
+  & .pixel-camp { animation:terraria-hero-drop .32s var(--pixel-step) 60ms backwards; }
+  & .camp-speech-bubble { animation:terraria-pop-in .22s var(--pixel-step) both; }
+  & .atelier-entries > *,
+  & .tools-grid > *,
+  & .recent-grid > *,
+  & .workbench-presets .workbench-preset,
+  & .control-feature-grid .control-feature {
+    animation:terraria-pop-in .28s var(--pixel-step) backwards;
+  }
+  & :is(.atelier-entries,.tools-grid,.recent-grid,.workbench-presets,.control-feature-grid) > :nth-child(2) { animation-delay:48ms; }
+  & :is(.atelier-entries,.tools-grid,.recent-grid,.workbench-presets,.control-feature-grid) > :nth-child(3) { animation-delay:96ms; }
+  & :is(.atelier-entries,.tools-grid,.recent-grid,.workbench-presets,.control-feature-grid) > :nth-child(4) { animation-delay:144ms; }
+  & :is(.atelier-entries,.tools-grid,.recent-grid) > :nth-child(5) { animation-delay:192ms; }
+  & .pb .stage-idle-guide .atelier-canvas-illustration {
+    animation:terraria-pop-in .3s var(--pixel-step) backwards;
+    transition:transform 120ms var(--pixel-step-hop);
+  }
+  & .room-surface .chat-empty-greeting,
+  & .room-surface .room-starter {
+    animation:terraria-slide-nudge .26s var(--pixel-step) backwards;
+  }
+  & .room-surface .chat-starters > :nth-child(2) { animation-delay:55ms; }
+  & .room-surface .chat-starters > :nth-child(3) { animation-delay:110ms; }
+
+  /* Active nav sprite hop & stepped interactive transitions */
+  & .nav-links > a.active .archive-icon { animation:terraria-icon-hop .24s var(--pixel-step-hop) both; }
+  & :is(.btn,.app-theme-toggle,.sound-toggle,.appearance-style-choices button,.studio-action-link,.nav-links > a) {
+    transition:transform 90ms var(--pixel-step-hop);
+  }
+  & :is(.inspiration-deck-card,.recent-card,.pop-card-mini,.scenario-card,.album-card,.guide-steps a,.room-starter,.control-feature,.appearance-style-preview,.room-starter-arrow) {
+    transition:transform 130ms var(--pixel-step-fast);
+  }
+
+  /* Crisp tactile 2px press-down for pixel hardware feel */
+  & :is(.btn,.app-theme-toggle,.sound-toggle,.appearance-style-choices button,.studio-action-link):active:not(:disabled,[aria-disabled='true'],:focus-visible) {
+    transform:translate(2px,2px);
+  }
+  & :is(.inspiration-deck-card,.recent-card,.pop-card-mini,.scenario-card,.album-card,.guide-steps a,.room-starter,.control-feature):active:not(:disabled,[aria-disabled='true'],:focus-visible) {
+    transform:translate(1px,1px);
+  }
+
+  @media (hover:hover) and (pointer:fine) {
+    & :is(.btn,.app-theme-toggle,.sound-toggle,.appearance-style-choices button,.studio-action-link):hover:not(:disabled,[aria-disabled='true'],:focus-visible) {
+      transform:translate(-1px,-1px);
+    }
+    & .nav-links > a:hover:not(:focus-visible) { transform:translateX(3px); }
+    & .nav-links > a:hover .archive-icon { animation:terraria-icon-hop .24s var(--pixel-step-hop) both; }
+    & :is(.inspiration-deck-card,.recent-card,.pop-card-mini,.scenario-card,.album-card,.guide-steps a,.room-starter,.control-feature):hover:not(:focus-visible) {
+      transform:translateY(-3px);
+    }
+    & .pb .stage-idle-guide:hover .atelier-canvas-illustration { transform:translateY(-4px); }
+    & .appearance-style-choices button:hover .appearance-style-preview { transform:translateY(-2px); }
+    & .room-starter:hover .room-starter-arrow { transform:translateX(4px) rotate(-90deg); }
+  }
 }

@@ -38,6 +38,14 @@
               decoding="async"
             />
           </Transition>
+          <span
+            v-if="themeStyle === 'atelier' && museSheenKey"
+            :key="museSheenKey"
+            class="anime-cel-sheen anime-cel-sheen--overlay hero-muse-sheen"
+            aria-hidden="true"
+            @animationend.self="museSheenKey = 0"
+            @animationcancel.self="museSheenKey = 0"
+          />
           <div v-if="heroFailed" class="hero-fallback is-current" :class="[homeMuse, { 'over-art': displayedMuse }]">
             <ArchiveIcon name="image" />
             <div role="status" class="hero-fallback-copy"><strong class="hero-fallback-text">主视觉暂未加载</strong><p>{{ heroName }}的主视觉暂时无法加载。</p></div>
@@ -324,6 +332,7 @@ const { entryFor: sampleEntryFor, thumbUrl: sampleThumbUrl } = useShowcaseAssets
 const sceneStore = useSceneStore()
 const homeMuse = ref<'nene' | 'natsume'>('nene')
 const museDirection = ref<'next' | 'prev'>('next')
+const museSheenKey = ref(0)
 const museThemeStyle = useCharacterAtmosphere(() => homeMuse.value, () => sceneStore.characters)
 const entryPreviews = new Map([[studioOriginal, studioPreview], [sceneOriginal, scenePreview],
   [motionOriginal, motionPreview], [roomOriginal, roomPreview], [archiveOriginal, archivePreview]])
@@ -380,6 +389,7 @@ watch(runtimeResourceIdentity, () => { delete paintedHeroes.nene; delete painted
 function selectMuse(muse: 'nene' | 'natsume', event: MouseEvent) {
   if (muse !== homeMuse.value) {
     museDirection.value = muse === 'natsume' ? 'next' : 'prev'
+    if (event.detail !== 0 && themeStyle.value === 'atelier') museSheenKey.value++
   }
   heroImmediate.value = event.detail === 0
   homeMuse.value = muse

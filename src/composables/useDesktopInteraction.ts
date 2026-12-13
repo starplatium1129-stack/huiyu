@@ -1,7 +1,7 @@
 import { profileLocalStorage as localStorage, subscribeProfileKey } from '../platform/web/profileStorage.ts'
 import { nextTick, readonly, ref, watch } from 'vue'
 import type { Router } from 'vue-router'
-import { applyTheme, useTheme } from './useTheme'
+import { applyTheme, runThemeReveal, useTheme } from './useTheme'
 import { installActionPressFeedback } from './usePressRipple'
 import { THEME_SETTING } from '@/storage/settingsRepository'
 import { createSettingWriter } from '@/storage/settingWrites'
@@ -175,8 +175,19 @@ export function useDesktopPreferences() {
       if (initialized) syncThemeTokenPack(document.documentElement)
     },
     setThemeMode(value: ThemeMode) { themeMode.value = value },
-    setThemeStyle(value: ThemeStyle) { themeStyle.value = readThemeStyle(value) },
-    setThemePalette(value: ThemePalette) { themePalette.value = value === 'yozakura' ? 'yozakura' : 'default' },
+    setThemeStyle(value: ThemeStyle, origin?: HTMLElement | null) {
+      const next = readThemeStyle(value)
+      if (themeStyle.value === next) return
+      runThemeReveal(origin, async () => {
+        themeStyle.value = next
+        await loadThemeStyle()
+      })
+    },
+    setThemePalette(value: ThemePalette, origin?: HTMLElement | null) {
+      const next: ThemePalette = value === 'yozakura' ? 'yozakura' : 'default'
+      if (themePalette.value === next) return
+      runThemeReveal(origin, () => { themePalette.value = next })
+    },
     setMotionMode(value: MotionMode) { motionMode.value = value },
     setReducedGlass(value: boolean) { reducedGlass.value = value },
   }
