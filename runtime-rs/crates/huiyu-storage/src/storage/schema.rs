@@ -31,9 +31,17 @@ pub(super) fn safe(root: &Path, relative: impl AsRef<Path>) -> Result<PathBuf> {
     let mut current = PathBuf::new();
     for part in target.components() {
         current.push(part);
-        // A verbatim drive prefix is only a valid path once its root separator is appended.
+        // Drive prefixes (C: or \\?\C:) only become valid paths once their root separator is appended.
+        // Calling symlink_metadata("C:") resolves the process CWD on drive C:, not C:\.
         #[cfg(windows)]
-        if matches!(part, Component::Prefix(prefix) if matches!(prefix.kind(), std::path::Prefix::VerbatimDisk(_))) {
+        if matches!(
+            part,
+            Component::Prefix(prefix)
+                if matches!(
+                    prefix.kind(),
+                    std::path::Prefix::Disk(_) | std::path::Prefix::VerbatimDisk(_)
+                )
+        ) {
             continue;
         }
         match fs::symlink_metadata(&current) {
@@ -352,6 +360,7 @@ pub(super) fn open(
          CREATE INDEX IF NOT EXISTS tasks_recovery_scan ON tasks(principal_id) WHERE json_extract(record_json,'$.deliveryState') != 'discarded' AND (upstream_settled=0 OR (json_extract(record_json,'$.status')='succeeded' AND json_extract(record_json,'$.resultState')!='available'));",
     )?;
     super::tasks::initialize(&db)?;
+    super::garbage::initialize(&db)?;
     super::artwork_index::initialize(&db)?;
     super::profile::initialize_search(&db)?;
     super::profile::initialize_legacy(&db)?;

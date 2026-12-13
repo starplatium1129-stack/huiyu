@@ -27,6 +27,31 @@ import { useBrowseSearch } from '@/composables/useBrowseSearch';
 const QUERY_PAGE_SIZE = 24;
 const QUERY_MAX_PAGE_SIZE = 200;
 
+function cloneGalleryQuery(query: GalleryQuery): GalleryQuery {
+  return {
+    favoriteOnly: query.favoriteOnly,
+    projectId: query.projectId,
+    characterId: query.characterId,
+    search: query.search,
+    tag: query.tag,
+    generation: query.generation ? { ...query.generation } : undefined,
+  };
+}
+
+function sameGalleryQuery(a: GalleryQuery | null, b: GalleryQuery): boolean {
+  if (!a) return false;
+  if (a.favoriteOnly !== b.favoriteOnly || a.projectId !== b.projectId
+    || a.characterId !== b.characterId || a.search !== b.search || a.tag !== b.tag) {
+    return false;
+  }
+  const ag = a.generation, bg = b.generation;
+  if (!ag && !bg) return true;
+  for (const field of GENERATION_FILTER_FIELDS) {
+    if ((ag?.[field] ?? '') !== (bg?.[field] ?? '')) return false;
+  }
+  return true;
+}
+
 /** Only requested pages enter Vue. Counts and cover representatives come from the authority. */
 function useGalleryQuery(options: {
   history: Ref<ArtworkRecord[]>; projects: Ref<GalleryProject[]>; loading: Ref<boolean>; reading: Ref<boolean>; error: Ref<string>;
@@ -35,7 +60,7 @@ function useGalleryQuery(options: {
   const catalog = shallowRef<GalleryCatalog | null>(null), total = shallowRef(0), cursor = shallowRef<GalleryCursor | null>(null);
   const enabled = shallowRef(!!artworkRepository.readGalleryPage);
   let controller: AbortController | null = null, sequence = 0, started = false, identity = imageMediaSession();
-  let flight: Promise<boolean> | null = null, publishingProjects = false, requestedQuery = '';
+  let flight: Promise<boolean> | null = null, publishingProjects = false, requestedQuery: GalleryQuery | null = null;
   function cancel() { sequence++; controller?.abort(); controller = null; options.reading.value = false; flight = null; }
   function invalidate() {
     enabled.value = !!artworkRepository.readGalleryPage;
@@ -51,7 +76,7 @@ function useGalleryQuery(options: {
     const version = sequence, source = captureGallerySource(), abort = new AbortController(); controller = abort;
     const current = () => version === sequence && !abort.signal.aborted && source.isCurrent() && options.active();
     const projectRead = beginGalleryProjectRead(options.projects, source, current);
-    const query = structuredClone(options.query()); requestedQuery = JSON.stringify(query);
+    const query = cloneGalleryQuery(options.query()); requestedQuery = query;
     const firstCursor = reset ? null : cursor.value;
     const coldWall = reset && refreshCatalog && !catalog.value && cursor.value === null
       && retain <= QUERY_PAGE_SIZE && !options.history.value.length
@@ -122,19 +147,24 @@ function useGalleryQuery(options: {
   const directoryPending = computed(() => enabled.value && options.reading.value && !catalog.value);
   async function more() { return !hasMore.value || await read(false, false); }
   async function all() {
-    const query = JSON.stringify(options.query()), source = imageMediaSession();
-    while (hasMore.value) if (!await read(false, false, Infinity) || query !== JSON.stringify(options.query()) || source !== imageMediaSession()) return false;
+    const query = cloneGalleryQuery(options.query()), source = imageMediaSession();
+    while (hasMore.value) if (!await read(false, false, Infinity) || !sameGalleryQuery(query, options.query()) || source !== imageMediaSession()) return false;
     return !options.error.value;
   }
   async function refresh() {
     return read(true, true, options.history.value.length);
   }
-  watch(() => JSON.stringify(options.query()), nextQuery => {
-    if (!started || !enabled.value || requestedQuery === nextQuery) return;
+  watch(() => {
+    const q = options.query();
+    return [q.favoriteOnly, q.projectId, q.characterId, q.search, q.tag,
+      ...GENERATION_FILTER_FIELDS.map(field => q.generation?.[field] ?? '')];
+  }, (next, prev) => {
+    if (prev && next.every((value, index) => value === prev[index])) return;
+    if (!started || !enabled.value || sameGalleryQuery(requestedQuery, options.query())) return;
     cancel(); options.history.value = []; cursor.value = null; total.value = 0;
     void read(true, false);
   });
-  watch(options.projects, () => { if (started && enabled.value && !publishingProjects) void read(true, true); }, { deep: true, flush: 'sync' });
+  watch(options.projects, () => { if (started && enabled.value && !publishingProjects) void read(true, true); }, { flush: 'sync' });
   onDeactivated(cancel);
   onScopeDispose(() => { cancel(); stopRuntime(); });
   return { enabled, catalog, directoryPending, total, hasMore, more, all, refresh };
@@ -183,14 +213,25 @@ export function useGalleryFilters(options: UseGalleryFiltersOptions) {
   const characterFilter = ref('');
   const { query: searchQuery, settledQuery, restoreQuery } = useBrowseSearch();
   const tagFilter = ref('');
-  const generationConditions = ref(emptyGenerationConditions());
+  const generationConditions = shallowRef(emptyGenerationConditions());
   const query = useGalleryQuery({ history, projects, loading: options.loading, reading: options.indexLoading, error: options.loadError,
     query: () => ({ favoriteOnly: favoriteOnly.value, projectId: projectFilter.value, characterId: characterFilter.value,
-      search: settledQuery.value, tag: tagFilter.value, generation: { ...generationConditions.value } }), active: () => isViewActive?.() !== false });
-  const sortedHistory = computed(() => history.value
-    .map(item => ({ item, timestamp: artworkTimestamp(item) }))
-    .sort((a, b) => b.timestamp - a.timestamp)
-    .map(entry => entry.item));
+      search: settledQuery.value, tag: tagFilter.value, generation: generationConditions.value }), active: () => isViewActive?.() !== false });
+  const sortedHistory = computed(() => {
+    const items = history.value;
+    let ordered = true;
+    let previous = Infinity;
+    for (let index = 0; index < items.length; index++) {
+      const timestamp = artworkTimestamp(items[index]);
+      if (timestamp > previous) { ordered = false; break; }
+      previous = timestamp;
+    }
+    if (ordered) return items;
+    return items
+      .map(item => ({ item, timestamp: artworkTimestamp(item) }))
+      .sort((a, b) => b.timestamp - a.timestamp)
+      .map(entry => entry.item);
+  });
   const local = computed(() => query.enabled.value ? null : indexGalleryFilters(sortedHistory.value, artworkTags));
   const generationMenus = computed(() => GENERATION_OPTION_FIELDS.map(field => ({
     field, menu: prepareMenu(local.value?.[field] ?? query.catalog.value?.generation[field], value => generationConditionLabel(field, value)),
@@ -383,12 +424,12 @@ export function useGalleryFilters(options: UseGalleryFiltersOptions) {
   watch([favoriteOnly, projectFilter, characterFilter, settledQuery, tagFilter, generationConditions], () => {
     renderLimit.value = PAGE_SIZE;
     onFilterReset?.();
-  }, { deep: true });
+  });
   watch([favoriteOnly, projectFilter, characterFilter, searchQuery, tagFilter, generationConditions], () => {
     // A newer local filter selection takes precedence over a deferred URL.
     queryRestorePending = false;
     syncFiltersToQuery();
-  }, { deep: true });
+  });
   // Back/forward and cleared URL fields replace the complete filter snapshot.
   const sentinelEl = ref<HTMLElement | null>(null);
   let moreObserver: IntersectionObserver | null = null;

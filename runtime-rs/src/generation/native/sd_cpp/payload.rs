@@ -702,7 +702,7 @@ pub(super) async fn execute_image_pass(
     let width = payload["width"].as_u64().ok_or_else(protocol_error)? as u32;
     let height = payload["height"].as_u64().ok_or_else(protocol_error)? as u32;
     let steps = payload["sample_params"]["sample_steps"].as_u64().ok_or_else(protocol_error)?;
-    let log_offset = std::fs::metadata(server.log_path()).map(|m| m.len()).unwrap_or(0);
+    let log_offset = tokio::fs::metadata(server.log_path()).await.map(|m| m.len()).unwrap_or(0);
     let mut commit = CommitTracker::new();
     if cancel.is_cancelled() {
         return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));

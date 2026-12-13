@@ -7,6 +7,7 @@ use crate::{
     onnx_runtime,
 };
 use image::{ImageFormat, Rgb, RgbImage, imageops};
+use rayon::prelude::*;
 use serde_json::{Value, json};
 use std::{
     fs::File,
@@ -54,26 +55,23 @@ impl Size {
         self.w as f64 / 1024.0
     }
 
-    // Keep row loops contiguous and split the expensive filters into a bounded number of bands.
+    // Keep row loops contiguous and dispatch expensive filters on Rayon's persistent pool.
     fn rows<T: Send + Clone>(self, initial: T, fill: impl Fn(usize, &mut [T]) + Sync) -> Vec<T> {
         let mut data = vec![initial; self.len()];
-        let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(8));
-        if threads <= 1 || self.len() < 65_536 {
+        if self.len() < 32_768 || self.h <= 1 {
             for (y, row) in data.chunks_exact_mut(self.w).enumerate() {
                 fill(y, row);
             }
         } else {
-            let band = self.h.div_ceil(threads);
-            std::thread::scope(|scope| {
-                for (index, rows) in data.chunks_mut(band * self.w).enumerate() {
-                    let fill = &fill;
-                    scope.spawn(move || {
-                        for (y, row) in rows.chunks_exact_mut(self.w).enumerate() {
-                            fill(index * band + y, row);
-                        }
-                    });
-                }
-            });
+            let band = self.h.div_ceil(rayon::current_num_threads().clamp(1, 16) * 2).max(1);
+            data.par_chunks_mut(band * self.w)
+                .enumerate()
+                .for_each(|(index, rows)| {
+                    let base = index * band;
+                    for (y, row) in rows.chunks_exact_mut(self.w).enumerate() {
+                        fill(base + y, row);
+                    }
+                });
         }
         data
     }
@@ -112,11 +110,39 @@ fn gaussian(src: &[f32], size: Size, sigma: f64) -> Vec<f32> {
     let ys = reflected(size.h, radius);
     let across = size.rows(0.0, |y, row| {
         let source = &src[y * size.w..(y + 1) * size.w];
-        for (pixel, window) in row.iter_mut().zip(xs.windows(kernel.len())) {
-            *pixel = source[window[radius]] * kernel[radius];
+        let center_w = kernel[radius];
+        if size.w > 2 * radius {
+            let inner = size.w - 2 * radius;
+            for (pixel, &value) in row[radius..size.w - radius]
+                .iter_mut()
+                .zip(&source[radius..size.w - radius])
+            {
+                *pixel = value * center_w;
+            }
             for offset in 1..=radius {
-                *pixel += (source[window[radius - offset]] + source[window[radius + offset]])
-                    * kernel[radius + offset];
+                let weight = kernel[radius + offset];
+                let left = &source[radius - offset..radius - offset + inner];
+                let right = &source[radius + offset..radius + offset + inner];
+                for ((pixel, &a), &b) in row[radius..size.w - radius].iter_mut().zip(left).zip(right) {
+                    *pixel += (a + b) * weight;
+                }
+            }
+            for x in (0..radius).chain(size.w - radius..size.w) {
+                let window = &xs[x..x + kernel.len()];
+                let mut acc = source[window[radius]] * center_w;
+                for offset in 1..=radius {
+                    acc += (source[window[radius - offset]] + source[window[radius + offset]])
+                        * kernel[radius + offset];
+                }
+                row[x] = acc;
+            }
+        } else {
+            for (pixel, window) in row.iter_mut().zip(xs.windows(kernel.len())) {
+                *pixel = source[window[radius]] * center_w;
+                for offset in 1..=radius {
+                    *pixel += (source[window[radius - offset]] + source[window[radius + offset]])
+                        * kernel[radius + offset];
+                }
             }
         }
     });
@@ -186,34 +212,65 @@ fn components(
 ) {
     let mut seen = vec![false; size.len()];
     let mut region = Vec::new();
-    for start in 0..size.len() {
-        if seen[start] || !selected(start) {
-            continue;
-        }
-        seen[start] = true;
-        region.clear();
-        region.push(start);
-        let (mut min_x, mut max_x, mut min_y, mut max_y) = (size.w, 0, size.h, 0);
-        let mut next = 0;
-        while next < region.len() {
-            let i = region[next];
-            next += 1;
-            let (x, y) = (i % size.w, i / size.w);
-            min_x = min_x.min(x);
-            max_x = max_x.max(x);
-            min_y = min_y.min(y);
-            max_y = max_y.max(y);
-            for ny in y.saturating_sub(1)..=(y + 1).min(size.h - 1) {
-                for nx in x.saturating_sub(1)..=(x + 1).min(size.w - 1) {
-                    let neighbor = ny * size.w + nx;
-                    if (diagonal || nx == x || ny == y) && !seen[neighbor] && selected(neighbor) {
-                        seen[neighbor] = true;
-                        region.push(neighbor);
+    let w = size.w;
+    let h = size.h;
+    for sy in 0..h {
+        let row_base = sy * w;
+        for sx in 0..w {
+            let start = row_base + sx;
+            if seen[start] || !selected(start) {
+                continue;
+            }
+            seen[start] = true;
+            region.clear();
+            region.push(start);
+            let (mut min_x, mut max_x, mut min_y, mut max_y) = (sx, sx, sy, sy);
+            let mut next = 0;
+            while next < region.len() {
+                let i = region[next];
+                next += 1;
+                let y = i / w;
+                let x = i - y * w;
+                if x < min_x { min_x = x; }
+                if x > max_x { max_x = x; }
+                if y < min_y { min_y = y; }
+                if y > max_y { max_y = y; }
+                let y0 = y.saturating_sub(1);
+                let y1 = (y + 1).min(h - 1);
+                let x0 = x.saturating_sub(1);
+                let x1 = (x + 1).min(w - 1);
+                if diagonal {
+                    for ny in y0..=y1 {
+                        let nrow = ny * w;
+                        for nx in x0..=x1 {
+                            let neighbor = nrow + nx;
+                            if !seen[neighbor] && selected(neighbor) {
+                                seen[neighbor] = true;
+                                region.push(neighbor);
+                            }
+                        }
+                    }
+                } else {
+                    if x > 0 {
+                        let n = i - 1;
+                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); }
+                    }
+                    if x + 1 < w {
+                        let n = i + 1;
+                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); }
+                    }
+                    if y > 0 {
+                        let n = i - w;
+                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); }
+                    }
+                    if y + 1 < h {
+                        let n = i + w;
+                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); }
                     }
                 }
             }
+            visit(&region, max_x - min_x + 1, max_y - min_y + 1);
         }
-        visit(&region, max_x - min_x + 1, max_y - min_y + 1);
     }
 }
 
@@ -254,7 +311,7 @@ fn ink_layer(luma: &[f32], size: Size, k: f64, solid: &[bool]) -> Vec<bool> {
     result
 }
 
-fn bilateral(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> Vec<f32> {
+fn bilateral_exact(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> Vec<f32> {
     const BINS: usize = 4096;
     const SIGMA_COLOR: f64 = 0.10;
     let (lo, hi) = src
@@ -311,6 +368,205 @@ fn bilateral(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> Vec<f3
     })
 }
 
+fn bilateral(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> Vec<f32> {
+    if radius <= 2 || size.w < 32 || size.h < 32 {
+        return bilateral_exact(src, size, radius, sigma_space);
+    }
+    const SIGMA_COLOR: f64 = 0.10;
+    let (lo, hi) = src
+        .iter()
+        .fold((f32::INFINITY, f32::NEG_INFINITY), |(lo, hi), &pixel| {
+            (lo.min(pixel), hi.max(pixel))
+        });
+    let span = hi - lo;
+    if span < f32::EPSILON {
+        return src.to_vec();
+    }
+    // 3D Bilateral Grid (Paris & Durand): O(1) in radius for large high-res canvases.
+    let ss = (radius / 2).max(1);
+    let gw = size.w.div_ceil(ss);
+    let gh = size.h.div_ceil(ss);
+    let gd = ((f64::from(span) / (SIGMA_COLOR * 0.5)).ceil() as usize + 1).clamp(4, 48);
+    let inv_sr = (gd - 1) as f32 / span;
+    let sigma_z = (SIGMA_COLOR as f32) * inv_sr;
+
+    // Step 1: Splat each spatial cell independently across grid rows.
+    let row_stride = gw * gd;
+    let mut grid = vec![[0.0f32; 2]; gh * row_stride];
+    grid.par_chunks_mut(row_stride)
+        .enumerate()
+        .for_each(|(gy, row_cells)| {
+            let y0 = gy * ss;
+            let y1 = (y0 + ss).min(size.h);
+            for y in y0..y1 {
+                let srow = &src[y * size.w..(y + 1) * size.w];
+                for (gx, chunk) in srow.chunks(ss).enumerate() {
+                    let cell = &mut row_cells[gx * gd..(gx + 1) * gd];
+                    for &v in chunk {
+                        let zf = ((v - lo) * inv_sr).clamp(0.0, (gd - 1) as f32);
+                        let z0 = (zf as usize).min(gd - 2);
+                        let fz = zf - z0 as f32;
+                        let w0 = 1.0 - fz;
+                        cell[z0][0] += w0 * v;
+                        cell[z0][1] += w0;
+                        cell[z0 + 1][0] += fz * v;
+                        cell[z0 + 1][1] += fz;
+                    }
+                }
+            }
+        });
+
+    // Step 2a: 1D Gaussian blur along Z (range axis, clamped zero-padded outside [lo, hi]).
+    let rz = (3.0 * sigma_z).ceil() as usize;
+    let kz: Vec<f32> = (0..=rz)
+        .map(|d| (-0.5 * (d as f64 / f64::from(sigma_z)).powi(2)).exp() as f32)
+        .collect();
+    let mut blurred_z = vec![[0.0f32; 2]; grid.len()];
+    blurred_z
+        .par_chunks_mut(row_stride)
+        .enumerate()
+        .for_each(|(gy, dst_row)| {
+            let src_row = &grid[gy * row_stride..(gy + 1) * row_stride];
+            for gx in 0..gw {
+                let base = gx * gd;
+                let s = &src_row[base..base + gd];
+                let d = &mut dst_row[base..base + gd];
+                for z in 0..gd {
+                    let mut sv = s[z][0] * kz[0];
+                    let mut sw = s[z][1] * kz[0];
+                    let max_o = rz.min(z.max(gd - 1 - z));
+                    for o in 1..=max_o {
+                        let w = kz[o];
+                        if z >= o {
+                            sv += s[z - o][0] * w;
+                            sw += s[z - o][1] * w;
+                        }
+                        if z + o < gd {
+                            sv += s[z + o][0] * w;
+                            sw += s[z + o][1] * w;
+                        }
+                    }
+                    d[z] = [sv, sw];
+                }
+            }
+        });
+
+    // Step 2b: 1D truncated Gaussian blur along X and Y in grid coordinates.
+    let rg = ((radius as f64) / (ss as f64)).round().max(1.0) as usize;
+    let ks: Vec<f32> = (0..=rg)
+        .map(|d| (-0.5 * ((d * ss) as f64 / sigma_space).powi(2)).exp() as f32)
+        .collect();
+    let gxs = reflected(gw, rg);
+    let gys = reflected(gh, rg);
+
+    // X blur into `grid` buffer (reuse allocation!)
+    grid.par_chunks_mut(row_stride)
+        .enumerate()
+        .for_each(|(gy, dst_row)| {
+            let src_row = &blurred_z[gy * row_stride..(gy + 1) * row_stride];
+            for gx in 0..gw {
+                let dst = &mut dst_row[gx * gd..(gx + 1) * gd];
+                let center = &src_row[gx * gd..(gx + 1) * gd];
+                let w0 = ks[0];
+                for z in 0..gd {
+                    dst[z][0] = center[z][0] * w0;
+                    dst[z][1] = center[z][1] * w0;
+                }
+                for o in 1..=rg {
+                    let w = ks[o];
+                    let lx = gxs[gx + rg - o] * gd;
+                    let rx = gxs[gx + rg + o] * gd;
+                    let left = &src_row[lx..lx + gd];
+                    let right = &src_row[rx..rx + gd];
+                    for z in 0..gd {
+                        dst[z][0] += (left[z][0] + right[z][0]) * w;
+                        dst[z][1] += (left[z][1] + right[z][1]) * w;
+                    }
+                }
+            }
+        });
+
+    // Y blur into `blurred_z` buffer (reuse allocation!)
+    blurred_z
+        .par_chunks_mut(row_stride)
+        .enumerate()
+        .for_each(|(gy, dst_row)| {
+            let center_row = &grid[gy * row_stride..(gy + 1) * row_stride];
+            let w0 = ks[0];
+            for (d, c) in dst_row.iter_mut().zip(center_row) {
+                d[0] = c[0] * w0;
+                d[1] = c[1] * w0;
+            }
+            for o in 1..=rg {
+                let w = ks[o];
+                let ty = gys[gy + rg - o] * row_stride;
+                let by = gys[gy + rg + o] * row_stride;
+                let top = &grid[ty..ty + row_stride];
+                let bot = &grid[by..by + row_stride];
+                for ((d, t), b) in dst_row.iter_mut().zip(top).zip(bot) {
+                    d[0] += (t[0] + b[0]) * w;
+                    d[1] += (t[1] + b[1]) * w;
+                }
+            }
+        });
+
+    // Step 3: Trilinear slice back to full resolution.
+    let inv_ss = 1.0 / ss as f32;
+    let max_gx = (gw - 1) as f32;
+    let max_gy = (gh - 1) as f32;
+    let max_gz = (gd - 1) as f32;
+    size.rows(0.0, |y, row| {
+        let fy = ((y as f32 + 0.5) * inv_ss - 0.5).clamp(0.0, max_gy);
+        let gy0 = (fy as usize).min(gh - 1);
+        let gy1 = (gy0 + 1).min(gh - 1);
+        let ty = fy - gy0 as f32;
+        let wy0 = 1.0 - ty;
+        let wy1 = ty;
+        let r0 = &blurred_z[gy0 * row_stride..(gy0 + 1) * row_stride];
+        let r1 = &blurred_z[gy1 * row_stride..(gy1 + 1) * row_stride];
+        let srow = &src[y * size.w..(y + 1) * size.w];
+        for (x, (pixel, &v)) in row.iter_mut().zip(srow).enumerate() {
+            let fx = ((x as f32 + 0.5) * inv_ss - 0.5).clamp(0.0, max_gx);
+            let gx0 = (fx as usize).min(gw - 1);
+            let gx1 = (gx0 + 1).min(gw - 1);
+            let tx = fx - gx0 as f32;
+            let wx0 = 1.0 - tx;
+            let wx1 = tx;
+
+            let fz = ((v - lo) * inv_sr).clamp(0.0, max_gz);
+            let gz0 = (fz as usize).min(gd - 1);
+            let gz1 = (gz0 + 1).min(gd - 1);
+            let tz = fz - gz0 as f32;
+            let wz0 = 1.0 - tz;
+            let wz1 = tz;
+
+            let w00 = wy0 * wx0;
+            let w01 = wy0 * wx1;
+            let w10 = wy1 * wx0;
+            let w11 = wy1 * wx1;
+
+            let c00_0 = r0[gx0 * gd + gz0];
+            let c00_1 = r0[gx0 * gd + gz1];
+            let c01_0 = r0[gx1 * gd + gz0];
+            let c01_1 = r0[gx1 * gd + gz1];
+            let c10_0 = r1[gx0 * gd + gz0];
+            let c10_1 = r1[gx0 * gd + gz1];
+            let c11_0 = r1[gx1 * gd + gz0];
+            let c11_1 = r1[gx1 * gd + gz1];
+
+            let sv = w00 * (c00_0[0] * wz0 + c00_1[0] * wz1)
+                + w01 * (c01_0[0] * wz0 + c01_1[0] * wz1)
+                + w10 * (c10_0[0] * wz0 + c10_1[0] * wz1)
+                + w11 * (c11_0[0] * wz0 + c11_1[0] * wz1);
+            let sw = w00 * (c00_0[1] * wz0 + c00_1[1] * wz1)
+                + w01 * (c01_0[1] * wz0 + c01_1[1] * wz1)
+                + w10 * (c10_0[1] * wz0 + c10_1[1] * wz1)
+                + w11 * (c11_0[1] * wz0 + c11_1[1] * wz1);
+            *pixel = if sw > 1e-6 { sv / sw } else { v };
+        }
+    })
+}
+
 fn value_map(
     luma: &[f32],
     ink: &[bool],
@@ -342,50 +598,62 @@ fn median(src: &[u8], size: Size, radius: usize) -> Vec<u8> {
     }
     let width = 2 * radius + 1;
     let middle = width * width / 2;
-    // Only four tone levels and the hole marker occur in these images.
-    // A sliding histogram retains the exact replicated-edge median at any aperture.
     let category = |value: u8| usize::from(value.min(4));
-    let mut columns = vec![[0; 5]; size.w];
-    for y in 0..width {
-        let row = y.saturating_sub(radius).min(size.h - 1) * size.w;
-        for (column, &pixel) in columns.iter_mut().zip(&src[row..][..size.w]) {
-            column[category(pixel)] += 1;
-        }
-    }
-    let mut out = Vec::with_capacity(size.len());
-    for y in 0..size.h {
-        let mut histogram = [0; 5];
-        for x in 0..width {
-            for (count, col) in histogram
-                .iter_mut()
-                .zip(columns[x.saturating_sub(radius).min(size.w - 1)])
-            {
-                *count += col;
+    let mut out = vec![0u8; size.len()];
+    let threads = if size.len() < 32_768 || size.h <= 1 {
+        1
+    } else {
+        rayon::current_num_threads().clamp(1, 16)
+    };
+    let band = size.h.div_ceil(threads).max(1);
+    out.par_chunks_mut(band * size.w)
+        .enumerate()
+        .for_each(|(band_idx, dst_band)| {
+            let y_start = band_idx * band;
+            let rows_in_band = dst_band.len() / size.w;
+            let mut columns = vec![[0u32; 5]; size.w];
+            for dy in 0..width {
+                let ry = (y_start + dy).saturating_sub(radius).min(size.h - 1) * size.w;
+                for (column, &pixel) in columns.iter_mut().zip(&src[ry..ry + size.w]) {
+                    column[category(pixel)] += 1;
+                }
             }
-        }
-        for x in 0..size.w {
-            let mut mass = 0;
-            let bin = histogram
-                .iter()
-                .position(|count| {
-                    mass += count;
-                    mass > middle
-                })
-                .unwrap();
-            out.push(if bin == 4 { 255 } else { bin as u8 });
-            let remove = columns[x.saturating_sub(radius)];
-            let add = columns[(x + radius + 1).min(size.w - 1)];
-            for i in 0..5 {
-                histogram[i] = histogram[i] + add[i] - remove[i];
+            for (local_y, dst_row) in dst_band.chunks_exact_mut(size.w).enumerate() {
+                let y = y_start + local_y;
+                let mut histogram = [0u32; 5];
+                for x in 0..width {
+                    let col = columns[x.saturating_sub(radius).min(size.w - 1)];
+                    for i in 0..5 {
+                        histogram[i] += col[i];
+                    }
+                }
+                for (x, pixel) in dst_row.iter_mut().enumerate() {
+                    let mut mass = 0usize;
+                    let mut bin = 4usize;
+                    for (i, &count) in histogram.iter().enumerate() {
+                        mass += count as usize;
+                        if mass > middle {
+                            bin = i;
+                            break;
+                        }
+                    }
+                    *pixel = if bin == 4 { 255 } else { bin as u8 };
+                    let remove = columns[x.saturating_sub(radius)];
+                    let add = columns[(x + radius + 1).min(size.w - 1)];
+                    for i in 0..5 {
+                        histogram[i] = histogram[i] + add[i] - remove[i];
+                    }
+                }
+                if local_y + 1 < rows_in_band {
+                    let remove = y.saturating_sub(radius) * size.w;
+                    let add = (y + radius + 1).min(size.h - 1) * size.w;
+                    for (x, column) in columns.iter_mut().enumerate() {
+                        column[category(src[remove + x])] -= 1;
+                        column[category(src[add + x])] += 1;
+                    }
+                }
             }
-        }
-        let remove = y.saturating_sub(radius) * size.w;
-        let add = (y + radius + 1).min(size.h - 1) * size.w;
-        for (x, column) in columns.iter_mut().enumerate() {
-            column[category(src[remove + x])] -= 1;
-            column[category(src[add + x])] += 1;
-        }
-    }
+        });
     out
 }
 
@@ -443,23 +711,58 @@ fn tone_plan(
 
 fn region_spread(level: &[u8], value: &[f32], size: Size) -> Vec<f32> {
     let mut spread = vec![0.0; size.len()];
-    for tone in 0..4 {
-        components(
-            size,
-            false,
-            |i| level[i] == tone,
-            |region, _, _| {
-                let (sum, squares) = region.iter().fold((0.0, 0.0), |(sum, squares), &i| {
-                    let v = value[i];
-                    (sum + f64::from(v), squares + f64::from(v * v))
-                });
-                let n = region.len() as f64;
-                let std = (squares / n - (sum / n).powi(2)).max(0.0).sqrt() as f32;
-                for &i in region {
-                    spread[i] = std;
+    let mut seen = vec![false; size.len()];
+    let mut region = Vec::new();
+    let w = size.w;
+    let h = size.h;
+    for sy in 0..h {
+        let row_base = sy * w;
+        for sx in 0..w {
+            let start = row_base + sx;
+            if seen[start] {
+                continue;
+            }
+            let tone = level[start];
+            if tone >= 4 {
+                continue;
+            }
+            seen[start] = true;
+            region.clear();
+            region.push(start);
+            let mut sum = 0.0f64;
+            let mut squares = 0.0f64;
+            let mut next = 0;
+            while next < region.len() {
+                let i = region[next];
+                next += 1;
+                let v = f64::from(value[i]);
+                sum += v;
+                squares += v * v;
+                let y = i / w;
+                let x = i - y * w;
+                if x > 0 {
+                    let n = i - 1;
+                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); }
                 }
-            },
-        );
+                if x + 1 < w {
+                    let n = i + 1;
+                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); }
+                }
+                if y > 0 {
+                    let n = i - w;
+                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); }
+                }
+                if y + 1 < h {
+                    let n = i + w;
+                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); }
+                }
+            }
+            let n = region.len() as f64;
+            let std = (squares / n - (sum / n).powi(2)).max(0.0).sqrt() as f32;
+            for &i in &region {
+                spread[i] = std;
+            }
+        }
     }
     spread
 }
@@ -1540,5 +1843,47 @@ mod tests {
             image::open(page).unwrap().into_luma8().dimensions(),
             (128, 128)
         );
+    }
+
+    fn synth_manga_image(w: u32, h: u32) -> RgbImage {
+        RgbImage::from_fn(w, h, |x, y| {
+            let fx = x as f32 / w as f32;
+            let fy = y as f32 / h as f32;
+            let dx = fx - 0.5;
+            let dy = fy - 0.5;
+            let dist = (dx * dx + dy * dy).sqrt();
+            // Dark solid circle + sharp diagonal ink strokes + smooth gradient background
+            let v = if dist < 0.18 && dy < 0.02 {
+                20u8
+            } else if ((x as i32 * 3 - y as i32 * 2).abs() % 97) < 3
+                || ((x as i32 + y as i32 * 4).abs() % 131) < 2
+            {
+                25u8
+            } else {
+                let grad = 0.25 + 0.65 * (0.5 * fx + 0.5 * fy) + 0.08 * (fx * 18.0).sin() * (fy * 12.0).cos();
+                (grad.clamp(0.0, 1.0) * 255.0) as u8
+            };
+            Rgb([v, v, v])
+        })
+    }
+
+    #[test]
+    fn bilateral_grid_matches_exact_reference_above_40db_psnr() {
+        let img = synth_manga_image(128, 128);
+        let size = Size::of(&img);
+        let luma: Vec<_> = img
+            .pixels()
+            .map(|pixel| f32::from(pixel.0[0]) / 255.0)
+            .collect();
+        let exact = bilateral_exact(&luma, size, 4, 9.0);
+        let approx = bilateral(&luma, size, 4, 9.0);
+        let mse = exact
+            .iter()
+            .zip(&approx)
+            .map(|(&a, &b)| f64::from(a - b).powi(2))
+            .sum::<f64>()
+            / exact.len() as f64;
+        let psnr = if mse > 0.0 { -10.0 * mse.log10() } else { f64::INFINITY };
+        assert!(psnr > 40.0, "expected bilateral grid PSNR > 40dB, got {psnr:.2}dB");
     }
 }
