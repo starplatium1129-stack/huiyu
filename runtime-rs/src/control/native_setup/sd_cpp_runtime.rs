@@ -2,21 +2,16 @@
 use super::*;
 use crate::generation::native::adapters;
 use crate::sd_cpp_distribution;
-use flate2::read::DeflateDecoder;
+use huiyu_core::zip64::{self, ZipLimits};
 use serde::Deserialize;
 use std::{
     collections::{BTreeMap, HashSet},
     fs::{self, File},
-    io::{Read, Seek, SeekFrom, Write},
+    io::{Read, Write},
     path::{Path, PathBuf},
     sync::LazyLock,
 };
 
-const EOCD_SIG: u32 = 0x0605_4b50;
-const ZIP64_LOCATOR_SIG: u32 = 0x0706_4b50;
-const ZIP64_EOCD_SIG: u32 = 0x0606_4b50;
-const CD_SIG: u32 = 0x0201_4b50;
-const LFH_SIG: u32 = 0x0403_4b50;
 const MAX_ARCHIVE_FILES: usize = 256;
 const MAX_FILE_BYTES: u64 = 1024 * 1024 * 1024;
 const MAX_TOTAL_BYTES: u64 = 3 * 1024 * 1024 * 1024;
@@ -586,235 +581,6 @@ impl ControlService {
     }
 }
 
-pub(super) struct ZipEntry {
-    pub(super) name: String,
-    pub(super) flags: u16,
-    pub(super) method: u16,
-    pub(super) crc32: u32,
-    pub(super) compressed_size: u64,
-    pub(super) uncompressed_size: u64,
-    pub(super) local_header_offset: u64,
-    pub(super) external_attrs: u32,
-}
-
-pub(super) fn read_u16(b: &[u8], off: usize) -> u16 {
-    u16::from_le_bytes([b[off], b[off + 1]])
-}
-pub(super) fn read_u32(b: &[u8], off: usize) -> u32 {
-    u32::from_le_bytes([b[off], b[off + 1], b[off + 2], b[off + 3]])
-}
-fn read_u64(b: &[u8], off: usize) -> u64 {
-    u64::from_le_bytes([
-        b[off],
-        b[off + 1],
-        b[off + 2],
-        b[off + 3],
-        b[off + 4],
-        b[off + 5],
-        b[off + 6],
-        b[off + 7],
-    ])
-}
-
-pub(super) fn crc32_table() -> [u32; 256] {
-    let mut table = [0u32; 256];
-    for (i, slot) in table.iter_mut().enumerate() {
-        let mut c = i as u32;
-        for _ in 0..8 {
-            c = if (c & 1) != 0 {
-                0xedb8_8320 ^ (c >> 1)
-            } else {
-                c >> 1
-            };
-        }
-        *slot = c;
-    }
-    table
-}
-
-pub(super) fn crc32_update(table: &[u32; 256], mut crc: u32, bytes: &[u8]) -> u32 {
-    for &b in bytes {
-        crc = table[((crc ^ u32::from(b)) & 0xff) as usize] ^ (crc >> 8);
-    }
-    crc
-}
-
-fn is_safe_flat_filename(name: &str) -> bool {
-    !name.is_empty()
-        && name != "."
-        && name != ".."
-        && name
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'.' | b'-'))
-}
-
-pub(super) fn read_zip_entries(file: &mut File) -> Result<(Vec<ZipEntry>, u64)> {
-    let len = file.seek(SeekFrom::End(0))?;
-    if len < 22 {
-        return Err(ApiError::new(
-            502,
-            "ARCHIVE_INVALID",
-            "原生核心压缩包不完整（小于最小 ZIP 头）",
-        ));
-    }
-    let tail_len = len.min(65535 + 22) as usize;
-    let tail_start = len - tail_len as u64;
-    file.seek(SeekFrom::Start(tail_start))?;
-    let mut tail = vec![0u8; tail_len];
-    file.read_exact(&mut tail)?;
-
-    let mut eocd_pos = None;
-    for pos in (0..=tail_len - 22).rev() {
-        if read_u32(&tail, pos) == EOCD_SIG {
-            let comment_len = read_u16(&tail, pos + 20) as usize;
-            if pos + 22 + comment_len == tail_len {
-                eocd_pos = Some(pos);
-                break;
-            }
-        }
-    }
-    let eocd_pos = eocd_pos.ok_or_else(|| {
-        ApiError::new(502, "ARCHIVE_INVALID", "无法识别原生核心 ZIP 目录结构")
-    })?;
-    let eocd_file_offset = tail_start + eocd_pos as u64;
-    let disk_number = read_u16(&tail, eocd_pos + 4);
-    let cd_start_disk = read_u16(&tail, eocd_pos + 6);
-    let entries_on_disk = read_u16(&tail, eocd_pos + 8);
-    let mut entry_count = u64::from(read_u16(&tail, eocd_pos + 10));
-    let mut cd_size = u64::from(read_u32(&tail, eocd_pos + 12));
-    let mut cd_offset = u64::from(read_u32(&tail, eocd_pos + 16));
-
-    let needs_zip64 = entry_count == 0xffff
-        || entries_on_disk == 0xffff
-        || cd_size == 0xffff_ffff
-        || cd_offset == 0xffff_ffff
-        || disk_number == 0xffff
-        || cd_start_disk == 0xffff;
-    if needs_zip64 {
-        if eocd_file_offset < 20 {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP64 定位器越界"));
-        }
-        let mut loc = [0u8; 20];
-        file.seek(SeekFrom::Start(eocd_file_offset - 20))?;
-        file.read_exact(&mut loc)?;
-        if read_u32(&loc, 0) != ZIP64_LOCATOR_SIG {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "缺少有效的 ZIP64 定位器"));
-        }
-        let z64_disk = read_u32(&loc, 4);
-        let z64_offset = read_u64(&loc, 8);
-        let total_disks = read_u32(&loc, 16);
-        if z64_disk != 0 || total_disks > 1 || z64_offset.saturating_add(56) > eocd_file_offset - 20
-        {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "不支持多卷或越界 ZIP64 压缩包"));
-        }
-        let mut z64 = [0u8; 56];
-        file.seek(SeekFrom::Start(z64_offset))?;
-        file.read_exact(&mut z64)?;
-        if read_u32(&z64, 0) != ZIP64_EOCD_SIG {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP64 目录头签名无效"));
-        }
-        let z64_disk_num = read_u32(&z64, 16);
-        let z64_cd_disk = read_u32(&z64, 20);
-        let z64_disk_entries = read_u64(&z64, 24);
-        entry_count = read_u64(&z64, 32);
-        cd_size = read_u64(&z64, 40);
-        cd_offset = read_u64(&z64, 48);
-        if z64_disk_num != 0 || z64_cd_disk != 0 || z64_disk_entries != entry_count {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "不支持多卷 ZIP64 压缩包"));
-        }
-    } else if disk_number != 0 || cd_start_disk != 0 || u64::from(entries_on_disk) != entry_count {
-        return Err(ApiError::new(502, "ARCHIVE_INVALID", "不支持多卷 ZIP 压缩包"));
-    }
-
-    if entry_count > MAX_ARCHIVE_FILES as u64
-        || cd_size > 16 * 1024 * 1024
-        || cd_offset.saturating_add(cd_size) > eocd_file_offset
-    {
-        return Err(ApiError::new(
-            502,
-            "ARCHIVE_INVALID",
-            "原生核心压缩包目录超出安全限制或已损坏",
-        ));
-    }
-    file.seek(SeekFrom::Start(cd_offset))?;
-    let mut cd = vec![0u8; cd_size as usize];
-    file.read_exact(&mut cd)?;
-
-    let mut entries = Vec::with_capacity(entry_count as usize);
-    let mut cursor = 0usize;
-    for _ in 0..entry_count {
-        if cursor + 46 > cd.len() || read_u32(&cd, cursor) != CD_SIG {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 中央目录记录已损坏"));
-        }
-        let flags = read_u16(&cd, cursor + 8);
-        if flags & 0x0001 != 0 {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "不支持加密的 ZIP 条目"));
-        }
-        let method = read_u16(&cd, cursor + 10);
-        let crc32 = read_u32(&cd, cursor + 16);
-        let mut compressed_size = u64::from(read_u32(&cd, cursor + 20));
-        let mut uncompressed_size = u64::from(read_u32(&cd, cursor + 24));
-        let name_len = read_u16(&cd, cursor + 28) as usize;
-        let extra_len = read_u16(&cd, cursor + 30) as usize;
-        let comment_len = read_u16(&cd, cursor + 32) as usize;
-        let entry_disk = read_u16(&cd, cursor + 34);
-        if entry_disk != 0 && entry_disk != 0xffff {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "不支持多卷 ZIP 条目"));
-        }
-        let external_attrs = read_u32(&cd, cursor + 38);
-        let mut local_header_offset = u64::from(read_u32(&cd, cursor + 42));
-
-        let name_start = cursor + 46;
-        let extra_start = name_start + name_len;
-        let next = extra_start + extra_len + comment_len;
-        if next > cd.len() {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 条目长度越界"));
-        }
-        let name = std::str::from_utf8(&cd[name_start..extra_start])
-            .map_err(|_| ApiError::new(502, "ARCHIVE_INVALID", "ZIP 文件名编码无效"))?
-            .to_owned();
-
-        let mut ex = extra_start;
-        let ex_end = extra_start + extra_len;
-        while ex + 4 <= ex_end {
-            let id = read_u16(&cd, ex);
-            let sz = read_u16(&cd, ex + 2) as usize;
-            let body = ex + 4;
-            if body + sz > ex_end {
-                break;
-            }
-            if id == 0x0001 {
-                let mut pos = body;
-                if uncompressed_size == 0xffff_ffff && pos + 8 <= body + sz {
-                    uncompressed_size = read_u64(&cd, pos);
-                    pos += 8;
-                }
-                if compressed_size == 0xffff_ffff && pos + 8 <= body + sz {
-                    compressed_size = read_u64(&cd, pos);
-                    pos += 8;
-                }
-                if local_header_offset == 0xffff_ffff && pos + 8 <= body + sz {
-                    local_header_offset = read_u64(&cd, pos);
-                }
-                break;
-            }
-            ex = body + sz;
-        }
-        entries.push(ZipEntry {
-            name,
-            flags,
-            method,
-            crc32,
-            compressed_size,
-            uncompressed_size,
-            local_header_offset,
-            external_attrs,
-        });
-        cursor = next;
-    }
-    Ok((entries, cd_offset))
-}
-
 #[cfg(windows)]
 pub(super) fn pin_directory_no_delete(dir: &Path) -> Result<(File, crate::file_identity::Identity)> {
     use std::os::windows::fs::OpenOptionsExt;
@@ -887,7 +653,7 @@ where
             .keys()
             .map(|name| name.to_ascii_lowercase())
             .collect();
-        let table = crc32_table();
+        let table = zip64::crc32_table();
         let mut seen_names: HashSet<String> = HashSet::new();
         let mut verified_server_files: BTreeMap<String, String> = BTreeMap::new();
         let mut fingerprints = BTreeMap::new();
@@ -897,21 +663,27 @@ where
 
         for archive in &mut archives {
             stopped(cancel)?;
-            let (entries, cd_offset) = read_zip_entries(archive)?;
+            let (entries, cd_offset) = zip64::read_entries(
+                archive,
+                ZipLimits {
+                    max_files: MAX_ARCHIVE_FILES,
+                    max_cd_bytes: 16 * 1024 * 1024,
+                },
+            )
+            .map_err(|e| e.into_api_error("已取消"))?;
             for entry in entries {
                 stopped(cancel)?;
                 if entry.name.ends_with('/') {
                     continue;
                 }
-                let unix_mode = (entry.external_attrs >> 16) & 0o170000;
-                if unix_mode == 0o120000 {
+                if entry.is_unix_symlink() {
                     return Err(ApiError::new(
                         502,
                         "ARCHIVE_INVALID",
                         format!("原生核心压缩包包含符号链接：{}", entry.name),
                     ));
                 }
-                if !is_safe_flat_filename(&entry.name) {
+                if !zip64::is_safe_flat_filename(&entry.name) {
                     return Err(ApiError::new(
                         502,
                         "ARCHIVE_INVALID",
@@ -952,47 +724,8 @@ where
                     ));
                 }
 
-                // Seek to local file header and verify signature, flags, method and bounds before streaming.
-                if entry.local_header_offset.saturating_add(30) > cd_offset {
-                    return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 本地文件头越界"));
-                }
-                archive.seek(SeekFrom::Start(entry.local_header_offset))?;
-                let mut lfh = [0u8; 30];
-                archive.read_exact(&mut lfh)?;
-                if read_u32(&lfh, 0) != LFH_SIG {
-                    return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 本地文件头签名无效"));
-                }
-                let lfh_flags = read_u16(&lfh, 6);
-                let lfh_method = read_u16(&lfh, 8);
-                if (lfh_flags & 0x0001) != 0 || lfh_method != entry.method {
-                    return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 本地文件头与中央目录不一致"));
-                }
-                if (lfh_flags & 0x0008) == 0 && (entry.flags & 0x0008) == 0 {
-                    let lfh_crc = read_u32(&lfh, 14);
-                    let lfh_comp = u64::from(read_u32(&lfh, 18));
-                    let lfh_uncomp = u64::from(read_u32(&lfh, 22));
-                    if lfh_crc != entry.crc32
-                        || (lfh_comp != 0xffff_ffff && lfh_comp != entry.compressed_size)
-                        || (lfh_uncomp != 0xffff_ffff && lfh_uncomp != entry.uncompressed_size)
-                    {
-                        return Err(ApiError::new(
-                            502,
-                            "ARCHIVE_INVALID",
-                            format!("ZIP 本地文件头元数据不匹配：{}", entry.name),
-                        ));
-                    }
-                }
-                let lfh_name_len = u64::from(read_u16(&lfh, 26));
-                let lfh_extra_len = u64::from(read_u16(&lfh, 28));
-                let data_start = entry
-                    .local_header_offset
-                    .saturating_add(30)
-                    .saturating_add(lfh_name_len)
-                    .saturating_add(lfh_extra_len);
-                if data_start.saturating_add(entry.compressed_size) > cd_offset {
-                    return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 文件数据区越界进入中央目录"));
-                }
-                archive.seek(SeekFrom::Start(data_start))?;
+                zip64::seek_entry_data(archive, &entry, cd_offset, true)
+                    .map_err(|e| e.into_api_error("已取消"))?;
 
                 #[cfg(windows)]
                 {
@@ -1018,72 +751,29 @@ where
                 let need_sha = variant.server_files.contains_key(&entry.name);
                 let mut sha_ctx = need_sha
                     .then(|| aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256));
-                let mut crc = !0u32;
-                let mut written = 0u64;
-
-                let compressed = archive.take(entry.compressed_size);
-                match entry.method {
-                    0 => {
-                        let mut reader = compressed;
-                        loop {
-                            stopped(cancel)?;
-                            let n = reader.read(&mut buf)?;
-                            if n == 0 {
-                                break;
-                            }
-                            written = written.saturating_add(n as u64);
-                            if written > entry.uncompressed_size {
-                                return Err(ApiError::new(
-                                    502,
-                                    "ARCHIVE_INVALID",
-                                    format!("解压文件大小超出声明：{}", entry.name),
-                                ));
-                            }
-                            out_file.write_all(&buf[..n])?;
-                            crc = crc32_update(&table, crc, &buf[..n]);
-                            if let Some(ctx) = &mut sha_ctx {
-                                ctx.update(&buf[..n]);
-                            }
+                let (written, actual_crc) = zip64::stream_entry(
+                    archive,
+                    &entry,
+                    entry.uncompressed_size,
+                    &table,
+                    &mut buf,
+                    cancel,
+                    |chunk| {
+                        out_file.write_all(chunk)?;
+                        if let Some(ctx) = &mut sha_ctx {
+                            ctx.update(chunk);
                         }
-                    }
-                    8 => {
-                        let mut decoder = DeflateDecoder::new(compressed);
-                        loop {
-                            stopped(cancel)?;
-                            let n = decoder.read(&mut buf)?;
-                            if n == 0 {
-                                break;
-                            }
-                            written = written.saturating_add(n as u64);
-                            if written > entry.uncompressed_size {
-                                return Err(ApiError::new(
-                                    502,
-                                    "ARCHIVE_INVALID",
-                                    format!("解压文件大小超出声明：{}", entry.name),
-                                ));
-                            }
-                            out_file.write_all(&buf[..n])?;
-                            crc = crc32_update(&table, crc, &buf[..n]);
-                            if let Some(ctx) = &mut sha_ctx {
-                                ctx.update(&buf[..n]);
-                            }
-                        }
-                    }
-                    other => {
-                        return Err(ApiError::new(
-                            502,
-                            "ARCHIVE_INVALID",
-                            format!("不支持的 ZIP 压缩算法 {other}：{}", entry.name),
-                        ));
-                    }
-                }
+                        Ok(())
+                    },
+                )
+                .map_err(|e| e.into_api_error("准备已取消"))?;
                 out_file.sync_all()?;
                 if need_sha && let Ok(fingerprint) = crate::fast_trust::Fingerprint::of(&out_file) {
                     fingerprints.insert(entry.name.clone(), fingerprint);
                 }
                 drop(out_file);
 
-                if written != entry.uncompressed_size || (!crc) != entry.crc32 {
+                if written != entry.uncompressed_size || actual_crc != entry.crc32 {
                     return Err(ApiError::new(
                         502,
                         "ARCHIVE_CORRUPTED",
@@ -1272,6 +962,7 @@ where
 pub(super) mod tests {
     use super::*;
     use flate2::{Compression, write::DeflateEncoder};
+    use huiyu_core::zip64::{CD_SIG, EOCD_SIG, LFH_SIG, crc32_table, crc32_update};
 
     pub(in super::super) fn build_zip(entries: &[(&str, &[u8], u16, u32)]) -> Vec<u8> {
         let table = crc32_table();

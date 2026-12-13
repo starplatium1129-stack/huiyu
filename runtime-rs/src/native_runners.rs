@@ -5,7 +5,7 @@
 //! across sd.cpp, huiyu-h3, and native VoxCPM2.
 
 use crate::error::{ApiError, Result};
-use flate2::read::DeflateDecoder;
+use huiyu_core::zip64::{self, ZipLimits};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -43,12 +43,6 @@ const MAX_DLL_BYTES: u64 = 1024 * 1024 * 1024;
 const MAX_MANIFEST_BYTES: u64 = 128 * 1024;
 const MAX_ZIP_FILES: usize = 128;
 const MAX_ZIP_TOTAL_BYTES: u64 = 2 * 1024 * 1024 * 1024;
-
-const EOCD_SIG: u32 = 0x0605_4b50;
-const ZIP64_LOCATOR_SIG: u32 = 0x0706_4b50;
-const ZIP64_EOCD_SIG: u32 = 0x0606_4b50;
-const CD_SIG: u32 = 0x0201_4b50;
-const LFH_SIG: u32 = 0x0403_4b50;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum RunnerEngine {
@@ -686,7 +680,11 @@ fn verify_cuda_dir_pinned(
     Ok(leases)
 }
 
-fn read_cuda_receipt_dlls(dir: &Path) -> Option<(String, Vec<PinnedBinary>)> {
+fn read_cuda_receipt_dlls(
+    dir: &Path,
+    expected_bundle_sha256: &str,
+    allowed_dlls: &[PinnedBinary],
+) -> Option<(String, Vec<PinnedBinary>)> {
     let receipt_path = dir.join(CUDA_RECEIPT);
     let meta = fs::symlink_metadata(&receipt_path).ok()?;
     if !meta.is_file() || is_reparse_or_symlink(&meta) || meta.len() > 16_384 {
@@ -696,12 +694,26 @@ fn read_cuda_receipt_dlls(dir: &Path) -> Option<(String, Vec<PinnedBinary>)> {
     if doc["schemaVersion"] != 1 {
         return None;
     }
+    if doc["bundleSha256"].as_str() != Some(expected_bundle_sha256) {
+        return None;
+    }
     let version = doc["version"].as_str()?.to_owned();
     if !valid_semver(&version) {
         return None;
     }
     let dlls: Vec<PinnedBinary> = serde_json::from_value(doc["dlls"].clone()).ok()?;
     if dlls.is_empty() || !validate_dlls(&dlls) {
+        return None;
+    }
+    let expected_names: HashSet<String> = allowed_dlls
+        .iter()
+        .map(|d| d.name.to_ascii_lowercase())
+        .collect();
+    let actual_names: HashSet<String> = dlls
+        .iter()
+        .map(|d| d.name.to_ascii_lowercase())
+        .collect();
+    if actual_names != expected_names {
         return None;
     }
     Some((version, dlls))
@@ -717,12 +729,19 @@ pub(crate) fn resolve_shared_cuda(
 ) -> Option<ResolvedCudaRuntime> {
     let manifest = cuda_runtime_manifest().ok()?;
     let root = cuda_runtime_root(models_root);
+    let previous = read_pointer(&root.join("previous.json"));
     if let Some(active) = read_pointer(&root.join("active.json")) {
         let rev_dir = root.join(&active.sha256);
         let expected_dlls = if active.sha256 == manifest.bundle_sha256() {
             manifest.dlls.clone()
-        } else if let Some((_, receipt_dlls)) = read_cuda_receipt_dlls(&rev_dir) {
-            // Rolled-back previous revision: verify exact DLL pins from its receipt.
+        } else if previous
+            .as_ref()
+            .is_some_and(|prev| prev.sha256 == active.sha256)
+            && let Some((_, receipt_dlls)) =
+                read_cuda_receipt_dlls(&rev_dir, &active.sha256, &manifest.dlls)
+        {
+            // Rolled-back previous revision: verify bundle hash, pinned DLL name set,
+            // and exact DLL pins from its receipt.
             receipt_dlls
         } else {
             Vec::new()
@@ -974,12 +993,19 @@ where
     fs::create_dir(&staging)?;
 
     let work = (|| -> Result<PathBuf> {
-        let (entries, cd_offset) = read_zip_entries(&mut zip_file)?;
+        let (entries, cd_offset) = zip64::read_entries(
+            &mut zip_file,
+            ZipLimits {
+                max_files: MAX_ZIP_FILES,
+                max_cd_bytes: 8 * 1024 * 1024,
+            },
+        )
+        .map_err(|e| e.into_api_error("共享 CUDA 运行库安装已取消"))?;
         let expected_map: BTreeMap<String, &PinnedBinary> = dlls
             .iter()
             .map(|d| (d.name.to_ascii_lowercase(), d))
             .collect();
-        let table = crc32_table();
+        let table = zip64::crc32_table();
         let mut seen = HashSet::new();
         let mut verified = HashSet::new();
         let mut fingerprints = Vec::with_capacity(dlls.len());
@@ -993,15 +1019,14 @@ where
             if entry.name.ends_with('/') {
                 continue;
             }
-            let unix_mode = (entry.external_attrs >> 16) & 0o170000;
-            if unix_mode == 0o120000 {
+            if entry.is_unix_symlink() {
                 return Err(ApiError::new(
                     502,
                     "ARCHIVE_INVALID",
                     format!("共享 CUDA 压缩包包含符号链接：{}", entry.name),
                 ));
             }
-            if !is_safe_flat_filename(&entry.name) {
+            if !zip64::is_safe_flat_filename(&entry.name) {
                 return Err(ApiError::new(
                     502,
                     "ARCHIVE_INVALID",
@@ -1039,27 +1064,8 @@ where
                 return Err(ApiError::new(502, "ARCHIVE_INVALID", "共享 CUDA 压缩包解压体积超限"));
             }
 
-            if entry.local_header_offset.saturating_add(30) > cd_offset {
-                return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 本地文件头越界"));
-            }
-            zip_file.seek(SeekFrom::Start(entry.local_header_offset))?;
-            let mut lfh = [0u8; 30];
-            zip_file.read_exact(&mut lfh)?;
-            if read_u32(&lfh, 0) != LFH_SIG
-                || (read_u16(&lfh, 6) & 0x0001) != 0
-                || read_u16(&lfh, 8) != entry.method
-            {
-                return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 本地文件头校验失败"));
-            }
-            let data_start = entry
-                .local_header_offset
-                .saturating_add(30)
-                .saturating_add(u64::from(read_u16(&lfh, 26)))
-                .saturating_add(u64::from(read_u16(&lfh, 28)));
-            if data_start.saturating_add(entry.compressed_size) > cd_offset {
-                return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 数据区越界"));
-            }
-            zip_file.seek(SeekFrom::Start(data_start))?;
+            zip64::seek_entry_data(&mut zip_file, &entry, cd_offset, false)
+                .map_err(|e| e.into_api_error("共享 CUDA 运行库安装已取消"))?;
 
             let out_path = staging.join(&pinned.name);
             let mut out_opts = OpenOptions::new();
@@ -1069,74 +1075,33 @@ where
             let mut out_file = out_opts.open(&out_path)?;
 
             let mut sha_ctx = aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256);
-            let mut crc = !0u32;
-            let mut written = 0u64;
             let mut header = [0u8; 2];
             let mut header_len = 0usize;
 
-            let compressed = (&mut zip_file).take(entry.compressed_size);
-            match entry.method {
-                0 => {
-                    let mut reader = compressed;
-                    loop {
-                        if cancel.is_cancelled() {
-                            return Err(ApiError::new(499, "ABORT_ERR", "共享 CUDA 运行库安装已取消"));
-                        }
-                        let n = reader.read(&mut buf)?;
-                        if n == 0 {
-                            break;
-                        }
-                        if header_len < 2 {
-                            let take = (2 - header_len).min(n);
-                            header[header_len..header_len + take].copy_from_slice(&buf[..take]);
-                            header_len += take;
-                        }
-                        written += n as u64;
-                        if written > pinned.bytes {
-                            return Err(ApiError::new(502, "ARCHIVE_INVALID", "共享 CUDA 解压大小超限"));
-                        }
-                        out_file.write_all(&buf[..n])?;
-                        crc = crc32_update(&table, crc, &buf[..n]);
-                        sha_ctx.update(&buf[..n]);
+            let (written, actual_crc) = zip64::stream_entry(
+                &mut zip_file,
+                &entry,
+                pinned.bytes,
+                &table,
+                &mut buf,
+                cancel,
+                |chunk| {
+                    if header_len < 2 {
+                        let take = (2 - header_len).min(chunk.len());
+                        header[header_len..header_len + take].copy_from_slice(&chunk[..take]);
+                        header_len += take;
                     }
-                }
-                8 => {
-                    let mut decoder = DeflateDecoder::new(compressed);
-                    loop {
-                        if cancel.is_cancelled() {
-                            return Err(ApiError::new(499, "ABORT_ERR", "共享 CUDA 运行库安装已取消"));
-                        }
-                        let n = decoder.read(&mut buf)?;
-                        if n == 0 {
-                            break;
-                        }
-                        if header_len < 2 {
-                            let take = (2 - header_len).min(n);
-                            header[header_len..header_len + take].copy_from_slice(&buf[..take]);
-                            header_len += take;
-                        }
-                        written += n as u64;
-                        if written > pinned.bytes {
-                            return Err(ApiError::new(502, "ARCHIVE_INVALID", "共享 CUDA 解压大小超限"));
-                        }
-                        out_file.write_all(&buf[..n])?;
-                        crc = crc32_update(&table, crc, &buf[..n]);
-                        sha_ctx.update(&buf[..n]);
-                    }
-                }
-                other => {
-                    return Err(ApiError::new(
-                        502,
-                        "ARCHIVE_INVALID",
-                        format!("不支持的 ZIP 压缩算法：{other}"),
-                    ));
-                }
-            }
+                    out_file.write_all(chunk)?;
+                    sha_ctx.update(chunk);
+                    Ok(())
+                },
+            )
+            .map_err(|e| e.into_api_error("共享 CUDA 运行库安装已取消"))?;
             out_file.sync_all()?;
             let actual = hex::encode(sha_ctx.finish().as_ref());
             if header != *b"MZ"
                 || written != pinned.bytes
-                || (!crc) != entry.crc32
+                || actual_crc != entry.crc32
                 || !actual.eq_ignore_ascii_case(&pinned.sha256)
             {
                 return Err(ApiError::new(
@@ -1195,8 +1160,9 @@ pub(crate) fn rollback_shared_cuda(
     if previous.architecture != "shared" {
         return Ok(None);
     }
+    let manifest = cuda_runtime_manifest()?;
     let rev_dir = cuda_root.join(&previous.sha256);
-    let Some((_, dlls)) = read_cuda_receipt_dlls(&rev_dir) else {
+    let Some((_, dlls)) = read_cuda_receipt_dlls(&rev_dir, &previous.sha256, &manifest.dlls) else {
         return Ok(None);
     };
     if verify_cuda_dir_pinned(&rev_dir, &dlls, false, true, cancel).is_err() {
@@ -1380,6 +1346,29 @@ pub(crate) fn resolve_runner(
         _ => return None,
     };
 
+    let dir_meta = fs::symlink_metadata(&dir).ok()?;
+    if !dir_meta.is_dir() || is_reparse_or_symlink(&dir_meta) {
+        return None;
+    }
+    // Reject symlinks and unpinned DLLs/EXEs in the runner directory to prevent
+    // Windows DLL sideloading ahead of PATH and System32.
+    let mut allowed_bins: HashSet<String> = extra_dlls
+        .iter()
+        .map(|d| d.name.to_ascii_lowercase())
+        .collect();
+    allowed_bins.insert(engine.executable().to_ascii_lowercase());
+    for entry in fs::read_dir(&dir).ok()? {
+        let entry = entry.ok()?;
+        let emeta = fs::symlink_metadata(entry.path()).ok()?;
+        if is_reparse_or_symlink(&emeta) {
+            return None;
+        }
+        let lower = entry.file_name().to_string_lossy().to_ascii_lowercase();
+        if (lower.ends_with(".dll") || lower.ends_with(".exe")) && !allowed_bins.contains(&lower) {
+            return None;
+        }
+    }
+
     let executable = dir.join(engine.executable());
     let mut leases = Vec::with_capacity(4 + extra_dlls.len());
     let exe_lease = if expected_bytes.is_some() {
@@ -1432,8 +1421,9 @@ fn can_rollback_cuda(models_root: &Path) -> Option<String> {
     if previous.architecture != "shared" || previous.sha256 == active.sha256 {
         return None;
     }
+    let manifest = cuda_runtime_manifest().ok()?;
     let rev_dir = cuda_root.join(&previous.sha256);
-    read_cuda_receipt_dlls(&rev_dir)
+    read_cuda_receipt_dlls(&rev_dir, &previous.sha256, &manifest.dlls)
         .filter(|(_, dlls)| dlls.iter().all(|d| rev_dir.join(&d.name).is_file()))
         .map(|_| previous.version)
 }
@@ -1613,221 +1603,11 @@ pub(crate) fn inspect_status(
     }))
 }
 
-// --- Pure-Rust bounded ZIP reader helpers (mirrors sd_cpp_runtime invariants) ---
-
-struct ZipEntry {
-    name: String,
-    method: u16,
-    crc32: u32,
-    compressed_size: u64,
-    uncompressed_size: u64,
-    local_header_offset: u64,
-    external_attrs: u32,
-}
-
-fn read_u16(b: &[u8], off: usize) -> u16 {
-    u16::from_le_bytes([b[off], b[off + 1]])
-}
-
-fn read_u32(b: &[u8], off: usize) -> u32 {
-    u32::from_le_bytes([b[off], b[off + 1], b[off + 2], b[off + 3]])
-}
-
-fn read_u64(b: &[u8], off: usize) -> u64 {
-    u64::from_le_bytes([
-        b[off],
-        b[off + 1],
-        b[off + 2],
-        b[off + 3],
-        b[off + 4],
-        b[off + 5],
-        b[off + 6],
-        b[off + 7],
-    ])
-}
-
-fn crc32_table() -> [u32; 256] {
-    let mut table = [0u32; 256];
-    for (i, slot) in table.iter_mut().enumerate() {
-        let mut c = i as u32;
-        for _ in 0..8 {
-            c = if (c & 1) != 0 {
-                0xedb8_8320 ^ (c >> 1)
-            } else {
-                c >> 1
-            };
-        }
-        *slot = c;
-    }
-    table
-}
-
-fn crc32_update(table: &[u32; 256], mut crc: u32, bytes: &[u8]) -> u32 {
-    for &b in bytes {
-        crc = table[((crc ^ u32::from(b)) & 0xff) as usize] ^ (crc >> 8);
-    }
-    crc
-}
-
-fn is_safe_flat_filename(name: &str) -> bool {
-    !name.is_empty()
-        && name != "."
-        && name != ".."
-        && name
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'.' | b'-'))
-}
-
-fn read_zip_entries(file: &mut File) -> Result<(Vec<ZipEntry>, u64)> {
-    let len = file.seek(SeekFrom::End(0))?;
-    if len < 22 {
-        return Err(ApiError::new(502, "ARCHIVE_INVALID", "压缩包不完整（小于最小 ZIP 头）"));
-    }
-    let tail_len = len.min(65535 + 22) as usize;
-    let tail_start = len - tail_len as u64;
-    file.seek(SeekFrom::Start(tail_start))?;
-    let mut tail = vec![0u8; tail_len];
-    file.read_exact(&mut tail)?;
-
-    let mut eocd_pos = None;
-    for pos in (0..=tail_len - 22).rev() {
-        if read_u32(&tail, pos) == EOCD_SIG {
-            let comment_len = read_u16(&tail, pos + 20) as usize;
-            if pos + 22 + comment_len == tail_len {
-                eocd_pos = Some(pos);
-                break;
-            }
-        }
-    }
-    let eocd_pos =
-        eocd_pos.ok_or_else(|| ApiError::new(502, "ARCHIVE_INVALID", "无法识别 ZIP 目录结构"))?;
-    let eocd_file_offset = tail_start + eocd_pos as u64;
-    let disk_number = read_u16(&tail, eocd_pos + 4);
-    let cd_start_disk = read_u16(&tail, eocd_pos + 6);
-    let entries_on_disk = read_u16(&tail, eocd_pos + 8);
-    let mut entry_count = u64::from(read_u16(&tail, eocd_pos + 10));
-    let mut cd_size = u64::from(read_u32(&tail, eocd_pos + 12));
-    let mut cd_offset = u64::from(read_u32(&tail, eocd_pos + 16));
-
-    let needs_zip64 = entry_count == 0xffff
-        || entries_on_disk == 0xffff
-        || cd_size == 0xffff_ffff
-        || cd_offset == 0xffff_ffff
-        || disk_number == 0xffff
-        || cd_start_disk == 0xffff;
-    if needs_zip64 {
-        if eocd_file_offset < 20 {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP64 定位器越界"));
-        }
-        let mut loc = [0u8; 20];
-        file.seek(SeekFrom::Start(eocd_file_offset - 20))?;
-        file.read_exact(&mut loc)?;
-        if read_u32(&loc, 0) != ZIP64_LOCATOR_SIG {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "缺少有效的 ZIP64 定位器"));
-        }
-        let z64_offset = read_u64(&loc, 8);
-        if read_u32(&loc, 4) != 0
-            || read_u32(&loc, 16) > 1
-            || z64_offset.saturating_add(56) > eocd_file_offset - 20
-        {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "不支持多卷或越界 ZIP64"));
-        }
-        let mut z64 = [0u8; 56];
-        file.seek(SeekFrom::Start(z64_offset))?;
-        file.read_exact(&mut z64)?;
-        if read_u32(&z64, 0) != ZIP64_EOCD_SIG {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP64 头签名无效"));
-        }
-        entry_count = read_u64(&z64, 32);
-        cd_size = read_u64(&z64, 40);
-        cd_offset = read_u64(&z64, 48);
-    } else if disk_number != 0 || cd_start_disk != 0 || u64::from(entries_on_disk) != entry_count {
-        return Err(ApiError::new(502, "ARCHIVE_INVALID", "不支持多卷 ZIP"));
-    }
-
-    if entry_count > MAX_ZIP_FILES as u64
-        || cd_size > 8 * 1024 * 1024
-        || cd_offset.saturating_add(cd_size) > eocd_file_offset
-    {
-        return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 中央目录超限或已损坏"));
-    }
-    file.seek(SeekFrom::Start(cd_offset))?;
-    let mut cd = vec![0u8; cd_size as usize];
-    file.read_exact(&mut cd)?;
-
-    let mut entries = Vec::with_capacity(entry_count as usize);
-    let mut cursor = 0usize;
-    for _ in 0..entry_count {
-        if cursor + 46 > cd.len() || read_u32(&cd, cursor) != CD_SIG {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 中央目录记录已损坏"));
-        }
-        if read_u16(&cd, cursor + 8) & 0x0001 != 0 {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "不支持加密 ZIP 条目"));
-        }
-        let method = read_u16(&cd, cursor + 10);
-        let crc32 = read_u32(&cd, cursor + 16);
-        let mut compressed_size = u64::from(read_u32(&cd, cursor + 20));
-        let mut uncompressed_size = u64::from(read_u32(&cd, cursor + 24));
-        let name_len = read_u16(&cd, cursor + 28) as usize;
-        let extra_len = read_u16(&cd, cursor + 30) as usize;
-        let comment_len = read_u16(&cd, cursor + 32) as usize;
-        let external_attrs = read_u32(&cd, cursor + 38);
-        let mut local_header_offset = u64::from(read_u32(&cd, cursor + 42));
-
-        let name_start = cursor + 46;
-        let extra_start = name_start + name_len;
-        let next = extra_start + extra_len + comment_len;
-        if next > cd.len() {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "ZIP 条目越界"));
-        }
-        let name = std::str::from_utf8(&cd[name_start..extra_start])
-            .map_err(|_| ApiError::new(502, "ARCHIVE_INVALID", "ZIP 文件名编码无效"))?
-            .to_owned();
-
-        let mut ex = extra_start;
-        let ex_end = extra_start + extra_len;
-        while ex + 4 <= ex_end {
-            let id = read_u16(&cd, ex);
-            let sz = read_u16(&cd, ex + 2) as usize;
-            let body = ex + 4;
-            if body + sz > ex_end {
-                break;
-            }
-            if id == 0x0001 {
-                let mut pos = body;
-                if uncompressed_size == 0xffff_ffff && pos + 8 <= body + sz {
-                    uncompressed_size = read_u64(&cd, pos);
-                    pos += 8;
-                }
-                if compressed_size == 0xffff_ffff && pos + 8 <= body + sz {
-                    compressed_size = read_u64(&cd, pos);
-                    pos += 8;
-                }
-                if local_header_offset == 0xffff_ffff && pos + 8 <= body + sz {
-                    local_header_offset = read_u64(&cd, pos);
-                }
-                break;
-            }
-            ex = body + sz;
-        }
-        entries.push(ZipEntry {
-            name,
-            method,
-            crc32,
-            compressed_size,
-            uncompressed_size,
-            local_header_offset,
-            external_attrs,
-        });
-        cursor = next;
-    }
-    Ok((entries, cd_offset))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use flate2::{Compression, write::DeflateEncoder};
+    use huiyu_core::zip64::{CD_SIG, EOCD_SIG, LFH_SIG, crc32_table, crc32_update};
 
     fn sha_hex(data: &[u8]) -> String {
         hex::encode(Sha256::digest(data))
@@ -2217,5 +1997,56 @@ mod tests {
         #[cfg(windows)]
         assert!(fs::write(&exe1, b"MZ-overwrite-while-leased").is_err());
         drop(resolved_v1);
+    }
+
+    #[test]
+    fn resolve_runner_rejects_unpinned_sideloaded_dll_and_forged_cuda_receipt() {
+        let temp = tempfile::tempdir().unwrap();
+        let app = temp.path().join("app");
+        let models = temp.path().join("models");
+        let ext = huiyu_core::config::extension_root(&app);
+        fs::create_dir_all(&ext).unwrap();
+        let cancel = CancellationToken::new();
+
+        let (a1, v1) = pack_brotli(temp.path(), "h3-v1.br", b"MZ-h3-v1-engine");
+        let h3_root = engine_runners_root(&models, RunnerEngine::HuiyuH3);
+        let exe1 = install_runner_brotli(&h3_root, H3_EXECUTABLE, "1.4.0", &v1, &a1, &cancel).unwrap();
+        let legacy_manifest = json!({
+            "schemaVersion": 1,
+            "version": "1.4.0",
+            "variants": [v1],
+        });
+        fs::write(ext.join(LEGACY_H3_MANIFEST), legacy_manifest.to_string()).unwrap();
+
+        // Rogue unpinned DLL alongside the verified runner executable must be rejected.
+        let rogue_dll = exe1.parent().unwrap().join("cublas64_12.dll");
+        fs::write(&rogue_dll, b"MZ-rogue-sideload").unwrap();
+        assert!(resolve_runner(&models, &app, RunnerEngine::HuiyuH3, (8, 9), &cancel).is_none());
+        fs::remove_file(&rogue_dll).unwrap();
+        assert!(resolve_runner(&models, &app, RunnerEngine::HuiyuH3, (8, 9), &cancel).is_some());
+
+        // Forged shared CUDA active.json + receipt with unexpected DLL name must be rejected.
+        let cuda_root = cuda_runtime_root(&models);
+        let forged_hash = sha_hex(b"forged-cuda-bundle");
+        let forged_dir = cuda_root.join(&forged_hash);
+        fs::create_dir_all(&forged_dir).unwrap();
+        let evil_bytes = b"MZ-evil-injected-dll";
+        fs::write(forged_dir.join("evil.dll"), evil_bytes).unwrap();
+        let forged_receipt = json!({
+            "schemaVersion": 1,
+            "runtimeId": "cuda-forged",
+            "version": "12.8.0",
+            "bundleSha256": forged_hash,
+            "dlls": [{ "name": "evil.dll", "bytes": evil_bytes.len(), "sha256": sha_hex(evil_bytes) }],
+        });
+        fs::write(forged_dir.join(CUDA_RECEIPT), forged_receipt.to_string()).unwrap();
+        let ptr = RevisionPointer {
+            architecture: "shared".into(),
+            sha256: forged_hash,
+            version: "12.8.0".into(),
+        };
+        write_pointer(&cuda_root.join("active.json"), &ptr).unwrap();
+        write_pointer(&cuda_root.join("previous.json"), &ptr).unwrap();
+        assert!(resolve_shared_cuda(&models, &cancel).is_none());
     }
 }

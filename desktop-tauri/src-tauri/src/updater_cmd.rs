@@ -18,6 +18,8 @@ mod cache;
 mod download;
 mod notice;
 mod session;
+#[allow(dead_code)]
+#[path = "../../../runtime-rs/crates/huiyu-core/src/http_client/system_proxy.rs"]
 mod system_proxy;
 mod verify;
 
