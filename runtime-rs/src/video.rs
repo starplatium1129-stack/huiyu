@@ -14,7 +14,7 @@ mod resources;
 mod resume;
 mod service;
 mod storyboard;
-mod transcode;
+use huiyu_media::transcode;
 mod validation;
 mod workflow;
 

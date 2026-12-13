@@ -201,7 +201,7 @@ impl Service {
                         Some(name)
                     } else if let Some(output) = output {
                         let native = batch.input["inferenceEngine"] == "native";
-                        let result = transcode::tail(&self, &output, native, cancel.clone()).await;
+                        let result = transcode::tail(&self.transcode, |name| inputs::path(&self.config, name), &output, native, cancel.clone()).await;
                         if native { Some(result?) } else { result.ok() }
                     } else {
                         None
@@ -408,7 +408,7 @@ impl Service {
             batch.state.lock().await.concat_stage = "none";
             return Err(e);
         }
-        let work = transcode::concat(self, &batch.id, &outputs, &canvas, batch.input["inferenceEngine"] == "native", scope.clone());
+        let work = transcode::concat(&self.transcode, &self.config.runtime_root, &batch.id, &outputs, &canvas, batch.input["inferenceEngine"] == "native", scope.clone());
         tokio::pin!(work);
         let result = tokio::select! {result=&mut work=>result,_=cancel.cancelled()=>{scope.cancel();work.await}};
         match result {

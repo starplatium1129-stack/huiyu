@@ -1,6 +1,6 @@
 //! Engine-independent execution results and durable task lifecycle hooks.
 
-use crate::error::Result;
+use huiyu_core::error::Result;
 use futures_util::future::BoxFuture;
 use serde::Serialize;
 use serde_json::Value;
@@ -62,7 +62,7 @@ pub trait ExecutionHooks: Send + Sync {
     fn collect_indexed(&self, outputs: Vec<(usize, Output)>) -> BoxFuture<'_, Result<()>> {
         let _ = outputs;
         Box::pin(async {
-            Err(crate::error::ApiError::new(
+            Err(huiyu_core::error::ApiError::new(
                 501,
                 "TASK_OUTPUT_INDEX_NOT_SUPPORTED",
                 "当前任务持久层尚未接入分镜输出索引",
@@ -72,7 +72,7 @@ pub trait ExecutionHooks: Send + Sync {
     fn protect_input(&self, name: String, input: Output) -> BoxFuture<'_, Result<()>> {
         let _ = (name, input);
         Box::pin(async {
-            Err(crate::error::ApiError::new(
+            Err(huiyu_core::error::ApiError::new(
                 501,
                 "TASK_INPUT_NOT_SUPPORTED",
                 "当前任务持久层尚未接入输入图像保护",

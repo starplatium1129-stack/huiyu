@@ -1,9 +1,17 @@
-use super::*;
+use crate::execution::Output;
+use huiyu_core::error::{ApiError, Result};
+use serde_json::Value;
+use std::{path::{Path, PathBuf}, sync::Arc, time::Duration};
+use tokio_util::sync::CancellationToken;
+
+fn error(status: u16, code: &str, message: impl Into<String>) -> ApiError {
+    ApiError::new(status, code, message)
+}
 use std::process::Stdio;
 use tokio::sync::{Mutex, Semaphore};
 #[derive(Default)]
-pub(super) struct Ffmpeg {
-    processes: Arc<crate::processes::Processes>,
+pub struct Ffmpeg {
+    processes: Arc<huiyu_core::processes::Processes>,
 }
 impl Ffmpeg {
     async fn run(&self, args: Vec<String>, cancel: CancellationToken) -> Result<()> {
@@ -30,7 +38,7 @@ impl Ffmpeg {
         self.processes.close().await
     }
 }
-pub(super) struct Queue {
+pub struct Queue {
     capacity: Arc<Semaphore>,
     serial: Mutex<()>,
     runner: Ffmpeg,
@@ -130,8 +138,9 @@ impl Queue {
         self.runner.close().await
     }
 }
-pub(super) async fn tail(
-    service: &Service,
+pub async fn tail(
+    queue: &Queue,
+    input_path: impl FnOnce(&str) -> Result<PathBuf>,
     result: &Output,
     native: bool,
     cancel: CancellationToken,
@@ -145,7 +154,7 @@ pub(super) async fn tail(
         "aics_video_input"
     };
     let name = format!("{prefix}_{}.png", uuid::Uuid::new_v4().simple());
-    let target = inputs::path(&service.config, &name)?;
+    let target = input_path(&name)?;
     tokio::fs::create_dir_all(target.parent().unwrap()).await?;
     let mut args = [
         "-y",
@@ -163,7 +172,7 @@ pub(super) async fn tail(
     }
     // Native H3 links the actual last frame; the image muxer overwrites it until EOF.
     args.extend(["-update", "1", target.to_str().unwrap()].map(str::to_owned));
-    if let Err(e) = service.transcode.run(args, cancel).await {
+    if let Err(e) = queue.run(args, cancel).await {
         let _ = tokio::fs::remove_file(target).await;
         return Err(e);
     }
@@ -175,15 +184,16 @@ pub(super) async fn tail(
     }
     Ok(name)
 }
-pub(super) async fn concat(
-    service: &Service,
+pub async fn concat(
+    queue: &Queue,
+    runtime_root: &Path,
     id: &str,
     outputs: &[Output],
     canvas: &Value,
     require_audio: bool,
     cancel: CancellationToken,
 ) -> Result<Output> {
-    let root = service.config.runtime_root.join("outputs/video");
+    let root = runtime_root.join("outputs/video");
     tokio::fs::create_dir_all(&root).await?;
     let canonical_root = tokio::fs::canonicalize(&root).await?;
     let operation = uuid::Uuid::new_v4().simple().to_string();
@@ -195,7 +205,7 @@ pub(super) async fn concat(
         let mut lines=String::new();for output in outputs{let Output::File{path,..}=output else{return Err(error(500,"VIDEO_RESULT_INVALID","视频结果缺少文件"))};let canonical=tokio::fs::canonicalize(path).await?;if path.to_string_lossy().contains(['\n','\r']) || !canonical.starts_with(&canonical_root){return Err(error(403,"VIDEO_RESULT_INVALID","视频结果超出授权目录"))}lines.push_str(&format!("file '{}'\n",path.to_string_lossy().replace('\'',"'\\''")));}tokio::fs::write(&list,lines).await?;
         let filter=format!("scale={}:{}:force_original_aspect_ratio=decrease,pad={}:{}:(ow-iw)/2:(oh-ih)/2,setsar=1",canvas["width"],canvas["height"],canvas["width"],canvas["height"]);
         let mut attempts=Vec::new();
-        if service.transcode.compatible(outputs,canvas,require_audio,&cancel).await? {attempts.push(("copy",true));}
+        if queue.compatible(outputs,canvas,require_audio,&cancel).await? {attempts.push(("copy",true));}
         for audio in [true,false] {
             if !audio && require_audio {break;}
             attempts.extend([("h264_nvenc",audio),("libx264",audio)]);
@@ -213,7 +223,7 @@ pub(super) async fn concat(
                 else {args.push("-an".into());}
             }
             args.push(pending.to_string_lossy().into_owned());
-            match service.transcode.run(args,cancel.clone()).await {
+            match queue.run(args,cancel.clone()).await {
                 Ok(())=>break,
                 Err(e) if e.code=="FFMPEG_FAILED" && !cancel.is_cancelled() && attempts.peek().is_some()=>{
                     let _=tokio::fs::remove_file(&pending).await;

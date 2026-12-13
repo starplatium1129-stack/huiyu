@@ -1,10 +1,17 @@
 //! Stable Krea style IDs, ordered strengths and resource lookup shared by both image providers.
-use super::*;
-pub(crate) use huiyu_catalog::krea_styles::{Style, file_name, selection};
+use huiyu_catalog::image_catalog as catalog;
+use huiyu_core::error::{ApiError, Result};
+use serde_json::{Value, json};
+use std::path::PathBuf;
+
+fn error(code: &str, message: impl Into<String>) -> ApiError {
+    ApiError::new(400, code, message)
+}
+pub use huiyu_catalog::krea_styles::{Style, file_name, selection};
 use huiyu_catalog::krea_styles::custom_name;
 use std::{fs, path::Path};
 
-pub(super) fn fields(id: Option<&str>, strength: Option<f64>, styles: Option<&[Style]>) -> Value {
+pub fn fields(id: Option<&str>, strength: Option<f64>, styles: Option<&[Style]>) -> Value {
     let mut input = json!({});
     if let Some(id) = id {
         input["styleLoraId"] = json!(id);
@@ -18,7 +25,7 @@ pub(super) fn fields(id: Option<&str>, strength: Option<f64>, styles: Option<&[S
     input
 }
 
-pub(super) fn write_selection(input: &mut Value, styles: &[Style]) {
+pub fn write_selection(input: &mut Value, styles: &[Style]) {
     if let Some(first) = styles.first() {
         input["styleLoraId"] = json!(first.id);
         input["styleLoraStrength"] = json!(first.strength);
@@ -80,11 +87,11 @@ fn read_sidecar(root: &Path, id: &str) -> CustomSidecar {
     }
 }
 
-pub(super) fn trigger_suffix(base: &str, styles: &[Style]) -> Result<Option<String>> {
+pub fn trigger_suffix(base: &str, styles: &[Style]) -> Result<Option<String>> {
     trigger_suffix_with_root(base, styles, None)
 }
 
-pub(super) fn trigger_suffix_with_root(
+pub fn trigger_suffix_with_root(
     base: &str,
     styles: &[Style],
     root: Option<&Path>,
@@ -122,11 +129,11 @@ pub(super) fn trigger_suffix_with_root(
     Ok(Some(suffix))
 }
 
-pub(super) fn prompt(base: &str, styles: &[Style]) -> Result<String> {
+pub fn prompt(base: &str, styles: &[Style]) -> Result<String> {
     prompt_with_root(base, styles, None)
 }
 
-pub(super) fn prompt_with_root(
+pub fn prompt_with_root(
     base: &str,
     styles: &[Style],
     root: Option<&Path>,
@@ -152,9 +159,9 @@ fn plain(path: &Path) -> Option<fs::Metadata> {
     Some(meta)
 }
 
-pub(super) fn resolve(root: &Path, id: &str) -> Result<PathBuf> {
+pub fn resolve(root: &Path, id: &str) -> Result<PathBuf> {
     let name = file_name(id)?;
-    let resolved = generation::native::resources::file(root, name, true).ok_or_else(unavailable)?;
+    let resolved = crate::resources::file(root, name, true).ok_or_else(unavailable)?;
     if custom_name(id).is_some() {
         let dir = root.join("krea2");
         if !plain(&dir).is_some_and(|m| m.is_dir())
@@ -175,7 +182,7 @@ fn unavailable() -> ApiError {
     )
 }
 
-pub(super) fn comfy_files(
+pub fn comfy_files(
     root: &Path,
     checkpoint: &Path,
     styles: &[Style],
@@ -205,7 +212,7 @@ fn available_custom_styles(root: &Path) -> impl Iterator<Item = (String, String)
 }
 
 // Status needs the same live file checks as the picker, not its sorted labels and sidecars.
-pub(crate) fn available_count(root: &Path) -> usize {
+pub fn available_count(root: &Path) -> usize {
     catalog::styles()
         .as_object()
         .unwrap()
@@ -215,7 +222,7 @@ pub(crate) fn available_count(root: &Path) -> usize {
         + available_custom_styles(root).count()
 }
 
-pub(crate) fn list(root: &Path) -> Vec<Value> {
+pub fn list(root: &Path) -> Vec<Value> {
     let mut styles: Vec<Value> = catalog::styles().as_object().unwrap().iter().map(|(id, style)| {
         let recommended = style["recommendedStrength"].as_f64().filter(|n| n.is_finite() && (-2.0..=2.0).contains(n)).unwrap_or(1.0);
         json!({"id":id,"label":style["label"],"trigger":style["trigger"],"recommendedStrength":recommended,
@@ -323,7 +330,7 @@ mod header {
         }
     }
 
-    pub(super) fn targets(path: &Path) -> Result<Targets> {
+    pub fn targets(path: &Path) -> Result<Targets> {
         let (header, _) = read(path)?;
         let mut targets = Targets::new();
         for (key, tensor) in header {
@@ -353,7 +360,7 @@ mod header {
         Ok(targets)
     }
 
-    pub(super) fn validate(path: &Path, targets: &Targets) -> Result<()> {
+    pub fn validate(path: &Path, targets: &Targets) -> Result<()> {
         let (mut header, data_len) = read(path)?;
         if let Some(meta) = header.remove("__metadata__")
             && let Some(config) = meta["lora_adapter_metadata"].as_str()

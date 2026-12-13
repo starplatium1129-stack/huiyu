@@ -1,6 +1,6 @@
 use std::ops::Range;
 
-pub(super) fn finish(bytes: &mut [u8]) -> Option<(Range<usize>, Option<u32>)> {
+pub fn finish(bytes: &mut [u8]) -> Option<(Range<usize>, Option<u32>)> {
     let (data, pcm_rate, _) = inspect(bytes, false)?;
     let length = bytes.len();
     bytes[4..8].copy_from_slice(&((length - 8) as u32).to_le_bytes());
@@ -12,12 +12,12 @@ pub(super) fn finish(bytes: &mut [u8]) -> Option<(Range<usize>, Option<u32>)> {
 
 // A completed HTTP body can still contain a truncated WAV. Accept the empty
 // sizes used by streaming WAV headers, but reject partial declared chunks.
-pub(crate) fn is_pcm_wave(bytes: &[u8]) -> bool {
+pub fn is_pcm_wave(bytes: &[u8]) -> bool {
     inspect(bytes, true).is_some()
 }
 
 /// Round up to a whole video frame so the final speech sample is retained.
-pub(crate) fn pcm_video_frames(bytes: &[u8], fps: u64) -> Option<u64> {
+pub fn pcm_video_frames(bytes: &[u8], fps: u64) -> Option<u64> {
     let (data, _, bytes_per_second) = inspect(bytes, true)?;
     Some((data.len() as u64).checked_mul(fps)?.div_ceil(bytes_per_second as u64))
 }

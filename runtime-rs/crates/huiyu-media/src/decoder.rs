@@ -1,9 +1,17 @@
-use super::*;
-use crate::byte_buffer::Buffer;
+use huiyu_core::error::{ApiError, Result};
+use serde_json::Value;
+use std::sync::Arc;
+use tokio::sync::Semaphore;
+use tokio_util::{sync::CancellationToken, task::TaskTracker};
+
+pub fn closed() -> ApiError {
+    ApiError::new(503, "GENERATION_CLOSED", "生成服务已关闭")
+}
+use huiyu_core::byte_buffer::Buffer;
 
 const BLOCKING_THRESHOLD: usize = 512 * 1024;
 
-pub(super) struct Decoder {
+pub struct Decoder {
     slots: Arc<Semaphore>,
     workers: TaskTracker,
     closed: std::sync::Mutex<bool>,

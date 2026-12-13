@@ -1455,6 +1455,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "huiyu-media"
+version = "0.1.0"
+dependencies = [
+ "futures-util",
+ "huiyu-catalog",
+ "huiyu-core",
+ "image",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-util",
+ "uuid",
+]
+
+[[package]]
 name = "huiyu-resources"
 version = "0.1.0"
 dependencies = [
@@ -1502,6 +1517,7 @@ dependencies = [
  "http-body",
  "huiyu-catalog",
  "huiyu-core",
+ "huiyu-media",
  "huiyu-resources",
  "huiyu-storage",
  "image",

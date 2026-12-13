@@ -1,7 +1,7 @@
 //! In-process frame operator boundary. Callers keep GPU providers optional;
 //! the same checked RGB(A) frame contract works with the CPU implementation.
 
-use crate::error::{ApiError, Result};
+use huiyu_core::error::{ApiError, Result};
 use image::{
     ExtendedColorType, ImageEncoder,
     codecs::png::{CompressionType, FilterType, PngEncoder},

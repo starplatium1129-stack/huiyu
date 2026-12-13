@@ -1,6 +1,6 @@
 mod comfy;
 mod constants;
-mod decoder;
+use huiyu_media::decoder;
 mod http;
 mod jobs;
 pub(crate) mod native;
@@ -547,6 +547,4 @@ pub(crate) fn now() -> i64 {
 fn terminal(status: &str) -> bool {
     matches!(status, "succeeded" | "failed" | "cancelled")
 }
-fn closed() -> ApiError {
-    ApiError::new(503, "GENERATION_CLOSED", "生成服务已关闭")
-}
+use decoder::closed;
