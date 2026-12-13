@@ -215,6 +215,16 @@ async fn get_job(
     headers: HeaderMap,
     guest: Option<Extension<crate::guest_share::Guest>>,
 ) -> Response {
+    if let Some(version) = query.get("previewFrame") {
+        if guest.is_some() { return generation::preview_response(None); }
+        if let Err(err) = state.host.check_running() { return err.into_response(); }
+        let owner = generation::request_owner(&headers, peer, &query);
+        let mut frame = None;
+        if let Ok(Some(sub)) = http.service.subscribe_job(&id, &owner, family(&uri)).await {
+            let _ = sub.snapshot(generation::PreviewMode::Frame(version, &mut frame)).await;
+        }
+        return generation::preview_response(frame);
+    }
     job_response(
         async {
             state.host.check_running()?;
@@ -258,6 +268,7 @@ async fn job_events(
         }
         Err(err) => return err.into_response(),
     };
+    let binary = query.get("binary").is_some_and(|v| v == "1");
     let delta = !is_guest && query.get("preview").is_some_and(|v| v == "delta");
     let cursor = generation::PreviewStream::default();
     let stream = futures_util::stream::unfold((sub, true, false, cursor), move |(mut sub, first, done, mut cursor)| async move {
@@ -267,7 +278,7 @@ async fn job_events(
         if !first && !sub.changed().await {
             return None;
         }
-        let Ok(mut job) = sub.snapshot().await else {
+        let Ok(mut job) = sub.snapshot(if binary || is_guest { generation::PreviewMode::Version } else { generation::PreviewMode::Inline }).await else {
             return None;
         };
         let terminal = matches!(

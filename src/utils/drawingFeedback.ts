@@ -1,3 +1,4 @@
+import { isSamplerPreview } from './samplerPreview.ts'
 export const DRAWING_HOVER_GRACE_MS = 200
 export const DRAWING_PREVIEW_DECODE_TIMEOUT_MS = 1200
 export const DRAWING_RESULT_WAIT_DELAY_MS = 120
@@ -92,6 +93,7 @@ export function nextDrawingProgress(previous: number | null, reported: unknown):
 
 export function drawingPreviewUrl(value: unknown): string | null {
   if (typeof value !== 'string' || value.length > 128 * 1024 + 23) return null
+  if (isSamplerPreview(value)) return value
   return /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : null
 }
 

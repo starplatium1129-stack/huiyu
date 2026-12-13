@@ -111,7 +111,7 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
                     return Err(closed());
                 }
                 state.progress = None;
-                state.preview_data_url = None;
+                state.preview = None;
                 state.progress_text = "显存不足，已自动释放本地语音并重试绘图".into();
             }
             return attempt(inner, job, token, &request, &files, &output, false).await;
@@ -131,7 +131,7 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
             return Err(closed());
         }
         state.progress = None;
-        state.preview_data_url = None;
+        state.preview = None;
         state.progress_text = "上一轮内存不足，正以节省显存的设置重试".into();
         Arc::make_mut(&mut state.metadata)["gpuRetry"] = retry.clone();
     }
@@ -239,7 +239,7 @@ async fn attempt(
                         let preview = wan_attempt::preview(&event);
                         let mut state = job.state.lock().await;
                         if preview.is_some() {
-                            state.preview_data_url = preview;
+                            state.preview = preview.map(crate::generation::SamplerPreview::Inline);
                         }
                         state.progress = Some(step as f64 / total as f64);
                         state.progress_text = if let Some(sampling) = sampling {

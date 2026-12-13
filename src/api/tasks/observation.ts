@@ -3,6 +3,7 @@ import { ApiClientError } from '../client'
 import { desktopRuntimeFetch, assertRuntimeTaskSession } from '../../platform/desktop/runtime.ts'
 import type { TaskRecord, TaskSummary } from '../../../types/tasks'
 import { mergeTasks } from '../../stores/runtimeTaskState'
+import { samplerPreview } from '@/utils/samplerPreview'
 import { createPreviewReader, createSseLineBlocks } from '@/utils/sseFrames'
 import { epoch, assertTaskEpoch, ensureAuthority, base } from './transport'
 import { getRuntimeTask, getRuntimeTaskSummary } from './commands'
@@ -53,11 +54,12 @@ async function tryWaitViaSse(
   }
   expectSnapshot()
   let response: Response | undefined
+  const preview = samplerPreview(`${base}/${encodeURIComponent(id)}`, (url, init) => desktopRuntimeFetch(url + '&summary=true', init))
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
   try {
     // Older runtimes ignore the query and keep sending complete records.
     const progress = options.onDetail ? '' : '&summary=true'
-    response = await desktopRuntimeFetch(`${base}/${encodeURIComponent(id)}/events?preview=delta${progress}`, {
+    response = await desktopRuntimeFetch(`${base}/${encodeURIComponent(id)}/events?preview=delta&binary=1${progress}`, {
       method: 'GET',
       headers: { Accept: 'text/event-stream' },
       cache: 'no-store',
@@ -98,6 +100,11 @@ async function tryWaitViaSse(
         }
         assertRuntimeTaskSession(task)
         readPreview(task.liveProgress, frame.reusePreview)
+        if (task.liveProgress?.previewVersion) {
+          await preview.read(task.liveProgress, streamController.signal)
+          streamController.signal.throwIfAborted()
+          assertTaskEpoch(expected)
+        }
         // This parsed frame already belongs to the observer. Publish the
         // summary without creating a detached copy of the entire recipe.
         mergeTasks([task], expected)
@@ -118,6 +125,7 @@ async function tryWaitViaSse(
     if (error instanceof ApiClientError && (error.code === 'RUNTIME_EPOCH_CHANGED' || error.kind === 'invalid-response')) throw error
     return null
   } finally {
+    preview.close()
     clearTimeout(snapshotTimer)
     signal.removeEventListener('abort', onAbort)
     await reader?.cancel().catch(() => {})

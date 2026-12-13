@@ -1,4 +1,5 @@
 use super::*;
+use crate::generation::{PreviewMode, preview_response};
 use axum::response::sse::{Event, KeepAlive, Sse};
 use std::convert::Infallible;
 
@@ -22,8 +23,9 @@ pub(super) async fn read(
         }
         let mut query = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes());
         let prefer_summary = query.clone().any(|(k, v)| k == "summary" && v == "true");
+        let binary = query.clone().any(|(k,v)| k == "binary" && v == "1");
         let delta = query.any(|(k, v)| k == "preview" && v == "delta");
-        return stream_events(state, storage, session, id, prefer_summary, delta).await;
+        return stream_events(state, storage, session, id, prefer_summary, delta, binary).await;
     }
     if let [id, result, index] = path
         && result == "results"
@@ -122,8 +124,15 @@ pub(super) async fn read(
     if result.get("taskId").is_some() {
         project_task(&mut result, session, state, storage)?;
         if let Some(runtime) = &state.tasks {
+            if let Some((_, version)) = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
+                .find(|(k, _)| k == "previewFrame")
+            {
+                let mut frame = None;
+                runtime.live_progress(storage, &session.principal_id, &result, PreviewMode::Frame(&version, &mut frame)).await;
+                return Ok(preview_response(frame));
+            }
             result["liveProgress"] = runtime
-                .live_progress(storage, &session.principal_id, &result)
+                .live_progress(storage, &session.principal_id, &result, PreviewMode::Inline)
                 .await
                 .unwrap_or(Value::Null);
         }
@@ -139,6 +148,7 @@ async fn build_event_frame(
     session: &Session,
     id: &str,
     prefer_summary: bool,
+    binary: bool,
     cursor: &mut Option<crate::generation::PreviewStream>,
 ) -> Result<(Value, bool)> {
     let mut task = get(state, storage, session, id, prefer_summary).await?;
@@ -158,7 +168,7 @@ async fn build_event_frame(
     project_task(&mut task, session, state, storage)?;
     if let Some(runtime) = &state.tasks {
         task["liveProgress"] = runtime
-            .live_progress(storage, &session.principal_id, &task)
+            .live_progress(storage, &session.principal_id, &task, if binary { PreviewMode::Version } else { PreviewMode::Inline })
             .await
             .unwrap_or(Value::Null);
     }
@@ -191,6 +201,7 @@ async fn stream_events(
     id: &str,
     prefer_summary: bool,
     delta: bool,
+    binary: bool,
 ) -> Result<Response> {
     struct StreamState {
         state: AppState,
@@ -207,7 +218,7 @@ async fn stream_events(
     // first) remains pending until the next read, even with HTTP backpressure.
     let events = state.tasks.as_ref().map(|runtime| runtime.subscribe_events(storage, id));
     let mut cursor = delta.then(crate::generation::PreviewStream::default);
-    let (first, terminal) = build_event_frame(state, storage, session, id, prefer_summary, &mut cursor).await?;
+    let (first, terminal) = build_event_frame(state, storage, session, id, prefer_summary, binary, &mut cursor).await?;
     let stream = StreamState {
         state: state.clone(),
         storage: storage.clone(),
@@ -248,6 +259,7 @@ async fn stream_events(
                 &stream.session,
                 &stream.id,
                 prefer_summary,
+                binary,
                 &mut stream.cursor,
             ).await.ok()?;
             stream.terminal = terminal;

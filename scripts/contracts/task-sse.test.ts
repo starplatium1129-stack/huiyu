@@ -105,7 +105,7 @@ test('waitForRuntimeTask streams progress and settles immediately via SSE withou
       throw new Error('should not poll when SSE succeeds')
     },
     fetch: async (url: string) => {
-      assert.equal(url, '/api/tasks/v1/task-1/events?preview=delta')
+      assert.equal(url, '/api/tasks/v1/task-1/events?preview=delta&binary=1')
       const stream = new ReadableStream<Uint8Array>({
         start(controller) {
           const frame1 = JSON.stringify({

@@ -27,7 +27,7 @@ async fn pass(
     {
         let mut state = job.state.lock().await;
         state.progress = None;
-        state.preview_data_url = None;
+        state.preview = None;
     }
     let log_path = server.log_path();
     let log_offset = std::fs::metadata(&log_path).map_or(0, |m| m.len());

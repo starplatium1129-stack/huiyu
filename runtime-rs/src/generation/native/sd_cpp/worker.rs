@@ -12,7 +12,6 @@ use super::{
     set_progress, set_stage,
 };
 use crate::error::{ApiError, Result};
-use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
 use image::{GrayImage, RgbImage};
 use mapping::Mapping;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
@@ -511,15 +510,13 @@ impl Client {
                         let mut jpeg = vec![0; preview];
                         pipe.read_exact(&mut jpeg).await?;
                         if let Some(job) = job {
-                            let url = (!jpeg.is_empty()).then(|| {
+                            let frame = (!jpeg.is_empty()).then(|| {
                                 preview_frames_sent += 1;
-                                const PREFIX: &str = "data:image/jpeg;base64,";
-                                let mut url = String::with_capacity(PREFIX.len() + jpeg.len().div_ceil(3) * 4);
-                                url.push_str(PREFIX);
-                                B64.encode_string(&jpeg, &mut url);
-                                url
+                                crate::generation::SamplerPreview::Jpeg(
+                                    uuid::Uuid::new_v4().simple().to_string(), jpeg.into(),
+                                )
                             });
-                            set_progress(job, step, total, url).await;
+                            set_progress(job, step, total, frame).await;
                         }
                     }
                     Event::VideoMemory(budget) => self.budget = Some(budget),

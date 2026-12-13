@@ -713,7 +713,7 @@ pub(super) async fn execute_image_pass(
         let mut state = job.state.lock().await;
         if state.status == "running" {
             state.progress = None;
-            state.preview_data_url = None;
+            state.preview = None;
         }
     }
     commit.observe();
@@ -817,7 +817,7 @@ pub(super) async fn execute_image_pass(
             {
                 last_step = Some(step);
                 let preview = read_job_preview(&state["preview"], &mut last_preview);
-                set_progress(job, step, total, preview).await;
+                set_progress(job, step, total, preview.map(crate::generation::SamplerPreview::Inline)).await;
             }
             match state["status"].as_str() {
                 Some("completed") => {

@@ -305,8 +305,8 @@ impl Service {
         }
         Ok(job)
     }
-    pub(crate) async fn live_progress(&self, id: &str, owner: &str) -> Option<Value> {
-        self.backend.live_progress(id, owner, None).await
+    pub(crate) async fn live_progress(&self, id: &str, owner: &str, mode: crate::generation::PreviewMode<'_>) -> Option<Value> {
+        self.backend.live_progress(id, owner, None, mode).await
     }
     pub async fn query(&self, id: &str, owner: &str) -> Result<Observation> {
         self.backend.query(id, owner).await

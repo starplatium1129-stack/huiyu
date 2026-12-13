@@ -343,9 +343,9 @@ impl Service {
         }
         self.backend.image_delivery(id, owner, family).await
     }
-    pub(crate) async fn live_progress(&self, id: &str, owner: &str, family: &str) -> Option<Value> {
+    pub(crate) async fn live_progress(&self, id: &str, owner: &str, family: &str, mode: crate::generation::PreviewMode<'_>) -> Option<Value> {
         let Some(remote) = &self.remote else {
-            return self.backend.live_progress(id, owner, Some(family)).await;
+            return self.backend.live_progress(id, owner, Some(family), mode).await;
         };
         // The remote API still exposes the full snapshot. Keep compatibility
         // with already-deployed clients and scope the same authenticated read.

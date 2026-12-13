@@ -122,7 +122,7 @@ pub(super) async fn route(
     }
     let mut progress = Vec::new();
     for (index, task) in &board.active {
-        if let Some(live) = runtime.live_progress(storage, principal, task).await {
+        if let Some(live) = runtime.live_progress(storage, principal, task, crate::generation::PreviewMode::Inline).await {
             progress.push((*index, live));
         }
     }

@@ -255,7 +255,7 @@ async fn settle(
     outcome: Result<Output>,
     token_cancelled: bool,
 ) -> bool {
-    job.state.lock().await.preview_data_url = None;
+    job.state.lock().await.preview = None;
     // Queued cancellation and early failures never reach the private-file copy.
     // Historical jobs retain recipes/results, not their admitted image buffers.
     if let Execution::Native(plan) = &job.execution {

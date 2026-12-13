@@ -87,7 +87,7 @@ pub(super) fn create(
             metadata: metadata.into(),
             upstream_id: String::new(),
             progress: None,
-            preview_data_url: None,
+            preview: None,
             current_node: None,
             progress_text: if provider == "native" {
                 "等待独立推理"
@@ -204,7 +204,29 @@ fn delivery_duration(job: &Job, state: &JobState) -> Option<i64> {
         .filter(|_| started > 0)
         .map(|end| (end - started).max(0))
 }
+fn project_preview(state: &JobState, value: &mut Value, mode: PreviewMode<'_>) {
+    use base64::{Engine as _, engine::general_purpose::STANDARD};
+    if state.status != "running" { return; }
+    match (&state.preview, mode) {
+        (Some(SamplerPreview::Jpeg(version, bytes)), PreviewMode::Frame(requested, out)) if version == requested => {
+            *out = Some(bytes.clone());
+        }
+        (Some(SamplerPreview::Jpeg(version, _)), PreviewMode::Version) => value["previewVersion"] = json!(version),
+        (Some(SamplerPreview::Jpeg(_, bytes)), PreviewMode::Inline) => {
+            let mut url = String::from("data:image/jpeg;base64,");
+            STANDARD.encode_string(bytes, &mut url);
+            value["previewDataUrl"] = Value::String(url);
+        }
+        (Some(SamplerPreview::Inline(url)), PreviewMode::Inline | PreviewMode::Version) => value["previewDataUrl"] = json!(url),
+        _ => {}
+    }
+}
+
 pub(super) async fn public(job: &Job) -> Result<Value> {
+    snapshot(job, PreviewMode::Inline).await
+}
+
+pub(super) async fn snapshot(job: &Job, mode: PreviewMode<'_>) -> Result<Value> {
     let state = job.state.lock().await;
     let metadata = state.metadata.clone();
     let result = available_result(&state);
@@ -226,9 +248,7 @@ pub(super) async fn public(job: &Job) -> Result<Value> {
     public["generationMs"] = json!(delivery_duration(job, &state));
     public["currentNode"] = json!(state.current_node);
     public["progressText"] = json!(state.progress_text);
-    if state.status == "running" && let Some(preview) = &state.preview_data_url {
-        public["previewDataUrl"] = json!(preview);
-    }
+    project_preview(&state, &mut public, mode);
     drop(state);
     public["metadata"] = Arc::unwrap_or_clone(metadata);
     public["metadata"]["provider"] = json!(job.provider);
@@ -245,7 +265,7 @@ pub(super) async fn public(job: &Job) -> Result<Value> {
 }
 /// Progress projection for internal observers, without cloning the result
 /// metadata, prompt, or preview a second time to throw that snapshot away.
-pub(super) async fn live_progress(job: &Job, video: bool) -> Option<Value> {
+pub(super) async fn live_progress(job: &Job, video: bool, mode: PreviewMode<'_>) -> Option<Value> {
     let state = job.state.lock().await;
     if state.status != "running" || state.unknown {
         return None;
@@ -257,13 +277,15 @@ pub(super) async fn live_progress(job: &Job, video: bool) -> Option<Value> {
     } else {
         state.progress
     };
-    Some(json!({
+    let mut progress = json!({
         "value": value.filter(|value| value.is_finite()).map(|value| value.clamp(0., 1.)),
         "message": state.progress_text,
         "currentNode": state.current_node,
-        "previewDataUrl": state.preview_data_url,
+        "previewDataUrl": null,
         "elapsedSeconds": elapsed,
-    }))
+    });
+    project_preview(&state, &mut progress, mode);
+    Some(progress)
 }
 pub(super) async fn observe(inner: &Arc<Inner>, id: &str, owner: &str) -> Result<Observation> {
     let job = find(inner, id, owner, false).await?;

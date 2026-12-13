@@ -3,6 +3,7 @@ import { AcceptedTaskTerminalError } from '../application/artwork/taskResultIden
 import { resolveRuntimeUrl, runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { AnimaPublicJob } from '@/types/anima'
 import { readImageResultBody } from './imageResultBody'
+import { samplerPreview } from '@/utils/samplerPreview'
 import { createPreviewReader } from '@/utils/sseFrames'
 
 type DirectImageFamily = 'anima' | 'krea2' | 'qwen' | 'keyframe' | 'moss' | 'manga'
@@ -77,7 +78,10 @@ function observeDirectImageJobSse(
       idleTimer = setTimeout(() => finishResolve(null), Math.min(idleTimeoutMs, left))
     }
     const onPing = () => { if (!settled) armIdleWatchdog() }
+    const preview = samplerPreview(jobPath(family, id), runtimeFetch)
+    let sequence = 0
     const cleanup = () => {
+      preview.close()
       clearTimeout(timer)
       if (idleTimer !== null) { clearTimeout(idleTimer); idleTimer = null }
       signal.removeEventListener('abort', onAbort)
@@ -99,7 +103,7 @@ function observeDirectImageJobSse(
     const timer = setTimeout(() => finishReject(new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })), remaining)
     signal.addEventListener('abort', onAbort, { once: true })
     try {
-      es = new EventSource(resolveRuntimeUrl(`${jobPath(family, id)}/events?preview=delta`))
+      es = new EventSource(resolveRuntimeUrl(`${jobPath(family, id)}/events?preview=delta&binary=1`))
     } catch {
       finishResolve(null)
       return
@@ -107,7 +111,7 @@ function observeDirectImageJobSse(
     if (typeof es.addEventListener === 'function') es.addEventListener('ping', onPing)
     armIdleWatchdog()
     const readPreview = createPreviewReader()
-    es.onmessage = (event: MessageEvent<string>) => {
+    es.onmessage = async (event: MessageEvent<string>) => {
       armIdleWatchdog()
       try {
         signal.throwIfAborted()
@@ -119,6 +123,12 @@ function observeDirectImageJobSse(
         } catch {
           finishResolve(null)
           return
+        }
+        const ticket = ++sequence
+        if (job.previewVersion) {
+          await preview.read(job, signal)
+          if (settled || ticket !== sequence) return
+          assertDirectImageRuntime(owner)
         }
         const done = handleDirectImageJobState(job, id, update)
         if (done) finishResolve(done)

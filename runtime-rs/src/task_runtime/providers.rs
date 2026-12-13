@@ -104,6 +104,7 @@ impl TaskRuntime {
         storage: &Storage,
         principal: &str,
         task: &Value,
+        mode: crate::generation::PreviewMode<'_>,
     ) -> Option<Value> {
         if self.check_running().is_err()
             || task["status"] != "running"
@@ -115,9 +116,9 @@ impl TaskRuntime {
         let id = task["taskId"].as_str()?;
         let binding = self.job(storage, id).filter(|job| !job.is_empty())?;
         match ProviderRoute::from(TaskKind::deserialize(&task["kind"]).ok()?) {
-            ProviderRoute::Video => self.video.live_progress(&binding, principal).await,
+            ProviderRoute::Video => self.video.live_progress(&binding, principal, mode).await,
             ProviderRoute::Image(family) => {
-                self.images.live_progress(&binding, principal, family).await
+                self.images.live_progress(&binding, principal, family, mode).await
             }
             ProviderRoute::Generation | ProviderRoute::Batch => None,
         }

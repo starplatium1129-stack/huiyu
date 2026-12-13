@@ -91,7 +91,7 @@ async fn set_stage(job: &Job, stage: &str) {
     }
 }
 
-async fn set_progress(job: &Arc<Job>, step: u64, total: u64, preview: Option<String>) {
+async fn set_progress(job: &Arc<Job>, step: u64, total: u64, preview: Option<crate::generation::SamplerPreview>) {
     if total == 0 {
         return;
     }
@@ -99,7 +99,7 @@ async fn set_progress(job: &Arc<Job>, step: u64, total: u64, preview: Option<Str
         let mut state = job.state.lock().await;
         if state.status == "running" {
             if let Some(url) = preview {
-                state.preview_data_url = Some(url);
+                state.preview = Some(url);
             }
             state.progress = Some((step.min(total) as f64) / (total as f64));
             state.progress_text = format!("独立推理 {}/{}", step.min(total), total);
@@ -572,7 +572,7 @@ pub(super) async fn run_attempt(
                     {
                         let mut state = job.state.lock().await;
                         state.progress = None;
-                        state.preview_data_url = None;
+                        state.preview = None;
                     }
                     let disable_graphs = model_id == "minimax-h3-image-q4";
                     server = spawn_server(

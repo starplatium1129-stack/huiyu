@@ -10,6 +10,7 @@ export interface AnimaPublicJob {
   id: string
   status: 'queued' | AnimaPhase
   progress?: number | null
+  previewVersion?: string
   previewDataUrl?: string | null
   elapsedSeconds?: number
   progressText?: string

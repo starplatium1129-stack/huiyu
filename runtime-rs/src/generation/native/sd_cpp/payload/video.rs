@@ -339,7 +339,7 @@ pub(in super::super) async fn execute_video(
             }
             if new_step > step || preview_url.is_some() {
                 step = new_step;
-                set_progress(job, step, total, preview_url).await;
+                set_progress(job, step, total, preview_url.map(crate::generation::SamplerPreview::Inline)).await;
             }
 
             match status["status"].as_str() {

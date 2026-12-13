@@ -161,6 +161,25 @@ struct Lost {
     owner: String,
     family: Option<String>,
 }
+enum SamplerPreview {
+    Inline(String),
+    Jpeg(String, axum::body::Bytes),
+}
+
+pub(crate) enum PreviewMode<'a> {
+    Inline,
+    Version,
+    Frame(&'a str, &'a mut Option<axum::body::Bytes>),
+}
+
+pub(crate) fn preview_response(frame: Option<axum::body::Bytes>) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    match frame {
+        Some(bytes) => ([("content-type", "image/jpeg"), ("cache-control", "no-store"), ("x-content-type-options", "nosniff")], bytes).into_response(),
+        None => axum::http::StatusCode::NOT_FOUND.into_response(),
+    }
+}
+
 struct JobState {
     collection_pending: bool,
     status: String,
@@ -171,7 +190,7 @@ struct JobState {
     metadata: Arc<Value>,
     upstream_id: String,
     progress: Option<f64>,
-    preview_data_url: Option<String>,
+    preview: Option<SamplerPreview>,
     current_node: Option<String>,
     progress_text: String,
     history_urgent: bool,
@@ -201,8 +220,8 @@ pub(crate) struct JobEvents {
     rx: tokio::sync::watch::Receiver<u64>,
 }
 impl JobEvents {
-    pub(crate) async fn snapshot(&self) -> Result<Value> {
-        jobs::public(&self.job).await
+    pub(crate) async fn snapshot(&self, mode: PreviewMode<'_>) -> Result<Value> {
+        jobs::snapshot(&self.job, mode).await
     }
     pub(crate) async fn changed(&mut self) -> bool {
         self.rx.changed().await.is_ok()
@@ -366,11 +385,12 @@ impl Service {
         id: &str,
         owner: &str,
         image_family: Option<&str>,
+        mode: PreviewMode<'_>,
     ) -> Option<Value> {
         let job = jobs::find_scoped(&self.inner, id, owner, false, image_family)
             .await
             .ok()?;
-        jobs::live_progress(&job, image_family.is_none()).await
+        jobs::live_progress(&job, image_family.is_none(), mode).await
     }
     pub(crate) async fn subscribe_image_job(
         &self,
