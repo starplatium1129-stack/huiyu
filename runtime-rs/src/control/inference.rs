@@ -225,9 +225,23 @@ impl ControlService {
         *self.images.write().unwrap() = Arc::downgrade(images);
     }
 
+    pub(crate) fn bind_speculative(
+        &self,
+        coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
+    ) {
+        *self.speculative.write().unwrap() = Some(coordinator.clone());
+    }
+
+    fn invalidate_speculative_vram(&self, reason: &'static str) {
+        if let Some(coord) = self.speculative.read().unwrap().as_ref() {
+            coord.invalidate_vram_pressure(reason);
+        }
+    }
+
     pub(crate) async fn native_chat_handoff(
         &self,
     ) -> Result<Option<tokio::sync::OwnedSemaphorePermit>> {
+        self.invalidate_speculative_vram("native_chat_handoff");
         self.check_llama_release()?;
         let images = self.images.read().unwrap().upgrade();
         if let Some(images) = images {
@@ -310,6 +324,7 @@ impl ControlService {
         if cancel.is_cancelled() || self.shutdown.is_cancelled() {
             return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
         }
+        self.invalidate_speculative_vram("ensure_native_drawing");
         let voice_active = self.voice.native_ready() || self.voice.voxcpm_ready();
         let keep_voice = allow_voice_coexist && self.can_keep_voice_for_sd_cpp_image();
         if !keep_voice {
@@ -326,6 +341,7 @@ impl ControlService {
     }
 
     pub(crate) async fn retire_voice_for_drawing_oom(&self) -> Result<()> {
+        self.invalidate_speculative_vram("drawing_oom");
         self.voice.retire_native().await
     }
 

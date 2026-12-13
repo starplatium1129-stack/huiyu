@@ -22,11 +22,48 @@ use std::{
     collections::{HashMap, VecDeque},
     io::{BufWriter, Write},
     sync::{Arc, Mutex},
-    time::Duration,
+    time::{Duration, Instant},
 };
 use tokio::sync::watch;
 use tokio::time::Instant as Deadline;
 use tokio_util::sync::CancellationToken;
+
+const SPECULATIVE_TTL: Duration = Duration::from_secs(30);
+
+pub(crate) struct SpeculativeVoiceRequest {
+    pub voice: String,
+    pub text: String,
+    pub language: String,
+    pub emotion: String,
+    pub reference_emotion: String,
+    pub consistency: String,
+    pub speed: f64,
+    pub session_id: Option<String>,
+    pub account_id: Option<String>,
+    pub character_id: Option<String>,
+}
+
+struct ReadySpeculative {
+    key: String,
+    epoch: u64,
+    session_id: Option<String>,
+    created_at: Instant,
+    audio: CachedAudio,
+}
+
+struct InFlightSpeculative {
+    key: String,
+    epoch: u64,
+    session_id: Option<String>,
+    cancel: CancellationToken,
+    sender: Arc<watch::Sender<Option<Option<CachedAudio>>>>,
+}
+
+#[derive(Default)]
+struct SpeculativeAudioStore {
+    ready: Option<ReadySpeculative>,
+    in_flight: Option<InFlightSpeculative>,
+}
 
 type SharedResult = std::result::Result<(Bytes, String), (u16, String, String)>;
 // Only request-owned receivers count as consumers. The cache retains a sender,
@@ -83,6 +120,8 @@ pub(super) struct Speech {
     cancel: CancellationToken,
     active: Mutex<Active>,
     cache: Arc<Mutex<AudioCache>>,
+    speculative_store: Arc<Mutex<SpeculativeAudioStore>>,
+    speculative: std::sync::RwLock<Option<Arc<crate::speculative::SpeculativeCoordinator>>>,
     probes: Arc<HealthProbes>,
     pub(super) native: Arc<super::native::Native>,
     pub(super) voxcpm: Arc<super::voxcpm::VoxCpm>,
@@ -109,10 +148,277 @@ impl Speech {
             queue,
             active: Mutex::new(Active::default()),
             cache: Arc::new(Mutex::new(AudioCache::default())),
+            speculative_store: Arc::new(Mutex::new(SpeculativeAudioStore::default())),
+            speculative: std::sync::RwLock::new(None),
             probes,
             native,
             voxcpm,
         })
+    }
+    pub fn bind_speculative(&self, coordinator: &Arc<crate::speculative::SpeculativeCoordinator>) {
+        *self.speculative.write().unwrap() = Some(coordinator.clone());
+    }
+    pub(super) fn speculative_coordinator(&self) -> Option<Arc<crate::speculative::SpeculativeCoordinator>> {
+        self.speculative.read().unwrap().clone()
+    }
+    pub fn cancel_speculative(&self, session_id: Option<&str>) {
+        let mut cancelled_flight = false;
+        {
+            let mut store = self.speculative_store.lock().unwrap_or_else(|e| e.into_inner());
+            if let Some(flight) = store.in_flight.as_ref() {
+                if session_id.is_none() || flight.session_id.as_deref() == session_id {
+                    flight.cancel.cancel();
+                    let _ = flight.sender.send(Some(None));
+                    store.in_flight = None;
+                    cancelled_flight = true;
+                }
+            }
+            if let Some(ready) = store.ready.as_ref() {
+                if session_id.is_none() || ready.session_id.as_deref() == session_id {
+                    store.ready = None;
+                }
+            }
+        }
+        if cancelled_flight || session_id.is_none() {
+            self.queue.preempt_speculative();
+        }
+    }
+    pub fn try_speculate_first_sentence(
+        self: &Arc<Self>,
+        req: SpeculativeVoiceRequest,
+        stream_cancel: CancellationToken,
+    ) {
+        let coordinator = self.speculative_coordinator();
+        if self.cancel.is_cancelled() || stream_cancel.is_cancelled() {
+            return;
+        }
+        let settings = self.current_settings();
+        // Strictly restrict speculative synthesis to local native VoxCPM2.
+        // Never trigger cloud/paid TTS providers.
+        if settings.engine != Engine::VoxCpm2 || !self.voxcpm.native_available() {
+            if let Some(coord) = coordinator.as_ref() {
+                coord.record_skip(crate::speculative::SpeculativeLane::Voice, "non_local_voxcpm2");
+            }
+            return;
+        }
+        let input = json!({
+            "voice": req.voice,
+            "text": req.text,
+            "language": req.language,
+            "emotion": req.emotion,
+            "referenceEmotion": req.reference_emotion,
+            "consistency": req.consistency,
+            "speed": req.speed,
+        });
+        let Ok(value) = super::payload::validate(&input, &settings) else {
+            if let Some(coord) = coordinator.as_ref() {
+                coord.record_skip(crate::speculative::SpeculativeLane::Voice, "invalid_payload");
+            }
+            return;
+        };
+        let key = self.cache_key(&value);
+        if self.cached_audio(&key).is_some() {
+            if let Some(coord) = coordinator.as_ref() {
+                coord.record_skip(crate::speculative::SpeculativeLane::Voice, "already_cached");
+            }
+            return;
+        }
+        {
+            let store = self.speculative_store.lock().unwrap_or_else(|e| e.into_inner());
+            if store.ready.as_ref().is_some_and(|r| r.key == key && r.created_at.elapsed() <= SPECULATIVE_TTL)
+                || store.in_flight.as_ref().is_some_and(|f| f.key == key && !f.cancel.is_cancelled())
+            {
+                return;
+            }
+        }
+        let scope = crate::speculative::SpeculativeScope {
+            account_id: req.account_id.clone(),
+            session_id: req.session_id.clone(),
+            character_id: req.character_id.clone(),
+            fingerprint: key.clone(),
+        };
+        let (lease, token, epoch) = if let Some(coord) = coordinator.as_ref() {
+            let lease = coord.admit(
+                crate::speculative::SpeculativeLane::Voice,
+                scope.clone(),
+                &stream_cancel,
+            );
+            let token = lease.token().clone();
+            let epoch = lease.epoch();
+            (Some(lease), token, epoch)
+        } else {
+            (None, stream_cancel.child_token(), 0)
+        };
+        let Some(spec_permit) = self.queue.try_enter_speculative(&token) else {
+            if let Some(lease) = lease {
+                lease.mark_skipped("voice_queue_busy");
+            }
+            return;
+        };
+        let (sender, _) = watch::channel(None);
+        let sender = Arc::new(sender);
+        {
+            let mut store = self.speculative_store.lock().unwrap_or_else(|e| e.into_inner());
+            if let Some(prev) = store.in_flight.take() {
+                prev.cancel.cancel();
+                let _ = prev.sender.send(Some(None));
+            }
+            store.ready = None;
+            store.in_flight = Some(InFlightSpeculative {
+                key: key.clone(),
+                epoch,
+                session_id: req.session_id.clone(),
+                cancel: token.clone(),
+                sender: sender.clone(),
+            });
+        }
+        let speech = self.clone();
+        let session_id = req.session_id;
+        tokio::spawn(async move {
+            let _permit = spec_permit;
+            let deadline = Deadline::now() + Duration::from_secs(20);
+            let synth = speech
+                .voxcpm
+                .synthesize_speculative_native(&value, &_permit.permit, &token, deadline)
+                .await;
+            let mut produced: Option<CachedAudio> = None;
+            if let Ok(Some((pcm, rate))) = synth
+                && !token.is_cancelled()
+                && !speech.cancel.is_cancelled()
+            {
+                let mut captured = super::payload::pcm_wave_header(rate);
+                captured.extend_from_slice(&pcm);
+                if let Some((data, pcm_rate)) = wave::finish(&mut captured) {
+                    let cached = CachedAudio {
+                        bytes: Bytes::from(captured.into_boxed_slice()),
+                        content_type: "audio/wav".into(),
+                        pcm: pcm_rate.map(|r| (data, r)),
+                    };
+                    let admitted = lease.as_ref().is_none()
+                        || speech
+                            .speculative_coordinator()
+                            .is_none_or(|c| c.is_epoch_current(crate::speculative::SpeculativeLane::Voice, epoch));
+                    if admitted {
+                        produced = Some(cached);
+                    }
+                }
+            }
+            let accepted = match (&produced, lease) {
+                (Some(_), Some(lease)) => lease.mark_ready(scope),
+                (Some(_), None) => true,
+                (None, Some(lease)) => {
+                    if token.is_cancelled() {
+                        lease.mark_cancelled("preempted_or_cancelled");
+                    } else {
+                        lease.mark_skipped("vram_or_worker_unavailable");
+                    }
+                    false
+                }
+                (None, None) => false,
+            };
+            let final_audio = if accepted { produced } else { None };
+            {
+                let mut store = speech.speculative_store.lock().unwrap_or_else(|e| e.into_inner());
+                if store
+                    .in_flight
+                    .as_ref()
+                    .is_some_and(|f| Arc::ptr_eq(&f.sender, &sender))
+                {
+                    store.in_flight = None;
+                }
+                if let Some(audio) = final_audio.clone() {
+                    store.ready = Some(ReadySpeculative {
+                        key: key.clone(),
+                        epoch,
+                        session_id,
+                        created_at: Instant::now(),
+                        audio,
+                    });
+                }
+            }
+            let _ = sender.send(Some(final_audio));
+        });
+    }
+    async fn take_or_join_speculative(
+        &self,
+        key: &str,
+        deadline: Deadline,
+    ) -> Option<(CachedAudio, &'static str)> {
+        let coordinator = self.speculative_coordinator();
+        let epoch_valid = |epoch: u64| {
+            coordinator.as_ref().is_none_or(|c| {
+                c.is_epoch_current(crate::speculative::SpeculativeLane::Voice, epoch)
+            })
+        };
+        let joined_rx = {
+            let mut store = self.speculative_store.lock().unwrap_or_else(|e| e.into_inner());
+            if let Some(ready) = store.ready.as_ref() {
+                if ready.key == key && ready.created_at.elapsed() <= SPECULATIVE_TTL && epoch_valid(ready.epoch) {
+                    let ready = store.ready.take().unwrap();
+                    drop(store);
+                    Self::remember_into(&self.cache, key.to_owned(), ready.audio.clone(), &self.cancel, deadline);
+                    if let Some(coord) = coordinator.as_ref() {
+                        coord.record_consume(crate::speculative::SpeculativeLane::Voice, false);
+                        coord.record_voice_latency(0, 0, "hit");
+                    }
+                    return Some((ready.audio, "hit"));
+                }
+            }
+            if let Some(flight) = store.in_flight.as_ref() {
+                if flight.key == key && !flight.cancel.is_cancelled() && epoch_valid(flight.epoch) {
+                    Some((flight.sender.subscribe(), flight.epoch))
+                } else {
+                    // Different sentence or stale flight: immediately preempt!
+                    flight.cancel.cancel();
+                    let _ = flight.sender.send(Some(None));
+                    store.in_flight = None;
+                    store.ready = None;
+                    None
+                }
+            } else {
+                None
+            }
+        };
+        if let Some((mut rx, epoch)) = joined_rx {
+            let wait_started = Instant::now();
+            loop {
+                if let Some(outcome) = rx.borrow().clone() {
+                    if let Some(audio) = outcome
+                        && epoch_valid(epoch)
+                    {
+                        {
+                            let mut store = self.speculative_store.lock().unwrap_or_else(|e| e.into_inner());
+                            if store.ready.as_ref().is_some_and(|r| r.key == key) {
+                                store.ready = None;
+                            }
+                        }
+                        Self::remember_into(&self.cache, key.to_owned(), audio.clone(), &self.cancel, deadline);
+                        if let Some(coord) = coordinator.as_ref() {
+                            coord.record_consume(crate::speculative::SpeculativeLane::Voice, true);
+                            coord.record_voice_latency(wait_started.elapsed().as_millis() as u64, 0, "inflight-hit");
+                        }
+                        return Some((audio, "inflight-hit"));
+                    }
+                    break;
+                }
+                tokio::select! {
+                    biased;
+                    _ = self.cancel.cancelled() => return None,
+                    _ = tokio::time::sleep_until(deadline) => return None,
+                    res = rx.changed() => {
+                        if res.is_err() {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        // Any non-matching speculative task must be preempted immediately before entering foreground queue.
+        if let Some(coord) = coordinator.as_ref() {
+            coord.preempt_lane(crate::speculative::SpeculativeLane::Voice, "foreground_tts");
+        }
+        self.queue.preempt_speculative();
+        None
     }
     pub fn current_settings(&self) -> Arc<Settings> {
         self.settings.read().unwrap().clone()
@@ -233,11 +539,23 @@ impl Speech {
         value: Validated,
         deadline: Deadline,
     ) -> Result<(Bytes, String, bool)> {
+        let (bytes, ct, cached, _) = self.buffered_observed(value, deadline).await?;
+        Ok((bytes, ct, cached))
+    }
+    pub async fn buffered_observed(
+        self: &Arc<Self>,
+        value: Validated,
+        deadline: Deadline,
+    ) -> Result<(Bytes, String, bool, &'static str)> {
+        let started = Instant::now();
         let key = self.cache_key(&value);
+        if let Some((audio, hit_kind)) = self.take_or_join_speculative(&key, deadline).await {
+            return Ok((audio.bytes, audio.content_type, true, hit_kind));
+        }
         let (mut subscriber, hit) = {
             let mut cache = self.cache.lock().unwrap();
             if let Some((_, audio)) = cache.entries.iter().find(|(cached, _)| *cached == key) {
-                return Ok((audio.bytes.clone(), audio.content_type.clone(), true));
+                return Ok((audio.bytes.clone(), audio.content_type.clone(), true, "miss"));
             }
             let (receiver, flight, hit) = if let Some(flight) = cache.flights.get(&key) {
                 (flight.subscribe(), flight.clone(), true)
@@ -293,8 +611,12 @@ impl Speech {
             let receiver = subscriber.receiver.as_mut().unwrap();
             let result = receiver.borrow().clone();
             if let Some(result) = result {
+                if let Some(coord) = self.speculative_coordinator().as_ref() {
+                    coord.record_miss(crate::speculative::SpeculativeLane::Voice);
+                    coord.record_voice_latency(started.elapsed().as_millis() as u64, 0, "miss");
+                }
                 return result
-                    .map(|(bytes, content_type)| (bytes, content_type, hit))
+                    .map(|(bytes, content_type)| (bytes, content_type, hit, "miss"))
                     .map_err(|(status, code, message)| ApiError::new(status, code, message));
             }
             tokio::select! {
@@ -344,6 +666,10 @@ impl Speech {
             .map(|(_, audio)| audio.clone())
     }
     pub fn close(&self) {
+        self.cancel_speculative(None);
+        if let Some(coord) = self.speculative_coordinator().as_ref() {
+            coord.cancel_lane(crate::speculative::SpeculativeLane::Voice, "voice_close");
+        }
         let mut cache = self.cache.lock().unwrap();
         cache.entries.clear();
         cache.flights.clear();

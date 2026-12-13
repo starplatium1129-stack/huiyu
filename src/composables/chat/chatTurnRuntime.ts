@@ -129,7 +129,8 @@ function isVisionMessage(message: Record<string, unknown>): boolean {
 export function buildChatRequestBody(args: {
   characterId: string; sessionId: string; imageUrls: string[]; hostMode: boolean; useVision: boolean
   toolsEnabled: boolean; museDrawing: boolean; toolResultOrigin?: string; restricted: boolean; roundMessages: Array<Record<string, unknown>>
-  japaneseVoice: boolean; continueMode?: boolean; rpState?: ChatRpState
+  japaneseVoice: boolean; speculativeVoice?: { voice: string; language: 'zh' | 'ja'; emotion: string; referenceEmotion: string; consistency: 'locked'; speed: number }
+  continueMode?: boolean; rpState?: ChatRpState
   affection?: { score: number; level: number; title: string; description: string }
   sceneState?: { location: string; outfit: string; mood: string }
   extraPayload?: Record<string, unknown>
@@ -179,6 +180,7 @@ export function buildChatRequestBody(args: {
     companionTools: toolsEnabled || undefined,
     museDrawing: args.museDrawing || undefined,
     japaneseVoice: args.japaneseVoice || undefined,
+    speculativeVoice: args.speculativeVoice || undefined,
     toolResultOrigin: args.toolResultOrigin,
     reasoning: connection.reasoning,
     contextBudget: rpState ? { maxMessages, maxChars } : undefined,

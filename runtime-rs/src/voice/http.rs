@@ -185,9 +185,9 @@ async fn get_audio(
     let settings = service.speech.current_settings();
     let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 240);
     let value = payload::validate(&input, &settings)?;
-    let (bytes, content_type, cached) = service
+    let (bytes, content_type, cached, spec) = service
         .speech
-        .buffered(value, deadline)
+        .buffered_observed(value, deadline)
         .await
         .map_err(|error| tts_error(error, &headers, peer))?;
     let mut response = (
@@ -195,6 +195,11 @@ async fn get_audio(
             ("cache-control", "no-store"),
             ("x-accel-buffering", "no"),
             ("x-tts-cache", if cached { "hit" } else { "miss" }),
+            ("x-tts-speculative", spec),
+            (
+                "access-control-expose-headers",
+                "X-Tts-Cache, X-Tts-Speculative, X-Voice-Queue-Wait",
+            ),
         ],
         bytes,
     )
@@ -230,7 +235,9 @@ async fn get_pcm(
         .insert("cache-control", HeaderValue::from_static("no-store"));
     response.headers_mut().insert(
         "access-control-expose-headers",
-        HeaderValue::from_static("X-Audio-Sample-Rate, X-Audio-Channels, X-Audio-Format"),
+        HeaderValue::from_static(
+            "X-Audio-Sample-Rate, X-Audio-Channels, X-Audio-Format, X-Tts-Cache, X-Tts-Speculative, X-Voice-Queue-Wait",
+        ),
     );
     Ok(response)
 }

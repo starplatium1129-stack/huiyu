@@ -16,7 +16,7 @@ use crate::{
 use regex::Regex;
 use serde_json::Value;
 use std::{
-    collections::{BTreeMap, HashMap},
+    collections::{BTreeMap, HashMap, VecDeque},
     fs::File,
     io::{Read, Seek, SeekFrom, Write},
     net::TcpListener,
@@ -86,6 +86,7 @@ pub(in super::super) struct SdCppServer {
     pub(super) completed: u64,
     pub(super) last_image_at: Option<Instant>,
     pub(super) prewarmed: bool,
+    pub(super) warmed_recipes: VecDeque<u64>,
     pub(super) pending_handoff: Option<PendingHandoff>,
     pub(in super::super) idle: CancellationToken,
     pub(in super::super) model: String,
@@ -129,10 +130,25 @@ impl SdCppServer {
         if let Some(worker) = self.worker.as_mut() {
             if worker.unload_weights().await.is_ok() {
                 self.model_loaded = false;
+                self.warmed_recipes.clear();
                 return true;
             }
         }
         false
+    }
+
+    pub(super) fn has_warmed_recipe(&self, fingerprint: u64) -> bool {
+        self.warmed_recipes.contains(&fingerprint)
+    }
+
+    pub(super) fn remember_warmed_recipe(&mut self, fingerprint: u64) {
+        if let Some(pos) = self.warmed_recipes.iter().position(|&fp| fp == fingerprint) {
+            self.warmed_recipes.remove(pos);
+        }
+        self.warmed_recipes.push_back(fingerprint);
+        while self.warmed_recipes.len() > 16 {
+            self.warmed_recipes.pop_front();
+        }
     }
 
     pub(in super::super) fn exited(&self) -> Result<Option<bool>> {
@@ -1163,6 +1179,7 @@ pub(super) async fn spawn_server(
         completed: 0,
         last_image_at: None,
         prewarmed: false,
+        warmed_recipes: VecDeque::with_capacity(16),
         pending_handoff: None,
         idle: CancellationToken::new(),
         model: identity.model_id,

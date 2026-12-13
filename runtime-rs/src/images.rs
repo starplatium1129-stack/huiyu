@@ -100,6 +100,15 @@ impl Service {
     pub(crate) fn bind_control(&self, control: &Arc<crate::control::ControlService>) {
         self.backend.bind_control(control);
     }
+    pub(crate) fn bind_speculative(
+        &self,
+        coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
+    ) {
+        self.backend.bind_speculative(coordinator);
+    }
+    pub(crate) fn cancel_speculative_prewarm(&self) -> bool {
+        self.backend.cancel_speculative_prewarm()
+    }
     pub(crate) async fn native_chat_handoff(
         &self,
     ) -> Result<Option<tokio::sync::OwnedSemaphorePermit>> {

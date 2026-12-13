@@ -65,10 +65,22 @@ impl Speech {
         if value.settings.engine == Engine::GptSoVitsNative {
             key.insert_str(0, "pcm:");
         }
-        if let Some(response) = self.cached_response(&key, true) {
+        if let Some((audio, hit_kind)) = self.take_or_join_speculative(&key, deadline).await
+            && let Some(mut response) = Self::build_cached_response(audio, true)
+        {
+            response
+                .headers_mut()
+                .insert("x-tts-speculative", HeaderValue::from_static(hit_kind));
             return Ok(response);
         }
-        match value.settings.engine {
+        if let Some(mut response) = self.cached_response(&key, true) {
+            response
+                .headers_mut()
+                .insert("x-tts-speculative", HeaderValue::from_static("miss"));
+            return Ok(response);
+        }
+        let started = std::time::Instant::now();
+        let mut response = match value.settings.engine {
             Engine::VoxCpm2 => {
                 if !self.voxcpm.native_available() {
                     return Err(ApiError::new(
@@ -77,21 +89,37 @@ impl Speech {
                         "缺少原生 VoxCPM2 执行器或模型文件，请前往「控制室 → 语音与朗读」准备原生组件",
                     ));
                 }
-                self.stream_voxcpm_native_pcm(&value, key, deadline).await
+                self.stream_voxcpm_native_pcm(&value, key, deadline).await?
             }
             Engine::GptSoVits => {
                 // Mode 3 enables token-level fixed-length chunking (~420ms TTFB vs ~1.8s full WAV).
                 value.payload["streaming_mode"] = 3.into();
                 value.payload["media_type"] = "raw".into();
-                self.stream_inner(value, key, true, deadline).await
+                self.stream_inner(value, key, true, deadline).await?
             }
-            Engine::GptSoVitsNative => self.stream_native_pcm(value, key, deadline).await,
-            _ => Err(ApiError::new(
-                409,
-                "TTS_STREAM_UNAVAILABLE",
-                "当前语音引擎未提供 PCM 分片",
-            )),
+            Engine::GptSoVitsNative => self.stream_native_pcm(value, key, deadline).await?,
+            _ => {
+                return Err(ApiError::new(
+                    409,
+                    "TTS_STREAM_UNAVAILABLE",
+                    "当前语音引擎未提供 PCM 分片",
+                ))
+            }
+        };
+        if let Some(coord) = self.speculative_coordinator().as_ref() {
+            let queue_wait = response
+                .headers()
+                .get("x-voice-queue-wait")
+                .and_then(|v| v.to_str().ok())
+                .and_then(|s| s.parse::<u64>().ok())
+                .unwrap_or(0);
+            coord.record_miss(crate::speculative::SpeculativeLane::Voice);
+            coord.record_voice_latency(started.elapsed().as_millis() as u64, queue_wait, "miss");
         }
+        response
+            .headers_mut()
+            .insert("x-tts-speculative", HeaderValue::from_static("miss"));
+        Ok(response)
     }
 
     async fn stream_voxcpm_native_pcm(
@@ -518,6 +546,9 @@ impl Speech {
     }
     pub(super) fn cached_response(&self, key: &str, raw_pcm: bool) -> Option<Response> {
         let audio = self.cached_audio(key)?;
+        Self::build_cached_response(audio, raw_pcm)
+    }
+    pub(super) fn build_cached_response(audio: CachedAudio, raw_pcm: bool) -> Option<Response> {
         let mut response = if raw_pcm {
             let (data, rate) = audio.pcm?;
             let mut resp = (

@@ -80,6 +80,18 @@ impl VoxCpm {
         self.native.start_stream(value, permit, deadline).await
     }
 
+    pub async fn synthesize_speculative_native(
+        &self,
+        value: &Validated,
+        permit: &Permit,
+        cancel: &CancellationToken,
+        deadline: Deadline,
+    ) -> Result<Option<(Vec<u8>, u32)>> {
+        self.native
+            .synthesize_speculative(value, permit, cancel, deadline)
+            .await
+    }
+
     pub async fn retire(&self) -> Result<()> {
         self.native.retire().await
     }

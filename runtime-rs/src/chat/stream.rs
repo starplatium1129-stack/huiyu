@@ -12,8 +12,11 @@ use futures_util::StreamExt;
 mod lines;
 mod sse;
 pub(super) mod japanese_voice;
+pub(super) mod speculative_voice;
 use japanese_voice::JapaneseVoice;
 use lines::Lines;
+pub(in crate::chat) use speculative_voice::SpeculativeVoiceHook;
+use speculative_voice::FirstSentenceSpeculator;
 use serde::Serialize;
 use serde_json::{Value, json};
 use std::{collections::VecDeque, convert::Infallible};
@@ -91,11 +94,50 @@ struct Events {
     _permit: Option<Permit>,
     japanese_voice: Option<JapaneseVoice>,
     voice_events: VecDeque<Event>,
+    speculative_voice: Option<FirstSentenceSpeculator>,
+    speculative_abort: Option<CancellationToken>,
+    completed_cleanly: bool,
+}
+impl Drop for Events {
+    fn drop(&mut self) {
+        if !self.completed_cleanly {
+            if let Some(abort) = self.speculative_abort.take() {
+                abort.cancel();
+            }
+            if let Some(spec) = self.speculative_voice.as_ref() {
+                spec.cancel_in_flight("stream_aborted");
+            }
+        }
+    }
 }
 impl Events {
+    fn observe_event(&mut self, event: &Event) {
+        match event {
+            Event::ToolCall(_) => {
+                if let Some(spec) = self.speculative_voice.as_mut() {
+                    spec.on_tool_call();
+                }
+            }
+            Event::JapaneseSpeechChunk { content } => {
+                if let Some(spec) = self.speculative_voice.as_mut() {
+                    spec.on_japanese_chunk(content);
+                }
+            }
+            Event::Token { content } if self.japanese_voice.is_none() => {
+                if let Some(spec) = self.speculative_voice.as_mut() {
+                    spec.push_token(content);
+                }
+            }
+            Event::Done => {
+                self.completed_cleanly = true;
+            }
+            _ => {}
+        }
+    }
     async fn next(&mut self) -> Result<Option<Event>> {
         loop {
             if let Some(event) = self.voice_events.pop_front() {
+                self.observe_event(&event);
                 return Ok(Some(event));
             }
             if let Some(event) = self.pending.pop_front() {
@@ -112,7 +154,9 @@ impl Events {
                             voice.push(content, &mut self.voice_events, speak);
                             continue;
                         }
-                        return Ok(Some(Event::Token { content }));
+                        let ev = Event::Token { content };
+                        self.observe_event(&ev);
+                        return Ok(Some(ev));
                     }
                     Event::Done => {
                         if let Some(voice) = self.japanese_voice.take() {
@@ -120,9 +164,13 @@ impl Events {
                             self.voice_events.push_back(Event::Done);
                             continue;
                         }
+                        self.completed_cleanly = true;
                         return Ok(Some(Event::Done));
                     }
-                    event => return Ok(Some(event)),
+                    event => {
+                        self.observe_event(&event);
+                        return Ok(Some(event));
+                    }
                 }
             }
             if self.finished {
@@ -301,7 +349,12 @@ fn vision_refusal() -> Error {
     Error::stream("VISION_REFUSAL", "视觉服务拒绝描述此图")
 }
 
-fn events(prepared: Prepared, matched_lore: Vec<String>, shutdown: CancellationToken) -> Events {
+fn events(
+    prepared: Prepared,
+    matched_lore: Vec<String>,
+    speculative_voice: Option<SpeculativeVoiceHook>,
+    shutdown: CancellationToken,
+) -> Events {
     let wait = prepared.wait_ms;
     let vendor = super::validation::vendor(prepared.response.url());
     let mut pending = VecDeque::from([Event::Meta {
@@ -312,6 +365,14 @@ fn events(prepared: Prepared, matched_lore: Vec<String>, shutdown: CancellationT
     if prepared.japanese_voice {
         pending.push_back(Event::JapaneseSpeechMode { speech_first: true });
     }
+    let (spec_probe, spec_abort) = match speculative_voice {
+        Some(hook) => {
+            let abort = CancellationToken::new();
+            let probe = FirstSentenceSpeculator::new(hook, abort.clone());
+            (Some(probe), Some(abort))
+        }
+        None => (None, None),
+    };
     Events {
         lines: Lines::new(
             prepared.response.bytes_stream().boxed(),
@@ -334,15 +395,18 @@ fn events(prepared: Prepared, matched_lore: Vec<String>, shutdown: CancellationT
         _permit: prepared.permit,
         japanese_voice: prepared.japanese_voice.then(JapaneseVoice::default),
         voice_events: VecDeque::new(),
+        speculative_voice: spec_probe,
+        speculative_abort: spec_abort,
+        completed_cleanly: false,
     }
 }
 
 pub(super) async fn collect_text(prepared: Prepared, cancel: CancellationToken) -> Result<String> {
-    collect_text_events(events(prepared, Vec::new(), cancel)).await
+    collect_text_events(events(prepared, Vec::new(), None, cancel)).await
 }
 
 pub(super) async fn collect_vision(prepared: Prepared, cancel: CancellationToken) -> Result<String> {
-    let mut stream = events(prepared, Vec::new(), cancel);
+    let mut stream = events(prepared, Vec::new(), None, cancel);
     stream.reject_refusals = true;
     collect_text_events(stream).await
 }
@@ -374,7 +438,7 @@ pub(super) async fn collect_channel(
     prepared: Prepared,
     cancel: CancellationToken,
 ) -> Result<(String, Vec<ToolCall>)> {
-    let mut events = events(prepared, Vec::new(), cancel);
+    let mut events = events(prepared, Vec::new(), None, cancel);
     let mut text = String::new();
     let mut calls = Vec::new();
     while let Some(event) = events.next().await? {
@@ -396,12 +460,13 @@ pub(super) async fn collect_channel(
 pub(super) fn response(
     prepared: Prepared,
     matched_lore: Vec<String>,
+    speculative_voice: Option<SpeculativeVoiceHook>,
     shutdown: CancellationToken,
 ) -> Response {
     let wait = prepared.wait_ms;
     let cancel = shutdown.child_token();
     let events = futures_util::stream::try_unfold(
-        events(prepared, matched_lore, cancel.clone()),
+        events(prepared, matched_lore, speculative_voice, cancel.clone()),
         |mut events| async move { Ok(events.next().await?.map(|event| (event, events))) },
     );
     from_events(events, wait, cancel)

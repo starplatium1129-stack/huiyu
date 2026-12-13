@@ -74,6 +74,7 @@ export class VoicePcmStream {
   private stopReason: Error | null = null
   private playbackTimer: ReturnType<typeof setTimeout> | null = null
   private started = false
+  private speculativeStatus: 'hit' | 'inflight-hit' | 'miss' | null = null
   private onStarted: (() => void) | null = null
   private resolvePlayback: (() => void) | null = null
   private rejectPlayback: ((error: unknown) => void) | null = null
@@ -87,6 +88,7 @@ export class VoicePcmStream {
   constructor(private url: string) {}
 
   get playing() { return this.sources.size > 0 }
+  get speculativeHit() { return this.speculativeStatus }
 
   start(): Promise<Blob> {
     if (!this.task) {
@@ -104,6 +106,10 @@ export class VoicePcmStream {
       if (!response.ok) {
         const value = await response.json().catch(() => null)
         throw new Error(value?.error || `语音请求失败 (${response.status})`)
+      }
+      const spec = response.headers.get('X-Tts-Speculative')
+      if (spec === 'hit' || spec === 'inflight-hit' || spec === 'miss') {
+        this.speculativeStatus = spec
       }
       this.rate = Number(response.headers.get('X-Audio-Sample-Rate'))
       if (response.headers.get('X-Audio-Format') !== 'pcm_s16le'

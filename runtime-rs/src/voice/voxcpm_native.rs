@@ -673,6 +673,151 @@ impl VoxCpmNative {
         })
     }
 
+    /// Low-priority speculative synthesis using the clean-cancellable streaming
+    /// protocol. Preemption or cancellation sends `op: "cancel"` and drains
+    /// briefly so loaded VRAM weights remain warm for the foreground caller.
+    pub async fn synthesize_speculative(
+        self: &Arc<Self>,
+        value: &Validated,
+        permit: &Permit,
+        cancel: &CancellationToken,
+        deadline: Deadline,
+    ) -> Result<Option<(Vec<u8>, u32)>> {
+        if cancel.is_cancelled() || self.cancel.is_cancelled() {
+            return Ok(None);
+        }
+        if self.failed_release.load(Ordering::Acquire) {
+            return Err(release_error());
+        }
+        let control = self.control.read().unwrap().upgrade();
+        let coexist_kind = self.coexist_kind();
+        if let Some(control) = control.as_ref() {
+            if !control.can_prewarm_voice(coexist_kind, self.ready()).await {
+                return Ok(None);
+            }
+        }
+        let Ok(mut slot) = self.worker.try_lock() else {
+            return Ok(None);
+        };
+        if cancel.is_cancelled() || self.cancel.is_cancelled() {
+            return Ok(None);
+        }
+        if self.failed_release.load(Ordering::Acquire) {
+            return Err(release_error());
+        }
+        let mut worker = self.take_or_spawn(&mut slot).await?;
+        worker.idle.cancel();
+        if self.compact_available() {
+            worker.compact_loaded.store(true, Ordering::Release);
+        }
+        let _voice_serial = permit.serial.clone();
+        let id = uuid::Uuid::new_v4().to_string();
+        let input = json!({
+            "id": id,
+            "op": "synthesize_stream",
+            "voice": value.voice,
+            "lora_weights_path": value.profile.lora_weights_path,
+            "payload": value.payload,
+        });
+        if write_json_line(&mut worker.input, &input).await.is_err() {
+            if worker.process.stop().await.is_err() {
+                self.failed_release.store(true, Ordering::Release);
+                return Err(release_error());
+            }
+            return Ok(None);
+        }
+        let mut pcm = Vec::new();
+        let mut sample_rate: Option<u32> = None;
+        let mut finished_cleanly = false;
+        let mut completed_audio = false;
+        let mut cancel_sent = false;
+        let drain_timeout = async {
+            cancel.cancelled().await;
+            tokio::time::sleep(Duration::from_millis(800)).await;
+        };
+        tokio::pin!(drain_timeout);
+        loop {
+            if cancel.is_cancelled() && !cancel_sent {
+                cancel_sent = true;
+                let _ = write_json_line(&mut worker.input, &json!({"id": id, "op": "cancel"})).await;
+            }
+            let next_frame = tokio::select! {
+                biased;
+                _ = self.cancel.cancelled() => break,
+                _ = &mut drain_timeout => break,
+                _ = tokio::time::sleep_until(deadline) => {
+                    if !cancel_sent {
+                        let _ = write_json_line(&mut worker.input, &json!({"id": id, "op": "cancel"})).await;
+                    }
+                    break;
+                }
+                header = read_worker_header(&mut worker.output, &id) => header,
+            };
+            let Ok(reply) = next_frame else {
+                break;
+            };
+            if reply["event"] == "done" {
+                if let Some(quant) = reply["quant"].as_str() {
+                    worker
+                        .compact_loaded
+                        .store(quant != "bf16" && quant != "unloaded", Ordering::Release);
+                }
+                finished_cleanly = true;
+                completed_audio = !cancel.is_cancelled() && !pcm.is_empty() && sample_rate.is_some();
+                break;
+            }
+            if reply["event"] == "cancelled" {
+                finished_cleanly = true;
+                break;
+            }
+            if reply["event"] != "chunk" {
+                break;
+            }
+            let Some(rate) = reply["rate"].as_u64().filter(|r| *r == 48000).map(|r| r as u32) else {
+                break;
+            };
+            let Some(length) = reply["bytes"]
+                .as_u64()
+                .filter(|n| *n > 0 && *n % 2 == 0)
+                .map(|n| n as usize)
+            else {
+                break;
+            };
+            if pcm.len().saturating_add(length) > AUDIO_LIMIT {
+                break;
+            }
+            sample_rate = Some(rate);
+            let mut buf = vec![0u8; length];
+            let read_ok = tokio::select! {
+                biased;
+                _ = self.cancel.cancelled() => false,
+                _ = &mut drain_timeout => false,
+                _ = tokio::time::sleep_until(deadline) => false,
+                res = worker.output.read_exact(&mut buf) => res.is_ok(),
+            };
+            if !read_ok {
+                break;
+            }
+            if !cancel.is_cancelled() {
+                pcm.extend_from_slice(&buf);
+            }
+        }
+        if finished_cleanly {
+            self.park(worker, &mut slot, true);
+            if completed_audio && !cancel.is_cancelled() {
+                if let Some(rate) = sample_rate {
+                    return Ok(Some((pcm, rate)));
+                }
+            }
+            return Ok(None);
+        }
+        if worker.process.stop().await.is_err() {
+            self.failed_release.store(true, Ordering::Release);
+            return Err(release_error());
+        }
+        Ok(None)
+    }
+
     /// Release GPU VRAM using the resident worker's `reclaim` command.
     /// Falls back to stopping the process if `reclaim` fails or `stop_process` is true.
     pub async fn reclaim_vram(self: &Arc<Self>, stop_process: bool) -> Result<()> {

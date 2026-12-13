@@ -1,6 +1,10 @@
-import { ref, watch } from 'vue'
+import { onScopeDispose, ref, watch } from 'vue'
 import { apiClient } from '@/api/client'
+import { cancelSpeculative } from '@/api/speculativeApi'
+import { desktopRuntimeIdentity, onDesktopRuntime } from '@/platform/desktop/connection'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
+
+const RECIPE_PREWARM_DEBOUNCE_MS = 650
 
 type Selection = {
   family: 'anima' | 'moss'
@@ -10,22 +14,49 @@ type Selection = {
   loraId?: string
   loraStrength?: number
   livePreview?: true
+  prompt?: string
+  negativePrompt?: string
+  cfg?: number
+  recipeKey?: string
 }
 
 export function useSdCppPrewarm(
   selected: () => Selection | null,
   idle: () => boolean,
+  onWarmed?: (recipeKey: string) => void,
 ) {
   const warming = ref(false)
   // The two drawing tabs can briefly have no selection while the next
-  // session opens. Keep the last model across that gap, scoped to this canvas.
+  // session opens. Keep the last model and recipe across that gap, scoped to this canvas.
   let previousModel: string | undefined
+  let previousRecipeKey: string | undefined
+  let runtimeOwner = desktopRuntimeIdentity()
+  let activeController: AbortController | null = null
+  const unwatchRuntime = onDesktopRuntime(() => {
+    const next = desktopRuntimeIdentity()
+    if (next === runtimeOwner) return
+    runtimeOwner = next
+    previousRecipeKey = undefined
+    activeController?.abort()
+    activeController = null
+    warming.value = false
+    cancelSpeculative({ lane: 'recipe', reason: 'session-switch' })
+  })
+  onScopeDispose(() => {
+    unwatchRuntime()
+    activeController?.abort()
+    activeController = null
+  })
   watch(() => JSON.stringify(selected()), (snapshot, _previous, cleanup) => {
     if (snapshot === 'null') return
     const controller = new AbortController()
-    const { family, ...selection }: Selection = JSON.parse(snapshot)
+    activeController = controller
+    const { family, recipeKey, ...selection }: Selection = JSON.parse(snapshot)
     previousModel ??= selection.modelId
     const modelSwitch = !selection.livePreview && previousModel !== selection.modelId
+    const hasRecipe = Boolean(recipeKey && selection.prompt?.trim())
+    const recipeWarm = !selection.livePreview && !modelSwitch && hasRecipe && previousRecipeKey !== recipeKey
+    let inFlightRecipeWarm = false
     let retries = 2
     const warm = async (): Promise<void> => {
       if (controller.signal.aborted) return
@@ -39,25 +70,45 @@ export function useSdCppPrewarm(
       const reveal = setTimeout(() => {
         if (!controller.signal.aborted) warming.value = true
       }, 150)
-      const result = await apiClient.request<{ state: string }>(`/api/${family}/prewarm`, {
-        method: 'POST', body: modelSwitch ? { ...selection, modelSwitch: true } : selection,
+      const body = modelSwitch
+        ? { ...selection, modelSwitch: true }
+        : recipeWarm
+          ? { ...selection, recipeWarm: true }
+          : {
+              modelId: selection.modelId,
+              width: selection.width,
+              height: selection.height,
+              ...(selection.loraId ? { loraId: selection.loraId, loraStrength: selection.loraStrength } : {}),
+              ...(selection.livePreview ? { livePreview: true } : {}),
+            }
+      inFlightRecipeWarm = recipeWarm
+      const result = await apiClient.request<{ state: string; recipeWarm?: boolean; recipeCached?: boolean }>(`/api/${family}/prewarm`, {
+        method: 'POST', body,
         // Anima may first prepare files for up to 120 s before the 35 s GPU phase.
         signal: controller.signal, timeoutMs: family === 'anima' ? 165_000 : 42_000,
       }).catch(() => {})
+      inFlightRecipeWarm = false
       clearTimeout(reveal)
       if (controller.signal.aborted) return
       warming.value = false
+      if (result?.state === 'ready' && recipeKey && (recipeWarm || result.recipeWarm || result.recipeCached)) {
+        previousRecipeKey = recipeKey
+        onWarmed?.(recipeKey)
+      }
       // Give an earlier speculative load time to release the GPU slot.
-      if ((selection.livePreview || modelSwitch) && result?.state === 'busy' && retries-- > 0) {
+      if ((selection.livePreview || modelSwitch || recipeWarm) && result?.state === 'busy' && retries-- > 0) {
         timer = setTimeout(warm, 500)
       }
     }
-    // Start early on open, but debounce rapid changes in the model picker.
-    const delay = selection.livePreview ? 0 : modelSwitch ? 450 : 220
+    // Start early on open, debounce model switches, and pause 650ms after
+    // character/outfit/scene recipe edits before read-only conditioning warmup.
+    const delay = selection.livePreview ? 0 : modelSwitch ? 450 : recipeWarm ? RECIPE_PREWARM_DEBOUNCE_MS : 220
     let timer = setTimeout(warm, delay)
     cleanup(() => {
       clearTimeout(timer)
       controller.abort()
+      if (activeController === controller) activeController = null
+      if (inFlightRecipeWarm) cancelSpeculative({ lane: 'recipe', reason: 'session-switch' })
       warming.value = false
     })
   }, { immediate: true })

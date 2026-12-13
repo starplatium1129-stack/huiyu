@@ -193,6 +193,11 @@ async fn select_account_handler(
         Err(_) => return Error::invalid("账号选择参数无效").into_response(),
     };
     let settings = chat.settings(&app).await;
+    app.speculative
+        .invalidate_account(&payload.client_id, "account_switch");
+    if let Some(voice) = &app.voice {
+        voice.cancel_speculative(None);
+    }
     match chat
         .chatgpt
         .select_account(settings, &payload.client_id)
@@ -273,6 +278,11 @@ async fn remove_account_handler(
         Err(_) => return Error::invalid("账号移除参数无效").into_response(),
     };
     let settings = chat.settings(&app).await;
+    app.speculative
+        .invalidate_account(&payload.client_id, "account_remove");
+    if let Some(voice) = &app.voice {
+        voice.cancel_speculative(None);
+    }
     match chat
         .chatgpt
         .remove_account(&chat.transport, settings, &payload.client_id)
@@ -314,6 +324,13 @@ async fn sign_out_handler(
         Err(_) => return Error::invalid("退出登录参数无效").into_response(),
     };
     let settings = chat.settings(&app).await;
+    app.speculative.invalidate_account(
+        payload.client_id.as_deref().unwrap_or("*"),
+        "account_sign_out",
+    );
+    if let Some(voice) = &app.voice {
+        voice.cancel_speculative(None);
+    }
     match chat
         .chatgpt
         .sign_out(&chat.transport, settings, payload.client_id.as_deref())

@@ -7,7 +7,7 @@ mod native;
 mod payload;
 mod queue;
 mod speech;
-pub(crate) use speech::{is_pcm_wave, pcm_video_frames};
+pub(crate) use speech::{SpeculativeVoiceRequest, is_pcm_wave, pcm_video_frames};
 mod voxcpm;
 pub(crate) mod voxcpm_native;
 
@@ -83,6 +83,26 @@ impl VoiceService {
     pub(crate) fn bind_control(&self, control: &Arc<crate::control::ControlService>) {
         self.speech.native.bind_control(control);
         self.speech.voxcpm.bind_control(control);
+    }
+    pub(crate) fn bind_speculative(
+        &self,
+        coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
+    ) {
+        self.speech.bind_speculative(coordinator);
+    }
+    pub(crate) fn voxcpm_native_available(&self) -> bool {
+        self.speech.voxcpm.native_available()
+    }
+    pub(crate) fn try_speculate_first_sentence(
+        &self,
+        req: SpeculativeVoiceRequest,
+        stream_cancel: CancellationToken,
+    ) {
+        self.speech
+            .try_speculate_first_sentence(req, stream_cancel);
+    }
+    pub(crate) fn cancel_speculative(&self, session_id: Option<&str>) {
+        self.speech.cancel_speculative(session_id);
     }
     pub(crate) fn reload(&self, config: &Config) {
         let next = Arc::new(Settings::load(config));
@@ -178,12 +198,22 @@ impl VoiceService {
         self.speech.native.ready()
     }
     pub(crate) async fn retire_native(&self) -> Result<()> {
+        self.speech.cancel_speculative(None);
         if self.native_selected() || self.native_ready() {
-            let idle = Arc::new(self.speech.queue.try_idle()?);
+            let idle = Arc::new(
+                self.speech
+                    .queue
+                    .acquire_idle_preempting(Duration::from_millis(900))
+                    .await?,
+            );
             self.speech.native.retire(idle).await?;
         }
         if self.voxcpm_selected() || self.voxcpm_ready() {
-            let _idle = self.speech.queue.try_idle()?;
+            let _idle = self
+                .speech
+                .queue
+                .acquire_idle_preempting(Duration::from_millis(900))
+                .await?;
             self.speech.voxcpm.retire().await?;
         }
         Ok(())

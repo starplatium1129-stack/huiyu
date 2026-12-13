@@ -29,9 +29,12 @@ impl Speech {
         if !use_buffered {
             return self.stream(value, deadline).await;
         }
-        let (bytes, content_type, cached) = self.buffered(value, deadline).await?;
+        let (bytes, content_type, cached, spec) = self.buffered_observed(value, deadline).await?;
         let mut response = (
-            [("x-tts-cache", if cached { "hit" } else { "miss" })],
+            [
+                ("x-tts-cache", if cached { "hit" } else { "miss" }),
+                ("x-tts-speculative", spec),
+            ],
             bytes,
         )
             .into_response();

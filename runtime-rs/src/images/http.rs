@@ -47,8 +47,8 @@ pub(super) fn router(service: Arc<Service>) -> Router<AppState> {
     }
     router
         .route("/api/manga/jobs/{id}/lineart", get(result))
-        .route("/api/anima/prewarm", post(prewarm).layer(DefaultBodyLimit::max(1024)))
-        .route("/api/moss/prewarm", post(prewarm).layer(DefaultBodyLimit::max(1024)))
+        .route("/api/anima/prewarm", post(prewarm).layer(DefaultBodyLimit::max(32 * 1024)))
+        .route("/api/moss/prewarm", post(prewarm).layer(DefaultBodyLimit::max(32 * 1024)))
         .layer(Extension(Arc::new(Http { service })))
         .layer(axum::middleware::from_fn_with_state(
             Arc::new(generation::RateLimit::new("Anima 出图")),
@@ -66,8 +66,14 @@ struct ImagePrewarm {
     live_preview: bool,
     #[serde(default)]
     model_switch: bool,
+    #[serde(default)]
+    recipe_warm: bool,
     lora_id: Option<String>,
     lora_strength: Option<f64>,
+    prompt: Option<String>,
+    negative_prompt: Option<String>,
+    cfg: Option<f64>,
+    session_id: Option<String>,
 }
 
 async fn prewarm(
@@ -83,7 +89,24 @@ async fn prewarm(
         if !service.is_local_native() || !generation::native::adapters::is_sd_cpp_id(&request.model_id) {
             return Ok(json!({"state":"unsupported"}));
         }
-        let mut raw = json!({"modelId":request.model_id,"width":request.width,"height":request.height,"prompt":"simple shapes"});
+        let prompt = request
+            .prompt
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty() && s.len() <= 12_000)
+            .unwrap_or("simple shapes");
+        let mut raw = json!({"modelId":request.model_id,"width":request.width,"height":request.height,"prompt":prompt});
+        if let Some(neg) = request
+            .negative_prompt
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty() && s.len() <= 8_000)
+        {
+            raw["negativePrompt"] = json!(neg);
+        }
+        if let Some(cfg) = request.cfg.filter(|v| v.is_finite() && (0.0..=20.0).contains(v)) {
+            raw["cfg"] = json!(cfg);
+        }
         if let Some(id) = request.lora_id {
             raw["loraId"] = json!(id);
             if let Some(strength) = request.lora_strength { raw["loraStrength"] = json!(strength); }
@@ -92,13 +115,17 @@ async fn prewarm(
         let settings = service.backend.native_settings()?;
         let plan = super::native_adapters::plan(&settings, input, None).await?;
         use generation::native::PrewarmIntent;
-        let intent = match (request.live_preview, request.model_switch) {
-            (false, false) => PrewarmIntent::Background,
-            (true, false) => PrewarmIntent::LivePreview,
-            (false, true) => PrewarmIntent::ModelSwitch,
-            (true, true) => return Err(ApiError::invalid("模型预热用途冲突")),
+        let intent = match (request.live_preview, request.model_switch, request.recipe_warm) {
+            (false, false, false) => PrewarmIntent::Background,
+            (false, false, true) => PrewarmIntent::RecipeConditioning,
+            (true, false, false) => PrewarmIntent::LivePreview,
+            (false, true, false) => PrewarmIntent::ModelSwitch,
+            _ => return Err(ApiError::invalid("模型预热用途冲突")),
         };
-        service.backend.prewarm_sd_cpp(plan, intent).await
+        service
+            .backend
+            .prewarm_sd_cpp(plan, intent, request.session_id)
+            .await
     }.await;
     response(outcome, StatusCode::OK)
 }

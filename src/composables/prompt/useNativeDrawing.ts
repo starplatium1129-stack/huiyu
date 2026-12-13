@@ -7,6 +7,8 @@ import { useDrawingNavigation, type GenerationPresentation } from './promptPanel
 import type { usePromptWorkspace } from './usePromptWorkspace'
 import { useQwenStudio } from '@/composables/generation/useQwenStudio'
 import { useSdCppPrewarm } from './useSdCppPrewarm'
+import { cancelSpeculative } from '@/api/speculativeApi'
+import { recordImagePrepareMetric } from '@/utils/localDiagnostics'
 import type { PromptPlan } from '@/types/prompt'
 
 function nativeDrawingPrompt(plan: PromptPlan | null, description: string, negative: string) {
@@ -107,24 +109,46 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   const locked = computed(() => !session.value || session.value.locked.value)
   const canPrewarm = () => mode.value === 'moss' ? !busy.value && !locked.value
     : !workspace.generationBusy.value && !workspace.animaSession.hasPending.value && !workspace.inpaintOpen.value
+  const warmedRecipeKey = ref('')
+  const currentPrewarmRecipeKey = computed(() => {
+    if (!mode.value) {
+      const anima = workspace.animaState.value
+      if (workspace.drawEngine.value !== 'anima' || !anima.online || anima.provider !== 'native') return ''
+      const animaReq = workspace.recipePreviewContext.animaRequest()
+      if (!animaReq || /<lora:/i.test(animaReq.prompt)) return ''
+      return `anima:${layoutHash(JSON.stringify([animaReq.modelId, animaReq.loraId ?? '', animaReq.loraStrength ?? '', animaReq.prompt.trim(), animaReq.negative.trim(), animaReq.cfg]))}`
+    }
+    const state = session.value, model = state?.selected.value
+    if (mode.value !== 'moss' || !state?.ready.value || state.source.value || !model?.available || !model.zeroPython) return ''
+    return `moss:${layoutHash(JSON.stringify([model.id, recipe.value.prompt.trim(), recipe.value.negative.trim(), state.form.cfg]))}`
+  })
   const warming = useSdCppPrewarm(() => {
     if (route.path !== '/prompt-builder' || !active.value) return null
     if (!mode.value) {
       const anima = workspace.animaState.value
       if (workspace.drawEngine.value !== 'anima' || !anima.online || anima.provider !== 'native') return null
-      const recipe = workspace.recipePreviewContext.animaRequest()
-      if (!recipe || /<lora:/i.test(recipe.prompt)
-        || !anima.models.some(model => model.id === recipe.modelId && model.available !== false && model.zeroPython)) return null
-      const { modelId, loraId, loraStrength, width, height } = recipe
-      return { family: 'anima', modelId, width, height, ...(loraId ? { loraId, loraStrength: loraStrength ?? undefined } : {}) }
+      const animaReq = workspace.recipePreviewContext.animaRequest()
+      if (!animaReq || /<lora:/i.test(animaReq.prompt)
+        || !anima.models.some(model => model.id === animaReq.modelId && model.available !== false && model.zeroPython)) return null
+      const { modelId, loraId, loraStrength, width, height, prompt, negative, cfg } = animaReq
+      const trimmedPrompt = prompt.trim()
+      return {
+        family: 'anima', modelId, width, height,
+        ...(loraId ? { loraId, loraStrength: loraStrength ?? undefined } : {}),
+        ...(trimmedPrompt && trimmedPrompt.length <= 12_000 ? { prompt: trimmedPrompt, negativePrompt: negative.trim().slice(0, 8_000), cfg, recipeKey: currentPrewarmRecipeKey.value } : {}),
+      }
     }
     const state = session.value, model = state?.selected.value
     if (mode.value !== 'moss' || !state?.ready.value || state.source.value
       || !model?.available || !model.zeroPython) return null
     try {
-      return { family: 'moss', modelId: model.id, ...mossCanvas() }
+      const trimmedPrompt = recipe.value.prompt.trim()
+      return {
+        family: 'moss', modelId: model.id, ...mossCanvas(),
+        ...(trimmedPrompt && trimmedPrompt.length <= 12_000 ? { prompt: trimmedPrompt, negativePrompt: recipe.value.negative.trim().slice(0, 8_000), cfg: state.form.cfg, recipeKey: currentPrewarmRecipeKey.value } : {}),
+      }
     } catch { return null }
-  }, canPrewarm)
+  }, canPrewarm, key => { warmedRecipeKey.value = key })
   function mossLayoutDraft(automatic = false) {
     const description = usingMossTaskPrompt.value ? session.value?.form.prompt ?? '' : mossDescription.value
     const plan = usingMossTaskPrompt.value ? null : workspace.mossPlan.value
@@ -197,6 +221,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
       completed: phase === 'succeeded' && state?.result.value?.taskId === task?.taskId && !!state?.resultUrl.value, canRetryCancellation: !!stopError, review: () => { void state?.observe() } }
   })
   function cancel() {
+    cancelSpeculative({ lane: 'recipe', reason: 'client-cancel' })
     if (!preparingSubmission.value) return session.value?.cancel()
     preparingSubmission.value.abort()
     // AbortSignal is not reactive; republish the aborted preparation for the action bar.
@@ -279,6 +304,8 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   async function generate(assist = false) {
     const state = session.value
     if (!state || locked.value || blocked.value || preparingSubmission.value) return
+    const clickedAt = performance.now()
+    const wasRecipeWarmed = Boolean(currentPrewarmRecipeKey.value && warmedRecipeKey.value === currentPrewarmRecipeKey.value)
     let finalMossPrompt = recipe.value.prompt
     if (mode.value === 'moss') {
       const preparation = new AbortController()
@@ -322,6 +349,23 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
     const subject = pb.subject
     const director = mode.value === 'moss' ? captureResultContext(pb) : null
     state.form.prompt = mode.value === 'moss' ? finalMossPrompt : recipe.value.raw
+    if (mode.value === 'moss') {
+      const stopWatch = watch(
+        () => [state.progress.value, state.busy.value, state.unresolved.value] as const,
+        ([prog, isBusy, isRunning]) => {
+          if (prog !== null && prog > 0) {
+            recordImagePrepareMetric({
+              engine: 'moss',
+              prepareToSamplingMs: performance.now() - clickedAt,
+              recipeWarmHit: wasRecipeWarmed,
+            })
+            stopWatch()
+          } else if (!isBusy && !isRunning) {
+            stopWatch()
+          }
+        },
+      )
+    }
     await state.run({ negative: state.turbo.value ? '' : recipe.value.negative, context: {
       ...(director ? { subject: subject.kind, sceneId: pb.sceneId,
         history: { ...director.history, negativeCustom: state.form.negative, mossLayout: mossLayout.value || undefined } } : {}),

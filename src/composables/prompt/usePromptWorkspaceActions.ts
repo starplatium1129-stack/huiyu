@@ -1,6 +1,8 @@
 import { computed, onActivated, onDeactivated, onScopeDispose, watch, type ComputedRef, type Ref } from 'vue'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import { apiClient } from '@/api/client'
+import { cancelSpeculative } from '@/api/speculativeApi'
+import { recordImagePrepareMetric } from '@/utils/localDiagnostics'
 import { parseAssistLayout, referenceCharacterCount } from '@/application/artwork/interrogateLayout'
 import type { InterrogateResult } from '@/types/generation'
 import type { InterrogateTarget } from '@/composables/useInterrogate'
@@ -467,6 +469,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   }
 
   function cancelGeneration() {
+    cancelSpeculative({ lane: 'recipe', reason: 'client-cancel' })
     if (generationPreparing.value) { cancelGenerationPreparation(); return }
     if (hiresPreparing.value) { cancelHiresPreparation(); return }
     if (compositionPreparing.value) cancelCompositionPreparation.value?.()
@@ -540,6 +543,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
       return
     }
     const subject = pb.subject, attempt = ++generationPreparation
+    const clickedAt = performance.now()
     const current = () => attempt === generationPreparation && !restore.isDisposed() && route.path === '/prompt-builder' && pb.subject === subject
     generationPreparing.value = true
     try {
@@ -547,6 +551,25 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
       if (!current() || activeEngine !== drawEngine.value) return
       if (!livePrompt.value) { pb.flash('请先选择场景或填写故事'); return }
       generationPreparing.value = false
+      if (activeEngine === 'anima') {
+        const stopPrepWatch = watch(
+          () => [animaSession.state.value.progress, animaSession.state.value.phase] as const,
+          ([prog, phase]) => {
+            if (typeof prog === 'number' && prog > 0) {
+              const job = animaSession.state.value.job as { postStepTiming?: { recipeWarmHit?: boolean } } | null
+              const recipeWarmHit = Boolean(job?.postStepTiming?.recipeWarmHit)
+              recordImagePrepareMetric({
+                engine: 'anima',
+                prepareToSamplingMs: performance.now() - clickedAt,
+                recipeWarmHit,
+              })
+              stopPrepWatch()
+            } else if (phase === 'idle' || phase === 'failed' || phase === 'cancelled' || phase === 'succeeded') {
+              stopPrepWatch()
+            }
+          },
+        )
+      }
       await animaSession.generate()
     } catch (error) {
       if (current()) pb.flash(error instanceof Error ? error.message : '绘图准备失败，请重试')

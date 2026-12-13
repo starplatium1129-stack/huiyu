@@ -24,6 +24,7 @@ import {
   type ChatTurnEvent, type ChatTurnOwner, type ChatTurnTicket,
 } from './chatTurnState'
 import { captureCompanionImageSource, createChatTurnConnection, startTurnWatchdog } from './chatTurnConnection'
+import { cancelSpeculative } from '@/api/speculativeApi'
 import type {
   ChatConnectionSnapshot, ChatConversationOptions, ChatTurn, PendingToolCall, TurnFallbackState, TurnMessages, TurnSpeechState,
 } from './chatTurnExecution'
@@ -63,7 +64,8 @@ export function useChatConversation(options: ChatConversationOptions) {
     const request = requestEffect
     if (!request) return false
     dispatch({ type: 'cancel', ticket: request.ticket }, () => request.controller.abort(cancelImage ? 'user-cancel' : undefined))
-    options.voice.stop({ preserveMessageAudio: true, silent: true })
+    options.voice.stop({ preserveMessageAudio: true, silent: true, cancelSpeculativeReason: 'client-cancel' })
+    cancelSpeculative({ lane: 'voice', reason: 'client-cancel' })
     if (!silent) options.onError('已停止本次回复。', 'info', 2500)
     return true
   }
@@ -73,11 +75,12 @@ export function useChatConversation(options: ChatConversationOptions) {
     options.storage.state.historiesRevisions[options.activeChar.value] ?? options.storage.state.historiesRevision,
     options.storage.state.conversations[options.activeChar.value]?.selectionRevision ?? 0,
   ], () => {
+    cancelSpeculative({ lane: 'voice', reason: 'session-switch' })
     const request = requestEffect
     if (!request) return
     dispatch({ type: 'ownerChanged', owner: ownerFor(options.activeChar.value) }, () => {
       request.controller.abort()
-      options.voice.stop({ preserveMessageAudio: true, silent: true })
+      options.voice.stop({ preserveMessageAudio: true, silent: true, cancelSpeculativeReason: 'session-switch' })
     })
   }, { flush: 'sync' })
 
@@ -184,6 +187,7 @@ export function useChatConversation(options: ChatConversationOptions) {
 
   async function regenerateOrContinue(mid: string, keepWriting: boolean) {
     if (!options.chatReady.value || !options.storage.canWrite()) return
+    cancelSpeculative({ lane: 'voice', reason: 'regenerate' })
     const request = reserveTurn()
     if (!request) return
     const { ticket, controller } = request

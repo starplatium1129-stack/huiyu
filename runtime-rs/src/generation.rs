@@ -85,6 +85,7 @@ impl Drop for Life {
 
 struct Inner {
     control: std::sync::RwLock<std::sync::Weak<crate::control::ControlService>>,
+    speculative: std::sync::RwLock<Option<Arc<crate::speculative::SpeculativeCoordinator>>>,
     native: Arc<native::Engine>,
     native_images: bool,
     native_settings: native::Settings,
@@ -228,9 +229,23 @@ impl JobEvents {
     }
 }
 
+impl Inner {
+    pub(super) fn speculative_coordinator(
+        &self,
+    ) -> Option<Arc<crate::speculative::SpeculativeCoordinator>> {
+        self.speculative.read().unwrap().clone()
+    }
+}
+
 impl Service {
     pub(crate) fn bind_control(&self, control: &Arc<crate::control::ControlService>) {
         *self.inner.control.write().unwrap() = Arc::downgrade(control);
+    }
+    pub(crate) fn bind_speculative(
+        &self,
+        coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
+    ) {
+        *self.inner.speculative.write().unwrap() = Some(coordinator.clone());
     }
     pub(crate) fn comfy_start_available(&self) -> bool {
         self.inner
@@ -289,6 +304,7 @@ impl Service {
         }
         let inner = Arc::new(Inner {
             control: std::sync::RwLock::new(std::sync::Weak::new()),
+            speculative: std::sync::RwLock::new(None),
             native: engine,
             native_images: matches!(scope, Scope::Images | Scope::Video)
                 && native_settings.engine == "native",

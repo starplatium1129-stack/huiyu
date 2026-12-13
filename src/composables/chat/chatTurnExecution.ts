@@ -285,6 +285,9 @@ export async function streamChatAttempt(params: {
       toolsEnabled,
       museDrawing,
       japaneseVoice,
+      speculativeVoice: isLocalStudioHost() && activeConnection.provider !== 'muse'
+        ? options.voice.speculativeVoiceHint(turn.character.voice)
+        : undefined,
       continueMode: turn.continueMode,
       rpState: options.rpState?.value,
       affection: affectionInfo,
@@ -361,7 +364,7 @@ export async function streamChatAttempt(params: {
       if (event.type === 'tool-call') {
         flushPendingTokens()
         if (event.id && event.name) {
-          if (!toolCalls.length && streamedSpeech) options.voice.stop({ preserveMessageAudio: true })
+          if (!toolCalls.length && streamedSpeech) options.voice.stop({ preserveMessageAudio: true, cancelSpeculativeReason: 'tool-call' })
           toolCalls.push({ id: event.id, name: event.name, arguments: String(event.arguments || '{}'), thoughtSignature: event.thoughtSignature })
         }
         return
@@ -628,7 +631,7 @@ export function handleChatTurnError(params: {
     if (index >= 0) history.splice(index, 1)
   }
   if (aborted) {
-    options.voice.stop({ preserveMessageAudio: true, silent: true })
+    options.voice.stop({ preserveMessageAudio: true, silent: true, cancelSpeculativeReason: 'client-cancel' })
     if (watchdog.idleTimedOut) {
       // 超时中断：与用户主动停止不同，按失败处理并给出可理解的提示。
       const prefix = fallbackState.triedModels > 1 ? `已尝试 ${fallbackState.triedModels} 个可用模型，均响应超时：` : ''

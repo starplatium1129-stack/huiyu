@@ -104,7 +104,7 @@ export function createVoicePlaybackEngine(options: {
   notifyActivity: () => void
   onStatus: (text: string) => void
   onError: (msg: string) => void
-  onSpeaking: (v: boolean, mid?: string) => void
+  onSpeaking: (v: boolean, mid?: string, speculativeHit?: 'hit' | 'inflight-hit' | 'miss' | null) => void
   onExpression: (emotion: string) => void
   onMouth: (v: number) => void
   onAudioLevel: (level: number, peak: number) => void
@@ -319,7 +319,7 @@ export function createVoicePlaybackEngine(options: {
       void stream.play(audioContext, analyser, () => {
         if (sess !== getSession() || currentPcm !== stream) return
         streamStarted = true
-        onExpression(item.emotion); onSpeaking(true, item.mid); onStatus('播放中…'); startLipSync()
+        onExpression(item.emotion); onSpeaking(true, item.mid, stream.speculativeHit); onStatus('播放中…'); startLipSync()
       }).catch(e => {
         if (sess !== getSession() || currentPcm !== stream || isAbortError(e)) return
         // Graceful degradation: if PCM streaming fails before any audio has played,

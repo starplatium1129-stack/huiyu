@@ -15,14 +15,29 @@ interface RequestEntry {
   activeTaskIds: string[]
 }
 interface TaskEntry { type: 'task'; id: string; kind: TaskKind; status: TaskState; at: number }
+interface VoiceLatencyEntry {
+  at: number
+  turnToFirstPlayMs: number | null
+  firstSentenceToPlayMs: number | null
+  speculativeHit: 'hit' | 'inflight-hit' | 'miss' | 'unknown'
+}
+interface ImagePrepareLatencyEntry {
+  at: number
+  engine: 'anima' | 'moss'
+  prepareToSamplingMs: number
+  recipeWarmHit: boolean
+}
 const LIMIT = 200
+const METRIC_LIMIT = 40
 const entries: Array<RequestEntry | TaskEntry> = []
+const voiceLatency: VoiceLatencyEntry[] = []
+const imagePrepareLatency: ImagePrepareLatencyEntry[] = []
 const taskAliases = new Map<string, string>()
 const activeTasks = new Set<string>()
 let sequence = 0
 
-const groups = new Set(['anima', 'video', 'video-ai', 'chat', 'voice', 'tts', 'desktop-tools', 'status', 'diagnostics', 'logs', 'maintenance', 'sd', 'generate', 'interrogate', 'health'])
-const operations = new Set(['jobs', 'batches', 'status', 'images', 'cancel', 'retry', 'stop', 'start', 'config', 'models', 'generate', 'interrupt', 'progress', 'synthesize', 'rewrite', 'polish', 'review', 'script', 'dialogue'])
+const groups = new Set(['anima', 'moss', 'video', 'video-ai', 'chat', 'voice', 'tts', 'speculative', 'desktop-tools', 'status', 'diagnostics', 'logs', 'maintenance', 'sd', 'generate', 'interrogate', 'health'])
+const operations = new Set(['jobs', 'batches', 'status', 'images', 'cancel', 'retry', 'stop', 'start', 'config', 'models', 'generate', 'interrupt', 'progress', 'synthesize', 'rewrite', 'polish', 'review', 'script', 'dialogue', 'prewarm'])
 function endpointLabel(url: string): string {
   try {
     const parts = new URL(url, 'http://local.invalid').pathname.split('/').filter(Boolean)
@@ -70,10 +85,74 @@ export function recordDiagnosticTask(id: string, kind: TaskKind, status: TaskSta
   append({ type: 'task', id: alias, kind, status, at: Date.now() })
 }
 
+export function recordVoiceFirstAudioMetric(metric: {
+  turnToFirstPlayMs: number | null
+  firstSentenceToPlayMs: number | null
+  speculativeHit: 'hit' | 'inflight-hit' | 'miss' | null
+}) {
+  voiceLatency.push({
+    at: Date.now(),
+    turnToFirstPlayMs: typeof metric.turnToFirstPlayMs === 'number' && Number.isFinite(metric.turnToFirstPlayMs)
+      ? Math.max(0, Math.round(metric.turnToFirstPlayMs))
+      : null,
+    firstSentenceToPlayMs: typeof metric.firstSentenceToPlayMs === 'number' && Number.isFinite(metric.firstSentenceToPlayMs)
+      ? Math.max(0, Math.round(metric.firstSentenceToPlayMs))
+      : null,
+    speculativeHit: metric.speculativeHit ?? 'unknown',
+  })
+  if (voiceLatency.length > METRIC_LIMIT) voiceLatency.shift()
+}
+
+export function recordImagePrepareMetric(metric: {
+  engine: 'anima' | 'moss'
+  prepareToSamplingMs: number
+  recipeWarmHit: boolean
+}) {
+  if (!Number.isFinite(metric.prepareToSamplingMs)) return
+  imagePrepareLatency.push({
+    at: Date.now(),
+    engine: metric.engine,
+    prepareToSamplingMs: Math.max(0, Math.round(metric.prepareToSamplingMs)),
+    recipeWarmHit: Boolean(metric.recipeWarmHit),
+  })
+  if (imagePrepareLatency.length > METRIC_LIMIT) imagePrepareLatency.shift()
+}
+
+function average(values: number[]): number | null {
+  if (!values.length) return null
+  return Math.round(values.reduce((sum, v) => sum + v, 0) / values.length)
+}
+
+export function speculativeMetricsSnapshot() {
+  const voiceHit = voiceLatency
+    .filter(e => (e.speculativeHit === 'hit' || e.speculativeHit === 'inflight-hit') && e.firstSentenceToPlayMs !== null)
+    .map(e => e.firstSentenceToPlayMs!)
+  const voiceMiss = voiceLatency
+    .filter(e => e.speculativeHit === 'miss' && e.firstSentenceToPlayMs !== null)
+    .map(e => e.firstSentenceToPlayMs!)
+  const imageHit = imagePrepareLatency.filter(e => e.recipeWarmHit).map(e => e.prepareToSamplingMs)
+  const imageMiss = imagePrepareLatency.filter(e => !e.recipeWarmHit).map(e => e.prepareToSamplingMs)
+  return {
+    voiceFirstAudio: {
+      samples: voiceLatency.length,
+      avgHitFirstSentenceToPlayMs: average(voiceHit),
+      avgMissFirstSentenceToPlayMs: average(voiceMiss),
+      recent: voiceLatency.slice(-10),
+    },
+    imagePrepare: {
+      samples: imagePrepareLatency.length,
+      avgWarmHitPrepareMs: average(imageHit),
+      avgColdMissPrepareMs: average(imageMiss),
+      recent: imagePrepareLatency.slice(-10),
+    },
+  }
+}
+
 function diagnosticSnapshot() {
   return {
     scope: 'current-page-session', limit: LIMIT,
     taskIdFormat: 'local-alias', requestTaskRelationship: 'concurrent-not-causal',
+    speculativeMetrics: speculativeMetricsSnapshot(),
     entries: entries.map(entry => entry.type === 'request' ? { ...entry, activeTaskIds: [...entry.activeTaskIds] } : { ...entry }),
   }
 }

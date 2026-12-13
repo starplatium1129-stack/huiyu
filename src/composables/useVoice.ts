@@ -4,6 +4,8 @@ import {
 } from '../utils/stream.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '../platform/desktop/connection.ts'
+import { cancelSpeculative } from '../api/speculativeApi.ts'
+import { recordVoiceFirstAudioMetric } from '../utils/localDiagnostics.ts'
 import { VoicePcmStream } from './voicePcmStream.ts'
 import { createVoicePlaybackEngine, type SynthesizedClip } from './voice/voicePlaybackEngine.ts'
 
@@ -28,7 +30,19 @@ export interface VoiceTurnMetrics {
   turnStartAt: number
   firstSentenceAt: number | null
   firstPlayAt: number | null
+  turnToFirstPlayMs: number | null
+  firstSentenceToPlayMs: number | null
+  speculativeHit: 'hit' | 'inflight-hit' | 'miss' | null
   interSentenceGapsMs: number[]
+}
+
+export interface SpeculativeVoiceHint {
+  voice: string
+  language: 'zh' | 'ja'
+  emotion: string
+  referenceEmotion: string
+  consistency: 'locked'
+  speed: number
 }
 
 interface PreparedSentence {
@@ -80,11 +94,21 @@ export function useVoice(options: {
     notifyActivity,
     onStatus,
     onError,
-    onSpeaking: (speaking, mid) => {
+    onSpeaking: (speaking, mid, speculativeHit) => {
       const now = performance.now()
       if (speaking && turnMetrics && mid === turnMetrics.mid) {
         if (turnMetrics.firstPlayAt === null) {
           turnMetrics.firstPlayAt = now
+          turnMetrics.turnToFirstPlayMs = Math.max(0, Math.round(now - turnMetrics.turnStartAt))
+          turnMetrics.firstSentenceToPlayMs = turnMetrics.firstSentenceAt !== null
+            ? Math.max(0, Math.round(now - turnMetrics.firstSentenceAt))
+            : null
+          turnMetrics.speculativeHit = speculativeHit ?? null
+          recordVoiceFirstAudioMetric({
+            turnToFirstPlayMs: turnMetrics.turnToFirstPlayMs,
+            firstSentenceToPlayMs: turnMetrics.firstSentenceToPlayMs,
+            speculativeHit: turnMetrics.speculativeHit,
+          })
         } else if (lastClipEndedAt > 0) {
           turnMetrics.interSentenceGapsMs.push(Math.max(0, Math.round(now - lastClipEndedAt)))
           lastClipEndedAt = 0
@@ -115,6 +139,20 @@ export function useVoice(options: {
 
   function wantsJapanese(voice: string) {
     return enabled() && preparation.confirmedDelivery(voice)?.needsTranslation === true
+  }
+
+  function speculativeVoiceHint(voice: string): SpeculativeVoiceHint | undefined {
+    if (!enabled() || !voice) return undefined
+    const delivery = preparation.confirmedDelivery(voice)
+    if (!delivery || delivery.engineId !== 'voxcpm2') return undefined
+    return {
+      voice,
+      language: delivery.needsTranslation ? 'ja' : 'zh',
+      emotion: 'neutral',
+      referenceEmotion: 'neutral',
+      consistency: 'locked',
+      speed: 1,
+    }
   }
 
   function deliveryFor(meta: VoiceTurn): VoiceDelivery | null {
@@ -161,6 +199,9 @@ export function useVoice(options: {
       turnStartAt: performance.now(),
       firstSentenceAt: null,
       firstPlayAt: null,
+      turnToFirstPlayMs: null,
+      firstSentenceToPlayMs: null,
+      speculativeHit: null,
       interSentenceGapsMs: [],
     }
     lastClipEndedAt = 0
@@ -333,9 +374,13 @@ export function useVoice(options: {
     return { ...clip, stream: new VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) }
   }
 
-  function stop(opts: { preserveMessageAudio?: boolean; silent?: boolean; preservePreparation?: boolean } = {}) {
+  function stop(opts: { preserveMessageAudio?: boolean; silent?: boolean; preservePreparation?: boolean; cancelSpeculativeReason?: 'client-cancel' | 'regenerate' | 'session-switch' | 'tool-call' } = {}) {
+    const hadActive = Boolean(turn || pending > 0 || engine.isBusy())
     session++; controller?.abort(); controller = null; turn = null
     if (!opts.preservePreparation) preparation.cancelPreparation()
+    if (opts.cancelSpeculativeReason || (hadActive && !opts.preservePreparation)) {
+      cancelSpeculative({ lane: 'voice', reason: opts.cancelSpeculativeReason ?? 'client-cancel' })
+    }
     sentenceBuffer.reset(); synthChain = Promise.resolve(); pending = 0
     _lastEmotion = 'neutral'; _neutralStreak = 0
     engine.stopPlayback(opts)
@@ -357,6 +402,7 @@ export function useVoice(options: {
     isActive,
     ownsTurn,
     wantsJapanese,
+    speculativeVoiceHint,
     startTurn,
     setTurnEmotion,
     append,

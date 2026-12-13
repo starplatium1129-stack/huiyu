@@ -493,6 +493,7 @@ impl Client {
         let pipe = &mut self.pipe;
         let map = self.shm.as_ref().unwrap();
         let pass_started = Instant::now();
+        let mut first_step_ms: Option<u64> = None;
         let mut decoding_started: Option<Instant> = None;
         let mut preview_frames_sent: u64 = 0;
         self.budget = None;
@@ -507,6 +508,9 @@ impl Client {
                         total,
                         preview,
                     } if preview <= MAX_PREVIEW => {
+                        if first_step_ms.is_none() && step >= 1 {
+                            first_step_ms = Some(pass_started.elapsed().as_millis() as u64);
+                        }
                         let mut jpeg = vec![0; preview];
                         pipe.read_exact(&mut jpeg).await?;
                         if let Some(job) = job {
@@ -542,6 +546,9 @@ impl Client {
                             let mut state = job.state.lock().await;
                             let meta = Arc::make_mut(&mut state.metadata);
                             meta["postStepTiming"]["samplingMs"] = json!(sampling_ms);
+                            if let Some(ms) = first_step_ms {
+                                meta["postStepTiming"]["firstStepMs"] = json!(ms);
+                            }
                             meta["postStepTiming"]["vaeDecodeMs"] = json!(vae_decode_ms);
                             meta["postStepTiming"]["previewFramesSent"] = json!(preview_frames_sent);
                         }

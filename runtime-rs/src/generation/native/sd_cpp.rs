@@ -50,6 +50,7 @@ use payload::{
 #[cfg(windows)]
 pub(super) use prewarm::prepare_anima_weights;
 pub(super) use prewarm::prewarm_sd_cpp;
+use prewarm::recipe_conditioning_fingerprint;
 pub(crate) use server::{cuda_free_bytes, cuda_vram_bytes};
 #[cfg(windows)]
 pub(crate) fn cuda_capability() -> Option<(i32, i32)> {
@@ -236,6 +237,7 @@ pub(super) async fn run_attempt(
     let Execution::Native(plan) = &job.execution else {
         unreachable!()
     };
+    let prepare_started = Instant::now();
     inner.native.manga_line.release();
     if request["maskModelDir"].is_null() {
         inner.native.clipseg.release();
@@ -512,6 +514,19 @@ pub(super) async fn run_attempt(
         }
     };
 
+    let recipe_fp = (!video && matches!(spec["family"].as_str(), Some("anima" | "moss-image")))
+        .then(|| {
+            let prompt = request["input"]["prompt"].as_str().unwrap_or("");
+            let negative = request["input"]["negativePrompt"].as_str().unwrap_or("");
+            let cfg = request["input"]["cfg"]
+                .as_f64()
+                .unwrap_or_else(|| spec["defaults"]["cfg"].as_f64().unwrap_or(1.0));
+            recipe_conditioning_fingerprint(model_id, prompt, negative, cfg, loras)
+        });
+    let recipe_warm_hit = reused
+        && recipe_fp.is_some_and(|fp| server.has_warmed_recipe(fp));
+    let prepare_ms = prepare_started.elapsed().as_millis() as u64;
+
     // A previous cancellation allowed reuse once. Only this job's own
     // acknowledgement may authorize keeping the worker on another abort.
     #[cfg(windows)]
@@ -614,7 +629,23 @@ pub(super) async fn run_attempt(
             }
         };
         server.model_loaded = true;
+        if let Some(fp) = recipe_fp {
+            server.remember_warmed_recipe(fp);
+        }
         completed_inference = true;
+        let first_step_ms = {
+            let mut state = job.state.lock().await;
+            let meta = Arc::make_mut(&mut state.metadata);
+            meta["postStepTiming"]["prepareMs"] = json!(prepare_ms);
+            meta["postStepTiming"]["recipeWarmHit"] = json!(recipe_warm_hit);
+            meta["postStepTiming"]["modelReused"] = json!(reused);
+            meta["postStepTiming"]["firstStepMs"].as_u64()
+        };
+        if recipe_fp.is_some()
+            && let Some(spec_coord) = inner.speculative_coordinator()
+        {
+            spec_coord.record_recipe_prep(prepare_ms, first_step_ms, reused, recipe_warm_hit);
+        }
         let mut runtime_observation = observations::capture(&raw_runtime);
         if png.is_some() {
             runtime_observation["imageTransport"] = raw_runtime["imageTransport"].clone();

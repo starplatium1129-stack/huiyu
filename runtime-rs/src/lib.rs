@@ -28,6 +28,7 @@ mod reference;
 mod sd_cpp_distribution;
 mod remote_content;
 mod security;
+mod speculative;
 mod speech_input;
 mod static_files;
 mod task_runtime;
@@ -65,6 +66,7 @@ pub(crate) struct AppState {
     pub(crate) catalog_projections: Arc<catalog::ProjectionCache>,
     pub host: Arc<host::HostAuthority>,
     pub shutdown: CancellationToken,
+    pub(crate) speculative: Arc<speculative::SpeculativeCoordinator>,
     pub chat: Option<Arc<chat::ChatService>>,
     pub channels: Arc<companion_channels::Channels>,
     pub voice: Option<Arc<voice::VoiceService>>,
@@ -94,6 +96,7 @@ impl AppState {
             catalog_projections: Arc::new(catalog::ProjectionCache::default()),
             host,
             shutdown,
+            speculative: Arc::new(speculative::SpeculativeCoordinator::new()),
             chat: None,
             channels: Arc::new(companion_channels::Channels::default()),
             voice: None,
@@ -114,7 +117,17 @@ impl AppState {
 }
 
 pub(crate) fn router(state: AppState) -> Router {
+    if let Some(service) = &state.voice {
+        service.bind_speculative(&state.speculative);
+    }
+    if let Some(service) = &state.generation {
+        service.bind_speculative(&state.speculative);
+    }
+    if let Some(service) = &state.images {
+        service.bind_speculative(&state.speculative);
+    }
     if let Some(control) = &state.control {
+        control.bind_speculative(&state.speculative);
         if let Some(service) = &state.voice {
             service.bind_control(control);
         }
@@ -132,6 +145,7 @@ pub(crate) fn router(state: AppState) -> Router {
     let mut router = Router::new()
         .route("/api/health", get(health))
         .merge(host::router())
+        .merge(speculative::router())
         .merge(workspace_http::router())
         .merge(companion_channels::wechat::router())
         .merge(reference::router())

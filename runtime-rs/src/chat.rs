@@ -263,6 +263,53 @@ async fn chat(
         let japanese_voice = direct && muse_character.is_none()
             && body["japaneseVoice"] == true
             && app.voice.as_ref().is_some_and(|voice| voice.speech_requires_japanese());
+        let session_id = body["sessionId"]
+            .as_str()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned);
+        let speculative_voice = if direct && muse_character.is_none()
+            && let Some(voice_service) = app.voice.as_ref()
+            && voice_service.voxcpm_selected()
+            && voice_service.voxcpm_native_available()
+            && let Some(hint) = body.get("speculativeVoice").filter(|v| v.is_object())
+            && let Some(voice_id) = hint["voice"].as_str().map(str::trim).filter(|v| !v.is_empty())
+        {
+            Some(stream::SpeculativeVoiceHook {
+                voice_service: voice_service.clone(),
+                speculative: app.speculative.clone(),
+                voice: voice_id.to_owned(),
+                character: character.to_owned(),
+                language: hint["language"]
+                    .as_str()
+                    .filter(|l| matches!(*l, "zh" | "ja"))
+                    .unwrap_or(if japanese_voice { "ja" } else { "zh" })
+                    .to_owned(),
+                emotion: hint["emotion"]
+                    .as_str()
+                    .filter(|s| !s.is_empty())
+                    .unwrap_or("neutral")
+                    .to_owned(),
+                reference_emotion: hint["referenceEmotion"]
+                    .as_str()
+                    .filter(|s| !s.is_empty())
+                    .unwrap_or("neutral")
+                    .to_owned(),
+                consistency: hint["consistency"]
+                    .as_str()
+                    .filter(|s| !s.is_empty())
+                    .unwrap_or("locked")
+                    .to_owned(),
+                speed: hint["speed"]
+                    .as_f64()
+                    .filter(|s| s.is_finite() && (0.75..=1.35).contains(s))
+                    .unwrap_or(1.0),
+                session_id: session_id.clone(),
+                account_id: chatgpt_client_id.clone(),
+            })
+        } else {
+            None
+        };
         let strata_profile = if strata_provider {
             body["strataProfile"]
                 .as_str()
@@ -331,7 +378,12 @@ async fn chat(
                 .prepare(&chat.transport, settings, input, Some(&admission), &scope)
                 .await?
         };
-        Ok(stream::response(prepared, matched_lore, app.shutdown.clone()))
+        Ok(stream::response(
+            prepared,
+            matched_lore,
+            speculative_voice,
+            app.shutdown.clone(),
+        ))
     };
     // Match the client's first-event budget across body admission/read, CPU
     // work, persona I/O, queueing, DNS and upstream headers. Streaming keeps
