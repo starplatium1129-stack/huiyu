@@ -43,6 +43,12 @@ let draining = false
 let connectionBlocked = false
 let legacyImportIncomplete = false
 const recovery = new Map<string, { key: string; value: unknown; reason: 'chat-reset' | 'queue-conflict' | 'write-rejected' }>()
+// Only the exact rejected settings receipt may release its own recovery copy.
+// Never discard an uncertain delivery, a newer edit or another domain's draft.
+const rejectedSettings = new WeakMap<ProfileWriteReceipt, () => void>()
+export function getRejectedSettingDiscard(receipt: ProfileWriteReceipt) {
+  return rejectedSettings.get(receipt)
+}
 const queueConflictError = () => Object.assign(
   new Error('待处理队列已被其他窗口更新。请先导出未保存的内容，再刷新页面读取最新队列。'),
   { code: 'REVISION_CONFLICT' },
@@ -220,8 +226,15 @@ function drain() {
           if (!isDefinitiveProfileWriteRejection(error)) throw error
           const retired = outbox.filter(item => item.identity === entry.identity)
           for (let index = outbox.length - 1; index >= 0; index--) if (outbox[index].identity === entry.identity) outbox.splice(index, 1)
-          const { key, sendValue } = retired[retired.length - 1].operation
-          recovery.set(entry.identity, { key, value: sendValue, reason: 'write-rejected' })
+          const { operation: { key, sendValue }, delivery } = retired[retired.length - 1]
+          const record = { key, value: sendValue, reason: 'write-rejected' as const }
+          recovery.set(entry.identity, record)
+          if (entry.operation.domain === 'settings') {
+            const { identity } = entry
+            rejectedSettings.set(delivery.receipt, () => {
+              if (recovery.get(identity) === record) recovery.delete(identity)
+            })
+          }
           for (const item of retired) item.delivery.failed(error, true)
           latestWrites.delete(entry.identity)
           query.rollback(entry.identity)

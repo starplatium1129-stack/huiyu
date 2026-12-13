@@ -25,11 +25,11 @@ const IDLE_WARM_ROUTES = [
 const router = useRouter()
 const { loading, pendingTitle } = useNavigationFeedback()
 
-/** Warm only the route's JS/CSS module chunks and nested AsyncPanel chunks (zero catalog/API fetches). */
+/** Warm route JS/CSS and nested panels, never catalog or API data. */
 function prefetchRouteChunk(path: string) {
   if (!canPrewarmChunks()) return
   const resolved = router.resolve(path)
-  if (!resolved.matched.length || resolved.name === 'not-found') return
+  if (!resolved.matched.length || resolved.name === 'not-found' || resolved.path === router.currentRoute.value.path) return
   if (!hasUnifiedDocumentPolicy() && needsDocumentReload(router.currentRoute.value.path, resolved.path)) return
   for (const record of resolved.matched) {
     const component = record.components?.default
@@ -42,8 +42,10 @@ function prefetchRouteChunk(path: string) {
   void import('@/router/routeFeatures').then(m => m.prefetchRouteSubchunks(resolved.path)).catch(() => {})
 }
 
-function resolveLinkDestination(event: Event): string | null {
-  const el = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
+function linkTarget(event: Event) {
+  return event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
+}
+function resolveLinkDestination(el: HTMLAnchorElement | null): string | null {
   if (!el || (el.target && el.target.toLowerCase() !== '_self') || el.hasAttribute('download')) return null
   const url = new URL(el.href, location.href)
   if (url.origin !== location.origin || url.href === location.href) return null
@@ -51,27 +53,28 @@ function resolveLinkDestination(event: Event): string | null {
 }
 
 function announceLink(event: Event): string | null {
-  const destination = resolveLinkDestination(event)
+  const destination = resolveLinkDestination(linkTarget(event))
   if (destination) announceNavigationIntent(destination)
   return destination
 }
 let hoverTimer: ReturnType<typeof setTimeout> | undefined
-let lastHoveredPath = ''
 let stopIdleWarm = () => {}
 
 function pointerHover(event: PointerEvent) {
   if (event.pointerType === 'touch') return
-  const destination = resolveLinkDestination(event)
-  if (!destination || destination === lastHoveredPath) return
-  lastHoveredPath = destination
+  const link = linkTarget(event)
+  if (!link || (event.relatedTarget instanceof Node && link.contains(event.relatedTarget))) return
   if (hoverTimer !== undefined) clearTimeout(hoverTimer)
   hoverTimer = setTimeout(() => {
     hoverTimer = undefined
-    prefetchRouteChunk(destination)
+    // Ignore transient passes over a link or a menu that has already closed.
+    if (!link.isConnected || !link.matches(':hover')) return
+    const destination = resolveLinkDestination(link)
+    if (destination) prefetchRouteChunk(destination)
   }, 30)
 }
 function focusPrefetch(event: FocusEvent) {
-  const destination = resolveLinkDestination(event)
+  const destination = resolveLinkDestination(linkTarget(event))
   if (destination) prefetchRouteChunk(destination)
 }
 // Show press feedback immediately and warm route JS chunks on hover/focus/pointerdown.
@@ -99,9 +102,7 @@ onMounted(() => {
   document.addEventListener('keydown', keyboardActivate)
   document.addEventListener('click', click)
   stopIdleWarm = scheduleIdlePrewarm(
-    IDLE_WARM_ROUTES.map(path => () => {
-      if (router.currentRoute.value.path !== path) prefetchRouteChunk(path)
-    }),
+    IDLE_WARM_ROUTES.map(path => () => prefetchRouteChunk(path)),
     1200,
     140,
   )

@@ -29,6 +29,18 @@ export const runtimeTasks = computed(() => taskRecords.value.map(task => {
 export const runtimeTasksEnabled = ref(false)
 export const runtimeTaskError = ref('')
 export const runtimeTaskActiveCount = computed(() => taskRecords.value.filter(task => !task.upstreamSettled).length)
+
+// A parked native image is still unsettled, but cannot advance by itself.
+// Never slow down an ordinary GPU queue, a pending cancellation or an unknown.
+export function awaitsNativeResume(task: TaskSummary): boolean {
+  return task.provider === 'native' && task.status === 'queued' && !task.upstreamSettled
+    && task.kind !== 'batch' && task.kind !== 'generation' && task.kind !== 'video'
+    && task.recoveryState === 'interrupted' && task.errorCode === 'TASK_AWAITING_RESUME'
+    && task.submissionIntentAt == null && task.submissionObservedAt == null && task.cancelRequestedAt == null
+    && task.upstreamId == null && task.resultState === 'none' && !task.resultRefs.length
+}
+export const runtimeTaskPollingActive = computed(() => taskRecords.value.some(task => !task.upstreamSettled && !awaitsNativeResume(task)))
+
 const unresolvedTaskRequests = new Map<string, { key: string; kind: TaskRecord['kind']; submitting: boolean }>()
 export const companionImageReceipt = shallowRef<{ key: string; kind: 'anima' | 'creative'; identity: string } | null>(null)
 export const pendingRetries = ref<Array<{ key: string; kind: TaskRecord['kind'] }>>([])

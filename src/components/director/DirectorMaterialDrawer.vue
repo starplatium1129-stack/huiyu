@@ -55,7 +55,7 @@ async function selectSection(section: string) {
   if (rect.top < top || rect.top > innerHeight - 100) drawer.scrollIntoView({ block: 'start', behavior: scrollBehavior() })
 }
 watch(() => props.sceneContext, value => { if (value) active.value = 'scenes' })
-defineExpose({ selectSection })
+defineExpose({ selectSection, activeSection: computed(() => active.value) })
 const sections = computed(() => {
   const items: Array<{ id: string; label: string; icon: ArchiveIconName }> = [
     { id: 'character', label: '角色', icon: 'character' },

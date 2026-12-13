@@ -1,23 +1,36 @@
 use super::*;
-use rusqlite::params;
+use rusqlite::{OptionalExtension, params};
 
 // Derived read data. Triggers cover all artwork writers, including migration,
 // trash, batch edits and older clients, within their original transaction.
 pub(super) fn initialize(db: &Connection) -> Result<()> {
     let transaction = db.unchecked_transaction()?;
     db.execute_batch(include_str!("artwork-index.sql"))?;
-    let initialized = db
-        .prepare("SELECT 1 FROM meta WHERE key='artworkReadIndexVersion' AND value='1'")?
-        .exists([])?;
-    if !initialized {
-        db.execute_batch(
-            "DELETE FROM artwork_read_index;
-            INSERT OR IGNORE INTO artwork_read_dirty SELECT id_key FROM artworks;
-            INSERT OR REPLACE INTO meta VALUES('artworkReadIndexVersion','1');",
-        )?;
-    }
     super::artwork_search::initialize(db)?;
     super::gallery_index::initialize(db)?;
+    let version = db
+        .query_row(
+            "SELECT value FROM meta WHERE key='artworkReadIndexVersion'",
+            [],
+            |row| row.get::<_, String>(0),
+        )
+        .optional()?;
+    if version.as_deref() != Some("2") {
+        if version.as_deref() == Some("1") {
+            // Only tagged rows need the additional search terms. Older or
+            // missing gallery facets already enqueue all records on upgrade.
+            db.execute_batch(
+                "INSERT OR IGNORE INTO artwork_read_dirty
+                 SELECT id_key FROM artwork_gallery_facets WHERE facet_kind='tags';",
+            )?;
+        } else {
+            db.execute_batch(
+                "DELETE FROM artwork_read_index;
+                 INSERT OR IGNORE INTO artwork_read_dirty SELECT id_key FROM artworks;",
+            )?;
+        }
+        db.execute_batch("INSERT OR REPLACE INTO meta VALUES('artworkReadIndexVersion','2');")?;
+    }
     transaction.commit()?;
     Ok(())
 }
@@ -115,11 +128,16 @@ pub(super) fn refresh_chunk(c: &Context) -> Result<bool> {
              json_remove(body,'$.image_data','$.image_url','$.prompt','$.negative','$.negativePrompt','$.negative_prompt','$.generationSnapshot','$.snapshot')
              FROM artworks WHERE id_key=? AND deleted_at IS NULL",
         )?;
+    // UPSERT's DO UPDATE forces ABORT even inside the search trigger's
+    // INSERT OR IGNORE. A second edit before FTS catches up would then
+    // block every gallery read. Keep the rowid and the pending search job.
     let mut insert = c.db.prepare_cached(
         "INSERT INTO artwork_read_index VALUES(?1,?2,?3,?4,?5,?6,?7)
-            ON CONFLICT(id_key) DO UPDATE SET id_json=excluded.id_json,summary=excluded.summary,
-            timestamp_json=excluded.timestamp_json,numeric_time=excluded.numeric_time,
-            revision=excluded.revision,search_text=excluded.search_text",
+         ON CONFLICT(id_key) DO NOTHING",
+    )?;
+    let mut update = c.db.prepare_cached(
+        "UPDATE artwork_read_index SET id_json=?2,summary=?3,timestamp_json=?4,
+         numeric_time=?5,revision=?6,search_text=?7 WHERE id_key=?1",
     )?;
     for key in keys {
         c.check_cancel()?;
@@ -139,19 +157,25 @@ pub(super) fn refresh_chunk(c: &Context) -> Result<bool> {
                     *field = text_column(row, index + 4)?;
                 }
             }
+            let body: Value = serde_json::from_str(text_column(row, 12)?)?;
+            let facets = super::gallery_index::facets(&body);
+            let tags = facets["tags"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str);
             let text = fields
                 .into_iter()
+                .chain(tags)
                 .filter(|s| !s.is_empty())
                 .collect::<Vec<_>>()
                 .join(" ")
                 .to_lowercase();
-            let body: Value = serde_json::from_str(text_column(row, 12)?)?;
-            let facets = super::gallery_index::facets(&body);
             let time = super::gallery_index::time(&body);
             c.db.prepare_cached("INSERT OR REPLACE INTO artwork_gallery_index VALUES(?1,?2,?3)")?
                 .execute(params![key, serde_json::to_string(&facets)?, time])?;
             super::gallery_index::write_facets(&c.db, &key, &facets, time)?;
-            insert.execute(params![
+            let values = params![
                 key,
                 text_column(row, 0)?,
                 text_column(row, 1)?,
@@ -159,7 +183,10 @@ pub(super) fn refresh_chunk(c: &Context) -> Result<bool> {
                 numeric,
                 row.get::<_, i64>(2)?,
                 text
-            ])?;
+            ];
+            if insert.execute(values)? == 0 {
+                update.execute(values)?;
+            }
         } else {
             c.db.prepare_cached("DELETE FROM artwork_read_index WHERE id_key=?")?
                 .execute([&key])?;
@@ -172,6 +199,7 @@ pub(super) fn refresh_chunk(c: &Context) -> Result<bool> {
         c.db.execute("DELETE FROM artwork_read_dirty WHERE id_key=?", [&key])?;
     }
     drop(insert);
+    drop(update);
     drop(source);
     transaction.commit()?;
     Ok(true)

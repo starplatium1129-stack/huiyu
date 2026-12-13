@@ -271,6 +271,7 @@ export function useGalleryCardPreviews(options: CardPreviewOptions) {
     if (!options.active() || !options.wallActive() || !options.current(item) || !options.missing(item.id)
       || options.urls.has(String(item.id)) || options.thumbnails.has(String(item.id))) return
     // Only an explicit retry expires this failed read; scrolling never loops it.
+    brokenDerivatives.delete(item.id)
     options.clearMissing(item.id)
     request(item)
   }
@@ -286,7 +287,9 @@ export function useGalleryCardPreviews(options: CardPreviewOptions) {
     }
   }
   function discardBrokenDerivative(item: ArtworkRecord) {
-    if (!options.current(item) || !cache.get(item.id)?.lease) return
+    const lease = cache.get(item.id)?.lease
+    if (!options.current(item) || !lease) return
+    lease.invalidate?.()
     brokenDerivatives.add(item.id)
     releaseCardImage(item.id)
     cancelCardHydration(item.id)

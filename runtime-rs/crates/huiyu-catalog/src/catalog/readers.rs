@@ -1,13 +1,17 @@
 use super::*;
 use crate::file_identity::{self, Identity};
+use axum::body::Bytes;
+use lru::LruCache;
 use std::{
     fs::File,
+    num::NonZeroUsize,
     sync::{Arc, Mutex},
     time::{Duration, Instant, SystemTime},
 };
 
 const READER_IDLE_CLOSE: Duration = Duration::from_secs(30);
 const MAX_POOLED_READERS: usize = 4;
+const RECENT_CARDS: usize = 4;
 
 #[derive(Default)]
 pub struct Reader(Arc<Mutex<ReaderSlot>>);
@@ -27,6 +31,7 @@ struct OpenReader {
     data_version: i64,
     generation: uuid::Uuid,
     last_used: Instant,
+    cards: LruCache<String, Bytes>,
 }
 
 impl Reader {
@@ -34,6 +39,38 @@ impl Reader {
         &self,
         options: Options,
         read: impl FnOnce(&Catalog, &Identity, (uuid::Uuid, i64)) -> Result<T>,
+    ) -> Result<T> {
+        self.with_open(options, |reader| {
+            read(
+                &reader.catalog,
+                &reader.identity,
+                (reader.generation, reader.data_version),
+            )
+        })
+    }
+
+    /// Built-in cards share one large JSON document. Retain at most 1 MiB
+    /// of recent selections per reader, never user overrides or misses.
+    pub fn chat_card_document(&self, options: Options, id: &str) -> Result<Option<Bytes>> {
+        self.with_open(options, |reader| {
+            if let Some(document) = reader.cards.get(id) {
+                return Ok(Some(document.clone()));
+            }
+            let document = reader.catalog.chat_card_document(id)?.map(Bytes::from);
+            if let Some(raw) = &document
+                && raw.len() <= crate::card::MAX_JSON / RECENT_CARDS
+                && crate::card::is_id(id)
+            {
+                reader.cards.put(id.to_owned(), raw.clone());
+            }
+            Ok(document)
+        })
+    }
+
+    fn with_open<T>(
+        &self,
+        options: Options,
+        read: impl FnOnce(&mut OpenReader) -> Result<T>,
     ) -> Result<T> {
         let (identity, modified) = match file_stamp(&options.database) {
             Ok(stamp) => stamp,
@@ -73,15 +110,13 @@ impl Reader {
                     .retain(|id| id != &identity);
                 reader = OpenReader::open(options, &identity, false)?;
             } else {
+                // Both the document and active character membership can change.
+                reader.cards.clear();
                 reader.modified = modified;
                 reader.data_version = data_version;
             }
         }
-        let result = read(
-            &reader.catalog,
-            &reader.identity,
-            (reader.generation, reader.data_version),
-        );
+        let result = read(&mut reader);
         reader.last_used = Instant::now();
         let mut slot = self
             .0
@@ -162,6 +197,7 @@ impl OpenReader {
             modified,
             generation: uuid::Uuid::new_v4(),
             last_used: Instant::now(),
+            cards: LruCache::new(NonZeroUsize::new(RECENT_CARDS).unwrap()),
         })
     }
 }

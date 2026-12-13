@@ -2,7 +2,7 @@
   <nav class="shot-storyboard tw:min-w-0 tw:max-w-full tw:p-s-4 tw:rounded-lg" aria-label="镜头首帧总览">
     <header><div><span class="storyboard-kicker tw:text-accent tw:text-body-sm">STORYBOARD / 镜头手帖</span><h3>先看顺序，再推敲每一镜。</h3></div><span class="storyboard-total tw:text-secondary tw:text-body-sm">{{ shots.length }} 镜 · {{ totalDuration }} 秒</span></header>
     <div class="storyboard-frames tw:flex tw:min-w-0 tw:max-w-full tw:gap-s-3 tw:overflow-x-auto">
-      <button v-for="(shot, index) in shots" :key="index" type="button" class="storyboard-frame tw:flex tw:min-w-0 tw:p-0 tw:rounded-md tw:overflow-hidden tw:text-primary tw:cursor-pointer tw:text-left" :aria-label="`查看镜头 ${index + 1}`" @click="emit('locate', index)">
+      <button v-for="(shot, index) in shots" :key="shotKey(shot)" type="button" class="storyboard-frame tw:flex tw:min-w-0 tw:p-0 tw:rounded-md tw:overflow-hidden tw:text-primary tw:cursor-pointer tw:text-left" :aria-label="`查看镜头 ${index + 1}`" @click="emit('locate', index)">
         <span class="storyboard-sprocket" aria-hidden="true" />
         <span class="storyboard-media tw:block tw:w-full tw:overflow-hidden">
           <img :crossorigin="runtimeResourceCors()" v-if="shot.imageUrl && !failedSources.has(shot.imageUrl)" :key="shot.imageUrl" :src="resolveRuntimeUrl(shot.imageUrl)" :alt="`镜头 ${index + 1} 首帧`" loading="lazy" decoding="async" @error="markFailed" />
@@ -26,8 +26,8 @@ import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import { computed, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { readStoryOrigin, storyOriginRoute } from '@/utils/artworkNavigation'
-import type { StoryOrigin } from '@/types/scene'
-const props = defineProps<{ shots: readonly { imageUrl?: string; prompt: string; duration: number; shotSize: string; storyOrigin?: StoryOrigin }[] }>()
+import type { ShotDraft } from './shotListTypes'
+const props = defineProps<{ shots: readonly ShotDraft[]; shotKey: (shot: ShotDraft) => symbol }>()
 const origins = computed(() => [...new Map(props.shots.flatMap(shot => { const origin = readStoryOrigin(shot.storyOrigin); return origin ? [[`${origin.scenarioId}:${origin.actId}`, origin] as const] : [] })).values()])
 const emit = defineEmits<{ locate: [index: number] }>()
 const failedSources = ref(new Set<string>())

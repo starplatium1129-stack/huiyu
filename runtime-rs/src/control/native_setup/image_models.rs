@@ -15,7 +15,7 @@ pub(super) fn runtime_for(service: &ControlService, model: Option<&str>) -> Resu
         &service.python_extension_root().join(crate::python_extension::WORKER), model)
 }
 
-fn runtime_for_workspace(workspace: &Path, worker: &Path, model: Option<&str>) -> Result<Arc<RuntimeBundle>> {
+pub(super) fn runtime_for_workspace(workspace: &Path, worker: &Path, model: Option<&str>) -> Result<Arc<RuntimeBundle>> {
     if model.and_then(adapters::model).is_none() {
         let legacy = runtime_bundle()?;
         let root = workspace.join("inference");
@@ -56,7 +56,7 @@ pub(super) fn runtime_receipt(
     runtime_receipt_at(&root, &worker, runtime)
 }
 
-fn runtime_receipt_at(root: &Path, worker: &Path, runtime: &RuntimeBundle) -> Option<(PathBuf, Value)> {
+pub(super) fn runtime_receipt_at(root: &Path, worker: &Path, runtime: &RuntimeBundle) -> Option<(PathBuf, Value)> {
     if is_adapter_runtime(runtime) { return managed_adapter_receipt(root, worker); }
     let receipt = crate::generation::native::installed_runtime_for(
         &root.join(&runtime.runtime_id), worker, "requirements.txt")?;

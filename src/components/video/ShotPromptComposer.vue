@@ -22,7 +22,7 @@ const props = withDefaults(defineProps<VideoPromptEdit & {
   maxLength?: number
   disabled?: boolean
 }>(), { maxLength: 4000 })
-const emit = defineEmits<{ apply: [edit: VideoPromptEdit] }>()
+const emit = defineEmits<{ apply: [edit: VideoPromptEdit]; draft: [hasDraft: boolean] }>()
 
 const id = useId()
 const disclosure = ref<HTMLDetailsElement | null>(null)
@@ -45,6 +45,9 @@ const presets = computed(() => category.value === 'all'
   ? ratingPresets.value
   : ratingPresets.value.filter(preset => preset.category === category.value))
 const visiblePresets = computed(() => presetsExpanded.value ? presets.value : presets.value.slice(0, PRESET_COLLAPSED_LIMIT))
+
+watch(() => revealed.value && Boolean(camera.value || motion.value || Object.values(fields.value).some(value => value.trim())),
+  hasDraft => emit('draft', hasDraft))
 
 watch([() => props.mode, rating, categories], ([, , nextCategories]) => {
   if (!nextCategories.some(item => item.id === category.value)) category.value = 'all'

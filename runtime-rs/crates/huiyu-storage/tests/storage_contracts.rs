@@ -159,3 +159,40 @@ async fn legacy_history_cannot_revive_a_reset_and_failed_validation_does_not_mar
     let wrong = json!({"kind":"profile.importLegacy","operationId":"invalid-key","key":"unrelated","value":"{}"});
     assert_eq!(storage.request(wrong, owner).await.unwrap_err().status, 400);
 }
+
+#[tokio::test]
+async fn migration_rechecks_the_stored_manifest_before_reusing_record_proofs() {
+    use huiyu_core::canonical::{fingerprint, stringify};
+
+    let dir = tempfile::tempdir().unwrap();
+    let storage = Storage::open(dir.path().to_path_buf(), "migration-test".into(), true)
+        .await
+        .unwrap();
+    let owner = "desktop-test";
+    let record = json!({"source":"kv","key":"aics_task_center_v1","domain":"history","value":[]});
+    let mut envelope = json!({
+        "format":"huiyu-migration","version":1,"migrationId":"candidate",
+        "source":{"sourceProfileId":"source","origin":"https://fixture.invalid","windowIds":[]},
+        "records":[{"source":"kv","key":"aics_task_center_v1","domain":"history",
+            "id":"entry","sha256":fingerprint(&record)}],
+        "media":[],"blockers":[],"credentials":{"verified":true}
+    });
+    envelope["fingerprint"] = json!(fingerprint(&envelope));
+    let begin = json!({"kind":"migration.begin","operationId":"begin","envelope":envelope});
+    storage.request(begin, owner).await.unwrap();
+    let write = json!({"kind":"migration.record","operationId":"record",
+        "migrationId":"candidate","itemId":"entry","record":record});
+
+    // A second connection retains the same IDs and fingerprint column.
+    let db = rusqlite::Connection::open(dir.path().join("huiyu.sqlite3")).unwrap();
+    let original = stringify(&envelope);
+    envelope["source"]["sourceProfileId"] = json!("changed");
+    let update = "UPDATE migration_sessions SET envelope=? WHERE migration_id='candidate'";
+    db.execute(update, [stringify(&envelope)]).unwrap();
+    let error = storage.request(write.clone(), owner).await.unwrap_err();
+    assert_eq!(error.code, "MIGRATION_FORMAT");
+
+    db.execute(update, [original]).unwrap();
+    assert_eq!(storage.request(write.clone(), owner).await.unwrap()["imported"], true);
+    assert_eq!(storage.request(write, owner).await.unwrap()["imported"], false);
+}

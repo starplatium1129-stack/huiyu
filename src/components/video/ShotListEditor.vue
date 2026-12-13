@@ -16,7 +16,7 @@
       <p>{{ nativeVideo ? '原生分镜需要本机 H3 量化模型包，准备后点击「重新检测」。' : '可先编辑镜头、读取已有首帧。生成分镜短片需要 MiniMax H3 权重就绪，安装后点击「重新检测」。' }}</p>
     </div>
 
-      <ShotStoryboardStrip v-if="shots.length" :shots="shots" @locate="locateShot" />
+      <ShotStoryboardStrip v-if="shots.length" :shots="shots" :shot-key="shotKey" @locate="locateShot" />
       <section class="video-panel">
         <div class="video-panel-heading">
           <div>
@@ -63,7 +63,7 @@
         </div>
         <div class="shot-toolbar-shell">
           <div class="shot-toolbar shot-toolbar-primary tw:p-s-2 tw:rounded-lg">
-            <button class="btn btn-primary btn-sm" type="button" :disabled="batchActive || submitting" @click="addShot"><ArchiveIcon name="plus" />添加镜头</button>
+            <button ref="addShotButton" class="btn btn-primary btn-sm" type="button" :disabled="batchActive || submitting" @click="addShot"><ArchiveIcon name="plus" />添加镜头</button>
             <button class="btn btn-ghost btn-sm" type="button" :disabled="!shots.length || submitting || firstFrameBusy" @click="openProjectImport"><ArchiveIcon name="folder" />转入创作项目</button>
             <StudioTooltip anchor content="写个故事梗概，AI 直接生成完整分镜表（无首帧纯文字 T2VA 也可生成）">
               <button class="btn btn-ghost btn-sm" type="button" :disabled="scriptBusy || batchActive || submitting" @click="scriptOpen = true"><ArchiveIcon name="wand" /> AI 生成脚本</button>
@@ -167,7 +167,7 @@
           @apply="applyReviewSuggestion"
         />
 
-        <article v-for="(shot, index) in shots" :key="index" class="shot-row" :data-shot-index="index" :data-cast-character="shotCastCharacter(shot.cast)" tabindex="-1" :aria-label="`镜头 ${index + 1} 编辑`" :data-issue="shotIssueCount(index) || undefined">
+        <article v-for="(shot, index) in shots" :key="shotKey(shot)" class="shot-row" :data-shot-index="index" :data-cast-character="shotCastCharacter(shot.cast)" tabindex="-1" :aria-label="`镜头 ${index + 1} 编辑`" :data-issue="shotIssueCount(index) || undefined">
           <header class="shot-row-head">
             <span class="shot-slate-badge"><ArchiveIcon name="clap" />CUT {{ String(index + 1).padStart(2, '0') }}</span>
             <span class="shot-index">镜头 {{ index + 1 }}</span>
@@ -186,7 +186,7 @@
                 <button type="button" :disabled="index === shots.length - 1 || batchActive || submitting" aria-label="下移镜头" @click="moveShotWithFocus(index, 1)"><ArchiveIcon name="chevron-down" /></button>
               </StudioTooltip>
               <StudioTooltip anchor content="删除镜头">
-                <button type="button" :disabled="batchActive || submitting" aria-label="删除镜头" @click="removeShot(index)"><ArchiveIcon name="close" /></button>
+                <button type="button" :disabled="batchActive || submitting" aria-label="删除镜头" @click="removeShotWithFocus(index)"><ArchiveIcon name="close" /></button>
               </StudioTooltip>
             </div>
           </header>
@@ -210,10 +210,10 @@
               ></textarea>
             </label>
 
-            <ShotPromptComposer :key="promptWorkbenchKey(shot)" :mode="shot.imageId || shot.imageUrl || shot.imageName ? 'image' : 'text'"
+            <ShotPromptComposer :mode="shot.imageId || shot.imageUrl || shot.imageName ? 'image' : 'text'"
               :prompt="shot.prompt" :camera="shot.camera" :motion="shot.motion" :camera-options="cameraOptions" :motion-options="motionOptions"
               :max-length="shotPromptLimit" :disabled="batchActive || submitting || aiBusy || scriptBusy || storyboardBusy"
-              @apply="Object.assign(shot, $event)" />
+              @draft="setComposerDraft(shot, $event)" @apply="Object.assign(shot, $event)" />
 
             <label class="field shot-field-dialogue">
               <span class="field-label">对白（H3 原生语音 · 口型同步）</span>
@@ -292,12 +292,14 @@
                 移除首帧
               </button>
               <span v-if="index > 0 && linkLastFrame" class="shot-chain-note">自动衔接镜头 {{ index }} 尾帧</span>
-              <input ref="frameInputs" type="file" accept="image/png,image/jpeg,image/webp" class="shot-frame-input" @change="onFramePicked(index, $event)" />
+              <input :ref="element => setFrameInput(shot, element)" type="file" accept="image/png,image/jpeg,image/webp" class="shot-frame-input" @change="onFramePicked(index, $event)" />
             </div>
           </div>
 
           <p v-if="serverShot(index)?.error" class="shot-error">{{ serverShot(index)?.error }}</p>
-          <StudioMediaPlayer v-if="serverShot(index)?.resultUrl" class="shot-result" kind="video" :src="serverShot(index)?.resultUrl ?? ''" label="本镜生成结果" :transcript="(shot.dialogue || '').trim()" />
+          <StudioMediaPlayer v-if="serverShot(index)?.resultUrl" :key="serverShot(index)?.resultUrl ?? undefined"
+            class="shot-result" kind="video" :deferred-preview-ratio="previewRatio"
+            :src="serverShot(index)?.resultUrl ?? ''" label="本镜生成结果" :transcript="(shot.dialogue || '').trim()" />
           <div v-if="serverShot(index)?.status === 'failed' || serverShot(index)?.status === 'cancelled'" class="shot-retry">
             <button class="btn btn-primary" type="button" :disabled="batchActive || batchRecoveryPending || retrying || cancelling || concating || submitting" @click="retryShotAt(index)">{{ retrying ? '正在重试…' : '重抽本镜（同 Seed）' }}</button>
           </div>
@@ -356,7 +358,7 @@
         </div>
       </section>
 
-      <ShotBatchProgress v-if="batch" :status-label="batchStatusLabel" :succeeded="batch.progress.succeeded" :total="batch.progress.total" :failed="batch.progress.failed" :progress-percent="progressPercent" :link-last-frame="batch.linkLastFrame" :concat-url="batch.concatUrl || ''" :transcript="concatTranscript" />
+      <ShotBatchProgress v-if="batch" :status-label="batchStatusLabel" :succeeded="batch.progress.succeeded" :total="batch.progress.total" :failed="batch.progress.failed" :progress-percent="progressPercent" :link-last-frame="batch.linkLastFrame" :preview-ratio="previewRatio" :concat-url="batch.concatUrl || ''" :transcript="concatTranscript" />
   </section>
 </template>
 
@@ -391,7 +393,7 @@ function locateShot(index: number) {
   row?.focus({ preventScroll:true })
 }
 const {
- frameInputs,openProjectImport,h3Ready, h3Model, nativeVideo, h3DefaultSteps, nativeH3Steps, h3LightVae, h3Issue, aspectRatio, quality, linkLastFrame, steps,
+ setFrameInput,openProjectImport,h3Ready, h3Model, nativeVideo, h3DefaultSteps, nativeH3Steps, h3LightVae, h3Issue, aspectRatio, quality, linkLastFrame, steps,
 identityCard, loadingRefAssets, loadingRefCardIndex, referenceCards, profileFailed, retryCardProfile, pendingScenarioCount, scenarioImportBlocked, retryScenarioImport, batchActive, addReferenceCard, onCardCharacterSelected,
 popularCharacters, directoryFailed, readCharacters, removeReferenceCard, getCharOutfits, switchCardOutfit, removeReference, pickReference,
         setReferenceInput, onReferencePicked, retryReferences, shots, sceneFillId, blueprintCharacter, blueprintReady, blueprintError, retryBlueprints, sceneBlueprints, addShot,
@@ -406,6 +408,16 @@ scriptTotal, runAiScript, canSubmit, submitTitle, submitDescription, cancelling,
 cancelBatch, cancelOriginalRequest, batch, retryAllFailed, canConcat, concating, concatBatch,
 submitBatch, submitting, retrying, batchError, batchReadError, batchReading, batchReadRetryable, batchRecoveryPending, batchSelectionPending, requestPending, retryBatchRead, batchStatusLabel, progressPercent,
 } = useShotWorkspace(props)
+// The aligned canvas (e.g. 832 × 480) may differ from the nominal 16:9.
+// Reserve the saved batch format, never the current editor selection.
+const previewRatio = computed(() => {
+  const result = batch.value
+  const aspect = result?.aspectRatio || 'landscape'
+  const size = props.status?.qualities.find(option => option.id === result?.quality)?.sizes[aspect]
+  const [width, height] = size?.split('×').map(Number) ?? []
+  if (Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0) return width / height
+  return aspect === 'portrait' ? 9 / 16 : aspect === 'square' ? 1 : 16 / 9
+})
 const shotDurationOptions = computed(() => durationOptions.map(option => ({ ...option,
   disabled: nativeVideo.value && !!h3Model.value?.durations && !h3Model.value.durations.some(duration => duration === option.value),
 })))
@@ -414,11 +426,27 @@ const shotPromptLimit = computed(() => {
   const identity = identityCard.value.trim()
   return identity ? Math.max(0, 3999 - identity.length) : 4000
 })
-const promptWorkbenchKeys = new WeakMap<ShotDraft, symbol>()
-function promptWorkbenchKey(shot: ShotDraft): symbol {
-  const key = promptWorkbenchKeys.get(shot) ?? Symbol()
-  promptWorkbenchKeys.set(shot, key)
+// 排序和删镜只改变位置。整行与总览使用同一镜头身份，保留未应用的组装片段和撤销状态。
+const shotKeys = new WeakMap<ShotDraft, symbol>()
+function shotKey(shot: ShotDraft): symbol {
+  let key = shotKeys.get(shot)
+  if (!key) { key = Symbol(); shotKeys.set(shot, key) }
   return key
+}
+
+const composerDrafts = new WeakSet<ShotDraft>()
+function setComposerDraft(shot: ShotDraft, hasDraft: boolean) {
+  if (hasDraft) composerDrafts.add(shot)
+  else composerDrafts.delete(shot)
+}
+
+const addShotButton = ref<HTMLButtonElement | null>(null)
+async function removeShotWithFocus(index: number) {
+  const shot = shots.value[index]
+  if (!shot || !await removeShot(index, composerDrafts.has(shot))) return
+  await nextTick()
+  if (shots.value.length) locateShot(Math.min(index, shots.value.length - 1))
+  else addShotButton.value?.focus()
 }
 
 async function moveShotWithFocus(index: number, delta: number) {
@@ -426,7 +454,7 @@ async function moveShotWithFocus(index: number, delta: number) {
   await nextTick()
   const row = editorRoot.value?.querySelector<HTMLElement>(`[data-shot-index="${index + delta}"]`)
   const focusTarget = row?.querySelector<HTMLButtonElement>(`[aria-label="${delta < 0 ? '上移镜头' : '下移镜头'}"]:not(:disabled)`) ?? row
-  row?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  row?.scrollIntoView({ block: 'start', behavior: 'instant' })
   focusTarget?.focus({ preventScroll: true })
 }
 

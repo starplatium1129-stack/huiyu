@@ -1,6 +1,10 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import path from 'node:path';
 import zlib from 'node:zlib';
 import { promisify } from 'node:util';
+import { atomicWrite } from './maintenance-lease.ts';
+import { object, readJson } from './resource-install-fs.ts';
 
 const brotliCompress = promisify(zlib.brotliCompress);
 const gzipCompress = promisify(zlib.gzip);
@@ -53,31 +57,101 @@ function writeArtifacts(file: string, raw: Buffer, brotli: Buffer, gzip?: Buffer
   return { raw: raw.length, brotli: brotli.length, gzip: gzip?.length ?? 0, reused: false };
 }
 
+// Vite empties dist, including valid sidecars, before each build. Retain only
+// the last release's pairs, never output paths or raw files from the workspace.
+export function distCompressionCache(root: string) {
+  const file = path.join(root, '.cache', 'dist-precompression-v1.json');
+  const codec = JSON.stringify([process.version, process.versions.brotli, process.versions.zlib,
+    process.platform, process.arch, GZIP_OPTIONS]);
+  type Pair = [string, string, string];
+  const previous = new Map<string, Pair>(), next = new Map<string, Pair>();
+  const checksum = (key: string, br: string, gz: string) =>
+    createHash('sha256').update(key).update(br).update(':').update(gz).digest('hex');
+  try {
+    const stored = readJson(fs, file);
+    if (object(stored)) for (const [key, pair] of Object.entries(stored)) {
+      if (/^[a-f0-9]{64}$/.test(key) && Array.isArray(pair) && pair.length === 3
+        && pair.every(item => typeof item === 'string') && pair[2] === checksum(key, pair[0], pair[1])) {
+        previous.set(key, pair as Pair);
+      }
+    }
+  } catch { /* Missing, unreadable or malformed cache: encode normally. */ }
+
+  // Match the bounded JSON reader. Account for two SHA-256 hex strings and
+  // punctuation before allocating base64 for a potentially very large chunk.
+  const limit = 16 * 1024 * 1024, overhead = 144;
+  let bytes = 2;
+  function retain(key: string, pair = previous.get(key)) {
+    if (!pair || next.has(key)) return;
+    const size = overhead + pair[0].length + pair[1].length;
+    if (bytes + size > limit) return;
+    bytes += size;
+    next.set(key, pair);
+  }
+  return {
+    key: (raw: Buffer) => createHash('sha256').update(codec)
+      .update(JSON.stringify(brotliOptions(raw.length))).update(raw).digest('hex'),
+    retain: (key: string) => retain(key),
+    get(key: string) {
+      const pair = previous.get(key);
+      return pair && { brotli: Buffer.from(pair[0], 'base64'), gzip: Buffer.from(pair[1], 'base64') };
+    },
+    add(key: string, brotli: Buffer, gzip: Buffer) {
+      if (bytes + overhead + 4 * (Math.ceil(brotli.length / 3) + Math.ceil(gzip.length / 3)) > limit) return;
+      const br = brotli.toString('base64'), gz = gzip.toString('base64');
+      retain(key, [br, gz, checksum(key, br, gz)]);
+    },
+    commit() {
+      if (next.size === previous.size && [...next].every(([key, pair]) => previous.get(key) === pair)) return;
+      try { atomicWrite(file, JSON.stringify(Object.fromEntries(next)), true); }
+      catch { /* Cache I/O must not invalidate a successful build. */ }
+    },
+  };
+}
+
+async function matches(raw: Buffer, brotli: Buffer, gzip?: Buffer) {
+  if (brotli.length >= raw.length || (gzip && gzip.length >= raw.length)) return false;
+  try {
+    const options = { maxOutputLength: raw.length };
+    const [decompressedBr, decompressedGz] = await Promise.all([
+      brotliDecompress(brotli, options),
+      gzip ? gunzip(gzip, options) : undefined,
+    ]);
+    return decompressedBr.equals(raw) && (!decompressedGz || decompressedGz.equals(raw));
+  } catch { return false; }
+}
+
 async function reuseArtifactsAsync(file: string, raw: Buffer, fast: boolean) {
   try {
     const [brotli, gzip] = await Promise.all([
       fs.promises.readFile(file + '.br'),
       fast ? undefined : fs.promises.readFile(file + '.gz'),
     ]);
-    if (brotli.length >= raw.length || (gzip && gzip.length >= raw.length)) return null;
-    const options = { maxOutputLength: raw.length };
-    const [decompressedBr, decompressedGz] = await Promise.all([
-      brotliDecompress(brotli, options),
-      gzip ? gunzip(gzip, options) : undefined,
-    ]);
-    if (!decompressedBr.equals(raw) || (decompressedGz && !decompressedGz.equals(raw))) return null;
+    if (!await matches(raw, brotli, gzip)) return null;
     return { raw: raw.length, brotli: brotli.length, gzip: gzip?.length ?? 0, reused: true };
   } catch { return null; }
 }
 
-export async function compressAsync(file: string, fast = false) {
+export async function compressAsync(file: string, fast = false, cache?: ReturnType<typeof distCompressionCache>) {
   const raw = await fs.promises.readFile(file);
   if (raw.length < MIN_BYTES) return null;
-  const reused = await reuseArtifactsAsync(file, raw, fast);
-  if (reused) return reused;
+  const key = !fast && cache ? cache.key(raw) : '';
+  const reused = !key || fs.existsSync(file + '.br') ? await reuseArtifactsAsync(file, raw, fast) : null;
+  if (reused) {
+    if (key) cache?.retain(key);
+    return reused;
+  }
+  // A cache hit is only a candidate: decode both streams against the exact
+  // current input, with the same size limits as in-place sidecars.
+  const hit = key && cache?.get(key);
+  if (hit && await matches(raw, hit.brotli, hit.gzip)) {
+    cache?.retain(key);
+    return { ...writeArtifacts(file, raw, hit.brotli, hit.gzip), reused: true };
+  }
   const [brotli, gzip] = await Promise.all([
     brotliCompress(raw, brotliOptions(raw.length, fast)),
     fast ? undefined : gzipCompress(raw, GZIP_OPTIONS),
   ]);
+  if (key && gzip && brotli.length < raw.length && gzip.length < raw.length) cache?.add(key, brotli, gzip);
   return writeArtifacts(file, raw, brotli, gzip);
 }

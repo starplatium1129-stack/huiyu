@@ -106,23 +106,23 @@ function ensureReferencesBuilt({ onlyIfMissing = false } = {}) {
 function ensureAll({ onlyIfMissing = false } = {}) {
   const catalog = require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts');
   const root = resolveContentRoot();
-  const records = catalog.read(root);
-  if (records) {
-    const view = catalog.views(records);
-    const atomic = require('./atomic-files.ts') as typeof import('./atomic-files.ts');
-    for (const [name, value] of [['characters', view.characters], ['curation', view.documents.curation], ['loras', view.documents.loras], ['tags', view.documents.tags]] as const) {
-      if (value === undefined) continue;
-      const file = require('node:path').join(root, 'data', name + '.json');
-      const text = JSON.stringify(value, null, 2) + '\n';
-      if ((!onlyIfMissing || !fs.existsSync(file)) && (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text)) atomic.writeTextAtomic(file, text);
+  return catalog.withBuildSnapshot(root, view => {
+    if (view) {
+      const atomic = require('./atomic-files.ts') as typeof import('./atomic-files.ts');
+      for (const [name, value] of [['characters', view.characters], ['curation', view.documents.curation], ['loras', view.documents.loras], ['tags', view.documents.tags]] as const) {
+        if (value === undefined) continue;
+        const file = require('node:path').join(root, 'data', name + '.json');
+        const text = JSON.stringify(value, null, 2) + '\n';
+        if ((!onlyIfMissing || !fs.existsSync(file)) && (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text)) atomic.writeTextAtomic(file, text);
+      }
     }
-  }
-  const scenes = ensureScenesBuilt({ onlyIfMissing });
-  const popular = ensurePopularBuilt({ onlyIfMissing });
-  const blueprints = ensureBlueprintsBuilt({ onlyIfMissing });
-  const tags = ensureTagsBuilt({ onlyIfMissing });
-  const references = ensureReferencesBuilt({ onlyIfMissing });
-  return { scenes, popular, blueprints, tags, references };
+    const scenes = ensureScenesBuilt({ onlyIfMissing });
+    const popular = ensurePopularBuilt({ onlyIfMissing });
+    const blueprints = ensureBlueprintsBuilt({ onlyIfMissing });
+    const tags = ensureTagsBuilt({ onlyIfMissing });
+    const references = ensureReferencesBuilt({ onlyIfMissing });
+    return { scenes, popular, blueprints, tags, references };
+  });
 }
 
 export { ensureAll, refreshPrecompressed };

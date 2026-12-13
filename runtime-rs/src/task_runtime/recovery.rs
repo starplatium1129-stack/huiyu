@@ -675,9 +675,31 @@ mod restart_tests {
         assert!(task.awaiting_native_resume(), "{:?}", task.error_code);
         assert_eq!(service.images.get_status("manga-screen").await.unwrap()["pending"], 0);
         assert_eq!(fs::read(&file).unwrap(), b"stale working copy");
-        let resume = || service.resume(storage.clone(), OWNER.into(), id.into());
+        // The task center consumes HTTP projections, not the raw ledger.
+        // A paused task has no owner; that does not mean its state is unknown.
+        let (client, endpoint, server) = task_center(dir.path(), &service, &storage).await;
+        let get = |suffix: &str| client.get(format!("{endpoint}{suffix}")).send();
+        for suffix in [
+            "?scope=overview&summary=true".into(),
+            "?scope=attention&summary=true".into(),
+            format!("/{id}?summary=true"),
+            format!("/{id}"),
+        ] {
+            let body: Value = get(&suffix).await.unwrap().error_for_status().unwrap().json().await.unwrap();
+            let result = &body["result"];
+            let row = if suffix.starts_with('?') { &result["items"][0] } else { result };
+            assert_eq!(row["taskId"], id);
+            assert_eq!(row["recoveryState"], "interrupted", "{suffix}");
+            assert_eq!(row["errorCode"], "TASK_AWAITING_RESUME");
+            assert_eq!(row["revision"], task.revision);
+        }
+        assert_eq!(service.images.get_status("manga-screen").await.unwrap()["pending"], 0);
+        let resume = || client.post(format!("{endpoint}/{id}/resume")).json(&json!({})).send();
         let (first, second) = tokio::join!(resume(), resume());
-        assert!(first.is_ok() || second.is_ok(), "{first:?} {second:?}");
+        let statuses = [first.unwrap().status(), second.unwrap().status()];
+        assert!(statuses.iter().any(|s| s.is_success()), "{statuses:?}");
+        assert!(statuses.iter().all(|s| s.is_success() || *s == reqwest::StatusCode::CONFLICT));
+        server.abort();
         let done = wait_for(&storage, id, |t| t.upstream_settled).await;
         assert_eq!(done.status, TaskStatus::Succeeded, "{:?}", done.error_code);
         assert!(done.submission_intent_at.is_some());
@@ -690,7 +712,7 @@ mod restart_tests {
         // Lite adds round_ties_even(60 * 128 / 1024) = 8px on each side.
         assert_eq!((png.width(), png.height()), (144, 144));
         assert_eq!(service.submit(storage.clone(), OWNER.into(), request.clone()).await.unwrap()["taskId"], id);
-        assert_eq!(resume().await.unwrap_err().code, "TASK_RESUME_UNSAFE");
+        assert_eq!(service.resume(storage.clone(), OWNER.into(), id.into()).await.unwrap_err().code, "TASK_RESUME_UNSAFE");
         let mut control = request;
         control["requestKey"] = "fresh-control".into();
         let fresh = service.submit(storage.clone(), OWNER.into(), control).await.unwrap();
@@ -700,6 +722,68 @@ mod restart_tests {
         service.shutdown.cancel();
         service.close().await;
         storage.close().await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn event_hints_are_per_reader_task_and_workspace_epoch() {
+        use futures_util::FutureExt;
+
+        let dir = tempfile::tempdir().unwrap();
+        let service = runtime(dir.path(), "offload");
+        let path = dir.path().join("workspace");
+        let old = Storage::open(path.clone(), "events".into(), true).await.unwrap();
+        let mut retired = service.subscribe_events(&old, "same-id");
+        old.close().await.unwrap();
+        let storage = Storage::open(path, "events".into(), false).await.unwrap();
+        assert_ne!(old.runtime_epoch(), storage.runtime_epoch());
+        let mut slow = service.subscribe_events(&storage, "same-id");
+        let mut fast = service.subscribe_events(&storage, "same-id");
+        let mut other = service.subscribe_events(&storage, "other-id");
+        for _ in 0..320 {
+            service.notify_task_event(&storage, "same-id");
+        }
+        assert_eq!(fast.changed().now_or_never(), Some(true));
+        assert!(fast.changed().now_or_never().is_none());
+        // A new preview may arrive without a durable revision change.
+        service.notify_task_event(&storage, "same-id");
+        assert_eq!(fast.changed().now_or_never(), Some(true));
+        assert_eq!(slow.changed().now_or_never(), Some(true));
+        assert!(slow.changed().now_or_never().is_none());
+        assert!(other.changed().now_or_never().is_none());
+        assert!(retired.changed().now_or_never().is_none());
+        drop((fast, slow, other, retired));
+        assert!(service.events.lock().unwrap().is_empty());
+        service.close().await;
+        storage.close().await.unwrap();
+    }
+
+    async fn task_center(
+        root: &Path,
+        service: &Arc<TaskRuntime>,
+        storage: &Storage,
+    ) -> (reqwest::Client, String, tokio::task::JoinHandle<()>) {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let bind = listener.local_addr().unwrap();
+        let origin = format!("http://{bind}");
+        let host = Arc::new(crate::host::HostAuthority::new(Some(storage.clone()), None, None));
+        let session = host.issue(storage.workspace_id(), storage.runtime_epoch(), OWNER, &origin, false).unwrap();
+        let config = crate::config::Config {
+            app_root: root.into(), runtime_root: root.join("runtime"), ai_workspace_root: root.join("ai"),
+            sd_host: String::new(), comfy_host: String::new(), bind, token: String::new(),
+            gateway_origin: origin.clone(), desktop_secret: None, source_profile_id: None,
+            workspace_pointer: None, workspace_candidate: None, config_root: None,
+            workspace_root: None, workspace_id: None, create_workspace: false,
+        };
+        let mut state = crate::AppState::new(Arc::new(config), host, service.shutdown.clone());
+        state.tasks = Some(service.clone());
+        let app = crate::router(state).into_make_service_with_connect_info::<std::net::SocketAddr>();
+        let server = tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+        let mut headers = reqwest::header::HeaderMap::new();
+        headers.insert("origin", origin.parse().unwrap());
+        headers.insert("x-aics-workspace-session", session.token.parse().unwrap());
+        let client = reqwest::Client::builder().no_proxy().default_headers(headers)
+            .timeout(Duration::from_secs(10)).build().unwrap();
+        (client, format!("{origin}/api/tasks/v1"), server)
     }
 
     async fn wait_for(storage: &Storage, id: &str, predicate: impl Fn(&TaskRecord) -> bool) -> TaskRecord {
@@ -736,6 +820,21 @@ mod restart_tests {
         before.close().await.unwrap();
         let storage = Storage::open(path, "restart-test".into(), false).await.unwrap();
         service.ensure_recovered(&storage, OWNER).await.unwrap();
+        // Shutdown alone can write this code before recovery has checked the inputs.
+        let mut unchecked = legacy(&service, &storage, "unchecked");
+        unchecked.recovery_state = TaskRecoveryState::Interrupted;
+        unchecked.error_code = Some("TASK_AWAITING_RESUME".into());
+        accept(&storage, unchecked).await.unwrap();
+        let (client, endpoint, server) = task_center(dir.path(), &service, &storage).await;
+        let response: Value = client.get(format!("{endpoint}?scope=open&summary=true"))
+            .send().await.unwrap().error_for_status().unwrap().json().await.unwrap();
+        let rows = response["result"]["items"].as_array().unwrap();
+        for id in ["missing", "changed", "foreign", "unchecked"] {
+            let task = rows.iter().find(|row| row["taskId"] == id).unwrap();
+            assert_eq!(task["recoveryState"], "unknown", "{id}");
+            assert_eq!(task["executionAvailable"], false);
+        }
+        server.abort();
         for id in ["missing", "changed", "foreign", "cancelled"] {
             let task = TaskRuntime::get(&storage, OWNER, id).await.unwrap();
             assert!(!task.awaiting_native_resume());

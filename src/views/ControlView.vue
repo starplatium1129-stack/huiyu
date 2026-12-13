@@ -40,7 +40,7 @@
             class="control-section" :data-control-section="item.id" v-content-motion:[sectionMotionDir]="activeSection === item.id" :data-route-arrive="activeSection === item.id ? '' : undefined">
             <template v-if="visited.has(item.id) || item.id === 'control-setup' && localSetupRequested">
               <ControlWelcome v-if="item.id === 'control-overview'" />
-              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" cache-key="control:setup" skeleton="form" label="绘图与模型" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" cache-key="control:setup" skeleton="form" label="绘图与模型" v-slot="{ component }"><component :is="component" :active="$route.name === 'control' && activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-voice'" :loader="loadVoice" skeleton="form" label="语音与朗读" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-interrogate'" :loader="loadInterrogateSetup" skeleton="form" label="图片反推" v-slot="{ component }"><component :is="component" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-library'" :loader="loadLibrary" skeleton="cards" label="资源与素材" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
@@ -82,6 +82,7 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import ControlWelcome from '@/components/control/ControlWelcome.vue'
 import ControlOperation from '@/components/control/ControlOperation.vue'
 import { provideControlContext } from '@/composables/useControlContext'
+import { useNavigationFeedback } from '@/composables/useNavigationFeedback'
 
 function useLocalSetupPanelLoading() {
   const hasOperation = () => !!settingsRepository.get(LOCAL_SETUP_DRAFT_SETTING)?.operation
@@ -224,21 +225,24 @@ function prewarmSection(id: string) {
 }
 function selectSection(id: string | number) { void router.push({ path: '/control', hash: '#' + id }) }
 function focusMain() { document.getElementById('control-main')?.focus({ preventScroll: true }) }
-let stopSectionPrewarm = () => {}
-onMounted(() => {
-  status.startPolling()
-  stopSectionPrewarm = scheduleIdlePrewarm(
-    ['control-setup', 'control-voice', 'control-services', 'control-logs', 'control-library', 'control-share', 'control-interrogate']
-      .map(id => () => prewarmSection(id)),
-    120,
-    60,
-  )
-})
+// Controls stay mounted to preserve drafts. Pause speculative imports as soon
+// as another route is resolving, and resume the remainder on return or failure.
+const { pendingPath } = useNavigationFeedback()
+const pendingWarmups = new Set(['control-setup', 'control-voice', 'control-services', 'control-logs', 'control-library', 'control-share', 'control-interrogate'])
+watch(
+  () => router.currentRoute.value.name === 'control' && (!pendingPath.value || pendingPath.value === '/control'),
+  (active, _, onCleanup) => {
+    if (!active || !pendingWarmups.size) return
+    onCleanup(scheduleIdlePrewarm([...pendingWarmups].map(id => () => {
+      pendingWarmups.delete(id)
+      prewarmSection(id)
+    }), 120, 60))
+  },
+  { immediate: true },
+)
+onMounted(status.startPolling)
 onActivated(status.startPolling)
 onDeactivated(status.stopPolling)
-onUnmounted(() => {
-  stopSectionPrewarm()
-  status.stopPolling()
-})
+onUnmounted(status.stopPolling)
 </script>
 <style src="@/assets/css/control-view.css"></style>

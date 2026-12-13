@@ -384,9 +384,9 @@ export function useImageViewport(
     if (next !== scale.value) setScale(next, event, true)
   }
   function onKeydown(event: KeyboardEvent) {
-    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey || event.target !== event.currentTarget) return
-    if (event.key === '+' || event.key === '=') { event.preventDefault(); interruptSpring(true); setScale(scale.value + ZOOM_STEP, undefined, false); return }
-    if (event.key === '-') { event.preventDefault(); interruptSpring(true); setScale(scale.value - ZOOM_STEP, undefined, false); return }
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey) return
+    if (event.key === '+' || event.key === '=') { event.preventDefault(); setScale(scale.value + ZOOM_STEP); return }
+    if (event.key === '-') { event.preventDefault(); setScale(scale.value - ZOOM_STEP); return }
     if (event.key === 'Home') { event.preventDefault(); applyReset(false); return }
     let dx = 0, dy = 0
     if (event.key === 'ArrowLeft') dx = -KEYBOARD_PAN_STEP
@@ -394,9 +394,11 @@ export function useImageViewport(
     else if (event.key === 'ArrowUp') dy = -KEYBOARD_PAN_STEP
     else if (event.key === 'ArrowDown') dy = KEYBOARD_PAN_STEP
     else return
-    interruptSpring(true)
     if (scale.value <= 1.01) return
     event.preventDefault()
+    // Honor a just-requested zoom before its first painted frame. Only
+    // interrupt an in-flight pan glide at its live position.
+    interruptSpring(scale.value === liveScale)
     releasePan(); refreshBounds()
     x += dx; y += dy
     constrain()

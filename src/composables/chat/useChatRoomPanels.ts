@@ -200,8 +200,8 @@ export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null
   const visibleMessages = computed(() => messages.value.slice(start.value, start.value + HISTORY_WINDOW_SIZE))
   const hasEarlier = computed(() => start.value > 0)
   const hasLater = computed(() => start.value + HISTORY_WINDOW_SIZE < messages.value.length)
-  // A small intentional scroll up must pause even in the middle of a stream.
-  const reading = useConversationReading(element, () => messages.value.length > 0, context, 6)
+  // The room observes both boxes below, gated by the active history page.
+  const reading = useConversationReading(element, () => messages.value.length > 0, context, 6, { observeResize: false })
   const showLatest = computed(() => hasLater.value || reading.showLatest.value)
   const historyContent = ref<HTMLElement>()
   useResizeObserver([element, historyContent], () => {

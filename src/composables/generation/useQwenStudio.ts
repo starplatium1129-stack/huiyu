@@ -75,6 +75,12 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     const targetModel = models.value.find(item => item.id === modelId)
     reconcilingMemory = true
     try {
+      // Presets only remember sampling controls. Move the built-in prompt with
+      // the model, but keep custom exclusions (including an intentional blank).
+      if (moss) {
+        const negative = form.negative.trim()
+        if (negative === MOSS_NEGATIVE || negative === MOSS_REALSKIN_NEGATIVE) form.negative = mossDefaultNegative(modelId)
+      }
       if (remembered) {
         form.width = fitDirectDimension(remembered.width)
         form.height = fitDirectDimension(remembered.height)
@@ -104,10 +110,6 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         return
       }
       if (moss) {
-        const prevDefaultNeg = form.negative.trim()
-        if (!prevDefaultNeg || prevDefaultNeg === MOSS_NEGATIVE || prevDefaultNeg === MOSS_REALSKIN_NEGATIVE) {
-          form.negative = mossDefaultNegative(modelId)
-        }
         Object.assign(form, mossSamplingDefaults(modelId, sampler), {
           mossAcceleration: sampler === 'euler' && (targetModel ? targetModel.mossSpectrum : true) ? MOSS_DEFAULT_ACCELERATION : 'off',
           mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
@@ -155,7 +157,10 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   }
   // A failed status read must not erase the only link to a saved result on autosave.
   const pendingDraftResult = ref<string | null>(null)
-  const draftResultTaskId = () => result.value?.taskId || task.value?.taskId || pendingDraftResult.value
+  // While another MOSS request owns the session, the draft can still point to
+  // the last displayed PNG. Do not replace it with a running or cancelled job.
+  let previousMossResult: string | null = null
+  const draftResultTaskId = () => result.value?.taskId || previousMossResult || task.value?.taskId || pendingDraftResult.value
   const persistDraft = async () => {
     clearTimeout(draftTimer)
     if (!draftActive || sourceChanged.value) return false
@@ -335,6 +340,33 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
     finally { importing.value = false }
   }
+  async function canvasResultTask() {
+    // A validated completion already identifies the PNG; don't reopen a silent stream.
+    const current = task.value
+    if (current?.status === 'succeeded' && session.settled.value && current.resultAvailable && current.outputs.includes(0)) return current
+    const previous = previousMossResult
+    if (!previous) return session.observe()
+
+    if (current && terminal(current) && current.status !== 'succeeded') {
+      error.value = imageTaskMessage(current)
+    } else {
+      try { return await session.observe() }
+      catch (cause) {
+        check()
+        if (!terminal(task.value) || task.value?.status === 'succeeded') throw cause
+        error.value = message(cause)
+      }
+    }
+
+    // Recover only the previous canvas, never accept it as the current request.
+    pendingDraftResult.value = previous
+    const found = await session.load(previous)
+    check(); validateTask(found)
+    if (found.taskId !== previous || !terminal(found) || found.status !== 'succeeded' || !found.resultAvailable) {
+      throw new Error('上次任务没有已确认的成片')
+    }
+    return found
+  }
   async function observe() {
     if (observing.value || !request.value && !task.value && !pendingDraftResult.value) return
     observing.value = true; resultReadFailed.value = false; error.value = ''
@@ -345,11 +377,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         check(); accept(found)
       }
       pendingDraftResult.value = null
-      // A full, validated completion receipt already identifies the PNG. Reopening
-      // a progress stream here can strand a finished image behind a silent stream.
-      const current = task.value
-      const completed = current?.status === 'succeeded' && session.settled.value && current.resultAvailable && current.outputs.includes(0)
-        ? current : await session.observe()
+      const completed = await canvasResultTask()
       if (!completed.outputs.includes(0)) throw new Error('任务尚无完整 PNG 结果')
       let blob: Blob
       try {
@@ -370,7 +398,9 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       // Commit the canvas only after the original task's PNG has been read.
       if (result.value?.taskId !== completed.taskId) saved.value = false
       result.value = structuredClone(completed)
-      resultBlob.value = blob; setUrl(resultUrl, blob); notice.value = '可导出或存入我的作品'
+      resultBlob.value = blob; setUrl(resultUrl, blob)
+      notice.value = completed.taskId === previousMossResult ? '本次未出图，已恢复上一张成片' : '可导出或存入我的作品'
+      previousMossResult = null; pendingDraftResult.value = null
     } catch (cause) {
       if (!lifetime.signal.aborted) {
         if (pendingDraftResult.value) notice.value = '上次成片暂未读取，已保留原任务编号：' + message(cause)
@@ -477,7 +507,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   async function clearResult() {
     if (locked.value) return
     try {
-      await releaseRequest(); pendingDraftResult.value = null; task.value = null; result.value = null; resultBlob.value = null; saved.value = false; setUrl(resultUrl, null)
+      await releaseRequest(); previousMossResult = null; pendingDraftResult.value = null; task.value = null; result.value = null; resultBlob.value = null; saved.value = false; setUrl(resultUrl, null)
       void persistDraft()
     } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
   }
@@ -526,11 +556,16 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         draftStatus.value = '旧草稿仍保留，当前创作尚未自动保存'
       }
       if (draft) applyDraft(draft)
-      if (modelOptions.some(model => model.value === modelId)) form.modelId = modelId!
+      const preparedModel = modelOptions.find(model => model.value === modelId)?.value
+      if (preparedModel) form.modelId = preparedModel
       session.restore()
       if (request.value) {
         await session.resolve()
         const restored = task.value
+        if (moss && !taskId && !artworkId && draft?.resultTaskId && restored
+          && restored.taskId !== draft.resultTaskId && restored.status !== 'succeeded') {
+          previousMossResult = draft.resultTaskId
+        }
         // A finished task is not a delivered PNG. Keep the accepted identity
         // across navigation even if the canvas draft is missing or slow to save.
         // An explicit request to open another job or artwork still takes precedence.
@@ -599,13 +634,16 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         }
       }
       const modelCheck = refresh()
-      if (moss && !draft && !draftRecoveryNeeded.value && !modelId && !taskId && !request.value && !task.value) {
+      // The model watcher is paused during initialization. Treat a different
+      // control-room selection like a manual switch, never a restored task.
+      const selectPreset = preparedModel ? preparedModel !== draft?.form.modelId : !draft && !modelId
+      if (moss && selectPreset && !draftRecoveryNeeded.value && !taskId && !request.value && !task.value) {
         await modelCheck
         check()
-        const native = models.value.find(model => model.id === `${MOSS_MODEL_ID}-sdcpp` && model.available && model.zeroPython)
-        if (native) {
-          form.modelId = native.id
-          applyDirectSlot(native.id, form.mossSampler)
+        const target = preparedModel ?? models.value.find(model => model.id === `${MOSS_MODEL_ID}-sdcpp` && model.available && model.zeroPython)?.id
+        if (target) {
+          form.modelId = target
+          applyDirectSlot(target, form.mossSampler)
         }
       }
       trackedModelId = form.modelId

@@ -1,7 +1,7 @@
 import { configureApiTransport, type FetchImplementation } from '../../api/client.ts'
 import { setRuntimeOrigin, setRuntimeFetch, resolveRuntimeUrl } from '../runtimeUrl.ts'
 import { readDesktopBootstrap } from './bootstrap.ts'
-import { hostApi } from './hostApi.ts'
+import { hostApi, waitForStartupListeners } from './hostApi.ts'
 import { observeWindowVisibility } from '../windowVisibility'
 import { COMPANION_TASK_DRAFT_PREFIX } from '../../utils/storageKeys.ts'
 import type { TaskSummary } from '../../../types/tasks'
@@ -106,29 +106,41 @@ export function initializeDesktopRuntime() {
   // Subscribe before taking the first snapshot. A later ready event supersedes
   // a stale in-flight snapshot instead of waiting for the periodic renewal.
   const ready = (async () => {
-    try {
-      if (events) {
-        const add = async (name: string, listener: () => void) => {
+    let delayed: Promise<unknown> | undefined
+    if (events) {
+      const add = async (name: string, listener: () => void) => {
+        try {
           const remove = await events.listen(name, listener)
           if (disposed) remove()
           else unlisten.push(remove)
-        }
-        await Promise.all([
-          add('aics:gateway-ready', () => { if (!disposed) void refreshDesktopRuntime(true) }),
-          add('aics:gateway-unavailable', () => {
-            if (disposed) return
-            refreshSequence++
-            refreshPending = null
-            setRuntimeOrigin(null, true)
-            epochController.abort()
-            epochController = new AbortController()
-            configureApiTransport(desktopRuntimeFetch)
-            publish({ connection: 'unavailable', bootstrap: state.bootstrap })
-          }),
-        ])
+        } catch (error) { console.warn('网关就绪通知暂不可用', error) }
       }
-    } catch (error) { console.warn('网关就绪通知暂不可用', error) }
-    if (!disposed) await refreshDesktopRuntime()
+      const subscriptions = Promise.all([
+        add('aics:gateway-ready', () => { if (!disposed) void refreshDesktopRuntime(true) }),
+        add('aics:gateway-unavailable', () => {
+          if (disposed) return
+          refreshSequence++
+          refreshPending = null
+          setRuntimeOrigin(null, true)
+          epochController.abort()
+          epochController = new AbortController()
+          configureApiTransport(desktopRuntimeFetch)
+          publish({ connection: 'unavailable', bootstrap: state.bootstrap })
+        }),
+      ])
+      if (!await waitForStartupListeners(subscriptions)) delayed = subscriptions
+    }
+    if (disposed) return
+    const handshake = refreshDesktopRuntime()
+    if (delayed) {
+      // A change could have fallen in the subscription gap. A newer event,
+      // handshake or disposal already supersedes this startup snapshot.
+      const sequence = refreshSequence
+      void delayed.then(() => {
+        if (!disposed && sequence === refreshSequence) void refreshDesktopRuntime(true)
+      })
+    }
+    await handshake
   })()
   const stop = () => {
     if (disposed) return

@@ -202,6 +202,13 @@ impl ControlService {
     }
 
     pub(super) fn configured_inference(&self) -> Result<Settings> {
+        self.configured_inference_with(None)
+    }
+
+    pub(super) fn configured_inference_with(
+        &self,
+        extension: Option<&crate::python_extension::Inspection>,
+    ) -> Result<Settings> {
         let active = self.active_inference()?;
         let saved = self.saved.read().unwrap();
         let Some(value) = saved.get("inference") else {
@@ -216,7 +223,8 @@ impl ControlService {
             let selected = Settings::deserialize(value)
                 .map_err(|_| ApiError::invalid("已保存的推理配置无效"))?;
             drop(saved);
-            let mut current = Settings::discovered(&self.config.ai_workspace_root).0;
+            let mut current =
+                Settings::discovered_with_extension(&self.config.ai_workspace_root, extension).0;
             current.video_engine = Some(selected.video_engine().to_owned());
             current.engine = selected.engine;
             current.remote_url = selected.remote_url;
@@ -229,7 +237,7 @@ impl ControlService {
         let mut configured =
             Settings::deserialize(value).map_err(|_| ApiError::invalid("已保存的推理配置无效"))?;
         drop(saved);
-        configured.fill_managed_python(&self.config.ai_workspace_root);
+        configured.fill_managed_python(&self.config.ai_workspace_root, extension);
         if !active.environment_overrides.is_empty() {
             let active_json = serde_json::to_value(active)?;
             let mut target = serde_json::to_value(&configured)?;
@@ -243,12 +251,15 @@ impl ControlService {
     }
 
     pub(super) fn inference_view(&self) -> Result<Value> {
-        self.inference_snapshot().map(|(value, _)| value)
+        self.inference_snapshot(None).map(|(value, _)| value)
     }
 
-    fn inference_snapshot(&self) -> Result<(Value, Settings)> {
+    fn inference_snapshot(
+        &self,
+        extension: Option<&crate::python_extension::Inspection>,
+    ) -> Result<(Value, Settings)> {
         let active = self.active_inference()?;
-        let configured = self.configured_inference()?;
+        let configured = self.configured_inference_with(extension)?;
         let mut current = serde_json::to_value(active)?;
         let mut target = serde_json::to_value(&configured)?;
         // Older saved configurations derive the video provider from the image provider.
@@ -330,8 +341,9 @@ async fn status(
     Query(query): Query<StatusQuery>,
 ) -> Result<Json<Value>> {
     let service = s.clone();
-    let mut value = tokio::task::spawn_blocking(move || -> Result<Value> {
-        let (mut value, configured) = service.inference_snapshot()?;
+    let (mut value, configured, extension) = tokio::task::spawn_blocking(move || -> Result<_> {
+        let extension = Settings::inspect_extension(&service.config.ai_workspace_root);
+        let (mut value, configured) = service.inference_snapshot(Some(&extension))?;
         let mut files = json!({});
         for (key, path, directory) in [
             ("python", &configured.python, false),
@@ -349,7 +361,7 @@ async fn status(
             "dependencies":"unchecked","runtime":"unverified",
             "message":"文件检查不代表依赖、CUDA 或模型推理可用；依赖检查需手动执行，真实出图尚未验证"});
         value["diagnostics"]["files"] = files;
-        Ok(value)
+        Ok((value, configured, extension))
     })
     .await
     .map_err(|_| ApiError::new(503, "INFERENCE_STATUS_FAILED", "推理文件状态读取未完成"))??;
@@ -358,7 +370,8 @@ async fn status(
         .ok()
         .filter(|settings| settings.remote_serve && value["remoteListening"] == true)
         .map(|settings| settings.remote_port);
-    let (discovery, address) = tokio::join!(s.inference_discovery(query.python_path), async {
+    let discovery = s.inference_discovery(query.python_path, configured, extension);
+    let (discovery, address) = tokio::join!(discovery, async {
         match listening_port {
             Some(port) => tailscale::tailscale_drawing_address(port).await,
             None => None,
@@ -395,7 +408,7 @@ mod diagnostics {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::null());
-        let process = s.processes.spawn(&mut command)?;
+        let mut process = s.processes.spawn(&mut command)?;
         let operation = async {
             let (stdout, _) = process.take_output();
             let mut stdout = stdout.ok_or_else(protocol_error)?.take(65537);
@@ -405,35 +418,31 @@ mod diagnostics {
                 return Err(protocol_error());
             }
             let probe: Value = serde_json::from_slice(&bytes).map_err(|_| protocol_error())?;
-            loop {
-                if let Some(success) = process.exited()? {
-                    if probe["event"] == "error" {
-                        return Err(ApiError::new(
-                            503,
-                            "NATIVE_DEPENDENCIES_UNAVAILABLE",
-                            s.redact(probe["message"].as_str().unwrap_or("独立推理依赖检查失败")),
-                        ));
-                    }
-                    if !success
-                        || !probe["id"].is_null()
-                        || probe["event"] != "diagnostic"
-                        || probe["valid"] != true
-                        || !probe["dependencies"]
-                            .as_object()
-                            .is_some_and(|values| values.values().all(Value::is_string))
-                        || !probe["cudaAvailable"].is_boolean()
-                        || !(probe["deviceName"].is_null() || probe["deviceName"].is_string())
-                        || probe.get("backend").is_some_and(|value| {
-                            !matches!(value.as_str(), Some("cuda" | "rocm" | "xpu"))
-                        })
-                        || !probe["scope"].is_string()
-                    {
-                        return Err(protocol_error());
-                    }
-                    return Ok(Json(json!({"ok":true,"basis":"active","probe":probe})));
-                }
-                tokio::time::sleep(Duration::from_millis(25)).await;
+            let success = process.wait_status().await?.success();
+            if probe["event"] == "error" {
+                return Err(ApiError::new(
+                    503,
+                    "NATIVE_DEPENDENCIES_UNAVAILABLE",
+                    s.redact(probe["message"].as_str().unwrap_or("独立推理依赖检查失败")),
+                ));
             }
+            if !success
+                || !probe["id"].is_null()
+                || probe["event"] != "diagnostic"
+                || probe["valid"] != true
+                || !probe["dependencies"]
+                    .as_object()
+                    .is_some_and(|values| values.values().all(Value::is_string))
+                || !probe["cudaAvailable"].is_boolean()
+                || !(probe["deviceName"].is_null() || probe["deviceName"].is_string())
+                || probe.get("backend").is_some_and(|value| {
+                    !matches!(value.as_str(), Some("cuda" | "rocm" | "xpu"))
+                })
+                || !probe["scope"].is_string()
+            {
+                return Err(protocol_error());
+            }
+            Ok(Json(json!({"ok":true,"basis":"active","probe":probe})))
         };
         let result = tokio::select! {
             biased;

@@ -485,12 +485,13 @@ pub(super) mod inference_discovery {
         pub(in super::super) async fn inference_discovery(
             self: &Arc<Self>,
             python_path: Option<std::path::PathBuf>,
+            configured: Settings,
+            extension: crate::python_extension::Inspection,
         ) -> Result<Value> {
             let service = self.clone();
-            // Configuration recovery can also discover files after a workspace move.
+            // Use the same configured settings and extension as the status diagnostics.
             tokio::task::spawn_blocking(move || {
                 let config = &service.config;
-                let configured = service.configured_inference()?;
                 let active = service.active_inference()?;
                 let explicit = {
                     let saved = service.saved.read().unwrap();
@@ -507,7 +508,8 @@ pub(super) mod inference_discovery {
                                 .collect::<Vec<_>>()
                         })
                 };
-                let (mut suggested, receipt) = Settings::discovered(&config.ai_workspace_root);
+                let (mut suggested, receipt) =
+                    Settings::discovered_with_extension(&config.ai_workspace_root, Some(&extension));
                 suggested.engine = "native".into();
                 let mut target = serde_json::to_value(&suggested)?;
                 target["videoEngine"] = json!(configured.video_engine());

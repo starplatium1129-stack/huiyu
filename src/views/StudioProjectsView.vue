@@ -38,6 +38,9 @@
         </button>
       </form>
     </div>
+    <p v-if="created" class="studio-feedback" role="status">
+      已创建「{{ created }}」。处理完当前镜头后，可在「当前项目」中切换。
+    </p>
     <p v-if="error" class="studio-feedback" role="alert">
       {{ error }} <button class="btn btn-ghost btn-sm" type="button" @click="load">重新读取项目</button>
     </p>
@@ -104,7 +107,7 @@
 </template>
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onScopeDispose, ref, shallowRef, watch } from 'vue'
-import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
+import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
 import {
   captureStudioProjectRepository,
   type StudioAssetKind,
@@ -136,6 +139,7 @@ const projects = shallowRef<StudioProject[]>([]),
   target = ref('')
 const loading = ref(true),
   creating = ref(false),
+  created = ref(''),
   error = ref(''),
   newTitle = ref(''),
   sessionKey = ref(0),
@@ -173,6 +177,7 @@ async function load() {
   const sequence = ++loadSerial
   refreshSerial++
   loading.value = true
+  created.value = ''
   error.value = ''
   const request = typeof route.query.project === 'string' ? route.query.project : ''
   try {
@@ -276,9 +281,11 @@ async function switchProject(id: string) {
 }
 async function create() {
   const captured = repo.value,
-    title = newTitle.value.trim()
+    submitted = newTitle.value,
+    title = submitted.trim()
   if (!captured || creating.value || !title) return
   creating.value = true
+  created.value = ''
   error.value = ''
   try {
     if (timeline.value && !(await timeline.value.saveShot())) return
@@ -287,8 +294,13 @@ async function create() {
     const project = await captured.createProject(title)
     if (disposed || captured !== repo.value) return
     captured.assertCurrent()
-    newTitle.value = ''
-    await router.replace({ path: '/studio-projects', query: { ...route.query, project: project.id, shot: undefined } })
+    if (newTitle.value === submitted) newTitle.value = ''
+    const failure = await router.replace({ path: '/studio-projects', query: { ...route.query, project: project.id, shot: undefined } })
+    if (failure && !disposed && captured === repo.value) {
+      // A late edit can block navigation, not undo the confirmed creation.
+      projects.value = [...projects.value, project]
+      created.value = project.title
+    }
   } catch (e) {
     if (!disposed) error.value = text(e)
   } finally {
@@ -318,8 +330,16 @@ function addCandidateShot(id: string) {
   selected.value = id
   void timeline.value?.add(id)
 }
-onBeforeRouteLeave(async () => {
+async function saveBeforeNavigation() {
   if (timeline.value && !(await timeline.value.saveShot())) return false
+}
+onBeforeRouteLeave(saveBeforeNavigation)
+onBeforeRouteUpdate((to, from) => {
+  // Query-only links reuse this view, but the watchers can replace the editor.
+  const projectChanged = to.query.project !== from.query.project && to.query.project !== snapshot.value?.project.id
+  const shotChanged = to.query.shot !== from.query.shot && to.query.shot !== target.value
+    && snapshot.value?.shots.some((shot) => shot.id === to.query.shot)
+  if (projectChanged || shotChanged) return saveBeforeNavigation()
 })
 onScopeDispose(() => {
   disposed = true

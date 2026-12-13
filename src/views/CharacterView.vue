@@ -127,7 +127,8 @@
         </div>
       </details>
 
-      <section v-if="current" ref="recommendationRoot" class="recommend-section" tabindex="-1" :aria-busy="recommendationsLoading" aria-label="人设核心场景" data-reveal data-reveal-delay="2">
+      <section v-if="current" :key="current.id" ref="recommendationRoot" class="recommend-section" :tabindex="recommendationsRequested ? -1 : 0"
+        :aria-busy="recommendationsLoading" aria-label="人设核心场景" data-reveal data-reveal-delay="2" @focusin="requestRecommendations">
         <div class="recommend-head">
           <div>
             <h2 class="recommend-title" data-screentone-furniture>人设核心场景</h2>
@@ -138,8 +139,8 @@
         <ArchiveStatePanel v-else-if="recommendationsError" kind="error" title="读取失败" message="请重试。" compact>
           <button class="btn btn-ghost btn-sm" type="button" @click="retryRecommendations">重试</button>
         </ArchiveStatePanel>
-        <ArchiveStatePanel v-else-if="!recommendations.length" kind="empty" title="暂无场景" compact />
-        <div v-else class="recommend-grid">
+        <ArchiveStatePanel v-else-if="recommendationsRequested && !recommendations.length" kind="empty" title="暂无场景" compact />
+        <div v-else-if="recommendationsRequested" class="recommend-grid">
           <article v-for="s in recommendations" :key="s.id" class="recommend-card card-info" :data-sensitive="isRecommendSensitive(s) || undefined">
             <div class="cg-cover">
               <RuntimeImage :src="recommendThumbSrc(s.id)" v-slot="{ image, loaded, failed }">
@@ -262,6 +263,14 @@ watch([showShelf, () => current.value?.id], ([shelf, id]) => {
 }, { immediate: true, flush: 'post' })
 onActivated(() => {
   if (showShelf.value || !current.value?.id) clearCharacterAtmosphere()
+  // A cached portrait can finish off-document, where its original event was
+  // deliberately ignored. Reconcile that attempt without requesting it again.
+  if (!portraitPending.value) return
+  const candidate = archiveRoot.value?.querySelector<HTMLImageElement>('.portrait-image.is-candidate')
+  if (!candidate?.complete) return
+  const token = candidate.dataset.attemptToken || ''
+  if (candidate.naturalWidth) void loadPortrait(token, candidate)
+  else failPortrait(token, candidate)
 })
 const preferOriginal = ref(false)
 const portraitPalette = computed(() => characterParticleTheme(current.value?.id || '', current.value?.source))
@@ -359,6 +368,8 @@ const {
   isRecommendSensitive,
   recommendationsLoading,
   recommendationsError,
+  recommendationsRequested,
+  requestRecommendations,
   recommendationRoot,
   retryRecommendations,
   recommendations,

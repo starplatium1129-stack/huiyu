@@ -1,4 +1,21 @@
 use super::*;
+use serde_json::value::{RawValue, to_raw_value};
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct Envelope<'a> {
+    ok: bool,
+    runtime_epoch: &'a str,
+    result: Project<'a>,
+}
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct Project<'a> {
+    templates: Vec<Value>,
+    template_warnings: &'a [String],
+    runs: Vec<&'a RawValue>,
+    exports: &'a RawValue,
+}
 
 pub(super) async fn route(
     state: &AppState,
@@ -96,52 +113,47 @@ pub(super) async fn route(
         }
     }
     runtime.start_recovery(storage.clone(), principal.clone())?;
-    let mut runs = storage
-        .request(
-            json!({"kind":"studio.videoList","projectId":project}),
-            principal,
-        )
-        .await?;
-    if let Some(rows) = runs.as_array_mut() {
-        if rows
-            .iter()
-            .any(|r| matches!(r["status"].as_str(), Some("running" | "queued")))
-        {
-            runtime.wake_studio(storage.clone(), principal.clone());
-        }
-        for run in rows {
-            let child = run["preparation"]["tasks"].as_array().and_then(|children| {
-                children.iter().find(|r| r["status"] == "running" && r["awaitingCheck"] != true)
-            });
-            let active = child.and_then(|r| r["taskId"].as_str()).or_else(|| {
-                (run["status"] == "running" && run["awaitingCheck"] != true)
-                    .then(|| run["taskId"].as_str())
-                    .flatten()
-            });
-            if let Some(id) = active
-                && let Some(task) = storage.task_record(id, principal).await?
-                && let Some(live) = runtime
-                    .live_progress(storage, principal, &task.into_value()?)
-                    .await
-            {
-                run["liveProgress"] = live;
-            }
-        }
+    let board = storage.studio_video_board(project, principal).await?;
+    if board.pending_runs {
+        runtime.wake_studio(storage.clone(), principal.clone());
     }
-    let exports = storage
-        .request(
-            json!({"kind":"studio.exportList","projectId":project}),
-            principal,
-        )
-        .await?;
-    if exports.as_array().is_some_and(|rows| {
-        rows.iter()
-            .any(|r| matches!(r["status"].as_str(), Some("queued" | "running")))
-    }) {
+    if board.pending_exports {
         runtime.wake_exports(storage.clone(), principal.clone());
     }
-    encode_response(json!({"ok":true,"runtimeEpoch":storage.runtime_epoch(),
-        "result":{"templates":templates.iter().map(|t|t.summary()).collect::<Vec<_>>(),"templateWarnings":catalog.warnings,"runs":runs,"exports":exports}})).await
+    let mut progress = Vec::new();
+    for (index, task) in &board.active {
+        if let Some(live) = runtime.live_progress(storage, principal, task).await {
+            progress.push((*index, live));
+        }
+    }
+    let epoch = storage.runtime_epoch().to_owned();
+    tokio::task::spawn_blocking(move || {
+        // Only materialize rows with a live overlay. Templates and their
+        // diagnostics were read for this request, independently of SQLite.
+        let mut overlays = Vec::with_capacity(progress.len());
+        for (index, live) in progress {
+            let mut row: Value = serde_json::from_str(board.runs[index].get())?;
+            row["liveProgress"] = live;
+            overlays.push((index, to_raw_value(&row)?));
+        }
+        let mut runs: Vec<_> = board.runs.iter().map(Box::as_ref).collect();
+        for (index, row) in &overlays {
+            runs[*index] = row;
+        }
+        Ok(Json(Envelope {
+            ok: true,
+            runtime_epoch: &epoch,
+            result: Project {
+                templates: catalog.templates.iter().map(|t| t.summary()).collect(),
+                template_warnings: &catalog.warnings,
+                runs,
+                exports: &board.exports,
+            },
+        })
+        .into_response())
+    })
+    .await
+    .map_err(|_| ApiError::new(503, "TASK_UNAVAILABLE", "Task response unavailable"))?
 }
 fn definitive(error: ApiError) -> ApiError {
     if error.status.is_client_error() {

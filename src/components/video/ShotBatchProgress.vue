@@ -11,7 +11,7 @@
     </p>
     <template v-if="concatUrl">
       <div class="shot-concat-heading"><strong>整片预览</strong><TaskMediaDownload class="btn btn-ghost" :src="concatUrl">下载整片 MP4</TaskMediaDownload></div>
-      <StudioMediaPlayer class="shot-concat-player" kind="video" :src="concatUrl" label="整片预览" :transcript="transcript" />
+      <StudioMediaPlayer :key="concatUrl" class="shot-concat-player" kind="video" :deferred-preview-ratio="previewRatio" :src="concatUrl" label="整片预览" :transcript="transcript" />
     </template>
   </section>
 </template>
@@ -27,6 +27,7 @@ defineProps<{
   failed: number
   progressPercent: number
   linkLastFrame: boolean
+  previewRatio: number
   concatUrl: string
   transcript: string
 }>()

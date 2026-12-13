@@ -21,7 +21,7 @@ import os from 'os';
 import path from 'path';
 import zlib from 'zlib';
 import { promisify } from 'util';
-import { COMPRESSIBLE, MIN_BYTES, compressAsync } from '../lib/precompressed-artifacts.ts';
+import { COMPRESSIBLE, MIN_BYTES, compressAsync, distCompressionCache } from '../lib/precompressed-artifacts.ts';
 
 const brotliDecompress = promisify(zlib.brotliDecompress);
 const gunzip = promisify(zlib.gunzip);
@@ -206,11 +206,14 @@ async function main(root = ROOT, argv = process.argv.slice(2)) {
     return 0;
   }
 
+  const dist = path.join(root, 'dist') + path.sep;
+  const cache = fast || dataOnly ? undefined : distCompressionCache(root);
   let cursor = 0, failed = false;
   async function worker() {
     while (cursor < pending.length && !failed) {
       try {
-        const result = await compressAsync(pending[cursor++], fast);
+        const file = pending[cursor++];
+        const result = await compressAsync(file, fast, file.startsWith(dist) ? cache : undefined);
         if (!result) continue;
         if (result.reused) reused++;
         files++; rawTotal += result.raw; brTotal += result.brotli; gzTotal += result.gzip;
@@ -221,6 +224,7 @@ async function main(root = ROOT, argv = process.argv.slice(2)) {
   const completed = await Promise.allSettled(Array.from({ length: Math.min(jobs, pending.length) }, worker));
   for (const result of completed) if (result.status === 'rejected') throw result.reason;
 
+  cache?.commit();
   const kb = (n: number) => (n / 1024).toFixed(1) + ' KB';
   const encoding = fast ? kb(brTotal) + ' brotli (desktop-local)' :
     kb(gzTotal) + ' gzip → ' + kb(brTotal) + ' brotli';

@@ -157,8 +157,14 @@ fn verify_records(c: &Files, db: &Connection) -> Result<()> {
             profile::messages::decode(db, serde_json::from_str(&chat)?)?;
         }
     }
+    // Probe the (owner_kind, owner_id, hash) primary key before looking
+    // through every reference to a shared original. The last branch keeps
+    // the legacy owner-kind-agnostic check for older snapshots.
     let mut original = db.prepare(
-        "SELECT 1 FROM media_aliases a JOIN media_refs r ON r.hash=a.hash WHERE a.alias=? AND r.owner_id=?",
+        "SELECT 1 FROM media_aliases a WHERE a.alias=?1 AND (
+            EXISTS(SELECT 1 FROM media_refs WHERE owner_kind='artwork' AND owner_id=?2 AND hash=a.hash)
+            OR EXISTS(SELECT 1 FROM media_refs WHERE owner_kind='trash' AND owner_id=?2 AND hash=a.hash)
+            OR EXISTS(SELECT 1 FROM media_refs WHERE owner_id=?2 AND hash=a.hash))",
     )?;
     let mut membership = db.prepare(
         "SELECT a.id_json FROM project_artworks p JOIN artworks a ON a.id_key=p.artwork_key WHERE project_key=? ORDER BY position",

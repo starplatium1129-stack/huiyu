@@ -24,12 +24,14 @@
     <div v-if="error && items.length" class="history-empty" role="status">
       <span>{{ error }}</span><button class="btn btn-ghost btn-sm" type="button" :disabled="loading" @click="$emit('retry')">{{ loading ? '正在读取…' : '重新读取' }}</button>
     </div>
-    <ArtworkHistoryThumbnails v-slot="{ thumbs }" :items="items" :active="active">
+    <ArtworkHistoryThumbnails v-slot="{ thumbs, rejectThumbnail }" :items="items" :active="active" :demand="thumbnailDemand">
       <div v-if="items.length" ref="historyList" class="history-list">
-        <article v-for="item in items" :key="item.id" class="history-item" :data-artwork-id="item.id" :data-selected="selectedSet.has(item.id) || undefined">
+        <article v-for="item in items" :key="item.id" ref="cards" class="history-item"
+          @focusin="focused = String(item.id)" @focusout="focused = null" :data-artwork-id="item.id" :data-selected="selectedSet.has(item.id) || undefined">
           <div class="history-thumb">
             <button class="history-preview" type="button" :aria-label="'查看完整作品：' + (item.sceneTitle || item.story || '未命名作品')" @click="openPreview(item, $event)">
-              <img :crossorigin="runtimeResourceCors()" v-if="thumbs.get(String(item.id))" :src="resolveRuntimeUrl(thumbs.get(String(item.id)))" alt="历史作品缩略图" loading="lazy">
+              <img :crossorigin="runtimeResourceCors()" v-if="thumbs.get(String(item.id))" :src="resolveRuntimeUrl(thumbs.get(String(item.id)))" alt="历史作品缩略图"
+                :loading="isSupported && !previewItem && thumbnailDemand.has(String(item.id)) ? 'eager' : 'lazy'" @error="rejectThumbnail(item.id, $event)">
               <div v-else class="history-placeholder"><ArchiveIcon name="image" /><span>暂未载入预览</span></div>
               <span class="history-thumb-scrim" aria-hidden="true" />
             </button>
@@ -74,7 +76,7 @@
         </article>
       </div>
       <SavedArtworkPreview v-if="previewItem && active" :item="previewItem" :items="items" :source="previewSource" :source-for="previewImageSource" :thumbnail="item => thumbs.get(String(item.id)) || ''" :request="previewRequest"
-        @close="previewItem = null" @resume="$emit('resume', $event)" />
+        :request-covers="requestCovers" @close="previewItem = null" @resume="$emit('resume', $event)" />
     </ArtworkHistoryThumbnails>
   </section>
 </template>
@@ -82,7 +84,9 @@
 <script setup lang="ts">
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 
-import { computed, defineAsyncComponent, nextTick, ref, shallowRef, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
+import { useIntersectionObserver } from '@vueuse/core'
+import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { RouterLink } from 'vue-router'
 const SavedArtworkPreview = defineAsyncComponent(() => import('@/components/gallery/SavedArtworkPreview.vue'))
 import ArtworkHistoryThumbnails from '@/components/gallery/ArtworkHistoryThumbnails.vue'
@@ -138,6 +142,33 @@ const selectedEntries = computed(() =>
   props.history.filter(entry => selectedSet.value.has(entry.id)))
 
 const items = computed(() => props.history.toSorted((a, b) => artworkTimestamp(b) - artworkTimestamp(a)).slice(0, 12))
+
+// Native img loading="lazy" only applies after a URL exists. Gate the storage
+// read and 4K fallback decode too, while keeping all 12 cards keyboard reachable.
+const cards = ref<HTMLElement[]>([])
+const visible = reactive(new WeakSet<Element>())
+const focused = ref<string | null>(null)
+const windowVisible = ref(true)
+const coverIds = shallowRef<string[]>([])
+function requestCovers(ids: string[]) { coverIds.value = ids }
+onScopeDispose(observeWindowVisibility(value => { windowVisible.value = value }))
+const { isSupported } = useIntersectionObserver(cards, entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visible.add(entry.target)
+    else visible.delete(entry.target)
+  }
+}, { rootMargin: '120px 0px' })
+const thumbnailDemand = computed(() => {
+  const ids = new Set<string>()
+  if (!props.active || !windowVisible.value) return ids
+  if (previewItem.value) return new Set(coverIds.value)
+  for (const card of cards.value) {
+    const id = card.dataset.artworkId
+    if (id && (!isSupported.value || visible.has(card))) ids.add(id)
+  }
+  if (focused.value) ids.add(focused.value)
+  return ids
+})
 
 function engineSummary(item: ArtworkRecord): string {
   const engineName = item.engine === 'krea2' ? 'Krea 2' : 'Anima'

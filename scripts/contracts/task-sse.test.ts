@@ -30,7 +30,7 @@ const mocks: Record<string, string> = {
   'stores/runtimeTaskState.ts': `
     export const runtimeTasksEnabled = { value: true }
     export const runtimeTaskError = { value: '' }
-    export const runtimeTaskActiveCount = { value: 0 }
+    export const runtimeTaskPollingActive = { value: false }
     export const pendingTaskRequests = { value: [] }
     export const runtimeMangaRetryKey = () => 'retry'
     export const markTaskRequestSubmitting = () => {}

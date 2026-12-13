@@ -17,6 +17,11 @@
               <button v-if="interrogateBusy" class="btn btn-ghost btn-sm" type="button" @click="$emit('interrogateCancel')"><ArchiveIcon name="close" />停止反推</button>
             </div>
             <p v-if="interrogateBusy || !readiness.available.value" class="image-tool-status" role="status">{{ interrogateBusy ? '正在反推…' : readiness.status.value.message }}</p>
+            <div v-if="interrogateReview" class="image-tool-assist">
+              <p class="image-tool-status" role="status">草稿有新修改，本次结果未套用。</p>
+              <textarea aria-label="未套用的反推结果" readonly rows="4" :value="interrogateReview" />
+              <StudioCopyButton class="btn btn-ghost btn-sm" label="复制反推结果" :content-key="interrogateReview" :action="() => copyText(interrogateReview)" />
+            </div>
             <button class="btn btn-quiet btn-sm" type="button" :disabled="interrogateBusy" :aria-disabled="readiness.checking.value || undefined" :aria-busy="readiness.checking.value" @click="!readiness.checking.value && readiness.refresh()">重新检查</button>
           </div>
         </details>
@@ -86,6 +91,8 @@ import { useDrawingNavigation, useDeferredToolLauncher } from '@/composables/pro
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
+import { copyText } from '@/utils/clipboard'
 import StudioOrbitSpinner from '@/components/ui/StudioOrbitSpinner.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import MangaScreenLauncher from '@/components/manga/MangaScreenLauncher.vue'
@@ -101,6 +108,7 @@ const props = defineProps<{
   interrogateMode: 'caption' | 'tag'
   interrogateAssist: boolean
   interrogateError: string | null
+  interrogateReview: string
   displayResultUrl: string
   characterId?: string
   drawEngine: string
@@ -172,6 +180,7 @@ defineEmits<{
 .pb .image-tools .reference-interrogate > summary::-webkit-details-marker { display:none; }
 .pb .image-tools .reference-interrogate-body { display:grid; gap:var(--s-3); padding:0 var(--s-3) var(--s-3); }
 .pb .image-tool-assist { display:grid; justify-items:start; gap:var(--s-1); min-width:0; }
+.pb .image-tool-assist textarea { width:100%; min-width:0; padding:var(--s-2); resize:vertical; }
 .pb .image-tool-subactions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-2); }
 .pb .image-tool-subactions > .studio-tooltip-anchor[data-anchor] { display:flex; min-width:0; }
 .pb .image-tool-subactions .btn { width:100%; min-width:0; white-space:normal; }

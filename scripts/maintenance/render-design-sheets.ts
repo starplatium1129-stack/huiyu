@@ -58,19 +58,7 @@ const REF_ROOT = process.env.AI_WORKSPACE_ROOT
   : path.resolve(ROOT, '..', 'AI', 'CharacterReferences');
 const JOB_ROOT = path.join(process.env.AICS_RUNTIME_ROOT || path.join(ROOT, 'runtime'), 'reference-design-jobs');
 
-// 参考页专用负面词，包含双人镜像、肢体融合和背面视角掀裙的排除项。
-const NEGATIVE =
-  'worst quality, low quality, lowres, bad anatomy, bad hands, extra fingers, fewer fingers, missing fingers, extra limbs, missing limbs, deformed, mutilated, disfigured, bad proportions, duplicate, cloned face, ugly, blurry, jpeg artifacts, watermark, text, signature, logo, monochrome, grayscale, frame, border, username, artist name, bad_prompt, bad_prompt_version2, bad-hands-5, ng_deepnegative_v1_75t, scenery, cityscape, complex_background, identical twins, merged bodies, fused limbs, duplicate person, swapped hair, extra person, skirt lift, lifted skirt, skirt blown up';
-
-// 视角模板使用标准视角词，排除项集中在 NEGATIVE。
-const VIEWS: Partial<Record<string, string>> = {
-  front: 'front_view, facing_viewer, looking_at_viewer, solo, single character',
-  side: 'side_view, profile, looking_ahead, solo, single character',
-  back: 'back_view, from_behind, solo, single character',
-};
-// 自然站姿 + 单一角色 + 单角度（避免 character_sheet 把多角度塞进一张图）
-const SHEET =
-  'standing, full_body, natural_pose, hands_relaxed, one_hand_at_side, simple_background, plain_background, gray_background, even_lighting, soft_lighting, character_reference, reference_sheet, design_reference';
+import { DESIGN_NEGATIVE as NEGATIVE, DESIGN_VIEWS as VIEWS, DESIGN_SHEET as SHEET, DESIGN_QUALITY } from '../../types/referencePortraitTemplates.ts';
 
 function log(msg: string) {
   console.log(`[${new Date().toISOString().slice(11, 19)}] ${msg}`);
@@ -133,7 +121,7 @@ function stableSeed(charId: string, outfitId: string, view: string) {
  *   脚本只允许追加：质量词前缀 + 视角/站姿技术后缀（VIEWS/SHEET，非角色内容）。
  */
 function buildPrompt(identityProse: string, identity: string, outfitProse: string, outfit: string, viewTags: string) {
-  return `score_7, score_6, masterpiece, best quality, ${identityProse}, ${outfitProse}, ${identity}, ${outfit}, ${viewTags}, ${SHEET}`;
+  return `${DESIGN_QUALITY}, ${identityProse}, ${outfitProse}, ${identity}, ${outfit}, ${viewTags}, ${SHEET}`;
 }
 
 const lifetime = new AbortController();

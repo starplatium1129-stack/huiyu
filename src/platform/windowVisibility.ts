@@ -26,6 +26,12 @@ function connect() {
   }
 }
 
+// One-shot hints (for example a delayed hover) should respect a native hide
+// without creating a new listener. Ignore stale host state after disconnect.
+export function isWindowVisible(): boolean {
+  return typeof document !== 'undefined' && !document.hidden && (!disconnect || visible)
+}
+
 export function observeWindowVisibility(onChange: (visible: boolean) => void): () => void {
   disconnect ??= connect()
   observers.add(onChange)

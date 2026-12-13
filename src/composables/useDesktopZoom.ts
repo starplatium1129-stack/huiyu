@@ -1,5 +1,6 @@
 import { readonly, ref } from 'vue'
 import { hostApi } from '@/platform/desktop/hostApi'
+import { onDesktopRuntime } from '@/platform/desktop/connection'
 
 interface ZoomBridge { getWindowZoom(): Promise<number>; setWindowZoom(value: number): Promise<number> }
 const available = ref(false), zoom = ref(1), error = ref('')
@@ -40,15 +41,22 @@ export function installDesktopZoom() {
   if (!hostApi()) return () => {}
   const generation = ++installation
   disposed = false
-  void import('@/platform/desktop/bootstrap').then(async desktop => {
-    if (disposed || generation !== installation) return
-    const bootstrap = await desktop.readDesktopBootstrap()
-    if (disposed || generation !== installation || bootstrap.connection !== 'ready' || bootstrap.windowRole === 'companion') return
-    const value = await desktop.desktopWindowZoom.getWindowZoom()
-    if (disposed || generation !== installation) return
-    bridge = desktop.desktopWindowZoom
-    zoom.value = requested = bounded(value); available.value = true
-  }).catch(() => {})
+  // Reuse the authenticated window snapshot. An offline start can recover
+  // without a second host handshake or issuing another workspace session.
+  let attempt = 0
+  const stopActivation = onDesktopRuntime(({ connection, bootstrap }) => {
+    const current = ++attempt
+    if (connection !== 'ready' || !bootstrap?.runtime || bootstrap.windowRole === 'companion') return
+    const stale = () => disposed || generation !== installation || current !== attempt
+    void import('@/platform/desktop/bootstrap').then(async desktop => {
+      if (stale()) return
+      const value = await desktop.desktopWindowZoom.getWindowZoom()
+      if (stale()) return
+      bridge = desktop.desktopWindowZoom
+      zoom.value = requested = bounded(value); available.value = true
+      stopActivation()
+    }).catch(() => {})
+  })
   function keydown(event: KeyboardEvent) {
     if (!available.value || event.defaultPrevented || !event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return
     if (!['+', '=', '-', '0'].includes(event.key)) return
@@ -62,6 +70,7 @@ export function installDesktopZoom() {
   document.addEventListener('keydown', keydown)
   document.addEventListener('wheel', wheel, { passive: false })
   return () => {
+    stopActivation()
     if (generation === installation) { disposed = true; available.value = false; bridge = undefined }
     document.removeEventListener('keydown', keydown); document.removeEventListener('wheel', wheel)
   }

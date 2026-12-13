@@ -340,12 +340,13 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
   /** 热门角色草稿恢复：同步角色绑定与蓝图尺寸/导演决策，并立即刷新 backend，
    *  让面板的 model/lora 列表立刻收敛到热门角色（不等 15s 轮询）。
    *  由宿主 onMounted 在 loadData/loadHistory 之后调用。 */
-  function restorePopularDraft() {
+  function restorePopularDraft({ keepDrawingSettings }: { keepDrawingSettings: boolean }) {
     if (!pb.isPopular || pb.subject.kind !== 'popular') return
     const savedRecipe = currentGeneratedRecipe()
     if (savedRecipe) {
-      // The draft may contain a newer reference than the saved generation recipe.
-      if (!pb.referenceInput && !pb.outfitOverride) {
+      // The scene is a source, not a second import on resume. Only old drafts
+      // without newer drawing settings or references still need its recipe.
+      if (!keepDrawingSettings && !pb.referenceInput && !pb.outfitOverride) {
         const director = pb.snapshotStyleLayers()
         try {
           flash(applyGeneratedSceneSettings(savedRecipe, input).join('；'))

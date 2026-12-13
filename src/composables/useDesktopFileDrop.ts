@@ -1,9 +1,10 @@
 import { computed, shallowRef } from 'vue'
-import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { imageMediaSession } from '@/platform/imageMediaSession'
 
 export type DesktopFileAction = 'card' | 'interrogate' | 'edit-image'
 const request = shallowRef<{ action: DesktopFileAction; files: File[]; authority: string } | null>(null)
 export const pendingDesktopFileAction = computed(() => request.value?.action)
+export const pendingInterrogateFile = computed(() => request.value?.action === 'interrogate' ? request.value.files[0] : undefined)
 let expiry: number | undefined
 
 export function discardDesktopFiles() {
@@ -13,7 +14,7 @@ export function discardDesktopFiles() {
 
 export function queueDesktopFiles(action: DesktopFileAction, files: File[], onExpire: () => void) {
   discardDesktopFiles()
-  request.value = { action, files, authority: runtimeResourceIdentity() }
+  request.value = { action, files, authority: imageMediaSession() }
   expiry = window.setTimeout(() => { discardDesktopFiles(); onExpire() }, 20_000)
 }
 
@@ -21,7 +22,7 @@ export function takeDesktopFiles(action: DesktopFileAction): File[] {
   const current = request.value
   if (current?.action !== action) return []
   discardDesktopFiles()
-  return current.authority === runtimeResourceIdentity() ? current.files : []
+  return current.authority === imageMediaSession() ? current.files : []
 }
 
 const MIB = 1024 * 1024

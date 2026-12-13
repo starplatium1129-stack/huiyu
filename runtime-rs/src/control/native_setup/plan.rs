@@ -245,11 +245,6 @@ impl ControlService {
             return Err(ApiError::invalid("请选择已登记的原生模型"));
         }
         let sd_cpp_selected = sd_cpp_runtime::is_sd_cpp_model(&selected);
-        let runtime = if sd_cpp_selected {
-            None
-        } else {
-            Some(image_models::runtime_for(self, Some(&selected))?)
-        };
         let hardware = hardware::local_hardware().await;
         let recommended_variant = sd_cpp_runtime::select_variant(&hardware)?;
         let service = self.clone();
@@ -274,9 +269,17 @@ impl ControlService {
             }
             let sd_cpp_variant = sd_cpp_selected.then_some(&recommended_variant);
             let dedicated = adapters::dedicated_runtime(&selected);
-            let python_extension = crate::python_extension::view(
+            let extension = crate::python_extension::inspect(
                 &service.config.app_root, &service.config.ai_workspace_root,
             );
+            let python_extension = &extension.view;
+            let runtime = if sd_cpp_selected {
+                None
+            } else {
+                Some(image_models::runtime_for_workspace(
+                    &service.config.ai_workspace_root, &extension.worker, Some(&selected),
+                )?)
+            };
             let extension_missing = !sd_cpp_selected
                 && python_extension.as_ref().is_some_and(|extension| extension["state"] != "ready");
             let mut reasons = if let Some(variant) = sd_cpp_variant {
@@ -298,14 +301,13 @@ impl ControlService {
                 }
             };
             let root = service.config.ai_workspace_root.join("inference");
-            let configured = service.configured_inference()?;
+            let configured = service.configured_inference_with(Some(&extension))?;
             let local_python = if sd_cpp_selected || dedicated { None } else {
                 image_models::configured_python(&configured, &selected)
             };
-            let (discovered, _) = crate::generation::native::Settings::discovered(&service.config.ai_workspace_root);
             let receipt = runtime
                 .as_ref()
-                .and_then(|rt| image_models::runtime_receipt(&service, rt));
+                .and_then(|rt| image_models::runtime_receipt_at(&root, &extension.worker, rt));
             let using_local_python = local_python.as_deref().is_some_and(|path|
                 receipt.as_ref().and_then(|(_, value)| value["python"].as_str()).map(Path::new) != Some(path));
             let runtime_python = if sd_cpp_selected {
@@ -436,7 +438,7 @@ impl ControlService {
             Ok(
                 json!({"ok":true,"selectedModelId":selected,"planId":plan_id(&service.config.ai_workspace_root, &service.config.app_root),"workspacePath":service.config.ai_workspace_root,
                 "paths":{"runtimeRoot":runtime_root,"modelsRoot":root.join("models"),
-                    "lorasRoot":discovered.loras_root,"cacheRoot":root.join(".downloads"),"tempRoot":root.join(".staging")},
+                    "lorasRoot":root.join("loras"),"cacheRoot":root.join(".downloads"),"tempRoot":root.join(".staging")},
                 "warnings":capacity_warnings(&hardware),"hardware":hardware,"supported":reasons.is_empty(),"reasons":reasons,"freeBytes":free,
                 "runtime":runtime_view,"sdCppCore":sd_cpp_core,"models":model_views,"pythonExtension":python_extension,
                 "resources":image_resources::views(&root, &configured, &service.config.app_root)?,

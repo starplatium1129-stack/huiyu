@@ -4,7 +4,7 @@
     <div v-show="!closing" ref="dialog" class="art-viewer saved-artwork-preview" :class="{ open: !closing }" data-image-transition
       role="dialog" aria-modal="true" aria-label="最近作品预览" :aria-hidden="closing" :inert="closing" @keydown="onKey">
       <ArtworkViewerStage :items="items" :index="index" :active="!closing" :original="original" :src="viewerUrl"
-        :preview-src="surface.previewSrc.value || thumbnail(current)" :card-urls="previews" :neighbor-urls="neighborPreviews" :load-failed="viewerLoadFailed" :reload="retryViewerImage" :title="title"
+        :preview-src="surface.previewSrc.value || thumbnail(current)" :card-urls="previews" :request-covers="requestCovers" :neighbor-urls="neighborPreviews" :load-failed="viewerLoadFailed" :reload="retryViewerImage" :title="title"
         @select="select" @close="close" @toggle-original="toggleOriginal" @close-button="closeButton = $event">
         <template #tools>
           <div class="saved-preview-resume" data-viewer-chrome>
@@ -30,7 +30,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ArtworkViewerStage from './ArtworkViewerStage.vue'
 
 const props = defineProps<{ item: ArtworkRecord; items: ArtworkRecord[]; source: HTMLImageElement | null;
-  sourceFor: (id: string | number) => HTMLImageElement | null; thumbnail: (item: ArtworkRecord) => string; request: number }>()
+  requestCovers?: (ids: string[]) => void; sourceFor: (id: string | number) => HTMLImageElement | null; thumbnail: (item: ArtworkRecord) => string; request: number }>()
 const emit = defineEmits<{ close: []; resume: [item: ArtworkRecord] }>()
 const items = computed(() => props.items)
 const selectedId = ref(props.item.id)

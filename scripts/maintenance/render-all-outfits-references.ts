@@ -24,24 +24,7 @@ import { readReferenceStandards, type ReferenceOutfit as Outfit, type ReferenceC
 
 type Options = CandidateOptions & { ids?: string; keys?: string };
 
-const PERSPECTIVE_CONFIGS: Record<string, { suffix: string; negSuffix: string }> = {
-  ref_01_face_closeup: {
-    suffix: "face and eyes extreme close-up portrait, 85mm f/1.4 shallow depth of field, soft bokeh, expressive anime eyes, looking at viewer, subtle gentle expression, soft cinematic studio key light, highly detailed facial features and skin texture",
-    negSuffix: "full body, upper body, hands, extra limbs, blurry face, bad eyes, lowres",
-  },
-  ref_02_half_medium: {
-    suffix: "upper body focus, medium shot, waist up, cowboy shot, 3/4 view angle, hands visible resting naturally near waist, detailed outfit layers, fabric folds, cinematic soft studio lighting",
-    negSuffix: "full body, legs, feet, shoes, boots, bad anatomy, bad hands, extra limbs, cropped shoulders, blurry",
-  },
-  ref_03_full_dynamic: {
-    suffix: "full body standing, entire figure visible from head to toe, front view, facing camera, looking at viewer, complete head, entire legs, full feet and shoes completely on the ground without cropping, clean studio floor shadow, balanced standing posture, full outfit details",
-    negSuffix: "back view, from behind, rear view, cropped head, cropped feet, cut off feet, out of frame, bad proportions, distorted legs",
-  },
-  ref_04_back_rear: {
-    suffix: "45 degree angle from behind, looking back over shoulder toward camera, back view focus, back of hair, hair flow, rear outfit details, cinematic rim lighting, dramatic backlight, edge glow",
-    negSuffix: "front view, facing camera, frontal face, bad anatomy, lowres",
-  }
-};
+import { PHOTO_VIEWS as PERSPECTIVE_CONFIGS, PHOTO_QUALITY, PHOTO_NEGATIVE } from '../../types/referencePortraitTemplates.ts';
 
 function buildPrompt(char: Character, outfit: Outfit, persId: string) {
   const pConfig = PERSPECTIVE_CONFIGS[persId];
@@ -62,11 +45,11 @@ function buildPrompt(char: Character, outfit: Outfit, persId: string) {
     outfitTokens,
     outfitProse,
     pConfig.suffix,
-    "best quality, score_7, score_9, very aesthetic, ultra detailed, clean studio lighting"
+    PHOTO_QUALITY
   ].filter(Boolean);
 
   const negParts = [
-    "bad anatomy, bad hands, extra limbs, extra arms, extra legs, poorly drawn face, poorly drawn hands, missing fingers, extra digits, cropped, split image, split screen, multiple views, comic panel, collaged, sketch, lowres, blurry, jpeg artifacts, watermark, signature",
+    PHOTO_NEGATIVE,
     isNude ? "clothes, clothing, shirt, pants, dress, kimono, robe, towel, underwear, bra, panties, panties_pull, swimsuit, bikini, skirt, socks, footwear, shoes, fabric covering" : "",
     pConfig.negSuffix
   ].filter(Boolean);

@@ -5,6 +5,7 @@ import {
 import { voiceApi } from '../api/voiceApi.ts'
 import { ApiClientError } from '../api/client.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
+import { desktopRuntimeIdentity, onDesktopRuntime } from '../platform/desktop/connection.ts'
 import { VoicePcmStream } from './voicePcmStream.ts'
 import { createVoicePlaybackEngine, type SynthesizedClip } from './voice/voicePlaybackEngine.ts'
 
@@ -63,6 +64,7 @@ export function useVoice(options: {
 
   const engine = createVoicePlaybackEngine({
     getSession: () => session,
+    canRequest: (voice, delivery) => matchesDelivery(voice, delivery, false),
     hasPending: () => pending > 0,
     isDestroyed: () => destroyed,
     stopForReplay: () => stop({ preserveMessageAudio: true, silent: true }),
@@ -75,6 +77,15 @@ export function useVoice(options: {
     onAudioLevel,
   })
   const unwatchDelivery = watch([runtimeResourceIdentity, enabled], checkActiveDelivery, { flush: 'sync' })
+  // A workspace switch can keep the same gateway URL. Neither the replay text
+  // nor its local recordings belong to the next workspace or principal.
+  let owner = desktopRuntimeIdentity()
+  const unwatchOwner = onDesktopRuntime(() => {
+    const next = desktopRuntimeIdentity()
+    if (owner === next) return
+    owner = next
+    stop()
+  })
 
   function isActive() { return Boolean(pending > 0 || engine.isBusy()) }
   function ownsTurn(mid: string) { return turn?.mid === mid }
@@ -86,18 +97,21 @@ export function useVoice(options: {
 
   function deliveryFor(meta: VoiceTurn): VoiceDelivery | null {
     if (!enabled() || meta.session !== session) return null
-    const { delivery } = meta
-    const next = preparation.confirmedDelivery(meta.voice)
-    if (!delivery) return meta.delivery = next
-    if (!next) return preparation.mayRetainDelivery(delivery) ? delivery : null
+    if (!meta.delivery) return meta.delivery = preparation.confirmedDelivery(meta.voice)
+    return matchesDelivery(meta.voice, meta.delivery, true) ? meta.delivery : null
+  }
+
+  function matchesDelivery(voice: string, delivery: VoiceDelivery, retain: boolean) {
+    const next = preparation.confirmedDelivery(voice)
+    if (!next) return retain && preparation.mayRetainDelivery(delivery)
     return delivery.runtime === next.runtime && delivery.engineId === next.engineId && delivery.needsTranslation === next.needsTranslation
-      && delivery.streamingPcm === next.streamingPcm ? delivery : null
+      && delivery.streamingPcm === next.streamingPcm
   }
 
   function checkActiveDelivery() {
     // A known capability or runtime change must also cancel already queued
     // sentences, rather than letting the queue pick up the replacement backend.
-    if (turn?.delivery && !deliveryFor(turn)) stop({ preserveMessageAudio: true })
+    if ((turn?.delivery && !deliveryFor(turn)) || !engine.replayAvailable()) stop({ preserveMessageAudio: true })
   }
 
   function startTurn(meta: { mid: string; voice: string; character: string; emotion?: string; directJapanese?: boolean; deferPreparation?: boolean }) {
@@ -282,9 +296,10 @@ export function useVoice(options: {
       }
     }
     const url = await requestTts(request, meta)
-    if (!delivery.streamingPcm) return { url, emotion: request.emotion }
+    const clip = { url, emotion: request.emotion, source: { voice: meta.voice, delivery } }
+    if (!delivery.streamingPcm) return clip
     // A missing streaming chunk can still play the same sentence through the whole-clip route.
-    return { url, emotion: request.emotion, stream: new VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) }
+    return { ...clip, stream: new VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) }
   }
 
   function stop(opts: { preserveMessageAudio?: boolean; silent?: boolean; preservePreparation?: boolean } = {}) {
@@ -297,7 +312,7 @@ export function useVoice(options: {
   }
 
   function destroy() {
-    destroyed = true; unwatchDelivery(); preparation.dispose()
+    destroyed = true; unwatchDelivery(); unwatchOwner(); preparation.dispose()
     stop({ preserveMessageAudio: false, silent: true, preservePreparation: true })
     engine.destroy()
   }

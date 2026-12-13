@@ -53,22 +53,40 @@ export function useDrawingWorkspaceControls(params: {
   const inspectorVisible = computed(() => !pb.focusMode && (!directorLayout.desktop.value || !directorLayout.collapsed.value.inspector))
   const actionBarDocked = computed(() => directorLayout.desktop.value && inspectorVisible.value)
 
-  const popularSourceLoading = ref(false)
+  const popularSourceState = ref<'idle' | 'loading' | 'failed' | 'empty'>('idle')
   let characterSelection = 0
+  function cancelCharacterSelection() {
+    characterSelection++
+    popularSourceState.value = 'idle'
+  }
+  // Switching source can clear the studio scene. While waiting, a different
+  // tab, edit or route retires the intent, not the catalog read shared by others.
+  watch(
+    () => popularSourceState.value === 'loading'
+      ? [route.fullPath, materialDrawer.value?.activeSection, materialsVisible.value,
+          pb.subject, currentBlueprintData.value, generationBusy.value]
+      : null,
+    (next, previous) => { if (next && previous) cancelCharacterSelection() },
+    { flush: 'sync' },
+  )
+  onDeactivated(cancelCharacterSelection)
+  onBeforeUnmount(cancelCharacterSelection)
+
   async function selectCharacterSource(source: 'studio' | 'popular' | 'none') {
-    const request = ++characterSelection
-    const subject = pb.subject
+    if (source === 'popular' && (popularSourceState.value === 'loading' || route.path !== '/prompt-builder')) return
+    cancelCharacterSelection()
     if (source === 'popular') {
-      popularSourceLoading.value = true
+      const request = characterSelection
+      popularSourceState.value = 'loading'
       try {
-        await Promise.all([
-          pb.loadPopularCatalog(),
-          import('@/components/popular/PopularCharacterPicker.vue').catch(() => undefined),
-        ])
+        await Promise.all([pb.loadPopularCatalog(), import('@/components/popular/PopularCharacterPicker.vue')])
+      } catch {
+        if (request === characterSelection) popularSourceState.value = 'failed'
+        return
       }
-      catch { if (request === characterSelection) pb.flash('热门角色暂时无法读取，请重试。'); return }
-      finally { if (request === characterSelection) popularSourceLoading.value = false }
-      if (request !== characterSelection || route.path !== '/prompt-builder' || pb.subject !== subject) return
+      if (request !== characterSelection) return
+      if (!pb.popularCharacters.length) { popularSourceState.value = 'empty'; return }
+      popularSourceState.value = 'idle'
     }
     selectPopularSource(source)
   }
@@ -218,7 +236,7 @@ export function useDrawingWorkspaceControls(params: {
 
   return {
     canvasSizeManuallySet, setCanvasSize, customMossLayout, animaSizeLimits, getBlueprint,
-    resizeSides, materialsVisible, inspectorVisible, actionBarDocked, popularSourceLoading, selectCharacterSource,
+    resizeSides, materialsVisible, inspectorVisible, actionBarDocked, popularSourceState, selectCharacterSource,
     descriptionInHeader, exampleEditButton, drawingSetupRoute, interrogateMode, interrogateSubjectMode,
     interrogateAssist, interrogateLayout, setInterrogateAssist, canFillExample, firstDrawingHint, fillExample,
     currentSceneTitle, activeCharacterId, currentCharacterLabel, dataToolsComp, dataToolsOpen, dataToolsLoading,

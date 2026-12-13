@@ -24,7 +24,7 @@
         :aria-pressed="!albumsOpen && !favoriteOnly && !trashMode && !projectFilter && !characterFilter" @click="trashMode && toggleTrashMode(); showAllWorks()">全部作品</button>
       <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'characters') || (!albumsOpen && !!characterFilter && !projectFilter)" @pointerenter="prewarmAlbumOverview" @focus="prewarmAlbumOverview" @click="showAlbumOverview('characters')"><ArchiveIcon name="character" />按角色 <span>{{ galleryDirectoryPending ? "…" : characterAlbums.length }}</span></button>
       <button class="gallery-filter" type="button" :class="{ active: (albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter) }" :aria-pressed="(albumsOpen && albumSection === 'albums') || (!albumsOpen && !!projectFilter)" @pointerenter="prewarmAlbumOverview" @focus="prewarmAlbumOverview" @click="showAlbumOverview('albums')"><ArchiveIcon name="book" />按画册 <span>{{ galleryDirectoryPending ? "…" : albums.length }}</span></button>
-      <button v-show="!albumsOpen" class="gallery-filter" :class="{ active: favoriteOnly && !trashMode }" type="button" :aria-pressed="favoriteOnly && !trashMode" @click="favoriteOnly = trashMode || !favoriteOnly; trashMode && toggleTrashMode()">
+      <button v-show="!albumsOpen" ref="favoriteFilter" class="gallery-filter" @keydown.enter="$event.repeat && $event.preventDefault()" :class="{ active: favoriteOnly && !trashMode }" type="button" :aria-pressed="favoriteOnly && !trashMode" @click="favoriteOnly = trashMode || !favoriteOnly; trashMode && toggleTrashMode()">
         <ArchiveIcon name="love" /> 收藏 {{ galleryDirectoryPending ? "…" : favoriteCount }}{{ galleryIndexLoading && !galleryDirectoryPending ? '+' : '' }}
       </button>
       </div>
@@ -134,7 +134,7 @@
                 :confirming-delete="pendingDeleteId === item.id" :deleting="deletingIds.has(item.id)"
                 @select="toggleSelect(item.id, $event)" @open="openCardWithTransition(indexOf(item), $event)"
                 @pointerenter.passive="onCardHover($event)" @pointerdown.passive="onCardPress"
-                @favorite="toggleFavorite(item)" @request-delete="pendingDeleteId = item.id" @cancel-delete="pendingDeleteId = null"
+                @favorite="toggleCardFavorite(item)" @request-delete="pendingDeleteId = item.id" @cancel-delete="pendingDeleteId = null"
                 @delete="confirmDelete(item)" @measure="measure(item, $event)" @load="onHdLoad(item, $event)" @retry="retryCardImage(item)"
                 @thumbnail-error="discardBrokenThumbnail(item)" @image-error="discardBrokenDerivative(item)"
               />
@@ -358,7 +358,7 @@ const {
   workspace, gesture, collections, originalViewer, selectionDock, selectionDockHeight,
   retryComparisonOriginal, activeStudioCharacter, viewerCharacterStyle, cardLabels,
   toggleOriginalViewer, viewerSurface, openFromCard, visitedPanels, showAlbumOverview,
-  startAlbumSelection, refinement, selectionToggle, finishSelection, filterByTag,
+  startAlbumSelection, refinement, selectionToggle, favoriteFilter, toggleCardFavorite, finishSelection, filterByTag,
   displayedCurrent, displayedIndex, finishViewerClose,
 } = useGalleryViewController()
 watch(displayedCurrent, value => { if (value && !viewerStageComp.value) prewarmViewerBundle() }, { immediate: true, flush: 'sync' })

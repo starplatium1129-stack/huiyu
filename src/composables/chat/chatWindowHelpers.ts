@@ -108,24 +108,32 @@ export function useChatMessageArrival(messages: () => readonly ChatMessage[], th
   return arriving
 }
 
-/** Keep a reader's position while replies stream; only follow when already at the end. */
-export function useConversationReading(element: Ref<HTMLElement | undefined | null>, hasMessages: () => boolean, character: Ref<string>, followThreshold = 96) {
+/** Allow a few pixels of rounding, not a whole PageUp in the compact companion. */
+export function useConversationReading(
+  element: Ref<HTMLElement | undefined | null>, hasMessages: () => boolean,
+  character: Ref<string>, followThreshold = 6, { observeResize = true } = {},
+) {
   const following = ref(true)
   let followFrame = 0, followedTop = -1
   function cancelFollow() { cancelAnimationFrame(followFrame); followFrame = 0 }
+  function followNow() {
+    const el = element.value
+    if (!el || document.hidden || !following.value) return
+    const top = hasMessages() ? Math.max(0, el.scrollHeight - el.clientHeight) : 0
+    // Never restart a scroll at its current position: a pending native PageUp
+    // could be cancelled before its first scroll event.
+    if (el.scrollTop !== top) el.scrollTo({ top, behavior: 'instant' })
+    followedTop = el.scrollTop
+  }
   function scheduleFollow() {
     if (!element.value || document.hidden || !following.value || followFrame) return
     followFrame = requestAnimationFrame(() => {
       followFrame = 0
-      const el = element.value
-      // Intermediate smooth-scroll events would be mistaken for the reader moving away.
-      if (el && following.value) {
-        el.scrollTo({ top: hasMessages() ? el.scrollHeight : 0, behavior: 'instant' })
-        followedTop = el.scrollTop
-      }
+      followNow()
     })
   }
   const changes = new MutationObserver(scheduleFollow)
+  const sizes = observeResize ? new ResizeObserver(scheduleFollow) : undefined
   function onScroll() {
     const el = element.value
     if (!el) return
@@ -141,28 +149,35 @@ export function useConversationReading(element: Ref<HTMLElement | undefined | nu
   }
   function pause() { following.value = false; cancelFollow() }
   async function latest() {
+    const resuming = !following.value
     following.value = true
     await nextTick()
-    scheduleFollow()
+    // An explicit return must win over the scroll event for collapsed history
+    // and finish before the next key press. Keep streaming updates coalesced.
+    if (resuming) { cancelFollow(); followNow() }
+    else scheduleFollow()
+  }
+  function stopObserving(el: HTMLElement | undefined | null) {
+    followedTop = -1
+    el?.removeEventListener('scroll', onScroll)
+    changes.disconnect()
+    sizes?.disconnect()
+    cancelFollow()
   }
   watch(element, (el, old) => {
-    followedTop = -1
-    old?.removeEventListener('scroll', onScroll)
-    changes.disconnect()
-    cancelFollow()
+    stopObserving(old)
     el?.addEventListener('scroll', onScroll, { passive: true })
     if (el) {
       changes.observe(el, { subtree: true, childList: true, characterData: true })
+      sizes?.observe(el)
       void latest()
     }
   }, { flush: 'post' })
   watch(character, latest)
   document.addEventListener('visibilitychange', scheduleFollow)
   onBeforeUnmount(() => {
-    element.value?.removeEventListener('scroll', onScroll)
+    stopObserving(element.value)
     document.removeEventListener('visibilitychange', scheduleFollow)
-    changes.disconnect()
-    cancelFollow()
   })
   return { showLatest: computed(() => !following.value), following, pause, latest, scheduleFollow }
 }

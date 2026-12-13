@@ -25,7 +25,7 @@ export const imageTaskMessage = (task: ImageTask) => task.runtimeTask ? task.run
 export async function fetchImageTaskResult(task: ImageTask, signal: AbortSignal, index = 0): Promise<Blob> {
   if (!task.outputs.includes(index)) throw new Error('任务尚无这张图片')
   if (task.runtimeTask) return fetchRuntimeResult(runtimeResultPath(task.runtimeTask, index), signal, task.runtimeTask)
-  return fetchResultImage(`${jobPath(task.kind === 'lineart' ? 'manga' : task.kind as 'qwen' | 'moss' | 'manga', task.taskId)}/${index === 1 ? 'lineart' : 'result'}`, signal)
+  return fetchResultImage(`${jobPath(task.kind === 'lineart' ? 'manga' : task.kind as 'anima' | 'qwen' | 'moss' | 'manga', task.taskId)}/${index === 1 ? 'lineart' : 'result'}`, signal)
 }
 
 export type RuntimeImageBatch = BatchDrawPlan & { id: string; state: 'running' | 'paused' | 'failed' | 'succeeded'; revision: number; error?: string }

@@ -192,136 +192,72 @@ async fn stream_events(
     prefer_summary: bool,
     delta: bool,
 ) -> Result<Response> {
-    let rx = state
-        .tasks
-        .as_ref()
-        .map(|runtime| runtime.subscribe_events());
-    let mut cursor = delta.then(crate::generation::PreviewStream::default);
-    let (first_frame, first_terminal) = build_event_frame(state, storage, session, id, prefer_summary, &mut cursor).await?;
-    let initial_epoch = storage.runtime_epoch().to_owned();
-    let state = state.clone();
-    let storage = storage.clone();
-    let session = session.clone();
-    let id = id.to_owned();
-
-    enum StreamState {
-        Initial(
-            Value,
-            bool,
-            Option<tokio::sync::broadcast::Receiver<String>>,
-        ),
-        Watch {
-            rx: Option<tokio::sync::broadcast::Receiver<String>>,
-            done: bool,
-        },
+    struct StreamState {
+        state: AppState,
+        storage: Storage,
+        session: Session,
+        id: String,
+        events: Option<crate::task_runtime::TaskEvents>,
+        cursor: Option<crate::generation::PreviewStream>,
+        first: Option<Value>,
+        terminal: bool,
     }
 
-    let stream = futures_util::stream::unfold(
-        (StreamState::Initial(first_frame, first_terminal, rx), cursor),
-        move |(stream_state, mut cursor)| {
-            let state = state.clone();
-            let storage = storage.clone();
-            let session = session.clone();
-            let id = id.clone();
-            let initial_epoch = initial_epoch.clone();
-            async move {
-                match stream_state {
-                    StreamState::Initial(frame, terminal, rx_holder) => {
-                        let event = Event::default()
-                            .event("task")
-                            .data(serde_json::to_string(&frame).unwrap_or_default());
-                        Some((
-                            Ok::<Event, Infallible>(event),
-                            (StreamState::Watch {
-                                rx: rx_holder,
-                                done: terminal,
-                            }, cursor),
-                        ))
-                    }
-                    StreamState::Watch { done: true, .. } => None,
-                    StreamState::Watch {
-                        mut rx,
-                        done: false,
-                    } => {
-                        // Notifications for other tasks must never restart the
-                        // periodic authoritative read for this task.
-                        let refresh = tokio::time::sleep(Duration::from_secs(15));
-                        tokio::pin!(refresh);
-                        loop {
-                            if state.shutdown.is_cancelled()
-                                || storage.runtime_epoch() != initial_epoch
-                            {
-                                return None;
-                            }
-                            enum Wake {
-                                Tick,
-                                Event(String),
-                                Lagged,
-                                Closed,
-                            }
-                            let wake = match rx.as_mut() {
-                                Some(rx_inner) => tokio::select! {
-                                    biased;
-                                    _ = state.shutdown.cancelled() => return None,
-                                    _ = &mut refresh => Wake::Tick,
-                                    msg = rx_inner.recv() => match msg {
-                                        Ok(changed_id) => Wake::Event(changed_id),
-                                        Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => Wake::Lagged,
-                                        Err(tokio::sync::broadcast::error::RecvError::Closed) => Wake::Closed,
-                                    },
-                                },
-                                None => tokio::select! {
-                                    biased;
-                                    _ = state.shutdown.cancelled() => return None,
-                                    _ = &mut refresh => Wake::Tick,
-                                },
-                            };
-                            match wake {
-                                Wake::Closed => return None,
-                                Wake::Event(changed_id) if changed_id != id => continue,
-                                Wake::Event(_) | Wake::Lagged | Wake::Tick => {
-                                    if storage.runtime_epoch() != initial_epoch {
-                                        return None;
-                                    }
-                                    match build_event_frame(&state, &storage, &session, &id, prefer_summary, &mut cursor).await {
-                                        Ok((frame, terminal)) => {
-                                            let event = Event::default().event("task").data(
-                                                serde_json::to_string(&frame).unwrap_or_default(),
-                                            );
-                                            return Some((
-                                                Ok(event),
-                                                (StreamState::Watch { rx, done: terminal }, cursor),
-                                            ));
-                                        }
-                                        Err(_) => return None,
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+    // Subscribe before reading. A change during any snapshot (including the
+    // first) remains pending until the next read, even with HTTP backpressure.
+    let events = state.tasks.as_ref().map(|runtime| runtime.subscribe_events(storage, id));
+    let mut cursor = delta.then(crate::generation::PreviewStream::default);
+    let (first, terminal) = build_event_frame(state, storage, session, id, prefer_summary, &mut cursor).await?;
+    let stream = StreamState {
+        state: state.clone(),
+        storage: storage.clone(),
+        session: session.clone(),
+        id: id.to_owned(),
+        events,
+        cursor,
+        first: Some(first),
+        terminal,
+    };
+
+    let stream = futures_util::stream::unfold(stream, move |mut stream| async move {
+        let frame = if let Some(first) = stream.first.take() {
+            first
+        } else {
+            if stream.terminal || stream.storage.runtime_epoch() != stream.session.runtime_epoch {
+                return None;
             }
-        },
-    );
+            let changed = async {
+                match &mut stream.events {
+                    Some(events) => events.changed().await,
+                    None => std::future::pending().await,
+                }
+            };
+            tokio::select! {
+                biased;
+                _ = stream.state.shutdown.cancelled() => return None,
+                // Keep the authoritative periodic read even without a runtime.
+                _ = tokio::time::sleep(Duration::from_secs(15)) => {},
+                open = changed => if !open { return None; },
+            }
+            if stream.storage.runtime_epoch() != stream.session.runtime_epoch {
+                return None;
+            }
+            let (frame, terminal) = build_event_frame(
+                &stream.state,
+                &stream.storage,
+                &stream.session,
+                &stream.id,
+                prefer_summary,
+                &mut stream.cursor,
+            ).await.ok()?;
+            stream.terminal = terminal;
+            frame
+        };
+        let event = Event::default().event("task").json_data(&frame).ok()?;
+        Some((Ok::<Event, Infallible>(event), stream))
+    });
 
     Ok(Sse::new(stream)
         .keep_alive(KeepAlive::new().interval(Duration::from_secs(15)))
         .into_response())
-}
-
-#[cfg(test)]
-mod tests {
-    use std::time::Instant;
-
-    #[tokio::test]
-    async fn task_event_broadcast_delivers_submillisecond() {
-        let (tx, mut rx) = tokio::sync::broadcast::channel::<String>(64);
-        let started = Instant::now();
-        tx.send("task-bench-1".to_owned()).unwrap();
-        let received = rx.recv().await.unwrap();
-        let elapsed_us = started.elapsed().as_micros();
-        assert_eq!(received, "task-bench-1");
-        assert!(elapsed_us < 10_000, "broadcast wakeup took {elapsed_us}us");
-        eprintln!("[EMPIRICAL] task_event_broadcast wakeup: {elapsed_us} us");
-    }
 }

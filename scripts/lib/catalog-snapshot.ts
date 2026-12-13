@@ -33,8 +33,21 @@ function isSlimResourceGateway(root: string): boolean {
     return false;
   }
 }
+// A synchronous aggregate build reads one validated catalog for every product.
+// Restore the outer scope even on failure; standalone reads always check disk.
+let building: { root: string; records: RecordRow[] | null; view: ReturnType<typeof project> | null } | undefined;
+
+export function withBuildSnapshot<T>(root: string, run: (view: ReturnType<typeof project> | null) => T): T {
+  const records = readValidatedSnapshot(root)?.records ?? null;
+  const view = records && project(records);
+  const previous = building;
+  building = { root, records, view };
+  try { return run(view); } finally { building = previous; }
+}
+
 /** Build/review reads committed snapshots. Runtime editing uses the native record service. */
 function read(root: string): RecordRow[] | null {
+  if (building?.root === root) return building.records;
   return readValidatedSnapshot(root)?.records ?? null;
 }
 
@@ -178,6 +191,10 @@ export function writeCatalogPack(root: string, destination: string, expected: Re
   if (fs.statSync(destination).size > MAX_PACK_BYTES) throw Error('Catalog seed pack exceeds the file size limit');
 }
 function views(records: RecordRow[]) {
+  if (building?.records === records && building.view) return building.view;
+  return project(records);
+}
+function project(records: RecordRow[]) {
   const documents: Record<string, RecordRow['data']> = {};
   const characters: RecordRow['data'][] = [];
   const outfitsByCharacter = new Map<RecordRow['data'], RecordRow['data'][]>();

@@ -13,6 +13,14 @@ import { artworkCleanupFrozen, consumeTaskReloadApproval, maintenanceFrozen, win
 export function isDesktopHost(): boolean {
   return '__TAURI_INTERNALS__' in window || Boolean(hostApi()) || isNativeDesktopOrigin(location.origin)
 }
+
+// A ready gateway may already belong to B while the profile cache is still A.
+// Consumers showing a snapshot can check the same fence as the desktop sync.
+let ownsDesktopSnapshot = () => false
+export function profileSnapshotIsCurrent() {
+  return !isDesktopHost() || ownsDesktopSnapshot()
+}
+
 export async function initializePlatform(): Promise<{ stop: () => void; afterMount: () => Promise<void> }> {
   let alive = true
   let stopRuntime = () => {}, stopConnection = () => {}, stopMaintenance = () => {}, stopArtworkCleanup = () => {}
@@ -40,6 +48,12 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
       return JSON.stringify([bootstrap?.sourceProfileId, bootstrap?.sourceOrigin, session?.workspaceId, session?.principalId, session?.generation, session?.activeMigrationId, session?.domains])
     }
     const profileEpoch = () => getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch ?? ''
+    ownsDesktopSnapshot = () => {
+      const { connection, bootstrap } = getDesktopRuntime()
+      return alive && connection === 'ready' && !profileWriteStatus().blocked
+        && syncedAuthority === authorityKey() && syncedEpoch === profileEpoch()
+        && (!profileRuntimeActive() || bootstrap?.runtime?.workspace?.domains.includes('draft') === true)
+    }
     const sync = async (domains: ProfileDomain[]) => {
       if (!alive || maintenanceFrozen()) return
       const state = getDesktopRuntime(), session = state.bootstrap?.runtime?.workspace, authority = authorityKey()

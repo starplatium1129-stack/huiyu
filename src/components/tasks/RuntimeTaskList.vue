@@ -1,12 +1,16 @@
 <template>
   <section class="runtime-task-list tw:flex tw:flex-col tw:gap-s-3 tw:min-h-0" aria-label="工作区任务和结果收件箱">
-    <div class="runtime-task-controls tw:flex tw:flex-wrap tw:items-center tw:gap-s-2"><div class="studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="工作区任务筛选"><AnimatedSelection /><button v-for="filter in filters" :key="filter.id" class="btn btn-ghost" :aria-pressed="selected === filter.id" @click="selected = filter.id">{{ filter.label }}</button></div><button class="btn btn-ghost" :disabled="refreshing" :aria-busy="refreshing" @click="refresh">{{ refreshing ? '查询中…' : '更新状态' }}</button></div>
+    <div class="runtime-task-controls tw:flex tw:flex-wrap tw:items-center tw:gap-s-2"><div class="studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="工作区任务筛选"><AnimatedSelection /><button v-for="filter in filters" :key="filter.id" class="btn btn-ghost" :aria-pressed="selected === filter.id" @click="selected = filter.id">{{ filter.label }}</button></div><button class="btn btn-ghost" :aria-disabled="refreshing || undefined" :aria-busy="refreshing" @click="refresh">{{ refreshing ? '查询中…' : '更新状态' }}</button></div>
     <p v-if="runtimeTaskError || feedback || historyError" role="status">{{ feedback || historyError || runtimeTaskError }}</p>
-    <p v-if="historyLoading" role="status">正在读取任务历史…</p>
-    <div v-content-motion="selected" class="runtime-task-items tw:grid tw:gap-s-3 tw:min-h-0">
+    <div ref="items" v-content-motion="selected" class="runtime-task-items tw:grid tw:gap-s-3 tw:min-h-0" :data-browsing="multipleTasks || undefined" :aria-busy="historyLoading">
     <article v-for="pending in pendingRetries" :key="pending.key" class="runtime-task tw:p-s-4 tw:rounded-lg"><strong>提交结果待确认</strong><p>保留了这次操作的编号；查询不会重新生成。</p><button class="btn btn-ghost" :disabled="refreshing" :aria-busy="refreshing" @click="refresh">{{ refreshing ? '查询中…' : '查询接收状态' }}</button><button class="btn btn-ghost" :disabled="!canCancelKey(pending.key)" :aria-busy="cancellingKeys.has(pending.key)" @click="cancelKey(pending.key)">{{ cancellingKeys.has(pending.key) ? '正在取消…' : '取消这次提交' }}</button></article>
-    <article v-for="{ task, stopping, busy, label, progress, message } in rows" :key="task.taskId" :id="cardId(task.taskId)" tabindex="-1" class="runtime-task tw:p-s-4 tw:rounded-lg" :data-state="task.status" :data-stopping="stopping || undefined" :data-attention="task.recoveryState !== 'normal' || undefined">
-      <header><strong>{{ titles[task.kind] }}{{ locatedId === task.taskId ? ' · 已定位' : '' }}</strong><span>{{ label }}</span></header>
+    <!-- Task summaries are immutable snapshots. Include the per-card controls
+         as well so one task's progress can skip unrelated card templates. -->
+    <article v-for="{ task, action, reference, stopping, busy, label, progress, message } in rows" :key="task.taskId"
+      v-memo="[task, action, reference, taskFeedback.get(task.taskId), locatedId === task.taskId, locating, pendingRetry(task),
+        expanded === task.taskId, active && expanded === task.taskId, discarding === task.taskId]"
+      :id="cardId(task.taskId)" tabindex="-1" class="runtime-task tw:p-s-4 tw:rounded-lg" :data-state="task.status" :data-stopping="stopping || undefined" :data-attention="task.recoveryState !== 'normal' || undefined">
+      <header><strong>{{ reference ? '人物参考图' : titles[task.kind] }}{{ locatedId === task.taskId ? ' · 已定位' : '' }}</strong><span>{{ label }}</span></header>
       <p>{{ message }}</p>
       <div v-if="progress !== null" class="runtime-task-progress">
         <progress :value="progress" max="100" :aria-label="titles[task.kind] + '进度'" /><span aria-hidden="true">{{ Math.round(progress) }}%</span>
@@ -21,7 +25,7 @@
         <button v-else-if="canRetry(task)" class="btn btn-primary" :disabled="busy || pendingRetry(task)" :aria-busy="operations.get(task.taskId) === 'retry'" @click="retry(task)">{{ operations.get(task.taskId) === 'retry' ? '正在准备重试…' : pendingRetry(task) ? '重试接收待确认' : '重试此任务' }}</button>
         <button v-if="task.errorCode === 'BATCH_AWAITING_EXPLICIT_CONTINUE'" class="btn btn-ghost" :disabled="busy" @click="act(task, 'continue')">继续剩余分镜</button>
         <button v-if="task.canConcat" class="btn btn-ghost" :disabled="busy" :aria-busy="operations.get(task.taskId) === 'concat'" @click="act(task, 'concat')">{{ operations.get(task.taskId) === 'concat' ? '拼接中…' : '拼接成片' }}</button>
-        <RouterLink class="btn btn-ghost" :to="routeFor(task)" @click="emit('navigate')">{{ workspaceLabels[task.kind] }}</RouterLink>
+        <RouterLink class="btn btn-ghost" :to="reference ? '/video-studio?mode=reference' : routeFor(task)" @click="emit('navigate')">{{ reference ? '打开视频参考图' : workspaceLabels[task.kind] }}</RouterLink>
       </div>
       <div v-if="task.resultRefs.length && task.deliveryState !== 'discarded'" :id="`${resultRegionId}-${task.taskId}`" :hidden="!active || expanded !== task.taskId">
         <RuntimeTaskPreview v-if="active && expanded === task.taskId" :task-id="task.taskId" :revision="task.revision" />
@@ -39,12 +43,20 @@
         <div v-if="discarding === task.taskId" class="runtime-task-discard"><p>已入册作品会保留。未入册结果将从收件箱移除。</p><button class="btn btn-danger" :disabled="busy" @click="act(task, 'discard')">确认移出</button><button class="btn btn-ghost" @click="discarding = ''">保留结果</button></div>
       </details>
     </article>
-    <p v-if="!visible.length" class="runtime-empty">{{ selected === 'inbox' ? '暂时没有未入册结果。' : '这里会保留已接收任务和可找回的结果。' }}</p>
+    <p v-if="!visible.length && !pendingRetries.length" class="runtime-empty" role="status">
+      <template v-if="historyLoading || refreshing">正在读取任务历史…</template>
+      <template v-else-if="readFailed">可通过「更新状态」重新读取任务。</template>
+      <template v-else>{{ emptyLabels[selected] }}</template>
+    </p>
     </div>
-    <nav class="runtime-actions" aria-label="任务分页">
-      <button class="btn btn-ghost" type="button" :disabled="historyLoading || !hasPrevious" @click="previous">上一页</button>
-      <span role="status">第 {{ pageNumber }} 页 · 本页 {{ pageCount }} 条{{ locatedId ? ' · 已定位关联任务' : '' }}</span>
-      <button class="btn btn-ghost" type="button" :disabled="historyLoading || !hasNext" @click="next">下一页</button>
+    <nav ref="pager" class="runtime-actions" aria-label="任务分页">
+      <button class="btn btn-ghost" type="button" :aria-disabled="historyLoading || !hasPrevious || undefined" :tabindex="hasPrevious ? undefined : -1" @click="previous">上一页</button>
+      <span role="status">
+        <template v-if="historyLoading && pageCount">正在读取任务历史…</template>
+        <template v-else-if="!pageCount && (historyLoading || refreshing || readFailed)">任务数量待确认</template>
+        <template v-else>第 {{ pageNumber }} 页 · 本页 {{ pageCount }} 条{{ locatedId ? ' · 已定位关联任务' : '' }}</template>
+      </span>
+      <button class="btn btn-ghost" type="button" :aria-disabled="historyLoading || !hasNext || undefined" :tabindex="hasNext ? undefined : -1" @click="next">下一页</button>
     </nav>
   </section>
 </template>
@@ -56,7 +68,7 @@ import {
   getRuntimeTaskByKey, taskMessage, cancelRuntimeTask, cancelRuntimeTaskKey, actOnRuntimeTask,
   confirmWebuiTaskStopped, markRuntimeTask,
 } from '@/api/runtimeTasks'
-import { pendingRetries, runtimeTasks, summarizeTask, runtimeTaskError } from '@/stores/runtimeTaskState'
+import { awaitsNativeResume, pendingRetries, runtimeTasks, summarizeTask, runtimeTaskError } from '@/stores/runtimeTaskState'
 import { assertRuntimeTaskSession, getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
 import type { TaskPage, TaskSummary } from '../../../types/tasks'
 
@@ -78,11 +90,19 @@ function useRuntimeTaskBrowser(active: () => boolean) {
   // Presentation ownership is separate from accepted task commands. Only
   // explicit browsing changes supersede a pending reveal, not live page data.
   watch(active, leaveVisit, { flush: 'sync' })
-  const live = computed(() => new Map(runtimeTasks.value.map(task => [task.taskId, task])))
+  // Keep disclosure/scroll state through the closing animation without tracking
+  // the live feed in a closed dialog. The store and its polling stay active.
+  const presented = computed<{ owner: string; tasks: TaskSummary[] }>(previous => {
+    const owner = runtimeResourceIdentity()
+    if (!active() && previous?.owner === owner) return previous
+    return { owner, tasks: active() ? runtimeTasks.value : [] }
+  })
+  const multipleTasks = computed(() => presented.value.tasks.length > 1)
+  const live = computed(() => new Map(presented.value.tasks.map(task => [task.taskId, task])))
   const matches = (task: TaskSummary) => selected.value === 'all' || (selected.value === 'active' ? !task.upstreamSettled
     : selected.value === 'inbox' ? task.resultRefs.length && !['saved', 'discarded'].includes(task.deliveryState)
       : task.recoveryState !== 'normal' || task.status === 'failed')
-  const activeItems = computed(() => runtimeTasks.value.filter(task => !task.upstreamSettled))
+  const activeItems = computed(() => presented.value.tasks.filter(task => !task.upstreamSettled))
   const pageItems = computed(() => selected.value === 'active'
     ? activeItems.value.slice(activePage.value * PAGE_SIZE, (activePage.value + 1) * PAGE_SIZE)
     : (page.value?.items ?? []).map(task => {
@@ -123,7 +143,7 @@ function useRuntimeTaskBrowser(active: () => boolean) {
   }
   const membershipChange = computed(() => {
     const snapshot = page.value
-    if (!snapshot || cursors.value.length || selected.value === 'active') return ''
+    if (!active() || !snapshot || cursors.value.length || selected.value === 'active') return ''
     const ids = new Set(snapshot.items.map(task => task.taskId))
     const revision = runtimeTasks.value.reduce((latest, task) => task.revision > snapshot.throughRevision
       && (ids.has(task.taskId) ? !matches(task) : matches(task)) ? Math.max(latest, task.revision) : latest, 0)
@@ -183,7 +203,7 @@ function useRuntimeTaskBrowser(active: () => boolean) {
     if (active()) void refresh()
   })
   onScopeDispose(() => { controller?.abort(); visit.abort(); stopRuntime() })
-  return { selected, visible, locatedId, pageCount, loading, error, pageNumber, hasPrevious, hasNext, refresh, next, previous, beginReveal }
+  return { selected, visible, locatedId, pageCount, multipleTasks, loading, error, pageNumber, hasPrevious, hasNext, refresh, next, previous, beginReveal }
 }
 
 const retryErrors: Record<string, string> = {
@@ -272,6 +292,8 @@ import RuntimeTaskPreview from './RuntimeTaskPreview.vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { runtimeTaskOpenRequest } from '@/composables/useTaskCenter'
 import { generationTask } from '@/utils/generationTask'
+import { readTaskRequestDraft } from '@/storage/taskRequestDraft'
+import { VIDEO_REFERENCE_IMAGE_REQUEST_KEY } from '@/utils/storageKeys'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { createDeadlockFreeQueue, createLinearizer } from '@/utils/concurrencyContract'
 const props = defineProps<{ active: boolean }>()
@@ -283,8 +305,21 @@ const refreshing = ref(false), operations = ref(new Map<string, string>())
 const taskFeedback = ref(new Map<string, string>())
 const cancellingKeys = ref(new Set<string>())
 const canCancelKey = (key: string) => !cancellingKeys.value.has(key)
-const { selected, visible, locatedId, pageCount, loading: historyLoading, error: historyError, pageNumber, hasPrevious, hasNext,
+const { selected, visible, locatedId, pageCount, multipleTasks, loading: historyLoading, error: historyError, pageNumber, hasPrevious, hasNext,
   refresh: refreshHistory, next, previous, beginReveal } = useRuntimeTaskBrowser(() => props.active)
+const items = ref<HTMLElement | null>(null), pager = ref<HTMLElement | null>(null)
+const readFailed = computed(() => Boolean(historyError.value || runtimeTaskError.value))
+const emptyLabels = { all: '还没有已接收的任务。', active: '当前没有进行中的任务。', attention: '当前没有待处理的任务。', inbox: '暂时没有未入册结果。' }
+// A page turn starts a new reading position. Failed reads, progress ticks and
+// same-page refreshes leave the current cards and scroll position untouched.
+watch([selected, pageNumber], () => {
+  const list = items.value
+  if (!props.active || !list) return
+  list.scrollTop = 0
+  const focus = document.activeElement
+  if (pager.value?.contains(focus) && focus?.matches(':focus-visible'))
+    list.querySelector<HTMLElement>('article[data-state]')?.focus({ preventScroll: true })
+}, { flush: 'post' })
 const { canRetry, pendingRetry, retry, openRelated, locating } = useMangaTaskRetry({ operations, feedback, beginReveal, cardId })
 const operationLabels: Record<string, string> = { cancel: '请求停止中', reconcile: '正在核对', resume: '正在恢复任务', continue: '正在继续剩余分镜', concat: '拼接中', discard: '正在移出收件箱', 'confirm-webui': '等待确认 WebUI 已停止', 'resolve-webui': '正在解除 WebUI 占用', retry: '正在准备重试' }
 let openedRequest = 0
@@ -300,18 +335,34 @@ const titles = { generation: 'WAI 绘图', anima: 'Anima 绘图', creative: 'Kre
 const workspaceLabels: Record<TaskSummary['kind'], string> = { generation: '去绘图', anima: '去绘图', creative: '去绘图', qwen: '打开 Qwen 工作台', keyframe: '打开项目工作台', moss: '打开 MOSS 工作台', manga: '前往我的作品', lineart: '前往我的作品', video: '打开视频工作台', batch: '打开分镜工作台' }
 // Non-batch native jobs include remote images and work still waiting for a GPU.
 // Their resume action requires an explicit interrupted receipt from the runtime.
-const canResume = (task: TaskSummary) => task.status === 'queued' && !task.upstreamSettled
-  && task.submissionIntentAt == null && task.submissionObservedAt == null && task.cancelRequestedAt == null
-  && (task.kind === 'batch' || task.provider !== 'native' || task.recoveryState === 'interrupted' && task.errorCode === 'TASK_AWAITING_RESUME')
+const canResume = (task: TaskSummary) => task.provider === 'native' && task.kind !== 'batch'
+  ? awaitsNativeResume(task)
+  : task.status === 'queued' && !task.upstreamSettled
+    && task.submissionIntentAt == null && task.submissionObservedAt == null && task.cancelRequestedAt == null
+// Task summaries deliberately omit prompts and context. Only link the exact
+// pending receipt for this window; a regular Anima job still opens drawing.
+const referenceTask = ref('')
+watch(() => props.active && visible.value.filter(t => t.kind === 'anima').map(t => t.taskId).join(','), ids => {
+  referenceTask.value = ''
+  if (!ids) return
+  try {
+    const saved = readTaskRequestDraft(VIDEO_REFERENCE_IMAGE_REQUEST_KEY)
+    if (saved?.transport !== 'runtime' || saved.kind !== 'anima' || saved.owner.kind !== 'workspace') return
+    const owner = saved.owner
+    referenceTask.value = visible.value.find(task => task.kind === 'anima' && saved.key === task.requestKey
+      && (!saved.taskId || saved.taskId === task.taskId) && task.workspaceId === owner.workspaceId
+      && task.principalId === owner.principalId)?.taskId || ''
+  } catch { /* The video workbench owns malformed draft recovery. */ }
+}, { immediate: true })
 const rows = computed(() => visible.value.map(task => {
   const action = operations.value.get(task.taskId)
   const stopping = !task.upstreamSettled && (task.status === 'cancelling' || task.cancelRequestedAt != null)
   const live = !task.upstreamSettled && !stopping && action !== 'cancel' && task.recoveryState === 'normal' && task.status === 'running' ? task.liveProgress : null
   const stage = generationTask(stopping ? 'cancelling' : task.status, live?.value)
   const label = action && !(action === 'cancel' && task.upstreamSettled) ? operationLabels[action]
-    : task.recoveryState !== 'normal' ? '待核对' : stopping ? '等待停止确认' : stage.label
+    : awaitsNativeResume(task) ? '等待继续' : task.recoveryState !== 'normal' ? '待核对' : stopping ? '等待停止确认' : stage.label
   const message = stopping && task.recoveryState === 'normal' ? '已收到停止请求，正在等待任务结束。' : live?.message.trim() || taskMessage(task)
-  return { task, stopping, busy: Boolean(action), label, message, progress: stage.progress }
+  return { task, action, reference: referenceTask.value === task.taskId, stopping, busy: Boolean(action), label, message, progress: stage.progress }
 }))
 watch(runtimeResourceIdentity, () => { refreshLinearizer.invalidate(); refreshing.value = false; taskFeedback.value.clear(); expanded.value = ''; discarding.value = '' })
 onScopeDispose(() => { refreshLinearizer.invalidate(); refreshing.value = false })
@@ -382,7 +433,15 @@ async function act(task: TaskSummary, action: 'cancel' | 'reconcile' | 'resume' 
 .runtime-actions { @apply tw:flex tw:flex-wrap tw:gap-s-2; }
 .runtime-task-list { flex:1; overflow:hidden; }
 .runtime-task-list .runtime-task-controls,.runtime-task-list > p { flex-shrink:0; }
-.runtime-task-items { flex:1; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding-right:var(--s-1); }
+/* Reserve the list while filtering a populated queue, not an empty first visit. */
+.runtime-task-items[data-browsing] { flex-basis:100dvh; }
+.runtime-task-list > nav { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; }
+.runtime-task-list > nav span { text-align:center; font-size:var(--fs-label); overflow-wrap:anywhere; }
+.runtime-task-controls .studio-segments[role] { max-width:100%; flex-wrap:wrap; }
+@media (max-width:440px) {
+  .runtime-task-controls .studio-segments[role] > button { padding-inline:var(--s-1); }
+}
+.runtime-task-items { flex:1; align-content:start; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding-right:var(--s-1); }
 .runtime-task { border:0; background:var(--bg-base); }
 .runtime-task header { @apply tw:flex tw:justify-between tw:gap-s-3; }
 .runtime-task p, .runtime-task time, .runtime-task span, .runtime-empty { @apply tw:text-secondary tw:text-label tw:leading-body; }
@@ -401,5 +460,5 @@ async function act(task: TaskSummary, action: 'cancel' | 'reconcile' | 'resume' 
 .runtime-task .runtime-actions { gap:var(--s-2); padding-top:var(--s-3); border-top:1px solid var(--border-soft); }
 .runtime-task-details .runtime-actions { border:0; padding-top:var(--s-2); }
 .runtime-task-details .runtime-actions:empty { display:none; }
-.runtime-task-list :disabled { @apply tw:text-disabled; }
+.runtime-task-list :disabled, .runtime-task-list > nav [aria-disabled='true'] { @apply tw:text-disabled; }
 </style>

@@ -4,6 +4,7 @@ use std::sync::OnceLock;
 
 // Project in SQLite: large recipes and checkpoints never cross the worker boundary.
 const SUMMARY_BODY: &str = "json_set(json_remove(record_json,'$.input','$.inputMediaRefs','$.metadata','$.checkpoint','$.requestFingerprint','$.requestFingerprintLocale','$.providerFingerprint'),
+         '$.nativeManualResume', json(CASE WHEN json_type(record_json,'$.metadata.nativeManualResume')='true' THEN 'true' END),
          '$.retryOfTaskId', json_extract(record_json,'$.metadata.retryOfTaskId'),
          '$.retryTaskId', json_extract(record_json,'$.metadata.retryTaskId'),
          '$.sourceBatchId', CASE WHEN json_type(record_json,'$.metadata.context.retriedTaskId')='text' AND ((json_type(record_json,'$.metadata.context.stepIndex')='integer' AND json_extract(record_json,'$.metadata.context.stepIndex')>=0) OR (json_type(record_json,'$.metadata.context.stepIndices')='array' AND json_array_length(record_json,'$.metadata.context.stepIndices')>0 AND NOT EXISTS (SELECT 1 FROM json_each(record_json,'$.metadata.context.stepIndices') WHERE type!='integer' OR value<0))) THEN json_extract(record_json,'$.metadata.context.retriedTaskId') ELSE NULL END,

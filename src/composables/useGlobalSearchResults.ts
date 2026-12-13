@@ -99,7 +99,12 @@ function useCatalogSearch(open: Readonly<Ref<boolean>>, query: Readonly<Ref<stri
     try {
       const page = await catalogApi.query({ kind, search: text, sort: 'relevance', page: group.page + 1, pageSize }, controller.signal)
       if (moreRequests.get(kind) !== controller || controller.signal.aborted) return
-      if (page.version !== group.version) { moreError.value = '内容目录已更新，请重新读取。'; return }
+      if (page.version !== group.version) {
+        // Other first pages and pagination requests may still carry the old revision.
+        reset()
+        error.value = '内容目录已更新，请重新读取。'
+        return
+      }
       groups.value = groups.value.map(item => {
         if (item.id !== kind) return item
         const items = [...item.items, ...page.items.map(result)]
@@ -377,7 +382,18 @@ export function useGlobalSearchResults(open: Readonly<Ref<boolean>>, query: Read
   }
 
   const filteredPages = computed(() => PAGES.filter(p => match(p.keywords)))
-  const filteredActions = computed(() => ACTIONS.filter(a => match(a.keywords)))
+  const filteredActions = computed(() => {
+    const terms = queryTerms.value
+    if (!terms.length) return ACTIONS
+    return ACTIONS.filter(action => {
+      // Prefer an existing page result for the same destination. A tool query
+      // (e.g. ?tool=video) is a different destination from its parent page.
+      if (filteredPages.value.some(page => page.path === action.path)) return false
+      const aliases = action.keywords.split(' ')
+      // Only explicit aliases like “逛” match a single character, not “一” or “的”.
+      return terms.every(term => aliases.includes(term) || (term.length > 1 && action.label.includes(term)))
+    })
+  })
   const filteredScenes = computed(() => takeMatches(scenes.value, 8))
   const filteredWorks = computed(() => (works.value ?? []).map(item => ({
     ...item,
@@ -388,12 +404,11 @@ export function useGlobalSearchResults(open: Readonly<Ref<boolean>>, query: Read
     const pages = { id: 'pages', label: '页面', items: filteredPages.value.map(item => ({
       key: `page:${item.id}`, path: item.path, label: item.label, icon: item.icon,
     })) }
-    if (!query.value.trim()) return [
-      { id: 'actions', label: '快捷操作', items: filteredActions.value.map(item => ({
-        key: `action:${item.id}`, path: item.path, label: item.label, icon: item.icon, meta: item.hint,
-      })) }, pages,
-    ].filter(group => group.items.length)
-    const groups = [pages, ...(local ? catalog.groups.value : [
+    const actions = { id: 'actions', label: '快捷操作', items: filteredActions.value.map(item => ({
+      key: `action:${item.id}`, path: item.path, label: item.label, icon: item.icon, meta: item.hint,
+    })) }
+    if (!queryTerms.value.length) return [actions, pages]
+    const groups = [pages, actions, ...(local ? catalog.groups.value : [
       { id: 'scenes', label: `灵感场景 · ${filteredScenes.value.length}`, items: filteredScenes.value.map(item => ({
         key: `scene:${item.id}`, path: item.path, label: item.title, icon: 'scene' as const, meta: item.meta,
       })) }]),

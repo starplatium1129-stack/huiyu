@@ -9,7 +9,8 @@ use tokio::io::AsyncReadExt;
 const PRINCIPAL: &str = "thumbnail-test";
 
 fn fixture(seed: u8) -> Vec<u8> {
-    let image = DynamicImage::ImageRgba8(RgbaImage::from_fn(640, 960, |x, y| {
+    // The larger tier must drop one row even though the width rounds back to 256.
+    let image = DynamicImage::ImageRgba8(RgbaImage::from_fn(256, 561, |x, y| {
         Rgba([(x % 251) as u8, (y % 239) as u8, seed, (y % 253) as u8])
     }));
     let mut file = Cursor::new(Vec::new());
@@ -69,7 +70,10 @@ async fn artwork_thumbnail_ladder_prewarm_backfill_validator_and_shared_delete()
     let original = fixture(37);
     let (hash, first_revision) = save(&storage, "first", "shared-image", &original).await;
     wait_prewarm(root.path(), &hash).await;
-    for (tier, pixels) in [(ThumbnailTier::Small, 256), (ThumbnailTier::Large, 560)] {
+    for (tier, size) in [
+        (ThumbnailTier::Small, (117, 256)),
+        (ThumbnailTier::Large, (256, 560)),
+    ] {
         let response = storage
             .media_thumbnail("shared-image", tier, Some(&hash), |_| false)
             .await
@@ -81,7 +85,7 @@ async fn artwork_thumbnail_ladder_prewarm_backfill_validator_and_shared_delete()
         file.read_to_end(&mut encoded).await.unwrap();
         assert_eq!(image::guess_format(&encoded).unwrap(), ImageFormat::WebP);
         let decoded = image::load_from_memory(&encoded).unwrap();
-        assert_eq!(decoded.height(), pixels);
+        assert_eq!((decoded.width(), decoded.height()), size);
         assert!(decoded.color().has_alpha());
         assert!(
             storage

@@ -1,5 +1,5 @@
 <template>
-  <section class="container home-section home-chibi-section" aria-labelledby="home-chibi-title" data-reveal>
+  <section ref="strip" @focusin="reveal" class="container home-section home-chibi-section" aria-labelledby="home-chibi-title" data-reveal>
     <div class="chibi-spread">
       <header class="chibi-intro">
         <h2 id="home-chibi-title" data-screentone-furniture>画室拍立得</h2>
@@ -18,6 +18,7 @@
           >
             <span class="chibi-photo-frame">
               <img
+                v-if="ready"
                 :src="entry.thumb"
                 :alt="entry.alt"
                 class="chibi-photo"
@@ -51,11 +52,19 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { useIntersectionObserver } from '@vueuse/core'
 import type { CampCharacter } from '@/utils/terrariaCamp'
 import HomeChibiLightbox from './HomeChibiLightbox.vue'
 import { CHIBI_POLAROID_ENTRIES as entries, type ChibiPolaroidEntry } from './chibiPolaroidData'
 
 const props = defineProps<{ campFeatured?: CampCharacter | null }>()
+const strip = ref<HTMLElement | null>(null)
+const ready = ref(typeof IntersectionObserver === 'undefined')
+const { stop } = useIntersectionObserver(strip, changes => {
+  if (changes.some(entry => entry.isIntersecting)) reveal()
+}, { rootMargin: '180px' })
+function reveal() { ready.value = true; stop() }
+
 const alternateNote = ref(false)
 const campNotes = {
   nene: ['今天的灯还亮着呢。要不要再画一笔？', '嘘，画架背后藏了一颗糖。'],

@@ -6,11 +6,11 @@
       <button type="button" :aria-pressed="mode === 'comfy'" @click="choose('comfy')">ComfyUI · 本地聊天（进阶）</button>
     </div>
     <div v-if="localVisited" v-show="mode === 'comfy'" class="panel-card">
-      <AvailableDrawingModels v-if="mode === 'comfy' && status.imageProvider.value === 'comfy' && !localBusy" provider="comfy" />
+      <AvailableDrawingModels v-if="mode === 'comfy' && status.imageProvider.value === 'comfy' && !localBusy" provider="comfy" :active="active" />
       <AsyncPanel :loader="loadLocalSetup" label="绘图与本地聊天" v-slot="{ component }"><component :is="component" :blocked="nativeBusy" :settings-revision="nativeRevision" @busy="localBusy = $event" @configured="localRevision++" /></AsyncPanel>
     </div>
     <div v-if="nativeVisited" v-show="mode === 'native'" ref="nativePanel" class="panel-card control-native-options">
-      <InferenceSettingsPanel :blocked="localBusy" :settings-revision="localRevision" @busy="nativeBusy = $event" @configured="nativeRevision++" @ready="nativeReady = true" />
+      <InferenceSettingsPanel :active="active && mode === 'native'" :blocked="localBusy" :settings-revision="localRevision" @busy="nativeBusy = $event" @configured="nativeRevision++" @ready="nativeReady = true" />
     </div>
   </div>
 </template>
@@ -24,6 +24,7 @@ import InferenceSettingsPanel from '@/components/InferenceSettingsPanel.vue'
 import AvailableDrawingModels from './AvailableDrawingModels.vue'
 import { isInferenceSetupOperation } from '@/api/inferenceSetupApi'
 import { useControlContext } from '@/composables/useControlContext'
+defineProps<{ active: boolean }>()
 const route = useRoute()
 const { status } = useControlContext()
 const loadLocalSetup = () => import('@/components/LocalSetupPanel.vue')

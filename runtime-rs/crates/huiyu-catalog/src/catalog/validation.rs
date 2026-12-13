@@ -296,12 +296,94 @@ pub(super) fn pins(
     }
     Ok(())
 }
+
+/// A successful write can certify the current relationship graph, not the
+/// payloads. Keep these guards in sync with the predicates in relations().
+/// Invalidate on all inserts/deletes (including REPLACE) and on any update
+/// that could change an edge, including writes from older clients. Compare
+/// outfit IDs as text to match the concatenated key, even for legacy numbers.
+const RELATION_GUARDS: [&str; 3] = [
+    "catalog_relations_insert AFTER INSERT ON content_records
+     BEGIN DELETE FROM catalog_meta WHERE key='relationsV1'; END",
+    "catalog_relations_delete AFTER DELETE ON content_records
+     BEGIN DELETE FROM catalog_meta WHERE key='relationsV1'; END",
+    "catalog_relations_update AFTER UPDATE ON content_records
+     WHEN old.rowid IS NOT new.rowid OR old.kind IS NOT new.kind OR old.id IS NOT new.id
+       OR old.deleted IS NOT new.deleted OR old.character_id IS NOT new.character_id
+       OR (old.payload IS NOT new.payload AND CASE
+           WHEN new.kind='character' THEN
+               json_type(old.payload,'$.popular') IS NOT json_type(new.payload,'$.popular')
+           WHEN new.kind='outfit' THEN
+               json_extract(old.payload,'$.outfit.default') IS NOT json_extract(new.payload,'$.outfit.default')
+           WHEN new.kind IN ('scene','blueprint') THEN
+               CAST(json_extract(old.payload,'$.outfitId') AS TEXT)
+               IS NOT CAST(json_extract(new.payload,'$.outfitId') AS TEXT)
+           ELSE 0 END)
+     BEGIN DELETE FROM catalog_meta WHERE key='relationsV1'; END",
+];
+
+pub(super) fn edit_relations(tx: &rusqlite::Transaction<'_>, publish: bool) -> Result<()> {
+    // Check after all writes under the same IMMEDIATE transaction. The schema
+    // cookie detects even a guard dropped and re-created between two edits.
+    let verified = tx
+        .prepare(
+            "SELECT 1 FROM catalog_meta WHERE key='relationsV1'
+             AND value=CAST((SELECT schema_version FROM pragma_schema_version) AS TEXT)
+             AND (SELECT count(*) FROM sqlite_schema
+                  WHERE type='trigger' AND tbl_name='content_records'
+                  AND sql IN ('CREATE TRIGGER '||?1,'CREATE TRIGGER '||?2,'CREATE TRIGGER '||?3))=3",
+        )?
+        .exists(RELATION_GUARDS)?;
+    if verified {
+        return Ok(());
+    }
+
+    relations(tx)?;
+    if publish {
+        for guard in RELATION_GUARDS {
+            tx.execute_batch(&format!("CREATE TRIGGER IF NOT EXISTS {guard};"))?;
+        }
+        tx.execute(
+            "INSERT OR REPLACE INTO catalog_meta(key,value)
+             SELECT 'relationsV1',schema_version FROM pragma_schema_version",
+            [],
+        )?;
+    }
+    Ok(())
+}
+
 pub(super) fn relations(connection: &Connection) -> Result<()> {
-    let missing: Option<String> = connection.query_row("SELECT kind||':'||id FROM content_records r WHERE deleted=0 AND kind IN('scene','blueprint','outfit') AND character_id<>'' AND character_id<>'triad' AND NOT EXISTS(SELECT 1 FROM content_records c WHERE c.kind='character' AND c.id=r.character_id AND c.deleted=0) LIMIT 1",[],|r|r.get(0)).optional()?;
+    // Materialize each active ID set once instead of seeking the same parent
+    // for every referencing row. Exclude NULLs explicitly for NOT IN.
+    let missing: Option<String> = connection
+        .query_row(
+            "SELECT kind||':'||id FROM content_records r
+             WHERE deleted=0 AND kind IN('scene','blueprint','outfit')
+               AND character_id<>'' AND character_id<>'triad'
+               AND character_id NOT IN (
+                 SELECT id FROM content_records WHERE kind='character' AND deleted=0 AND id IS NOT NULL
+               ) LIMIT 1",
+            [],
+            |row| row.get(0),
+        )
+        .optional()?;
     if let Some(id) = missing {
         return Err(ApiError::invalid(format!("人物关联不存在：{id}")));
     }
-    let missing: Option<String> = connection.query_row("SELECT r.kind||':'||r.id FROM content_records r JOIN content_records c ON c.kind='character' AND c.id=r.character_id AND c.deleted=0 WHERE r.deleted=0 AND r.kind IN('blueprint','scene') AND json_type(c.payload,'$.popular')='object' AND COALESCE(json_extract(r.payload,'$.outfitId'),'')<>'' AND NOT EXISTS(SELECT 1 FROM content_records o WHERE o.kind='outfit' AND o.deleted=0 AND o.id=r.character_id||'/'||json_extract(r.payload,'$.outfitId')) LIMIT 1",[],|r|r.get(0)).optional()?;
+    let missing: Option<String> = connection
+        .query_row(
+            "SELECT r.kind||':'||r.id FROM content_records r
+             JOIN content_records c ON c.kind='character' AND c.id=r.character_id AND c.deleted=0
+             WHERE r.deleted=0 AND r.kind IN('blueprint','scene')
+               AND json_type(c.payload,'$.popular')='object'
+               AND COALESCE(json_extract(r.payload,'$.outfitId'),'')<>''
+               AND (r.character_id||'/'||json_extract(r.payload,'$.outfitId')) NOT IN (
+                 SELECT id FROM content_records WHERE kind='outfit' AND deleted=0 AND id IS NOT NULL
+               ) LIMIT 1",
+            [],
+            |row| row.get(0),
+        )
+        .optional()?;
     if let Some(id) = missing {
         return Err(ApiError::invalid(format!("服装关联不存在：{id}")));
     }

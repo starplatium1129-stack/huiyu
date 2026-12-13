@@ -5,7 +5,7 @@
       <span class="studio-caption">{{ data.shots.length }} 镜</span>
     </header>
     <div class="studio-actions">
-      <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="add()">
+      <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || needsRead" @click="add()">
         <ArchiveIcon name="plus" />添加镜头
       </button>
       <button v-if="legacyCount" type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="copyDraft">
@@ -95,6 +95,10 @@
         <p v-else class="studio-caption">生成这个镜头，或从生成历史中选用一个版本。</p>
       </section>
     </template>
+    <p v-if="needsRead" class="studio-feedback" role="status">
+      新镜头已添加，列表还未更新。
+      <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="act()">重新读取镜头</button>
+    </p>
     <p v-if="message" class="studio-feedback" role="status">{{ message }}</p>
   </section>
 </template>
@@ -134,6 +138,8 @@ const title = ref(''),
   message = ref(''),
   life = new AbortController()
 onScopeDispose(() => life.abort())
+const pendingShot = ref('')
+const needsRead = computed(() => !!pendingShot.value && !props.data.shots.some((item) => item.id === pendingShot.value))
 const baseline = shallowRef<StudioShot>()
 const inputs = ref<InstanceType<typeof StudioShotInputs>>()
 const edited = computed(
@@ -158,12 +164,12 @@ function versionAt(slot: 'first' | 'last') {
   const id = slot === 'first' ? shot.value?.firstVersionId : shot.value?.lastVersionId
   return props.data.versions.find((version) => version.id === id)
 }
-async function act(work: () => Promise<string>) {
+async function act(work?: () => Promise<string>) {
   if (busy.value) return false
   busy.value = true
   message.value = ''
   try {
-    message.value = await work()
+    if (work) message.value = await work()
     return true
   } catch (e) {
     if (!life.signal.aborted) message.value = e instanceof Error ? e.message : '镜头更新失败'
@@ -214,18 +220,25 @@ async function choose(id: string) {
   if ((await saveShot()) && !life.signal.aborted) emit('target', id)
 }
 async function add(firstVersionId?: string) {
-  if (!(await saveShot()) || life.signal.aborted) return
+  if (needsRead.value || !(await saveShot()) || life.signal.aborted) return
   let id = ''
-  if (
-    (await act(async () => {
-      const initial = firstVersionId ? { id: crypto.randomUUID(), firstVersionId } : undefined
-      const value = await props.repo.createShot(props.data.project.id, `镜头 ${props.data.shots.length + 1}`, initial)
-      id = value.id
-      return firstVersionId ? '已用这张图作为新镜头的首帧。' : '已添加镜头。'
-    })) &&
-    !life.signal.aborted
-  )
-    emit('target', id)
+  const added = await act(async () => {
+    const initial = firstVersionId ? { id: crypto.randomUUID(), firstVersionId } : undefined
+    const value = await props.repo.createShot(props.data.project.id, `镜头 ${props.data.shots.length + 1}`, initial)
+    id = value.id
+    return firstVersionId ? '已用这张图作为新镜头的首帧。' : '已添加镜头。'
+  })
+  if (!added || life.signal.aborted) return
+  // Creation is already committed. A failed refresh can only be retried as a read.
+  if (!props.data.shots.some((item) => item.id === id)) {
+    pendingShot.value = id
+    return
+  }
+  if (edited.value) {
+    message.value += '当前镜头还有未保存的修改，已留在原镜头。'
+    return
+  }
+  emit('target', id)
 }
 async function copyDraft() {
   await act(async () => {
@@ -271,5 +284,8 @@ async function prepareVideo() {
   message.value = '正在更新分镜，请等这次保存完成后再提交。'
   return false
 }
-defineExpose({ add, bind, busy, saveShot, prepareVideo, openInputs: () => inputs.value?.reveal() })
+defineExpose({
+  add, bind, busy: computed(() => busy.value || needsRead.value), saveShot, prepareVideo,
+  openInputs: () => inputs.value?.reveal(),
+})
 </script>

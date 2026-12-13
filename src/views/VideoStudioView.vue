@@ -107,10 +107,13 @@
             <h2 id="video-references-title">参考图</h2>
             <span class="video-count">{{ referenceImages.length }} / {{ MAX_VIDEO_REFERENCES }}</span>
           </div>
+          <VideoReferenceTools :images="referenceImages" :model-id="selectedModelId" :disabled="submitting || referenceBusy"
+            :append="appendReference" />
           <ol v-if="referenceImages.length" class="video-reference-list" role="list">
             <li v-for="(reference, index) in referenceImages" :key="reference.imageId">
               <div class="video-reference-thumb">
-                <VideoReferencePreview :image-id="reference.imageId" />
+                <VideoReferencePreview v-if="referenceActive" :image-id="reference.imageId"
+                  :initial="referencePreview?.imageId === reference.imageId ? referencePreview.blob : undefined" />
                 <span class="video-reference-index">图 {{ index + 1 }}</span>
               </div>
               <span class="video-reference-name">{{ reference.name }}</span>
@@ -124,7 +127,7 @@
                   <ArchiveIcon name="chevron-down" />
                 </button>
                 <button type="button" class="btn btn-ghost btn-sm" :aria-label="`移除图 ${index + 1}`"
-                  :disabled="submitting || referenceBusy" @click="removeReference(reference.imageId, index)">
+                  :disabled="submitting || referenceBusy" @click="removeReference($event, reference.imageId, index)">
                   <ArchiveIcon name="trash" />
                 </button>
               </div>
@@ -371,6 +374,7 @@ import VideoEnvironmentDrawer from '@/components/video/VideoEnvironmentDrawer.vu
 import VideoGenerationBar from '@/components/video/VideoGenerationBar.vue'
 import VideoPromptWorkbench from '@/components/video/VideoPromptWorkbench.vue'
 import VideoPromptPreview from '@/components/video/VideoPromptPreview.vue'
+import VideoReferenceTools from '@/components/video/VideoReferenceTools.vue'
 import VideoReferencePreview from '@/components/video/VideoReferencePreview.vue'
 import { MAX_VIDEO_REFERENCES } from '@/components/video/useVideoReferences'
 import NativeH3RecipeFields from '@/components/video/NativeH3RecipeFields.vue'
@@ -426,13 +430,23 @@ function remapPictureTags(previous: readonly { imageId: string }[]) {
     return next === undefined ? '' : `<Picture ${next}>`
   })
 }
-function removeReference(id: string, index: number) {
+function focusReferenceUpload(keyboard: boolean, fromCard = false) {
+  const input = referenceInput.value, zone = referenceDropZone.value
+  if (!input?.isConnected || !zone) return
+  if (!input.disabled) input.focus({ preventScroll: true })
+  // Target the visible label, not its 1px input. A fast Enter can otherwise
+  // leave a smooth focus scroll running toward the removed card.
+  if (keyboard) zone.scrollIntoView({ block: fromCard || input.disabled ? 'center' : 'nearest', behavior: 'instant' })
+}
+async function removeReference(event: MouseEvent, id: string, index: number) {
+  const button = event.currentTarget as HTMLButtonElement
   const previous = referenceImages.value
   references.remove(id)
   remapPictureTags(previous)
   referenceOrderNotice.value = `已移除图 ${index + 1}。现有 ${referenceImages.value.length} 张参考图。`
   referenceInsertError.value = ''
-  void nextTick(() => referenceInput.value?.focus({ preventScroll: true }))
+  await nextTick()
+  if (!button.isConnected && document.activeElement === document.body) focusReferenceUpload(event.detail === 0, true)
 }
 function moveReference(event: MouseEvent, index: number, by: -1 | 1) {
   const button = event.currentTarget as HTMLButtonElement
@@ -506,7 +520,7 @@ uploadingImage,
 handleFrameFile,
 lastFrameUrl,
 clearLastFrame,
-referenceImages, references,
+referenceImages, references, appendReference, referencePreview,
 prompt,
 promptMode,
 promptRecipe,
@@ -561,7 +575,19 @@ const videoFrameSlots = computed(() => {
   }
   return slots
 })
-const { busy: referenceBusy, error: referenceError } = references
+const { active: referenceActive, busy: referenceBusy, error: referenceError } = references
+watch(referenceBusy, async busy => {
+  const input = referenceInput.value, zone = referenceDropZone.value
+  if (!referenceActive.value || !input || !zone) return
+  // A disabled file input drops focus. Park it on the visible upload field
+  // only while it still owns focus, never over a later edit or route change.
+  if (busy) {
+    if (document.activeElement === input) zone.focus({ preventScroll: true })
+    return
+  }
+  await nextTick()
+  if (document.activeElement === zone) focusReferenceUpload(zone.matches(':focus-visible'))
+})
 const referenceInputDisabled = computed(() => submitting.value || referenceBusy.value || referenceImages.value.length >= MAX_VIDEO_REFERENCES)
 const modelOptions = computed(() => (status.value?.models ?? []).filter(model => model.executable)
   .map(model => ({ value: model.id, label: model.available ? model.label : `${model.label}（待准备）` })))

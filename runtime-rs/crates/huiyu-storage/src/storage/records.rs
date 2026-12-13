@@ -372,13 +372,10 @@ pub(super) fn mutate(c: &mut Context, principal: &str, command: &Value) -> Resul
     // A cache failure must not turn a committed user deletion into a failed
     // receipt. Permanent media GC also removes any derivatives left here.
     for hash in deleted_media {
-        if c.db.query_row(
-            "SELECT NOT EXISTS(SELECT 1 FROM media_refs WHERE hash=? AND owner_kind='artwork')",
-            [&hash], |row| row.get::<_, bool>(0),
-        ).unwrap_or(false) {
-            if let Err(error) = c.derivatives.1.remove(&c.root, &hash) {
-                eprintln!("Unable to remove artwork thumbnail cache: {}", error.code);
-            }
+        if matches!(media::has_live_artwork(&c.db, &hash), Ok(false))
+            && let Err(error) = c.derivatives.1.remove(&c.root, &hash)
+        {
+            eprintln!("Unable to remove artwork thumbnail cache: {}", error.code);
         }
     }
     Ok(receipt)

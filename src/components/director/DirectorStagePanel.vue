@@ -148,7 +148,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { pendingDesktopFileAction, takeDesktopFiles } from '@/composables/useDesktopFileDrop'
+import { discardDesktopFiles, pendingInterrogateFile, takeDesktopFiles } from '@/composables/useDesktopFileDrop'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AtelierEmptyArt from '@/components/visual/AtelierEmptyArt.vue'
 import CornerFrame from '@/components/visual/CornerFrame.vue'
@@ -167,11 +167,11 @@ import type { GenerationPresentation } from '@/composables/prompt/promptPanelBin
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import { createDrawingPreviewQueue, DRAWING_RESULT_WAIT_DELAY_MS } from '@/utils/drawingFeedback'
 import { useInterrogate } from '@/composables/useInterrogate'
-import type { InterrogateResult, InterrogateSubjectMode } from '@/composables/useInterrogate'
+import type { InterrogateResult, InterrogateSubjectMode, InterrogateTarget } from '@/composables/useInterrogate'
 
 const props = defineProps<{
   sceneTitle?: string
-  applyInterrogateResult: (result: InterrogateResult, current: () => boolean) => Promise<void>
+  captureInterrogateTarget: (url?: string) => InterrogateTarget
   interrogateMode: InterrogateResult['mode']
   interrogateAssist: boolean
   interrogateSubjectMode?: InterrogateSubjectMode
@@ -368,20 +368,46 @@ const emit = defineEmits<{
 }>()
 
 const interrogateInputRef = ref<HTMLInputElement | null>(null)
-const { busy: interrogateBusy, error: interrogateError, interrogate, cancel } = useInterrogate((result, current) => props.applyInterrogateResult(result, current))
+let pickedTarget: InterrogateTarget | null | undefined
+let queuedDrop: { file: File; target: InterrogateTarget } | undefined
+const { busy: interrogateBusy, error: interrogateError, review: interrogateReview, interrogate, cancel } = useInterrogate(
+  () => props.captureInterrogateTarget(),
+  () => {
+    // Only a successful automatic write may advance the next drop's baseline.
+    // An edit, cancellation or failure must leave its original snapshot intact.
+    if (queuedDrop?.target.current()) queuedDrop.target = props.captureInterrogateTarget()
+  },
+)
 const desktopDropRoute = useRoute()
-watch([pendingDesktopFileAction, interrogateBusy, () => desktopDropRoute.path], ([action, busy, path]) => {
-  if (action !== 'interrogate' || busy || path !== '/prompt-builder') return
-  const [file] = takeDesktopFiles(action)
-  if (file) void runInterrogateFile(file)
+watch([pendingInterrogateFile, interrogateBusy, () => desktopDropRoute.path], ([pending, busy, path]) => {
+  if (queuedDrop?.file !== pending) queuedDrop = undefined
+  if (!pending || path !== '/prompt-builder') return
+  if (busy) {
+    queuedDrop ??= { file: pending, target: props.captureInterrogateTarget() }
+    return
+  }
+  const [file] = takeDesktopFiles('interrogate')
+  const target = queuedDrop?.target
+  queuedDrop = undefined
+  if (file) void runInterrogateFile(file, target)
 }, { immediate: true, flush: 'post' })
 // Keep the source identity after success so delayed notices also retire when
 // the current picture changes. File/clipboard requests do not own the canvas.
 let interrogatedResultUrl: string | null = null
-watch([() => props.drawEngine, () => props.interrogateMode, () => props.interrogateSubjectMode, () => props.interrogateLayout], cancel, { flush: 'sync' })
+watch([() => pb.projectId, () => props.drawEngine, () => props.interrogateMode, () => props.interrogateSubjectMode,
+  () => props.interrogateAssist, () => props.interrogateLayout], () => {
+  if (pickedTarget) pickedTarget = null
+  if (queuedDrop && pendingInterrogateFile.value === queuedDrop.file) {
+    discardDesktopFiles()
+    emit('interrogateError', '画室或反推选项已切换，请重新拖入图片')
+  }
+  cancel()
+}, { flush: 'sync' })
 watch(() => props.displayResultUrl, url => { if (interrogatedResultUrl !== null && url !== interrogatedResultUrl) cancel() }, { flush: 'sync' })
 
 function triggerInterrogatePick() {
+  if (interrogateBusy.value) return
+  pickedTarget = props.captureInterrogateTarget()
   interrogateInputRef.value?.click()
 }
 
@@ -390,7 +416,11 @@ async function onInterrogateFile(e: Event) {
   const file = input.files && input.files[0]
   // 清空以便同文件可二次触发
   input.value = ''
-  if (file) await runInterrogateFile(file)
+  const target = pickedTarget
+  pickedTarget = undefined
+  if (!file) return
+  if (target === null) { emit('interrogateError', '画室或反推选项已切换，请重新选择图片'); return }
+  await runInterrogateFile(file, target)
 }
 
 /** 保留按钮上的 Ctrl+V 入口，与点击读取共用反推路径。 */
@@ -432,11 +462,11 @@ function interrogateOptions() {
 }
 
 /** 文件选择、粘贴事件与点击剪贴板共用同一请求及取消机制。 */
-async function runInterrogateFile(file: File | (() => Promise<File>)) {
+async function runInterrogateFile(file: File | (() => Promise<File>), target?: InterrogateTarget) {
   if (interrogateBusy.value) return
   interrogatedResultUrl = null
   try {
-    await interrogate(file, interrogateOptions())
+    await interrogate(file, interrogateOptions(), target)
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     emit('interrogateError', msg)
@@ -452,12 +482,12 @@ async function interrogateCurrentImage() {
   if (interrogateBusy.value) return
   interrogatedResultUrl = props.displayResultUrl
   try {
-    await interrogate(interrogatedResultUrl, interrogateOptions())
+    await interrogate(interrogatedResultUrl, interrogateOptions(), props.captureInterrogateTarget(interrogatedResultUrl))
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     emit('interrogateError', msg)
     console.warn('[interrogate]', msg)
   }
 }
-defineExpose({ playClear, interrogateBusy, interrogateError, cancelInterrogate: cancel, interrogateCurrentImage, interrogateClipboardImage, triggerInterrogatePick, onInterrogatePaste })
+defineExpose({ playClear, interrogateBusy, interrogateError, interrogateReview, cancelInterrogate: cancel, interrogateCurrentImage, interrogateClipboardImage, triggerInterrogatePick, onInterrogatePaste })
 </script>

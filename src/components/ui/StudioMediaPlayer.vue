@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { desktopRuntimeFetch, getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
+import { useMediaPreviewDemand } from '@/composables/useMediaPreviewDemand'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { resolveRuntimeResult } from '@/api/runtimeTasks'
 import { assertWorkspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource'
-import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch, onUnmounted } from 'vue'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, watch, onUnmounted } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
@@ -11,10 +12,10 @@ import StudioSlider from '@/components/ui/StudioSlider.vue'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 /** Native media elements receive a short-lived, one-object capability, never the session token. */
-function useTaskMediaSource(source: () => string) {
+function useTaskMediaSource(source: () => string, needed: () => boolean, failed: () => boolean) {
   const url = ref(''), error = ref('')
   let controller: AbortController | undefined, timer: ReturnType<typeof setTimeout> | undefined
-  let revision = 0, disposed = false, active = true
+  let revision = 0, disposed = false, active = true, renewAt = 0
   // A new workspace cannot take over the same logical task path. Reconnecting
   // the original workspace may renew its capability under the new session.
   let sourceOwner: string | null = null
@@ -30,8 +31,12 @@ function useTaskMediaSource(source: () => string) {
     error.value = sourceOwner ? '结果所属工作区已变化，请回到原工作区读取' : '结果工作区尚未连接，请恢复原连接'
     return false
   }
+  function scheduleRenewal() {
+    clearTimeout(timer)
+    timer = setTimeout(() => { void refresh() }, Math.max(1000, renewAt - Date.now()))
+  }
   async function refresh() {
-    if (disposed || !active) return
+    if (disposed || !active || !needed()) return
     const path = source()
     if (isRuntimeResultPath(path) && !checkOwner()) return
     const current = ++revision
@@ -59,10 +64,24 @@ function useTaskMediaSource(source: () => string) {
       if (!resolved || new URL(resolved, window.location.href).pathname !== `/api/workspace/media-content/${encodeURIComponent(media.alias)}`)
         throw new Error('播放授权响应无效，请重新读取')
       url.value = resolved; error.value = ''
-      timer = setTimeout(() => { void refresh() }, Math.max(1000, capability.expiresAt - Date.now() - 15000))
+      renewAt = capability.expiresAt - 15000
+      scheduleRenewal()
     } catch (cause) { if (!disposed && current === revision && !request.signal.aborted) error.value = deadline.aborted ? '播放授权续期超时，请重试' : cause instanceof Error ? cause.message : '媒体暂时无法读取' }
   }
-  watch(source, () => { sourceOwner = isRuntimeResultPath(source()) ? owner() : null; url.value = ''; error.value = ''; void refresh() }, { immediate: true, flush: 'sync' })
+  watch(source, path => {
+    // Pin ownership when the result arrives, never when a later scroll reveals it.
+    stopRenewal()
+    sourceOwner = isRuntimeResultPath(path) ? owner() : null
+    renewAt = 0; url.value = ''; error.value = ''
+    void refresh()
+  }, { immediate: true, flush: 'sync' })
+  watch(needed, visible => {
+    if (!visible) { stopRenewal(); return }
+    if (disposed || !active || error.value || failed()) return
+    // Reuse the current, unexpired capability and native playback position.
+    if (!url.value || (isRuntimeResultPath(source()) && renewAt <= Date.now())) void refresh()
+    else if (isRuntimeResultPath(source())) scheduleRenewal()
+  }, { flush: 'sync' })
   // The source watcher owns the first lookup; the subscription renews on later identity changes.
   let runtimeIdentity: string | undefined
   const unsubscribe = onDesktopRuntime(state => {
@@ -74,7 +93,10 @@ function useTaskMediaSource(source: () => string) {
     if (!isRuntimeResultPath(source())) return
     if (!checkOwner()) return
     if (state.connection !== 'ready') { stopRenewal(); return }
-    if (previous !== undefined && identity !== previous) void refresh()
+    if (previous !== undefined && identity !== previous) {
+      renewAt = 0; error.value = ''
+      void refresh()
+    }
   })
   // KeepAlive preserves the clip and playback position, not background renewal.
   onDeactivated(() => { active = false; stopRenewal() })
@@ -97,6 +119,8 @@ const props = withDefaults(defineProps<{
   kind?: 'audio' | 'video'
   /** 可访问名称，例如「生成的视频成片」「AI 声线试听」 */
   label: string
+  /** Batch previews reserve their frame but only read media on demand. */
+  deferredPreviewRatio?: number
   poster?: string
   /** 可选字幕轨；生成结果存在字幕文件时传入。 */
   captionsSrc?: string
@@ -107,7 +131,10 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ play: [] }>()
 const container = ref<HTMLElement | null>(null)
 const media = ref<HTMLMediaElement | null>(null)
-const taskMedia = useTaskMediaSource(() => props.src)
+const { visible: previewVisible, fullscreen } = useMediaPreviewDemand(container, !!props.deferredPreviewRatio)
+const playing = ref(false), pendingPlay = ref(false), failed = ref(false)
+const needed = computed(() => previewVisible.value || playing.value || pendingPlay.value || fullscreen.value)
+const taskMedia = useTaskMediaSource(() => props.src, () => needed.value, () => failed.value)
 const mediaSource = taskMedia.url
 const mediaError = taskMedia.error
 let resumeAt: number | null = null
@@ -125,12 +152,17 @@ watch(mediaSource, (_next, previous) => {
     resumePlaying = !media.value.paused
   }
 }, { flush: 'sync' })
-const playing = ref(false)
 const muted = ref(false)
 const duration = ref(0)
 const currentTime = ref(0)
-const fullscreen = ref(false)
-const failed = ref(false)
+const playActive = computed(() => playing.value || pendingPlay.value)
+// The native video measures its intrinsic ratio inside the 1px frame border.
+const frameStyle = computed(() => !props.deferredPreviewRatio || duration.value || fullscreen.value ? undefined : {
+  boxSizing: 'content-box' as const, width: 'calc(100% - 2px)', maxHeight: 'calc(var(--media-max-height, 60vh) - 2px)',
+  aspectRatio: props.deferredPreviewRatio,
+})
+watch(previewVisible, visible => { if (!visible) pendingPlay.value = false })
+watch(mediaError, message => { if (message) pendingPlay.value = false })
 
 const progressPercent = computed(() =>
   duration.value > 0 ? Math.min(100, Math.max(0, (currentTime.value / duration.value) * 100)) : 0)
@@ -143,7 +175,18 @@ function formatTime(seconds: number): string {
 }
 
 async function togglePlay() {
+  if (!viewActive) return
+  if (pendingPlay.value) { pendingPlay.value = false; return }
   const element = media.value
+  if (props.deferredPreviewRatio && !mediaSource.value && mediaError.value) {
+    await reloadMedia()
+    return
+  }
+  if (props.deferredPreviewRatio && (!mediaSource.value || !element?.getAttribute('src'))) {
+    // A click/Enter may precede the visibility observer or authorization reply.
+    pendingPlay.value = true
+    return
+  }
   if (!element) return
   // User input after a URL renewal supersedes the captured playback intent.
   resumePlaying = false
@@ -181,15 +224,14 @@ async function toggleFullscreen() {
   } catch { /* 浏览器拒绝全屏（权限或用户手势）时保持内嵌播放 */ }
 }
 
-function syncFullscreen() { fullscreen.value = document.fullscreenElement === container.value }
-
 function onLoadedMetadata() {
   const element = media.value
   if (!element) return
   failed.value = false
   duration.value = Number.isFinite(element.duration) ? element.duration : 0
   if (resumeAt !== null) { element.currentTime = resumeAt; resumeAt = null }
-  if (resumePlaying) { resumePlaying = false; void element.play().catch(() => {}) }
+  if (pendingPlay.value) { pendingPlay.value = false; if (element.paused) void togglePlay() }
+  else if (resumePlaying) { resumePlaying = false; void element.play().catch(() => {}) }
 }
 
 function onTimeUpdate() {
@@ -209,7 +251,7 @@ async function reloadMedia() {
   try {
     await taskMedia.refresh()
     await nextTick()
-    if (revision !== reloadRevision || source !== props.src || element !== media.value || mediaError.value) return
+    if (!needed.value || revision !== reloadRevision || source !== props.src || element !== media.value || mediaError.value) return
     // A renewed capability changes src itself; ordinary URLs need an explicit reload.
     if (mediaSource.value === previousUrl) {
       resumeAt = element.currentTime || 0
@@ -221,7 +263,9 @@ async function reloadMedia() {
 
 function onMediaError() {
   if (!viewActive) return
+  pendingPlay.value = false
   failed.value = true
+  if (!needed.value) return
   // Broken media can emit metadata before failing again; only changing clips
   // resets automatic recovery, not a new capability URL or playback event.
   if (isRuntimeResultPath(props.src) && !automaticRecoveryAttempted) {
@@ -233,7 +277,7 @@ function onMediaError() {
 // 换片（重新生成 / 换镜头）时把整条状态复位，避免沿用上一条的进度与错误。
 watch(() => props.src, () => {
   reloadRevision++; reloading.value = false; automaticRecoveryAttempted = false
-  resumeAt = null; resumePlaying = false
+  resumeAt = null; resumePlaying = false; pendingPlay.value = false
   playing.value = false
   currentTime.value = 0
   duration.value = 0
@@ -241,6 +285,7 @@ watch(() => props.src, () => {
 })
 
 function pause() {
+  pendingPlay.value = false
   playRevision++
   resumePlaying = false
   playing.value = false
@@ -252,18 +297,19 @@ defineExpose({ pause })
 onBeforeUnmount(() => {
   playRevision++
   reloadRevision++
-  document.removeEventListener('fullscreenchange', syncFullscreen)
   // Removing the DOM node alone can leave an in-flight media response or decoder alive.
   const element = media.value
   if (element) { element.pause(); element.removeAttribute('src'); element.load() }
 })
-onMounted(() => { document.addEventListener('fullscreenchange', syncFullscreen) })
 </script>
 
 <template>
   <figure ref="container" class="studio-media" :data-kind="kind">
+    <div v-if="kind === 'video' && !needed && !mediaSource" class="studio-media-frame"
+      :style="frameStyle" aria-hidden="true" @click="togglePlay" />
     <video
-      v-if="kind === 'video'"
+      v-else-if="kind === 'video'"
+      :style="frameStyle"
       ref="media"
       class="studio-media-frame"
       :src="mediaSource || undefined"
@@ -299,7 +345,7 @@ onMounted(() => { document.addEventListener('fullscreenchange', syncFullscreen) 
     ></audio>
 
     <div class="studio-media-bar" data-fluid-glass="regular" data-liquid-only v-glass-optics>
-      <button type="button" class="studio-media-btn" :data-active="playing" :aria-label="playing ? `暂停${label}` : `播放${label}`" @click="togglePlay">
+      <button type="button" class="studio-media-btn" :data-active="playActive" :aria-busy="pendingPlay || undefined" :aria-label="pendingPlay ? `取消播放${label}` : playing ? `暂停${label}` : `播放${label}`" @click="togglePlay">
         <ArchiveIcon name="play" />
         <ArchiveIcon name="pause" />
       </button>

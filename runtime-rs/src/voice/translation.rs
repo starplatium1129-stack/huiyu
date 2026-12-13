@@ -19,7 +19,7 @@ use std::{
     time::Duration,
 };
 use tokio::{
-    io::{AsyncReadExt, AsyncWriteExt},
+    io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader},
     process::Command,
     sync::watch,
     time::Instant as Deadline,
@@ -98,13 +98,18 @@ impl Translation {
     }
     pub async fn status(&self, fresh: bool) -> Value {
         let ready = self.ping_observed(fresh).await;
-        let managed = self
-            .managed
+        let managed = matches!(self.managed_alive(), Ok(Some(true)));
+        json!({"ready": ready, "managed": managed, "queue": self.queue.status(), "cached": self.cache.lock().unwrap().len()})
+    }
+    // None means no managed process. Keep ownership of a dead worker until
+    // the watchdog or the next request has had a chance to replace it.
+    fn managed_alive(&self) -> Result<Option<bool>> {
+        self.managed
             .lock()
             .unwrap()
             .as_ref()
-            .is_some_and(|child| child.exited().is_ok_and(|exit| exit.is_none()));
-        json!({"ready": ready, "managed": managed, "queue": self.queue.status(), "cached": self.cache.lock().unwrap().len()})
+            .map(|child| child.exited().map(|exit| exit.is_none()))
+            .transpose()
     }
     pub fn owned(&self) -> bool {
         self.managed.lock().unwrap().is_some()
@@ -167,13 +172,14 @@ impl Translation {
 
     pub async fn prepare(self: &Arc<Self>, deadline: Deadline) -> Result<()> {
         let permit = self.enter(deadline).await?;
-        self.prepare_server(deadline, &permit).await
+        self.prepare_server(deadline, &permit, true).await
     }
 
     async fn prepare_server(
         self: &Arc<Self>,
         deadline: Deadline,
         permit: &Arc<Permit>,
+        verify: bool,
     ) -> Result<()> {
         if self.cancel.is_cancelled() {
             return Err(cancelled());
@@ -182,7 +188,16 @@ impl Translation {
         if self.owned() && !crate::control::voice_memory_headroom() {
             self.retire_native(permit).await?;
         }
-        if self.ready.load(Ordering::Relaxed) {
+        // An old success cannot keep a dead worker "ready". Do not add a
+        // health request to every translation, but explicit preparation (also
+        // used by the watchdog) must detect an unresponsive live process.
+        if self.ready.load(Ordering::Relaxed)
+            && self.managed_alive()? != Some(false)
+            && (!verify
+                || tokio::time::timeout_at(deadline, self.ping())
+                    .await
+                    .map_err(|_| translation_timeout())?)
+        {
             return Ok(());
         }
         let mut receiver = {
@@ -225,6 +240,9 @@ impl Translation {
         if !crate::control::voice_memory_headroom() {
             self.retire_native(permit).await?;
         }
+        if self.managed_alive()? == Some(false) {
+            self.stop_managed().await?;
+        }
         if tokio::time::timeout_at(deadline, self.ping())
             .await
             .map_err(|_| translation_timeout())?
@@ -252,6 +270,8 @@ impl Translation {
                 &settings.translation_port.to_string(),
             ])
             .env("PYTHONUTF8", "1")
+            .env("HUIYU_TRANSLATION_WAKE", "1")
+            .stdout(Stdio::piped())
             .env(
                 "AICS_TRANSLATE_PORT",
                 settings.translation_port.to_string(),
@@ -265,26 +285,54 @@ impl Translation {
                 .open(&settings.log)
                 .ok()
         });
-        if let Some(log) = log {
-            command.stderr(log.try_clone()?).stdout(log);
+        if let Some(log) = &log {
+            command.stderr(log.try_clone()?);
         } else {
-            command.stdout(Stdio::null()).stderr(Stdio::null());
+            command.stderr(Stdio::null());
         }
         remaining(deadline, Duration::MAX, translation_timeout)?;
-        *self.managed.lock().unwrap() = Some(
-            self.processes
-                .spawn(&mut command)
-                .map_err(translation_process_error)?,
-        );
+        let child = self
+            .processes
+            .spawn(&mut command)
+            .map_err(translation_process_error)?;
+        let wake = Arc::new(tokio::sync::Notify::new());
+        if let (Some(stdout), _) = child.take_output() {
+            let started = wake.clone();
+            let cancel = self.cancel.clone();
+            self.tasks.spawn(async move {
+                let drain = async {
+                    // Bound even unterminated dependency diagnostics. A marker
+                    // or EOF only prompts a probe, never certifies readiness.
+                    let mut reader = BufReader::new(stdout);
+                    let mut log = log.map(tokio::fs::File::from_std);
+                    let mut line = Vec::new();
+                    loop {
+                        line.clear();
+                        match (&mut reader).take(8192).read_until(b'\n', &mut line).await {
+                            Ok(0) | Err(_) => break,
+                            Ok(_) => {}
+                        }
+                        if line.trim_ascii_end() == b"huiyu-translation-ready" {
+                            started.notify_one();
+                        }
+                        if let Some(file) = &mut log {
+                            let _ = file.write_all(&line).await;
+                        }
+                    }
+                    started.notify_one();
+                };
+                tokio::select! { _ = cancel.cancelled() => {}, _ = drain => {} }
+            });
+        }
+        *self.managed.lock().unwrap() = Some(child);
         let wait = async {
             loop {
-                if self
-                    .managed
-                    .lock()
-                    .unwrap()
-                    .as_ref()
-                    .is_none_or(|child| child.exited().ok().flatten().is_some())
-                {
+                // Older scripts do not signal; keep their periodic fallback.
+                tokio::select! {
+                    _ = wake.notified() => {},
+                    _ = tokio::time::sleep(Duration::from_secs(1)) => {},
+                }
+                if self.managed_alive()? != Some(true) {
                     return Err(ApiError::new(
                         503,
                         "TRANSLATION_UNAVAILABLE",
@@ -294,7 +342,6 @@ impl Translation {
                 if self.ping().await {
                     return Ok(());
                 }
-                tokio::time::sleep(Duration::from_secs(1)).await;
             }
         };
         let result = tokio::select! { result = tokio::time::timeout_at(deadline, wait) => result.unwrap_or_else(|_| Err(ApiError::new(503, "TRANSLATION_TIMEOUT", "翻译常驻服务启动超时"))), _ = self.cancel.cancelled() => Err(cancelled()) };
@@ -330,7 +377,7 @@ impl Translation {
         }
         let settings = self.current_settings();
         let current = async {
-            self.prepare_server(deadline, &permit).await?;
+            self.prepare_server(deadline, &permit, false).await?;
             let (status, value) = self
                 .transport
                 .json(
@@ -410,7 +457,7 @@ impl Translation {
             .stderr(Stdio::piped());
         // Keep serial admission and its queue slot until the child is reaped,
         // even when the caller's deadline drops this future during cleanup.
-        let child = self
+        let mut child = self
             .processes
             .spawn_with_permit(&mut command, permit.serial.clone(), Some(permit))
             .map_err(translation_process_error)?;
@@ -439,17 +486,9 @@ impl Translation {
                 }
                 Ok::<_, std::io::Error>(bytes)
             };
-            let wait = async {
-                loop {
-                    if let Some(success) = child.exited()? {
-                        return Ok::<_, ApiError>(success);
-                    }
-                    tokio::time::sleep(Duration::from_millis(50)).await;
-                }
-            };
-            let (output, _errors, status) = tokio::join!(stdout, stderr, wait);
+            let (output, _errors, status) = tokio::join!(stdout, stderr, child.wait_status());
             let output = output?;
-            if !status? || output.len() > 65536 {
+            if !status?.success() || output.len() > 65536 {
                 return Err(ApiError::new(503, "TRANSLATION_FAILED", "本地日语翻译失败"));
             }
             let result: Value = serde_json::from_slice(&output)?;

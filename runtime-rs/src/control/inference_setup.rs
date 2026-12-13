@@ -243,7 +243,7 @@ impl ControlService {
         if cancel.is_cancelled() {
             return Err(cancelled());
         }
-        let process = self
+        let mut process = self
             .processes
             .spawn_with_permit(command, permit, keep_alive)?;
         let (stdout, stderr) = process.take_output();
@@ -256,12 +256,7 @@ impl ControlService {
                     }
                 })
             )?;
-            let success = loop {
-                if let Some(success) = process.exited()? {
-                    break success;
-                }
-                tokio::time::sleep(Duration::from_millis(20)).await;
-            };
+            let success = process.wait_status().await?.success();
             let value = serde_json::from_slice::<Value>(&out);
             if !success || value.as_ref().is_ok_and(|v| v["ok"] == false) {
                 let detail = value

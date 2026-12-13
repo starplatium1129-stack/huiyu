@@ -27,7 +27,7 @@ impl ExecutionHooks for Hooks {
     }
     fn observation_changed(&self) {
         if let Some(runtime) = self.runtime.upgrade() {
-            runtime.notify_task_event(&self.id);
+            runtime.notify_task_event(&self.storage, &self.id);
             runtime.monitor_changed(
                 self.storage.clone(),
                 self.principal.clone(),
@@ -37,7 +37,7 @@ impl ExecutionHooks for Hooks {
     }
     fn progress_changed(&self) {
         if let Some(runtime) = self.runtime.upgrade() {
-            runtime.notify_task_event(&self.id);
+            runtime.notify_task_event(&self.storage, &self.id);
         }
     }
     fn checkpoint(&self, value: Value) -> BoxFuture<'_, Result<()>> {

@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import { isWindowVisible, observeWindowVisibility } from '@/platform/windowVisibility'
 
 export type AsyncPanelLoader<T extends Component = Component> = () => Promise<{ default: T }>
 
@@ -10,10 +11,14 @@ const resolvedModulesByKey = new Map<string, { default: Component }>()
 const inflightByKey = new Map<string, Promise<{ default: Component }>>()
 const invokingKeys = new Set<string>()
 
-export function canPrewarmChunks(): boolean {
+function connectionAllowsPrewarm(): boolean {
   if (typeof navigator === 'undefined') return false
   const connection = (navigator as Navigator & { connection?: NetworkHint }).connection
   return !connection?.saveData && !/^(slow-)?2g$/.test(connection?.effectiveType ?? '')
+}
+
+export function canPrewarmChunks(): boolean {
+  return connectionAllowsPrewarm() && isWindowVisible()
 }
 
 function peekModule<T extends Component = Component>(loader: AsyncPanelLoader<T>, key?: string): { default: T } | null {
@@ -85,35 +90,51 @@ export function prefetchAsyncPanel(loader: AsyncPanelLoader, key?: string): void
 
 /** Run lightweight prewarm tasks one-by-one during browser idle slices so they never compete with input or paint. */
 export function scheduleIdlePrewarm(tasks: ReadonlyArray<() => void>, initialDelayMs = 260, stepDelayMs = 90): () => void {
-  if (typeof window === 'undefined' || !tasks.length || !canPrewarmChunks()) return () => {}
+  if (typeof window === 'undefined' || !tasks.length || !connectionAllowsPrewarm()) return () => {}
   let index = 0
+  let visible = false
   let cancelled = false
+  let due = performance.now() + initialDelayMs
   let timer: ReturnType<typeof setTimeout> | undefined
   let idleId: number | undefined
+  let stopVisibility: (() => void) | undefined
 
-  const scheduleNext = (delay: number) => {
-    if (cancelled || index >= tasks.length) return
+  function clearPending() {
+    if (timer !== undefined) clearTimeout(timer)
+    if (idleId !== undefined) window.cancelIdleCallback(idleId)
+    timer = idleId = undefined
+  }
+  function stop() {
+    cancelled = true
+    clearPending()
+    stopVisibility?.()
+    stopVisibility = undefined
+  }
+  function run() {
+    idleId = undefined
+    if (cancelled || !visible || document.hidden) return
+    try { tasks[index++]?.() } catch { /* Prefetch errors stay silent until explicitly opened. */ }
+    if (index >= tasks.length) { stop(); return }
+    due = performance.now() + stepDelayMs
+    scheduleNext()
+  }
+  function scheduleNext() {
+    if (cancelled || !visible) return
     timer = setTimeout(() => {
       timer = undefined
-      if (cancelled || document.hidden) return
-      const run = () => {
-        idleId = undefined
-        if (cancelled || document.hidden || index >= tasks.length) return
-        try { tasks[index++]?.() } catch { /* Prefetch errors stay silent until explicitly opened. */ }
-        scheduleNext(stepDelayMs)
-      }
-      if ('requestIdleCallback' in window) {
+      if (cancelled || !visible || document.hidden) return
+      if (typeof window.requestIdleCallback === 'function' && typeof window.cancelIdleCallback === 'function') {
         idleId = window.requestIdleCallback(run, { timeout: 1200 })
-      } else {
-        run()
-      }
-    }, delay)
+      } else run()
+    }, Math.max(0, due - performance.now()))
   }
 
-  scheduleNext(initialDelayMs)
-  return () => {
-    cancelled = true
-    if (timer !== undefined) clearTimeout(timer)
-    if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
-  }
+  // WebView2 can stay document-visible in the tray. Pause both scheduling
+  // stages; returning to the window resumes without replaying completed work.
+  stopVisibility = observeWindowVisibility(shown => {
+    visible = shown
+    if (shown) scheduleNext()
+    else clearPending()
+  })
+  return stop
 }

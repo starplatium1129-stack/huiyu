@@ -10,7 +10,8 @@
       </button>
       <button type="button" class="char-source-btn"
         :aria-pressed="pb.isPopular"
-        :aria-busy="popularSourceLoading || undefined"
+        :aria-busy="popularSourceState === 'loading' || undefined"
+        :aria-disabled="popularSourceState === 'loading' || undefined"
         @pointerenter="warmPopularSource"
         @focus="warmPopularSource"
         @click="$emit('selectSource', 'popular')">
@@ -24,6 +25,11 @@
       </button>
     </div>
 
+    <p v-if="popularSourceState !== 'idle'" class="tw:text-secondary tw:text-body-sm" role="status">
+      <template v-if="popularSourceState === 'loading'">正在读取热门角色…</template>
+      <template v-else-if="popularSourceState === 'failed'">读取失败。再次选择「热门角色」可重试。</template>
+      <template v-else>暂无可选的热门角色，已保留当前创作。</template>
+    </p>
     <div v-if="pb.isUnbound" class="character-source-content">
       <p class="tw:text-secondary tw:text-body-sm">自由创作，不绑定角色。</p>
     </div>
@@ -78,7 +84,7 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import neneShelfPortrait from '@/assets/illustrations/nene-portrait-384.webp'
 import natsumeShelfPortrait from '@/assets/illustrations/natsume-portrait-384.webp'
 import { characterArtEntry } from '@/platform/characterArtState'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CharacterPortrait from '@/components/library/CharacterPortrait.vue'
@@ -86,13 +92,13 @@ import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 const loadPopularCharacterPicker = () => import('@/components/popular/PopularCharacterPicker.vue')
 import type { PopularCharacter } from '@/utils/popularContent'
 
-defineProps<{
+const props = defineProps<{
   engine: string
   canvasSize: string
   sizeManuallySet: boolean
   customMossLayout: boolean
   currentTraits: Array<{ tag: string; label: string }>
-  popularSourceLoading?: boolean
+  popularSourceState: 'idle' | 'loading' | 'failed' | 'empty'
 }>()
 
 const emit = defineEmits<{
@@ -103,30 +109,17 @@ const emit = defineEmits<{
 
 const pb = usePromptBuilderStore()
 let popularWarmed = false
-let warmTimer: ReturnType<typeof setTimeout> | undefined
-let warmIdle: number | undefined
 
+// A studio scene needs neither the full catalog nor the picker until intent.
 function warmPopularSource() {
-  if (popularWarmed) return
+  if (popularWarmed || props.popularSourceState !== 'idle') return
   popularWarmed = true
-  if (!pb.popularCharacters.length) void pb.loadPopularCatalog().catch(() => { popularWarmed = false })
-  void loadPopularCharacterPicker().catch(() => {})
+  void Promise.all([pb.loadPopularCatalog(), loadPopularCharacterPicker()])
+    .catch(() => { popularWarmed = false })
 }
 
-onMounted(() => {
-  if (typeof window.requestIdleCallback === 'function') {
-    warmIdle = window.requestIdleCallback(() => warmPopularSource(), { timeout: 1200 })
-  } else {
-    warmTimer = setTimeout(warmPopularSource, 250)
-  }
-})
-
-onBeforeUnmount(() => {
-  if (warmIdle !== undefined && typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(warmIdle)
-  if (warmTimer !== undefined) clearTimeout(warmTimer)
-})
-
 function selectStudioCharacter(id: typeof charOptions[number]['id']) {
+  if (props.popularSourceState !== 'idle') emit('selectSource', 'studio')
   const slot = pb.cast.findIndex(member => member.source === 'studio' && member.characterId === id)
   if (slot >= 0) pb.selectCastLead(slot)
   else pb.setChar(id)

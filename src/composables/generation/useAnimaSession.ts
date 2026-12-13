@@ -589,6 +589,8 @@ export function useAnimaSession(options: AnimaSessionOptions) {
 
   return {
     state,
+    // Status discovery also saves defaults; only the pre-discovery record belongs to a prior visit.
+    hadSavedSettings: savedSettings !== null,
     getSettingsRevision,
     modelId,
     patchState,

@@ -2,7 +2,16 @@
   <Teleport to="body">
     <dialog ref="dialog" class="appearance-dialog" data-fluid-glass="regular" data-liquid-only v-glass-optics aria-labelledby="appearance-title" @close="onClosed" @cancel.prevent="close()" @click="backdropClose">
       <header class="appearance-heading">
-        <div><h2 id="appearance-title">{{ section === 'keyboard' ? '键盘快捷键' : '外观与动态效果' }}</h2><p v-if="section === 'appearance'" class="appearance-save-note">自动保存</p></div>
+        <div>
+          <h2 id="appearance-title">{{ section === 'keyboard' ? '键盘快捷键' : '外观与动态效果' }}</h2>
+          <template v-if="section === 'appearance'">
+            <p class="appearance-save-note" role="status">{{ saveNotes[saveState] }}</p>
+            <div v-if="saveState === 'failed' || saveState === 'unconfirmed'" class="tw:flex tw:flex-wrap tw:gap-s-2 tw:mt-s-2">
+              <button type="button" class="btn btn-ghost btn-sm" @click="resolveSave('retry')">重试保存</button>
+              <button v-if="saveState === 'failed'" type="button" class="btn btn-ghost btn-sm" @click="resolveSave('discard')">放弃外观更改</button>
+            </div>
+          </template>
+        </div>
         <button class="btn btn-quiet btn-icon appearance-close" type="button" aria-label="关闭" autofocus @click="close()"><ArchiveIcon name="close" /></button>
       </header>
       <div ref="content" class="appearance-content" :tabindex="section === 'keyboard' ? 0 : -1" role="region" :aria-label="section === 'keyboard' ? '快捷键列表' : '外观设置'" :aria-busy="!!request && !panel && !failed">
@@ -22,7 +31,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch, type Component, type ShallowRef } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
-import { appearanceFocusOrigin, desktopShortcutAllowed } from '@/composables/useDesktopInteraction'
+import { appearanceFocusOrigin, appearanceWriter, desktopShortcutAllowed } from '@/composables/useDesktopInteraction'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import '@/assets/css/appearance-preferences.css'
@@ -34,6 +43,8 @@ let panelDownload: Promise<{ default: Component }> | null = null, disposed = fal
 const request = shallowRef<AppearanceRequest>()
 const section = computed(() => request.value?.section ?? 'appearance')
 const failed = ref(false), retried = ref(false)
+const saveState = appearanceWriter.state
+const saveNotes = { idle: '自动保存', saving: '正在保存外观…', saved: '外观已保存', failed: '外观未保存，可重试或放弃更改。', unconfirmed: '外观保存尚未确认，请保持窗口打开并重试。' }
 const dialog = ref<HTMLDialogElement | null>(null), content = ref<HTMLElement | null>(null)
 const route = useRoute()
 let opening = 0
@@ -68,6 +79,13 @@ async function loadPanel() {
     if (!disposed) panel.value = loaded.default
   } catch { if (!disposed) failed.value = true }
   finally { panelDownload = null }
+}
+async function resolveSave(action: 'retry' | 'discard') {
+  appearanceWriter[action]()
+  await nextTick()
+  // Retry and discard can remove the focused recovery controls.
+  if (dialog.value?.open && document.activeElement === document.body)
+    dialog.value.querySelector<HTMLButtonElement>('.appearance-close')?.focus({ preventScroll: true })
 }
 function retry() {
   if (disposed || !request.value || !failed.value || panelDownload) return

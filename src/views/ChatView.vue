@@ -273,7 +273,7 @@
 
 <script setup lang="ts">
 import { supportsRoomTools } from '@/config/chatApi'
-import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
+import { StudioSlider, ToggleSwitch } from '@/components/chatSettingsControls'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import ConversationComposer from '@/components/ConversationComposer.vue'
 import ChatMessageText from '@/components/ChatMessageText.vue'
@@ -300,7 +300,6 @@ import { companionChatAvatars } from '@/config/companionChatAvatars'
 import { characterArtEntry } from '@/platform/characterArtState'
 import { resolveCompanionAvatar } from '@/utils/companionRegistry'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import StudioSlider from '@/components/ui/StudioSlider.vue'
 import { useChatSpeechInteraction } from '@/composables/chat/useChatSpeechInteraction'
 import { copyText } from '@/utils/clipboard'
 import { buildChatExtraPayload, useChatAutoSummary } from '@/composables/chat/useChatAutoSummary'

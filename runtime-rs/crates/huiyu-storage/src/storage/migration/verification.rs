@@ -145,6 +145,8 @@ pub(in crate::storage) fn start(
         c.writer()?;
         c.owner()?.check()?;
         let id = string(command, "migrationId")?;
+        // Verification reloads the original envelope and rechecks it at commit.
+        c.migration_records = None;
         let current = session(c, id, principal)?;
         if current.state != "importing" {
             return Ok(None);

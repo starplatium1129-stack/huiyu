@@ -238,6 +238,9 @@ pub struct TaskSummary {
     pub parent_batch_id: Option<String>,
     pub step_index: Option<u64>,
     pub source_batch_id: Option<String>,
+    // Only the recovery hint crosses the summary boundary, never the protected recipe.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub native_manual_resume: Option<bool>,
     pub can_concat: bool,
     pub retry_of_task_id: Option<String>,
     pub retry_task_id: Option<String>,

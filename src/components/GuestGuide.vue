@@ -1,35 +1,34 @@
 <template>
   <StudioDialog
-    v-if="presented"
-    v-model:open="visible"
+    v-if="phase !== 'unseen'"
+    :open="phase === 'open'"
     title="欢迎来到绘遇"
     size="md"
     close-label="关闭使用引导"
-    :described-by="isLocalHost ? undefined : descriptionId"
+    :described-by="isLocalHost || phase === 'closed' ? undefined : descriptionId"
     borderless-header
     dialog-class="guest-guide-dialog"
+    @update:open="!$event && dismiss()"
     @close="onDialogClose"
   >
-    <div class="guest-guide-body">
+    <div v-if="phase !== 'closed'" ref="guideBody" class="guest-guide-body">
       <nav class="guest-guide-destinations" aria-label="开始创作">
         <CreationDestinations @navigate="dismiss" />
       </nav>
       <p v-if="!isLocalHost" :id="descriptionId" class="guest-guide-note">生成任务在分享者的电脑上执行。</p>
     </div>
 
-    <template #footer>
-      <div class="guest-guide-actions">
+    <template v-if="phase !== 'closed'" #footer>
+      <div class="guest-guide-actions" @focusin.once="resetDestinations">
         <RouterLink class="btn btn-quiet" to="/guide" @click="dismiss"><span class="studio-control-label">使用指南</span></RouterLink>
         <button
           v-if="isLocalHost"
-          ref="setupButton"
           class="btn btn-primary"
           type="button"
           autofocus
           @click="beginSetup"
         >配置绘图</button>
         <button
-          ref="dismissButton"
           class="btn"
           :class="isLocalHost ? 'btn-ghost' : 'btn-primary'"
           type="button"
@@ -64,18 +63,24 @@ const descriptionId = useId()
 const shouldShow = forcedGuest || (isLocalHost && !settingsRepository.get(GUEST_GUIDE_DISMISSED_SETTING))
 const StudioDialog = defineAsyncComponent(() => import('@/components/ui/StudioDialog.vue'))
 const CreationDestinations = defineAsyncComponent(() => import('@/components/home/CreationDestinations.vue'))
-const presented = ref(false)
-const visible = ref(false)
-const dismissButton = ref<HTMLButtonElement | null>(null)
-const setupButton = ref<HTMLButtonElement | null>(null)
+// Keep the shell for reversible exits; its destination cards only live for one visit.
+const phase = ref<'unseen' | 'open' | 'closing' | 'closed'>('unseen')
+const guideBody = ref<HTMLElement>()
 let openOrigin: HTMLElement | null = null
 let firstPaint = 0
 
 function openGuide() {
   cancelAnimationFrame(firstPaint)
+  if (phase.value === 'open') return
   openOrigin = document.activeElement instanceof HTMLElement ? document.activeElement : null
-  presented.value = true
-  visible.value = true
+  phase.value = 'open'
+}
+
+function resetDestinations() {
+  // Native dialogs retain scroll while hidden. Reset only upon initial footer autofocus,
+  // when the scroll area is laid out and before the visitor starts tabbing through cards.
+  const scroller = guideBody.value?.parentElement
+  if (scroller) scroller.scrollTop = 0
 }
 
 function beginSetup() {
@@ -95,30 +100,23 @@ onUnmounted(() => {
   window.removeEventListener('atelier:welcome', openGuide)
 })
 
-function persistDismissal() {
-  settingsRepository.set(GUEST_GUIDE_DISMISSED_SETTING, true)
+function dismiss() {
+  if (phase.value !== 'open') return
+  phase.value = 'closing'
+  // Save once at intent, before a destination can unmount the guide.
+  void settingsRepository.set(GUEST_GUIDE_DISMISSED_SETTING, true)
 }
 
-async function restoreFallbackFocus(origin: HTMLElement | null) {
+async function onDialogClose() {
+  if (phase.value !== 'closing') return
+  const origin = openOrigin
+  openOrigin = null
+  // Native close has released focus and captured the inert exit picture.
+  phase.value = 'closed'
   await nextTick()
-  if (!visible.value && document.activeElement === document.body) {
+  if (phase.value === 'closed' && document.activeElement === document.body) {
     appearanceFocusOrigin(origin)?.focus({ preventScroll: true })
   }
-}
-
-function dismiss() {
-  const origin = openOrigin
-  openOrigin = null
-  persistDismissal()
-  visible.value = false
-  void restoreFallbackFocus(origin)
-}
-
-function onDialogClose() {
-  const origin = openOrigin
-  openOrigin = null
-  persistDismissal()
-  void restoreFallbackFocus(origin)
 }
 </script>
 

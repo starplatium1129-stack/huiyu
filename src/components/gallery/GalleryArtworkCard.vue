@@ -27,7 +27,7 @@
     </template>
     <template v-else>
       <StudioTooltip content="收藏后可在顶部按「收藏」筛选">
-        <StudioFavoriteButton class="artwork-tool" :active="!!item.favorite" :label="`${item.favorite ? '取消收藏' : '收藏'}：${title}`"
+        <StudioFavoriteButton class="artwork-tool" data-card-action="favorite" @keydown.enter="$event.repeat && $event.preventDefault()" :active="!!item.favorite" :label="`${item.favorite ? '取消收藏' : '收藏'}：${title}`"
           :class="{ 'artwork-tool-on': item.favorite }"
           :aria-pressed="!!item.favorite"
           :aria-label="`${item.favorite ? '取消收藏' : '收藏'}：${title}`"
@@ -35,26 +35,26 @@
         </StudioFavoriteButton>
       </StudioTooltip>
       <StudioTooltip v-if="item.engine !== 'manga-screen'" :content="continueTarget.label">
-        <RouterLink class="artwork-tool" :aria-label="`${continueTarget.label}：${title}`" :to="continueTarget.to">
+        <RouterLink class="artwork-tool" data-card-action="continue" :aria-label="`${continueTarget.label}：${title}`" :to="continueTarget.to">
           <ArchiveIcon name="spark" />
         </RouterLink>
       </StudioTooltip>
       <StudioTooltip content="删除作品">
-        <button class="artwork-tool danger" type="button"
+        <button class="artwork-tool danger" type="button" data-card-action="delete"
           :aria-label="`删除作品：${title}`"
           @click="emit('requestDelete')">
           <ArchiveIcon name="trash" />
         </button>
       </StudioTooltip>
       <StudioTooltip v-if="storyOrigin" :content="`返回 ${storyOrigin.title}`">
-        <RouterLink class="artwork-tool" :aria-label="`返回 ${storyOrigin.title}`" :to="storyOriginRoute(storyOrigin)"><ArchiveIcon name="book" /></RouterLink>
+        <RouterLink class="artwork-tool" data-card-action="story" :aria-label="`返回 ${storyOrigin.title}`" :to="storyOriginRoute(storyOrigin)"><ArchiveIcon name="book" /></RouterLink>
       </StudioTooltip>
     </template>
   </div>
   <component
     :is="selectionMode ? 'div' : 'button'"
     ref="artworkButton"
-    class="artwork-button"
+    class="artwork-button" data-card-action="view"
     :type="selectionMode ? undefined : 'button'"
     :aria-label="selectionMode ? undefined : `欣赏作品：${title}`"
     @click="openArtwork"

@@ -91,7 +91,7 @@
           </template>
         </section>
 
-        <AvailableDrawingModels v-if="showAvailableModels" :key="snapshot.active.engine" :provider="snapshot.active.engine" :revision="modelsRevision" @local="openSetupDrawer()" @manage="openSetupDrawer()" />
+        <AvailableDrawingModels v-if="showAvailableModels" :active="active" :key="snapshot.active.engine" :provider="snapshot.active.engine" :revision="modelsRevision" @local="openSetupDrawer()" @manage="openSetupDrawer()" />
 
         <!-- First-time / video / remote-override setup stays prominent at the top -->
         <div v-if="localPreparationVisited && setupProminent" v-show="showLocalSetup" ref="setupLanding" tabindex="-1">
@@ -415,7 +415,7 @@ import { useInferenceSettings } from '@/composables/useInferenceSettings'
 import { useInferenceSetup } from '@/composables/useInferenceSetup'
 
 const { isLocal, draft, snapshot, diagnostics, discovery, adoptionChanges, adopt, adoptPython, canAdoptPython, loading, saving, error, notice, dirty, refresh, save, resetDraft, probe, probing, probeError, diagnose } = useInferenceSettings()
-const props = defineProps<{ blocked: boolean; settingsRevision: number }>()
+const props = defineProps<{ active: boolean; blocked: boolean; settingsRevision: number }>()
 const route = useRoute()
 const videoSetupRequested = computed(() => route.query.videoSetup === '1')
 const requestedModel = computed(() => typeof route.query.model === 'string' ? route.query.model : '')

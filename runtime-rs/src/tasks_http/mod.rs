@@ -226,6 +226,25 @@ fn invalid_record() -> ApiError {
     ApiError::new(503, "TASK_INVALID", "Task storage record is invalid")
 }
 
+// A parked image deliberately has no worker. Only recovery's explicit marker
+// distinguishes this state from a dispatcher interrupted during shutdown.
+// This is a display hint; resume still checks the full record, inputs and GPU fence.
+fn parked_image(task: &Value) -> bool {
+    task["recoveryState"] == "interrupted"
+        && task["errorCode"] == "TASK_AWAITING_RESUME"
+        && task.get("metadata").unwrap_or(task)["nativeManualResume"] == true
+        && task["provider"] == "native"
+        && matches!(task["kind"].as_str(), Some("anima" | "creative" | "qwen" | "keyframe" | "moss" | "manga" | "lineart"))
+        && task["status"] == "queued"
+        && task["upstreamSettled"] == false
+        && task["submissionIntentAt"].is_null()
+        && task["submissionObservedAt"].is_null()
+        && task["cancelRequestedAt"].is_null()
+        && task["upstreamId"].is_null()
+        && task["resultState"] == "none"
+        && task["resultRefs"].as_array().is_some_and(Vec::is_empty)
+}
+
 fn project_task(
     task: &mut Value,
     session: &Session,
@@ -244,8 +263,11 @@ fn project_task(
     {
         // A persisted running status is not evidence of execution in this process.
         // Projection is read-only: no reconciliation, cancellation or resubmission.
-        task["recoveryState"] = json!("unknown");
         task["executionAvailable"] = json!(false);
+        if state.tasks.is_some() && parked_image(task) {
+            return Ok(());
+        }
+        task["recoveryState"] = json!("unknown");
         if task["errorCode"].is_null() {
             task["errorCode"] = json!("TASK_PROVIDER_NOT_MIGRATED");
         }

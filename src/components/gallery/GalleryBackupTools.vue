@@ -167,8 +167,8 @@ function discard() {
         <div v-if="backup.desktopActive.value && backup.portable.available" class="gallery-backup-group">
           <button type="button" class="btn btn-ghost" :disabled="backup.busy.value" @click="backup.portable.run('export')"><ArchiveIcon name="download" />保存完整备份包…</button>
           <button type="button" class="btn btn-ghost" :disabled="backup.busy.value" @click="backup.portable.run('import')"><ArchiveIcon name="upload" />从完整备份包恢复…</button>
-          <p v-if="backup.portable.progress.value" class="gallery-backup-note" role="status">{{ backup.portable.progress.value }}</p>
-          <button v-if="backup.portable.progress.value" type="button" class="btn btn-ghost" @click="backup.portable.cancel">取消完整备份操作</button>
+          <p v-if="backup.portable.detail.value" class="gallery-backup-note" role="status">{{ backup.portable.detail.value }}</p>
+          <button v-if="backup.portable.progress.value" type="button" class="btn btn-ghost" :disabled="backup.portable.cancelling.value" @click="backup.portable.cancel">取消完整备份操作</button>
           <button v-if="backup.portable.candidate.value" type="button" class="btn btn-primary" :disabled="backup.busy.value" @click="backup.portable.activate">切换到恢复的工作区</button>
         </div>
         <div class="gallery-backup-group">
@@ -258,7 +258,7 @@ function discard() {
 .gallery-backup-group:first-child { padding-top:0; border-top:0; }
 .gallery-backup-group .btn { justify-content:flex-start; }
 .gallery-backup-note {
-  display:flex; align-items:center; gap:var(--s-2); margin:0; padding:var(--s-2) var(--s-3);
+  overflow-wrap:anywhere; display:flex; align-items:center; gap:var(--s-2); margin:0; padding:var(--s-2) var(--s-3);
   border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base);
   color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:var(--lh-body);
 }

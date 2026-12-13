@@ -79,12 +79,27 @@ export function archiveMessages(
 ): ChatArchive {
   if (!Object.hasOwn(archive.archived, characterId)) Object.defineProperty(archive.archived, characterId, { value: [], writable: true, enumerable: true, configurable: true })
   const messages = cloneChatMessages(archive.archived[characterId])
+  // Batch imports and conflict merges otherwise scan the whole growing list
+  // for every row. Index backwards to keep findIndex's first match in old data.
+  let positions: Map<string, number> | undefined
+  if (removed.length > 1) {
+    positions = new Map()
+    for (let i = messages.length - 1; i >= 0; i--) {
+      const key = messageKey(messages[i])
+      if (key) positions.set(key, i)
+    }
+  }
   for (const message of cloneChatMessages(removed)) {
-    const key = messageKey(message), index = key ? messages.findIndex(item => messageKey(item) === key) : -1
-    if (index < 0) messages.push(message)
-    else {
+    const key = messageKey(message)
+    const index = !key ? -1 : positions ? positions.get(key) ?? -1 : messages.findIndex(item => messageKey(item) === key)
+    if (index < 0) {
+      if (key) positions?.set(key, messages.length)
+      messages.push(message)
+    } else {
       const current = messages[index]
       messages[index] = mergeHistories([current], [message], new Map([[chatMessageKey(current), JSON.stringify(current)]]))[0]
+      // A legacy ID shared across roles can change keys when a variant wins.
+      if (positions && (!messages[index] || messageKey(messages[index]) !== key)) positions = undefined
     }
   }
   archive.archived[characterId] = messages.slice(-limit)

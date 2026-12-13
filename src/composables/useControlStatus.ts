@@ -313,11 +313,21 @@ export function useControlStatus({ showToast }: StatusHooks) {
   }
 
   async function pollStatus(force = false) {
-    if (disposed) return
+    // A timer must not abort a user's slower fresh probe and replace it with cached status.
+    if (disposed || (statusRequest && !force)) return
     if (force) serviceChecking.value = true
     statusRequest?.abort()
     const controller = new AbortController()
     statusRequest = controller
+    // Healthy status already includes the operation. Hedge a slow probe and
+    // fall back immediately on failure, without reading hidden log tails twice.
+    const revision = statusRevision
+    let fallback: number | undefined
+    function readOperationIfStale() {
+      fallback = undefined
+      if (statusRequest === controller && pollingVisible && !logsOpen.value && revision === statusRevision) void pollLogs()
+    }
+    if (!force && !logsOpen.value && opBusy.value) fallback = window.setTimeout(readOperationIfStale, 750)
     try {
       const data = await controlApi.getStatus({ fresh: force, signal: controller.signal })
       if (statusRequest !== controller || controller.signal.aborted) return
@@ -332,6 +342,10 @@ export function useControlStatus({ showToast }: StatusHooks) {
         statusError.value = '无法连接本机控制服务'
       }
     } finally {
+      if (fallback !== undefined) {
+        window.clearTimeout(fallback)
+        readOperationIfStale()
+      }
       if (statusRequest === controller) statusRequest = null
     }
   }
@@ -407,7 +421,10 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const polling = usePolling({
     intervalMs: 3000,
     tickTimeoutMs: 10_000,
-    tick: async () => { await Promise.all([pollStatus(), pollLogs()]) },
+    tick: async () => {
+      const readLogsNow = logsOpen.value || !!statusRequest
+      await Promise.all([pollStatus(), readLogsNow && pollLogs()])
+    },
     paused: () => !pollingVisible,
     immediate: true,
   })

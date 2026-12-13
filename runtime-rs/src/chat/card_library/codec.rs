@@ -1,5 +1,5 @@
 use super::super::{Error, Result, persona::CardData};
-use crate::catalog::{Catalog, Options};
+use crate::catalog::{Catalog, Options, Reader};
 use axum::{
     body::Bytes,
     extract::Multipart,
@@ -79,7 +79,7 @@ pub(super) fn not_found() -> Error {
 
 pub(super) fn with_catalog<T>(
     options: Options,
-    reader: Option<&crate::catalog::Reader>,
+    reader: Option<&Reader>,
     f: impl FnOnce(Option<&Catalog>) -> Result<T>,
 ) -> Result<T> {
     if !options.database.exists() && !options.database.with_extension("identity.json").exists() {
@@ -94,13 +94,15 @@ pub(super) fn with_catalog<T>(
     f(Some(&catalog))
 }
 
-pub(super) fn project_catalog(options: Options) -> Result<Option<Catalog>> {
+pub(super) fn project_card(
+    options: Options,
+    reader: &Reader,
+    id: &str,
+) -> Result<Option<Bytes>> {
     if !options.database.exists() && !options.database.with_extension("identity.json").exists() {
         return Ok(None);
     }
-    Catalog::open_existing(options)
-        .map(Some)
-        .map_err(storage_error)
+    reader.chat_card_document(options, id).map_err(storage_error)
 }
 
 pub(super) fn normalize_document(mut source: Value) -> Result<(Value, CardData)> {

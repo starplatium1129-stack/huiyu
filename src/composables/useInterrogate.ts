@@ -10,18 +10,33 @@ export type { InterrogateResult, InterrogateSubjectMode } from '../types/generat
 // request owns it, while separate application roots remain independent.
 const activeRequests = new WeakMap<object, () => void>()
 
-export function useInterrogate(applyResult: (result: InterrogateResult, current: () => boolean) => Promise<void>) {
+/** Capture the destination before opening a picker, reading the clipboard or loading a picture. */
+export interface InterrogateTarget {
+  signal: AbortSignal
+  current(): boolean
+  apply(result: InterrogateResult, current: () => boolean): Promise<{ message: string; review?: string } | void>
+}
+const TARGET_CHANGED = '画室或连接已切换，请重新选择图片'
+
+export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied: () => void) {
   const readiness = useInterrogateReadiness()
   const appContext = getCurrentInstance()?.appContext
   const busy = ref(false)
   const error = ref<string | null>(null)
   const lastResult = ref<InterrogateResult | null>(null)
 
+  const review = ref('')
+  const receipt = ref('')
   const cancelled = ref(false)
+  let releaseTarget: (() => void) | undefined
   let activeController: AbortController | null = null
   let disposed = false, viewActive = true, generation = 0
   function cancel() {
     generation++
+    releaseTarget?.()
+    releaseTarget = undefined
+    lastResult.value = null
+    review.value = ''
     if (!activeController) return
     const controller = activeController
     activeController = null
@@ -41,9 +56,14 @@ export function useInterrogate(applyResult: (result: InterrogateResult, current:
       mode?: InterrogateMode; threshold?: number; assist?: boolean;
       subjectMode?: InterrogateSubjectMode; layout?: boolean
     } = {},
+    pickedTarget?: InterrogateTarget,
   ): Promise<InterrogateResult | null> {
     if (busy.value || disposed || !viewActive) return null
+    const target = pickedTarget ?? capture()
+    if (!target.current() || target.signal.aborted) throw new Error(TARGET_CHANGED)
     if (appContext) activeRequests.get(appContext)?.()
+    releaseTarget?.()
+    review.value = receipt.value = ''
     busy.value = true
     cancelled.value = false
     error.value = null
@@ -52,7 +72,24 @@ export function useInterrogate(applyResult: (result: InterrogateResult, current:
     const token = ++generation
     // Successful applications retain their identity for delayed notices; the
     // next request or cancellation retires it even after controller cleanup.
-    const current = () => !disposed && viewActive && token === generation && !controller.signal.aborted
+    const current = () => !disposed && viewActive && token === generation && !controller.signal.aborted && target.current()
+    // Include pre-POST work (even an unresolved clipboard read) and late
+    // results. A→B→A still retires the original visit; a token renewal does not.
+    const retire = () => {
+      if (token !== generation) return
+      const pending = activeController === controller
+      cancel()
+      if (pending) error.value = TARGET_CHANGED
+    }
+    function checkTarget() {
+      if (activeController !== controller) return false
+      controller.signal.throwIfAborted()
+      if (target.current()) return true
+      retire()
+      return false
+    }
+    target.signal.addEventListener('abort', retire, { once: true })
+    releaseTarget = () => target.signal.removeEventListener('abort', retire)
     let applying = false
     activeController = controller
     if (appContext) activeRequests.set(appContext, cancel)
@@ -67,7 +104,7 @@ export function useInterrogate(applyResult: (result: InterrogateResult, current:
         controller.signal.throwIfAborted()
         throw new Error(readiness.status.value.message)
       }
-      if (activeController !== controller) return null
+      if (!checkTarget()) return null
       let file: File
       // Clipboard permission/loading belongs to the same busy/cancel owner as
       // current-image loading, before any image can reach the POST.
@@ -86,17 +123,17 @@ export function useInterrogate(applyResult: (result: InterrogateResult, current:
         const blob = await response.blob()
         file = new File([blob], 'current_result.png', { type: blob.type || 'image/png' })
       } else file = source
-      if (activeController !== controller) return null
-      controller.signal.throwIfAborted()
+      if (!checkTarget()) return null
       const { interrogateImageFile } = await abortableTask(() => import('../api/interrogateImage.ts'), controller.signal)
-      if (activeController !== controller) return null
-      controller.signal.throwIfAborted()
+      if (!checkTarget()) return null
       const data = await interrogateImageFile(file, controller.signal, mode, threshold, assist, { subjectMode, layout })
-      if (activeController !== controller) return null
-      controller.signal.throwIfAborted()
+      if (!checkTarget()) return null
       applying = true
-      await abortableTask(() => applyResult(data, current), controller.signal)
-      if (!current()) return null
+      const unchanged = await abortableTask(() => target.apply(data, current), controller.signal)
+      if (!checkTarget()) return null
+      if (!unchanged) onDraftApplied()
+      review.value = unchanged?.review ?? ''
+      receipt.value = unchanged?.message ?? '反推结果已送回工作台'
       lastResult.value = data
       return data
     } catch (e: unknown) {
@@ -123,6 +160,6 @@ export function useInterrogate(applyResult: (result: InterrogateResult, current:
     }
   }
 
-  useTrackedTask(() => ({ kind: 'interrogate', title: '图片反推', route: '/prompt-builder', status: busy.value ? 'running' : cancelled.value ? 'cancelled' : error.value ? 'failed' : lastResult.value ? 'succeeded' : 'idle', message: error.value || (busy.value ? '正在反推图片…' : cancelled.value ? '图片反推已取消' : '反推结果已送回工作台') }), { cancel })
-  return { busy, error, lastResult, interrogate, cancel }
+  useTrackedTask(() => ({ kind: 'interrogate', title: '图片反推', route: '/prompt-builder', status: busy.value ? 'running' : cancelled.value ? 'cancelled' : error.value ? 'failed' : lastResult.value ? 'succeeded' : 'idle', message: error.value || (busy.value ? '正在反推图片…' : cancelled.value ? '图片反推已取消' : receipt.value) }), { cancel })
+  return { busy, error, lastResult, review, interrogate, cancel }
 }

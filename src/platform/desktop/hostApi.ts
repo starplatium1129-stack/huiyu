@@ -15,15 +15,32 @@ interface DesktopHostApi {
   }
   window: { getCurrentWindow(): { label: string; startDragging(): Promise<void> } }
 }
+const eventUnavailable = () => Promise.reject(new Error('桌面通知通道不可用'))
+const unavailableEvents: DesktopHostApi['event'] = { listen: eventUnavailable, emit: eventUnavailable }
 export function hostApi(): DesktopHostApi | undefined {
   if (typeof window === 'undefined') return undefined
-  return (window as Window & { __TAURI__?: DesktopHostApi }).__TAURI__
+  const host = (window as Window & { __TAURI__?: DesktopHostApi }).__TAURI__
+  // No event bridge is a failed subscription, not proof that this is a web
+  // window. Keep the real invocation channel and require the same handshake.
+  return host && !host.event ? { core: host.core, window: host.window, event: unavailableEvents } : host
 }
 // Kept private to desktop adapters; application consumers import named capabilities.
 export function invokeHost<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   const host = hostApi()
   return host ? (args === undefined ? host.core.invoke<T>(command) : host.core.invoke<T>(command, args)) : Promise.reject(new Error('桌面能力不可用'))
 }
+/** Subscribe before taking the first snapshot in the normal case. A host that
+ * never acknowledges a listener must not keep the workspace on its skeleton. */
+export async function waitForStartupListeners(registration: Promise<unknown>): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  try {
+    return await Promise.race([
+      registration.then(() => true),
+      new Promise<false>(resolve => { timer = setTimeout(() => resolve(false), 1000) }),
+    ])
+  } finally { clearTimeout(timer) }
+}
+
 let nextId = 0
 const subscriptions = new Map<number, { cancelled: boolean; remove?: () => void }>()
 export function onHostEvent<T>(name: string, listener: (payload: T) => void, scope?: 'current-window'): number {

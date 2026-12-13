@@ -190,36 +190,47 @@ pub(super) fn comfy_files(
     Ok(files)
 }
 
+fn available_custom_styles(root: &Path) -> impl Iterator<Item = (String, String)> + '_ {
+    let dir = root.join("krea2");
+    let entries = plain(&dir)
+        .filter(|meta| meta.is_dir())
+        .and_then(|_| fs::read_dir(dir).ok());
+    entries.into_iter().flatten().filter_map(move |entry| {
+        let name = entry.ok()?.file_name().into_string().ok()?;
+        let id = format!("krea2/{name}");
+        custom_name(&id)?;
+        resolve(root, &id).ok()?;
+        Some((id, name))
+    })
+}
+
+// Status needs the same live file checks as the picker, not its sorted labels and sidecars.
+pub(crate) fn available_count(root: &Path) -> usize {
+    catalog::styles()
+        .as_object()
+        .unwrap()
+        .keys()
+        .filter(|id| resolve(root, id).is_ok())
+        .count()
+        + available_custom_styles(root).count()
+}
+
 pub(crate) fn list(root: &Path) -> Vec<Value> {
     let mut styles: Vec<Value> = catalog::styles().as_object().unwrap().iter().map(|(id, style)| {
         let recommended = style["recommendedStrength"].as_f64().filter(|n| n.is_finite() && (-2.0..=2.0).contains(n)).unwrap_or(1.0);
         json!({"id":id,"label":style["label"],"trigger":style["trigger"],"recommendedStrength":recommended,
             "available":resolve(root,id).is_ok(),"formatValidation":"on-load"})
     }).collect();
-    let dir = root.join("krea2");
-    if plain(&dir).is_some_and(|m| m.is_dir())
-        && let Ok(entries) = fs::read_dir(dir)
-    {
-        let mut custom = Vec::new();
-        for entry in entries.flatten() {
-            let Ok(name) = entry.file_name().into_string() else {
-                continue;
-            };
-            let id = format!("krea2/{name}");
-            if custom_name(&id).is_some() && resolve(root, &id).is_ok() {
-                custom.push((id, name));
-            }
-        }
-        custom.sort_unstable();
-        styles.extend(custom.into_iter().map(|(id, name)| {
-            let sidecar = read_sidecar(root, &id);
-            let fallback_label = name.rsplit_once('.').unwrap().0;
-            json!({"id":id,"label":sidecar.label.as_deref().unwrap_or(fallback_label),
-            "trigger":sidecar.trigger.as_deref().unwrap_or(""),
-            "recommendedStrength":sidecar.recommended_strength.unwrap_or(1.0),
-            "available":true,"formatValidation":"on-load"})
-        }));
-    }
+    let mut custom: Vec<_> = available_custom_styles(root).collect();
+    custom.sort_unstable();
+    styles.extend(custom.into_iter().map(|(id, name)| {
+        let sidecar = read_sidecar(root, &id);
+        let fallback_label = name.rsplit_once('.').unwrap().0;
+        json!({"id":id,"label":sidecar.label.as_deref().unwrap_or(fallback_label),
+        "trigger":sidecar.trigger.as_deref().unwrap_or(""),
+        "recommendedStrength":sidecar.recommended_strength.unwrap_or(1.0),
+        "available":true,"formatValidation":"on-load"})
+    }));
     styles
 }
 

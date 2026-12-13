@@ -225,32 +225,20 @@ fn collect(
     Ok((rows, partial))
 }
 
-fn inspect_all(root: &Path) -> Result<(Vec<Row>, bool)> {
-    let db = db(root)?;
-    let mimes: HashMap<String, String> = db
-        .prepare("SELECT hash,mime FROM media_objects")?
-        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
-        .collect::<rusqlite::Result<_>>()?;
+fn collect_trees(
+    root: &Path,
+    prefixes: &[&str],
+    mimes: &HashMap<String, String>,
+) -> Result<(Vec<Row>, bool)> {
     // Independent top-level trees are walked in parallel, but no untrusted
     // directory, symlink, junction, or sibling workspace is visited.
-    let prefixes = [
-        "media",
-        "inference/models",
-        "inference/loras",
-        "cache",
-        "logs",
-        "temp",
-    ];
     let mut rows = Vec::new();
     let mut partial = false;
     for batch in prefixes.chunks(3) {
         std::thread::scope(|scope| -> Result<()> {
             let work: Vec<_> = batch
                 .iter()
-                .map(|&prefix| {
-                    let mimes = &mimes;
-                    scope.spawn(move || collect(root, Path::new(prefix), mimes))
-                })
+                .map(|&prefix| scope.spawn(move || collect(root, Path::new(prefix), mimes)))
                 .collect();
             for task in work {
                 let (group, capped) = task.join().map_err(|_| super::unavailable())??;
@@ -260,6 +248,24 @@ fn inspect_all(root: &Path) -> Result<(Vec<Row>, bool)> {
             Ok(())
         })?;
     }
+    Ok((rows, partial))
+}
+
+fn inspect_all(root: &Path) -> Result<(Vec<Row>, bool)> {
+    let db = db(root)?;
+    let mimes: HashMap<String, String> = db
+        .prepare("SELECT hash,mime FROM media_objects")?
+        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    let prefixes = [
+        "media",
+        "inference/models",
+        "inference/loras",
+        "cache",
+        "logs",
+        "temp",
+    ];
+    let (mut rows, partial) = collect_trees(root, &prefixes, &mimes)?;
     for name in [
         "huiyu.sqlite3",
         "huiyu.sqlite3-wal",
@@ -283,11 +289,11 @@ fn inspect_all(root: &Path) -> Result<(Vec<Row>, bool)> {
     Ok((rows, partial))
 }
 
-fn reference_exists(db: &Connection, hash: &str) -> Result<bool> {
-    Ok(db.prepare_cached(
-        "SELECT EXISTS(SELECT 1 FROM media_refs WHERE hash=?1) OR EXISTS(SELECT 1 FROM leases WHERE hash=?1) OR EXISTS(SELECT 1 FROM media_objects WHERE hash=?1)",
-    )?.query_row([hash], |row| row.get(0))?)
-}
+// Stop at the first live owner. The statement is reused within a scan, never
+// its result: each candidate and each confirmed removal must check current data.
+const LIVE_HASH: &str = "SELECT 1 FROM media_objects WHERE hash=?1
+    UNION ALL SELECT 1 FROM media_refs WHERE hash=?1
+    UNION ALL SELECT 1 FROM leases WHERE hash=?1 LIMIT 1";
 
 fn old_enough(meta: &Metadata, days: u64) -> bool {
     meta.modified()
@@ -296,7 +302,11 @@ fn old_enough(meta: &Metadata, days: u64) -> bool {
         .is_some_and(|age| age >= Duration::from_secs(days * 86_400))
 }
 
-fn reason(db: &Connection, path: &Path, meta: &Metadata) -> Result<Option<&'static str>> {
+fn reason(
+    live_hash: &mut rusqlite::Statement<'_>,
+    path: &Path,
+    is_old: impl Fn(u64) -> Result<bool>,
+) -> Result<Option<&'static str>> {
     let components: Vec<_> = path.iter().filter_map(|s| s.to_str()).collect();
     let candidate = match components.as_slice() {
         ["cache", cache, name] if THUMBNAILS.contains(cache) => {
@@ -312,7 +322,7 @@ fn reason(db: &Connection, path: &Path, meta: &Metadata) -> Result<Option<&'stat
                     tier,
                     "256" | "560" | "1120" | "1680" | "2240" | "3360" | "4480" | "8192"
                 )
-                && !reference_exists(db, hash)?
+                && !live_hash.exists([hash])?
             {
                 Some("orphanThumbnail")
             } else {
@@ -320,7 +330,7 @@ fn reason(db: &Connection, path: &Path, meta: &Metadata) -> Result<Option<&'stat
             }
         }
         ["temp", name]
-            if name.starts_with("huiyu-") && name.ends_with(".tmp") && old_enough(meta, 7) =>
+            if name.starts_with("huiyu-") && name.ends_with(".tmp") && is_old(7)? =>
         {
             Some("expiredTemp")
         }
@@ -330,7 +340,7 @@ fn reason(db: &Connection, path: &Path, meta: &Metadata) -> Result<Option<&'stat
                     .is_some_and(|suffix| {
                         !suffix.is_empty() && suffix.bytes().all(|b| b.is_ascii_digit())
                     })
-            }) && old_enough(meta, 30) =>
+            }) && is_old(30)? =>
         {
             Some("rotatedLog")
         }
@@ -341,27 +351,27 @@ fn reason(db: &Connection, path: &Path, meta: &Metadata) -> Result<Option<&'stat
 
 fn preview(root: &Path) -> Result<(Vec<PinnedCandidate>, bool)> {
     let db = db(root)?;
-    let (rows, partial) = inspect_all(root)?;
+    // Only these trees contain cleanup candidates. Check the media schema
+    // without reading every original's MIME or walking the model directories.
+    let mut live_hash = db.prepare(LIVE_HASH)?;
+    let (rows, partial) = collect_trees(root, &["cache", "logs", "temp"], &HashMap::new())?;
     let mut pending = Vec::new();
-    for Row { relative, .. } in rows
-        .into_iter()
-        .filter(|row| matches!(row.category, "cache" | "logs"))
-    {
+    for Row { relative, .. } in rows {
         if pending.len() >= 200 {
             return Ok((pending, true));
         }
-        let Some((meta, identity, version, reason)) = (|| -> Result<_> {
+        // Live thumbnails can be ruled out by digest alone. Only age-based
+        // rules need a fresh timestamp before we open and pin a candidate.
+        let Some(reason) = reason(&mut live_hash, &relative, |days| {
             let path = managed_path(root, &relative)?;
-            let meta = fs::symlink_metadata(path)?;
-            let Some(reason) = reason(&db, &relative, &meta)? else {
-                return Ok(None);
-            };
-            let (meta, identity, version) = inspect(root, &relative)?;
-            Ok((identity.links == 1).then_some((meta, identity, version, reason)))
-        })()?
-        else {
+            Ok(old_enough(&fs::symlink_metadata(path)?, days))
+        })? else {
             continue;
         };
+        let (meta, identity, version) = inspect(root, &relative)?;
+        if identity.links != 1 {
+            continue;
+        }
         pending.push(PinnedCandidate {
             public: Candidate {
                 id: uuid::Uuid::new_v4().to_string(),
@@ -379,10 +389,12 @@ fn preview(root: &Path) -> Result<(Vec<PinnedCandidate>, bool)> {
 
 fn same(root: &Path, db: &Connection, row: &PinnedCandidate) -> Result<bool> {
     let (meta, identity, version) = inspect(root, &row.relative)?;
+    let mut live_hash = db.prepare_cached(LIVE_HASH)?;
     Ok(identity == row.identity
         && version == row.version
         && meta.len() == row.public.bytes
-        && reason(db, &row.relative, &meta)? == Some(row.public.reason))
+        && reason(&mut live_hash, &row.relative, |days| Ok(old_enough(&meta, days)))?
+            == Some(row.public.reason))
 }
 
 fn apply(
@@ -666,14 +678,24 @@ mod tests {
         assert_eq!(duplicates.len(), 1);
         assert_eq!(duplicates[0].files.len(), 2);
 
+        let hash = "e".repeat(64);
+        let leased = thumbs.join(format!("{hash}-256.webp"));
+        fs::write(&leased, b"new lease").unwrap();
         let (plan, _) = storage.disk_cleanup_preview().await.unwrap();
-        assert_eq!(plan.len(), 2);
+        assert_eq!(plan.len(), 3);
         assert!(orphan.is_file() && raced.is_file(), "dry run changed files");
         fs::write(&raced, b"replacement").unwrap();
+        let db = Connection::open(root.path().join("huiyu.sqlite3")).unwrap();
+        db.execute(
+            "INSERT INTO leases(id,kind,hash,created_at) VALUES('late','media',?1,0)",
+            [hash],
+        )
+        .unwrap();
         let selected = plan.iter().map(|row| row.public.id.clone()).collect();
         let receipt = storage.disk_cleanup_apply(plan, selected).await.unwrap();
         assert_eq!(receipt.removed.len(), 1);
-        assert_eq!(receipt.skipped.len(), 1);
+        assert_eq!(receipt.skipped.len(), 2);
+        assert!(leased.is_file(), "an intervening lease must protect the file");
         assert_eq!(receipt.freed_bytes, 6);
         assert!(!orphan.exists() && raced.exists() && models.join("test.safetensors").exists());
         storage.close().await.unwrap();

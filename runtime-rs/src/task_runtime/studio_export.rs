@@ -125,6 +125,7 @@ impl TaskRuntime {
         let script = settings.worker.with_file_name("studio_export.py");
         let id = text(job, "id")?;
         let mut shots = Vec::new();
+        let mut copies = HashMap::new();
         for (i, source) in job["_inputs"]
             .as_array()
             .ok_or_else(|| ApiError::invalid("缺少冻结的导出原件"))?
@@ -140,6 +141,7 @@ impl TaskRuntime {
                 storage,
                 &source["video"],
                 dir.path().join(format!("{i}.{suffix}")),
+                &mut copies,
                 token,
             )
             .await?;
@@ -150,6 +152,7 @@ impl TaskRuntime {
                         storage,
                         &source["audio"],
                         dir.path().join(format!("{i}.wav")),
+                        &mut copies,
                         token
                     )
                     .await?
@@ -177,23 +180,38 @@ async fn copy_input(
     storage: &Storage,
     source: &Value,
     path: PathBuf,
+    copies: &mut HashMap<String, PathBuf>,
     token: &CancellationToken,
 ) -> Result<PathBuf> {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt, BufReader};
+
     tokio::select! {
         _ = token.cancelled() => Err(cancelled()),
         result = async {
-            let alias = text(source,"mediaAlias")?;
+            let alias = text(source, "mediaAlias")?;
             let mut original = storage.open_media(alias).await?;
-            if source["sha256"] != original.media.sha256 || source["bytes"] != original.media.total_bytes || source["mime"] != original.media.mime {
+            let bytes = original.media.total_bytes;
+            if source["sha256"] != original.media.sha256
+                || source["bytes"] != bytes
+                || source["mime"] != original.media.mime
+            {
                 return Err(ApiError::invalid("镜头原件与提交导出时的版本不符"));
             }
-            let mut target = tokio::fs::File::create_new(&path).await?;
-            let length = tokio::io::copy(&mut original.file,&mut target).await?;
-            if length != original.media.total_bytes { return Err(ApiError::invalid("镜头原件读取不完整")); }
-            tokio::io::AsyncWriteExt::flush(&mut target).await?;
-            drop(target);
-            storage.finish_media(alias,original).await?;
-            Ok(path)
+            // Only share the private, read-only input within this export. Each
+            // timeline slot still checks its own alias and frozen metadata.
+            let copy = copies.entry(original.media.sha256.clone());
+            if let std::collections::hash_map::Entry::Vacant(_) = &copy {
+                let mut target = tokio::fs::File::create_new(&path).await?;
+                // Batch file-worker round trips; one extra byte detects growth.
+                let input = (&mut original.file).take(bytes.saturating_add(1));
+                let mut reader = BufReader::with_capacity(bytes.clamp(1, 1024 * 1024) as usize, input);
+                if tokio::io::copy_buf(&mut reader, &mut target).await? != bytes {
+                    return Err(ApiError::invalid("镜头原件读取不完整"));
+                }
+                target.flush().await?;
+            }
+            storage.finish_media(alias, original).await?;
+            Ok(copy.or_insert(path).clone())
         } => result,
     }
 }

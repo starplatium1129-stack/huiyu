@@ -4,7 +4,7 @@ import type { ArtworkDerivativeLease, ArtworkRepository } from '@/application/ar
 import type { TrashEntry } from '@/storage/artworkRepository'
 import type { LoraMeta } from '@/stores/sceneStore'
 import type { CharacterDirectoryEntry } from '@/types/character'
-import { artworkSearchText } from '@/application/artwork/searchIndex'
+import { artworkSearchText, artworkTags } from '@/application/artwork/searchIndex'
 import { tagKey } from '@/utils/animaPromptOrder'
 import { splitBreaks, tokenize } from '@/utils/promptPrimitives'
 import { STUDIO_PROMPT_SUBJECTS } from '@/config/promptConstants'
@@ -28,16 +28,7 @@ export function watchArtworkMedia(history: Ref<ArtworkRecord[]>, invalidate: (id
   return (record: ArtworkRecord) => sameArtworkMedia(record, sources.get(record.id))
 }
 
-/** Tags are saved metadata, never inferred by splitting the generation prompt. */
-export function artworkTags(item: ArtworkRecord): string[] {
-  const tags = new Set<string>()
-  for (const source of [item.collectionTags, item.manual_tags, item.tags]) {
-    if (!Array.isArray(source)) continue
-    for (const value of source) if (typeof value === 'string') tags.add(value.trim())
-  }
-  tags.delete('')
-  return [...tags]
-}
+export { artworkTags }
 
 /** The web repository stores Data URLs. Both owners use the same release path. */
 export async function readGalleryDerivative(repository: ArtworkRepository, id: string,
@@ -129,7 +120,7 @@ export function characterName(value: string | undefined, item: ArtworkRecord | u
 
 /**
  * 一条作品的检索文本。
- * 拼接场景名、角色、故事、所属项目、Prompt，用于展墙全文检索。
+ * 拼接场景名、角色、故事、所属项目、Prompt 和已保存的标签，用于展墙全文检索。
  */
 export function searchHaystack(item: ArtworkRecord): string {
   return artworkSearchText(item)

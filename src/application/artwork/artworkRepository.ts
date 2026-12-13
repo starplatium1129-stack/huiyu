@@ -33,6 +33,8 @@ export type ArtworkTrashSelection = Pick<TrashEntry, 'id' | 'deletedAt'>
 export interface ArtworkDerivativeLease {
   url: string
   bytes: number
+  /** Stop reusing these undecodable bytes without revoking other readers' URLs. */
+  invalidate?(): void
   release(): void
 }
 

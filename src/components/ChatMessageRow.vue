@@ -13,13 +13,13 @@
           class="textarea message-edit-textarea"
           maxlength="16000"
           rows="3"
-          @keydown.esc.stop="cancelEdit"
+          @keydown.esc.stop="closeEdit"
           @keydown.ctrl.enter.prevent="submitEdit"
           @keydown.meta.enter.prevent="submitEdit"
         ></textarea>
         <div class="message-edit-actions">
           <span class="message-edit-hint">Ctrl/Cmd + Enter 保存 · Esc 取消</span>
-          <button type="button" class="btn btn-ghost btn-sm" @click="cancelEdit">取消</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="closeEdit">取消</button>
           <button type="submit" class="btn btn-primary btn-sm" :disabled="!editDraft.trim() || storyDisabled">保存</button>
         </div>
       </form>
@@ -70,6 +70,7 @@ import type { ChatMessage } from '@/composables/chat/chatStorageState'
 import { chatMessageBubbles } from '@/composables/chat/chatWindowHelpers'
 import type { ChatRegexRule } from '@/utils/chatRpSettings'
 import { confirmAction } from '@/composables/useConfirm'
+import { focusPortalTrigger } from '@/composables/useModalPortalHost'
 
 const props = defineProps<{
   message: ChatMessage
@@ -119,9 +120,16 @@ function quoteVisibleText() {
 const editing = ref(false)
 const editDraft = ref('')
 const editInputRef = ref<HTMLTextAreaElement>()
+let editOrigin: { trigger: HTMLElement; list: HTMLElement; offset: number } | undefined
 
 function startEdit() {
   if (props.storyDisabled || !props.message.content) return
+  // The dropdown returns focus to this row's launcher before running the action.
+  const trigger = document.activeElement
+  const list = trigger?.closest<HTMLElement>('[role="log"]')
+  if (trigger instanceof HTMLElement && list) {
+    editOrigin = { trigger, list, offset: trigger.getBoundingClientRect().top - list.getBoundingClientRect().top }
+  }
   editDraft.value = props.message.content
   editing.value = true
   void nextTick(() => {
@@ -129,15 +137,28 @@ function startEdit() {
   })
 }
 
-function cancelEdit() {
+function closeEdit() {
   editing.value = false
   editDraft.value = ''
+  if (!editOrigin) return
+  const { trigger, list, offset } = editOrigin
+  editOrigin = undefined
+  focusPortalTrigger(trigger, true)
+  // A long textarea can move the launcher out of view. Anchor the restored
+  // bubble, not the removed form, without overriding a newer focus change.
+  void nextTick(() => {
+    if (document.activeElement !== trigger || !list.contains(trigger)) return
+    const rect = trigger.getBoundingClientRect()
+    const target = Math.max(0, Math.min(offset, list.clientHeight - rect.height))
+    const delta = rect.top - list.getBoundingClientRect().top - target
+    if (Math.abs(delta) >= 1) list.scrollBy({ top: delta, behavior: 'instant' })
+  })
 }
 
 function submitEdit() {
   const trimmed = editDraft.value.trim()
   if (!trimmed || props.storyDisabled) return
-  editing.value = false
+  closeEdit()
   if (trimmed !== props.message.content.trim()) {
     emit('edit', props.message.mid, trimmed)
   }

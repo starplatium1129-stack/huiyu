@@ -1,30 +1,56 @@
-import { shallowRef } from 'vue'
-import { writeProfileLocal, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
+import { readonly, shallowRef, type ShallowRef } from 'vue'
+import { getRejectedSettingDiscard, writeProfileLocal, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
+import { isDefinitiveProfileWriteRejection } from '@/platform/desktop/profileQueryCache'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 
-interface Write { key: string; value: string; owner: string; receipt?: ProfileWriteReceipt; error: string; flight?: Promise<boolean> }
+type SaveState = 'idle' | 'saving' | 'saved' | 'failed' | 'unconfirmed'
+interface Feedback { label: string; state: ShallowRef<SaveState> }
+interface Write {
+  key: string; value: string; owner: string; receipt?: ProfileWriteReceipt; error: string; flight?: Promise<boolean>
+  feedback?: Feedback; timer?: ReturnType<typeof setTimeout>
+}
 const writes = new Map<string, Write>()
-export const settingWriteState = shallowRef({ pending: false, error: '' })
+export const settingWriteState = shallowRef({ pending: false, error: '', profileUnconfirmed: false })
 function owner() {
   const bootstrap = getDesktopRuntime().bootstrap, workspace = bootstrap?.runtime?.workspace
   return JSON.stringify([location.origin, bootstrap?.sourceProfileId, workspace?.workspaceId, workspace?.principalId])
 }
 function publish() {
-  settingWriteState.value = { pending: writes.size > 0, error: [...writes.values()].find(write => write.error)?.error || '' }
+  const failed = [...writes.values()].find(write => write.error)
+  settingWriteState.value = {
+    pending: writes.size > 0, error: failed?.error || '',
+    profileUnconfirmed: failed?.feedback?.state.value === 'unconfirmed',
+  }
 }
 function attempt(write: Write): Promise<boolean> {
+  if (writes.get(write.key) !== write) return Promise.resolve(false)
   if (write.flight) return write.flight
+  clearTimeout(write.timer)
+  write.timer = undefined
+  const feedback = write.feedback
+  if (feedback) feedback.state.value = 'saving'
   write.flight = (async () => {
     try {
       if (owner() !== write.owner) throw new Error('设置属于原工作区，请恢复原连接后重试保存。')
-      write.receipt ??= writeProfileLocal(write.key, write.value)
-      await write.receipt.confirm()
+      // A final rejection retired the operation. Only that case permits a new
+      // submission; disconnected writes must resume their original identity.
+      if (!write.receipt || feedback && getRejectedSettingDiscard(write.receipt)) write.receipt = writeProfileLocal(write.key, write.value)
+      // A synchronous browser write flushed on beforeunload needs no prompt.
+      if (!feedback || write.receipt.state !== 'confirmed') await write.receipt.confirm()
       if (owner() !== write.owner) throw new Error('设置保存期间工作区已变化，请核对原工作区。')
-      if (writes.get(write.key) === write) writes.delete(write.key)
+      if (writes.get(write.key) === write) {
+        writes.delete(write.key)
+        if (feedback) feedback.state.value = 'saved'
+      }
       return true
     } catch (error) {
       write.error = error instanceof Error ? error.message : '设置尚未保存，请重试。'
+      if (feedback && writes.get(write.key) === write) {
+        const failed = !write.receipt || getRejectedSettingDiscard(write.receipt)
+        feedback.state.value = failed ? 'failed' : 'unconfirmed'
+        if (owner() === write.owner) write.error = feedback.label + (failed ? '未保存，可重试或在设置面板放弃更改。' : '保存尚未确认，请重试。')
+      }
       return false
     } finally { publish() }
   })()
@@ -37,13 +63,71 @@ export function saveSettingValue(key: string, value: string): Promise<boolean> {
   writes.set(key, write); publish()
   return attempt(write)
 }
+// Opt-in per-setting feedback shares the same retry, maintenance and unload
+// guards as other preferences, including edits staged during slider input.
+export function createSettingWriter(key: string, label: string) {
+  const feedback: Feedback = { label, state: shallowRef<SaveState>('idle') }
+  return {
+    state: readonly(feedback.state),
+    holdsPreview: () => writes.get(key)?.owner === owner(),
+    save(value: string, delay = 0) {
+      const previous = writes.get(key)
+      clearTimeout(previous?.timer)
+      const write: Write = { key, value, owner: owner(), error: '', feedback }
+      writes.set(key, write)
+      feedback.state.value = 'saving'
+      if (previous?.timer === undefined) publish()
+      if (delay) write.timer = setTimeout(() => { void attempt(write) }, delay)
+      else void attempt(write)
+    },
+    retry() {
+      const write = writes.get(key)
+      if (write) void attempt(write)
+    },
+    discard() {
+      const write = writes.get(key)
+      if (!write || write.flight || feedback.state.value !== 'failed') return
+      if (write.receipt) {
+        const discard = getRejectedSettingDiscard(write.receipt)
+        if (!discard) return
+        discard()
+      }
+      writes.delete(key)
+      feedback.state.value = 'idle'
+      publish()
+    },
+  }
+}
 export async function retrySettingWrites(): Promise<boolean> {
   for (const write of [...writes.values()]) if (!await attempt(write)) return false
   return !writes.size
 }
+// Capture exactly the failed selection, not any later edit of this key.
+// Only a definitive rejection retired the operation; an unknown response
+// must reuse its original receipt for both local and global retries.
+export function prepareSettingRetry(key: string, value: string) {
+  const write = writes.get(key)
+  if (!write || write.value !== value || !write.error) return
+  return {
+    reconcile(): 'saved' | 'unconfirmed' | 'failed' {
+      if (write.owner !== owner()) return 'unconfirmed'
+      if (!writes.has(key) && write.receipt?.state === 'confirmed') return 'saved'
+      if (writes.get(key) === write && isDefinitiveProfileWriteRejection(write.receipt?.error)) write.receipt = undefined
+      return write.receipt ? 'unconfirmed' : 'failed'
+    },
+    retry: () => writes.get(key) === write ? attempt(write) : Promise.resolve(false),
+  }
+}
 registerMaintenanceParticipant(async () => {
   if (!await retrySettingWrites()) throw new Error('设置尚未保存，请先重试保存。')
 })
-if (typeof window !== 'undefined') window.addEventListener('beforeunload', event => {
-  if (writes.size) { event.preventDefault(); event.returnValue = '' }
-})
+function flushStaged() {
+  for (const write of writes.values()) if (write.timer !== undefined) void attempt(write)
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', flushStaged)
+  window.addEventListener('beforeunload', event => {
+    flushStaged()
+    if (writes.size) { event.preventDefault(); event.returnValue = '' }
+  })
+}

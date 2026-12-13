@@ -1,7 +1,7 @@
 import { readTaskStatus } from '../taskStatusRead'
 import { getDesktopRuntime, onDesktopRuntime, hasRuntimeTasks, hasRuntimeTaskSession, assertRuntimeTaskSession } from '../../platform/desktop/runtime.ts'
 import type { TaskSummary, TaskListScope, TaskPage } from '../../../types/tasks'
-import { runtimeTasksEnabled, runtimeTaskError, runtimeTaskActiveCount, pendingTaskRequests, mergeTasks, clearRuntimeTasks, resetRuntimeTaskWorkspace, summarizeTask } from '../../stores/runtimeTaskState'
+import { runtimeTasksEnabled, runtimeTaskError, runtimeTaskPollingActive, pendingTaskRequests, mergeTasks, clearRuntimeTasks, resetRuntimeTaskWorkspace, summarizeTask } from '../../stores/runtimeTaskState'
 import { ref, watch } from 'vue'
 import { observeWindowVisibility } from '../../platform/windowVisibility'
 import { epoch, assertTaskEpoch, request } from './transport'
@@ -65,7 +65,7 @@ export function startRuntimeTaskPolling(): () => void {
   let interval = 0
   let visible = !document.hidden
   let pending: AbortController | undefined
-  const working = () => !!(runtimeTaskActiveCount.value || pendingTaskRequests.value.length)
+  const working = () => !!(runtimeTaskPollingActive.value || pendingTaskRequests.value.length)
   function stopReading() {
     window.clearInterval(timer)
     timer = undefined

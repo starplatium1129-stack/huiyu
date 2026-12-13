@@ -520,6 +520,38 @@ def staged_audio(session, tools, work, clip, i, samples):
     return target
 
 
+class _VideoDecodeGap(ExportError):
+    pass
+
+
+def short_shot_timing(clips, lengths, fps, copy, encoder):
+    # libx264 can emit a one- or two-frame shot with DTS == PTS while
+    # longer shots with the same header start two frame periods earlier.
+    # Only touch those short packets on an exact constant-rate timeline.
+    if not copy and encoder is not ENCODE:
+        return []
+    short = []
+    start = 0
+    for clip, duration in zip(clips, lengths):
+        count = duration * fps
+        stream = clip["video"]
+        if count.denominator != 1:
+            return []
+        if copy and (stream.get("codec_name") != "h264" or stream.get("has_b_frames") != 2
+                     or stream.get("start_pts") != 0 or num_frames(stream) != count
+                     or fraction(stream.get("r_frame_rate")) != fps):
+            return []
+        if count <= 2:
+            short.append(f"between(N,{start},{start + int(count) - 1})")
+        start += int(count)
+    if not short or len(short) == len(clips):
+        return []
+    # setts also replaces PTS unless explicitly preserved. Leave every
+    # other DTS intact; never change the compressed media or presentation.
+    match = f"eq(DTS,PTS)*eq(DTS,N*DURATION)*({'+'.join(short)})"
+    return ["-bsf:v", f"setts=pts=PTS:dts='if({match},DTS-2*DURATION,DTS)'"]
+
+
 def verify(session, tools, work, output, size, fps, frames, duration, audio, on_progress):
     # FFprobe reads track metadata. The strict full decode below also counts
     # its passthrough video frames, including the tail, in a single pass.
@@ -529,9 +561,14 @@ def verify(session, tools, work, output, size, fps, frames, duration, audio, on_
         raise ExportError("STUDIO_EXPORT_VERIFY_FAILED", "导出视频或音轨数量与分镜清单不一致。")
     v = videos[0]
     measured = length(v)
-    if ((v.get("width"), v.get("height")) != size
-            or abs(float(rate(v) - fps)) > .05 or abs(measured-duration) > 1/fps):
-        raise ExportError("STUDIO_EXPORT_VERIFY_FAILED", "成片的实际画幅、帧数、帧率或时长与冻结时间线不一致。")
+    size_ok = (v.get("width"), v.get("height")) == size
+    if not size_ok or abs(float(rate(v) - fps)) > .05 or abs(measured-duration) > 1/fps:
+        # With a short final shot the same DTS gap can inflate the decode
+        # duration without tripping the muxer's monotonicity check.
+        gap = (size_ok and measured == duration and num_frames(v) == frames
+               and fraction(v.get("avg_frame_rate")) * (frames + 2) == fps * frames)
+        error = _VideoDecodeGap if gap else ExportError
+        raise error("STUDIO_EXPORT_VERIFY_FAILED", "成片的实际画幅、帧数、帧率或时长与冻结时间线不一致。")
     if audios and abs(length(audios[0]) - duration) > max(_frac(1024, 48000), 1/fps):
         raise ExportError("STUDIO_EXPORT_VERIFY_FAILED", "成片的音轨时长与视频时间线不一致。")
     decoded = session.run(
@@ -588,11 +625,25 @@ def assemble(session, paths, options, target, models, tools, encoder):
         if size[0]*size[1] > 8192**2:
             raise ExportError("STUDIO_EXPORT_INVALID_MEDIA", "整片画布超过可编码尺寸。")
         lengths, videos, audio, frames, elapsed, samples = [], [], [], 0, _frac(0), 0
+        frame_remainder = _frac(0)
         for i, clip in enumerate(clips, 1):
             def progress(stage, relative):
                 session.progress(stage, i, total, .05 + .80*(i-1 + .95*relative)/total)
             progress("copy" if copy else "normalize", 0)
-            count = num_frames(clip["video"]) if copy else max(1, nearest(clip["duration"] * base_fps))
+            if copy:
+                count = num_frames(clip["video"])
+            else:
+                ideal = clip["duration"] * base_fps
+                if ideal < 3:
+                    # Keep tiny segments unchanged. Cutting a three-frame H.264
+                    # segment to two can overlap decode timestamps at the join.
+                    count = max(1, nearest(ideal))
+                else:
+                    # Carry fractional frames so cuts round on the first shot's
+                    # clock instead of accumulating a new error for every shot.
+                    exact = ideal + frame_remainder
+                    count = nearest(exact)
+                    frame_remainder = exact - count
             duration = clip["duration"] if copy else _frac(count, 1)/base_fps
             videos.append(staged_video(session, tools, work, clip, i, canvas, base_fps, count, copy, direct_audio,
                                        enhance, options["interpolate"], progress, encoder))
@@ -606,7 +657,7 @@ def assemble(session, paths, options, target, models, tools, encoder):
                 samples = cumulative_samples
         session.progress("concat", total, total, .85)
         video_list = concat_list(work, "video.ffconcat", videos, lengths)
-        def mux(output, preserve_timestamps=False):
+        def mux(output, preserve_timestamps, timing):
             # With the original audio still in the segments the first AAC
             # packet can start before zero. Keep the video's own zero origin.
             inputs = ["-copyts"] if preserve_timestamps else []
@@ -617,28 +668,45 @@ def assemble(session, paths, options, target, models, tools, encoder):
                 sound = ["-map", "1:a:0", "-c:a", "aac", "-b:a", "192k"]
             else:
                 sound = ["-map", "0:a:0", "-c:a", "copy"] if direct_audio else ["-an"]
-            session.run([tools[0], *inputs, "-map", "0:v:0", "-c:v", "copy", *sound, *PRIVATE_OUTPUT, str(output)],
+            session.run([tools[0], *inputs, "-map", "0:v:0", "-c:v", "copy", *timing, *sound, *PRIVATE_OUTPUT, str(output)],
                         work, ffmpeg=True, progress=lambda sec: session.progress("concat", total, total, .85+.06*min(1, sec/float(elapsed))))
         output = work / "movie.mp4"
-        try:
-            mux(output)
-        except ExportError as exc:
-            # AAC priming packets can overlap at a cut even with matching stream metadata.
-            if not direct_audio or exc.code != "STUDIO_EXPORT_TOOL_FAILED" or "non-monotonic dts" not in str(exc).lower():
-                raise
-            direct_audio = False
-            offset = _frac(0)
-            for i, (clip, duration) in enumerate(zip(clips, lengths), 1):
-                session.progress("audio", i, total, session.value)
-                offset += duration
-                end = nearest(offset * 48000)
-                audio.append(staged_audio(session, tools, work, clip, i, end-samples))
-                samples = end
-            output = work / "aligned.mp4"
-            mux(output, preserve_timestamps=True)
-        session.progress("verify", total, total, .92)
-        meta = verify(session, tools, work, output, size, final_fps, frames, elapsed, wanted_audio,
-                      lambda x: session.progress("verify", total, total, .93+.06*x))
+        preserve_timestamps, timing = False, []
+        # At most one AAC realignment and one short-shot remux. Reuse the
+        # staged video and the original session's deadline and cancellation.
+        while True:
+            joined = False
+            try:
+                mux(output, preserve_timestamps, timing)
+                joined = True
+                session.progress("verify", total, total, .92)
+                meta = verify(session, tools, work, output, size, final_fps, frames, elapsed, wanted_audio,
+                              lambda x: session.progress("verify", total, total, .93+.06*x))
+                break
+            except ExportError as exc:
+                reason = str(exc).lower()
+                dts = not joined and exc.code == "STUDIO_EXPORT_TOOL_FAILED" and "non-monotonic dts" in reason
+                if dts and direct_audio:
+                    # AAC priming packets can overlap at a cut even with matching stream metadata.
+                    direct_audio = False
+                    offset = _frac(0)
+                    for i, (clip, duration) in enumerate(zip(clips, lengths), 1):
+                        session.progress("audio", i, total, session.value)
+                        offset += duration
+                        end = nearest(offset * 48000)
+                        audio.append(staged_audio(session, tools, work, clip, i, end-samples))
+                        samples = end
+                    output = work / "aligned.mp4"
+                    preserve_timestamps = True
+                    continue
+                video_dts = dts and ("vost#0:0" in reason or "stream 0:0" in reason)
+                tail = isinstance(exc, _VideoDecodeGap) and lengths[-1] * final_fps in (1, 2)
+                if timing or not (video_dts or tail) or options["upscale"] or options["interpolate"]:
+                    raise
+                timing = short_shot_timing(clips, lengths, final_fps, copy, encoder)
+                if not timing:
+                    raise
+                output = work / "retimed.mp4"
         digest = hashlib.sha256()
         with output.open("rb") as media:
             for block in iter(lambda: media.read(1024*1024), b""):

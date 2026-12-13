@@ -1,5 +1,6 @@
 import { computed, nextTick, onActivated, onDeactivated, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
+import type { ArtworkRecord } from '@/types/artwork'
 import { useGalleryWorkspace } from '@/composables/gallery/useGalleryWorkspace'
 import { useGalleryCollections } from '@/composables/gallery/useGalleryCollections'
 import { artworkCharacterIds } from '@/composables/gallery/galleryStorage'
@@ -174,6 +175,64 @@ export function useGalleryViewController() {
   const refinement = ref<{ focusTag: () => void } | null>(null)
   const selectionToggle = ref<HTMLButtonElement | null>(null)
 
+  const favoriteFilter = ref<HTMLButtonElement | null>(null)
+  let favoriteFocus: { id: ArtworkRecord['id']; position: number; button: HTMLElement; present: boolean } | undefined
+  let favoriteWrites = 0
+  onDeactivated(() => { favoriteFocus = undefined })
+
+  async function toggleCardFavorite(item: ArtworkRecord) {
+    const button = document.activeElement
+    if (!workspace.favoriteOnly.value || !item.favorite || !(button instanceof HTMLElement)
+      || !button.matches('[data-card-action="favorite"]:focus-visible')
+      || button.closest<HTMLElement>('[data-card-id]')?.dataset.cardId !== String(item.id)) {
+      favoriteFocus = undefined
+      return workspace.toggleFavorite(item)
+    }
+    favoriteFocus = { id: item.id, position: pagedVisible.value.findIndex(card => card.id === item.id), button, present: true }
+    favoriteWrites++
+    try { await workspace.toggleFavorite(item) }
+    finally {
+      favoriteWrites--
+      if (!favoriteWrites) favoriteFocus = undefined
+    }
+  }
+
+  // Web filtering removes the card optimistically; a paged gallery may wait
+  // for a refresh. Observe actual membership, not the timing of the receipt.
+  watch(pagedVisible, async cards => {
+    const handoff = favoriteFocus
+    if (!handoff) return
+    const button = document.activeElement
+    if (!workspace.favoriteOnly.value || !(button instanceof HTMLElement) || !button.matches(':focus-visible')
+      || !shellEl.value?.contains(button)) {
+      favoriteFocus = undefined
+      return
+    }
+    const ownsFocus = button === handoff.button
+    const present = cards.some(card => card.id === handoff.id)
+    const changed = present !== handoff.present
+    const transfer = ownsFocus && changed
+    handoff.present = present
+    // A rollback can also rebuild the row after the user tabbed elsewhere.
+    // Preserve their chosen control, never pull them back to the old heart.
+    const next = cards[handoff.position] ?? cards[handoff.position - 1]
+    const id = transfer ? (present ? handoff.id : next?.id) : button.closest<HTMLElement>('[data-card-id]')?.dataset.cardId
+    const action = transfer ? 'favorite' : button.dataset.cardAction
+    if (!action) return
+    // Never scroll a reader back to a card they already scrolled past.
+    const bounds = changed ? button.getBoundingClientRect() : null
+    await nextTick()
+    if (favoriteFocus !== handoff || !shellEl.value?.isConnected || (!changed && button.isConnected)
+      || (document.activeElement !== document.body && document.activeElement !== button)) return
+    const selector = `[data-card-id="${CSS.escape(String(id))}"] [data-card-action="${CSS.escape(action)}"]`
+    const target = (id === undefined ? null : shellEl.value.querySelector<HTMLElement>(selector)) ?? favoriteFilter.value
+    if (!target) return
+    if (ownsFocus) handoff.button = target
+    target.focus({ preventScroll: true })
+    if (bounds && bounds.bottom > 0 && bounds.top < window.innerHeight)
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+  })
+
   async function finishSelection() {
     toggleSelectMode()
     await nextTick()
@@ -233,6 +292,8 @@ export function useGalleryViewController() {
     startAlbumSelection,
     refinement,
     selectionToggle,
+    favoriteFilter,
+    toggleCardFavorite,
     finishSelection,
     filterByTag,
     displayedCurrent,

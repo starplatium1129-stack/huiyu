@@ -78,6 +78,7 @@ const DRAFT: &[&str] = &[
     "aics_qwen_request_v1",
     "aics_qwen_editor_request_v1",
     "aics_moss_request_v1",
+    "aics_video_reference_image_request_v1",
     "aics_video_request_v1",
     "aics_video_batch_request_v1",
     "aics_sd_pending_queue_v1",
@@ -430,6 +431,12 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
             let key=string(command,"key")?;
             let invalid_field=|| invalid("Profile field is outside the domain contract or contains a credential");
             if domain(key)!=Some(selected)||key=="aics_chat_reset_v1" {return Err(invalid_field())}
+            // A stale delta can reference messages another window already deleted.
+            // Reject its base before resolving bodies or archive chunks so the
+            // client can rebase instead of treating a missing row as storage failure.
+            let record_key=if kind=="profile.saveDraft" {command["windowId"].as_str().filter(|w|!w.is_empty()).map(|w|format!("{w}:{key}")).unwrap_or_else(||key.into())} else {key.into()};
+            let existing:Option<i64>=c.db.query_row("SELECT revision FROM profile_records WHERE domain=? AND record_key=?",params![selected,record_key],|r|r.get(0)).optional()?;
+            if json!(existing)!=command["expectedRevision"] {return Err(conflict("REVISION_CONFLICT","Profile record has a newer revision"))}
             // Chat/draft values often hold a full JSON document as a String.
             // Decode it once for both scans; persist and fingerprint the original.
             let stored = if key == "aics_chat_v1" {
@@ -442,9 +449,6 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
             let expanded = if key==CHAT_ARCHIVE { Some(archive::decode(&c.db,parsed.as_ref().unwrap_or(value).clone())?) } else if key == "aics_chat_v1" { let decoded = messages::decode(&c.db, value.clone())?; Some(if let Some(text)=decoded.as_str(){serde_json::from_str(text)?}else{decoded}) } else { None };
             let decoded=expanded.as_ref().or(parsed.as_ref()).unwrap_or(value);
             if credential(decoded) {return Err(invalid_field())}
-            let record_key=if kind=="profile.saveDraft" {command["windowId"].as_str().filter(|w|!w.is_empty()).map(|w|format!("{w}:{key}")).unwrap_or_else(||key.into())} else {key.into()};
-            let existing:Option<i64>=c.db.query_row("SELECT revision FROM profile_records WHERE domain=? AND record_key=?",params![selected,record_key],|r|r.get(0)).optional()?;
-            if json!(existing)!=command["expectedRevision"] {return Err(conflict("REVISION_CONFLICT","Profile record has a newer revision"))}
             // Only the direct chunked format is both fully validated above and
             // protected from collection below. Read its baseline before overwriting it.
             let archive_baseline = if key == CHAT_ARCHIVE && value["storageFormat"] == search::CHUNKED_ARCHIVE {

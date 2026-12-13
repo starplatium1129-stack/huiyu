@@ -13,6 +13,8 @@ interface ImageObserver {
 }
 
 // A page can contain many cards, so share observers and the image-work budget.
+const CARD_WIDTH = 560
+const MAX_PREVIEW_WIDTH = 3360
 const observed = new Map<Element, ImageObserver>()
 const inViewport = new Set<Element>()
 let intersection: IntersectionObserver | undefined, resize: ResizeObserver | undefined
@@ -111,7 +113,7 @@ async function createPreview(source: string, width: number, signal: AbortSignal)
   try {
     const bounded = AbortSignal.any([signal, AbortSignal.timeout(30_000)])
     const url = new URL(source, window.location.href)
-    url.searchParams.set('preview', String(Math.min(width, 3360)))
+    url.searchParams.set('preview', String(Math.min(width, MAX_PREVIEW_WIDTH)))
     const response = await runtimeFetch(url.href, { signal: bounded, priority: 'low' } as RequestInit)
     if (!response.ok) throw new Error('样张预览暂不可用')
     const providedWidth = Number(response.headers.get('X-Huiyu-Preview-Width'))
@@ -131,7 +133,8 @@ async function createPreview(source: string, width: number, signal: AbortSignal)
 }
 
 /** Keep the thumbnail painted while a visible card gets display-sized pixels. */
-function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: MaybeRefOrGetter<string>, fit: () => 'contain' | 'cover') {
+function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: MaybeRefOrGetter<string>,
+  fit: () => 'contain' | 'cover', responsiveLandscape: () => boolean) {
   const previewSrc = ref(''), previewReady = ref(false)
   const source = computed(() => resolveRuntimeUrl(toValue(original)))
   let image: HTMLImageElement | undefined, active = true, visible = false, watching = false
@@ -159,19 +162,23 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
     watching = false; visible = false; boxWidth = boxHeight = 0
     clearPreview()
   }
-  function requiredWidth() {
+  function previewTier() {
     if (!image || !boxWidth || !boxHeight || !image.naturalHeight) return 0
     const ratio = image.naturalWidth / image.naturalHeight
     const width = fit() === 'cover' ? Math.max(boxWidth, boxHeight * ratio) : Math.min(boxWidth, boxHeight * ratio)
-    return width * (window.devicePixelRatio || 1) * 1.06
+    const pixels = width * (window.devicePixelRatio || 1)
+    const required = pixels * 1.06 // Keep room for the card's hover zoom.
+    if (required <= image.naturalWidth) return 0
+    if (required <= 256) return 256
+    // Only the scene explorer spreads landscape cards across a whole row.
+    // Hover alone should not promote an ordinary card to a larger tier.
+    if (!responsiveLandscape() || ratio <= 1 || pixels <= CARD_WIDTH) return CARD_WIDTH
+    return Math.min(MAX_PREVIEW_WIDTH, Math.ceil(required / CARD_WIDTH) * CARD_WIDTH)
   }
   function requestPreview() {
     if (!active || !visible || request || !image || !source.value) return
-    const required = requiredWidth(), currentImage = image, currentSource = source.value
-    if (!required || required <= currentImage.naturalWidth || required <= satisfied) return
-    const width = required <= 256 ? 256 : 560
-    if (currentImage.naturalWidth >= width) return
-    if (failed >= width) return
+    const width = previewTier(), currentImage = image, currentSource = source.value
+    if (width <= Math.max(currentImage.naturalWidth, satisfied, failed)) return
     const controller = new AbortController()
     request = controller
     void leasePreview(currentSource, width, controller.signal).then(result => {
@@ -180,18 +187,24 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
         || image !== currentImage || source.value !== currentSource) {
         result.release(); return
       }
+      // The runtime never upscales. A smaller response exhausts this source;
+      // keep the sharper layer if the original is no larger than its thumbnail.
+      satisfied = result.width < width ? Infinity : width
+      if (result.width <= Math.max(currentImage.naturalWidth, lease?.width ?? 0)) {
+        result.release()
+        return
+      }
       if (lease) retired.add(lease)
       lease = result
       previewReady.value = false
       previewSrc.value = result.url
-      satisfied = result.width < width || width === 560 ? Infinity : result.width
     }).catch(() => {
       if (!controller.signal.aborted && request === controller) failed = width
     }).finally(() => {
       if (request !== controller) return
       request = undefined
       // A larger layout may have arrived while the previous image was decoding.
-      if (!controller.signal.aborted && width < 560 && requiredWidth() > width) requestPreview()
+      if (!controller.signal.aborted && previewTier() > width) requestPreview()
     })
   }
   function beginWatching() {
@@ -231,7 +244,7 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
   }
   function failPreviewImage(target: EventTarget | null) {
     if (!(target instanceof HTMLImageElement) || target.getAttribute('src') !== previewSrc.value) return
-    failed = Math.min(3360, Math.ceil(requiredWidth() / 560) * 560)
+    failed = previewTier()
     lease?.invalidate()
     clearPreview()
   }
@@ -250,10 +263,10 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
 <script setup lang="ts">
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
 
-const props = withDefaults(defineProps<{ src?: string; fullSrc?: string; fit?: 'contain' | 'cover' }>(), { src: '', fullSrc: '', fit: 'contain' })
+const props = withDefaults(defineProps<{ src?: string; fullSrc?: string; fit?: 'contain' | 'cover'; responsiveLandscape?: boolean }>(), { src: '', fullSrc: '', fit: 'contain' })
 const emit = defineEmits<{ load: [event: Event] }>()
 const { image: thumbnail, loaded, failed } = useRuntimeImage(() => props.src)
-const { attach, preview, previewReady } = useShowcaseCardPreview(() => props.src, () => props.fullSrc, () => props.fit)
+const { attach, preview, previewReady } = useShowcaseCardPreview(() => props.src, () => props.fullSrc, () => props.fit, () => props.responsiveLandscape)
 const image = computed(() => ({ ...thumbnail.value, onLoad: (event: Event) => {
   if (!thumbnail.value.onLoad(event)) return
   attach(event.target as HTMLImageElement)

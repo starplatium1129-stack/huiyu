@@ -148,22 +148,41 @@ pub(crate) fn check_worker(app: &Path, worker: &Path) -> Result<()> {
     Ok(())
 }
 
-pub(crate) fn view(app: &Path, workspace: &Path) -> Option<Value> {
-    let manifest = read_manifest(app)?;
-    let target = manifest.destination(workspace);
-    let state = if manifest.verified(&target) {
-        "ready"
-    } else if fs::symlink_metadata(&target).is_ok() {
-        "invalid"
-    } else {
-        "missing"
-    };
-    Some(json!({
-        "state": state,
-        "directory": workspace.join(EXTENSIONS),
-        "version": manifest.version,
-        "downloadUrl": format!("https://github.com/starplatium1129-stack/huiyu/releases/download/v{0}/HUIYU-Python-{0}.zip", manifest.version),
-    }))
+/// One read-only readiness snapshot, never a worker launch permit. Keep the UI
+/// state and receipt lookup on the same verified manifest and bundle directory.
+pub(crate) struct Inspection {
+    app: PathBuf,
+    workspace: PathBuf,
+    pub(crate) worker: PathBuf,
+    pub(crate) view: Option<Value>,
+}
+
+impl Inspection {
+    pub(crate) fn worker_for(&self, app: &Path, workspace: &Path) -> Option<PathBuf> {
+        (self.app == app && self.workspace == workspace).then(|| self.worker.clone())
+    }
+}
+
+pub(crate) fn inspect(app: &Path, workspace: &Path) -> Inspection {
+    let mut worker = app.join(WORKER);
+    let view = read_manifest(app).map(|manifest| {
+        let target = manifest.destination(workspace);
+        let state = if manifest.verified(&target) {
+            worker = target.join(WORKER);
+            "ready"
+        } else if fs::symlink_metadata(&target).is_ok() {
+            "invalid"
+        } else {
+            "missing"
+        };
+        json!({
+            "state": state,
+            "directory": workspace.join(EXTENSIONS),
+            "version": manifest.version,
+            "downloadUrl": format!("https://github.com/starplatium1129-stack/huiyu/releases/download/v{0}/HUIYU-Python-{0}.zip", manifest.version),
+        })
+    });
+    Inspection { app: app.to_owned(), workspace: workspace.to_owned(), worker, view }
 }
 
 #[cfg(test)]
@@ -189,22 +208,28 @@ mod tests {
         fs::write(app.join(MANIFEST), manifest.to_string()).unwrap();
         assert_eq!(root(&app, &workspace), app);
         assert_eq!(require(&app, &workspace).unwrap_err().code, "PYTHON_EXTENSION_REQUIRED");
-        assert_eq!(view(&app, &workspace).unwrap()["state"], "missing");
+        assert_eq!(inspect(&app, &workspace).view.unwrap()["state"], "missing");
         fs::create_dir_all(script.parent().unwrap()).unwrap();
-        assert_eq!(view(&app, &workspace).unwrap()["state"], "invalid");
+        assert_eq!(inspect(&app, &workspace).view.unwrap()["state"], "invalid");
         fs::write(&script, payload).unwrap();
         assert_eq!(require(&app, &workspace).unwrap(), extension);
         assert!(managed_worker(&script, &workspace));
         assert!(!managed_worker(&app.join(WORKER), &workspace));
         assert!(check_worker(&app, &script).is_ok());
         assert!(check_worker(&app, &app.join(WORKER)).is_err());
-        assert_eq!(view(&app, &workspace).unwrap()["state"], "ready");
+        let inspection = inspect(&app, &workspace);
+        assert_eq!(inspection.worker_for(&app, &workspace).unwrap(), script);
+        assert!(inspection.worker_for(&app, temporary.path()).is_none());
+        assert!(inspection.worker_for(temporary.path(), &workspace).is_none());
+        assert_eq!(inspection.view.unwrap()["state"], "ready");
         let unlisted = script.with_file_name("extra.py");
         fs::write(&unlisted, b"unused").unwrap();
-        assert_eq!(view(&app, &workspace).unwrap()["state"], "invalid");
+        assert_eq!(inspect(&app, &workspace).view.unwrap()["state"], "invalid");
         fs::remove_file(unlisted).unwrap();
         fs::write(&script, b"edited worker").unwrap();
-        assert_eq!(view(&app, &workspace).unwrap()["state"], "invalid");
+        let inspection = inspect(&app, &workspace);
+        assert_eq!(inspection.worker, app.join(WORKER));
+        assert_eq!(inspection.view.unwrap()["state"], "invalid");
         assert_eq!(root(&app, &workspace), app);
         assert!(check_worker(&app, &script).is_err());
     }

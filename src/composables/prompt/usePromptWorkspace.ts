@@ -197,7 +197,7 @@ export function usePromptWorkspace() {
     });
     const { inpaintOpen, inpaintOriginalUrl, inpaintCompareActive, cancelInpaintPreparation, clearInpaintOriginal } = inpaint;
     const {
-        handleInterrogateResult, handleInterrogateError, copyPrompt, cancelGeneration,
+        captureInterrogateTarget, handleInterrogateError, copyPrompt, cancelGeneration,
         onArtistLimitReached, queuePausedReason, retryAnima, hasStashedResult,
         onRestoreStashed, onClearResult, reuseLastSeed, callGenerate, upscaleCurrentResult,
     } = usePromptWorkspaceActions({
@@ -328,7 +328,7 @@ export function usePromptWorkspace() {
         shotsPending, transferBusy, prevResult, resultArchived, savingResult, resultTemporary, hasStashedResult,
         callGenerate, inpaintOpen, inspector, materialDrawer, upscaleCurrentResult, goToVideo,
         addToShots, goToShots, saveResult, compareOpen, onClearResult, onRestoreStashed,
-        handleInterrogateResult, handleInterrogateError, genBarSize, animaBarSizes, generationPresetSummary, generateBlockReason,
+        captureInterrogateTarget, handleInterrogateError, genBarSize, animaBarSizes, generationPresetSummary, generateBlockReason,
         cancelGeneration, outfitOverridden, sdQueue,
         materialBindings, renderBindings, styleBindings, healthBindings, deliveryBindings, dialogBindings, compositionBindings, mossPlan: unified.mossPlan,
         nativeHistoryRecipe, applyDockRecipe, draftReady: computed(() => draftRecovery.initialized),

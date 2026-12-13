@@ -331,7 +331,7 @@ import type { ArtworkRecord } from '@/types/artwork'
 const props = defineProps<{
   total?: number; items: T[]; index: number; active: boolean; currentSrc: string; previewSrc: string
   cardUrls: ReadonlyMap<string, string>; thumbUrls: ReadonlyMap<string, string>; neighborUrls: Record<string, string>
-  thumbnailFor?: (item: T) => string
+  thumbnailFor?: (item: T) => string; requestCovers?: (ids: string[]) => void
   title: (item: T) => string
   loadFailed?: boolean; reload?: () => Promise<void>
 }>()
@@ -369,6 +369,14 @@ const cards = computed(() => {
     return [{ index, item:props.items[index] }]
   })
 })
+// An on-demand history can follow the actual drag / animation window. Its
+// center already owns the original; the single-image view needs no neighbors.
+if (props.requestCovers) {
+  watch([cards, () => props.index, () => props.active], ([covers, center, active]) => {
+    props.requestCovers?.(active ? covers.filter(card => card.index !== center).map(card => String(card.item.id)) : [])
+  }, { immediate: true })
+  onBeforeUnmount(() => props.requestCovers?.([]))
+}
 function preview(item: T) { return props.cardUrls.get(String(item.id)) || props.neighborUrls[item.id] || props.thumbUrls.get(String(item.id)) || props.thumbnailFor?.(item) || '' }
 function imageRatio(item: T) {
   const width = Number(item.width || item.image_width || item.actual?.width), height = Number(item.height || item.image_height || item.actual?.height)

@@ -35,6 +35,7 @@ use std::{
         atomic::{AtomicBool, Ordering},
     },
 };
+use tokio::sync::watch;
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 pub struct TaskRuntime {
@@ -49,12 +50,38 @@ pub struct TaskRuntime {
     native_installation: Option<String>,
     unbound_epoch: String,
     jobs: Mutex<HashMap<String, JobBinding>>,
-    events: tokio::sync::broadcast::Sender<String>,
+    events: Mutex<HashMap<String, watch::Sender<()>>>,
     settled: tokio::sync::broadcast::Sender<String>,
     tracker: TaskTracker,
     closed: AtomicBool,
     shutdown: CancellationToken,
 }
+
+// SSE transports the latest snapshot, not a replay log. Give each reader one
+// pending hint per task, independent of other tasks and of slower subscribers.
+pub(crate) struct TaskEvents {
+    runtime: Arc<TaskRuntime>,
+    key: String,
+    rx: Option<watch::Receiver<()>>,
+}
+
+impl TaskEvents {
+    pub(crate) async fn changed(&mut self) -> bool {
+        self.rx.as_mut().unwrap().changed().await.is_ok()
+    }
+}
+
+impl Drop for TaskEvents {
+    fn drop(&mut self) {
+        // Release first: concurrent last readers must not both see a peer.
+        drop(self.rx.take());
+        let mut events = self.runtime.events.lock().unwrap();
+        if events.get(&self.key).is_some_and(|tx| tx.receiver_count() == 0) {
+            events.remove(&self.key);
+        }
+    }
+}
+
 struct JobBinding {
     id: String,
     dispatching: bool,
@@ -111,19 +138,36 @@ impl TaskRuntime {
             fingerprint: Fingerprint::system()?,
             unbound_epoch: uuid::Uuid::new_v4().to_string(),
             jobs: Mutex::new(HashMap::new()),
-            events: tokio::sync::broadcast::channel(256).0,
+            events: Mutex::default(),
             settled: tokio::sync::broadcast::channel(128).0,
             tracker: TaskTracker::new(),
             closed: AtomicBool::new(false),
             shutdown,
         })
     }
-    pub fn subscribe_events(&self) -> tokio::sync::broadcast::Receiver<String> {
-        self.events.subscribe()
+    pub(crate) fn subscribe_events(self: &Arc<Self>, storage: &Storage, id: &str) -> TaskEvents {
+        let key = identity(storage, id);
+        let rx = self.events.lock().unwrap()
+            .entry(key.clone())
+            .or_insert_with(|| watch::channel(()).0)
+            .subscribe();
+        TaskEvents { runtime: self.clone(), key, rx: Some(rx) }
     }
-    pub fn notify_task_event(&self, id: &str) {
-        let _ = self.events.send(id.to_owned());
+
+    fn notify_task_event(&self, storage: &Storage, id: &str) {
+        let tx = {
+            let events = self.events.lock().unwrap();
+            if events.is_empty() {
+                return;
+            }
+            events.get(&identity(storage, id)).cloned()
+        };
+        if let Some(tx) = tx {
+            // Live step/preview changes do not necessarily advance the ledger.
+            tx.send_replace(());
+        }
     }
+
     // A wake is only a hint. Re-read the durable record on lag or timeout.
     // Keep per-step preview events out of batch and dependency scheduling.
     async fn wait_for_settlement(

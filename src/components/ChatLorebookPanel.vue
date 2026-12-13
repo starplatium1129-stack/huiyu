@@ -95,17 +95,19 @@
 
           <div class="clb-entries-bar">
             <strong>条目列表（{{ activeBook.entries.length }} / 200）</strong>
-            <button type="button" class="btn btn-primary btn-sm" @click="addEntry(activeBook)">+ 新增条目</button>
+            <button ref="addEntryButton" type="button" class="btn btn-primary btn-sm" @click="addEntry(activeBook)">+ 新增条目</button>
           </div>
 
-          <div class="clb-entries-list">
-            <details v-for="(entry, idx) in activeBook.entries" :key="entry.id" class="clb-entry-card" :open="idx === 0">
-              <summary class="clb-entry-summary">
+          <div :key="activeBook.id" ref="entryList" class="clb-entries-list">
+            <details v-for="(entry, idx) in activeBook.entries" :key="entry.id" class="clb-entry-card" :open="idx === 0"
+              @toggle="revealEntry($event, entry.id)">
+              <summary class="clb-entry-summary" aria-keyshortcuts="ArrowUp ArrowDown Home End"
+                @click="revealedEntries.add(entry.id)" @keydown.exact="navigateEntry($event, idx)">
                 <span class="clb-dot" :class="{ 'is-on': entry.enabled }" aria-hidden="true" />
                 <strong>{{ entry.comment || (entry.keys.length ? entry.keys.join(', ') : entry.constant ? '常驻设定' : '未命名条目') }}</strong>
                 <small>{{ positionLabel(entry.position, entry.depth) }} · 权重 {{ entry.insertionOrder }}</small>
               </summary>
-              <div class="clb-entry-body">
+              <div v-if="idx === 0 || revealedEntries.has(entry.id)" class="clb-entry-body">
                 <div class="clb-entry-row">
                   <input v-model="entry.comment" class="input" maxlength="64" aria-label="条目标题或备注" placeholder="条目标题 / 备注" @input="scheduleSave" />
                   <ToggleSwitch v-model="entry.enabled" label="启用条目" @update:model-value="persist">启用</ToggleSwitch>
@@ -158,6 +160,8 @@
                   />
                 </label>
               </div>
+              <!-- Keep native find-in-page useful before the editor is mounted. -->
+              <span v-else class="sr-only" aria-hidden="true">{{ entry.keys.join(', ') }} {{ entry.selective ? entry.secondaryKeys.join(', ') : '' }} {{ entry.content }}</span>
             </details>
           </div>
         </section>
@@ -167,7 +171,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
@@ -211,6 +215,36 @@ const positionOptions = [
 
 const activeBook = computed(() => store.books.find(book => book.id === selectedBookId.value) || store.books[0] || null)
 const availableCharacters = computed(() => listCompanionUiCharacters().map(char => ({ id: char.id, name: char.name })))
+const entryList = ref<HTMLElement>()
+const addEntryButton = ref<HTMLButtonElement>()
+
+// Keep visited editors alive for uncommitted keyword formatting, but only within the current book.
+const revealedEntries = reactive(new Set<string>())
+watch(() => activeBook.value?.id, () => revealedEntries.clear())
+// Summary clicks (including Enter/Space) mount the editor before the next Tab.
+// The later native toggle also covers find-in-page and programmatic openings.
+function revealEntry(event: Event, id: string) {
+  const card = event.currentTarget as HTMLDetailsElement
+  if (card.isConnected && card.open) revealedEntries.add(id)
+}
+
+function navigateEntry(event: KeyboardEvent, index: number) {
+  const cards = entryList.value?.children
+  if (!cards || event.defaultPrevented || event.isComposing || event.keyCode === 229) return
+  let destination: number
+  switch (event.key) {
+    case 'ArrowUp': destination = index - 1; break
+    case 'ArrowDown': destination = index + 1; break
+    case 'Home': destination = 0; break
+    case 'End': destination = cards.length - 1; break
+    default: return
+  }
+  const summary = cards[destination]?.querySelector('summary')
+  if (!summary) return
+  event.preventDefault()
+  summary.focus({ preventScroll: true })
+  summary.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+}
 
 let saveTimer: number | undefined
 let pendingEdits = false
@@ -273,19 +307,34 @@ function toggleCharacterBinding(book: Lorebook, id: string) {
   persist()
 }
 
-function addEntry(book: Lorebook) {
+async function addEntry(book: Lorebook) {
   if (book.entries.length >= 200) {
     emit('notice', '单本世界书最多 200 条。', 'warning')
     return
   }
   const order = (book.entries.at(-1)?.insertionOrder ?? 90) + 10
-  book.entries.push(createBlankLoreEntry(order))
+  const entry = createBlankLoreEntry(order)
+  book.entries.push(entry)
+  revealedEntries.add(entry.id)
   persist()
+  await nextTick()
+  const card = entryList.value?.lastElementChild
+  if (!(card instanceof HTMLDetailsElement) || activeBook.value?.entries.at(-1)?.id !== entry.id) return
+  card.open = true
+  const title = card.querySelector<HTMLInputElement>('.clb-entry-row input')
+  title?.focus()
+  title?.select()
 }
 
-function removeEntry(book: Lorebook, index: number) {
-  book.entries.splice(index, 1)
+async function removeEntry(book: Lorebook, index: number) {
+  const [removed] = book.entries.splice(index, 1)
+  if (removed) revealedEntries.delete(removed.id)
   persist()
+  await nextTick()
+  if (activeBook.value?.id !== book.id) return
+  const next = entryList.value?.children[Math.min(index, book.entries.length - 1)]
+  const target = next?.querySelector('summary') ?? addEntryButton.value
+  target?.focus()
 }
 
 async function removeBook(book: Lorebook) {
@@ -360,6 +409,7 @@ function exportBook(book: Lorebook) {
 .clb-entries-list { display:grid; gap:var(--s-2); }
 .clb-entry-card { border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); padding:var(--s-2) var(--s-3); }
 .clb-entry-summary { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); cursor:pointer; }
+.clb-entry-summary strong, .clb-book-tab strong { min-width:0; overflow-wrap:anywhere; }
 .clb-entry-summary small { margin-left:auto; color:var(--text-secondary); font:400 var(--fs-label-xs)/1.3 var(--font-mono); }
 .clb-dot { width:8px; height:8px; border-radius:50%; background:var(--text-disabled); flex:none; }
 .clb-dot.is-on { background:var(--accent); }

@@ -133,7 +133,7 @@ interface PromptLifecycleDeps extends
     draftRecovery: PromptDraftRecovery;
     router: Router;
     syncAnimaCharacter: ReturnType<typeof useAnimaSession>['syncCharacter'];
-    animaSession: Pick<ReturnType<typeof useAnimaSession>, 'startStatusPolling' | 'stopStatusPolling' | 'pauseStatusPolling' | 'restorePending' | 'recover'>;
+    animaSession: Pick<ReturnType<typeof useAnimaSession>, 'hadSavedSettings' | 'modelId' | 'startStatusPolling' | 'stopStatusPolling' | 'pauseStatusPolling' | 'restorePending' | 'recover'>;
     livePrompt: ReturnType<typeof useUnifiedPromptAssembly>['positivePrompt'];
     effectiveNegative: ReturnType<typeof useUnifiedPromptAssembly>['negativePrompt'];
     callGenerate: () => Promise<void>;
@@ -255,6 +255,7 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         // Recent works are optional display data; draft/deep-link recovery owns
         // no dependency on the library read or its retry.
         void pb.loadHistory();
+        const modelBeforeDraft = animaSession.modelId.value;
         const pendingImage = animaSession.restorePending();
         if (pendingImage) {
             await draftRecovery.restoreDraft(() => current() && !generationBusy.value);
@@ -297,7 +298,11 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         if (!current()) return;
         // 热门角色草稿恢复（底模/蓝图尺寸/导演决策/后端白名单收敛）已下沉 useDirectorPopular
         if (!restoredRecipe && popularCatalogReady && typeof query.companionDraft !== 'string'
-            && recoveryRevision !== null && recoveryRevision === draftRecovery.textRevision) restorePopularDraft();
+            && recoveryRevision !== null && recoveryRevision === draftRecovery.textRevision) {
+            const resuming = !handledDeepLink || query.resume === '1';
+            restorePopularDraft({ keepDrawingSettings: resuming
+                && (animaSession.hadSavedSettings || animaSession.modelId.value !== modelBeforeDraft) });
+        }
         if (!failedDeepLink) await applyPreparedLink();
         if (!current()) return;
         draftRecovery.initialized = true;

@@ -2,6 +2,7 @@ import type { DesktopConnectionState } from '../desktop/runtime.ts'
 import { nextTick } from 'vue'
 import { assertMaintenanceWritable, maintenanceFrozen, maintenanceParticipants } from '../maintenanceParticipants.ts'
 import { abortableTask } from '../../utils/abortableTask.ts'
+import { VIDEO_REFERENCE_IMAGE_REQUEST_KEY } from '../../utils/storageKeys.ts'
 
 export interface MigrationCandidatePort { request<T>(command: Record<string, unknown>, signal?: AbortSignal): Promise<T> }
 
@@ -68,6 +69,10 @@ export function registerMigrationArtworkSource(pending: () => boolean): () => vo
   return () => { artworkSources.delete(pending) }
 }
 export function assertMigrationArtworkSourcesReady(): void {
+  // A closed video panel may still own a browser receipt. Migrating it into a
+  // runtime-only draft slot would strand the original job on the old transport.
+  if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(VIDEO_REFERENCE_IMAGE_REQUEST_KEY))
+    throw new Error('请回到视频工作台的「参考图生视频」核对或取消原参考图任务，再迁移资料。')
   if (hasPendingArtworkSource()) throw new Error('仍有生成任务或未落稳的成片。请等待生成结束并入册，或下载原图后明确清除，再迁移。')
 }
 let artworkReadOnly = false

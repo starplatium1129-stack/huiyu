@@ -13,10 +13,12 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, shallowRef, useId } from 'vue'
+import { onMounted, onUnmounted, ref, shallowRef, useId, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
-import { desktopFileKind, discardDesktopFiles, queueDesktopFiles, type DesktopFileAction } from '@/composables/useDesktopFileDrop'
+import { desktopFileKind, discardDesktopFiles, pendingDesktopFileAction, queueDesktopFiles, type DesktopFileAction } from '@/composables/useDesktopFileDrop'
+import { onRuntimeChange } from '@/platform/desktop/connection'
+import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { everyNonEmpty } from '@/utils/concurrencyContract'
 import { useToast } from '@/composables/useToast'
@@ -31,6 +33,24 @@ let working = false
 let disposed = false
 let imageAction: 'interrogate' | 'edit-image' | null = null
 
+// One drop may span file inspection, a choice dialog, navigation and
+// another pending request. A change retires the entire handoff, even A→B→A.
+let owner = { session: imageMediaSession() }
+function refreshOwner() {
+  const session = imageMediaSession()
+  if (session === owner.session) return
+  owner = { session }
+  if (working || selection.value || pendingDesktopFileAction.value) {
+    selection.value = null
+    imageAction = null
+    choosing.value = false
+    discardDesktopFiles()
+    toast.warning('工作区已切换，请重新拖入文件。')
+  }
+}
+const stopRuntime = onRuntimeChange(refreshOwner)
+watch(runtimeResourceIdentity, refreshOwner, { flush: 'sync' })
+
 function isFiles(event: DragEvent) { return event.dataTransfer?.types.includes('Files') ?? false }
 
 function allowDrop(event: DragEvent) {
@@ -40,12 +60,12 @@ function allowDrop(event: DragEvent) {
   }
 }
 
-async function deliver(action: DesktopFileAction, files: File[], authority = runtimeResourceIdentity()) {
+async function deliver(action: DesktopFileAction, files: File[], authority = owner) {
   const target = action === 'card' ? '/chat' : '/prompt-builder'
   try {
     if (route.path !== target) await router.push(target)
     if (disposed || route.path !== target) return
-    if (authority !== runtimeResourceIdentity()) {
+    if (authority !== owner) {
       toast.warning('工作区已切换，请重新拖入文件。')
       return
     }
@@ -75,11 +95,11 @@ async function drop(event: DragEvent) {
   if (!files.length) return
   if (files.length > 12) { toast.warning('一次最多导入 12 份文件。'); return }
   working = true
-  const authority = runtimeResourceIdentity()
+  const authority = owner
   try {
     const kinds = []
     for (const file of files) kinds.push(await desktopFileKind(file))
-    if (disposed || authority !== runtimeResourceIdentity()) return
+    if (disposed || authority !== owner) return
     if (everyNonEmpty(kinds, kind => kind === 'card')) await deliver('card', files, authority)
     else if (kinds[0] === 'image' && files.length === 1) {
       selection.value = files[0]
@@ -95,6 +115,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   disposed = true
+  stopRuntime()
   window.removeEventListener('dragover', allowDrop)
   window.removeEventListener('drop', drop)
   discardDesktopFiles()

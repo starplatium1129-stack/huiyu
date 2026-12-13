@@ -21,6 +21,8 @@
   scrollbar-width: thin;
 }
 
+.companion-page .companion-bubbles.is-following { overflow-anchor: none; }
+
 .companion-page .companion-back-latest {
   justify-self: end;
   @apply tw:min-h-[28px] tw:text-secondary tw:text-label-sm;

@@ -4,6 +4,7 @@ import type { Router } from 'vue-router'
 import { applyTheme, useTheme } from './useTheme'
 import { installActionPressFeedback } from './usePressRipple'
 import { THEME_SETTING } from '@/storage/settingsRepository'
+import { createSettingWriter } from '@/storage/settingWrites'
 import { terrariaDaylightRefreshMs, terrariaDaylightTheme } from '@/utils/terrariaDaylight'
 import { applyThemeTokenPack, parseThemeTokenPack, type ThemeTokenPack } from './themeTokenPack'
 
@@ -29,9 +30,10 @@ let displayedTokenPack: ThemeTokenPack | null = null
 let initialized = false
 let lastAppearance: string | null | undefined
 
-function save() {
-  lastAppearance = undefined
-  try { localStorage.setItem(KEY, JSON.stringify({ theme: themeMode.value, style: themeStyle.value, palette: themePalette.value, motion: motionMode.value, reducedGlass: reducedGlass.value, glass: glassMode.value, glassTint: glassTint.value })) } catch { /* Optional preferences must never block the workspace. */ }
+export const appearanceWriter = createSettingWriter(KEY, '外观设置')
+function save(delay = 0) {
+  lastAppearance = JSON.stringify({ theme: themeMode.value, style: themeStyle.value, palette: themePalette.value, motion: motionMode.value, reducedGlass: reducedGlass.value, glass: glassMode.value, glassTint: glassTint.value })
+  appearanceWriter.save(lastAppearance, delay)
 }
 function normalizedGlassTint(value: unknown) { return typeof value === 'number' && Number.isFinite(value) ? Math.round(Math.max(0, Math.min(100, value))) : 35 }
 
@@ -67,22 +69,12 @@ export function initializeDesktopPreferences() {
   let lastLegacy: string | null | undefined
   let tintFrame = 0
   let daylightTimer: ReturnType<typeof setTimeout> | undefined
-  let tintSaveTimer: ReturnType<typeof setTimeout> | undefined
-  function clearTintSave() {
-    if (tintSaveTimer !== undefined) { clearTimeout(tintSaveTimer); tintSaveTimer = undefined }
-  }
-  function flushTintSave() {
-    if (tintSaveTimer === undefined) return
-    clearTimeout(tintSaveTimer); tintSaveTimer = undefined
-    save()
-  }
   function read() {
     reading = true
     try {
       const raw = localStorage.getItem(KEY)
       const legacy = localStorage.getItem(THEME_SETTING.key)
       if (raw === lastAppearance && legacy === lastLegacy) return false
-      clearTintSave()
       lastAppearance = raw
       lastLegacy = legacy
       const saved = JSON.parse(raw || 'null')
@@ -138,7 +130,7 @@ export function initializeDesktopPreferences() {
   }
   read()
   const appearanceReady = apply()
-  watch([themeMode, themeStyle, themePalette, motionMode, reducedGlass, glassMode], () => { if (!reading) { clearTintSave(); save(); apply() } }, { flush: 'sync' })
+  watch([themeMode, themeStyle, themePalette, motionMode, reducedGlass, glassMode], () => { if (!reading) { save(); apply() } }, { flush: 'sync' })
   // Tint previews coalesce CSS updates per frame and debounce storage writes to keep slider dragging lockstep smooth.
   watch(glassTint, () => {
     if (reading) return
@@ -146,13 +138,20 @@ export function initializeDesktopPreferences() {
       tintFrame = 0
       document.documentElement.style.setProperty('--glass-tint', String(glassTint.value / 100))
     })
-    clearTimeout(tintSaveTimer)
-    tintSaveTimer = setTimeout(flushTintSave, 180)
+    save(180)
   }, { flush: 'sync' })
   // Existing sun/moon controls are an explicit choice and cancel system-following.
   watch(theme, value => { if (!applyingTheme) themeMode.value = value }, { flush: 'sync' })
   for (const query of [dark, reduce, contrast, transparency, forcedColors]) query.addEventListener('change', apply)
-  function syncAppearance() { if (read()) apply() }
+  function syncAppearance() {
+    // Optimistic cache notifications and an older acknowledgement must not
+    // displace a more recent preview. Re-read merged fields once it settles.
+    if (!appearanceWriter.holdsPreview() && read()) apply()
+  }
+  watch(appearanceWriter.state, state => {
+    if (state === 'idle') lastAppearance = undefined
+    if (state === 'idle' || state === 'saved') syncAppearance()
+  })
   function resumeDaylight() {
     if (!document.hidden && themeStyle.value === 'terraria' && themeMode.value === 'daylight') apply()
   }
@@ -161,7 +160,6 @@ export function initializeDesktopPreferences() {
   subscribeProfileKey(KEY, syncAppearance)
   subscribeProfileKey(THEME_SETTING.key, syncAppearance)
   window.addEventListener('huiyu:profile-sync-complete', syncAppearance)
-  window.addEventListener('pagehide', flushTintSave)
   return appearanceReady
 }
 

@@ -191,6 +191,9 @@ def main_stdin() -> int:
 
 class TranslateHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    # The gateway reuses its loopback connection. Do not hold a short JSON
+    # body behind the delayed acknowledgement of its HTTP headers.
+    disable_nagle_algorithm = True
 
     def log_message(self, format, *args):  # noqa: A002 - stdlib signature
         sys.stderr.write("[translate] " + (format % args) + "\n")
@@ -251,7 +254,9 @@ def serve(port: int) -> int:
         return 1
     server = ThreadingHTTPServer(("127.0.0.1", port), TranslateHandler)
     server.daemon_threads = True
-    # 就绪标记：网关轮询 /health，同时这行日志方便人工排查
+    # This only wakes a waiting gateway. It must still verify /health.
+    if os.environ.get("HUIYU_TRANSLATION_WAKE") == "1":
+        print("huiyu-translation-ready", flush=True)
     print(f"[translate] 中日翻译服务已就绪: http://127.0.0.1:{port}", file=sys.stderr, flush=True)
     try:
         server.serve_forever()

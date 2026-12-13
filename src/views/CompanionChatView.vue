@@ -3,7 +3,7 @@
     :data-dock-side="docked ? dockSide : undefined" @keydown.esc="onEscape"
     @dragover.prevent @drop="attachments.onImageDrop" @paste="attachments.onImagePaste">
     <section class="companion-dialogue" aria-label="角色对白">
-      <header class="companion-dialogue-heading" @mousedown="startWindowDrag">
+      <header class="companion-dialogue-heading" @pointerdown="startWindowDrag">
         <div class="companion-dialogue-identity">
           <CompanionCharacterPicker :model-value="activeChar" @update:model-value="switchCharacter" />
         </div>
@@ -42,7 +42,8 @@
       </section>
 
       <section v-show="!speechSettingsOpen" :inert="speechSettingsOpen || undefined" :aria-hidden="speechSettingsOpen || undefined" id="companion-dialogue-history" class="companion-dialogue-history" aria-label="最近对话">
-        <div ref="listRef" v-content-motion:up="activeChar" class="companion-dialogue-history-list" :aria-busy="replyPending" role="log" tabindex="0" aria-label="对话记录" aria-live="off" @scroll.capture="speechSettingsOpen && $event.stopImmediatePropagation()">
+        <div ref="listRef" v-content-motion:up="activeChar" class="companion-dialogue-history-list" :class="{ 'is-following': !showLatest }"
+          :aria-busy="replyPending" role="log" tabindex="0" aria-label="对话记录" aria-live="off" @scroll.capture="speechSettingsOpen && $event.stopImmediatePropagation()">
           <div v-if="!displayedMessages.length" class="companion-dialogue-message" data-role="assistant">
             <div class="companion-dialogue-avatar" :data-chibi="Boolean(chibiAvatars[activeChar]) || undefined" aria-hidden="true"><RuntimeImage :src="avatar" alt=""><template #fallback>{{ currentCharacter.name.slice(0, 1) }}</template></RuntimeImage></div>
             <div class="companion-dialogue-bubble"><p class="companion-dialogue-line">{{ currentCharacter.greeting }}</p></div>
@@ -77,7 +78,7 @@
             </div>
           </div>
         </div>
-        <button v-if="hasNew" class="companion-dialogue-latest" type="button" @click="latest">回到最新消息<ArchiveIcon name="chevron-down" /></button>
+        <button v-if="showLatest" class="companion-dialogue-latest" type="button" @click="listRef?.focus({ preventScroll: true }); latest()">回到最新消息<ArchiveIcon name="chevron-down" /></button>
         <div v-if="liveState.speaking || speechSessionActive || quietHint" class="companion-dialogue-presence" role="status">
           <span v-if="liveState.speaking"><ArchiveIcon name="sound" />正在说话</span>
           <span v-if="quietHint"><ArchiveIcon name="moon" />安静时段</span>
@@ -173,7 +174,7 @@ const {
   onInput, onSend, speechReady, speechState, speechError, speechButtonDisabled,
   speechHold, speechButtonText, speechSettingsOpen,
   onStop, canSend, sending, errorText, speechSessionActive, onSpeechSessionEnd, onSpeechSettingsSaved,
-  hasNew, latest, copyMessage, docked, docking, toggleDock,
+  hasNew: showLatest, latest, copyMessage, docked, docking, toggleDock,
 } = useCompanionChatWindow()
 const selectedImage = attachments.selectedImage, imageInputRef = attachments.imageInputRef
 function sendChat() {
@@ -205,7 +206,7 @@ watch(speechSettingsOpen, open => {
     const anchor = list && [...list.querySelectorAll<HTMLElement>('[data-message-id]')].find(row => row.getBoundingClientRect().bottom > list.getBoundingClientRect().top)
     settingsReading = list ? { character: activeChar.value, history: historyOpen.value, top: list.scrollTop, anchor,
       offset: anchor ? anchor.getBoundingClientRect().top - list.getBoundingClientRect().top : 0,
-      following: list.scrollHeight - list.scrollTop - list.clientHeight < 96 } : undefined
+      following: !showLatest.value } : undefined
     return
   }
   const reading = settingsReading; settingsReading = undefined

@@ -1,3 +1,4 @@
+mod record_index;
 mod records;
 pub(super) mod verification;
 use super::*;
@@ -5,33 +6,58 @@ use canonical::{digest, fingerprint, fingerprint_object, stringify};
 use rusqlite::{OptionalExtension, params};
 use std::collections::HashSet;
 
+use record_index::expected_record;
+pub(super) use record_index::RecordIndex;
+
 struct Session {
     envelope: Value,
     state: String,
     report: Value,
     revision: i64,
+    data_version: i64,
 }
+
 fn session(c: &Context, id: &str, principal: &str) -> Result<Session> {
     // Keep JSON failures outside rusqlite so column errors retain their priority.
     let row = c.db.query_row(
-        "SELECT envelope,state,report,revision FROM migration_sessions WHERE migration_id=? AND principal_id=?",
+        "SELECT envelope,state,report,revision,(SELECT data_version FROM pragma_data_version),fingerprint
+         FROM migration_sessions WHERE migration_id=? AND principal_id=?",
         params![id, principal],
         |row| Ok((
             serde_json::from_str::<Value>(text_column(row, 0)?),
             row.get::<_, String>(1)?,
             serde_json::from_str::<Value>(text_column(row, 2)?),
             row.get::<_, i64>(3)?,
+            row.get::<_, i64>(4)?,
+            row.get::<_, String>(5)?,
         )),
     ).optional()?.ok_or_else(|| ApiError::new(404, "NOT_FOUND", "Migration session does not exist"))?;
+    let envelope = row.0?;
+    if envelope["fingerprint"] != row.5
+        || !media::valid_hash(&row.5)
+        || envelope["migrationId"] != id
+    {
+        return Err(conflict("MIGRATION_CONFLICT", "Migration source identity changed"));
+    }
+    if !envelope["records"].is_array() || !envelope["media"].is_array() {
+        return Err(format_error("Invalid migration manifest"));
+    }
     Ok(Session {
-        envelope: row.0?,
+        envelope,
         state: row.1,
         report: row.2?,
         revision: row.3,
+        data_version: row.4,
     })
 }
-fn status(c: &Context, id: &str, principal: &str) -> Result<Value> {
-    let session = session(c, id, principal)?;
+fn status(c: &mut Context, id: &str, principal: &str) -> Result<Value> {
+    let current = session(c, id, principal)?;
+    if current.state != "importing" {
+        c.migration_records = None;
+    }
+    summary(c, id, current)
+}
+fn summary(c: &Context, id: &str, session: Session) -> Result<Value> {
     let envelope = session.envelope;
     let mut result = json!({"migrationId":id,"workspaceId":c.workspace_id,"fingerprint":envelope["fingerprint"],"source":envelope["source"],"state":session.state,"revision":session.revision,"totalRecords":envelope["records"].as_array().unwrap().len(),"totalMedia":envelope["media"].as_array().unwrap().len(),"importedRecords":c.db.query_row("SELECT COUNT(*) FROM migration_items WHERE migration_id=?",[id],|r|r.get::<_,i64>(0))?,"importedMedia":c.db.query_row("SELECT COUNT(*) FROM migration_media WHERE migration_id=? AND complete=1",[id],|r|r.get::<_,i64>(0))?,"blockers":null,"domains":["artwork","settings","chat","draft"]});
     result["blockers"] = session.report;
@@ -143,31 +169,26 @@ pub(super) fn key(id: &str, alias: &str) -> String {
     digest(stringify(&json!(["migration", id, alias])))
 }
 pub(super) fn prepare_chunk(
-    c: &Context,
+    c: &mut Context,
     principal: &str,
     command: &Value,
 ) -> Result<upload::Prepared> {
     let id = string(command, "migrationId")?;
     let record = command["kind"] == "migration.recordChunk";
     let (name, media, receipt) = if record {
-        let session = session(c, id, principal)?;
         let item = string(command, "itemId")?;
-        let expected = session.envelope["records"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .find(|entry| entry["id"] == item)
+        let (expected, importing_version) = expected_record(c, id, principal, item)?;
+        let expected = expected
             .ok_or_else(|| format_error("Record chunk is outside an importing manifest"))?;
-        if expected["bytes"].as_u64().is_none_or(|bytes| bytes == 0) || session.state != "importing"
-        {
+        if expected.bytes.is_none_or(|bytes| bytes == 0) || importing_version.is_none() {
             return Err(format_error(
                 "Record chunk is outside an importing manifest",
             ));
         }
         (
             format!("record:{item}"),
-            json!({"alias":item,"bytes":expected["bytes"],
-            "sha256":expected["sha256"],"mime":"application/json"}),
+            json!({"alias":item,"bytes":expected.bytes,
+            "sha256":expected.sha256,"mime":"application/json"}),
             json!({"itemId":item}),
         )
     } else {
@@ -219,8 +240,7 @@ pub(super) fn complete_record_chunk(
     record: Value,
 ) -> Result<()> {
     let id = string(command, "migrationId")?;
-    let session = session(c, id, principal)?;
-    import_record(c, id, &session, string(command, "itemId")?, &record).map(|_| ())
+    import_record(c, id, principal, string(command, "itemId")?, &record).map(|_| ())
 }
 pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Result<Value> {
     let kind = string(command, "kind")?;
@@ -232,10 +252,10 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
     if kind == "migration.status" {
         return status(c, id, principal);
     }
-    let session = session(c, id, principal)?;
-    let envelope = &session.envelope;
     match kind {
         "migration.activate" => {
+            let session = session(c, id, principal)?;
+            let envelope = &session.envelope;
             if !matches!(session.state.as_str(), "verified" | "activated") {
                 return Err(conflict("MIGRATION_BLOCKED", "Candidate is not verified"));
             }
@@ -259,7 +279,7 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
         "migration.record" => import_record(
             c,
             id,
-            &session,
+            principal,
             string(command, "itemId")?,
             &command["record"],
         ),
@@ -288,58 +308,75 @@ fn begin(c: &mut Context, principal: &str, envelope: &Value) -> Result<Value> {
             c.db.prepare_cached("INSERT INTO leases VALUES(?,'migration',?,NULL,?)")?.execute(params![key(id,alias),hash,now()])?;
         }Ok(())
     })?;
-    status(c, id, principal)
+    // Prime from the same snapshot that supplies the begin receipt. Never
+    // replace a stored descriptor with a caller's copy on a retried begin.
+    let current = session(c, id, principal)?;
+    c.migration_records = None;
+    if current.envelope["fingerprint"] != envelope["fingerprint"] {
+        return Err(conflict("MIGRATION_CONFLICT", "Migration source identity changed"));
+    }
+    if current.state == "importing" {
+        if current.envelope != *envelope {
+            validate(&current.envelope)?;
+        }
+        c.migration_records = RecordIndex::build(c, id, principal, &current)?;
+    }
+    summary(c, id, current)
 }
 fn import_record(
     c: &mut Context,
     id: &str,
-    session: &Session,
+    principal: &str,
     item: &str,
     record: &Value,
 ) -> Result<Value> {
-    let expected = session.envelope["records"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|r| r["id"] == item)
+    let (expected, importing_version) = expected_record(c, id, principal, item)?;
+    let expected = expected
         .ok_or_else(|| format_error("Record digest does not match the manifest"))?;
-    if fingerprint(record) != expected["sha256"] || profile::credential(&record["value"]) {
+    if fingerprint(record) != expected.sha256.as_ref() || profile::credential(&record["value"]) {
         return Err(format_error(
             "Record digest does not match the manifest or contains a credential",
         ));
     }
-    let expected_fields = expected
-        .as_object()
-        .unwrap()
-        .iter()
-        .filter(|(field, _)| !["id", "sha256", "bytes"].contains(&field.as_str()));
     let actual = record
         .as_object()
         .ok_or_else(|| format_error("Invalid source record"))?
         .iter()
         .filter(|(field, _)| field.as_str() != "value");
-    if fingerprint_object(expected_fields) != fingerprint_object(actual) {
+    if fingerprint_object(actual) != expected.fields.as_ref() {
         return Err(format_error(
             "Record does not match its classified manifest entry",
         ));
     }
-    if c.db
-        .prepare("SELECT 1 FROM migration_items WHERE migration_id=? AND item_id=?")?
-        .exists(params![id, item])?
+    if let Some(matches) = c.db
+        .prepare_cached("SELECT sha256=? FROM migration_items WHERE migration_id=? AND item_id=?")?
+        .query_row(params![expected.sha256.as_ref(), id, item], |row| row.get::<_, bool>(0))
+        .optional()?
     {
+        // A replacement session may reuse a source's item IDs. Never
+        // acknowledge an earlier record whose content does not match.
+        if !matches {
+            return Err(conflict("MIGRATION_CONFLICT", "Imported record digest changed"));
+        }
         return Ok(json!({"itemId":item,"imported":false}));
     }
-    if session.state != "importing" {
+    let Some(version) = importing_version else {
         return Err(conflict(
             "MIGRATION_CONFLICT",
             "Verified migration is immutable",
         ));
-    }
+    };
     c.transaction(|c| {
-        c.db.execute(
-            "INSERT INTO migration_items VALUES(?,?,?,?)",
-            params![id, item, string(expected, "sha256")?, stringify(record)],
-        )?;
+        // Hashing a large record can take time. Once BEGIN IMMEDIATE owns
+        // the write lock, refuse to use a snapshot changed in the meantime.
+        let inserted = c.db.prepare_cached(
+            "INSERT INTO migration_items SELECT ?,?,?,?
+             WHERE (SELECT data_version FROM pragma_data_version)=?",
+        )?.execute(params![id, item, expected.sha256.as_ref(), stringify(record), version])?;
+        if inserted == 0 {
+            c.migration_records = None;
+            return Err(conflict("MIGRATION_CONFLICT", "Migration changed during import"));
+        }
         Ok(())
     })?;
     Ok(json!({"itemId":item,"imported":true}))

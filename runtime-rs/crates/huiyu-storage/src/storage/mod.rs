@@ -54,6 +54,7 @@ pub use huiyu_core::canonical::{
 };
 pub use media::Media;
 pub use media::detected_mime;
+pub use studio::StudioVideoBoard;
 pub use tasks::{RecoveryPage, ResultReference};
 pub use thumbnail::{Derivative, DerivativeResponse};
 pub use thumbnail::ladder::{ThumbnailResponse, ThumbnailTier};
@@ -149,6 +150,7 @@ pub(super) struct Context {
     gallery_catalog: Arc<std::sync::Mutex<Option<gallery::CatalogCache>>>,
     gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
     image_batch_recovery: Option<(String, Value)>,
+    studio_board: std::cell::RefCell<Option<studio::BoardCache>>,
     task_payloads: std::cell::RefCell<tasks::PayloadCache>,
     root: PathBuf,
     workspace_id: String,
@@ -158,6 +160,7 @@ pub(super) struct Context {
     result_commit: Option<result_commit::Pending>,
     restore_commit: Option<restore::Pending>,
     upload: Option<upload::Pending>,
+    migration_records: Option<migration::RecordIndex>,
     migration_verification: Option<migration::verification::Pending>,
     media_verified: Option<result_commit::Verified>,
     read_verification: Option<Arc<verification::Verifier>>,

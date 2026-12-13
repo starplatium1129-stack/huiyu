@@ -12,7 +12,7 @@ const PART_BYTES = 128 * 1024
 const LINK_UNSUPPORTED = new Set(['EXDEV', 'EPERM', 'EACCES', 'ENOSYS', 'ENOTSUP', 'EOPNOTSUPP'])
 const RESULT_PATH = new RegExp(`^/api/(?:${FAMILY_ROUTES.join('|')})/jobs/[0-9a-f]{32}/(?:result|lineart)$`)
 const MEDIA_PATH = /^\/api\/muse\/(?:video\/(?:jobs|batches)\/[A-Za-z0-9_-]{1,160}\/result|gallery\/[^/?#\\]{1,512}\/file(?:\?idType=(?:string|number))?)$/
-const CACHED_PART = /^\d+\.([0-9a-f]{64})$/
+const CACHED_PART = /^(0|[1-9]\d*)\.([0-9a-f]{64})$/
 
 const invalidOriginal = () => problem('RESULT_INTEGRITY_MISMATCH', '原图与回执不一致，请重新查询任务后取图。')
 const removeFile = p => unlink(p).catch(e => { if (e.code !== 'ENOENT') throw e })
@@ -133,61 +133,79 @@ async function writeRange(res, file, off, len, signal) {
   await flush()
 }
 
+// Abort siblings at the first failure, but let every outstanding file write
+// settle before closing the attempt or starting another transfer.
+async function runTransfers(items, concurrency, signal, transfer) {
+  const controller = new AbortController()
+  const attemptSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal
+  let failure
+  await runPool(items, concurrency, async item => {
+    if (attemptSignal.aborted) return
+    try { await transfer(item, attemptSignal) } catch (error) {
+      failure ??= { error }
+      controller.abort()
+    }
+  })
+  signal?.throwIfAborted()
+  if (failure) throw failure.error
+}
+
 async function streamRanges(url, meta, file, { requirePng, chunkSize, signal }) {
   const etag = `"${meta.sha256}"`
   const ranges = []
   for (let off = 0; off < meta.size; off += chunkSize) ranges.push({ off, end: Math.min(meta.size, off + chunkSize) - 1 })
-  const controller = new AbortController()
-  const attemptSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal
-  let failure
   let mime = meta.mimeType
-  await runPool(ranges, 4, async ({ off, end }) => {
-    if (attemptSignal.aborted) return
-    try {
-      const len = end - off + 1
-      const res = await exchange('GET', url, undefined, { headers: { Range: `bytes=${off}-${end}`, 'If-Range': etag }, signal: attemptSignal, timeoutMs: 120_000 })
-      const ctype = res.headers['content-type']?.split(';', 1)[0]?.trim() || null
-      if (res.statusCode !== 206 || res.headers['content-range'] !== `bytes ${off}-${end}/${meta.size}`
-          || (requirePng && ctype !== 'image/png')
-          || (res.headers.etag !== undefined && res.headers.etag !== etag)
-          || (res.headers['x-result-sha256'] !== undefined && res.headers['x-result-sha256'] !== meta.sha256)) {
-        res.destroy(); throw problem('RESULT_RESPONSE_INVALID', '分范围下载响应头与回执不符。')
-      }
-      mime ??= ctype
-      await writeRange(res, file, off, len, attemptSignal)
-    } catch (error) {
-      if (!failure) failure = { error }
-      controller.abort()
+  await runTransfers(ranges, 4, signal, async ({ off, end }, attemptSignal) => {
+    const len = end - off + 1
+    const res = await exchange('GET', url, undefined, { headers: { Range: `bytes=${off}-${end}`, 'If-Range': etag }, signal: attemptSignal, timeoutMs: 120_000 })
+    const ctype = res.headers['content-type']?.split(';', 1)[0]?.trim() || null
+    if (res.statusCode !== 206 || res.headers['content-range'] !== `bytes ${off}-${end}/${meta.size}`
+        || (requirePng && ctype !== 'image/png')
+        || (res.headers.etag !== undefined && res.headers.etag !== etag)
+        || (res.headers['x-result-sha256'] !== undefined && res.headers['x-result-sha256'] !== meta.sha256)) {
+      res.destroy(); throw problem('RESULT_RESPONSE_INVALID', '分范围下载响应头与回执不符。')
     }
+    mime ??= ctype
+    await writeRange(res, file, off, len, attemptSignal)
   })
-  // No other range may still be writing this attempt's temporary file when
-  // it is closed, removed, or replaced by the segmented-download fallback.
-  signal?.throwIfAborted()
-  if (failure) throw failure.error
   if (await hashHandle(file, meta.size, requirePng) !== meta.sha256) throw invalidOriginal()
   return { method: 'range', mimeType: mime }
 }
 
-async function streamParts(url, meta, file, { partBytes = PART_BYTES, maxPartCount = 16, singleConnection, cacheDir, requirePng, signal }) {
+// A transfer can fail after mkdir but before receiving even one part.
+// Only actual candidates should select resume mode. Their contents still
+// have to match the part digest, and the final file the original receipt.
+async function cachedPartIndex(cacheDir, size) {
+  const index = new Map()
+  if (!cacheDir || !(await statIfPresent(cacheDir))?.isDirectory()) return index
+  for (const name of await readdir(cacheDir).catch(() => [])) {
+    const match = CACHED_PART.exec(name)
+    if (!match) continue
+    const part = Number(match[1])
+    if (part * PART_BYTES >= size) continue
+    if (!index.has(part)) index.set(part, [])
+    index.get(part).push(match[2])
+  }
+  return index
+}
+
+async function streamParts(url, meta, file, { partBytes = PART_BYTES, maxPartCount = 16, singleConnection, cacheDir, cached, requirePng, signal }) {
   const total = Math.ceil(meta.size / partBytes)
   const sep = url.includes('?') ? '&' : '?'
   let batchSize = cacheDir ? 1 : Math.max(1, Math.min(8, maxPartCount))
   let mime = meta.mimeType
-  let cachedNames = []
   if (cacheDir) {
     await mkdir(cacheDir, { mode: 0o700 }).catch(e => { if (e.code !== 'EEXIST') throw e })
     if (!(await statIfPresent(cacheDir))?.isDirectory()) throw problem('RESULT_CACHE_INVALID', '原图分片缓存路径不是普通目录。')
-    cachedNames = await readdir(cacheDir).catch(() => [])
   }
-  const fetchWindow = async (partIndex, count) => {
+  const fetchWindow = async (partIndex, count, attemptSignal = signal) => {
     const off = partIndex * partBytes
     const len = Math.min(count * partBytes, meta.size - off)
     if (cacheDir && count === 1) {
-      for (const name of cachedNames) {
-        const hash = name.startsWith(`${partIndex}.`) ? CACHED_PART.exec(name)?.[1] : null
-        if (!hash) continue
+      for (const hash of cached.get(partIndex) ?? []) {
+        attemptSignal?.throwIfAborted()
         try {
-          const h = await open(join(cacheDir, name), constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
+          const h = await open(join(cacheDir, `${partIndex}.${hash}`), constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0))
           try {
             const buf = Buffer.allocUnsafe(len)
             const { bytesRead } = await h.read(buf, 0, len, 0)
@@ -196,9 +214,10 @@ async function streamParts(url, meta, file, { partBytes = PART_BYTES, maxPartCou
         } catch {}
       }
     }
+    attemptSignal?.throwIfAborted()
     const qUrl = count > 1 ? `${url}${sep}part=${partIndex}&count=${count}` : `${url}${sep}part=${partIndex}`
     const { data, partSha } = await retryPart(async () => {
-      const res = await exchange('GET', qUrl, undefined, { signal, timeoutMs: 90_000 })
+      const res = await exchange('GET', qUrl, undefined, { signal: attemptSignal, timeoutMs: 90_000 })
       const sha = res.headers['x-part-sha256']
       if (res.statusCode !== 200 || res.headers['content-type']?.split(';', 1)[0]?.trim() !== 'application/octet-stream'
           || res.headers['x-result-offset'] !== String(off) || res.headers['x-result-bytes'] !== String(meta.size)
@@ -209,7 +228,7 @@ async function streamParts(url, meta, file, { partBytes = PART_BYTES, maxPartCou
       const body = await bytes(res, len)
       if (body.length !== len || digest(body) !== sha) throw invalidOriginal()
       return { data: body, partSha: sha }
-    }, signal)
+    }, attemptSignal)
     if (cacheDir && count === 1) {
       const tmp = join(cacheDir, `.p-${randomUUID()}.tmp`)
       await open(tmp, 'wx', 0o600).then(async h => { try { await h.writeFile(data) } finally { await h.close() } })
@@ -225,7 +244,7 @@ async function streamParts(url, meta, file, { partBytes = PART_BYTES, maxPartCou
   }
   const windows = []
   for (let p = start; p < total; p += batchSize) windows.push({ p, c: Math.min(batchSize, total - p) })
-  await runPool(windows, singleConnection ? 1 : (cacheDir ? 4 : 3), ({ p, c }) => fetchWindow(p, c))
+  await runTransfers(windows, singleConnection ? 1 : (cacheDir ? 4 : 3), signal, ({ p, c }, attempt) => fetchWindow(p, c, attempt))
   if (await hashHandle(file, meta.size, requirePng) !== meta.sha256) throw invalidOriginal()
   return { method: 'parts', mimeType: mime }
 }
@@ -246,14 +265,23 @@ async function downloadAndPublish({ url, meta, targetPath, singleConnection, req
   })()
   const useRanges = !singleConnection && meta.size >= RANGE_MIN
   const chunkSize = requirePng ? Math.ceil(meta.size / 4) : 4 * 1024 * 1024
-  const preferParts = connection().mode === 'relay' && !requirePng || (cacheDir && Boolean((await statIfPresent(cacheDir))?.isDirectory()))
-  if (preferParts) return run(h => streamParts(url, meta, h, { partBytes, maxPartCount, singleConnection, cacheDir, requirePng, signal }))
-  try { return await run(h => useRanges ? streamRanges(url, meta, h, { requirePng, chunkSize, signal }) : streamWhole(url, meta, h, { requirePng, signal })) } catch (e) {
-    if (signal?.aborted || [401, 403, 404, 410].includes(e.httpStatus) || e.code === 'OUTPUT_EXISTS') throw e
-    try { return await run(h => streamParts(url, meta, h, { partBytes, maxPartCount, singleConnection, cacheDir, requirePng, signal })) } catch (e2) {
-      if (!requirePng || !useRanges || ![400, 404, 405, 416, 501].includes(e2.httpStatus)) throw e2
-      return run(h => streamWhole(url, meta, h, { requirePng, signal }))
+  const cached = await cachedPartIndex(cacheDir, meta.size)
+  const parts = () => run(h => streamParts(url, meta, h, { partBytes, maxPartCount, singleConnection, cacheDir, cached, requirePng, signal }))
+  const whole = () => run(h => streamWhole(url, meta, h, { requirePng, signal }))
+  if (connection().mode === 'relay' && !requirePng) return parts()
+  if (!cached.size) {
+    try {
+      return await (useRanges ? run(h => streamRanges(url, meta, h, { requirePng, chunkSize, signal })) : whole())
+    } catch (e) {
+      if (signal?.aborted || [401, 403, 404, 410].includes(e.httpStatus) || e.code === 'OUTPUT_EXISTS') throw e
     }
+  }
+  try { return await parts() } catch (e) {
+    // Resume may have skipped the normal full-file attempt. An older server
+    // can still serve the original, but never override a typed result error.
+    if (signal?.aborted || !requirePng || (!useRanges && !cached.size) || ![400, 404, 405, 416, 501].includes(e.httpStatus)) throw e
+    if (cached.size && e.code !== `HTTP_${e.httpStatus}` && e.code !== 'MUSE_ROUTE_NOT_FOUND') throw e
+    return whole()
   }
 }
 

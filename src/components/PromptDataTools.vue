@@ -7,8 +7,8 @@
     <div v-if="backup.desktopActive.value && backup.portable.available" class="utility-actions tw:grid tw:gap-s-1">
       <button type="button" class="btn btn-ghost wide" :disabled="backup.busy.value" @click="backup.portable.run('export')"><ArchiveIcon name="download" />保存完整备份包…</button>
       <button type="button" class="btn btn-ghost wide" :disabled="backup.busy.value" @click="backup.portable.run('import')"><ArchiveIcon name="upload" />从完整备份包恢复…</button>
-      <p v-if="backup.portable.progress.value" role="status">{{ backup.portable.progress.value }}</p>
-      <button v-if="backup.portable.progress.value" type="button" class="btn btn-ghost wide" @click="backup.portable.cancel">取消完整备份操作</button>
+      <p v-if="backup.portable.detail.value" class="portable-backup-note" role="status">{{ backup.portable.detail.value }}</p>
+      <button v-if="backup.portable.progress.value" type="button" class="btn btn-ghost wide" :disabled="backup.portable.cancelling.value" @click="backup.portable.cancel">取消完整备份操作</button>
       <button v-if="backup.portable.candidate.value" type="button" class="btn btn-primary wide" :disabled="backup.busy.value" @click="backup.portable.activate">切换到恢复的工作区</button>
     </div>
     <div class="utility-actions tw:grid tw:gap-s-1">
@@ -311,6 +311,7 @@ async function onBackupFilePicked(event: Event) {
 <style scoped>
 @reference "../assets/css/tailwind.css";
 .utility-trigger { @apply tw:relative; }
+.portable-backup-note { @apply tw:m-0 tw:text-secondary tw:text-label; overflow-wrap:anywhere; }
 .backup-scope { margin:var(--s-2) 0; color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:var(--lh-body); }
 .backup-scope a { color:var(--accent); text-decoration:underline; }
 .utility-label { margin:var(--s-3) 0 var(--s-2); font:600 var(--fs-label-sm)/var(--lh-body) var(--font-sans); }

@@ -12,7 +12,7 @@ use axum::{
 };
 use codec::{
     MAX_JSON, MAX_UPLOAD, build_summary, normalize_document, not_found, parse_document,
-    parse_mutation_request, project_catalog, storage_error, unpack_png, with_avatar, with_catalog,
+    parse_mutation_request, project_card, storage_error, unpack_png, with_avatar, with_catalog,
     with_database,
 };
 use export::{export_card, read_card_bundle};
@@ -321,7 +321,8 @@ async fn detail(
     }
     let root = app.config.runtime_root.clone();
     let catalog = Options::from_config(&app.config);
-    let body = tokio::task::spawn_blocking(move || get_card_detail_sync(&root, catalog, &id))
+    let reader = app.catalog_reader.clone();
+    let body = tokio::task::spawn_blocking(move || get_card_detail_sync(&root, catalog, &reader, &id))
         .await
         .map_err(storage_error)?
         .map_err(desktop_error)?;
@@ -331,9 +332,10 @@ async fn detail(
 pub(crate) fn get_card_detail_sync(
     root: &FsPath,
     catalog: Options,
+    reader: &crate::catalog::Reader,
     id: &str,
 ) -> crate::error::Result<Value> {
-    let (doc_bytes, card, avatar, source, overridden) = read_card_bundle(root, catalog, id)?;
+    let (doc_bytes, card, avatar, source, overridden) = read_card_bundle(root, catalog, reader, id)?;
     let (document, _) =
         normalize_document(serde_json::from_slice(&doc_bytes).map_err(storage_error)?)?;
     let summary = with_avatar(
@@ -421,9 +423,10 @@ pub(crate) async fn get_sanitized_card(app: &AppState, id: &str) -> crate::error
     }
     let root = app.config.runtime_root.clone();
     let options = Options::from_config(&app.config);
+    let reader = app.catalog_reader.clone();
     let id = id.to_owned();
     tokio::task::spawn_blocking(move || {
-        let detail = get_card_detail_sync(&root, options, &id)?;
+        let detail = get_card_detail_sync(&root, options, &reader, &id)?;
         let summary = &detail["summary"];
         let data = &detail["document"]["data"];
         let mut card = sanitized_summary(summary, data);
@@ -529,8 +532,9 @@ async fn update(
     let _worker = request_body::acquire(&app.shutdown).await?;
     let root = app.config.runtime_root.clone();
     let catalog = Options::from_config(&app.config);
+    let reader = app.catalog_reader.clone();
     let card = tokio::task::spawn_blocking(move || -> Result<Value> {
-        let (_, _, old_avatar, source_kind, _) = read_card_bundle(&root, catalog, &id)?;
+        let (_, _, old_avatar, source_kind, _) = read_card_bundle(&root, catalog, &reader, &id)?;
         let is_catalog = source_kind == "catalog";
         let (document, card) = normalize_document(payload.document)?;
         let doc_bytes = serde_json::to_vec(&document).map_err(storage_error)?;
@@ -572,13 +576,9 @@ async fn remove(
     }
     let root = app.config.runtime_root.clone();
     let catalog = Options::from_config(&app.config);
+    let reader = app.catalog_reader.clone();
     let restored_catalog = tokio::task::spawn_blocking(move || -> Result<bool> {
-        let in_catalog = project_catalog(catalog)?
-            .map(|cat| cat.chat_card_document(&id))
-            .transpose()
-            .map_err(storage_error)?
-            .flatten()
-            .is_some();
+        let in_catalog = project_card(catalog, &reader, &id)?.is_some();
         let affected = if root.join("state/chat-cards.sqlite").try_exists().map_err(storage_error)? {
             with_database(&root, |db| {
                 db.execute("DELETE FROM cards WHERE id=?", [&id])

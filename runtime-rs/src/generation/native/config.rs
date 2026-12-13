@@ -56,11 +56,19 @@ impl Settings {
         sd_cpp_python(self)
     }
 
-    pub(crate) fn fill_managed_python(&mut self, workspace: &Path) {
+    pub(crate) fn inspect_extension(workspace: &Path) -> python_extension::Inspection {
+        python_extension::inspect(&worker_app_root(), workspace)
+    }
+
+    pub(crate) fn fill_managed_python(
+        &mut self,
+        workspace: &Path,
+        extension: Option<&python_extension::Inspection>,
+    ) {
         let root = workspace.join("inference");
         let app = worker_app_root();
         let app_worker = app.join(python_extension::WORKER);
-        let worker = bundled_worker(&app, workspace);
+        let worker = bundled_worker(&app, workspace, extension);
         if path_eq(&self.worker, &app_worker) || python_extension::managed_worker(&self.worker, workspace) {
             self.worker = worker.clone();
         }
@@ -80,8 +88,15 @@ impl Settings {
     /// Installation receipts are hints only. Discover bounded local resources,
     /// without executing Python or changing a user's selected engine/settings.
     pub(crate) fn discovered(workspace: &Path) -> (Self, Option<PathBuf>) {
+        Self::discovered_with_extension(workspace, None)
+    }
+
+    pub(crate) fn discovered_with_extension(
+        workspace: &Path,
+        extension: Option<&python_extension::Inspection>,
+    ) -> (Self, Option<PathBuf>) {
         let root = workspace.join("inference");
-        let worker = bundled_worker(&worker_app_root(), workspace);
+        let worker = bundled_worker(&worker_app_root(), workspace, extension);
         let receipt = installed_runtime(&root, &worker);
         let mut models_root = root.join("models");
         if let Some((_, document)) = &receipt
@@ -310,7 +325,7 @@ pub(crate) fn load(config: &Config) -> Result<Settings> {
             value
         } else {
             let mut settings = settings;
-            settings.fill_managed_python(&config.ai_workspace_root);
+            settings.fill_managed_python(&config.ai_workspace_root, None);
             serde_json::to_value(settings)?
         }
     } else {
@@ -357,8 +372,13 @@ fn worker_app_root() -> PathBuf {
     })
 }
 
-fn bundled_worker(app: &Path, workspace: &Path) -> PathBuf {
-    python_extension::root(app, workspace).join(python_extension::WORKER)
+fn bundled_worker(
+    app: &Path,
+    workspace: &Path,
+    extension: Option<&python_extension::Inspection>,
+) -> PathBuf {
+    extension.and_then(|snapshot| snapshot.worker_for(app, workspace))
+        .unwrap_or_else(|| python_extension::root(app, workspace).join(python_extension::WORKER))
 }
 pub(crate) fn python_relative() -> &'static str {
     if cfg!(windows) {
@@ -436,7 +456,7 @@ fn lora_count(root: &Path) -> usize {
         .filter_map(|lora| lora["file"].as_str())
         .filter(|name| resources::file(root, name, false).is_some())
         .count()
-        + crate::images::krea_styles::list(root).iter().filter(|style| style["available"] == true).count()
+        + crate::images::krea_styles::available_count(root)
 }
 
 fn read_optional(path: &std::path::Path) -> Result<Value> {

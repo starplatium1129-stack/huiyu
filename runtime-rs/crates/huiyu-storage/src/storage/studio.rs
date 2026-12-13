@@ -1,7 +1,10 @@
 //! The workspace owns projects, durable frame slots and immutable media revisions.
+mod board;
 mod restore;
 mod video;
 mod exports;
+pub use board::StudioVideoBoard;
+pub(super) use board::BoardCache;
 pub(super) use exports::saved_clip;
 use super::records::json_column;
 use super::*;
@@ -393,10 +396,26 @@ pub(super) fn read_command(c: &Context, principal: &str, command: &Value) -> Res
         }
         Some("studio.get") => {
             let key = id(command, "id")?;
-            Ok(json!({"project":required(c,"studio_projects",key)?,
-                "shots":rows(c,"SELECT body FROM studio_shots WHERE project_id=? ORDER BY position",[key])?,
-                "assets":rows(c,"SELECT body FROM studio_assets ORDER BY rowid",[])?,
-                "versions":rows(c,"SELECT body FROM studio_versions ORDER BY asset_id,number",[])?}))
+            // json! serializes interpolated values by reference. Move the decoded
+            // rows into the snapshot instead of copying the whole asset library.
+            let mut snapshot = json!({"project":null,"shots":null,"assets":null,"versions":null});
+            snapshot["project"] = required(c, "studio_projects", key)?;
+            snapshot["shots"] = Value::Array(rows(
+                c,
+                "SELECT body FROM studio_shots WHERE project_id=? ORDER BY position",
+                [key],
+            )?);
+            snapshot["assets"] = Value::Array(rows(
+                c,
+                "SELECT body FROM studio_assets ORDER BY rowid",
+                [],
+            )?);
+            snapshot["versions"] = Value::Array(rows(
+                c,
+                "SELECT body FROM studio_versions ORDER BY asset_id,number",
+                [],
+            )?);
+            Ok(snapshot)
         }
         _ => Err(invalid("未知的创作工作区命令")),
     }

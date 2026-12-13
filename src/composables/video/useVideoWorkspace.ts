@@ -1,5 +1,5 @@
 import { bestVideoModel, videoPromptCapabilities } from '../../application/studio/videoModels'
-import { computed, onBeforeUnmount, onMounted, onScopeDispose, ref, watch, onActivated, onDeactivated, type Ref } from 'vue'
+import { computed, shallowRef, onBeforeUnmount, onMounted, onScopeDispose, ref, watch, onActivated, onDeactivated, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useStudioDockReceiver } from '@/components/workspace/useStudioDock'
 import { resolveStudioDockVideoRecipe } from '@/components/workspace/studioDockVideoRecipe'
@@ -15,7 +15,7 @@ import { useVideoStore, type VideoReferenceImage } from '@/stores/videoStore'
 import { VIDEO_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 import { useVideoFrames } from '@/components/video/useVideoFrames'
-import { useVideoReferences } from '@/components/video/useVideoReferences'
+import { MAX_VIDEO_REFERENCES, useVideoReferences } from '@/components/video/useVideoReferences'
 import { useVideoStudioDraft } from '@/components/video/useVideoStudioDraft'
 import { hasVideoPromptContent } from '@/components/video/videoPromptPresets'
 import type { VideoPromptDrafts, VideoPromptMode, VideoPromptPreviewRequest, VideoPromptRecipe, VideoPromptSource } from '../../../types/videoPrompt'
@@ -275,7 +275,7 @@ export function useVideoWorkspace() {
     selectedMode, aspectRatio, selectedModelId, prompt,
     videoImageId, lastFrameImageId, status, statusError,
     available: () => !disposed && pageActive,
-    persistImportedCtx: imageId => videoDraftTools.persistImportedCtx(imageId),
+    persistImportedCtx: imageId => videoDraftTools.persistAndConfirm(imageId),
   })
 
   const videoDraftTools = useVideoStudioDraft({
@@ -285,6 +285,19 @@ export function useVideoWorkspace() {
     onPersistError: (message) => { statusError.value = message },
   })
   const stopDraftWatch = videoDraftTools.startDraftWatch()
+  // The newly mounted preview borrows the decoded original only for this render, never in the persisted draft.
+  const referencePreview = shallowRef<{ imageId: string; blob: Blob }>()
+  async function appendReference(expected: VideoReferenceImage[], entry: VideoReferenceImage, validated: Blob) {
+    checkOwner()
+    if (disposed || !pageActive || selectedMode.value !== 'reference' || submitting.value || references.busy.value
+      || expected !== referenceImages.value) throw new Error('视频草稿已变化，请从历史重新添加参考图。')
+    if (expected.some(item => item.imageId === entry.imageId)) throw new Error('参考图已在列表中。')
+    if (expected.length >= MAX_VIDEO_REFERENCES) throw new Error('已满 9 张，请先移除一张再从历史添加。')
+    const preview = referencePreview.value = { imageId: entry.imageId, blob: validated }
+    referenceImages.value = [...expected, { imageId: entry.imageId, name: entry.name }]
+    try { await videoDraftTools.persistAndConfirm() }
+    finally { if (referencePreview.value === preview) referencePreview.value = undefined }
+  }
 
   const observation = useVideoJobObservation({
     job, selectedId: () => selectedTaskId.value,
@@ -413,10 +426,17 @@ export function useVideoWorkspace() {
     }
   }
 
+  function hasBatchLink() {
+    const { batch, job } = route.query
+    return job === undefined && typeof batch === 'string' && !!batch.trim()
+  }
+
   function changeMode(mode: StudioMode) {
     if (selectedMode.value === mode) return
     modelNotice.value = ''
     selectedMode.value = mode
+    // An explicit tab choice wins over the retained batch ID on refresh.
+    if (hasBatchLink()) void router.replace({ query: { ...route.query, mode: mode === 'shots' ? undefined : mode }, hash: route.hash })
     if (mode === 'shots' && selectedModelId.value !== 'minimax-h3' && displayedModel.value)
       modelNotice.value = `分镜使用 ${displayedModel.value.label}。`
   }
@@ -475,7 +495,28 @@ export function useVideoWorkspace() {
     if (id) void observation.select()
     else observation.schedule()
   }, { immediate: true, flush: 'sync' })
-  watch(() => route.query.mode, mode => { if (route.path === '/video-studio' && mode === 'shots') selectedMode.value = 'shots' })
+
+  // The one-shot handoff consumes mode=shots, but the retained batch still
+  // identifies the view on reload, history navigation and KeepAlive re-entry.
+  function selectRouteMode() {
+    if (route.path !== '/video-studio') return
+    const { mode, job } = route.query
+    if (job !== undefined) {
+      if (selectedMode.value === 'shots') selectedMode.value = 'text'
+      return
+    }
+    if (mode === 'reference' && !hasBatchLink()) {
+      if (submitting.value) return mode
+      selectedMode.value = mode
+      void router.replace({ query: { ...route.query, mode: undefined }, hash: route.hash })
+      return mode
+    }
+    if (mode !== 'shots' && !hasBatchLink()) return
+    const target = mode === undefined ? 'shots' : modes.find(option => option.id === mode)?.id
+    if (target) selectedMode.value = target
+    return target
+  }
+  watch([() => route.query.mode, () => route.query.batch, () => route.query.job], selectRouteMode)
 
   function stopPageReads() {
     commands.abortSubmit(true)
@@ -488,25 +529,20 @@ export function useVideoWorkspace() {
   onActivated(() => {
     pageActive = true
     if (!activatedOnce) { activatedOnce = true; return }
-    if (route.query.mode === 'shots') selectedMode.value = 'shots'
-    void (async () => { if (route.query.mode !== 'shots') await consumeVideoCtx(); await restorePreviews() })()
+    const mode = selectRouteMode()
+    void (async () => { if (mode !== 'shots' && mode !== 'reference') await consumeVideoCtx(); await restorePreviews() })()
     void loadStatus()
     if (!initialRestorePending && !selectedTaskId.value) void reconnectVideo()
   })
 
   onMounted(() => {
-    // 绘图页「去分镜短片」深链：进入分镜模式并清掉 query（一次性消费）。
-    if (route.query.mode === 'shots') {
-      selectedMode.value = 'shots'
-      void router.replace({ query: { ...route.query, mode: undefined }, hash: route.hash })
-    }
     void loadStatus()
     void (async () => {
-      const shotsEntry = selectedMode.value === 'shots'
+      // Hydrate the single-video fields before a mode change can persist them.
       videoDraftTools.restoreDraft()
-      // The shared watcher also saves in shots mode; hydrate single-video fields before it can persist them.
-      if (shotsEntry) selectedMode.value = 'shots'
-      else await consumeVideoCtx()
+      const mode = selectRouteMode()
+      if (route.query.mode === 'shots') void router.replace({ query: { ...route.query, mode: undefined }, hash: route.hash })
+      if (mode !== 'shots' && mode !== 'reference') await consumeVideoCtx()
       void restorePreviews()
       initialRestorePending = false; dockHydrated.value = true
       if (disposed || !pageActive) return
@@ -548,7 +584,7 @@ export function useVideoWorkspace() {
     statusLoading, loadStatus, modes, selectedMode, nativeVideo,
     t8State, status, videoImageUrl, clearFirstFrame, hasFirstFrame, hasLastFrame,
     uploadingImage, handleFrameFile, lastFrameUrl, clearLastFrame, prompt, promptMode, promptRecipe, promptPreviewRequest,
-    referenceImages, references,
+    referenceImages, references, appendReference, referencePreview,
     supportsGeneratedAudio, supportsDialogueAndMusic, supportsNegative, aspectOptions,
     aspectRatio, aspectSize, motion, motionOptions,
     quality, qualities, durationOptions, duration, wan, wanResolution, activeModel, steps, nativeH3Steps, h3Steps: h3.steps,

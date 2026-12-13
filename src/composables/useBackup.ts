@@ -26,18 +26,33 @@ import {
 export type { BackupSummary } from '@/utils/backupCore'
 
 interface PortableResult { workspaceId?: string; mediaCount?: number; path?: string }
-interface PortableHostReply { cancelled?: boolean; activated?: boolean; job?: { operationId: string; state: string; result?: PortableResult; error?: string; progress?: { phase: string; completed: number; total: number } } }
+interface PortableHostReply { cancelled?: boolean; activated?: boolean; job?: { operationId: string; kind: string; state: string; result?: PortableResult; error?: string; progress?: { phase: string; completed: number; total: number } } }
 const portableCandidateKey = WORKSPACE_BACKUP_PENDING_PREFIX + 'portable-restore'
 const portablePendingKey = WORKSPACE_BACKUP_PENDING_PREFIX + 'portable-operation'
+const portableId = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
 let activeFileOperation = false
 
 function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void) {
   const available = Boolean(hostApi())
-  const progress = ref(''), candidate = ref<PortableResult | null>(null)
+  const phase = ref(''), notice = ref(''), cancelling = ref(false), candidate = ref<PortableResult | null>(null)
+  const progress = computed(() => cancelling.value ? '正在取消，等待文件操作安全结束…' : phase.value)
+  const detail = computed(() => progress.value || notice.value)
+  let wakePoll: (() => void) | undefined
   let operation: string | null = null, controller: AbortController | null = null, disposed = false, activating = false
   try { const value = JSON.parse(globalThis.localStorage.getItem(portableCandidateKey) || 'null'); if (typeof value?.workspaceId === 'string') candidate.value = value } catch { /* Picker remains available if the remembered preview cannot be read. */ }
   const call = (action: string, extra = {}) => invokeHost<PortableHostReply>('workspace_portable_backup', { action, operationId: operation, ...extra })
-  function cancel() { controller?.abort(); if (operation) void call('cancel').catch(() => {}) }
+  function cancel() {
+    if (!controller || cancelling.value) return
+    cancelling.value = true
+    controller.abort()
+    wakePoll?.()
+  }
+  function notify(message: string) {
+    if (disposed) return
+    // A native modal covers the global toast: keep its outcome in the panel too.
+    notice.value = message
+    flash(message)
+  }
   const preparingActivation = (reason?: 'migration') => activating && reason === 'migration'
   const release = registerMaintenanceParticipant(async reason => { if (operation && !preparingActivation(reason)) throw new Error('完整备份正在处理，请先完成或取消。') })
   onScopeDispose(() => { disposed = true; cancel(); release() })
@@ -46,58 +61,94 @@ function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void)
     if (activeFileOperation) { flash('已有完整备份操作正在进行，请先完成或取消。'); return }
     activeFileOperation = true; busy.value = true; operation = crypto.randomUUID(); controller = new AbortController()
     const signal = controller.signal
-    let settled = false
+    let settled = false, marker: string | null = null
+    const lookup = async (command: 'status' | 'cancel') => {
+      try { return await call(command) }
+      catch (error) {
+        // Tauri rejects Result::Err(String) with a string, not necessarily Error.
+        // Only a definitive lookup rejection can retire this operation.
+        if (/^WORKSPACE_JOB_NOT_FOUND(?::|$)/.test(errorMessage(error, ''))) {
+          settled = true
+          throw new Error('上次文件操作已不在运行，请核对目标文件后重新选择备份包；原工作区保留。')
+        }
+        throw new Error(`${cancelling.value ? '取消' : '备份'}结果尚未确认，请重新点击原操作核对进度。`)
+      }
+    }
     try {
-      progress.value = '正在准备完整备份操作…'
+      notice.value = ''
+      phase.value = '正在准备完整备份操作…'
       await flushProfileWrites()
       signal.throwIfAborted()
-      const pending = JSON.parse(globalThis.localStorage.getItem(portablePendingKey) || 'null') as { id?: string; action?: string } | null
+      marker = globalThis.localStorage.getItem(portablePendingKey)
       let reply: PortableHostReply
-      if (pending?.id) {
+      if (marker !== null) {
+        let pending: { id?: string; action?: string } | null = null
+        try { pending = JSON.parse(marker) } catch { /* Preserve unrecognized receipts. */ }
+        if (typeof pending?.id !== 'string' || !portableId.test(pending.id) || (pending.action !== 'import' && pending.action !== 'export'))
+          throw new Error('备份操作标记无效，已保留原记录。')
         operation = pending.id
-        progress.value = '正在核对上次完整备份操作…'
-        action = pending.action === 'import' ? 'import' : 'export'
-        reply = await call('status')
+        phase.value = '正在核对上次完整备份操作…'
+        action = pending.action
+        reply = await lookup('status')
       } else {
-        progress.value = action === 'export' ? '正在创建一致的工作区快照…' : '请选择完整备份包…'
-        const receipt = action === 'export' ? await createWorkspaceBackup(signal, () => {}, value => { progress.value = `准备备份 ${value.completed} / ${value.total}` }) : null
+        phase.value = action === 'export' ? '正在创建一致的工作区快照…' : '请选择完整备份包…'
+        const receipt = action === 'export' ? await createWorkspaceBackup(signal, () => {}, value => { phase.value = `准备备份 ${value.completed} / ${value.total}` }) : null
         signal.throwIfAborted()
-        globalThis.localStorage.setItem(portablePendingKey, JSON.stringify({ id: operation, action }))
+        if (globalThis.localStorage.getItem(portablePendingKey) !== null) throw new Error('备份操作记录已变化，请核对最新操作。')
+        marker = JSON.stringify({ id: operation, action })
+        globalThis.localStorage.setItem(portablePendingKey, marker)
         reply = await call(action, { backupId: receipt?.backupId })
+        if (reply?.cancelled === true && !reply.job) { settled = true; return }
       }
-      if (reply.cancelled) { settled = true; return }
-      let cancellationSent = false
-      while (reply.job && ['running','cancelling'].includes(reply.job.state)) {
-        if (reply.job.operationId !== operation) throw new Error('备份操作编号不匹配，原待办已保留')
-        if (signal.aborted && !cancellationSent) { cancellationSent = true; await call('cancel') }
-        const current = reply.job.progress
-        progress.value = signal.aborted ? '正在停止并清理未完成的文件…' : current
+      let job = reply?.job, cancellationSent = false
+      for (;;) {
+        if (!job || job.operationId !== operation || job.kind !== `portable-${action}`)
+          throw new Error('备份回执与原操作不匹配，已保留原记录。')
+        if (job.state !== 'running' && job.state !== 'cancelling') break
+        if (job.state === 'cancelling') { cancellationSent = true; cancelling.value = true }
+        const current = job.progress
+        phase.value = current?.phase === 'preparing-workspace' ? '正在准备恢复副本…' : current?.total
           ? `正在${action === 'export' ? '写出' : '读取并核验'}完整备份 ${current.completed} / ${current.total}` : '正在处理完整备份…'
-        await new Promise(resolve => setTimeout(resolve, 700))
-        reply = await call('status')
+        if (!signal.aborted || cancellationSent) {
+          await new Promise<void>(resolve => {
+            const timer = setTimeout(resolve, 700)
+            wakePoll = () => { clearTimeout(timer); resolve() }
+          })
+          wakePoll = undefined
+        }
+        // One owner sends cancellation after admission and consumes its receipt:
+        // a completed file can win the race, even if the next status call fails.
+        const stop = signal.aborted && !cancellationSent
+        if (stop) cancellationSent = true
+        job = (await lookup(stop ? 'cancel' : 'status'))?.job
       }
-      if (reply.job?.operationId !== operation) throw new Error('备份回执编号不匹配')
-      settled = reply.job.state === 'failed' || reply.job.state === 'cancelled'
-      if (reply.job.state === 'cancelled') { if (!disposed) flash('已取消完整备份操作，原工作区保留'); return }
-      if (reply.job?.state !== 'succeeded' || !reply.job.result) throw new Error(reply.job?.error || '备份结果尚未确认，请保持程序打开并重试查询')
+      if (globalThis.localStorage.getItem(portablePendingKey) !== marker) throw new Error('备份操作记录已变化，请核对最新操作。')
+      settled = job.state === 'failed' || job.state === 'cancelled'
+      if (job.state === 'cancelled') { notify('已取消完整备份操作，原工作区保留'); return }
+      const result = job.result
+      if (job.state !== 'succeeded' || !result) throw new Error(job.error || '备份结果尚未确认，请保持程序打开并重试查询')
       if (action === 'import') {
+        if (typeof result.workspaceId !== 'string' || !portableId.test(result.workspaceId)
+          || typeof result.mediaCount !== 'number' || !Number.isSafeInteger(result.mediaCount) || result.mediaCount < 0)
+          throw new Error('恢复副本回执不完整，已保留原操作，请重试核对。')
         // Keep the original operation queryable until its verified preview survives reload.
-        try { globalThis.localStorage.setItem(portableCandidateKey, JSON.stringify(reply.job.result)) }
+        try { globalThis.localStorage.setItem(portableCandidateKey, JSON.stringify(result)) }
         catch { throw new Error('恢复副本已核验，但预览标记未能保存；原工作区未改动，可重试从原操作取回预览。') }
-        candidate.value = reply.job.result
+        candidate.value = result
         settled = true
-        if (!disposed) flash(`完整备份已核验，共 ${candidate.value.mediaCount} 个媒体；可切换到恢复副本。`)
+        notify(`完整备份已核验，共 ${result.mediaCount} 个媒体；可切换到恢复副本。`)
       } else {
+        if (typeof result.path !== 'string' || !result.path.trim()) throw new Error('保存路径尚未确认，已保留原操作，请重试核对。')
         settled = true
-        if (!disposed) flash(`完整备份已保存：${reply.job.result.path}`)
+        notify(`完整备份已保存：${result.path}`)
       }
     } catch (error) {
-      const message = error instanceof Error ? error.message : '完整备份操作未完成'
-      if (message.includes('WORKSPACE_JOB_NOT_FOUND')) settled = true
-      if (!disposed) flash(message.includes('WORKSPACE_JOB_NOT_FOUND') ? '上次文件操作已不在运行，请核对目标文件后重新选择备份包；原工作区保留。' : message)
+      if (signal.aborted && !marker && error === signal.reason) notify('已停止准备完整备份包，原工作区保留。')
+      else notify(error instanceof Error ? error.message : '完整备份结果尚未确认，请重新点击原操作核对进度。')
     } finally {
-      try { if (settled) globalThis.localStorage.removeItem(portablePendingKey) }
-      finally { activeFileOperation = false; operation = null; controller = null; busy.value = false; progress.value = '' }
+      try { if (settled && globalThis.localStorage.getItem(portablePendingKey) === marker) globalThis.localStorage.removeItem(portablePendingKey) }
+      catch { if (!disposed) flash('未能清理备份操作标记，下次将先核对原操作。') }
+      finally { activeFileOperation = false; operation = null; controller = null; busy.value = false; phase.value = ''; cancelling.value = false }
     }
   }
   async function activate() {
@@ -129,7 +180,7 @@ function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void)
     } catch (error) { flash(error instanceof Error ? error.message : '工作区尚未切换') }
     finally { activeFileOperation = false; operation = null; activating = false; busy.value = false }
   }
-  return { available, progress, candidate, run, cancel, activate, preparingActivation }
+  return { available, progress, detail, cancelling, candidate, run, cancel, activate, preparingActivation }
 }
 
 // Restores do not import the last-backup reminder timestamp.

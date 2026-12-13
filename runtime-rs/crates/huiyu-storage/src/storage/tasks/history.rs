@@ -1,9 +1,29 @@
 use super::*;
+use std::sync::OnceLock;
+
+// Most migrated items are artwork, settings or chat documents. Index only
+// legacy task snapshots and malformed JSON; the original read still reports
+// malformed rows instead of failing workspace open or silently skipping them.
+const CANDIDATE: &str = "CASE WHEN json_valid(body) THEN
+    json_extract(body,'$.domain')='history' AND json_extract(body,'$.key')='aics_task_center_v1'
+    ELSE 1 END";
+
+pub(super) fn initialize(db: &Connection) -> Result<()> {
+    db.execute_batch(&format!(
+        "CREATE INDEX IF NOT EXISTS migration_task_history
+         ON migration_items(migration_id,item_id) WHERE {CANDIDATE};"
+    ))?;
+    Ok(())
+}
 
 pub(super) fn read(c: &Context, principal: &str) -> Result<Value> {
-    let mut query = c.db.prepare_cached("SELECT i.migration_id,i.body FROM migration_items i JOIN migration_sessions s ON s.migration_id=i.migration_id
-        WHERE s.principal_id=? AND s.state IN ('verified','activated') AND json_extract(i.body,'$.domain')='history'
-        AND json_extract(i.body,'$.key')='aics_task_center_v1' ORDER BY s.revision,i.item_id")?;
+    static SQL: OnceLock<String> = OnceLock::new();
+    let mut query = c.db.prepare_cached(SQL.get_or_init(|| format!(
+        "SELECT i.migration_id,i.body FROM migration_items i JOIN migration_sessions s ON s.migration_id=i.migration_id
+         WHERE s.principal_id=? AND s.state IN ('verified','activated') AND {CANDIDATE}
+         AND json_extract(i.body,'$.domain')='history' AND json_extract(i.body,'$.key')='aics_task_center_v1'
+         ORDER BY s.revision,i.item_id"
+    )))?;
     let mut rows = query.query([principal])?;
     let mut snapshots = Vec::new();
     let mut indices = std::collections::HashMap::<String, usize>::new();

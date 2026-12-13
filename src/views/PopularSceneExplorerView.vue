@@ -156,7 +156,7 @@ import { useBrowseSearch } from '@/composables/useBrowseSearch'
 
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
 import { ref, computed, nextTick, onActivated, onDeactivated, onUnmounted, watch } from 'vue'
-import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
+import { onBeforeRouteLeave, useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import { useSceneStore } from '@/stores/sceneStore'
 import BrowsingCharacterDirectory from '@/components/library/BrowsingCharacterDirectory.vue'
 import type { SceneBlueprint } from '@/utils/popularContent'
@@ -185,6 +185,7 @@ import { useBlueprintOutfitNames } from '@/composables/scene/useCharacterBluepri
 
 const route = useRoute()
 const router = useRouter()
+const inLibrary = computed(() => route.path === '/popular-scenes')
 const sceneStore = useSceneStore()
 const { entryFor, thumbUrl, imageUrl, thumbDimensions, initialLoading: samplesPending, loading: assetsLoading, error: assetsError, reload: reloadAssets } = useShowcaseAssets()
 
@@ -211,13 +212,13 @@ function sameFilters(a: RouteFilters, b: RouteFilters) {
 }
 let pendingRouteWrite: RouteFilters | null = null
 watch(routeFilters, filters => {
-  if (route.path !== '/popular-scenes') return
+  if (!inLibrary.value) return
   if (pendingRouteWrite && sameFilters(pendingRouteWrite, filters)) return
   pendingRouteWrite = null
   restoreQuery(filters.q); category.value = filters.category; ratingFilter.value = filters.rating
 }, { flush: 'sync' })
 watch([settledQuery, category, ratingFilter], () => {
-  if (route.path !== '/popular-scenes') return
+  if (!inLibrary.value) return
   const filters = { q: settledQuery.value, category: category.value, rating: ratingFilter.value }
   if (sameFilters(filters, routeFilters())) return
   const next = { ...route.query }
@@ -231,10 +232,16 @@ watch([settledQuery, category, ratingFilter], () => {
 })
 
 const characters = computed(() => sceneStore.directoryCharacters)
-// Same-page navigation reuses this view, so the URL remains the selection owner.
+// KeepAlive still sees the next page's query. Only this route owns the selection:
+// falling back to the first character on leave would discard the expanded list.
+const requestedCharacter = computed<string | undefined>(previous => {
+  if (!inLibrary.value) return previous
+  const id = route.query.character
+  return typeof id === 'string' ? id : undefined
+})
 const selectedCharacter = computed(() => {
-  const requested = route.query.character
-  return (typeof requested === 'string' && characters.value.find(character => character.id === requested)) || characters.value[0]
+  const id = requestedCharacter.value
+  return (id && characters.value.find(character => character.id === id)) || characters.value[0]
 })
 const selectedId = computed(() => selectedCharacter.value?.id ?? '')
 const loading = ref(!sceneStore.hasBlueprintCharacter(selectedId.value))
@@ -252,7 +259,7 @@ const characterAtmosphereStyle = useCharacterAtmosphere(
   () => selectedId.value ? [{ id: selectedId.value, accent_color: portraitPalette.value.accent }] : [],
 )
 const pool = computed(() => sceneStore.blueprintsForCharacter(selectedId.value))
-const outfitName = useBlueprintOutfitNames(() => route.path === '/popular-scenes' && pool.value.some(bp => bp.outfitId) ? selectedId.value : '')
+const outfitName = useBlueprintOutfitNames(() => inLibrary.value && pool.value.some(bp => bp.outfitId) ? selectedId.value : '')
 function outfitLabel(blueprint: SceneBlueprint | null): string {
   return outfitName(blueprint?.outfitId)
 }
@@ -333,8 +340,11 @@ const previewItems = computed(() => filtered.value.map(blueprint => {
   return { id: blueprint.id, title: blueprint.title, width, height,
     src: imageUrl(showcaseId(blueprint)), previewSrc: thumbSrc(blueprint) }
 }))
+function sceneCard(id: string) {
+  return listRoot.value?.querySelector<HTMLElement>(`.pop-card[data-blueprint-id="${CSS.escape(id)}"]`)
+}
 function previewSource(id: string) {
-  return listRoot.value?.querySelector<HTMLImageElement>(`.pop-card[data-blueprint-id="${CSS.escape(id)}"] img`) ?? null
+  return sceneCard(id)?.querySelector('img') ?? null
 }
 function openPreview(blueprint: SceneBlueprint, event: MouseEvent) {
   const image = (event.currentTarget as HTMLElement).querySelector<HTMLImageElement>('img')
@@ -359,6 +369,52 @@ function observeLoadSentinel(element: HTMLElement | null) {
   moreObserver.observe(element)
 }
 watch(loadSentinel, observeLoadSentinel, { flush: 'post' })
+
+// KeepAlive detaches the grid, so Chromium forgets the auto heights of skipped
+// cards. Snapshot only mounted card boxes, in one read pass, not their contents.
+function keepSceneHeights() {
+  if (!listRoot.value || !window.scrollY) return
+  const cards = listRoot.value.querySelectorAll<HTMLElement>('.pop-card:nth-child(n+9)')
+  const heights = Array.from(cards, card => card.clientHeight)
+  cards.forEach((card, index) => {
+    const height = heights[index]
+    if (height) card.style.containIntrinsicHeight = `auto ${height}px`
+  })
+}
+
+let keyboardOrigin: { path: string; id: string; viewer: boolean } | undefined
+onBeforeRouteLeave((to, from) => {
+  keyboardOrigin = undefined
+  if (to.path !== '/prompt-builder') return
+  keepSceneHeights()
+  const link = document.activeElement
+  if (!(link instanceof HTMLAnchorElement) || !link.matches(':focus-visible')) return
+  const viewer = link.matches('.pop-viewer-draw')
+  if (!viewer && !listRoot.value?.contains(link)) return
+  const id = viewer ? previewId.value : link.closest<HTMLElement>('.pop-card')?.dataset.blueprintId
+  if (id) keyboardOrigin = { path: from.fullPath, id, viewer }
+})
+
+// A rating check can remount the grid. Resolve the exact card after scroll restoration,
+// without pulling focus from a new selection or scrolling to an off-screen control.
+watch([inLibrary, listRoot], ([active, root], _, onCleanup) => {
+  const origin = keyboardOrigin
+  if (!active || !root || !origin) return
+  const restoreFocus = () => {
+    if (origin !== keyboardOrigin) return
+    keyboardOrigin = undefined
+    if (route.fullPath !== origin.path || !root.isConnected) return
+    if (document.activeElement !== document.body && document.activeElement !== root.closest('main')) return
+    const target = sceneCard(origin.id)?.querySelector<HTMLElement>(origin.viewer ? 'button.pop-thumb' : '.pop-draw-action')
+    if (!target) return
+    const rect = target.getBoundingClientRect()
+    if (rect.height && rect.top >= 0 && rect.bottom <= innerHeight) target.focus({ preventScroll: true })
+  }
+  // A newly mounted list must first let the router's ResizeObserver restore the anchor.
+  let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(restoreFocus) })
+  onCleanup(() => cancelAnimationFrame(frame))
+}, { flush: 'post' })
+
 onActivated(() => observeLoadSentinel(loadSentinel.value))
 onDeactivated(() => { moreObserver?.disconnect(); previewId.value = null })
 onUnmounted(() => moreObserver?.disconnect())
@@ -397,7 +453,7 @@ async function init() {
   loadError.value = ''
   try {
     await sceneStore.loadCharacterDirectory()
-    if (revision !== loadRevision) return
+    if (revision !== loadRevision || !inLibrary.value) return
     if (selectedId.value) await sceneStore.loadBlueprintCharacter(selectedId.value)
   } catch (error) {
     if (revision === loadRevision) loadError.value = error instanceof Error ? error.message : String(error)
@@ -406,7 +462,7 @@ async function init() {
   }
 }
 
-watch([selectedId, () => sceneStore.version], () => { if (route.path === '/popular-scenes') void init() }, { immediate: true })
+watch([inLibrary, selectedId, () => sceneStore.version], ([active]) => { if (active) void init() }, { immediate: true })
 onUnmounted(() => { loadRevision++ })
 </script>
 

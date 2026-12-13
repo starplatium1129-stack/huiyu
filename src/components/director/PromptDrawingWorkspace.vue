@@ -198,7 +198,7 @@
           @saveScene="captureScene"
           @openCompare="compareOpen = true"
           @restoreStashed="onRestoreStashed"
-          :apply-interrogate-result="handleInterrogateResult"
+          :capture-interrogate-target="captureInterrogateTarget"
           :interrogate-mode="interrogateMode"
           :interrogate-assist="interrogateAssist"
           :interrogate-subject-mode="interrogateSubjectMode"
@@ -224,7 +224,7 @@
         <AsyncPanel :loader="loadCharacterPanel" cache-key="director:character" skeleton="cards" label="角色素材" v-slot="{ component }">
           <component :is="component" :current-traits="currentTraits" :engine="drawEngine" :canvas-size="genBarSize"
             :size-manually-set="canvasSizeManuallySet" :custom-moss-layout="customMossLayout"
-            :popular-source-loading="popularSourceLoading"
+            :popular-source-state="popularSourceState"
             @selectSource="selectCharacterSource" @selectCharacter="selectPopularCharacter" @selectOutfit="selectPopularOutfit" />
         </AsyncPanel>
         <section class="material-current-scene">
@@ -277,6 +277,7 @@
                 :interrogate-mode="interrogateMode"
                 :interrogate-assist="interrogateAssist"
                 :interrogate-error="stagePanel.interrogateError"
+                :interrogate-review="stagePanel.interrogateReview"
                 :display-result-url="displayResultUrl"
                 :character-id="activeCharacterId"
                 :draw-engine="drawEngine"
@@ -331,6 +332,7 @@
 <script setup lang="ts">
 import '@/assets/css/director.css'
 import '@/assets/css/director/components/DirectorStagePanel.css'
+import { imageMediaSession } from '@/platform/imageMediaSession'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
 import { publishStudioLiveEvent, stageStudioRoomHandoff } from '@/utils/studioLiveBridge'
@@ -441,11 +443,34 @@ const {
   resultTemporary, hasStashedResult, callGenerate, inpaintOpen,
   inspector, materialDrawer, upscaleCurrentResult, goToVideo, transferBusy,
   addToShots, goToShots, saveResult, compareOpen, onRestoreStashed,
-  handleInterrogateResult, handleInterrogateError, genBarSize, animaBarSizes,
+  handleInterrogateError, genBarSize, animaBarSizes,
   generateBlockReason, cancelGeneration, outfitOverridden, sdQueue,
   materialBindings, renderBindings, styleBindings, healthBindings,
   deliveryBindings, dialogBindings,
 } = workspace
+
+// A canvas may outlive its media session. Bind each object URL when published,
+// including hidden engines and the previous picture held during a retry.
+const canvasSessions = new Map<string, string>()
+const canvasUrls = [
+  workspace.sd.resultUrl,
+  () => animaState.value.result?.url,
+  () => workspace.animaSession.stashedResult.value?.result.url,
+  () => native.session.value?.resultUrl.value,
+]
+watch(canvasUrls, urls => {
+  for (const url of urls) if (url && !canvasSessions.has(url)) canvasSessions.set(url, imageMediaSession())
+}, { immediate: true, flush: 'sync' })
+// Retire after a synchronous stash/restore transfer, never between its two writes.
+watch(canvasUrls, urls => {
+  for (const url of canvasSessions.keys()) if (!urls.includes(url)) canvasSessions.delete(url)
+})
+function captureInterrogateTarget(url?: string) {
+  if (url && (displayResultUrl.value !== url || canvasSessions.get(url) !== imageMediaSession())) {
+    throw new Error('画布来源已切换，请从当前工作区重新选择图片')
+  }
+  return workspace.captureInterrogateTarget()
+}
 
 const resultModel = computed(() => {
   const state = animaState.value
@@ -465,7 +490,7 @@ const resultUpscalers = computed(() => {
 const {
   canvasSizeManuallySet, setCanvasSize, customMossLayout, animaSizeLimits,
   getBlueprint, resizeSides, materialsVisible, inspectorVisible, actionBarDocked,
-  popularSourceLoading, selectCharacterSource, descriptionInHeader, exampleEditButton, drawingSetupRoute,
+  popularSourceState, selectCharacterSource, descriptionInHeader, exampleEditButton, drawingSetupRoute,
   interrogateMode, interrogateSubjectMode, interrogateAssist, interrogateLayout,
   setInterrogateAssist, canFillExample, firstDrawingHint, fillExample,
   currentSceneTitle, activeCharacterId, currentCharacterLabel,

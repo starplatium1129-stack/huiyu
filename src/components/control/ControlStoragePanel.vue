@@ -25,7 +25,8 @@ const data = shallowRef<Disk | null>(null)
 const preview = shallowRef<Preview | null>(null)
 const duplicates = shallowRef<Duplicate[] | null>(null)
 const duplicatesPartial = ref(false)
-const selected = ref<string[]>([])
+const selected = shallowRef<string[]>([])
+const checkedIds = computed(() => new Set(selected.value))
 const dialog = ref(false), confirmed = ref(false)
 const conversion = ref(false), minimumAge = ref(90)
 const busy = ref(''), error = ref(''), notice = ref('')
@@ -33,15 +34,36 @@ const shown = computed(() => kinds.flatMap(([key, label]) => {
   const section = data.value?.categories[key]
   return section ? [{ key, label, ...section, percent: data.value?.totalBytes ? section.bytes / data.value.totalBytes * 100 : 0 }] : []
 }))
-const estimated = computed(() => preview.value?.items.reduce((total, item) => selected.value.includes(item.id) ? total + item.bytes - (item.outputBytes ?? 0) : total, 0) ?? 0)
+const estimated = computed(() => {
+  const ids = checkedIds.value
+  return preview.value?.items.reduce((total, item) => ids.has(item.id) ? total + item.bytes - (item.outputBytes ?? 0) : total, 0) ?? 0
+})
 const reasons: Record<string, string> = { orphanThumbnail: '孤儿缩略图', expiredTemp: '过期临时文件', rotatedLog: '已轮转旧日志', convertPng: '无损 WebP' }
 let request: AbortController | undefined
 let source = ''
 const ready = () => desktopRuntimeIdentity()
 
+// Keep the triggering button focusable while run() rejects repeat requests.
+function scanButton(name: string) {
+  const pending = busy.value === name
+  return { disabled: Boolean(busy.value) && !pending, 'aria-disabled': pending || undefined, 'aria-busy': pending || undefined }
+}
+// Memoized rows must read the current selection, not an old v-model array.
+function selectItem(id: string, event: Event) {
+  const next = new Set(selected.value)
+  if ((event.currentTarget as HTMLInputElement).checked) next.add(id)
+  else next.delete(id)
+  selected.value = [...next]
+  confirmed.value = false
+}
+function releasePreview() {
+  if (dialog.value || busy.value === 'apply') return
+  preview.value = null; selected.value = []; confirmed.value = false
+}
+const numberFormat = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })
 function size(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
-  return new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).format(bytes / (bytes < 1024 ** 2 ? 1024 : bytes < 1024 ** 3 ? 1024 ** 2 : 1024 ** 3))
+  return numberFormat.format(bytes / (bytes < 1024 ** 2 ? 1024 : bytes < 1024 ** 3 ? 1024 ** 2 : 1024 ** 3))
     + (bytes < 1024 ** 2 ? ' KiB' : bytes < 1024 ** 3 ? ' MiB' : ' GiB')
 }
 async function call(action: string, signal: AbortSignal, body?: object) {
@@ -127,7 +149,7 @@ onScopeDispose(() => request?.abort())
       <h2 class="panel-heading">存储与体检</h2>
       <p>查看当前工作区的文件占用。不会清理模型、收藏或作品原图。</p>
     </header>
-    <div v-if="data" class="disk-details">
+    <div v-if="data" v-memo="[data]" class="disk-details">
       <strong>{{ size(data.totalBytes) }} · {{ data.totalFiles }} 个文件</strong>
       <div v-if="data.totalBytes" class="disk-meter" aria-label="各类别空间占用">
         <span v-for="item in shown" :key="item.key" :title="`${item.label} · ${size(item.bytes)} · ${item.percent.toFixed(1)}%`"
@@ -140,21 +162,21 @@ onScopeDispose(() => request?.abort())
       <p v-if="data.partial">目录过大，仅显示已扫描部分。</p>
     </div>
     <div class="disk-actions">
-      <button class="btn btn-quiet" type="button" :disabled="Boolean(busy)" @click="refresh">刷新占用</button>
-      <button class="btn btn-primary" type="button" :disabled="Boolean(busy)" @click="inspect">预览体检清理</button>
-      <button class="btn btn-quiet" type="button" :disabled="Boolean(busy)" @click="checkDuplicates">查找重复文件</button>
+      <button class="btn btn-quiet" type="button" v-bind="scanButton('overview')" @click="refresh">{{ busy === 'overview' ? '刷新中…' : '刷新占用' }}</button>
+      <button class="btn btn-primary" type="button" v-bind="scanButton('preview')" @click="inspect">{{ busy === 'preview' ? '扫描候选项…' : '预览体检清理' }}</button>
+      <button class="btn btn-quiet" type="button" v-bind="scanButton('duplicates')" @click="checkDuplicates">{{ busy === 'duplicates' ? '正在查重…' : '查找重复文件' }}</button>
       <button class="btn btn-quiet" type="button" :disabled="Boolean(busy)" @click="download"><ArchiveIcon name="download" />导出脱敏诊断包</button>
     </div>
     <details class="disk-convert">
       <StudioDisclosureSummary>无损转换旧 PNG</StudioDisclosureSummary>
       <p>只列出未收藏、无既有回执保护、可完整保留像素和配方的 PNG。其余作品不改动。</p>
       <label>原图至少保存 <input v-model.number="minimumAge" type="number" step="1" min="7" max="3650" :disabled="Boolean(busy)" /> 天</label>
-      <button class="btn btn-quiet" type="button" :disabled="Boolean(busy)" @click="inspectConversion">预览可转换作品</button>
+      <button class="btn btn-quiet" type="button" v-bind="scanButton('convert')" @click="inspectConversion">{{ busy === 'convert' ? '检查转换条件…' : '预览可转换作品' }}</button>
     </details>
     <p v-if="busy" role="status">正在{{ busy === 'apply' ? '清理选中项' : busy === 'bundle' ? '打包诊断' : '读取工作区' }}…</p>
     <p v-if="error && !dialog" role="alert">{{ error }}</p>
     <p v-if="notice" role="status">{{ notice }}</p>
-    <div v-if="duplicates" class="disk-duplicates">
+    <div v-if="duplicates" v-memo="[duplicates, duplicatesPartial]" class="disk-duplicates">
       <h3>重复文件（仅供核对）</h3>
       <p v-if="duplicatesPartial">已到扫描上限，结果不包含所有大文件。</p>
       <p v-if="!duplicates.length">未在这次扫描中发现内容相同的独立文件。</p>
@@ -164,20 +186,21 @@ onScopeDispose(() => request?.abort())
       </details>
     </div>
   </section>
-  <StudioDialog v-model:open="dialog" :title="conversion ? '预览可转换作品' : '预览可清理项'" size="lg" :closedby="busy === 'apply' ? 'none' : 'closerequest'" :show-close="busy !== 'apply'">
+  <StudioDialog v-model:open="dialog" :title="conversion ? '预览可转换作品' : '预览可清理项'" size="lg" :closedby="busy === 'apply' ? 'none' : 'closerequest'" :show-close="busy !== 'apply'" @close="releasePreview">
     <p>预览没有改动任何文件。只处理勾选且仍与预览一致的项目。</p>
     <p v-if="preview?.partial">有更多候选项，清理这一批后可重新扫描。</p>
     <p v-if="!preview?.items.length">没有符合条件的项目。</p>
-    <ul v-else class="disk-select">
-      <li v-for="item in preview.items" :key="item.id">
-        <label><input v-model="selected" :value="item.id" type="checkbox" :disabled="busy === 'apply'" @change="confirmed = false" />
+    <!-- Render an empty list on close so v-memo releases the previous rows. -->
+    <ul v-show="preview?.items.length" class="disk-select">
+      <li v-for="item in preview?.items" :key="item.id" v-memo="[item, checkedIds.has(item.id), busy === 'apply']">
+        <label><input :checked="checkedIds.has(item.id)" :value="item.id" type="checkbox" :disabled="busy === 'apply'" @change="selectItem(item.id, $event)" />
           <span>{{ reasons[item.reason] || item.reason }} · {{ item.path }}</span><strong>{{ size(item.bytes) }}<template v-if="item.outputBytes !== undefined"> → {{ size(item.outputBytes) }}</template></strong></label>
       </li>
     </ul>
-    <p>已选 {{ selected.length }} 项，预计释放 {{ size(estimated) }}</p>
     <label v-if="selected.length" class="disk-confirm"><input v-model="confirmed" type="checkbox" :disabled="busy === 'apply'" />我已核对，确认{{ conversion ? '无损转码替换' : '删除' }}选中项</label>
     <p v-if="error" role="alert">{{ error }}</p>
     <template #footer>
+      <span class="disk-total" role="status">已选 {{ selected.length }} 项，预计释放 {{ size(estimated) }}</span>
       <button class="btn btn-quiet" type="button" :disabled="busy === 'apply'" @click="dialog = false">关闭</button>
       <button class="btn btn-danger" type="button" :disabled="!confirmed || !selected.length || Boolean(busy)" @click="apply">{{ conversion ? '确认转码' : '确认清理' }}</button>
     </template>
@@ -197,5 +220,7 @@ onScopeDispose(() => request?.abort())
 .disk-select label span { flex:1; }
 .disk-select strong,.disk-category strong { flex-shrink:0; }
 .disk-convert input { inline-size:6rem; margin:var(--s-2); }
+.disk-total { margin-inline-end:auto; font-variant-numeric:tabular-nums; }
+@media (max-width:540px) { .disk-total { flex-basis:100%; } }
 .disk-confirm { display:flex; align-items:center; gap:var(--s-2); }
 </style>

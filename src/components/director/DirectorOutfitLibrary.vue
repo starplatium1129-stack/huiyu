@@ -6,7 +6,15 @@
       <label :for="sourceId">来源</label>
       <StudioSelect :id="sourceId" v-model="source" label="服装来源" :options="OUTFIT_SOURCE_OPTIONS" size="sm" />
     </div>
-    <div ref="results" class="wardrobe-results">
+    <div ref="results" class="wardrobe-results" tabindex="-1">
+      <div v-if="catalogStatus" class="wardrobe-description">
+        <span v-if="catalogStatus === 'loading'" role="status">正在读取热门角色套装…</span>
+        <template v-else-if="catalogStatus === 'failed'">
+          <span role="status">热门角色套装未能加载。</span>
+          <button class="btn btn-ghost btn-sm" type="button" @click="retryCatalog">重新读取套装</button>
+        </template>
+        <span v-else role="status">当前目录没有热门角色套装。</span>
+      </div>
       <p v-if="!canApply" class="wardrobe-description">角色套装需先选择单个角色。</p>
       <p v-if="pb.outfitOverride?.label" class="wardrobe-description" role="status">已换装：{{ pb.outfitOverride.label }}</p>
       <div v-if="visible.length" class="outfit-preset-list">
@@ -43,7 +51,7 @@
           </StudioPopover>
         </div>
       </div>
-      <p v-else class="wardrobe-description" role="status">没有找到匹配的服装，请调整关键词或筛选条件。</p>
+      <p v-else-if="!catalogStatus" class="wardrobe-description" role="status">没有找到匹配的服装，请调整关键词或筛选条件。</p>
       <div v-if="matched.length > visible.length" :key="visible.length" ref="loadSentinel" class="workbench-load-sentinel" aria-hidden="true"></div>
       <div v-if="matched.length" class="wardrobe-more">
         <span>已显示 {{ visible.length }} / {{ matched.length }} 项</span>
@@ -177,7 +185,6 @@ function useOutfitPresetLibrary(
   tagMeaning: (tag: string, label?: string) => string,
 ) {
   const pb = usePromptBuilderStore(), scenes = useSceneStore()
-  void pb.loadPopularCatalog().catch(() => {})
   const { toggleOutfitBundle } = usePromptTagTools(pb)
   const limit = ref(48), type = ref('all'), source = ref('all')
   const canApply = computed(() => pb.isPopular || (!pb.isUnbound && pb.char !== 'triad'))
@@ -346,6 +353,24 @@ const props = defineProps<{
 const search = toRef(props, 'search')
 const { pb, limit, type, source, canApply, matched, visible, isSelected, select } = useOutfitPresetLibrary(search, toRef(props, 'tags'), props.tagMeaning)
 const typeId = useId(), sourceId = useId(), results = ref<HTMLElement | null>(null), loadSentinel = ref<HTMLElement | null>(null)
+// A partial catalog is still useful: keep local presets and filters interactive
+// without reporting an empty search while the other source is unavailable.
+const catalogRead = ref<'loading' | 'failed' | 'ready'>('ready')
+const catalogStatus = computed(() => !pb.popularCharacters.length && (source.value === 'all' || source.value === 'character')
+  ? catalogRead.value : null)
+async function loadCatalog() {
+  catalogRead.value = 'loading'
+  try {
+    await pb.loadPopularCatalog()
+    catalogRead.value = 'ready'
+  } catch { catalogRead.value = 'failed' }
+}
+function retryCatalog(event: MouseEvent) {
+  if (document.activeElement === event.currentTarget) results.value?.focus({ preventScroll: true })
+  void loadCatalog()
+}
+if (!pb.popularCharacters.length) void loadCatalog()
+
 const openSources = ref<string | null>(null)
 const sourceSearch = ref('')
 const sourceOptions = computed(() => {

@@ -1,9 +1,20 @@
 import { artworkTimestamp, parseArtworkRecords } from './artworkRepository.ts'
 import type { ArtworkRecord, ArtworkSearchSummary } from '../../types/artwork.ts'
 
+/** Saved metadata shared by full-text search and exact gallery filters. */
+export function artworkTags(item: ArtworkRecord): string[] {
+  const tags = new Set<string>()
+  for (const source of [item.collectionTags, item.manual_tags, item.tags]) {
+    if (!Array.isArray(source)) continue
+    for (const value of source) if (typeof value === 'string') tags.add(value.trim())
+  }
+  tags.delete('')
+  return [...tags]
+}
+
 export function artworkSearchText(item: ArtworkRecord): string {
-  return [item.title, item.sceneTitle, item.scene, item.character, item.characterId, item.story, item.project, item.prompt]
-    .filter(part => typeof part === 'string' && part).join(' ').toLowerCase()
+  const fields = [item.title, item.sceneTitle, item.scene, item.character, item.characterId, item.story, item.project, item.prompt]
+  return fields.filter(part => typeof part === 'string' && part).concat(artworkTags(item)).join(' ').toLowerCase()
 }
 
 export function artworkSearchTerms(query: string): string[] {

@@ -441,7 +441,7 @@ impl Catalog {
             }
         }
         drop(current_query);
-        validation::relations(&transaction)?;
+        validation::edit_relations(&transaction, !preview && !result.is_empty())?;
         let prompt_review =
             super::prompt_guard::review(&diffs, &transaction, &self.options.source)?;
         if changes.clone().any(|c| {

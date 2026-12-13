@@ -21,6 +21,17 @@ pub(super) fn valid_hash(hash: &str) -> bool {
             .bytes()
             .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
 }
+// Both thumbnail publication and eviction check a single digest. The covering
+// primary key (owner_kind, owner_id, hash) otherwise scans every live artwork
+// on a miss, once per deleted digest. Workspace open ensures this index exists.
+pub(super) fn has_live_artwork(db: &Connection, hash: &str) -> Result<bool> {
+    Ok(db
+        .prepare_cached(
+            "SELECT 1 FROM media_refs INDEXED BY media_refs_hash
+             WHERE hash=?1 AND owner_kind='artwork' LIMIT 1",
+        )?
+        .exists([hash])?)
+}
 pub(super) fn object_path(root: &Path, hash: &str) -> Result<PathBuf> {
     schema::safe(root, object_relative(hash)?)
 }

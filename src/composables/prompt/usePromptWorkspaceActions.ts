@@ -3,6 +3,7 @@ import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import { apiClient } from '@/api/client'
 import { parseAssistLayout, referenceCharacterCount } from '@/application/artwork/interrogateLayout'
 import type { InterrogateResult } from '@/types/generation'
+import type { InterrogateTarget } from '@/composables/useInterrogate'
 import type { ResultRestoreOwner } from '@/composables/generation/animaSessionContract'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
@@ -131,7 +132,6 @@ export function useResultRestoreOwner(route: RouteLocationNormalizedLoaded) {
   return {
     getRestoreOwner,
     isDisposed: () => disposed,
-    isInterrogateActive: () => interrogateActive,
   }
 }
 
@@ -160,13 +160,20 @@ interface PromptWorkspaceActionsDeps {
   restoredCount: number
 }
 
-async function applyInterrogateResult(pb: Store, result: unknown, current: () => boolean = () => true, usingMoss = false) {
-  if (!current() || !result || typeof result !== 'object') return
+// Free-mode adoption replaces these layers. Snapshot only at request and commit,
+// not on every keystroke; bound mode already merges around explicit edits.
+function freeReferenceDraft(pb: Store) {
+  return JSON.stringify([pb.projectId, pb.sceneId, pb.visualDescription, pb.sdParams.negativeCustom,
+    pb.outfitOverride, pb.snapshotStyleLayers(), pb.concise])
+}
+
+async function applyInterrogateResult(pb: Store, result: InterrogateResult, current: () => boolean, usingMoss: boolean, before: string | null) {
+  if (!current()) return
   if ((result as { engine?: string }).engine === 'heuristic') {
     pb.flash('反推暂不可用，请稍后重试')
-    return
+    return { message: '反推暂不可用，未改动草稿' }
   }
-  const payload = result as Partial<InterrogateResult>
+  const payload = result
   function flash(message: string, captionAdopted = false, boundAssist = false) {
     const model = payload.assistModel?.trim()
     const assistLabel = payload.assistProvider === 'chatgpt' ? (model ? ` ChatGPT（${model}）` : ' ChatGPT')
@@ -176,6 +183,10 @@ async function applyInterrogateResult(pb: Store, result: unknown, current: () =>
       : ''
     if (payload.warning) pb.flash(`${payload.warning}；${message}`, 5200, 'warning')
     else pb.flash(`${message}${assistNote}`)
+  }
+  function unchanged(message: string) {
+    flash(message)
+    return { message: '反推完成，未改动草稿：' + message }
   }
   const strings = (value: unknown): string[] => Array.isArray(value) ? value.filter((tag): tag is string => typeof tag === 'string' && Boolean(tag.trim())).map(tag => tag.trim()) : []
   const rawTags = strings(payload.tags), characterTags = strings(payload.characterTags)
@@ -191,7 +202,7 @@ async function applyInterrogateResult(pb: Store, result: unknown, current: () =>
     const resolved = resolveFreeInterrogateTags(rawTags, payload.scores, characterTags)
     // Older runtimes lack copyright predictions. Only use an explicit catalogue mapping as fallback.
     const characterKeys = new Set(characterTags.map(normalizeKey))
-    const works = copyrightTags.length ? copyrightTags : [...Object.values(STUDIO_PROMPT_SUBJECTS), ...pb.popularCharacters]
+    const works = copyrightTags.length || !characterKeys.size ? copyrightTags : [...Object.values(STUDIO_PROMPT_SUBJECTS), ...pb.popularCharacters]
       .filter(subject => subject.characterTokens?.some(tag => characterKeys.has(normalizeKey(tag))))
       .flatMap(subject => subject.copyrightTokens ?? [])
     const rating = (['general', 'sensitive', 'questionable', 'explicit'] as const)
@@ -202,8 +213,13 @@ async function applyInterrogateResult(pb: Store, result: unknown, current: () =>
     const tags = source.filter(tag => !isCensorTag(tag))
     const caption = (payload.mode === 'caption' || payload.assistUsed) && !payload.captionDerived && typeof payload.caption === 'string' ? payload.caption.trim() : ''
     const layout = payload.assistUsed ? parseAssistLayout(payload.assistLayout) : null
-    if (!tags.length && !caption && !layout) { flash('未找到可采用的反推内容，请调整阈值后重试'); return }
+    if (!tags.length && !caption && !layout) return unchanged('未找到可采用的反推内容，请调整阈值后重试')
     if (tagMetadata && rating && tags.length) tags.unshift(rating === 'general' ? 'safe' : rating)
+    if (before !== freeReferenceDraft(pb)) {
+      const message = '已保留你的修改。可在「图像 → 图片反推」查看本次结果。'
+      flash(message)
+      return { message, review: [caption, tags.join(', '), layout && JSON.stringify(layout, null, 2)].filter(Boolean).join('\n\n') }
+    }
     const prior = pb.referenceInput
     const unchangedCaption = prior?.captionInEditor && pb.visualDescription === prior.caption
     const handwritten = usingMoss && !unchangedCaption ? pb.visualDescription : ''
@@ -247,8 +263,7 @@ async function applyInterrogateResult(pb: Store, result: unknown, current: () =>
   // and bound-mode de-identified assist prose/layout enter the transferable layer;
   // never overwrite the user's own prose.
   if (!reference.tags.length && !artistTags.length && !assistCaption && !assistLayout) {
-    flash('未找到可安全套用的非身份词条；人物特征与无法拆分的描述未写入，请核对后手动补充衣服、姿势或背景')
-    return
+    return unchanged('未找到可安全套用的非身份词条；人物特征与无法拆分的描述未写入，请核对后手动补充衣服、姿势或背景')
   }
   const subject = pb.subject
   const popularChar = subject.kind === 'popular' ? findCharacter(pb.popularCharacters, subject.characterId) : null
@@ -305,8 +320,7 @@ async function applyInterrogateResult(pb: Store, result: unknown, current: () =>
   for (const tag of accepted) if (!referenceOutfit.includes(tag)) next.add(tag)
   for (const tag of referenceArtists) next.add(tag)
   if (!accepted.size && !referenceOutfit.length && !referenceArtists.length && !assistCaption && !assistLayout && !singleOutfit) {
-    flash('参考词条与现有设置重复或冲突，已保留当前手动设置')
-    return
+    return unchanged('参考词条与现有设置重复或冲突，已保留当前手动设置')
   }
   // A reference replaces inherited rendering input in both subject modes.
   // Detach the studio scene only after accepting transferable tags; retain
@@ -423,11 +437,22 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   onScopeDispose(cancelHiresPreparation, true)
   onScopeDispose(cancelGenerationPreparation, true)
 
-  async function handleInterrogateResult(result: unknown, requestCurrent: () => boolean) {
-    const current = () => !restore.isDisposed() && restore.isInterrogateActive() && requestCurrent()
-    if (!current()) return
-    await pb.loadPopularCatalog()
-    if (current()) await applyInterrogateResult(pb, result, current, route.query.engine === 'moss')
+  function captureInterrogateTarget(): InterrogateTarget {
+    const owner = restore.getRestoreOwner()
+    const { projectId, isUnbound } = pb
+    const before = isUnbound ? freeReferenceDraft(pb) : null
+    const usingMoss = route.query.engine === 'moss'
+    return {
+      signal: owner.signal,
+      current: () => owner.current() && pb.projectId === projectId && pb.isUnbound === isUnbound,
+      async apply(result, current) {
+        if (!current()) return
+        // Bound-mode filtering always needs aliases. Free results only need
+        // the catalog to infer missing copyright tags for a known character.
+        if (!pb.isUnbound || (result.characterTags.length && !result.copyrightTags.length)) await pb.loadPopularCatalog()
+        if (current()) return applyInterrogateResult(pb, result, current, usingMoss, before)
+      },
+    }
   }
 
   function handleInterrogateError(message: string) {
@@ -559,7 +584,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   }
 
   return {
-    handleInterrogateResult,
+    captureInterrogateTarget,
     handleInterrogateError,
     copyPrompt,
     cancelGeneration,

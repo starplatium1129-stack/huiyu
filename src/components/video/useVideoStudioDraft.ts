@@ -92,7 +92,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
     return !saveFailed
   }
 
-  async function persistImportedCtx(sourceImageId: string) {
+  async function persistAndConfirm(sourceImageId?: string) {
     checkOwner()
     if (!persistDraft(sourceImageId)) throw new Error('视频草稿保存失败')
     await videoStore.confirmDrafts([VIDEO_DRAFT_KEY])
@@ -113,9 +113,13 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
         deps.quality, deps.wanResolution, deps.steps, deps.nativeH3Steps, deps.videoAttention, deps.h3LightVae, deps.duration, deps.camera, deps.motion, deps.seedText,
         deps.videoImageId, deps.lastFrameImageId, deps.referenceImages, deps.driver],
       () => {
+        if (restoring) return
         window.clearTimeout(draftTimer)
         draftTimer = window.setTimeout(persistDraft, 350)
       },
+      // Register edits before persistAndConfirm clears the debounce. A queued
+      // post-hydration watch would otherwise save the same handoff twice.
+      { flush: 'sync' },
     )
     return () => { releaseCloseGuard(); releaseMaintenance(); stop(); window.clearTimeout(draftTimer); persistDraft() }
   }
@@ -172,5 +176,5 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
     }
   }
 
-  return { startDraftWatch, persistImportedCtx, restoreDraft }
+  return { startDraftWatch, persistAndConfirm, restoreDraft }
 }

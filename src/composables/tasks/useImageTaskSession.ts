@@ -24,9 +24,23 @@ import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/stor
 const taskSettled = (task: TaskRecord | null) => !!task && task.upstreamSettled && task.recoveryState === 'normal'
   && ['succeeded', 'failed', 'cancelled'].includes(task.status)
 
+/** A rejected first draft cannot have reached the generation endpoint. Don't
+ * keep a phantom request after a confirmed rollback. An uncertain write stays
+ * in the optimistic store and must still be reconciled by its original key. */
+async function persistBeforeSubmit(slot: string, owned: TaskRequestDraft,
+  request: { value: TaskRequestDraft | null }, check: () => void) {
+  try { await writeRequestDraft(slot, owned) }
+  catch (error) {
+    check()
+    if (request.value?.key === owned.key && !readTaskRequestDraft(slot)) request.value = null
+    throw error
+  }
+  check()
+}
+
 /** One durable acceptance key per visit. Unknown admission is queried or cancelled, never resubmitted. */
 function useAcceptedTaskSession(options: {
-  slot: string; kinds: TaskRequestDraft['kind'][]; signal: AbortSignal; check: () => void
+  slot: string; kinds: TaskRequestDraft['kind'][]; signal: AbortSignal; readSignal?: () => AbortSignal; check: () => void
   validate: (task: TaskRecord) => void; onAccepted?: () => void
 }) {
   const request = shallowRef<TaskRequestDraft | null>(null), task = shallowRef<TaskRecord | null>(null)
@@ -86,14 +100,15 @@ function useAcceptedTaskSession(options: {
     check()
     const owned = request.value
     if (!owned) return task.value
-    const value = await getRuntimeTaskByKey(owned.key, options.signal); check()
+    const value = await getRuntimeTaskByKey(owned.key, options.readSignal?.() ?? options.signal); check()
     if (value) await remember(owned, value)
     return value
   }
   async function observe() {
     const value = await resolve()
     if (!value) throw new Error('接收状态仍待确认，请在任务中心查询原操作，或请求取消；不会重复提交')
-    const completed = await waitForRuntimeTask(value.taskId, options.signal, check,
+    if (value.kind === 'anima' && taskSettled(value) && (value.status !== 'succeeded' || value.resultState === 'available')) return value
+    const completed = await waitForRuntimeTask(value.taskId, options.readSignal?.() ?? options.signal, check,
       { timeoutMs: 11 * 60_000, onDetail: value => { accept(value) } })
     check(); accept(completed)
     return completed
@@ -112,9 +127,9 @@ function useAcceptedTaskSession(options: {
     if (!options.kinds.includes(kind) || request.value || unresolved.value) throw new Error('请先确认原任务已经结束')
     const owned = newTaskRequestDraft(kind, input, true, context, details)
     owned.submitted = true; request.value = owned; task.value = null
-    await writeRequestDraft(options.slot, owned); check()
+    await persistBeforeSubmit(options.slot, owned, request, check)
     if (cancelled()) return
-    const value = await submitRuntimeTask(kind, owned.input, owned.key, owned.context, { signal: options.signal, onSubmitting: check })
+    const value = await submitRuntimeTask(kind, owned.input, owned.key, owned.context, { signal: options.readSignal?.() ?? options.signal, onSubmitting: check })
     await remember(owned, value)
   }
   async function cancel() {
@@ -177,8 +192,8 @@ function runtimeView(task: TaskRecord): ImageTask {
 }
 
 /** Same two transports as ordinary drawing; a direct receipt never impersonates a workspace task. */
-export function useImageTaskSession(options: { slot: string; kinds: TaskRequestDraft['kind'][]; family: 'qwen' | 'moss' | 'manga'; signal: AbortSignal; check: () => void; validate: (task: ImageTask) => void; onAccepted?: () => void }) {
-  if (hasRuntimeTasks()) {
+export function useImageTaskSession(options: { slot: string; kinds: TaskRequestDraft['kind'][]; family: 'anima' | 'qwen' | 'moss' | 'manga'; recoverDirect?: TaskRequestDraft; signal: AbortSignal; readSignal?: () => AbortSignal; check: () => void; validate: (task: ImageTask) => void; onCancel?: () => Promise<void>; onAccepted?: () => void }) {
+  if (hasRuntimeTasks() && !options.recoverDirect) {
     const runtime = useAcceptedTaskSession({ ...options, validate: task => options.validate(runtimeView(task)) })
     const task = computed({ get: () => runtime.task.value ? runtimeView(runtime.task.value) : null,
       set: (value: ImageTask | null) => { runtime.task.value = value?.runtimeTask || null } })
@@ -225,7 +240,8 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
     if (current.taskId && current.taskId !== job.id) throw new Error('任务回执与原编号不符，请核对原请求')
     accept(decode(job, current))
     guard(owned)
-    if (current.taskId === job.id) return task.value!
+    // An imported direct job is read-only: never rebind or rewrite its source receipt.
+    if (current.taskId === job.id || options.recoverDirect) return task.value!
     const updated = { ...current, taskId: job.id }
     await writeRequestDraft(options.slot, updated)
     guard(owned)
@@ -240,7 +256,7 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
   }
   async function accepted(resume: boolean): Promise<ImageTask> {
     const owned = request.value!
-    try { return await remember(owned, await acceptDirectImageRequest(options.family, owned.input, owned.key, { signal: options.signal, resume })) }
+    try { return await remember(owned, await acceptDirectImageRequest(options.family, owned.input, owned.key, { signal: options.readSignal?.() ?? options.signal, resume })) }
     catch (error) {
       if (error instanceof DirectRequestRejected) {
         guard(owned); await clearRequestDraft(options.slot, owned); guard(owned)
@@ -266,36 +282,63 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
   }
   const mediaSession = imageMediaSession()
   function taskRoute() {
+    if (options.family === 'anima') return '/video-studio?mode=reference'
     if (options.family === 'manga') return '/gallery'
     const query = options.family === 'moss' ? 'engine=moss' : 'editor=qwen'
     const id = task.value?.taskId || request.value?.taskId
     return `/prompt-builder?${query}${id ? `&job=${encodeURIComponent(id)}` : ''}`
   }
-  const tracked = useTrackedTask(() => ({ kind: 'image', title: options.family === 'manga' ? '漫画化' : options.family === 'moss' ? 'MOSS 创作' : 'Qwen 创作',
+  const tracked = useTrackedTask(() => ({ kind: 'image', title: options.family === 'anima' ? '人物参考图' : options.family === 'manga' ? '漫画化' : options.family === 'moss' ? 'MOSS 创作' : 'Qwen 创作',
     status: !settled.value ? 'running' : task.value?.status === 'succeeded' ? 'succeeded' : task.value?.status === 'cancelled' ? 'cancelled' : 'failed',
     message: task.value ? imageTaskMessage(task.value) : '接收状态待确认，请查询原操作',
     progress: typeof task.value?.metadata.progress === 'number' ? task.value.metadata.progress : null,
     route: taskRoute(),
     // Only a validated receipt can reattach an abandoned view, never a saved request alone.
-    directImageReceipt: options.family === 'moss' && task.value ? JSON.stringify([mediaSession, options.family, task.value.taskId]) : undefined,
-  }), { cancel }, () => !!request.value || !!task.value)
+    directImageReceipt: (options.family === 'moss' || options.family === 'anima') && task.value ? JSON.stringify([mediaSession, options.family, task.value.taskId]) : undefined,
+  }), { cancel: options.onCancel ?? cancel }, () => !!request.value || !!task.value)
   // A kept-alive canvas disposes its engine scope before the route unmounts.
   if (tracked) onScopeDispose(tracked.detachBinding)
   return { task, request, settled, unresolved, accept, release, resolve,
-    restore() { check(); const saved = readTaskRequestDraft(options.slot); if (saved && (!options.kinds.includes(saved.kind) || saved.transport !== 'direct')) throw new Error('原任务属于另一连接，请回原连接核对'); request.value = saved; check(); return saved },
+    restore() {
+      check()
+      const saved = readTaskRequestDraft(options.slot)
+      if (options.recoverDirect && options.recoverDirect.key !== saved?.key) throw new Error('原请求身份已变化')
+      if (saved && (!options.kinds.includes(saved.kind) || saved.transport !== 'direct')) throw new Error('原任务属于另一连接，请回原连接核对')
+      request.value = options.recoverDirect ?? saved
+      check()
+      return request.value
+    },
     async submit(kind: TaskRequestDraft['kind'], input: Record<string, unknown>, context?: Record<string, unknown>, details?: Record<string, unknown>, cancelled = () => false) {
-      check(); if (request.value || unresolved.value || !options.kinds.includes(kind)) throw new Error('请先确认原任务已经结束')
+      check(); if (options.recoverDirect || request.value || unresolved.value || !options.kinds.includes(kind)) throw new Error('请先确认原任务已经结束')
       const owned = newTaskRequestDraft(kind, input, false, context, details); owned.submitted = true; request.value = owned; task.value = null
-      await writeRequestDraft(options.slot, owned); check(); if (cancelled()) return
+      await persistBeforeSubmit(options.slot, owned, request, check); if (cancelled()) return
       await accepted(false)
     },
     async observe() {
       const value = await resolve(); if (!value) throw new Error('原任务尚未找到，请核对原请求')
-      await waitForDirectImageJob(options.family, value.taskId, options.signal, { timeoutMs: 11 * 60_000, immediate: true,
+      if (value.kind === 'anima' && imageTaskSettled(value) && (value.status !== 'succeeded' || value.resultAvailable)) return value
+      const signal = options.readSignal?.() ?? options.signal
+      await waitForDirectImageJob(options.family, value.taskId, signal, { timeoutMs: 11 * 60_000, immediate: true,
         update: job => { check(); accept(decode(job)) } })
+      // A result can be readable before the final receipt confirms settlement.
+      // Recheck only the accepted job. Never resubmit or infer success from the image.
+      if (value.kind === 'anima' && !settled.value && request.value?.taskId === value.taskId) {
+        const owned = request.value
+        const receipt = await apiClient.request<Record<string, unknown>>(jobPath(options.family, value.taskId),
+          { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 15_000 })
+        signal.throwIfAborted()
+        guard(owned)
+        accept(decode(imageJob(receipt, value.taskId), owned))
+      }
       return task.value!
     },
     cancel,
-    async load(id: string) { check(); return decode(imageJob(await apiClient.request(jobPath(options.family, id), { signal: options.signal, cachePolicy: 'bypass' }), id)) },
+    async load(id: string) {
+      check()
+      const job = imageJob(await apiClient.request(jobPath(options.family, id), { signal: options.signal, cachePolicy: 'bypass' }), id)
+      check()
+      // A previous canvas must not inherit the newer request's recipe or context.
+      return decode(job, request.value?.taskId === id ? request.value : null)
+    },
   }
 }

@@ -1,5 +1,5 @@
 use super::*;
-use crate::{config::Config, maintenance::fs};
+use crate::{config::Config, file_identity, maintenance::fs};
 use lru::LruCache;
 use serde_json::json;
 use std::{
@@ -7,17 +7,15 @@ use std::{
     num::NonZeroUsize,
     path::{Path, PathBuf},
     sync::{LazyLock, Mutex},
-    time::SystemTime,
 };
 
 #[derive(Clone, PartialEq, Eq)]
 struct FileStamp {
-    len: u64,
-    modified: Option<SystemTime>,
-    identity: crate::file_identity::Identity,
+    identity: file_identity::Identity,
+    version: file_identity::Version,
 }
 
-static MANIFEST_CACHE: LazyLock<Mutex<Option<(PathBuf, Option<FileStamp>, Value)>>> =
+static MANIFEST_CACHE: LazyLock<Mutex<Option<(PathBuf, Option<FileStamp>, Arc<Value>)>>> =
     LazyLock::new(|| Mutex::new(None));
 static VERIFIED_ASSETS: LazyLock<Mutex<LruCache<PathBuf, (FileStamp, String)>>> =
     LazyLock::new(|| Mutex::new(LruCache::new(NonZeroUsize::new(512).unwrap())));
@@ -38,11 +36,11 @@ fn stamp_of(path: &Path) -> Result<Option<FileStamp>> {
             return Err(corrupt());
         }
     }
-    let identity = crate::file_identity::path(path, false).map_err(|_| corrupt())?;
+    // Bind identity and version to one handle, including changes that restore mtime.
+    let file = std::fs::File::open(path).map_err(|_| corrupt())?;
     Ok(Some(FileStamp {
-        len: meta.len(),
-        modified: meta.modified().ok(),
-        identity,
+        identity: file_identity::opened(&file).map_err(|_| corrupt())?,
+        version: file_identity::Version::of(&file).map_err(|_| corrupt())?,
     }))
 }
 
@@ -70,7 +68,7 @@ fn revision_ok(value: &str) -> bool {
             .bytes()
             .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
 }
-pub(super) fn read(root: &Path) -> Result<Value> {
+pub(super) fn read(root: &Path) -> Result<Arc<Value>> {
     let file = root.join("manifest.json");
     let current_stamp = stamp_of(&file)?;
     {
@@ -81,15 +79,15 @@ pub(super) fn read(root: &Path) -> Result<Value> {
             && cached_path == &file
             && cached_stamp == &current_stamp
         {
-            return Ok(cached_value.clone());
+            return Ok(Arc::clone(cached_value));
         }
     }
     let Some(bytes) = disk(fs::read_limited(&file, true, Some(1024 * 1024)))? else {
-        let empty = json!({"ok":true,"version":"0","entries":{}});
+        let empty = Arc::new(json!({"ok":true,"version":"0","entries":{}}));
         *MANIFEST_CACHE
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner) =
-            Some((file, None, empty.clone()));
+            Some((file, None, Arc::clone(&empty)));
         return Ok(empty);
     };
     let value: Value = serde_json::from_slice(&bytes).map_err(|_| corrupt())?;
@@ -132,10 +130,15 @@ pub(super) fn read(root: &Path) -> Result<Value> {
             }
         }
     }
-    *MANIFEST_CACHE
-        .lock()
-        .unwrap_or_else(std::sync::PoisonError::into_inner) =
-        Some((file, stamp_of(&root.join("manifest.json")).ok().flatten(), value.clone()));
+    let value = Arc::new(value);
+    // A save can atomically replace the manifest while the previous snapshot
+    // is being validated. Never publish old entries under the new file stamp.
+    if current_stamp.is_some() && stamp_of(&file)? == current_stamp {
+        *MANIFEST_CACHE
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) =
+            Some((file, current_stamp, Arc::clone(&value)));
+    }
     Ok(value)
 }
 fn busy() -> ApiError {
@@ -173,7 +176,7 @@ pub(super) fn save(config: &Config, mut body: Value, cancel: &CancellationToken)
     let root = config.runtime_root.join("character-art");
     disk(fs::ensure(&root))?;
     let _lock = lock(&root)?;
-    let mut manifest = read(&root)?;
+    let manifest = read(&root)?;
     if body["baseVersion"].as_str().is_none() || body["baseVersion"] != manifest["version"] {
         return Err(ApiError::new(
             409,
@@ -181,6 +184,7 @@ pub(super) fn save(config: &Config, mut body: Value, cancel: &CancellationToken)
             "头像已更新，请刷新后重试",
         ));
     }
+    let mut manifest = Arc::unwrap_or_clone(manifest);
     if body["reset"] == true {
         if !body["image"].is_null() {
             return Err(invalid("重置不能同时上传图片"));
@@ -288,8 +292,8 @@ fn upgrade_particles_in_place(root: &Path, id: &str, revision: &str) -> Result<O
     let Ok(_lock) = lock(root) else {
         return Ok(None);
     };
-    let mut manifest = read(root)?;
-    let Some(entry) = manifest["entries"].get(id).cloned() else {
+    let manifest = read(root)?;
+    let Some(entry) = manifest["entries"].get(id) else {
         return Ok(None);
     };
     if entry["revision"] != revision {
@@ -327,6 +331,7 @@ fn upgrade_particles_in_place(root: &Path, id: &str, revision: &str) -> Result<O
     let upgraded = derive::build_particles(id, revision, &image, None, None)?;
     let new_hash = derive::hash(&upgraded);
     atomic_replace_file(&particles_path, &upgraded)?;
+    let mut manifest = Arc::unwrap_or_clone(manifest);
     manifest["entries"][id]["hashes"]["particles.json"] = new_hash.clone().into();
     manifest["version"] = derive::hash(uuid::Uuid::new_v4().as_bytes()).into();
     disk(fs::write_json(&root.join("manifest.json"), &manifest))?;

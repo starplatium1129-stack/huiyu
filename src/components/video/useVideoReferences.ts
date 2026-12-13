@@ -12,12 +12,11 @@ const imageTypes = ['image/png', 'image/jpeg', 'image/webp']
 export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
   const busy = ref(false), error = ref('')
   const owner = tempResultOwner()
-  let active = true
-  let selection = 0
-  function leave() { active = false; selection++ }
-  onActivated(() => { active = true })
-  onDeactivated(leave)
-  onScopeDispose(leave)
+  const active = ref(true)
+  let disposed = false
+  onActivated(() => { active.value = true })
+  onDeactivated(() => { active.value = false })
+  onScopeDispose(() => { active.value = false; disposed = true })
 
   function choose(event: Event) {
     const input = event.target as HTMLInputElement
@@ -27,7 +26,7 @@ export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
   }
 
   async function add(files: File[]) {
-    if (!files.length || busy.value || !active || !sameTempResultOwner(owner)) return
+    if (!files.length || busy.value || !active.value || !sameTempResultOwner(owner)) return
     error.value = ''
     if (images.value.length + files.length > MAX_VIDEO_REFERENCES) {
       error.value = '最多可添加 9 张参考图，请减少本次选择的图片。'
@@ -37,8 +36,11 @@ export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
       error.value = '请选择每张 20 MiB 以内的 PNG、JPEG 或 WebP 图片。'
       return
     }
-    const repository = artworkRepository, session = imageMediaSession(), version = ++selection
-    const current = () => active && selection === version && sameTempResultOwner(owner)
+    // A cached route still owns the local selection. Finish its writes, but
+    // never append a late receipt to a replaced draft or a different session.
+    const repository = artworkRepository, session = imageMediaSession()
+    let expected = images.value
+    const current = () => !disposed && images.value === expected && sameTempResultOwner(owner)
       && repository === artworkRepository && session === imageMediaSession()
     busy.value = true
     try {
@@ -48,7 +50,9 @@ export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
           const imageId = await repository.putImage(file)
           if (!current()) return
           if (!images.value.some(image => image.imageId === imageId)) {
+            if (images.value.length >= MAX_VIDEO_REFERENCES) throw new Error('最多可添加 9 张参考图。')
             images.value = [...images.value, { imageId, name: file.name }]
+            expected = images.value
           }
         }
       })
@@ -79,7 +83,7 @@ export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
     const sources = images.value, repository = artworkRepository, session = imageMediaSession()
     const check = () => {
       signal.throwIfAborted()
-      if (!active || !sameTempResultOwner(owner) || sources !== images.value
+      if (!active.value || !sameTempResultOwner(owner) || sources !== images.value
         || session !== imageMediaSession() || repository !== artworkRepository) throw new Error('参考图已变化，请确认后再生成。')
     }
     const references: string[] = []
@@ -96,5 +100,5 @@ export function useVideoReferences(images: Ref<VideoReferenceImage[]>) {
     return { references }
   }
 
-  return { busy, error, add, choose, move, remove, resolve }
+  return { active, busy, error, add, choose, move, remove, resolve }
 }

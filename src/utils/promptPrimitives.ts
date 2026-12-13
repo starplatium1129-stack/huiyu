@@ -84,8 +84,13 @@ function matchLiteralTag(tag: string): string {
  * BREAK, scores and prose are not interpreted or rewritten here.
  */
 export function escapeKnownLiteralTags(text: string, literalTags: readonly string[]): string {
+  if (!text.includes('(') || !text.includes(')')) return text
+  // Escaping only inserts backslashes, so this prefilter stays valid across replacements.
+  // The original pattern still decides spelling, escape depth and token boundaries.
+  const searchable = text.replace(/\\/g, '')
   const variants = [...new Set(literalTags.map(rawLiteralTag).filter(Boolean)
-    .flatMap(tag => [tag, tag.replace(/_/g, ' ').replace(/\s+/g, ' ')]))]
+    .flatMap(tag => [tag, tag.replace(/_/g, ' ').replace(/\s+/g, ' ')])
+    .filter(tag => searchable.includes(tag.replace(/\\/g, ''))))]
     .sort((a, b) => b.length - a.length)
   let result = text
   for (const tag of variants) {

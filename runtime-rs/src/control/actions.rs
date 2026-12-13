@@ -91,26 +91,37 @@ impl ControlService {
         self.run_command(command, seconds).await
     }
     pub(super) async fn run_command(&self, mut command: Command, seconds: u64) -> Result<Value> {
-        let process = self.processes.spawn(&mut command)?;
+        let mut process = self.processes.spawn(&mut command)?;
         let (stdout, stderr) = process.take_output();
         let stop = self.shutdown.child_token();
-        let out = output(stdout, stop.clone());
-        let err = output(stderr, stop.clone());
+        let drained = tokio::sync::Notify::new();
+        let pipes = async {
+            let data = tokio::join!(output(stdout, stop.clone()), output(stderr, stop.clone()));
+            drained.notify_one();
+            data
+        };
         let wait = async {
             let result = tokio::select! {
-            r=tokio::time::timeout(Duration::from_secs(seconds),async {loop {if let Some(ok)=process.exited()?{break Ok::<bool,ApiError>(ok);}tokio::time::sleep(Duration::from_millis(40)).await;}})=>r.map_err(|_|ApiError::new(504,"CONTROL_TIMEOUT","服务操作超时")).and_then(|r|r),
-            _=self.shutdown.cancelled()=>Err(ApiError::new(499,"ABORTED","服务操作已取消"))};
+                biased;
+                _ = self.shutdown.cancelled() => Err(ApiError::new(499, "ABORTED", "服务操作已取消")),
+                status = tokio::time::timeout(Duration::from_secs(seconds), process.wait_status()) =>
+                    status.unwrap_or_else(|_| Err(ApiError::new(504, "CONTROL_TIMEOUT", "服务操作超时"))),
+            };
             if result.is_err() {
                 let _ = process.stop().await;
             }
-            // Descendants may inherit pipe handles after a successful script
-            // exits. Drain briefly, then cancel readers instead of hanging.
-            tokio::time::sleep(Duration::from_millis(30)).await;
-            stop.cancel();
+            // Only spend the grace period on pipes that are still open. A
+            // descendant holding either handle must not stall the operation.
+            if tokio::time::timeout(Duration::from_millis(30), drained.notified())
+                .await
+                .is_err()
+            {
+                stop.cancel();
+            }
             result
         };
-        let (out, err, result) = tokio::join!(out, err, wait);
-        let ok = result?;
+        let ((out, err), result) = tokio::join!(pipes, wait);
+        let status = result?;
         let out = String::from_utf8_lossy(&out)
             .trim()
             .trim_start_matches('\u{feff}')
@@ -123,16 +134,22 @@ impl ControlService {
                     .find_map(|line| serde_json::from_str(line).ok())
             })
             .unwrap_or(json!({}));
-        if !ok || parsed["ok"] == false {
-            return Err(ApiError::new(
-                502,
-                "CONTROL_FAILED",
-                self.redact(if err.is_empty() {
-                    &out
-                } else {
-                    std::str::from_utf8(&err).unwrap_or("服务脚本失败")
-                }),
-            ));
+        if !status.success() || parsed["ok"] == false {
+            let stderr = std::str::from_utf8(&err).unwrap_or("服务脚本失败");
+            let detail = if stderr.trim().is_empty() {
+                out.as_str()
+            } else {
+                stderr
+            };
+            let message = if detail.trim().is_empty() {
+                match status.code() {
+                    Some(code) => format!("本机服务操作失败（退出码 {code}），脚本未返回错误详情"),
+                    None => "本机服务进程意外结束，未返回错误详情".into(),
+                }
+            } else {
+                self.redact(detail)
+            };
+            return Err(ApiError::new(502, "CONTROL_FAILED", message));
         }
         Ok(parsed)
     }

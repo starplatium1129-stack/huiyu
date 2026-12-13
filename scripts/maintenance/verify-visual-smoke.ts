@@ -1,7 +1,7 @@
 /** CPU-only route/theme smoke against the compiled fixture runtime and headless Chromium. */
 import { spawn, type ChildProcess } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 
@@ -165,10 +165,10 @@ async function stop(child: ChildProcess | undefined, signal: NodeJS.Signals = 'S
   if (!child?.pid || child.exitCode !== null || child.signalCode) return
   const exited = new Promise<void>(done => child.once('exit', () => done()))
   child.kill(signal)
-  await Promise.race([exited, sleep(2000)])
+  await Promise.race([exited, sleep(2000, undefined, { ref: false })])
   if (child.exitCode === null && !child.signalCode) {
     child.kill('SIGKILL')
-    await Promise.race([exited, sleep(2000)])
+    await Promise.race([exited, sleep(2000, undefined, { ref: false })])
   }
 }
 
@@ -339,53 +339,70 @@ async function main() {
   // Windows 8.3 aliases fail the catalog's canonical path check.
   const temporary = await realpath(tmpdir())
   if (process.platform === 'win32') process.env.TMP = process.env.TEMP = temporary
-  const browserProfile = await mkdtemp(join(temporary, 'huiyu-visual-'))
+  const browserRoot = await mkdtemp(join(temporary, 'huiyu-visual-'))
   const runtimePath = process.env.HUIYU_FIXTURE_RUNTIME || join(root, 'runtime-rs', 'target', 'debug', process.platform === 'win32' ? 'huiyu-runtime.exe' : 'huiyu-runtime')
   const chromium = process.env.HUIYU_CHROMIUM || (process.platform === 'win32' ? 'chrome.exe' : 'chromium')
-  const runtimeLog: string[] = [], browserLog: string[] = []
-  let runtime: ChildProcess | undefined, browser: ChildProcess | undefined
+  const runtimeLog: string[] = [], browsers: ChildProcess[] = []
+  let runtime: ChildProcess | undefined
   try {
     runtime = launch(runtimePath, ['--fixture-mode', '--app-root', root, '--bind', '127.0.0.1:0'], runtimeLog)
     const origin = await fixturePort(runtimeLog, runtime)
     const health = await fetch(new URL('/api/health', origin), { signal: AbortSignal.timeout(3000) })
     if (!health.ok || json(await health.json()).fixture !== true) throw new Error('Server is not a fixture')
     await assertFixtureContracts(origin)
-    browser = launch(chromium, [
-      '--headless=new', '--disable-gpu', '--disable-lcd-text', '--force-color-profile=srgb', '--disable-extensions', '--mute-audio',
-      '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
-      '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0',
-      `--user-data-dir=${browserProfile}`, `--window-size=${width},${height}`,
-      ...(process.env.HUIYU_CHROMIUM_NO_SANDBOX === '1' ? ['--no-sandbox'] : []), 'about:blank',
-    ], browserLog)
-    const port = await poll('headless Chromium', async () => {
-      if (!browser?.pid || browser.exitCode !== null) throw new Error(browserLog.join('').slice(-3000))
-      const body = await readFile(join(browserProfile, 'DevToolsActivePort'), 'utf-8').catch(() => '')
-      return /^\d{1,5}\n/.test(body) ? Number.parseInt(body, 10) : undefined
-    })
-    const devtools = `http://127.0.0.1:${port}`
+    // Pixel baselines and performance reports depend on the original navigation
+    // order and shared cache. Only standalone smoke can overlap independent pages.
+    const jobs = baseline || args.performance ? 1 : Math.max(1, Math.min(
+      4, Math.floor(availableParallelism() / 2), Math.floor(process.availableMemory() / (1024 ** 3)),
+    ))
+    // One foreground target per profile: no hidden-tab throttling or shared writes.
+    const profiles = jobs === 1 ? [browserRoot]
+      : await Promise.all(Array.from({ length: jobs }, () => mkdtemp(join(browserRoot, 'profile-'))))
+    const devtools = await Promise.all(profiles.map(async browserProfile => {
+      const browserLog: string[] = []
+      const browser = launch(chromium, [
+        '--headless=new', '--disable-gpu', '--disable-lcd-text', '--force-color-profile=srgb', '--disable-extensions', '--mute-audio',
+        '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
+        '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0',
+        `--user-data-dir=${browserProfile}`, `--window-size=${width},${height}`,
+        ...(process.env.HUIYU_CHROMIUM_NO_SANDBOX === '1' ? ['--no-sandbox'] : []), 'about:blank',
+      ], browserLog)
+      browsers.push(browser)
+      const port = await poll('headless Chromium', async () => {
+        if (!browser.pid || browser.exitCode !== null || browser.signalCode) throw new Error(browserLog.join('').slice(-3000))
+        const body = await readFile(join(browserProfile, 'DevToolsActivePort'), 'utf-8').catch(() => '')
+        return /^\d{1,5}\n/.test(body) ? Number.parseInt(body, 10) : undefined
+      })
+      return `http://127.0.0.1:${port}`
+    }))
     const snapshots: Snapshot[] = []
     const differences: string[] = [], failures: string[] = []
-    for (const theme of themes) for (const route of routes) {
-      let snapshot: Snapshot
-      try {
-        snapshot = await screenshot(devtools, origin, route, theme, args.performance)
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error)
-        failures.push(message)
-        console.error(message)
-        continue
+    for (const theme of themes) for (let start = 0; start < routes.length; start += jobs) {
+      const batch = routes.slice(start, start + jobs)
+      const results = await Promise.allSettled(batch.map((route, index) =>
+        screenshot(devtools[index]!, origin, route, theme, args.performance)))
+      for (const [index, result] of results.entries()) {
+        const route = batch[index]!
+        if (result.status === 'rejected') {
+          const error: unknown = result.reason
+          const message = error instanceof Error ? error.message : String(error)
+          failures.push(message)
+          console.error(`FAIL ${theme.id} ${route}: ${message}`)
+          continue
+        }
+        const snapshot = result.value
+        await atomicFile(join(output, snapshot.name), snapshot.image)
+        snapshots.push(snapshot)
+        if (baseline && !args.update) {
+          const expected = await readFile(join(baseline, snapshot.name)).catch(() => null)
+          if (!expected?.equals(snapshot.image)) differences.push(snapshot.name)
+        }
+        console.log(`PASS ${theme.id} ${route}`)
       }
-      await atomicFile(join(output, snapshot.name), snapshot.image)
-      snapshots.push(snapshot)
-      if (baseline && !args.update) {
-        const expected = await readFile(join(baseline, snapshot.name)).catch(() => null)
-        if (!expected?.equals(snapshot.image)) differences.push(snapshot.name)
-      }
-      console.log(`PASS ${theme.id} ${route}`)
     }
     if (args.performance) {
       const report = {
-        browser: json(await (await fetch(devtools + '/json/version')).json()).Browser,
+        browser: json(await (await fetch(devtools[0]! + '/json/version')).json()).Browser,
         width, height, gpu: false, reducedMotion: true,
         pages: snapshots.map(({ name, timing }) => ({ name, ...timing })),
         failures,
@@ -397,9 +414,9 @@ async function main() {
     if (baseline && args.update) for (const item of snapshots) await atomicFile(join(baseline, item.name), item.image)
     console.log(`Fixture visual smoke passed: ${snapshots.length} screenshots at ${width}x${height}`)
   } finally {
-    await stop(browser)
+    await Promise.all(browsers.map(browser => stop(browser)))
     await stop(runtime, 'SIGINT')
-    await rm(browserProfile, { recursive: true, force: true, maxRetries: 3 })
+    await rm(browserRoot, { recursive: true, force: true, maxRetries: 3 })
   }
 }
 

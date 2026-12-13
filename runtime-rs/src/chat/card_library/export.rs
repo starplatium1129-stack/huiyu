@@ -1,10 +1,14 @@
 use super::super::{Error, Result, local, persona::CardData, running};
 use super::codec::{
-    normalize_document, not_found, parse_document, project_catalog, storage_error, with_database,
+    normalize_document, not_found, parse_document, project_card, storage_error, with_database,
 };
 use super::is_id;
-use crate::{AppState, catalog::Options};
+use crate::{
+    AppState,
+    catalog::{Options, Reader},
+};
 use axum::{
+    body::Bytes,
     extract::{ConnectInfo, Path, Query, State},
     http::HeaderMap,
     response::{IntoResponse, Response},
@@ -17,15 +21,10 @@ use std::{net::SocketAddr, path::Path as FsPath};
 pub(super) fn read_card_bundle(
     root: &FsPath,
     catalog: Options,
+    reader: &Reader,
     id: &str,
-) -> Result<(Vec<u8>, CardData, Option<Vec<u8>>, &'static str, bool)> {
-    let catalog_opt = project_catalog(catalog)?;
-    let in_catalog = catalog_opt
-        .as_ref()
-        .map(|cat| cat.chat_card_document(id))
-        .transpose()
-        .map_err(storage_error)?
-        .flatten();
+) -> Result<(Bytes, CardData, Option<Vec<u8>>, &'static str, bool)> {
+    let in_catalog = project_card(catalog, reader, id)?;
 
     if root.join("state/chat-cards.sqlite").try_exists().map_err(storage_error)? {
         if let Some((doc, avatar)) = with_database(root, |db| {
@@ -40,7 +39,7 @@ pub(super) fn read_card_bundle(
             let (_, card) = parse_document(&doc)?;
             let is_catalog = in_catalog.is_some();
             return Ok((
-                doc,
+                Bytes::from(doc),
                 card,
                 avatar,
                 if is_catalog { "catalog" } else { "user" },
@@ -49,8 +48,7 @@ pub(super) fn read_card_bundle(
         }
     }
 
-    if let Some(catalog_doc) = in_catalog {
-        let bytes = catalog_doc.into_bytes();
+    if let Some(bytes) = in_catalog {
         let (_, card) = parse_document(&bytes)?;
         return Ok((bytes, card, None, "catalog", false));
     }
@@ -81,10 +79,11 @@ pub(super) async fn export_card(
     }
     let root = app.config.runtime_root.clone();
     let catalog = Options::from_config(&app.config);
+    let reader = app.catalog_reader.clone();
     let id_clone = id.clone();
     let (content_type, disposition, bytes) =
         tokio::task::spawn_blocking(move || -> Result<(&'static str, String, Vec<u8>)> {
-            let (doc_bytes, _, avatar, _, _) = read_card_bundle(&root, catalog, &id_clone)?;
+            let (doc_bytes, _, avatar, _, _) = read_card_bundle(&root, catalog, &reader, &id_clone)?;
             let (document, _) = normalize_document(
                 serde_json::from_slice(&doc_bytes).map_err(storage_error)?,
             )?;
@@ -141,6 +140,7 @@ pub(super) async fn export_card(
 pub(in crate::chat) async fn load_card(app: &AppState, id: &str) -> Result<CardData> {
     let root = app.config.runtime_root.clone();
     let catalog = Options::from_config(&app.config);
+    let reader = app.catalog_reader.clone();
     let id = id.to_owned();
     tokio::task::spawn_blocking(move || {
         if root.join("state/chat-cards.sqlite").try_exists().map_err(storage_error)?
@@ -152,10 +152,8 @@ pub(in crate::chat) async fn load_card(app: &AppState, id: &str) -> Result<CardD
         {
             return parse_document(&source).map(|(_, card)| card);
         }
-        if let Some(catalog) = project_catalog(catalog)?
-            && let Some(document) = catalog.chat_card_document(&id).map_err(storage_error)?
-        {
-            return parse_document(document.as_bytes()).map(|(_, card)| card);
+        if let Some(document) = project_card(catalog, &reader, &id)? {
+            return parse_document(&document).map(|(_, card)| card);
         }
         Err(not_found())
     })

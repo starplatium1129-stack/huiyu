@@ -51,8 +51,8 @@
           </template>
         </div>
         <div v-if="moreCatalogGroups.length" class="gs-more" aria-label="更多目录结果">
-          <button v-for="group in moreCatalogGroups" :key="group.id" type="button" class="btn btn-quiet btn-sm"
-            :aria-disabled="group.loadingMore" @click="showMore(group.id, $event)">
+          <button v-for="group in moreCatalogGroups" :key="group.id" v-return-search-focus type="button" class="btn btn-quiet btn-sm"
+            :aria-disabled="group.loadingMore" @click="showMore(group.id)">
             {{ group.loadingMore ? '正在读取…' : `更多${group.name} (+${group.total - group.items.length})` }}
           </button>
         </div>
@@ -127,12 +127,16 @@ function retrySearch(retry: () => void, event: MouseEvent) {
 function recordSelectionKey(event: KeyboardEvent) {
   if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) selectionTouched.value = true
 }
-async function showMore(kind: SearchCatalogKind, event: MouseEvent) {
-  const button = event.currentTarget as HTMLElement
+// Keep focus inside the listbox before the last page removes its button.
+// Waiting for focus to fall back to body also clears the keyboard highlight.
+const vReturnSearchFocus = {
+  beforeUnmount(button: HTMLButtonElement) {
+    if (open.value && document.activeElement === button) inputEl.value?.focus({ preventScroll: true })
+  },
+}
+function showMore(kind: SearchCatalogKind) {
   selectionTouched.value = true
-  await loadMoreCatalog(kind)
-  await nextTick()
-  if (open.value && !button.isConnected && document.activeElement === document.body) inputEl.value?.focus({ preventScroll: true })
+  return loadMoreCatalog(kind)
 }
 
 watch([query, open], () => {
@@ -147,11 +151,30 @@ watch([query, open], () => {
   })
 })
 
+// A late group can be inserted above the active row, even while scrollTop is zero.
+// Anchor only a visible selection; don't pull a reader back after they scroll away.
+watch([flat, scenesLoading, scenesError], async () => {
+  const list = resultsEl.value, row = listbox.value?.highlightedElement
+  if (!open.value || !selectionTouched.value || !activeResult.value || !row || !list) return
+  const before = row.getBoundingClientRect(), bounds = list.getBoundingClientRect()
+  if (before.bottom <= bounds.top || before.top >= bounds.bottom) return
+  await nextTick()
+  if (!open.value || !row.isConnected || listbox.value?.highlightedElement !== row || document.activeElement !== inputEl.value) return
+  const after = row.getBoundingClientRect(), viewport = list.getBoundingClientRect()
+  const target = Math.max(viewport.top, Math.min(before.top, viewport.bottom - after.height))
+  if (Math.abs(after.top - target) >= 1) list.scrollBy({ top: after.top - target, behavior: 'instant' })
+})
+
 // Preserve an explicit selection; otherwise highlight the best result after async reads.
 watch(flat, () => {
-  if (!open.value || selectionTouched.value && listbox.value?.highlightedElement?.isConnected && activeResult.value) return
+  if (!open.value) return
+  // Reka also scrolls on highlightFirstItem. Appending a lower-ranked group needn't scroll the same row again.
+  if (listbox.value?.highlightedElement?.isConnected && activeResult.value
+    && (selectionTouched.value || activeIndex.value === 0)) return
   activeKey.value = undefined
-  listbox.value?.highlightFirstItem()
+  // highlightFirstItem is a no-op on an empty list, leaving a detached aria-activedescendant.
+  if (listbox.value && !flat.value.length) listbox.value.highlightedElement = null
+  else listbox.value?.highlightFirstItem()
 }, { flush: 'post' })
 
 </script>
@@ -194,6 +217,7 @@ watch(flat, () => {
 .gs-more { display:flex; flex-wrap:wrap; gap:var(--s-1); padding:var(--s-2) var(--s-4); border-top:1px solid var(--border-soft); }
 .gs-heading, .gs-input-row, .gs-footer { flex-shrink:0; }
 .gs-results { min-height:min(240px, 34dvh); flex:1 1 auto; max-height:min(52dvh,480px); overscroll-behavior:contain; scroll-padding-block:var(--s-2); }
+.gs-results:has(+ .gs-more) { min-height:0; }
 .gs-group-title {
   display:flex;
   align-items:center;
@@ -218,7 +242,12 @@ watch(flat, () => {
 .gs-footer span { display:inline-flex; align-items:center; gap:var(--s-1); }
 .gs-footer span:last-child { margin-inline-start:auto; }
 .gs-sr-status { clip: rect(0 0 0 0); clip-path: inset(50%); border: 0; }
-@media (max-width:600px) { .global-search { --search-inset:var(--s-5); } .gs-results { @apply tw:max-h-[60dvh]; } }
+@media (max-width:600px) {
+  .global-search { --search-inset:var(--s-5); }
+  .gs-results { @apply tw:max-h-[60dvh]; }
+  .gs-more { padding:var(--s-1); }
+  .gs-more button { flex:1; padding-inline:var(--s-1); white-space:normal; }
+}
 @media (max-height:520px) {
   .global-search { --search-inset:var(--s-2); padding-inline:var(--s-2); }
   .gs-panel { width:min(640px,100%); }
@@ -226,6 +255,11 @@ watch(flat, () => {
   .gs-heading { padding:var(--s-2) var(--s-3) 0; }
   .gs-input-row { padding:var(--s-2) var(--s-3); }
   .gs-footer { display:none; }
+}
+@media (max-height:340px) {
+  .gs-heading { padding-top:0; }
+  .gs-input-row { padding-block:var(--s-1); }
+  .gs-results { scroll-padding-block:0; }
 }
 .gs-empty { padding: var(--s-6) var(--s-4); }
 @media (forced-colors:active) { .gs-row[data-highlighted] { outline:2px solid Highlight; outline-offset:-2px; } }

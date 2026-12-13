@@ -1,11 +1,10 @@
-import { onBeforeUnmount, reactive, ref, watch, type Ref } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch, type Ref } from 'vue'
 import { ANIME_EXPRESSIONS, ANIME_MOTIONS } from '@/anime25d/capabilities'
 import type {
   Anime25DCapabilityItem,
   Anime25DModelRecord,
   IkiBuildResult,
   IkiRuntimeHandle,
-  IkiSourceKind,
   LegacyAnime25DRecord,
 } from '@/anime25d/types'
 import { useMotionPreference } from '@/composables/useMotionPreference'
@@ -14,10 +13,22 @@ const DB_NAME = 'huiyu-anime25d'
 const DB_VERSION = 3
 const MODEL_STORE = 'models'
 
+const blockedMessage = '2.5D 模型库正在被旧窗口占用，请关闭旧窗口后重试。'
+let blockedOpen: IDBOpenDBRequest | undefined
+
 function openDb(): Promise<IDBDatabase> {
+  if (blockedOpen) return Promise.reject(new Error(blockedMessage))
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION)
+    request.onblocked = () => {
+      blockedOpen = request
+      reject(new Error(blockedMessage))
+    }
     request.onupgradeneeded = () => {
+      if (blockedOpen === request) {
+        request.transaction?.abort()
+        return
+      }
       const db = request.result
       if (!db.objectStoreNames.contains(MODEL_STORE)) {
         db.createObjectStore(MODEL_STORE, { keyPath: 'characterId' })
@@ -26,57 +37,38 @@ function openDb(): Promise<IDBDatabase> {
         db.deleteObjectStore('calibrations')
       }
     }
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error || new Error('无法打开 2.5D 本地模型库。'))
+    request.onsuccess = () => {
+      if (blockedOpen === request) {
+        blockedOpen = undefined
+        request.result.close()
+      } else resolve(request.result)
+    }
+    request.onerror = () => {
+      if (blockedOpen === request) blockedOpen = undefined
+      reject(request.error || new Error('无法打开 2.5D 本地模型库。'))
+    }
   })
 }
 
-async function readRecord(characterId: string): Promise<Anime25DModelRecord | LegacyAnime25DRecord | null> {
-  try {
-    const db = await openDb()
-    try {
-      return await new Promise((resolve, reject) => {
-        const tx = db.transaction(MODEL_STORE, 'readonly')
-        const req = tx.objectStore(MODEL_STORE).get(characterId)
-        req.onsuccess = () => resolve((req.result as Anime25DModelRecord | LegacyAnime25DRecord | undefined) ?? null)
-        req.onerror = () => reject(req.error)
-      })
-    } finally {
-      db.close()
-    }
-  } catch {
-    return null
-  }
-}
-
-async function writeRecord(record: Anime25DModelRecord): Promise<void> {
+// A request can succeed and still be rolled back by its transaction.
+async function modelRequest<T>(
+  current: () => boolean,
+  mode: 'readonly' | 'readwrite',
+  issue: (store: IDBObjectStore) => IDBRequest<T>,
+): Promise<T | undefined> {
   const db = await openDb()
   try {
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction(MODEL_STORE, 'readwrite')
-      tx.objectStore(MODEL_STORE).put(record)
-      tx.oncomplete = () => resolve()
-      tx.onerror = () => reject(tx.error || new Error('保存 2.5D 模型失败。'))
+    if (!current()) return
+    return await new Promise<T>((resolve, reject) => {
+      const tx = db.transaction(MODEL_STORE, mode)
+      const request = issue(tx.objectStore(MODEL_STORE))
+      tx.oncomplete = () => resolve(request.result)
+      tx.onabort = () => reject(tx.error || new Error('2.5D 模型库操作已中止，请重试。'))
+      tx.onerror = () => reject(tx.error || request.error || new Error('2.5D 模型库操作失败，请重试。'))
     })
   } finally {
     db.close()
   }
-}
-
-async function deleteRecord(characterId: string): Promise<void> {
-  try {
-    const db = await openDb()
-    try {
-      await new Promise<void>((resolve, reject) => {
-        const tx = db.transaction(MODEL_STORE, 'readwrite')
-        tx.objectStore(MODEL_STORE).delete(characterId)
-        tx.oncomplete = () => resolve()
-        tx.onerror = () => reject(tx.error)
-      })
-    } finally {
-      db.close()
-    }
-  } catch { /* 忽略清理错误 */ }
 }
 
 function isV3Record(record: Anime25DModelRecord | LegacyAnime25DRecord | null): record is Anime25DModelRecord {
@@ -94,15 +86,19 @@ export function useAnime25DStage(
   captureFrame?: (canvas: HTMLCanvasElement) => void,
 ) {
   const active = ref(false)
-  const selected = ref(false)
-  const busy = ref(false)
-  const restoring = ref(false)
+  // Keep the retry source and the visible selection on the same committed record.
+  const model = shallowRef<Anime25DModelRecord | null>(null)
+  const selected = computed(() => !!model.value)
+  const modelName = computed(() => model.value?.name ?? '')
+  const sourceKind = computed(() => model.value?.sourceKind ?? null)
+  const layerCount = computed(() => model.value?.layerCount ?? 0)
+  const warnings = computed(() => model.value?.warnings ?? [])
+  const operation = ref<'restore' | 'upload' | 'retry' | 'remove' | null>(null)
+  const busy = computed(() => operation.value !== null)
+  const restoring = computed(() => operation.value === 'restore')
   const recovering = ref(false)
-  const modelName = ref('')
-  const sourceKind = ref<IkiSourceKind | null>(null)
-  const layerCount = ref(0)
-  const warnings = ref<string[]>([])
   const error = ref('')
+  const settingsError = ref('')
 
   const expressions = reactive<Anime25DCapabilityItem[]>([...ANIME_EXPRESSIONS])
   const motions = reactive<Anime25DCapabilityItem[]>([...ANIME_MOTIONS])
@@ -111,7 +107,6 @@ export function useAnime25DStage(
 
   let runtime: IkiRuntimeHandle | null = null
   let canvas: HTMLCanvasElement | null = null
-  let currentIkiJson = ''
   let mountRequest = 0
   let pendingImport: AbortController | null = null
   let visible = true
@@ -167,38 +162,50 @@ export function useAnime25DStage(
     recovering.value = false
   }
 
-  async function mountIkiJson(ikiJson: string, token: number): Promise<boolean> {
-    const container = host.value
-    if (!container) return false
+  function captureTarget() {
+    const id = characterId()
+    const token = mountRequest
+    return { id, current: () => token === mountRequest && id === characterId() }
+  }
 
-    const { createIkiStageRuntime } = await import('@/anime25d/ikiPlayerRuntime')
-    if (token !== mountRequest) return false
+  function begin(kind: NonNullable<typeof operation.value>) {
+    mountRequest++
+    operation.value = kind
+    return captureTarget()
+  }
 
+  async function mountModel(next: Anime25DModelRecord, current: () => boolean): Promise<boolean> {
     unmountRuntime()
+    model.value = next
+    error.value = ''
+    updateCapabilities(ANIME_EXPRESSIONS, ANIME_MOTIONS)
     const nextCanvas = document.createElement('canvas')
     nextCanvas.className = 'anime25d-canvas'
-    container.appendChild(nextCanvas)
-
     try {
-      const nextRuntime = await createIkiStageRuntime(nextCanvas, container, ikiJson, {
+      const { createIkiStageRuntime } = await import('@/anime25d/ikiPlayerRuntime')
+      if (!current()) return false
+      const container = host.value
+      if (!container) throw new Error('角色舞台暂不可用，请重试。')
+      container.appendChild(nextCanvas)
+      const nextRuntime = await createIkiStageRuntime(nextCanvas, container, next.ikiJson, {
         captureFrame,
         onContextLost: () => {
-          recovering.value = true
+          if (canvas === nextCanvas) recovering.value = true
         },
         onContextRestored: () => {
-          if (currentIkiJson) {
-            void retry()
-          }
+          if (canvas !== nextCanvas) return
+          recovering.value = false
+          if (busy.value) error.value = '2.5D 图形连接已恢复，请重试。'
+          else void retry()
         },
       })
-      if (token !== mountRequest) {
+      if (!current()) {
         nextRuntime.destroy()
         nextCanvas.remove()
         return false
       }
       canvas = nextCanvas
       runtime = nextRuntime
-      currentIkiJson = ikiJson
       updateCapabilities(nextRuntime.expressions, nextRuntime.motions)
       nextRuntime.setBattery(onBattery)
       nextRuntime.setReducedMotion(reducedMotion.value)
@@ -213,9 +220,8 @@ export function useAnime25DStage(
       return true
     } catch (err) {
       nextCanvas.remove()
-      if (token === mountRequest) {
-        active.value = false
-        recovering.value = false
+      if (current()) {
+        unmountRuntime()
         error.value = formatError(err)
       }
       return false
@@ -226,50 +232,45 @@ export function useAnime25DStage(
     if (!pendingImport) return
     pendingImport.abort()
     pendingImport = null
-    busy.value = false
+  }
+
+  async function saveModel(
+    { id, current }: ReturnType<typeof captureTarget>,
+    name: string,
+    built: IkiBuildResult,
+  ): Promise<boolean> {
+    const record: Anime25DModelRecord = {
+      characterId: id,
+      schemaVersion: 3,
+      name,
+      sourceKind: built.sourceKind,
+      ikiJson: built.serialized,
+      layerCount: built.layerCount,
+      warnings: built.warnings,
+      updatedAt: Date.now(),
+    }
+    await modelRequest(current, 'readwrite', store => store.put(record))
+    return current() && mountModel(record, current)
   }
 
   async function installImport(name: string, load: (signal: AbortSignal) => Promise<IkiBuildResult>): Promise<boolean> {
-    if (busy.value || restoring.value) return false
-    const id = characterId()
-    const token = ++mountRequest
+    if (busy.value) return false
+    const target = begin('upload')
+    const { current } = target
     const controller = new AbortController()
     pendingImport = controller
-    busy.value = true
-    error.value = ''
+    settingsError.value = ''
     try {
       const built = await load(controller.signal)
-      if (token !== mountRequest || characterId() !== id) return false
+      if (!current()) return false
 
-      const record: Anime25DModelRecord = {
-        characterId: id,
-        schemaVersion: 3,
-        name,
-        sourceKind: built.sourceKind,
-        ikiJson: built.serialized,
-        layerCount: built.layerCount,
-        warnings: built.warnings,
-        updatedAt: Date.now(),
-      }
-      await writeRecord(record)
-      if (token !== mountRequest || characterId() !== id) return false
-
-      selected.value = true
-      modelName.value = record.name
-      sourceKind.value = record.sourceKind
-      layerCount.value = built.layerCount
-      warnings.value = built.warnings
-      return await mountIkiJson(built.serialized, token)
+      return await saveModel(target, name, built)
     } catch (err) {
-      if (token === mountRequest) {
-        error.value = formatError(err)
-      }
+      if (current()) settingsError.value = `导入失败：${formatError(err)}`
       return false
     } finally {
-      if (pendingImport === controller) {
-        pendingImport = null
-        busy.value = false
-      }
+      if (pendingImport === controller) pendingImport = null
+      if (current()) operation.value = null
     }
   }
 
@@ -290,107 +291,73 @@ export function useAnime25DStage(
 
   async function restore(): Promise<void> {
     cancelImport()
-    const id = characterId()
-    const token = ++mountRequest
-    restoring.value = true
+    const target = begin('restore')
+    const { id, current } = target
     error.value = ''
-    warnings.value = []
+    settingsError.value = ''
     unmountRuntime()
-    currentIkiJson = ''
+    model.value = null
+    updateCapabilities(ANIME_EXPRESSIONS, ANIME_MOTIONS)
     try {
-      const stored = await readRecord(id)
-      if (token !== mountRequest || characterId() !== id) return
-
-      if (!stored) {
-        selected.value = false
-        modelName.value = ''
-        sourceKind.value = null
-        layerCount.value = 0
+      const stored = await modelRequest<Anime25DModelRecord | LegacyAnime25DRecord | undefined>(
+        current, 'readonly', store => store.get(id),
+      )
+      if (!current() || !stored) return
+      if (isV3Record(stored)) {
+        await mountModel(stored, current)
         return
       }
 
-      // Auto-migrate legacy v1/v2 PSD ArrayBuffer records into Iki format once.
-      if (!isV3Record(stored)) {
-        if (stored.file instanceof ArrayBuffer) {
-          try {
-            const { buildIkiFromPsd } = await import('@/anime25d/ikiLoader')
-            const built = buildIkiFromPsd(stored.file)
-            if (token !== mountRequest || characterId() !== id) return
-            const migrated: Anime25DModelRecord = {
-              characterId: id,
-              schemaVersion: 3,
-              name: stored.name || '已迁移模型.psd',
-              sourceKind: 'psd',
-              ikiJson: built.serialized,
-              layerCount: built.layerCount,
-              warnings: built.warnings,
-              updatedAt: Date.now(),
-            }
-            await writeRecord(migrated)
-            selected.value = true
-            modelName.value = migrated.name
-            sourceKind.value = migrated.sourceKind
-            layerCount.value = built.layerCount
-            warnings.value = built.warnings
-            await mountIkiJson(migrated.ikiJson, token)
-            return
-          } catch (err) {
-            selected.value = false
-            modelName.value = ''
-            sourceKind.value = null
-            layerCount.value = 0
-            error.value = `旧版 PSD 无法自动迁移到 Iki：${formatError(err)}`
-            return
-          }
-        }
-        selected.value = false
-        modelName.value = ''
-        sourceKind.value = null
-        layerCount.value = 0
+      // Migrate legacy PSD data only for the character still on stage.
+      if (!(stored.file instanceof ArrayBuffer)) {
+        error.value = '无法识别旧版 2.5D 模型，请检查文件后重新导入。'
         return
       }
-
-      selected.value = true
-      modelName.value = stored.name
-      sourceKind.value = stored.sourceKind
-      layerCount.value = stored.layerCount ?? 0
-      warnings.value = stored.warnings ?? []
-      await mountIkiJson(stored.ikiJson, token)
+      try {
+        const { buildIkiFromPsd } = await import('@/anime25d/ikiLoader')
+        if (!current()) return
+        await saveModel(target, stored.name || '已迁移模型.psd', buildIkiFromPsd(stored.file))
+      } catch (err) {
+        if (current()) error.value = `旧版 PSD 无法自动迁移到 Iki：${formatError(err)}`
+      }
+    } catch (err) {
+      if (current()) error.value = `读取 2.5D 立绘失败：${formatError(err)}`
     } finally {
-      if (token === mountRequest) restoring.value = false
+      if (current()) operation.value = null
     }
   }
 
   async function retry(): Promise<boolean> {
-    if (!selected.value) return false
-    const token = ++mountRequest
-    busy.value = true
-    error.value = ''
-    try {
-      if (currentIkiJson) {
-        return await mountIkiJson(currentIkiJson, token)
-      }
+    if (busy.value) return false
+    const next = model.value
+    if (!next || next.characterId !== characterId()) {
       await restore()
       return active.value
+    }
+    const { current } = begin('retry')
+    try {
+      return await mountModel(next, current)
     } finally {
-      if (token === mountRequest) busy.value = false
+      if (current()) operation.value = null
     }
   }
 
   async function remove(): Promise<void> {
-    cancelImport()
-    const id = characterId()
-    mountRequest++
-    unmountRuntime()
-    currentIkiJson = ''
-    selected.value = false
-    modelName.value = ''
-    sourceKind.value = null
-    layerCount.value = 0
-    warnings.value = []
-    error.value = ''
-    updateCapabilities(ANIME_EXPRESSIONS, ANIME_MOTIONS)
-    await deleteRecord(id)
+    if (busy.value || model.value?.characterId !== characterId()) return
+    const { id, current } = begin('remove')
+    settingsError.value = ''
+    try {
+      await modelRequest(current, 'readwrite', store => store.delete(id))
+      if (!current()) return
+      unmountRuntime()
+      model.value = null
+      error.value = ''
+      updateCapabilities(ANIME_EXPRESSIONS, ANIME_MOTIONS)
+    } catch (err) {
+      if (current()) settingsError.value = `切回原立绘失败，已保留当前选择：${formatError(err)}`
+    } finally {
+      if (current()) operation.value = null
+    }
   }
 
   function setVisible(next: boolean) {
@@ -468,6 +435,7 @@ export function useAnime25DStage(
     active,
     selected,
     busy,
+    operation,
     restoring,
     recovering,
     modelName,
@@ -475,8 +443,10 @@ export function useAnime25DStage(
     layerCount,
     warnings,
     error,
+    settingsError,
     expressions,
     motions,
+    captureTarget,
     upload,
     uploadBananaFolder,
     restore,

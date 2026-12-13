@@ -13,9 +13,20 @@ function safeData(value: unknown, mime: string): string | undefined {
   if (payload.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(payload)) return value
 }
 
-const player = `
+const playerData = `
 const data=JSON.parse(document.getElementById('chapter-data').textContent)
-const title=document.querySelector('h1'), page=document.getElementById('page'), portrait=document.getElementById('portrait')
+`
+
+const restoreSharedMedia = `const media=ref=>typeof ref==='number'?data.shared[ref-1]:ref
+data.background=media(data.background)
+for(const item of data.lines){
+  item.portrait=media(item.portrait)
+  item.images=item.images.map(media)
+  item.audio=item.audio.map(media)
+}
+`
+
+const player = `const title=document.querySelector('h1'), page=document.getElementById('page'), portrait=document.getElementById('portrait')
 const artwork=document.getElementById('artwork'), speaker=document.getElementById('speaker'), line=document.getElementById('line')
 const place=document.getElementById('place'), progress=document.getElementById('progress'), history=document.getElementById('history')
 const back=document.getElementById('back'), next=document.getElementById('next'), auto=document.getElementById('auto'), play=document.getElementById('play')
@@ -68,6 +79,24 @@ document.addEventListener('keydown',event=>{
 render()
 `
 
+// A single local portrait can appear in hundreds of lines. Count by media ID,
+// not by comparing or hashing multi-megabyte data URLs.
+function repeatedMedia(chapter: StoryChapter) {
+  const seen = new Set<string>(), repeated = new Set<string>()
+  const visit = (id?: string) => {
+    if (!id) return
+    if (seen.has(id)) repeated.add(id)
+    else seen.add(id)
+  }
+  visit(chapter.backgroundId)
+  for (const line of chapter.lines) {
+    visit(line.portraitId)
+    line.imageIds.forEach(visit)
+    line.audioIds.forEach(visit)
+  }
+  return repeated
+}
+
 export interface StoryHtmlAppearance { style: 'atelier' | 'terraria' | 'manga'; theme: 'light' | 'dark' }
 
 /** Only encodes explicit local assets. The embedded player never performs network requests. */
@@ -75,15 +104,18 @@ export function renderStoryHtml(chapter: StoryChapter, assets: Readonly<Record<s
   const style = appearance?.style === 'terraria' || appearance?.style === 'manga' ? appearance.style : 'atelier'
   const theme = appearance?.theme === 'light' ? 'light' : 'dark'
   const verified = decodeStoryChapter(chapter)
-  const data = Object.create(null) as Record<string, string>
+  const repeated = repeatedMedia(verified), shared: string[] = []
+  const data = Object.create(null) as Record<string, string | number>
   for (const asset of verified.media) {
     const mime = storyMediaType(asset.kind, asset.blob.type)
     if (mime) {
       const value = safeData(assets[asset.id], mime)
-      if (value) data[asset.id] = value
+      // One-based references survive the same missing-media filter as inline URLs.
+      if (value) data[asset.id] = repeated.has(asset.id) ? shared.push(value) : value
     }
   }
   const payload = { title: verified.title, background: verified.backgroundId && data[verified.backgroundId],
+    shared: shared.length ? shared : undefined,
     lines: verified.lines.map(item => ({
       speaker: item.speaker, text: item.text, portrait: item.portraitId && data[item.portraitId],
       images: item.imageIds.map(key => data[key]).filter(Boolean), audio: item.audioIds.map(key => data[key]).filter(Boolean),
@@ -117,5 +149,5 @@ body[data-style=terraria][data-theme=dark] :is(.stage,.panel,.actions button,det
 <button class="page" id="page" type="button" aria-label="下一句"><span class="panel"><strong id="speaker"></strong><span id="line" class="line"></span><small id="place" class="meta"></small></span></button></div>
 <nav class="actions" aria-label="回放操作"><button id="back">上一句</button><button id="next">下一句</button><button id="auto">自动播放</button><button id="play">本句语音</button><button id="hide">隐藏界面（Esc 恢复）</button><span id="progress" aria-live="polite"></span></nav>
 <details><summary>历史对白</summary><ol id="history"></ol></details></main>
-<script id="chapter-data" type="application/json">${safeJson(payload)}</script><script>${player}</script></body></html>`
+<script id="chapter-data" type="application/json">${safeJson(payload)}</script><script>${playerData}${shared.length ? restoreSharedMedia : ''}${player}</script></body></html>`
 }

@@ -12,8 +12,12 @@
       <button v-if="nativeExportId && saving && hasNativeStudioVideoSave()" class="btn btn-ghost btn-sm" type="button" @click="cancelSave">取消保存</button>
     </div>
     <StudioMediaPlayer v-if="open && url" :src="url" :kind="kind" :label="label" />
-    <p v-else-if="open && !error" class="studio-caption" role="status">正在读取素材原件…</p>
-    <p v-if="error" class="studio-feedback" role="alert">{{ error }}</p>
+    <p v-else-if="open && playbackError" class="studio-feedback" role="alert">
+      播放失败：<span>{{ playbackError }}</span>
+      <button class="btn btn-ghost btn-sm" type="button" @click="loadPlayback">重新读取原件</button>
+    </p>
+    <p v-else-if="open" class="studio-caption" role="status">正在读取素材原件…</p>
+    <p v-if="saveError" class="studio-feedback" role="alert">保存失败：{{ saveError }}</p>
     <p v-if="notice" class="studio-caption" role="status">{{ notice }}</p>
   </div>
 </template>
@@ -39,7 +43,8 @@ const props = withDefaults(
 )
 const open = defineModel<boolean>('open', { default: false })
 const url = ref(''),
-  error = ref(''),
+  playbackError = ref(''),
+  saveError = ref(''),
   notice = ref(''),
   saving = ref(false),
   saveProgress = ref('')
@@ -64,24 +69,40 @@ async function original(signal: AbortSignal) {
   repo.assertCurrent()
   return blob
 }
+function showOriginal(blob: Blob) {
+  try {
+    url.value = URL.createObjectURL(blob)
+    playingBlob = blob
+    playbackError.value = ''
+  } catch {
+    playbackError.value = '无法打开播放器。'
+  }
+}
+async function loadPlayback() {
+  release()
+  playbackError.value = ''
+  if (!open.value) return
+  const request = new AbortController()
+  playback = request
+  try {
+    const blob = await original(request.signal)
+    request.signal.throwIfAborted()
+    showOriginal(blob)
+  } catch (e) {
+    if (request.signal.aborted) return
+    playbackError.value = e instanceof DOMException && e.name === 'AbortError'
+      ? '读取已中断。' : e instanceof Error ? e.message : '无法读取素材原件。'
+  }
+}
 watch(
   [open, () => props.versionId],
-  async ([show, id], previous) => {
-    release()
-    if (previous?.[1] && previous[1] !== id) savingFile?.abort()
-    error.value = ''
-    notice.value = ''
-    if (!show) return
-    const request = new AbortController()
-    playback = request
-    try {
-      const blob = await original(request.signal)
-      request.signal.throwIfAborted()
-      playingBlob = blob
-      url.value = URL.createObjectURL(blob)
-    } catch (e) {
-      if (!request.signal.aborted) error.value = e instanceof Error ? e.message : '播放失败。'
+  ([, id], previous) => {
+    if (previous?.[1] && previous[1] !== id) {
+      savingFile?.abort()
+      saveError.value = ''
+      notice.value = ''
     }
+    void loadPlayback()
   },
   { immediate: true, flush: 'sync' }
 )
@@ -97,7 +118,7 @@ async function download() {
   const version = props.versionId
   const report = () => !request.signal.aborted || (cancelClicked === request && props.versionId === version)
   saving.value = true
-  error.value = ''
+  saveError.value = ''
   notice.value = ''
   saveProgress.value = ''
   try {
@@ -113,10 +134,12 @@ async function download() {
     const blob = playingBlob || (await original(request.signal))
     request.signal.throwIfAborted()
     props.repo.assertCurrent()
+    // A successful save can also recover a still-open player without another read.
+    if (open.value && playbackError.value) showOriginal(blob)
     downloadBlob(blob, runtimeResultFilename(props.label, blob.type))
     notice.value = '文件已交给本机下载。'
   } catch (e) {
-    if (report()) error.value = e instanceof Error ? e.message : '保存失败。'
+    if (report()) saveError.value = e instanceof Error ? e.message : '无法保存原件。'
   } finally {
     if (cancelClicked === request) cancelClicked = undefined
     if (savingFile === request) {

@@ -2,16 +2,15 @@
   <section v-if="isDesktop" ref="preferences" id="control-personalization" class="desktop-preferences" aria-labelledby="desktop-preferences-title">
     <header class="desktop-pref-head">
       <h2 id="desktop-preferences-title">桌面偏好</h2>
-      <span v-if="statusLine" class="desktop-pref-status" role="status">{{ statusLine }}</span>
     </header>
 
     <div class="desktop-pref-card">
-      <fieldset class="desktop-pref-group" :disabled="startupBusy || startupMode === undefined">
+      <fieldset class="desktop-pref-group">
         <legend class="desktop-pref-legend">
           <span>启动方式</span>
-          <span class="desktop-pref-tag">下次启动生效</span>
+          <span class="desktop-pref-tag" role="status" aria-label="启动方式" :data-state="startupStatus">{{ labels[startupStatus] }}</span>
         </legend>
-        <div class="studio-segments desktop-mode-grid" role="radiogroup" aria-label="启动方式">
+        <div class="studio-segments desktop-mode-grid" role="radiogroup" aria-label="启动方式" :aria-busy="startupBusy">
           <AnimatedSelection target="[aria-checked='true']" />
           <button
             v-for="mode in startupModes"
@@ -20,15 +19,20 @@
             role="radio"
             :tabindex="startupMode === mode.value || (startupMode === undefined && mode.value === 'companion') ? 0 : -1"
             :aria-checked="startupMode === mode.value"
-            :disabled="startupBusy || startupMode === undefined"
+            :disabled="startupMode === undefined"
+            :aria-disabled="startupBusy || undefined"
             @click="saveStartupMode(mode.value)"
           >{{ mode.label }}</button>
         </div>
-        <button v-if="startupReadFailed" class="btn btn-ghost btn-sm" type="button" @click="readStartupMode">重读启动方式</button>
+        <button v-if="startupReadFailed" class="btn btn-ghost btn-sm" type="button"
+          :aria-disabled="startupBusy || undefined" @click="readStartupMode">重读启动方式</button>
       </fieldset>
 
       <fieldset class="desktop-pref-group">
-        <legend class="desktop-pref-legend">默认启动页</legend>
+        <legend class="desktop-pref-legend">
+          <span>默认启动页</span>
+          <span class="desktop-pref-tag" role="status" aria-label="默认启动页" :data-state="pageStatus">{{ labels[pageStatus] }}</span>
+        </legend>
         <div class="studio-segments studio-segments--compact desktop-page-grid" role="radiogroup" aria-label="画室默认启动页">
           <AnimatedSelection target="[aria-checked='true']" />
           <button
@@ -41,7 +45,7 @@
             @click="saveStartPageValue(page.value)"
           >{{ page.label }}</button>
         </div>
-        <button v-if="saveFailed" type="button" class="btn btn-ghost btn-sm" @click="retrySave">重试保存</button>
+        <button v-if="pageStatus === 'failed' || pageStatus === 'unconfirmed'" type="button" class="btn btn-ghost btn-sm" @click="retrySave">重试保存</button>
       </fieldset>
     </div>
 
@@ -51,12 +55,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import DesktopShellPreferences from './DesktopShellPreferences.vue'
 import DesktopRecoveryPreferences from './DesktopRecoveryPreferences.vue'
-import { flushProfileWrites } from '@/platform/web/profileStorage'
+import { prepareSettingRetry, settingWriteState } from '@/storage/settingWrites'
 import { settingsRepository } from '@/storage/settingsRepository'
 import { desktopPages, DESKTOP_START_PAGE_SETTING } from '@/storage/desktopPreferences'
 import type { DesktopStartupMode } from '@/types/desktop'
@@ -70,37 +74,60 @@ const startupModes: { value: DesktopStartupMode; label: string }[] = [
   { value: 'tray', label: '托盘静默' },
 ]
 const startPageOptions = [...desktopPages, { value: 'last', label: '上次工作页' }] as const
-const startupMode = ref<DesktopStartupMode>()
-const startupBusy = ref(false)
-const startupReadFailed = ref(false)
-const startupFeedback = ref('读取中…')
-async function readStartupMode() {
-  if (!bridge || startupBusy.value) return
-  startupBusy.value = true
-  startupReadFailed.value = false
-  try { startupMode.value = await bridge.getStartupMode(); startupFeedback.value = '' }
-  catch { startupReadFailed.value = true; startupFeedback.value = '启动方式读取失败' }
-  finally { startupBusy.value = false }
+const labels = {
+  idle: '下次启动生效', reading: '读取中…', readFailed: '读取失败',
+  saving: '保存中…', saved: '已保存 · 下次启动生效', failed: '未保存，请重试', unconfirmed: '保存待确认，请重试',
 }
-async function saveStartupMode(value: string | number) {
-  const option = startupModes.find(mode => mode.value === value)
-  if (!bridge || !option || startupBusy.value || startupMode.value === option.value) return
-  startupBusy.value = true
-  startupFeedback.value = '保存中…'
+const preferences = ref<HTMLElement | null>(null)
+const startupMode = ref<DesktopStartupMode>()
+const startupStatus = ref<keyof typeof labels>('idle')
+const startupBusy = computed(() => startupStatus.value === 'reading' || startupStatus.value === 'saving')
+const startupReadFailed = ref(false)
+
+async function readStartupMode(event?: MouseEvent) {
+  if (!bridge || startupBusy.value) return
+  const trigger = event?.currentTarget
+  startupStatus.value = 'reading'
   try {
-    await bridge.setStartupMode(option.value)
-    startupMode.value = option.value
-    startupFeedback.value = '已保存 · 下次启动生效'
-  } catch { startupFeedback.value = '保存失败，请重试' }
-  finally { startupBusy.value = false }
+    startupMode.value = await bridge.getStartupMode()
+    startupStatus.value = 'idle'
+    startupReadFailed.value = false
+  } catch {
+    startupStatus.value = 'readFailed'
+    startupReadFailed.value = true
+    return
+  }
+  // Only return focus when the successful retry removes the focused button.
+  if (trigger === document.activeElement) {
+    await nextTick()
+    if (document.activeElement !== document.body) return
+    preferences.value?.querySelector<HTMLElement>('.desktop-mode-grid [aria-checked="true"]')?.focus({ preventScroll: true })
+  }
+}
+async function saveStartupMode(value: DesktopStartupMode) {
+  if (!bridge || startupBusy.value || startupMode.value === undefined || startupMode.value === value) return
+  startupStatus.value = 'saving'
+  try {
+    await bridge.setStartupMode(value)
+    startupMode.value = value
+    startupStatus.value = 'saved'
+  } catch { startupStatus.value = 'failed' }
 }
 onMounted(readStartupMode)
-const preferences = ref<HTMLElement | null>(null)
+
 const startPage = ref(settingsRepository.get(DESKTOP_START_PAGE_SETTING) || '/')
-const feedback = ref('')
-const saveFailed = ref(false)
-const statusLine = computed(() => feedback.value || startupFeedback.value)
+const pageStatus = ref<'idle' | 'saving' | 'saved' | 'failed' | 'unconfirmed'>('idle')
 let saveGeneration = 0
+let pageRetry: ReturnType<typeof prepareSettingRetry>
+// A retry in the global notice can also settle the local error. Only the
+// captured write's own receipt and a matching readback can declare success.
+function reconcilePageRetry() {
+  if (!pageRetry) return
+  const state = pageRetry.reconcile()
+  if (state === 'saved') pageRetry = undefined
+  pageStatus.value = state === 'saved' && settingsRepository.get(DESKTOP_START_PAGE_SETTING) !== startPage.value ? 'failed' : state
+}
+watch(settingWriteState, reconcilePageRetry)
 onBeforeUnmount(() => { saveGeneration++ })
 function retrySave(event: MouseEvent) {
   if (document.activeElement === event.currentTarget)
@@ -110,22 +137,25 @@ function retrySave(event: MouseEvent) {
 
 async function saveStartPageValue(value: string | number) {
   const parsed = DESKTOP_START_PAGE_SETTING.parse(String(value))
-  if (!parsed) return
+  if (!parsed || (parsed === startPage.value && pageStatus.value === 'saving')) return
   const generation = ++saveGeneration
+  const retry = startPage.value === parsed ? pageRetry : undefined
+  pageRetry = undefined
   startPage.value = parsed
-  saveFailed.value = false
-  feedback.value = '保存中…'
-  try {
-    if (!await settingsRepository.set(DESKTOP_START_PAGE_SETTING, parsed)) throw new Error('启动页尚未保存')
-    await flushProfileWrites()
-    if (generation !== saveGeneration) return
-    if (settingsRepository.get(DESKTOP_START_PAGE_SETTING) !== parsed) throw new Error('Start page was not saved')
-    feedback.value = '已保存 · 下次启动生效'
-  } catch {
-    if (generation !== saveGeneration) return
-    saveFailed.value = true
-    feedback.value = '保存失败，请重试'
+  pageStatus.value = 'saving'
+  // set() confirms this specific setting. A later sound/theme write must not
+  // hold its acknowledgement or turn it into a false failure.
+  let saved = false
+  try { saved = await (retry ? retry.retry() : settingsRepository.set(DESKTOP_START_PAGE_SETTING, parsed)) }
+  catch { /* Keep the selection and offer the same retry as a negative receipt. */ }
+  if (generation !== saveGeneration) return
+  if (saved && settingsRepository.get(DESKTOP_START_PAGE_SETTING) === parsed) {
+    pageStatus.value = 'saved'
+    return
   }
+  pageRetry = prepareSettingRetry(DESKTOP_START_PAGE_SETTING.key, parsed)
+  pageStatus.value = 'failed'
+  reconcilePageRetry()
 }
 </script>
 
@@ -140,22 +170,10 @@ async function saveStartPageValue(value: string | number) {
   border-radius: var(--r-lg);
   background: var(--bg-surface);
 }
-.desktop-pref-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-}
 .desktop-pref-head h2 { margin: 0; color: var(--text-primary); font-size: var(--fs-title-sm); }
-.desktop-pref-status {
-  padding: 2px var(--s-2);
-  border-radius: var(--r-pill);
-  border: 1px solid var(--border-soft);
-  background: var(--bg-elevated);
-  color: var(--text-secondary);
-  font-size: var(--fs-label-xs);
-}
+.desktop-pref-tag[data-state='readFailed'],
+.desktop-pref-tag[data-state='unconfirmed'],
+.desktop-pref-tag[data-state='failed'] { color: var(--danger-text); }
 .desktop-pref-card {
   display: grid;
   gap: var(--s-4);
@@ -167,6 +185,7 @@ async function saveStartPageValue(value: string | number) {
 .desktop-pref-group { margin: 0; padding: 0; border: 0; display: grid; gap: var(--s-2); min-inline-size: 0; }
 .desktop-pref-legend {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--s-2);
   padding: 0;
@@ -192,6 +211,9 @@ async function saveStartPageValue(value: string | number) {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .desktop-preferences .btn { justify-self: start; }
+@container (max-width: 280px) {
+  .desktop-pref-legend { flex-direction: column; align-items: flex-start; }
+}
 @container (max-width: 640px) {
   .desktop-preferences .desktop-mode-grid.studio-segments[role],
   .desktop-preferences .desktop-page-grid.studio-segments[role] {

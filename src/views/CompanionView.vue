@@ -162,7 +162,8 @@
         <CompanionClipboardCard :card="clipboardCard" :character-name="currentCharacter.name"
           @inspect="inspectClipboardImage" @accept="acceptClipboardCard" @dismiss="dismissClipboardCard" />
         <CompanionImportRecovery v-if="!desktopBridge" :recovery="importRecovery" />
-        <div ref="chatListRef" class="companion-bubbles" role="log" aria-live="off" :aria-busy="busy" aria-label="最近对话">
+        <div ref="chatListRef" class="companion-bubbles" :class="{ 'is-following': !hasNewMessages }"
+          role="log" :tabindex="recentMessages.length ? 0 : undefined" aria-live="off" :aria-busy="busy" aria-label="最近对话">
           <div v-if="!companionMessages.length" class="companion-empty">
             <span>{{ currentCharacter.name }}</span>
             <p>{{ currentCharacter.greeting }}</p>
@@ -180,7 +181,7 @@
             </div>
           </template>
         </div>
-        <button v-if="hasNewMessages" class="btn btn-ghost btn-sm companion-back-latest" type="button" @click="latestMessages">回到最新</button>
+        <button v-if="hasNewMessages" class="btn btn-ghost btn-sm companion-back-latest" type="button" @click="chatListRef?.focus({ preventScroll: true }); latestMessages()">回到最新</button>
 
         <ChatTurnIndicator v-if="toolActivity || thinkingActivity || busy" class="companion-tool-indicator"
           :label="toolActivity || (thinkingActivity ? '思考中…' : '正在回复…')" animated />
@@ -323,9 +324,8 @@ const loadCharacterPicker = () => import('@/components/CompanionCharacterPicker.
 const CompanionDesktopFloat = defineAsyncComponent(() => import('@/components/CompanionDesktopFloat.vue'))
 const CompanionWorkspaceSettings = defineAsyncComponent(() => import('@/components/CompanionWorkspaceSettings.vue'))
 const StudioPopover = defineAsyncComponent(() => import('@/components/ui/StudioPopover.vue'))
-import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
+import { StudioSlider, ToggleSwitch } from '@/components/chatSettingsControls'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
-import StudioSlider from '@/components/ui/StudioSlider.vue'
 import { useCompanionInput } from '@/composables/chat/useCompanionInput'
 import { companionWindow } from '@/platform/desktop/capabilities'
 import type { CompanionReadyKind } from '@/types/desktop'

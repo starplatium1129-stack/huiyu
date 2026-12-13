@@ -1,5 +1,6 @@
 import { computed, nextTick, onDeactivated, onScopeDispose, readonly, ref, shallowRef, watch, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useIntersectionObserver } from '@vueuse/core'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 import { runtimeResourceCors, runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -88,7 +89,12 @@ export function useCharacterArchiveNavigation(
 ) {
   const route = useRoute()
   const router = useRouter()
-  const requestedId = computed(() => typeof route.query.character === 'string' ? route.query.character : '')
+  // KeepAlive leaves this view mounted. Only archive URLs own its selection:
+  // other pages may omit `character` or use it to select a different subject.
+  const requestedId = computed<string>(previous => {
+    if (route.name !== 'character') return previous ?? ''
+    return typeof route.query.character === 'string' ? route.query.character : ''
+  })
   const current = computed(() => characters.value.find(character => character.id === requestedId.value) ?? null)
   const showShelf = computed(() => !current.value)
   const lastViewedId = ref('')
@@ -166,9 +172,28 @@ export function useCharacterRecommendations(options: {
   const sceneStore = useSceneStore()
   const scenes = ref<CharacterScene[]>([])
   const sceneRatings = ref<ReadonlyMap<string, { rating?: string; mature?: boolean }>>(new Map())
+  const route = useRoute()
+  const recommendationRoot = ref<HTMLElement | null>(null)
+  const recommendationsRequested = ref(false)
+  const requestedProfile = computed(() => recommendationsRequested.value && !showShelf.value ? current.value : null)
+  function requestRecommendations() {
+    if (route.name === 'character' && recommendationRoot.value?.isConnected) recommendationsRequested.value = true
+  }
+  // Do not pull scene shards, blueprints or the sample manifest for a reader
+  // who stays on the portrait. Once revealed, keep the cards and their height.
+  const { isSupported } = useIntersectionObserver(
+    () => route.name === 'character' && !recommendationsRequested.value ? recommendationRoot.value : null,
+    entries => {
+      if (entries.some(entry => entry.target === recommendationRoot.value && entry.isIntersecting)) requestRecommendations()
+    },
+    { rootMargin: '160px 0px' },
+  )
+  watch([() => current.value?.id, () => sceneStore.version], () => {
+    recommendationsRequested.value = !isSupported.value
+  }, { immediate: true, flush: 'sync' })
   const { entryFor: sampleEntryFor, thumbUrl: sampleThumbUrl } = useShowcaseAssets(
     undefined,
-    () => !showShelf.value && !!current.value,
+    () => !!requestedProfile.value,
   )
 
   function recommendArchiveCode(id: string): string {
@@ -191,7 +216,6 @@ export function useCharacterRecommendations(options: {
   const recommendationsLoading = ref(false)
   const recommendationsError = ref(false)
   const recommendationReload = ref(0)
-  const recommendationRoot = ref<HTMLElement | null>(null)
 
   function retryRecommendations() {
     recommendationRoot.value?.focus({ preventScroll: true })
@@ -262,8 +286,8 @@ export function useCharacterRecommendations(options: {
     if (isBackdropClick(event, recommendationDialog.value)) recommendationStoryDialog.close()
   }
 
-  watch([() => current.value?.id, recommendationReload, () => sceneStore.version], async (_current, _previous, onCleanup) => {
-    const profile = current.value
+  watch([() => requestedProfile.value?.id, recommendationReload, () => sceneStore.version], async (_current, _previous, onCleanup) => {
+    const profile = requestedProfile.value
     let active = true
     onCleanup(() => { active = false })
     recommendationsLoading.value = Boolean(profile)
@@ -302,6 +326,8 @@ export function useCharacterRecommendations(options: {
     isRecommendSensitive,
     recommendationsLoading,
     recommendationsError,
+    recommendationsRequested,
+    requestRecommendations,
     recommendationRoot,
     retryRecommendations,
     recommendations,

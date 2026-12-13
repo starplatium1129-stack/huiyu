@@ -10,7 +10,7 @@
   </section>
 </template>
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { getDesktopRuntime, onDesktopRuntime, refreshDesktopRuntime } from '@/platform/desktop/runtime'
 import { flushProfileWrites, profileWriteStatus, profileRecoveryMessage, profileLegacyImportNotice, exportProfileRecovery } from '@/platform/web/profileStorage'
@@ -71,14 +71,22 @@ function synced() {
   legacyImportNotice.value = profileLegacyImportNotice()
 }
 if (desktop) {
+  // An inline preference retry or discard can also resolve the recovery notice.
+  watch(settingWriteState, () => { if (recoveryMessage.value || saveFailed.value) synced() })
   window.addEventListener('huiyu:profile-write-error', failed)
   window.addEventListener('huiyu:profile-sync-complete', synced)
 }
 async function retry() {
   if (retrying.value) return
   retrying.value = true
-  try { if (desktop) await refreshDesktopRuntime(); await retrySettingWrites(); await flushProfileWrites(); synced() }
-  catch { saveFailed.value = true }
+  try {
+    if (desktop) await refreshDesktopRuntime()
+    await retrySettingWrites()
+    // A setting with an uncertain receipt just resumed the outbox. Avoid a
+    // second replay on the same click, without blocking unrelated recoveries.
+    if (!settingWriteState.value.profileUnconfirmed) await flushProfileWrites()
+    synced()
+  } catch { saveFailed.value = true }
   finally { retrying.value = false }
 }
 async function restartGateway() {

@@ -1,40 +1,38 @@
 <template>
-  <section v-if="remote || models.length || loading || Boolean(statusNote)" class="available-models" :aria-labelledby="titleId" :aria-busy="loading">
+  <section class="available-models" :aria-labelledby="titleId" :aria-busy="loading && !available.length">
     <header class="available-models-head">
       <div class="available-models-title">
-        <h3 :id="titleId">{{ remote ? '远程绘图模型' : provider === 'comfy' ? 'ComfyUI 可用模型' : '已就绪模型' }}</h3>
-        <span v-if="groupedModels.length" class="available-models-count">{{ groupedModels.length }}</span>
+        <h3 :id="titleId" ref="title" tabindex="-1">{{ remote ? '远程绘图模型' : provider === 'comfy' ? 'ComfyUI 可用模型' : '已就绪模型' }}</h3>
+        <span v-if="readyCount" class="available-models-count">{{ readyCount }}</span>
       </div>
       <div class="available-model-actions">
-        <button class="btn btn-quiet btn-sm" type="button" :disabled="loading" @click="refresh">
+        <button class="btn btn-quiet btn-sm" type="button" :disabled="loading" @click="requestRefresh($event)">
           <ArchiveIcon name="refresh" />
           {{ loading ? '检查中…' : '刷新' }}
         </button>
         <button v-if="remote" class="btn btn-quiet btn-sm" type="button" @click="emit('local')">准备本机</button>
         <button v-if="provider !== 'comfy'" class="btn btn-quiet btn-sm" type="button" @click="emit('manage')">管理模型</button>
-        <RouterLink v-if="selected && !loading" class="btn btn-primary btn-sm" :to="firstDrawingRoute(selected.value, selected.family)">
+        <RouterLink v-if="selected" class="btn btn-primary btn-sm" :to="firstDrawingRoute(selected.value, selected.family)">
           <ArchiveIcon name="spark" />
           去画室
         </RouterLink>
       </div>
     </header>
 
-    <fieldset v-if="groupedModels.length" class="available-model-fieldset" :disabled="loading">
+    <fieldset v-if="groupedModels.length" class="available-model-fieldset">
       <legend class="sr-only">选择绘图模型</legend>
       <div class="available-model-grid">
         <div
-          v-for="group in groupedModels"
+          v-for="(group, index) in groupedModels"
           :key="group.baseId"
           class="available-model-card"
           :class="{ 'is-selected': isGroupSelected(group) }"
-          role="radio"
-          :aria-checked="isGroupSelected(group)"
-          tabindex="0"
-          @click="selectGroup(group)"
-          @keydown.enter.prevent="selectGroup(group)"
-          @keydown.space.prevent="selectGroup(group)"
+          :aria-busy="group.checking"
         >
-          <span class="available-model-name">{{ group.label }}</span>
+          <input class="available-model-select" type="radio" :name="titleId" :value="group.baseId"
+            :aria-labelledby="titleId + '-' + index" :checked="isGroupSelected(group)" :disabled="group.checking"
+            @change="selectGroup(group)" @keydown.enter.prevent="selectGroup(group)" />
+          <span :id="titleId + '-' + index" class="available-model-name">{{ group.label }}</span>
           <span class="available-model-meta">
             <span class="available-model-family">{{ familyLabel(group.family) }}</span>
             <span class="available-model-modes">
@@ -44,8 +42,9 @@
                   class="available-model-mode available-model-mode-btn"
                   :class="{ 'is-active': modelId === group.sdcpp.value }"
                   :aria-pressed="modelId === group.sdcpp.value"
-                  :disabled="loading"
-                  @click.stop="selectVariant(group.sdcpp.value)"
+                  :aria-describedby="titleId + '-' + index"
+                  :disabled="group.checking"
+                  @click="selectVariant(group.sdcpp.value)"
                 >
                   零 Python
                 </button>
@@ -54,8 +53,9 @@
                   class="available-model-mode available-model-mode-btn"
                   :class="{ 'is-active': modelId === group.python.value }"
                   :aria-pressed="modelId === group.python.value"
-                  :disabled="loading"
-                  @click.stop="selectVariant(group.python.value)"
+                  :aria-describedby="titleId + '-' + index"
+                  :disabled="group.checking"
+                  @click="selectVariant(group.python.value)"
                 >
                   Python
                 </button>
@@ -68,12 +68,15 @@
       </div>
     </fieldset>
 
-    <p v-if="statusNote" role="status" class="available-models-note">{{ statusNote }}</p>
+    <div v-if="statusNote" class="available-models-note">
+      <span role="status">{{ statusNote }}</span>
+      <button v-if="!loading && failures.length && failures.length < lists.length" type="button" class="btn btn-quiet btn-sm" @click="requestRefresh($event, true)">只重试未读取的清单</button>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onScopeDispose, ref, shallowRef, useId, watch } from 'vue'
+import { computed, onScopeDispose, ref, shallowRef, useId, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { apiClient } from '@/api/client'
@@ -84,25 +87,58 @@ import { stripSdCppLabelSuffix, syncNativeRunnerModeFromModel } from '@/storage/
 import { firstDrawingRoute, type SetupDrawingFamily } from '@/utils/localSetupPreparation'
 
 interface ReadyModel { value: string; label: string; family: SetupDrawingFamily; zeroPython: boolean }
+interface ModelList {
+  label: string
+  state: 'checking' | 'ready' | 'failed'
+  models: ReadyModel[]
+}
 interface GroupedReadyModel {
+  checking: boolean
   baseId: string
   label: string
   family: SetupDrawingFamily
   sdcpp?: ReadyModel
   python?: ReadyModel
 }
-const props = defineProps<{ provider: 'native' | 'remote' | 'comfy'; revision?: number }>()
+const props = defineProps<{ active: boolean; provider: 'native' | 'remote' | 'comfy'; revision?: number }>()
 const remote = computed(() => props.provider === 'remote')
 const providerLabel = { native: '本机绘图引擎', remote: '远端绘遇', comfy: '本机 ComfyUI' } as const
 const titleId = useId()
+const title = ref<HTMLElement | null>(null)
 const emit = defineEmits<{ local: []; manage: [] }>()
 const route = useRoute()
-const models = shallowRef<ReadyModel[]>([])
-const modelId = ref(''), loading = ref(true), statusNote = ref('')
-const selected = computed(() => models.value.find(model => model.value === modelId.value))
+const lists = shallowRef<ModelList[]>([])
+const checking = computed(() => lists.value.filter(list => list.state === 'checking'))
+const loading = computed(() => !lists.value.length || checking.value.length > 0)
+const failures = computed(() => lists.value.filter(list => list.state === 'failed'))
+const available = computed(() => lists.value.filter(list => list.state === 'ready').flatMap(list => list.models))
+const preferredModel = ref('')
+const selected = computed(() => {
+  // Never link a stale card or silently swap a pending preference for a faster reply.
+  for (const id of [preferredModel.value, route.query.model]) {
+    if (typeof id !== 'string' || !id) continue
+    const match = available.value.find(model => model.value === id)
+    if (match || loading.value) return match
+  }
+  const first = lists.value.find(list => list.state === 'checking' || list.models.length)
+  if (!first || first.state === 'checking') return
+  return first.models.find(model => model.value === 'anima-miaomiao-v1.6-sdcpp')
+    ?? first.models.find(model => model.value === 'anima-miaomiao-v1.6') ?? first.models[0]
+})
+const modelId = computed(() => selected.value?.value ?? '')
+const statusNote = computed(() => {
+  const label = providerLabel[props.provider]
+  if (loading.value) return available.value.length
+    ? '仍在检查：' + checking.value.map(list => list.label).join('、') : '正在检查' + label + '的模型…'
+  if (failures.value.length === lists.value.length) return remote.value
+    ? '暂未读取到远端状态，请确认远端绘遇运行中且密钥正确。'
+    : '暂未读取到' + label + '的状态，请确认服务已启动后刷新。'
+  if (failures.value.length) return '暂未读到' + label + '的 ' + failures.value.map(list => list.label).join('、') + ' 清单。'
+  return available.value.length ? '' : label + '尚无可用的绘图模型。'
+})
 const groupedModels = computed<GroupedReadyModel[]>(() => {
   const byBase = new Map<string, GroupedReadyModel>()
-  for (const model of models.value) {
+  for (const list of lists.value) for (const model of list.models) {
     const baseId = model.value.replace(/-sdcpp$/, '')
     const cleanLabel = stripSdCppLabelSuffix(model.label)
     const existing = byBase.get(baseId)
@@ -116,6 +152,7 @@ const groupedModels = computed<GroupedReadyModel[]>(() => {
     } else {
       byBase.set(baseId, {
         baseId,
+        checking: list.state === 'checking',
         label: cleanLabel,
         family: model.family,
         ...(model.zeroPython ? { sdcpp: model } : { python: model }),
@@ -124,16 +161,17 @@ const groupedModels = computed<GroupedReadyModel[]>(() => {
   }
   return [...byBase.values()]
 })
+const readyCount = computed(() => groupedModels.value.filter(group => !group.checking).length)
 function isGroupSelected(group: GroupedReadyModel): boolean {
   return modelId.value === group.sdcpp?.value || modelId.value === group.python?.value
 }
 function selectVariant(id: string) {
-  if (loading.value) return
-  modelId.value = id
+  if (!available.value.some(model => model.value === id)) return
+  preferredModel.value = id
   syncNativeRunnerModeFromModel(id, true)
 }
 function selectGroup(group: GroupedReadyModel) {
-  if (loading.value || isGroupSelected(group)) return
+  if (group.checking || isGroupSelected(group)) return
   const preferred = group.sdcpp?.value ?? group.python?.value
   if (preferred) selectVariant(preferred)
 }
@@ -150,68 +188,77 @@ function familyLabel(family: SetupDrawingFamily): string {
   }
 }
 
-async function refresh() {
+async function readCreative(signal: AbortSignal): Promise<ReadyModel[]> {
+  const provider = props.provider === 'comfy' ? 'comfy' : 'native'
+  const response = await apiClient.request<AnimaStatusResponse>('/api/creative/status', {
+    signal, timeoutMs: 10_000, cachePolicy: 'bypass',
+    validate: value => value.ok === true && value.provider === provider && value.online === true && Array.isArray(value.models),
+  })
+  const ready: ReadyModel[] = []
+  for (const model of response.models ?? []) {
+    if (model?.available === true && typeof model.id === 'string' && model.id
+      && (model.family === 'anima' || model.family === 'krea2')) {
+      ready.push({ value: model.id, label: model.label || model.id, family: model.family, zeroPython: model.zeroPython === true })
+    }
+  }
+  return ready
+}
+
+async function readDirect(family: 'qwen-image' | 'moss-image', signal: AbortSignal): Promise<ReadyModel[]> {
+  const qwen = family === 'qwen-image'
+  const results = await (qwen ? qwenStatus : mossStatus)(signal)
+  return (qwen ? qwenModels : mossModels).flatMap(({ value, label }) => {
+    const status = results.find(item => item.id === value && item.available)
+    return status ? [{ value, label, family, zeroPython: status.zeroPython === true }] : []
+  })
+}
+
+function requestRefresh(event: MouseEvent, failedOnly = false) {
+  // The triggering button disappears or becomes disabled while checking.
+  if (event.detail === 0) title.value?.focus({ preventScroll: true })
+  void refresh(failedOnly)
+}
+
+async function refresh(failedOnly = false) {
   if (controller) return
   controller = new AbortController()
   const { signal } = controller
-  const provider = props.provider
-  const label = providerLabel[provider]
-  const expectedRequests = provider === 'comfy' ? 1 : 3
-  loading.value = true
-  statusNote.value = models.value.length ? '' : `正在检查${label}的模型…`
-  const results = await Promise.allSettled([
-    apiClient.request<AnimaStatusResponse>('/api/creative/status', { signal, timeoutMs: 10_000, cachePolicy: 'bypass',
-      validate: value => value.ok === true && value.provider === (provider === 'comfy' ? 'comfy' : 'native')
-        && value.online === true && Array.isArray(value.models) }),
-    ...(provider === 'comfy' ? [] : [qwenStatus(signal), mossStatus(signal)] as const),
-  ] as const)
-  const [creative, qwen, moss] = results
-  if (signal.aborted) return
-  controller = null
-  const ready: ReadyModel[] = []
-  if (creative.status === 'fulfilled') {
-    for (const model of creative.value.models ?? []) {
-      if (model?.available === true && typeof model.id === 'string' && model.id
-        && (model.family === 'anima' || model.family === 'krea2')) {
-        ready.push({ value: model.id, label: model.label || model.id, family: model.family, zeroPython: model.zeroPython === true })
-      }
-    }
-  }
-  if (qwen?.status === 'fulfilled') {
-    for (const model of qwenModels) {
-      const status = qwen.value.find(status => status.id === model.value && status.available)
-      if (status) ready.push({ ...model, family: 'qwen-image', zeroPython: status.zeroPython === true })
-    }
-  }
-  if (moss?.status === 'fulfilled') {
-    for (const model of mossModels) {
-      const status = moss.value.find(status => status.id === model.value && status.available)
-      if (status) ready.push({ value: model.value, label: model.label, family: 'moss-image', zeroPython: status.zeroPython === true })
-    }
-  }
-  models.value = ready
-  const requested = route.query.model
-  modelId.value = [modelId.value, typeof requested === 'string' ? requested : '', 'anima-miaomiao-v1.6-sdcpp', 'anima-miaomiao-v1.6']
-    .find(id => ready.some(model => model.value === id)) ?? ready[0]?.value ?? ''
-  const failures = results.filter(result => result.status === 'rejected').length
-  if (failures === expectedRequests) {
-    statusNote.value = provider === 'remote'
-      ? '暂未读取到远端状态，请确认远端绘遇运行中且密钥正确。'
-      : `暂未读取到${label}的状态，请确认服务已启动后刷新。`
-  } else if (failures) {
-    statusNote.value = `${label}的部分模型清单暂未读取，可点刷新重试。`
-  } else {
-    statusNote.value = ready.length ? '' : `${label}尚无可用的绘图模型。`
-  }
-  loading.value = false
+  const sources = [{ label: 'Anima / Krea 2', read: readCreative }]
+  if (props.provider !== 'comfy') sources.push(
+    { label: 'Qwen', read: signal => readDirect('qwen-image', signal) },
+    { label: 'MOSS', read: signal => readDirect('moss-image', signal) },
+  )
+  // Keep the catalogue order and old card positions, but unlock each list only on its own fresh response.
+  if (!preferredModel.value && !route.query.model && selected.value) preferredModel.value = selected.value.value
+  lists.value = sources.map(({ label }, index) => {
+    const previous = lists.value[index]
+    if (failedOnly && previous?.state === 'ready') return previous
+    return { label, state: 'checking', models: previous?.models ?? [] }
+  })
+  await Promise.all(sources.map(async ({ label, read }, index) => {
+    if (lists.value[index].state !== 'checking') return
+    const models = await read(signal).catch(() => null)
+    if (signal.aborted) return
+    const next = [...lists.value]
+    next[index] = { label, state: models ? 'ready' : 'failed', models: models ?? [] }
+    lists.value = next
+  }))
+  if (!signal.aborted) controller = null
 }
-onMounted(refresh)
-watch([() => props.provider, () => props.revision], ([provider], [previousProvider]) => {
-  controller?.abort()
-  controller = null
-  if (provider !== previousProvider) models.value = []
-  void refresh()
-})
+// Background setup recovery still owns its checks. Only fetch drawing choices once their panel opens.
+let stale = true
+watch([() => props.provider, () => props.revision, () => props.active], ([provider, revision, active], [previousProvider, previousRevision]) => {
+  if (provider !== previousProvider || revision !== previousRevision) {
+    controller?.abort()
+    controller = null
+    if (provider !== previousProvider) { lists.value = []; preferredModel.value = '' }
+    stale = true
+  }
+  if (active && stale) {
+    stale = false
+    void refresh()
+  }
+}, { immediate: true })
 onScopeDispose(() => controller?.abort())
 </script>
 
@@ -235,6 +282,7 @@ onScopeDispose(() => controller?.abort())
 }
 .available-models-title { display: flex; align-items: center; gap: var(--s-2); }
 .available-models-title h3 { margin: 0; font-size: var(--fs-label); font-weight: 600; color: var(--text-primary); }
+.available-models-title h3:focus-visible { outline: 2px solid var(--focus-color, var(--text-secondary)); outline-offset: 2px; }
 .available-models-count {
   padding: 2px var(--s-2);
   border-radius: var(--r-pill);
@@ -252,6 +300,7 @@ onScopeDispose(() => controller?.abort())
   gap: var(--s-2);
 }
 .available-model-card {
+  position: relative;
   display: grid;
   gap: var(--s-1);
   padding: var(--s-3);
@@ -267,8 +316,12 @@ onScopeDispose(() => controller?.abort())
   background: var(--bg-elevated);
   box-shadow: var(--shadow-sm);
 }
-.available-model-card:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
-.available-model-fieldset:disabled .available-model-card { color: var(--text-disabled); cursor: not-allowed; }
+.available-model-select { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; opacity: 0; }
+.available-model-card:has(.available-model-select:focus-visible) { box-shadow: var(--focus-shadow); }
+.available-model-card[aria-busy='true'] { color: var(--text-disabled); cursor: not-allowed; }
+@media (forced-colors: active) {
+  .available-model-card:has(.available-model-select:focus-visible) { outline: 2px solid Highlight; }
+}
 .available-model-name {
   font-size: var(--fs-label-sm);
   font-weight: 600;
@@ -298,6 +351,7 @@ onScopeDispose(() => controller?.abort())
 }
 .available-model-mode { padding-inline: var(--s-2); border: 1px solid var(--border-soft); border-radius: var(--r-pill); }
 .available-model-mode-btn {
+  position: relative;
   background: transparent;
   color: var(--text-secondary);
   font: inherit;
@@ -312,10 +366,13 @@ onScopeDispose(() => controller?.abort())
 .available-model-mode-btn:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 .available-model-check { width: 15px; height: 15px; opacity: 0; color: var(--success-text); flex-shrink: 0; }
 .available-model-card.is-selected .available-model-check { opacity: 1; }
-.available-models-note { margin: 0; color: var(--text-secondary); font-size: var(--fs-label-xs); }
+.available-models-note { display: flex; gap: var(--s-2); align-items: center; flex-wrap: wrap; color: var(--text-secondary); font-size: var(--fs-label-xs); }
 @media (hover: hover) and (pointer: fine) {
-  .available-model-card:hover { border-color: var(--border-strong); }
-  .available-model-mode-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .available-model-card[aria-busy='false']:hover { border-color: var(--border-strong); }
+  .available-model-mode-btn:hover:not(:disabled) { border-color: var(--border-strong); color: var(--text-primary); }
+}
+@media (pointer: coarse) {
+  .available-model-mode-btn { min-height: 44px; }
 }
 @container (max-width: 480px) {
   .available-model-grid { grid-template-columns: minmax(0, 1fr); }

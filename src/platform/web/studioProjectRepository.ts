@@ -49,6 +49,9 @@ async function checkFrame(tx: IDBTransaction, versionId: string | null) {
   if (!frame.mime.startsWith('image/')) throw new Error('帧槽只接受图片')
 }
 export function createWebStudioRepository(check: () => void): StudioProjectRepository {
+  // Each IDB get creates a distinct Blob. Overlapping playback and downloads
+  // can share the Blob (and its digest) until the last caller finishes checking it.
+  const originals = new Map<string, { blob: Promise<Blob | null>; readers: number }>()
   const write = <T>(stores: string[], work: (tx: IDBTransaction) => Promise<T>) => transaction(stores, 'readwrite', check, work)
   async function editShot(shot: StudioShot, patch: StudioShotEdit, clip?: { versionId: string; taskId: string }) {
     return write(['studioShots', 'studioVersions'], async tx => {
@@ -174,12 +177,23 @@ export function createWebStudioRepository(check: () => void): StudioProjectRepos
     },
     async readOriginal(version, signal) {
       check(); signal?.throwIfAborted()
-      const blob = await imgGet(version.mediaAlias)
-      check(); signal?.throwIfAborted()
-      if (!blob || blob.size !== version.bytes || blob.type !== version.mime
-        || (await imageBlobDigest(blob, check)).sha256 !== version.sha256) throw new Error('素材原件已失效')
-      signal?.throwIfAborted()
-      return blob
+      const alias = version.mediaAlias
+      let read = originals.get(alias)
+      if (!read) {
+        read = { blob: imgGet(alias), readers: 0 }
+        originals.set(alias, read)
+      }
+      read.readers++
+      try {
+        const blob = await read.blob
+        check(); signal?.throwIfAborted()
+        if (!blob || blob.size !== version.bytes || blob.type !== version.mime
+          || (await imageBlobDigest(blob, check)).sha256 !== version.sha256) throw new Error('素材原件已失效')
+        signal?.throwIfAborted()
+        return blob
+      } finally {
+        if (--read.readers === 0) originals.delete(alias)
+      }
     },
   }
 }

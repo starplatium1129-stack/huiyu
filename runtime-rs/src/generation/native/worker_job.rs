@@ -141,6 +141,15 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
     attempt(inner, job, token, &request, &files, &next, false).await
 }
 
+// Wake both direct job streams and desktop task streams after releasing
+// the state lock. A progress hint is not a settlement or a ledger write.
+fn publish_progress(job: &Job) {
+    job.bump_events();
+    if let Some(hooks) = &job.hooks {
+        hooks.progress_changed();
+    }
+}
+
 async fn attempt(
     inner: &Arc<Inner>,
     job: &Arc<Job>,
@@ -222,6 +231,8 @@ async fn attempt(
                         let mut state = job.state.lock().await;
                         state.current_node = event["stage"].as_str().map(str::to_owned);
                         state.progress_text = text;
+                        drop(state);
+                        publish_progress(job);
                     }
                     Some("progress") if !produced => {
                         let (step, total, sampling) = output::progress(&event)?;
@@ -238,6 +249,8 @@ async fn attempt(
                         } else {
                             format!("独立推理 {step}/{total}")
                         };
+                        drop(state);
+                        publish_progress(job);
                     }
                     Some("result") if !produced => {
                         worker.begin_result(&event, output)?;
@@ -426,10 +439,7 @@ async fn run_rust_manga(
     }
     // Rewriting is complete. Announce actual local processing even when
     // the native worker passed owned pixels instead of saving an intermediate.
-    job.bump_events();
-    if let Some(hooks) = &job.hooks {
-        hooks.progress_changed();
-    }
+    publish_progress(job);
     let request = request.clone();
     let mut work = tokio::task::spawn_blocking(move || {
         super::manga_screen_rs::run_manga_job(&request, |path| keep.open_input(path), rewritten, &line_cache, &models_root, &execution_cancel)

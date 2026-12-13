@@ -1,6 +1,7 @@
-use super::{DECODERS, encode_reader, queue, worker_failed};
+use super::{DECODERS, decode_reader, queue, resize_8bit, webp, worker_failed};
 use crate::error::Result;
 use crate::storage::{Storage, invalid, media, schema, unavailable, verified_media::Stamp};
+use image::DynamicImage;
 use rusqlite::{Connection, OpenFlags};
 use std::{
     fs::{self, File},
@@ -36,6 +37,57 @@ impl ThumbnailTier {
 }
 
 const TIERS: [ThumbnailTier; 2] = [ThumbnailTier::Small, ThumbnailTier::Large];
+
+// Scoped to a single verified file. Cold prewarm tiers sample the same oriented
+// original, never the other tier. A cache hit does not decode the file.
+struct Original {
+    file: File,
+    decoded: Option<DynamicImage>,
+}
+
+impl Original {
+    fn new(file: File) -> Self {
+        Self {
+            file,
+            decoded: None,
+        }
+    }
+
+    fn encode(&mut self, tier: ThumbnailTier, cancel: &CancellationToken) -> Result<Option<Vec<u8>>> {
+        if self.decoded.is_none() {
+            self.file.rewind()?;
+            self.decoded = decode_reader(BufReader::new(&mut self.file))?;
+        }
+        let Some(image) = &self.decoded else {
+            return Ok(None);
+        };
+        if cancel.is_cancelled() {
+            return Ok(None);
+        }
+        let basis = image.width().max(image.height());
+        if basis <= tier.pixels() {
+            return match image.as_rgba8() {
+                Some(rgba) => webp(rgba),
+                None => webp(&image.to_rgba8()),
+            }
+            .map(Some);
+        }
+        // The shorter side can round back to its original size even though
+        // the longer side still needs to shrink (e.g. 256 × 561 → 256 × 560).
+        let scale = f64::from(tier.pixels()) / f64::from(basis);
+        let target = (
+            ((f64::from(image.width()) * scale).round() as u32).max(1),
+            ((f64::from(image.height()) * scale).round() as u32).max(1),
+        );
+        let Some(resized) = resize_8bit(image, target, cancel) else {
+            return Ok(None);
+        };
+        if cancel.is_cancelled() {
+            return Ok(None);
+        }
+        webp(&resized.into_rgba8()).map(Some)
+    }
+}
 
 pub struct ThumbnailFile {
     pub file: tokio::fs::File,
@@ -88,11 +140,7 @@ fn live(root: &Path, hash: &str) -> Result<bool> {
         file,
         OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
     )?;
-    Ok(db
-        .prepare_cached(
-            "SELECT EXISTS(SELECT 1 FROM media_refs WHERE hash=?1 AND owner_kind='artwork')",
-        )?
-        .query_row([hash], |row| row.get(0))?)
+    media::has_live_artwork(&db, hash)
 }
 
 impl Ladder {
@@ -124,7 +172,7 @@ impl Ladder {
         root: &Path,
         hash: &str,
         tier: ThumbnailTier,
-        source: &mut File,
+        source: &mut Original,
         cancelled: &CancellationToken,
         check_source: impl FnOnce() -> Result<()>,
     ) -> Result<Option<(File, u64)>> {
@@ -134,10 +182,7 @@ impl Ladder {
         if let Some(cached) = open_cached(root, hash, tier)? {
             return Ok(Some(cached));
         }
-        source.rewind()?;
-        let Some(encoded) =
-            encode_reader(BufReader::new(source), tier.pixels(), true, true, cancelled)?
-        else {
+        let Some(encoded) = source.encode(tier, cancelled)? else {
             return Ok(None);
         };
         let folder = schema::safe(root, CACHE_DIR)?;
@@ -203,17 +248,18 @@ pub(in crate::storage) fn prewarm(
             if cache.1.closed.is_cancelled() {
                 return;
             }
-            let Ok(mut file) = stamp.open_verified(&root) else {
+            let Ok(file) = stamp.open_verified(&root) else {
                 return;
             };
+            let mut source = Original::new(file);
             for tier in TIERS {
                 let outcome =
                     cache
                         .1
-                        .generate(&root, &hash, tier, &mut file, &cache.1.closed, || {
+                        .generate(&root, &hash, tier, &mut source, &cache.1.closed, || {
                             stamp.check(&root)
                         });
-                if outcome.is_err() {
+                if !matches!(outcome, Ok(Some(_))) {
                     break;
                 }
             }
@@ -266,16 +312,17 @@ pub(in crate::storage) async fn read(
         if rechecked != media.sha256 {
             return Ok(None);
         }
-        let mut file = verified.file.into_std().await;
+        let file = verified.file.into_std().await;
         let native = crate::file_identity::opened(&file)?;
         let version = media::FileIdentity::of(&file)?;
         let cache = storage.derivatives.clone();
         let cancel = cancelled.clone();
         tokio::task::spawn_blocking(move || {
             let (_permit, _guard, _active, _owner) = (permit, guard, active, source_closed);
+            let mut original = Original::new(file);
             cache
                 .1
-                .generate(&root, &media.sha256, tier, &mut file, &cancel, || {
+                .generate(&root, &media.sha256, tier, &mut original, &cancel, || {
                     let source = schema::safe(
                         &root,
                         media

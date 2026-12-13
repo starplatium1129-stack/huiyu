@@ -8,9 +8,11 @@ use rusqlite::{params_from_iter, types::Value as SqlValue};
 
 const FROM: &str = "artwork_gallery_index g JOIN artwork_read_index i USING(id_key)";
 const RANK_WINDOW: usize = 500;
+
 #[derive(Default)]
 struct Filter {
     clauses: Vec<String>,
+    facets: usize,
     values: Vec<SqlValue>,
     groups: Vec<TermGroup>,
 }
@@ -28,17 +30,34 @@ impl Filter {
             self.clauses.join(" AND ")
         }
     }
+    fn source(&self) -> String {
+        // Each facet is unique per (kind, value, time, id). Joining on both
+        // time and id preserves one row per artwork even for intersections.
+        let mut from = FROM.to_owned();
+        for i in 0..self.facets {
+            from.push_str(&format!(" JOIN artwork_gallery_facets m{i} USING(id_key,time)"));
+        }
+        from
+    }
+    fn order(&self) -> &'static str {
+        // The first selected facet already has (time DESC, id_key) order.
+        // Take the visible page without materializing and sorting all IDs.
+        if self.facets == 0 { "g" } else { "m0" }
+    }
     fn member(&mut self, path: &str, value: &str) {
         if value.is_empty() {
             return;
         }
-        if path == "characters" && value == "__unassigned__" {
-            self.and("g.id_key IN (SELECT id_key FROM artwork_gallery_facets WHERE facet_kind='characters_unassigned' AND facet_value='')");
+        let (kind, value) = if path == "characters" && value == "__unassigned__" {
+            ("characters_unassigned", "")
         } else {
-            self.and("g.id_key IN (SELECT id_key FROM artwork_gallery_facets WHERE facet_kind=? AND facet_value=?)");
-            self.bind(path);
-            self.bind(value);
-        }
+            (path, value)
+        };
+        let i = self.facets;
+        self.facets += 1;
+        self.and(format!("m{i}.facet_kind=? AND m{i}.facet_value=?"));
+        self.bind(kind);
+        self.bind(value);
     }
     fn manual(&mut self, id: &str) {
         if id.is_empty() {
@@ -183,8 +202,7 @@ fn filter(c: &Context, query: &Value) -> Result<Filter> {
     for field in FIELDS {
         let selected = query["generation"][field].as_str().unwrap_or("");
         if selected == "missing" {
-            f.and("g.id_key IN (SELECT id_key FROM artwork_gallery_facets WHERE facet_kind='generation_missing' AND facet_value=?)");
-            f.bind(field);
+            f.member("generation_missing", field);
         } else if let Some(value) = selected.strip_prefix("v:") {
             f.member(&format!("generation.{field}"), value);
         } else if !selected.is_empty() {
@@ -202,8 +220,19 @@ fn project_version(c: &Context) -> Result<String> {
     Ok(canonical::digest(serde_json::to_vec(&rows)?))
 }
 fn count(c: &Context, f: &Filter) -> Result<i64> {
+    // No dirty rows are visible here: refresh_chunk updates both read
+    // indexes and the unique facet memberships in the same transaction.
+    // Count the whole gallery or a single bucket without per-ID lookups.
+    if f.clauses.is_empty() {
+        return Ok(c.db.query_row("SELECT count(*) FROM artwork_gallery_index", [], |r| r.get(0))?);
+    }
+    let source = if f.facets == 1 && f.clauses.len() == 1 {
+        "artwork_gallery_facets m0".to_owned()
+    } else {
+        f.source()
+    };
     Ok(c.db.query_row(
-        &format!("SELECT count(*) FROM {FROM} WHERE {}", f.sql()),
+        &format!("SELECT count(*) FROM {source} WHERE {}", f.sql()),
         params_from_iter(&f.values),
         |r| r.get(0),
     )?)
@@ -220,10 +249,12 @@ impl GalleryItem {
 }
 
 fn items(c: &Context, f: &Filter, limit: i64) -> Result<Vec<GalleryItem>> {
+    let order = f.order();
     let sql = format!(
-        "SELECT a.id_json,{},a.revision,a.deleted_at,g.time,g.id_key FROM {FROM} JOIN artworks a USING(id_key) WHERE {} ORDER BY g.time DESC,g.id_key LIMIT {limit}",
-        records::GALLERY_BODY,
-        f.sql()
+        "SELECT a.id_json,{},a.revision,a.deleted_at,g.time,g.id_key
+         FROM {} JOIN artworks a USING(id_key) WHERE {}
+         ORDER BY {order}.time DESC,{order}.id_key LIMIT {limit}",
+        records::GALLERY_BODY, f.source(), f.sql()
     );
     let mut stmt = c.db.prepare(&sql)?;
     let mut rows = stmt.query(params_from_iter(&f.values))?;
@@ -249,8 +280,9 @@ fn ranked_items(c: &Context, f: &Filter, offset: usize, limit: usize) -> Result<
     let mut stmt = c.db.prepare(&format!(
         "SELECT g.time,g.id_key,i.search_text,CAST(coalesce(nullif(json_extract(i.summary,'$.title'),''),
             nullif(json_extract(i.summary,'$.sceneTitle'),''),json_extract(i.summary,'$.scene'),'') AS TEXT),
-            json_extract(g.facets,'$.favorite') FROM {FROM} WHERE {}
-         ORDER BY g.time DESC,g.id_key LIMIT {RANK_WINDOW}", f.sql()
+            json_extract(g.facets,'$.favorite') FROM {} WHERE {}
+         ORDER BY {order}.time DESC,{order}.id_key LIMIT {RANK_WINDOW}",
+        f.source(), f.sql(), order = f.order()
     ))?;
     let mut rows = stmt.query(params_from_iter(&f.values))?;
     let mut hits = Vec::new();
@@ -399,7 +431,10 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
     }
     let position = if read_by_time {
         if let Some((time, key)) = &after {
-            f.and("(g.time<? OR (g.time=? AND g.id_key>?))");
+            // Seek to the timestamp. For ties only keys strictly after
+            // the cursor remain in ascending order.
+            let order = f.order();
+            f.and(format!("({order}.time<=? AND ({order}.time<? OR {order}.id_key>?))"));
             f.values.extend([
                 SqlValue::Real(*time),
                 SqlValue::Real(*time),

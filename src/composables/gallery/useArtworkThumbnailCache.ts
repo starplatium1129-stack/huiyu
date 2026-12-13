@@ -18,6 +18,13 @@ export function useArtworkThumbnailCache(protectedIds?: () => ReadonlySet<string
     order.delete(key)
     urls.delete(key)
   }
+  // A late decode failure must never evict a newer URL for the same record.
+  function invalidate(id: string | number, source: string) {
+    const key = String(id)
+    if (urls.get(key) !== source) return
+    order.get(key)?.lease?.invalidate?.()
+    forget(key)
+  }
   function trim() {
     if (!protectedIds) return
     const protectedKeys = protectedIds()
@@ -42,5 +49,5 @@ export function useArtworkThumbnailCache(protectedIds?: () => ReadonlySet<string
     for (const key of order.keys()) if (!ids.has(key)) forget(key)
   }
   function clear() { retain(new Set()) }
-  return { urls, remember, forget, trim, retain, clear }
+  return { urls, remember, forget, invalidate, trim, retain, clear }
 }

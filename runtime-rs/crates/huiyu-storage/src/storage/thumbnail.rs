@@ -351,7 +351,7 @@ fn worker_failed() -> ApiError {
 }
 
 fn resize_8bit(
-    decoded: DynamicImage,
+    decoded: &DynamicImage,
     target: (u32, u32),
     cancel: &CancellationToken,
 ) -> Option<DynamicImage> {
@@ -362,19 +362,19 @@ fn resize_8bit(
     let color = decoded.color_space();
     let mut resized = match decoded {
         DynamicImage::ImageLuma8(source) => {
-            image_resize::resize::<1, _>(&source, target, filter, workers, cancel)
+            image_resize::resize::<1, _>(source, target, filter, workers, cancel)
                 .map(DynamicImage::ImageLuma8)
         }
         DynamicImage::ImageLumaA8(source) => {
-            image_resize::resize::<2, _>(&source, target, filter, workers, cancel)
+            image_resize::resize::<2, _>(source, target, filter, workers, cancel)
                 .map(DynamicImage::ImageLumaA8)
         }
         DynamicImage::ImageRgb8(source) => {
-            image_resize::resize::<3, _>(&source, target, filter, workers, cancel)
+            image_resize::resize::<3, _>(source, target, filter, workers, cancel)
                 .map(DynamicImage::ImageRgb8)
         }
         DynamicImage::ImageRgba8(source) => {
-            image_resize::resize::<4, _>(&source, target, filter, workers, cancel)
+            image_resize::resize::<4, _>(source, target, filter, workers, cancel)
                 .map(DynamicImage::ImageRgba8)
         }
         other => return Some(other.resize_exact(target.0, target.1, FilterType::Triangle)),
@@ -385,22 +385,7 @@ fn resize_8bit(
     Some(resized)
 }
 
-fn encode(
-    path: &Path,
-    max_width: u32,
-    preserve_alpha: bool,
-    cancel: &CancellationToken,
-) -> Result<Option<Vec<u8>>> {
-    encode_reader(std::io::BufReader::new(fs::File::open(path)?), max_width, preserve_alpha, false, cancel)
-}
-
-fn encode_reader(
-    stream: impl std::io::BufRead + std::io::Seek,
-    maximum: u32,
-    preserve_alpha: bool,
-    ladder: bool,
-    cancel: &CancellationToken,
-) -> Result<Option<Vec<u8>>> {
+fn decode_reader(stream: impl std::io::BufRead + std::io::Seek) -> Result<Option<DynamicImage>> {
     let reader = ImageReader::new(stream).with_guessed_format()?;
     let mut decoder = match reader.into_decoder() {
         Ok(decoder) => decoder,
@@ -424,49 +409,52 @@ fn encode_reader(
     let orientation = decoder.orientation().map_err(decode_error)?;
     let mut decoded = DynamicImage::from_decoder(decoder).map_err(decode_error)?;
     decoded.apply_orientation(orientation);
-    let (width, height) = if ladder {
-        let basis = decoded.width().max(decoded.height());
-        let scale = f64::from(basis.min(maximum)) / f64::from(basis);
-        (
-            ((f64::from(decoded.width()) * scale).round() as u32).max(1),
-            ((f64::from(decoded.height()) * scale).round() as u32).max(1),
+    Ok(Some(decoded))
+}
+
+fn webp(image: &image::RgbaImage) -> Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    WebPEncoder::new_lossless(&mut bytes)
+        .encode(
+            image,
+            image.width(),
+            image.height(),
+            image::ExtendedColorType::Rgba8,
         )
-    } else {
-        let width = decoded.width().min(maximum);
-        let height = ((f64::from(decoded.height()) * f64::from(width) / f64::from(decoded.width())).round() as u32).max(1);
-        (width, height)
+        .map_err(decode_error)?;
+    Ok(bytes)
+}
+
+fn encode(
+    path: &Path,
+    maximum: u32,
+    preserve_alpha: bool,
+    cancel: &CancellationToken,
+) -> Result<Option<Vec<u8>>> {
+    let Some(decoded) = decode_reader(std::io::BufReader::new(fs::File::open(path)?))? else {
+        return Ok(None);
     };
+    let width = decoded.width().min(maximum);
+    let height = ((f64::from(decoded.height()) * f64::from(width) / f64::from(decoded.width())).round() as u32).max(1);
     if cancel.is_cancelled() {
         return Ok(None);
     }
     let resized = if width == decoded.width() {
         decoded
     } else {
-        let Some(resized) = resize_8bit(decoded, (width, height), cancel) else {
+        let Some(resized) = resize_8bit(&decoded, (width, height), cancel) else {
             return Ok(None);
         };
+        drop(decoded);
         resized
     };
     if cancel.is_cancelled() {
         return Ok(None);
     }
-    let mut bytes = Vec::new();
-    if ladder {
-        // EXIF orientation has been applied; WebP stores the resized pixels,
-        // preserving translucency and never modifying the published original.
-        let rgba = resized.into_rgba8();
-        WebPEncoder::new_lossless(&mut bytes)
-            .encode(&rgba, width, height, image::ExtendedColorType::Rgba8)
-            .map_err(decode_error)?;
-        return Ok(Some(bytes));
-    }
     let rgb = if resized.color().has_alpha() {
         let rgba = resized.into_rgba8();
         if preserve_alpha && rgba.pixels().any(|pixel| pixel[3] != u8::MAX) {
-            WebPEncoder::new_lossless(&mut bytes)
-                .encode(&rgba, width, height, image::ExtendedColorType::Rgba8)
-                .map_err(decode_error)?;
-            return Ok(Some(bytes));
+            return webp(&rgba).map(Some);
         }
         RgbImage::from_fn(width, height, |x, y| {
             let pixel = rgba.get_pixel(x, y);
@@ -477,6 +465,7 @@ fn encode_reader(
     } else {
         resized.into_rgb8()
     };
+    let mut bytes = Vec::new();
     JpegEncoder::new_with_quality(&mut bytes, 82)
         .encode_image(&rgb)
         .map_err(decode_error)?;

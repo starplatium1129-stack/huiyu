@@ -4,7 +4,7 @@ import { artworkTimestamp } from '@/application/artwork/artworkRepository'
 import type { ArtworkRecord } from '@/types/artwork'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
-import { onActivated, onDeactivated, onScopeDispose, shallowRef, toRaw, watch, nextTick, onUnmounted, reactive, readonly, ref, type Ref } from 'vue'
+import { onScopeDispose, shallowRef, toRaw, watch, nextTick, onUnmounted, reactive, readonly, ref, type Ref } from 'vue'
 import { apiClient } from '@/api/client'
 import { catalogApi } from '@/api/catalogApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -20,7 +20,7 @@ import { readShowcaseDetails, readShowcaseEntries } from './scene/useShowcaseAss
 let lastCovers = { owner: artworkRepository, session: imageMediaSession(), urls: new Map<string, string>() }
 
 /** Three home cards own display-sized previews, with cancellable original fallback. */
-export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
+export function useHomeRecentWorks(grid: Ref<HTMLElement | null>, foreground: Ref<boolean>) {
   const recentWorks = ref<ArtworkRecord[]>([])
   const loading = ref(true)
   const error = ref('')
@@ -29,10 +29,11 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
   const sourceRevision = ref(0)
   let repositoryOwner = artworkRepository, mediaSession = imageMediaSession()
   let request: AbortController | null = null
-  let coverRequest: AbortController | null = null
-  let requestedWidth = 0
-  let disposed = false, pageActive = true
-  let nearViewport = typeof IntersectionObserver === 'undefined'
+  const recentCovers = ref<HTMLElement[]>([])
+  const pending = new Map<string, { width: number; controller: AbortController }>()
+  const prepared = new Map<string, number>()
+  let near = new WeakSet<Element>()
+  let disposed = false, initialized = false
   const { pixelRatio } = useDevicePixelRatio()
   const retired = new Set<string>()
   function releaseUnusedCovers() {
@@ -40,72 +41,88 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
     const visible = new Set(Array.from(grid.value?.querySelectorAll<HTMLImageElement>('.recent-cover img') ?? [], image => image.src))
     for (const url of retired) if (!visible.has(url)) { URL.revokeObjectURL(url); retired.delete(url) }
   }
+  function stopCovers() {
+    for (const { controller } of pending.values()) controller.abort()
+    pending.clear()
+  }
   function clearCovers() {
-    coverRequest?.abort(); coverRequest = null; requestedWidth = 0
+    stopCovers()
+    prepared.clear()
     for (const url of coverUrls.values()) if (url.startsWith('blob:')) URL.revokeObjectURL(url)
     coverUrls.clear()
     paintedUrls.clear()
     for (const url of retired) URL.revokeObjectURL(url)
     retired.clear()
   }
-  function setCover(id: string, url: string) {
+  function setCover(id: string, url: string, width?: number) {
+    if (width) prepared.set(id, width)
     const previous = coverUrls.get(id)
     if (previous === url) return
     if (previous?.startsWith('blob:')) { retired.add(previous); void nextTick(releaseUnusedCovers) }
     coverUrls.set(id, url)
   }
-  async function loadCovers() {
-    if (disposed || !pageActive || !nearViewport || !recentWorks.value.length) return
-    const card = grid.value?.querySelector<HTMLElement>('.recent-cover')
-    if (!card?.clientWidth) return
-    // Match the gallery's size buckets and include the real display density.
-    const width = Math.ceil(card.clientWidth * pixelRatio.value * 1.06 / 560) * 560
-    if (width <= requestedWidth) return
-    requestedWidth = width
-    coverRequest?.abort()
-    const controller = new AbortController(); coverRequest = controller
+  async function loadCover(id: string, width: number) {
+    const controller = new AbortController()
+    pending.set(id, { width, controller })
     const repository = artworkRepository, session = imageMediaSession()
-    const current = () => !disposed && !controller.signal.aborted && coverRequest === controller
+    const current = () => !disposed && !controller.signal.aborted && pending.get(id)?.controller === controller
       && repository === artworkRepository && session === imageMediaSession()
-    await Promise.all(recentWorks.value.map(async item => {
-      const id = item.image_id
-      if (!id || !current()) return
-      try {
-        // The desktop can read the display-sized derivative directly. Avoid
-        // generating two different thumbnails of every new work on first load.
-        const preview = await repository.getPreview?.(id, width, controller.signal).catch(() => null)
+    try {
+      // The desktop can read the display-sized derivative directly. Avoid
+      // generating two different thumbnails of every new work on first load.
+      const preview = await repository.getPreview?.(id, width, controller.signal).catch(() => null)
+      if (!current()) return
+      if (preview) {
+        setCover(id, preview, width)
+        if (preview.startsWith('data:image/') && preview.length <= 1024 * 1024) lastCovers.urls.set(id, preview)
+        else lastCovers.urls.delete(id)
+        return
+      }
+      if (!coverUrls.has(id)) {
+        const thumbnail = await repository.getThumbnail(id).catch(() => null)
         if (!current()) return
-        if (preview) {
-          setCover(id, preview)
-          if (preview.startsWith('data:image/') && preview.length <= 1024 * 1024) lastCovers.urls.set(id, preview)
-          else lastCovers.urls.delete(id)
-          return
-        }
-        if (!coverUrls.has(id)) {
-          const thumbnail = await repository.getThumbnail(id).catch(() => null)
-          if (!current()) return
-          if (thumbnail?.startsWith('data:image/')) setCover(id, thumbnail)
-        }
-        // Legacy Web repositories have only a small thumbnail and an original.
-        const blob = await repository.getImage(id, controller.signal)
-        if (!blob || !current()) return
-        const { cardPreviewImage } = await import('@/utils/imageThumb')
-        if (!current()) return
-        const derived = await cardPreviewImage(blob, width, controller.signal)
-        if (!current()) return
-        setCover(id, URL.createObjectURL(derived?.blob || blob))
-      } catch { /* Keep the available thumbnail when optional HD loading fails. */ }
-    }))
-    if (coverRequest === controller) coverRequest = null
+        if (thumbnail?.startsWith('data:image/')) setCover(id, thumbnail)
+      }
+      // Legacy Web repositories have only a small thumbnail and an original.
+      const blob = await repository.getImage(id, controller.signal)
+      if (!blob || !current()) return
+      const { cardPreviewImage } = await import('@/utils/imageThumb')
+      if (!current()) return
+      const derived = await cardPreviewImage(blob, width, controller.signal)
+      if (!current()) return
+      setCover(id, URL.createObjectURL(derived?.blob || blob), width)
+    } catch { /* Keep the available thumbnail when optional HD loading fails. */ }
+    finally { if (pending.get(id)?.controller === controller) pending.delete(id) }
   }
-  // Native image lazy-loading cannot defer a repository read that creates the URL.
-  useIntersectionObserver(grid, ([entry]) => {
-    if (!entry || entry.target !== grid.value) return
-    nearViewport = entry.isIntersecting
-    if (nearViewport) void loadCovers()
+
+  function loadCovers() {
+    if (disposed || !foreground.value || request || error.value) { stopCovers(); return }
+    // The three columns stack on narrow screens. Do not read and resize every
+    // original just because the first card has reached the viewport.
+    const demand = new Map<string, number>()
+    for (const card of recentCovers.value) {
+      const id = card.dataset.imageId
+      if (!id || (observer.isSupported.value && !near.has(card) && card.parentElement !== document.activeElement)) continue
+      const width = Math.ceil(card.clientWidth * pixelRatio.value * 1.06 / 560) * 560
+      if (width > (prepared.get(id) ?? 0)) demand.set(id, width)
+    }
+    for (const [id, job] of pending) {
+      const width = demand.get(id)
+      if (width && width <= job.width) demand.delete(id)
+      else { job.controller.abort(); pending.delete(id) }
+    }
+    for (const [id, width] of demand) void loadCover(id, width)
+  }
+  const observer = useIntersectionObserver(recentCovers, entries => {
+    if (!foreground.value) return
+    for (const entry of entries) {
+      if (entry.isIntersecting) near.add(entry.target)
+      else near.delete(entry.target)
+    }
+    loadCovers()
   }, { rootMargin: '240px' })
-  useResizeObserver(grid, () => { void loadCovers() })
-  watch(pixelRatio, () => { void loadCovers() })
+  useResizeObserver(grid, loadCovers)
+  watch(pixelRatio, loadCovers)
   function refreshSource() {
     if (disposed) return
     const next = imageMediaSession()
@@ -121,11 +138,13 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
   const stopRuntime = onRuntimeChange(refreshSource)
   watch(runtimeResourceIdentity, refreshSource, { flush: 'sync' })
   async function load() {
-    if (disposed) return
+    if (disposed || !foreground.value) return
     refreshSource()
     request?.abort()
-    coverRequest?.abort()
-    loading.value = true; error.value = ''
+    stopCovers()
+    // An already confirmed empty shelf need not flash three skeletons on return.
+    loading.value = !initialized || !!recentWorks.value.length || !!error.value
+    error.value = ''
     const repository = artworkRepository, session = imageMediaSession()
     const controller = new AbortController(); request = controller
     const current = () => !disposed && !controller.signal.aborted && request === controller
@@ -143,32 +162,34 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>) {
         if (url.startsWith('blob:')) retired.add(url)
         coverUrls.delete(id)
         paintedUrls.delete(id)
+        prepared.delete(id)
       }
       for (const [id, url] of lastCovers.urls) if (!coverUrls.has(id)) coverUrls.set(id, url)
-      requestedWidth = 0
+      initialized = true
       recentWorks.value = recent
       await nextTick()
       releaseUnusedCovers()
-      if (current()) void loadCovers()
     } catch (cause) {
-      if (current()) { error.value = '作品库暂时无法读取，请重试。'; console.warn('读取历史失败', cause) }
+      if (current()) { recentWorks.value = []; error.value = '作品库暂时无法读取，请重试。'; console.warn('读取历史失败', cause) }
     } finally {
       refreshSource()
-      if (request === controller) { loading.value = false; request = null }
+      if (request === controller) { loading.value = false; request = null; loadCovers() }
     }
   }
-  onDeactivated(() => {
-    pageActive = false
-    if (coverRequest) { coverRequest.abort(); coverRequest = null; requestedWidth = 0 }
-  })
-  onActivated(() => { pageActive = true; void loadCovers() })
+  // Validate the three IDs before enabling cached cards. Retain completed
+  // derivatives by image and size; never resume an old in-flight snapshot.
+  watch(foreground, visible => {
+    if (visible) { observer.resume(); void load(); return }
+    request?.abort(); request = null
+    observer.pause(); near = new WeakSet(); stopCovers()
+  }, { immediate: true, flush: 'sync' })
   onUnmounted(() => { disposed = true; stopRuntime(); request?.abort(); request = null; clearCovers() })
   function markPainted(item: ArtworkRecord, url: string) {
     if (item.image_id && coverUrls.get(item.image_id) === url) paintedUrls.set(item.image_id, url)
   }
   function coverUrl(item: ArtworkRecord) { return item.image_id ? coverUrls.get(item.image_id) || '' : '' }
   function previewUrl(item: ArtworkRecord) { return (item.image_id && paintedUrls.get(item.image_id)) || coverUrl(item) }
-  return { recentWorks, loading, error, sourceRevision: readonly(sourceRevision), coverUrl, previewUrl, load, markPainted, releaseUnusedCovers }
+  return { recentWorks, recentCovers, loadCovers, loading, error, sourceRevision: readonly(sourceRevision), coverUrl, previewUrl, load, markPainted, releaseUnusedCovers }
 }
 
 type HomeScene = Scene & { title?: string; mature?: boolean }

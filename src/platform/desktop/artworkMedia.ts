@@ -168,6 +168,10 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
     return {
       url: current.url,
       bytes: current.blob.size,
+      invalidate() {
+        // A late decode failure must not evict a newer copy or another size.
+        if (!released && derivatives.get(identity) === current) derivatives.delete(identity)
+      },
       release() {
         if (released) return
         released = true

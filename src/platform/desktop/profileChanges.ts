@@ -1,5 +1,5 @@
-import { hostApi } from './hostApi'
-import { getDesktopRuntime } from './runtime'
+import { hostApi, waitForStartupListeners } from './hostApi'
+import { desktopRuntimeIdentity, getDesktopRuntime, onDesktopRuntime } from './runtime'
 import type { ProfileDomain } from '../../../types/profile'
 import { createProfileInvalidationReceiver, makeProfileInvalidation, type ProfileAuthority, type ProfileInvalidation } from './profileInvalidation'
 
@@ -28,10 +28,33 @@ export async function onProfileChange(refresh: (domains?: ProfileDomain[]) => vo
   let local: BroadcastChannel | undefined
   try { if (typeof BroadcastChannel === 'function') local = new BroadcastChannel(EVENT) } catch { /* Use the host bridge. */ }
   channel = local
-  if (local) local.onmessage = event => receive(event.data)
-  const unlisten = await hostApi()?.event.listen<ProfileInvalidation>(EVENT, ({ payload }) => receive(payload))
-    .catch(error => { if (!local) console.warn('资料更新通知不可用', error) })
+  let disposed = false
+  let unlisten: (() => void) | undefined, stopTracking: (() => void) | undefined
+  if (local) local.onmessage = event => { if (!disposed) receive(event.data) }
+  const registration = (async () => {
+    try {
+      const remove = await hostApi()?.event.listen<ProfileInvalidation>(EVENT, ({ payload }) => {
+        if (!disposed) receive(payload)
+      })
+      if (disposed) remove?.()
+      else unlisten = remove
+    } catch (error) { if (!local) console.warn('资料更新通知不可用', error) }
+  })()
+  if (!await waitForStartupListeners(registration)) {
+    // Catch up once if an invalidation could have been missed, but never
+    // transfer that refresh to another workspace or a replacement window.
+    let firstIdentity: string | undefined
+    stopTracking = onDesktopRuntime(() => {
+      if (!firstIdentity && authority()) firstIdentity = desktopRuntimeIdentity()
+    })
+    void registration.then(() => {
+      stopTracking?.()
+      if (!disposed && unlisten && authority() && firstIdentity === desktopRuntimeIdentity()) refresh()
+    })
+  }
   return () => {
+    disposed = true
+    stopTracking?.()
     if (channel === local) channel = undefined
     local?.close()
     unlisten?.()

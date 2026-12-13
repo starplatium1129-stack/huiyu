@@ -3,11 +3,12 @@ mod literals;
 use super::{HISTORY_LIMIT, length};
 pub(in crate::chat) use huiyu_catalog::card::CardData;
 use huiyu_catalog::card::{LoreEntry, Lorebook};
-use regex::RegexBuilder;
+use regex::{Regex, RegexBuilder};
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::HashSet;
-use std::sync::LazyLock;
+use std::num::NonZeroUsize;
+use std::sync::{Arc, LazyLock, Mutex, OnceLock};
 
 #[derive(Deserialize)]
 struct CharacterCard {
@@ -107,6 +108,30 @@ fn contains_whole_word(haystack: &str, needle: &str) -> bool {
     false
 }
 
+fn regex_matches(haystack: &str, pattern: &str, case_insensitive: bool) -> bool {
+    // Room for one rule per external entry. Share compiled patterns only, not
+    // scan text or matches. Each effective case compiles outside the LRU lock.
+    type Rule = Arc<[OnceLock<Option<Regex>>; 2]>;
+    static CACHE: LazyLock<Mutex<lru::LruCache<String, Rule>>> =
+        LazyLock::new(|| Mutex::new(lru::LruCache::new(NonZeroUsize::new(200).unwrap())));
+    let rule = CACHE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .get_or_insert_ref(pattern, Arc::default)
+        .clone();
+    rule[usize::from(case_insensitive)]
+        .get_or_init(|| {
+            RegexBuilder::new(pattern)
+                .case_insensitive(case_insensitive)
+                .size_limit(64 * 1024)
+                .dfa_size_limit(64 * 1024)
+                .build()
+                .ok()
+        })
+        .as_ref()
+        .is_some_and(|re| re.is_match(haystack))
+}
+
 fn key_matches(haystack: &str, folded: &str, key: &str, entry: &LoreEntry) -> bool {
     let key = key.trim();
     if key.is_empty() || key.len() > 256 {
@@ -119,12 +144,7 @@ fn key_matches(haystack: &str, folded: &str, key: &str, entry: &LoreEntry) -> bo
     };
     if entry.use_regex || slash_ci.is_some() {
         let case_insensitive = slash_ci.unwrap_or(!entry.case_sensitive);
-        return RegexBuilder::new(slash_body)
-            .case_insensitive(case_insensitive)
-            .size_limit(64 * 1024)
-            .dfa_size_limit(64 * 1024)
-            .build()
-            .is_ok_and(|re| re.is_match(haystack));
+        return regex_matches(haystack, slash_body, case_insensitive);
     }
     if entry.case_sensitive {
         if entry.whole_words {
@@ -169,6 +189,17 @@ pub(in crate::chat) fn match_lore(
     external: Option<&ExternalLorebook>,
     body: &Value,
 ) -> Vec<LoreMatch> {
+    let mut pool: Vec<_> = card_book
+        .into_iter()
+        .flat_map(|book| &book.entries)
+        .chain(external.into_iter().flat_map(|book| &book.entries))
+        .filter(|entry| is_enabled(entry) && !entry.content.trim().is_empty())
+        .collect();
+    if pool.is_empty() {
+        return Vec::new();
+    }
+    pool.sort_by_key(|entry| entry.insertion_order);
+
     let scan_depth = card_book
         .and_then(|b| b.scan_depth)
         .unwrap_or(4)
@@ -194,29 +225,9 @@ pub(in crate::chat) fn match_lore(
                     .filter_map(|p| p["text"].as_str()),
             )
         })
-        .map(|s| s.chars().take(1200).collect::<String>())
+        .map(|s| s.char_indices().nth(1200).map_or(s, |(i, _)| &s[..i]))
         .collect::<Vec<_>>()
         .join("\n");
-
-    let mut pool: Vec<&LoreEntry> = Vec::new();
-    if let Some(book) = card_book {
-        pool.extend(
-            book.entries
-                .iter()
-                .filter(|e| is_enabled(e) && !e.content.trim().is_empty()),
-        );
-    }
-    if let Some(ext) = external {
-        pool.extend(
-            ext.entries
-                .iter()
-                .filter(|e| is_enabled(e) && !e.content.trim().is_empty()),
-        );
-    }
-    if pool.is_empty() {
-        return Vec::new();
-    }
-    pool.sort_by_key(|entry| entry.insertion_order);
 
     let recursive = external
         .and_then(|e| e.recursive)
@@ -228,6 +239,9 @@ pub(in crate::chat) fn match_lore(
         .unwrap_or(4000)
         .clamp(500, 16000);
 
+    let needs_folded = pool
+        .iter()
+        .any(|entry| !entry.constant && !entry.case_sensitive && !entry.use_regex);
     let matcher = literals::compile(&pool);
     let max_rounds = if recursive { 3 } else { 1 };
     let mut scan_text = base_text;
@@ -237,7 +251,11 @@ pub(in crate::chat) fn match_lore(
     let mut seen_text = HashSet::new();
 
     for _round in 0..max_rounds {
-        let folded = scan_text.to_lowercase();
+        let folded = if needs_folded {
+            scan_text.to_lowercase()
+        } else {
+            String::new()
+        };
         let hits = matcher.as_ref().map(|scan| scan(&scan_text,&folded));
         let mut newly_added = String::new();
         for (idx, entry) in pool.iter().enumerate() {

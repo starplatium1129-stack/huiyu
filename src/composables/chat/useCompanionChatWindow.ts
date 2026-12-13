@@ -25,6 +25,7 @@ import {
 } from '../../utils/companionChatRelay.ts'
 import type { ChatStoryAction } from '@/types/companion'
 import { useCompanionChatAttachments } from './useCompanionChatAttachments'
+import { useCompanionChatDock } from './useCompanionChatDock'
 import { copyText } from '@/utils/clipboard'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 
@@ -232,6 +233,7 @@ function openFullRoom() {
 }
 
 function closeWindow() {
+  cancelWindowDrag()
   cancelTextRelay()
   attachments.cancelAttachments()
   draft.clear()
@@ -382,31 +384,8 @@ if (!CSS.supports('field-sizing', 'content')) {
 }
 
 const { showLatest: hasNew, latest } = useConversationReading(listRef, () => visibleMessages.value.length > 0, computed(() => `${activeChar.value}:${branchId.value}`))
-const docked = ref(true), docking = ref(false)
-let dockRevision = 0
-async function startWindowDrag(event: MouseEvent) {
-  if (!alive || docking.value || event.button !== 0 || !bridge?.startDragging || event.target instanceof Element && event.target.closest('button, input, select, textarea, a, summary')) return
-  event.preventDefault(); event.stopPropagation()
-  dockRevision++; docking.value = true
-  try {
-    if (docked.value) {
-      const value = await bridge.setChatDocked?.(false) ?? false
-      if (!alive) return
-      docked.value = value
-    }
-    if (alive && windowVisible.value) await bridge.startDragging()
-  } catch { if (alive) listenerError('无法移动聊天窗，请重试。') }
-  finally { docking.value = false }
-}
-async function toggleDock() {
-  if (!alive || docking.value || !bridge?.setChatDocked) return
-  dockRevision++; docking.value = true
-  try {
-    const value = await bridge.setChatDocked(!docked.value)
-    if (alive) docked.value = value
-  } catch { if (alive) listenerError('贴靠未能完成，请重试。') }
-  finally { docking.value = false }
-}
+const { docked, docking, toggleDock, startWindowDrag, cancelWindowDrag } = useCompanionChatDock(bridge, windowVisible, listenerError)
+
 async function copyMessage(content: string) {
   if (await copyText(content)) listenerNotice('已复制')
   else listenerError('复制失败，可以选中文字后复制。')
@@ -431,10 +410,6 @@ onMounted(() => {
   liveInitialized = true
   window.addEventListener('focus', onVisibilityChange)
   window.addEventListener('blur', onVisibilityChange)
-  const initialDockRevision = dockRevision
-  void Promise.resolve(bridge?.getChatDocked?.()).then(value => {
-    if (alive && dockRevision === initialDockRevision && typeof value === 'boolean') docked.value = value
-  }).catch(() => {})
   speechSession.applyConfig(speechConfig.value, currentCharacter.value.name)
   reconcileAutoListen()
   window.addEventListener('storage', onStorageChange)

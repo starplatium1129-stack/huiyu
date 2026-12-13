@@ -11,7 +11,8 @@
           </p>
           <h1 class="hero-title">把喜欢的角色，<span class="hero-title-accent">画进你的故事。<svg v-if="manga" aria-hidden="true" viewBox="0 0 360 20" preserveAspectRatio="none"><path d="M4 15 Q142 -2 353 7 Q204 6 87 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
           <div class="ctas tw:flex tw:flex-wrap tw:gap-s-3">
-            <StudioActionLink id="continueCta" :to="continueLink.to" class="btn-primary" :icon="continueIconName" :label="continueLink.label" />
+            <StudioActionLink id="continueCta" :to="continueLink.to" class="btn-primary"
+              :inert="!draftHint && recentWorksLoading && !!recentWorks.length" :icon="draftHint ? 'refresh' : 'spark'" :label="continueLink.label" />
           </div>
           <p class="continue-hint" v-if="continueHint">{{ continueHint }}</p>
           <div class="hero-muses studio-segments" data-fluid-glass role="group" aria-label="首页角色视觉">
@@ -62,7 +63,7 @@
         <h2 data-screentone-furniture>最近创作</h2>
         <RouterLink to="/gallery" class="link">查看全部 →</RouterLink>
       </div>
-      <div ref="recentGrid" class="recent-grid stagger-container">
+      <div ref="recentGrid" class="recent-grid stagger-container" :aria-busy="recentWorksLoading" @focusin="loadCovers">
         <template v-if="recentWorksLoading && !recentWorks.length">
           <StudioSkeleton v-for="n in 3" :key="n" variant="card" :label="n === 1 ? '正在更新最近创作…' : undefined" />
         </template>
@@ -73,9 +74,10 @@
           v-for="h in recentWorks"
           :key="h.id"
           class="recent-card"
+          :disabled="recentWorksLoading"
           type="button" :aria-label="'查看完整作品：' + (h.sceneTitle || h.scene || '未命名')" @click="openRecentPreview(h, $event)"
         >
-          <div class="recent-cover" :data-artwork-id="h.id" :data-image-id="h.image_id">
+          <div ref="recentCovers" class="recent-cover" :data-artwork-id="h.id" :data-image-id="h.image_id">
             <HomeArtworkCover :key="h.image_id" :src="coverUrl(h)" @painted="markPainted(h, $event)" @retired="releaseUnusedCovers" />
           </div>
           <div class="recent-body">
@@ -170,6 +172,8 @@
 
 <script setup lang="ts">
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { profileSnapshotIsCurrent } from '@/platform/initializePlatform'
+import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
 import { useHomeHeroes } from '@/composables/useHomeHeroes'
 import { useTheme } from '@/composables/useTheme'
@@ -178,9 +182,9 @@ import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import StudioIllustratedCard from '@/components/ui/StudioIllustratedCard.vue'
 
-import { readPromptDraft } from '@/platform/web/promptDraft'
+import { readPromptDraft, subscribePromptDraft } from '@/platform/web/promptDraft'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
-import { ref, reactive, computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, onDeactivated, shallowRef, watch } from 'vue'
+import { ref, reactive, computed, defineAsyncComponent, nextTick, onMounted, onActivated, onUnmounted, onDeactivated, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import type { ArtworkRecord } from '@/types/artwork'
 import { artworkContinueTarget } from '@/utils/artworkNavigation'
@@ -198,7 +202,17 @@ function openRecentPreview(item: ArtworkRecord, event: MouseEvent) {
   recentPreviewRequest.value++
 }
 function resumeRecent(item: ArtworkRecord) { void router.push(artworkContinueTarget(item).to) }
-onDeactivated(() => { recentPreview.value = null })
+
+// KeepAlive and native window hiding are independent. Delay first-use art
+// while hidden, but never blank or re-deal an already opened page on return.
+const active = ref(true), windowVisible = ref(false), opened = ref(false)
+const stopVisibility = observeWindowVisibility(visible => { windowVisible.value = visible })
+const foreground = computed(() => active.value && windowVisible.value)
+watch(foreground, shown => { if (shown) opened.value = true }, { immediate: true })
+onActivated(() => { active.value = true })
+onDeactivated(() => { active.value = false; recentPreview.value = null })
+onUnmounted(stopVisibility)
+
 const SceneCard = defineAsyncComponent(() => import('@/components/SceneCard.vue'))
 import { franchiseLabel } from '@/utils/franchiseLabel'
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
@@ -212,12 +226,12 @@ const HomePixelCamp = defineAsyncComponent(() => import('@/components/home/HomeP
 const { themeStyle } = useDesktopPreferences()
 const campFeatured = ref<CampCharacter | null>(null)
 const manga = computed(() => themeStyle.value === 'manga')
-const showPixelCamp = computed(() => themeStyle.value === 'terraria' && isLocalStudioHost())
+const showPixelCamp = computed(() => opened.value && themeStyle.value === 'terraria' && isLocalStudioHost())
 import StudioActionLink from '@/components/ui/StudioActionLink.vue'
 import StudioSkeleton from '@/components/ui/StudioSkeleton.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
-import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
+import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import studioOriginal from '@/assets/illustrations/atelier-studio.webp'
 import studioPreview from '@/assets/illustrations/atelier-studio-768.webp'
 import scenePreview from '@/assets/illustrations/home-scene-768.webp'
@@ -276,14 +290,13 @@ const paletteSpot = useThemeIllustration(paletteOriginal, 'palette')
 const modelSpot = useThemeIllustration(modelOriginal, 'model')
 const collectionSpot = useThemeIllustration(collectionOriginal, 'collection')
 
-
-const continueIconName = ref<ArchiveIconName>('spark')
-const continueLink = ref({ to: '/scene-explorer', label: '选场景，开始创作' })
-const continueHint = ref('')
-
+let awaitingProfile = false
+const draftHint = ref('')
 const { recentWorks, loading: recentWorksLoading, error: recentWorksError, sourceRevision: recentSourceRevision,
-  coverUrl, previewUrl, load: loadRecentWorks, markPainted, releaseUnusedCovers } = useHomeRecentWorks(recentGrid)
+  recentCovers, loadCovers, coverUrl, previewUrl, load: loadRecentWorks, markPainted, releaseUnusedCovers } = useHomeRecentWorks(recentGrid, foreground)
 watch(recentSourceRevision, () => {
+  awaitingProfile = true
+  draftHint.value = ''
   // Also retire the click while the async preview component is still loading.
   recentPreview.value = null; recentPreviewSource.value = null; recentPreviewRequest.value++
 }, { flush: 'sync' })
@@ -297,8 +310,9 @@ async function retryRecentWorks(event: MouseEvent) {
   }
 }
 const journalReady = ref(false)
-const { recentScenes, featuredScenes, loading: journalLoading, error: journalError, canRefresh: canRefreshJournal, refresh: refreshJournal } = useHomeSceneHighlights(() => journalReady.value)
-const { entryFor: sampleEntryFor, thumbUrl: sampleThumbUrl } = useShowcaseAssets(undefined, () => journalReady.value)
+const journalEnabled = () => opened.value && journalReady.value
+const { recentScenes, featuredScenes, loading: journalLoading, error: journalError, canRefresh: canRefreshJournal, refresh: refreshJournal } = useHomeSceneHighlights(journalEnabled)
+const { entryFor: sampleEntryFor, thumbUrl: sampleThumbUrl } = useShowcaseAssets(undefined, journalEnabled)
 const sceneStore = useSceneStore()
 const homeMuse = ref<'nene' | 'natsume'>('nene')
 const museDirection = ref<'next' | 'prev'>('next')
@@ -319,8 +333,8 @@ const creationEntries = computed(() => [
 const heroImmediate = ref(false)
 const heroName = computed(() => homeMuse.value === 'nene' ? '绫地宁宁' : '四季夏目')
 const { displayTheme } = useTheme()
-const { heroes } = useHomeHeroes(undefined, () => displayTheme.value)
-const { image: heroImage, loaded: heroLoaded, failed: heroFailed, retry: reloadHero } = useRuntimeImage(() => heroes.value[homeMuse.value].image)
+const { heroes } = useHomeHeroes(() => opened.value, () => displayTheme.value)
+const { image: heroImage, loaded: heroLoaded, failed: heroFailed, retry: reloadHero } = useRuntimeImage(() => opened.value ? heroes.value[homeMuse.value].image : '')
 const displayedMuse = ref<'nene' | 'natsume' | null>(null)
 const paintedHeroes = reactive<Partial<Record<'nene' | 'natsume', { src: string; crossorigin?: '' | 'anonymous' | 'use-credentials' }>>>({})
 // Let the first visible image load and paint in its own node. Only a replacement
@@ -350,8 +364,10 @@ watch([homeMuse, () => heroImage.value.src, heroLoaded], ([muse, src, loaded]) =
     if (src) preloadedHeroUrls.add(src)
   }
   if (paintedHeroes[muse]?.src === src) displayedMuse.value = muse
-  if (loaded) warmAlternateHero(heroes.value[muse].alternateImage)
 }, { immediate: true, flush: 'sync' })
+watch([foreground, heroLoaded], ([shown, loaded]) => {
+  if (shown && loaded) warmAlternateHero(heroes.value[homeMuse.value].alternateImage)
+})
 watch(runtimeResourceIdentity, () => { delete paintedHeroes.nene; delete paintedHeroes.natsume; preloadedHeroUrls.clear(); displayedMuse.value = null }, { flush: 'sync' })
 function selectMuse(muse: 'nene' | 'natsume', event: MouseEvent) {
   if (muse !== homeMuse.value) {
@@ -386,7 +402,6 @@ function portraitSrc(id: string): string {
   return resolveRuntimeUrl(popularPortraitSrc(id, sceneStore.version || 3))
 }
 
-
 function charName(id: string | undefined) {
   return id === 'nene' ? '宁宁' : id === 'natsume' ? '夏目' : id || '·'
 }
@@ -395,9 +410,9 @@ function fmtDate(ts: string | number | undefined) {
   return new Date(value).toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' })
 }
 
-function readDraft(value: string | null): { updatedAt: number; sceneId?: string; sceneTitle?: string; story?: string } | null {
+function readDraft(): { updatedAt: number; sceneId?: string; sceneTitle?: string; story?: string } | null {
   try {
-    const parsed: unknown = JSON.parse(value || 'null')
+    const parsed: unknown = JSON.parse(readPromptDraft() || 'null')
     if (!parsed || typeof parsed !== 'object') return null
     const draft = parsed as Record<string, unknown>
     if (!Number(draft.updatedAt)) return null
@@ -410,31 +425,36 @@ function readDraft(value: string | null): { updatedAt: number; sceneId?: string;
   } catch { return null }
 }
 
-function initContinueDraft() {
-  const draft = readDraft(readPromptDraft())
-  if (!draft || (!draft.sceneId && !draft.story)) return false
-  const title = draft.sceneTitle || draft.story || '未完成创作'
-  const characters = Array.from(title)
-  continueLink.value = { to: '/prompt-builder?resume=1', label: '继续上次创作' }
-  continueIconName.value = 'refresh'
-  continueHint.value = `上次停在「${characters.slice(0, 24).join('')}${characters.length > 24 ? '…' : ''}」`
-  return true
+const continueLink = computed(() => {
+  if (draftHint.value) return { to: '/prompt-builder?resume=1', label: '继续上次创作' }
+  const latest = recentWorks.value[0]
+  return latest ? artworkContinueTarget(latest) : { to: '/scene-explorer', label: '选场景，开始创作' }
+})
+const continueHint = computed(() => {
+  const latest = recentWorks.value[0]
+  return draftHint.value || (latest ? '最近保存「' + (latest.sceneTitle || latest.scene || '未命名') + '」' : '')
+})
+
+function refreshDraft() {
+  if (!foreground.value) return
+  awaitingProfile = !profileSnapshotIsCurrent()
+  if (awaitingProfile) { draftHint.value = ''; return }
+  const draft = readDraft()
+  if (!draft || (!draft.sceneId && !draft.story)) { draftHint.value = ''; return }
+  const characters = Array.from(draft.sceneTitle || draft.story || '未完成创作')
+  draftHint.value = '上次停在「' + characters.slice(0, 24).join('') + (characters.length > 24 ? '…' : '') + '」'
 }
 
-watch(recentWorks, works => {
-  if (initContinueDraft()) return
-  continueIconName.value = 'spark'
-  const h = works[0]
-  continueLink.value = h ? artworkContinueTarget(h) : { to: '/scene-explorer', label: '选场景，开始创作' }
-  continueHint.value = h ? `最近保存「${h.sceneTitle || h.scene || '未命名'}」` : ''
-}, { flush: 'sync' })
-
-onMounted(async () => {
-  initContinueDraft()
-  try {
-    await loadRecentWorks()
-  } catch (e) { console.warn('作品库暂时不可用', e) }
-})
+watch(foreground, (shown, _, onCleanup) => {
+  if (!shown) return
+  const stop = subscribePromptDraft(refreshDraft)
+  // Reconnecting to the same unchanged draft need not emit a per-key update.
+  // Read after the sync event has returned and its authority is committed.
+  const synced = () => { if (awaitingProfile) queueMicrotask(refreshDraft) }
+  window.addEventListener('huiyu:profile-sync-complete', synced)
+  onCleanup(() => { stop(); window.removeEventListener('huiyu:profile-sync-complete', synced) })
+  refreshDraft()
+}, { immediate: true })
 
 </script>
 

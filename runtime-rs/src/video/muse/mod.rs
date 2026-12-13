@@ -5,7 +5,10 @@ mod jobs;
 mod media;
 
 use super::*;
-use crate::{AppState, file_identity::Version};
+use crate::{
+    AppState,
+    file_identity::{Identity, Version},
+};
 use axum::{
     Extension, Json, Router,
     extract::{DefaultBodyLimit, Query, State},
@@ -13,10 +16,8 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, post},
 };
-use std::{
-    collections::{HashMap, VecDeque},
-    sync::Mutex,
-};
+use lru::LruCache;
+use std::{collections::HashMap, num::NonZeroUsize, path::Path, sync::Mutex};
 
 pub(crate) use crate::http_media::result::{MAX_PART_COUNT, PART_BYTES};
 pub(crate) const MAX_RAW_INPUT_BYTES: usize = 20 * 1024 * 1024;
@@ -24,8 +25,10 @@ pub(crate) const MAX_JSON_INPUT_BYTES: usize = 3 * 1024 * 1024;
 pub(crate) const MAX_JSON_BODY_BYTES: usize = 4 * 1024 * 1024 + 64 * 1024;
 const DIGEST_CACHE_CAP: usize = 64;
 
+type DigestSlot = Arc<tokio::sync::Mutex<Option<DigestEntry>>>;
+
 struct DigestEntry {
-    path: PathBuf,
+    identity: Identity,
     version: Version,
     sha256: String,
 }
@@ -34,7 +37,7 @@ struct MuseVideo {
     query_limit: generation::RateLimit,
     upload_limit: generation::RateLimit,
     job_limit: generation::RateLimit,
-    digests: Mutex<VecDeque<DigestEntry>>,
+    digests: Mutex<LruCache<PathBuf, DigestSlot>>,
 }
 
 impl MuseVideo {
@@ -43,30 +46,16 @@ impl MuseVideo {
             query_limit: generation::RateLimit::with("远程视频状态查询", 60, 200),
             upload_limit: generation::RateLimit::with("远程视频素材上传", 16, 2_000),
             job_limit: generation::RateLimit::with("远程视频生成", 6, 15_000),
-            digests: Mutex::new(VecDeque::with_capacity(DIGEST_CACHE_CAP)),
+            digests: Mutex::new(LruCache::new(NonZeroUsize::new(DIGEST_CACHE_CAP).unwrap())),
         }
     }
 
-    fn cached_digest(&self, path: &PathBuf, version: &Version) -> Option<String> {
+    fn digest_slot(&self, path: &Path) -> DigestSlot {
         self.digests
             .lock()
             .unwrap()
-            .iter()
-            .find(|entry| &entry.path == path && &entry.version == version)
-            .map(|entry| entry.sha256.clone())
-    }
-
-    fn remember_digest(&self, path: PathBuf, version: Version, sha256: String) {
-        let mut cache = self.digests.lock().unwrap();
-        cache.retain(|entry| entry.path != path);
-        if cache.len() >= DIGEST_CACHE_CAP {
-            cache.pop_front();
-        }
-        cache.push_back(DigestEntry {
-            path,
-            version,
-            sha256,
-        });
+            .get_or_insert_ref(path, DigestSlot::default)
+            .clone()
     }
 }
 

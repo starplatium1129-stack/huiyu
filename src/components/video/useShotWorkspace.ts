@@ -55,10 +55,19 @@ export function useShotWorkspace(props: {
     const linkLastFrame = ref(true);
     const identityCard = ref('');
     const shots = ref<ShotDraft[]>([]);
-    const frameInputs = ref<HTMLInputElement[]>([]);
+    // Vue 的 v-for ref 数组并不保证跟随镜头换序。用镜头对象查找实际的文件选择器。
+    const frameInputs = new WeakMap<ShotDraft, HTMLInputElement>();
     type FramePicker = { shot: ShotDraft; visit: number; revision: number; repository: typeof artworkRepository; mediaSession: string;
         previous: Array<string | undefined>; invalid: boolean; release: () => void };
     const framePickers = new Map<HTMLInputElement, FramePicker>();
+    function setFrameInput(shot: ShotDraft, element: unknown) {
+        if (element instanceof HTMLInputElement) frameInputs.set(shot, element);
+        else {
+            const input = frameInputs.get(shot);
+            if (input) framePickers.get(input)?.release();
+            frameInputs.delete(shot);
+        }
+    }
     function invalidateFramePickers() { for (const selected of framePickers.values()) selected.invalid = true; }
     const frameRequests = new Map<ShotDraft, AbortController>();
     const frameUploads = ref(0);
@@ -234,24 +243,25 @@ export function useShotWorkspace(props: {
      * 是正常排版动作，每删一个都弹窗反而逼用户养成无脑确认的习惯（那才是
      * 确认框真正失效的方式）。清空则无条件拦。
      */
-    async function removeShot(index: number) {
+    async function removeShot(index: number, hasFragment: boolean) {
         const shot = shots.value[index];
-        if (!shot)
-            return;
-        const hasContent = Boolean(shot.prompt?.trim() || shot.dialogue?.trim() || shot.imageUrl || shot.firstFramePrompt?.trim());
+        if (!shot || batchActive.value || submitting.value) return false;
+        const hasContent = hasFragment || Boolean(shot.prompt?.trim() || shot.dialogue?.trim() || shot.imageUrl
+            || shot.imageId || shot.firstFramePrompt?.trim() || shot.firstFrameRequest);
         if (hasContent) {
             const ok = await confirmAction({
                 title: `删除第 ${index + 1} 镜？`,
-                message: '这一镜的描述、台词与首帧会一起删掉，且无法撤销。',
+                message: '这一镜的描述、组装片段、台词与首帧会一起删掉，且无法撤销。',
                 confirmLabel: '删除',
                 danger: true,
+                signal: workspaceAbort.signal,
             });
-            if (!ok)
-                return;
+            if (!ok || shots.value[index] !== shot || batchActive.value || submitting.value) return false;
         }
         if (shot.imageUrl)
             URL.revokeObjectURL(shot.imageUrl);
         shots.value.splice(index, 1);
+        return true;
     }
     async function clearShots() {
         if (!shots.value.length)
@@ -314,7 +324,7 @@ export function useShotWorkspace(props: {
     });
     onDeactivated(() => { workspaceVisit++; workspaceAbort.abort(); routeActive.value = false; if (routeLoad) consumedIntent = ''; routeLoad?.abort(); stopStoryboard(); });
     function pickFrame(index: number) {
-        const shot = shots.value[index], input = frameInputs.value[index];
+        const shot = shots.value[index], input = shot && frameInputs.get(shot);
         if (!shot || !input || !workspaceCurrent(workspaceVisit) || batchActive.value || submitting.value) return;
         // A native change has no request ID: do not reuse its input before change/cancel settles.
         if (framePickers.has(input)) { batchError.value = '请先完成或取消上一次文件选择，再重新选择首帧'; return; }
@@ -495,7 +505,7 @@ export function useShotWorkspace(props: {
         } catch (error) { batchError.value = error instanceof Error ? error.message : '分镜草稿交接失败'; }
     }
     return {
-frameInputs, openProjectImport,
+setFrameInput, openProjectImport,
         h3Ready, h3Model, nativeVideo, nativeH3Steps: h3.choice, h3LightVae: h3.lightVae, h3DefaultSteps: h3.defaultSteps, h3Issue: h3.issue,
         aspectRatio, quality, linkLastFrame, steps,
         identityCard, loadingRefAssets, loadingRefCardIndex, referenceCards, profileFailed, retryCardProfile, pendingScenarioCount, scenarioImportBlocked, retryScenarioImport, batchActive, addReferenceCard, onCardCharacterSelected,
