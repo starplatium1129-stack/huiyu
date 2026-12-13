@@ -18,7 +18,7 @@ use tokio::process::Command;
 use tokio_util::sync::CancellationToken;
 
 const DEFAULT_ORIGIN: &str = "http://127.0.0.1:8080";
-pub(super) const MODEL: &str = "qwen4-35b-a3b-compact";
+pub(super) use huiyu_chat::chat::STRATA_MODEL as MODEL;
 const DEFAULT_WEIGHTS: &str = "Qwen4-35B-A3B-Compact-abliterated.strata";
 const DEFAULT_PROFILE: &str = "harness-sc117-compact-128k";
 const DEFAULT_CONTEXT: u64 = 131072;

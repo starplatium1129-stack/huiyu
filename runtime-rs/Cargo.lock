@@ -1423,6 +1423,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "huiyu-chat"
+version = "0.1.0"
+dependencies = [
+ "aho-corasick",
+ "aws-lc-rs",
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "futures-util",
+ "http-body",
+ "huiyu-catalog",
+ "huiyu-core",
+ "huiyu-storage",
+ "lru",
+ "regex",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "url",
+ "uuid",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "huiyu-core"
 version = "0.1.0"
 dependencies = [
@@ -1561,6 +1589,7 @@ dependencies = [
  "hmac",
  "http-body",
  "huiyu-catalog",
+ "huiyu-chat",
  "huiyu-core",
  "huiyu-inference",
  "huiyu-media",

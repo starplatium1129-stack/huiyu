@@ -42,9 +42,7 @@ pub(crate) struct ChannelSpeech<'a> {
     pub speed: Option<f64>,
 }
 
-pub(crate) fn is_kana(ch: char) -> bool {
-    matches!(ch, '\u{3041}'..='\u{3096}' | '\u{30A1}'..='\u{30F6}')
-}
+pub(crate) use huiyu_chat::chat::is_kana;
 
 impl VoiceService {
     pub fn new(config: &Config, shutdown: CancellationToken) -> Self {

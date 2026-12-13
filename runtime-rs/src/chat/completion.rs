@@ -18,7 +18,7 @@ impl ChatService {
             if let Some(api) = settings.read_host().await {
                 return json!({"available":true,"source":"api","model":api.model,"label":format!("API · {}",api.model)});
             }
-            let status = self.ollama.status(&self.transport, settings).await;
+            let status = self.client.ollama.status(&self.client.transport, settings).await;
             if status["online"] == true
                 && status["models"].as_array().is_some_and(|m| !m.is_empty())
             {
@@ -43,12 +43,12 @@ impl ChatService {
                 .get_or_init(|| settings::Settings::read(config))
                 .await;
             if let Some(api) = settings.read_host().await {
-                return complete_api(&self.transport, &api, messages, &cancel).await;
+                return complete_api(&self.client.transport, &api, messages, &cancel).await;
             }
             let input = validation::Input::plain(String::new(), messages);
-            let prepared = self
+            let prepared = self.client
                 .ollama
-                .prepare(&self.transport, settings, input, None, &cancel)
+                .prepare(&self.client.transport, settings, input, None, &cancel)
                 .await?;
             stream::collect_text(prepared, cancel.clone()).await
         };
@@ -99,7 +99,7 @@ impl ChatService {
                     .filter(|s| !s.is_empty());
                 let conn = self.strata.connection(strata_profile, &cancel).await?;
                 compatible::prepare(
-                    &self.transport,
+                    &self.client.transport,
                     settings,
                     make_input(requested_model, Some(conn.api)),
                     false,
@@ -116,7 +116,7 @@ impl ChatService {
                     .map(str::trim)
                     .filter(|s| !s.is_empty());
                 responses::prepare(
-                    self,
+                    &self.client,
                     settings,
                     make_input(requested_model, None),
                     client_id,
@@ -139,7 +139,7 @@ impl ChatService {
                 };
                 if host_mode {
                     compatible::prepare(
-                        &self.transport,
+                        &self.client.transport,
                         settings,
                         make_input(requested_model, Some(validation::ApiSource::Host)),
                         !allow_local_only,
@@ -151,7 +151,7 @@ impl ChatService {
                 } else if let Some(api_value) = personal {
                     let api = validation::api(api_value)?;
                     compatible::prepare(
-                        &self.transport,
+                        &self.client.transport,
                         settings,
                         make_input(requested_model, Some(validation::ApiSource::Personal(api))),
                         !allow_local_only,
@@ -172,9 +172,9 @@ impl ChatService {
                 }
             }
             "local" => {
-                self.ollama
+                self.client.ollama
                     .prepare(
-                        &self.transport,
+                        &self.client.transport,
                         settings,
                         make_input(requested_model, None),
                         None,
@@ -252,7 +252,7 @@ impl ChatService {
     {
         if settings.read_host().await.is_some() {
             return compatible::prepare(
-                &self.transport,
+                &self.client.transport,
                 settings,
                 make_input(String::new(), Some(validation::ApiSource::Host)),
                 !allow_local_only,
@@ -264,7 +264,7 @@ impl ChatService {
         }
         if allow_local_only && let Ok(conn) = self.strata.connection(None, cancel).await {
             return compatible::prepare(
-                &self.transport,
+                &self.client.transport,
                 settings,
                 make_input(String::new(), Some(conn.api)),
                 false,
@@ -274,9 +274,9 @@ impl ChatService {
             )
             .await;
         }
-        if allow_local_only && let Some((client_id, model, _)) = self.chatgpt.vision_selection(settings).await {
+        if allow_local_only && let Some((client_id, model, _)) = self.client.chatgpt.vision_selection(settings).await {
             return responses::prepare(
-                self,
+                &self.client,
                 settings,
                 make_input(model, None),
                 Some(&client_id),
@@ -285,13 +285,13 @@ impl ChatService {
             )
             .await;
         }
-        let status = self.ollama.status(&self.transport, settings).await;
+        let status = self.client.ollama.status(&self.client.transport, settings).await;
         if status["online"] == true
             && status["models"].as_array().is_some_and(|models| !models.is_empty())
         {
-            return self
+            return self.client
                 .ollama
-                .prepare(&self.transport, settings, make_input(String::new(), None), None, cancel)
+                .prepare(&self.client.transport, settings, make_input(String::new(), None), None, cancel)
                 .await;
         }
         Err(Error::new(
