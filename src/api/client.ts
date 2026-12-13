@@ -119,6 +119,13 @@ export type { ApiResponseObject } from '../types/api.ts'
 
 export type FetchImplementation = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>
 
+export interface CatalogSliceResponse {
+  text: string
+  status?: number
+}
+
+export type CatalogSliceReader = (url: string, signal?: AbortSignal) => Promise<CatalogSliceResponse | null>
+
 /** GET 内存策略独立于 HTTP cache。default 可复用，refresh 强制重读，bypass 跳过缓存。 */
 type ApiCachePolicy = 'default' | 'refresh' | 'bypass'
 
@@ -361,6 +368,20 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
       }
       const shared: Promise<TransportedResponse> = (async () => {
         try {
+          if (isCacheableGet && catalogSliceReader && url.startsWith('/data/')) {
+            const slice = await catalogSliceReader(url, controller.signal).catch(() => null)
+            controller.signal.throwIfAborted()
+            if (slice && slice.text.trim()) {
+              try {
+                const parsed: unknown = JSON.parse(slice.text)
+                if (isResponseObject(parsed) && parsed.ok !== false) {
+                  return { value: parsed, status: slice.status ?? 200 }
+                }
+              } catch {
+                // Fall back to HTTP if the shared-memory slice is malformed.
+              }
+            }
+          }
           const response = await fetchImplementation(url, {
             ...requestInit,
             headers,
@@ -433,6 +454,31 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
 
 let runtimeClient = createApiClient()
 let runtimeGeneration = 0
+let catalogSliceReader: CatalogSliceReader | null = null
+
+/** Optional zero-copy reader for read-only `/data/*.json` catalog projections (desktop WebView2 SHM). */
+export function configureCatalogSliceReader(reader: CatalogSliceReader | null): void {
+  catalogSliceReader = reader
+}
+
+/** Attempts zero-copy catalog JSON decode; returns `null` when unavailable or unsupported. */
+export async function readOptionalCatalogJson<T>(url: string, signal?: AbortSignal): Promise<T | null> {
+  const reader = catalogSliceReader
+  if (!reader || signal?.aborted) return null
+  const generation = runtimeGeneration
+  let slice: CatalogSliceResponse | null = null
+  try {
+    slice = await reader(url, signal)
+  } catch {
+    return null
+  }
+  if (!slice || !slice.text.trim() || signal?.aborted || generation !== runtimeGeneration) return null
+  try {
+    return JSON.parse(slice.text) as T
+  } catch {
+    return null
+  }
+}
 
 /** Rebuild the existing cache/consumer-cancellation client when host identity
  * changes. An old response cannot reach either the new cache or its caller. */

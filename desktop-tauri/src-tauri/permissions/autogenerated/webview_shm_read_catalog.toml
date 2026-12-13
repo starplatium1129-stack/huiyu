@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-webview-shm-read-catalog"
+description = "Enables the webview_shm_read_catalog command without any pre-configured scope."
+commands.allow = ["webview_shm_read_catalog"]
+
+[[permission]]
+identifier = "deny-webview-shm-read-catalog"
+description = "Denies the webview_shm_read_catalog command without any pre-configured scope."
+commands.deny = ["webview_shm_read_catalog"]

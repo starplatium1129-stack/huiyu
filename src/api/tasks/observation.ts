@@ -1,6 +1,6 @@
 import { AcceptedTaskTerminalError } from '../../application/artwork/taskResultIdentity'
 import { ApiClientError } from '../client'
-import { desktopRuntimeFetch, assertRuntimeTaskSession } from '../../platform/desktop/runtime.ts'
+import { desktopRuntimeFetch, assertRuntimeTaskSession, getDesktopRuntime } from '../../platform/desktop/runtime.ts'
 import type { TaskRecord, TaskSummary } from '../../../types/tasks'
 import { mergeTasks } from '../../stores/runtimeTaskState'
 import { samplerPreview } from '@/utils/samplerPreview'
@@ -54,7 +54,11 @@ async function tryWaitViaSse(
   }
   expectSnapshot()
   let response: Response | undefined
-  const preview = samplerPreview(`${base}/${encodeURIComponent(id)}`, (url, init) => desktopRuntimeFetch(url + '&summary=true', init))
+  const preview = samplerPreview(
+    `${base}/${encodeURIComponent(id)}`,
+    (url, init) => desktopRuntimeFetch(url + '&summary=true', init),
+    { sessionToken: () => getDesktopRuntime().bootstrap?.runtime?.workspace?.token },
+  )
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
   try {
     // Older runtimes ignore the query and keep sending complete records.

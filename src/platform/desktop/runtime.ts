@@ -1,4 +1,21 @@
-import { configureApiTransport, type FetchImplementation } from '../../api/client.ts'
+import { configureApiTransport, configureCatalogSliceReader, type FetchImplementation } from '../../api/client.ts'
+import {
+  dropShmPreviewToken,
+  isLiveShmPreviewToken,
+  isWebViewShmSupported,
+  readDesktopCatalogSlice,
+  readDesktopPreviewFrame,
+  releaseShmChannel,
+} from './webviewShm.ts'
+import { configureSamplerPreviewShmPort, type SamplerPreviewShmPort } from '../../utils/samplerPreview.ts'
+
+const desktopPreviewShmPort: SamplerPreviewShmPort = {
+  isSupported: isWebViewShmSupported,
+  readFrame: readDesktopPreviewFrame,
+  isLiveToken: isLiveShmPreviewToken,
+  dropToken: dropShmPreviewToken,
+  releaseChannel: () => releaseShmChannel('preview'),
+}
 import { setRuntimeOrigin, setRuntimeFetch, resolveRuntimeUrl } from '../runtimeUrl.ts'
 import { readDesktopBootstrap } from './bootstrap.ts'
 import { hostApi, waitForStartupListeners } from './hostApi.ts'
@@ -59,12 +76,16 @@ export function refreshDesktopRuntime(force = false): Promise<void> {
       const changed = state.connection !== next.connection || desktopRuntimeIdentity() !== desktopRuntimeIdentity(bootstrap)
       setRuntimeOrigin(bootstrap.runtime?.origin ?? null, true, bootstrap.runtime?.runtimeEpoch)
       if (changed) { epochController.abort(); epochController = new AbortController(); configureApiTransport(desktopRuntimeFetch) }
+      configureCatalogSliceReader(next.connection === 'ready' ? readDesktopCatalogSlice : null)
+      configureSamplerPreviewShmPort(next.connection === 'ready' ? desktopPreviewShmPort : null)
       publish(next)
     } catch {
       if (sequence !== refreshSequence) return refreshPending ?? undefined
       setRuntimeOrigin(null, true)
       epochController.abort(); epochController = new AbortController()
       configureApiTransport(desktopRuntimeFetch)
+      configureCatalogSliceReader(null)
+      configureSamplerPreviewShmPort(null)
       publish({ connection: 'unavailable', bootstrap: state.bootstrap })
     } finally { if (timer) clearTimeout(timer); if (sequence === refreshSequence) refreshPending = null }
   })()
@@ -125,6 +146,9 @@ export function initializeDesktopRuntime() {
           epochController.abort()
           epochController = new AbortController()
           configureApiTransport(desktopRuntimeFetch)
+          configureCatalogSliceReader(null)
+          configureSamplerPreviewShmPort(null)
+          void releaseShmChannel()
           publish({ connection: 'unavailable', bootstrap: state.bootstrap })
         }),
       ])
@@ -149,6 +173,9 @@ export function initializeDesktopRuntime() {
     refreshSequence++; refreshPending = null
     clearTimeout(timer); stopVisibility(); stopRenewal()
     unlisten.splice(0).forEach(remove => remove()); epochController.abort(); clearRuntimeListeners()
+    configureCatalogSliceReader(null)
+    configureSamplerPreviewShmPort(null)
+    void releaseShmChannel()
   }
   runtimeSetup = { stop, ready }
   return runtimeSetup

@@ -1,6 +1,7 @@
 import type { CharacterDirectoryEntry } from '../types/character'
 import { isLocalStudioHost } from '../platform/desktop/hostApi'
 import { runtimeFetch, runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
+import { readOptionalCatalogJson } from '../api/client.ts'
 import type { CatalogReceipt } from '../api/catalogApi'
 import { catalogInvalidation } from './catalogInvalidation'
 import { useBlueprintCatalog } from './useBlueprintCatalog'
@@ -66,6 +67,8 @@ export const SCENE_DATA_TIMEOUT_MS = 15_000
 async function fetchJson<T>(file: string, version: number, onMissing?: () => Promise<T>, priority?: 'high' | 'low' | 'auto'): Promise<T> {
   const signal = AbortSignal.timeout(SCENE_DATA_TIMEOUT_MS)
   try {
+    const shmData = await readOptionalCatalogJson<T>(`/data/${file}?v=${version}`, signal)
+    if (shmData !== null) return shmData
     const init: RequestInit & { priority?: 'high' | 'low' | 'auto' } = priority ? { signal, priority } : { signal }
     const response = await runtimeFetch(`/data/${file}?v=${version}`, init)
     if (response.status === 404 && onMissing) return onMissing()

@@ -7,6 +7,7 @@ import { prefersReducedMotion } from '@/utils/motionPreference'
 import { hasUnifiedDocumentPolicy, needsDocumentReload } from './documentPolicy'
 import { captureScrollAnchor, restoreScrollAnchor, watchForUserScroll } from '@/utils/scrollAnchor'
 import { loadRoom, type RoomPage } from './roomResources'
+import { releaseShmOnRouteLeave } from '@/platform/desktop/webviewShm'
 
 /** Keep a bounded window-scroll snapshot for explicit SPA returns to cached pages. */
 const SCROLL_MEMORY_ROUTES = new Set(['/scene-explorer', '/popular-scenes', '/showcase', '/gallery', '/prompt-builder', '/video-studio'])
@@ -170,7 +171,10 @@ router.beforeEach(async (to, from) => {
 })
 
 const BRAND_TITLE = '绘遇'
-router.afterEach((to) => {
+router.afterEach((to, from) => {
+  if (from.matched.length && from.path !== to.path) {
+    releaseShmOnRouteLeave()
+  }
   if (typeof document === 'undefined') return
   const pageTitle = typeof to.meta.title === 'string' ? to.meta.title : BRAND_TITLE
   document.title = pageTitle === BRAND_TITLE ? BRAND_TITLE : `${pageTitle} · ${BRAND_TITLE}`

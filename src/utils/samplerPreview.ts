@@ -1,14 +1,44 @@
-// Only accept Blob URLs issued by a live observer, never URLs supplied by a server.
-const owned = new Set<string>()
-export const isSamplerPreview = (url: string) => owned.has(url)
+import { isShmPreviewToken } from './webviewShmProtocol.ts'
 
-export function samplerPreview(path: string, fetchFrame: (url: string, init: RequestInit) => Promise<Response>) {
+export interface SamplerPreviewShmPort {
+  isSupported(): boolean
+  readFrame(path: string, version: string, sessionToken: string | undefined, signal: AbortSignal): Promise<{ token: string } | null>
+  isLiveToken(url: string): boolean
+  dropToken(token: string): void
+  releaseChannel(): Promise<void>
+}
+
+let shmPort: SamplerPreviewShmPort | null = null
+
+export function configureSamplerPreviewShmPort(port: SamplerPreviewShmPort | null): void {
+  shmPort = port
+}
+
+// Only accept Blob URLs or live WebView2 SHM tokens issued by an active observer,
+// never URLs supplied by a server.
+const owned = new Set<string>()
+export const isSamplerPreview = (url: string) => owned.has(url) || Boolean(shmPort?.isLiveToken(url))
+
+export interface SamplerPreviewOptions {
+  sessionToken?: () => string | undefined
+}
+
+export function samplerPreview(
+  path: string,
+  fetchFrame: (url: string, init: RequestInit) => Promise<Response>,
+  options: SamplerPreviewOptions = {},
+) {
   let current = '', version = ''
+  let usedShm = false
   let pending: AbortController | undefined
   function release() {
     if (current) {
-      owned.delete(current)
-      URL.revokeObjectURL(current)
+      if (isShmPreviewToken(current)) {
+        shmPort?.dropToken(current)
+      } else {
+        owned.delete(current)
+        URL.revokeObjectURL(current)
+      }
       current = version = ''
     }
   }
@@ -24,6 +54,18 @@ export function samplerPreview(path: string, fetchFrame: (url: string, init: Req
       signal.addEventListener('abort', abort, { once: true })
       const timer = setTimeout(abort, 1500)
       try {
+        const activeShm = shmPort
+        if (activeShm?.isSupported()) {
+          const shmFrame = await activeShm.readFrame(path, next, options.sessionToken?.(), request.signal)
+          if (shmFrame && !request.signal.aborted) {
+            usedShm = true
+            release()
+            current = progress.previewDataUrl = shmFrame.token
+            version = next
+            return
+          }
+          if (request.signal.aborted) return
+        }
         const response = await fetchFrame(path + '?previewFrame=' + next, {
           signal: request.signal, cache: 'no-store', headers: { Accept: 'image/jpeg' },
         })
@@ -46,6 +88,13 @@ export function samplerPreview(path: string, fetchFrame: (url: string, init: Req
         if (pending === request) pending = undefined
       }
     },
-    close() { pending?.abort(); release() },
+    close() {
+      pending?.abort()
+      release()
+      if (usedShm) {
+        usedShm = false
+        void shmPort?.releaseChannel()
+      }
+    },
   }
 }

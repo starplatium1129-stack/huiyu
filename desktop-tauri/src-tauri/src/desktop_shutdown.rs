@@ -61,6 +61,7 @@ pub fn finished() -> bool {
 }
 
 fn cleanup(app: &AppHandle) {
+    crate::webview_shm::release_all(app);
     close_renderers(app);
     if let Some(supervisor) = app.try_state::<crate::gateway::GatewaySupervisor>() {
         supervisor.stop_sync();

@@ -176,6 +176,43 @@ async fn perform(
         )?;
         return Ok(Json(json!({"job":snapshot})));
     }
+    if action == "catalog-projection-slice" {
+        let name = input["name"]
+            .as_str()
+            .filter(|value| !value.is_empty() && value.len() <= 64)
+            .ok_or_else(|| ApiError::invalid("Missing catalog projection name"))?
+            .to_owned();
+        let config = state.config.clone();
+        let projections = state.catalog_projections.clone();
+        let slice = tokio::task::spawn_blocking(move || {
+            if !config.runtime_root.join("content/catalog.sqlite").is_file()
+                && !config
+                    .runtime_root
+                    .join("content/catalog.identity.json")
+                    .is_file()
+                && !huiyu_core::config::has_catalog_snapshot(
+                    &config.content_root().join("data/catalog"),
+                )
+            {
+                return Ok(None);
+            }
+            projections.snapshot_slice(crate::catalog::Options::from_config(&config), &name)
+        })
+        .await
+        .map_err(|_| ApiError::new(503, "CATALOG_UNAVAILABLE", "内容读取失败"))??;
+        return Ok(Json(match slice {
+            Some(slice) => json!({
+                "eligible": true,
+                "fileName": slice.file_name,
+                "stampHex": slice.stamp_hex,
+                "etag": slice.etag,
+                "archiveLen": slice.archive_len,
+                "payloadOffset": slice.payload_offset,
+                "payloadLen": slice.payload_len,
+            }),
+            None => json!({ "eligible": false }),
+        }));
+    }
     if action == "prepare-candidate" {
         let _operation = state.host.operation.try_lock().map_err(|_| {
             ApiError::new(

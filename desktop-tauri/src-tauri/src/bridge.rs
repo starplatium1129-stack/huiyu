@@ -457,3 +457,50 @@ pub fn open_workspace(app: AppHandle, state: State<AppState>) -> bool {
     };
     app.opener().open_path(root.to_string_lossy().to_string(), None::<&str>).is_ok()
 }
+
+#[tauri::command]
+pub async fn webview_shm_attach(
+    window: tauri::WebviewWindow,
+    channel: String,
+) -> Result<crate::webview_shm::ShmAttachReply, String> {
+    let Some(kind) = crate::webview_shm::ShmChannelKind::parse(&channel) else {
+        return Err("SHM_CHANNEL_INVALID".into());
+    };
+    tauri::async_runtime::spawn_blocking(move || crate::webview_shm::attach(&window, kind))
+        .await
+        .map_err(|_| "SHM_ATTACH_FAILED".to_string())?
+}
+
+#[tauri::command]
+pub fn webview_shm_release(
+    window: tauri::WebviewWindow,
+    channel: Option<String>,
+) -> Result<(), String> {
+    let kind = match channel {
+        Some(name) => Some(
+            crate::webview_shm::ShmChannelKind::parse(&name)
+                .ok_or_else(|| "SHM_CHANNEL_INVALID".to_string())?,
+        ),
+        None => None,
+    };
+    crate::webview_shm::release_channel(window.app_handle(), window.label(), kind);
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn webview_shm_read_catalog(
+    window: tauri::WebviewWindow,
+    name: String,
+) -> Result<crate::webview_shm::ShmFrameReceipt, String> {
+    crate::webview_shm::read_catalog_slice(window, name).await
+}
+
+#[tauri::command]
+pub async fn webview_shm_read_preview(
+    window: tauri::WebviewWindow,
+    path: String,
+    version: String,
+    session_token: Option<String>,
+) -> Result<crate::webview_shm::ShmFrameReceipt, String> {
+    crate::webview_shm::read_preview_frame(window, path, version, session_token).await
+}

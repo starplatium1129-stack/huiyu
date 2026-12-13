@@ -98,7 +98,7 @@
         <GenerationParticles :progress="stageProgress" />
       </div>
     </Transition>
-    <img v-if="shownPreview && !inpaintCompareActive" :src="shownPreview" decoding="async" class="stage-live-preview" alt="" />
+    <SamplerPreviewCanvas v-if="shownPreview && !inpaintCompareActive" :src="shownPreview" />
 
     <!-- Result image -->
     <div v-if="displayResultUrl" class="result-image-wrap archive-canvas" :class="{ 'is-error': failedResultUrl === displayResultUrl }">
@@ -158,6 +158,7 @@ import GenerationParticles from '@/components/visual/GenerationParticles.vue'
 import BorderBeam from '@/components/visual/BorderBeam.vue'
 import DirectorSceneReference from './DirectorSceneReference.vue'
 import DirectorResultTools from './DirectorResultTools.vue'
+import SamplerPreviewCanvas from './SamplerPreviewCanvas.vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { useCanvasClearMotion } from '@/composables/useCanvasMotion'
 import { useArtworkTilt } from '@/composables/useArtworkTilt'
@@ -166,6 +167,7 @@ import { usePressRipple } from '@/composables/usePressRipple'
 import type { GenerationPresentation } from '@/composables/prompt/promptPanelBindings'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import { createDrawingPreviewQueue, DRAWING_RESULT_WAIT_DELAY_MS } from '@/utils/drawingFeedback'
+import { isShmPreviewToken } from '@/utils/webviewShmProtocol'
 import { useInterrogate } from '@/composables/useInterrogate'
 import type { InterrogateResult, InterrogateSubjectMode, InterrogateTarget } from '@/composables/useInterrogate'
 
@@ -236,6 +238,7 @@ const imageRetry = ref(0), retryingResult = ref(false)
 const artPlane = ref<HTMLElement | null>(null), resultImage = ref<HTMLImageElement | null>(null)
 const shownPreview = ref('')
 const previews = createDrawingPreviewQueue(async url => {
+  if (isShmPreviewToken(url)) return
   const image = new Image()
   image.src = url
   await image.decode()

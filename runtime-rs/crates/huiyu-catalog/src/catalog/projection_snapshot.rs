@@ -8,9 +8,17 @@ use std::{
 };
 
 const MAGIC: &[u8; 8] = b"HYPJ0001";
-const HEAD: usize = 80; // aligned start for rkyv data
+pub(super) const HEAD: usize = 80; // aligned start for rkyv data
 const MIN: usize = 64 * 1024;
 const MAX: usize = 16 * 1024 * 1024;
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(super) struct SnapshotDescriptor {
+    pub(super) archive_len: u64,
+    pub(super) payload_offset: u64,
+    pub(super) payload_len: u64,
+    pub(super) stamp: [u8; 32],
+}
 #[derive(Archive, Serialize)]
 struct Projection {
     body: Vec<u8>,
@@ -83,6 +91,14 @@ fn header(stamp: &[u8; 32], data: &[u8]) -> [u8; HEAD] {
     head[48..].copy_from_slice(digest(data).as_bytes());
     head
 }
+fn payload_bounds(archive: &AlignedVec) -> Option<(usize, usize)> {
+    let snapshot = rkyv::access::<ArchivedProjection, Error>(archive).ok()?;
+    let body = snapshot.body.as_slice();
+    let start = (body.as_ptr() as usize).checked_sub(archive.as_ptr() as usize)?;
+    let end = start.checked_add(body.len())?;
+    (end <= archive.len()).then_some((start, end))
+}
+
 fn decode(head: &[u8; HEAD], archive: AlignedVec, stamp: &[u8; 32]) -> Option<Bytes> {
     if &head[..8] != MAGIC
         || &head[16..48] != stamp
@@ -91,13 +107,7 @@ fn decode(head: &[u8; HEAD], archive: AlignedVec, stamp: &[u8; 32]) -> Option<By
     {
         return None;
     }
-    let snapshot = rkyv::access::<ArchivedProjection, Error>(&archive).ok()?;
-    let body = snapshot.body.as_slice();
-    let start = (body.as_ptr() as usize).checked_sub(archive.as_ptr() as usize)?;
-    let end = start.checked_add(body.len())?;
-    if end > archive.len() {
-        return None;
-    }
+    let (start, end) = payload_bounds(&archive)?;
     Some(Bytes::from_owner(OwnedBody {
         archive,
         start,
@@ -127,7 +137,42 @@ pub(super) fn read(database: &Path, name: &str, stamp: &[u8; 32]) -> Option<Byte
     decode(&head, data, stamp)
 }
 
-pub(super) fn write(database: &Path, name: &str, stamp: &[u8; 32], body: &[u8]) -> Option<()> {
+pub(super) fn inspect(database: &Path, name: &str, stamp: &[u8; 32]) -> Option<SnapshotDescriptor> {
+    let path = location(database, name)?;
+    let mut file = File::open(path).ok()?;
+    let mut head = [0; HEAD];
+    if !file.metadata().ok()?.is_file() {
+        return None;
+    }
+    file.read_exact(&mut head).ok()?;
+    if &head[..8] != MAGIC || &head[16..48] != stamp {
+        return None;
+    }
+    let width = usize::try_from(u64::from_le_bytes(head[8..16].try_into().ok()?)).ok()?;
+    if !(MIN..=MAX).contains(&width) || file.metadata().ok()?.len() != (HEAD + width) as u64 {
+        return None;
+    }
+    let mut data = AlignedVec::new();
+    data.resize(width, 0);
+    file.read_exact(&mut data).ok()?;
+    if &head[48..] != digest(&data).as_bytes() {
+        return None;
+    }
+    let (start, end) = payload_bounds(&data)?;
+    Some(SnapshotDescriptor {
+        archive_len: data.len() as u64,
+        payload_offset: start as u64,
+        payload_len: (end - start) as u64,
+        stamp: *stamp,
+    })
+}
+
+pub(super) fn write_described(
+    database: &Path,
+    name: &str,
+    stamp: &[u8; 32],
+    body: &[u8],
+) -> Option<SnapshotDescriptor> {
     if !(MIN..MAX).contains(&body.len()) {
         return None;
     }
@@ -138,6 +183,7 @@ pub(super) fn write(database: &Path, name: &str, stamp: &[u8; 32], body: &[u8]) 
     if archive.len() > MAX {
         return None;
     }
+    let (start, end) = payload_bounds(&archive)?;
     let path = location(database, name)?;
     let parent = path.parent()?;
     fs::create_dir_all(parent).ok()?;
@@ -146,7 +192,16 @@ pub(super) fn write(database: &Path, name: &str, stamp: &[u8; 32], body: &[u8]) 
     temp.write_all(&archive).ok()?;
     let path = location(database, name)?;
     temp.persist(path).ok()?;
-    Some(())
+    Some(SnapshotDescriptor {
+        archive_len: archive.len() as u64,
+        payload_offset: start as u64,
+        payload_len: (end - start) as u64,
+        stamp: *stamp,
+    })
+}
+
+pub(super) fn write(database: &Path, name: &str, stamp: &[u8; 32], body: &[u8]) -> Option<()> {
+    write_described(database, name, stamp, body).map(|_| ())
 }
 
 #[cfg(test)]
@@ -203,6 +258,12 @@ mod tests {
             read(&db, "projected.json", &stamp).unwrap().as_ref(),
             content
         );
+        let desc = inspect(&db, "projected.json", &stamp).unwrap();
+        assert_eq!(desc.payload_len, content.len() as u64);
+        assert_eq!(desc.stamp, stamp);
+        let raw_file = fs::read(location(&db, "projected.json").unwrap()).unwrap();
+        let start = HEAD + desc.payload_offset as usize;
+        assert_eq!(&raw_file[start..start + desc.payload_len as usize], content.as_slice());
         assert!(read(&db, "projected.json", &[2; 32]).is_none());
         assert!(location(&db, "../bad").is_none());
         let path = location(&db, "projected.json").unwrap();

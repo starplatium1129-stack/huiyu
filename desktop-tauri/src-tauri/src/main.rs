@@ -39,6 +39,7 @@ mod resource_assistant;
 mod desktop_shell;
 mod desktop_shutdown;
 mod webview_memory;
+mod webview_shm;
 
 use crate::mutex::RecoverMutex;
 use std::sync::atomic::Ordering;
@@ -164,6 +165,10 @@ fn main() {
             window_presentation::window_zoom_get,
             window_presentation::window_zoom_set,
             bridge::open_workspace,
+            bridge::webview_shm_attach,
+            bridge::webview_shm_release,
+            bridge::webview_shm_read_catalog,
+            bridge::webview_shm_read_preview,
             save_image::save_image,
             portable_backup::workspace_portable_backup,
             updater_cmd::desktop_update_check,
@@ -214,6 +219,7 @@ fn main() {
             let host = maintenance::MaintenanceHost::new(paths.config_root.clone(), app.config().identifier.clone(), ui_entry::isolated_profile().is_none()).map_err(std::io::Error::other)?;
             let state = AppState::new(paths);
             app.manage(state);
+            app.manage(webview_shm::WebViewShmRegistry::default());
             app.manage(window_persistence::WindowStateWriter::new());
             let state = app.state::<AppState>();
             live2d_process::initialize(crate::mutex::RecoverMutex::recover_lock(&state.preferences).isolated_live2d_renderer);
@@ -400,6 +406,9 @@ fn main() {
                         api.prevent_close();
                         main_shared::hide_companion_chat(app_handle);
                     }
+                }
+                tauri::WindowEvent::Destroyed => {
+                    webview_shm::release_channel(app_handle, &label, None);
                 }
                 _ => {}
             },

@@ -19,10 +19,21 @@ pub struct Projection {
     pub tag: String,
 }
 
+#[derive(Clone, Debug)]
+pub struct SnapshotSlice {
+    pub file_name: String,
+    pub stamp_hex: String,
+    pub etag: String,
+    pub archive_len: u64,
+    pub payload_offset: u64,
+    pub payload_len: u64,
+}
+
 struct Encoded {
     identities: HashMap<String, Identity>,
     observations: HashMap<String, Observation>,
     entries: lru::LruCache<(String, bool), Projection>,
+    snapshots: HashMap<String, SnapshotSlice>,
     bytes: usize,
 }
 impl Default for Encoded {
@@ -32,6 +43,7 @@ impl Default for Encoded {
             observations: HashMap::new(),
             // File names are allowlisted. The byte budget below bounds the bodies.
             entries: lru::LruCache::unbounded(),
+            snapshots: HashMap::new(),
             bytes: 0,
         }
     }
@@ -45,7 +57,13 @@ impl Encoded {
                     self.bytes -= previous.bytes.len();
                 }
             }
+            self.snapshots.remove(name);
             self.identities.insert(name.into(), identity.clone());
+        }
+    }
+    fn publish_snapshot(&mut self, identity: &Identity, name: &str, slice: &SnapshotSlice) {
+        if self.identities.get(name) == Some(identity) {
+            self.snapshots.insert(name.into(), slice.clone());
         }
     }
     fn publish(&mut self, identity: &Identity, key: (String, bool), projection: &Projection) {
@@ -191,6 +209,103 @@ impl ProjectionCache {
                 .unwrap()
                 .publish(&identity, key, &projection);
             return Ok(Some(projection));
+        }
+    }
+
+    pub fn snapshot_slice(&self, options: Options, name: &str) -> Result<Option<SnapshotSlice>> {
+        if !views::projected_file(name) {
+            return Ok(None);
+        }
+        let flight = self
+            .flights
+            .lock()
+            .unwrap()
+            .entry(name.into())
+            .or_default()
+            .clone();
+        let mut guard = flight.try_lock().ok();
+        let cold_follower =
+            guard.is_none() && !self.encoded.lock().unwrap().snapshots.contains_key(name);
+        if cold_follower {
+            guard = Some(flight.lock().unwrap());
+        }
+        enum SliceRead {
+            Hit(SnapshotSlice),
+            Wait,
+            Unavailable,
+            Persist(Identity, Vec<u8>),
+            Ready(Identity, projection_snapshot::SnapshotDescriptor),
+        }
+        loop {
+            let read = self.reader.with(options.clone(), |catalog, file, observed| {
+                {
+                    let cache = self.encoded.lock().unwrap();
+                    if cache.observations.get(name) == Some(&observed)
+                        && let Some(slice) = cache.snapshots.get(name)
+                    {
+                        return Ok(SliceRead::Hit(slice.clone()));
+                    }
+                }
+                let transaction = catalog.connection.unchecked_transaction()?;
+                let identity = (file.clone(), catalog.projection_stamp(name)?);
+                {
+                    let mut cache = self.encoded.lock().unwrap();
+                    cache.select(name, &identity, observed);
+                    if let Some(slice) = cache.snapshots.get(name) {
+                        return Ok(SliceRead::Hit(slice.clone()));
+                    }
+                }
+                if guard.is_none() {
+                    return Ok(SliceRead::Wait);
+                }
+                let stamp = projection_snapshot::identity(&identity.0, &identity.1);
+                if let Some(desc) = projection_snapshot::inspect(&options.database, name, &stamp) {
+                    transaction.commit()?;
+                    return Ok(SliceRead::Ready(identity, desc));
+                }
+                let Some(raw) = catalog.projection_bytes(name)? else {
+                    return Ok(SliceRead::Unavailable);
+                };
+                transaction.commit()?;
+                Ok(SliceRead::Persist(identity, raw))
+            })?;
+            let (identity, desc) = match read {
+                SliceRead::Hit(slice) => return Ok(Some(slice)),
+                SliceRead::Unavailable => return Ok(None),
+                SliceRead::Wait => {
+                    guard = Some(flight.lock().unwrap());
+                    continue;
+                }
+                SliceRead::Ready(identity, desc) => (identity, desc),
+                SliceRead::Persist(identity, raw) => {
+                    let stamp = projection_snapshot::identity(&identity.0, &identity.1);
+                    let Some(desc) =
+                        projection_snapshot::write_described(&options.database, name, &stamp, &raw)
+                    else {
+                        return Ok(None);
+                    };
+                    (identity, desc)
+                }
+            };
+            let etag_seed = format!(
+                "{:?}/{}/{}",
+                identity,
+                self.encoder.get_or_init(uuid::Uuid::new_v4),
+                name
+            );
+            let slice = SnapshotSlice {
+                file_name: format!("{name}.rkyv"),
+                stamp_hex: hex::encode(desc.stamp),
+                etag: hex::encode(Sha256::digest(etag_seed.as_bytes())),
+                archive_len: desc.archive_len,
+                payload_offset: desc.payload_offset,
+                payload_len: desc.payload_len,
+            };
+            self.encoded
+                .lock()
+                .unwrap()
+                .publish_snapshot(&identity, name, &slice);
+            return Ok(Some(slice));
         }
     }
 }

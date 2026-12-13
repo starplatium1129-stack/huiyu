@@ -30,7 +30,7 @@ use std::path::{Path, PathBuf};
 
 pub use facet_cache::FacetCache;
 pub use import::{ImportSnapshot, Policy as ImportPolicy};
-pub use projection_cache::{Projection, ProjectionCache};
+pub use projection_cache::{Projection, ProjectionCache, SnapshotSlice};
 pub use prompt_guard::policy as prompt_policy;
 pub use query::{Page, Query};
 pub use readers::Reader;
