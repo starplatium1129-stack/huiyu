@@ -32,10 +32,12 @@ namespace Huiyu.Installer {
       "Engine/huiyu-runtime.exe", "Engine/rust-runtime-build.json", "Engine/native-dependencies.windows-x64.json",
       "Resources/remote-scene-recipes.sqlite", "Resources/resource-layers.json",
       "Extensions/python-extension.json", "Extensions/qq-extension.json", "Extensions/live2d-extension.json", "Extensions/sdcpp-accelerators.json",
+      "Extensions/native-runners.json", "Extensions/h3-native-runtime.json",
       "Bin/huiyu-cli.exe", "Bin/huiyu-mcp.exe", "Bin/cli-anything-huiyu.exe", "System/Installer/ResourceCleanup.exe",
       "gateway/huiyu-runtime.exe", "gateway/installer-resource-cleanup.exe", "gateway/rust-runtime-build.json",
       "gateway/native-dependencies.windows-x64.json", "gateway/remote-scene-recipes.sqlite", "gateway/resource-layers.json",
-      "gateway/python-extension.json", "gateway/qq-extension.json", "gateway/live2d-extension.json", "gateway/sdcpp-accelerators.json"
+      "gateway/python-extension.json", "gateway/qq-extension.json", "gateway/live2d-extension.json", "gateway/sdcpp-accelerators.json",
+      "gateway/native-runners.json", "gateway/h3-native-runtime.json"
     }, StringComparer.OrdinalIgnoreCase);
     static readonly HashSet<string> ManagedDirectories = new HashSet<string>(
       new [] { "assets", "data", "dist", "docs", "tools", "scripts", "native", "native-licenses" }, StringComparer.OrdinalIgnoreCase);
