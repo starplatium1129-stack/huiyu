@@ -28,7 +28,7 @@
     "typecheck:browser-tools": "node scripts/build-node.mts --project browser --check",
     "design:lint": "designmd lint DESIGN.md",
     "build:runtime": "node scripts/build-node.mts",
-    "typecheck": "npm run typecheck:app && npm run typecheck:node && npm run typecheck:browser-tools",
+    "typecheck": "node scripts/typecheck.mts",
     "backup:git": "node scripts/maintenance/git-bundle-backup.ts",
     "prerelease:desktop": "npm run build:runtime",
     "release:desktop": "node scripts/maintenance/release-desktop-update.ts",

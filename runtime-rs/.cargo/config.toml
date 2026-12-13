@@ -1,0 +1,4 @@
+# rustc adds the active toolchain's bin directory to the linker search path.
+# Optional compiler cache: set RUSTC_WRAPPER=sccache after installing sccache.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"
