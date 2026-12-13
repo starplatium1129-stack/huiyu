@@ -1,5 +1,15 @@
 use super::*;
-use crate::processes::Processes;
+use huiyu_core::processes::Processes;
+use huiyu_storage::storage::Storage;
+use std::borrow::Cow;
+use serde::{Deserialize, Serialize};
+use tokio_util::sync::CancellationToken;
+
+pub trait GatewayHost: Sync {
+    fn worker(&self) -> GatewayResult<(PathBuf, PathBuf)>;
+    fn report(&self, storage: &Storage, bot_id: &str, phase: &'static str, detail: Option<&'static str>);
+    fn can_pair(&self, storage: &Storage, bot_id: &str, kind: QqPairKind, code: &str) -> bool;
+}
 use std::{
     path::{Path, PathBuf},
     process::Stdio,
@@ -14,7 +24,7 @@ const FRAME_LIMIT: u64 = 1024 * 1024;
 const IDLE_WATCHDOG: Duration = Duration::from_secs(150);
 const RECONNECT_DEADLINE: Duration = Duration::from_secs(75);
 const WORKER_ERROR: &str = "QQ SDK 连接进程已退出，正在重试";
-const WORKER_UNAVAILABLE: &str = "QQ SDK 运行文件缺失或无法启动";
+pub const WORKER_UNAVAILABLE: &str = "QQ SDK 运行文件缺失或无法启动";
 const PIPE_WRITE_ERROR: &str = "无法向 QQ SDK 发送启动参数";
 const PIPE_READ_ERROR: &str = "无法读取 QQ SDK 事件";
 const PIPE_FRAME_ERROR: &str = "QQ SDK 事件格式无效";
@@ -27,7 +37,7 @@ struct Session {
 }
 
 #[derive(Default)]
-pub(super) struct Resume {
+pub struct Resume {
     session: Option<Session>,
     bot_id: Option<String>,
     pub connected: bool,
@@ -58,8 +68,8 @@ enum Event {
 }
 
 #[allow(clippy::too_many_arguments)]
-pub(super) async fn connect(
-    app: &AppState,
+pub async fn connect(
+    app: &impl GatewayHost,
     storage: &Storage,
     bot_id: &str,
     api: &Api,
@@ -68,20 +78,7 @@ pub(super) async fn connect(
     processes: &Arc<Processes>,
     cancel: &CancellationToken,
 ) -> GatewayResult<()> {
-    let (node, script) = if app.config.is_packaged() {
-        crate::qq_extension::resolve(&app.config.app_root, &app.config.ai_workspace_root)
-            .ok_or(crate::qq_extension::GUIDANCE)?
-    } else {
-        (
-            PathBuf::from("node"),
-            app.config
-                .app_root
-                .join("scripts/maintenance/qq-sdk-worker.mjs"),
-        )
-    };
-    if !script.is_file() || (app.config.is_packaged() && !node.is_file()) {
-        return Err(WORKER_UNAVAILABLE);
-    }
+    let (node, script) = app.worker()?;
     let directory = script.parent().ok_or(WORKER_UNAVAILABLE)?;
     let filename = script.file_name().ok_or(WORKER_UNAVAILABLE)?;
     let mut command = Command::new(node);
@@ -151,7 +148,7 @@ pub(super) async fn connect(
     drop(input);
     if process.stop().await.is_err() {
         let detail = "QQ SDK 进程退出未确认，请重启绘遇后再试";
-        app.channels.report(storage, bot_id, "error", Some(detail));
+        app.report(storage, bot_id, "error", Some(detail));
         cancel.cancel();
         return Err(detail);
     }
@@ -173,7 +170,7 @@ fn node_directory(directory: &Path) -> Cow<'_, Path> {
 }
 
 async fn follow(
-    app: &AppState,
+    app: &impl GatewayHost,
     storage: &Storage,
     bot_id: &str,
     api: &Api,
@@ -219,7 +216,7 @@ async fn follow(
                     eprintln!("QQ WebSocket 断开（{bot_id}，code={code}），等待自动重连");
                 }
                 startup = Some(Instant::now() + RECONNECT_DEADLINE);
-                app.channels
+                app
                     .report(storage, bot_id, "connecting", Some(disconnect_detail(code)));
                 continue;
             }
@@ -237,7 +234,7 @@ async fn follow(
                     inboxes,
                     api,
                     |kind, code| {
-                        app.channels.pair_code(storage, bot_id, kind).0.as_deref() == Some(code)
+                        app.can_pair(storage, bot_id, kind, code)
                     },
                 )?;
                 if let Some(session) = &mut resume.session
@@ -249,7 +246,7 @@ async fn follow(
             }
         }
         startup = None;
-        app.channels.report(storage, bot_id, "online", None);
+        app.report(storage, bot_id, "online", None);
         if !resume.connected {
             resume.connected = true;
             eprintln!("QQ WebSocket 已连接（{bot_id}，腾讯 SDK）");

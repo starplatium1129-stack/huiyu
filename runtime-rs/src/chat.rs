@@ -3,7 +3,7 @@ use huiyu_chat::chat::{Client, Error, Result, compatible, local_persona, persona
 mod card_library;
 mod completion;
 mod channel_turn;
-pub(crate) use huiyu_chat::chat::channel::{
+pub(crate) use huiyu_channels::channel::{
     ChannelOwnerBond, ChannelProvider, ChannelReply, ChannelTool, ChannelTurnOptions,
 };
 pub(crate) mod muse;

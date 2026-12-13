@@ -280,15 +280,6 @@ pub(super) mod ingest {
 
     const GROUP_MEMBER_LIMIT: usize = 512;
 
-    impl Message {
-        fn muse_filtered(&self, reason: &str) {
-            eprintln!(
-                "QQ Muse stage=filtered msg={} reason={reason}",
-                message_tag(&self.id)
-            );
-        }
-    }
-
     impl Mailbox {
         fn remember_group_member(&self, entry: &Entry) {
             let mut members = self.group_members.lock().unwrap();

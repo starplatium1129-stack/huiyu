@@ -1,4 +1,5 @@
 use super::*;
+use std::borrow::Cow;
 use regex::Regex;
 use std::sync::LazyLock;
 
@@ -20,7 +21,7 @@ impl Message {
         }
     }
 
-    pub(super) fn parse(
+    pub fn parse(
         kind: &str,
         data: &Value,
         bot_id: Option<&str>,
@@ -160,14 +161,14 @@ impl Message {
         })
     }
 
-    pub(super) fn destination(&self) -> Destination<'_> {
+    pub fn destination(&self) -> Destination<'_> {
         Destination {
             scope: self.scope,
             id: &self.target,
         }
     }
 
-    pub(super) fn pairing_request(&self) -> Option<(QqPairKind, &str)> {
+    pub fn pairing_request(&self) -> Option<(QqPairKind, &str)> {
         let (verb, code) = self.text.split_once(char::is_whitespace).unwrap_or((&self.text, ""));
         let kind = match verb {
             "/绑定" => QqPairKind::Owner,
@@ -256,18 +257,18 @@ fn mention_ids(mention: &Value) -> impl Iterator<Item = &str> {
         .filter_map(open_id)
 }
 
-pub(super) fn event_message_id(data: &Value) -> Option<&str> {
+pub fn event_message_id(data: &Value) -> Option<&str> {
     data["id"]
         .as_str()
         .map(str::trim)
         .filter(|id| !id.is_empty() && id.len() <= 512)
 }
 
-pub(super) fn muse_sender_id(conversation: &str, member: &str) -> String {
+pub fn muse_sender_id(conversation: &str, member: &str) -> String {
     crate::storage::json_fingerprint(&json!([conversation, member]))
 }
 
-pub(super) fn open_id(value: &Value) -> Option<&str> {
+pub fn open_id(value: &Value) -> Option<&str> {
     value.as_str().filter(|value| {
         (1..=128).contains(&value.len())
             && value

@@ -1,7 +1,7 @@
 mod configuration;
 mod conversation;
 mod qq;
-mod types;
+use huiyu_channels::{secret, state_files, types};
 pub(crate) use configuration::configure;
 pub(crate) mod wechat;
 pub(crate) use qq::muse::router as muse_qq_router;
@@ -31,11 +31,7 @@ use pairing::{is_current, pair};
 use state_files::{read, read_bot, read_bot_by_app_id, read_bots, state_path, write, write_bots};
 use types::*;
 
-fn message_tag(id: &str) -> String {
-    let mut digest = crate::storage::json_fingerprint(&json!(id));
-    digest.truncate(12);
-    digest
-}
+use huiyu_channels::qq::message_tag;
 
 #[derive(Default)]
 pub(crate) struct Channels {
@@ -219,34 +215,6 @@ fn principal(app: &AppState) -> Option<String> {
         .map(|id| format!("desktop:{id}"))
 }
 
-mod secret {
-    use crate::error::{ApiError, Result};
-    use base64::{Engine, engine::general_purpose::STANDARD};
-
-    pub(super) fn seal(value: &str) -> Result<String> {
-        transform(value.as_bytes(), true).map(|bytes| STANDARD.encode(bytes))
-    }
-
-    pub(super) fn open(value: &str) -> Result<String> {
-        let encrypted = STANDARD.decode(value).map_err(|_| failure())?;
-        String::from_utf8(transform(&encrypted, false)?).map_err(|_| failure())
-    }
-
-    fn failure() -> ApiError {
-        ApiError::new(503, "CHANNEL_CREDENTIAL", "Windows 无法读写本机机器人凭据")
-    }
-
-    #[cfg(windows)]
-    fn transform(bytes: &[u8], encrypt: bool) -> Result<Vec<u8>> {
-        crate::security::dpapi_transform(bytes, encrypt).map_err(|()| failure())
-    }
-
-    #[cfg(not(windows))]
-    fn transform(_: &[u8], _: bool) -> Result<Vec<u8>> {
-        Err(failure())
-    }
-}
-
 mod media {
     use crate::{
         error::{ApiError, Result},
@@ -404,113 +372,8 @@ mod pairing {
     }
 }
 
-mod state_files {
-    use super::{ApiError, AppState, Result, Settings, Storage};
-    use serde::{Deserialize, Serialize, de::DeserializeOwned};
-    use serde_json::{Value, json};
-    use std::path::{Path, PathBuf};
-    use tokio::io::AsyncWriteExt;
-
-    #[derive(Default, Clone, Serialize, Deserialize)]
-    #[serde(rename_all = "camelCase")]
-    struct BotStore {
-        #[serde(default)]
-        bots: Vec<Settings>,
-    }
-
-    fn settings_path(app: &AppState, storage: &Storage, principal: &str) -> PathBuf {
-        state_path(app, storage, principal, &json!(["qq", "settings"]))
-    }
-
-    fn bots_path(app: &AppState, storage: &Storage, principal: &str) -> PathBuf {
-        state_path(app, storage, principal, &json!(["qq", "bots"]))
-    }
-
-    pub(super) async fn read_bots(
-        app: &AppState,
-        storage: &Storage,
-        principal: &str,
-    ) -> Result<Vec<Settings>> {
-        if let Some(store) = read::<BotStore>(&bots_path(app, storage, principal)).await? {
-            return Ok(store.bots);
-        }
-        if let Some(legacy) = read::<Settings>(&settings_path(app, storage, principal)).await? {
-            return Ok(vec![legacy]);
-        }
-        Ok(Vec::new())
-    }
-
-    pub(super) async fn write_bots(
-        app: &AppState,
-        storage: &Storage,
-        principal: &str,
-        bots: &[Settings],
-    ) -> Result<()> {
-        write(
-            &bots_path(app, storage, principal),
-            &BotStore {
-                bots: bots.to_vec(),
-            },
-        )
-        .await
-    }
-
-    pub(super) async fn read_bot(
-        app: &AppState,
-        storage: &Storage,
-        principal: &str,
-        bot_id: &str,
-    ) -> Result<Option<Settings>> {
-        Ok(read_bots(app, storage, principal)
-            .await?
-            .into_iter()
-            .find(|bot| bot.id == bot_id))
-    }
-
-    pub(super) async fn read_bot_by_app_id(
-        app: &AppState,
-        storage: &Storage,
-        principal: &str,
-        app_id: &str,
-    ) -> Result<Option<Settings>> {
-        Ok(read_bots(app, storage, principal)
-            .await?
-            .into_iter()
-            .find(|bot| bot.app_id == app_id))
-    }
-
-    pub(super) fn state_path(
-        app: &AppState,
-        storage: &Storage,
-        principal: &str,
-        slot: &Value,
-    ) -> PathBuf {
-        let key = crate::storage::json_fingerprint(&json!([storage.workspace_id(), principal, slot]));
-        app.config
-            .runtime_root
-            .join("state/companion-channels")
-            .join(format!("{key}.json"))
-    }
-
-    pub(super) async fn read<T: DeserializeOwned>(file: &Path) -> Result<Option<T>> {
-        match tokio::fs::read(file).await {
-            Ok(data) => serde_json::from_slice(&data)
-                .map(Some)
-                .map_err(|_| ApiError::invalid("本机消息连接记录无法读取")),
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
-            Err(error) => Err(error.into()),
-        }
-    }
-
-    pub(super) async fn write<T: Serialize>(file: &Path, value: &T) -> Result<()> {
-        let parent = file.parent().expect("channel state directory");
-        tokio::fs::create_dir_all(parent).await?;
-        let (output, pending) = tempfile::NamedTempFile::new_in(parent)?.into_parts();
-        let mut output = tokio::fs::File::from_std(output);
-        output.write_all(&serde_json::to_vec(value)?).await?;
-        output.sync_all().await?;
-        drop(output);
-        pending.persist(file).map_err(|error| error.error)?;
-        Ok(())
+impl state_files::ChannelRoot for AppState {
+    fn runtime_root(&self) -> &Path {
+        &self.config.runtime_root
     }
 }

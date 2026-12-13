@@ -1,11 +1,11 @@
 use super::*;
 
-pub(in crate::companion_channels) fn group_conversation_id(account: &str, group: &str) -> String {
+pub fn group_conversation_id(account: &str, group: &str) -> String {
     crate::storage::json_fingerprint(&json!([account, group]))
 }
 
 impl Api {
-    pub(super) fn conversation_id(&self, scope: QqScope, id: &str) -> String {
+    pub fn conversation_id(&self, scope: QqScope, id: &str) -> String {
         // Keep existing group conversation IDs across upgrades.
         let identity = match scope {
             QqScope::Group => return group_conversation_id(&self.app_id, id),
@@ -14,7 +14,7 @@ impl Api {
         crate::storage::json_fingerprint(&identity)
     }
 
-    pub(super) async fn token(&self) -> Result<String> {
+    pub async fn token(&self) -> Result<String> {
         let mut cached = self.token.lock().await;
         if let Some((token, expiry)) = &*cached
             && *expiry > Instant::now()
@@ -56,7 +56,7 @@ impl Api {
         Ok(token.into())
     }
 
-    pub(super) async fn authenticated(
+    pub async fn authenticated(
         &self,
         mut request: reqwest::RequestBuilder,
     ) -> Result<Value> {
@@ -86,18 +86,18 @@ impl Api {
         }
     }
 
-    pub(super) async fn post(&self, path: &str, body: Value) -> Result<Value> {
+    pub async fn post(&self, path: &str, body: Value) -> Result<Value> {
         self.authenticated(self.client.current().post(format!("{API}{path}")).json(&body))
             .await
     }
 
-    pub(super) async fn text(&self, target: Destination<'_>, id: &str, text: &str) -> Result<()> {
+    pub async fn text(&self, target: Destination<'_>, id: &str, text: &str) -> Result<()> {
         let text: String = text.chars().take(1600).collect();
         self.send(target, id, 1, json!({"msg_type":0,"content":text}))
             .await
     }
 
-    pub(super) async fn send(
+    pub async fn send(
         &self,
         target: Destination<'_>,
         id: &str,
@@ -109,7 +109,7 @@ impl Api {
         self.send_message(target, body, Some(id)).await
     }
 
-    pub(super) async fn proactive(&self, target: Destination<'_>, mut body: Value) -> Result<()> {
+    pub async fn proactive(&self, target: Destination<'_>, mut body: Value) -> Result<()> {
         let fields = body
             .as_object_mut()
             .ok_or_else(|| ApiError::invalid("QQ 主动消息格式不正确").not_accepted())?;
@@ -157,7 +157,7 @@ impl Api {
         }
     }
 
-    pub(super) async fn upload_media(
+    pub async fn upload_media(
         &self,
         target: Destination<'_>,
         kind: MediaKind,

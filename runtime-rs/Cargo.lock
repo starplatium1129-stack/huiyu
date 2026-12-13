@@ -1423,6 +1423,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "huiyu-channels"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "chrono",
+ "futures-util",
+ "hex",
+ "hmac",
+ "huiyu-core",
+ "huiyu-storage",
+ "regex",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "url",
+]
+
+[[package]]
 name = "huiyu-chat"
 version = "0.1.0"
 dependencies = [
@@ -1589,6 +1611,7 @@ dependencies = [
  "hmac",
  "http-body",
  "huiyu-catalog",
+ "huiyu-channels",
  "huiyu-chat",
  "huiyu-core",
  "huiyu-inference",

@@ -9,7 +9,6 @@ pub mod settings;
 pub mod stream;
 pub mod transport;
 pub mod validation;
-pub mod channel;
 
 use axum::{Json, http::StatusCode, response::{IntoResponse, Response}};
 use serde::Serialize;

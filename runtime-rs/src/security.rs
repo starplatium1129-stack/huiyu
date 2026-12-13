@@ -190,6 +190,3 @@ fn local_document_navigation(
     projected.remove("sec-fetch-site");
     is_direct_local(&projected, peer)
 }
-
-#[cfg(windows)]
-pub(crate) use huiyu_core::dpapi::dpapi_transform;

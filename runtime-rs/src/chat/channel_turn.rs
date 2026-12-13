@@ -2,7 +2,7 @@ use super::*;
 use crate::error::{ApiError, Result as ApiResult};
 use tokio_util::sync::CancellationToken;
 
-use huiyu_chat::chat::channel::*;
+use huiyu_channels::channel::*;
 
 impl ChatService {
     pub(crate) async fn channel_turn(
