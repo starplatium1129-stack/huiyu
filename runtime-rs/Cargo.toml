@@ -9,6 +9,7 @@ license = "AGPL-3.0-or-later"
 
 [workspace]
 members = [
+    "crates/huiyu-inference",
     "crates/huiyu-media",
     "crates/huiyu-core",
     "crates/huiyu-storage",
@@ -25,6 +26,7 @@ publish = false
 license = "AGPL-3.0-or-later"
 
 [workspace.dependencies]
+huiyu-inference = { path = "crates/huiyu-inference" }
 huiyu-media = { path = "crates/huiyu-media" }
 huiyu-core = { path = "crates/huiyu-core" }
 huiyu-storage = { path = "crates/huiyu-storage" }
@@ -82,6 +84,7 @@ sevenz-rust2 = "0.25"
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Networking_WinHttp", "Win32_Security_Cryptography", "Win32_System_Memory", "Win32_System_Pipes", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 [dependencies]
+huiyu-inference.workspace = true
 huiyu-media.workspace = true
 huiyu-core.workspace = true
 huiyu-storage.workspace = true

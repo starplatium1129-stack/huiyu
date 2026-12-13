@@ -1455,6 +1455,51 @@ dependencies = [
 ]
 
 [[package]]
+name = "huiyu-inference"
+version = "0.1.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "base64 0.22.1",
+ "blake3",
+ "brotli 8.0.4",
+ "flate2",
+ "futures-util",
+ "half",
+ "hex",
+ "hmac",
+ "http-body",
+ "huiyu-catalog",
+ "huiyu-core",
+ "huiyu-media",
+ "huiyu-resources",
+ "huiyu-storage",
+ "image",
+ "libc",
+ "libloading",
+ "memmap2",
+ "ort",
+ "percent-encoding",
+ "png",
+ "rayon",
+ "regex",
+ "reqwest 0.13.5",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-tungstenite",
+ "tokio-util",
+ "unicode-normalization",
+ "url",
+ "uuid",
+ "windows",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "huiyu-media"
 version = "0.1.0"
 dependencies = [
@@ -1517,6 +1562,7 @@ dependencies = [
  "http-body",
  "huiyu-catalog",
  "huiyu-core",
+ "huiyu-inference",
  "huiyu-media",
  "huiyu-resources",
  "huiyu-storage",

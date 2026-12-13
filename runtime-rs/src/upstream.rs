@@ -1,8 +1,4 @@
-mod client;
-mod health;
-pub(crate) use health::HealthProbes;
-pub mod progress;
-
+pub(crate) use huiyu_inference::upstream::*;
 use crate::AppState;
 use axum::{
     Json, Router,
@@ -12,9 +8,6 @@ use axum::{
     routing::any,
 };
 use serde_json::json;
-
-pub(crate) use client::diagnostic_message;
-pub use client::{LocalUpstream, local_url};
 
 // Older clients receive empty model catalogs and checkpoint settings at these paths.
 pub(crate) const READ_PATHS: &[&str] = &[

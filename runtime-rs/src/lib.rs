@@ -10,22 +10,22 @@ mod control;
 mod desktop_tools;
 mod engine_manifest;
 use huiyu_media::execution;
-mod fast_trust;
+use huiyu_inference::fast_trust;
 mod fixture;
 pub use huiyu_media::frame_operator;
-mod generation;
+use huiyu_inference::generation;
 mod guest_share;
 mod host;
 mod images;
 mod interrogate;
 mod maintenance;
-mod native_python;
-mod native_runners;
-mod onnx_runtime;
-mod python_extension;
+use huiyu_inference::native_python;
+use huiyu_inference::native_runners;
+use huiyu_inference::onnx_runtime;
+use huiyu_inference::python_extension;
 mod qq_extension;
 mod reference;
-mod sd_cpp_distribution;
+use huiyu_inference::sd_cpp_distribution;
 mod remote_content;
 mod security;
 mod speech_input;
@@ -147,7 +147,7 @@ pub(crate) fn router(state: AppState) -> Router {
         router = router.merge(voice::router(service.clone()));
     }
     if let Some(service) = &state.generation {
-        router = router.merge(generation::router(service.clone()));
+        router = router.merge(generation::router(service.clone(), state.host.clone()));
     }
     if let Some(service) = &state.live2d {
         router = router.merge(live2d::router(service.clone()).with_state(()));
