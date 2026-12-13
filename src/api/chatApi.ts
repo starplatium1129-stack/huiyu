@@ -183,7 +183,7 @@ export const chatApi: ChatApi = {
   getStrataStatus(options = {}) {
     const query = options.profile ? `?profile=${encodeURIComponent(options.profile)}` : ''
     return apiClient.request<StrataStatus>(`/api/chat/strata/status${query}`, {
-      cache: 'no-store', signal: options.signal, timeoutMs: CHAT_API_TIMEOUTS.status,
+      cache: 'no-store', signal: options.signal, timeoutMs: CHAT_API_TIMEOUTS.status, readOnly: true,
       validate: isStrataStatus,
     })
   },
@@ -238,7 +238,7 @@ export const chatApi: ChatApi = {
       cache: 'no-store', signal: options.signal, timeoutMs: CHAT_API_TIMEOUTS.host,
       // 准静态配置：30s 内存 TTL 去抖（2026-08-28 审计 P1-8）。
       // saveHostConfig/clearHostConfig 成功后由 client 失效同 URL 缓存。
-      cacheTtlMs: 30_000,
+      cacheTtlMs: 30_000, readOnly: true,
       validate: isHostConfig,
     })
   },

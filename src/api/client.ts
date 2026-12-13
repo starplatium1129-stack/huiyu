@@ -129,6 +129,8 @@ interface ApiRequestOptions extends Omit<RequestInit, 'body' | 'signal'> {
   validate?: (value: ApiResponseObject) => boolean
   /** 只有显式指定 TTL 的 GET 才缓存，写入成功即作废同 URL 缓存。 */
   cacheTtlMs?: number
+  /** GET 只读消费。校验器和调用方共享深冻结的 JSON，需要修改时请保持默认值。 */
+  readOnly?: boolean
   /** 内存缓存策略，见 ApiCachePolicy。非 GET 或带 body 的请求固定等价于 `bypass`。 */
   cachePolicy?: ApiCachePolicy
   /** Fetch Priority hint; progressive enhancement ignored by older browsers. */
@@ -145,9 +147,23 @@ const defaultFetch: FetchImplementation = (input, init) => globalThis.fetch(inpu
 
 const GET_METHOD = 'GET'
 
-/** 缓存和共享传输保留原始 JSON，各消费者独立复制并校验。 */
+// JSON.parse 的结果无环。首次只读消费时冻结，避免深层 JSON 递归溢出。
+function sharedJson(root: ApiResponseObject): ApiResponseObject {
+  if (Object.isFrozen(root)) return root
+  const pending: object[] = [root]
+  while (pending.length) {
+    const node = pending.pop()!
+    for (const child of Object.values(node)) {
+      if (child !== null && typeof child === 'object') pending.push(child)
+    }
+    Object.freeze(node)
+  }
+  return root
+}
+
+/** 缓存和共享传输保留原始 JSON，各消费者独立校验。 */
 interface TransportedResponse {
-  /** 传输层解析结果：内存中唯一副本，只用于缓存与共享，不直接交给消费者。 */
+  /** 传输层解析结果：内存中唯一副本，只读共享或复制后交给消费者。 */
   value: ApiResponseObject
   status: number
 }
@@ -245,7 +261,7 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
     async request<T extends object>(url: string, options: ApiRequestOptions = {}): Promise<T> {
       const {
         body, signal: callerSignal, timeoutMs: requestedTimeout, cacheTtlMs: _cacheTtlMs,
-        cachePolicy: requestedCachePolicy, validate,
+        cachePolicy: requestedCachePolicy, validate, readOnly,
         ...requestInit
       } = options
       if (callerSignal?.aborted) throw transportError('aborted')
@@ -255,7 +271,8 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
       const method = (requestInit.method ?? GET_METHOD).toUpperCase()
       const isCacheableGet = method === GET_METHOD && !hasBody
       function consume(result: TransportedResponse, isolate = true): T {
-        const value = isolate ? structuredClone(result.value) : result.value
+        const value = readOnly && isCacheableGet ? sharedJson(result.value)
+          : isolate ? structuredClone(result.value) : result.value
         return applyResponseContract<T>(value, result.status, validate)
       }
 
@@ -269,7 +286,7 @@ function createApiClient(fetchImplementation: FetchImplementation = defaultFetch
       if (joinsInflight) {
         const cached = responseCache.get(url)
         if (cached && cached.expiresAt > Date.now()) {
-          // 缓存命中同样要过本调用的校验，且返回独立副本
+          // 缓存命中同样要过本调用的校验
           return consume(cached)
         }
         if (cached) responseCache.delete(url)
