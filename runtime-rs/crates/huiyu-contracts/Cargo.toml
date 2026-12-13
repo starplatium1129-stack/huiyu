@@ -1,0 +1,11 @@
+[package]
+name = "huiyu-contracts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+syn = { version = "3", features = ["full"] }
+serde_derive_internals = "=0.30.0"

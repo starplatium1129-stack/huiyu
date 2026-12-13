@@ -26,7 +26,9 @@ async function main(): Promise<void> {
   const action = process.argv[2];
   if (process.argv.includes('--help')) {
     if(action==='recover') console.log('run-rust-runtime recover --root <absolute project> --runtime-root <absolute runtime> [--showcase-root <absolute root>] [--backup-id <id>] [--out <new plan>] | --apply-plan <signed plan>');
-    else console.log('run-rust-runtime <build|start|build-dev|start-dev|catalog|recover>\nbuild [--profile release|desktop-local]: locked runtime with a profile-specific binding\nstart: locked release runtime\nbuild-dev/start-dev: independent fast dev cache; no release receipt\nAICS_RUST_DEV_MODE=standard restores Cargo dev defaults; AICS_RUST_DEV_LINKER=default retains the configured linker\nrecover: existing release recovery executable; default is preview');
+    else console.log('run-rust-runtime <build|start|build-dev|start-dev|catalog|recover|contracts>\nbuild [--profile release|desktop-local]: locked runtime with a profile-specific binding\nstart: locked release runtime\nbuild-dev/start-dev: independent fast dev cache; no release receipt\nAICS_RUST_DEV_MODE=standard restores Cargo dev defaults; AICS_RUST_DEV_LINKER=default retains the configured linker\nrecover: existing release recovery executable; default is preview');
+  } else if (action === 'contracts') {
+    run(['run', '--locked', '--manifest-path', manifest, '-p', 'huiyu-contracts', '--', ...process.argv.slice(3)]);
   } else if ((action === 'build-dev' && process.argv.length === 3) || action === 'start-dev') {
     const built = await development.buildDevelopmentRuntime(root);
     console.log(`[rust dev] ${built.executable}`);
@@ -90,7 +92,7 @@ async function main(): Promise<void> {
     if(result.error)throw result.error;
     process.exitCode=result.status ?? 1;
   } else {
-    console.error('Expected build, start, build-dev, start-dev, catalog or recover; use --help');
+    console.error('Expected build, start, build-dev, start-dev, catalog, recover or contracts; use --help');
     process.exitCode = 2;
   }
 }

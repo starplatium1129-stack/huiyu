@@ -9,6 +9,7 @@ license = "AGPL-3.0-or-later"
 
 [workspace]
 members = [
+    "crates/huiyu-contracts",
     "crates/huiyu-channels",
     "crates/huiyu-chat",
     "crates/huiyu-inference",

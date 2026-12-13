@@ -1,5 +1,5 @@
 import type { CompanionAlphaMask, CompanionDesktopBridge, CompanionReadyKind, CompanionRect } from '../../types/desktop.d.ts'
-import { hostApi, invokeHost as invoke, onHostEvent as on, offHostEvent as off } from './hostApi.ts'
+import { hostApi, invokeCommand, invokeHost as invoke, onHostEvent as on, offHostEvent as off } from './hostApi.ts'
 import { getDesktopWindowRole } from './runtime.ts'
 
 function decodeClipboardImage(value: unknown): Uint8Array | undefined {
@@ -16,22 +16,22 @@ function decodeClipboardImage(value: unknown): Uint8Array | undefined {
 }
 
 const capabilities: CompanionDesktopBridge = {
-  readChatCredential: endpoint => invoke('chat_credential_read', { endpoint }),
-  writeChatCredential: (endpoint, secret) => invoke('chat_credential_write', { endpoint, secret }),
+  readChatCredential: endpoint => invokeCommand('chat_credential_read', { endpoint }),
+  writeChatCredential: (endpoint, secret) => invokeCommand('chat_credential_write', { endpoint, secret }),
   startDragging: (request = { kind: 'pointer' }) => invoke<boolean>('start_companion_move', { request }),
   hide: () => { void invoke('hide') },
   openAtelier: (pathname = '/') => { void invoke('open_atelier', { pathname }) },
-  openChat: () => invoke('open_companion_chat'),
-  hideChatWindow: () => invoke('hide_companion_chat'),
-  setChatDocked: docked => invoke('set_chat_docked', { docked }), getChatDocked: () => invoke('get_chat_docked'),
+  openChat: () => invokeCommand('open_companion_chat'),
+  hideChatWindow: () => invokeCommand('hide_companion_chat'),
+  setChatDocked: docked => invokeCommand('set_chat_docked', { docked }), getChatDocked: () => invokeCommand('get_chat_docked'),
   chatRelay: payload => invoke('chat_relay', { payload }),
   onChatCommand: listener => on('aics:chat-command', listener), offChatCommand: off,
   setIgnoreMouseEvents: ignore => { void invoke('set_ignore_mouse_events_cmd', { ignore }) },
-  setLive2dEnabled: enabled => { void invoke('set_live2d_enabled', { enabled }) },
-  getState: () => invoke('get_state'), toggleAlwaysOnTop: () => invoke('toggle_always_on_top'),
-  getStartupMode: () => invoke('get_startup_mode'),
-  setStartupMode: mode => invoke('set_startup_mode', { mode }),
-  isPackaged: () => invoke('is_packaged'),
+  setLive2dEnabled: enabled => { void invokeCommand('set_live2d_enabled', { enabled }) },
+  getState: () => invoke('get_state'), toggleAlwaysOnTop: () => invokeCommand('toggle_always_on_top'),
+  getStartupMode: () => invokeCommand('get_startup_mode'),
+  setStartupMode: mode => invokeCommand('set_startup_mode', { mode }),
+  isPackaged: () => invokeCommand('is_packaged'),
   saveImage: payload => {
     const host = hostApi()
     if (!host) return Promise.reject(new Error('桌面能力不可用'))
@@ -47,7 +47,7 @@ const capabilities: CompanionDesktopBridge = {
     return result
   },
   restartForSetup: () => invoke('restart_for_setup'),
-  notify: (title, body) => { void invoke('notify', { title, body }) },
+  notify: (title, body) => { void invokeCommand('notify', { title, body }) },
   onResume: listener => on('aics:resume', listener), offResume: off,
   onShown: listener => on('aics:shown', listener), offShown: off,
   onVisibilityChanged: listener => on('aics:visibility', listener), offVisibilityChanged: off,
@@ -78,9 +78,9 @@ type CompanionSignals = {
 }
 
 export const companionWindow = {
-  markReady: (ready: CompanionReadyKind) => invoke<void>('companion_mark_ready', { ready }),
-  setInteractiveRegions: (regions: CompanionRect[], lock: boolean) => invoke<void>('companion_set_interactive_regions', { regions, lock }),
-  setStaticMask: (mask: CompanionAlphaMask | null) => invoke<void>('companion_set_static_mask', { mask }),
+  markReady: (ready: CompanionReadyKind) => invokeCommand('companion_mark_ready', { ready }),
+  setInteractiveRegions: (regions: CompanionRect[], lock: boolean) => invokeCommand('companion_set_interactive_regions', { regions, lock }),
+  setStaticMask: (mask: CompanionAlphaMask | null) => invokeCommand('companion_set_static_mask', { mask }),
   on<K extends keyof CompanionSignals>(signal: K, listener: (payload: CompanionSignals[K]) => void) {
     const subscription = on<CompanionSignals[K]>(`aics:companion-${signal}`, listener, signal === 'dismiss' ? 'current-window' : undefined)
     return () => off(subscription)
