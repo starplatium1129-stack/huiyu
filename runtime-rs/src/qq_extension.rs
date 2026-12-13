@@ -76,6 +76,14 @@ fn read_manifest(app: &Path) -> Option<Manifest> {
 }
 
 impl Manifest {
+    fn ensure(&self, app: &Path, workspace: &Path) -> Option<PathBuf> {
+        huiyu_core::extension_install::restore(
+            app, workspace, "QQ", &self.version, &self.directory,
+            self.files.iter().map(|f| (f.path.as_str(), f.bytes)),
+            |stage| self.verified(stage),
+        )
+    }
+
     fn destination(&self, workspace: &Path) -> PathBuf {
         workspace.join(EXTENSIONS).join(&self.directory)
     }
@@ -158,8 +166,7 @@ fn bundled(app: &Path, manifest: Option<&Manifest>) -> Option<(PathBuf, PathBuf)
 pub(crate) fn resolve(app: &Path, workspace: &Path) -> Option<(PathBuf, PathBuf)> {
     let manifest = read_manifest(app);
     if let Some(manifest) = &manifest {
-        let destination = manifest.destination(workspace);
-        if manifest.verified(&destination) {
+        if let Some(destination) = manifest.ensure(app, workspace) {
             return Some((destination.join(NODE), destination.join(WORKER)));
         }
     }
@@ -169,7 +176,7 @@ pub(crate) fn resolve(app: &Path, workspace: &Path) -> Option<(PathBuf, PathBuf)
 pub(crate) fn view(app: &Path, workspace: &Path) -> Option<Value> {
     let manifest = read_manifest(app)?;
     let target = manifest.destination(workspace);
-    let state = if manifest.verified(&target)
+    let state = if manifest.ensure(app, workspace).is_some()
         || bundled(app, Some(&manifest)).is_some()
     {
         "ready"

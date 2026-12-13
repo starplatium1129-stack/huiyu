@@ -461,20 +461,52 @@ impl ControlService {
         cancel: &CancellationToken,
     ) -> Result<()> {
         let workspace = &self.config.ai_workspace_root;
+        let models_root = workspace.join("inference/models");
         let cache = workspace
             .join("inference/.downloads")
             .join(&variant.runtime_id);
         plan::safe_directory(&cache)?;
+
+        // Reuse verified shared CUDA 12.8 runtime DLLs when already installed so
+        // sd.cpp does not re-download the 563 MB cudart/cuBLAS archive.
+        let shared_cuda = if variant.variant == "cuda12" {
+            let models_copy = models_root.clone();
+            let cancel_copy = cancel.clone();
+            tokio::task::spawn_blocking(move || {
+                crate::native_runners::resolve_shared_cuda(&models_copy, &cancel_copy)
+                    .filter(|cuda| !cuda.legacy_sdcpp)
+            })
+            .await
+            .ok()
+            .flatten()
+        } else {
+            None
+        };
+        let cuda_archive_name = crate::native_runners::cuda_runtime_manifest()
+            .ok()
+            .and_then(|m| m.files.first().map(|f| f.path.as_str()));
+        let download_files: Vec<Artifact> = if shared_cuda.is_some()
+            && let Some(archive_name) = cuda_archive_name
+        {
+            variant
+                .files
+                .iter()
+                .filter(|f| f.path != archive_name)
+                .cloned()
+                .collect()
+        } else {
+            variant.files.clone()
+        };
+
         self.native_stage(operation, 1);
-        self.download_native_files(&cache, &variant.files, operation, cancel)
+        self.download_native_files(&cache, &download_files, operation, cancel)
             .await?;
         stopped(cancel)?;
 
         #[cfg(windows)]
-        let held = self.hold_native_files(&cache, &variant.files, cancel).await?;
+        let held = self.hold_native_files(&cache, &download_files, cancel).await?;
         #[cfg(not(windows))]
-        let held: Vec<File> = variant
-            .files
+        let held: Vec<File> = download_files
             .iter()
             .map(|f| File::open(cache.join(&f.path)).map_err(ApiError::from))
             .collect::<Result<Vec<_>>>()?;
@@ -493,13 +525,20 @@ impl ControlService {
         let op_commit = operation.clone();
         let service = self.clone();
         let service_commit = self.clone();
+        let shared_cuda_dir = shared_cuda.as_ref().map(|c| c.directory.clone());
+        let shared_cuda_leases = shared_cuda.map(|c| c.leases);
+        let models_for_adopt = models_root.clone();
+        let target_for_adopt = target_dir.clone();
+        let should_adopt_cuda = variant.variant == "cuda12" && shared_cuda_dir.is_none();
 
         let extract_result = tokio::task::spawn_blocking(move || -> Result<()> {
+            let _keep_cuda_leases = shared_cuda_leases;
             extract_and_publish_sd_cpp(
                 held,
                 &target_dir,
                 &variant_owned,
                 &expected_manifest_hash,
+                shared_cuda_dir.as_deref(),
                 &cancel_extract,
                 |msg| {
                     service.native_progress(
@@ -511,7 +550,17 @@ impl ControlService {
                     // Close app cancellation right at the atomic swap commit boundary.
                     service_commit.native_progress(&op_commit, json!({"cancelAllowed":false}));
                 },
-            )
+            )?;
+            if should_adopt_cuda {
+                // Populate `_runners/cuda-runtime/` from the freshly verified sd-cpp DLLs
+                // so huiyu-h3 and voxcpm2 share them without a second 563 MB download.
+                let _ = crate::native_runners::adopt_shared_cuda_from_dir(
+                    &models_for_adopt,
+                    &target_for_adopt,
+                    &cancel_extract,
+                );
+            }
+            Ok(())
         })
         .await
         .map_err(|_| ApiError::new(503, "NATIVE_INSTALL_FAILED", "原生核心解压任务意外中断"))?;
@@ -798,11 +847,13 @@ pub(super) fn rename_with_retry(from: &Path, to: &Path) -> std::io::Result<()> {
     Err(last_err.unwrap_or_else(|| std::io::Error::new(std::io::ErrorKind::PermissionDenied, "rename failed")))
 }
 
+#[allow(clippy::too_many_arguments)]
 fn extract_and_publish_sd_cpp<F, C>(
     mut archives: Vec<File>,
     target_dir: &Path,
     variant: &SdCppVariant,
     expected_manifest_hash: &str,
+    shared_cuda_dir: Option<&Path>,
     cancel: &CancellationToken,
     mut report: F,
     mut on_commit: C,
@@ -1055,6 +1106,69 @@ where
             }
         }
 
+        // Populate any remaining CUDA runtime DLLs directly from the verified shared CUDA store.
+        if let Some(cuda_dir) = shared_cuda_dir
+            && let Ok(cuda_manifest) = crate::native_runners::cuda_runtime_manifest()
+        {
+            for dll in &cuda_manifest.dlls {
+                stopped(cancel)?;
+                if verified_server_files.contains_key(&dll.name) {
+                    continue;
+                }
+                let Some(expected) = variant.server_files.get(&dll.name) else {
+                    continue;
+                };
+                if !expected.eq_ignore_ascii_case(&dll.sha256) {
+                    continue;
+                }
+                let src_path = cuda_dir.join(&dll.name);
+                let mut src = crate::native_runners::open_locked(&src_path)?;
+                let out_path = staging_dir.join(&dll.name);
+                let mut options = fs::OpenOptions::new();
+                options.create_new(true).read(true).write(true);
+                #[cfg(windows)]
+                {
+                    use std::os::windows::fs::OpenOptionsExt;
+                    options.share_mode(1);
+                }
+                let mut out_file = options.open(&out_path)?;
+                let mut sha_ctx = aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256);
+                let mut written = 0u64;
+                loop {
+                    stopped(cancel)?;
+                    let n = src.read(&mut buf)?;
+                    if n == 0 {
+                        break;
+                    }
+                    written = written.saturating_add(n as u64);
+                    if written > dll.bytes {
+                        return Err(ApiError::new(
+                            502,
+                            "ARCHIVE_DIGEST_MISMATCH",
+                            format!("共享 CUDA 组件大小超出声明：{}", dll.name),
+                        ));
+                    }
+                    out_file.write_all(&buf[..n])?;
+                    sha_ctx.update(&buf[..n]);
+                }
+                out_file.sync_all()?;
+                let actual = hex::encode(sha_ctx.finish().as_ref());
+                if written != dll.bytes || !actual.eq_ignore_ascii_case(expected) {
+                    return Err(ApiError::new(
+                        502,
+                        "ARCHIVE_DIGEST_MISMATCH",
+                        format!("共享 CUDA 组件校验失败：{}", dll.name),
+                    ));
+                }
+                if let Ok(fingerprint) = crate::fast_trust::Fingerprint::of(&out_file) {
+                    fingerprints.insert(dll.name.clone(), fingerprint);
+                }
+                drop(out_file);
+                verified_server_files.insert(dll.name.clone(), actual);
+                report(&format!("已复用共享 CUDA 运行库：{}", dll.name));
+            }
+        }
+
         // Ensure every required server binary/DLL is present and digest-verified.
         for required_name in variant.server_files.keys() {
             if !verified_server_files.contains_key(required_name) {
@@ -1292,6 +1406,7 @@ pub(super) mod tests {
             &target,
             &variant,
             "deadbeef",
+            None,
             &cancel,
             |_| {},
             || {},
@@ -1318,6 +1433,7 @@ pub(super) mod tests {
             &target,
             &variant,
             "deadbeef",
+            None,
             &cancel,
             |_| {},
             || {},
@@ -1335,6 +1451,7 @@ pub(super) mod tests {
             &target,
             &variant,
             "deadbeef",
+            None,
             &cancel,
             |_| {},
             || {},
@@ -1355,6 +1472,7 @@ pub(super) mod tests {
             &target,
             &variant,
             "deadbeef",
+            None,
             &cancel,
             |_| {},
             || {},
@@ -1374,6 +1492,7 @@ pub(super) mod tests {
             &target,
             &variant,
             "deadbeef",
+            None,
             &cancel,
             |_| {},
             || {},
@@ -1588,5 +1707,48 @@ pub(super) mod tests {
         let qwen = bundles.iter().find(|model| model.id == qwen).unwrap();
         assert_eq!(qwen.required_bytes, 18923592753);
         assert_eq!(qwen.files.iter().filter(|file| file.path.ends_with(".safetensors")).count(), 3);
+    }
+
+    #[test]
+    fn extract_and_publish_rejects_cancelled_install_without_clobbering_existing_runner() {
+        let dir = tempfile::tempdir().unwrap();
+        let target = dir.path().join("_runners/sd-cpp");
+        let exe_bytes = b"MZ-sd-server-new";
+        let mut server_files = BTreeMap::new();
+        server_files.insert("sd-server.exe".into(), sha256_hex(exe_bytes));
+        let variant = SdCppVariant {
+            variant: "vulkan".into(),
+            runtime_id: "sdcpp-cancel-test".into(),
+            backend: "vulkan0".into(),
+            label: "test".into(),
+            minimum_nvidia_driver: String::new(),
+            minimum_compute_capability: 0.0,
+            minimum_windows_build: 19045,
+            download_bytes: 16,
+            required_free_bytes: 64,
+            sources: json!([]),
+            files: vec![],
+            server_files,
+        };
+        fs::create_dir_all(&target).unwrap();
+        fs::write(target.join("sd-server.exe"), b"MZ-sd-server-existing").unwrap();
+
+        let zip_path = dir.path().join("new.zip");
+        fs::write(&zip_path, build_zip(&[("sd-server.exe", exe_bytes, 0, 0)])).unwrap();
+        let cancelled = CancellationToken::new();
+        cancelled.cancel();
+        let err = extract_and_publish_sd_cpp(
+            vec![File::open(&zip_path).unwrap()],
+            &target,
+            &variant,
+            "deadbeef",
+            None,
+            &cancelled,
+            |_| {},
+            || {},
+        )
+        .unwrap_err();
+        assert_eq!(err.code, "CANCELLED");
+        assert_eq!(fs::read(target.join("sd-server.exe")).unwrap(), b"MZ-sd-server-existing");
     }
 }

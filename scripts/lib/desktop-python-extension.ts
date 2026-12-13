@@ -7,8 +7,6 @@ import { writeStoreZip } from '../maintenance/pack-media-packs.ts';
 // interpreter, libraries and models remain in the user's AI workspace.
 export const bundledVoiceFiles = [
   'scripts/lib/managed-voice.ps1',
-  'tools/install-translation-model.ps1',
-  'tools/translate-zh-ja.py',
   'tools/voice/native_gpt_sovits.py',
   'tools/voxcpm-server.py',
 ] as const;
@@ -137,8 +135,6 @@ const files = [
   'tools/inference/wddm_budget.py',
   'tools/inference/worker.py',
   'tools/inference/worker_lifecycle.py',
-  'tools/install-translation-model.ps1',
-  'tools/translate-zh-ja.py',
   'tools/voice/native_gpt_sovits.py',
   'tools/voxcpm-server.py',
 ];

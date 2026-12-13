@@ -16,6 +16,8 @@ import { pythonExtensionManifest, assertNativeDesktopFiles, bundledVoiceFiles, v
 import { qqExtensionManifest } from '../lib/desktop-qq-extension.ts';
 import { live2dExtensionManifest } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, desktopAcceleratorManifest } from '../lib/desktop-sdcpp-distribution.ts';
+import { h3RuntimeManifest, desktopH3RuntimeManifest } from '../lib/desktop-h3-distribution.ts';
+import { nativeRunnersManifest, desktopNativeRunnersManifest } from '../lib/desktop-native-distribution.ts';
 type Logger = (message: string) => void;
 interface StageOptions { root?: string; stage?: string; resourceProfile?: string; buildProfile?: DesktopBuildProfile; logger?: Logger; source?: Snapshot }
 type StagingIO = { directory: (file: string) => void; copy: (source: string, destination: string) => void };
@@ -34,7 +36,7 @@ const INFERENCE_TOOLS = new Set([
   'ANIMA_CONVERSION_LICENSE.txt', 'MANGALINE_LICENSE.txt', 'MANGASCREEN_LICENSE.txt', 'MASK_PROCESSING_LICENSE.txt',
   'MOSS-LICENSE', 'RCAS_LICENSE.txt', 'REMACRI_LICENSE.txt', 'SPECTRUM-LICENSE',
   'TEACACHE_LICENSE.txt', 'adapter-models.json', 'managed-adapter-models.json', 'managed-adapter-runtime.windows-x64.json',
-  'managed-auxiliary-models.json', 'managed-image-resources.json', 'managed-models.json', 'managed-ort-runtime.windows-x64.json',
+  'managed-auxiliary-models.json', 'managed-cuda-runtime.windows-x64.json', 'managed-image-resources.json', 'managed-models.json', 'managed-ort-runtime.windows-x64.json',
   'managed-runtime.windows-x64.json', 'managed-sdcpp-runtime.windows-x64.json', 'manga-screen.json', 'runtime-manifest.json',
   'wan22-import.json',
 ]);
@@ -312,6 +314,8 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     fs.writeFileSync(path.join(extensions, 'qq-extension.json'), qqExtensionManifest(root));
     fs.writeFileSync(path.join(extensions, 'live2d-extension.json'), live2dExtensionManifest(root));
     fs.writeFileSync(path.join(extensions, acceleratorManifest), desktopAcceleratorManifest(root));
+    fs.writeFileSync(path.join(extensions, h3RuntimeManifest), desktopH3RuntimeManifest(root));
+    fs.writeFileSync(path.join(extensions, nativeRunnersManifest), desktopNativeRunnersManifest(root));
     if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqSdk(root, destination, io);
     stageDesktopCli(root, destination, io);
     if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, destination, io, logger);

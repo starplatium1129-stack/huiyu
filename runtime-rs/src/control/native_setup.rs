@@ -8,6 +8,7 @@ mod local_adapters;
 mod ort_runtime;
 mod pixai;
 mod plan;
+mod runners;
 mod sd_cpp_runtime;
 
 use super::*;
@@ -136,6 +137,8 @@ pub(super) fn routes() -> Router<crate::AppState> {
         .route("/api/inference/setup/prepare", post(prepare))
         .route("/api/inference/runtime/install", post(install))
         .route("/api/inference/setup/runtime", post(install))
+        .route("/api/inference/runners/install", post(runners::install_runner))
+        .route("/api/inference/runners/rollback", post(runners::rollback_runner))
         .route("/api/inference/models/download", post(download))
         .route(
             "/api/inference/resources/download",
@@ -253,6 +256,10 @@ fn plan_id(workspace: &Path, app: &Path) -> String {
     if let Some(bytes) = crate::sd_cpp_distribution::manifest_bytes(app) {
         hash.update(bytes);
     }
+    for bytes in crate::native_runners::manifest_bytes_for_plan(app) {
+        hash.update(bytes);
+    }
+    hash.update(crate::native_runners::CUDA_MANIFEST_JSON.as_bytes());
     hash.update(include_bytes!(
         "../../../tools/inference/managed-runtime.windows-x64.json"
     ));

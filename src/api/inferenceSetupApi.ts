@@ -138,6 +138,31 @@ interface SdCppCoreStatus {
   downloadBytes: number; requiredBytes: number; reason?: string; sources?: SetupSource[]
   acceleration?: { architecture: string; installed: boolean; downloadBytes: number }
 }
+export type NativeRunnerId = 'cuda-runtime' | 'sd-cpp' | 'huiyu-h3' | 'voxcpm2'
+export interface RunnerActionInput { operationId?: string; workspacePath: string; planId: string; reviewed: true; runnerId: NativeRunnerId }
+export interface SharedCudaRuntimeStatus {
+  id: 'cuda-runtime'; label: string; installed: boolean; legacyAdopted: boolean; outdated: boolean; supported: boolean
+  activeVersion: string | null; targetVersion: string; canRollback: boolean; previousVersion: string | null
+  downloadBytes: number; requiredBytes: number; directory: string; dllCount: number; sources?: SetupSource[]
+}
+export interface NativeRunnerStatus {
+  id: 'sd-cpp' | 'huiyu-h3' | 'voxcpm2'; label: string; architecture: string | null
+  installed: boolean; legacyAdopted: boolean; outdated: boolean; supported: boolean; manifestAvailable: boolean
+  activeVersion: string | null; targetVersion: string | null; canRollback: boolean; previousVersion: string | null
+  downloadBytes: number; requiredBytes: number; requiresSharedCuda: boolean; directory: string
+}
+export interface NativeRunnersPlan {
+  architecture: string | null
+  cudaRuntime: SharedCudaRuntimeStatus
+  runners: NativeRunnerStatus[]
+}
+export interface RunnerRollbackResult {
+  ok: true
+  runnerId: NativeRunnerId
+  restoredPath: string
+  nativeRunners: NativeRunnersPlan
+  planId: string
+}
 export interface NativeSetupPlan {
   ok: true
   planId: string
@@ -150,7 +175,8 @@ export interface NativeSetupPlan {
   warnings?: string[]
   freeBytes: number | null
   sdCppCore?: SdCppCoreStatus
-  pythonExtension?: { state: 'missing' | 'invalid' | 'ready'; directory: string; version: string; downloadUrl: string } | null
+  nativeRunners?: NativeRunnersPlan
+  pythonExtension?: { versionMismatch?: boolean; state: 'missing' | 'invalid' | 'ready'; directory: string; version: string; downloadUrl: string } | null
   runtime: { id: string; label: string; variant?: string; backend?: 'cuda' | 'vulkan' | 'python'; zeroPython?: boolean; downloadBytes: number; requiredBytes: number; recoveryReady?: boolean; sources: { label: string; url: string; licenseUrl: string }[]; installed: boolean }
   models: { preparation?: 'checkpoint-conversion' | 'moss-checkpoint' | 'complete-model' | 'sd-cpp-native'; zeroPython?: boolean; checkpointFilename?: string | null; checkpointOptional?: boolean; localVideoImport?: boolean; localWeights?: boolean; reusesExistingWeights?: boolean; requiresAccess: boolean; family: SetupDrawingFamily | 'video'; id: string; label: string; revision: string; license: string; licenseUrl: string; sourceUrl: string; downloadBytes: number; requiredBytes: number; requiredBytesWithCheckpoint?: number; installed: boolean }[]
   resources: NativeImageResource[]
@@ -163,13 +189,14 @@ export interface NativeSetupPlan {
 interface NativeActivationResult { ok: true; restartRequired: boolean; active: { engine: InferenceSettings['engine'] }; configured: { engine: InferenceSettings['engine']; videoEngine?: 'native' | 'comfy' } }
 export interface InferenceSetupOperation extends ControlOperationView {
   interrupted?: boolean
-  kind: 'prepare-inference-runtime' | 'import-inference-model' | 'install-native-runtime' | 'download-native-model' | 'download-native-resource' | 'prepare-native-engine'
+  kind: 'prepare-inference-runtime' | 'import-inference-model' | 'install-native-runtime' | 'install-native-runner' | 'download-native-model' | 'download-native-resource' | 'prepare-native-engine'
   flowStep?: 'runtime' | 'model' | 'activate'
   preparedPaths?: PreparedInferencePaths
   basePython?: string
   wheelhouse?: string
   workspacePath?: string
   modelId?: string
+  runnerId?: NativeRunnerId
   resourceRoot?: string
   sourceDir?: string
   modelsRoot?: string
@@ -205,6 +232,8 @@ interface InferenceSetupApi {
   identifyCheckpoint(input: { checkpointPath: string; preferZeroPython?: boolean }, signal?: AbortSignal): Promise<CheckpointIdentifyResult>
   prepareEngine(input: ManagedInferenceInput): Promise<InferenceSetupResult>
   installRuntime(input: ManagedInferenceInput): Promise<InferenceSetupResult>
+  installRunner(input: RunnerActionInput): Promise<InferenceSetupResult>
+  rollbackRunner(input: RunnerActionInput, signal?: AbortSignal): Promise<RunnerRollbackResult>
   downloadModel(input: ManagedInferenceInput): Promise<InferenceSetupResult>
   downloadResource(input: ManagedInferenceInput): Promise<InferenceSetupResult>
   activate(input: ManagedInferenceInput, signal?: AbortSignal, engineKey?: 'engine' | 'videoEngine'): Promise<NativeActivationResult>
@@ -237,6 +266,31 @@ function validSdCppCore(value: unknown): boolean {
       && typeof value.acceleration.installed === 'boolean' && bytes(value.acceleration.downloadBytes))
     && (value.reason === undefined || nonempty(value.reason)) && (value.sources === undefined || setupSources(value.sources))
 }
+const optionalNonempty = (value: unknown) => value === null || value === undefined || nonempty(value)
+function validSharedCudaRuntime(value: unknown): boolean {
+  return object(value) && value.id === 'cuda-runtime' && nonempty(value.label)
+    && typeof value.installed === 'boolean' && typeof value.legacyAdopted === 'boolean'
+    && typeof value.outdated === 'boolean' && typeof value.supported === 'boolean'
+    && optionalNonempty(value.activeVersion) && nonempty(value.targetVersion)
+    && typeof value.canRollback === 'boolean' && optionalNonempty(value.previousVersion)
+    && bytes(value.downloadBytes) && bytes(value.requiredBytes) && nonempty(value.directory)
+    && bytes(value.dllCount) && (value.sources === undefined || setupSources(value.sources))
+}
+function validNativeRunnerEntry(value: unknown): boolean {
+  return object(value) && ['sd-cpp', 'huiyu-h3', 'voxcpm2'].includes(String(value.id)) && nonempty(value.label)
+    && optionalNonempty(value.architecture) && typeof value.installed === 'boolean'
+    && typeof value.legacyAdopted === 'boolean' && typeof value.outdated === 'boolean'
+    && typeof value.supported === 'boolean' && typeof value.manifestAvailable === 'boolean'
+    && optionalNonempty(value.activeVersion) && optionalNonempty(value.targetVersion)
+    && typeof value.canRollback === 'boolean' && optionalNonempty(value.previousVersion)
+    && bytes(value.downloadBytes) && bytes(value.requiredBytes)
+    && typeof value.requiresSharedCuda === 'boolean' && nonempty(value.directory)
+}
+function validNativeRunners(value: unknown): boolean {
+  return object(value) && optionalNonempty(value.architecture)
+    && validSharedCudaRuntime(value.cudaRuntime)
+    && Array.isArray(value.runners) && value.runners.every(validNativeRunnerEntry)
+}
 function validPlan(value: ApiResponseObject): boolean {
   const { paths, hardware, runtime, models, steps } = value
   return value.ok === true && nonempty(value.planId) && nonempty(value.selectedModelId) && nonempty(value.workspacePath)
@@ -256,8 +310,10 @@ function validPlan(value: ApiResponseObject): boolean {
     && (value.warnings === undefined || Array.isArray(value.warnings) && value.warnings.every(warning => typeof warning === 'string'))
     && (value.freeBytes === null || bytes(value.freeBytes))
     && (value.sdCppCore === undefined || validSdCppCore(value.sdCppCore))
+    && (value.nativeRunners === undefined || validNativeRunners(value.nativeRunners))
     && (value.pythonExtension == null || object(value.pythonExtension)
       && ['missing', 'invalid', 'ready'].includes(String(value.pythonExtension.state))
+      && (value.pythonExtension.versionMismatch === undefined || typeof value.pythonExtension.versionMismatch === 'boolean')
       && nonempty(value.pythonExtension.directory)
       && typeof value.pythonExtension.version === 'string' && /^\d+\.\d+\.\d+$/.test(value.pythonExtension.version)
       && secureUrl(value.pythonExtension.downloadUrl))
@@ -290,7 +346,8 @@ export function isPreparedInferencePaths(value: unknown): value is PreparedInfer
 }
 export function isInferenceSetupOperation(value: unknown): value is InferenceSetupOperation {
   return object(value) && nonempty(value.id)
-    && ['prepare-inference-runtime', 'import-inference-model', 'install-native-runtime', 'download-native-model', 'download-native-resource', 'prepare-native-engine'].includes(String(value.kind))
+    && ['prepare-inference-runtime', 'import-inference-model', 'install-native-runtime', 'install-native-runner', 'download-native-model', 'download-native-resource', 'prepare-native-engine'].includes(String(value.kind))
+    && (value.runnerId === undefined || ['cuda-runtime', 'sd-cpp', 'huiyu-h3', 'voxcpm2'].includes(String(value.runnerId)))
     && (value.flowStep === undefined || ['runtime', 'model', 'activate'].includes(String(value.flowStep)))
     && ['running', 'completed', 'failed'].includes(String(value.status))
     && typeof value.message === 'string' && typeof value.error === 'string'
@@ -342,6 +399,33 @@ export const inferenceSetupApi: InferenceSetupApi = {
   },
   prepareEngine: body => managedOperation('/api/inference/setup/prepare', body, 'prepare-native-engine'),
   installRuntime: body => managedOperation('/api/inference/runtime/install', body, 'install-native-runtime'),
+  async installRunner(body) {
+    localOnly()
+    if (!body.reviewed || !nonempty(body.workspacePath) || !nonempty(body.planId)
+      || !['cuda-runtime', 'sd-cpp', 'huiyu-h3', 'voxcpm2'].includes(body.runnerId)) {
+      throw new Error('请先核对当前工作区与运行库清单')
+    }
+    return apiClient.request<InferenceSetupResult>('/api/inference/runners/install', {
+      method: 'POST', body, timeoutMs: 15_000,
+      validate: value => value.ok === true && isInferenceSetupOperation(value.operation)
+        && value.operation.kind === 'install-native-runner'
+        && value.operation.workspacePath === body.workspacePath
+        && value.operation.planId === body.planId
+        && value.operation.runnerId === body.runnerId,
+    })
+  },
+  async rollbackRunner(body, signal) {
+    localOnly()
+    if (!body.reviewed || !nonempty(body.workspacePath) || !nonempty(body.planId)
+      || !['cuda-runtime', 'sd-cpp', 'huiyu-h3', 'voxcpm2'].includes(body.runnerId)) {
+      throw new Error('请先核对当前工作区与回滚目标')
+    }
+    return apiClient.request<RunnerRollbackResult>('/api/inference/runners/rollback', {
+      method: 'POST', body, signal, timeoutMs: 30_000,
+      validate: value => value.ok === true && value.runnerId === body.runnerId
+        && nonempty(value.restoredPath) && nonempty(value.planId) && validNativeRunners(value.nativeRunners),
+    })
+  },
   downloadModel: body => managedOperation('/api/inference/models/download', body, 'download-native-model'),
   downloadResource: body => managedOperation('/api/inference/resources/download', body, 'download-native-resource'),
   async activate(body, signal, engineKey = 'engine') {

@@ -18,7 +18,7 @@ const MANIFEST: &str = "python-extension.json";
 const EXTENSIONS: &str = "extensions";
 pub(crate) const WORKER: &str = "tools/inference/worker.py";
 pub(crate) const GUIDANCE: &str =
-    "请在控制室选择所需模型，按提示安装对应版本的 Python 扩展后重启绘遇";
+    "此模型需要配套扩展。请重新检测以修复，仍不可用时在控制室获取匹配版本。";
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -64,6 +64,14 @@ fn read_manifest(app: &Path) -> Option<Manifest> {
 }
 
 impl Manifest {
+    fn ensure(&self, app: &Path, workspace: &Path) -> Option<PathBuf> {
+        huiyu_core::extension_install::restore(
+            app, workspace, "Python", &self.version, &self.directory,
+            self.files.iter().map(|f| (f.path.as_str(), f.bytes)),
+            |stage| self.verified(stage),
+        )
+    }
+
     fn destination(&self, workspace: &Path) -> PathBuf {
         workspace.join(EXTENSIONS).join(&self.directory)
     }
@@ -104,8 +112,7 @@ impl Manifest {
 
 pub(crate) fn root(app: &Path, workspace: &Path) -> PathBuf {
     if let Some(manifest) = read_manifest(app) {
-        let destination = manifest.destination(workspace);
-        if manifest.verified(&destination) {
+        if let Some(destination) = manifest.ensure(app, workspace) {
             return destination;
         }
     }
@@ -124,10 +131,14 @@ pub(crate) fn unavailable() -> ApiError {
     ApiError::new(409, "PYTHON_EXTENSION_REQUIRED", GUIDANCE)
 }
 
+fn managed_directory(name: &str) -> bool {
+    bundle_directory(name.strip_suffix(".repaired").unwrap_or(name))
+}
+
 pub(crate) fn managed_worker(path: &Path, workspace: &Path) -> bool {
     let Ok(tail) = path.strip_prefix(workspace.join(EXTENSIONS)) else { return false; };
     let Some(directory) = tail.components().next().and_then(|part| part.as_os_str().to_str()) else { return false; };
-    bundle_directory(directory) && tail == Path::new(directory).join(WORKER)
+    managed_directory(directory) && tail == Path::new(directory).join(WORKER)
 }
 
 pub(crate) fn check_worker(app: &Path, worker: &Path) -> Result<()> {
@@ -137,10 +148,12 @@ pub(crate) fn check_worker(app: &Path, worker: &Path) -> Result<()> {
         return Err(unavailable());
     }
     if bundle.parent().is_some_and(|parent| parent.ends_with(EXTENSIONS))
-        && bundle.file_name().and_then(|name| name.to_str()).is_some_and(bundle_directory)
+        && bundle.file_name().and_then(|name| name.to_str()).is_some_and(managed_directory)
     {
         if !read_manifest(app).is_some_and(|manifest| {
-            bundle.ends_with(&manifest.directory) && manifest.verified(bundle)
+            (bundle.ends_with(&manifest.directory)
+                || bundle.ends_with(format!("{}.repaired", manifest.directory)))
+                && manifest.verified(bundle)
         }) {
             return Err(unavailable());
         }
@@ -148,7 +161,7 @@ pub(crate) fn check_worker(app: &Path, worker: &Path) -> Result<()> {
     Ok(())
 }
 
-/// One read-only readiness snapshot, never a worker launch permit. Keep the UI
+/// One readiness snapshot, never a worker launch permit. Keep the UI
 /// state and receipt lookup on the same verified manifest and bundle directory.
 pub(crate) struct Inspection {
     app: PathBuf,
@@ -167,7 +180,7 @@ pub(crate) fn inspect(app: &Path, workspace: &Path) -> Inspection {
     let mut worker = app.join(WORKER);
     let view = read_manifest(app).map(|manifest| {
         let target = manifest.destination(workspace);
-        let state = if manifest.verified(&target) {
+        let state = if let Some(target) = manifest.ensure(app, workspace) {
             worker = target.join(WORKER);
             "ready"
         } else if fs::symlink_metadata(&target).is_ok() {
@@ -177,6 +190,7 @@ pub(crate) fn inspect(app: &Path, workspace: &Path) -> Inspection {
         };
         json!({
             "state": state,
+            "versionMismatch": state == "missing" && huiyu_core::extension_install::previous_version(workspace, bundle_directory),
             "directory": workspace.join(EXTENSIONS),
             "version": manifest.version,
             "downloadUrl": format!("https://github.com/starplatium1129-stack/huiyu/releases/download/v{0}/HUIYU-Python-{0}.zip", manifest.version),
@@ -232,5 +246,13 @@ mod tests {
         assert_eq!(inspection.view.unwrap()["state"], "invalid");
         assert_eq!(root(&app, &workspace), app);
         assert!(check_worker(&app, &script).is_err());
+        let repaired = extension.with_file_name(format!("{directory}.repaired")).join(WORKER);
+        fs::create_dir_all(repaired.parent().unwrap()).unwrap();
+        fs::write(&repaired, payload).unwrap();
+        assert!(managed_worker(&repaired, &workspace));
+        assert_eq!(inspect(&app, &workspace).worker, repaired);
+        assert!(check_worker(&app, &repaired).is_ok());
+        fs::write(&repaired, b"edited worker").unwrap();
+        assert!(check_worker(&app, &repaired).is_err());
     }
 }

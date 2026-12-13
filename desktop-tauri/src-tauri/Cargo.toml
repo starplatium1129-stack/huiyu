@@ -19,7 +19,7 @@ tauri-plugin-updater = "=2.13.0" # Re-audit the signature adapter before upgradi
 # Reuse the updater's already-locked HTTP/signature crates; no second transport.
 # Updater disables reqwest defaults; explicitly restore ALPN HTTP/2 negotiation
 # for release downloads while retaining automatic HTTP/1.1 fallback.
-reqwest = { version = "0.13", default-features = false, features = ["stream", "rustls-no-provider", "system-proxy", "http2"] }
+reqwest = { version = "0.13", default-features = false, features = ["stream", "rustls-no-provider", "system-proxy", "http2", "socks"] }
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
 base64 = "0.22"
 minisign-verify = "0.2"
@@ -32,6 +32,7 @@ windows-sys = { version = "0.59", features = [
   "Win32_UI_Input_KeyboardAndMouse",
   "Win32_UI_Shell",
   "Win32_Foundation",
+  "Win32_Networking_WinHttp",
   "Win32_Security_Credentials",
   "Win32_Storage_FileSystem",
   "Win32_System_Power",
@@ -43,6 +44,7 @@ windows-sys = { version = "0.59", features = [
   "Win32_System_Memory",
   "Win32_System_LibraryLoader",
   "Win32_System_JobObjects",
+  "Win32_System_Registry",
   "Win32_System_Threading",
 ] }
 serde = { version = "1", features = ["derive"] }

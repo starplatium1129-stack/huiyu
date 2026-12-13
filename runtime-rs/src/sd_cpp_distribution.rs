@@ -84,6 +84,22 @@ fn select(manifest: Manifest, capability: (i32, i32)) -> Option<Accelerator> {
 }
 
 pub(crate) fn for_device(app: &Path, capability: (i32, i32)) -> Option<Accelerator> {
+    if let Some(unified) = crate::native_runners::load_unified_manifest(app)
+        && let Some(required) = architecture(capability)
+        && let Some(entry) = unified
+            .sdcpp_variants
+            .into_iter()
+            .find(|v| v.architecture == required)
+    {
+        return Some(Accelerator {
+            architecture: entry.architecture,
+            bytes: entry.bytes,
+            sha256: entry.sha256,
+            archive_bytes: entry.archive_bytes,
+            archive_sha256: entry.archive_sha256,
+            version: unified.version,
+        });
+    }
     select(parse(&manifest_bytes(app)?)?, capability)
 }
 

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "platform": "win32-x64",
+  "runtimeId": "cuda-12.8-win-x64-shared",
+  "version": "12.8.4",
+  "directory": "_runners/cuda-runtime",
+  "label": "共享 CUDA 12.8 运行库（cuBLAS / cuBLASLt / cudart）",
+  "minimumNvidiaDriver": "528.33",
+  "minimumComputeCapability": 7.5,
+  "minimumWindowsBuild": 19045,
+  "downloadBytes": 563452046,
+  "requiredFreeBytes": 1600000000,
+  "sources": [
+    {
+      "label": "NVIDIA CUDA 12.8 Runtime (cudart / cuBLAS)",
+      "url": "https://developer.nvidia.com/cuda-downloads",
+      "licenseUrl": "https://docs.nvidia.com/cuda/eula/index.html"
+    },
+    {
+      "label": "stable-diffusion.cpp CUDA 12 Redistributable Archive",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1199-6f3aac6",
+      "licenseUrl": "https://docs.nvidia.com/cuda/eula/index.html"
+    }
+  ],
+  "files": [
+    {
+      "kind": "cuda-runtime-archive",
+      "filename": "cudart-sd-bin-win-cu12-x64.zip",
+      "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1199-6f3aac6/cudart-sd-bin-win-cu12-x64.zip",
+      "bytes": 563452046,
+      "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d"
+    }
+  ],
+  "dlls": [
+    {
+      "name": "cublas64_12.dll",
+      "bytes": 113716224,
+      "sha256": "9513540e4ec4c51ee9e7304138c2cc255c29a8c181f9e80c38efa25738becd99"
+    },
+    {
+      "name": "cublasLt64_12.dll",
+      "bytes": 674667520,
+      "sha256": "b199d1ff892a81b7fd3d57ba1781549609b41500b36008fef326038393ad46c7"
+    },
+    {
+      "name": "cudart64_12.dll",
+      "bytes": 573952,
+      "sha256": "c2c9a9c22a9bcba90e261825968836787b331038047a26770cffb7a583c28344"
+    }
+  ]
+}

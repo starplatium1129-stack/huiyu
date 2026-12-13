@@ -3,8 +3,8 @@
     <p class="live2d-ext-copy">
       {{
         extension.state === 'invalid'
-          ? '内置 Live2D 角色扩展文件不完整或版本不符，请重新解压对应版本后重启绘遇：'
-          : '桌面版默认不含内置 Live2D 角色包，请下载并解压到以下目录后重启绘遇：'
+          ? '角色扩展校验未通过。请将匹配的安装包放入以下目录，重启后自动修复：'
+          : '下载角色包后重启绘遇即可自动安装。也可将压缩包放入以下目录：'
       }}
     </p>
     <code class="live2d-ext-dir">{{ extension.directory }}</code>

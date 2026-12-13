@@ -1,6 +1,11 @@
 import { computed, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
 import { ApiClientError } from '@/api/client'
-import { inferenceSetupApi, isInferenceSetupOperation, isPreparedInferencePaths, type InferenceSetupOperation, type InferenceSetupResult, type InferenceModelInspection, type ModelImportInput, type RuntimePreparationInput, type PreparedInferencePaths, type ManagedInferenceInput, type NativeSetupPlan } from '@/api/inferenceSetupApi'
+import {
+  inferenceSetupApi, isInferenceSetupOperation, isPreparedInferencePaths,
+  type InferenceSetupOperation, type InferenceSetupResult, type InferenceModelInspection,
+  type ModelImportInput, type RuntimePreparationInput, type PreparedInferencePaths,
+  type ManagedInferenceInput, type NativeSetupPlan, type NativeRunnerId, type RunnerActionInput,
+} from '@/api/inferenceSetupApi'
 import type { InferenceSettings } from '@/types/generation'
 import { localSetupApi } from '@/api/localSetupApi'
 import { waitLocalSetupOperation } from '@/api/localSetupOperation'
@@ -12,6 +17,7 @@ import { flushProfileWrites } from '@/platform/web/profileStorage'
 
 type Submission = { kind: 'prepare-inference-runtime'; input: RuntimePreparationInput }
   | { kind: 'import-inference-model'; input: ModelImportInput }
+  | { kind: 'install-native-runner'; input: RunnerActionInput }
   | { kind: 'install-native-runtime' | 'download-native-model' | 'download-native-resource' | 'prepare-native-engine'; input: ManagedInferenceInput }
 
 const recommendedNativeModel = 'anima-base-v1.0-sdcpp'
@@ -31,11 +37,12 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   const preparedPaths = shallowRef<PreparedInferencePaths | null>(null)
   const operation = shallowRef<InferenceSetupOperation | null>(null)
   const busy = ref(false), checking = ref(false), activating = ref(false), restarting = ref(false), operationUncertain = ref(false)
+  const rollingBackRunner = ref<NativeRunnerId | null>(null)
   const workspaceOpen = ref(false), workspaceOpening = ref(false), workspaceDraft = ref(''), workspaceSaving = ref(false), workspacePending = ref(false)
   const workspaceButton = ref<HTMLElement | null>(null), workspaceError = ref('')
   const message = ref(''), error = ref(''), cancelState = ref<'idle' | 'pending' | 'accepted' | 'failed'>('idle')
   const hasRunningOperation = computed(() => operation.value?.status === 'running')
-  const locked = computed(() => blocked.value || busy.value || checking.value || inspecting.value || activating.value || restarting.value || workspaceOpening.value || workspaceSaving.value || operationUncertain.value)
+  const locked = computed(() => blocked.value || busy.value || checking.value || inspecting.value || activating.value || restarting.value || !!rollingBackRunner.value || workspaceOpening.value || workspaceSaving.value || operationUncertain.value)
   const currentPlan = computed(() => !!plan.value && plan.value.freeBytes !== null && !workspacePending.value && plan.value.workspacePath === workspacePath.value && plan.value.selectedModelId === modelId.value)
   const canDownloadResource = computed(() => !locked.value && currentPlan.value && resourceReviewed.value && selectedResource.value
     && !selectedResource.value.prepareError && selectedResource.value.freeBytes !== null
@@ -58,8 +65,28 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     if (!core) return !!selectedModel.value?.zeroPython && current.supported && !current.runtime.installed && runtimeSpaceEnough.value
     return core.supported && (!core.installed || core.acceleration?.installed === false) && current.freeBytes >= core.requiredBytes
   })
-  const coreOperation = computed(() => operation.value?.kind === 'install-native-runtime'
-    && plan.value?.models.some(model => model.zeroPython && model.id === operation.value?.modelId) ? operation.value : null)
+  const coreOperation = computed(() => (operation.value?.kind === 'install-native-runtime'
+    && plan.value?.models.some(model => model.zeroPython && model.id === operation.value?.modelId))
+    || operation.value?.kind === 'install-native-runner' ? operation.value : null)
+  const nativeRunners = computed(() => plan.value?.nativeRunners ?? null)
+  const runnerOperation = computed(() => operation.value?.kind === 'install-native-runner' ? operation.value : null)
+  function canInstallRunner(id: NativeRunnerId): boolean {
+    const current = plan.value, runners = nativeRunners.value
+    if (locked.value || !currentPlan.value || !current || current.freeBytes === null || !runners) return false
+    if (id === 'cuda-runtime') {
+      const cuda = runners.cudaRuntime
+      return cuda.supported && (!cuda.installed || cuda.outdated || cuda.legacyAdopted) && current.freeBytes >= cuda.requiredBytes
+    }
+    const item = runners.runners.find(entry => entry.id === id)
+    if (!item || !item.supported || !item.manifestAvailable) return false
+    return (!item.installed || item.outdated) && current.freeBytes >= item.requiredBytes
+  }
+  function canRollbackRunner(id: NativeRunnerId): boolean {
+    const runners = nativeRunners.value
+    if (locked.value || !currentPlan.value || !runners) return false
+    if (id === 'cuda-runtime') return runners.cudaRuntime.canRollback
+    return runners.runners.some(entry => entry.id === id && entry.canRollback)
+  }
   const checkpointReady = computed(() => !selectedModel.value?.checkpointFilename || selectedModel.value.checkpointOptional || selectedModel.value.installed || !!checkpointSource.value)
   const canDownload = computed(() => !locked.value && currentPlan.value && reviewed.value
     && (selectedModel.value?.family === 'video'
@@ -229,10 +256,11 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       : value.kind === 'import-inference-model' ? '完整目录已复制。此导入仅检查布局，请继续核对组件与兼容性。'
       : value.kind === 'prepare-native-engine' ? '准备完成，原生引擎设置已保存。'
       : value.kind === 'install-native-runtime' ? '运行库已就绪。'
+      : value.kind === 'install-native-runner' ? '原生推理器与共享 CUDA 运行库已就绪。'
       : value.kind === 'download-native-resource' ? `所选资源已完成完整文件校验${value.resourceRoot ? `，保存于 ${value.resourceRoot}` : ''}。回到创作页重新检测资源；若刚修改了模型目录，请先重启绘遇。实际生成效果仍待设备验收。`
       : '原生模型已下载并完成组件校验，接下来启用原生引擎。'
     if (cancelState.value === 'accepted') message.value += ' 取消请求前操作已完成，以此终态为准。'
-    if (value.kind === 'prepare-native-engine' || value.kind === 'install-native-runtime' && coreOperation.value) onActivated()
+    if (value.kind === 'prepare-native-engine' || value.kind === 'install-native-runner' || value.kind === 'install-native-runtime' && coreOperation.value) onActivated()
   }
   async function observe(result: InferenceSetupResult) {
     if (disposed || observing) return
@@ -366,6 +394,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
         : next.kind === 'import-inference-model' ? await inferenceSetupApi.importModel(next.input)
         : next.kind === 'prepare-native-engine' ? await inferenceSetupApi.prepareEngine(next.input)
         : next.kind === 'install-native-runtime' ? await inferenceSetupApi.installRuntime(next.input)
+        : next.kind === 'install-native-runner' ? await inferenceSetupApi.installRunner(next.input)
         : next.kind === 'download-native-resource' ? await inferenceSetupApi.downloadResource(next.input) : await inferenceSetupApi.downloadModel(next.input)
       if ('hfToken' in next.input) delete next.input.hfToken
       if (result.operation.id !== recovery?.id) throw new Error('返回的操作编号与提交编号不同，请核对原操作')
@@ -404,6 +433,31 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     await start({ kind: 'install-native-runtime', input: {
       workspacePath: plan.value.workspacePath, planId: plan.value.planId, modelId: sdCppModelId.value, reviewed: true,
     } })
+  }
+  async function installNativeRunner(runnerId: NativeRunnerId) {
+    if (!local() || !canInstallRunner(runnerId) || !plan.value) return
+    await start({ kind: 'install-native-runner', input: {
+      workspacePath: plan.value.workspacePath, planId: plan.value.planId, runnerId, reviewed: true,
+    } })
+  }
+  async function rollbackNativeRunner(runnerId: NativeRunnerId) {
+    if (!local() || !canRollbackRunner(runnerId) || !plan.value) return
+    rollingBackRunner.value = runnerId; error.value = ''; message.value = ''
+    try {
+      await ensureCurrentWorkspace()
+      await inferenceSetupApi.rollbackRunner({
+        workspacePath: plan.value.workspacePath, planId: plan.value.planId, runnerId, reviewed: true,
+      })
+      if (!disposed) {
+        message.value = '已回滚至上一份通过校验的版本。'
+        onActivated()
+        await refreshPlan()
+      }
+    } catch (cause) {
+      if (!disposed) error.value = '版本回滚未完成：' + causeText(cause)
+    } finally {
+      if (!disposed) rollingBackRunner.value = null
+    }
   }
   async function downloadModel() {
     if (!local()) return
@@ -532,6 +586,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   })
   return { resourceId, resourceReviewed, selectedResource, canDownloadResource, downloadResource, checkpointPath, hfToken, selectModel, selectModelMode, desktop, plan, selectedModel, currentPlan, nativeEnabled, reviewed, setupRequiredBytes, setupSpaceEnough, modelRequiredBytes, modelSpaceEnough, canSetup, canInstall, canDownload, canActivate,
     sdCppCore, coreOperation, canInstallSdCppCore, installSdCppCore,
+    nativeRunners, runnerOperation, rollingBackRunner, canInstallRunner, canRollbackRunner, installNativeRunner, rollbackNativeRunner,
     basePython, wheelhouse, workspacePath, runtimeReviewed, modelId, importModelId, sourceDir, importReviewed, inspection, inspecting, preparedPaths,
     operation, busy, checking, activating, restarting, locked, canPrepare, canInspect, canImport, canCancel, message, error, cancelState, operationUncertain,
     workspaceOpen, workspaceDraft, workspaceSaving, workspacePending, workspaceButton, workspaceError,

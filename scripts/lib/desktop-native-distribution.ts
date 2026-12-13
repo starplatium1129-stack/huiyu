@@ -1,0 +1,266 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { brotliCompressSync, brotliDecompressSync, constants } from 'node:zlib';
+import * as safe from './delivery-paths.ts';
+
+export type NativeRunnerId = 'sd-cpp' | 'huiyu-h3' | 'voxcpm2';
+
+export type PinnedDll = {
+  name: string;
+  bytes: number;
+  sha256: string;
+};
+
+export type NativeRunnerVariant = {
+  architecture: string;
+  bytes: number;
+  sha256: string;
+  archiveBytes: number;
+  archiveSha256: string;
+  dlls?: PinnedDll[];
+};
+
+type EngineSpec = {
+  id: NativeRunnerId;
+  directory: string;
+  artifact: string;
+  distributionPrefix: string;
+  architectures: readonly string[];
+  maximumBytes: number;
+  requiresSharedCuda: boolean;
+  includeDlls: boolean;
+  archiveName: (architecture: string, version: string) => string;
+};
+
+export const nativeRunnersManifest = 'native-runners.json';
+export const sdCppStockRuntime = 'sdcpp-master-1199-6f3aac6-cuda12';
+const HASH_PATTERN = /^[0-9a-f]{64}$/;
+const DLL_NAME_PATTERN = /^[A-Za-z0-9._-]+\.dll$/i;
+const CUDA_MANIFEST_RELATIVE = 'tools/inference/managed-cuda-runtime.windows-x64.json';
+
+export const NATIVE_RUNNER_SPECS: Record<NativeRunnerId, EngineSpec> = {
+  'sd-cpp': {
+    id: 'sd-cpp',
+    directory: '_runners/sd-cpp-acceleration',
+    artifact: 'stable-diffusion.dll',
+    distributionPrefix: 'runtime/sdcpp-distribution',
+    architectures: ['sm80', 'sm86', 'sm89', 'sm120'],
+    maximumBytes: 256 * 1024 * 1024,
+    requiresSharedCuda: true,
+    includeDlls: false,
+    archiveName: (architecture, version) => `HUIYU-sdcpp-${architecture}-${version}.dll.br`,
+  },
+  'huiyu-h3': {
+    id: 'huiyu-h3',
+    directory: '_runners/h3-native',
+    artifact: 'huiyu-h3.exe',
+    distributionPrefix: 'runtime/h3-distribution',
+    architectures: ['sm80', 'sm86', 'sm89', 'sm90', 'sm120'],
+    maximumBytes: 64 * 1024 * 1024,
+    requiresSharedCuda: true,
+    includeDlls: true,
+    archiveName: (architecture, version) => `HUIYU-h3-${architecture}-${version}.exe.br`,
+  },
+  voxcpm2: {
+    id: 'voxcpm2',
+    directory: '_runners/voxcpm-native',
+    artifact: 'huiyu-voxcpm2.exe',
+    distributionPrefix: 'runtime/voxcpm-distribution',
+    architectures: ['sm80', 'sm86', 'sm89', 'sm90', 'sm120'],
+    maximumBytes: 64 * 1024 * 1024,
+    requiresSharedCuda: true,
+    includeDlls: true,
+    archiveName: (architecture, version) => `HUIYU-voxcpm2-${architecture}-${version}.exe.br`,
+  },
+};
+
+export function packageVersion(root: string): string {
+  const version: string = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Invalid native runner release version');
+  return version;
+}
+
+function validateDllPins(raw: unknown): PinnedDll[] {
+  if (raw === undefined) return [];
+  if (!Array.isArray(raw) || raw.length > 16) throw Error('Invalid native runner DLL pins');
+  const seen = new Set<string>();
+  return raw.map((item) => {
+    if (!safe.object(item) || typeof item.name !== 'string' || !DLL_NAME_PATTERN.test(item.name)
+      || typeof item.bytes !== 'number' || !Number.isSafeInteger(item.bytes) || item.bytes <= 0
+      || typeof item.sha256 !== 'string' || !HASH_PATTERN.test(item.sha256)) {
+      throw Error('Invalid native runner DLL pin entry');
+    }
+    const lower = item.name.toLowerCase();
+    if (seen.has(lower)) throw Error('Duplicate native runner DLL pin: ' + item.name);
+    seen.add(lower);
+    return { name: item.name, bytes: item.bytes, sha256: item.sha256 };
+  });
+}
+
+function sharedCudaDescriptor(root: string) {
+  const record = safe.readJson(root, CUDA_MANIFEST_RELATIVE);
+  const doc = record.value;
+  if (!safe.object(doc) || doc.schemaVersion !== 1 || typeof doc.runtimeId !== 'string' || !doc.runtimeId
+    || typeof doc.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(doc.version)
+    || typeof doc.directory !== 'string' || doc.directory !== '_runners/cuda-runtime') {
+    throw Error('Invalid shared CUDA runtime manifest');
+  }
+  const dlls = validateDllPins(doc.dlls);
+  if (!dlls.length) throw Error('Shared CUDA runtime manifest declares no DLLs');
+  return {
+    runtimeId: doc.runtimeId,
+    version: doc.version,
+    directory: doc.directory,
+    manifestSha256: record.entry.sha256,
+    dlls,
+  };
+}
+
+export function collectEngineDistribution(root: string, id: NativeRunnerId) {
+  const spec = NATIVE_RUNNER_SPECS[id];
+  const version = packageVersion(root);
+  const dir = `${spec.distributionPrefix}/${version}`;
+  const variants: NativeRunnerVariant[] = [];
+  const files: string[] = [];
+  for (const architecture of spec.architectures) {
+    const relative = `${dir}/${spec.archiveName(architecture, version)}`;
+    const entry = safe.fileEntry(root, relative);
+    if (entry.status === 'missing') continue;
+    if (entry.status !== 'file' || !entry.bytes || entry.bytes > spec.maximumBytes) {
+      throw Error(`Invalid ${id} native archive ${relative}`);
+    }
+    const archive = safe.resolveSafe(root, relative);
+    const pin = JSON.parse(fs.readFileSync(safe.resolveSafe(root, relative + '.json'), 'utf8'));
+    if (pin.archiveSha256 !== entry.sha256 || pin.archiveBytes !== entry.bytes) {
+      throw Error(`${id} native bytes differ from their build pins: ${relative}`);
+    }
+    const raw = brotliDecompressSync(fs.readFileSync(archive), { maxOutputLength: spec.maximumBytes });
+    if (raw.toString('ascii', 0, 2) !== 'MZ' || pin.bytes !== raw.length || pin.sha256 !== safe.sha256(raw)) {
+      throw Error(`${id} native bytes differ from their build pins: ${relative}`);
+    }
+    const variant: NativeRunnerVariant = {
+      architecture,
+      bytes: raw.length,
+      sha256: pin.sha256,
+      archiveBytes: entry.bytes,
+      archiveSha256: entry.sha256,
+    };
+    if (spec.includeDlls) {
+      variant.dlls = validateDllPins(pin.dlls);
+    }
+    variants.push(variant);
+    files.push(archive);
+  }
+  return { version, spec, variants, files };
+}
+
+export function packNativeRunner(
+  root: string,
+  id: NativeRunnerId,
+  binaryPath: string,
+  architecture: string,
+  dllPaths: string[] = [],
+) {
+  const spec = NATIVE_RUNNER_SPECS[id];
+  if (!spec.architectures.includes(architecture)) {
+    throw Error(`Unsupported ${id} CUDA architecture: ${architecture}`);
+  }
+  const version = packageVersion(root);
+  const bytes = fs.statSync(binaryPath).size;
+  if (!bytes || bytes > spec.maximumBytes) throw Error(`Invalid ${id} binary length`);
+  const raw = fs.readFileSync(binaryPath);
+  if (raw.toString('ascii', 0, 2) !== 'MZ') throw Error(`Expected a Windows PE binary for ${id}`);
+  const compressed = brotliCompressSync(raw, {
+    params: {
+      [constants.BROTLI_PARAM_QUALITY]: 9,
+      [constants.BROTLI_PARAM_SIZE_HINT]: raw.length,
+    },
+  });
+  const dlls = dllPaths.map((dllPath) => {
+    const name = path.basename(dllPath);
+    if (!DLL_NAME_PATTERN.test(name)) throw Error('Invalid DLL name: ' + name);
+    const dllRaw = fs.readFileSync(dllPath);
+    if (dllRaw.toString('ascii', 0, 2) !== 'MZ') throw Error('Expected a Windows DLL: ' + name);
+    return { name, bytes: dllRaw.length, sha256: safe.sha256(dllRaw) };
+  });
+  const output = safe.resolveSafe(root, `${spec.distributionPrefix}/${version}`, true);
+  fs.mkdirSync(output, { recursive: true });
+  const archive = path.join(output, spec.archiveName(architecture, version));
+  const pin = spec.includeDlls
+    ? {
+        bytes: raw.length,
+        sha256: safe.sha256(raw),
+        archiveBytes: compressed.length,
+        archiveSha256: safe.sha256(compressed),
+        dlls,
+      }
+    : {
+        bytes: raw.length,
+        sha256: safe.sha256(raw),
+        archiveBytes: compressed.length,
+        archiveSha256: safe.sha256(compressed),
+      };
+  fs.writeFileSync(archive, compressed);
+  fs.writeFileSync(archive + '.json', JSON.stringify(pin) + '\n');
+  console.log(`[native-distribution:${id}] ${archive} · ${raw.length} -> ${compressed.length} bytes`);
+  return archive;
+}
+
+function unifiedDistribution(root: string) {
+  const version = packageVersion(root);
+  const sharedCudaRuntime = sharedCudaDescriptor(root);
+  const sdCpp = collectEngineDistribution(root, 'sd-cpp');
+  const huiyuH3 = collectEngineDistribution(root, 'huiyu-h3');
+  const voxcpm2 = collectEngineDistribution(root, 'voxcpm2');
+  const manifest = JSON.stringify({
+    schemaVersion: 1,
+    version,
+    sharedCudaRuntime,
+    engines: {
+      'sd-cpp': {
+        directory: sdCpp.spec.directory,
+        artifact: sdCpp.spec.artifact,
+        stockRuntime: sdCppStockRuntime,
+        requiresSharedCuda: sdCpp.spec.requiresSharedCuda,
+        variants: sdCpp.variants,
+      },
+      'huiyu-h3': {
+        directory: huiyuH3.spec.directory,
+        artifact: huiyuH3.spec.artifact,
+        requiresSharedCuda: huiyuH3.spec.requiresSharedCuda,
+        variants: huiyuH3.variants,
+      },
+      voxcpm2: {
+        directory: voxcpm2.spec.directory,
+        artifact: voxcpm2.spec.artifact,
+        requiresSharedCuda: voxcpm2.spec.requiresSharedCuda,
+        variants: voxcpm2.variants,
+      },
+    },
+  }) + '\n';
+  const files = [...new Set([...sdCpp.files, ...huiyuH3.files, ...voxcpm2.files])];
+  return { manifest, files };
+}
+
+export function desktopNativeRunnersManifest(root: string) {
+  return unifiedDistribution(root).manifest;
+}
+
+export function releaseNativeRunners(root: string, stagedManifest: string) {
+  const { manifest, files } = unifiedDistribution(root);
+  if (manifest !== fs.readFileSync(stagedManifest, 'utf8')) {
+    throw Error('Native runner artifacts differ from the desktop installer manifest');
+  }
+  return files;
+}
+
+if (import.meta.main) {
+  const [engineArg, binaryPath, architecture, ...dllPaths] = process.argv.slice(2);
+  if (engineArg !== 'sd-cpp' && engineArg !== 'huiyu-h3' && engineArg !== 'voxcpm2') {
+    throw Error('Pass engine id (sd-cpp | huiyu-h3 | voxcpm2), binary path, and CUDA architecture such as sm89');
+  }
+  if (!binaryPath || !architecture) {
+    throw Error('Pass a built binary path and a CUDA architecture such as sm89');
+  }
+  packNativeRunner(path.resolve(import.meta.dirname, '../..'), engineArg, binaryPath, architecture, dllPaths);
+}

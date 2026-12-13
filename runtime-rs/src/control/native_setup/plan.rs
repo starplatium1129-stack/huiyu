@@ -215,17 +215,39 @@ fn sd_cpp_core_status(
     let outdated = !installed && sd_cpp_runtime::runtime_dir(workspace).ok().is_some_and(|dir|
         dir.join("sd-server.exe").is_file() || dir.join("sd-cli.exe").is_file());
     let reasons = sd_cpp_runtime::support_reasons(hardware, variant);
+    let shared_cuda_reusable = !installed
+        && variant.variant == "cuda12"
+        && crate::native_runners::resolve_shared_cuda(
+            &workspace.join("inference/models"),
+            &CancellationToken::new(),
+        )
+        .is_some_and(|cuda| !cuda.legacy_sdcpp);
+    let cuda_archive_bytes = if shared_cuda_reusable {
+        crate::native_runners::cuda_runtime_manifest()
+            .ok()
+            .map_or(0, |m| m.download_bytes)
+    } else {
+        0
+    };
+    let effective_download = if installed {
+        0
+    } else {
+        variant.download_bytes.saturating_sub(cuda_archive_bytes)
+    };
     let required = if installed {
         0
     } else {
         let cache = workspace.join("inference/.downloads").join(&variant.runtime_id);
-        variant.required_free_bytes.saturating_sub(retained(&cache, &variant.files))
+        variant
+            .required_free_bytes
+            .saturating_sub(cuda_archive_bytes)
+            .saturating_sub(retained(&cache, &variant.files))
     };
     let mut status = json!({
         "installed":installed,"outdated":outdated,"supported":reasons.is_empty(),
         "release":sd_cpp_runtime::release()?,"label":variant.label,
         "backend":if variant.backend.starts_with("cuda") { "cuda" } else { "vulkan" },
-        "downloadBytes":if installed { 0 } else { variant.download_bytes },
+        "downloadBytes":effective_download,
         "requiredBytes":required,"sources":variant.sources,
     });
     if !reasons.is_empty() {
@@ -435,12 +457,18 @@ impl ControlService {
                     "python": runtime_python
                 })
             };
+            let native_runners = crate::native_runners::inspect_status(
+                &service.config.ai_workspace_root,
+                &service.config.app_root,
+                &hardware,
+                &sd_cpp_core,
+            )?;
             Ok(
                 json!({"ok":true,"selectedModelId":selected,"planId":plan_id(&service.config.ai_workspace_root, &service.config.app_root),"workspacePath":service.config.ai_workspace_root,
                 "paths":{"runtimeRoot":runtime_root,"modelsRoot":root.join("models"),
                     "lorasRoot":root.join("loras"),"cacheRoot":root.join(".downloads"),"tempRoot":root.join(".staging")},
                 "warnings":capacity_warnings(&hardware),"hardware":hardware,"supported":reasons.is_empty(),"reasons":reasons,"freeBytes":free,
-                "runtime":runtime_view,"sdCppCore":sd_cpp_core,"models":model_views,"pythonExtension":python_extension,
+                "runtime":runtime_view,"sdCppCore":sd_cpp_core,"nativeRunners":native_runners,"models":model_views,"pythonExtension":python_extension,
                 "resources":image_resources::views(&root, &configured, &service.config.app_root)?,
                 "activeEngine":active_engine,"configuredEngine":configured_engine,"restartRequired":!active.equivalent(&configured),
                 "workspaceMatches":workspace_matches,

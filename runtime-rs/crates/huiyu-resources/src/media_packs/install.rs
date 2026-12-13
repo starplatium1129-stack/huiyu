@@ -200,7 +200,7 @@ impl MediaPacksService {
                 let response = tokio::select! {
                     biased;
                     _ = cancel.cancelled() => return Err("CANCELLED".into()),
-                    res = tokio::time::timeout(Duration::from_secs(25), self.client.get(&candidate_url).headers(headers).send()) => {
+                    res = tokio::time::timeout(Duration::from_secs(25), self.client.current().get(&candidate_url).headers(headers).send()) => {
                         match res {
                             Ok(Ok(r)) => r,
                             Ok(Err(e)) => { last_error = format!("{mirror_label}连接失败：{e}"); continue; }

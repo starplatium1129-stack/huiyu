@@ -54,12 +54,76 @@
           <p v-if="sdCppCore && (!sdCppCore.installed || sdCppCore.acceleration?.installed === false)" id="inference-core-consent" class="inference-core-note">
             点击安装或更新即同意下载并接受 <a v-if="sdCppLicense" :href="sdCppLicense" target="_blank" rel="noopener noreferrer">sd.cpp 许可</a><span v-else>sd.cpp 许可</span>。
           </p>
-          <SetupTransferProgress v-if="coreProgressAtTop && coreOperation?.status === 'running'" title="准备 sd.cpp 核心" :phase="setupTransferPhase(coreOperation)"
+          <SetupTransferProgress v-if="coreProgressAtTop && coreOperation?.status === 'running'" :title="runnerOperation ? '安装或升级原生推理器' : '准备 sd.cpp 核心'" :phase="setupTransferPhase(coreOperation)"
             :received="coreOperation.downloadedBytes" :total="coreOperation.totalBytes" :current-file="coreOperation.currentFile" :message="setup.message.value || coreOperation.message">
             <button v-if="setup.operationUncertain.value" class="btn btn-quiet btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">继续核对进度</button>
             <button v-else class="btn btn-quiet btn-sm" type="button" :disabled="!setup.canCancel.value" @click="setup.cancel">{{ ['pending', 'accepted'].includes(setup.cancelState.value) ? '正在取消…' : '取消准备' }}</button>
           </SetupTransferProgress>
           <p v-if="setup.error.value && (coreOperation || coreAttempted && !setup.operation.value || !setup.plan.value)" class="inference-inline-error" role="alert">{{ setup.error.value }}</p>
+          <details v-if="nativeRunners" class="inference-runners-drawer">
+            <StudioDisclosureSummary>
+              <span>共享 CUDA 与原生推理器</span>
+              <span class="inference-chip inference-summary-meta">{{ nativeRunnersSummary }}</span>
+            </StudioDisclosureSummary>
+            <div class="inference-runners-list" data-disclosure-content>
+              <div class="inference-runner-row">
+                <div class="inference-runner-copy">
+                  <strong>{{ nativeRunners.cudaRuntime.label }}</strong>
+                  <small>
+                    {{ cudaRuntimeSubtitle }}
+                  </small>
+                </div>
+                <div class="inference-inline-actions">
+                  <span class="inference-chip">{{ cudaRuntimeBadge }}</span>
+                  <button
+                    v-if="!nativeRunners.cudaRuntime.installed || nativeRunners.cudaRuntime.outdated || nativeRunners.cudaRuntime.legacyAdopted"
+                    class="btn btn-ghost btn-sm"
+                    type="button"
+                    :disabled="!setup.canInstallRunner('cuda-runtime')"
+                    @click="installUnifiedRunner('cuda-runtime')"
+                  >
+                    {{ nativeRunners.cudaRuntime.legacyAdopted ? '归入共享目录' : nativeRunners.cudaRuntime.outdated ? '升级运行库' : '安装运行库' }}
+                  </button>
+                  <button
+                    v-if="nativeRunners.cudaRuntime.canRollback"
+                    class="btn btn-quiet btn-sm"
+                    type="button"
+                    :disabled="!setup.canRollbackRunner('cuda-runtime')"
+                    @click="rollbackUnifiedRunner('cuda-runtime')"
+                  >
+                    回滚至 v{{ nativeRunners.cudaRuntime.previousVersion }}
+                  </button>
+                </div>
+              </div>
+              <div v-for="runner in nativeRunners.runners" :key="runner.id" class="inference-runner-row">
+                <div class="inference-runner-copy">
+                  <strong>{{ runner.label }}</strong>
+                  <small>{{ runnerSubtitle(runner) }}</small>
+                </div>
+                <div class="inference-inline-actions">
+                  <span class="inference-chip">{{ runnerBadge(runner) }}</span>
+                  <button
+                    v-if="runner.manifestAvailable && (!runner.installed || runner.outdated)"
+                    class="btn btn-ghost btn-sm"
+                    type="button"
+                    :disabled="!setup.canInstallRunner(runner.id)"
+                    @click="installUnifiedRunner(runner.id)"
+                  >
+                    {{ runner.outdated ? '升级' : '安装' }}
+                  </button>
+                  <button
+                    v-if="runner.canRollback"
+                    class="btn btn-quiet btn-sm"
+                    type="button"
+                    :disabled="!setup.canRollbackRunner(runner.id)"
+                    @click="rollbackUnifiedRunner(runner.id)"
+                  >
+                    回滚至 v{{ runner.previousVersion }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </details>
         </section>
         <MuseRelayConnection v-if="snapshot.museRelayUrl" :key="snapshot.museRelayUrl" :url="snapshot.museRelayUrl" />
 
@@ -409,7 +473,7 @@ import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { flushProfileWrites } from '@/platform/web/profileStorage'
 import { copyText } from '@/utils/clipboard'
 const loadInferenceSetup = () => import('./InferenceSetupPanel.vue')
-import type { PreparedInferencePaths } from '@/api/inferenceSetupApi'
+import type { NativeRunnerId, NativeRunnerStatus, PreparedInferencePaths } from '@/api/inferenceSetupApi'
 import type { AnimaAcceleration } from '@/types/anima'
 import { useInferenceSettings } from '@/composables/useInferenceSettings'
 import { useInferenceSetup } from '@/composables/useInferenceSetup'
@@ -429,7 +493,7 @@ const setupDrawer = ref<HTMLDetailsElement | null>(null), setupLanding = ref<HTM
 const setup = useInferenceSetup(computed(() => snapshot.value?.configured ?? draft),
   computed(() => props.blocked || loading.value || saving.value || dirty.value || restarting.value),
   activated, requestedModel, videoSetupRequested)
-const { sdCppCore, coreOperation, canInstallSdCppCore } = setup
+const { sdCppCore, coreOperation, canInstallSdCppCore, nativeRunners, runnerOperation } = setup
 const setupWorking = computed(() => setup.busy.value || setup.inspecting.value || setup.activating.value || setup.restarting.value || setup.workspaceSaving.value)
 const setupBusy = computed(() => setupWorking.value || setup.checking.value || setup.operationUncertain.value)
 const modelsRevision = ref(0), coreAttempted = ref(false)
@@ -451,6 +515,53 @@ const coreBlocker = computed(() => {
 function installCore() {
   coreAttempted.value = true
   void setup.installSdCppCore()
+}
+function installUnifiedRunner(id: NativeRunnerId) {
+  coreAttempted.value = true
+  void setup.installNativeRunner(id)
+}
+function rollbackUnifiedRunner(id: NativeRunnerId) {
+  coreAttempted.value = true
+  void setup.rollbackNativeRunner(id)
+}
+const nativeRunnersSummary = computed(() => {
+  const data = nativeRunners.value
+  if (!data) return ''
+  const ready = data.runners.filter(r => r.installed).length
+  const arch = data.architecture ? `${data.architecture} · ` : ''
+  return `${arch}已就绪 ${ready}/${data.runners.length}`
+})
+const cudaRuntimeBadge = computed(() => {
+  const cuda = nativeRunners.value?.cudaRuntime
+  if (!cuda) return ''
+  if (cuda.installed && cuda.legacyAdopted) return `兼容复用 · v${cuda.activeVersion ?? cuda.targetVersion}`
+  if (cuda.installed && !cuda.outdated) return `已就绪 · v${cuda.activeVersion ?? cuda.targetVersion}`
+  if (cuda.outdated) return `可升级至 v${cuda.targetVersion}`
+  return cuda.supported ? '待安装' : '需 NVIDIA CUDA'
+})
+const cudaRuntimeSubtitle = computed(() => {
+  const cuda = nativeRunners.value?.cudaRuntime
+  if (!cuda) return ''
+  if (cuda.legacyAdopted) return `已复用旧版 sd.cpp 内 ${cuda.dllCount} 个校验 DLL，归入共享目录免重下`
+  if (cuda.installed && !cuda.outdated) return `sd.cpp · H3 · VoxCPM2 共享 ${cuda.dllCount} 个已校验 CUDA DLL`
+  return cuda.downloadBytes > 0 ? `需下载 ${formatSetupBytes(cuda.downloadBytes)} · 供全部原生引擎复用` : '支持本地零拷贝复用'
+})
+function runnerBadge(runner: NativeRunnerStatus): string {
+  if (runner.installed && runner.legacyAdopted) return '本地兼容版'
+  if (runner.installed && !runner.outdated) return runner.activeVersion ? `v${runner.activeVersion} · 已就绪` : '已就绪'
+  if (runner.installed && runner.outdated) return `可升级至 v${runner.targetVersion ?? ''}`
+  if (!runner.supported) return '架构不支持'
+  return runner.manifestAvailable ? '未安装' : '待随版发布'
+}
+function runnerSubtitle(runner: NativeRunnerStatus): string {
+  const arch = runner.architecture ? `${runner.architecture} · ` : ''
+  if (runner.installed && !runner.outdated) {
+    return runner.legacyAdopted ? `${arch}沿用旧目录二进制，保留原模型兼容` : `${arch}SHA-256 校验与防写租约保护`
+  }
+  if (!runner.manifestAvailable) return `${arch}当前版本尚未附带此架构的在线分发包`
+  return runner.downloadBytes > 0
+    ? `${arch}下载 ${formatSetupBytes(runner.downloadBytes)} · 原子切换支持回滚`
+    : `${arch}可原地升级并保留上一版本回滚`
 }
 const controlsLocked = computed(() => props.blocked || loading.value || saving.value || setupBusy.value || restarting.value)
 const isOverridden = (key: string) => snapshot.value?.environmentOverrides.includes(key) ?? false
@@ -878,6 +989,16 @@ onMounted(async () => { await refresh(); emit('ready') })
 .inference-python-row code { color: var(--text-secondary); font-size: var(--fs-label-xs); }
 
 .inference-deps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s-2); }
+.inference-runners-drawer { margin-block-start: var(--s-2); border-top: 1px solid var(--border-soft); padding-block-start: var(--s-1); }
+.inference-runners-list { display: grid; gap: var(--s-2); padding-block: var(--s-2) var(--s-1); }
+.inference-runner-row {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2);
+  padding: var(--s-2) var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-sm);
+  background: var(--bg-surface);
+}
+.inference-runner-copy { display: grid; gap: 2px; min-inline-size: 0; flex: 1 1 14rem; }
+.inference-runner-copy strong { font-size: var(--fs-label-sm); color: var(--text-primary); }
+.inference-runner-copy small { font-size: var(--fs-label-xs); color: var(--text-secondary); }
 .inference-dep-item {
   display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
   padding: var(--s-1) var(--s-2); border-radius: var(--r-sm);

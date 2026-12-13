@@ -1,0 +1,214 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import test from 'node:test'
+import {
+  desktopNativeRunnersManifest,
+  packNativeRunner,
+  releaseNativeRunners,
+} from '../lib/desktop-native-distribution.ts'
+import {
+  desktopH3RuntimeManifest,
+  packDesktopH3Engine,
+  releaseH3Engines,
+} from '../lib/desktop-h3-distribution.ts'
+import {
+  desktopAcceleratorManifest,
+  packDesktopAccelerator,
+  releaseAccelerators,
+} from '../lib/desktop-sdcpp-distribution.ts'
+import { apply as applyDirectInstall, managed as isManagedDirectFile } from '../lib/desktop-direct-install.ts'
+import { REQUIRED as INSTALLER_REQUIRED } from '../lib/desktop-installer-binding.ts'
+import { CATALOG_PACK } from '../lib/catalog-snapshot.ts'
+
+const sha256 = (data: Buffer | string) => createHash('sha256').update(data).digest('hex')
+
+function setupTempDistributionRoot() {
+  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'huiyu-native-dist-')))
+  fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ version: '1.4.0' }))
+  const cudaManifestSrc = path.resolve(import.meta.dirname, '../../tools/inference/managed-cuda-runtime.windows-x64.json')
+  const cudaManifestDst = path.join(root, 'tools/inference/managed-cuda-runtime.windows-x64.json')
+  fs.mkdirSync(path.dirname(cudaManifestDst), { recursive: true })
+  fs.copyFileSync(cudaManifestSrc, cudaManifestDst)
+  return root
+}
+
+test('unified native distribution packs sd.cpp, H3, and VoxCPM2 with shared CUDA and rejects tampering', () => {
+  const root = setupTempDistributionRoot()
+  try {
+    const binDir = path.join(root, 'tmp-bins')
+    fs.mkdirSync(binDir, { recursive: true })
+    const sdDll = path.join(binDir, 'stable-diffusion.dll')
+    const h3Exe = path.join(binDir, 'huiyu-h3.exe')
+    const voxExe = path.join(binDir, 'huiyu-voxcpm2.exe')
+    const badBin = path.join(binDir, 'not-pe.exe')
+    fs.writeFileSync(sdDll, Buffer.from('MZ-sdcpp-sm89-fixture'))
+    fs.writeFileSync(h3Exe, Buffer.from('MZ-h3-sm89-fixture'))
+    fs.writeFileSync(voxExe, Buffer.from('MZ-voxcpm2-sm89-fixture'))
+    fs.writeFileSync(badBin, Buffer.from('ELF-not-windows-pe'))
+
+    assert.throws(() => packNativeRunner(root, 'voxcpm2', badBin, 'sm89'), /PE binary/)
+    assert.throws(() => packNativeRunner(root, 'voxcpm2', voxExe, 'sm75'), /Unsupported/)
+
+    const sdArchive = packDesktopAccelerator(root, sdDll, 'sm89')
+    const h3Archive = packDesktopH3Engine(root, h3Exe, 'sm89')
+    const voxArchive = packNativeRunner(root, 'voxcpm2', voxExe, 'sm89')
+
+    const unifiedRaw = desktopNativeRunnersManifest(root)
+    const unified = JSON.parse(unifiedRaw)
+    assert.equal(unified.schemaVersion, 1)
+    assert.equal(unified.version, '1.4.0')
+    assert.equal(unified.sharedCudaRuntime.runtimeId, 'cuda-12.8-win-x64-shared')
+    assert.equal(unified.sharedCudaRuntime.dlls.length, 3)
+    assert.equal(unified.engines['sd-cpp'].variants.length, 1)
+    assert.equal(unified.engines['huiyu-h3'].variants.length, 1)
+    assert.equal(unified.engines.voxcpm2.variants.length, 1)
+
+    // Legacy manifests stay aligned with the unified distribution.
+    const legacyH3 = JSON.parse(desktopH3RuntimeManifest(root))
+    const legacySd = JSON.parse(desktopAcceleratorManifest(root))
+    assert.deepEqual(legacyH3.variants, unified.engines['huiyu-h3'].variants)
+    assert.deepEqual(legacySd.variants, unified.engines['sd-cpp'].variants)
+
+    const stagedUnified = path.join(root, 'staged-native-runners.json')
+    const stagedH3 = path.join(root, 'staged-h3.json')
+    const stagedSd = path.join(root, 'staged-sd.json')
+    fs.writeFileSync(stagedUnified, unifiedRaw)
+    fs.writeFileSync(stagedH3, desktopH3RuntimeManifest(root))
+    fs.writeFileSync(stagedSd, desktopAcceleratorManifest(root))
+    assert.deepEqual(new Set(releaseNativeRunners(root, stagedUnified)), new Set([sdArchive, h3Archive, voxArchive]))
+    assert.deepEqual(releaseH3Engines(root, stagedH3), [h3Archive])
+    assert.deepEqual(releaseAccelerators(root, stagedSd), [sdArchive])
+
+    // Tampering with packed bytes must fail manifest generation and release checks.
+    const bytes = fs.readFileSync(voxArchive)
+    bytes[bytes.length - 1] ^= 0xff
+    fs.writeFileSync(voxArchive, bytes)
+    assert.throws(() => desktopNativeRunnersManifest(root), /differ from their build pins/)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('desktop direct-install accepts unified runner manifests and rolls back on tampered manifest or failure', async () => {
+  assert.equal(isManagedDirectFile('Extensions/native-runners.json'), true)
+  assert.equal(isManagedDirectFile('Extensions/h3-native-runtime.json'), true)
+  assert.throws(() => isManagedDirectFile('../Extensions/native-runners.json'), /不安全/)
+
+  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'huiyu-direct-worktree-')))
+  const installDir = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'huiyu-direct-install-')))
+  try {
+    const stageRoot = path.join(root, 'desktop-tauri/src-tauri/resources')
+    const iconFile = path.join(root, 'desktop-tauri/src-tauri/icons/icon.ico')
+    const hostFile = path.join(root, 'desktop-tauri/src-tauri/target/desktop-local/ai-cg-studio-desktop.exe')
+    fs.mkdirSync(path.dirname(iconFile), { recursive: true })
+    fs.mkdirSync(path.dirname(hostFile), { recursive: true })
+    const iconBytes = Buffer.from('ICO-fixture')
+    const hostBytes = Buffer.from('MZ-host-__TAURI_BUNDLE_TYPE_VAR_UNK-tail')
+    const installedHost = Buffer.from('MZ-host-__TAURI_BUNDLE_TYPE_VAR_NSS-tail')
+    fs.writeFileSync(iconFile, iconBytes)
+    fs.writeFileSync(hostFile, hostBytes)
+
+    const validManifest = JSON.stringify({
+      schemaVersion: 1,
+      version: '1.4.0',
+      sharedCudaRuntime: {
+        runtimeId: 'cuda-12.8-win-x64-shared',
+        version: '12.8.4',
+        directory: '_runners/cuda-runtime',
+        manifestSha256: 'a'.repeat(64),
+        dlls: [{ name: 'cublas64_12.dll', bytes: 100, sha256: 'a'.repeat(64) }],
+      },
+      engines: {
+        'sd-cpp': { directory: '_runners/sd-cpp-acceleration', artifact: 'stable-diffusion.dll', variants: [] },
+        'huiyu-h3': { directory: '_runners/h3-native', artifact: 'huiyu-h3.exe', variants: [] },
+        voxcpm2: { directory: '_runners/voxcpm-native', artifact: 'huiyu-voxcpm2.exe', variants: [] },
+      },
+    })
+
+    const baseFiles = [
+      ...INSTALLER_REQUIRED.filter(p => p !== 'Huiyu.exe'),
+      `Resources/${CATALOG_PACK}`,
+      'Extensions/native-runners.json',
+      'Extensions/h3-native-runtime.json',
+    ]
+    const writeFile = (base: string, rel: string, data: Buffer) => {
+      const full = path.join(base, rel)
+      fs.mkdirSync(path.dirname(full), { recursive: true })
+      fs.writeFileSync(full, data)
+    }
+
+    const planFiles: Array<{ path: string; bytes: number; sha256: string }> = [
+      { path: 'Huiyu.exe', bytes: installedHost.length, sha256: sha256(installedHost) },
+      { path: 'System/Icons/Huiyu.ico', bytes: iconBytes.length, sha256: sha256(iconBytes) },
+    ]
+    writeFile(installDir, 'Huiyu.exe', installedHost)
+    writeFile(installDir, 'System/Icons/Huiyu.ico', iconBytes)
+
+    for (const rel of baseFiles) {
+      const stagedData = rel === 'Extensions/native-runners.json'
+        ? Buffer.from(validManifest)
+        : rel === 'Extensions/h3-native-runtime.json'
+          ? Buffer.from(JSON.stringify({ schemaVersion: 1, version: '1.4.0', variants: [] }))
+          : Buffer.from(`content:${rel}`)
+      writeFile(stageRoot, rel, stagedData)
+      // Pre-populate installDir with older runner manifests so we can verify atomic upgrade & rollback.
+      const priorData = rel.startsWith('Extensions/') ? Buffer.from('{"schemaVersion":1,"version":"1.3.9"}') : stagedData
+      writeFile(installDir, rel, priorData)
+      planFiles.push({ path: rel, bytes: stagedData.length, sha256: sha256(stagedData) })
+    }
+
+    const writePlan = (id: string, files: typeof planFiles, changed: string[]) => {
+      const plan = {
+        schemaVersion: 1,
+        installDir,
+        host: {
+          path: 'desktop-tauri/src-tauri/target/desktop-local/ai-cg-studio-desktop.exe',
+          status: 'file',
+          bytes: hostBytes.length,
+          sha256: sha256(hostBytes),
+        },
+        files,
+        changed,
+      }
+      const planDir = path.join(root, 'runtime/desktop-deploy-packages', id)
+      fs.mkdirSync(planDir, { recursive: true })
+      const bytes = JSON.stringify(plan)
+      fs.writeFileSync(path.join(planDir, 'local-plan.json'), bytes)
+      return sha256(bytes)
+    }
+
+    // 1. Apply valid upgrade of unified runner manifests.
+    const idOk = '0123456789abcdef0123456789abcdef'
+    const hashOk = writePlan(idOk, planFiles, ['Extensions/native-runners.json', 'Extensions/h3-native-runtime.json'])
+    const applied = await applyDirectInstall(root, installDir, idOk, hashOk)
+    assert.equal(applied.changed, 2)
+    assert.equal(fs.readFileSync(path.join(installDir, 'Extensions/native-runners.json'), 'utf8'), validManifest)
+
+    // 2. Corrupted native-runners.json fails validation and leaves previous installed manifest intact.
+    const badManifest = Buffer.from(JSON.stringify({ schemaVersion: 1, version: '1.4.1', sharedCudaRuntime: {}, engines: {} }))
+    writeFile(stageRoot, 'Extensions/native-runners.json', badManifest)
+    const badFiles = planFiles.map(f => f.path === 'Extensions/native-runners.json'
+      ? { ...f, bytes: badManifest.length, sha256: sha256(badManifest) }
+      : f)
+    const idBad = 'fedcba9876543210fedcba9876543210'
+    const hashBad = writePlan(idBad, badFiles, ['Extensions/native-runners.json'])
+    await assert.rejects(() => applyDirectInstall(root, installDir, idBad, hashBad), /统一原生推理器清单/)
+    assert.equal(fs.readFileSync(path.join(installDir, 'Extensions/native-runners.json'), 'utf8'), validManifest)
+
+    // 3. Digest mismatch between plan and staged file is rejected without touching installDir.
+    const idMismatch = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    writeFile(stageRoot, 'Extensions/native-runners.json', Buffer.from(validManifest))
+    const mismatchFiles = planFiles.map(f => f.path === 'Extensions/native-runners.json'
+      ? { ...f, sha256: '0'.repeat(64) }
+      : f)
+    const hashMismatch = writePlan(idMismatch, mismatchFiles, ['Extensions/native-runners.json'])
+    await assert.rejects(() => applyDirectInstall(root, installDir, idMismatch, hashMismatch), /与本机部署清单不一致/)
+    assert.equal(fs.readFileSync(path.join(installDir, 'Extensions/native-runners.json'), 'utf8'), validManifest)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+    fs.rmSync(installDir, { recursive: true, force: true })
+  }
+})

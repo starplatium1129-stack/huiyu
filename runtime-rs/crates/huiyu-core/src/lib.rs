@@ -6,6 +6,7 @@ pub mod config;
 pub mod download_transport;
 pub mod error;
 pub mod extract_7z;
+pub mod extension_install;
 pub mod file_identity;
 pub mod file_lock;
 pub mod file_paths;

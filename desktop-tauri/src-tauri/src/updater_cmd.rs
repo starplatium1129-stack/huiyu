@@ -18,6 +18,7 @@ mod cache;
 mod download;
 mod notice;
 mod session;
+mod system_proxy;
 mod verify;
 
 pub use session::UpdateSnapshot;

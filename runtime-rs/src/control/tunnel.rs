@@ -209,11 +209,12 @@ impl ControlService {
                     format!("好友试玩端口 {PUBLIC_ORIGIN_PORT} 已被占用"),
                 )
             })?;
-        let client = reqwest::Client::builder()
-            .redirect(reqwest::redirect::Policy::none())
-            .timeout(Duration::from_secs(5))
-            .build()
-            .map_err(|_| ApiError::new(503, "SHARE_PROBE_UNAVAILABLE", "公网连通检查无法启动"))?;
+        let client = crate::http_client::DynamicClient::try_new(|b| {
+            b.redirect(reqwest::redirect::Policy::none())
+                .timeout(Duration::from_secs(5))
+                .build()
+        })
+        .map_err(|_| ApiError::new(503, "SHARE_PROBE_UNAVAILABLE", "公网连通检查无法启动"))?;
         let process = self.spawn_tunnel(managed.as_ref())?;
         if let Some(managed) = &managed
             && credentials.is_none()
@@ -282,7 +283,7 @@ impl ControlService {
         managed: Option<&ManagedTunnel>,
         share: &Share,
         ready: &AtomicBool,
-        client: reqwest::Client,
+        client: crate::http_client::DynamicClient,
     ) {
         let mut delay = 2;
         loop {
@@ -314,9 +315,10 @@ impl ControlService {
                         if !matches!(process.exited(), Ok(None)) { break; }
                         let origin = share.origin.read().unwrap().clone();
                         if let Some(origin) = origin {
+                            let probe_client = client.current();
                             let connected = tokio::select! {
                                 _ = share.cancel.cancelled() => break,
-                                connected = public_ready(&client, origin, &share.probe) => connected,
+                                connected = public_ready(&probe_client, origin, &share.probe) => connected,
                             };
                             let previous = ready.swap(connected, Ordering::Relaxed);
                             if connected {

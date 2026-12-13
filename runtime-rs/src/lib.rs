@@ -20,6 +20,7 @@ mod images;
 mod interrogate;
 mod maintenance;
 mod native_python;
+mod native_runners;
 mod onnx_runtime;
 mod python_extension;
 mod qq_extension;
@@ -220,7 +221,7 @@ async fn health(
         .unwrap_or(json!({"available":false,"checkedAt":null,"stale":false,"refreshing":false}));
     let live2d = live2d_health["available"] == true;
     let mut result = json!({"ok":true,"app":"ai-cg-studio","gateway":true,"desktopProtocol":1,
-        "port":state.config.bind.port(),"capabilities":{"chat":state.chat.is_some(),"tts":state.voice.is_some(),"translation":state.voice.is_some(),"live2d":live2d},
+        "port":state.config.bind.port(),"capabilities":{"chat":state.chat.is_some(),"tts":state.voice.is_some(),"translation":state.chat.is_some(),"live2d":live2d},
         "queues":{"chat":state.chat.as_ref().map(|service|service.queue_status()).unwrap_or(json!({"running":false,"pending":0})),
           "voice":state.voice.as_ref().map(|service|service.queue_status()).unwrap_or(json!({"running":false,"pending":0})),
           "resources":state.resources.as_ref().map(|service|service.queue_status()).unwrap_or(json!({"active":0,"queued":0,"max":1}))},

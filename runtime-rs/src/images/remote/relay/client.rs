@@ -45,8 +45,8 @@ async fn bounded(response: Response, limit: usize) -> Result<Vec<u8>, ()> {
 }
 
 pub(super) struct Bridge {
-    pub(super) cloud: Client,
-    pub(super) media: Client,
+    pub(super) cloud: crate::http_client::DynamicClient,
+    pub(super) media: crate::http_client::DynamicClient,
     pub(super) local: Client,
     pub(super) base: Url,
     pub(super) agent_token: String,
@@ -96,7 +96,7 @@ impl Bridge {
             .base
             .join(&format!("_agent/reply/{ticket}"))
             .map_err(|_| "中转回执地址无效")?;
-        Ok(self.cloud.post(endpoint).bearer_auth(&self.agent_token))
+        Ok(self.cloud.current().post(endpoint).bearer_auth(&self.agent_token))
     }
 
     async fn upload_window(
@@ -137,6 +137,7 @@ impl Bridge {
                 for attempt in 0..2 {
                     let result = self
                         .media
+                        .current()
                         .post(endpoint.clone())
                         .bearer_auth(&self.agent_token)
                         .header("X-Result-Sha256", digest)
@@ -182,6 +183,7 @@ impl Bridge {
         }
         let request = self
             .cloud
+            .current()
             .post(self.base.join("_agent/next").map_err(|_| "取信地址无效")?)
             .header("X-Muse-Part-Count", "16")
             .header("X-Muse-Parallel", "1")

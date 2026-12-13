@@ -34,7 +34,7 @@ pub(super) fn group_drawing_agent(conversation: &str, member: &str) -> String {
 }
 
 struct Api {
-    client: Client,
+    client: crate::http_client::DynamicClient,
     app_id: String,
     secret: String,
     token: AsyncMutex<Option<(String, Instant)>>,
@@ -160,12 +160,12 @@ pub(super) async fn run(
         );
         return;
     };
-    let Ok(client) = Client::builder()
-        .redirect(reqwest::redirect::Policy::none())
-        .connect_timeout(Duration::from_secs(8))
-        .timeout(Duration::from_secs(25))
-        .build()
-    else {
+    let Ok(client) = crate::http_client::DynamicClient::try_new(|b| {
+        b.redirect(reqwest::redirect::Policy::none())
+            .connect_timeout(Duration::from_secs(8))
+            .timeout(Duration::from_secs(25))
+            .build()
+    }) else {
         app.channels.report(
             &storage,
             &settings.id,
@@ -421,7 +421,7 @@ mod members {
                     "{API}/v2/groups/{}/members/{}",
                     message.target, message.member
                 );
-                let lookup = api.authenticated(api.client.get(url));
+                let lookup = api.authenticated(api.client.current().get(url));
                 match tokio::time::timeout(Duration::from_secs(2), lookup).await {
                     Ok(Ok(data)) if data["member_openid"].as_str() == Some(message.member.as_str()) => {
                         message.group_role = role(&data["member_role"]);

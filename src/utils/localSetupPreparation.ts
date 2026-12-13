@@ -54,10 +54,10 @@ export function setupTransferPhase(operation: SetupOperation | null): string {
     if (stageIndex === (kind === 'prepare-pixai' ? 6 : 7)) return 'activating'
     return stageIndex === 0 ? 'preparing' : 'prepared'
   }
-  if (kind === 'install-native-runtime' || kind === 'download-native-model') {
+  if (kind === 'install-native-runtime' || kind === 'install-native-runner' || kind === 'download-native-model') {
     if (stageIndex === 1) return phase || 'downloading'
     if (stageIndex === 2) return phase === 'converting' ? 'converting'
-      : kind === 'install-native-runtime' && stage !== 'validating' ? 'installing' : 'validating'
+      : (kind === 'install-native-runtime' || kind === 'install-native-runner') && stage !== 'validating' ? 'installing' : 'validating'
     return stageIndex === 0 ? 'preparing' : 'prepared'
   }
   return phase || 'preparing'
@@ -66,6 +66,7 @@ export function setupTransferPhase(operation: SetupOperation | null): string {
 export const setupOperationLabels: Record<SetupOperation['kind'], string> = {
   'prepare-native-engine': '准备原生绘图',
   'install-native-runtime': '准备绘图运行库',
+  'install-native-runner': '准备原生推理器与共享 CUDA',
   'download-native-model': '准备绘图模型',
   'download-native-resource': '准备辅助模型与资源',
   'prepare-inference-runtime': '准备离线运行环境',

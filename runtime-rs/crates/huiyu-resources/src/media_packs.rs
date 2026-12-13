@@ -25,7 +25,7 @@ pub(super) use storage::PackSettings;
 pub struct MediaPacksService {
     config: Config,
     root: PathBuf,
-    client: reqwest::Client,
+    client: crate::http_client::DynamicClient,
     shutdown: CancellationToken,
     workers: TaskTracker,
     mutation: Arc<tokio::sync::Mutex<()>>,
@@ -36,12 +36,13 @@ pub struct MediaPacksService {
 impl MediaPacksService {
     pub fn new(config: &Config, shutdown: CancellationToken) -> Arc<Self> {
         let root = storage_root(config);
-        let client = crate::http_client::tune_proxy(reqwest::Client::builder())
-            .redirect(reqwest::redirect::Policy::limited(10))
-            .connect_timeout(Duration::from_secs(20))
-            .user_agent("HuiyuStudio-MediaPacks/1")
-            .build()
-            .expect("media packs http client");
+        let client = crate::http_client::DynamicClient::try_new(|b| {
+            b.redirect(reqwest::redirect::Policy::limited(10))
+                .connect_timeout(Duration::from_secs(20))
+                .user_agent("HuiyuStudio-MediaPacks/1")
+                .build()
+        })
+        .expect("media packs http client");
         let cached = read_json_file::<RemoteIndex>(&root.join("index-cache.json"));
         Arc::new(Self {
             config: config.clone(),
@@ -141,7 +142,7 @@ impl MediaPacksService {
         for (url, label) in candidates {
             let resp = tokio::time::timeout(
                 Duration::from_secs(15),
-                self.client.get(&url).send(),
+                self.client.current().get(&url).send(),
             )
             .await;
             match resp {

@@ -19,7 +19,7 @@
     <template v-else>
       <div v-if="qqExtension && qqExtension.state !== 'ready'" class="qq-pair" role="status">
         <p class="field-help">
-          {{ qqExtension.state === 'invalid' ? 'QQ 扩展文件不完整或版本不符，请重新解压对应版本的扩展后重启绘遇。' : '桌面版默认不含 QQ 运行扩展，请下载并解压到以下目录后重启绘遇：' }}
+          {{ qqExtension.state === 'invalid' ? 'QQ 扩展校验未通过。请将匹配的安装包放入以下目录，再次进入此页修复。' : '下载 QQ 扩展后重新进入此页即可自动安装。也可将压缩包放入以下目录：' }}
         </p>
         <code>{{ qqExtension.directory }}</code>
         <div class="qq-actions">

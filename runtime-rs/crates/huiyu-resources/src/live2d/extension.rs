@@ -86,8 +86,9 @@ fn read_manifest(app: &Path) -> Option<Manifest> {
                         && !part.starts_with('.')
                         && !part.ends_with('.')
                         && part
-                            .bytes()
-                            .all(|byte| byte.is_ascii_alphanumeric() || b"._-".contains(&byte))
+                            .chars()
+                            .all(|c| c.is_ascii_alphanumeric() || "._-".contains(c)
+                                || ('一'..='鿿').contains(&c))
                 })
                 && names.insert(file.path.to_ascii_lowercase())
         }))
@@ -117,6 +118,14 @@ fn verify_file(path: &Path, expected: &PinnedFile) -> bool {
 }
 
 impl Manifest {
+    fn ensure(&self, app: &Path, workspace: &Path) -> Option<PathBuf> {
+        huiyu_core::extension_install::restore(
+            app, workspace, "Live2D", &self.version, &self.directory,
+            self.files.iter().map(|f| (f.path.as_str(), f.bytes)),
+            |stage| self.verified(stage),
+        )
+    }
+
     fn destination(&self, workspace: &Path) -> PathBuf {
         workspace.join(EXTENSIONS).join(&self.directory)
     }
@@ -176,8 +185,7 @@ impl Manifest {
 /// otherwise falls back to the bundled/local `default_builtins` path.
 pub(super) fn resolve_builtins(app: &Path, workspace: &Path, default_builtins: PathBuf) -> PathBuf {
     if let Some(manifest) = read_manifest(app) {
-        let destination = manifest.destination(workspace);
-        if manifest.verified(&destination) {
+        if let Some(destination) = manifest.ensure(app, workspace) {
             return destination.join(ASSETS_SUBDIR);
         }
     }
@@ -189,7 +197,8 @@ pub(super) fn view(app: &Path, workspace: &Path, default_builtins: &Path) -> Opt
     let target = manifest.destination(workspace);
     let has_bundled = default_builtins.join("nene/nene.model3.json").is_file()
         || default_builtins.join("natsume/natsume.model3.json").is_file();
-    let state = if manifest.verified(&target) || has_bundled {
+    let state = if has_bundled || manifest.verified(&target)
+        || manifest.verified(&target.with_file_name(format!("{}.repaired", manifest.directory))) {
         "ready"
     } else if fs::symlink_metadata(&target).is_ok() {
         "invalid"
@@ -221,7 +230,7 @@ mod tests {
         let directory = "live2d-1234567890abcdef12345678";
         let model_bytes = br#"{"Version":3}"#;
         let extension = workspace.join("extensions").join(directory);
-        let rel = "assets/live2d/nene/nene.model3.json";
+        let rel = "assets/live2d/nene/Motions_Tap外框_0.mp3";
         let manifest = json!({
             "schemaVersion": 1,
             "version": "1.3.1",

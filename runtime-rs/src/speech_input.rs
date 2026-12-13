@@ -24,7 +24,7 @@ const MAX_REPLY_BYTES: usize = 256 * 1024;
 const RECOGNITION_TIMEOUT: Duration = Duration::from_secs(120);
 
 struct Service {
-    client: reqwest::Client,
+    client: crate::http_client::DynamicClient,
     slots: Arc<Semaphore>,
 }
 
@@ -41,13 +41,14 @@ struct Settings {
 
 pub fn router() -> Router<AppState> {
     let service = Arc::new(Service {
-        client: crate::http_client::tune_proxy(reqwest::Client::builder())
-            .redirect(reqwest::redirect::Policy::none())
-            .retry(reqwest::retry::never())
-            .connect_timeout(Duration::from_secs(10))
-            .timeout(RECOGNITION_TIMEOUT)
-            .build()
-            .expect("Initialize speech input HTTP client"),
+        client: crate::http_client::DynamicClient::try_new(|b| {
+            b.redirect(reqwest::redirect::Policy::none())
+                .retry(reqwest::retry::never())
+                .connect_timeout(Duration::from_secs(10))
+                .timeout(RECOGNITION_TIMEOUT)
+                .build()
+        })
+        .expect("Initialize speech input HTTP client"),
         slots: Arc::new(Semaphore::new(2)),
     });
     Router::new()
@@ -164,9 +165,10 @@ async fn transcribe(
     // drops recognition, its socket and its admission slot without a detached task.
     let body = futures_util::stream::once(async move {
         let _slot = slot;
+        let client = service.client.current();
         let result = tokio::select! {
             _ = cancel.cancelled() => Err(ApiError::new(503, "SPEECH_CANCELED", "语音识别已取消")),
-            result = tokio::time::timeout(RECOGNITION_TIMEOUT, recognize(&service.client, target, settings, audio)) =>
+            result = tokio::time::timeout(RECOGNITION_TIMEOUT, recognize(&client, target, settings, audio)) =>
                 result.unwrap_or_else(|_| Err(timeout())),
         };
         let value = match result {
@@ -276,7 +278,7 @@ async fn probe(
 ) -> Result<Json<Value>> {
     local(&headers, peer)?;
     let target = settings.target(true)?;
-    let mut request = service.client.get(target).timeout(Duration::from_secs(10));
+    let mut request = service.client.current().get(target).timeout(Duration::from_secs(10));
     if !settings.api_key.is_empty() {
         request = request.bearer_auth(&settings.api_key);
     }

@@ -23,6 +23,7 @@ impl Api {
         }
         let response = json_response(
             self.client
+                .current()
                 .post("https://bots.qq.com/app/getAppAccessToken")
                 .json(&json!({"appId":self.app_id,"clientSecret":self.secret})),
         )
@@ -86,7 +87,7 @@ impl Api {
     }
 
     pub(super) async fn post(&self, path: &str, body: Value) -> Result<Value> {
-        self.authenticated(self.client.post(format!("{API}{path}")).json(&body))
+        self.authenticated(self.client.current().post(format!("{API}{path}")).json(&body))
             .await
     }
 

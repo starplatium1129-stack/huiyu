@@ -25,7 +25,8 @@ const deploymentId = /^[0-9a-f]{32}$/;
 const hashPattern = /^[0-9a-f]{64}$/;
 const managedFiles = new Set([...installer.REQUIRED, iconPath, 'Engine/native-dependencies.windows-x64.json', 'Engine/rust-runtime-build.json',
   'Resources/remote-scene-recipes.sqlite', 'Resources/resource-layers.json', 'Extensions/python-extension.json',
-  'Extensions/qq-extension.json', 'Extensions/live2d-extension.json', 'Extensions/sdcpp-accelerators.json']);
+  'Extensions/qq-extension.json', 'Extensions/live2d-extension.json', 'Extensions/sdcpp-accelerators.json',
+  'Extensions/h3-native-runtime.json', 'Extensions/native-runners.json']);
 
 function exactRoot(raw: string) {
   const resolved = path.resolve(raw);
@@ -43,12 +44,31 @@ function isIdentity(item: unknown): item is InstallFile {
     && Number.isSafeInteger(item.bytes) && item.bytes >= 0 && typeof item.sha256 === 'string' && hashPattern.test(item.sha256);
 }
 
-function managed(relative: string) {
+export function managed(relative: string) {
   if (safe.relative(relative) !== relative) return false;
   return managedFiles.has(relative) || /^(?:Resources\/(?:assets|data|dist|docs|scripts)|Tools|Engine\/(?:native-licenses|native|Node)|Extensions\/qq-sdk)\//.test(relative);
 }
 
-function checkPlan(input: unknown, installDir: string): Plan {
+function validateStagedNativeManifest(relative: string, stagedFile: string) {
+  if (relative !== 'Extensions/native-runners.json' && relative !== 'Extensions/h3-native-runtime.json') return;
+  let parsed: unknown;
+  try { parsed = JSON.parse(fs.readFileSync(stagedFile, 'utf8')); }
+  catch { throw Error(`原生推理器分发清单 JSON 无效：${relative}`); }
+  if (!safe.object(parsed) || parsed.schemaVersion !== 1 || typeof parsed.version !== 'string'
+    || !/^\d+\.\d+\.\d+$/.test(parsed.version)) {
+    throw Error(`原生推理器分发清单格式无效：${relative}`);
+  }
+  if (relative === 'Extensions/native-runners.json') {
+    const cuda = parsed.sharedCudaRuntime;
+    const engines = parsed.engines;
+    if (!safe.object(cuda) || typeof cuda.runtimeId !== 'string' || !Array.isArray(cuda.dlls) || !cuda.dlls.length
+      || !safe.object(engines) || !safe.object(engines['sd-cpp']) || !safe.object(engines['huiyu-h3']) || !safe.object(engines.voxcpm2)) {
+      throw Error('统一原生推理器清单缺少共享 CUDA 或引擎声明');
+    }
+  }
+}
+
+export function checkPlan(input: unknown, installDir: string): Plan {
   if (!safe.object(input) || input.schemaVersion !== 1 || input.installDir !== installDir || !isIdentity(input.host)
       || (input.host as FileIdentity).status !== 'file' || input.host.path !== stagedHost
       || !Array.isArray(input.files) || !Array.isArray(input.changed)) throw Error('本机部署清单格式无效');
@@ -132,13 +152,13 @@ function copyFile(root: string, relative: string, target: string, expected?: Ins
   return stat;
 }
 
-function loadPlan(root: string, installDir: string, id: string, expectedHash: string) {
+export function loadPlan(root: string, installDir: string, id: string, expectedHash: string) {
   const record = safe.readJson(root, planRelative(id));
   if (!hashPattern.test(expectedHash) || record.entry.sha256 !== expectedHash) throw Error('本机部署清单已变化');
   return checkPlan(record.value, installDir);
 }
 
-async function apply(root: string, installDir: string, id: string, expectedHash: string) {
+export async function apply(root: string, installDir: string, id: string, expectedHash: string) {
   const plan = loadPlan(root, installDir, id, expectedHash);
   const scratch = safe.resolveSafe(installDir, `.huiyu-local-${randomUUID()}`, true);
   fs.mkdirSync(scratch);
@@ -158,6 +178,7 @@ async function apply(root: string, installDir: string, id: string, expectedHash:
       } else {
         const source = relative === iconPath ? 'desktop-tauri/src-tauri/icons/icon.ico' : `${stage}/${relative}`;
         copyFile(root, source, next, file);
+        validateStagedNativeManifest(relative, next);
       }
       const previous = chooseTarget(installDir, relative);
       const backup = previous.stat ? path.join(scratch, `${i}.previous`) : undefined;

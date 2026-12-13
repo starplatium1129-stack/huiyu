@@ -29,6 +29,8 @@ import { packPythonExtension } from '../lib/desktop-python-extension.ts';
 import { packQqExtension } from '../lib/desktop-qq-extension.ts';
 import { packLive2dExtension } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, releaseAccelerators } from '../lib/desktop-sdcpp-distribution.ts';
+import { h3RuntimeManifest, releaseH3Engines } from '../lib/desktop-h3-distribution.ts';
+import { nativeRunnersManifest, releaseNativeRunners } from '../lib/desktop-native-distribution.ts';
 
 // 盘符大写归一（2026-08-31 破案）：bash 会话下 __dirname 可能带小写盘符 e:\，
 // 作为 execFileSync 的 cwd 会让 npm/vite 模块 ID 盘符分裂，build 秒失败且零输出。
@@ -358,8 +360,11 @@ async function main() {
     ...(await packLive2dExtension(ROOT, OUT_DIR,
       path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions/live2d-extension.json'))),
   ];
-  const acceleratorFiles = releaseAccelerators(ROOT,
-    path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions', acceleratorManifest));
+  const acceleratorFiles = [...new Set([
+    ...releaseAccelerators(ROOT, path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions', acceleratorManifest)),
+    ...releaseH3Engines(ROOT, path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions', h3RuntimeManifest)),
+    ...releaseNativeRunners(ROOT, path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions', nativeRunnersManifest)),
+  ])];
   if (SKIP_BUILD && !BUNDLE_ONLY) {
     const reusedFiles = await tryReuseSignedDistribution(version, updater.pubkey, verifiedBuild);
     if (reusedFiles) {

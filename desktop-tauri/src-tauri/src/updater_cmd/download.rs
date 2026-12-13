@@ -8,6 +8,8 @@ pub(super) fn configure_client(client: ClientBuilder) -> ClientBuilder {
         let _ = rustls::crypto::ring::default_provider().install_default();
     }
     client
+        .no_proxy()
+        .proxy(super::system_proxy::system_proxy())
         .https_only(true)
         .connect_timeout(Duration::from_secs(15))
         .read_timeout(Duration::from_secs(45))
@@ -23,7 +25,9 @@ pub(super) fn client(update: &tauri_plugin_updater::Update) -> Result<Client, St
     if update.no_proxy {
         builder = builder.no_proxy();
     } else if let Some(proxy) = &update.proxy {
-        builder = builder.proxy(reqwest::Proxy::all(proxy.as_str()).map_err(|e| e.to_string())?);
+        builder = builder
+            .no_proxy()
+            .proxy(reqwest::Proxy::all(proxy.as_str()).map_err(|e| e.to_string())?);
     }
     builder.build().map_err(|e| e.to_string())
 }

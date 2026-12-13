@@ -111,15 +111,21 @@ pub(super) async fn run(
             .pool_max_idle_per_host(16)
             .timeout(Duration::from_secs(25))
             .build(),
-        crate::http_client::tune_proxy(make())
-            .pool_max_idle_per_host(8)
-            .timeout(Duration::from_secs(60))
-            .build(),
-        crate::http_client::tune_http1(make())
-            .http1_only()
-            .pool_max_idle_per_host(8)
-            .timeout(Duration::from_secs(30))
-            .build(),
+        crate::http_client::DynamicClient::try_new(|b| {
+            b.redirect(reqwest::redirect::Policy::none())
+                .connect_timeout(Duration::from_secs(6))
+                .pool_max_idle_per_host(8)
+                .timeout(Duration::from_secs(60))
+                .build()
+        }),
+        crate::http_client::DynamicClient::try_new_http1(|b| {
+            b.redirect(reqwest::redirect::Policy::none())
+                .connect_timeout(Duration::from_secs(6))
+                .http1_only()
+                .pool_max_idle_per_host(8)
+                .timeout(Duration::from_secs(30))
+                .build()
+        }),
     ) else {
         return;
     };
@@ -184,6 +190,7 @@ pub(super) async fn run(
             // A missed hint is recovered by the relay's normal batch polling.
             let _ = bridge
                 .cloud
+                .current()
                 .post(endpoint.clone())
                 .bearer_auth(&bridge.agent_token)
                 .timeout(Duration::from_secs(5))

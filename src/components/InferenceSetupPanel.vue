@@ -46,12 +46,12 @@
       <div class="setup-status" :data-state="nativeEnabled ? 'ready' : plan.supported ? 'available' : 'unavailable'" role="status">
         <ArchiveIcon :name="plan.supported ? 'success' : 'info'" />
         <div><strong>{{ nativeEnabled ? '原生引擎和模型已就绪' : plan.supported ? '可以自动准备' : unavailableTitle }}</strong><p>{{ deviceName }}</p><p v-if="!plan.supported && !extensionNeeded">{{ unavailableHint }}</p></div>
-        <button v-if="plan.supported || extensionNeeded" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="recheck">重新检查</button>
+        <button v-if="plan.supported || extensionNeeded" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="recheck">{{ extensionNeeded ? '检查并修复' : '重新检查' }}</button>
       </div>
       <div v-if="extensionNeeded && plan.pythonExtension" class="setup-status">
         <ArchiveIcon name="download" />
         <div>
-          <p>{{ plan.pythonExtension.state === 'invalid' ? '扩展文件不完整或版本不符。请重新解压对应版本的扩展。' : '下载扩展并解压到下面的目录，然后重启绘遇。' }}</p>
+          <p>{{ plan.pythonExtension.state === 'invalid' ? '扩展校验未通过，已保留原文件。请下载匹配的扩展，再点击「检查并修复」。' : plan.pythonExtension.versionMismatch ? '找到其他版本，已保留。请下载匹配的扩展，然后点击「检查并修复」。' : '请下载扩展，保留在下载文件夹或放入下方目录，点击「检查并修复」，无需解压。' }}</p>
           <code>{{ plan.pythonExtension.directory }}</code>
         </div>
         <a class="btn btn-quiet btn-sm" :href="plan.pythonExtension.downloadUrl" target="_blank" rel="noopener noreferrer">下载扩展 {{ plan.pythonExtension.version }}</a>
@@ -320,7 +320,7 @@ const running = computed(() => operation.value?.status === 'running')
 const pendingRestart = computed(() => plan.value?.supported && plan.value.workspaceMatches && plan.value.configuredEngine === 'native' && plan.value.restartRequired && plan.value.runtime.installed && selectedModel.value?.installed)
 const deviceName = computed(() => [...(plan.value?.hardware.devices ?? []), ...(plan.value?.hardware.otherDevices ?? [])].map(device => device.name).join('、') || '未检测到可用显卡')
 const extensionNeeded = computed(() => plan.value?.runtime.backend === 'python' && !!plan.value.pythonExtension && plan.value.pythonExtension.state !== 'ready')
-const unavailableTitle = computed(() => extensionNeeded.value ? '此模型需要 Python 扩展' : plan.value?.freeBytes === null ? '先选择可用的存放位置' : '当前无法一键安装本机环境')
+const unavailableTitle = computed(() => extensionNeeded.value ? '此模型需要配套扩展' : plan.value?.freeBytes === null ? '先选择可用的存放位置' : '当前无法一键安装本机环境')
 const unavailableHint = computed(() => {
   if (plan.value?.freeBytes === null) return '请选择可写且空间充足的文件夹。'
   if (selectedModel.value?.id === 'longcat-avatar-1.6') return plan.value?.reasons[0]
