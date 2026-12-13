@@ -155,14 +155,7 @@ pub(super) struct Settings {
     pub native_log: PathBuf,
     pub voxcpm_app_root: PathBuf,
     pub voxcpm_ai_root: PathBuf,
-    pub voxcpm_python: PathBuf,
-    pub voxcpm_source: PathBuf,
-    pub voxcpm_base_model: PathBuf,
     pub voxcpm_model_dir: PathBuf,
-    pub voxcpm_script: PathBuf,
-    pub voxcpm_config: PathBuf,
-    pub voxcpm_stdout_log: PathBuf,
-    pub voxcpm_stderr_log: PathBuf,
     pub voxcpm_native_log: PathBuf,
 }
 impl Settings {
@@ -371,14 +364,7 @@ impl Settings {
             native_log: runtime.join("logs/voice-native.log"),
             voxcpm_app_root: root.clone(),
             voxcpm_ai_root: ai_root.clone(),
-            voxcpm_python: ai_root.join("VoxCPM-env/Scripts/python.exe"),
-            voxcpm_source: ai_root.join("VoxCPM/src"),
-            voxcpm_base_model: ai_root.join("Voice/models/pretrained/VoxCPM2/model.safetensors"),
             voxcpm_model_dir: ai_root.join("Voice/models/pretrained/VoxCPM2"),
-            voxcpm_script: tools.join("voxcpm-server.py"),
-            voxcpm_config: runtime.join("config.json"),
-            voxcpm_stdout_log: runtime.join("logs/voxcpm2.stdout.log"),
-            voxcpm_stderr_log: runtime.join("logs/voxcpm2.stderr.log"),
             voxcpm_native_log: runtime.join("logs/voxcpm2-native.log"),
         }
     }

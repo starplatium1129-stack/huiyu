@@ -407,53 +407,20 @@ impl ControlService {
             Some(files) => files,
             None => image_models::resolve_files(self, model, root, hf_token, cancel).await?,
         };
-        let mut pending: Vec<_> = files
+        let pending: Vec<_> = files
             .into_iter()
             .filter(|file| imported.is_none_or(|local| local.artifact != file.path))
             .collect();
-        let mut download_operation = operation.clone();
-        let moss = moss_models::is_moss(model);
-        if moss {
-            // Resolve the author download first so login or source failures do not
-            // start the multi-gigabyte encoder download.
-            if let Some(index) = pending
-                .iter()
-                .position(|file| file.url.starts_with("https://civitai.com/"))
-            {
-                let checkpoint = pending.remove(index);
-                self.download_native_files(
-                    root,
-                    std::slice::from_ref(&checkpoint),
-                    operation,
-                    cancel,
-                )
-                .await?;
-            }
-            let remaining: u64 = pending.iter().map(|file| file.bytes).sum();
-            download_operation["reusedBytes"] = json!(
-                model
-                    .files
-                    .iter()
-                    .map(|file| file.bytes)
-                    .sum::<u64>()
-                    .saturating_sub(remaining)
-            );
-        }
         self.download_native_files_authorized(
             root,
             &pending,
-            &download_operation,
+            operation,
             cancel,
             hf_token,
             !model.requires_access,
         )
         .await?;
         self.native_stage(operation, 2);
-        if moss {
-            self.convert_moss_checkpoint(root, model, operation, cancel, permit)
-                .await?;
-            self.native_progress(operation, json!({"phase":"validating","stage":"validating","message":"正在登记原生 MOSS 模型"}));
-        }
         stopped(cancel)?;
         self.native_stage(operation, 3);
         let mut document = json!({"schemaVersion":1,"modelId":model.id,"revision":model.revision,
@@ -462,11 +429,7 @@ impl ControlService {
             document["zeroPython"] = json!(true);
             document["readyForGeneration"] = json!(true);
         }
-        if moss_models::text_is_int8(model) {
-            document["mossTextPrecision"] = json!("int8");
-        }
-        let mut records = moss_models::receipts(model);
-        records.push(("huiyu-model.json", document));
+        let records = vec![("huiyu-model.json", document)];
         let root = root.clone();
         let target_copy = target.clone();
         let token = cancel.clone();

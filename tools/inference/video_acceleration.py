@@ -1,5 +1,5 @@
 """Local attention dispatch for the denoisers in the pinned video pipelines."""
-from contextlib import contextmanager, nullcontext
+from contextlib import contextmanager
 from functools import lru_cache
 import sys
 
@@ -32,10 +32,6 @@ def select(requested, target, backend):
     """Validate the local extension before fingerprinting or uploading weights."""
     import torch
     from diffusers.models.attention_dispatch import attention_backend
-    if requested in ("h3-sol", "h3-sla", "h3-fused"):
-        # Select the dense backend for protected or unsupported calls. Mark the
-        # requested sparse backend selected only after it returns a real result.
-        requested = "auto"
     if requested == "sdpa":
         return "sdpa"
     capability = torch.cuda.get_device_capability(target) if backend == "cuda" else None
@@ -88,8 +84,8 @@ def _rocm_rows(query, key, value, mask):
 
 
 @contextmanager
-def attention(transformer, control, report, *, dwd=False):
-    # All four pinned transformer implementations import dispatch_attention_fn
+def attention(transformer, control, report):
+    # All pinned transformer implementations import dispatch_attention_fn
     # into their defining module. Both Wan experts use that same module. Limit
     # the override to this worker's active denoiser, keeping encoders/VAEs and
     # subsequent jobs on their own dispatch paths.
@@ -98,22 +94,9 @@ def attention(transformer, control, report, *, dwd=False):
     selected = report["selected"]
     backend = report["device"]
     calls = report["calls"]
-    requested = report["requested"]
-    if dwd and requested in ("h3-sla", "h3-fused"):
-        raise Error("UNSUPPORTED_ACCELERATION", "pi-H3 DWD 无法叠加 SLA 或融合 Turbo 权重。")
-    if (requested == "h3-sla") != (getattr(transformer, "_huiyu_h3_sla", False) is True):
-        raise Error("MODEL_INVALID", "H3 SLA 需要已校验的专用 4 步 Turbo 权重。")
-    if (requested == "h3-fused") != (getattr(transformer, "_huiyu_h3_fused", False) is True):
-        raise Error("MODEL_INVALID", "Fused Turbo 需要已校验的社区融合权重。")
-    sparse_mode = requested in ("h3-sol", "h3-sla", "h3-fused")
-    scope = load_sibling("h3_sparse").routing(transformer, report, dwd=dwd) if sparse_mode else nullcontext()
 
     def dispatch(query, key, value, attn_mask=None, **options):
         nonlocal selected
-        if sparse is not None and _fused_shape(query, key, value, attn_mask, options, "sage"):
-            result = sparse.try_attention(query, key, value, options.get("scale"))
-            if result is not None:
-                return result
         if selected != "sdpa" and _fused_shape(query, key, value, attn_mask, options, selected):
             options["backend"] = "flash" if selected == "flash2" else "sage"
             try:
@@ -130,11 +113,10 @@ def attention(transformer, control, report, *, dwd=False):
                 )
                 if not unavailable:
                     raise
-                if report["requested"] != "auto" and not sparse_mode:
+                if report["requested"] != "auto":
                     raise Error("UNSUPPORTED_ACCELERATION", f"{selected} 内核无法在当前设备运行：{exc}") from exc
                 selected = "sdpa"
-                if not sparse_mode or not calls[requested]:
-                    report["selected"] = selected
+                report["selected"] = selected
             else:
                 calls[selected] += 1
                 return result
@@ -165,11 +147,10 @@ def attention(transformer, control, report, *, dwd=False):
         first_forward.remove()
         control.stage("sampling")
 
-    with scope as sparse:
-        first_forward = transformer.register_forward_pre_hook(start_sampling)
-        module.dispatch_attention_fn = dispatch
-        try:
-            yield
-        finally:
-            module.dispatch_attention_fn = original
-            first_forward.remove()
+    first_forward = transformer.register_forward_pre_hook(start_sampling)
+    module.dispatch_attention_fn = dispatch
+    try:
+        yield
+    finally:
+        module.dispatch_attention_fn = original
+        first_forward.remove()

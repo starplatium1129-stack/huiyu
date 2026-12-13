@@ -71,7 +71,6 @@ def pipeline_dependencies(name, layout):
             if library == "transformers" and (component.startswith("text_encoder") or component == "processor"):
                 getattr(transformers, cls)
         if name == "MOSSImagePipeline":
-            sibling("moss_adapter").pipeline_class()
             return
         pipeline = getattr(diffusers, name)
         if name not in ("HunyuanVideo15Pipeline", "MiniMaxH3ModularPipeline", "WanAnimate2DistilledModularPipeline"):
@@ -182,23 +181,13 @@ def converted_identity(root, receipt, trusted, control, *, read_extra_configs=Fa
     return {"sha256": identity.hexdigest(), "scope": "prepared-local-weights"}
 
 
-def imported_weight_digest(root, asset, control):
-    path = contract.safe_file(root, root / asset["path"])
-    checksum = sibling("native_hash").file_sha256(path, check=control.check, prefetch=True)
-    if checksum != asset["sha256"]:
-        raise Error("MODEL_CHANGED", "MOSS INT8 权重校验不符，请重新导入该文件")
-    return asset["path"].encode() + b"\0" + bytes.fromhex(checksum)
-
-
-def model_identity(root, model_id, control, *, moss_weight_precision="auto", moss_text_precision=None):
+def model_identity(root, model_id, control):
     model = contract.model(model_id)
     if model.get("kreaInt8"):
         try:
             return sibling("import_krea_int8").identity(root, model_id, control)
         except (ValueError, OSError, KeyError) as exc:
             raise Error("MODEL_CHANGED", f"Krea ConvRot 权重或导入凭据不符：{exc}") from exc
-    moss = model["family"] == "moss-image"
-    variant = sibling("moss_int8").selected(root, moss_weight_precision, contract, expected_model=model_id) if moss else None
     marker = root / "huiyu-model.json"
     if marker.is_file():
         receipt = contract.config(root, marker)
@@ -225,19 +214,6 @@ def model_identity(root, model_id, control, *, moss_weight_precision="auto", mos
                 identity = converted_identity(root, receipt, recipe["convertedFiles"], control)
                 if identity:
                     return identity
-        if model.get("localPack") and spec and contract.local_h3(root, model, model_id) is not None:
-            pack = model["localPack"]
-            assets = [row for row in pack["files"] if not row.get("optional") or (root / row["path"]).exists()]
-            configs = [row for row in spec["files"] if row["path"] in pack["configs"]]
-            extras = sibling("import_h3").prepared_accelerators(root, model_id)
-            # Managed Ref2VA receipts bind the preset file list at download time.
-            # Fold in separately verified accelerators under the same model lease.
-            if receipt.get("scope") == "downloaded-files-sha256":
-                receipt = {**receipt, "files": spec["files"]}
-            identity = converted_identity(root, receipt, [*assets, *configs], control,
-                                          verified_extras=[row for rows in extras.values() for row in rows])
-            if identity:
-                return identity
         if (spec is not None and receipt.get("schemaVersion") == 1
                 and receipt.get("modelId") == model_id and receipt.get("revision") == spec["revision"]
                 and receipt.get("scope") == "downloaded-files-sha256"):
@@ -246,9 +222,6 @@ def model_identity(root, model_id, control, *, moss_weight_precision="auto", mos
             # every worker start. Changed/unmanaged files keep full-byte validation.
             prepared_at = marker.stat().st_mtime_ns
             files = spec["files"]
-            if moss and receipt.get("mossTextPrecision") == "int8":
-                text = model["mossTextInt8"]
-                files = [item for item in files if not item["path"].startswith("text_encoder/model")] + [text]
             ready = True
             for item in files:
                 control.check()
@@ -263,17 +236,7 @@ def model_identity(root, model_id, control, *, moss_weight_precision="auto", mos
                     break
             if ready:
                 digest = hashlib.sha256(json.dumps(spec, sort_keys=True, separators=(",", ":")).encode())
-                imports = {}
-                if moss:
-                    digest.update(json.dumps(variant or {"precision": "fp16"}, sort_keys=True).encode())
-                    if variant:
-                        imports[variant["path"]] = variant
-                    if moss_text_precision == "int8":
-                        text = sibling("moss_int8").selected(root, "int8", contract,
-                            component="text_encoder", expected_model=model_id)
-                        imports[text["path"]] = text
                 known = {item["path"] for item in files}
-                extra_weights = []
                 for path in sorted(root.rglob("*")):
                     control.check()
                     relative = path.relative_to(root).as_posix()
@@ -283,17 +246,9 @@ def model_identity(root, model_id, control, *, moss_weight_precision="auto", mos
                     if path.suffix.lower() == ".json":
                         contract.config(root, path)
                         digest.update(relative.encode() + b"\0" + path.read_bytes())
-                    elif relative in imports:
-                        extra_weights.append(imports[relative])
                     else:
                         break
                 else:
-                    # Legacy installs can retain the original weights alongside
-                    # a separately imported INT8 file. Under the NTFS lease,
-                    # verify that entire extra file against its registered SHA.
-                    # The download receipt already covers the base components.
-                    for asset in extra_weights:
-                        digest.update(imported_weight_digest(root, asset, control))
                     return {"sha256": digest.hexdigest(), "scope": "prepared-download-record"}
     if model.get("packedManga"):
         raise Error("MODEL_CHANGED", "QWEN-Manga 模型文件或准备凭据已变化，请在控制室重新准备")

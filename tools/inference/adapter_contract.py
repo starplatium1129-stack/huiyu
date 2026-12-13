@@ -29,107 +29,10 @@ def document(path):
 MANIFEST = document(Path(__file__).with_name("adapter-models.json"))
 
 
-def local_h3(root, spec, model_id="minimax-h3"):
-    pack = spec.get("localPack")
-    reference = spec.get("workflow") == "ref2va"
-    if not pack or (not reference and not (root / "transformer/comfy.safetensors").exists()):
-        return None
-    marker = root / "huiyu-model.json"
-    receipt = config(root, marker)
-    stamp = marker.stat().st_mtime_ns
-    converted = (receipt.get("scope") == "converted-local-weights-sha256" and receipt.get("representation") == pack["format"]
-                 and receipt.get("sourceRevision") == pack["revision"])
-    managed = reference and receipt.get("scope") == "downloaded-files-sha256"
-    if (receipt.get("schemaVersion") != 1 or receipt.get("modelId") != model_id
-            or receipt.get("revision") != spec["revision"] or not (converted or managed)):
-        raise AdapterError("MODEL_INVALID", "H3 本地权重缺少匹配的导入凭据，请重新导入")
-    files = receipt.get("files")
-    if converted and (not isinstance(files, list) or any(not isinstance(item, dict)
-            or not isinstance(item.get("path"), str) for item in files)):
-        raise AdapterError("MODEL_INVALID", "H3 本地权重缺少文件校验记录")
-    recorded = {item["path"]: item for item in files} if converted else {}
-    steps = [pack.get("standardSteps", 4)]
-    for asset in pack["files"]:
-        name = asset["path"]
-        if asset.get("optional") and name not in recorded and not (root / name).exists():
-            continue
-        info = safe_file(root, root / name).stat()
-        if (info.st_size != asset["bytes"] or info.st_mtime_ns > stamp or converted and
-                (recorded.get(name, {}).get("bytes") != asset["bytes"] or recorded.get(name, {}).get("sha256") != asset["sha256"])):
-            raise AdapterError("MODEL_INVALID", f"H3 本地权重与导入凭据不匹配：{name}")
-        if name == "loras/turbo-8.safetensors":
-            steps.append(8)
-    return steps
-
-
 def model(model_id):
     if not isinstance(model_id, str) or model_id not in MANIFEST["models"]:
         raise AdapterError("NATIVE_MODEL_UNSUPPORTED", "Model has no native adapter; no ComfyUI fallback")
     return MANIFEST["models"][model_id]
-
-
-def resolve_local_h3(root, spec, data, local_steps, *, auto_steps):
-    """Resolve only verified assets for this job. Saved decoder/step choices are binding."""
-    if spec["family"] != "minimax-h3":
-        return
-    mode = data.get("videoAttention", "auto")
-    decoder = data.get("h3Decoder")
-    extras = load_sibling("import_h3").prepared_accelerators(root, data["modelId"]) if local_steps else {}
-    if spec.get("workflow") == "ref2va":
-        steps = data["steps"]
-        hd = spec["referenceHd"]
-        hd_canvas = [data["width"], data["height"]] in hd["canvases"].values()
-        expected_shift = hd["videoShift"] if hd_canvas else 12
-        if hd_canvas and steps != 4:
-            raise AdapterError("UNSUPPORTED_ACCELERATION", "高清参考图需要 768p 四步加速包。")
-        data.setdefault("h3VideoShift", expected_shift)
-        if data["h3VideoShift"] != expected_shift:
-            raise AdapterError("INVALID_PARAMETER", "参考图采样参数与所选画质不匹配，请重新选择画质。")
-        turbo = extras.get(hd["accelerator"] if hd_canvas else f"turbo-{steps}")
-        if hd_canvas and not turbo:
-            raise AdapterError("UNSUPPORTED_ACCELERATION", "高清加速包未就绪，请选择标准画质或准备 768p 四步加速包。")
-        if steps != spec["steps"] and not turbo:
-            raise AdapterError("UNSUPPORTED_ACCELERATION", "请导入对应的 Ref2VA Turbo 权重，或使用标准采样。")
-        if mode.startswith("h3-") or decoder == "dwd" or decoder == "lightvae" and "lightvae" not in extras:
-            raise AdapterError("UNSUPPORTED_ACCELERATION", "此 Ref2VA 配方不支持所选注意力或视频解码器。")
-        if turbo:
-            data["_h3TurboSteps"] = steps
-            data["_h3TurboPath"] = safe_file(root, root / turbo[0]["path"])
-        data["_h3Packed"] = True
-        if hd_canvas:
-            data["_h3ReferenceShortEdge"] = min(data["width"], data["height"])
-        return
-    if auto_steps and local_steps:
-        use_dwd = decoder == "dwd" or (decoder is None and "dwd" in extras and mode not in ("h3-sla", "h3-fused"))
-        data["steps"] = 2 if use_dwd else local_steps[0]
-        if not use_dwd and decoder is None:
-            decoder = data["h3Decoder"] = "lightvae" if "lightvae" in extras else "original"
-    steps = data["steps"]
-    dwd = steps == 2 or decoder == "dwd"
-    if dwd:
-        if steps != 2 or decoder not in (None, "dwd") or mode in ("h3-sla", "h3-fused"):
-            raise AdapterError("UNSUPPORTED_ACCELERATION", "pi-H3 DWD 需要 2 步，不能搭配 Turbo 解码器、SLA 或融合权重。")
-        if "dwd" not in extras:
-            raise AdapterError("MODEL_CHANGED", "pi-H3 DWD 的本地权重或校验凭据未就绪，请先导入 2 步 DWD 加速包。")
-        data["_h3DwdPath"] = safe_file(root, root / extras["dwd"][0]["path"])
-        data["h3Decoder"] = "dwd"
-    elif local_steps is None:
-        if mode.startswith("h3-") or decoder is not None or "h3VideoShift" in data:
-            raise AdapterError("UNSUPPORTED_ACCELERATION", "此选项需要本机量化版 H3。")
-        return
-    elif steps not in local_steps:
-        raise AdapterError("INVALID_PARAMETER", f"本地 H3 Turbo 已安装的步数为 {local_steps}，请重新选择步数。")
-    data["_h3Packed"] = True
-    data["_h3TurboSteps"] = steps
-    data.setdefault("h3VideoShift", 6 if steps == 4 and mode != "h3-fused" else 12)
-    if mode in ("h3-sla", "h3-fused") or decoder == "lightvae":
-        if decoder == "lightvae" and "lightvae" not in extras:
-            raise AdapterError("MODEL_CHANGED", "此配方所需的 H3 LightVAE 权重未就绪。")
-        if mode in ("h3-sla", "h3-fused"):
-            kind = mode.removeprefix("h3-")
-            if steps != 4 or kind not in extras or data["h3VideoShift"] != (6 if kind == "sla" else 12):
-                raise AdapterError("UNSUPPORTED_ACCELERATION", "所选 H3 加速需要对应的四步权重和采样偏移。")
-            data["_h3AccelerationPath"] = safe_file(root, root / extras[kind][0]["path"])
 
 
 def safe_file(root, path):
@@ -273,11 +176,10 @@ def validate(job):
             or data["nativeModelFormat"] not in ("diffusers", spec["localPack"]["format"])):
         raise AdapterError("INVALID_PARAMETER", "Unknown native model format")
     is_video = spec["media"] == "video"
-    if "h3Decoder" in data and (spec["family"] != "minimax-h3" or data["h3Decoder"] not in ("dwd", "lightvae", "original")):
-        raise AdapterError("UNSUPPORTED_OPTION", "H3 视频解码器选项不适用于此配方。")
-    if "h3VideoShift" in data and (spec["family"] != "minimax-h3" or data["h3VideoShift"] != 12
-            and not (data["h3VideoShift"] == 6 and data.get("steps") == 4)):
-        raise AdapterError("INVALID_PARAMETER", "H3 采样偏移与所选权重不匹配。")
+    if spec["family"] == "minimax-h3":
+        raise AdapterError("UNSUPPORTED_RUNNER", "MiniMax H3 与 Ref2VA 已迁移至免 Python 原生引擎。")
+    if "h3Decoder" in data or "h3VideoShift" in data:
+        raise AdapterError("UNSUPPORTED_OPTION", "H3 选项仅用于原生引擎。")
     for kind, key in (("audio", "drivingAudioPath"), ("video", "drivingVideoPath")):
         if spec.get("drivingInput") == kind:
             path = job.get(key)
@@ -288,8 +190,8 @@ def validate(job):
             raise AdapterError("UNSUPPORTED_OPTION", f"This model does not take {key}")
     if not is_video and ("videoAttention" in data or "lastFramePath" in job):
         raise AdapterError("UNSUPPORTED_OPTION", "Video settings require a video model")
-    if "mossUpscaleScale" in data:
-        return load_sibling("moss_upscale").validate(job, spec, load_sibling("adapter_contract"))
+    if "mossUpscaleScale" in data or spec["family"] == "moss-image":
+        raise AdapterError("UNSUPPORTED_RUNNER", "MOSS 图像推理与 Remacri 放大已迁移至免 Python 原生 sd.cpp。")
     if job.get("upscaleModelPath") is not None:
         raise AdapterError("UNSUPPORTED_OPTION", "Upscaler weights require a pixel-upscale operation")
     loras = job.get("loras", [])
@@ -314,38 +216,13 @@ def validate(job):
         raise AdapterError("UNSUPPORTED_OPTION", "Negative prompt is unsupported or invalid for this model")
     result = dict(data, negativePrompt=negative)
     sampling_defaults = spec
-    if spec["family"] == "moss-image":
-        sampler = data.get("mossSampler", "euler")
-        if sampler != "euler":
-            sampling_defaults = spec.get("mossPreview", {})
-            if not isinstance(sampler, str) or sampler != sampling_defaults.get("sampler"):
-                raise AdapterError("INVALID_PARAMETER", "Unsupported MOSS sampler")
-        result["mossSampler"] = sampler
-        acceleration = data.get("mossAcceleration", "off")
-        if (acceleration not in spec["mossAcceleration"]
-                and not (acceleration == "spectrum-adaptive" and spec.get("mossAdaptiveSpectrum") is True)):
-            raise AdapterError("INVALID_PARAMETER", "Unsupported MOSS acceleration mode")
-        result["mossAcceleration"] = acceleration
-        result["mossSpectrumFlexWindow"] = number(data, "mossSpectrumFlexWindow", 0.5, 0, 2)
-        precision = data.get("mossTextPrecision", "auto")
-        if type(precision) is not str or precision not in ("auto", "bf16", "fp8", "int8"):
-            raise AdapterError("INVALID_PARAMETER", "MOSS text precision must be auto, bf16, fp8 or int8")
-        result["mossTextPrecision"] = precision
-        if type(data.get("mossCompile", False)) is not bool:
-            raise AdapterError("INVALID_PARAMETER", "MOSS compilation must be a boolean")
-        result["mossCompile"] = data.get("mossCompile", False)
-        weight_precision = data.get("mossWeightPrecision", "auto")
-        if type(weight_precision) is not str or weight_precision not in ("auto", "fp16", "int8"):
-            raise AdapterError("INVALID_PARAMETER", "MOSS weight precision must be auto, fp16 or int8")
-        result["mossWeightPrecision"] = weight_precision
-    elif any(key in data for key in ("mossSampler", "mossAcceleration", "mossSpectrumFlexWindow", "mossTextPrecision", "mossCompile", "mossWeightPrecision")):
-        raise AdapterError("UNSUPPORTED_OPTION", "MOSS settings require a MOSS image model")
+    if any(key in data for key in ("mossSampler", "mossAcceleration", "mossSpectrumFlexWindow", "mossTextPrecision", "mossCompile", "mossWeightPrecision")):
+        raise AdapterError("UNSUPPORTED_OPTION", "MOSS settings require native sd.cpp")
     for key in ("width", "height"):
         result[key] = number(data, key, 1024, spec.get("minSize", 512), spec["maxSize"], True)
         if result[key] % spec["alignment"]:
             raise AdapterError("INVALID_PARAMETER", f"{key} must be divisible by {spec['alignment']}")
-    default_steps = 2 if data.get("h3Decoder") == "dwd" else sampling_defaults["steps"]
-    result["steps"] = number(data, "steps", default_steps, spec.get("minSteps", 1), 100, True)
+    result["steps"] = number(data, "steps", sampling_defaults["steps"], spec.get("minSteps", 1), 100, True)
     result["cfg"] = number(data, "cfg", sampling_defaults["cfg"], 1 if spec.get("cfgConvention") == "standard" else 0, 20)
     result["seed"] = number(data, "seed", 0, 0, 2147483647, True)
     if spec["distilled"] and (result["steps"] not in spec.get("stepOptions", (spec["steps"],)) or result["cfg"] != spec["cfg"]):

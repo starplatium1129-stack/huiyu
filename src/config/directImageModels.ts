@@ -29,7 +29,7 @@ export function qwenSteps(id: string) {
 
 export const qwenFixedSampling = (id: string) => qwenModels.some(model => model.value === id && model.fixedSampling)
 
-export const MOSS_MODEL_ID = 'moss-miaomiao-base-v1.1'
+export const MOSS_MODEL_ID = 'moss-miaomiao-base-v1.1-sdcpp'
 export type MossSampler = 'euler' | 'er-sde'
 export const isMossSampler = (value: unknown): value is MossSampler =>
   value === 'euler' || value === 'er-sde'
@@ -53,8 +53,6 @@ function mossOption<T extends keyof typeof models & `moss-${string}`>(value: T) 
   return { value, label: spec.label, licenseUrl: spec.licenseUrl, spec }
 }
 export const mossModels = [
-  mossOption(MOSS_MODEL_ID),
-  mossOption('moss-miaomiao-base-v1.0'),
   mossOption('moss-image-base-sdcpp'),
   mossOption('moss-miaomiao-base-v1.1-sdcpp'),
   mossOption('moss-miaomiao-realskin-v1.0-sdcpp'),

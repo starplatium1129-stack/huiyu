@@ -103,10 +103,11 @@ export interface VoiceSetupStatus {
     ttsInferConfig: boolean
     profilesJson: boolean
     nativeScript?: boolean
-    voxcpmDir: boolean
-    voxcpmEnv?: boolean
     voxcpmBaseModel?: boolean
-    voxcpmScript?: boolean
+    voxcpmAudioVaeSafetensors?: boolean
+    voxcpmNativeQuantModel?: boolean
+    voxcpmNativeBin?: boolean
+    sharedCudaRuntime?: boolean
     voiceScript?: boolean
     translationScript?: boolean
   }

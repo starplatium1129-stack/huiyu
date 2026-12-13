@@ -16,7 +16,7 @@ use tokio_util::sync::CancellationToken;
 
 const MANIFEST: &str = "python-extension.json";
 const EXTENSIONS: &str = "extensions";
-pub(crate) const WORKER: &str = "tools/inference/worker.py";
+pub(crate) const WORKER: &str = "tools/inference/adapter_worker.py";
 pub(crate) const GUIDANCE: &str =
     "此模型需要配套扩展。请重新检测以修复，仍不可用时在控制室获取匹配版本。";
 

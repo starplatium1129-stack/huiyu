@@ -109,7 +109,7 @@ def preflight(requirements: Path, wheels: list[Path]) -> dict:
 def prepare(args: argparse.Namespace) -> dict:
     root = Path(args.target_dir).absolute()
     python, receipt = paths(root)
-    worker = APP / "tools/inference/worker.py"
+    worker = APP / "tools/inference/adapter_worker.py"
     requirements = APP / "tools/inference/requirements.txt"
     plan = {"engine": "native", "root": str(root), "python": str(python), "worker": str(worker),
             "modelRoot": str(root / "models"), "requirements": str(requirements),

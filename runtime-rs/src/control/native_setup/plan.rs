@@ -415,7 +415,7 @@ impl ControlService {
                     adapters::model(&model.id).and_then(|spec| spec["localPack"]["label"].as_str()).unwrap_or(&model.label)
                 } else { &model.label };
                 json!({"id":model.id,"label":label,"revision":model.revision,"license":model.license,
-                    "preparation":if is_sd_cpp{"sd-cpp-native"}else if model.conversion_profile.is_some(){"checkpoint-conversion"}else if moss_models::is_moss(model){"moss-checkpoint"}else{"complete-model"},
+                    "preparation":if is_sd_cpp{"sd-cpp-native"}else if model.conversion_profile.is_some(){"checkpoint-conversion"}else{"complete-model"},
                     "zeroPython":is_sd_cpp,
                     "licenseUrl":model.license_url,"sourceUrl":model.source_url,
                     "checkpointFilename":model.checkpoint_filename,"checkpointOptional":

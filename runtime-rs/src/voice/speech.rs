@@ -60,6 +60,7 @@ struct Active {
     gpt: String,
     sovits: String,
     voice: String,
+    #[allow(dead_code)]
     lora: String,
 }
 #[derive(Default)]
@@ -95,7 +96,7 @@ impl Speech {
     ) -> Arc<Self> {
         let queue = Queue::new(settings.engine.id());
         let native = super::native::Native::new(&settings, cancel.child_token());
-        let voxcpm = super::voxcpm::VoxCpm::new(&settings, probes.clone(), cancel.child_token());
+        let voxcpm = super::voxcpm::VoxCpm::new(&settings, cancel.child_token());
         let http_client = crate::http_client::DynamicClient::try_new(|b| {
             b.connect_timeout(Duration::from_secs(15)).build()
         })
@@ -188,14 +189,7 @@ impl Speech {
         let vox = settings.engine == Engine::VoxCpm2;
         let wait = Duration::from_millis(1500);
         let (online, available) = if vox {
-            if self.voxcpm.native_ready() {
-                (true, true)
-            } else {
-                match self.voxcpm.endpoint_ready(&settings.tts_host, fresh).await {
-                    Ok(online) => (online, online || self.voxcpm.files_present()),
-                    Err(_) => (false, self.voxcpm.native_available()),
-                }
-            }
+            (self.voxcpm.native_ready(), self.voxcpm.native_available())
         } else {
             // The docs response confirms the API, while health distinguishes Vox.
             let health = self
@@ -313,11 +307,7 @@ impl Speech {
     }
     pub(super) fn timeout_for(&self, engine: Engine, warm_seconds: u64) -> Duration {
         if engine == Engine::VoxCpm2 && !self.voxcpm.ready() {
-            if self.voxcpm.native_available() {
-                Duration::from_secs(warm_seconds.max(90))
-            } else {
-                super::VOXCPM_COLD_TIMEOUT
-            }
+            Duration::from_secs(warm_seconds.max(90))
         } else {
             Duration::from_secs(warm_seconds)
         }

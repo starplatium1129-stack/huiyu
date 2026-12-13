@@ -47,9 +47,8 @@ def emit(stream, job_id, event, **values):
 
 _EXPORTS = {
     **dict.fromkeys(("MODEL_SUFFIXES", "runtime_dependencies", "pipeline_dependencies", "dependencies",
-                     "fingerprint", "converted_identity", "imported_weight_digest", "model_identity"), "adapter_identity"),
-    **dict.fromkeys(("windows_weight_reads", "resolve_moss_text_precision", "prepare_moss_start",
-                     "prepare_job", "load_qwen_pipeline"), "adapter_loading"),
+                     "fingerprint", "converted_identity", "model_identity"), "adapter_identity"),
+    **dict.fromkeys(("windows_weight_reads", "prepare_job", "load_qwen_pipeline"), "adapter_loading"),
 }
 
 
@@ -104,18 +103,11 @@ def generate(job, control, prepared, *, resident=None, ref2va_hook=None):
         control.check()
         emit(control.stream, job["id"], "result", outputPath=job["outputPath"], nativeRuntime=observation)
         return
-    if "mossUpscaleScale" in data:
-        observation = sibling("moss_upscale").run(job, data, control, Error, resident)
-        emit(control.stream, job["id"], "result", outputPath=job["outputPath"], nativeRuntime=observation)
-        return
+    if "mossUpscaleScale" in data or spec["family"] == "moss-image":
+        raise Error("UNSUPPORTED_RUNNER", "MOSS 图像推理与 Remacri 放大已迁移至免 Python 原生 sd.cpp。")
+    if spec["family"] == "minimax-h3":
+        raise Error("UNSUPPORTED_RUNNER", "MiniMax H3 与 Ref2VA 已迁移至免 Python 原生引擎。")
     root = contract.layout(job["modelDir"], spec)
-    local_steps = contract.local_h3(root, spec, data["modelId"])
-    actual_format = spec["localPack"]["format"] if local_steps is not None else "diffusers"
-    if data.get("nativeModelFormat", actual_format) != actual_format:
-        raise Error("MODEL_CHANGED", "视频模型已更换，请使用当前模型重新提交任务。")
-    contract.resolve_local_h3(root, spec, data, local_steps, auto_steps="steps" not in job["input"])
-    if spec["family"] == "moss-image":
-        _loading.resolve_moss_text_precision(root, data)
     styles = _loading.style_selection(job)
     if styles:
         sibling("krea_style").require_dependency()
@@ -149,18 +141,13 @@ def generate(job, control, prepared, *, resident=None, ref2va_hook=None):
     result_png = None
     shared_frame = None
     try:
-        if spec.get("workflow") == "ref2va":
-            control.stage("preparing_image")
-            references = video.h3_references(job["referenceImagePaths"], data, control, media, Error)
-
         def load_pipeline(model_identity, protection):
             return _loading.load_adapter_pipeline(root, spec, data, policy, control, is_video=is_video,
                 video_device=video_device, device_backend=device_backend, memory_pixels=memory_pixels,
                 conditioned=conditioned, render_pixels=render_pixels, model_identity=model_identity, protection=protection)
 
         def prepared(path, task):
-            return _identity.model_identity(path, data["modelId"], task, moss_weight_precision=data.get("mossWeightPrecision", "auto"),
-                                            moss_text_precision=data.get("mossTextPrecision"))
+            return _identity.model_identity(path, data["modelId"], task)
 
         def unprotected(path, task):
             if spec.get("kreaInt8"):
@@ -169,7 +156,7 @@ def generate(job, control, prepared, *, resident=None, ref2va_hook=None):
 
         pipeline, identity, reused = cache.acquire(root, spec, data, policy, control, unprotected,
             load_pipeline, Error, styles=styles, prepared_identity=prepared)
-        if spec["family"] in ("qwen-image", "moss-image", "krea2") and policy == "offload":
+        if spec["family"] in ("qwen-image", "krea2") and policy == "offload":
             cache.memory.plan(memory_pixels, image_conditioned=conditioned, control=control, decode_pixels=render_pixels)
         if is_video and hasattr(cache.memory, "plan_video"):
             cache.memory.plan_video(data, control)
@@ -191,32 +178,11 @@ def generate(job, control, prepared, *, resident=None, ref2va_hook=None):
             report = dict(device=device_backend, requested=data["videoAttention"], selected=selected,
                           calls=dict(sdpa=0, slicedSdpa=0, flash2=0, sage=0))
             transformer = video.denoiser(pipeline)
-            if local_steps is not None:
-                observation["nativeModelFormat"] = actual_format
-                if references is not None:
-                    observation.update(h3Steps=data["steps"], h3ReferenceImages=len(references))
-                if data.get("h3Decoder") != "dwd":
-                    if data.get("_h3TurboSteps"):
-                        observation["turboSteps"] = data["steps"]
-                    observation["h3Decoder"] = getattr(pipeline.vae, "_huiyu_video_decoder", "original")
-                observation["h3VideoShift"] = data["h3VideoShift"]
-                observation["h3AudioShift"] = 3
-                observation["h3Conditioning"] = getattr(pipeline, "_huiyu_h3_conditioning", {})
-                observation["h3Modulation"] = sibling("h3_modulation").begin(transformer)
             observation["videoAcceleration"] = report
-            # In-process development hook only. Job data cannot supply code or executable paths.
-            if ref2va_hook is not None and spec.get("workflow") == "ref2va":
-                ref2va_hook(pipeline, data, control, report)
-            rotary = sibling("h3_rotary").rotary(transformer) if local_steps is not None else contextlib.nullcontext()
-            with torch.inference_mode(), acceleration.attention(transformer, control, report,
-                    dwd=data.get("h3Decoder") == "dwd"), rotary as rotary_stats:
-                if rotary_stats is not None:
-                    observation["h3Rotary"] = rotary_stats
+            with torch.inference_mode(), acceleration.attention(transformer, control, report):
                 frames, soundtrack, sample_rate = video.generate(pipeline, spec, data, control, device=video_device,
                     image=images[0] if images else None, last_frame=images[1] if len(images) == 2 else None,
                     driving_video=job.get("drivingVideoPath"), references=references)
-            if data.get("h3Decoder") == "dwd":
-                observation.update(pipeline._huiyu_dwd_observation)
             control.stage("saving")
             if spec["audio"] and (soundtrack is None or sample_rate != spec["sampleRate"]):
                 raise Error("INVALID_MODEL_OUTPUT", "Joint audio output or its sample rate is missing/invalid")
@@ -238,7 +204,7 @@ def generate(job, control, prepared, *, resident=None, ref2va_hook=None):
                     prefix.retire()
                 if policy == "offload" and spec["family"] == "krea2":
                     cache.memory.enter("vae")
-                if policy == "offload" and spec["family"] not in ("qwen-image", "moss-image", "krea2"):
+                if policy == "offload" and spec["family"] not in ("qwen-image", "krea2"):
                     cache.memory.offload_all()
                     torch.cuda.empty_cache()
                 control.stage("decoding")
@@ -275,32 +241,18 @@ def generate(job, control, prepared, *, resident=None, ref2va_hook=None):
         control.stage("encoding")
         use_prefix = policy == "offload" and spec["family"] == "qwen-image"
         branches = 2 if data["cfg"] > 1 and data["negativePrompt"] else 1
-        attention = sibling("native_attention").inference_attention(spec["family"] in ("qwen-image", "moss-image") and not packed_manga,
-            compile_safe=spec["family"] == "moss-image" and data["mossCompile"],
-            moss_int8=spec["family"] == "moss-image" and bool(getattr(pipeline.transformer, "_huiyu_int8_attention", False)))
+        attention = sibling("native_attention").inference_attention(spec["family"] == "qwen-image" and not packed_manga)
         with torch.inference_mode(), sibling("qwen_prefix_cache").context(
                 use_prefix, pipeline, branches, control, observation,
                 directory=Path(job["outputPath"]).parent, allow_partial=packed_manga) as prefix, attention as backend:
             observation["attentionBackend"] = ("comfy-kitchen-int8" if packed_manga
                 and pipeline.transformer._huiyu_manga_int8_attention else backend)
-            if spec["family"] == "moss-image":
-                output = sibling("moss_adapter").generate(pipeline, data, control, observation, spec)
-            elif spec["family"] == "krea2":
+            if spec["family"] == "krea2":
                 output = sibling("krea_adapter").generate(pipeline, args, control, observation)
             else:
                 output = pipeline(**args)
         control.stage("saving")
-        if spec["family"] == "moss-image" and _lifecycle().pipe_png_enabled(control.stream):
-            from io import BytesIO
-            from PIL import Image
-            pixels = Image.fromarray(media.pixels(output.images[0], data, (3, 4), Error))
-            shared_frame = _lifecycle().store_shared_frame(pixels)
-            if shared_frame is None:
-                with BytesIO() as encoded:
-                    pixels.save(encoded, format="PNG", compress_level=2)
-                    result_png = encoded.getvalue()
-        else:
-            media.png(output.images[0], job["outputPath"], data, Error)
+        media.png(output.images[0], job["outputPath"], data, Error)
         control.check()
         observation["memoryScheduling"] = cache.memory.observation()
         success = True
@@ -346,7 +298,6 @@ def main():
     modes.add_argument("--catalog", action="store_true")
     modes.add_argument("--diagnose", action="store_true")
     modes.add_argument("--validate", metavar="MODEL_DIR")
-    modes.add_argument("--prepare-moss", metavar="MODEL_DIR")
     parser.add_argument("--model-id")
     args = parser.parse_args()
     stream = sys.stdout
@@ -391,22 +342,6 @@ def main():
             lc.emit(stream, None, "validation", valid=True, modelDir=str(root),
                     dependencies=sibling("adapter_identity").dependencies(args.model_id),
                     scope="layout-and-imports-only; no weight correctness or GPU inference proof", validation="待主力机验证")
-        elif args.prepare_moss:
-            from types import SimpleNamespace
-            spec = contract.model(args.model_id)
-            contract.python_runner(spec)
-            if spec["family"] != "moss-image":
-                raise Error("NATIVE_MODEL_UNSUPPORTED", "请选择已登记的 MOSS 模型")
-            root = contract.layout(args.prepare_moss, spec)
-            control = SimpleNamespace(check=lambda: None)
-            precision = spec.get("managedPrecision", {})
-            variant = spec["mossInt8"] if precision.get("transformer") == "int8" else None
-            print("HUIYU:CONVERT|核对并适配 MOSS 主模型结构", file=sys.stderr, flush=True)
-            sibling("moss_adapter").load_transformer(root, control, contract, variant, None)
-            if precision.get("text_encoder") == "int8":
-                print("HUIYU:CONVERT|核对并适配 INT8 文本编码器", file=sys.stderr, flush=True)
-                sibling("moss_text").load_int8(root, control, contract, spec["mossTextInt8"], None)
-            print(json.dumps({"ok": True, "preparedModel": args.model_id, "weightsMapped": True}), file=stream, flush=True)
         else:
             resident = sibling("resident_adapters").PipelineCache()
             prepare_job = sibling("adapter_loading").prepare_job

@@ -87,7 +87,7 @@
      - `832×1216`：解码 **`0.32–0.36s`**（原 `0.70s`，快 **2.1×**），计算显存 **`1,161 MB`**；
      - `1152×1536`：解码 **`0.54s`**（原 `1.21s`，快 **2.24×**），计算显存 **`2,379 MB`**（原 `3,894 MB`，**省 1.52 GiB / -39%**）。
 2. **Anima 专用 TeaCache（`anima-teacache-e7a7382-v1`）+ `LLMAdapter` GPU 缓存 + 角色 LoRA 满速 W8A8**（`anima.hpp`、`predictor.cpp`、`sample-cache.h`、`ggml_graph_cut.h`、`compute_workspace.{h,cpp}`、`runner_cache.{h,cpp}`、`execution_engine.cpp`）：
-   - 复用 [teacache_anima.py](../../tools/inference/teacache_anima.py) 同款 4 次多项式系数，在 `step_index ∈ [start_step, end_step)`（强制保护前 3 步构图）内跨正/负 CFG 分支共享 `block0.norm1` probe（每步仅执行 1 次 GPU 探针），并对每条 CFG 分支独立维护 GPU 残差与 `LLMAdapter` 适配上下文缓存（可通过环境变量 `SD_ANIMA_TEACACHE=0` 回退 EasyCache）。
+   - 复用原 Python `teacache_anima.py`（已随 Anima Python 回退退役）同款 4 次多项式系数，在 `step_index ∈ [start_step, end_step)`（强制保护前 3 步构图）内跨正/负 CFG 分支共享 `block0.norm1` probe（每步仅执行 1 次 GPU 探针），并对每条 CFG 分支独立维护 GPU 残差与 `LLMAdapter` 适配上下文缓存（可通过环境变量 `SD_ANIMA_TEACACHE=0` 回退 EasyCache）。
    - 将 `PlanCache::MAX_PLANS` 扩至 `12`、`ComputeWorkspace::measurement_cache_` 扩至 `8` 槽 LRU，并在末段 `RunnerCache::capture` 形状匹配时原地复用 GPU 缓冲区，消除多图交替引起的图切分与工作空间重测抖动。
    - 去除全局 `--type q8_0` 后，预打包 ConvRot H256 INT8 权重上的 GPU `sd.i8_lora_merge.cuda.v1` 可零崩溃应用角色 LoRA（4 个本地 Anima LoRA 全量 `840/840` 通过，与 BF16 LoRA 金标误差 `MAE = 9.48 / PSNR = 21.38 dB`，且 `sd-server` 支持在线热切 LoRA 与移除还原），因此 `should_use_anima_int8` 现已放开角色 LoRA 场景，挂载 LoRA 同样享受 W8A8 + TeaCache 满速。
 

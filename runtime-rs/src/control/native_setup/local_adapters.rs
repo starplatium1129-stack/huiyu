@@ -27,18 +27,8 @@ pub(super) enum LocalSource<'a> {
     Krea(&'a Path),
 }
 impl VideoImport {
-    pub(super) fn download_bytes(&self, model: &ModelBundle) -> u64 {
-        if self.script != "import_h3.py" {
-            return 0;
-        }
-        // The H3 importer fetches each unique config once and links duplicates.
-        let mut seen = HashSet::new();
-        model
-            .files
-            .iter()
-            .filter(|file| self.outputs.contains(&file.path) && seen.insert(&file.sha256))
-            .map(|file| file.bytes)
-            .sum()
+    pub(super) fn download_bytes(&self, _model: &ModelBundle) -> u64 {
+        0
     }
 }
 
@@ -65,22 +55,8 @@ fn video(id: &str) -> Option<&'static VideoImport> {
             required_bytes: 25_000_000_000,
         }
     });
-    fn h3(id: &str) -> VideoImport {
-        let pack = &crate::generation::native::adapters::model(id).unwrap()["localPack"];
-        VideoImport {
-            script: "import_h3.py",
-            weights: Vec::deserialize(&pack["files"]).expect("bundled H3 checkpoints"),
-            outputs: Vec::deserialize(&pack["configs"]).expect("bundled H3 configuration"),
-            // Both paths are under the same ordinary workspace directory.
-            required_bytes: 128 * 1024 * 1024,
-        }
-    }
-    static H3: LazyLock<VideoImport> = LazyLock::new(|| h3("minimax-h3"));
-    static REF2VA: LazyLock<VideoImport> = LazyLock::new(|| h3("minimax-h3-ref2va"));
     match id {
         "wan2.2-ti2v-5b" => Some(&WAN),
-        "minimax-h3" => Some(&H3),
-        "minimax-h3-ref2va" => Some(&REF2VA),
         _ => None,
     }
 }
@@ -265,9 +241,7 @@ impl ControlService {
             .join(match source { LocalSource::Video(import) => import.script, LocalSource::Krea(_) => "import_krea_int8.py" });
         let mut command = crate::native_python::command(&settings.python, &script);
         match source {
-            LocalSource::Video(import) => {
-                if import.script == "import_h3.py" { command.arg("--model-id").arg(&model.id); }
-                if model.id == "minimax-h3" { command.arg("--discover-dwd"); }
+            LocalSource::Video(_) => {
                 command.arg("--comfy-models").arg(workspace.join("ComfyUI/models"));
             }
             LocalSource::Krea(path) => {

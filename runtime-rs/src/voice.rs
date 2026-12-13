@@ -137,14 +137,7 @@ impl VoiceService {
             native_log: Default::default(),
             voxcpm_app_root: Default::default(),
             voxcpm_ai_root: Default::default(),
-            voxcpm_python: Default::default(),
-            voxcpm_source: Default::default(),
-            voxcpm_base_model: Default::default(),
             voxcpm_model_dir: Default::default(),
-            voxcpm_script: Default::default(),
-            voxcpm_config: Default::default(),
-            voxcpm_stdout_log: Default::default(),
-            voxcpm_stderr_log: Default::default(),
             voxcpm_native_log: Default::default(),
         };
         if !settings.openai.configured() {

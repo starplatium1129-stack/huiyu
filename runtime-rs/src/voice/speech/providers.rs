@@ -22,42 +22,14 @@ impl Speech {
         };
         Ok(audio)
     }
-    async fn activate(&self, value: &Validated, permit: &Permit, deadline: Deadline) -> Result<()> {
+    async fn activate(&self, value: &Validated, _permit: &Permit, deadline: Deadline) -> Result<()> {
         let settings = &value.settings;
         if settings.engine == Engine::VoxCpm2 {
-            self.native.retire(permit.serial.clone()).await?;
-            self.voxcpm.ensure_running(settings, deadline).await?;
-            let same = {
-                let active = self.active.lock().unwrap();
-                active.voice == value.voice && active.lora == value.profile.lora_weights_path
-            };
-            if !same {
-                *self.active.lock().unwrap() = Active::default();
-                let (status, _) = self
-                    .transport
-                    .json(
-                        &settings.tts_host,
-                        "/prepare",
-                        Some(&value.payload),
-                        remaining(deadline, Duration::from_secs(60), speech_timeout)?,
-                        1024 * 1024,
-                        &self.cancel,
-                    )
-                    .await?;
-                if !(200..300).contains(&status) {
-                    return Err(ApiError::new(
-                        502,
-                        "TTS_WEIGHTS_FAILED",
-                        "VoxCPM2 角色声线准备失败",
-                    ));
-                }
-                *self.active.lock().unwrap() = Active {
-                    voice: value.voice.clone(),
-                    lora: value.profile.lora_weights_path.clone(),
-                    ..Default::default()
-                };
-            }
-            return Ok(());
+            return Err(ApiError::new(
+                503,
+                "TTS_UNAVAILABLE",
+                "缺少原生 VoxCPM2 执行器或模型文件，请前往「控制室 → 语音与朗读」准备原生组件",
+            ));
         }
         // HTTP GPT-SoVITS and VoxCPM2 use the same configured host.
         if self.voxcpm.ready() {
@@ -147,31 +119,22 @@ impl Speech {
                 self.execute_native(value, &permit, deadline, false).await?;
                 return Ok(());
             }
-            if settings.engine == Engine::VoxCpm2 && self.voxcpm.native_available() {
-                self.native.retire(permit.serial.clone()).await?;
-                match self.voxcpm.prepare_native(value, &permit, deadline).await {
-                    Ok(()) => {
-                        *self.active.lock().unwrap() = Active {
-                            voice: value.voice.clone(),
-                            lora: value.profile.lora_weights_path.clone(),
-                            ..Default::default()
-                        };
-                        return Ok(());
-                    }
-                    Err(err)
-                        if self.voxcpm.python_files_present()
-                            && !matches!(
-                                err.code.as_str(),
-                                "ABORTED" | "TTS_TIMEOUT" | "TERMINATION_UNCONFIRMED"
-                            ) =>
-                    {
-                        eprintln!(
-                            "[voice] 原生 VoxCPM2 准备失败（{}），回退至 Python VoxCPM2",
-                            err.message
-                        );
-                    }
-                    Err(err) => return Err(err),
+            if settings.engine == Engine::VoxCpm2 {
+                if !self.voxcpm.native_available() {
+                    return Err(ApiError::new(
+                        503,
+                        "TTS_UNAVAILABLE",
+                        "缺少原生 VoxCPM2 执行器或模型文件，请前往「控制室 → 语音与朗读」准备原生组件",
+                    ));
                 }
+                self.native.retire(permit.serial.clone()).await?;
+                self.voxcpm.prepare_native(value, &permit, deadline).await?;
+                *self.active.lock().unwrap() = Active {
+                    voice: value.voice.clone(),
+                    lora: value.profile.lora_weights_path.clone(),
+                    ..Default::default()
+                };
+                return Ok(());
             }
             // A profile without weight paths still needs a real reachability check.
             if settings.engine == Engine::GptSoVits

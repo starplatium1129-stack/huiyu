@@ -312,8 +312,6 @@ const modelPreparationLabel = computed(() => {
     ? '零 Python 原生执行 · 复用已准备的 Qwen 权重' : '零 Python 原生执行 · 共享编码器与 VAE 自动复用'
   if (selectedModel.value?.localVideoImport) return selectedModel.value.downloadBytes
     ? '复用本机 ComfyUI 权重，补齐分词器与配置' : '从本机 ComfyUI 权重转换，支持离线准备'
-  if (selectedModel.value?.preparation === 'moss-checkpoint') return selectedModel.value.id === 'moss-miaomiao-base-v1.1'
-    ? '作者 INT8 权重与 INT8 文本编码器' : '作者 FP16 权重与 BF16 文本编码器'
   return selectedModel.value?.preparation === 'checkpoint-conversion' ? '下载原始权重，自动转换为原生模型' : '完整原生模型'
 })
 const running = computed(() => operation.value?.status === 'running')

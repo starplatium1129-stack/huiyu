@@ -115,6 +115,7 @@ impl Engine {
         if let Some(mut worker) = self.worker.lock().await.take() {
             let _ = worker.stop().await;
         }
+        let _ = self.retire_standby().await;
         self.release_idle().await;
     }
 
@@ -231,7 +232,13 @@ pub(super) async fn submit(
                     worker.admission.close();
                     slot.forget();
                 } else if worker.native.worker.lock().await.is_none() {
-                    worker.native.gpu_owned.store(false, Ordering::SeqCst);
+                    if worker.native.retire_standby().await.is_err() {
+                        worker.native.block_on_unconfirmed_release();
+                        worker.admission.close();
+                        slot.forget();
+                    } else {
+                        worker.native.gpu_owned.store(false, Ordering::SeqCst);
+                    }
                 }
             }
             Err(error) => {
@@ -652,60 +659,6 @@ pub(crate) mod resources {
 
     pub(crate) const REMACRI_FILE: &str = "4x_foolhardy_Remacri.safetensors";
     pub(crate) const ULTRASHARP_FILE: &str = "4x-UltraSharp.pth";
-    // worker.py dependencies()/--serve, plus the supported RES sampler's sibling.
-    // Conversion, calibration and benchmark tools are separate maintenance entries.
-    pub(super) const ANIMA_WORKER_FILES: &[&str] = &[
-        "anima_validation.py",
-        "masked_anima.py",
-        "clipseg_mask.py",
-        "teacache_anima.py",
-        "anima_cache.py",
-        "worker_lifecycle.py",
-        "anima_local_cache.py",
-        "teacache_profile.py",
-        "resident_anima.py",
-        "anima_text_cache.py",
-        "inference_metrics.py",
-        "anima_execution.py",
-        "anima_dependencies.py",
-        "anima_device.py",
-        "anima_lora.py",
-        "anima_lora_fusion.py",
-        "anima_sampling.py",
-        "anima_res_scheduler.py",
-        "anima_refinement.py",
-        "anima_vae.py",
-        "anima_tiling.py",
-        "anima_postprocess.py",
-        "anima_prompt_weights.py",
-        "anima_upscale.py",
-        "native_hash.py",
-        "mapped_weights.py",
-        "native_upload.py",
-        "anima_loader.py",
-        "qwen_tokenizer.py",
-        "anima_memory.py",
-        "locked_identity.py",
-        "anima_acceleration.py",
-        "anima_fused.py",
-        "anima_cuda_rope.py",
-        "anima_rocm_fused.py",
-        "native_memory.py",
-        "wddm_budget.py",
-        "mapped_residency.py",
-        "anima_composition.py",
-        "anima_lllite.py",
-        "anima_regions.py",
-    ];
-    const CLIPSEG_FILES: [&str; 7] = [
-        "config.json",
-        "preprocessor_config.json",
-        "tokenizer_config.json",
-        "special_tokens_map.json",
-        "vocab.json",
-        "merges.txt",
-        "model.safetensors",
-    ];
 
     pub(crate) fn within(root: &Path, path: &Path) -> Option<PathBuf> {
         let root = root.canonicalize().ok()?;
@@ -727,14 +680,6 @@ pub(crate) mod resources {
 
     pub(crate) fn ultrasharp(root: &Path) -> Option<PathBuf> {
         file(root, &format!("upscale_models/{ULTRASHARP_FILE}"), true)
-    }
-
-    pub(crate) fn clipseg(root: &Path) -> Option<PathBuf> {
-        let path = within(root, &root.join("clipseg-rd64-refined"))?;
-        for name in CLIPSEG_FILES {
-            file(&path, name, true)?;
-        }
-        Some(path)
     }
 
     /// The configured entry and its required siblings, never weights or Python dependencies.

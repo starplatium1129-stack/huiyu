@@ -14,15 +14,6 @@ const FILES: &[&str] = &[
     "wan_motion.py",
     "wan_pipeline.py",
     "wan22-import.json",
-    "h3_packed.py",
-    "h3_dwd.py",
-    "h3_piflow.py",
-    "h3_sparse.py",
-    "h3_modulation.py",
-    "h3_rotary.py",
-    "import_h3.py",
-    "h3_vae.py",
-    "h3_text.py",
     "adapter-models.json",
     "managed-adapter-models.json",
     "worker_lifecycle.py",
@@ -45,19 +36,8 @@ const FILES: &[&str] = &[
     "import_krea_int8.py",
     "krea_fp8.py",
     "anima_vae.py",
-    "moss_adapter.py",
-    "moss_pipeline.py",
-    "moss_transformer.py",
-    "moss_fused.py",
-    "moss_spectrum.py",
-    "moss_execution.py",
-    "moss_preview.py",
     "moss_int8.py",
-    "moss_text.py",
     "qwen_tokenizer.py",
-    "moss_upscale.py",
-    "anima_upscale.py",
-    "anima_refinement.py",
     "anima_tiling.py",
     "native_upload.py",
     "native_hash.py",
@@ -470,18 +450,7 @@ pub(crate) fn model_issue(root: &Path, id: &str) -> Option<String> {
                 return Err("H3 本地权重与导入凭据不匹配，请在控制室重新准备。".into());
             }
             if model["family"] == "moss-image" {
-                if !root
-                    .join("transformer/diffusion_pytorch_model.safetensors")
-                    .is_file()
-                    && !moss_int8_ready(root, &model["mossInt8"], "huiyu-moss-int8.json")
-                {
-                    return Err("请在控制室继续准备 MOSS 主模型".to_owned());
-                }
-                if !moss_bf16_ready(root)
-                    && !moss_int8_ready(root, &model["mossTextInt8"], "huiyu-moss-text-int8.json")
-                {
-                    return Err("请在控制室继续准备 MOSS 文本编码器".to_owned());
-                }
+                return Err("旧 Python 版 MOSS 已退役，请改用免 Python 原生 MOSS（-sdcpp）模型".to_owned());
             }
             Ok(())
         })
@@ -520,19 +489,6 @@ fn pinned_files(base: &Path, model: &Value) -> std::result::Result<(), String> {
     Ok(())
 }
 
-fn moss_int8_ready(root: &Path, spec: &Value, marker: &str) -> bool {
-    spec["path"].as_str().is_some_and(|file| {
-        root.join(marker).is_file()
-            && std::fs::metadata(root.join(file))
-                .is_ok_and(|info| info.is_file() && spec["bytes"].as_u64() == Some(info.len()))
-    })
-}
-
-fn moss_bf16_ready(root: &Path) -> bool {
-    root.join("text_encoder/model.safetensors.index.json")
-        .is_file()
-        || root.join("text_encoder/model.safetensors").is_file()
-}
 pub(crate) fn settings(settings: &Settings) -> Result<Settings> {
     let mut adapter = settings.clone();
     adapter.worker = settings.worker.with_file_name("adapter_worker.py");
@@ -604,7 +560,7 @@ fn model_settings(settings: &Settings, id: &str) -> Result<Settings> {
     }
     Ok(adapter)
 }
-pub(super) fn validate_runtime(settings: &Settings) -> Result<()> {
+pub(crate) fn validate_runtime(settings: &Settings) -> Result<()> {
     settings.validate_files_sync()?;
     if let Some(issue) = resources::worker_bundle_issue(&settings.worker, FILES) {
         return Err(ApiError::new(503, "NATIVE_ADAPTER_RUNTIME_MISSING", issue));
@@ -681,9 +637,8 @@ pub(crate) mod sd_cpp_test_files {
         let python = temp.path().join("python.exe");
         std::fs::write(&python, b"python fixture").unwrap();
         settings.adapter_python = Some(python.clone());
-        let fallback = plan(&settings, input, None).await.unwrap();
-        assert!(!fallback.sd_cpp);
-        assert_eq!(fallback.settings.python, python);
+        let err = plan(&settings, input, None).await.err().unwrap();
+        assert_eq!(err.code, "NATIVE_UPSCALER_UNAVAILABLE");
     }
 
     #[tokio::test]
@@ -712,7 +667,7 @@ pub(crate) mod sd_cpp_test_files {
         let dwd = |key: &str| json!({"modelId":H3_VIDEO, key:2, "h3Decoder":"dwd"});
         for key in ["steps", "turboSteps"] {
             assert_eq!(plan(&settings, dwd(key), None).await.err().unwrap().code,
-                "NATIVE_ADAPTER_RUNTIME_MISSING");
+                "NATIVE_MODEL_UNAVAILABLE");
         }
 
         let spec = model(H3_VIDEO).unwrap();
@@ -752,16 +707,14 @@ pub(crate) mod sd_cpp_test_files {
         }
         write("accelerators/dwd.receipt", json!({"schemaVersion":1,"modelId":H3_VIDEO,"accelerator":"dwd","files":dwd_files}));
         assert!(h3_accelerator(&model_root, H3_VIDEO, "dwd"));
-        settings.worker = temp.path().join("worker.py");
+        settings.worker = temp.path().join("adapter_worker.py");
         let python = temp.path().join("python.exe");
         std::fs::write(&python, b"test interpreter").unwrap();
         for name in FILES { std::fs::write(settings.worker.with_file_name(name), b"test worker").unwrap(); }
         settings.adapter_python = Some(python.clone());
         for key in ["steps", "turboSteps"] {
-            let python_plan = plan(&settings, dwd(key), None).await.unwrap();
-            assert!(!python_plan.sd_cpp);
-            assert_eq!(python_plan.input["steps"], 2);
-            assert_eq!(python_plan.settings.python, python);
+            let err = plan(&settings, dwd(key), None).await.err().unwrap();
+            assert_eq!(err.code, "NATIVE_MODEL_UNAVAILABLE");
         }
     }
 
@@ -788,7 +741,7 @@ pub(crate) mod sd_cpp_test_files {
         assert_eq!(Status::new(&settings).model(id)["zeroPython"], false);
         assert_eq!(plan(&settings, input.clone(), None).await.err().unwrap().code, "NATIVE_ADAPTER_RUNTIME_MISSING");
 
-        let worker = temp.path().join("worker.py");
+        let worker = temp.path().join("adapter_worker.py");
         settings.worker = worker.clone();
         let python = temp.path().join("python.exe");
         std::fs::write(&python, b"test interpreter").unwrap();
@@ -890,8 +843,8 @@ impl<'a> Status<'a> {
             .count()
     }
 
-    pub(crate) fn h3_python_ready(&self, id: &str) -> bool {
-        self.issue(id, &self.settings.models_root.join(id), false).is_none()
+    pub(crate) fn h3_python_ready(&self, _id: &str) -> bool {
+        false
     }
 
     pub(crate) fn model(&self, id: &str) -> Value {
@@ -969,11 +922,11 @@ impl<'a> Status<'a> {
         "mossSpectrumFlexWindow":model["mossSpectrumFlexWindow"],
         "mossRemacri":moss_remacri,
         "mossTextPrecision":model["mossTextPrecision"],
-        "mossTextBf16Ready":model["family"] == "moss-image" && moss_bf16_ready(&path),
+        "mossTextBf16Ready":false,
         "mossCompile":model["mossCompile"],
-        "mossFp16Ready":model["family"] == "moss-image" && path.join("transformer/diffusion_pytorch_model.safetensors").is_file(),
-        "mossInt8Ready":moss_int8_ready(&path, &model["mossInt8"], "huiyu-moss-int8.json"),
-        "mossTextInt8Ready":moss_int8_ready(&path, &model["mossTextInt8"], "huiyu-moss-text-int8.json"),
+        "mossFp16Ready":false,
+        "mossInt8Ready":false,
+        "mossTextInt8Ready":false,
         "durationFrames":model["durationFrames"],"canvases":model["canvases"],"fps":model["fps"],"audio":model["audio"],
         "capabilities":capabilities,
         "modes":if model["media"]=="video" || keyframe {model["modes"].clone()}else if model["edit"]==true{json!(["text","image"])}else{json!(["text"])}});
@@ -994,14 +947,8 @@ impl<'a> Status<'a> {
             status["fps"] = sd["fps"].clone();
         }
         if id == H3_VIDEO {
-            let python_steps = self.h3_python_ready(id).then(|| h3_packed_steps(&path, id)).flatten();
-            let dwd = python_steps.is_some() && h3_accelerator(&path, id, "dwd");
-            status["h3Dwd"] = json!(dwd);
-            status["turboSteps"] = json!([2, 4, 8].into_iter().filter(|&n| {
-                if n == 2 { dwd } else {
-                    h3_sd_steps.contains(&n) || python_steps.as_ref().is_some_and(|steps| steps.contains(&n))
-                }
-            }).collect::<Vec<_>>());
+            status["h3Dwd"] = json!(false);
+            status["turboSteps"] = json!(h3_sd_steps);
         }
         if let Some(strength) = model.get("defaultLoraStrength") {
             status["defaults"]["loraStrength"] = strength.clone();
@@ -1047,6 +994,20 @@ pub(crate) async fn plan(
     }
     let zero_python = (upscale && installed) || h3_steps.is_some() || use_sd_cpp(id, installed);
     let ref2va_native = !zero_python && super::ref2va_native::selected(&input, settings);
+    if id == H3_VIDEO && !zero_python {
+        return Err(ApiError::new(
+            503,
+            "NATIVE_MODEL_UNAVAILABLE",
+            "MiniMax H3 已迁移至免 Python 原生 sd.cpp（4/8 步 Turbo），请先准备原生核心与权重",
+        ));
+    }
+    if id == "minimax-h3-ref2va" && !ref2va_native {
+        return Err(ApiError::new(
+            503,
+            "NATIVE_MODEL_UNAVAILABLE",
+            "MiniMax H3 Ref2VA 已迁移至原生引擎 huiyu-h3.exe，当前配方或原生组件尚未就绪",
+        ));
+    }
     let adapter = if zero_python || ref2va_native {
         settings.clone()
     } else {
@@ -1065,21 +1026,26 @@ pub(crate) async fn plan(
     if hires {
         input["requestedHiresUpscaler"] = json!(requested_upscaler);
     }
-    let text_auto = !zero_python && input["mossTextPrecision"] == "auto";
-    let (path, upscale_model_path, text_precision) = tokio::task::spawn_blocking(move || {
+    let (path, upscale_model_path) = tokio::task::spawn_blocking(move || {
         if !zero_python && !ref2va_native {
             validate_runtime(&inspected)?;
         }
         if upscale {
-            let remacri = if zero_python { sd_cpp_upscaler(&root, "Remacri") } else { resources::remacri(&root) };
-            let remacri = remacri.ok_or_else(|| {
+            if !zero_python {
+                return Err(ApiError::new(
+                    503,
+                    "NATIVE_UPSCALER_UNAVAILABLE",
+                    "Remacri 放大已迁移至免 Python 原生 sd.cpp，请先准备原生执行器",
+                ));
+            }
+            let remacri = sd_cpp_upscaler(&root, "Remacri").ok_or_else(|| {
                 ApiError::new(
                     503,
                     "NATIVE_UPSCALER_UNAVAILABLE",
                     "模型根目录 upscale_models 内缺少 Remacri safetensors 文件",
                 )
             })?;
-            return Ok((root, Some(remacri), None));
+            return Ok((root, Some(remacri)));
         }
         let path = if anima_pixel_only && zero_python {
             Some(root.clone())
@@ -1100,15 +1066,6 @@ pub(crate) async fn plan(
         if let Some(issue) = issue {
             return Err(ApiError::new(503, "NATIVE_MODEL_UNAVAILABLE", issue));
         }
-        let text_precision = text_auto.then(|| {
-            if model(&model_id).is_some_and(|spec| {
-                moss_int8_ready(&path, &spec["mossTextInt8"], "huiyu-moss-text-int8.json")
-            }) {
-                "int8"
-            } else {
-                "bf16"
-            }
-        });
         let upscaler = if hires {
             let name = if requested_upscaler == "Auto" { "Remacri" } else { &requested_upscaler };
             let path = sd_cpp_upscaler(&root, name);
@@ -1119,13 +1076,10 @@ pub(crate) async fn plan(
         } else {
             None
         };
-        Ok((path, upscaler, text_precision))
+        Ok((path, upscaler))
     })
     .await
     .map_err(|_| ApiError::new(503, "NATIVE_MODEL_UNAVAILABLE", "模型目录核验未完成"))??;
-    if let Some(precision) = text_precision {
-        input["mossTextPrecision"] = json!(precision);
-    }
     if hires {
         let selected = match upscale_model_path.as_deref().and_then(Path::file_name).and_then(|name| name.to_str()) {
             Some(resources::ULTRASHARP_FILE) => "4x-UltraSharp",

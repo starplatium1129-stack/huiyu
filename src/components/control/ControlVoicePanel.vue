@@ -344,7 +344,6 @@ const missingAppFiles = computed(() => {
   if (localEngine.value === 'gpt-sovits-native' && checks.nativeScript === false) {
     missing.push('native_gpt_sovits.py')
   }
-  if (localEngine.value === 'voxcpm2' && checks.voxcpmScript === false) missing.push('voxcpm-server.py')
   if (localEngine.value === 'gpt-sovits' && checks.voiceScript === false) missing.push('managed-voice.ps1')
   return missing
 })
@@ -353,9 +352,9 @@ const missingRuntimeItems = computed(() => {
   if (!checks) return []
   const missing: string[] = []
   if (localEngine.value === 'voxcpm2') {
-    if (checks.voxcpmEnv === false) missing.push('VoxCPM-env/Scripts/python.exe')
-    if (!checks.voxcpmDir) missing.push('VoxCPM/')
+    if (checks.voxcpmNativeBin === false) missing.push('huiyu-voxcpm2.exe')
     if (checks.voxcpmBaseModel === false) missing.push('Voice/models/pretrained/VoxCPM2/model.safetensors')
+    if (checks.voxcpmAudioVaeSafetensors === false) missing.push('Voice/models/pretrained/VoxCPM2/audiovae.safetensors')
   } else {
     if (!checks.gptSovitsEnv) missing.push('GPT-SoVITS-env/python.exe')
     if (!checks.gptSovitsDir) missing.push('GPT-SoVITS/')
@@ -371,10 +370,9 @@ const envChecks = computed(() => {
     { label: 'GPT-SoVITS 目录', ok: checks.gptSovitsDir, optional: false },
     { label: 'tts_infer.yaml', ok: checks.ttsInferConfig, optional: false },
     { label: '本机语音脚本', ok: checks.nativeScript ?? false, optional: localEngine.value !== 'gpt-sovits-native' },
-    { label: 'VoxCPM 目录', ok: checks.voxcpmDir, optional: localEngine.value !== 'voxcpm2' },
-    { label: 'VoxCPM Python', ok: checks.voxcpmEnv ?? false, optional: localEngine.value !== 'voxcpm2' },
+    { label: 'VoxCPM2 原生执行器', ok: checks.voxcpmNativeBin ?? false, optional: localEngine.value !== 'voxcpm2' },
     { label: 'VoxCPM2 基座模型', ok: checks.voxcpmBaseModel ?? false, optional: localEngine.value !== 'voxcpm2' },
-    { label: 'VoxCPM 脚本', ok: checks.voxcpmScript ?? false, optional: localEngine.value !== 'voxcpm2' },
+    { label: 'VoxCPM2 AudioVAE', ok: checks.voxcpmAudioVaeSafetensors ?? false, optional: localEngine.value !== 'voxcpm2' },
   ]
   return items
 })

@@ -18,12 +18,6 @@ def windows_weight_reads():
     return sibling("mapped_weights").windows_weight_reads()
 
 
-def resolve_moss_text_precision(root, data):
-    if data["mossTextPrecision"] == "auto":
-        variant = sibling("moss_int8").selected(root, "auto", contract, component="text_encoder", expected_model=data["modelId"])
-        data["mossTextPrecision"] = "int8" if variant else "bf16"
-
-
 def style_selection(job):
     return tuple((Path(row["path"]), row.get("strength", 1.0)) for row in job.get("loras", ()))
 
@@ -36,14 +30,10 @@ def prepare_protected_start(root, data, spec, resident, control, ready, styles):
     sibling("native_hash")
     if spec.get("kreaInt8"):
         sibling("import_krea_int8")
-    else:
-        sibling("moss_int8")
-        resolve_moss_text_precision(root, data)
 
     def import_pipeline():
         try:
-            with sibling("worker_lifecycle").model_imports() if spec["family"] == "moss-image" else contextlib.nullcontext():
-                identity.dependencies(data["modelId"])
+            identity.dependencies(data["modelId"])
         finally:
             ready()
 
@@ -56,8 +46,7 @@ def prepare_protected_start(root, data, spec, resident, control, ready, styles):
                 raise InterruptedError("Stopped model verification after an import failure")
 
         with ThreadPoolExecutor(max_workers=1, thread_name_prefix="weight-verify") as pool:
-            verification = pool.submit(identity.model_identity, path, data["modelId"], SimpleNamespace(check=check),
-                moss_weight_precision=data.get("mossWeightPrecision", "auto"), moss_text_precision=data.get("mossTextPrecision"))
+            verification = pool.submit(identity.model_identity, path, data["modelId"], SimpleNamespace(check=check))
             try:
                 import_pipeline()
                 if not verification.done():
@@ -75,17 +64,9 @@ def prepare_protected_start(root, data, spec, resident, control, ready, styles):
         import_pipeline()
 
 
-def prepare_moss_start(root, data, resident, control, ready):
-    prepare_protected_start(root, data, contract.model(data["modelId"]), resident, control, ready, ())
-
-
 def prepare_job(job, *, resident=None, control=None, ready=None):
     data, spec = contract.validate(job)
-    if "mossUpscaleScale" in data:
-        identity.runtime_dependencies()
-    elif resident is not None and os.name == "nt" and spec["family"] == "moss-image":
-        prepare_moss_start(contract.layout(job["modelDir"], spec), data, resident, control, ready)
-    elif resident is not None and os.name == "nt" and spec.get("kreaInt8") and resident.components is None:
+    if resident is not None and os.name == "nt" and spec.get("kreaInt8") and resident.components is None:
         prepare_protected_start(contract.layout(job["modelDir"], spec), data, spec, resident, control, ready, style_selection(job))
     else:
         identity.dependencies(data["modelId"])
@@ -220,18 +201,7 @@ def load_adapter_pipeline(root, spec, data, policy, control, *, is_video, video_
               "low_cpu_mem_usage": True}
     placement = None
     try:
-        if spec["family"] == "moss-image":
-            with windows_weight_reads():
-                template = sibling("moss_adapter").load(root, control, contract, data["modelId"],
-                    text_precision=data["mossTextPrecision"], weight_precision=data["mossWeightPrecision"])
-            if policy == "offload":
-                sibling("native_memory").keep_token_table_on_cpu(template.text_encoder.language_model)
-            else:
-                if getattr(template.transformer, "_huiyu_int8_count", 0):
-                    sibling("moss_int8").place_resident(template.transformer)
-                else:
-                    template.transformer.to(device="cuda:0", dtype=torch.bfloat16)
-        elif is_video:
+        if is_video:
             with windows_weight_reads():
                 template = video.load(root, spec, data, control, contract)
             control.stage("uploading")

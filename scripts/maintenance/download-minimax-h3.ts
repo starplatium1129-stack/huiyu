@@ -16,7 +16,7 @@ async function main(): Promise<void> {
   if (args.includes('--help')) {
     console.log('Use --dwd to download only the optional pi-H3 2-step DWD adapter into loras/.')
     console.log('Use --ref2va for the separate reference-image transformer and shared H3 encoders/VAEs.')
-    console.log('Use --ref2va-turbo for the optional native Ref2VA 4/8-step adapters. Import with import_h3.py --model-id minimax-h3-ref2va --accelerators <ComfyUI/models/loras>.')
+    console.log('Use --ref2va-turbo for the optional native Ref2VA 4/8-step adapters.')
     console.log('Use --ref2va-hd alone for the 768p Ref2VA 4-step adapter. Import it with the same command and --apply.')
     console.log('models:download-h3 --models-root <ComfyUI/models> [--modelscope|--mirror] [--plan]\nSix exact workflow files, ~43.99 GB / 40.97 GiB. Default: pinned Comfy-Org Hugging Face source.\nRequires compatible ComfyUI, PyTorch cu130 and verified nodes/hardware. --plan performs no network/write.\nCtrl+C cancels; only verified bytes become final weights. Interrupted file restarts from zero.')
     return

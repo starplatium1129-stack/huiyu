@@ -220,34 +220,16 @@ impl Settings {
                 &self.engine
             })
     }
-    /// Anima's shipped helpers, without importing Python or checking weights/devices.
-    /// Python image and video adapters keep their own bundle declaration.
+    /// Legacy Python Anima worker is retired; native sd.cpp handles all Anima models.
     pub(crate) async fn validate_anima_files(&self) -> Result<()> {
-        let settings = self.clone();
-        tokio::task::spawn_blocking(move || {
-            settings.validate_files_sync()?;
-            if let Some(issue) =
-                resources::worker_bundle_issue(&settings.worker, resources::ANIMA_WORKER_FILES)
-            {
-                return Err(ApiError::new(503, "NATIVE_RUNTIME_UNAVAILABLE", issue));
-            }
-            Ok(())
-        })
-        .await
-        .map_err(|_| {
-            ApiError::new(
-                503,
-                "NATIVE_RUNTIME_UNAVAILABLE",
-                "独立推理运行文件读取未完成",
-            )
-        })?
+        Err(ApiError::new(
+            503,
+            "NATIVE_RUNTIME_UNAVAILABLE",
+            "旧 Python 版 Anima 已退役，请使用免 Python 原生 Anima（-sdcpp）模型",
+        ))
     }
-    /// Drawing mode accepts either independent image runtime; each submission
-    /// still checks the exact selected family, model and helper bundle.
+    /// Drawing mode checks native sd.cpp first, then optional Python adapters.
     pub(crate) async fn validate_image_files(&self) -> Result<()> {
-        if self.validate_anima_files().await.is_ok() {
-            return Ok(());
-        }
         let settings = self.clone();
         tokio::task::spawn_blocking(move || {
             if super::adapters::sd_cpp_runtime_ready(&settings.models_root) {

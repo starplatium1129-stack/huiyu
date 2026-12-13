@@ -70,30 +70,14 @@ impl Speech {
         }
         match value.settings.engine {
             Engine::VoxCpm2 => {
-                if self.voxcpm.native_available() {
-                    match self
-                        .stream_voxcpm_native_pcm(&value, key.clone(), deadline)
-                        .await
-                    {
-                        Ok(resp) => return Ok(resp),
-                        Err(err)
-                            if self.voxcpm.python_files_present()
-                                && !matches!(
-                                    err.code.as_str(),
-                                    "ABORTED" | "TTS_TIMEOUT" | "TERMINATION_UNCONFIRMED"
-                                ) =>
-                        {
-                            eprintln!(
-                                "[voice] 原生 VoxCPM2 流式合成失败（{}），回退至 Python VoxCPM2",
-                                err.message
-                            );
-                        }
-                        Err(err) => return Err(err),
-                    }
+                if !self.voxcpm.native_available() {
+                    return Err(ApiError::new(
+                        503,
+                        "TTS_UNAVAILABLE",
+                        "缺少原生 VoxCPM2 执行器或模型文件，请前往「控制室 → 语音与朗读」准备原生组件",
+                    ));
                 }
-                value.payload["streaming_mode"] = true.into();
-                value.payload["media_type"] = "raw".into();
-                self.stream_inner(value, key, true, deadline).await
+                self.stream_voxcpm_native_pcm(&value, key, deadline).await
             }
             Engine::GptSoVits => {
                 // Mode 3 enables token-level fixed-length chunking (~420ms TTFB vs ~1.8s full WAV).

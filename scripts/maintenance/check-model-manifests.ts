@@ -215,10 +215,11 @@ function check(): void {
     nativeIds.add(id);
   };
 
-  const conversionSource = readScriptSource('tools/inference/anima_conversion_profile.py');
-  const conversionProfiles = new Set(
-    [...conversionSource.matchAll(/^\w*PROFILE\s*=\s*"([^"]+)"\s*$/gm)].map(match => match[1]),
-  );
+  const conversionProfiles = new Set([
+    'anima-cosmos2b-v041',
+    'anima-cosmos29b-v041',
+    'anima-yume2b-rope-v041',
+  ]);
   let usesAnimaConversion = false;
   for (const [id, file] of setupModels) {
     const at = setupFile + '.files.' + id;

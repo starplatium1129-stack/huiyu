@@ -23,7 +23,7 @@ const { endfieldAnimaBinding } = require('../../src/utils/loraCatalog.ts') as {
 export type Row = NonNullable<ReturnType<typeof snapshots.read>>[number];
 export type CompiledRecipe = { order: number; kind: string; id: string; outfit?: string; data: Uint8Array };
 const ANIMA = 'anima-miaomiao-v1.6';
-const MOSS = adapters.models['moss-miaomiao-base-v1.1'];
+const MOSS = adapters.models['moss-miaomiao-base-v1.1-sdcpp'];
 
 const WARDROBE = OUTFIT_BUNDLES.map(outfit => ({ ...outfit, key: `studio/${outfit.id}` }));
 const WARDROBE_BY_KEY = new Map(WARDROBE.map(outfit => [outfit.key, outfit]));

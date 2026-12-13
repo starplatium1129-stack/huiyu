@@ -173,224 +173,12 @@ pub(super) async fn plan(
         *plan.mask_image.lock().unwrap() = mask;
         return Ok(plan);
     }
-    if input["inferenceEngine"] != "native"
-        || input["family"] != "anima"
-        || !supported_sampling(&input)
-    {
-        return Err(ApiError::new(
-            409,
-            "TASK_RESUME_UNSAFE",
-            "独立推理参数与当前能力不匹配",
-        ));
-    }
-    normalize(&input, input.clone())?;
-    settings.validate_anima_files().await?;
-    let settings = settings.clone();
-    let originals = originals.to_vec();
-    // All local recognition shares status/discovery rules, off the async executor.
-    tokio::task::spawn_blocking(move || anima_plan(&settings, input, &originals))
-        .await
-        .map_err(|_| {
-            ApiError::new(
-                503,
-                "NATIVE_MODEL_UNAVAILABLE",
-                "模型组件读取未完成，请重试",
-            )
-        })?
-}
-fn anima_plan(
-    settings: &Settings,
-    mut input: Value,
-    originals: &[inputs::Original],
-) -> Result<Plan> {
-    let id = input["modelId"]
-        .as_str()
-        .ok_or_else(|| error("UNKNOWN_MODEL", "未知生成模型"))?
-        .to_owned();
-    catalog::model(&id)?;
-    let model_dir = resources::within(&settings.models_root, &settings.models_root.join(&id))
-        .ok_or_else(|| {
-            ApiError::new(
-                503,
-                "NATIVE_MODEL_UNAVAILABLE",
-                "独立推理需要完整本地 Diffusers 模型目录",
-            )
-        })?;
-    if let Some(reason) = generation::native::model_issue(&model_dir) {
-        return Err(ApiError::new(
-            503,
-            "NATIVE_MODEL_UNAVAILABLE",
-            format!("原生模型尚未就绪：{reason}"),
-        ));
-    }
-    let upscale_model_path = if input["hiresFix"] == true {
-        input["requestedHiresUpscaler"] = input
-            .get("requestedHiresUpscaler")
-            .cloned()
-            .unwrap_or_else(|| input["hiresUpscaler"].clone());
-        let requested = input["hiresUpscaler"].as_str().unwrap_or("Auto");
-        let ultra = requested == "4x-UltraSharp";
-        let resource = if ultra { resources::ultrasharp(&settings.models_root) } else { resources::remacri(&settings.models_root) };
-        if matches!(requested, "Remacri" | "4x-UltraSharp") && resource.is_none() {
-            return Err(ApiError::new(
-                503,
-                "NATIVE_UPSCALER_UNAVAILABLE",
-                format!("{requested} 需要独立模型根目录 upscale_models 内的对应权重文件"),
-            ));
-        }
-        let selected = if requested == "Latent" {
-            None
-        } else {
-            resource
-        };
-        input["hiresUpscaler"] = json!(if ultra {
-            "4x-UltraSharp"
-        } else if selected.is_some() {
-            "Remacri"
-        } else {
-            "Latent"
-        });
-        input["superResModel"] = selected
-            .as_ref()
-            .map(|_| json!(if ultra { ULTRASHARP_FILE } else { REMACRI_FILE }))
-            .unwrap_or(Value::Null);
-        let model = catalog::model(&id)?;
-        input["hiresSampler"] = input
-            .get("hiresSampler")
-            .filter(|value| !value.is_null())
-            .cloned()
-            .unwrap_or_else(|| {
-                model
-                    .get("hiresSampler")
-                    .unwrap_or(&catalog::contract()["HIRES_SAMPLER"])
-                    .clone()
-            });
-        input["hiresScheduler"] = input
-            .get("hiresScheduler")
-            .filter(|value| !value.is_null())
-            .cloned()
-            .unwrap_or_else(|| {
-                model
-                    .get("hiresScheduler")
-                    .unwrap_or(&catalog::contract()["HIRES_SCHEDULER"])
-                    .clone()
-            });
-        if ultra {
-            input["hiresSampler"] = json!("euler");
-            input["hiresScheduler"] = json!("normal");
-        }
-        selected
-    } else {
-        input["superResModel"] = Value::Null;
-        None
-    };
-    let init = generation::truthy(&input["initImage"]);
-    let masked =
-        generation::truthy(&input["maskImage"]) || generation::truthy(&input["maskPrompt"]);
-    let sharpen = if input["hiresFix"] == true {
-        upscale_model_path.is_none()
-    } else {
-        !init
-    };
-    // Masked latent hires sharpens the generated source before final composite.
-    // Pixel Remacri (including masked refinement) has no extra RCAS pass.
-    input["rcasStrength"] = json!(if sharpen { 0.75 } else { 0. });
-    if input["hiresFix"] == true && !masked && input["hiresUpscaler"] == "Remacri" {
-        input["hiresSampler"] = Value::Null;
-        input["hiresScheduler"] = Value::Null;
-    }
-    let mask_model_dir = if input["maskPrompt"]
-        .as_str()
-        .is_some_and(|prompt| !prompt.is_empty())
-    {
-        Some(resources::clipseg(&settings.models_root).ok_or_else(|| ApiError::new(503,
-            "NATIVE_MASK_MODEL_UNAVAILABLE", "自动识别需要 models_root/clipseg-rd64-refined 内完整的本地 CLIPSeg safetensors 模型；不会自动下载"))?)
-    } else {
-        None
-    };
-    let mut loras = Vec::new();
-    if let Some(id) = input["loraId"].as_str().filter(|id| !id.is_empty()) {
-        let lora = catalog::lora(id).ok_or_else(|| error("UNKNOWN_LORA", "未知 Anima LoRA"))?;
-        if !lora["compatibleModels"]
-            .as_array()
-            .is_some_and(|models| models.contains(&input["modelId"]))
-        {
-            return Err(error("INCOMPATIBLE_MODEL_LORA", "底模与 LoRA 组合不受支持"));
-        }
-        let strength = validation::number(
-            &input["loraStrength"],
-            "loraStrength",
-            lora["minStrength"].as_f64().unwrap(),
-            lora["maxStrength"].as_f64().unwrap(),
-            false,
-        )?;
-        let path = lora["file"]
-            .as_str()
-            .and_then(|name| resources::file(&settings.loras_root, name, false))
-            .ok_or_else(|| {
-                ApiError::new(
-                    503,
-                    "NATIVE_LORA_UNAVAILABLE",
-                    "独立推理目录中未找到所选 LoRA",
-                )
-            })?;
-        loras.push(json!({"path":path,"strength":strength}));
-    }
-    let init_image = if let Some(name) = input["initImage"].as_str() {
-        let original = originals
-            .iter()
-            .find(|item| item.name == name)
-            .ok_or_else(|| error("TASK_INPUT_INVALID", "独立推理输入图像未保护"))?;
-        input["denoisingStrength"]
-            .as_f64()
-            .filter(|n| n.is_finite() && *n > 0. && *n <= 1.)
-            .ok_or_else(|| {
-                error(
-                    "INVALID_PARAMETER",
-                    "denoisingStrength 必须大于 0 且不超过 1",
-                )
-            })?;
-        Some(original.input.clone())
-    } else {
-        None
-    };
-    let mask_image = if let Some(name) = input["maskImage"].as_str() {
-        let original = originals
-            .iter()
-            .find(|item| item.name == name)
-            .ok_or_else(|| error("TASK_INPUT_INVALID", "独立推理遮罩图像未保护"))?;
-        Some(original.input.clone())
-    } else {
-        None
-    };
-    let sketch_model_path = composition::prepare(settings, &mut input, &model_dir)?;
-    let sketch_image = input["sketchControl"]["image"]
-        .as_str()
-        .map(|name| {
-            originals
-                .iter()
-                .find(|original| original.name == name)
-                .map(|original| original.input.clone())
-                .ok_or_else(|| error("TASK_INPUT_INVALID", "草图输入尚未保护"))
-        })
-        .transpose()?;
-    Ok(Plan {
-        sd_cpp: false,
-        input: input.into(),
-        model_dir,
-        mask_model_dir,
-        upscale_model_path,
-        settings: settings.clone(),
-        init_image: std::sync::Mutex::new(init_image),
-        last_frame: std::sync::Mutex::new(None),
-        driving_media: std::sync::Mutex::new(None),
-        reference_images: std::sync::Mutex::new(vec![]),
-        mask_image: std::sync::Mutex::new(mask_image),
-        pen_lines: std::sync::Mutex::new(None),
-        sketch_image: std::sync::Mutex::new(sketch_image),
-        sketch_model_path,
-        loras,
-    })
+    let _ = originals;
+    Err(ApiError::new(
+        503,
+        "NATIVE_MODEL_UNAVAILABLE",
+        "旧 Python 版 Anima 已退役，请改用免 Python 原生 Anima（-sdcpp）模型",
+    ))
 }
 
 type Snapshot = tokio::sync::Mutex<Option<(Instant, Settings, Value)>>;
@@ -530,25 +318,14 @@ fn local_status(
             return Ok(value);
         }
     }
-    let python_automatic_mask = runtime_error.is_none() && resources::clipseg(&runtime.models_root).is_some();
-    let automatic_mask = python_automatic_mask
-        || sd_cpp_ready && generation::native::clipseg_onnx::available(&runtime.models_root);
+    let automatic_mask = sd_cpp_ready && generation::native::clipseg_onnx::available(&runtime.models_root);
     status_check(cancel)?;
-    let python_ready = runtime_error.is_none();
-    let tea_cache_ready = python_ready || sd_cpp_ready;
-    let python_upscalers = if python_ready {
-        generation::native::adapters::hires_upscalers(&runtime.models_root, false)
+    let tea_cache_ready = sd_cpp_ready;
+    let hires_upscalers = if sd_cpp_ready {
+        generation::native::adapters::hires_upscalers(&runtime.models_root, true)
     } else {
         vec!["Auto", "Latent"]
     };
-    let mut hires_upscalers = python_upscalers.clone();
-    if sd_cpp_ready {
-        for name in generation::native::adapters::hires_upscalers(&runtime.models_root, true) {
-            if !hires_upscalers.contains(&name) {
-                hires_upscalers.push(name);
-            }
-        }
-    }
     let super_res = if hires_upscalers.contains(&"Remacri") {
         Some(REMACRI_FILE)
     } else if hires_upscalers.contains(&"4x-UltraSharp") {
@@ -562,36 +339,14 @@ fn local_status(
         if model["family"] != "anima" || !family.is_empty() && model["family"] != family {
             continue;
         }
-        let model_dir = resources::within(&runtime.models_root, &runtime.models_root.join(id));
-        let issue = if runtime_error.is_some() {
-            Some("独立推理运行库不可用".to_owned())
-        } else if let Some(path) = &model_dir {
-            // One unreadable model must not hide other status entries.
-            std::panic::catch_unwind(|| generation::native::model_issue(path))
-                .unwrap_or_else(|_| Some("模型组件读取未完成，请重试".into()))
-        } else {
-            Some("当前模型根目录内尚未安装此模型".to_owned())
-        };
-        let available = issue.is_none();
-        let mut defaults = json!({"steps":model["steps"],"cfg":model["cfg"],"sampler":model["sampler"],"scheduler":model["scheduler"],"teaCache":true,"teaCachePolicy":"builtin-anima","teaCacheThresh":0.10});
+        let issue = Some("旧 Python 版 Anima 已退役，请改用免 Python 原生（-sdcpp）版本".to_owned());
+        let mut defaults = json!({"steps":model["steps"],"cfg":model["cfg"],"sampler":model["sampler"],"scheduler":model["scheduler"],"teaCache":false,"teaCachePolicy":"builtin-anima","teaCacheThresh":0.10});
         if id == "anima-miaomiao-v1.6" {
             defaults["loraStrength"] = json!(0.8);
         }
-        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"profileId":model["profileId"],"available":available,"readiness":if available {"files-ready"} else {"unavailable"},"unavailableReason":issue,"sizes":model["sizes"],"defaults":defaults,"teaCacheProfile":{"support":"builtin-anima","readiness":"builtin","policy":"builtin-anima","validation":"on-load","performanceVerified":false,"qualityVerified":false},"capabilities":{"negative":model["family"]=="anima","lora":model["family"]=="anima","noLora":model["noLora"]==true,"characterIdentity":model["family"]=="anima","experimental":true,"teaCache":available,"hires":model["family"]=="anima","rcas":model["family"]=="anima","weightSyntax":model["family"]=="anima","hiresUpscalers":if model["family"]=="anima" {python_upscalers.clone()} else {vec![]}}});
-        entry["capabilities"]["lora"] = json!(model["lora"] != false);
-        if model["family"] == "anima" {
-            entry["capabilities"]["customSize"] = validation::anima_size_limits();
-            entry["capabilities"]["automaticMask"] = json!(python_automatic_mask);
-        }
-        let sketch = composition::status(
-            runtime,
-            model_dir.as_deref(),
-            available && model["family"] == "anima",
-        );
-        entry["capabilities"]["sketchControl"] = sketch["available"].clone();
+        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"profileId":model["profileId"],"available":false,"readiness":"unavailable","unavailableReason":issue,"sizes":model["sizes"],"defaults":defaults,"teaCacheProfile":{"support":"builtin-anima","readiness":"builtin","policy":"builtin-anima","validation":"on-load","performanceVerified":false,"qualityVerified":false},"capabilities":{"negative":true,"lora":model["lora"] != false,"noLora":model["noLora"]==true,"characterIdentity":true,"experimental":true,"teaCache":false,"hires":false,"rcas":false,"weightSyntax":false,"hiresUpscalers":[],"customSize":validation::anima_size_limits(),"automaticMask":false,"sketchControl":false,"regionalPrompting":false}});
+        let sketch = composition::status(runtime, None, false);
         entry["capabilities"]["sketchControlStatus"] = sketch;
-        entry["capabilities"]["regionalPrompting"] =
-            json!(available && model["family"] == "anima" && runtime.acceleration == "native");
         models.push(entry);
     }
     let native_moss_upscale = sd_cpp_ready && adapter_models.iter().any(|model| model["mossRemacri"] == true);
@@ -625,7 +380,7 @@ fn local_status(
     } else {
         vec![]
     };
-    let anima_ready = python_ready || sd_cpp_ready;
+    let anima_ready = sd_cpp_ready;
     let mut value = json!({"provider":"native","engine":"native","online":online,"readiness":"files-only","runtimeError":runtime_error,"models":models,"loras":loras,"styleLoras":[],"characters":catalog::CATALOG["CHARACTERS"].as_object().unwrap().values().cloned().collect::<Vec<_>>(),"hires":{"superResModel":super_res},"capabilities":{"txt2img":true,"img2img":true,"mask":anima_ready,"manualMask":anima_ready,"automaticMask":automatic_mask,"experimental":true,"lora":true,"teaCache":tea_cache_ready,"teaCacheReadiness":tea_cache_ready.then_some("builtin"),"rcas":anima_ready,"hires":anima_ready,"hiresOnly":anima_ready,"hiresTeaCache":tea_cache_ready,"upscalers":super_res.is_some(),"hiresUpscalers":hires_upscalers,"weightSyntax":anima_ready},"pending":0,"maxPending":generation::native::MAX_PENDING});
     value["styleLoras"] = json!(styles);
     Ok(value)
@@ -828,7 +583,7 @@ mod tests {
         }
         let old = status["models"].as_array().unwrap().iter().find(|model| model["id"] == "anima-base-v1.0").unwrap();
         assert_eq!(old["available"], false);
-        assert_eq!(old["capabilities"]["hires"], true);
+        assert_eq!(old["capabilities"]["hires"], false);
         std::fs::remove_file(upscalers.join(REMACRI_FILE)).unwrap();
         let anima = scan(settings.clone(), "anima", cancel).await.unwrap();
         assert_eq!(anima["online"], true);

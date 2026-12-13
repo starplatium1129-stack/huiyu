@@ -547,8 +547,9 @@ mod diagnostics {
             .try_lock()
             .map_err(|_| ApiError::new(409, "INFERENCE_DIAGNOSTICS_BUSY", "已有依赖检查正在执行"))?;
         let settings = s.active_inference()?;
-        settings.validate_anima_files().await?;
-        let mut command = settings.worker_command();
+        let adapter = crate::generation::native::adapters::settings(&settings)?;
+        crate::generation::native::adapters::validate_runtime(&adapter)?;
+        let mut command = adapter.worker_command();
         command
             .arg("--diagnose")
             .stdin(Stdio::null())

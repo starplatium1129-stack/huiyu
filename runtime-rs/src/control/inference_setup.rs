@@ -130,51 +130,15 @@ impl ControlService {
     }
     fn model_import_command(
         &self,
-        model_id: &str,
-        source: &Path,
-        expected_root: Option<&Path>,
+        _model_id: &str,
+        _source: &Path,
+        _expected_root: Option<&Path>,
     ) -> Result<(Command, PathBuf)> {
-        let catalog = crate::images::catalog();
-        if catalog["MODELS"]
-            .get(model_id)
-            .is_none_or(|model| model["family"] != "anima")
-        {
-            return Err(ApiError::invalid("只可导入已登记的 Anima 模型目录"));
-        }
-        let configured = self.configured_inference()?;
-        if expected_root.is_some_and(|root| root != configured.models_root) {
-            return Err(ApiError::new(
-                409,
-                "MODELS_ROOT_CHANGED",
-                "已保存的模型根目录已改变，请重新检查导入清单",
-            ));
-        }
-        existing(source, true)?;
-        let extension = self.require_python_extension()?;
-        existing(&configured.python, false).map_err(|_| {
-            ApiError::new(
-                503,
-                "NATIVE_RUNTIME_UNAVAILABLE",
-                "已保存的独立推理 Python 不存在，请先准备运行库并保存路径",
-            )
-        })?;
-        let script = extension.join("scripts/maintenance/import-anima-directory.py");
-        existing(&script, false)?;
-        let target = configured.models_root.join(model_id);
-        if std::fs::symlink_metadata(&target).is_ok() {
-            return Err(ApiError::new(
-                409,
-                "MODEL_TARGET_EXISTS",
-                "目标模型目录已存在，导入不会覆盖已有文件",
-            ));
-        }
-        let mut command = python_command(&configured.python, &script);
-        command
-            .arg("--source-dir")
-            .arg(source)
-            .arg("--target-dir")
-            .arg(&target);
-        Ok((command, target))
+        Err(ApiError::new(
+            410,
+            "LEGACY_ANIMA_RETIRED",
+            "旧 Python Diffusers 版 Anima 目录导入已退役，请直接使用免 Python 原生（-sdcpp）模型",
+        ))
     }
     fn start_inference_setup(
         self: &Arc<Self>,

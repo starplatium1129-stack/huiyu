@@ -182,7 +182,7 @@ def main() -> None:
         raise ValueError("This fixed runtime supports Windows x64 only")
     app = manifest_path.parents[2]
     adapter = manifest.get("worker") == "adapter_worker.py"
-    worker = app / "tools/inference" / ("adapter_worker.py" if adapter else "worker.py")
+    worker = app / "tools/inference/adapter_worker.py"
     requirements = app / "tools/inference" / ("requirements-adapters.txt" if adapter else "requirements.txt")
     manifest_hash, requirements_hash = digest(manifest_path), digest(requirements)
     if args.check:

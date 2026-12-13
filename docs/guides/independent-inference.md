@@ -75,10 +75,9 @@
 # 从本地 wheelhouse 准备独立运行库（先 --preflight 预览，再 --apply 执行）
 npm run wf -- models:prepare-inference --target-dir "D:\HuiyuAI\inference" --preflight --wheelhouse "D:\wheels"
 npm run wf -- models:prepare-inference --target-dir "D:\HuiyuAI\inference" --apply --wheelhouse "D:\wheels"
-
-# 导入已有的完整 Anima Diffusers 目录
-npm run wf -- models:import-anima-directory --source-dir "D:\models\source-anima" --target-dir "D:\HuiyuAI\inference\models\anima-base-v1.0" --apply
 ```
+
+> 注：旧 Python Diffusers 版 Anima 目录导入与单文件转换链路已退役，Anima 与 MOSS 均已统一至免 Python 原生 `-sdcpp` 模型。
 
 ---
 
@@ -383,14 +382,7 @@ Pop-Location
 ### 模型准备与 INT8 量化导入
 
 - **1.0 原生权重**：从 [Civitai 版本页](https://civitai.com/models/3015023?modelVersionId=3422319) 下载 `miaomiaoHaremMOSS_baseV10_fp16.safetensors` 后在控制室填入本地路径，程序自动校验并拉取 Qwen3.5-9B 编码器、tokenizer 与 FLUX.2 VAE。
-- **导入 INT8 主模型**（v1.1 SHA-256 `234e8fa8106bf2ac7f83586feb97054cf6e11a23e7cb2c5adfc808031d27b50b`，v1.0 SHA-256 `8aa2d469b28ea72beb35730b3a00bf0bffbaca03f0419d6f05d390614fe689d9`，需要 `comfy-kitchen==0.2.37` / CUDA 13 算子；停止推理后运行，去掉 `--apply` 先预览）：
-  ```powershell
-  # 已有 1.0 目录时导入 1.1 INT8 并复用共享组件
-  npm run wf -- models:import-moss-int8 --source <1.1_INT8路径> --model-dir <models根/moss-miaomiao-base-v1.1> --model-id moss-miaomiao-base-v1.1 --reuse-from <models根/moss-miaomiao-base-v1.0> --apply
-
-  # 仅导入 INT8 文本编码器 (Qwen3.5-9B W8A8 ConvRot, SHA-256 96064ede0b4caa9b6dd60a9fa868707e7b8ff3ae5347c0bab6bc868b5932f317)
-  npm run wf -- models:import-moss-int8 --component text_encoder --source <文本编码INT8路径> --model-dir <现有MOSS目录> --apply
-  ```
+- **原生权重复用**：旧 Python 版 MOSS 及独立导入脚本已退役，请在控制室直接选用 `moss-*-sdcpp` 免 Python 原生模型。若本机此前已存放已校验的 INT8 权重文件（v1.1 SHA-256 `234e8fa8106bf2ac7f83586feb97054cf6e11a23e7cb2c5adfc808031d27b50b`，v1.0 SHA-256 `8aa2d469b28ea72beb35730b3a00bf0bffbaca03f0419d6f05d390614fe689d9`），原生 `sd.cpp` 路径会自动复用。
 - **精度与加速选项**：
   - 高级参数「主模型权重」支持 `auto | fp16 | int8`，「文本编码精度」支持 `auto | bf16 | fp8 | int8`（优先复用已安装的 `fla-core==0.6.0` / `flash-linear-attention==0.6.0` Triton 内核）。
   - **Spectrum 预测加速**：默认启用「Spectrum · 快速预测」（窗口增长 `0.5`，前 6 步与末 3 步全算）；可选「ER-SDE · 预览」（25 步、CFG 2.5、完整计算）或「Spectrum · 自适应预测」；可单独对已成图执行 Remacri `1.5× / 2×` 纯像素超分（原图每边 512–1536 px）。

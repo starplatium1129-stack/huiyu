@@ -159,34 +159,3 @@ pub(super) fn status(settings: &Settings, model_dir: Option<&Path>, available: b
     json!({"available":reason.is_none(),"reason":reason,"file":format!("controlnet/{SKETCH_FILE}"),"source":SKETCH_SOURCE,
         "sha256":SKETCH_SHA256,"bytes":SKETCH_BYTES,"validation":"on-load","generationVerified":false})
 }
-
-pub(super) fn prepare(
-    settings: &Settings,
-    input: &mut Value,
-    model_dir: &Path,
-) -> Result<Option<PathBuf>> {
-    if !requested(input) {
-        return Ok(None);
-    }
-    if settings.acceleration != "native" {
-        return Err(ApiError::new(
-            501,
-            "NATIVE_COMPOSITION_UNSUPPORTED",
-            "构图控制需选择兼容模式（native）并重启，暂不支持自动/编译/Sage 加速",
-        ));
-    }
-    if input["sketchControl"].is_null() {
-        return Ok(None);
-    }
-    let state = status(settings, Some(model_dir), true);
-    if state["available"] != true {
-        return Err(ApiError::new(
-            503,
-            "NATIVE_SKETCH_UNAVAILABLE",
-            state["reason"].as_str().unwrap_or("草图控制模型尚未就绪"),
-        ));
-    }
-    input["sketchControlModel"] =
-        json!({"file":SKETCH_FILE,"sha256":SKETCH_SHA256,"source":SKETCH_SOURCE});
-    Ok(sketch_path(settings))
-}

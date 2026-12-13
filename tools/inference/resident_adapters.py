@@ -85,10 +85,8 @@ class PipelineCache:
 
     @staticmethod
     def weight_scope(root, data, policy, styles):
-        return (str(root), data["modelId"], policy, data.get("mossTextPrecision", "bf16"), data.get("mossWeightPrecision", "auto"),
-                tuple(str(path) for path, _ in styles) if styles else None, data.get("_h3TurboSteps"),
-                data.get("h3Decoder", "original"), data.get("_h3AccelerationPath"), data.get("_h3DwdPath"), data.get("_h3TurboPath"),
-                bool(data.get("_h3DwdPath") and data.get("_videoImage")))
+        return (str(root), data["modelId"], policy,
+                tuple(str(path) for path, _ in styles) if styles else None)
 
     def styles_valid(self, *, require_protection):
         return all((not require_protection if token is None else lease.protection_token() is token)
@@ -169,8 +167,7 @@ class PipelineCache:
                                 if name in self.configs else value) for name, value in self.components.items()}
             if spec["media"] == "video":
                 pipeline = load_sibling("adapter_video").task_pipeline(self.pipeline_class, components,
-                    copy.deepcopy(self.parameters), spec, data.get("_videoImage", False),
-                    dwd=data.get("h3Decoder") == "dwd")
+                    copy.deepcopy(self.parameters), spec, data.get("_videoImage", False))
             else:
                 pipeline = self.pipeline_class(**components, **copy.deepcopy(self.parameters))
             if styles and reused:
@@ -190,11 +187,9 @@ class PipelineCache:
                 # Both Wan pipelines call the same T5 recipe independently for
                 # positive and negative text. Keep reusable negatives by prompt.
                 self.bind_conditioning(pipeline, "_get_t5_prompt_embeds", data.get("videoAttention"))
-            elif spec["pipeline"] == "MiniMaxH3ModularPipeline":
-                load_sibling("h3_text").bind_conditioning(pipeline, self.conditioning, control)
             elif spec.get("packedManga"):
                 self.bind_conditioning(pipeline, "_get_qwen_prompt_embeds")
-            elif spec["family"] in ("qwen-image", "moss-image", "hunyuan-video-1.5", "kandinsky-6"):
+            elif spec["family"] in ("qwen-image", "hunyuan-video-1.5", "kandinsky-6"):
                 self.bind_conditioning(pipeline, attention=data.get("videoAttention"))
                 if spec["family"] == "qwen-image":
                     self.bind_reference_latents(pipeline)
@@ -222,7 +217,7 @@ class PipelineCache:
     def offload_idle_images(self):
         if self.memory is not None and self.scope is not None and self.scope[2] == "offload":
             family = load_sibling("adapter_contract").model(self.scope[1])["family"]
-            if family in ("qwen-image", "moss-image", "krea2") or _host_memory_tight():
+            if family in ("qwen-image", "krea2") or _host_memory_tight():
                 self.memory.offload_all()
                 if _host_memory_tight():
                     self.conditioning.clear()
