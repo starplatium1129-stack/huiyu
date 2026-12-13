@@ -14,7 +14,7 @@ use std::net::{IpAddr, Ipv4Addr};
 use std::sync::Mutex;
 use std::sync::{OnceLock, RwLock};
 use std::time::{Duration, Instant};
-use url::Url;
+use reqwest::Url;
 
 const CONFIG_CACHE_TTL: Duration = Duration::from_secs(1);
 #[cfg(windows)]
@@ -38,11 +38,12 @@ impl SystemProxyConfig {
     pub fn current() -> Self {
         static CACHE: OnceLock<RwLock<(Instant, SystemProxyConfig)>> = OnceLock::new();
         let now = Instant::now();
-        if let Some(lock) = CACHE.get()
-            && let Ok(guard) = lock.read()
-            && now.duration_since(guard.0) < CONFIG_CACHE_TTL
-        {
-            return guard.1.clone();
+        if let Some(lock) = CACHE.get() {
+            if let Ok(guard) = lock.read() {
+                if now.duration_since(guard.0) < CONFIG_CACHE_TTL {
+                    return guard.1.clone();
+                }
+            }
         }
         let fresh = Self::read_live();
         if let Some(lock) = CACHE.get() {
@@ -77,10 +78,10 @@ impl SystemProxyConfig {
         if is_loopback_host(host) {
             return None;
         }
-        if let Some(bypass) = self.env_no_proxy.as_deref()
-            && matches_bypass(host, bypass)
-        {
-            return None;
+        if let Some(bypass) = self.env_no_proxy.as_deref() {
+            if matches_bypass(host, bypass) {
+                return None;
+            }
         }
 
         let env_raw = match scheme {
@@ -91,25 +92,27 @@ impl SystemProxyConfig {
             return parse_proxy_entry(raw, "http");
         }
 
-        if let Some(override_list) = self.win_override.as_deref()
-            && matches_bypass(host, override_list)
-        {
-            return None;
+        if let Some(override_list) = self.win_override.as_deref() {
+            if matches_bypass(host, override_list) {
+                return None;
+            }
         }
 
-        if self.win_enabled
-            && let Some(server) = self.win_server.as_deref()
-            && let Some(url) = parse_windows_proxy_server(server, scheme)
-        {
-            return Some(url);
+        if self.win_enabled {
+            if let Some(server) = self.win_server.as_deref() {
+                if let Some(url) = parse_windows_proxy_server(server, scheme) {
+                    return Some(url);
+                }
+            }
         }
 
         #[cfg(windows)]
-        if let Some(pac_url) = self.win_auto_config_url.as_deref()
-            && let Some(raw) = windows_impl::resolve_pac_cached(pac_url, target)
-            && let Some(url) = parse_winhttp_proxy_list(&raw, scheme)
-        {
-            return Some(url);
+        if let Some(pac_url) = self.win_auto_config_url.as_deref() {
+            if let Some(raw) = windows_impl::resolve_pac_cached(pac_url, target) {
+                if let Some(url) = parse_winhttp_proxy_list(&raw, scheme) {
+                    return Some(url);
+                }
+            }
         }
 
         None
@@ -142,10 +145,16 @@ fn first_env(keys: &[&str]) -> Option<String> {
 
 pub(crate) fn is_loopback_host(host: &str) -> bool {
     let bare = host.trim().trim_matches(['[', ']']);
-    if bare.eq_ignore_ascii_case("localhost") || bare.ends_with(".localhost") {
+    if bare.eq_ignore_ascii_case("localhost") || bare.to_ascii_lowercase().ends_with(".localhost") {
         return true;
     }
-    bare.parse::<IpAddr>().is_ok_and(|ip| ip.is_loopback())
+    match bare.parse::<IpAddr>() {
+        Ok(IpAddr::V4(v4)) => v4.is_loopback(),
+        Ok(IpAddr::V6(v6)) => {
+            v6.is_loopback() || v6.to_ipv4_mapped().is_some_and(|v4| v4.is_loopback())
+        }
+        Err(_) => false,
+    }
 }
 
 pub(crate) fn matches_bypass(host: &str, raw_list: &str) -> bool {
@@ -190,14 +199,14 @@ fn match_bypass_entry(lower_host: &str, host_ip: Option<IpAddr>, entry: &str) ->
         return false;
     }
 
-    if let Some((net_str, prefix_str)) = item.split_once('/')
-        && let (Ok(net_ip), Ok(prefix), Some(target_ip)) = (
+    if let Some((net_str, prefix_str)) = item.split_once('/') {
+        if let (Ok(net_ip), Ok(prefix), Some(target_ip)) = (
             net_str.trim_matches(['[', ']']).parse::<IpAddr>(),
             prefix_str.parse::<u8>(),
             host_ip,
-        )
-    {
-        return ip_in_cidr(target_ip, net_ip, prefix);
+        ) {
+            return ip_in_cidr(target_ip, net_ip, prefix);
+        }
     }
 
     if let Some(target_ip) = host_ip {
@@ -455,6 +464,7 @@ mod windows_impl {
             .collect()
     }
 
+    #[allow(unused_unsafe)]
     unsafe fn from_pwstr(ptr: *const u16) -> Option<String> {
         if ptr.is_null() {
             return None;
@@ -556,13 +566,14 @@ mod windows_impl {
         let cache_key = (pac_url.to_owned(), origin_key.clone());
         let cache = PAC_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
         let now = Instant::now();
-        if let Ok(guard) = cache.lock()
-            && let Some((at, value)) = guard.get(&cache_key)
-            && now.duration_since(*at) < PAC_CACHE_TTL
-        {
-            return value.clone();
+        if let Ok(guard) = cache.lock() {
+            if let Some((at, value)) = guard.get(&cache_key) {
+                if now.duration_since(*at) < PAC_CACHE_TTL {
+                    return value.clone();
+                }
+            }
         }
-        let resolved = query_winhttp_pac(pac_url, &origin_key);
+        let resolved = query_winhttp_pac(pac_url, &origin_key, target.host_str().unwrap_or(""));
         if let Ok(mut guard) = cache.lock() {
             if guard.len() >= PAC_CACHE_MAX_ENTRIES {
                 guard.retain(|_, (at, _)| now.duration_since(*at) < PAC_CACHE_TTL);
@@ -575,7 +586,7 @@ mod windows_impl {
         resolved
     }
 
-    fn query_winhttp_pac(pac_url: &str, target_url: &str) -> Option<String> {
+    fn query_winhttp_pac(pac_url: &str, target_url: &str, target_host: &str) -> Option<String> {
         let agent = to_wide("Huiyu/1.0");
         let session = unsafe {
             WinHttpOpen(
@@ -596,15 +607,26 @@ mod windows_impl {
         let target_wide = to_wide(target_url);
         let mut options = WINHTTP_AUTOPROXY_OPTIONS {
             dwFlags: WINHTTP_AUTOPROXY_CONFIG_URL,
+            dwAutoDetectFlags: 0,
             lpszAutoConfigUrl: pac_wide.as_ptr(),
-            fAutoLogonIfChallenged: 1,
-            ..Default::default()
+            lpvReserved: null_mut(),
+            dwReserved: 0,
+            fAutoLogonIfChallenged: 0,
         };
-        let mut info = WINHTTP_PROXY_INFO::default();
+        let mut info = WINHTTP_PROXY_INFO {
+            dwAccessType: 0,
+            lpszProxy: null_mut(),
+            lpszProxyBypass: null_mut(),
+        };
         let ok = unsafe {
             WinHttpGetProxyForUrl(session, target_wide.as_ptr(), &mut options, &mut info)
         };
-        let result = if ok != 0 && info.dwAccessType == WINHTTP_ACCESS_TYPE_NAMED_PROXY {
+        let bypassed = ok != 0
+            && !info.lpszProxyBypass.is_null()
+            && unsafe { from_pwstr(info.lpszProxyBypass) }
+                .is_some_and(|bypass| matches_bypass(target_host, &bypass));
+        let result = if ok != 0 && !bypassed && info.dwAccessType == WINHTTP_ACCESS_TYPE_NAMED_PROXY
+        {
             unsafe { from_pwstr(info.lpszProxy) }
         } else {
             None
@@ -729,5 +751,48 @@ mod tests {
             ..Default::default()
         };
         assert!(disabled.resolve_for_url(&u("https://api.openai.com")).is_none());
+    }
+
+    #[test]
+    fn property_loopback_variants_always_bypass_proxy() {
+        let cfg = SystemProxyConfig {
+            win_enabled: true,
+            win_server: Some("127.0.0.1:7897".into()),
+            ..Default::default()
+        };
+        let mut seed = 0x100B_AC40u32;
+        let mut next = || {
+            seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+            seed
+        };
+        for raw in [
+            "http://[::1]:8080/api",
+            "http://[::ffff:127.0.0.1]:8188/prompt",
+            "https://[::ffff:127.42.99.7]:443/",
+            "http://LOCALHOST:3000/",
+            "http://app.LOCALHOST:5173/",
+            "http://Sub.LocalHost:9000/test",
+        ] {
+            assert!(
+                cfg.resolve_for_url(&u(raw)).is_none(),
+                "loopback URL must bypass external proxy: {raw}"
+            );
+        }
+        for _ in 0..128 {
+            let a = (next() & 0xff) as u8;
+            let b = (next() & 0xff) as u8;
+            let c = (next() & 0xff) as u8;
+            let v4 = format!("http://127.{a}.{b}.{c}:8080/");
+            let v6_mapped = format!("http://[::ffff:127.{a}.{b}.{c}]:8080/");
+            assert!(cfg.resolve_for_url(&u(&v4)).is_none());
+            assert!(cfg.resolve_for_url(&u(&v6_mapped)).is_none());
+        }
+        // Non-loopback IPv4-mapped IPv6 still routes through proxy.
+        assert_eq!(
+            cfg.resolve_for_url(&u("http://[::ffff:8.8.8.8]:80/"))
+                .unwrap()
+                .as_str(),
+            "http://127.0.0.1:7897/"
+        );
     }
 }

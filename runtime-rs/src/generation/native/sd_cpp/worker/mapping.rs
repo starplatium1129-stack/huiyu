@@ -75,7 +75,10 @@ pub(super) fn wait_event(event: &OwnedHandle, timeout_ms: u32) -> io::Result<boo
 impl Mapping {
     pub fn map(frame: &Frame, create: bool) -> io::Result<Self> {
         let length = frame.capacity()?;
-        let size = length + HEADER;
+        let size = length.checked_add(HEADER).ok_or_else(invalid)?;
+        let size_u64 = u64::try_from(size).map_err(|_| invalid())?;
+        let size_high = (size_u64 >> 32) as u32;
+        let size_low = size_u64 as u32;
         let name: Vec<_> = format!("Local\\huiyu-sd-{}", frame.id.simple())
             .encode_utf16()
             .chain([0])
@@ -92,8 +95,8 @@ impl Mapping {
                     INVALID_HANDLE_VALUE,
                     ptr::null(),
                     PAGE_READWRITE,
-                    0,
-                    size as u32,
+                    size_high,
+                    size_low,
                     name.as_ptr(),
                 );
                 if !h.is_null() && GetLastError() == ERROR_ALREADY_EXISTS {

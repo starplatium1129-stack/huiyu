@@ -513,8 +513,11 @@ impl Engine {
             };
             if !crate::fast_trust::strict() && exited.is_none() && standby.can_reuse(identity, reuse) {
                 promoted = Some(standby);
-            } else {
-                standby.stop().await?;
+            } else if let Err(error) = standby.stop().await {
+                if let Some(mut old) = parked_active {
+                    let _ = old.stop().await;
+                }
+                return Err(error);
             }
         }
 

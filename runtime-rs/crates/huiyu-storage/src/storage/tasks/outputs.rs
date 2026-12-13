@@ -94,6 +94,14 @@ fn prepare(c: &mut Context, task: TaskRecord, media: &Value) -> Result<Value> {
     if existing.as_ref().is_some_and(|(_, committed)| *committed) {
         return Ok(json!({"offset": media["bytes"]}));
     }
+    if task.result_state == ResultState::Available
+        || (task.upstream_settled && task.status != TaskStatus::Succeeded)
+    {
+        return Err(conflict(
+            "TASK_RESULT_SETTLED",
+            "Cannot prepare new outputs after task results are available or settled",
+        ));
+    }
     let key = canonical::digest(format!("task:{id}:{index}"));
     c.transaction(|c| {
         c.db.execute(

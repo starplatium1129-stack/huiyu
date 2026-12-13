@@ -174,14 +174,24 @@ pub(super) fn watch_process_exit(
 }
 
 fn terminate_child(child: &mut GatewayChild) {
-    if matches!(child.process.try_wait(), Ok(Some(_))) { return; }
     #[cfg(windows)]
     {
-        let _ = Command::new("taskkill")
-            .args(["/PID", &child.process.id().to_string(), "/T", "/F"])
-            .creation_flags(0x0800_0000)
-            .stdout(Stdio::null()).stderr(Stdio::null()).status();
+        if !matches!(child.process.try_wait(), Ok(Some(_))) {
+            let _ = Command::new("taskkill")
+                .args(["/PID", &child.process.id().to_string(), "/T", "/F"])
+                .creation_flags(0x0800_0000)
+                .stdout(Stdio::null()).stderr(Stdio::null()).status();
+            let _ = child.process.kill();
+            let _ = child.process.wait();
+        }
+        // Always terminate and confirm the full Windows job tree (including any
+        // reparented grandchildren) has zero active processes before returning.
+        let _ = child._job.terminate_and_wait(std::time::Duration::from_secs(5));
     }
-    let _ = child.process.kill();
-    let _ = child.process.wait();
+    #[cfg(not(windows))]
+    {
+        if matches!(child.process.try_wait(), Ok(Some(_))) { return; }
+        let _ = child.process.kill();
+        let _ = child.process.wait();
+    }
 }

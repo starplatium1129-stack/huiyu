@@ -21,20 +21,29 @@ pub fn cli(args: &[String]) -> io::Result<Option<()>> {
     Ok(Some(()))
 }
 
-fn is_reparse_or_symlink(path: &Path) -> io::Result<bool> {
-    let meta = fs::symlink_metadata(path)?;
-    if meta.file_type().is_symlink() {
-        return Ok(true);
-    }
-    #[cfg(windows)]
-    {
-        use std::os::windows::fs::MetadataExt;
-        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
-        if meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
-            return Ok(true);
+fn check_no_reparse_if_present(path: &Path) -> io::Result<()> {
+    match fs::symlink_metadata(path) {
+        Ok(meta) => {
+            let mut blocked = meta.file_type().is_symlink();
+            #[cfg(windows)]
+            {
+                use std::os::windows::fs::MetadataExt;
+                const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+                if meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+                    blocked = true;
+                }
+            }
+            if blocked {
+                return Err(io::Error::new(
+                    io::ErrorKind::PermissionDenied,
+                    "禁止通过符号链接或重解析点解压文件",
+                ));
+            }
+            Ok(())
         }
+        Err(err) if err.kind() == io::ErrorKind::NotFound => Ok(()),
+        Err(err) => Err(err),
     }
-    Ok(false)
 }
 
 fn ensure_clean_ancestors(root: &Path, target: &Path) -> io::Result<()> {
@@ -47,12 +56,28 @@ fn ensure_clean_ancestors(root: &Path, target: &Path) -> io::Result<()> {
     let mut cursor = root.to_path_buf();
     for component in relative.components() {
         cursor.push(component.as_os_str());
-        if cursor.exists() && is_reparse_or_symlink(&cursor)? {
-            return Err(io::Error::new(
-                io::ErrorKind::PermissionDenied,
-                "禁止通过符号链接或重解析点解压文件",
-            ));
+        check_no_reparse_if_present(&cursor)?;
+    }
+    Ok(())
+}
+
+fn ensure_clean_destination_ancestors(destination: &Path) -> io::Result<()> {
+    let abs = file_paths::absolute(destination)?;
+    let mut cursor = PathBuf::new();
+    for part in abs.components() {
+        cursor.push(part.as_os_str());
+        #[cfg(windows)]
+        if matches!(
+            part,
+            Component::Prefix(prefix)
+                if matches!(
+                    prefix.kind(),
+                    std::path::Prefix::Disk(_) | std::path::Prefix::VerbatimDisk(_)
+                )
+        ) {
+            continue;
         }
+        check_no_reparse_if_present(&cursor)?;
     }
     Ok(())
 }
@@ -142,13 +167,9 @@ fn extract(archive: &Path, destination: &Path) -> io::Result<()> {
             "待解压的 .7z 文件不存在",
         ));
     }
+    ensure_clean_destination_ancestors(destination)?;
     fs::create_dir_all(destination)?;
-    if is_reparse_or_symlink(destination)? {
-        return Err(io::Error::new(
-            io::ErrorKind::PermissionDenied,
-            "目标目录不能是符号链接或重解析点",
-        ));
-    }
+    check_no_reparse_if_present(destination)?;
     let root = file_paths::absolute(destination)?;
     let mut reader = ArchiveReader::open(archive, Password::empty())
         .map_err(|e| io::Error::other(format!("无法打开 .7z 运行包：{e}")))?;
@@ -161,4 +182,49 @@ fn extract(archive: &Path, destination: &Path) -> io::Result<()> {
         })
         .map_err(|e| io::Error::other(format!("解压 .7z 运行包失败：{e}")))?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn safe_relative_rejects_traversal_and_control_bytes() {
+        for bad in [
+            "",
+            "   ",
+            "../evil.dll",
+            "a/../../evil.dll",
+            "a\\..\\evil.dll",
+            "/abs/file",
+            "\\abs\\file",
+            "C:evil.dll",
+            "C:\\evil.dll",
+            "ok\0bad.dll",
+            "ok\nbad.dll",
+        ] {
+            assert!(safe_relative(bad).is_err(), "expected rejection for {bad:?}");
+        }
+        assert_eq!(safe_relative("sub/dir/./file.dll").unwrap(), PathBuf::from("sub/dir/file.dll"));
+    }
+
+    #[test]
+    fn ensure_clean_ancestors_rejects_dangling_symlink() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("dest");
+        fs::create_dir_all(&root).unwrap();
+        let outside = dir.path().join("outside-nonexistent.dll");
+        let link = root.join("payload.dll");
+        #[cfg(windows)]
+        let created = std::os::windows::fs::symlink_file(&outside, &link);
+        #[cfg(unix)]
+        let created = std::os::unix::fs::symlink(&outside, &link);
+        if created.is_err() {
+            // Unprivileged Windows without Developer Mode cannot create file symlinks; skip gracefully.
+            return;
+        }
+        assert!(!link.exists(), "fixture must be a dangling symlink");
+        let err = ensure_clean_ancestors(&root, &link).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::PermissionDenied);
+    }
 }

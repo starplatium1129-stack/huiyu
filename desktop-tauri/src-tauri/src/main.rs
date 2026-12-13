@@ -19,6 +19,8 @@ mod live2d_process;
 mod live2d_process_probe;
 mod logger;
 mod main_shared;
+#[cfg(windows)]
+mod process_job;
 mod paths;
 mod state;
 mod tray;

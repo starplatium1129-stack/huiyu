@@ -250,9 +250,9 @@ pub fn owner_snapshot(config_root: &std::path::Path, pid: u32) -> Option<OwnerSn
 pub fn recover_exited_owner(config_root: &std::path::Path) -> Result<bool, String> {
     use std::os::windows::{fs::OpenOptionsExt, io::AsRawHandle};
     use windows_sys::Win32::{
-        Foundation::{CloseHandle, ERROR_INVALID_PARAMETER, GENERIC_READ, STILL_ACTIVE},
+        Foundation::{CloseHandle, ERROR_INVALID_PARAMETER, FILETIME, GENERIC_READ, STILL_ACTIVE},
         Storage::FileSystem::{SetFileInformationByHandle, FileDispositionInfo, FILE_DISPOSITION_INFO, FILE_SHARE_READ, DELETE},
-        System::Threading::{OpenProcess, GetExitCodeProcess, PROCESS_QUERY_LIMITED_INFORMATION},
+        System::Threading::{OpenProcess, GetExitCodeProcess, GetProcessTimes, PROCESS_QUERY_LIMITED_INFORMATION},
     };
     let Some((path, id)) = owner_file(config_root) else { return Ok(false); };
     let failure = |error| format!("WORKSPACE_OWNER_RECOVERY: {error}");
@@ -265,8 +265,8 @@ pub fn recover_exited_owner(config_root: &std::path::Path) -> Result<bool, Strin
     if bytes.len() > 4096 { return Err("WORKSPACE_OWNER_RECOVERY: invalid owner size".into()); }
     let owner: serde_json::Value = serde_json::from_slice(&bytes).map_err(|error| format!("WORKSPACE_OWNER_RECOVERY: {error}"))?;
     let pid = owner["pid"].as_u64().filter(|pid| *pid > 0 && *pid <= u64::from(u32::MAX)).ok_or("WORKSPACE_OWNER_RECOVERY: invalid PID")? as u32;
-    if owner["workspaceId"] != id || !owner["nonce"].as_str().is_some_and(|nonce| !nonce.is_empty())
-        || !owner["startedAt"].as_u64().is_some_and(|time| time > 0) {
+    let started_at = owner["startedAt"].as_u64().filter(|time| *time > 0).ok_or("WORKSPACE_OWNER_RECOVERY: invalid owner identity")?;
+    if owner["workspaceId"] != id || !owner["nonce"].as_str().is_some_and(|nonce| !nonce.is_empty()) {
         return Err("WORKSPACE_OWNER_RECOVERY: invalid owner identity".into());
     }
     let process = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
@@ -278,9 +278,26 @@ pub fn recover_exited_owner(config_root: &std::path::Path) -> Result<bool, Strin
         let mut code = 0;
         let ok = unsafe { GetExitCodeProcess(process, &mut code) };
         let error = std::io::Error::last_os_error();
+        let mut created = FILETIME { dwLowDateTime: 0, dwHighDateTime: 0 };
+        let mut exit_ft = FILETIME { dwLowDateTime: 0, dwHighDateTime: 0 };
+        let mut kernel_ft = FILETIME { dwLowDateTime: 0, dwHighDateTime: 0 };
+        let mut user_ft = FILETIME { dwLowDateTime: 0, dwHighDateTime: 0 };
+        let times_ok = unsafe { GetProcessTimes(process, &mut created, &mut exit_ft, &mut kernel_ft, &mut user_ft) };
         unsafe { CloseHandle(process); }
         if ok == 0 { return Err(failure(error)); }
-        code != STILL_ACTIVE as u32
+        if code != STILL_ACTIVE as u32 {
+            true
+        } else if times_ok != 0 {
+            // Detect Windows PID reuse: if the live process holding this PID was
+            // created strictly after the owner record's startedAt (with 5s clock tolerance),
+            // the original owner has already exited.
+            let ticks = (u64::from(created.dwHighDateTime) << 32) | u64::from(created.dwLowDateTime);
+            const UNIX_EPOCH_TICKS: u64 = 116_444_736_000_000_000;
+            let created_ms = ticks.saturating_sub(UNIX_EPOCH_TICKS) / 10_000;
+            created_ms > started_at.saturating_add(5_000)
+        } else {
+            false
+        }
     };
     if !exited { return Ok(false); }
     let disposition = FILE_DISPOSITION_INFO { DeleteFile: 1 };
@@ -295,6 +312,34 @@ pub fn release_exited_owner(snapshot: Option<OwnerSnapshot>, child: &mut std::pr
     // this exact managed owner exited. Unknown locks remain for explicit repair.
     if !matches!(child.try_wait(), Ok(Some(_))) { return; }
     let Some(snapshot) = snapshot else { return; };
+    #[cfg(windows)]
+    {
+        use std::os::windows::{fs::OpenOptionsExt, io::AsRawHandle};
+        use windows_sys::Win32::{
+            Foundation::GENERIC_READ,
+            Storage::FileSystem::{SetFileInformationByHandle, FileDispositionInfo, FILE_DISPOSITION_INFO, FILE_SHARE_READ, DELETE},
+        };
+        let Ok(mut file) = std::fs::OpenOptions::new()
+            .access_mode(GENERIC_READ | DELETE)
+            .share_mode(FILE_SHARE_READ)
+            .open(&snapshot.file)
+        else { return; };
+        let mut bytes = Vec::new();
+        if std::io::Read::by_ref(&mut file).take(snapshot.bytes.len() as u64 + 1).read_to_end(&mut bytes).is_ok()
+            && bytes == snapshot.bytes
+        {
+            let disposition = FILE_DISPOSITION_INFO { DeleteFile: 1 };
+            let _ = unsafe {
+                SetFileInformationByHandle(
+                    file.as_raw_handle() as _,
+                    FileDispositionInfo,
+                    &disposition as *const _ as _,
+                    std::mem::size_of_val(&disposition) as u32,
+                )
+            };
+        }
+    }
+    #[cfg(not(windows))]
     if std::fs::read(&snapshot.file).ok().as_ref() == Some(&snapshot.bytes) {
         let _ = std::fs::remove_file(snapshot.file);
     }

@@ -117,10 +117,45 @@ mod windows {
 
     struct Dll {
         api: Api,
-        backends_ready: bool,
+        registered_backends: Mutex<std::collections::HashSet<String>>,
         _library: Library,
-        _backends: Vec<Library>,
-        _runtime_leases: Vec<FileLease>,
+        backends: Mutex<Vec<Library>>,
+        runtime_leases: Mutex<Vec<FileLease>>,
+    }
+
+    impl Dll {
+        fn ensure_backend(
+            &self,
+            dir: &Path,
+            backend: &str,
+            leases: &mut Vec<FileLease>,
+        ) -> bool {
+            let mut registered = self
+                .registered_backends
+                .lock()
+                .unwrap_or_else(|error| error.into_inner());
+            if registered.contains(backend) {
+                return true;
+            }
+            if !dll_names_unambiguous(leases) {
+                return false;
+            }
+            let Some((loaded, ready)) = register_backends(dir, backend, leases) else {
+                return false;
+            };
+            self.backends
+                .lock()
+                .unwrap_or_else(|error| error.into_inner())
+                .extend(loaded);
+            self.runtime_leases
+                .lock()
+                .unwrap_or_else(|error| error.into_inner())
+                .extend(std::mem::take(leases));
+            if ready {
+                registered.insert(backend.to_owned());
+            }
+            ready
+        }
     }
 
     fn open_library(path: &Path) -> Option<Library> {
@@ -479,15 +514,13 @@ mod windows {
             Some(dll.clone())
         } else if dll_names_unambiguous(runtime_leases)
             && let Some((library, api)) = load_library(&path)
-            && let Some((backends, backends_ready)) =
-                register_backends(&key.runtime_dir, &key.backend, runtime_leases)
         {
             let dll = Arc::new(Dll {
                 api,
-                backends_ready,
+                registered_backends: Mutex::default(),
                 _library: library,
-                _backends: backends,
-                _runtime_leases: std::mem::take(runtime_leases),
+                backends: Mutex::default(),
+                runtime_leases: Mutex::default(),
             });
             libraries.insert(path, dll.clone());
             Some(dll)
@@ -495,7 +528,7 @@ mod windows {
             None
         };
         drop(libraries);
-        let Some(dll) = dll.filter(|dll| dll.backends_ready) else {
+        let Some(dll) = dll.filter(|dll| dll.ensure_backend(&key.runtime_dir, &key.backend, runtime_leases)) else {
             *slot = None;
             return Ok(Run::FfiFallback);
         };

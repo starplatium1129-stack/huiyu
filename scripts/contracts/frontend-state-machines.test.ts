@@ -111,3 +111,128 @@ test('an explicit cancel fence can supersede an in-flight shot admission', () =>
   assert.equal(ownsQueueCommand(stop, submit.ticket), false)
   assert.equal(transitionStudioQueue(stop, { type: 'settle', ticket: submit.ticket, status: 'running' }).state, stop)
 })
+
+test('property: studio queue cancel supersedes submitting/retrying even after arbitrary detaches', () => {
+  const commands = ['submitting', 'recovering', 'cancelling', 'retrying', 'exporting', 'clearing'] as const
+  const statuses = ['idle', 'queued', 'running', 'paused', 'unverified', 'failed', 'succeeded', 'cancelled'] as const
+  let seed = 0x51a7_e001
+  const nextInt = (max: number) => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return seed % max
+  }
+
+  // Deterministic regression for the detach -> supersedeForCancel deadlock.
+  const submitted = startQueue(initialStudioQueueState, 'submitting')
+  const detached = transitionStudioQueue(submitted, { type: 'detach' }).state
+  const cancelled = transitionStudioQueue(detached, { type: 'supersedeForCancel', ticket: submitted.ticket })
+  assert.equal(cancelled.status, 'applied')
+  assert.equal(cancelled.state.type, 'cancelling')
+  assert.equal(ownsQueueCommand(cancelled.state, submitted.ticket), false)
+  if (!('ticket' in cancelled.state)) throw new Error('expected cancel ticket')
+  assert.equal(ownsQueueView(cancelled.state, cancelled.state.ticket), true)
+
+  // Property sweep across 2,000 randomized state-machine steps.
+  for (let trial = 0; trial < 20; trial++) {
+    let state: StudioQueueState = initialStudioQueueState
+    const seenTickets: Array<{ serial: number; view: number }> = []
+    for (let step = 0; step < 100; step++) {
+      const prevSerial = state.serial
+      const prevView = state.view
+      const prevType = state.type
+      // Invariant: any active submitting/retrying command MUST be cancellable via
+      // supersedeForCancel even after arbitrary detach transitions.
+      if (state.type === 'submitting' || state.type === 'retrying') {
+        const probeDetached = transitionStudioQueue(state, { type: 'detach' }).state
+        const probeCancel = transitionStudioQueue(probeDetached, { type: 'supersedeForCancel', ticket: state.ticket })
+        assert.equal(probeCancel.status, 'applied')
+        assert.equal(probeCancel.state.type, 'cancelling')
+      }
+      const op = nextInt(7)
+      let res
+      if (op === 0) {
+        res = transitionStudioQueue(state, { type: 'begin', command: commands[nextInt(commands.length)]! })
+      } else if (op === 1) {
+        const ticket = seenTickets.length && nextInt(2) === 0 ? seenTickets[nextInt(seenTickets.length)] : undefined
+        res = transitionStudioQueue(state, { type: 'observe', status: statuses[nextInt(statuses.length)]!, ticket })
+      } else if (op === 2 && seenTickets.length) {
+        const ticket = seenTickets[nextInt(seenTickets.length)]!
+        res = transitionStudioQueue(state, { type: 'settle', ticket, status: statuses[nextInt(statuses.length)]! })
+        if ('ticket' in state && ticket !== state.ticket) {
+          assert.equal(res.state, state, 'stale ticket must never settle a newer command')
+        }
+      } else if (op === 3 && 'ticket' in state) {
+        res = transitionStudioQueue(state, { type: 'supersedeForCancel', ticket: state.ticket })
+      } else if (op === 4 && 'ticket' in state) {
+        res = transitionStudioQueue(state, { type: 'requestCancel', ticket: state.ticket })
+      } else if (op === 5) {
+        res = transitionStudioQueue(state, { type: 'detach' })
+      } else {
+        res = transitionStudioQueue(state, { type: 'dispose' })
+      }
+      if (res.status === 'illegal') {
+        assert.equal(res.state, state, 'illegal transition must leave state unchanged')
+      }
+      state = res.state
+      assert.ok(state.serial >= prevSerial, 'serial must be monotonic')
+      assert.ok(state.view >= prevView, 'view must be monotonic')
+      if (prevType === 'disposed') {
+        assert.equal(state.type, 'disposed', 'disposed state must be absorbing')
+      }
+      if ('ticket' in state && !seenTickets.includes(state.ticket)) {
+        seenTickets.push(state.ticket)
+      }
+    }
+  }
+})
+
+test('property: chat turn owner switch always fences stale streams across rooms and branches', () => {
+  const chars = ['nene', 'natsume', 'si'] as const
+  const branches = ['main', 'alt-1', 'alt-2'] as const
+  let seed = 0xC4A7_0001
+  const nextInt = (max: number) => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return seed % max
+  }
+  for (let trial = 0; trial < 20; trial++) {
+    let state: ChatTurnState = initialChatTurnState
+    const tickets: Array<{ serial: number; owner: ChatTurnOwner }> = []
+    for (let step = 0; step < 80; step++) {
+      const owner: ChatTurnOwner = {
+        character: chars[nextInt(chars.length)]!,
+        branch: branches[nextInt(branches.length)]!,
+        revision: nextInt(5),
+        selection: nextInt(5),
+      }
+      const op = nextInt(6)
+      if (op === 0) {
+        state = transitionChatTurn(state, { type: 'begin', owner, writable: nextInt(4) !== 0 }).state
+      } else if (op === 1 && tickets.length) {
+        const t = tickets[nextInt(tickets.length)]!
+        const next = transitionChatTurn(state, { type: 'stream', ticket: t }).state
+        if (!canAdvanceChatTurn(state, t)) {
+          assert.equal(next, state, 'fenced or stale ticket must never advance stream')
+        }
+        state = next
+      } else if (op === 2 && tickets.length) {
+        const t = tickets[nextInt(tickets.length)]!
+        state = transitionChatTurn(state, { type: 'tool', ticket: t }).state
+      } else if (op === 3) {
+        const before = state
+        state = transitionChatTurn(state, { type: 'ownerChanged', owner }).state
+        if ('ticket' in before && before.type !== 'cancelling') {
+          const same = before.ticket.owner.character === owner.character && before.ticket.owner.branch === owner.branch
+            && before.ticket.owner.revision === owner.revision && before.ticket.owner.selection === owner.selection
+          if (!same) {
+            assert.equal(state.type, 'cancelling')
+            assert.equal(canAdvanceChatTurn(state, before.ticket), false)
+          }
+        }
+      } else if (op === 4 && tickets.length) {
+        state = transitionChatTurn(state, { type: 'finish', ticket: tickets[nextInt(tickets.length)]! }).state
+      } else if (tickets.length) {
+        state = transitionChatTurn(state, { type: 'cancel', ticket: tickets[nextInt(tickets.length)]! }).state
+      }
+      if ('ticket' in state && !tickets.includes(state.ticket)) tickets.push(state.ticket)
+    }
+  }
+})

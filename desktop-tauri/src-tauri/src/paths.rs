@@ -34,17 +34,28 @@ fn first_existing(candidates: &[PathBuf]) -> PathBuf {
         .unwrap_or_else(|| candidates[0].clone())
 }
 
-/// 去掉 Windows `\\?\` UNC 前缀（std::fs::canonicalize 会引入；一些
-/// 外部程序解析 `\\?\C:` 会失败）。
+/// 去掉 Windows `\\?\` 磁盘/UNC 前缀（std::fs::canonicalize 会引入；一些
+/// 外部程序解析 `\\?\C:` 会失败）。仅剥离 VerbatimDisk/VerbatimUNC，
+/// 避免把 `\\?\Volume{guid}\...` 破坏为相对路径。
 pub(crate) fn simplify_path(path: PathBuf) -> PathBuf {
-    let text = path.to_string_lossy();
-    if let Some(stripped) = text.strip_prefix(r"\\?\UNC\") {
-        PathBuf::from(format!(r"\\{stripped}"))
-    } else if let Some(stripped) = text.strip_prefix(r"\\?\") {
-        PathBuf::from(stripped)
-    } else {
-        path
+    #[cfg(windows)]
+    {
+        use std::ffi::OsString;
+        use std::os::windows::ffi::{OsStrExt, OsStringExt};
+        use std::path::{Component, Prefix};
+        if let Some(Component::Prefix(prefix)) = path.components().next() {
+            let wide: Vec<u16> = match prefix.kind() {
+                Prefix::VerbatimDisk(_) => path.as_os_str().encode_wide().skip(4).collect(),
+                Prefix::VerbatimUNC(_, _) => [b'\\' as u16, b'\\' as u16]
+                    .into_iter()
+                    .chain(path.as_os_str().encode_wide().skip(8))
+                    .collect(),
+                _ => return path,
+            };
+            return PathBuf::from(OsString::from_wide(&wide));
+        }
     }
+    path
 }
 
 /// 新版将引擎和资源分开。保留旧安装包的 gateway 布局。
@@ -163,14 +174,36 @@ pub fn migrate_electron_data(config_root: &Path, runtime_root: &Path) -> Vec<Str
         return Vec::new();
     };
     let mut migrated = Vec::new();
-    let copy_if_missing = |from: &Path, to: &Path| -> bool {
+    let mut all_ok = true;
+    let copy_if_missing = |from: &Path, to: &Path, all_ok: &mut bool| -> bool {
         if to.exists() || !from.exists() {
             return false;
         }
-        if std::fs::create_dir_all(to.parent().unwrap()).is_err() {
+        let Some(parent) = to.parent() else {
+            *all_ok = false;
+            return false;
+        };
+        if std::fs::create_dir_all(parent).is_err() {
+            *all_ok = false;
             return false;
         }
-        std::fs::copy(from, to).is_ok()
+        let tmp = parent.join(format!(
+            ".{}.{}.migrate.tmp",
+            to.file_name().and_then(|n| n.to_str()).unwrap_or("file"),
+            std::process::id()
+        ));
+        let _ = std::fs::remove_file(&tmp);
+        if std::fs::copy(from, &tmp).is_err() {
+            let _ = std::fs::remove_file(&tmp);
+            *all_ok = false;
+            return false;
+        }
+        if std::fs::rename(&tmp, to).is_err() {
+            let _ = std::fs::remove_file(&tmp);
+            *all_ok = false;
+            return false;
+        }
+        true
     };
 
     for name in [
@@ -179,7 +212,7 @@ pub fn migrate_electron_data(config_root: &Path, runtime_root: &Path) -> Vec<Str
         "desktop-gateway.json",
         "ai-workspace.json",
     ] {
-        if copy_if_missing(&source.join(name), &config_root.join(name)) {
+        if copy_if_missing(&source.join(name), &config_root.join(name), &mut all_ok) {
             migrated.push(name.to_string());
         }
     }
@@ -190,15 +223,37 @@ pub fn migrate_electron_data(config_root: &Path, runtime_root: &Path) -> Vec<Str
         for entry in entries.flatten() {
             let name = entry.file_name();
             if name.to_string_lossy().contains("gateway_token") {
-                if copy_if_missing(&entry.path(), &dst_state.join(&name)) {
+                if copy_if_missing(&entry.path(), &dst_state.join(&name), &mut all_ok) {
                     migrated.push(format!("gateway/runtime/state/{name:?}"));
                 }
             }
         }
     }
 
-    if !migrated.is_empty() {
+    if all_ok && !migrated.is_empty() {
         let _ = std::fs::write(marker, "migrated-at-first-run\n");
     }
     migrated
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn simplify_path_preserves_volume_guid_as_absolute() {
+        #[cfg(windows)]
+        {
+            assert_eq!(
+                simplify_path(PathBuf::from(r"\\?\C:\Users\demo\huiyu")),
+                PathBuf::from(r"C:\Users\demo\huiyu")
+            );
+            assert_eq!(
+                simplify_path(PathBuf::from(r"\\?\UNC\server\share\huiyu")),
+                PathBuf::from(r"\\server\share\huiyu")
+            );
+            let vol = PathBuf::from(r"\\?\Volume{01234567-89ab-cdef-0123-456789abcdef}\huiyu");
+            assert_eq!(simplify_path(vol.clone()), vol);
+        }
+    }
 }

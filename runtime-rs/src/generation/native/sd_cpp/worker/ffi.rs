@@ -491,7 +491,7 @@ impl Reporter<'_> {
         Some(([w, h], bytes.to_vec()))
     }
 
-    fn report(&mut self, p: &Progress) {
+    fn report(&self, p: &Progress) {
         if p.stage.is_null() {
             return;
         }
@@ -531,9 +531,12 @@ impl Reporter<'_> {
 }
 
 unsafe extern "C" fn progress(event: *const Progress, data: Ptr) {
-    // SAFETY: sd.cpp invokes the callback synchronously on the generator
-    // thread. The reporter is pinned on its stack until unregistering.
-    let reporter = unsafe { &mut *data.cast::<Reporter<'_>>() };
+    if data.is_null() {
+        return;
+    }
+    // SAFETY: sd.cpp invokes the callback while ProgressGuard keeps the
+    // reporter pinned on the stack. Shared `&Reporter` avoids aliased `&mut`.
+    let reporter = unsafe { &*data.cast::<Reporter<'_>>() };
     let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         if let Some(event) = unsafe { event.as_ref() } {
             reporter.report(event);
@@ -541,31 +544,48 @@ unsafe extern "C" fn progress(event: *const Progress, data: Ptr) {
     }));
 }
 
+fn normalized_allow_key(path: &Path) -> String {
+    crate::file_paths::key(path).unwrap_or_else(|_| {
+        let raw = path.to_string_lossy();
+        if cfg!(windows) {
+            raw.replace('/', "\\").to_ascii_lowercase()
+        } else {
+            raw.into_owned()
+        }
+    })
+}
+
 unsafe extern "C" fn allow(path: Str, action: i32, data: Ptr) -> bool {
-    if path.is_null() || !matches!(action, 0 | 1) {
+    if path.is_null() || data.is_null() || !matches!(action, 0 | 1) {
         return false;
     }
-    // SAFETY: the boxed Launch lives until the context is freed. Only
-    // the exact pinned model and staged LoRA paths are allowed.
-    let launch = unsafe { &*data.cast::<Launch>() };
-    let Ok(path) = unsafe { CStr::from_ptr(path) }.to_str() else {
-        return false;
-    };
-    let path = Path::new(path);
-    [
-        "diffusion_model_path",
-        "vae_path",
-        "llm_path",
-        "tokenizer",
-        "llm_vision_path",
-    ]
-    .iter()
-    .any(|k| {
-        launch.context[*k]
-            .as_str()
-            .is_some_and(|v| Path::new(v) == path)
-    })
-        || launch.loras.values().any(|v| v == path)
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        // SAFETY: the boxed Launch lives until the context is freed. Only
+        // the exact pinned model and staged LoRA paths are allowed.
+        let launch = unsafe { &*data.cast::<Launch>() };
+        let Ok(path) = unsafe { CStr::from_ptr(path) }.to_str() else {
+            return false;
+        };
+        let candidate = normalized_allow_key(Path::new(path));
+        [
+            "diffusion_model_path",
+            "vae_path",
+            "llm_path",
+            "tokenizer",
+            "llm_vision_path",
+        ]
+        .iter()
+        .any(|k| {
+            launch.context[*k]
+                .as_str()
+                .is_some_and(|v| normalized_allow_key(Path::new(v)) == candidate)
+        })
+            || launch
+                .loras
+                .values()
+                .any(|v| normalized_allow_key(v) == candidate)
+    }))
+    .unwrap_or(false)
 }
 
 pub(super) struct UnloadHandle {
@@ -870,7 +890,7 @@ impl Model {
         let opt = self.options(&req, map)?;
         let api = &self.api;
         let queue = ProgressQueue::new();
-        let mut reporter = Reporter { api, queue: &queue };
+        let reporter = Reporter { api, queue: &queue };
         let options = Options {
             console: false,
             preview: Preview {
@@ -901,6 +921,48 @@ impl Model {
             let stop = map.cancel();
             let map_ref: &Mapping = map;
             let pointer = ctx as usize;
+            struct ProgressGuard<'a> {
+                api: &'a Api,
+                ctx: Ptr,
+                registered: bool,
+            }
+            impl ProgressGuard<'_> {
+                fn unregister(&mut self) -> io::Result<()> {
+                    if !self.registered {
+                        return Ok(());
+                    }
+                    self.registered = false;
+                    unsafe {
+                        self.api.check((self.api.sd_ctx_set_progress_callback)(
+                            self.ctx,
+                            None,
+                            ptr::null_mut(),
+                            ptr::null(),
+                        ))
+                    }
+                }
+            }
+            impl Drop for ProgressGuard<'_> {
+                fn drop(&mut self) {
+                    if self.registered {
+                        self.registered = false;
+                        // SAFETY: always clear borrowed stack pointers before unwinding.
+                        unsafe {
+                            let _ = (self.api.sd_ctx_set_progress_callback)(
+                                self.ctx,
+                                None,
+                                ptr::null_mut(),
+                                ptr::null(),
+                            );
+                        }
+                    }
+                }
+            }
+            let mut progress_guard = ProgressGuard {
+                api,
+                ctx,
+                registered: false,
+            };
             let (status, watch) = std::thread::scope(|scope| {
                 let watcher = std::thread::Builder::new().spawn_scoped(scope, || {
                     if map_ref.wait_cancel_or_done(&done_event)? {
@@ -920,9 +982,10 @@ impl Model {
                     api.check((api.sd_ctx_set_progress_callback)(
                         ctx,
                         Some(progress),
-                        ptr::from_mut(&mut reporter).cast(),
+                        ptr::from_ref(&reporter).cast_mut().cast(),
                         &options,
                     ))?;
+                    progress_guard.registered = true;
                     Ok((api.sd_generate_image)(ctx, opt.0, &mut result))
                 });
                 // Also wake the already-started watcher if the sender or callback
@@ -935,12 +998,7 @@ impl Model {
             let error =
                 (!matches!(status, SD_STATUS_OK | SD_STATUS_CANCELLED)).then(|| api.error(status));
             let result = (!result.is_null()).then(|| Owned(result, api.sd_result_free));
-            api.check((api.sd_ctx_set_progress_callback)(
-                ctx,
-                None,
-                ptr::null_mut(),
-                ptr::null(),
-            ))?;
+            progress_guard.unregister()?;
             watch.map_err(|_| io::Error::other("sd.cpp worker cancellation watcher failed"))??;
             match pass_terminal(status, stop.load(Ordering::Acquire) != 0, queue.failed()) {
                 PassTerminal::Cancelled => {
@@ -1034,5 +1092,31 @@ mod preview_gate_tests {
             emit
         };
         assert!(!second);
+    }
+
+    #[test]
+    fn property_pass_terminal_never_masks_faults_and_preview_resize_never_panics() {
+        for status in [-5, -1, 0, 1, 6, 10, 42] {
+            for cancel_requested in [false, true] {
+                for pipe_failed in [false, true] {
+                    let terminal = pass_terminal(status, cancel_requested, pipe_failed);
+                    if pipe_failed || !matches!(status, SD_STATUS_OK | SD_STATUS_CANCELLED) {
+                        assert_eq!(terminal, PassTerminal::Fault);
+                    } else if status == SD_STATUS_CANCELLED || cancel_requested {
+                        assert_eq!(terminal, PassTerminal::Cancelled);
+                    } else {
+                        assert_eq!(terminal, PassTerminal::Complete);
+                    }
+                }
+            }
+        }
+        for (w, h) in [(385, 2), (2, 385), (1024, 1536), (2048, 385), (4096, 64), (384, 384)] {
+            let max = w.max(h);
+            let tw = (w * 384 / max).max(1);
+            let th = (h * 384 / max).max(1);
+            let img = RgbImage::from_pixel(w, h, image::Rgb([12, 34, 56]));
+            let resized = resize_preview_rgb(&img, tw, th);
+            assert_eq!(resized.dimensions(), (tw, th));
+        }
     }
 }

@@ -48,8 +48,11 @@ export const transitionStudioQueue = defineStateMachine<StudioQueueState, Studio
       return ownsQueueCommand(state, event.ticket)
         ? { type: 'ready', serial, view, status: view === event.ticket.view ? event.status ?? status : status } : undefined
     case 'supersedeForCancel':
-      return ownsQueueView(state, event.ticket) ? { type: 'cancelling', status, view, serial: serial + 1, ticket: { serial: serial + 1, view } } : undefined
-    case 'requestCancel': return ownsQueueView(state, event.ticket) && 'ticket' in state ? { ...state, type: 'cancelling' } : undefined
+      return (state.type === 'submitting' || state.type === 'retrying') && ownsQueueCommand(state, event.ticket)
+        ? { type: 'cancelling', status, view, serial: serial + 1, ticket: { serial: serial + 1, view } } : undefined
+    case 'requestCancel':
+      return (state.type === 'submitting' || state.type === 'retrying' || state.type === 'recovering') && ownsQueueView(state, event.ticket)
+        ? { ...state, type: 'cancelling' } : undefined
     case 'detach': return { ...state, view: view + 1 }
     case 'dispose': return { type: 'disposed', serial, view: view + 1, status }
   }

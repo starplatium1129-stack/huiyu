@@ -39,12 +39,17 @@ struct Evaluation<'a> {
     started: Instant,
 }
 unsafe extern "C" fn progress(image: *mut c_void, _: *mut c_void, data: *mut c_void) {
-    let state = unsafe { &*(data as *const Evaluation<'_>) };
-    if state.cancel.is_cancelled() || state.started.elapsed() > Duration::from_secs(5) {
-        unsafe {
-            (state.api.kill)(image, 1);
-        }
+    if data.is_null() {
+        return;
     }
+    let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let state = unsafe { &*(data as *const Evaluation<'_>) };
+        if state.cancel.is_cancelled() || state.started.elapsed() > Duration::from_secs(5) {
+            unsafe {
+                (state.api.kill)(image, 1);
+            }
+        }
+    }));
 }
 fn cast<'a>(api: &'a Api, image: &Image<'_>, format: c_int) -> Result<Image<'a>> {
     api.image(|out| unsafe { (api.cast)(image.pointer, out, format, ptr::null::<c_void>()) })

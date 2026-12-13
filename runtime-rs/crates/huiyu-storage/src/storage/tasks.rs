@@ -298,6 +298,20 @@ pub(super) fn patch_record(
             })
         {
             patch.status = Some(TaskStatus::Cancelling);
+            // A non-terminal Cancelling task must never be marked upstream_settled,
+            // otherwise watchers, cancel(), and startup recovery permanently skip it.
+            if patch.upstream_settled == Some(true) {
+                patch.upstream_settled = None;
+            }
+        }
+        // submission_intent_at is write-once: a stale CAS retry cannot erase a committed intent.
+        if task.submission_intent_at.is_some() && patch.submission_intent_at == Some(None) {
+            patch.submission_intent_at = None;
+        }
+        // Final monotonicity guard: never commit upstream_settled=true with a non-terminal status.
+        let next_status = patch.status.unwrap_or(task.status);
+        if patch.upstream_settled == Some(true) && !next_status.terminal() {
+            patch.upstream_settled = None;
         }
         if let (Some(current), Some(Some(next))) = (&task.upstream_id, &patch.upstream_id)
             && !current.is_empty()

@@ -14,8 +14,7 @@ mod identity;
 mod host;
 mod lifecycle;
 #[cfg(windows)]
-#[path = "process_job.rs"]
-mod job;
+use crate::process_job as job;
 pub use host::profile_id;
 
 pub const DESKTOP_GATEWAY_PROTOCOL: i64 = 1;

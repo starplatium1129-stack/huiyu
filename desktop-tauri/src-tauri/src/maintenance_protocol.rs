@@ -61,10 +61,50 @@ pub fn load_request(root: &Path, identity: &Identity, command: &str, id: &str) -
 }
 pub fn write_json(file: &Path, value: &impl Serialize) -> Result<(), String> {
     use std::io::Write;
-    let temporary = file.with_extension(format!("{}.tmp", std::process::id()));
-    let mut writer = std::fs::OpenOptions::new().create_new(true).write(true).open(&temporary).map_err(|_| "MAINTENANCE_RECEIPT")?;
-    writer.write_all(serde_json::to_string(value).map_err(|_| "MAINTENANCE_RECEIPT")?.as_bytes()).map_err(|_| "MAINTENANCE_RECEIPT")?;
-    writer.sync_all().map_err(|_| "MAINTENANCE_RECEIPT")?;
-    drop(writer);
-    std::fs::rename(temporary, file).map_err(|_| "MAINTENANCE_RECEIPT".into())
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static SEQ: AtomicU64 = AtomicU64::new(0);
+    let seq = SEQ.fetch_add(1, Ordering::Relaxed);
+    let temporary = file.with_extension(format!("{}.{}.tmp", std::process::id(), seq));
+    let result = (|| -> Result<(), String> {
+        let mut writer = std::fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(&temporary)
+            .map_err(|_| "MAINTENANCE_RECEIPT")?;
+        writer
+            .write_all(serde_json::to_string(value).map_err(|_| "MAINTENANCE_RECEIPT")?.as_bytes())
+            .map_err(|_| "MAINTENANCE_RECEIPT")?;
+        writer.sync_all().map_err(|_| "MAINTENANCE_RECEIPT")?;
+        drop(writer);
+        std::fs::rename(&temporary, file).map_err(|_| "MAINTENANCE_RECEIPT".into())
+    })();
+    if result.is_err() {
+        let _ = std::fs::remove_file(&temporary);
+    }
+    result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn write_json_uses_unique_temps_and_cleans_up_on_error() {
+        let dir = tempfile::tempdir().unwrap();
+        let target = dir.path().join("receipt.json");
+        write_json(&target, &serde_json::json!({"ok": 1})).unwrap();
+        write_json(&target, &serde_json::json!({"ok": 2})).unwrap();
+        let saved: serde_json::Value = serde_json::from_slice(&std::fs::read(&target).unwrap()).unwrap();
+        assert_eq!(saved["ok"], 2);
+        // Writing onto a directory path fails rename and must not wedge subsequent writes.
+        let bad = dir.path().join("as-dir");
+        std::fs::create_dir_all(&bad).unwrap();
+        assert!(write_json(&bad, &serde_json::json!({"ok": 3})).is_err());
+        let leftover_tmps: Vec<_> = std::fs::read_dir(dir.path())
+            .unwrap()
+            .flatten()
+            .filter(|e| e.file_name().to_string_lossy().ends_with(".tmp"))
+            .collect();
+        assert!(leftover_tmps.is_empty(), "temp file leaked: {leftover_tmps:?}");
+    }
 }

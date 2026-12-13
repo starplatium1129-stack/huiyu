@@ -40,13 +40,9 @@ impl TaskRuntime {
             if binding.dispatching || binding.watching {
                 return Ok(task.into_value()?);
             }
-            let guard = if local {
-                Some(binding.operation.clone().try_lock_owned().map_err(|_| {
-                    ApiError::new(409, "TASK_ACTION_BUSY", "任务正在核对，请稍后重试")
-                })?)
-            } else {
-                None
-            };
+            let guard = binding.operation.clone().try_lock_owned().map_err(|_| {
+                ApiError::new(409, "TASK_ACTION_BUSY", "任务正在核对，请稍后重试")
+            })?;
             binding.dispatching = true;
             guard
         };
@@ -60,6 +56,7 @@ impl TaskRuntime {
                 id: id.clone(),
             };
             let preparation = async {
+                runtime.check_running()?;
                 if local && runtime.check_queued_image(&storage, &task).await?.unknown {
                     return Err(ApiError::new(409, "TASK_RESUME_UNSAFE", "原任务或受保护素材不完整"));
                 }
@@ -114,9 +111,9 @@ impl TaskRuntime {
                 };
                 Ok((prepared, receipt))
             }.await;
-            drop(guard);
             match preparation {
                 Ok((prepared, receipt)) => {
+                    drop(guard);
                     let _ = reply.send(Ok(receipt));
                     runtime.dispatch(storage, principal, id, prepared).await;
                 }
@@ -131,11 +128,17 @@ impl TaskRuntime {
                             ..Default::default()
                         }, &principal).await;
                     }
-                    runtime
-                        .jobs
-                        .lock()
-                        .unwrap()
-                        .remove(&identity(&storage, &id));
+                    {
+                        let mut jobs = runtime.jobs.lock().unwrap();
+                        let key = identity(&storage, &id);
+                        if let Some(binding) = jobs.get_mut(&key) {
+                            binding.dispatching = false;
+                            if !binding.watching && binding.id.is_empty() {
+                                jobs.remove(&key);
+                            }
+                        }
+                    }
+                    drop(guard);
                     let _ = reply.send(Err(error));
                 }
             }

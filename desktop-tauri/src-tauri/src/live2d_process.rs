@@ -14,8 +14,7 @@ use tokio::sync::oneshot;
 use windows_sys::Win32::{Foundation::WAIT_OBJECT_0, System::Threading::{INFINITE, WaitForSingleObject}};
 use crate::live2d_process_protocol::{ChildMessage, Command, Request, CHILD_ARGUMENT, MAX_MESSAGE_BYTES};
 use crate::live2d_renderer::{OverlayRect, PointerHitSample};
-#[path = "process_job.rs"]
-mod job;
+use crate::process_job as job;
 
 pub type EventSink = Arc<dyn Fn(&str, Value) + Send + Sync>;
 type Reply = Result<Value, String>;
@@ -283,6 +282,8 @@ pub fn current() -> Option<Arc<RendererProcess>> {
         .filter(|process| !process.stopped.load(Ordering::SeqCst))
 }
 
+static IN_FLIGHT: std::sync::OnceLock<Mutex<Option<Arc<RendererProcess>>>> = std::sync::OnceLock::new();
+
 pub async fn get_or_start(assets_root: PathBuf, local_root: Option<PathBuf>, emit: EventSink)
     -> Result<Arc<RendererProcess>, String>
 {
@@ -292,11 +293,26 @@ pub async fn get_or_start(assets_root: PathBuf, local_root: Option<PathBuf>, emi
     if let Some(process) = current() { return Ok(process); }
     let mut starting = tauri::async_runtime::spawn_blocking(move || spawn(emit))
         .await.map_err(|e| e.to_string())??;
+    struct ClearInFlight;
+    impl Drop for ClearInFlight {
+        fn drop(&mut self) {
+            *IN_FLIGHT.get_or_init(|| Mutex::new(None)).recover_lock() = None;
+        }
+    }
+    *IN_FLIGHT.get_or_init(|| Mutex::new(None)).recover_lock() = Some(starting.process.clone());
+    let _clear = ClearInFlight;
+    if SHUTTING_DOWN.load(Ordering::SeqCst) {
+        starting.process.stop("desktop exiting");
+        return Err("desktop is shutting down".into());
+    }
     starting.process.call(Command::Initialize {
         assets_root: assets_root.to_string_lossy().into_owned(),
         local_root: local_root.map(|path| path.to_string_lossy().into_owned()),
     }, Duration::from_secs(35)).await?;
-    if SHUTTING_DOWN.load(Ordering::SeqCst) { return Err("desktop is shutting down".into()); }
+    if SHUTTING_DOWN.load(Ordering::SeqCst) {
+        starting.process.stop("desktop exiting");
+        return Err("desktop is shutting down".into());
+    }
     *CURRENT.get_or_init(|| Mutex::new(None)).recover_lock() = Some(starting.process.clone());
     starting.accepted = true;
     Ok(starting.process.clone())
@@ -327,6 +343,9 @@ pub async fn call(app: &AppHandle, command: Command) -> Reply {
 
 pub fn shutdown() {
     SHUTTING_DOWN.store(true, Ordering::SeqCst);
+    if let Some(process) = IN_FLIGHT.get_or_init(|| Mutex::new(None)).recover_lock().take() {
+        process.stop("desktop exiting");
+    }
     if let Some(process) = CURRENT.get_or_init(|| Mutex::new(None)).recover_lock().take() {
         process.stop("desktop exiting");
     }
