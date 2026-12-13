@@ -41,6 +41,7 @@ interface UseChatAutoSummaryOptions {
   apiBaseUrl: Readonly<Ref<string>>
   apiModel: Readonly<Ref<string>>
   apiKey: Readonly<Ref<string>>
+  strataProfile?: Readonly<Ref<string>>
   chatGptSelectedModel: Readonly<Ref<string>>
   chatGptClientId: Readonly<Ref<string>>
   userProfile: Readonly<Ref<{ callName?: string }>>
@@ -66,6 +67,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
     apiBaseUrl,
     apiModel,
     apiKey,
+    strataProfile,
     chatGptSelectedModel,
     chatGptClientId,
     userProfile,
@@ -80,14 +82,17 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
       ? { baseUrl: apiBaseUrl.value, model: apiModel.value, apiKey: apiKey.value }
       : undefined,
     chatgptClientId: chatProvider.value === 'chatgpt' ? chatGptClientId.value || undefined : undefined,
+    strataProfile: chatProvider.value === 'strata' ? strataProfile?.value || undefined : undefined,
     userName: userProfile.value.callName || '用户',
     messages: currentMessages.value.map(m => ({ mid: m.mid, role: m.role, content: m.content })),
   }))
 
+  const lastAutoSummaryError = ref('')
   let autoSummarizeAbort: AbortController | null = null
   function cancelAutoSummary() {
     autoSummarizeAbort?.abort()
     autoSummarizeAbort = null
+    lastAutoSummaryError.value = ''
   }
   watch([activeChar, branchId], cancelAutoSummary, { flush: 'sync' })
   onBeforeUnmount(cancelAutoSummary)
@@ -96,7 +101,9 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
     const isCurrent = () => activeChar.value === charId && branchId.value === completedBranchId
     if (autoSummarizeAbort || chatProvider.value === 'muse' || !isCurrent()) return
     const maxMessages = rpSettings.rpState.value.contextBudget.maxMessages
-    if (storage.messages(charId).length <= maxMessages) return
+    const currentList = storage.messages(charId)
+    // Start rolling summaries before local storage trims at 120 messages or exceeds the active budget.
+    const triggerAt = Math.max(24, Math.min(maxMessages, 36))
     const controller = new AbortController()
     autoSummarizeAbort = controller
     try {
@@ -104,17 +111,20 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
       if (controller.signal.aborted || !isCurrent()) return
       const entry = getStorySummary(charId, completedBranchId)
       if (!entry.autoEnabled) return
+      if (!entry.needsReconcile && currentList.length < triggerAt) return
       const msgs = storage.messages(charId)
       const prevIdx = entry.summarizedThroughMid ? msgs.findIndex(m => m.mid === entry.summarizedThroughMid) : -1
-      const keepRecent = Math.min(8, Math.floor(maxMessages / 2))
+      const keepRecent = Math.min(16, Math.max(8, Math.floor(maxMessages * 0.35)))
       const summarizeEnd = msgs.length - keepRecent
-      if (summarizeEnd <= prevIdx + 9) return
+      if (summarizeEnd <= 0) return
+      if (!entry.needsReconcile && summarizeEnd <= prevIdx + 9) return
       const batch = storySummaryBatch(msgs, entry.summarizedThroughMid, summarizeEnd)
       if (!batch.throughMid) return
       const summary = await requestStorySummary({
         ...memorySummaryContext.value,
         characterName: currentCharacter.value.name,
         existingSummary: entry.text,
+        reconcileConflict: Boolean(entry.needsReconcile),
         messages: batch.messages,
         signal: controller.signal,
       })
@@ -125,10 +135,14 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
         text: summary,
         summarizedThroughMid: batch.throughMid,
         coverageVerified: true,
+        needsReconcile: undefined,
       })
+      lastAutoSummaryError.value = ''
       setError('已自动滚动更新前情提要。', 'info', 2500)
-    } catch {
-      /* Silent background task: failures never disrupt active chatting. */
+    } catch (error) {
+      if (!controller.signal.aborted && isCurrent()) {
+        lastAutoSummaryError.value = error instanceof Error ? error.message : '自动摘要暂未成功，下次对话后将重试。'
+      }
     } finally {
       if (autoSummarizeAbort === controller) autoSummarizeAbort = null
     }
@@ -155,15 +169,44 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
     const characterId = activeChar.value
     const originBranch = branchId.value
     const characterName = currentCharacter.value.name
-    const sceneState = { ...currentSceneState.value }
-    const targetMessage = { mid: message.mid, content: message.content }
-    const index = currentMessages.value.findIndex(item => item.mid === message.mid)
-    const recent = (index >= 0 ? currentMessages.value.slice(Math.max(0, index - 2), index + 1) : [message])
-      .map(({ content }) => ({ content }))
+    const allMessages = currentMessages.value
+    const index = allMessages.findIndex(item => item.mid === message.mid)
+    const isLatestWindow = index < 0 || index >= allMessages.length - 2
+    const targetMessage = { mid: message.mid, role: message.role, content: message.content }
+    const recent = (index >= 0 ? allMessages.slice(Math.max(0, index - 4), index + 1) : [message])
+      .map(({ role, content }) => ({ role, content }))
+    const { extractStatusUpdate } = await import('@/utils/chatSceneState')
+    // Reconstruct the scene state as it existed at the selected historical message instead of leaking later changes.
+    let location = ''
+    let outfit = ''
+    let mood = ''
+    const scanEnd = index >= 0 ? index : allMessages.length - 1
+    for (let i = 0; i <= scanEnd; i++) {
+      const status = extractStatusUpdate(allMessages[i]?.content || '')
+      if (!status) continue
+      if (status.location) location = status.location
+      if (status.outfit) outfit = status.outfit
+      if (status.mood) mood = status.mood
+    }
+    const sceneState = {
+      location: location || (isLatestWindow ? currentSceneState.value.location : ''),
+      outfit: outfit || (isLatestWindow ? currentSceneState.value.outfit : ''),
+      mood: mood || (isLatestWindow ? currentSceneState.value.mood : ''),
+      updatedAt: currentSceneState.value.updatedAt,
+    }
+    const promptContext = {
+      provider: memorySummaryContext.value.provider,
+      model: memorySummaryContext.value.model,
+      hostConfig: memorySummaryContext.value.hostConfig,
+      api: memorySummaryContext.value.api,
+      chatgptClientId: memorySummaryContext.value.chatgptClientId,
+      strataProfile: memorySummaryContext.value.strataProfile,
+      userName: memorySummaryContext.value.userName,
+    }
     const originIsVisible = () => activeChar.value === characterId && branchId.value === originBranch
     const controller = new AbortController()
     illustrateController = controller
-    illustration.value = { branch: originBranch, mid: message.mid, status: '正在构思并绘制剧情插画…' }
+    illustration.value = { branch: originBranch, mid: message.mid, status: '正在理解剧情并构思英文画面描述…' }
     try {
       const { illustrateChatMessage } = await import('./chatStoryIllustration')
       controller.signal.throwIfAborted()
@@ -174,6 +217,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
         targetMessage,
         recentMessages: recent,
         sceneState,
+        promptContext,
         storage,
         signal: controller.signal,
         report: text => { if (illustrateController === controller && illustration.value) illustration.value.status = text },
@@ -193,6 +237,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
 
   return {
     memorySummaryContext,
+    lastAutoSummaryError,
     maybeAutoSummarize,
     illustratingMid,
     illustrateStatus,

@@ -2,7 +2,7 @@ import type { ProfileDomain, ProfilePort, ProfileRecord, ProfileSnapshot } from 
 import { createProfileWriteReceipt, type ProfileWriteReceipt } from './profileWriteReceipt.ts'
 export type { ProfileWriteReceipt } from './profileWriteReceipt.ts'
 import { createProfileQueryCache, isDefinitiveProfileWriteRejection, sameProfileRevision } from '../desktop/profileQueryCache.ts'
-import { CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, FEATURED_ARTISTS_KEY, assertChatVersion } from '../../utils/storageKeys.ts'
+import { CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_ROOM_BG_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, FEATURED_ARTISTS_KEY, assertChatVersion } from '../../utils/storageKeys.ts'
 import { classifyMigrationKey } from './migrationClassification.ts'
 const profileDomainForKey = (key: string): ProfileDomain | null => {
   const domain = classifyMigrationKey('local', key)
@@ -148,7 +148,7 @@ function queueWrite(domain: ProfileDomain, key: string, value: unknown, session:
   const mergedSetting = domain === 'settings' && (key === 'aics_scene_favorites' || key === 'aics_hidden_scenes'
     || key === FEATURED_ARTISTS_KEY || key === CHAT_PREFERENCES_KEY
     || key === CHAT_STORY_SUMMARY_KEY || key === CHAT_LOREBOOKS_KEY || key === CHAT_RP_SETTINGS_KEY
-    || key === CHAT_SCENE_STATE_KEY || key === 'atelier-desktop-appearance-v1')
+    || key === CHAT_SCENE_STATE_KEY || key === CHAT_ROOM_BG_KEY || key === 'atelier-desktop-appearance-v1')
   const optimistic = { key, value, revision: previous?.revision ?? 0 }
   optimisticRecords.add(optimistic)
   writeVersion++

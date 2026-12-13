@@ -132,7 +132,10 @@ export async function resetChat(access: ChatActions): Promise<void> {
   const snapshot = await access.port.resetChat({ operationId: crypto.randomUUID(), expectedReset: before.reset })
   const after = access.state()
   if (before.epoch !== after.epoch || before.writes !== after.writes || after.pending) throw new Error('聊天清除已交接，资料在等待期间变化，请重新读取。')
-  for (const [key, record] of access.values) if (access.isChat(record.key) || record.key.startsWith('aics_chat_draft_v1:')) {
+  for (const [key, record] of access.values) if (access.isChat(record.key)
+    || record.key.startsWith('aics_chat_draft_v1:')
+    || record.key === 'aics_chat_story_summary_v1'
+    || record.key === 'aics_chat_scene_state_v1') {
     access.values.delete(key); access.revisions.delete(key)
   }
   access.reset(snapshot)

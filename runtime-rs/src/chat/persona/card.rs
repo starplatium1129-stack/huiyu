@@ -202,7 +202,7 @@ pub(in crate::chat) fn match_lore(
 
     let scan_depth = card_book
         .and_then(|b| b.scan_depth)
-        .unwrap_or(4)
+        .unwrap_or(6)
         .clamp(1, 40)
         .min(HISTORY_LIMIT.max(12));
     let base_text = body["messages"]
@@ -336,12 +336,13 @@ mod anti_repetition_tests {
         let ctx = json!({"messages":[
             {"role":"user","content":"old"}, {"role":"assistant","content":"one"},
             {"role":"user","content":"two"}, {"role":"assistant","content":"three"},
+            {"role":"user","content":"four"}, {"role":"assistant","content":"five"},
             {"role":"user","content":"forest"}
         ]});
         let default_book: Lorebook = serde_json::from_value(json!({"entries":entries})).unwrap();
         let selected = match_lore(Some(&default_book), None, &ctx);
         assert_eq!(selected.iter().map(|l|l.content.as_str()).collect::<Vec<_>>(), ["new cue"]);
-        let wide: Lorebook = serde_json::from_value(json!({"scan_depth": 5, "entries":entries})).unwrap();
+        let wide: Lorebook = serde_json::from_value(json!({"scan_depth": 7, "entries":entries})).unwrap();
         assert!(match_lore(Some(&wide), None, &ctx).iter().any(|l| l.content == "old cue"));
     }
 }

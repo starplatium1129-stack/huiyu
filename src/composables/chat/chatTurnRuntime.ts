@@ -142,9 +142,13 @@ export function buildChatRequestBody(args: {
   const rawHistory = continueMode
     ? messages
     : messages.slice(0, useVision && imageUrls.length ? -2 : -1)
+  const statusBarEnabled = Boolean(rpState?.statusBarEnabled)
   const boundedHistory = selectPromptHistory(rawHistory, { maxMessages, maxChars }, {
     text: extraPayload?.storySummary,
     summarizedThroughMid: extraPayload?.summarizedThroughMid,
+  }, {
+    statusBarEnabled,
+    regexRules: rpState?.regexRules,
   })
 
   const activePreset = rpState ? resolveActiveRpPreset(rpState) : undefined
@@ -156,7 +160,6 @@ export function buildChatRequestBody(args: {
   const activeNote = authorNote?.enabled && authorNote.text.trim()
     ? { text: authorNote.text.trim(), depth: authorNote.depth }
     : undefined
-  const statusBarEnabled = Boolean(rpState?.statusBarEnabled)
   const hasRpPreset = Boolean(activePreset && (activePreset.systemPrefix || activePreset.postHistory || activePreset.disableBubbleSplit || statusBarEnabled))
   const hasSceneState = Boolean(sceneState && (sceneState.location || sceneState.outfit || sceneState.mood))
 

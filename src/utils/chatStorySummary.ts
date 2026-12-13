@@ -7,9 +7,12 @@ interface StorySummaryEntry {
   text: string
   summarizedThroughMid: string
   coverageVerified?: true
+  needsReconcile?: true
   autoEnabled: boolean
   updatedAt: number
 }
+
+const DEFAULT_AUTO_SUMMARY = true
 
 interface StorySummaryStore {
   version: 1
@@ -36,7 +39,8 @@ function loadStore(): StorySummaryStore {
         summarizedThroughMid: row.coverageVerified === true && typeof row.summarizedThroughMid === 'string'
           ? row.summarizedThroughMid.slice(0, 160) : '',
         ...(row.coverageVerified === true ? { coverageVerified: true } : {}),
-        autoEnabled: row.autoEnabled === true,
+        ...(row.needsReconcile === true ? { needsReconcile: true } : {}),
+        autoEnabled: row.autoEnabled === false ? false : true,
         updatedAt: Number.isFinite(Number(row.updatedAt)) ? Number(row.updatedAt) : 0,
       }
     }
@@ -55,7 +59,7 @@ export function getStorySummary(characterId: string, branchId: string): StorySum
   return store.byKey[keyOf(characterId, branchId)] || {
     text: '',
     summarizedThroughMid: '',
-    autoEnabled: false,
+    autoEnabled: DEFAULT_AUTO_SUMMARY,
     updatedAt: 0,
   }
 }
@@ -70,7 +74,7 @@ export function saveStorySummary(
   const prev = store.byKey[key] || {
     text: '',
     summarizedThroughMid: '',
-    autoEnabled: false,
+    autoEnabled: DEFAULT_AUTO_SUMMARY,
     updatedAt: 0,
   }
   const text = (patch.text !== undefined ? patch.text : prev.text).trim().slice(0, 3000)
@@ -78,10 +82,18 @@ export function saveStorySummary(
     ? patch.summarizedThroughMid
     : patch.summarizedThroughMid === undefined && text === prev.text && 'coverageVerified' in prev && prev.coverageVerified
       ? prev.summarizedThroughMid : '')
+  const needsReconcile = Boolean(
+    text && (patch.needsReconcile !== undefined
+      ? patch.needsReconcile
+      : patch.coverageVerified === true || patch.text !== undefined
+        ? false
+        : prev.needsReconcile),
+  )
   const next: StorySummaryEntry = {
     text,
     summarizedThroughMid: covered || '',
     ...(covered ? { coverageVerified: true } : {}),
+    ...(needsReconcile ? { needsReconcile: true } : {}),
     autoEnabled: patch.autoEnabled !== undefined ? patch.autoEnabled : prev.autoEnabled,
     updatedAt: patch.updatedAt !== undefined ? patch.updatedAt : Date.now(),
   }
@@ -94,17 +106,49 @@ export function clearStorySummary(characterId: string, branchId: string): void {
   saveStorySummary(characterId, branchId, {
     text: '',
     summarizedThroughMid: '',
+    needsReconcile: undefined,
     updatedAt: 0,
   })
 }
 
-/** A wording note may survive an edit, but no longer covers the edited prefix. */
+export function cloneStorySummary(
+  fromCharacterId: string,
+  fromBranchId: string,
+  toCharacterId: string,
+  toBranchId: string,
+  targetMessages?: readonly Pick<ChatMessage, 'mid'>[],
+): void {
+  const source = getStorySummary(fromCharacterId, fromBranchId)
+  const hasCoverage = Boolean(
+    source.text
+    && source.coverageVerified
+    && source.summarizedThroughMid
+    && (!targetMessages || targetMessages.some(message => message.mid === source.summarizedThroughMid)),
+  )
+  saveStorySummary(toCharacterId, toBranchId, {
+    text: source.text,
+    summarizedThroughMid: hasCoverage ? source.summarizedThroughMid : '',
+    ...(hasCoverage ? { coverageVerified: true } : {}),
+    ...(source.text && !hasCoverage ? { needsReconcile: true } : {}),
+    autoEnabled: source.autoEnabled,
+    updatedAt: source.updatedAt,
+  })
+}
+
+/** A wording note may survive an edit, but must be reconciled when edited prefix overlaps. */
 export function invalidateStorySummaryCoverage(
   characterId: string, branchId: string, before: readonly Pick<ChatMessage, 'mid'>[], firstChangedIndex: number,
 ) {
   const entry = getStorySummary(characterId, branchId)
+  if (!entry.text && !entry.summarizedThroughMid) return
+  if (firstChangedIndex <= 0) {
+    clearStorySummary(characterId, branchId)
+    return
+  }
   const covered = entry.summarizedThroughMid ? before.findIndex(m => m.mid === entry.summarizedThroughMid) : -1
-  if (covered >= firstChangedIndex) saveStorySummary(characterId, branchId, { summarizedThroughMid: '' })
+  if (covered >= firstChangedIndex || (covered < 0 && entry.text)) {
+    saveStorySummary(characterId, branchId, { summarizedThroughMid: '', needsReconcile: true })
+  }
 }
 
 export async function requestStorySummary(params: {
@@ -113,9 +157,11 @@ export async function requestStorySummary(params: {
   hostConfig?: boolean
   api?: { baseUrl: string; model: string; apiKey: string }
   chatgptClientId?: string
+  strataProfile?: string
   characterName: string
   userName?: string
   existingSummary?: string
+  reconcileConflict?: boolean
   messages: ReadonlyArray<Pick<ChatMessage, 'role' | 'content'>>
   signal?: AbortSignal
 }): Promise<string> {
@@ -138,9 +184,11 @@ export async function requestStorySummary(params: {
       hostConfig: params.hostConfig || undefined,
       api: params.api,
       chatgptClientId: params.chatgptClientId || undefined,
+      strataProfile: params.strataProfile || undefined,
       characterName: params.characterName,
       userName: params.userName || '用户',
       existingSummary: params.existingSummary || '',
+      reconcileConflict: params.reconcileConflict || undefined,
       messages: cleanMessages,
     }),
     signal: params.signal,

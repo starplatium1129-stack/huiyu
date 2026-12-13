@@ -3,6 +3,7 @@ import { useResizeObserver } from '@vueuse/core'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { artworkRepository } from '@/storage/artworkRepository'
+import { chatProfile } from '@/storage/chatProfile'
 import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
 import { CHAT_ROOM_BG_KEY } from '@/utils/storageKeys'
 import {
@@ -14,7 +15,7 @@ import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage } from './chatStorageState'
 import { chatRoomDismissGuardKey, useConversationReading, type ChatRoomDismissGuard } from './chatWindowHelpers'
 
-type RoomPanel = 'archive' | 'memory' | 'profile' | 'rp' | 'sprites' | 'cards' | 'lorebooks' | 'settings'
+type RoomPanel = 'archive' | 'memory' | 'profile' | 'rp' | 'sprites' | 'cards' | 'lorebooks' | 'voice' | 'settings'
 
 // The local boundary mounts portal controls in the visible dialog and owns import recovery.
 export const loadChatModelControls = () => import('@/components/ChatModelControls.vue')
@@ -31,6 +32,7 @@ export const roomToolLoaders = {
   lorebooks: () => import('@/components/ChatLorebookPanel.vue'),
   rp: () => import('@/components/ChatRpPanel.vue'),
   sprites: () => import('@/components/ChatCardSpritesPanel.vue'),
+  voice: () => import('@/components/ChatVoiceConfigPanel.vue'),
 }
 
 export const roomPanelLabels: Record<RoomPanel, string> = {
@@ -41,6 +43,7 @@ export const roomPanelLabels: Record<RoomPanel, string> = {
   sprites: '情绪差分立绘',
   cards: '角色卡工作台',
   lorebooks: '世界书与知识库',
+  voice: '角色语音输出配置',
   settings: '聊天设置',
 }
 
@@ -350,6 +353,7 @@ export function useChatCardImport(allowed: () => boolean, active: () => string, 
 export function useChatRoomBackground(activeChar: Ref<string>) {
   const store = ref<ChatRoomBackgroundStore>(loadChatRoomBackgrounds())
   const imageUrl = ref('')
+  const imageMissing = ref(false)
   let activeObjectUrl = ''
   let resolverController: AbortController | null = null
   let disposed = false
@@ -368,6 +372,7 @@ export function useChatRoomBackground(activeChar: Ref<string>) {
     resolverController?.abort()
     const current = entry.value
     if (!current || !current.enabled) {
+      imageMissing.value = false
       releaseUrl()
       return
     }
@@ -387,14 +392,24 @@ export function useChatRoomBackground(activeChar: Ref<string>) {
         releaseUrl()
         activeObjectUrl = nextUrl
         imageUrl.value = nextUrl
+        imageMissing.value = false
         return
       }
       const thumb = id ? await artworkRepository.getThumbnail(id).catch(() => null) : null
       if (controller.signal.aborted || disposed) return
       releaseUrl()
-      imageUrl.value = thumb?.startsWith('data:image/') ? thumb : ''
+      if (thumb?.startsWith('data:image/')) {
+        imageUrl.value = thumb
+        imageMissing.value = false
+      } else {
+        imageUrl.value = ''
+        imageMissing.value = true
+      }
     } catch {
-      if (!controller.signal.aborted && !disposed) releaseUrl()
+      if (!controller.signal.aborted && !disposed) {
+        releaseUrl()
+        imageMissing.value = true
+      }
     }
   }
 
@@ -404,12 +419,17 @@ export function useChatRoomBackground(activeChar: Ref<string>) {
     { immediate: true },
   )
 
+  function refreshStore() {
+    store.value = loadChatRoomBackgrounds()
+  }
+
   function onStorage(event: StorageEvent) {
     if (event.key === null || event.key === CHAT_ROOM_BG_KEY) {
-      store.value = loadChatRoomBackgrounds()
+      refreshStore()
     }
   }
 
+  const unsubscribeProfile = chatProfile.onRoomBackground(refreshStore)
   if (typeof window !== 'undefined') {
     window.addEventListener('storage', onStorage)
   }
@@ -418,32 +438,64 @@ export function useChatRoomBackground(activeChar: Ref<string>) {
     disposed = true
     resolverController?.abort()
     releaseUrl()
+    unsubscribeProfile()
     if (typeof window !== 'undefined') window.removeEventListener('storage', onStorage)
   })
 
-  function setBackground(image: CompanionChatImage, characterId = activeChar.value) {
-    setChatRoomBackground(characterId, image)
-    store.value = loadChatRoomBackgrounds()
+  async function confirmPersistence(): Promise<boolean> {
+    try {
+      await chatProfile.flush()
+      refreshStore()
+      return true
+    } catch {
+      refreshStore()
+      return false
+    }
   }
 
-  function setOpacity(opacity: number, characterId = activeChar.value) {
-    updateChatRoomBackground(characterId, { opacity })
-    store.value = loadChatRoomBackgrounds()
+  async function setBackground(image: CompanionChatImage, characterId = activeChar.value): Promise<boolean> {
+    const { saved } = setChatRoomBackground(characterId, image)
+    refreshStore()
+    if (!saved) return false
+    const confirmed = await confirmPersistence()
+    return confirmed && Boolean(store.value[characterId])
   }
 
-  function setEnabled(enabled: boolean, characterId = activeChar.value) {
-    updateChatRoomBackground(characterId, { enabled })
-    store.value = loadChatRoomBackgrounds()
+  async function setOpacity(opacity: number, characterId = activeChar.value): Promise<boolean> {
+    const saved = updateChatRoomBackground(characterId, { opacity })
+    refreshStore()
+    if (!saved) return false
+    return confirmPersistence()
   }
 
-  function clearBackground(characterId = activeChar.value) {
-    clearChatRoomBackground(characterId)
-    store.value = loadChatRoomBackgrounds()
+  async function setEnabled(enabled: boolean, characterId = activeChar.value): Promise<boolean> {
+    const saved = updateChatRoomBackground(characterId, { enabled })
+    refreshStore()
+    if (!saved) return false
+    return confirmPersistence()
+  }
+
+  async function clearBackground(characterId = activeChar.value): Promise<boolean> {
+    const saved = clearChatRoomBackground(characterId)
+    refreshStore()
+    if (!saved) return false
+    const confirmed = await confirmPersistence()
+    return confirmed && !store.value[characterId]
+  }
+
+  function isCurrentBackground(image: CompanionChatImage | null | undefined, characterId = activeChar.value): boolean {
+    const current = store.value[characterId]
+    if (!current || !image) return false
+    if (current.image.imageId && image.imageId && current.image.imageId === image.imageId) return true
+    if (current.image.taskId && image.taskId && current.image.taskId === image.taskId) return true
+    return Boolean(current.image.path && image.path && current.image.path === image.path)
   }
 
   return {
     entry,
     imageUrl,
+    imageMissing,
+    isCurrentBackground,
     setBackground,
     setOpacity,
     setEnabled,

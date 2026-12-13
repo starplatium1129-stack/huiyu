@@ -108,7 +108,7 @@ export interface VoiceSetupStatus {
     voxcpmBaseModel?: boolean
     voxcpmScript?: boolean
     voiceScript?: boolean
-    translationScript: boolean
+    translationScript?: boolean
   }
   packs: VoicePackItem[]
 }
@@ -256,12 +256,12 @@ export interface ControlShareLinkResult {
 }
 
 export interface ControlConfigPayload {
-  sdHost: string
-  comfyHost: string
-  ttsHost: string
+  sdHost?: string
+  comfyHost?: string
+  ttsHost?: string
   ttsEngine?: TtsEngine
   ttsApi?: TtsApiPatch
-  voices: Record<string, VoiceProfileView | undefined>
+  voices?: Record<string, VoiceProfileView | undefined>
 }
 
 export interface ControlConfigResult {

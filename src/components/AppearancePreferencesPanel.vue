@@ -12,7 +12,9 @@
     </fieldset>
     <fieldset class="appearance-choice-field">
       <legend>画室主题</legend>
-      <RadioGroupRoot v-model="selectedTheme" class="appearance-segments studio-segments" data-segment-keyboard="managed" aria-label="画室主题">
+      <RadioGroupRoot v-model="selectedTheme" class="appearance-segments studio-segments"
+        :class="{ 'appearance-segments--grid': themeChoices.length > 3 }"
+        data-segment-keyboard="managed" aria-label="画室主题">
         <AnimatedSelection />
         <RadioGroupItem v-for="choice in themeChoices" :key="choice.value" :value="choice.value"
           :data-value="choice.value" @focus="selectedTheme = choice.value">{{ choice.label }}</RadioGroupItem>

@@ -196,10 +196,9 @@ function recallCharacterSetting(
       return { entry, overlap }
     })
     .sort((left, right) => right.overlap - left.overlap)
-  const selected = ranked.filter(item => item.overlap > 0).map(item => item.entry)
-  // 关键词未命中任何条目时，退回角色基础设定（背景 + 性格），保证注入不空。
-  if (!selected.length) return entries.slice(0, Math.min(2, count))
-  return selected.slice(0, count)
+  const selected = ranked.filter(item => item.overlap >= 2).map(item => item.entry)
+  // 仅在话题明显触及角色档案扩展细节时补充，避免每轮与角色卡描述重复占坑。
+  return selected.slice(0, Math.min(1, count))
 }
 
 interface UseRoomMemoryOptions {
@@ -313,8 +312,14 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
   }
 
   function rememberMessage(message: ChatMessage) {
-    if (message.role !== 'user') return
-    changeMemory(state => Boolean(rememberChatFact(state, memoryCharacter(), message.content, message.mid)), '已加入长期记忆')
+    const cleaned = message.content
+      .replace(/<(think|thought|reasoning|status)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi, ' ')
+      .replace(/\[(?:mood|emotion)\s*[:=][^\]\r\n]*(?:\]|(?=\r?\n|$))/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+    if (!cleaned) return
+    const text = message.role === 'assistant' ? `（角色曾提到）${cleaned}` : cleaned
+    changeMemory(state => Boolean(rememberChatFact(state, memoryCharacter(), text, message.mid)), '已加入长期记忆')
   }
 
   function updateMemory(id: string, text: string, topic = '') {

@@ -16,10 +16,13 @@ import {
   type ChatSamplingSettings,
 } from '@/utils/chatRpSettings'
 import {
+  cloneStoredChatSceneState,
   extractStatusUpdate,
   loadChatSceneStates,
   normalizeChatSceneState,
+  resolveChatSceneState,
   saveChatSceneStates,
+  sceneStateKey,
   type ChatSceneState,
   type ChatSceneStateStore,
 } from '@/utils/chatSceneState'
@@ -143,30 +146,41 @@ export function useChatSceneState() {
   if (typeof window !== 'undefined')
     onScopeDispose(chatProfile.onScenes(() => { store.value = loadChatSceneStates() }))
 
-  function getSceneState(characterId: string): ChatSceneState {
-    return store.value[characterId] || { location: '', outfit: '', mood: '', updatedAt: 0 }
+  function getSceneState(characterId: string, branchId = 'main'): ChatSceneState {
+    return resolveChatSceneState(store.value, characterId, branchId)
   }
 
-  function updateSceneState(characterId: string, patch: Partial<ChatSceneState>) {
+  function updateSceneState(characterId: string, patch: Partial<ChatSceneState>, branchId = 'main') {
     if (!characterId) return
-    const current = getSceneState(characterId)
+    const current = getSceneState(characterId, branchId)
     const next = normalizeChatSceneState({ ...current, ...patch, updatedAt: Date.now() })
+    const key = sceneStateKey(characterId, branchId)
     const nextStore = { ...store.value }
     if (!next.location && !next.outfit && !next.mood) {
-      delete nextStore[characterId]
+      delete nextStore[key]
+      if (branchId === 'main') delete nextStore[`${characterId}::main`]
     } else {
-      nextStore[characterId] = next
+      nextStore[key] = next
+      if (branchId === 'main' && nextStore[`${characterId}::main`]) delete nextStore[`${characterId}::main`]
     }
     store.value = nextStore
     saveChatSceneStates(nextStore)
   }
 
-  function clearSceneState(characterId: string) {
-    if (!store.value[characterId]) return
+  function clearSceneState(characterId: string, branchId = 'main') {
+    const key = sceneStateKey(characterId, branchId)
+    const legacyMainKey = `${characterId}::main`
+    if (!store.value[key] && !(branchId === 'main' && store.value[legacyMainKey])) return
     const nextStore = { ...store.value }
-    delete nextStore[characterId]
+    delete nextStore[key]
+    if (branchId === 'main') delete nextStore[legacyMainKey]
     store.value = nextStore
     saveChatSceneStates(nextStore)
+  }
+
+  function cloneSceneState(characterId: string, fromBranchId: string, toBranchId: string) {
+    cloneStoredChatSceneState(characterId, fromBranchId, toBranchId)
+    store.value = loadChatSceneStates()
   }
 
   return {
@@ -174,6 +188,7 @@ export function useChatSceneState() {
     getSceneState,
     updateSceneState,
     clearSceneState,
+    cloneSceneState,
     extractStatusUpdate,
   }
 }

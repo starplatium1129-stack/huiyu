@@ -2,7 +2,7 @@ use super::{Error, Result, persona};
 use serde_json::{Value, json};
 use std::{
     collections::HashSet,
-    sync::{Arc, OnceLock},
+    sync::{Arc, Mutex},
     time::Duration,
 };
 use tokio::sync::Semaphore;
@@ -12,14 +12,14 @@ use url::Url;
 type Searcher = Arc<rustxng::Searcher>;
 
 pub(super) struct WebSearch {
-    searcher: Arc<OnceLock<std::result::Result<Searcher, String>>>,
+    searcher: Arc<Mutex<Option<(Option<String>, Searcher)>>>,
     admission: Semaphore,
 }
 
 impl Default for WebSearch {
     fn default() -> Self {
         Self {
-            searcher: Arc::new(OnceLock::new()),
+            searcher: Arc::new(Mutex::new(None)),
             admission: Semaphore::new(2),
         }
     }
@@ -45,12 +45,27 @@ impl WebSearch {
             permit = self.admission.acquire() => permit.map_err(|_| unavailable("联网检索暂时不可用。"))?,
         };
 
-        // Initialization is shared even when the first caller cancels while it is in progress.
+        // Rebuild the cached searcher whenever the resolved Windows/env HTTP
+        // proxy changes so toggling system proxy works without restarting.
         let shared = self.searcher.clone();
-        let init = tokio::task::spawn_blocking(move || {
-            shared
-                .get_or_init(|| rustxng::Searcher::new(rustxng::Settings::defaults()).map(Arc::new))
-                .clone()
+        let init = tokio::task::spawn_blocking(move || -> std::result::Result<Searcher, String> {
+            let probe = Url::parse("https://duckduckgo.com/").expect("valid probe url");
+            let proxy_url = crate::http_client::resolve_http_proxy_for_url(&probe);
+            if let Ok(guard) = shared.lock()
+                && let Some((cached_proxy, cached_searcher)) = guard.as_ref()
+                && *cached_proxy == proxy_url
+            {
+                return Ok(cached_searcher.clone());
+            }
+            let mut settings = rustxng::Settings::defaults();
+            if let Some(proxy) = &proxy_url {
+                settings.outgoing.proxies.insert("all".into(), proxy.clone());
+            }
+            let built = Arc::new(rustxng::Searcher::new(settings)?);
+            if let Ok(mut guard) = shared.lock() {
+                *guard = Some((proxy_url, built.clone()));
+            }
+            Ok(built)
         });
         let searcher = tokio::select! {
             _ = cancel.cancelled() => return Err(aborted()),

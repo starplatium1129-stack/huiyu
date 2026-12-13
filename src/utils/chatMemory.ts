@@ -59,8 +59,10 @@ function memoryContextEntry(value: string): string {
 }
 
 export function packChatMemoryContext(settings: readonly string[], facts: readonly string[]): string[] {
+  const factEntries = facts.map(memoryContextEntry).filter(Boolean)
   const settingEntries = settings.map(memoryContextEntry).filter(Boolean)
-  const candidates = [...settingEntries.slice(0, 1), ...facts.map(memoryContextEntry), ...settingEntries.slice(1)]
+  // User facts and promises always take priority over character profile snippets already present in the persona card.
+  const candidates = [...factEntries, ...settingEntries.slice(0, 1)]
   const packed: string[] = []
   let used = 0
   for (const entry of candidates) {

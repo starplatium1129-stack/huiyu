@@ -3,8 +3,8 @@ import {
   resetProfileChat,
 } from '../platform/web/profileStorage.ts'
 import {
-  assertChatJsonVersion, CHAT_DRAFT_PREFIX, CHAT_MEMORY_KEY, CHAT_USER_PROFILE_KEY,
-  RETIRED_COMPANION_CHAT_KEY, CHAT_RESET_KEY,
+  assertChatJsonVersion, CHAT_DRAFT_PREFIX, CHAT_MEMORY_KEY, CHAT_SCENE_STATE_KEY,
+  CHAT_STORY_SUMMARY_KEY, CHAT_USER_PROFILE_KEY, RETIRED_COMPANION_CHAT_KEY, CHAT_RESET_KEY,
 } from '../utils/storageKeys.ts'
 import { STORAGE_VERSION } from '../config/characters'
 
@@ -32,7 +32,14 @@ export async function clearStoredChatContent(): Promise<{ failed: string[] }> {
       archive.revisions[id] = crypto.randomUUID()
     }
     try { await writeChatArchive(archive) } catch { failed.push('聊天归档') }
-    const keys = [CHAT_MEMORY_KEY, CHAT_USER_PROFILE_KEY, RETIRED_COMPANION_CHAT_KEY, 'aics_chat_archive_v1']
+    const keys = [
+      CHAT_MEMORY_KEY,
+      CHAT_STORY_SUMMARY_KEY,
+      CHAT_SCENE_STATE_KEY,
+      CHAT_USER_PROFILE_KEY,
+      RETIRED_COMPANION_CHAT_KEY,
+      'aics_chat_archive_v1',
+    ]
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i)
       if (key?.startsWith(CHAT_DRAFT_PREFIX)) keys.push(key)

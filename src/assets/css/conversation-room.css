@@ -181,7 +181,7 @@
 .room-chat-actions { display:flex; align-items:center; gap:var(--s-1); flex:none; }
 .room-surface .room-chat-actions .btn { display:grid; place-items:center; min-height:var(--control-height); width:var(--control-height); padding:0; border:0; border-radius:var(--r-md); color:var(--text-secondary); background:transparent; }
 .room-surface .room-chat-actions .btn:hover { color:var(--text-primary); background:var(--bg-hover); }
-.room-surface .room-chat-actions .btn[aria-pressed='true'] { color:var(--text-primary); background:var(--bg-elevated); }
+.room-surface .room-chat-actions .btn:is([aria-pressed='true'],[aria-expanded='true']) { color:var(--text-primary); background:var(--bg-elevated); }
 .room-surface .room-chat-actions .btn .archive-icon { transition:transform var(--motion-route) var(--spring-soft); }
 .room-chat-actions .archive-icon { width:18px; height:18px; }
 .room-surface .companion-picker-trigger { padding-inline:var(--s-1); border-color:transparent; background:transparent; }
@@ -254,6 +254,26 @@
 .room-chat-settings .model-controls { align-items:stretch; flex-direction:column; }
 .room-settings-options { display:flex; flex-direction:column; gap:var(--s-3); padding-top:var(--s-4); border-top:1px solid var(--border-soft); color:var(--text-primary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); }
 .room-settings-voice { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-3); color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); }
+.room-settings-bg-card { display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
+.room-settings-bg-head { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
+.room-settings-bg-head strong { color:var(--text-primary); font:600 var(--fs-label)/var(--lh-tight) var(--font-sans); }
+.room-settings-bg-name { color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-sans); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:260px; }
+.room-settings-bg-warn { margin:0; color:var(--danger-text); font:400 var(--fs-label-xs)/var(--lh-body) var(--font-sans); }
+.room-settings-bg-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
+.room-voice-popover-loader { display:inline-flex; }
+.room-voice-trigger.is-speaking { color:var(--accent); }
+.room-voice-trigger.is-muted { opacity:0.78; }
+.room-voice-popover { width:min(312px,calc(100vw - 24px)); padding:var(--s-3); }
+.room-voice-quick { display:grid; gap:var(--s-3); }
+.room-voice-quick-head { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); }
+.room-voice-quick-head strong { color:var(--text-primary); font:600 var(--fs-body-sm)/var(--lh-tight) var(--font-sans); }
+.room-voice-status-badge { padding:2px 8px; border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-base); color:var(--text-secondary); font:500 var(--fs-label-xs)/var(--lh-label) var(--font-sans); }
+.room-voice-status-badge[data-state='ready'] { border-color:color-mix(in srgb,var(--success) 38%,var(--border-soft)); color:var(--success); }
+.room-voice-status-badge[data-state='warning'] { color:var(--warning-text,var(--accent)); }
+.room-voice-quick-meta { margin:0; display:flex; flex-direction:column; gap:2px; color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-body) var(--font-sans); }
+.room-voice-quick-volume { display:grid; gap:var(--s-1); color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-sans); }
+.room-voice-quick-volume span { display:flex; justify-content:space-between; }
+.room-voice-quick-actions { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); padding-top:var(--s-2); border-top:1px solid var(--border-soft); }
 .room-speech-popover-loader .async-panel-feedback { min-height:var(--control-height); padding:var(--s-3); }
 @media (hover:none) { .room-surface .message-actions-trigger { opacity:1; } }
 @media (max-width:999px) {

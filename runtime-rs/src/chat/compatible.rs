@@ -193,33 +193,73 @@ pub(super) fn payload(input: Input, api: &Api) -> Value {
     } else if api.vendor == "opencode" && !input.reasoning.is_empty() && input.reasoning != "off" {
         value["reasoning_effort"] = json!(input.reasoning);
     }
-    let openai_reasoning_active = api.vendor == "openai"
-        && thinking
-        && !input.tools
-        && !input.web_search
-        && (api.model.starts_with("o1")
-            || api.model.starts_with("o3")
-            || api.model.starts_with("o4")
-            || api.model.starts_with("gpt-5")
-            || api.model.starts_with("gpt-6"));
+    let model_lower = api.model.to_ascii_lowercase();
+    let model_leaf = model_lower.rsplit('/').next().unwrap_or(&model_lower);
+    let is_openai_reasoning_family = model_leaf.starts_with("o1")
+        || model_leaf.starts_with("o3")
+        || model_leaf.starts_with("o4")
+        || model_leaf.starts_with("gpt-5")
+        || model_leaf.starts_with("gpt-6");
+    let is_always_reasoning = model_leaf.starts_with("o1")
+        || model_leaf.starts_with("o3")
+        || model_leaf.starts_with("o4");
+    let openai_reasoning_active = is_always_reasoning
+        || (is_openai_reasoning_family
+            && thinking
+            && !input.tools
+            && !input.web_search);
+    let is_claude = api.vendor == "anthropic" || model_leaf.contains("claude");
+    let is_gemini = api.vendor == "gemini" || model_leaf.contains("gemini");
+    let is_thinking_penalty_blocked = thinking
+        && (api.vendor == "deepseek"
+            || api.vendor == "kimi"
+            || model_leaf.contains("deepseek-r1")
+            || model_leaf.contains("deepseek-reasoner"));
+    let supports_penalties = !openai_reasoning_active
+        && !is_claude
+        && !is_gemini
+        && !is_thinking_penalty_blocked;
+
     if !openai_reasoning_active {
         if let Some(temperature) = input.sampling.temperature {
             value["temperature"] = json!(temperature);
         }
-        if let Some(top_p) = input.sampling.top_p {
+        // Anthropic rejects requests that specify both temperature and top_p.
+        if let Some(top_p) = input.sampling.top_p
+            && !(is_claude && input.sampling.temperature.is_some())
+        {
             value["top_p"] = json!(top_p);
         }
-        if api.vendor != "gemini" {
-            if let Some(frequency_penalty) = input.sampling.frequency_penalty {
+        if supports_penalties {
+            let dialogue_turns = value["messages"]
+                .as_array()
+                .map_or(0, |msgs| {
+                    msgs.iter()
+                        .filter(|m| matches!(m["role"].as_str(), Some("user" | "assistant")))
+                        .count()
+                });
+            let frequency_penalty = input
+                .sampling
+                .frequency_penalty
+                .or_else(|| (dialogue_turns >= 12).then_some(0.15));
+            let presence_penalty = input
+                .sampling
+                .presence_penalty
+                .or_else(|| (dialogue_turns >= 12).then_some(0.2));
+            if let Some(frequency_penalty) = frequency_penalty {
                 value["frequency_penalty"] = json!(frequency_penalty);
             }
-            if let Some(presence_penalty) = input.sampling.presence_penalty {
+            if let Some(presence_penalty) = presence_penalty {
                 value["presence_penalty"] = json!(presence_penalty);
             }
         }
     }
     if let Some(max_tokens) = input.sampling.max_tokens {
-        value["max_tokens"] = json!(max_tokens);
+        if api.vendor == "openai" && is_openai_reasoning_family {
+            value["max_completion_tokens"] = json!(max_tokens);
+        } else {
+            value["max_tokens"] = json!(max_tokens);
+        }
     }
     let tools = if input.channel_tools {
         persona::channel_tools(input.tools, input.channel_voice)

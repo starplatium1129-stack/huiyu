@@ -39,7 +39,7 @@
       <ChatReplyVariants v-if="message.variants?.length" :message="message" :disabled="storyDisabled" @select="emit('select-variant', $event)" />
     </div>
     <ChatMessageActions :can-quote="!editing && Boolean(message.content)" @quote="quoteVisibleText"
-      :can-copy="Boolean(message.content)" :can-remember="message.role === 'user' && Boolean(message.mid)"
+      :can-copy="Boolean(message.content)" :can-remember="Boolean(message.mid && message.content.trim())"
       :remembered="remembered" :can-play="message.role === 'assistant' && Boolean(message.mid && hasAudio(message.mid))"
       :playing="playing" :memories="message.recalledMemories" :matched-lore="message.matchedLore"
       :can-regenerate="canRegenerate" :can-continue="canContinue" :can-edit="canEdit && Boolean(message.content)"

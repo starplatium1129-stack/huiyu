@@ -8,6 +8,7 @@ const KEYS: &[&str] = &[
     "aics_chat_lorebooks_v1",
     "aics_chat_rp_v1",
     "aics_chat_scene_state_v1",
+    "aics_chat_room_bg_v1",
     "aics_chat_preferences_v1",
     "aics_theme",
     "atelier-desktop-appearance-v1",

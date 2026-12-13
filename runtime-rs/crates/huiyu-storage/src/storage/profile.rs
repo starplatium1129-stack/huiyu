@@ -41,6 +41,11 @@ const SETTINGS: &[&str] = &[
     "aics_chat_lorebooks_v1",
     "aics_chat_rp_v1",
     "aics_chat_scene_state_v1",
+    "aics_chat_room_bg_v1",
+    "aics_chat_card_sprites_v1",
+    "aics_user_personas_v1",
+    "aics_chat_strata_profile_v1",
+    "aics_native_runner_mode_v1",
     "aics_companion_live2d_v1",
     "aics_live2d_quality_v1",
     "aics_stage_framing_v1",
@@ -199,6 +204,10 @@ fn clear_chat(c: &Context) -> Result<()> {
     }
     media_refs::clear_domain(c, "chat")?;
     c.db.execute("DELETE FROM profile_records WHERE domain='chat'", [])?;
+    c.db.execute(
+        "DELETE FROM profile_records WHERE domain='settings' AND record_key IN ('aics_chat_story_summary_v1','aics_chat_scene_state_v1')",
+        [],
+    )?;
     c.db.execute("DELETE FROM profile_archive_chunks", [])?;
     c.db.execute("DELETE FROM chat_message_records", [])?;
     chat_search::clear(&c.db)

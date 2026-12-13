@@ -162,6 +162,10 @@ pub fn router(service: Arc<ChatService>) -> Router<AppState> {
             post(summarize).layer(DefaultBodyLimit::max(512 * 1024)),
         )
         .route(
+            "/api/chat/illustrate-prompt",
+            post(summarize::illustrate_prompt).layer(DefaultBodyLimit::max(128 * 1024)),
+        )
+        .route(
             "/api/chat/search",
             post(search_web).layer(DefaultBodyLimit::max(8 * 1024)),
         )
@@ -297,7 +301,7 @@ async fn chat(
                 .filter(|message| message["role"] == "system")
                 .and_then(|message| message.get_mut("content"))
         {
-            system.push_str("\n【聊天节奏】日常闲聊按意思自然分成一到两句一条，分条时留一个空行；简短回应一条就够，别拆散同一句话，也别习惯性以“记得喝水/早点休息”或机械反问收尾。对方要求长文、代码、列表或结构化内容时按所需格式写。");
+            system.push_str("\n【聊天节奏】篇幅随兴致和语境自然伸缩：随口接话几个字就够，聊到感兴趣的事再自然展开；分条时每条之间留一个空行，不要强行拆散一句话。少用客服式寒暄、心理分析、鸡汤安慰或机械反问，不必每轮强行推进剧情或刻意讨好，允许自然跑题、吐槽和松弛感。对方要求长文、代码、列表或结构化内容时按所需格式写。");
         }
         let matched_lore = std::mem::take(&mut input.matched_lore);
         let managed_auth = app.control.as_ref().map(|control| control.llama_auth());

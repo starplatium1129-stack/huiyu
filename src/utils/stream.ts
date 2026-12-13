@@ -180,7 +180,7 @@ export function extractSpokenDialogue(value: unknown): RoleplaySpeech {
   const directions: string[] = []
   const cleaned = stripChatMarkupForSpeech(String(value || ''))
   const text = cleaned.replace(
-    /（([^（）\n]{1,120})）|\(([^()\n]{1,120})\)|【([^【】\n]{1,120})】|\[([^\[\]\n]{1,120})\]|(?:\*|＊)([^*＊\n]{1,120})(?:\*|＊)/g,
+    /（([^（）]{1,240})）|\(([^()]{1,240})\)|【([^【】\n]{1,120})】|\[([^\[\]\n]{1,120})\]|(?:\*|＊)([^*＊\n]{1,200})(?:\*|＊)/g,
     (_all, roundCn, round, squareCn, square, stars) => {
       const direction = String(roundCn || round || squareCn || square || stars || '')
         .replace(/\s+/g, ' ')
@@ -327,8 +327,13 @@ export class SentenceBuffer {
       // token-sized deltas. Prefer a nearby comma/space over cutting mid-word.
       const limit = Math.min(start + maximumLength, this.buffer.length)
       let hard = 0, soft = 0
+      // Do not split mid-direction when an action parenthesis contains internal punctuation.
+      let parenDepth = 0
       for (let i = start; i < limit; i++) {
         const ch = this.buffer[i]
+        if (ch === '（' || ch === '(') { parenDepth++; continue }
+        if ((ch === '）' || ch === ')') && parenDepth > 0) { parenDepth--; continue }
+        if (parenDepth > 0) continue
         if (/[。！？!?；;\n]/.test(ch)) { hard = i + 1; break }
         if (i - start + 1 >= maximumLength * 0.75 && /[，、,\s]/.test(ch)) soft = i + 1
       }

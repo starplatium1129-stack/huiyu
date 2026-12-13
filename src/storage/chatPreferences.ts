@@ -154,7 +154,7 @@ function saveChatRoomBackgrounds(store: ChatRoomBackgroundStore): boolean {
   }
 }
 
-export function setChatRoomBackground(characterId: string, image: CompanionChatImage, opacity?: number): ChatRoomBackgroundEntry {
+export function setChatRoomBackground(characterId: string, image: CompanionChatImage, opacity?: number): { entry: ChatRoomBackgroundEntry; saved: boolean } {
   const store = loadChatRoomBackgrounds()
   const entry: ChatRoomBackgroundEntry = {
     image,
@@ -162,25 +162,25 @@ export function setChatRoomBackground(characterId: string, image: CompanionChatI
     enabled: true,
   }
   store[characterId] = entry
-  saveChatRoomBackgrounds(store)
-  return entry
+  const saved = saveChatRoomBackgrounds(store)
+  return { entry, saved }
 }
 
-export function updateChatRoomBackground(characterId: string, patch: Partial<Pick<ChatRoomBackgroundEntry, 'opacity' | 'enabled'>>): void {
+export function updateChatRoomBackground(characterId: string, patch: Partial<Pick<ChatRoomBackgroundEntry, 'opacity' | 'enabled'>>): boolean {
   const store = loadChatRoomBackgrounds()
   const current = store[characterId]
-  if (!current) return
+  if (!current) return false
   store[characterId] = {
     ...current,
     ...(patch.opacity !== undefined ? { opacity: clampRoomBackgroundOpacity(patch.opacity) } : {}),
     ...(patch.enabled !== undefined ? { enabled: Boolean(patch.enabled) } : {}),
   }
-  saveChatRoomBackgrounds(store)
+  return saveChatRoomBackgrounds(store)
 }
 
-export function clearChatRoomBackground(characterId: string): void {
+export function clearChatRoomBackground(characterId: string): boolean {
   const store = loadChatRoomBackgrounds()
-  if (!store[characterId]) return
+  if (!store[characterId]) return true
   delete store[characterId]
-  saveChatRoomBackgrounds(store)
+  return saveChatRoomBackgrounds(store)
 }

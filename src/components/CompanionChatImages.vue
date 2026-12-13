@@ -55,12 +55,14 @@
             <div class="companion-chat-image-actions">
               <span v-if="originalLoading" class="companion-chat-image-pill" role="status">读取原图中…</span>
               <button
-                v-if="setRoomBackground && opened"
+                v-if="(roomBackgroundControls || setRoomBackground) && opened"
                 class="companion-chat-image-action"
+                :class="{ 'is-active': openedIsRoomBackground }"
                 type="button"
-                aria-label="设为当前角色聊天室背景"
-                title="设为当前角色聊天室背景"
-                @click="setRoomBackground(opened)"
+                :aria-pressed="openedIsRoomBackground"
+                :aria-label="openedIsRoomBackground ? '取消设为当前角色聊天室背景（恢复默认）' : '设为当前角色聊天室背景'"
+                :title="openedIsRoomBackground ? '已设为当前角色背景 · 点击恢复默认' : '设为当前角色聊天室背景'"
+                @click="toggleRoomBackground(opened)"
               >
                 <ArchiveIcon name="scene" />
               </button>
@@ -114,12 +116,26 @@ const dialogTitleId = useId()
 
 const props = defineProps<{ images?: CompanionChatImage[] }>()
 const setRoomBackground = inject<((image: CompanionChatImage) => void) | null>('huiyu-set-room-bg', null)
+const roomBackgroundControls = inject<{
+  isCurrent: (image: CompanionChatImage | null | undefined) => boolean
+  set: (image: CompanionChatImage) => void
+  clear: () => void
+} | null>('huiyu-room-bg-controls', null)
 const root = ref<HTMLElement>(), dialog = ref<HTMLDialogElement | null>(null)
 const dragHeader = ref<HTMLElement | null>(null), dragHandle = ref<HTMLButtonElement | null>(null)
 const modal = useFluidDialog(dialog)
 const drag = useDraggableDialog(dialog, dragHeader, dragHandle)
 const originalRegion = ref<HTMLElement>()
 const opened = shallowRef<CompanionChatImage | null>(null)
+const openedIsRoomBackground = computed(() => Boolean(opened.value && roomBackgroundControls?.isCurrent(opened.value)))
+function toggleRoomBackground(image: CompanionChatImage) {
+  if (roomBackgroundControls) {
+    if (roomBackgroundControls.isCurrent(image)) roomBackgroundControls.clear()
+    else roomBackgroundControls.set(image)
+    return
+  }
+  setRoomBackground?.(image)
+}
 const displayedImages = computed(() => [...new Map((props.images || []).map(item => [identity(item), item])).values()])
 let observer: IntersectionObserver | undefined, visible = false, activeView = true, previewRevision = 0
 const { sources, failures, thumbnailsLoading, originalUrl, originalLoading, originalError,
@@ -288,6 +304,11 @@ onBeforeUnmount(() => { activeView = false; observer?.disconnect(); visible = fa
     background: var(--bg-hover);
     color: var(--text-primary);
   }
+}
+.companion-chat-image-action.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .companion-chat-image-drag-handle:focus-visible,
 .companion-chat-image-action:focus-visible { outline: none; box-shadow: var(--focus-shadow); }

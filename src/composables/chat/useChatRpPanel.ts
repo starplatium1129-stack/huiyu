@@ -17,6 +17,7 @@ import type { useChatRoomBackground } from '@/composables/chat/useChatRoomPanels
 interface ChatRpPanelProps {
   rp: ReturnType<typeof useChatRpSettings>
   characterId: string
+  branchId?: string
   characterName: string
   provider: string
   affection?: ReturnType<typeof useCompanionAffection>
@@ -37,7 +38,7 @@ export function useChatRpPanel(props: ChatRpPanelProps, emit: ChatRpPanelEmit) {
   const noteDraft = computed(() => props.rp.getAuthorNote(props.characterId))
   const affectionScore = computed(() => Math.round(props.affection?.getScore(props.characterId) ?? 0))
   const affectionLevel = computed(() => props.affection?.getLevelInfo(props.characterId) ?? null)
-  const currentScene = computed(() => props.sceneState?.getSceneState(props.characterId) ?? { location: '', outfit: '', mood: '', updatedAt: 0 })
+  const currentScene = computed(() => props.sceneState?.getSceneState(props.characterId, props.branchId) ?? { location: '', outfit: '', mood: '', updatedAt: 0 })
 
   function onAffectionRange(event: Event) {
     if (!props.affection) return
@@ -48,7 +49,7 @@ export function useChatRpPanel(props: ChatRpPanelProps, emit: ChatRpPanelEmit) {
   }
 
   function onSceneField(field: 'location' | 'outfit', event: Event) {
-    props.sceneState?.updateSceneState(props.characterId, { [field]: (event.target as HTMLInputElement).value })
+    props.sceneState?.updateSceneState(props.characterId, { [field]: (event.target as HTMLInputElement).value }, props.branchId)
   }
 
   const presetFile = ref<HTMLInputElement>()

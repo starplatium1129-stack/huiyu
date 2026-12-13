@@ -311,6 +311,7 @@ export function useCharacterRoomSession(
   const { clearBusy, clearLabel, clearCharacterConversation, forgetSuperseded } = useChatConversationClear({
     storage, activeChar, isBusy: () => busy.value || storyBusy.value || resettingChat.value, clearDraftInput, notice: setError,
     clearAudio: mids => { voice.stop({ preserveMessageAudio: true, silent: true }); voice.clearMessages(mids) },
+    onBranchCleared: (character, activeBranch) => { workbench?.sceneState?.clearSceneState?.(character, activeBranch) },
   })
 
   const chatMutationBusy = computed(() => clearBusy.value || resettingChat.value)
@@ -363,6 +364,7 @@ export function useCharacterRoomSession(
     voiceCapabilityState,
     voiceCapabilityText,
     showVoiceRecovery,
+    refreshVoiceStatus,
     playingMid,
     isSpeaking,
     autoVoice,

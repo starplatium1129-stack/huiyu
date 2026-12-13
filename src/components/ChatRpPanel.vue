@@ -102,11 +102,14 @@
         <div v-if="roomBackground" class="rp-bg-controls">
           <template v-if="roomBackground.entry.value">
             <div class="rp-inline-row">
-              <ToggleSwitch :model-value="roomBackground.entry.value.enabled" label="启用动态房间背景" @update:model-value="roomBackground.setEnabled($event)">
+              <ToggleSwitch :model-value="roomBackground.entry.value.enabled" label="临时显示聊天室背景" @update:model-value="onToggleRoomBackground($event)">
                 显示聊天室背景图（{{ roomBackground.entry.value.image.name }}）
               </ToggleSwitch>
-              <button type="button" class="btn btn-quiet btn-sm" @click="roomBackground.clearBackground()">恢复默认背景</button>
+              <button type="button" class="btn btn-quiet btn-sm" @click="onClearRoomBackground">恢复默认背景</button>
             </div>
+            <p v-if="roomBackground.imageMissing.value" class="rp-error" role="status">
+              原背景图片已不可用或已从作品册移除，点击「恢复默认背景」即可清除记录。
+            </p>
             <StudioSlider
               class="rp-bg-opacity-slider"
               compact
@@ -116,10 +119,10 @@
               :step="0.02"
               :model-value="roomBackground.entry.value.opacity"
               :format-value="v => `${Math.round(v * 100)}%`"
-              @update:model-value="roomBackground.setOpacity($event)"
+              @update:model-value="roomBackground.setOpacity($event, characterId)"
             />
           </template>
-          <p v-else class="rp-help">提示：点击任意对话图片查看大图，在右上角点「场景」图标即可将其设为当前角色的聊天室背景。</p>
+          <p v-else class="rp-help">提示：点击任意对话图片查看大图，在右上角点「场景」图标即可将其设为当前角色的聊天室背景；已设置后可在「聊天设置」、图片预览或此处恢复默认。</p>
         </div>
       </section>
 
@@ -318,6 +321,7 @@ import type { useChatRoomBackground } from '@/composables/chat/useChatRoomPanels
 const props = defineProps<{
   rp: ReturnType<typeof useChatRpSettings>
   characterId: string
+  branchId?: string
   characterName: string
   provider: string
   affection?: ReturnType<typeof useCompanionAffection>
@@ -348,6 +352,18 @@ const noteDetails = shallowRef<HTMLDetailsElement | null>(null)
 const sceneDetails = shallowRef<HTMLDetailsElement | null>(null)
 watch([noteDetails, noteActive], ([details, active]) => { if (details && active) details.open = true })
 watch([sceneDetails, sceneConfigured], ([details, configured]) => { if (details && configured) details.open = true })
+
+async function onToggleRoomBackground(enabled: boolean) {
+  if (!props.roomBackground) return
+  const ok = await props.roomBackground.setEnabled(enabled, props.characterId)
+  if (!ok) emit('notice', '背景显示开关保存失败，已恢复上次状态，请重试。', 'warning')
+}
+
+async function onClearRoomBackground() {
+  if (!props.roomBackground) return
+  const ok = await props.roomBackground.clearBackground(props.characterId)
+  emit('notice', ok ? '已恢复当前角色默认背景（原始图片与作品已保留）。' : '恢复默认背景保存失败，请重试。', ok ? 'info' : 'warning')
+}
 </script>
 
 <style scoped>

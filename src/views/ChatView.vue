@@ -20,7 +20,7 @@
               :character-id="activeChar" :character-name="currentCharacter.name"
               @vue:mounted="focusRoomPanel" @close="closeRoomPanel" />
             <component :is="component" v-else-if="roomPanel === 'memory'" :key="`${activeChar}:${branchId}`" :items="currentMemories" :character-name="currentCharacter.name"
-              :character-id="activeChar" :branch-id="branchId" :summary-context="memorySummaryContext"
+              :character-id="activeChar" :branch-id="branchId" :summary-context="memorySummaryContext" :auto-summary-error="lastAutoSummaryError"
               @vue:mounted="focusRoomPanel" :save-memory="updateMemory" :delete-memory="deleteMemory" @close="closeRoomPanel" />
             <component :is="component" v-else-if="roomPanel === 'cards'" :active-char="activeChar" :can-edit-cards="isLocalHost"
               @vue:mounted="focusRoomPanel" @close="closeRoomPanel"
@@ -29,7 +29,7 @@
             <component :is="component" v-else-if="roomPanel === 'lorebooks'" :character-id="activeChar" :character-name="currentCharacter.name"
               @vue:mounted="focusRoomPanel" @close="closeRoomPanel"
               @notice="(message: string, kind?: 'info' | 'warning' | 'error') => setError(message, kind || 'info', 4500)" />
-            <component :is="component" v-else-if="roomPanel === 'rp'" :rp="rpSettings" :character-id="activeChar"
+            <component :is="component" v-else-if="roomPanel === 'rp'" :rp="rpSettings" :character-id="activeChar" :branch-id="branchId"
               :character-name="currentCharacter.name" :provider="chatProvider"
               :affection="affection" :scene-state="sceneState" :room-background="roomBackground"
               @vue:mounted="focusRoomPanel" @close="closeRoomPanel"
@@ -38,6 +38,9 @@
               @vue:mounted="focusRoomPanel" @close="closeRoomPanel"
               @preview-emotion="(emotion: string) => characterStageRef?.setEmotion(emotion)"
               @notice="(message: string, kind?: 'info' | 'warning' | 'error') => setError(message, kind || 'info', 4500)" />
+            <component :is="component" v-else-if="roomPanel === 'voice'" :character-id="activeChar"
+              :character-name="currentCharacter.name" :character-voice="currentCharacter.voice"
+              @vue:mounted="focusRoomPanel" @close="closeRoomPanel" @changed="onVoiceConfigChanged" />
           </template>
           <template #feedback="{ failed, retried, retry, reload }">
             <section class="room-tool-panel room-panel-loading" aria-labelledby="roomPanelLoadingTitle">
@@ -75,15 +78,34 @@
               @save="saveApiSettings" @clear-key="clearApiCredential" @save-host="saveToHost" @clear-host="clearHostConfigAndRefresh" /></AsyncPanel>
             <div class="room-settings-options">
               <ToggleSwitch v-if="supportsRoomTools(chatProvider) && isLocalHost" v-model="webSearchEnabled" label="联网检索">联网检索</ToggleSwitch>
-              <ToggleSwitch v-if="currentCharacter.voice" :model-value="autoVoice" label="自动播放语音" @update:model-value="autoVoice = $event; onAutoVoiceChange()">自动播放语音</ToggleSwitch>
-              <div v-if="currentCharacter.voice" class="room-volume"><span>音量 <small>{{ volume }}%</small></span><StudioSlider class="room-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" aria-label="播放音量" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" /></div>
+              <ToggleSwitch :model-value="autoVoice" :disabled="!currentCharacter.voice" label="自动播放角色语音" @update:model-value="autoVoice = $event; onAutoVoiceChange()">
+                自动播放角色语音{{ currentCharacter.voice ? '' : '（当前角色尚未绑定声线）' }}
+              </ToggleSwitch>
+              <div class="room-volume"><span>角色语音音量 <small>{{ volume }}%</small></span><StudioSlider class="room-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" aria-label="角色语音音量" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" /></div>
+            </div>
+            <div v-if="roomBackground.entry.value" class="room-settings-bg-card">
+              <div class="room-settings-bg-head">
+                <strong>当前角色聊天室背景</strong>
+                <span class="room-settings-bg-name">{{ roomBackground.entry.value.image.name }}</span>
+              </div>
+              <p v-if="roomBackground.imageMissing.value" class="room-settings-bg-warn" role="status">
+                原背景图文件不可用，可点击「恢复默认背景」清除记录。
+              </p>
+              <div class="room-settings-bg-actions">
+                <ToggleSwitch :model-value="roomBackground.entry.value.enabled" label="临时显示背景" @update:model-value="toggleCurrentRoomBackground($event)">
+                  显示背景图（关闭仅临时隐藏）
+                </ToggleSwitch>
+                <button class="btn btn-quiet btn-sm" type="button" @click="clearCurrentRoomBackground">恢复默认背景</button>
+              </div>
             </div>
             <p v-if="supportsRoomTools(chatProvider) && isLocalHost">联网检索由 RustXNG 提供，搜索词会发送给第三方搜索源。<a href="https://github.com/starplatium1129-stack/huiyu" target="_blank" rel="noopener noreferrer" aria-label="查看绘遇源码与许可，在新窗口打开">源码与许可</a></p>
             <div class="room-settings-voice">
-              <span>{{ voiceCapabilityText }}</span><RouterLink v-if="showVoiceRecovery" class="btn btn-ghost btn-sm" to="/control?section=control-voice" @click="closeRoomPanel">语音配置<ArchiveIcon name="chevron-down" /></RouterLink>
+              <span>角色语音输出：{{ voiceEngineSummary }} · {{ voiceCapabilityText }}</span>
+              <button v-if="isLocalHost" class="btn btn-ghost btn-sm" type="button" @click="openRoomPanel('voice')">配置引擎与声线</button>
+              <RouterLink v-if="isLocalHost" class="btn btn-quiet btn-sm" to="/control?section=control-voice" @click="closeRoomPanel">控制室高级语音</RouterLink>
               <AsyncPanel class="room-speech-popover-loader" :loader="loadSpeechPopover" label="语音输入设置" v-slot="{ component: popoverComponent }">
               <component :is="popoverComponent" v-model:open="speechSettingsOpen" label="语音输入设置" side="top" prioritize-position content-class="chat-speech-settings speech-settings-popover" @open-auto-focus="focusSpeechPopover" @close-auto-focus="returnSpeechFocus">
-                <template #trigger><button class="btn btn-ghost" type="button">语音输入设置</button></template>
+                <template #trigger><button class="btn btn-ghost btn-sm" type="button">语音输入（麦克风）</button></template>
                 <AsyncPanel v-if="speechSettingsOpen" :loader="loadSpeechInputSettings" label="语音输入设置" v-slot="{ component }"><component :is="component" :data-character="activeChar" @vue:mounted="focusSpeechSettings" @save="onSpeechSettingsSaved" @close="speechSettingsOpen = false" /></AsyncPanel>
               </component>
               </AsyncPanel>
@@ -113,7 +135,7 @@
         <div
           v-if="roomBackground.imageUrl.value"
           class="room-bg-layer"
-          :style="{ backgroundImage: `url(${roomBackground.imageUrl.value})`, '--room-bg-opacity': String(roomBackground.entry.value?.opacity ?? 0.24) }"
+          :style="{ backgroundImage: `url(&quot;${roomBackground.imageUrl.value}&quot;)`, '--room-bg-opacity': String(roomBackground.entry.value?.opacity ?? 0.24) }"
           aria-hidden="true"
         />
         <header class="conversation-head">
@@ -132,7 +154,45 @@
             </div>
           </div>
           <div class="room-chat-actions">
-            <StudioTooltip v-if="!compactHeader" content="RP 预设与参数"><button class="btn btn-ghost room-rp-trigger" type="button" aria-label="RP 预设与参数" :aria-pressed="roomPanel === 'rp' || rpActive" @click="openRoomPanel('rp')"><ArchiveIcon name="wand" /></button></StudioTooltip>
+            <AsyncPanel class="room-voice-popover-loader" :loader="loadSpeechPopover" label="角色语音输出" v-slot="{ component: popoverComponent }">
+              <component :is="popoverComponent" v-model:open="voicePopoverOpen" label="角色语音输出" side="bottom" align="end" content-class="room-voice-popover">
+                <template #trigger>
+                  <button
+                    class="btn btn-ghost room-voice-trigger"
+                    :class="{ 'is-speaking': voiceActive || isSpeaking, 'is-muted': !autoVoice || voice.availability.value.engineId === 'off' }"
+                    type="button"
+                    aria-label="角色语音输出"
+                    :title="`角色语音输出 · ${voiceEngineSummary}（${voiceCapabilityText}）`"
+                  >
+                    <ArchiveIcon :name="autoVoice && voice.availability.value.engineId !== 'off' ? 'sound' : 'mute'" />
+                  </button>
+                </template>
+                <div class="room-voice-quick">
+                  <header class="room-voice-quick-head">
+                    <strong>角色语音输出</strong>
+                    <span class="room-voice-status-badge" :data-state="voiceCapabilityState">{{ voiceCapabilityText }}</span>
+                  </header>
+                  <p class="room-voice-quick-meta">
+                    <span>引擎：{{ voiceEngineSummary }}</span>
+                    <span>声线：{{ currentVoiceLabel }}</span>
+                  </p>
+                  <ToggleSwitch :model-value="autoVoice" :disabled="!currentCharacter.voice" label="自动播放角色语音" @update:model-value="autoVoice = $event; onAutoVoiceChange()">
+                    自动播放角色语音
+                  </ToggleSwitch>
+                  <div class="room-voice-quick-volume">
+                    <span>音量 <small>{{ volume }}%</small></span>
+                    <StudioSlider compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" aria-label="角色语音音量" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" />
+                  </div>
+                  <div class="room-voice-quick-actions">
+                    <button v-if="voiceActive || isSpeaking" class="btn btn-ghost btn-sm" type="button" @click="voice.stop({ preserveMessageAudio: true })">停止播放</button>
+                    <button v-else class="btn btn-quiet btn-sm" type="button" @click="refreshVoiceStatus()">刷新状态</button>
+                    <button v-if="isLocalHost" class="btn btn-primary btn-sm" type="button" @click="voicePopoverOpen = false; openRoomPanel('voice')">引擎与声线</button>
+                    <RouterLink v-if="isLocalHost" class="btn btn-quiet btn-sm" to="/control?section=control-voice" @click="voicePopoverOpen = false">高级配置</RouterLink>
+                  </div>
+                </div>
+              </component>
+            </AsyncPanel>
+            <StudioTooltip v-if="!compactHeader" content="RP 预设与参数"><button class="btn btn-ghost room-rp-trigger" type="button" aria-label="RP 预设与参数" :aria-pressed="roomPanel === 'rp'" :data-rp-active="rpActive || undefined" @click="openRoomPanel('rp')"><ArchiveIcon name="wand" /></button></StudioTooltip>
             <StudioTooltip :content="immersive ? '展开对话' : '专注陪伴'"><button class="btn btn-ghost" type="button" :aria-label="immersive ? '展开对话' : '专注陪伴'" :aria-pressed="immersive" @click="toggleImmersive"><ArchiveIcon :name="immersive ? 'chat' : 'moon'" /></button></StudioTooltip>
             <StudioTooltip v-if="!compactHeader" :content="clearLabel"><button class="btn btn-ghost" type="button" :aria-label="clearLabel" :aria-busy="clearBusy" :disabled="busy || storyBusy || chatMutationBusy" @click="clearCharacterConversation"><ArchiveIcon name="broom" /></button></StudioTooltip>
             <StudioTooltip v-if="isLocalHost && !compactHeader" content="回放 / 成册">
@@ -332,7 +392,7 @@ const sceneState = useChatSceneState()
 
 const {
   chatListRef, characterStageRef, activeChar, busy, voiceActive, voiceStatusText,
-  chatError, chatErrorKind, chatErrorCode, voiceCapabilityText, showVoiceRecovery,
+  chatError, chatErrorKind, chatErrorCode, voiceCapabilityState, voiceCapabilityText, refreshVoiceStatus,
   playingMid, isSpeaking, autoVoice, volume, preparingRoom, storage,
   branchId, storyBranches, storyBusy, handleStoryAction, canRegenerateMessage,
   ollamaOnline, localStatusText, checkingChatStatus, refreshChatStatus,
@@ -364,9 +424,10 @@ const {
   },
 )
 
-const currentSceneState = computed(() => sceneState.getSceneState(activeChar.value))
+const currentSceneState = computed(() => sceneState.getSceneState(activeChar.value, branchId.value))
 const {
   memorySummaryContext,
+  lastAutoSummaryError,
   maybeAutoSummarize,
   illustratingMid,
   illustrateStatus,
@@ -375,7 +436,7 @@ const {
 } = useChatAutoSummary({
   activeChar, branchId, chatProvider, busy, storyBusy, isLocalHost, storage, rpSettings,
   currentCharacter, currentMessages, currentSceneState, useHostConfig, currentModel,
-  apiBaseUrl, apiModel, apiKey,
+  apiBaseUrl, apiModel, apiKey, strataProfile,
   chatGptSelectedModel: chatGpt.selectedModel,
   chatGptClientId: chatGpt.activeClientId,
   userProfile,
@@ -423,9 +484,46 @@ function openStoryReplay() {
   storyReplayOpen.value = true
 }
 watch([activeChar, branchId], () => { storyReplayOpen.value = false })
+const voicePopoverOpen = ref(false)
+const voiceEngineSummary = computed(() => {
+  const id = voice.availability.value.engineId
+  if (id === 'off') return '已关闭'
+  if (id === 'system') return '系统朗读'
+  if (id === 'openai-tts') return '云端语音接口'
+  if (id === 'gpt-sovits-native') return 'GPT-SoVITS 本机'
+  if (id === 'gpt-sovits') return 'GPT-SoVITS'
+  if (id === 'voxcpm2') return 'VoxCPM2'
+  return voice.availability.value.engine || '未检测'
+})
+const currentVoiceLabel = computed(() => {
+  const voiceId = currentCharacter.value.voice
+  if (!voiceId) return '未绑定声线'
+  return voice.availability.value.voiceLabels?.[voiceId] || `${currentCharacter.value.name}（${voiceId}）`
+})
+function onVoiceConfigChanged() {
+  void refreshVoiceStatus()
+}
+
+async function applyCurrentRoomBackground(image: CompanionChatImage, successText = '已设为当前角色聊天室背景，可在「聊天设置」或图片预览随时恢复默认。') {
+  const ok = await roomBackground.setBackground(image, activeChar.value)
+  setError(ok ? successText : '聊天室背景保存失败，请检查存储后重试。', ok ? 'info' : 'warning', ok ? 3500 : 6000)
+}
+async function toggleCurrentRoomBackground(enabled: boolean) {
+  const ok = await roomBackground.setEnabled(enabled, activeChar.value)
+  if (!ok) setError('背景显示状态保存失败，已恢复上次设置。', 'warning', 5000)
+}
+async function clearCurrentRoomBackground() {
+  const ok = await roomBackground.clearBackground(activeChar.value)
+  setError(ok ? '已恢复当前角色默认背景（原始图片与作品已保留）。' : '恢复默认背景保存失败，请重试。', ok ? 'info' : 'warning', ok ? 3000 : 6000)
+}
+
 provide('huiyu-set-room-bg', (image: CompanionChatImage) => {
-  roomBackground.setBackground(image)
-  setError('已设为当前角色聊天室背景。', 'info', 2500)
+  void applyCurrentRoomBackground(image)
+})
+provide('huiyu-room-bg-controls', {
+  isCurrent: (image: CompanionChatImage | null | undefined) => roomBackground.isCurrentBackground(image, activeChar.value),
+  set: (image: CompanionChatImage) => { void applyCurrentRoomBackground(image) },
+  clear: () => { void clearCurrentRoomBackground() },
 })
 
 const studioHandoff = ref<StudioRoomHandoff | null>(null)
@@ -442,8 +540,7 @@ function clearStudioHandoff() {
 function applyStudioHandoffBackground() {
   const item = studioHandoff.value
   if (!item) return
-  roomBackground.setBackground(item.image)
-  setError('已将画室新作设为当前房间背景。', 'info', 2500)
+  void applyCurrentRoomBackground(item.image, '已将画室新作设为当前角色背景，可在「聊天设置」随时恢复默认。')
 }
 async function resolveStudioHandoffThumb(item: StudioRoomHandoff) {
   const id = item.image.imageId || (/^(?:image-|img_|task-)/.test(item.image.path) ? item.image.path : '')

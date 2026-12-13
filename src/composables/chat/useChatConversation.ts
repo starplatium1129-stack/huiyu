@@ -8,6 +8,8 @@ import { chatProfile } from '@/storage/chatProfile'
 import { chatResetRevision } from '@/storage/chatMaintenance'
 import { withChatTurn, createChatDraftPersistence } from './chatWindowHelpers'
 import { confirmAction } from '@/composables/useConfirm'
+import { clearStorySummary } from '@/utils/chatStorySummary'
+import { clearStoredChatSceneState } from '@/utils/chatSceneState'
 import { CHAT_RESET_KEY } from '@/utils/storageKeys'
 import type { ChatMessage } from './chatStorageState'
 import type { useChatStorage } from './useChatStorage'
@@ -317,7 +319,13 @@ export function useChatConversation(options: ChatConversationOptions) {
         sendOptions.imageAuthority, controller)
       toolContext.readImage = sourceImage?.read
       checkCurrent()
-      const memories = options.recallMemories(turn.characterId, text)
+      const recentContext = turn.messages
+        .slice(Math.max(0, turn.messages.length - 4), Math.max(0, turn.messages.length - 1))
+        .map(m => typeof m.content === 'string' ? m.content.trim().slice(0, 160) : '')
+        .filter(Boolean)
+        .join('\n')
+      const recallQuery = recentContext ? `${text}\n${recentContext}` : text
+      const memories = options.recallMemories(turn.characterId, recallQuery)
       if (memories.length) turn.assistant.recalledMemories = [...memories]
       else delete turn.assistant.recalledMemories
       const [runtime, executor] = await abortableTask(
@@ -331,7 +339,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         if (!speechState.separateSpeech) options.voice.append(delta)
       },
         (emotion, explicit) => {
-          if (explicit) options.voice.setTurnEmotion(emotion, true)
+          options.voice.setTurnEmotion(emotion, Boolean(explicit))
           if (canPresent()) options.onStreamEmotion?.(emotion)
         },
         turn.continuePrefix || '')
@@ -488,7 +496,7 @@ export function useChatConversation(options: ChatConversationOptions) {
             ...(statusUpdate.location ? { location: statusUpdate.location } : {}),
             ...(statusUpdate.outfit ? { outfit: statusUpdate.outfit } : {}),
             ...(statusUpdate.mood ? { mood: statusUpdate.mood } : {}),
-          })
+          }, turn.branch)
         }
         if (statusUpdate?.mood && canPresent()) {
           options.onStreamEmotion?.(statusUpdate.mood)
@@ -535,7 +543,7 @@ export function useChatConversation(options: ChatConversationOptions) {
           streamingMid.value = ''
           releaseTurn(ticket, failed)
           options.setBusy(false)
-          if (turnCompleted && !disposed && !turn.restricted && sameChatTurnOwner(ticket.owner, ownerFor(options.activeChar.value))) {
+          if (turnCompleted && !disposed && sameChatTurnOwner(ticket.owner, ownerFor(options.activeChar.value))) {
             options.onTurnCompleted?.(turn.characterId, turn.branch)
           }
           if (!disposed && options.nearBottom()) options.scrollBottom()
@@ -591,6 +599,7 @@ export function useChatConversationClear(options: {
   isBusy: () => boolean
   clearDraftInput: () => void
   clearAudio: (mids: string[]) => void
+  onBranchCleared?: (character: string, branch: string) => void
   notice: (message: string, kind?: string, timeout?: number) => void
 }) {
   const { storage, activeChar } = options
@@ -647,6 +656,11 @@ export function useChatConversationClear(options: {
           options.clearDraftInput()
           storage.setDraft(character, '')
           options.clearAudio(mids)
+          try {
+            clearStorySummary(character, branch)
+            clearStoredChatSceneState(character, branch)
+            options.onBranchCleared?.(character, branch)
+          } catch { /* Secondary branch metadata cleanup cannot roll back a committed clear. */ }
         }
         await chatProfile.flush()
         if (pending.get(id) !== intent) return

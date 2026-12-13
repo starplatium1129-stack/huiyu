@@ -149,8 +149,9 @@ export interface ChatConversationOptions extends ChatConnectionOptions {
     addScore: (character: string, delta: number) => number
   }
   sceneState?: {
-    getSceneState: (character: string) => { location: string; outfit: string; mood: string }
-    updateSceneState: (character: string, patch: { location?: string; outfit?: string; mood?: string }) => void
+    getSceneState: (character: string, branchId?: string) => { location: string; outfit: string; mood: string }
+    updateSceneState: (character: string, patch: { location?: string; outfit?: string; mood?: string }, branchId?: string) => void
+    clearSceneState?: (character: string, branchId?: string) => void
     extractStatusUpdate?: (replyText: string, currentScore?: number) => {
       affectionDelta?: number
       mood?: string
@@ -266,7 +267,7 @@ export async function streamChatAttempt(params: {
         return { score, level: level.level, title: level.title, description: level.description }
       })()
     : undefined
-  const sceneInfo = options.sceneState?.getSceneState(turn.characterId)
+  const sceneInfo = options.sceneState?.getSceneState(turn.characterId, turn.branch)
   const extraPayload = options.getExtraPayload ? await options.getExtraPayload(turn.characterId, turn.branch) : undefined
 
   checkCurrent()
@@ -389,8 +390,10 @@ export async function streamChatAttempt(params: {
         if (!script || (!speechFirst && !turn.assistant.content.slice(roundTextStart).trim())) return
         if (speechFirst) {
           const unvoiced = turn.assistant.content.slice(speechState.spokenThrough)
-          if (unvoiced.trim()) {
-            options.voice.append(unvoiced)
+            .replace(/\[(?:mood|emotion)\s*[:=][^\]\r\n]*(?:\]|(?=\r?\n|$))/gi, '')
+            .replace(/[\s…—\-·,.，。！？!?]/g, '')
+          if (unvoiced.length >= 4 && !streamedSpeech) {
+            options.voice.append(turn.assistant.content.slice(speechState.spokenThrough))
             options.voice.finishTurn()
           }
         }
@@ -625,9 +628,9 @@ export function handleChatTurnError(params: {
     if (index >= 0) history.splice(index, 1)
   }
   if (aborted) {
+    options.voice.stop({ preserveMessageAudio: true, silent: true })
     if (watchdog.idleTimedOut) {
       // 超时中断：与用户主动停止不同，按失败处理并给出可理解的提示。
-      options.voice.stop({ preserveMessageAudio: true, silent: true })
       const prefix = fallbackState.triedModels > 1 ? `已尝试 ${fallbackState.triedModels} 个可用模型，均响应超时：` : ''
       if (canPresent()) options.onError(watchdog.sawFirstEvent
         ? `${prefix}对话长时间无响应，已中断，请重试。`

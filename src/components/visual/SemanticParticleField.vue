@@ -142,7 +142,7 @@ function updatePreference(preference: Ref<boolean>, value: boolean, rebuild: boo
 
 function syncEffectsPreference(rebuild = true) {
   const { fluidEffects, reducedGlass, themeStyle } = document.documentElement.dataset
-  updatePreference(lowEffects, fluidEffects === 'low' || (reducedGlass === 'true' && themeStyle !== 'terraria'), rebuild)
+  updatePreference(lowEffects, fluidEffects === 'low' || (reducedGlass === 'true' && (!themeStyle || themeStyle === 'atelier')), rebuild)
 }
 
 function onMotionPreference() { updatePreference(reduceMotion, prefersReducedMotion(), true) }

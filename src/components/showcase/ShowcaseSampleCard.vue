@@ -1,7 +1,7 @@
 <template>
   <article class="sample" :class="{ 'sample-r18': entry.rating === 'R18' }" :style="cardStyle" :data-rating="entry.rating" :data-sample-id="entry.id"
     data-reveal :data-reveal-key="`sample:${entry.id}`">
-    <ShowcasePreviewSource :src="src" :full-src="fullSrc" v-slot="{ image, loaded, failed: broken, preview, previewReady }" @load="measureImage">
+    <ShowcasePreviewSource :src="src" :full-src="fullSrc" responsive-landscape v-slot="{ image, loaded, failed: broken, preview, previewReady }" @load="measureImage">
     <button class="sample-visual tw:block tw:w-full tw:p-0 tw:text-left tw:relative tw:overflow-hidden" type="button"
       :style="imageStyle"
       :aria-label="`${broken || !image.src ? '预览暂未连接，' : ''}查看 ${entry.title} 大图`" @click="emit('open', entry.id)">

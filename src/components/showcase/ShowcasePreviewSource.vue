@@ -170,7 +170,7 @@ function useShowcaseCardPreview(thumbnail: MaybeRefOrGetter<string>, original: M
     const required = pixels * 1.06 // Keep room for the card's hover zoom.
     if (required <= image.naturalWidth) return 0
     if (required <= 256) return 256
-    // Only the scene explorer spreads landscape cards across a whole row.
+    // Ratio-weighted browse rows opt in via responsiveLandscape so wide cards get sharp previews.
     // Hover alone should not promote an ordinary card to a larger tier.
     if (!responsiveLandscape() || ratio <= 1 || pixels <= CARD_WIDTH) return CARD_WIDTH
     return Math.min(MAX_PREVIEW_WIDTH, Math.ceil(required / CARD_WIDTH) * CARD_WIDTH)

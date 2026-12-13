@@ -74,22 +74,36 @@ impl JapaneseVoice {
                 continue;
             }
             if self.reading && !self.oversized && self.buffer.len() <= MAX_CHARS * 4 + CLOSE.len() {
-                // Admit just the first complete sentence while the model writes
-                // the rest of the block. Keep the entire buffer for the transcript.
-                if speak && self.speech.is_empty() && self.emitted_prefix == 0
-                    && let Some((i, mark)) = self.buffer.char_indices().find(|(_, c)| matches!(c, '。' | '！' | '？' | '!' | '?'))
-                {
-                    let end = i + mark.len_utf8();
-                    let sentence = self.buffer[..end].trim();
-                    if (8..=56).contains(&sentence.encode_utf16().count())
-                        && sentence.chars().any(crate::voice::is_kana)
-                        && !sentence.contains('[')
-                    {
-                        if !display.is_empty() {
-                            events.push_back(Event::Token { content: std::mem::take(&mut display) });
+                // Stream each complete Japanese sentence as soon as its ending punctuation arrives
+                // so first playback and subsequent paragraphs overlap with text generation.
+                if speak {
+                    loop {
+                        let unread = &self.buffer[self.emitted_prefix..];
+                        let Some((i, mark)) = unread
+                            .char_indices()
+                            .find(|(_, c)| matches!(c, '。' | '！' | '？' | '!' | '?'))
+                        else {
+                            break;
+                        };
+                        let end = self.emitted_prefix + i + mark.len_utf8();
+                        let sentence = self.buffer[self.emitted_prefix..end].trim();
+                        let len = sentence.encode_utf16().count();
+                        if (4..=56).contains(&len)
+                            && sentence.chars().any(crate::voice::is_kana)
+                            && !sentence.contains('[')
+                        {
+                            if !display.is_empty() {
+                                events.push_back(Event::Token {
+                                    content: std::mem::take(&mut display),
+                                });
+                            }
+                            events.push_back(Event::JapaneseSpeechChunk {
+                                content: sentence.to_owned(),
+                            });
+                            self.emitted_prefix = end;
+                        } else {
+                            break;
                         }
-                        events.push_back(Event::JapaneseSpeechChunk { content: sentence.to_owned() });
-                        self.emitted_prefix = end;
                     }
                 }
                 break;
@@ -128,8 +142,24 @@ impl JapaneseVoice {
         true
     }
 
-    pub(super) fn finish(self, events: &mut VecDeque<Event>) {
-        if !self.reading && !self.buffer.is_empty() {
+    pub(super) fn finish(mut self, events: &mut VecDeque<Event>) {
+        if self.reading {
+            let full = self.buffer.trim().to_owned();
+            let remainder = self
+                .buffer
+                .get(self.emitted_prefix..)
+                .map(str::trim)
+                .unwrap_or("")
+                .to_owned();
+            if !self.oversized && !full.is_empty() && Self::record_speech(&mut self.speech, &full) {
+                if !remainder.is_empty() {
+                    events.push_back(Event::JapaneseSpeechChunk { content: remainder });
+                }
+            } else if !remainder.is_empty() && !remainder.contains("[[") {
+                // Model forgot to close the block and emitted regular prose instead; avoid dropping it silently.
+                events.push_back(Event::Token { content: remainder });
+            }
+        } else if !self.buffer.is_empty() {
             events.push_back(Event::Token {
                 content: self.buffer,
             });

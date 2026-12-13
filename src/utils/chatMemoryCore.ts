@@ -163,15 +163,21 @@ export function removeChatFact(state: ChatMemoryState, character: ChatMemoryChar
 
 const recallConcepts = [
   ['生日', '生辰', 'birthday', '出生日期'],
-  ['喜欢', '喜爱', '爱好', '偏好', '最爱', 'favorite', 'favourite', 'hobby'],
+  ['喜欢吃', '最爱吃', '爱喝', '爱好', '偏好', 'favorite', 'favourite', 'hobby'],
   ['讨厌', '不喜欢', '厌恶', 'dislike', 'hate'],
   ['工作', '职业', '上班', 'job', 'career'],
   ['住址', '居住', '住在', '家乡', 'address', 'hometown'],
   ['过敏', '忌口', '不能吃', 'allergy', 'allergic'],
   ['称呼', '名字', '姓名', '叫我', 'name', 'nickname'],
-  ['约定', '承诺', '答应', 'promise'],
+  ['约定', '承诺', '答应', '说好', 'promise'],
 ] as const
-const recallStopWords = new Set(['什么', '怎么', '知道', '记得', '可以', '这个', '那个', '我们', '你们', '的是', '我的', '你的', 'the', 'and', 'you', 'what', 'that'])
+const recallStopWords = new Set([
+  '什么', '怎么', '知道', '记得', '可以', '这个', '那个', '我们', '你们', '的是', '我的', '你的',
+  '今天', '明天', '昨天', '现在', '刚才', '一下', '一点', '有点', '还是', '就是', '感觉', '觉得',
+  '其实', '真的', '已经', '如果', '因为', '所以', '不是', '没有', '不要', '一直', '一起', '这里',
+  '那里', '这样', '那样', '时候', '事情', '然后', '但是', '不过', '或者', '而且', '虽然', '应该',
+  '可能', '好像', '哈哈', '嗯嗯', '好的', '行吧', '没事', '算了', 'the', 'and', 'you', 'what', 'that',
+])
 const recallSegmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' })
 
 function recallTerms(value: string): Set<string> {
@@ -193,22 +199,37 @@ function recallTerms(value: string): Set<string> {
 interface RecalledChatFact { item: ChatMemoryItem; matched: string[]; score: number }
 
 function rankChatFacts(state: ChatMemoryState, character: string, query: string): RecalledChatFact[] {
-  const queryTerms = recallTerms(query)
+  const normalizedQuery = query.normalize('NFKC').toLocaleLowerCase().trim()
+  if (!normalizedQuery) return []
+  const queryTerms = recallTerms(normalizedQuery)
+  if (!queryTerms.size) return []
   const latest = new Map<string, ChatMemoryItem>()
   for (const item of state.byCharacter[character] || []) {
     const key = item.topic?.normalize('NFKC').trim().toLocaleLowerCase() || item.id
     const previous = latest.get(key)
     if (!previous || item.updatedAt > previous.updatedAt || item.updatedAt === previous.updatedAt && item.id > previous.id) latest.set(key, item)
   }
-  const candidates = [...latest.values()].map(item => ({ item, terms: recallTerms(`${item.topic || ''} ${item.text}`) }))
+  const candidates = [...latest.values()].map(item => ({
+    item,
+    topic: item.topic?.normalize('NFKC').trim().toLocaleLowerCase() || '',
+    terms: recallTerms(`${item.topic || ''} ${item.text}`),
+  }))
   const frequency = new Map<string, number>()
   candidates.forEach(candidate => candidate.terms.forEach(term => frequency.set(term, (frequency.get(term) || 0) + 1)))
   return candidates.map(candidate => {
     const matched = [...queryTerms].filter(term => candidate.terms.has(term))
-    const score = matched.reduce((sum, term) => sum + Math.log(1 + candidates.length / (frequency.get(term) || 1)), 0)
-      / Math.sqrt(Math.max(1, candidate.terms.size))
-    return { item: candidate.item, matched, score }
-  }).filter(candidate => candidate.matched.length)
+    const lexicalHits = matched.filter(term => !term.startsWith('concept:'))
+    const topicHit = Boolean(candidate.topic && candidate.topic.length >= 2 && normalizedQuery.includes(candidate.topic))
+    const rawScore = matched.reduce((sum, term) => {
+      const weight = term.startsWith('concept:') ? 0.85 : 1
+      return sum + weight * Math.log(1 + candidates.length / (frequency.get(term) || 1))
+    }, 0) / Math.sqrt(Math.max(1, candidate.terms.size))
+    const score = rawScore + (topicHit ? 0.6 : 0)
+    return { item: candidate.item, matched, score, lexicalHits: lexicalHits.length, topicHit }
+  }).filter(candidate => candidate.topicHit
+    || (candidate.matched.length >= 2 && candidate.score >= 0.28)
+    || (candidate.lexicalHits >= 1 && candidate.score >= 0.42))
+    .map(({ item, matched, score }) => ({ item, matched, score }))
     .sort((a, b) => b.score - a.score || b.item.updatedAt - a.item.updatedAt || a.item.id.localeCompare(b.item.id))
 }
 

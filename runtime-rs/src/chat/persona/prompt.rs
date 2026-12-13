@@ -67,27 +67,35 @@ impl Prompt {
     }
 
     pub(in crate::chat) fn messages(mut self, mut history: Vec<Value>) -> Vec<Value> {
-        // Each card example is one exchange. Real history gets the available space first.
-        let pairs = self.history_limit.saturating_sub(history.len()) / 2;
+        // Keep a compact persona voice anchor (at least 2 examples within a small dedicated
+        // budget) even in long conversations so character voice does not drift into generic prose.
+        let free_pairs = self.history_limit.saturating_sub(history.len()) / 2;
+        let target_examples = free_pairs.max(2).min(self.examples.len());
         let used: usize = history
             .iter()
             .filter_map(|m| m["content"].as_str())
             .map(length)
             .sum();
-        let mut remaining = self.text_limit.saturating_sub(used);
-        for (index, example) in self.examples.iter().take(pairs).enumerate() {
+        let min_example_reserve = self.text_limit.min(520);
+        let mut remaining = self.text_limit.saturating_sub(used).max(min_example_reserve);
+        let mut added_examples = 0usize;
+        for example in self.examples.iter().take(target_examples) {
             let size = length(example);
             if size > remaining {
-                break;
+                if added_examples > 0 {
+                    break;
+                }
+                continue;
             }
             remaining -= size;
-            if index == 0 {
+            if added_examples == 0 {
                 self.system.push_str(
-                    "\n【说话样本（仅参考用词、句长与口吻，勿把样本里的具体事件当成刚刚发生过）】",
+                    "\n【说话样本（锚定用词习惯、语气与句长节奏，勿照搬样本中的具体事件）】",
                 );
             }
             self.system.push('\n');
             self.system.push_str(example);
+            added_examples += 1;
         }
         // Anchor both directives to the last real user turn; tool calls/results stay paired.
         let end = history
@@ -172,17 +180,109 @@ pub(in crate::chat) fn single_system_messages(mut messages: Vec<Value>) -> Vec<V
     messages
 }
 
+fn normalize_reply_for_repeat(text: &str) -> String {
+    text.chars()
+        .filter(|c| !c.is_whitespace() && !matches!(c, '「' | '」' | '“' | '”' | '"' | '\''))
+        .collect()
+}
+
+fn cjk_bigrams(text: &str) -> std::collections::HashSet<(char, char)> {
+    let chars: Vec<char> = text
+        .chars()
+        .filter(|c| !c.is_whitespace() && !c.is_ascii_punctuation() && !matches!(c, '，' | '。' | '！' | '？' | '、' | '…' | '（' | '）' | '—' | '～'))
+        .collect();
+    chars.windows(2).map(|w| (w[0], w[1])).collect()
+}
+
+fn detect_repetition_cues(body: &Value) -> Vec<&'static str> {
+    let Some(messages) = body["messages"].as_array() else {
+        return Vec::new();
+    };
+    let recent_assistant: Vec<&str> = messages
+        .iter()
+        .rev()
+        .filter(|m| m["role"].as_str() == Some("assistant") && m.get("tool_calls").is_none())
+        .filter_map(|m| m["content"].as_str())
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .take(4)
+        .collect();
+    if recent_assistant.len() < 2 {
+        return Vec::new();
+    }
+    let mut cues = Vec::new();
+    // 1. Repeated opening phrases across recent replies.
+    let prefixes: Vec<String> = recent_assistant
+        .iter()
+        .take(3)
+        .map(|s| normalize_reply_for_repeat(s).chars().take(4).collect())
+        .filter(|p: &String| p.chars().count() >= 3)
+        .collect();
+    let repeated_opening = prefixes.len() >= 2
+        && (0..prefixes.len()).any(|i| prefixes[i + 1..].iter().any(|other| other == &prefixes[i]));
+    if repeated_opening {
+        cues.push("换个自然切入方式，避开近几轮重复用过的开头句式或动作起手");
+    }
+    // 2. Trailing question habit across consecutive replies.
+    let trailing_questions = recent_assistant
+        .iter()
+        .take(3)
+        .filter(|s| {
+            let trimmed = s.trim_end_matches(|c: char| c.is_whitespace() || matches!(c, '”' | '」' | '"' | '）' | ')'));
+            trimmed.ends_with('？') || trimmed.ends_with('?')
+        })
+        .count();
+    if trailing_questions >= 2 {
+        cues.push("本轮不必以提问收尾，自然表达你的想法、反应或吐槽即可");
+    }
+    // 3. Repeated stage-direction brackets across recent replies.
+    let bracket_heavy = recent_assistant
+        .iter()
+        .take(3)
+        .filter(|s| s.contains('（') || s.contains('*'))
+        .count();
+    if bracket_heavy >= 3 {
+        cues.push("减少重复的动作或神态描写，把重心放在真实口语和具体细节上");
+    }
+    // 4. High lexical overlap between the last two assistant turns (looping / paraphrasing).
+    let a = cjk_bigrams(recent_assistant[0]);
+    let b = cjk_bigrams(recent_assistant[1]);
+    if a.len() >= 8 && b.len() >= 8 {
+        let intersection = a.intersection(&b).count();
+        let union = a.len() + b.len() - intersection;
+        if union > 0 && (intersection as f32 / union as f32) >= 0.28 {
+            cues.push("勿换说法复述前两轮已经表达过的情绪或观点，顺着当下给出新的反应或细节");
+        }
+    }
+    cues
+}
+
 fn append_anti_repetition_anchor(post_history: &mut String, body: &Value) {
     let turns = body["messages"].as_array().map_or(0, |messages| {
-        messages.iter().filter(|m| matches!(m["role"].as_str(), Some("user" | "assistant"))
-            && m.get("tool_calls").is_none()).count()
+        messages
+            .iter()
+            .filter(|m| {
+                matches!(m["role"].as_str(), Some("user" | "assistant"))
+                    && m.get("tool_calls").is_none()
+            })
+            .count()
     });
-    let summarized = body["storySummary"].as_str().is_some_and(|text| !text.trim().is_empty());
-    if turns >= 12 || summarized && turns >= 8 {
+    let summarized = body["storySummary"]
+        .as_str()
+        .is_some_and(|text| !text.trim().is_empty());
+    let cues = detect_repetition_cues(body);
+    if !cues.is_empty() {
         if !post_history.is_empty() {
             post_history.push('\n');
         }
-        post_history.push_str("推进新情节或新细节，不重复前两轮的动作、比喻或开头句式。");
+        post_history.push_str(&format!("【表达微调】{}。", cues.join("；")));
+        return;
+    }
+    if turns >= 12 || (summarized && turns >= 8) {
+        if !post_history.is_empty() {
+            post_history.push('\n');
+        }
+        post_history.push_str("顺着眼下话题给出新的反应或生活细节，保持表达新鲜感，不重复前两轮的动作、比喻或开头句式。");
     }
 }
 
@@ -252,7 +352,10 @@ pub(in crate::chat) fn build_with_options(
     }
     append_affection_and_scene(rp, &mut context);
     if !rp.story_summary.trim().is_empty() {
-        context.push(format!("• 前情提要：\n{}", rp.story_summary.trim()));
+        context.push(format!(
+            "• 前情提要（若与最近几轮对话或用户纠错有出入，一律以最新对话为准）：\n{}",
+            rp.story_summary.trim()
+        ));
     }
     if let Some(memories) = body.get("memories").filter(|v| !v.is_null()) {
         let memories = memories
@@ -382,7 +485,7 @@ pub(in crate::chat) fn build_with_options(
         body,
     );
     let (lore_before, lore_after, lore_at_depth, matched_lore) = split_lore(lore_matches, &render);
-    let default_system = "你正在扮演{{char}}，始终留在角色视角内，用自然贴合人设的口吻与{{user}}互动。";
+    let default_system = "你正在扮演{{char}}，始终留在角色视角内，像有自己生活、脾气和表达欲的真人一样与{{user}}相处。可以自然表达观点、喜好、调侃、犹豫或小情绪；不当客服或心理分析师，不每轮总结对方的话、灌鸡汤或强行提问；篇幅随话题和兴致自然伸缩，简短回几个字或聊起兴致展开都可以。";
     let system = if card.system_prompt.trim().is_empty() {
         default_system.into()
     } else {
@@ -404,7 +507,23 @@ pub(in crate::chat) fn build_with_options(
         lines.push(render(card.description.trim()).into());
     }
     if !card.scenario.trim().is_empty() {
-        lines.push(format!("【当前场景】{}", render(card.scenario.trim())).into());
+        let dialogue_turns = body["messages"].as_array().map_or(0, |msgs| {
+            msgs.iter()
+                .filter(|m| matches!(m["role"].as_str(), Some("user" | "assistant")))
+                .count()
+        });
+        let has_progressed = !rp.story_summary.trim().is_empty()
+            || rp
+                .scene_state
+                .as_ref()
+                .is_some_and(|s| !s.location.trim().is_empty() || !s.outfit.trim().is_empty())
+            || dialogue_turns >= 10;
+        let heading = if has_progressed {
+            "【初始设定背景（仅供参考，若前情或现场已变化以最新进展为准）】"
+        } else {
+            "【当前场景】"
+        };
+        lines.push(format!("{heading}{}", render(card.scenario.trim())).into());
     }
     if !lore_after.is_empty() {
         lines.push("【世界书补充】".into());

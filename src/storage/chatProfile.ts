@@ -4,7 +4,7 @@ import {
 } from '../platform/web/profileStorage.ts'
 import {
   CHAT_MEMORY_KEY, CHAT_ARCHIVE_CHANGED_KEY, CHAT_DRAFT_PREFIX, CHAT_VOLUME_KEY,
-  CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY, RETIRED_COMPANION_CHAT_KEY, assertChatVersion,
+  CHAT_ROOM_BG_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY, RETIRED_COMPANION_CHAT_KEY, assertChatVersion,
 } from '../utils/storageKeys.ts'
 import { CHAT_ARCHIVE_KEY } from '../utils/chatArchive'
 import { STORAGE_KEY, STORAGE_VERSION } from '../config/characters'
@@ -18,6 +18,7 @@ export const chatProfile = {
   confirmMemory: () => confirmProfileKeys([CHAT_MEMORY_KEY]),
   onRolePlay: (listener: () => void) => subscribeProfileKey(CHAT_RP_SETTINGS_KEY, listener),
   onScenes: (listener: () => void) => subscribeProfileKey(CHAT_SCENE_STATE_KEY, listener),
+  onRoomBackground: (listener: () => void) => subscribeProfileKey(CHAT_ROOM_BG_KEY, listener),
   onArchive: (listener: () => void) => subscribeProfileKey(CHAT_ARCHIVE_KEY, listener),
   onLegacyArchive: (listener: () => void) => subscribeProfileKey(CHAT_ARCHIVE_CHANGED_KEY, listener),
   legacyModel: () => localStorage.getItem('aics_chat_model') || '',

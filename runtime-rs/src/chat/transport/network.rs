@@ -2,10 +2,7 @@ use super::{
     Result,
     errors::{forbidden, unavailable},
 };
-use std::{
-    env,
-    net::{IpAddr, Ipv6Addr, SocketAddr},
-};
+use std::net::{IpAddr, Ipv6Addr, SocketAddr};
 use url::Url;
 
 pub(in crate::chat) fn public_ip(ip: IpAddr) -> bool {
@@ -71,72 +68,4 @@ pub(super) async fn public_address(target: &Url) -> Result<SocketAddr> {
         return Err(forbidden());
     }
     Ok(addresses[0])
-}
-
-fn no_proxy(host: &str, value: &str) -> bool {
-    if ["localhost", "127.0.0.1", "::1", "[::1]"].contains(&host) {
-        return true;
-    }
-    let mut lower_host = None;
-    value
-        .split(',')
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-        .any(|entry| {
-            if entry == "*" {
-                return true;
-            }
-            let mut item = entry.to_lowercase();
-            if item.contains("://") {
-                item = Url::parse(&item)
-                    .ok()
-                    .and_then(|v| v.host_str().map(str::to_owned))
-                    .unwrap_or_default();
-            }
-            let item = item.trim_start_matches("*.").trim_start_matches('.');
-            let item = if !item.contains(']') {
-                item.rsplit_once(':').map_or(item, |(without, _)| without)
-            } else {
-                item
-            };
-            !item.is_empty()
-                && (host.eq_ignore_ascii_case(item)
-                    || lower_host
-                        .get_or_insert_with(|| host.to_lowercase())
-                        .strip_suffix(item)
-                        .is_some_and(|prefix| prefix.ends_with('.')))
-        })
-}
-
-pub(super) fn proxy(target: &Url) -> Option<Url> {
-    let bypass = env::var("NO_PROXY")
-        .ok()
-        .filter(|value| !value.is_empty())
-        .or_else(|| env::var("no_proxy").ok())
-        .unwrap_or_default();
-    if no_proxy(target.host_str().unwrap_or(""), &bypass) {
-        return None;
-    }
-    let keys = if target.scheme() == "https" {
-        ["HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy"]
-    } else {
-        ["HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"]
-    };
-    let raw = keys
-        .iter()
-        .find_map(|key| env::var(key).ok().filter(|v| !v.is_empty()))?;
-    let raw = raw.trim();
-    let mut url = Url::parse(&if raw.contains("://") {
-        raw.into()
-    } else {
-        format!("http://{raw}")
-    })
-    .ok()?;
-    if url.scheme() != "http" || url.host_str().is_none() {
-        return None;
-    }
-    if url.port().is_none() {
-        url.set_port(Some(8080)).ok()?;
-    }
-    Some(url)
 }

@@ -9,36 +9,37 @@ const history = (count: number): PromptHistoryMessage[] => Array.from({ length: 
 }))
 const budget = { maxMessages: 48, maxChars: 32_000 }
 
-test('summary skips covered old turns except for the eight-line bridge', () => {
+test('summary skips covered old turns except for the sixteen-line bridge', () => {
   const turns = history(32)
   const texts = (mid: string, text = 'summary') => selectPromptHistory(turns, budget, { text, summarizedThroughMid: mid }).map(m => m.content)
-  assert.deepEqual(texts('m-18'), turns.slice(19).map(m => m.content))
-  assert.deepEqual(texts('m-29'), turns.slice(-8).map(m => m.content))
+  assert.deepEqual(texts('m-12'), turns.slice(13).map(m => m.content))
+  assert.deepEqual(texts('m-29'), turns.slice(-16).map(m => m.content))
   assert.equal(texts('missing').length, 32)
   assert.equal(texts('m-29', '').length, 32)
 })
 
 test('the bridge survives long recent replies without exceeding the character budget', () => {
-  const turns = history(12).map(m => ({ ...m, content: '🦋'.repeat(9_000) + m.mid }))
-  const sent = selectPromptHistory(turns, { maxMessages: 48, maxChars: 3000 }, { text: 'summary', summarizedThroughMid: 'm-11' })
-  assert.equal(sent.length, 8)
-  assert.ok(sent.reduce((n, m) => n + m.content.length, 0) <= 3000)
+  const turns = history(20).map(m => ({ ...m, content: '🦋'.repeat(9_000) + m.mid }))
+  const sent = selectPromptHistory(turns, { maxMessages: 48, maxChars: 4800 }, { text: 'summary', summarizedThroughMid: 'm-19' })
+  assert.equal(sent.length, 16)
+  assert.ok(sent.reduce((n, m) => n + m.content.length, 0) <= 4800)
   assert.ok(sent.every((m, i) => m.content.endsWith(turns[i + 4]!.mid) && !/^[\uDC00-\uDFFF]/u.test(m.content)))
 })
 
-test('strip old status and mood control while retaining the two recent examples', () => {
+test('strip status and mood control by default and retain at most one recent example when status bar is enabled', () => {
   const turns = history(10)
   turns[0]!.content += ' <status>user quote</status>'
   for (const turn of turns.filter(m => m.role === 'assistant')) {
     turn.content += ' [mood:happy]<status>routine</status><think>hidden</think>'
   }
-  const sent = selectPromptHistory(turns, budget, {})
-  assert.match(sent[0]!.content, /user quote/)
-  for (const index of [1, 3, 5]) assert.doesNotMatch(sent[index]!.content, /status|mood|hidden/)
-  for (const index of [7, 9]) {
-    assert.match(sent[index]!.content, /<status>routine<\/status>/)
-    assert.doesNotMatch(sent[index]!.content, /hidden/)
-  }
+  const sentDefault = selectPromptHistory(turns, budget, {})
+  assert.match(sentDefault[0]!.content, /user quote/)
+  for (const index of [1, 3, 5, 7, 9]) assert.doesNotMatch(sentDefault[index]!.content, /status|mood|hidden/)
+
+  const sentWithStatus = selectPromptHistory(turns, budget, {}, { statusBarEnabled: true })
+  for (const index of [1, 3, 5, 7]) assert.doesNotMatch(sentWithStatus[index]!.content, /status|mood|hidden/)
+  assert.match(sentWithStatus[9]!.content, /<status>routine<\/status>/)
+  assert.doesNotMatch(sentWithStatus[9]!.content, /hidden/)
   assert.match(turns[1]!.content, /<status>/)
 })
 

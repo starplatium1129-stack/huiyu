@@ -57,6 +57,15 @@
       </RouterLink>
     </nav>
 
+    <HomePixelCamp
+      v-if="showPixelCamp"
+      :recent-works="recentWorks"
+      :cover-url="coverUrl"
+      @featured="campFeatured = $event"
+      @open-artwork="openRecentPreview"
+      @need-covers="loadCovers"
+    />
+
     <!-- 最近创作 -->
     <section class="container home-section home-resume" data-route-arrive v-if="recentWorks.length || recentWorksLoading || recentWorksError">
       <div class="home-section-head">
@@ -165,7 +174,6 @@
         </div>
       </div>
     </section>
-    <HomePixelCamp v-if="showPixelCamp" @featured="campFeatured = $event" />
     <HomeChibiStrip :camp-featured="showPixelCamp ? campFeatured : null" />
   </article>
 </template>

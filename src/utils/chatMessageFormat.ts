@@ -231,8 +231,11 @@ export function stripChatMarkupForSpeech(value: string): string {
     .replace(/(?:```|~~~)[\s\S]*?(?:```|~~~|$)/g, ' ')
     .replace(/`([^`\r\n]+)`/g, '$1')
     .replace(/\[([^\]\r\n]{1,200})\]\(https?:\/\/[^\s)]+\)/g, '$1')
+    .replace(/https?:\/\/[^\s)）\]】"'<>]+/gi, ' ')
+    .replace(/^[ \t]*\|?(?:\s*:?-{3,}:?\s*\|)+\s*$/gm, ' ')
+    .replace(/\|/g, ' ')
     .replace(/(?:\*\*|__|~~)/g, '')
-    .replace(/^[ \t]*(?:#{1,6}[ \t]+|>[ \t]?|[-*_]{3,}[ \t]*$)/gm, '')
+    .replace(/^[ \t]*(?:#{1,6}[ \t]+|>[ \t]?|[-*_]{3,}[ \t]*$|[-*•]\s+|\d+\.\s+)/gm, '')
     .replace(/\s+/g, ' ')
     .trim()
 }

@@ -37,6 +37,31 @@
     border-radius:8px;
     box-shadow:2px 2px var(--m-line);
   }
+  & .nav .nav-brand { padding:4px 12px; }
+  & .nav .nav-links { padding:3px 6px; }
+  & .nav .nav-utilities { padding:3px 6px; gap:2px; }
+  & .nav .nav-utilities :is(.nav-search,.task-center-button,.dock-toggle,.app-theme-toggle,.sound-toggle) {
+    border-color:transparent;
+    border-radius:5px;
+    background:transparent;
+    box-shadow:none;
+  }
+  & .nav .nav-utilities :is(.nav-search,.task-center-button,.dock-toggle,.app-theme-toggle,.sound-toggle):hover:not(:disabled) {
+    background:var(--bg-elevated);
+    border-color:transparent;
+    color:var(--m-ink);
+  }
+  & .nav .nav-utilities :is(.sound-toggle.active,.dock-toggle[aria-expanded='true']) {
+    background:color-mix(in srgb,var(--accent) 14%,var(--m-paper));
+    border-color:transparent;
+    color:var(--m-ink);
+  }
+  @media (max-width:1000px) {
+    & .nav .nav-links { padding:var(--s-3); }
+  }
+  @media (max-width:600px) {
+    & .nav .nav-utilities { padding:2px 4px; gap:0; }
+  }
   & .nav-links > a.active .nav-item-label { text-decoration:underline 3px var(--accent); text-underline-offset:5px; }
   & .nav-links > a.active .archive-icon { transform:rotate(-10deg); }
   & .page-root .btn-primary:not(:disabled,[aria-disabled=true]), & .control-page .btn-primary:not(:disabled,[aria-disabled=true]) {

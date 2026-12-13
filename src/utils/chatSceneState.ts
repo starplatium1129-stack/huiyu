@@ -33,6 +33,51 @@ export function normalizeChatSceneState(raw: unknown): ChatSceneState {
   }
 }
 
+export function sceneStateKey(characterId: string, branchId = 'main'): string {
+  const branch = branchId.trim() || 'main'
+  return branch === 'main' ? characterId : `${characterId}::${branch}`
+}
+
+export function resolveChatSceneState(
+  store: ChatSceneStateStore,
+  characterId: string,
+  branchId = 'main',
+): ChatSceneState {
+  const key = sceneStateKey(characterId, branchId)
+  if (store[key]) return store[key]
+  if (branchId === 'main' && store[`${characterId}::main`]) return store[`${characterId}::main`]
+  return { location: '', outfit: '', mood: '', updatedAt: 0 }
+}
+
+export function cloneStoredChatSceneState(
+  characterId: string,
+  fromBranchId: string,
+  toBranchId: string,
+): void {
+  if (!characterId || !toBranchId || fromBranchId === toBranchId) return
+  const store = loadChatSceneStates()
+  const source = resolveChatSceneState(store, characterId, fromBranchId)
+  if (!source.location && !source.outfit && !source.mood) return
+  store[sceneStateKey(characterId, toBranchId)] = { ...source }
+  saveChatSceneStates(store)
+}
+
+export function clearStoredChatSceneState(characterId: string, branchId = 'main'): void {
+  if (!characterId) return
+  const store = loadChatSceneStates()
+  const key = sceneStateKey(characterId, branchId)
+  let changed = false
+  if (store[key]) {
+    delete store[key]
+    changed = true
+  }
+  if (branchId === 'main' && store[`${characterId}::main`]) {
+    delete store[`${characterId}::main`]
+    changed = true
+  }
+  if (changed) saveChatSceneStates(store)
+}
+
 export function loadChatSceneStates(): ChatSceneStateStore {
   if (typeof globalThis.localStorage === 'undefined') return {}
   try {
@@ -42,7 +87,7 @@ export function loadChatSceneStates(): ChatSceneStateStore {
     if (!isRecord(parsed)) return {}
     const out: ChatSceneStateStore = {}
     for (const [charId, entry] of Object.entries(parsed)) {
-      if (!charId || charId.length > 100) continue
+      if (!charId || charId.length > 180) continue
       const normalized = normalizeChatSceneState(entry)
       if (normalized.location || normalized.outfit || normalized.mood) {
         out[charId] = normalized

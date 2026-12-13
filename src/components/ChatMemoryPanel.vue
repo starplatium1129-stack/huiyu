@@ -38,7 +38,7 @@
           <button type="button" class="btn btn-ghost btn-sm" :disabled="summaryGenerating" @click="saveManualSummary">保存提要</button>
           <button v-if="summaryDraft.trim() || summaryState.text" type="button" class="btn btn-quiet btn-sm" :disabled="summaryGenerating" @click="clearBranchSummary">清空</button>
         </div>
-        <p v-if="summaryMessage" class="story-summary-status" role="status">{{ summaryMessage }}</p>
+        <p v-if="summaryMessage || autoSummaryError" class="story-summary-status" role="status">{{ summaryMessage || `上次自动摘要未完成：${autoSummaryError}` }}</p>
       </section>
 
       <p>同主题召回最新 1 条 · 每次最多 4 条</p>
@@ -89,6 +89,7 @@ export interface SummaryContext {
   hostConfig: boolean
   api?: { baseUrl: string; model: string; apiKey: string }
   chatgptClientId?: string
+  strataProfile?: string
   userName: string
   messages: ReadonlyArray<{ mid: string; role: 'user' | 'assistant'; content: string }>
 }
@@ -99,6 +100,7 @@ const props = defineProps<{
   characterId?: string
   branchId?: string
   summaryContext?: SummaryContext
+  autoSummaryError?: string
   saveMemory: (id: string, text: string, topic: string) => Promise<boolean>
   deleteMemory: (id: string) => Promise<boolean>
 }>()
@@ -110,7 +112,7 @@ const branch = computed(() => props.branchId || 'main')
 const summaryState = ref(props.characterId ? getStorySummary(props.characterId, branch.value) : {
   text: '',
   summarizedThroughMid: '',
-  autoEnabled: false,
+  autoEnabled: true,
   updatedAt: 0,
 })
 const summaryDraft = ref(summaryState.value.text)
@@ -132,7 +134,7 @@ watch([() => props.characterId, branch], ([charId, activeBranch]) => {
   summaryAbort = null
   summaryGenerating.value = false
   const next = charId ? getStorySummary(charId, activeBranch) : {
-    text: '', summarizedThroughMid: '', autoEnabled: false, updatedAt: 0,
+    text: '', summarizedThroughMid: '', autoEnabled: true, updatedAt: 0,
   }
   summaryState.value = next
   summaryDraft.value = next.text
@@ -204,6 +206,7 @@ async function generateSummaryNow() {
       ...context,
       characterName: props.characterName,
       existingSummary: draft,
+      reconcileConflict: Boolean(saved.needsReconcile),
       messages: batch.messages,
       signal: controller.signal,
     })

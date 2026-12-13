@@ -10,12 +10,12 @@ use crate::byte_buffer::Buffer;
 use crate::http_body::{self, ReadError};
 use axum::body::Bytes;
 use errors::{network_error, timeout, unavailable};
-use network::{proxy, public_address};
+use network::public_address;
 use url::Url;
 
 #[derive(Clone)]
 pub(super) struct Transport {
-    trusted: reqwest::Client,
+    trusted: crate::http_client::DynamicClient,
 }
 
 pub(super) struct Request<'a> {
@@ -28,8 +28,8 @@ pub(super) struct Request<'a> {
     pub accept: &'a str,
 }
 
-fn builder() -> reqwest::ClientBuilder {
-    crate::http_client::tune_proxy(reqwest::Client::builder())
+fn configure(builder: reqwest::ClientBuilder) -> reqwest::ClientBuilder {
+    builder
         .user_agent(concat!("Huiyu/", env!("CARGO_PKG_VERSION")))
         .redirect(reqwest::redirect::Policy::none())
         .retry(reqwest::retry::never())
@@ -39,16 +39,7 @@ fn builder() -> reqwest::ClientBuilder {
 
 impl Transport {
     pub fn new() -> Self {
-        // Respect Windows system proxy + standard env vars first; fall back to
-        // custom HTTP-only env proxy if an unsupported scheme (e.g. socks5) is set.
-        let trusted = builder()
-            .build()
-            .or_else(|_| {
-                builder()
-                    .no_proxy()
-                    .proxy(reqwest::Proxy::custom(proxy))
-                    .build()
-            })
+        let trusted = crate::http_client::DynamicClient::try_new(|b| configure(b).build())
             .expect("Initialize chat HTTP client");
         Self { trusted }
     }
@@ -60,20 +51,18 @@ impl Transport {
         {
             return Err(Error::invalid("Invalid upstream URL"));
         }
-        let public;
         let client = if options.public_only {
             let address = tokio::time::timeout(options.idle, public_address(&target))
                 .await
                 .map_err(|_| timeout())??;
-            public = builder()
+            configure(crate::http_client::tune_proxy(reqwest::Client::builder()))
                 .no_proxy()
                 .pool_max_idle_per_host(0)
                 .resolve(target.host_str().unwrap(), address)
                 .build()
-                .map_err(|_| unavailable())?;
-            &public
+                .map_err(|_| unavailable())?
         } else {
-            &self.trusted
+            self.trusted.current()
         };
         let opencode = super::validation::vendor(&target) == "opencode";
         let mut request = if let Some(body) = options.body {
@@ -118,6 +107,7 @@ impl Transport {
         tokio::time::timeout(
             idle,
             self.trusted
+                .current()
                 .post(target)
                 .header("accept", "application/json")
                 .header("content-type", "application/x-www-form-urlencoded")

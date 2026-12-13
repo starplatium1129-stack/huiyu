@@ -5,7 +5,8 @@ import {
   applyReplyVariant, chatMessageKey, cloneChatMessages, mergeReplyVariants, replySnapshot,
   MAX_CHAT_DRAWINGS,
 } from '@/utils/chatStorageSchema'
-import { invalidateStorySummaryCoverage } from '@/utils/chatStorySummary'
+import { cloneStorySummary, invalidateStorySummaryCoverage } from '@/utils/chatStorySummary'
+import { cloneStoredChatSceneState } from '@/utils/chatSceneState'
 import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage, ChatState } from './chatStorageState'
 
@@ -67,6 +68,10 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     current.activeId = id; current.selectionRevision = Math.max(current.selectionRevision + 1, Date.now())
     state.histories[char] = messages
     if (!save(false, char)) { rollback(char, before); return null }
+    try {
+      cloneStorySummary(char, parentId, char, id, messages)
+      cloneStoredChatSceneState(char, parentId, id)
+    } catch { /* Branch creation succeeded; secondary summary/scene cloning stays best-effort. */ }
     copyArchive(chatBranchArchiveKey(char, parentId), chatBranchArchiveKey(char, id), forkMessageId, history.slice(index + 1).map(chatMessageKey))
     return id
   }
@@ -76,9 +81,14 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     if (!message || message.role !== 'assistant' || (message.mid !== mid && chatMessageKey(message) !== mid)) return false
     const variant = message.variants?.find(item => item.mid === variantMid)
     if (!variant) return message.mid === variantMid
+    const beforeHistory = cloneChatMessages(history)
     const previous = replySnapshot(message)
     applyReplyVariant(message, variant)
-    if (save(false, char)) return true
+    if (save(false, char)) {
+      try { invalidateStorySummaryCoverage(char, branchId(char), beforeHistory, history.length - 1) }
+      catch { /* Keep committed variant selection even if summary metadata fails to save. */ }
+      return true
+    }
     applyReplyVariant(message, previous); return false
   }
   function editMessage(char: string, mid: string, content: string): boolean {

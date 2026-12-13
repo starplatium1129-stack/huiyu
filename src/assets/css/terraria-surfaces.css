@@ -106,6 +106,14 @@
 :root[data-theme-style='terraria'] body :is(button,.btn):disabled { color:var(--text-disabled); }
 :root[data-theme-style='terraria'] body .btn:is(:disabled,[aria-disabled='true']) { background:var(--bg-elevated); border-color:var(--border-soft); color:var(--text-disabled); box-shadow:none; transform:none; }
 :root[data-theme-style='terraria'] body .home-hero { border:4px solid var(--terraria-soil); border-image:url('../illustrations/terraria-wood-tile.webp') 16 / 4px / 0 repeat; box-shadow:var(--shadow-md); }
+:root[data-theme-style='terraria'] body .pixel-camp {
+  border:4px solid var(--terraria-soil);
+  border-image:url('../illustrations/terraria-wood-tile.webp') 16 / 4px / 0 repeat;
+  background-color:var(--bg-surface);
+  background-image:var(--terraria-paper);
+  background-size:auto,256px 256px;
+  box-shadow:var(--shadow-md);
+}
 :root[data-theme-style='terraria'] body .inspiration-deck-card { border-top:4px solid var(--terraria-grass); }
 :root[data-theme-style='terraria'] body .room-surface { background:transparent; }
 :root[data-theme-style='terraria'] body .room-surface .portrait-stage { border:4px solid var(--terraria-soil); border-image:url('../illustrations/terraria-wood-tile.webp') 16 / 4px / 0 repeat; }
@@ -183,7 +191,7 @@
 @media (forced-colors:active) {
   :root[data-theme-style='terraria']:not(.companion-desktop):not(:has(.companion-dialogue-window)) body { background:Canvas; }
   :root[data-theme-style='terraria'] .page-root::before,:root[data-theme-style='terraria'] .page-root::after { display:none; }
-  :root[data-theme-style='terraria'] body :is(.nav,.control-rail,.desktop-titlebar,.page-main,.guide-steps a,.inspiration-deck-card,.conversation-card,.appearance-dialog,.appearance-style-choices button,.modal-card,.confirm-panel,.nav-more-menu,.chat-more-menu,.task-center,.btn,.studio-segments) { background:Canvas; color:CanvasText; border-color:CanvasText; border-image:none; box-shadow:none; }
+  :root[data-theme-style='terraria'] body :is(.nav,.control-rail,.desktop-titlebar,.page-main,.pixel-camp,.guide-steps a,.inspiration-deck-card,.conversation-card,.appearance-dialog,.appearance-style-choices button,.modal-card,.confirm-panel,.nav-more-menu,.chat-more-menu,.task-center,.btn,.studio-segments) { background:Canvas; color:CanvasText; border-color:CanvasText; border-image:none; box-shadow:none; }
   :root[data-theme-style='terraria'] body :is(button,a,input,textarea,summary):focus-visible { outline:2px solid Highlight; outline-offset:2px; }
   :root[data-theme-style='terraria'] body :is(.page-root > .nav,.control-page .nav,.control-rail,.companion-chat-titlebar,.companion-toolbar,.companion-desktop-float) { background:Canvas !important; }
   :root[data-theme-style='terraria'] .nav :is(a,button,.nav-brand-note) { color:CanvasText; }
