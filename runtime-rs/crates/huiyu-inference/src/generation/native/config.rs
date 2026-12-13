@@ -408,8 +408,9 @@ fn worker_app_root() -> PathBuf {
         return installed.unwrap_or_default();
     }
     installed.filter(|path| path.join(python_extension::WORKER).is_file()).unwrap_or_else(|| {
-        PathBuf::from(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap()
-            .parent()
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .ancestors()
+            .nth(3)
             .unwrap()
             .to_owned()
     })

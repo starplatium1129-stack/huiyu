@@ -28,7 +28,6 @@ base64.workspace = true
 uuid.workspace = true
 url.workspace = true
 futures-util.workspace = true
-http-body.workspace = true
 percent-encoding.workspace = true
 image.workspace = true
 rayon.workspace = true
@@ -48,3 +47,6 @@ half = "2.7"
 libloading.workspace = true
 windows = { version = "0.62.2", default-features = false, features = ["Win32_Graphics_Dxgi"] }
 windows-sys.workspace = true
+
+[features]
+test-support = []

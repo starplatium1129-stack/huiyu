@@ -568,7 +568,7 @@ pub fn validate_runtime(settings: &Settings) -> Result<()> {
     Ok(())
 }
 
-#[cfg(test)]
+#[cfg(any(test, feature = "test-support"))]
 pub mod sd_cpp_test_files {
     use super::*;
 

@@ -114,36 +114,27 @@ hex.workspace = true
 base64.workspace = true
 uuid.workspace = true
 url.workspace = true
-ryu-js.workspace = true
 futures-util.workspace = true
 http-body.workspace = true
 mime.workspace = true
 percent-encoding.workspace = true
 image.workspace = true
-rayon.workspace = true
 lru.workspace = true
 png.workspace = true
 reqwest.workspace = true
 rustls.workspace = true
 webpki-roots.workspace = true
 aws-lc-rs.workspace = true
-tokio-tungstenite.workspace = true
 unicode-normalization.workspace = true
 regex.workspace = true
-aho-corasick.workspace = true
-blake3.workspace = true
-memmap2.workspace = true
 mimalloc = { workspace = true, optional = true }
 rustxng.workspace = true
 chrono.workspace = true
 libc.workspace = true
 tempfile.workspace = true
 
-[target.'cfg(windows)'.dependencies]
-half = "2.7"
-libloading.workspace = true
-windows = { version = "0.62.2", default-features = false, features = ["Win32_Graphics_Dxgi"] }
-windows-sys.workspace = true
+[dev-dependencies]
+huiyu-inference = { workspace = true, features = ["test-support"] }
 
 [features]
 fast-allocator = ["dep:mimalloc"]

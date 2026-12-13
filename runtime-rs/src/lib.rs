@@ -9,23 +9,14 @@ mod companion_channels;
 mod control;
 mod desktop_tools;
 mod engine_manifest;
-use huiyu_media::execution;
-use huiyu_inference::fast_trust;
 mod fixture;
-pub use huiyu_media::frame_operator;
-use huiyu_inference::generation;
 mod guest_share;
 mod host;
 mod images;
 mod interrogate;
 mod maintenance;
-use huiyu_inference::native_python;
-use huiyu_inference::native_runners;
-use huiyu_inference::onnx_runtime;
-use huiyu_inference::python_extension;
 mod qq_extension;
 mod reference;
-use huiyu_inference::sd_cpp_distribution;
 mod remote_content;
 mod security;
 mod speech_input;
@@ -38,6 +29,12 @@ mod video;
 mod voice;
 mod workspace_http;
 
+use huiyu_inference::{
+    fast_trust, generation, native_python, native_runners, onnx_runtime, python_extension,
+    sd_cpp_distribution,
+};
+use huiyu_media::execution;
+pub use huiyu_media::frame_operator;
 use huiyu_core::{
     byte_buffer, collation, config, download_transport, error, extract_7z, file_identity, file_lock,
     file_paths, http_body, http_client, http_media, image_decode, native_images, processes,

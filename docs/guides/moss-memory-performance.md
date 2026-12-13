@@ -40,7 +40,7 @@
 
 ## 显存怎么分配
 
-规则集中在 [moss_memory.rs](../../runtime-rs/src/generation/native/sd_cpp/moss_memory.rs)。只用于清单中绘图权重不超过 55 亿字节的原生 MOSS CUDA 模型。新建进程前先回收闲置的其他模型和放大器。画布超过 1536 × 1024 像素时预留 2 GiB，其余预留 1 GiB。下表的可用空间已扣除这部分。
+规则集中在 [moss_memory.rs](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/moss_memory.rs)。只用于清单中绘图权重不超过 55 亿字节的原生 MOSS CUDA 模型。新建进程前先回收闲置的其他模型和放大器。画布超过 1536 × 1024 像素时预留 2 GiB，其余预留 1 GiB。下表的可用空间已扣除这部分。
 
 | 模式 | 选择条件 | 空闲处理 |
 | --- | --- | --- |

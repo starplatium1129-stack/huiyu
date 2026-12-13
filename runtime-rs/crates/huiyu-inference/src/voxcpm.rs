@@ -33,4 +33,3 @@ pub fn discover_legacy_binary(app_root: &Path, ai_root: &Path) -> Option<PathBuf
     ];
     candidates.into_iter().find(|p| p.is_file())
 }
-

@@ -66,11 +66,11 @@
 ## 3. 分层优化方案与状态
 
 ### 基础前提（已完成）
-- [anima_rcas.rs](../../runtime-rs/src/generation/native/sd_cpp/anima_rcas.rs)：为 `sd.cpp` Anima 单步文生图补齐 FP32 5 点十字 `RCAS 0.75` 后处理并保留 PNG 元数据。
-- [sd_cpp.rs](../../runtime-rs/src/generation/native/sd_cpp.rs)：`anima_text_sigmas` 对齐 Python FlowMatch `shift = 3.0` 网格。
+- [anima_rcas.rs](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/anima_rcas.rs)：为 `sd.cpp` Anima 单步文生图补齐 FP32 5 点十字 `RCAS 0.75` 后处理并保留 PNG 元数据。
+- [sd_cpp.rs](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp.rs)：`anima_text_sigmas` 对齐 Python FlowMatch `shift = 3.0` 网格。
 
 ### 第 1 层：Rust 侧配置优化（已完成）
-1. **拆分预打包量化参数，避免污染 TE 与 VAE**（[sd_cpp.rs](../../runtime-rs/src/generation/native/sd_cpp.rs)）：
+1. **拆分预打包量化参数，避免污染 TE 与 VAE**（[sd_cpp.rs](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp.rs)）：
    - 当 `anima_prepacked == true`（已加载 `sd-anima-q8-h256-v1.safetensors`）时，仅传递 `--linear-type dit=i8`，**不再传递全局 `--type q8_0`**，让 Qwen3-0.6B 文本编码器与 Qwen VAE 保持原生 BF16。
    - 当未预打包回退到原 BF16 权重但需 W8A8 INT8 时，保留 `--type q8_0 --linear-type dit=i8` 兼容参数。
 2. **Anima CUDA 路径关闭 `--sage-attn`，改用 BF16 FlashAttention**：
@@ -136,16 +136,16 @@
 在当前「Anima 4.5s 满血原生推理 + PixAI ORT + UltraSharp/Remacri 成片放大 + 漫画化去 Python 化」里程碑完成并 **commit 打基线** 后，后续按投入产出比与风险由低到高建议推进以下工作：
 
 ### 5.1 工程整备：拆解 `sd_cpp.rs` 大文件（纯重构，不改行为）
-`runtime-rs/src/generation/native/sd_cpp.rs` 已增长至 ~4,600+ 行，混杂了租约校验、常驻进程、HTTP 轮询/取消、媒体编解码、多模型族 payload 与近千行单测，既不利于多 Agent 并行协作，也阻碍后续替换通信层。顺着现有 `runtime-rs/src/generation/native/sd_cpp/` 子目录结构，将主文件瘦身至 ~600–800 行（仅保留顶层 `run_attempt` 编排），拆分为职责清晰的 5 个子模块：
+`runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp.rs` 已增长至 ~4,600+ 行，混杂了租约校验、常驻进程、HTTP 轮询/取消、媒体编解码、多模型族 payload 与近千行单测，既不利于多 Agent 并行协作，也阻碍后续替换通信层。顺着现有 `runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/` 子目录结构，将主文件瘦身至 ~600–800 行（仅保留顶层 `run_attempt` 编排），拆分为职责清晰的 5 个子模块：
 - `sd_cpp/leases.rs`：文件安全租约、可取消哈希、LoRA staging。
 - `sd_cpp/server.rs`：常驻进程生命周期、显存预算、轮询/取消通信边界（为 5.3 替换 FFI Worker 预留唯一切面）。
 - `sd_cpp/media.rs`：PNG/JPEG 编解码、缩放裁剪、FFmpeg 视频封装。
 - `sd_cpp/payload.rs`（或按家族 `anima.rs` / `video.rs`）：各模型族参数构造与 Hires/Inpaint 流水线。
 - `sd_cpp/tests.rs`：独立单元测试模块。
 
-**2026-12-08 进展**　拆分已落地。[sd_cpp.rs](../../runtime-rs/src/generation/native/sd_cpp.rs) 已从约 4,669 行瘦身至 **629 行**（仅保留顶层 `run_attempt` 调度与模块导出），原职责分别迁入 `sd_cpp/leases.rs`（501 行）、`sd_cpp/server.rs`（1,248 行）、`sd_cpp/media.rs`（375 行）、`sd_cpp/payload.rs`（876 行）+ `sd_cpp/payload/video.rs`（413 行）以及 `sd_cpp/tests.rs`（709 行），并在此边界上顺利承接了后续新增的 `worker/`（5.3）与 `cuda_ext.rs`（5.5）。
+**2026-12-08 进展**　拆分已落地。[sd_cpp.rs](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp.rs) 已从约 4,669 行瘦身至 **629 行**（仅保留顶层 `run_attempt` 调度与模块导出），原职责分别迁入 `sd_cpp/leases.rs`（501 行）、`sd_cpp/server.rs`（1,248 行）、`sd_cpp/media.rs`（375 行）、`sd_cpp/payload.rs`（876 行）+ `sd_cpp/payload/video.rs`（413 行）以及 `sd_cpp/tests.rs`（709 行），并在此边界上顺利承接了后续新增的 `worker/`（5.3）与 `cuda_ext.rs`（5.5）。
 
-**2026-12-08 已完成**　将约 4,700 行的 `sd_cpp.rs` 拆成上述模块，主文件收敛到 600 多行，负责组织推理流程。图像和视频请求构建分开，常驻进程、轮询与取消统一由 `server.rs` 管理。 [主文件](../../runtime-rs/src/generation/native/sd_cpp.rs) · [服务生命周期](../../runtime-rs/src/generation/native/sd_cpp/server.rs) · [单测](../../runtime-rs/src/generation/native/sd_cpp/tests.rs)
+**2026-12-08 已完成**　将约 4,700 行的 `sd_cpp.rs` 拆成上述模块，主文件收敛到 600 多行，负责组织推理流程。图像和视频请求构建分开，常驻进程、轮询与取消统一由 `server.rs` 管理。 [主文件](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp.rs) · [服务生命周期](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/server.rs) · [单测](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/tests.rs)
 
 同一台 RTX 4070 Ti SUPER 用相同配置对照拆分前后版本。Remacri 纯放大、UltraSharp 放大后重绘、出图时 Remacri，以及取消后重试的四组结果逐像素一致。采样中途取消的两次测量分别为 560 ms 和 565 ms，任务均结束且未产生成片。这组数据对应拆分当时的 HTTP 路径，后续 Worker 的数据见 5.3。
 
@@ -154,7 +154,7 @@
 - 完成漫画化去 Python 收尾后，对 `tools/inference/*.py` 做全量引用盘点，清理所有已无调用方的历史脚本、打包条目与 venv 环境提示。
 - 对 `ANIMA_UNSUPPORTED` 仅剩的 `regions` / `sketchControl`（及其他零星旧路径）做去留决断：常用项原生化，其余归档或剥离为独立可选扩展，让默认桌面安装包无需打包 Python 解释器、PyTorch 或模型。
 
-**2026-12-08 进展**　默认桌面安装包已切换为 **Zero-Python**：[desktop-stage-resources.ts](../../scripts/maintenance/desktop-stage-resources.ts) 已将全部推理、工具与语音 `.py` 移出默认打包清单，并在生成资源索引时通过 `assertNativeDesktopFiles` 强制拦截任何 `.py` 混入，主包仅保留 JSON 契约清单、许可证与 `python-extension.json`。历史 Python 推理与辅助脚本由 [desktop-python-extension.ts](../../scripts/lib/desktop-python-extension.ts) 打包为独立可选扩展，运行时经 [python_extension.rs](../../runtime-rs/src/python_extension.rs) 对 `extensions/python-<digest>/` 执行全树 SHA-256 与重解析点校验，未安装扩展时在界面给出清晰安装引导。
+**2026-12-08 进展**　默认桌面安装包已切换为 **Zero-Python**：[desktop-stage-resources.ts](../../scripts/maintenance/desktop-stage-resources.ts) 已将全部推理、工具与语音 `.py` 移出默认打包清单，并在生成资源索引时通过 `assertNativeDesktopFiles` 强制拦截任何 `.py` 混入，主包仅保留 JSON 契约清单、许可证与 `python-extension.json`。历史 Python 推理与辅助脚本由 [desktop-python-extension.ts](../../scripts/lib/desktop-python-extension.ts) 打包为独立可选扩展，运行时经 [python_extension.rs](../../runtime-rs/crates/huiyu-inference/src/python_extension.rs) 对 `extensions/python-<digest>/` 执行全树 SHA-256 与重解析点校验，未安装扩展时在界面给出清晰安装引导。
 
 **2026-12-08 已完成默认包拆分**　桌面打包将仍有调用方的 Python 脚本移入 `HUIYU-Python-<版本>.zip`。区域提示词 `regions`、LLLite 草图 `sketchControl` 和其他兼容功能按需准备。扩展随桌面版本配套，启动时核对完整文件清单和 SHA-256，控制室会显示扩展缺失、就绪或校验失败。 [Python 扩展安装与功能清单](independent-inference.md)
 
@@ -205,9 +205,9 @@
 **2026-12-08 进展**　单架构 Fatbin 压缩与按卡分发链路已落地：
 - **默认主包剥离胖 DLL**：[desktop-stage-resources.ts](../../scripts/maintenance/desktop-stage-resources.ts) 默认不再内嵌多架构 `stable-diffusion.dll`（仅在显式设置 `AICS_REQUIRE_SDCPP_ADA=1` 时内嵌），改写入轻量的 `sdcpp-accelerators.json` 校验清单。
 - **单架构编译与 Brotli-9 打包**：[sdcpp-distribution/build.ps1](../../tools/inference/sdcpp-distribution/build.ps1) 基于 CUDA 12.8 按 `sm80 / sm86 / sm89 / sm120` 分别编译并启用 `--compress-mode=size`；[desktop-sdcpp-distribution.ts](../../scripts/lib/desktop-sdcpp-distribution.ts) 以 Brotli-9 压缩生成 `HUIYU-sdcpp-<arch>-<version>.dll.br` 与双 SHA-256（原 DLL 与压缩包）校验文件并接入发布核验。
-- **运行期硬件匹配**：[sd_cpp_distribution.rs](../../runtime-rs/src/sd_cpp_distribution.rs) 按本机 GPU Compute Capability（`8.0 / 8.6 / 8.9 / 12.0`）及驱动版本下限（`>= 572.61`）匹配并校验对应单架构加速包。待正式发版时全量构建 4 架构产物并记录最终安装包与各 `.dll.br` 实测体积。
+- **运行期硬件匹配**：[sd_cpp_distribution.rs](../../runtime-rs/crates/huiyu-inference/src/sd_cpp_distribution.rs) 按本机 GPU Compute Capability（`8.0 / 8.6 / 8.9 / 12.0`）及驱动版本下限（`>= 572.61`）匹配并校验对应单架构加速包。待正式发版时全量构建 4 架构产物并记录最终安装包与各 `.dll.br` 实测体积。
 
-**2026-12-08 已完成分发链路与 SM89 实测**　默认打包已移出多架构 CUDA 加速 DLL，打包资源减少约 89.2 MB（压缩前的 DLL 大小）。升级清理会移除哈希与旧版随包 DLL 一致的文件，保留用户改动过的文件。控制室可按 GPU 架构准备匹配的加速包，下载与解压后分别校验 SHA-256。驱动或架构不满足时仍可用兼容运行库。 [单架构构建脚本](../../tools/inference/sdcpp-distribution/build.ps1) · [运行时选包与校验](../../runtime-rs/src/sd_cpp_distribution.rs)
+**2026-12-08 已完成分发链路与 SM89 实测**　默认打包已移出多架构 CUDA 加速 DLL，打包资源减少约 89.2 MB（压缩前的 DLL 大小）。升级清理会移除哈希与旧版随包 DLL 一致的文件，保留用户改动过的文件。控制室可按 GPU 架构准备匹配的加速包，下载与解压后分别校验 SHA-256。驱动或架构不满足时仍可用兼容运行库。 [单架构构建脚本](../../tools/inference/sdcpp-distribution/build.ps1) · [运行时选包与校验](../../runtime-rs/crates/huiyu-inference/src/sd_cpp_distribution.rs)
 
 RTX 4070 Ti SUPER 的 SM89 独立 DLL 约 40.5 MB，Brotli 分发文件约 13.8 MB。隔离环境用已缓存的压缩包验证了解包、校验和加载流程。兼容运行库与 SM89 加速库均成功生成 `512×640` Anima 图片。SM80、SM86 和 SM120 已接入同一分发流程，各卡实测和正式发布仍待完成。
 
@@ -216,7 +216,7 @@ RTX 4070 Ti SUPER 的 SM89 独立 DLL 约 40.5 MB，Brotli 分发文件约 13.8 
 **下一轮主包瘦身**　以本地 1.3.1 全量安装包约 229.7 MB 为历史参照。以下初盘来自移出胖 DLL 后的 slim 资源暂存目录，LZMA 数字为各组单独压缩的结果。正式净减量以同一版本、同一 NSIS 压缩配置下逐项打包的差值为准。
 
 1. **Live2D 角色包按需下载，剩余 PNG 贴图转 WebP。** 当前内置角色包共 40.7 MB，单独压缩约 29.7 MB。14 张贴图已是 WebP，宁宁剩余的 `8192×8192` PNG 从 15.48 MB 转成无损 WebP 后为 9.54 MB，解码后 Alpha 和非全透明像素的 RGB 一致。在下载角色包内继续转换可减少下载量，安装包收益只计算一次。验收覆盖原生窗口和 Web 预览的透明混合、语音、断网后的已下载角色与旧模型导入。原估 80–95 MB 超出当前这批资源的体积。 [桌面资源打包规则](../../scripts/maintenance/desktop-resource-profile.ts)
-2. **QQ 扩展按需下载。** 将 `qq-sdk/node.exe`、Worker 和 SDK 作为一个版本化扩展，在启用 QQ 时下载并校验。当前仅 `node.exe` 就有 92.5 MB，单独压缩约 23.2 MB。原估 28–32 MB 留待打包 A/B 验证。验收覆盖旧版 QQ 配置迁移、扩展缺失时的安装入口和启用后收发消息。 [桌面打包入口](../../scripts/maintenance/desktop-stage-resources.ts) · [QQ Worker 启动入口](../../runtime-rs/src/companion_channels/qq/gateway.rs)
+2. **QQ 扩展按需下载。** 将 `qq-sdk/node.exe`、Worker 和 SDK 作为一个版本化扩展，在启用 QQ 时下载并校验。当前仅 `node.exe` 就有 92.5 MB，单独压缩约 23.2 MB。原估 28–32 MB 留待打包 A/B 验证。验收覆盖旧版 QQ 配置迁移、扩展缺失时的安装入口和启用后收发消息。 [桌面打包入口](../../scripts/maintenance/desktop-stage-resources.ts) · [QQ Worker 启动入口](../../runtime-rs/crates/huiyu-channels/src/qq/gateway.rs)
 3. **对比 Rust 发布配置，核查 `libvips-42.dll`。** 桌面宿主和网关目前均为 Thin LTO、16 个 codegen units、只剥离调试信息。先实测 `lto = "fat"`、`codegen-units = 1` 和 `strip = "symbols"` 对体积、构建耗时及崩溃诊断的影响。图库后台任务和 Live2D 渲染子进程仍依赖 `catch_unwind`，`panic = "abort"` 需等故障处理方案确认。DLL 现用于图库缩略图和 Live2D 贴图处理，当前继续随包，替代路径验收后再评估移除。DLL 单独压缩约 6.2 MB，原估合计 25–35 MB 尚待实测。 [网关发布配置](../../runtime-rs/Cargo.toml) · [桌面发布配置](../../desktop-tauri/src-tauri/Cargo.toml) · [图库缩略图](../../runtime-rs/crates/huiyu-storage/src/storage/thumbnail.rs) · [Live2D 贴图](../../runtime-rs/crates/huiyu-resources/src/live2d/textures.rs)
 4. **桌面 `dist/` 每个静态资源只打单份。** 遇到同名 Brotli 副本时，打包已跳过 `.gz`。当前仍随包的 525 个 `.br` 副本合计 2.63 MB，对应的原文件合计 9.66 MB。优先验证桌面包只保留原文件，确保 WebView2 离线启动、懒加载和本地静态文件访问正常。原估 10–15 MB 待正式安装包复测。 [桌面暂存去重规则](../../scripts/maintenance/desktop-stage-resources.ts)
 

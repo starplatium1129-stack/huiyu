@@ -625,12 +625,12 @@ pub fn rgb_on_white(image: &DynamicImage) -> RgbImage {
     })
 }
 
-#[cfg(test)]
+#[cfg(any(test, feature = "test-support"))]
 pub fn test_installation(models_root: &Path) {
     test_installation_kind(models_root, RuntimeKind::WebGpu);
 }
 
-#[cfg(test)]
+#[cfg(any(test, feature = "test-support"))]
 fn test_installation_kind(models_root: &Path, kind: RuntimeKind) {
     let dir = runtime_dir(models_root);
     fs::create_dir_all(&dir).unwrap();
