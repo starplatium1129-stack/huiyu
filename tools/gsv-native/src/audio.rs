@@ -189,7 +189,17 @@ fn bessel_i0(x: f64) -> f64 {
     sum
 }
 
+fn gcd_u32(mut a: u32, mut b: u32) -> u32 {
+    while b != 0 {
+        let t = a % b;
+        a = b;
+        b = t;
+    }
+    a.max(1)
+}
+
 /// High-quality Kaiser-windowed sinc resampler (matches torchaudio/librosa closely).
+/// Uses a precomputed polyphase filter table for exact rational sample-rate ratios.
 pub fn resample(samples: &[f32], src_sr: u32, dst_sr: u32) -> Vec<f32> {
     if src_sr == dst_sr || samples.is_empty() {
         return samples.to_vec();
@@ -206,6 +216,79 @@ pub fn resample(samples: &[f32], src_sr: u32, dst_sr: u32) -> Vec<f32> {
     let inv_i0 = 1.0 / bessel_i0(beta);
     let mut out = Vec::with_capacity(out_len);
     let n = samples.len() as i64;
+
+    let g = gcd_u32(src_sr, dst_sr);
+    let up = (dst_sr / g) as usize;
+    let down = (src_sr / g) as u64;
+    let taps = (2 * half_width + 1) as usize;
+
+    if up <= 1024 {
+        let hw_f = half_width as f64;
+        let up_f = up as f64;
+        let mut coeffs = vec![0.0f64; up * taps];
+        let mut inv_norms = vec![0.0f64; up];
+        for phase in 0..up {
+            let frac = (phase as f64) / up_f;
+            let row = &mut coeffs[phase * taps..(phase + 1) * taps];
+            let mut norm = 0.0f64;
+            for (t, slot) in row.iter_mut().enumerate().take(taps) {
+                let d = (t as i64) - half_width;
+                let x = frac - (d as f64);
+                let u = x / hw_f;
+                if u.abs() >= 1.0 {
+                    continue;
+                }
+                let win = bessel_i0(beta * (1.0 - u * u).sqrt()) * inv_i0;
+                let sx = x * cutoff;
+                let sinc = if sx.abs() < 1e-9 {
+                    1.0
+                } else {
+                    (PI * sx).sin() / (PI * sx)
+                };
+                let w = sinc * cutoff * win;
+                *slot = w;
+                norm += w;
+            }
+            inv_norms[phase] = if norm.abs() > 1e-12 { 1.0 / norm } else { 0.0 };
+        }
+
+        let up_u64 = up as u64;
+        for i in 0..out_len {
+            let num = (i as u64) * down;
+            let center = (num / up_u64) as i64;
+            let phase = (num % up_u64) as usize;
+            let row = &coeffs[phase * taps..(phase + 1) * taps];
+            let k_start = center - half_width;
+            let k_end = center + half_width;
+            if k_start >= 0 && k_end < n {
+                let src_slice = &samples[k_start as usize..(k_start as usize + taps)];
+                let mut acc = 0.0f64;
+                for t in 0..taps {
+                    acc += (src_slice[t] as f64) * row[t];
+                }
+                out.push((acc * inv_norms[phase]) as f32);
+            } else {
+                let mut acc = 0.0f64;
+                let mut norm = 0.0f64;
+                let t_lo = if k_start < 0 { (-k_start) as usize } else { 0 };
+                let t_hi = if k_end >= n {
+                    (taps as i64 - (k_end - n + 1)).max(0) as usize
+                } else {
+                    taps
+                };
+                for t in t_lo..t_hi {
+                    let w = row[t];
+                    if w != 0.0 {
+                        acc += (samples[(k_start + t as i64) as usize] as f64) * w;
+                        norm += w;
+                    }
+                }
+                out.push(if norm.abs() > 1e-12 { (acc / norm) as f32 } else { 0.0 });
+            }
+        }
+        return out;
+    }
+
     for i in 0..out_len {
         let src_pos = (i as f64) / ratio;
         let center = src_pos.floor() as i64;

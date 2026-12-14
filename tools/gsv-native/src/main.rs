@@ -8,8 +8,10 @@
 //!      One-shot CLI synthesis for offline verification and benchmarking.
 
 mod audio;
+mod cuda_t2s;
 mod engine;
 mod japanese;
+mod onnx_weights;
 mod sampler;
 
 use audio::{encode_pcm16, encode_wav_pcm16};
@@ -216,10 +218,12 @@ fn handle_job(
     }
 }
 
+type CancelMap = Arc<Mutex<Vec<(String, Arc<AtomicBool>)>>>;
+
 fn run_serve(ort_dll: PathBuf, base_dir: PathBuf, ep: EpMode, verify_hashes: bool) -> Result<(), String> {
     let mut engine = GsvEngine::new(&ort_dll, base_dir, ep, verify_hashes)?;
     let (tx, rx) = mpsc::channel::<Result<QueuedJob, (Value, String)>>();
-    let cancel_map: Arc<Mutex<Vec<(String, Arc<AtomicBool>)>>> = Arc::new(Mutex::new(Vec::new()));
+    let cancel_map: CancelMap = Arc::new(Mutex::new(Vec::new()));
     let reader_cancels = Arc::clone(&cancel_map);
 
     // Background stdin reader so `op: "cancel"` flips the AtomicBool immediately

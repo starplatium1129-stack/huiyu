@@ -10,7 +10,9 @@
 
 use crate::{
     audio::{kaldi_fbank_80, read_wav_mono, resample, spectrogram_v2pro},
+    cuda_t2s::CudaT2S,
     japanese::JapaneseFrontend,
+    onnx_weights::{AudioEmbedTable, T2SModelWeights, TextEmbedTable},
     sampler::{Rng64, SampleParams, sample_token},
 };
 use ort::{
@@ -91,6 +93,7 @@ struct BaseSessions {
 }
 
 enum T2SBackend {
+    CudaNative(Box<CudaT2S>),
     Static {
         prefill: Session,
         step: Session,
@@ -101,14 +104,24 @@ enum T2SBackend {
     },
 }
 
+enum TextEmbedBackend {
+    Native(TextEmbedTable),
+    Ort(Session),
+}
+
+enum AudioEmbedBackend {
+    Native(AudioEmbedTable),
+    Ort(Session),
+}
+
 struct VoiceSessions {
     voice_dir: PathBuf,
     manifest: VoiceManifest,
     sovits_latent_path: PathBuf,
     sovits_ref_ge_path: PathBuf,
     sovits_decode: Session,
-    t2s_text_embed: Session,
-    t2s_audio_embed: Session,
+    t2s_text_embed: TextEmbedBackend,
+    t2s_audio_embed: AudioEmbedBackend,
     t2s: T2SBackend,
 }
 
@@ -145,13 +158,12 @@ pub struct GsvEngine {
     verified_paths: HashMap<PathBuf, u64>,
 }
 
-fn verify_file(
+fn verify_single_file_sync(
     dir: &Path,
     name: &str,
     expected: &FileEntry,
-    full_hash: bool,
-    verified: &mut HashMap<PathBuf, u64>,
-) -> Result<PathBuf, String> {
+    need_hash: bool,
+) -> Result<(PathBuf, u64), String> {
     let path = dir.join(name);
     let meta = std::fs::metadata(&path)
         .map_err(|_| format!("缺少原生语音模型文件: {}", path.display()))?;
@@ -162,7 +174,7 @@ fn verify_file(
             expected.bytes
         ));
     }
-    if full_hash && verified.get(&path).copied() != Some(expected.bytes) {
+    if need_hash {
         let mut f = File::open(&path).map_err(|e| format!("读取模型失败 {}: {e}", path.display()))?;
         let mut hasher = Sha256::new();
         let mut buf = vec![0u8; 4 * 1024 * 1024];
@@ -177,9 +189,48 @@ fn verify_file(
         if digest != expected.sha256 {
             return Err(format!("原生语音模型 SHA-256 校验失败: {}", path.display()));
         }
-        verified.insert(path.clone(), expected.bytes);
     }
-    Ok(path)
+    Ok((path, expected.bytes))
+}
+
+fn verify_files_parallel(
+    dir: &Path,
+    items: &[(&str, &FileEntry)],
+    full_hash: bool,
+    verified: &mut HashMap<PathBuf, u64>,
+) -> Result<Vec<PathBuf>, String> {
+    let tasks: Vec<(&str, &FileEntry, bool)> = items
+        .iter()
+        .map(|&(name, entry)| {
+            let path = dir.join(name);
+            let need_hash = full_hash && verified.get(&path).copied() != Some(entry.bytes);
+            (name, entry, need_hash)
+        })
+        .collect();
+
+    let results: Vec<Result<(PathBuf, u64, bool), String>> = std::thread::scope(|s| {
+        let mut handles = Vec::with_capacity(tasks.len());
+        for (name, entry, need_hash) in tasks {
+            handles.push(s.spawn(move || {
+                verify_single_file_sync(dir, name, entry, need_hash)
+                    .map(|(p, sz)| (p, sz, need_hash))
+            }));
+        }
+        handles
+            .into_iter()
+            .map(|h| h.join().unwrap_or_else(|_| Err("模型校验线程异常退出".into())))
+            .collect()
+    });
+
+    let mut paths = Vec::with_capacity(results.len());
+    for res in results {
+        let (path, bytes, hashed) = res?;
+        if hashed {
+            verified.insert(path.clone(), bytes);
+        }
+        paths.push(path);
+    }
+    Ok(paths)
 }
 
 impl GsvEngine {
@@ -260,13 +311,19 @@ impl GsvEngine {
         }
         let hubert_entry = manifest.files.get("cnhubert.onnx").ok_or("基础清单缺少 cnhubert.onnx")?;
         let sv_entry = manifest.files.get("sv_eres2net.onnx").ok_or("基础清单缺少 sv_eres2net.onnx")?;
-        let hubert_path = verify_file(&self.base_dir, "cnhubert.onnx", hubert_entry, self.verify_hashes, &mut self.verified_paths)?;
-        let sv_path = verify_file(&self.base_dir, "sv_eres2net.onnx", sv_entry, self.verify_hashes, &mut self.verified_paths)?;
+        let verified_paths = verify_files_parallel(
+            &self.base_dir,
+            &[("cnhubert.onnx", hubert_entry), ("sv_eres2net.onnx", sv_entry)],
+            self.verify_hashes,
+            &mut self.verified_paths,
+        )?;
+        let hubert_path = &verified_paths[0];
+        let sv_path = &verified_paths[1];
 
         // Reference feature extraction runs only once per (voice, ref_wav); run on GPU if available
         // and immediately release right after caching to keep resident VRAM tiny.
-        let (cnhubert, _) = self.load_session(&hubert_path, true)?;
-        let (sv_eres2net, _) = self.load_session(&sv_path, true)?;
+        let (cnhubert, _) = self.load_session(hubert_path, true)?;
+        let (sv_eres2net, _) = self.load_session(sv_path, true)?;
         self.base = Some(BaseSessions { cnhubert, sv_eres2net });
         Ok(())
     }
@@ -287,43 +344,121 @@ impl GsvEngine {
         if manifest.schema_version != 1 && manifest.schema_version != 2 {
             return Err(format!("不支持的角色清单版本: {}", manifest.schema_version));
         }
-        let verify_hashes = self.verify_hashes;
-        let verified = &mut self.verified_paths;
-        let mut req = |name: &str| -> Result<PathBuf, String> {
-            let entry = manifest
+        let has_static_t2s = manifest.schema_version >= 2
+            && manifest.files.contains_key("t2s_prefill.onnx")
+            && manifest.files.contains_key("t2s_step.onnx");
+
+        let get_entry = |name: &str| -> Result<&FileEntry, String> {
+            manifest
                 .files
                 .get(name)
-                .ok_or_else(|| format!("角色清单缺少 {name}"))?;
-            verify_file(voice_dir, name, entry, verify_hashes, verified)
+                .ok_or_else(|| format!("角色清单缺少 {name}"))
         };
-        let p_latent = req("sovits_latent.onnx")?;
-        let p_ref_ge = req("sovits_ref_ge.onnx")?;
-        let p_decode = req("sovits_decode.onnx")?;
-        let p_text_emb = req("t2s_text_embed.onnx")?;
-        let p_audio_emb = req("t2s_audio_embed.onnx")?;
+        let mut to_verify: Vec<(&str, &FileEntry)> = vec![
+            ("sovits_latent.onnx", get_entry("sovits_latent.onnx")?),
+            ("sovits_ref_ge.onnx", get_entry("sovits_ref_ge.onnx")?),
+            ("sovits_decode.onnx", get_entry("sovits_decode.onnx")?),
+            ("t2s_text_embed.onnx", get_entry("t2s_text_embed.onnx")?),
+            ("t2s_audio_embed.onnx", get_entry("t2s_audio_embed.onnx")?),
+        ];
+        if has_static_t2s {
+            to_verify.push(("t2s_prefill.onnx", get_entry("t2s_prefill.onnx")?));
+            to_verify.push(("t2s_step.onnx", get_entry("t2s_step.onnx")?));
+        } else {
+            to_verify.push(("t2s_transformer.onnx", get_entry("t2s_transformer.onnx")?));
+        }
 
-        let t2s = if manifest.schema_version >= 2
-            && manifest.files.contains_key("t2s_prefill.onnx")
-            && manifest.files.contains_key("t2s_step.onnx")
+        let paths = verify_files_parallel(
+            voice_dir,
+            &to_verify,
+            self.verify_hashes,
+            &mut self.verified_paths,
+        )?;
+        let p_latent = paths[0].clone();
+        let p_ref_ge = paths[1].clone();
+        let p_decode = paths[2].clone();
+        let p_text_emb = paths[3].clone();
+        let p_audio_emb = paths[4].clone();
+
+        let allow_cuda_t2s = has_static_t2s
+            && self.ep == EpMode::DirectMl
+            && std::env::var("AICS_GSV_T2S_CUDA").as_deref() != Ok("0");
+
+        // Overlap pure-Rust embedding/weight extraction with DirectML sovits_decode session load.
+        let (decode_res, text_table_res, audio_table_res, step_weights_res) = std::thread::scope(|s| {
+            let h_text = s.spawn(|| TextEmbedTable::load_from_onnx(&p_text_emb));
+            let h_audio = s.spawn(|| AudioEmbedTable::load_from_onnx(&p_audio_emb));
+            let h_weights = s.spawn(|| {
+                if allow_cuda_t2s {
+                    Some(T2SModelWeights::load_from_step_onnx(
+                        &paths[6],
+                        manifest.num_layers,
+                        manifest.hidden_dim,
+                    ))
+                } else {
+                    None
+                }
+            });
+            let decode_res = self.load_session(&p_decode, true);
+            (
+                decode_res,
+                h_text.join().unwrap_or_else(|_| Err("text embed parse panicked".into())),
+                h_audio.join().unwrap_or_else(|_| Err("audio embed parse panicked".into())),
+                h_weights.join().unwrap_or(None),
+            )
+        });
+        let (sovits_decode, _) = decode_res?;
+
+        let t2s_text_embed = match text_table_res {
+            Ok(tbl) => TextEmbedBackend::Native(tbl),
+            Err(err) => {
+                eprintln!("[huiyu-gsv] native text_embed parse skipped ({err}); using ORT CPU");
+                TextEmbedBackend::Ort(self.load_session(&p_text_emb, false)?.0)
+            }
+        };
+        let t2s_audio_embed = match audio_table_res {
+            Ok(tbl) => AudioEmbedBackend::Native(tbl),
+            Err(err) => {
+                eprintln!("[huiyu-gsv] native audio_embed parse skipped ({err}); using ORT CPU");
+                AudioEmbedBackend::Ort(self.load_session(&p_audio_emb, false)?.0)
+            }
+        };
+
+        let mut cuda_t2s_opt: Option<CudaT2S> = None;
+        if let (Some(weights_res), AudioEmbedBackend::Native(audio_tbl)) =
+            (step_weights_res, &t2s_audio_embed)
         {
-            let p_prefill = req("t2s_prefill.onnx")?;
-            let p_step = req("t2s_step.onnx")?;
-            let (prefill, pf_gpu) = self.load_session(&p_prefill, true)?;
-            let (step, st_gpu) = self.load_session(&p_step, true)?;
+            match weights_res.and_then(|w| {
+                CudaT2S::new(
+                    &w,
+                    audio_tbl,
+                    manifest.num_heads,
+                    manifest.head_dim,
+                    manifest.prefill_len,
+                    manifest.max_seq,
+                )
+            }) {
+                Ok(engine) => cuda_t2s_opt = Some(engine),
+                Err(err) => {
+                    eprintln!("[huiyu-gsv] native CUDA T2S unavailable ({err}); falling back to ORT DirectML");
+                }
+            }
+        }
+
+        let t2s = if let Some(cuda) = cuda_t2s_opt {
+            T2SBackend::CudaNative(Box::new(cuda))
+        } else if has_static_t2s {
+            let (prefill, pf_gpu) = self.load_session(&paths[5], true)?;
+            let (step, st_gpu) = self.load_session(&paths[6], true)?;
             T2SBackend::Static {
                 prefill,
                 step,
                 on_gpu: pf_gpu && st_gpu,
             }
         } else {
-            let p_tx = req("t2s_transformer.onnx")?;
-            let (transformer, _) = self.load_session(&p_tx, false)?;
+            let (transformer, _) = self.load_session(&paths[5], false)?;
             T2SBackend::LegacyDynamic { transformer }
         };
-
-        let (sovits_decode, _) = self.load_session(&p_decode, true)?;
-        let (t2s_text_embed, _) = self.load_session(&p_text_emb, false)?;
-        let (t2s_audio_embed, _) = self.load_session(&p_audio_emb, false)?;
 
         eprintln!(
             "[huiyu-gsv] loaded voice {} (version={}, schema={}, sr={}Hz, t2s={})",
@@ -332,6 +467,7 @@ impl GsvEngine {
             manifest.schema_version,
             manifest.sampling_rate,
             match &t2s {
+                T2SBackend::CudaNative(_) => "native-cuda-graph-fp16",
                 T2SBackend::Static { on_gpu: true, .. } => "static-fp16-dml",
                 T2SBackend::Static { on_gpu: false, .. } => "static-fp16-cpu",
                 T2SBackend::LegacyDynamic { .. } => "legacy-dynamic-cpu",
@@ -486,21 +622,25 @@ impl GsvEngine {
     }
 
     fn embed_single_audio_token(&mut self, token: i64, pos: i64) -> Result<Vec<f32>, String> {
-        let y_in = Tensor::from_array(([1usize, 1usize], vec![token]))
-            .map_err(|e| format!("构造单步 token 失败: {e}"))?;
-        let start_in = Tensor::from_array(([1usize], vec![pos]))
-            .map_err(|e| format!("构造单步位置失败: {e}"))?;
         let voice = self.voice.as_mut().unwrap();
-        let outputs = voice
-            .t2s_audio_embed
-            .run(ort::inputs!["y_tokens" => y_in, "start_pos" => start_in])
-            .map_err(|e| format!("单步 audio_embed 失败: {e}"))?;
-        let data = outputs["y_pos"]
-            .try_extract_tensor::<f32>()
-            .map_err(|e| format!("读取单步 y_pos 失败: {e}"))?
-            .1
-            .to_vec();
-        Ok(data)
+        match &mut voice.t2s_audio_embed {
+            AudioEmbedBackend::Native(tbl) => tbl.embed(&[token], pos.max(0) as usize),
+            AudioEmbedBackend::Ort(sess) => {
+                let y_in = Tensor::from_array(([1usize, 1usize], vec![token]))
+                    .map_err(|e| format!("构造单步 token 失败: {e}"))?;
+                let start_in = Tensor::from_array(([1usize], vec![pos]))
+                    .map_err(|e| format!("构造单步位置失败: {e}"))?;
+                let outputs = sess
+                    .run(ort::inputs!["y_tokens" => y_in, "start_pos" => start_in])
+                    .map_err(|e| format!("单步 audio_embed 失败: {e}"))?;
+                let data = outputs["y_pos"]
+                    .try_extract_tensor::<f32>()
+                    .map_err(|e| format!("读取单步 y_pos 失败: {e}"))?
+                    .1
+                    .to_vec();
+                Ok(data)
+            }
+        }
     }
 
     fn run_t2s(
@@ -511,9 +651,14 @@ impl GsvEngine {
         rng: &mut Rng64,
         cancel: &AtomicBool,
     ) -> Result<Option<Vec<i64>>, String> {
-        let (num_layers, num_heads, head_dim, hidden_dim, early_stop_num, prefill_len, max_seq, is_static) = {
+        let (num_layers, num_heads, head_dim, hidden_dim, early_stop_num, prefill_len, max_seq, mode) = {
             let v = self.voice.as_ref().unwrap();
             let m = &v.manifest;
+            let mode = match v.t2s {
+                T2SBackend::CudaNative(_) => 2u8,
+                T2SBackend::Static { .. } => 1u8,
+                T2SBackend::LegacyDynamic { .. } => 0u8,
+            };
             (
                 m.num_layers,
                 m.num_heads,
@@ -522,7 +667,7 @@ impl GsvEngine {
                 (m.hz as usize) * (m.max_sec as usize),
                 m.prefill_len,
                 m.max_seq,
-                matches!(v.t2s, T2SBackend::Static { .. }),
+                mode,
             )
         };
 
@@ -530,39 +675,47 @@ impl GsvEngine {
         let y_len = prompt_semantic.len();
 
         // 1. Text embedding (zero-BERT Japanese baked)
-        let ph_in = Tensor::from_array(([1usize, x_len], all_phones.to_vec()))
-            .map_err(|e| format!("构造文本输入失败: {e}"))?;
         let x_pos: Vec<f32> = {
             let voice = self.voice.as_mut().unwrap();
-            let outputs = voice
-                .t2s_text_embed
-                .run(ort::inputs!["phoneme_ids" => ph_in])
-                .map_err(|e| format!("t2s_text_embed 失败: {e}"))?;
-            outputs["x_pos"]
-                .try_extract_tensor::<f32>()
-                .map_err(|e| format!("读取 x_pos 失败: {e}"))?
-                .1
-                .to_vec()
+            match &mut voice.t2s_text_embed {
+                TextEmbedBackend::Native(tbl) => tbl.embed(all_phones)?,
+                TextEmbedBackend::Ort(sess) => {
+                    let ph_in = Tensor::from_array(([1usize, x_len], all_phones.to_vec()))
+                        .map_err(|e| format!("构造文本输入失败: {e}"))?;
+                    let outputs = sess
+                        .run(ort::inputs!["phoneme_ids" => ph_in])
+                        .map_err(|e| format!("t2s_text_embed 失败: {e}"))?;
+                    outputs["x_pos"]
+                        .try_extract_tensor::<f32>()
+                        .map_err(|e| format!("读取 x_pos 失败: {e}"))?
+                        .1
+                        .to_vec()
+                }
+            }
         };
 
         // 2. Prompt audio embedding
         let mut xy_pos = x_pos;
         if y_len > 0 {
-            let y_in = Tensor::from_array(([1usize, y_len], prompt_semantic.to_vec()))
-                .map_err(|e| format!("构造参考语义输入失败: {e}"))?;
-            let start_in = Tensor::from_array(([1usize], vec![0i64]))
-                .map_err(|e| format!("构造起始位置失败: {e}"))?;
             let y_pos: Vec<f32> = {
                 let voice = self.voice.as_mut().unwrap();
-                let outputs = voice
-                    .t2s_audio_embed
-                    .run(ort::inputs!["y_tokens" => y_in, "start_pos" => start_in])
-                    .map_err(|e| format!("t2s_audio_embed 失败: {e}"))?;
-                outputs["y_pos"]
-                    .try_extract_tensor::<f32>()
-                    .map_err(|e| format!("读取 y_pos 失败: {e}"))?
-                    .1
-                    .to_vec()
+                match &mut voice.t2s_audio_embed {
+                    AudioEmbedBackend::Native(tbl) => tbl.embed(prompt_semantic, 0)?,
+                    AudioEmbedBackend::Ort(sess) => {
+                        let y_in = Tensor::from_array(([1usize, y_len], prompt_semantic.to_vec()))
+                            .map_err(|e| format!("构造参考语义输入失败: {e}"))?;
+                        let start_in = Tensor::from_array(([1usize], vec![0i64]))
+                            .map_err(|e| format!("构造起始位置失败: {e}"))?;
+                        let outputs = sess
+                            .run(ort::inputs!["y_tokens" => y_in, "start_pos" => start_in])
+                            .map_err(|e| format!("t2s_audio_embed 失败: {e}"))?;
+                        outputs["y_pos"]
+                            .try_extract_tensor::<f32>()
+                            .map_err(|e| format!("读取 y_pos 失败: {e}"))?
+                            .1
+                            .to_vec()
+                    }
+                }
             };
             xy_pos.extend_from_slice(&y_pos);
         }
@@ -571,8 +724,19 @@ impl GsvEngine {
             return Ok(None);
         }
 
-        if is_static {
-            self.run_t2s_static(
+        match mode {
+            2 => self.run_t2s_cuda(
+                &xy_pos,
+                x_len,
+                y_len,
+                max_seq,
+                early_stop_num,
+                prompt_semantic,
+                params,
+                rng,
+                cancel,
+            ),
+            1 => self.run_t2s_static(
                 xy_pos,
                 x_len,
                 y_len,
@@ -584,9 +748,8 @@ impl GsvEngine {
                 params,
                 rng,
                 cancel,
-            )
-        } else {
-            self.run_t2s_legacy(
+            ),
+            _ => self.run_t2s_legacy(
                 xy_pos,
                 x_len,
                 y_len,
@@ -599,8 +762,85 @@ impl GsvEngine {
                 params,
                 rng,
                 cancel,
-            )
+            ),
         }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn run_t2s_cuda(
+        &mut self,
+        xy_pos: &[f32],
+        x_len: usize,
+        y_len: usize,
+        max_seq: usize,
+        early_stop_num: usize,
+        prompt_semantic: &[i64],
+        params: &SampleParams,
+        rng: &mut Rng64,
+        cancel: &AtomicBool,
+    ) -> Result<Option<Vec<i64>>, String> {
+        let t_pf = Instant::now();
+        let src_len = x_len + y_len;
+        let mut logits = {
+            let voice = self.voice.as_mut().unwrap();
+            let T2SBackend::CudaNative(cuda) = &mut voice.t2s else {
+                unreachable!()
+            };
+            cuda.prefill(xy_pos, x_len, src_len)?
+        };
+        let pf_ms = t_pf.elapsed().as_secs_f64() * 1000.0;
+        let profile = std::env::var("HUIYU_GSV_PROFILE").as_deref() == Ok("1");
+        let mut step_gpu_ms = 0.0f64;
+        let mut step_wall_ms = 0.0f64;
+        let mut step_count = 0usize;
+
+        let mut all_y: Vec<i64> = prompt_semantic.to_vec();
+        let mut generated: Vec<i64> = Vec::with_capacity(256);
+        let max_steps = max_seq.saturating_sub(src_len).min(1500);
+
+        for idx in 0..max_steps {
+            if cancel.load(Ordering::Acquire) {
+                return Ok(None);
+            }
+            let (tok, argmax_is_eos) = sample_token(&logits, &all_y, idx, params, rng);
+            let mut stop = false;
+            if early_stop_num > 0 && generated.len() + 1 > early_stop_num {
+                stop = true;
+            }
+            if argmax_is_eos || tok == params.eos_token {
+                stop = true;
+            } else {
+                all_y.push(tok);
+                generated.push(tok);
+            }
+            if idx + 1 >= max_steps {
+                stop = true;
+            }
+            if stop {
+                if generated.is_empty() {
+                    generated.push(0);
+                }
+                break;
+            }
+
+            let t_st = Instant::now();
+            let voice = self.voice.as_mut().unwrap();
+            let T2SBackend::CudaNative(cuda) = &mut voice.t2s else {
+                unreachable!()
+            };
+            let g_ms = cuda.decode_step(tok, y_len + idx, src_len + idx, &mut logits)?;
+            step_gpu_ms += g_ms as f64;
+            step_wall_ms += t_st.elapsed().as_secs_f64() * 1000.0;
+            step_count += 1;
+        }
+        if profile && step_count > 0 {
+            eprintln!(
+                "[huiyu-gsv][profile] src_len={src_len} steps={step_count} prefill={pf_ms:.2}ms step_wall={step_wall_ms:.2}ms ({:.3}ms/tok) step_gpu={step_gpu_ms:.2}ms ({:.3}ms/tok)",
+                step_wall_ms / step_count as f64,
+                step_gpu_ms / step_count as f64
+            );
+        }
+        Ok(Some(generated))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -896,9 +1136,8 @@ impl GsvEngine {
 
         let mut all_y: Vec<i64> = prompt_semantic.to_vec();
         let mut generated: Vec<i64> = Vec::with_capacity(256);
-        let mut past_len = src_len;
 
-        for idx in 0..1500usize {
+        for (idx, past_len) in (0..1500usize).zip(src_len..) {
             if cancel.load(Ordering::Acquire) {
                 return Ok(None);
             }
@@ -967,7 +1206,6 @@ impl GsvEngine {
             logits = next_logits;
             k_cache = next_k;
             v_cache = next_v;
-            past_len += 1;
         }
         Ok(Some(generated))
     }

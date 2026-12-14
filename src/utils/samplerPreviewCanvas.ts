@@ -109,6 +109,53 @@ interface ImageDecoderLike {
 
 type ImageDecoderCtor = new (init: { type: string; data: Uint8Array }) => ImageDecoderLike
 
+const DESPECKLE_SHADER = /* wgsl */ `
+struct VsOut {
+  @builtin(position) pos: vec4f,
+  @location(0) uv: vec2f,
+};
+
+@vertex
+fn vs_main(@builtin(vertex_index) idx: u32) -> VsOut {
+  var positions = array<vec2f, 3>(
+    vec2f(-1.0, -1.0),
+    vec2f( 3.0, -1.0),
+    vec2f(-1.0,  3.0)
+  );
+  var uvs = array<vec2f, 3>(
+    vec2f(0.0, 1.0),
+    vec2f(2.0, 1.0),
+    vec2f(0.0, -1.0)
+  );
+  var out: VsOut;
+  out.pos = vec4f(positions[idx], 0.0, 1.0);
+  out.uv = uvs[idx];
+  return out;
+}
+
+@group(0) @binding(0) var srcSampler: sampler;
+@group(0) @binding(1) var srcTex: texture_2d<f32>;
+
+fn clampUv(uv: vec2f) -> vec2f {
+  return clamp(uv, vec2f(0.002), vec2f(0.998));
+}
+
+@fragment
+fn fs_despeckle(in: VsOut) -> @location(0) vec4f {
+  let c0 = textureSampleLevel(srcTex, srcSampler, clampUv(in.uv), 0.0).rgb;
+  let invDim = vec2f(1.0) / max(vec2f(textureDimensions(srcTex)), vec2f(1.0));
+  let ox = vec2f(invDim.x * 1.15, 0.0);
+  let oy = vec2f(0.0, invDim.y * 1.15);
+  let cL = textureSampleLevel(srcTex, srcSampler, clampUv(in.uv - ox), 0.0).rgb;
+  let cR = textureSampleLevel(srcTex, srcSampler, clampUv(in.uv + ox), 0.0).rgb;
+  let cU = textureSampleLevel(srcTex, srcSampler, clampUv(in.uv - oy), 0.0).rgb;
+  let cD = textureSampleLevel(srcTex, srcSampler, clampUv(in.uv + oy), 0.0).rgb;
+  let lo = min(min(cL, cR), min(cU, cD));
+  let hi = max(max(cL, cR), max(cU, cD));
+  return vec4f(mix(c0, clamp(c0, lo, hi), 0.94), 1.0);
+}
+`
+
 const FULLSCREEN_SHADER = /* wgsl */ `
 struct Uniforms {
   // x: blend, y: visualProgress (0..1), z: time (sec), w: aspect
@@ -191,38 +238,89 @@ fn clampUv(uv: vec2f) -> vec2f {
   return clamp(uv, vec2f(0.002), vec2f(0.998));
 }
 
-fn sampleMorph(uv: vec2f, t: f32) -> vec3f {
+fn sampleMorphFast(uv: vec2f, t: f32) -> vec3f {
   let c = clampUv(uv);
+  if (t <= 0.001) {
+    return textureSampleLevel(prevTex, previewSampler, c, 0.0).rgb;
+  }
+  if (t >= 0.999) {
+    return textureSampleLevel(currTex, previewSampler, c, 0.0).rgb;
+  }
   let a = textureSampleLevel(prevTex, previewSampler, c, 0.0).rgb;
   let b = textureSampleLevel(currTex, previewSampler, c, 0.0).rgb;
   return mix(a, b, t);
 }
 
-fn sampleCleanTex(tex: texture_2d<f32>, uv: vec2f) -> vec3f {
-  let c0 = textureSampleLevel(tex, previewSampler, clampUv(uv), 0.0).rgb;
-  let invDim = vec2f(1.0) / max(vec2f(textureDimensions(tex)), vec2f(1.0));
-  let ox = vec2f(invDim.x * 1.15, 0.0);
-  let oy = vec2f(0.0, invDim.y * 1.15);
-  let cL = textureSampleLevel(tex, previewSampler, clampUv(uv - ox), 0.0).rgb;
-  let cR = textureSampleLevel(tex, previewSampler, clampUv(uv + ox), 0.0).rgb;
-  let cU = textureSampleLevel(tex, previewSampler, clampUv(uv - oy), 0.0).rgb;
-  let cD = textureSampleLevel(tex, previewSampler, clampUv(uv + oy), 0.0).rgb;
-  let lo = min(min(cL, cR), min(cU, cD));
-  let hi = max(max(cL, cR), max(cU, cD));
-  return mix(c0, clamp(c0, lo, hi), 0.94);
+fn computePaperBase(
+  uv: vec2f,
+  aspectVec: vec2f,
+  paperCol: vec3f,
+  isDark: f32,
+  isManga: f32,
+) -> vec3f {
+  let fineGrain = (hash21(floor(uv * aspectVec * 420.0)) - 0.5) * mix(0.016, 0.011, isDark);
+  let fiberWave = (valueNoise(uv * aspectVec * vec2f(42.0, 128.0)) - 0.5) * mix(0.012, 0.009, isDark);
+  let paperTone = clamp(paperCol + vec3f(fineGrain + fiberWave), vec3f(0.0), vec3f(1.0));
+  let edgeVignette = smoothstep(0.32, 0.96, length((uv - vec2f(0.5)) * vec2f(1.05, 1.0)));
+  return mix(
+    paperTone,
+    mix(paperTone * 0.972, paperTone * 0.89, isDark),
+    edgeVignette * mix(0.42, 0.28, isManga)
+  );
 }
 
-fn sampleCleanMorph(uv: vec2f, t: f32) -> vec3f {
-  let c0 = sampleMorph(uv, t);
-  let ox = vec2f(u.p2.x * 1.15, 0.0);
-  let oy = vec2f(0.0, u.p2.y * 1.15);
-  let cL = sampleMorph(uv - ox, t);
-  let cR = sampleMorph(uv + ox, t);
-  let cU = sampleMorph(uv - oy, t);
-  let cD = sampleMorph(uv + oy, t);
-  let lo = min(min(cL, cR), min(cU, cD));
-  let hi = max(max(cL, cR), max(cU, cD));
-  return mix(c0, clamp(c0, lo, hi), 0.94);
+fn computeStandbySheet(
+  uv: vec2f,
+  aspect: f32,
+  aspectVec: vec2f,
+  time: f32,
+  standbyProg: f32,
+  paperBase: vec3f,
+  inkCol: vec3f,
+  accentCol: vec3f,
+  secondaryCol: vec3f,
+  isDark: f32,
+  isManga: f32,
+  toneDist: f32,
+  toneFw: f32,
+  mangaInnerFrame: f32,
+  mangaCropMarks: f32,
+) -> vec3f {
+  let driftA = vec2f(time * 0.040, -time * 0.028);
+  let driftB = vec2f(-time * 0.030, time * 0.042);
+  let wCoord = uv * aspectVec * 2.15;
+  let warpOffset = vec2f(
+    fbm2(wCoord + driftA) - 0.5,
+    fbm2(wCoord + driftB + vec2f(4.7, 2.3)) - 0.5
+  ) * 0.72;
+  let washFieldA = fbm2(wCoord + warpOffset + vec2f(0.0, time * 0.018));
+  let washFieldB = fbm2(wCoord * 1.35 - warpOffset * 0.65 + vec2f(8.2, 3.1));
+
+  let standbyCenter = vec2f(0.5 + sin(time * 0.30) * 0.04, 0.45 + cos(time * 0.24) * 0.035);
+  let dStandby = length((uv - standbyCenter) * vec2f(aspect * 0.92, 0.86));
+  let bloomReach = mix(0.44, 0.64, standbyProg);
+  let washMaskA = smoothstep(bloomReach + 0.18, 0.08, dStandby + (washFieldA - 0.5) * 0.38);
+  let washMaskB = smoothstep(bloomReach + 0.24, 0.16, dStandby + (washFieldB - 0.5) * 0.44);
+
+  let standbyBreath = 0.86 + 0.14 * sin(time * 1.05);
+  var standbySheet = paperBase;
+  let washAlphaA = washMaskA * mix(0.095, 0.16, isDark) * standbyBreath;
+  let washAlphaB = washMaskB * mix(0.065, 0.115, isDark) * standbyBreath;
+  standbySheet = mix(standbySheet, accentCol, washAlphaA * (1.0 - isManga * 0.58));
+  standbySheet = mix(standbySheet, secondaryCol, washAlphaB * (1.0 - isManga * 0.68));
+
+  let standbyDiag = uv.x * 0.58 + uv.y * 0.52;
+  let standbySweep = fract(time * 0.16) * 1.70 - 0.35;
+  let mangaSheenBand = exp(-pow((standbyDiag - standbySweep) * 4.2, 2.0)) * isManga;
+  let mangaToneRadius = clamp((0.08 + mangaSheenBand * 0.16) * washMaskA, 0.0, 0.24);
+  let standbyToneDot = (1.0 - smoothstep(mangaToneRadius - toneFw, mangaToneRadius + toneFw, toneDist))
+    * smoothstep(0.04, 0.10, mangaToneRadius)
+    * isManga;
+  let mangaSubtleInk = mix(inkCol, accentCol, mix(0.22, 0.30, isDark));
+  standbySheet = mix(standbySheet, mangaSubtleInk, standbyToneDot * mix(0.08, 0.13, isDark));
+  standbySheet = mix(standbySheet, inkCol, mangaInnerFrame * mix(0.13, 0.20, isDark));
+  standbySheet = mix(standbySheet, inkCol, mangaCropMarks * mix(0.22, 0.30, isDark));
+  return standbySheet;
 }
 
 fn sampleOpticalFocus(tex: texture_2d<f32>, uv: vec2f, radiusUv: vec2f) -> vec3f {
@@ -324,71 +422,90 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
     * (1.0 - smoothstep(cropOff + cropLen - 0.002, cropOff + cropLen, marginY));
   let mangaCropMarks = max(cropArmH, cropArmV) * isManga;
 
-  // Fine tactile art paper grain (cold-pressed cotton / Kent board / warm parchment).
-  let fineGrain = (hash21(floor(in.uv * aspectVec * 420.0)) - 0.5) * mix(0.016, 0.011, isDark);
-  let fiberWave = (valueNoise(in.uv * aspectVec * vec2f(42.0, 128.0)) - 0.5) * mix(0.012, 0.009, isDark);
-  let paperTone = clamp(paperCol + vec3f(fineGrain + fiberWave), vec3f(0.0), vec3f(1.0));
-  let edgeVignette = smoothstep(0.32, 0.96, length((in.uv - vec2f(0.5)) * vec2f(1.05, 1.0)));
-  let paperBase = mix(
-    paperTone,
-    mix(paperTone * 0.972, paperTone * 0.89, isDark),
-    edgeVignette * mix(0.42, 0.28, isManga)
-  );
+  // ── Act 0 (Standby Paper): Early-exit before any sampling/texture work ──
+  if (reveal <= 0.0001 && handoverActive < 0.5) {
+    let paperBase0 = computePaperBase(in.uv, aspectVec, paperCol, isDark, isManga);
+    let standby0 = computeStandbySheet(
+      in.uv, aspect, aspectVec, time, standbyProg,
+      paperBase0, inkCol, accentCol, secondaryCol,
+      isDark, isManga, toneDist, toneFw, mangaInnerFrame, mangaCropMarks
+    );
+    return vec4f(clamp(standby0, vec3f(0.0), vec3f(1.0)), 1.0);
+  }
 
-  // ── Act 0 (Standby Paper): Serene Theme-Authentic Drafting Surface (Zero Stray Lines) ──
-  let driftA = vec2f(time * 0.040, -time * 0.028);
-  let driftB = vec2f(-time * 0.030, time * 0.042);
-  let wCoord = in.uv * aspectVec * 2.15;
-  let warpOffset = vec2f(
-    fbm2(wCoord + driftA) - 0.5,
-    fbm2(wCoord + driftB + vec2f(4.7, 2.3)) - 0.5
-  ) * 0.72;
-  let washFieldA = fbm2(wCoord + warpOffset + vec2f(0.0, time * 0.018));
-  let washFieldB = fbm2(wCoord * 1.35 - warpOffset * 0.65 + vec2f(8.2, 3.1));
+  // Area-balanced organic contour wavefront coordinates (reused by sampling & optical focus handover).
+  let halfSpan = max(focalCenter, vec2f(1.0) - focalCenter);
+  let rel = (in.uv - focalCenter) / max(halfSpan, vec2f(0.35));
+  let dEllip = length(rel);
+  let dBox = max(abs(rel.x), abs(rel.y));
+  let rBalanced = mix(dEllip * 0.80, dBox, 0.45);
+  let flowNoise = fbm2(in.uv * aspectVec * 3.8 + vec2f(time * 0.035, -time * 0.055));
 
-  // Center-weighted organic pigment bloom that slowly warms as standby steps advance.
-  let standbyCenter = vec2f(0.5 + sin(time * 0.30) * 0.04, 0.45 + cos(time * 0.24) * 0.035);
-  let dStandby = length((in.uv - standbyCenter) * vec2f(aspect * 0.92, 0.86));
-  let bloomReach = mix(0.44, 0.64, standbyProg);
-  let washMaskA = smoothstep(bloomReach + 0.18, 0.08, dStandby + (washFieldA - 0.5) * 0.38);
-  let washMaskB = smoothstep(bloomReach + 0.24, 0.16, dStandby + (washFieldB - 0.5) * 0.44);
+  // ── Act 4 Fast Path: Optical Rack-Focus Handover once bridge finishes or from standby ──
+  var focusedTarget = vec3f(0.0);
+  var bridgeT = 0.0;
+  if (handoverActive > 0.5) {
+    let h = clamp(handoverMix, 0.0, 1.0);
+    let maxBlurUv = vec2f(0.0145 / aspect, 0.0145);
+    let focusField = clamp(rBalanced * 0.64 + (flowNoise - 0.5) * 0.08, 0.0, 1.0);
+    let localFocus = smoothstep(0.14 + focusField * 0.34, 0.72 + focusField * 0.26, h);
+    var focusEase = localFocus * localFocus * (3.0 - 2.0 * localFocus);
+    focusEase = mix(focusEase, 1.0, smoothstep(0.92, 0.996, h));
+    let blurScale = pow(max(0.0, 1.0 - focusEase), 1.55);
+    focusedTarget = sampleOpticalFocus(currTex, in.uv, maxBlurUv * blurScale);
+    bridgeT = smoothstep(0.0, 0.46, h);
+    if (bridgeT >= 0.999) {
+      return vec4f(clamp(focusedTarget, vec3f(0.0), vec3f(1.0)), 1.0);
+    }
+    if (handoverFromStandby > 0.5) {
+      let paperBaseH = computePaperBase(in.uv, aspectVec, paperCol, isDark, isManga);
+      let standbyH = computeStandbySheet(
+        in.uv, aspect, aspectVec, time, standbyProg,
+        paperBaseH, inkCol, accentCol, secondaryCol,
+        isDark, isManga, toneDist, toneFw, mangaInnerFrame, mangaCropMarks
+      );
+      return vec4f(clamp(mix(standbyH, focusedTarget, bridgeT), vec3f(0.0), vec3f(1.0)), 1.0);
+    }
+  }
 
-  let standbyBreath = 0.86 + 0.14 * sin(time * 1.05);
-  var standbySheet = paperBase;
-  let washAlphaA = washMaskA * mix(0.095, 0.16, isDark) * standbyBreath;
-  let washAlphaB = washMaskB * mix(0.065, 0.115, isDark) * standbyBreath;
-  standbySheet = mix(standbySheet, accentCol, washAlphaA * (1.0 - isManga * 0.58));
-  standbySheet = mix(standbySheet, secondaryCol, washAlphaB * (1.0 - isManga * 0.68));
-
-  // In Manga theme, keep the manuscript sheet pristine: whisper-soft diagonal sheen + subtle corner crop marks.
-  let standbyDiag = in.uv.x * 0.58 + in.uv.y * 0.52;
-  let standbySweep = fract(time * 0.16) * 1.70 - 0.35;
-  let mangaSheenBand = exp(-pow((standbyDiag - standbySweep) * 4.2, 2.0)) * isManga;
-  let mangaToneRadius = clamp((0.08 + mangaSheenBand * 0.16) * washMaskA, 0.0, 0.24);
-  let standbyToneDot = (1.0 - smoothstep(mangaToneRadius - toneFw, mangaToneRadius + toneFw, toneDist))
-    * smoothstep(0.04, 0.10, mangaToneRadius)
-    * isManga;
-  let mangaSubtleInk = mix(inkCol, accentCol, mix(0.22, 0.30, isDark));
-  standbySheet = mix(standbySheet, mangaSubtleInk, standbyToneDot * mix(0.08, 0.13, isDark));
-  standbySheet = mix(standbySheet, inkCol, mangaInnerFrame * mix(0.13, 0.20, isDark));
-  standbySheet = mix(standbySheet, inkCol, mangaCropMarks * mix(0.22, 0.30, isDark));
-
-  // ── Act 1 & 2 (Sampling): Despeckled 3x3 Neighborhood for Optical Flow, Structure Tensor & Soft-Kuwahara ──
-  // During final handover, lock sampling morph strictly to prevTex (t = 0) so the starting
-  // state matches the exact previous preview frame with zero jump before optical rack-focus.
   let sampleT = select(t, 0.0, handoverActive > 0.5);
   let centerUv = clampUv(in.uv);
-  let prevRgb = sampleCleanTex(prevTex, centerUv);
-  let currRgb = sampleCleanTex(currTex, centerUv);
+
+  // ── Act 3 Fast Path: Steady VAE Decode (all sketch/Kuwahara/DoG weights are strictly 0) ──
+  if (decodeMix >= 0.999 && p >= 0.99 && sampleT >= 0.999 && reveal >= 0.9999 && handoverActive < 0.5) {
+    let baseRgb = textureSampleLevel(currTex, previewSampler, centerUv, 0.0).rgb;
+    let sCurve = baseRgb * baseRgb * (3.0 - 2.0 * baseRgb);
+    let polishedBase = mix(baseRgb, sCurve, 0.10);
+    let polishedLuma = luma(polishedBase);
+    var artworkColor = clamp(mix(vec3f(polishedLuma), polishedBase, 1.05), vec3f(0.0), vec3f(1.0));
+    let diag = in.uv.x * 0.62 + in.uv.y * 0.54;
+    let cycle = fract(decodeTime * 0.31);
+    let sweep = mix(-0.32, 1.48, smoothstep(0.0, 0.82, cycle));
+    let cycleEnv = smoothstep(0.0, 0.10, cycle) * (1.0 - smoothstep(0.76, 0.92, cycle));
+    let sheen = exp(-pow((diag - sweep) * 7.2, 2.0)) * cycleEnv;
+    let warmBreath = (0.5 + 0.5 * sin(decodeTime * 1.9)) * (0.025 + 0.035 * polishedLuma);
+    let glazeTone = mix(vec3f(1.0, 0.985, 0.955), mix(accentCol, secondaryCol, 0.55), mix(0.20, 0.38, isDark));
+    artworkColor = mix(artworkColor, glazeTone, clamp(sheen * mix(0.18, 0.22, isDark) + warmBreath, 0.0, 0.26));
+    return vec4f(clamp(artworkColor, vec3f(0.0), vec3f(1.0)), 1.0);
+  }
+
+  // ── Act 1 & 2 (Sampling): Pre-despeckled 3x3 Neighborhood for Optical Flow, Structure Tensor & Soft-Kuwahara ──
+  // prevTex and currTex are already despeckled once at upload time on source resolution.
+  let prevRgb = textureSampleLevel(prevTex, previewSampler, centerUv, 0.0).rgb;
+  let currRgb = select(
+    textureSampleLevel(currTex, previewSampler, centerUv, 0.0).rgb,
+    prevRgb,
+    handoverActive > 0.5 && stepPulse <= 0.001
+  );
   let eStep = texel * mix(1.20, 0.88, p);
-  let tl = sampleCleanMorph(in.uv + vec2f(-eStep.x, -eStep.y), sampleT);
-  let tc = sampleCleanMorph(in.uv + vec2f(0.0, -eStep.y), sampleT);
-  let tr = sampleCleanMorph(in.uv + vec2f( eStep.x, -eStep.y), sampleT);
-  let ml = sampleCleanMorph(in.uv + vec2f(-eStep.x, 0.0), sampleT);
-  let mr = sampleCleanMorph(in.uv + vec2f( eStep.x, 0.0), sampleT);
-  let bl = sampleCleanMorph(in.uv + vec2f(-eStep.x,  eStep.y), sampleT);
-  let bc = sampleCleanMorph(in.uv + vec2f(0.0,  eStep.y), sampleT);
-  let br = sampleCleanMorph(in.uv + vec2f( eStep.x,  eStep.y), sampleT);
+  let tl = sampleMorphFast(in.uv + vec2f(-eStep.x, -eStep.y), sampleT);
+  let tc = sampleMorphFast(in.uv + vec2f(0.0, -eStep.y), sampleT);
+  let tr = sampleMorphFast(in.uv + vec2f( eStep.x, -eStep.y), sampleT);
+  let ml = sampleMorphFast(in.uv + vec2f(-eStep.x, 0.0), sampleT);
+  let mr = sampleMorphFast(in.uv + vec2f( eStep.x, 0.0), sampleT);
+  let bl = sampleMorphFast(in.uv + vec2f(-eStep.x,  eStep.y), sampleT);
+  let bc = sampleMorphFast(in.uv + vec2f(0.0,  eStep.y), sampleT);
+  let br = sampleMorphFast(in.uv + vec2f( eStep.x,  eStep.y), sampleT);
 
   let gxL = -luma(tl) - 2.0 * luma(ml) - luma(bl) + luma(tr) + 2.0 * luma(mr) + luma(br);
   let gyL = -luma(tl) - 2.0 * luma(tc) - luma(tr) + luma(bl) + 2.0 * luma(bc) + luma(br);
@@ -403,8 +520,8 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
     let flowDenom = gxL * gxL + gyL * gyL + 0.055;
     let flowTex = clamp(-vec2f(gxL, gyL) * (dt / flowDenom), vec2f(-1.5), vec2f(1.5));
     let flowUv = flowTex * texel;
-    let warpedPrev = sampleCleanTex(prevTex, centerUv - flowUv * sampleT * 0.62);
-    let warpedCurr = sampleCleanTex(currTex, centerUv + flowUv * (1.0 - sampleT) * 0.62);
+    let warpedPrev = textureSampleLevel(prevTex, previewSampler, clampUv(centerUv - flowUv * sampleT * 0.62), 0.0).rgb;
+    let warpedCurr = textureSampleLevel(currTex, previewSampler, clampUv(centerUv + flowUv * (1.0 - sampleT) * 0.62), 0.0).rgb;
     baseRgb = mix(warpedPrev, warpedCurr, sampleT);
   }
 
@@ -446,10 +563,10 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let wStep = texel * 2.35;
   let wMean = (
     baseLuma
-    + luma(sampleCleanMorph(in.uv + vec2f( wStep.x, 0.0), sampleT))
-    + luma(sampleCleanMorph(in.uv + vec2f(-wStep.x, 0.0), sampleT))
-    + luma(sampleCleanMorph(in.uv + vec2f(0.0,  wStep.y), sampleT))
-    + luma(sampleCleanMorph(in.uv + vec2f(0.0, -wStep.y), sampleT))
+    + luma(sampleMorphFast(in.uv + vec2f( wStep.x, 0.0), sampleT))
+    + luma(sampleMorphFast(in.uv + vec2f(-wStep.x, 0.0), sampleT))
+    + luma(sampleMorphFast(in.uv + vec2f(0.0,  wStep.y), sampleT))
+    + luma(sampleMorphFast(in.uv + vec2f(0.0, -wStep.y), sampleT))
   ) * 0.2;
   let dogRidge = max(0.0, wMean - baseLuma);
 
@@ -474,13 +591,6 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let kw3 = exp(-v3 * 58.0);
   let kuwaharaRgb = (m0 * kw0 + m1 * kw1 + m2 * kw2 + m3 * kw3) / max(kw0 + kw1 + kw2 + kw3, 0.0001);
 
-  // Area-balanced organic contour wavefront (reaches ALL 4 edges harmoniously, never finishing early on tall portraits).
-  let halfSpan = max(focalCenter, vec2f(1.0) - focalCenter);
-  let rel = (in.uv - focalCenter) / max(halfSpan, vec2f(0.35));
-  let dEllip = length(rel);
-  let dBox = max(abs(rel.x), abs(rel.y));
-  let rBalanced = mix(dEllip * 0.80, dBox, 0.45);
-  let flowNoise = fbm2(in.uv * aspectVec * 3.8 + vec2f(time * 0.035, -time * 0.055));
   let waveField = rBalanced + (baseLuma - 0.5) * 0.10 + (flowNoise - 0.5) * 0.13;
 
   // Slightly back-loaded curve keeps late sampling steps (including MOSS post-Spectrum tail) visibly painting to the end.
@@ -492,6 +602,8 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   var paintedMask = 1.0 - smoothstep(-0.075, 0.075, sd);
   paintedMask = mix(paintedMask, 1.0, max(smoothstep(0.985, 1.0, p), decodeMix));
   let watercolorLead = 1.0 - smoothstep(-0.02, 0.22, sd);
+
+  let paperBase = computePaperBase(in.uv, aspectVec, paperCol, isDark, isManga);
 
   // Theme-faithful hand-drawn sketch layer (Atelier pencil / Manga G-pen + screentone / Terraria sepia ink).
   let softWashTint = mix(vec3f(baseLuma), baseRgb, mix(0.46, 0.28, isManga));
@@ -563,7 +675,6 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let activeDecode = decodeMix * (1.0 - handoverActive * smoothstep(0.0, 0.55, handoverMix));
   if (activeDecode > 0.005) {
     let diag = in.uv.x * 0.62 + in.uv.y * 0.54;
-    // Continuous repeating ~3.2s warm studio light wash until the final PNG lands.
     let cycle = fract(decodeTime * 0.31);
     let sweep = mix(-0.32, 1.48, smoothstep(0.0, 0.82, cycle));
     let cycleEnv = smoothstep(0.0, 0.10, cycle) * (1.0 - smoothstep(0.76, 0.92, cycle));
@@ -573,28 +684,22 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
     artworkColor = mix(artworkColor, glazeTone, clamp(sheen * mix(0.18, 0.22, isDark) + warmBreath, 0.0, 0.26));
   }
 
-  // ── Act 4 (Optical Rack-Focus Handover): Color-first, detail-second progressive focus settle ──
-  // 1) Bridge from the exact previous preview frame (prevTex) into a softly defocused version of currTex
-  //    so latent -> VAE color/shape alignment has zero double-vision ghosting or sudden snap.
-  // 2) Continuously shrink the optical bokeh radius from focalCenter outward to 0.0 (exact 1:1 native pixels).
+  // ── Act 4 (First half of Optical Rack-Focus Handover from previous preview) ──
   if (handoverActive > 0.5) {
-    let h = clamp(handoverMix, 0.0, 1.0);
-    let startColor = mix(artworkColor, standbySheet, handoverFromStandby);
-    let maxBlurUv = vec2f(0.0145 / aspect, 0.0145);
-    let focusField = clamp(rBalanced * 0.64 + (flowNoise - 0.5) * 0.08, 0.0, 1.0);
-    let localFocus = smoothstep(0.14 + focusField * 0.34, 0.72 + focusField * 0.26, h);
-    var focusEase = localFocus * localFocus * (3.0 - 2.0 * localFocus);
-    focusEase = mix(focusEase, 1.0, smoothstep(0.92, 0.996, h));
-    let blurScale = pow(max(0.0, 1.0 - focusEase), 1.55);
-    let focusedTarget = sampleOpticalFocus(currTex, in.uv, maxBlurUv * blurScale);
-    let bridgeT = smoothstep(0.0, 0.46, h);
-    artworkColor = mix(startColor, focusedTarget, bridgeT);
+    artworkColor = mix(artworkColor, focusedTarget, bridgeT);
+    return vec4f(clamp(artworkColor, vec3f(0.0), vec3f(1.0)), 1.0);
   }
 
-  // Seamless handoff from standby paper into live artwork, guaranteed 1.0 during handover.
-  let finalReveal = max(reveal, handoverActive);
-  let color = mix(standbySheet, artworkColor, finalReveal);
-  return vec4f(clamp(color, vec3f(0.0), vec3f(1.0)), 1.0);
+  // Seamless handoff from standby paper into live artwork (skip standby FBM once revealed).
+  if (reveal < 0.9999) {
+    let standbySheet = computeStandbySheet(
+      in.uv, aspect, aspectVec, time, standbyProg,
+      paperBase, inkCol, accentCol, secondaryCol,
+      isDark, isManga, toneDist, toneFw, mangaInnerFrame, mangaCropMarks
+    );
+    artworkColor = mix(standbySheet, artworkColor, reveal);
+  }
+  return vec4f(clamp(artworkColor, vec3f(0.0), vec3f(1.0)), 1.0);
 }
 `
 
@@ -693,9 +798,15 @@ interface WebGpuState {
   device: GpuDeviceLike
   context: GpuCanvasContextLike
   pipeline: unknown
+  despecklePipeline: unknown
+  despeckleBindGroupLayout: unknown
   sampler: unknown
   bindGroupLayout: unknown
   uniformBuffer: GpuBufferLike
+  rawTex: GpuTextureLike | null
+  rawTexWidth: number
+  rawTexHeight: number
+  rawBindGroup: unknown
   texA: GpuTextureLike | null
   texB: GpuTextureLike | null
   texAWidth: number
@@ -872,6 +983,7 @@ export function createSamplerPreviewRenderer(
     stopAnimLoop()
     if (!gpu) return
     try {
+      gpu.rawTex?.destroy()
       gpu.texA?.destroy()
       gpu.texB?.destroy()
       gpu.uniformBuffer.destroy()
@@ -978,6 +1090,46 @@ export function createSamplerPreviewRenderer(
     return { target: state.texA!, nextSlot: 0, hadPrev: true }
   }
 
+  function ensureRawUploadTexture(state: WebGpuState, width: number, height: number): GpuTextureLike {
+    if (state.rawTex && state.rawTexWidth === width && state.rawTexHeight === height && state.rawBindGroup) {
+      return state.rawTex
+    }
+    state.rawTex?.destroy()
+    state.rawTex = createGpuTexture(state, width, height)
+    state.rawTexWidth = width
+    state.rawTexHeight = height
+    state.rawBindGroup = state.device.createBindGroup({
+      layout: state.despeckleBindGroupLayout,
+      entries: [
+        { binding: 0, resource: state.sampler },
+        { binding: 1, resource: state.rawTex.createView() },
+      ],
+    })
+    return state.rawTex
+  }
+
+  function runDespecklePass(state: WebGpuState, targets: GpuTextureLike[]): void {
+    if (!state.rawBindGroup || targets.length === 0) return
+    const encoder = state.device.createCommandEncoder()
+    for (const dst of targets) {
+      const pass = encoder.beginRenderPass({
+        colorAttachments: [
+          {
+            view: dst.createView(),
+            loadOp: 'clear',
+            storeOp: 'store',
+            clearValue: { r: 0, g: 0, b: 0, a: 1 },
+          },
+        ],
+      })
+      pass.setPipeline(state.despecklePipeline)
+      pass.setBindGroup(0, state.rawBindGroup)
+      pass.draw(3)
+      pass.end()
+    }
+    state.device.queue.submit([encoder.finish()])
+  }
+
   function ensurePlaceholderGpuTexture(state: WebGpuState): void {
     if (state.hasTexture && state.texA && state.texB) return
     ensureGpuTextures(state, 1, 1)
@@ -1017,6 +1169,13 @@ export function createSamplerPreviewRenderer(
           fragment: { module, entryPoint: 'fs_main', targets: [{ format }] },
           primitive: { topology: 'triangle-list' },
         }) as { getBindGroupLayout(index: number): unknown }
+        const despeckleModule = device.createShaderModule({ code: DESPECKLE_SHADER })
+        const despecklePipeline = device.createRenderPipeline({
+          layout: 'auto',
+          vertex: { module: despeckleModule, entryPoint: 'vs_main' },
+          fragment: { module: despeckleModule, entryPoint: 'fs_despeckle', targets: [{ format: 'rgba8unorm' }] },
+          primitive: { topology: 'triangle-list' },
+        }) as { getBindGroupLayout(index: number): unknown }
         const sampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear' })
         const uniformBuffer = device.createBuffer({
           size: UNIFORM_BYTE_LENGTH,
@@ -1026,9 +1185,15 @@ export function createSamplerPreviewRenderer(
           device,
           context,
           pipeline,
+          despecklePipeline,
+          despeckleBindGroupLayout: despecklePipeline.getBindGroupLayout(0),
           sampler,
           bindGroupLayout: pipeline.getBindGroupLayout(0),
           uniformBuffer,
+          rawTex: null,
+          rawTexWidth: 0,
+          rawTexHeight: 0,
+          rawBindGroup: null,
           texA: null,
           texB: null,
           texAWidth: 0,
@@ -1235,6 +1400,47 @@ export function createSamplerPreviewRenderer(
   }
 
   let ambientCanvasBound: HTMLCanvasElement | null = null
+  let ambientRgbaScratch: ImageData | null = null
+
+  function paintAmbientFromRgbaBuffer(
+    src: Uint8Array,
+    width: number,
+    height: number,
+    stride: number,
+    isFinalFrame = false,
+  ): void {
+    if (disposed || width <= 0 || height <= 0) return
+    const n = AMBIENT_SIZE
+    if (!ambientRgbaScratch) {
+      ambientRgbaScratch = new ImageData(n, n)
+    }
+    const dst = ambientRgbaScratch.data
+    for (let y = 0; y < n; y++) {
+      const sy = Math.min(height - 1, Math.floor(((y + 0.5) * height) / n))
+      const rowOff = sy * stride
+      for (let x = 0; x < n; x++) {
+        const sx = Math.min(width - 1, Math.floor(((x + 0.5) * width) / n))
+        const si = rowOff + sx * 4
+        const di = (y * n + x) * 4
+        dst[di] = src[si]!
+        dst[di + 1] = src[si + 1]!
+        dst[di + 2] = src[si + 2]!
+        dst[di + 3] = 255
+      }
+    }
+    const target = options.getAmbientCanvas?.()
+    if (target) {
+      if (ambientCanvasBound !== target) {
+        ambientCanvasBound = target
+        ambientCtx = target.getContext('2d', { alpha: false, willReadFrequently: true })
+      }
+      if (target.width !== n) target.width = n
+      if (target.height !== n) target.height = n
+      ambientCtx?.putImageData(ambientRgbaScratch, 0, 0)
+    }
+    analyzeMiniFrame(dst, isFinalFrame)
+  }
+
   function paintAmbientFromSource(source: CanvasImageSource | ImageData, isFinalFrame = false): void {
     if (disposed) return
     const target = options.getAmbientCanvas?.()
@@ -1801,22 +2007,32 @@ export function createSamplerPreviewRenderer(
           return false
         }
         syncCanvasSize(width, height)
-        if (stride === width * 4) {
-          const clamped = new Uint8ClampedArray(payload.buffer as ArrayBuffer, payload.byteOffset, width * height * 4)
-          paintAmbientFromSource(new ImageData(clamped, width, height), isFinalFrame)
-        }
+        paintAmbientFromRgbaBuffer(payload, width, height, stride, isFinalFrame)
         if (gpuState) {
           try {
             const { target, nextSlot, hadPrev } = prepareTargetSlot(gpuState, width, height)
             const view = new Uint8Array(payload.buffer as ArrayBuffer, payload.byteOffset, payload.byteLength)
-            if (!hadPrev) {
-              gpuState.activeSlot = 0
-              gpuState.device.queue.writeTexture({ texture: gpuState.texA! }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
-              gpuState.device.queue.writeTexture({ texture: gpuState.texB! }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
-              gpuState.hasTexture = true
+            if (isFinalFrame) {
+              if (!hadPrev) {
+                gpuState.activeSlot = 0
+                gpuState.device.queue.writeTexture({ texture: gpuState.texA! }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
+                gpuState.device.queue.writeTexture({ texture: gpuState.texB! }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
+                gpuState.hasTexture = true
+              } else {
+                gpuState.activeSlot = nextSlot
+                gpuState.device.queue.writeTexture({ texture: target }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
+              }
             } else {
-              gpuState.activeSlot = nextSlot
-              gpuState.device.queue.writeTexture({ texture: target }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
+              const rawTex = ensureRawUploadTexture(gpuState, width, height)
+              gpuState.device.queue.writeTexture({ texture: rawTex }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
+              if (!hadPrev) {
+                gpuState.activeSlot = 0
+                runDespecklePass(gpuState, [gpuState.texA!, gpuState.texB!])
+                gpuState.hasTexture = true
+              } else {
+                gpuState.activeSlot = nextSlot
+                runDespecklePass(gpuState, [target])
+              }
             }
             beginFrameTransition(hadPrev, isFinalFrame)
             drawGpuPass(gpuState, performance.now())
@@ -1853,14 +2069,27 @@ export function createSamplerPreviewRenderer(
           if (gpuState) {
             try {
               const { target, nextSlot, hadPrev } = prepareTargetSlot(gpuState, decoded.width, decoded.height)
-              if (!hadPrev) {
-                gpuState.activeSlot = 0
-                gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: gpuState.texA! }, [decoded.width, decoded.height])
-                gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: gpuState.texB! }, [decoded.width, decoded.height])
-                gpuState.hasTexture = true
+              if (isFinalFrame) {
+                if (!hadPrev) {
+                  gpuState.activeSlot = 0
+                  gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: gpuState.texA! }, [decoded.width, decoded.height])
+                  gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: gpuState.texB! }, [decoded.width, decoded.height])
+                  gpuState.hasTexture = true
+                } else {
+                  gpuState.activeSlot = nextSlot
+                  gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: target }, [decoded.width, decoded.height])
+                }
               } else {
-                gpuState.activeSlot = nextSlot
-                gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: target }, [decoded.width, decoded.height])
+                const rawTex = ensureRawUploadTexture(gpuState, decoded.width, decoded.height)
+                gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: rawTex }, [decoded.width, decoded.height])
+                if (!hadPrev) {
+                  gpuState.activeSlot = 0
+                  runDespecklePass(gpuState, [gpuState.texA!, gpuState.texB!])
+                  gpuState.hasTexture = true
+                } else {
+                  gpuState.activeSlot = nextSlot
+                  runDespecklePass(gpuState, [target])
+                }
               }
               beginFrameTransition(hadPrev, isFinalFrame)
               drawGpuPass(gpuState, performance.now())
@@ -1912,14 +2141,15 @@ export function createSamplerPreviewRenderer(
       if (gpuState) {
         try {
           const { target, nextSlot, hadPrev } = prepareTargetSlot(gpuState, width, height)
+          const rawTex = ensureRawUploadTexture(gpuState, width, height)
+          gpuState.device.queue.copyExternalImageToTexture({ source: img }, { texture: rawTex }, [width, height])
           if (!hadPrev) {
             gpuState.activeSlot = 0
-            gpuState.device.queue.copyExternalImageToTexture({ source: img }, { texture: gpuState.texA! }, [width, height])
-            gpuState.device.queue.copyExternalImageToTexture({ source: img }, { texture: gpuState.texB! }, [width, height])
+            runDespecklePass(gpuState, [gpuState.texA!, gpuState.texB!])
             gpuState.hasTexture = true
           } else {
             gpuState.activeSlot = nextSlot
-            gpuState.device.queue.copyExternalImageToTexture({ source: img }, { texture: target }, [width, height])
+            runDespecklePass(gpuState, [target])
           }
           beginFrameTransition(hadPrev)
           drawGpuPass(gpuState, performance.now())
