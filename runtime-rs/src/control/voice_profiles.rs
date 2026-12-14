@@ -224,6 +224,38 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
     })))
 }
 
+/// Edits from separate windows touch individual speakers, not a previously
+/// observed copy of the entire voice library.
+async fn edit_profiles(
+    service: &Arc<ControlService>,
+    edit: impl FnOnce(&mut serde_json::Map<String, Value>) -> Result<bool> + Send + 'static,
+) -> Result<bool> {
+    service
+        .patch_voice(
+            json!({}),
+            move |saved, patch| {
+                let mut profiles = match &saved["voices"] {
+                    Value::Object(entries) => entries.clone(),
+                    Value::Null => serde_json::Map::new(),
+                    _ => {
+                        return Err(ApiError::new(
+                            409,
+                            "INVALID_VOICE_PROFILES",
+                            "已有声线配置无效，未改动原声线",
+                        ));
+                    }
+                };
+                if !edit(&mut profiles)? {
+                    return Ok(false);
+                }
+                patch["voices"] = Value::Object(profiles);
+                Ok(true)
+            },
+            || {},
+        )
+        .await
+}
+
 async fn remove_profile(
     Extension(service): Extension<Arc<ControlService>>,
     RoutePath(id): RoutePath<String>,
@@ -231,18 +263,8 @@ async fn remove_profile(
     if !crate::voice::is_valid_voice_id(&id) {
         return Err(ApiError::invalid("无效的声线 ID"));
     }
-    let mut merged = service
-        .saved
-        .read()
-        .unwrap()["voices"]
-        .as_object()
-        .cloned()
-        .unwrap_or_default();
-    let existed = merged.remove(&id).is_some();
-    if existed {
-        service.patch(json!({ "voices": Value::Object(merged) })).await?;
-        service.sync_voice_settings();
-    }
+    let existed =
+        edit_profiles(&service, move |profiles| Ok(profiles.remove(&id).is_some())).await?;
     Ok(Json(json!({ "ok": true, "removed": existed })))
 }
 
@@ -472,36 +494,30 @@ mod import {
                 obj.insert("catalogId".into(), Value::String(cid));
             }
         }
-        let mut applied = false;
-        if body.apply {
-            let mut merged = service
-                .saved
-                .read()
-                .unwrap()["voices"]
-                .as_object()
-                .cloned()
-                .unwrap_or_default();
-            if let Some(new_map) = voices.as_object() {
-                for (k, v) in new_map {
-                    let mut current = merged
-                        .get(k)
-                        .and_then(Value::as_object)
-                        .cloned()
-                        .unwrap_or_default();
-                    if let Some(fields) = v.as_object() {
-                        for (fk, fv) in fields {
-                            current.insert(fk.clone(), fv.clone());
+        let applied = if body.apply {
+            let imports = voices.clone();
+            super::edit_profiles(&service, move |profiles| {
+                if let Value::Object(entries) = imports {
+                    for (id, profile) in entries {
+                        let current = profiles.entry(id).or_insert_with(|| json!({}));
+                        let fields = current.as_object_mut().ok_or_else(|| {
+                            ApiError::new(
+                                409,
+                                "INVALID_VOICE_PROFILES",
+                                "已有声线配置无效，未改动原声线",
+                            )
+                        })?;
+                        if let Value::Object(incoming) = profile {
+                            fields.extend(incoming);
                         }
                     }
-                    merged.insert(k.clone(), Value::Object(current));
                 }
-            }
-            service
-                .patch(json!({ "voices": Value::Object(merged) }))
-                .await?;
-            service.sync_voice_settings();
-            applied = true;
-        }
+                Ok(true)
+            })
+            .await?
+        } else {
+            false
+        };
         Ok(Json(json!({
             "ok": true,
             "voices": voices,

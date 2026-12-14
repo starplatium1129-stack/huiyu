@@ -1014,7 +1014,7 @@ impl ControlService {
         };
         let app_root = self.config.app_root.clone();
         let characters = spec.pack.characters;
-        let verify = move |saved: &Value| {
+        let verify = move |saved: &Value, _: &mut Value| {
             let current = voice_plan_id(
                 &ai_root,
                 &app_root,
@@ -1032,18 +1032,17 @@ impl ControlService {
                     "声线文件不完整或与已有配置冲突，未改动原声线。请在「本机语音包」核对权重、参考音频和台词后再导入",
                 ));
             }
-            Ok(())
+            Ok(true)
         };
         // The writer owns the extraction until it publishes the matching
         // config, even if the async caller goes away during the disk write.
-        self.patch_checked(patch, verify, move || {
+        self.patch_voice(patch, verify, move || {
             if let Some((directory, archive, _)) = imported_pack {
                 let _ = directory.keep();
                 let _ = fs::remove_file(archive);
             }
         })
         .await?;
-        self.sync_voice_settings();
         self.native_progress(
             operation,
             json!({

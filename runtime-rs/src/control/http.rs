@@ -311,7 +311,6 @@ mod configuration {
         Extension(s): Extension<Arc<ControlService>>,
         Json(body): Json<Value>,
     ) -> Result<Json<Value>> {
-        let was_native = s.voice.native_selected();
         let patch = {
             let saved = s.saved.read().unwrap();
             validated_patch(body, &saved)?
@@ -320,12 +319,10 @@ mod configuration {
             || patch.get("voices").is_some()
             || patch.get("ttsApi").is_some()
             || patch.get("ttsHost").is_some();
-        s.patch(patch).await?;
         if voice_changed {
-            s.sync_voice_settings();
-            if was_native && !s.voice.native_selected() {
-                let _ = s.voice.retire_native().await;
-            }
+            s.patch_voice(patch, |_, _| Ok(true), || {}).await?;
+        } else {
+            s.patch(patch).await?;
         }
         let mut value = s.config_view();
         value["ok"] = json!(true);

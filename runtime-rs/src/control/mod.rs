@@ -522,15 +522,52 @@ mod settings {
         /// A single writer preserves unrelated settings. The lock moves into the
         /// blocking operation, so HTTP cancellation cannot release it mid-commit.
         pub(super) async fn patch(&self, patch: Value) -> Result<()> {
-            self.patch_checked(patch, |_| Ok(()), || {}).await
+            self.patch_checked(patch, |_, _| Ok(true), || {})
+                .await
+                .map(|_| ())
         }
-        /// Check against the file reloaded under the same writer lock as the commit.
-        pub(super) async fn patch_checked(
-            &self,
+        /// Publish the matching engine and profiles before releasing the writer.
+        /// Once the file is committed, a lost HTTP connection must not leave the
+        /// old provider active or let an earlier reload win over a later edit.
+        pub(super) async fn patch_voice(
+            self: &Arc<Self>,
             patch: Value,
-            check: impl FnOnce(&Value) -> Result<()> + Send + 'static,
+            prepare: impl FnOnce(&Value, &mut Value) -> Result<bool> + Send + 'static,
             committed: impl FnOnce() + Send + 'static,
-        ) -> Result<()> {
+        ) -> Result<bool> {
+            let service = self.clone();
+            let retirement = self
+                .patch_checked(patch, prepare, move || {
+                    committed();
+                    let was_native = service.voice.native_selected();
+                    service.sync_voice_settings();
+                    if !was_native || service.voice.native_selected() {
+                        return None;
+                    }
+                    let voice = service.voice.clone();
+                    Some(service.tasks.spawn(async move {
+                        if !voice.native_selected() {
+                            let _ = voice.retire_native().await;
+                        }
+                    }))
+                })
+                .await?;
+            let Some(retirement) = retirement else {
+                return Ok(false);
+            };
+            if let Some(task) = retirement {
+                let _ = task.await;
+            }
+            Ok(true)
+        }
+        /// Prepare a patch from the on-disk snapshot under the writer lock.
+        /// Returning false skips both the file write and the commit callback.
+        async fn patch_checked<T: Send + 'static>(
+            &self,
+            mut patch: Value,
+            prepare: impl FnOnce(&Value, &mut Value) -> Result<bool> + Send + 'static,
+            committed: impl FnOnce() -> T + Send + 'static,
+        ) -> Result<Option<T>> {
             let effective = self.runtime_settings();
             for (key, env) in [
                 ("comfyHost", "COMFY_HOST"),
@@ -553,8 +590,9 @@ mod settings {
             }
             let root = self.config.runtime_root.clone();
             let snapshot = self.saved.clone();
-            self.tasks
-                .spawn_blocking(move || -> Result<()> {
+            let result = self
+                .tasks
+                .spawn_blocking(move || -> Result<Option<T>> {
                     let _guard = guard;
                     std::fs::create_dir_all(&root)?;
                     let file = root.join("config.json");
@@ -563,7 +601,9 @@ mod settings {
                         Err(e) if e.kind() == std::io::ErrorKind::NotFound => json!({}),
                         Err(e) => return Err(e.into()),
                     };
-                    check(&saved)?;
+                    if !prepare(&saved, &mut patch)? {
+                        return Ok(None);
+                    }
                     let object = saved.as_object_mut().ok_or_else(|| {
                         ApiError::new(409, "INVALID_SAVED_CONFIG", "现有配置无效，拒绝覆盖")
                     })?;
@@ -577,14 +617,13 @@ mod settings {
                     temp.as_file().sync_all()?;
                     temp.persist(&file)
                         .map_err(|error| ApiError::from(error.error))?;
-                    committed();
                     *snapshot.write().unwrap() = saved;
-                    Ok(())
+                    Ok(Some(committed()))
                 })
                 .await
                 .map_err(|_| ApiError::new(503, "CONFIG_WRITE_FAILED", "配置保存失败"))??;
             self.state.lock().unwrap().health_at = None;
-            Ok(())
+            Ok(result)
         }
         pub(super) fn config_view(&self) -> Value {
             let mut result = self.settings();
