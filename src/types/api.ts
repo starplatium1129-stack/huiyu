@@ -126,6 +126,7 @@ export interface VoiceSetupStatus {
 
 export interface VoicePackImportResult {
   ok: true
+  previewId?: string
   voices: ControlStatus['voices']
   detectedFiles: string[]
   warnings: string[]

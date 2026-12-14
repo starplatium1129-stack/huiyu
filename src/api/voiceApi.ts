@@ -91,7 +91,10 @@ interface VoiceApi {
   translate(payload: string | TranslateRequest, options?: VoiceCallOptions): Promise<TranslateResult>
   synthesize(payload: VoiceSynthesisPayload, options?: VoiceCallOptions): Promise<VoiceAudioResult>
   getSetupStatus(options?: VoiceCallOptions): Promise<VoiceSetupStatus>
-  importPack(payload: { folderPath: string; characterId?: string; displayName?: string; catalogId?: string; apply?: boolean }, options?: VoiceCallOptions): Promise<VoicePackImportResult>
+  importPack(payload: {
+    folderPath: string; characterId?: string; displayName?: string; catalogId?: string; apply?: boolean
+    expectedPreviewId?: string; promptOverrides?: Record<string, string>
+  }, options?: VoiceCallOptions): Promise<VoicePackImportResult>
   removeProfile(id: string, options?: VoiceCallOptions): Promise<{ ok: true; removed: boolean }>
   testApi(payload: Partial<TtsApiPatch> & { voice?: string; text?: string }, options?: VoiceCallOptions): Promise<VoiceApiTestResult>
 }
@@ -129,7 +132,8 @@ export const voiceApi: VoiceApi = {
     return apiClient.request<VoicePackImportResult>('/api/voice/import-pack', {
       method: 'POST', cache: 'no-store', body: payload, signal: options.signal,
       timeoutMs: VOICE_API_TIMEOUTS.status,
-      validate: value => value.ok === true && isObject(value.voices),
+      validate: value => value.ok === true && isObject(value.voices)
+        && (value.previewId === undefined || (typeof value.previewId === 'string' && value.previewId.length > 0)),
     })
   },
   removeProfile(id, options = {}) {

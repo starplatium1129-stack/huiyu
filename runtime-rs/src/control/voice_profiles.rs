@@ -356,6 +356,8 @@ mod import {
     use super::super::*;
     use axum::{Extension, Json};
     use serde::Deserialize;
+    use sha2::{Digest, Sha256};
+    use std::collections::BTreeMap;
     use std::path::PathBuf;
 
     #[derive(Deserialize)]
@@ -367,6 +369,40 @@ mod import {
         catalog_id: Option<String>,
         #[serde(default)]
         apply: bool,
+        expected_preview_id: Option<String>,
+        #[serde(default)]
+        prompt_overrides: BTreeMap<String, String>,
+    }
+
+    // Bind the reviewed metadata and only the speakers being edited. A second
+    // window can still import an unrelated character without invalidating this pack.
+    fn preview_id(voices: &Value, existing: Option<&serde_json::Map<String, Value>>) -> String {
+        let mut selected = serde_json::Map::new();
+        if let (Some(entries), Some(existing)) = (voices.as_object(), existing) {
+            for id in entries.keys() {
+                if let Some(profile) = existing.get(id) {
+                    selected.insert(id.clone(), profile.clone());
+                }
+            }
+        }
+        let mut reviewed = json!([voices, selected]);
+        reviewed.sort_all_objects();
+        hex::encode(Sha256::digest(reviewed.to_string()))
+    }
+
+    fn pack_changed() -> ApiError {
+        ApiError::new(
+            409,
+            "VOICE_PACK_CHANGED",
+            "语音包或已有声线已变更，未改动原声线。请重新预览并核对台词",
+        )
+    }
+
+    fn text<'a>(profile: &'a Value, key: &str) -> Option<&'a str> {
+        profile[key]
+            .as_str()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
     }
 
     pub(super) async fn import_pack(
@@ -494,12 +530,43 @@ mod import {
                 obj.insert("catalogId".into(), Value::String(cid));
             }
         }
+        let mut review = body.expected_preview_id;
         let applied = if body.apply {
+            let reviewed = review.clone().map(|id| (id, voices.clone()));
+            for (id, prompt) in &body.prompt_overrides {
+                let profile = voices.get_mut(id).ok_or_else(pack_changed)?;
+                if reviewed.is_none()
+                    || text(profile, "refAudioPath").is_none()
+                    || text(profile, "promptText").is_some()
+                    || prompt.trim().is_empty()
+                {
+                    return Err(pack_changed());
+                }
+                profile["promptText"] = json!(prompt.trim());
+            }
             let imports = voices.clone();
             super::edit_profiles(&service, move |profiles| {
+                if let Some((expected, scanned)) = &reviewed
+                    && *expected != preview_id(scanned, Some(profiles))
+                {
+                    return Err(pack_changed());
+                }
                 if let Value::Object(entries) = imports {
                     for (id, profile) in entries {
+                        let supplied = body.prompt_overrides.contains_key(&id);
                         let current = profiles.entry(id).or_insert_with(|| json!({}));
+                        if reviewed.is_some()
+                            && text(&profile, "refAudioPath").is_some()
+                            && text(&profile, "refAudioPath") != text(current, "refAudioPath")
+                            && text(&profile, "promptText").is_none()
+                            && text(current, "promptText").is_some()
+                        {
+                            return Err(ApiError::new(
+                                409,
+                                "VOICE_PACK_PROMPT_REQUIRED",
+                                "参考音频已更换，请先补填新录音的台词，原声线未改动",
+                            ));
+                        }
                         let fields = current.as_object_mut().ok_or_else(|| {
                             ApiError::new(
                                 409,
@@ -510,21 +577,30 @@ mod import {
                         if let Value::Object(incoming) = profile {
                             fields.extend(incoming);
                         }
+                        if supplied && text(current, "promptLang").is_none() {
+                            current["promptLang"] = json!("ja");
+                        }
                     }
                 }
                 Ok(true)
             })
             .await?
         } else {
+            let saved = service.saved.read().unwrap();
+            review = Some(preview_id(&voices, saved["voices"].as_object()));
             false
         };
-        Ok(Json(json!({
+        let mut response = json!({
             "ok": true,
             "voices": voices,
             "detectedFiles": detected_files,
             "warnings": warnings,
             "applied": applied,
-        })))
+        });
+        if let Some(id) = review {
+            response["previewId"] = json!(id);
+        }
+        Ok(Json(response))
     }
 }
 

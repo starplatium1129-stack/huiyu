@@ -512,7 +512,7 @@ export function useVoiceConfigPanel(options?: {
       localError.value = '请先选择或输入语音包所在文件夹路径。'
       return
     }
-    let applied = false
+    let importState: 'scanning' | 'submitted' | 'applied' = 'scanning'
     packBusy.value = true
     localError.value = ''
     notice.value = ''
@@ -521,7 +521,8 @@ export function useVoiceConfigPanel(options?: {
       const preview = packPreview.value
       // Import merges fields. A missing transcript must not silently inherit
       // text from a different recording, even for a direct (no preview) import.
-      if (!apply || !preview || Object.keys(preview.voices).some(id => setupStatus.value?.profiles[id]?.promptText)) {
+      const legacyRescan = preview && !preview.previewId && Object.keys(preview.voices).some(id => setupStatus.value?.profiles[id]?.promptText)
+      if (!apply || !preview || preview.applied || legacyRescan) {
         const scan = await voiceApi.importPack({ ...request, apply: false })
         if (stale()) return
         showPackPreview(scan, apply)
@@ -540,14 +541,27 @@ export function useVoiceConfigPanel(options?: {
         if (conflict) throw new Error(`请先为「${conflict.id}」的新参考音频补填台词，原声线未改动。`)
       }
 
-      const result = await voiceApi.importPack({ ...request, apply: true })
+      const previewId = packPreview.value?.previewId
+      const prompts = Object.fromEntries(packPrompts.value
+        .filter(row => row.text.trim()).map(row => [row.id, row.text.trim()]))
+      importState = 'submitted'
+      const result = await voiceApi.importPack({
+        ...request, apply: true,
+        ...(previewId ? { expectedPreviewId: previewId, promptOverrides: prompts } : {}),
+      })
       if (stale()) return
       if (!result.applied) throw new Error('语音包尚未确认导入，请刷新核对。')
-      applied = true
+      importState = 'applied'
+      if (previewId && (result.previewId !== previewId ||
+        Object.entries(prompts).some(([id, text]) => result.voices[id]?.promptText !== text))) {
+        throw new Error('台词或语音包回执不一致，请刷新核对。')
+      }
       showPackPreview(result, true)
+      // Only older runtimes need the separate transcript save. A reviewed
+      // import committed the speaker and its transcript in one operation.
       let voices: VoicePackImportResult['voices'] | undefined
       for (const { id, refAudioPath, text } of packPrompts.value) {
-        if (!text.trim()) continue
+        if (previewId || !text.trim()) continue
         voices ??= (await controlApi.savedVoiceProfiles()).voices
         if (stale()) return
         const saved = voices[id]
@@ -561,9 +575,15 @@ export function useVoiceConfigPanel(options?: {
       }
     } catch (error) {
       if (stale()) return
+      const rejected = error instanceof ApiClientError && error.kind === 'http' && error.responseBody?.ok === false
+      if (importState === 'submitted' && !rejected) {
+        localError.value = '未收到声线导入回执，未切换引擎。请核对下方声线状态，重试前重新预览目录。'
+        await syncAfterVoiceMutation()
+        return
+      }
       const message = readError(error, apply ? '导入语音包失败' : '扫描语音包失败')
-      localError.value = applied ? '声线已导入，未补写台词或切换引擎。' + message : message
-      if (applied) await syncAfterVoiceMutation()
+      localError.value = importState === 'applied' ? '已收到声线导入回执，启用未完成。' + message : message
+      if (importState === 'applied') await syncAfterVoiceMutation()
     } finally {
       packBusy.value = false
     }
