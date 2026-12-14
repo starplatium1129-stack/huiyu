@@ -210,17 +210,22 @@ function useControlActions(
     } finally { savingConfig.value = false }
   }
 
-  async function saveAutoStartVoice() {
-    if (status.savingAutoStartVoice.value) return
-    const requested = status.autoStartVoice.value
+  async function saveAutoStartVoice(requested: boolean) {
+    if (!status.canSaveAutoStartVoice.value || requested === status.autoStartVoice.value) return
+    const previous = status.autoStartVoice.value
     status.savingAutoStartVoice.value = true
+    status.autoStartVoiceIssue.value = ''
+    status.autoStartVoice.value = requested
     try {
       const result = await controlApi.savePreference(requested)
-      const acknowledged = typeof result.autoStartVoice === 'boolean' ? result.autoStartVoice : requested
-      status.autoStartVoice.value = acknowledged
-      showToast(acknowledged ? '已开启：下次自动启动语音' : '已关闭：语音改为按需启动')
-    } catch (e) {
-      showToast('保存结果尚未确认：' + errorMessage(e, '连接中断') + '；正在重新读取设置', true)
+      if (typeof result.autoStartVoice !== 'boolean') throw new Error('未收到偏好设置回执')
+      status.autoStartVoice.value = result.autoStartVoice
+      showToast(result.autoStartVoice ? '已保存语音自动启动偏好：开启' : '已保存语音自动启动偏好：关闭')
+    } catch (cause) {
+      // A disconnected recheck must not leave an optimistic switch looking saved.
+      status.autoStartVoice.value = previous
+      if (actionRejected(cause)) status.autoStartVoiceIssue.value = '未能保存：' + errorMessage(cause, '请检查设置后重试')
+      else status.pendingAutoStartVoice.value = requested
     } finally {
       status.savingAutoStartVoice.value = false
       await status.pollStatus(true)

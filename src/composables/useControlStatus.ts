@@ -108,6 +108,10 @@ export function useControlStatus({ showToast }: StatusHooks) {
   }
   const autoStartVoice = ref(false)
   const savingAutoStartVoice = ref(false)
+  const pendingAutoStartVoice = ref<boolean | null>(null)
+  const autoStartVoiceIssue = ref('')
+  const canSaveAutoStartVoice = computed(() => statusLoaded.value && !statusError.value && !serviceChecking.value
+    && !savingAutoStartVoice.value && pendingAutoStartVoice.value === null)
 
   const tunnelStatus = ref('')
   const tunnelManaged = ref(false)
@@ -269,7 +273,6 @@ export function useControlStatus({ showToast }: StatusHooks) {
       stale:!!data.webBuild.stale,
     }
 
-    const ae = document.activeElement as HTMLElement | null
     const displayedConfig = data.restartRequired && data.savedConfig ? data.savedConfig : data
     syncConfigField(sdHost, displayedConfig.sdHost)
     syncConfigField(comfyHost, displayedConfig.comfyHost)
@@ -286,8 +289,15 @@ export function useControlStatus({ showToast }: StatusHooks) {
     syncConfigField(voiceNatsumeLora, voices.natsume?.loraWeightsPath ?? '')
     syncConfigField(voiceNatsumeGpt, voices.natsume?.gptWeightsPath ?? '')
     syncConfigField(voiceNatsumeSovits, voices.natsume?.sovitsWeightsPath ?? '')
-    if (!savingAutoStartVoice.value && (ae?.tagName !== 'INPUT' || (ae as HTMLInputElement).type !== 'checkbox')) {
-      autoStartVoice.value = !!data.autoStartVoice
+    // A degraded probe contains defaults, not the saved preference.
+    if (data.ok && !savingAutoStartVoice.value && typeof data.autoStartVoice === 'boolean') {
+      if (pendingAutoStartVoice.value !== null) {
+        autoStartVoiceIssue.value = pendingAutoStartVoice.value === data.autoStartVoice
+          ? '' : '已核对，当前设置与刚才的选择不一致。如需更改，请重试。'
+        if (!autoStartVoiceIssue.value) showToast('已核对，语音自动启动偏好与刚才的选择一致')
+        pendingAutoStartVoice.value = null
+      } else if (autoStartVoice.value !== data.autoStartVoice) autoStartVoiceIssue.value = ''
+      autoStartVoice.value = data.autoStartVoice
     }
 
     actionBusy.value = data.operation?.status === 'running'
@@ -565,6 +575,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     tunnelActive, comfyOnline, ttsOnline, ollamaOnline, llamaOnline,llamaManaged,llamaLabel,comfyManaged, ollamaModels, ollamaVram, selfHealing,
     modeBusy, operation, operationSubmitting, serviceChecking, statusLoaded, statusError, scripts,
     sdHost, comfyHost, ttsHost, ttsEngine, ttsApi, activeVoiceEngine, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt, voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice,
+    pendingAutoStartVoice, autoStartVoiceIssue, canSaveAutoStartVoice,
     tunnelStatus, tunnelManaged, shareLink, shareLinkFailed, clearShareLink, localLink, uptime, actionBusy, webBuild,
     feedbackText, actionNote, overviewFeedback, imageProvider, nativeRuntimeFilesReady, logs, logBoxEl,
     logsOpen, logsLoading, logsLoaded, logsError, logsSummary,

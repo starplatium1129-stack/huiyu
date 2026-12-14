@@ -54,9 +54,16 @@
           </button>
         </div>
 
-        <ToggleSwitch v-if="ttsEngine === 'voxcpm2' || (localScriptVoiceMode && scripts.voiceStart)" v-model="autoStartVoice" :disabled="savingAutoStartVoice || !statusLoaded" class="autostart-row" @change="saveAutoStartVoice">
-          <span>进入控制面板时启动语音<span class="autostart-hint">显存不足建议关闭</span></span>
-        </ToggleSwitch>
+        <template v-if="ttsEngine === 'voxcpm2' || (localScriptVoiceMode && scripts.voiceStart)">
+          <ToggleSwitch :model-value="autoStartVoice" :disabled="!canSaveAutoStartVoice" :aria-busy="savingAutoStartVoice"
+            class="autostart-row" @change="saveAutoStartVoice">
+            <span>语音自动启动偏好<span class="autostart-hint">{{ savingAutoStartVoice ? '正在保存…' : '显存不足建议关闭' }}</span></span>
+          </ToggleSwitch>
+          <p v-if="autoStartVoiceIssue" class="field-help" role="alert">{{ autoStartVoiceIssue }}</p>
+          <p v-else-if="pendingAutoStartVoice !== null" class="field-help" role="status">
+            {{ serviceChecking ? '保存结果尚未确认，正在核对设置…' : '保存结果尚未确认，暂时显示上次设置。请重新检测。' }}
+          </p>
+        </template>
         <p v-if="localScriptVoiceMode && !scripts.voiceStart" class="script-hint">
           未检测到快捷启停脚本（服务仍可手动运行后连接）：
           <span>语音启动脚本 </span>
@@ -148,6 +155,7 @@ const { comfyOnline, ttsOnline, ollamaOnline, comfyManaged, ollamaModels, canSub
   selfHealing, serviceChecking, statusLoaded, statusError, scripts, comfyHost, ttsHost, ttsEngine, activeVoiceEngine,
   llamaOnline, llamaManaged, llamaLabel, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt,
   voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice, overviewFeedback, imageProvider,
+  pendingAutoStartVoice, autoStartVoiceIssue, canSaveAutoStartVoice,
   opBusy, operation, ollamaMeta, voiceConfiguredCount, canRecheckStatus, recheckStatus } = status
 const canReleaseLlama = computed(() => canSubmitService.value && llamaManaged.value)
 const neneVoiceSchema = voiceProfileFieldSchema('nene')
