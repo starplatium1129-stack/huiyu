@@ -24,7 +24,9 @@
   --control-hover-lift:0px;
 }
 @media (forced-colors:active) {
-  :root { --control-hover-ink:Highlight; }
+  :root,
+  :root body .btn.btn-primary,
+  :root body .btn.btn-danger { --control-hover-ink:Highlight; }
 }
 :where(
   [data-control-surface='button'],[data-control-surface='chip'],[data-control-surface='tab'],[data-control-surface='card'],[data-spring-button],
@@ -117,13 +119,12 @@
   .scene-active-filters button,.scene-reset,.filter-reset,.pop-filter-reset,
   .studio-pagination .page-arrow,.directory-page-turn,.catalog-filter-button,.catalog-text-button
 ) {
-  --control-hover-ink:var(--character-ink,var(--accent));
   translate:0 0;
   transition:translate var(--control-feedback-duration,var(--motion-hover)) var(--ease-out),transform var(--control-feedback-duration,var(--spring-press-duration)) var(--spring-press-ease);
   @media (hover:hover) and (pointer:fine) {
     &:hover:where(:not(:focus-visible):not(:has(:focus-visible,button:hover,a:hover)):not(:disabled):not([aria-disabled='true']):not([data-disabled]):not([aria-busy='true'])) {
       translate:0 var(--control-hover-lift,-3px);
-      color:var(--control-hover-ink);
+      color:var(--control-hover-ink,var(--character-ink,var(--accent)));
       &::before { opacity:1; transform:none; }
     }
   }
