@@ -29,6 +29,7 @@ interface VideoStudioDraftDeps {
   videoImageId: Ref<string>
   lastFrameImageId: Ref<string>
   referenceImages: Ref<VideoReferenceImage[]>
+  restoreFrameSources: (firstId: string, lastId: string) => void
   /** 草稿写入/恢复失败的用户可见通道（view 的 statusError）。 */
   onPersistError: (message: string) => void
 }
@@ -168,9 +169,8 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
         deps.motion.value = draft.motion as VideoDefaults['motion']
       }
       deps.seedText.value = draft.seedText || ''
-      deps.videoImageId.value = draft.videoImageId || ''
-      deps.lastFrameImageId.value = draft.lastFrameImageId || ''
       deps.referenceImages.value = draft.referenceImages ?? []
+      deps.restoreFrameSources(draft.videoImageId || '', draft.lastFrameImageId || '')
     } finally {
       restoring = false
     }

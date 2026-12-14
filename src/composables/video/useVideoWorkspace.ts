@@ -282,7 +282,7 @@ export function useVideoWorkspace() {
   // 编辑草稿归 useVideoStudioDraft；接收身份与恢复归 useVideoRequest。
   const {
     videoImageUrl, lastFrameUrl, uploadingImage, hasFirstFrame, hasLastFrame,
-    consumeVideoCtx, restorePreviews, clearFirstFrame, clearLastFrame, handleFrameFile, resolveSubmitFrames,
+    consumeVideoCtx, restoreFrameSources, restorePreviews, clearFirstFrame, clearLastFrame, handleFrameFile, resolveSubmitFrames,
   } = useVideoFrames({
     selectedMode, aspectRatio, selectedModelId, prompt,
     videoImageId, lastFrameImageId, status, statusError,
@@ -293,7 +293,7 @@ export function useVideoWorkspace() {
   const videoDraftTools = useVideoStudioDraft({
     selectedMode, prompt, promptRecipes, negative, selectedModelId, aspectRatio, quality, wanResolution,
     steps, nativeH3Steps, videoAttention, h3LightVae, driver: driverSource, duration, camera, motion, seedText,
-    videoImageId, lastFrameImageId, referenceImages,
+    videoImageId, lastFrameImageId, referenceImages, restoreFrameSources,
     onPersistError: (message) => { statusError.value = message },
   })
   const stopDraftWatch = videoDraftTools.startDraftWatch()
