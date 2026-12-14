@@ -5,7 +5,7 @@ import { controlApi } from '@/api/controlApi'
 import { voiceApi } from '@/api/voiceApi'
 import type { InferenceSetupOperation, VoiceSetupOperation } from '@/api/inferenceSetupApi'
 import { useOptionalControlContext } from '@/composables/useControlContext'
-import { cancelSystemSpeech, isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
+import { isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { loadChatCharacterProfiles } from '@/utils/chatCardApi'
 import type { StudioSelectGroup } from '@/components/ui/StudioSelect.vue'
@@ -105,7 +105,7 @@ export function useVoiceConfigPanel(options?: {
   let apiRevision = 0, savedApiRevision = 0
   watch([apiBaseUrl, apiModel, apiVoiceNene, apiVoiceNatsume, apiDefaultVoice, apiFormat, apiKey, clearApiKey],
     () => { apiRevision++; clearApiTest() }, { flush: 'sync' })
-  watch(runtimeResourceIdentity, clearApiTest, { flush: 'sync' })
+  watch(runtimeResourceIdentity, clearPreviews, { flush: 'sync' })
 
   function syncApiFields(cfg: NonNullable<VoiceSetupStatus['ttsApi']> | null | undefined) {
     if (!cfg || apiRevision !== savedApiRevision) return
@@ -331,6 +331,14 @@ export function useVoiceConfigPanel(options?: {
     }
   }
 
+  let systemPreview: ReturnType<typeof playSystemSpeech> | null = null
+  function clearPreviews() {
+    clearApiTest()
+    systemPreview?.cancel()
+    systemPreview = null
+    systemPreviewBusy.value = null
+  }
+
   function previewSystemCharacter(id: 'nene' | 'natsume') {
     notice.value = ''
     localError.value = ''
@@ -338,6 +346,7 @@ export function useVoiceConfigPanel(options?: {
       localError.value = '当前浏览器或桌面内核不支持系统朗读。'
       return
     }
+    systemPreview?.cancel()
     systemPreviewBusy.value = id
     const text = id === 'nene'
       ? '你好，我是绫地宁宁。现在的系统朗读已经准备好了。'
@@ -348,9 +357,13 @@ export function useVoiceConfigPanel(options?: {
       language: 'zh',
       volume: 1,
     })
+    systemPreview = speech
     void speech.result.then(reason => {
-      if (systemPreviewBusy.value === id) systemPreviewBusy.value = null
+      if (systemPreview !== speech) return
+      systemPreview = null
+      systemPreviewBusy.value = null
       if (reason === 'play-error') localError.value = '系统朗读试听失败，请检查系统语音包。'
+      if (reason === 'load-timeout' || reason === 'play-timeout') localError.value = '系统朗读试听超时，请检查语音包后重试。'
     })
   }
 
@@ -595,15 +608,14 @@ export function useVoiceConfigPanel(options?: {
   })
   onUnmounted(() => {
     setupRead?.abort()
-    cancelSystemSpeech()
-    clearApiTest()
+    clearPreviews()
   })
 
   return {
     status, actions, desktop, setupStatus, setupLoading, setupError, notice, localError, saving,
     currentEngine, currentEngineLabel, engineUnconfirmed, activeModeGroup, localEngine, speechSupported, systemPreviewBusy,
     apiBaseUrl, apiKey, showApiKey, clearApiKey, apiModel, apiVoiceNene, apiVoiceNatsume, apiDefaultVoice,
-    apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearApiTest,
+    apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearPreviews,
     packFolderPath, packTargetChar, packTargetGroups, packPrompts, packBusy, packPreview,
     profileEntries, removingProfileId,
     refreshSetup, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,

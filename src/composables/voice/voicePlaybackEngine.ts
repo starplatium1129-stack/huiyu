@@ -2,7 +2,7 @@ import { reactive, shallowReactive } from 'vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '../../platform/runtimeUrl.ts'
 import { isAbortError } from '../../utils/stream.ts'
 import type { VoicePcmStream } from '../voicePcmStream.ts'
-import { cancelSystemSpeech, playSystemSpeech, playVoiceAudio, removeAudioSource, type AudioWithSource, type AudioEndReason } from '../voiceSpeechSynthesis.ts'
+import { playSystemSpeech, playVoiceAudio, removeAudioSource, type AudioWithSource, type AudioEndReason } from '../voiceSpeechSynthesis.ts'
 import { voiceErrorMessage, type VoiceDelivery } from '../useVoicePreparation.ts'
 
 // Only WAV blobs are bounded; lightweight /api/tts URLs remain replayable.
@@ -97,7 +97,7 @@ function playbackError(reason: AudioEndReason): string {
 
 export function createVoicePlaybackEngine(options: {
   getSession: () => number
-  canRequest: (voice: string, delivery: VoiceDelivery) => boolean
+  canRequest: (voice: string, delivery: VoiceDelivery, retain?: boolean) => boolean
   hasPending: () => boolean
   isDestroyed: () => boolean
   stopForReplay: () => void
@@ -269,6 +269,16 @@ export function createVoicePlaybackEngine(options: {
     replayTail.resolve(ok); replayTail = null
   }
 
+  function systemSpeechInterrupted(reason: AudioEndReason) {
+    if (reason !== 'cancelled' && reason !== 'load-timeout' && reason !== 'play-timeout') return false
+    // Another owner (e.g. a voice preview) took over, or the speech driver
+    // never signalled completion. Don't dispatch the queued tail over it.
+    stopForReplay()
+    onStatus('')
+    if (reason !== 'cancelled') onError('系统朗读超时，已停止播放。请检查系统语音包后重试。')
+    return true
+  }
+
   function pump(sess: number) {
     if (isPlaying() || !queue.length || sess !== getSession()) return
     const item = queue.shift()
@@ -298,6 +308,7 @@ export function createVoicePlaybackEngine(options: {
       void speech.result.then(reason => {
         if (sess !== getSession() || current !== item) return
         cancelPlayback = null; current = null
+        if (systemSpeechInterrupted(reason)) return
         settleReplayTail(reason === 'ended', item)
         if (reason === 'play-error') onError('系统朗读失败，可在聊天页或控制室「语音配置」切换语音引擎。')
         if (!queue.length || reason !== 'ended') {
@@ -415,6 +426,7 @@ export function createVoicePlaybackEngine(options: {
         const reason = await speech.result
         if (!ownsReplay()) return false
         cancelReplay = null
+        if (systemSpeechInterrupted(reason)) return false
         if (reason !== 'ended') { succeeded = false; if (reason === 'play-error') onError('系统朗读失败。'); break }
         continue
       }
@@ -445,7 +457,10 @@ export function createVoicePlaybackEngine(options: {
   }
 
   function canReplay(clip: ReplayClip) {
-    if (clip.speechText || clip.url.startsWith('blob:')) return true
+    if (clip.url.startsWith('blob:')) return true
+    // System replay synthesizes text again; it is not an existing recording.
+    // Keep it through a brief status outage, but not after switching engines.
+    if (clip.speechText) return !!clip.source && options.canRequest(clip.source.voice, clip.source.delivery, true)
     return Boolean(clip.url && clip.source && options.canRequest(clip.source.voice, clip.source.delivery))
   }
 
@@ -463,7 +478,6 @@ export function createVoicePlaybackEngine(options: {
     replayClips = null; settleReplayTail(false)
     cancelPlayback?.(); cancelPlayback = null
     cancelReplay?.(); cancelReplay = null
-    cancelSystemSpeech()
     if (currentAudio) { currentAudio.pause(); removeAudioSource(currentAudio); currentAudio.removeAttribute('src') }
     if (replayAudio) { replayAudio.pause(); removeAudioSource(replayAudio); replayAudio.removeAttribute('src') }
     currentPcm = null; currentAudio = null; replayAudio = null; current = null; stopLipSync()

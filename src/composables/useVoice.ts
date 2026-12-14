@@ -88,7 +88,7 @@ export function useVoice(options: {
 
   const engine = createVoicePlaybackEngine({
     getSession: () => session,
-    canRequest: (voice, delivery) => matchesDelivery(voice, delivery, false),
+    canRequest: (voice, delivery, retain = false) => matchesDelivery(voice, delivery, retain),
     hasPending: () => pending > 0,
     isDestroyed: () => destroyed,
     stopForReplay: () => stop({ preserveMessageAudio: true, silent: true }),
@@ -361,6 +361,7 @@ export function useVoice(options: {
         url: '',
         emotion: request.emotion,
         speechText: request.text,
+        source: { voice: meta.voice, delivery },
         speechVoice: meta.voice,
         speechLanguage: request.language,
       }

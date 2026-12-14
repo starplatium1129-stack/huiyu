@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { voiceApi } from '../api/voiceApi.ts'
 import { ApiClientError } from '../api/client.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
+import { isSystemSpeechSupported } from './voiceSpeechSynthesis.ts'
 import { isAbortError } from '../utils/stream.ts'
 
 export interface VoiceAvailability {
@@ -114,7 +115,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     const { engineId, voices, online, available } = availability.value
     if (!engineId || engineId === 'off') return false
     if (engineId === 'system') {
-      return Boolean(voice && (online || available)) && voices?.[voice] !== false && typeof window !== 'undefined' && 'speechSynthesis' in window
+      return Boolean(voice && (online || available)) && voices?.[voice] !== false && isSystemSpeechSupported()
     }
     return Boolean((online || available) && voices?.[voice] === true)
   }

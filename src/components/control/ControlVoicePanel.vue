@@ -331,7 +331,7 @@ const {
   setupStatus, setupLoading, setupError, notice, localError, saving,
   currentEngine, currentEngineLabel, engineUnconfirmed, activeModeGroup, localEngine, speechSupported, systemPreviewBusy,
   apiBaseUrl, apiKey, showApiKey, clearApiKey, apiModel, apiVoiceNene, apiVoiceNatsume, apiDefaultVoice,
-  apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearApiTest, desktop,
+  apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearPreviews, desktop,
   packFolderPath, packTargetChar, packTargetGroups, packPrompts, packBusy, packPreview,
   profileEntries, removingProfileId,
   refreshSetup, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,
@@ -402,8 +402,8 @@ watch(setupStatus, (next, previous) => {
 }, { flush: 'post' })
 // Control sections use v-show: leaving the panel does not unmount its player.
 const route = useRoute()
-watch([shownSection, () => props.defaultTargetChar, () => route.fullPath], clearApiTest, { flush: 'sync' })
-onDeactivated(clearApiTest)
+watch([shownSection, () => props.defaultTargetChar, () => route.fullPath], clearPreviews, { flush: 'sync' })
+onDeactivated(clearPreviews)
 
 async function selectVoiceMode(id: VoiceModeId) {
   if (voiceSetupLocked.value) return
