@@ -32,7 +32,7 @@
           </ControlIntro>
           <div v-if="statusError" class="control-alert" role="alert">
             <ArchiveIcon name="warning" /><span>{{ statusError }}</span>
-            <button class="btn btn-ghost btn-sm" type="button" :disabled="serviceChecking || opBusy" @click="pollStatus(true)">{{ serviceChecking ? '检测中…' : '重新连接' }}</button>
+            <button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" @click="recheckStatus">{{ serviceChecking ? '检测中…' : '重新连接' }}</button>
           </div>
           <ControlOperation :active-section="activeSection" />
           <!-- Retain opened panels so switching never discards downloads, recovery or unsaved drafts. -->
@@ -195,7 +195,7 @@ function useControlNavigation({ imageProvider, statusLoaded, statusError }: Retu
 
 const router = useRouter()
 const { status } = provideControlContext()
-const { statusError, serviceChecking, opBusy, pollStatus } = status
+const { statusError, serviceChecking, canRecheckStatus, recheckStatus } = status
 const { activeSection, currentSection, groups, visited, focusNavigation, panelReady } = useControlNavigation(status)
 const sectionMotionDir = ref<'up' | 'down'>('up')
 watch(activeSection, (next, prev) => {

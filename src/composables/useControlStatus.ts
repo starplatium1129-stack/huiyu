@@ -19,12 +19,8 @@ interface StatusHooks {
   showToast: (msg: string, isError?: boolean) => void
 }
 
-function isModeSwitch(op: ControlOperationView) {
-  return op.kind === 'mode-draw' || op.kind === 'mode-chat'
-}
-
-function sameModeSwitch(op: ControlOperationView, other: ControlOperationView | null) {
-  return isModeSwitch(op) && !!op.id && other?.id === op.id && other.kind === op.kind
+function sameOperation(op: ControlOperationView, other: ControlOperationView | null) {
+  return !!op.id && other?.id === op.id && other.kind === op.kind
     && other.startedAt === op.startedAt && other.workspacePath === op.workspacePath
 }
 
@@ -75,9 +71,10 @@ export function useControlStatus({ showToast }: StatusHooks) {
   // 引擎由语音面板单独即时保存，收到的结果不是待提交的连接设置草稿。
   const configFields = [sdHost, comfyHost, ttsHost, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt, voiceNatsumeRef, voiceNatsumePrompt]
   const configEdits = new Map(configFields.map(field => [field, { revision: 0, acknowledged: 0 }]))
+  const configRevision = ref(0)
   let syncingConfig = false
   for (const [field, edit] of configEdits) {
-    watch(field, () => { if (!syncingConfig) edit.revision++ }, { flush: 'sync' })
+    watch(field, () => { if (!syncingConfig) edit.revision = ++configRevision.value }, { flush: 'sync' })
   }
   function hasConfigEdit(field: Ref<string>) {
     const edit = configEdits.get(field)!
@@ -145,9 +142,19 @@ export function useControlStatus({ showToast }: StatusHooks) {
 
   watch(operationSubmitting, submitting => { if (submitting) statusRevision++ }, { flush: 'sync' })
 
+  // A log read begun before dismiss must not resurrect the dismissed card.
+  watch(operation, (next, previous) => { if (!next && previous) statusRevision++ }, { flush: 'sync' })
+
+  // Refresh is read-only. A running operation may itself need a reconnect.
+  const canRecheckStatus = computed(() => !serviceChecking.value && !operationSubmitting.value)
+  function recheckStatus() { if (canRecheckStatus.value) void pollStatus(true) }
+
   const opBusy = computed(() => operationSubmitting.value || !!(operation.value && operation.value.status === 'running') || modeBusy.value)
-  const opDisconnected = computed(() => statusLoaded.value && !statusError.value
-    && operation.value?.kind === 'comfy-start' && operation.value.status === 'completed' && !comfyOnline.value)
+  // A successful log receipt is not evidence that a pre-start health probe
+  // still describes this service. Only offer a restart after a matching probe.
+  const opDisconnected = computed(() => statusLoaded.value && !statusError.value && !serviceChecking.value
+    && operation.value?.kind === 'comfy-start' && operation.value.status === 'completed' && !comfyOnline.value
+    && lastStatus?.operation?.status === 'completed' && sameOperation(operation.value, lastStatus.operation))
   const opStatusLabel = computed(() => {
     if (opDisconnected.value) return '当前未连接'
     const s = operation.value?.status
@@ -212,13 +219,13 @@ export function useControlStatus({ showToast }: StatusHooks) {
 
   function renderStatus(data: ControlStatus) {
     if (disposed) return
-    // The log fallback can already have settled this switch while the
-    // earlier health snapshot was in flight. Keep its other health fields.
+    lastStatus = data
+    // A terminal receipt from the log fallback can overtake the health probe.
+    // Keep its other health fields, but never reopen the same operation.
     if (data.operation?.status === 'running' && operation.value?.status !== 'running'
-      && sameModeSwitch(data.operation, operation.value)) {
+      && sameOperation(data.operation, operation.value)) {
       data = { ...data, operation: operation.value, modeBusy: false }
     }
-    lastStatus = data
     statusLoaded.value = true
     statusError.value = data.ok === false ? (data.error || '服务状态暂时不可用') : ''
     tunnelActive.value = data.tunnelStatus === 'active' || data.tunnelStatus === 'connecting' || data.shareLinkAvailable
@@ -396,10 +403,10 @@ export function useControlStatus({ showToast }: StatusHooks) {
   function applyLoggedOperation(next: ControlOperationView, revision: number) {
     if (operationSubmitting.value) return
     const current = operation.value
-    if (current && isModeSwitch(current)) {
-      const same = sameModeSwitch(current, next)
-      // Only a matching receipt can settle a pending switch. A terminal
-      // receipt also outranks a running snapshot that arrived mid-request.
+    if (current) {
+      const same = sameOperation(current, next)
+      // Only a matching receipt can settle the pending operation. Either
+      // channel can be the first to report its terminal state.
       if (current.status === 'running' && !same) return
       if (same && current.status !== 'running') return
       if (same && next.status !== 'running') {
@@ -543,8 +550,8 @@ export function useControlStatus({ showToast }: StatusHooks) {
     logsOpen, logsLoading, logsLoaded, logsError, logsSummary,
     opBusy, opDisconnected, opStatusLabel, opProgress, opCompletedStages, ollamaMeta, voiceConfiguredCount,
     lastStatus: () => lastStatus,
-    hasConfigEdit, captureConfigEdits, acknowledgeConfigEdits,
-    pollStatus, pollLogs, clearLogs, startPolling, stopPolling, setShareVisible,
+    configRevision, hasConfigEdit, captureConfigEdits, acknowledgeConfigEdits,
+    canRecheckStatus, recheckStatus, pollStatus, pollLogs, clearLogs, startPolling, stopPolling, setShareVisible,
     setViewActive,
     lineClass,
   }

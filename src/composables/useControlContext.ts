@@ -2,6 +2,7 @@ import { computed, inject, provide, ref, watch, type InjectionKey } from 'vue'
 import { getDesktopCapabilities } from '../platform/desktop/capabilities.ts'
 import { downloadBlob } from '../utils/artworkDownload.ts'
 import { localSetupApi } from '@/api/localSetupApi'
+import { ApiClientError } from '@/api/client'
 import { controlApi, type ControlService, type ControlServiceAction } from '../api/controlApi.ts'
 import { maintenanceApi } from '../api/maintenanceApi.ts'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -157,7 +158,10 @@ function useControlActions(
     const payload = await buildConfigPayload(identity)
     if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请重新读取配置')
     if (!Object.keys(payload).length) return null
-    const result = await controlApi.saveConfig(payload)
+    const result = await controlApi.saveConfig(payload).catch(cause => {
+      if (cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500) throw cause
+      throw new Error('保存结果尚未确认：' + errorMessage(cause, '连接中断') + '。请核对设置后再试。')
+    })
     if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请核对原工作区中的保存结果')
     const hasNewerEdits = status.acknowledgeConfigEdits(snapshot)
     if (!hasNewerEdits && payload.voices) {
@@ -170,27 +174,37 @@ function useControlActions(
 
   const savingConfig = ref(false)
   const configSaved = ref(false)
-  watch([status.sdHost, status.comfyHost, status.ttsHost, status.ttsEngine, status.voiceNeneLora, status.voiceNatsumeLora, status.voiceNeneGpt, status.voiceNeneSovits, status.voiceNatsumeGpt, status.voiceNatsumeSovits,
-    status.voiceNeneRef, status.voiceNenePrompt, status.voiceNatsumeRef, status.voiceNatsumePrompt], () => { configSaved.value = false })
+  const configIssue = ref('')
+  const configNotice = ref('')
+  // Server normalization and background probes are not new edits.
+  watch(status.configRevision, () => {
+    configSaved.value = false
+    configIssue.value = ''
+    configNotice.value = '有修改尚未保存'
+  }, { flush: 'sync' })
   async function saveConfig(event?: Event) {
     if (event instanceof KeyboardEvent && (event.isComposing || event.keyCode === 229)) return
     if (savingConfig.value || status.opBusy.value || !status.statusLoaded.value) return
     savingConfig.value = true
     configSaved.value = false
-    status.feedbackText.value = '正在保存并重新检测…'
+    configIssue.value = ''
+    configNotice.value = ''
     try {
       const saved = await saveConfigDraft()
       if (!saved) {
-        status.feedbackText.value = '当前没有未保存的修改'
-        showToast(status.feedbackText.value)
+        configNotice.value = '当前没有未保存的修改'
         return
       }
       const { result, hasNewerEdits } = saved
       configSaved.value = !hasNewerEdits
       const message = result?.restartRequired ? (result.message || '配置已保存，重新启动应用后生效') : '生成服务配置已保存'
-      showToast(hasNewerEdits ? message + '；后续修改尚未保存' : message)
-    } catch (e) { showToast(errorMessage(e, '保存失败'), true); status.pollStatus() }
-    finally { savingConfig.value = false }
+      configNotice.value = hasNewerEdits ? message + '；后续修改尚未保存' : message
+      showToast(configNotice.value)
+    } catch (e) {
+      configIssue.value = errorMessage(e, '保存失败，请检查设置后重试')
+      showToast(configIssue.value, true)
+      void status.pollStatus(true)
+    } finally { savingConfig.value = false }
   }
 
   async function saveAutoStartVoice() {
@@ -307,7 +321,7 @@ function useControlActions(
   }
 
   return {
-    errorMessage, saveConfig, savingConfig, configSaved, saveAutoStartVoice, readExistingVoices, readingVoices, shareAction,
+    errorMessage, saveConfig, savingConfig, configSaved, configIssue, configNotice, saveAutoStartVoice, readExistingVoices, readingVoices, shareAction,
     serviceAction, switchMode, doStart, doStop, exportDiag, exportingDiag,
     buildWeb, buildingWeb, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation,
   }

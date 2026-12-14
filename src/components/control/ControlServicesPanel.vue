@@ -1,7 +1,7 @@
 <template>
 <div class="control-panel-stack">
       <section id="control-service-status" class="control-overview" aria-label="连接状态" tabindex="-1" :aria-busy="serviceChecking || (!statusLoaded && !statusError)">
-        <div class="overview-heading"><div><h2>{{ overviewFeedback.title }}</h2><p>{{ overviewFeedback.note }}</p></div><button class="btn btn-ghost btn-sm" type="button" :disabled="serviceChecking || opBusy" :aria-busy="serviceChecking" @click="recheckStatus"><ArchiveIcon name="refresh" />{{ serviceChecking ? '检测中…' : '重新检测' }}</button></div>
+        <div class="overview-heading"><div><h2>{{ overviewFeedback.title }}</h2><p>{{ overviewFeedback.note }}</p></div><button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" :aria-busy="serviceChecking" @click="recheckStatus"><ArchiveIcon name="refresh" />{{ serviceChecking ? '检测中…' : '重新检测' }}</button></div>
         <p v-if="requestedService" class="service-context">{{ requestedEngineLabel }}需要 ComfyUI。</p>
         <RouterLink v-if="route.query.engine === 'video'" class="btn btn-quiet btn-sm" :to="videoReturnLocation(route.query)">返回故事短片</RouterLink>
         <div class="status-wall service-rows">
@@ -22,7 +22,7 @@
                 <RouterLink v-if="service.key === 'voice' && !service.online" to="/control?section=control-voice" class="btn btn-quiet btn-sm">环境与配置</RouterLink>
                 <StudioTooltip v-if="!service.online" anchor content="启动服务">
                   <button class="btn btn-sm" :class="requestedService === service.key ? 'btn-primary' : 'btn-ghost'" type="button"
-                    :disabled="!statusUsable || opBusy || service.online || recovering(service.key)" @click="serviceAction(service.key, 'start')">启动</button>
+                    :disabled="!statusUsable || opBusy || service.online || recovering(service.key) || confirmingStart(service.key)" @click="serviceAction(service.key, 'start')">启动</button>
                 </StudioTooltip>
                 <StudioTooltip v-else-if="service.key !== 'comfy' || canStopComfy" anchor content="停止服务">
                   <button class="btn btn-danger btn-sm" type="button" :disabled="!statusUsable || opBusy || !service.online"
@@ -74,7 +74,7 @@
           <span class="field-help">语音引擎：{{ activeVoiceEngine }}</span>
           <RouterLink class="btn btn-ghost btn-sm" to="/control?section=control-voice"><ArchiveIcon name="sound" />语音与朗读</RouterLink>
         </div>
-        <label class="field-label" for="comfy-host">ComfyUI 地址（原生模式可留空）</label>
+        <label class="field-label" for="comfy-host">ComfyUI 地址（本机 HTTP，原生绘图无需修改）</label>
         <div class="field-row tw:flex tw:gap-s-2">
           <StudioTooltip :content="comfyHost">
             <input id="comfy-host" v-model="comfyHost" class="input input-mono" type="text" placeholder="http://127.0.0.1:8188" spellcheck="false" @keydown.enter="saveConfig" />
@@ -108,7 +108,11 @@
           </div>
           </div>
         </details>
-        <div class="config-save-row" :aria-busy="savingConfig"><StudioLiquidButton label="保存连接与声线" :busy="savingConfig" :complete="configSaved" :disabled="opBusy || !statusLoaded" @click="saveConfig" /></div>
+        <div class="config-save-row" :aria-busy="savingConfig">
+          <p v-if="configIssue" class="field-help" role="alert">{{ configIssue }}</p>
+          <p v-else-if="configNotice" class="field-help" role="status">{{ configNotice }}</p>
+          <StudioLiquidButton label="保存连接与声线" :busy="savingConfig" :complete="configSaved" :disabled="opBusy || !statusLoaded" @click="saveConfig" />
+        </div>
         </div>
       </details>
 </div>
@@ -144,7 +148,7 @@ const { comfyOnline, ttsOnline, ollamaOnline, comfyManaged, ollamaModels, modeBu
   selfHealing, serviceChecking, statusLoaded, statusError, scripts, comfyHost, ttsHost, ttsEngine, activeVoiceEngine,
   llamaOnline, llamaManaged, llamaLabel, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt,
   voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice, overviewFeedback, imageProvider,
-  opBusy, operation, ollamaMeta, voiceConfiguredCount, pollStatus } = status
+  opBusy, operation, ollamaMeta, voiceConfiguredCount, canRecheckStatus, recheckStatus } = status
 const canReleaseLlama = computed(() => statusUsable.value && llamaManaged.value && !serviceChecking.value && !opBusy.value)
 const neneVoiceSchema = voiceProfileFieldSchema('nene')
 const natsumeVoiceSchema = voiceProfileFieldSchema('natsume')
@@ -166,20 +170,25 @@ const voiceNatsumeFields = voiceFields({ reference: voiceNatsumeRef, prompt: voi
   lora: voiceNatsumeLora, gpt: voiceNatsumeGpt, sovits: voiceNatsumeSovits })
 const virtualVoiceMode = computed(() => ['system', 'openai-tts', 'off'].includes(ttsEngine.value))
 const localScriptVoiceMode = computed(() => ttsEngine.value === 'gpt-sovits')
-const { serviceAction, switchMode, saveAutoStartVoice, saveConfig, savingConfig, configSaved, canCancelOperation, operationCancelling, cancelOperation, readExistingVoices, readingVoices } = actions
+const { serviceAction, switchMode, saveAutoStartVoice, saveConfig, savingConfig, configSaved, configIssue, configNotice, canCancelOperation, operationCancelling, cancelOperation, readExistingVoices, readingVoices } = actions
 const startingService = computed(() => operation.value?.status === 'running' && operation.value.kind.endsWith('-start') ? operation.value.kind.slice(0, -6) : '')
 function releaseLlama() {
   if (canReleaseLlama.value) void serviceAction('llama', 'stop')
 }
-function recheckStatus() { if (!serviceChecking.value && !opBusy.value) void pollStatus(true) }
 function recovering(key: ControlService) {
   const service = selfHealing.value?.services?.[key === 'voice' ? 'tts' : key]
   return Boolean(service?.managed && service.restarting)
 }
 
+function confirmingStart(key: ControlService) {
+  return key === 'comfy' && operation.value?.kind === 'comfy-start' && operation.value.status === 'completed'
+    && !comfyOnline.value && !status.opDisconnected.value
+}
+
 function serviceState(key: ControlService, online: boolean) {
   if (startingService.value === key) return operationCancelling.value ? '取消中…' : '启动中…'
   if (!statusUsable.value) return statusError.value ? '状态待确认' : '检测中…'
+  if (confirmingStart(key)) return '确认连接中…'
   if (key === 'voice' && virtualVoiceMode.value) {
     if (ttsEngine.value === 'off') return '已关闭'
     if (ttsEngine.value === 'openai-tts') return online ? '已配置' : '待配置'
