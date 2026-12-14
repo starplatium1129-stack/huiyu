@@ -62,15 +62,14 @@ export function playVoiceAudio(audio: AudioWithSource, options: {
   return { result, cancel: () => finish('cancelled') }
 }
 
-interface SystemSpeechRequest {
+type SystemSpeechRequest = {
   text: string
-  voice: string
   language: 'zh' | 'ja'
   volume: number
   onStarted?: () => void
   onMouth?: (value: number) => void
   onAudioLevel?: (level: number, peak: number) => void
-}
+} & ({ voice: string } | { rate: number; pitch: number })
 
 export function isSystemSpeechSupported(): boolean {
   try {
@@ -102,10 +101,16 @@ export function playSystemSpeech(request: SystemSpeechRequest): SystemSpeechPlay
     utterance = new SpeechSynthesisUtterance(request.text)
     utterance.lang = request.language === 'ja' ? 'ja-JP' : 'zh-CN'
     utterance.volume = Math.max(0, Math.min(1, request.volume))
-    utterance.pitch = request.voice === 'nene' ? 1.08 : 0.96
-    utterance.rate = request.voice === 'nene' ? 1.02 : 0.97
-    const matchedVoice = pickSystemVoice(request.language)
-    if (matchedVoice) utterance.voice = matchedVoice
+    if ('voice' in request) {
+      utterance.pitch = request.voice === 'nene' ? 1.08 : 0.96
+      utterance.rate = request.voice === 'nene' ? 1.02 : 0.97
+      const matchedVoice = pickSystemVoice(request.language)
+      if (matchedVoice) utterance.voice = matchedVoice
+    } else {
+      // The studio previews pacing with the system default, not a chat voice.
+      utterance.rate = request.rate
+      utterance.pitch = request.pitch
+    }
   } catch {
     return { cancel: () => {}, result: Promise.resolve('play-error') }
   }
@@ -128,7 +133,7 @@ export function playSystemSpeech(request: SystemSpeechRequest): SystemSpeechPlay
   }
 
   const startEnvelope = () => {
-    if (speaking || document.hidden) return
+    if (speaking || document.hidden || (!request.onMouth && !request.onAudioLevel)) return
     speaking = true
     const t0 = performance.now()
     const tick = () => {

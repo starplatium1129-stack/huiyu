@@ -84,6 +84,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import DeferredPanel from '@/components/director/DeferredPanel.vue'
 import type { TtsStatus } from '@/types/api'
 import { useToast } from '@/composables/useToast'
+import { isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { ApiClientError } from '@/api/client'
 import { voiceApi, type VoiceSynthesisPayload } from '@/api/voiceApi'
 import { buildChatTranslateRequest } from '@/utils/chatTranslateRequest'
@@ -160,13 +161,13 @@ const voicePlayer = ref<InstanceType<typeof StudioMediaPlayer> | null>(null)
 let lifecycle = new AbortController(), viewActive = true
 let statusRequest = 0, operationRevision = 0
 let operationController: AbortController | null = null
-let ownedSpeech: SpeechSynthesisUtterance | null = null
+const systemAvailable = ref(isSystemSpeechSupported())
+let ownedSpeech: ReturnType<typeof playSystemSpeech> | null = null
 function stopOwnedSpeech() {
-  const utterance = ownedSpeech
+  const playback = ownedSpeech
   ownedSpeech = null
-  if (!utterance) return
-  utterance.onstart = null; utterance.onend = null; utterance.onerror = null
-  window.speechSynthesis?.cancel()
+  if (!playback) return
+  playback.cancel()
   voiceStatus.value = '系统试听已停止。'
 }
 function cancelOperation(message: string) {
@@ -207,7 +208,7 @@ const VOICE_EMOTIONS = [
 const voicePlayText = computed(() => (voiceLang.value === 'ja' ? voiceScript.value : voiceCaption.value).trim())
 const voiceStateKind = computed(() => {
   if (voiceBusy.value || voiceEngineId.value === 'off') return 'warn'
-  if (voiceEngineId.value === 'system') return 'ready'
+  if (voiceEngineId.value === 'system') return systemAvailable.value ? 'ready' : 'warn'
   return voiceOnline.value && voiceConfigured.value && voiceLoaded.value ? 'ready' : 'warn'
 })
 const voiceStateLabel = computed(() => {
@@ -215,7 +216,7 @@ const voiceStateLabel = computed(() => {
   if (statusFailed.value) return '语音状态未知'
   if (!voiceCatalog.value) return '声线待确认'
   if (voiceEngineId.value === 'off') return '语音已关闭'
-  if (voiceEngineId.value === 'system') return '系统朗读就绪'
+  if (voiceEngineId.value === 'system') return systemAvailable.value ? '系统朗读就绪' : '系统朗读不可用'
   if (voiceEngineId.value === 'openai-tts') return voiceOnline.value ? '云端语音就绪' : '云端语音未配置'
   if (voiceOnline.value && voiceConfigured.value) return voiceLoaded.value ? 'AI 声线就绪' : 'AI 声线待加载'
   if (voiceOnline.value) return '声线未配置'
@@ -232,6 +233,7 @@ const voiceAvailability = computed(() => {
   const data = voiceService.value
   if (statusFailed.value) return '无法读取语音状态。'
   if (!data) return '选择角色并写下中文字幕后，可翻译或直接生成声线。'
+  if (data.engineId === 'system' && !systemAvailable.value) return '本机系统朗读不可用，请切换语音方式。'
   if (data.engineId === 'system') return '当前使用系统朗读；可点击「系统试听」，或前往「语音配置」接入云端/本地角色声线。'
   if (data.engineId === 'off') return '语音已关闭；可点击「前往语音配置」启用系统朗读或 AI 语音。'
   if (data.engineId === 'openai-tts') {
@@ -244,6 +246,7 @@ const voiceAvailability = computed(() => {
 
 async function refreshVoiceStatus() {
   if (!viewActive) return
+  systemAvailable.value = isSystemSpeechSupported()
   const controller = lifecycle, operation = operationRevision
   const request = ++statusRequest
   try {
@@ -290,20 +293,32 @@ async function translateVoice() {
 function previewVoice() {
   if (!viewActive || voiceBusy.value) return
   if (!voicePlayText.value) { toast.warning('请先准备配音文本'); return }
-  if (!('speechSynthesis' in window)) { voiceStatus.value = '当前浏览器没有系统语音朗读能力'; return }
-  const { current } = beginOperation()
+  const { current, finish } = beginOperation()
+  systemAvailable.value = isSystemSpeechSupported()
+  if (!systemAvailable.value) {
+    voiceStatus.value = '本机系统朗读不可用，请切换语音方式。'
+    finish()
+    return
+  }
   voicePlayer.value?.pause()
-  const utterance = new SpeechSynthesisUtterance(voicePlayText.value)
-  utterance.lang = voiceLang.value === 'ja' ? 'ja-JP' : 'zh-CN'
-  utterance.rate = voiceSpeed.value
-  utterance.pitch = (voiceChar.value || props.initialVoice) === 'nene' ? 1.08 : 0.95
-  ownedSpeech = utterance
-  const owns = () => current() && ownedSpeech === utterance
-  utterance.onstart = () => { if (owns()) voiceStatus.value = '正在用本机系统声音试听（仅检查语速与文本）' }
-  utterance.onend = () => { if (owns()) { ownedSpeech = null; voiceStatus.value = '试听结束。满意后可生成 AI 角色声线。' } }
-  utterance.onerror = () => { if (owns()) { ownedSpeech = null; voiceStatus.value = '系统试听未完成，请重试。' } }
-  try { window.speechSynthesis.speak(utterance) }
-  catch { if (owns()) { ownedSpeech = null; voiceStatus.value = '系统试听未能开始，请重试。' } }
+  voiceStatus.value = '正在准备系统试听…'
+  const playback = playSystemSpeech({
+    text: voicePlayText.value, language: voiceLang.value, volume: 1,
+    rate: voiceSpeed.value, pitch: (voiceChar.value || props.initialVoice) === 'nene' ? 1.08 : 0.95,
+    onStarted: () => { if (current()) voiceStatus.value = '正在用本机系统声音试听（仅检查语速与文本）' },
+  })
+  ownedSpeech = playback
+  void playback.result.then(reason => {
+    if (!current()) return
+    finish()
+    if (ownedSpeech !== playback) return
+    ownedSpeech = null
+    if (reason === 'ended') voiceStatus.value = '试听结束。满意后可生成 AI 角色声线。'
+    else if (reason === 'cancelled') voiceStatus.value = '系统试听已停止。'
+    else if (reason === 'load-timeout') voiceStatus.value = '系统试听未能开始，请重试。'
+    else if (reason === 'play-timeout') voiceStatus.value = '系统试听超时，已停止，请重试。'
+    else voiceStatus.value = '系统试听未完成，请重试。'
+  })
 }
 
 async function generateVoice() {
