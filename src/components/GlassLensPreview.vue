@@ -109,8 +109,8 @@ function activate(event: MouseEvent) {
   padding:0; border:0; border-radius:var(--r-md);
   background:var(--bg-elevated) url('../assets/illustrations/natsume-rainy-cafe-header-1024.webp') center 39% / cover no-repeat;
 }
-button.glass-preview-stage { cursor:grab; touch-action:none; }
-button.glass-preview-stage:active { cursor:grabbing; }
+button.glass-preview-stage { cursor:var(--cursor-grab, pointer); touch-action:none; }
+button.glass-preview-stage:active { cursor:var(--cursor-grabbing, pointer); }
 button.glass-preview-stage:focus-visible { outline:2px solid var(--focus-color); outline-offset:2px; }
 .glass-preview-holder { position:absolute; inset:0 auto auto 0; inline-size:min(150px,44%); aspect-ratio:1; pointer-events:none; }
 .glass-preview-lens,.glass-preview-painted { display:block; inline-size:100%; block-size:100%; box-sizing:border-box; border-radius:50%; }

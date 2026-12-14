@@ -151,7 +151,7 @@
   --slider-thumb-scale: var(--slider-thumb-press);
   --slider-thumb-duration: var(--motion-press);
   --slider-thumb-ease: var(--ease-out);
-  cursor: grabbing;
+  cursor: var(--cursor-grabbing, pointer);
 }
 
 .studio-slider-root[data-disabled] {

@@ -29,6 +29,6 @@ export function readStoryOrigin(value: unknown): StoryOrigin | undefined {
 }
 
 export function storyOriginRoute(origin: StoryOrigin) {
-  return { path: '/scenario', query: { scenario: origin.scenarioId, acts: origin.actId,
+  return { path: '/prompt-builder', query: { scenario: origin.scenarioId, act: origin.actId,
     ...(['nene','natsume'].includes(origin.characterId) ? { char: origin.characterId } : { cast: origin.characterId, outfit: origin.outfitId }) } }
 }

@@ -109,11 +109,11 @@
    动画工具类 / 滚动揭示 / 交互增强
    ============================================================ */
 
-/* ── 滚动揭示：初始隐藏 → JS 添加 data-revealed 后淡入 ── */
+/* ── 滚动揭示：初始轻沉微缩 → JS 添加 data-revealed 后弹性舒展 ── */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity var(--motion-atmosphere) var(--ease-out), transform var(--motion-atmosphere) var(--ease-out);
+  transform: translateY(18px) scale(.985);
+  transition: opacity var(--motion-atmosphere) var(--ease-out), transform var(--motion-atmosphere) var(--spring-soft);
 }
 [data-reveal][data-revealed] {
   opacity: 1;

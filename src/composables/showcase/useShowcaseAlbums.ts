@@ -96,7 +96,7 @@ export function showcaseDestination(entry: ShowcaseEntry, characters: ReadonlyAr
       && id === catalogShowcaseId({ kind: 'blueprint', characterId: entry.char, id: item.id }))
     return { to: '/prompt-builder?popular=' + encodeURIComponent(entry.char) + (blueprint ? '&blueprint=' + encodeURIComponent(blueprint.id) : ''), label: blueprint ? '使用这个角色场景' : '打开角色工作台', hint: blueprint ? '载入角色与场景，不会自动生成。' : '这张样图没有对应的当前场景，仅载入角色。' }
   }
-  if (entry.type === 'artist') return { to: '/style', label: '查看画风设置', hint: '先选择画风，再开始创作。' }
+  if (entry.type === 'artist') return { to: '/prompt-builder', label: '在工作台调整画风', hint: '进入绘制工作台，在画风设置中选择画师风格。' }
   if (entry.type === 'lora') return { to: '/lora', label: '查看模型设置', hint: '查看模型和推荐设置。' }
   return { to: '/popular-scenes', label: '查找角色场景', hint: '当前角色目录中未找到这张样图的角色。' }
 }

@@ -1,4 +1,5 @@
 @reference "./tailwind.css";
+@import "./card-glint.css";
 /* Character opening: artwork and an opaque reading plane share one stage. */
 .home-page { @apply tw:pb-s-8; }
 .home-page .container { max-width:1800px; padding-inline:var(--workspace-gutter,var(--s-5)); }
@@ -23,6 +24,17 @@
    accent-hover 必须与 accent 同色系（提亮变体），不可拿文字色顶替。 */
 .home-hero[data-muse="nene"] { --accent: var(--nene-violet); --character-accent: var(--nene-violet); --accent-hover: color-mix(in srgb, var(--nene-violet) 78%, var(--on-art-primary)); }
 .home-hero[data-muse="natsume"] { --accent: var(--natsume-amber); --character-accent: var(--natsume-amber); --accent-hover: color-mix(in srgb, var(--natsume-amber) 78%, var(--on-art-primary)); }
+.hero-stage-glow {
+  position: absolute;
+  inset: -12% -8%;
+  z-index: var(--z-below);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 68% at 24% 48%, color-mix(in srgb, var(--character-accent) 20%, transparent), transparent 72%),
+    radial-gradient(ellipse 38% 54% at 76% 32%, color-mix(in srgb, var(--character-accent) 14%, transparent), transparent 70%);
+  transform: translate3d(calc(var(--stage-px, 0) * -14px), calc(var(--stage-py, 0) * -10px), 0);
+  animation: hero-glow-breathe 13s var(--atmosphere-drift-timing, var(--ease-in-out)) infinite alternate;
+}
 .hero-copy {
   grid-area: 1 / 1;
   @apply tw:relative;
@@ -31,6 +43,7 @@
   max-width: min(44rem, 52%);
   padding: clamp(36px, 4cqw, 72px);
   @apply tw:self-center;
+  transform: translate3d(calc(var(--stage-px, 0) * 5px), calc(var(--stage-py, 0) * 3px), 0);
 }
 .hero-title { margin: 0; max-inline-size: 10.5em; font: 500 clamp(2.4rem, 4.1cqw, 4.6rem)/1.18 var(--font-serif); text-wrap: balance; @apply tw:text-primary; }
 .hero-title-accent { @apply tw:text-accent; }
@@ -87,9 +100,89 @@
   );
   pointer-events: none;
 }
-.hero-character { @apply tw:absolute; inset: 0; @apply tw:w-full tw:h-full tw:object-cover; object-position: center 20%; }
+.hero-portrait-stage {
+  position: absolute;
+  inset: -2%;
+  transform: translate3d(calc(var(--stage-px, 0) * -9px), calc(var(--stage-py, 0) * -6px), 0);
+}
+.hero-portrait-breath {
+  position: absolute;
+  inset: 0;
+  animation: hero-portrait-breathe 9.5s var(--hero-breath-timing, var(--ease-in-out)) infinite alternate;
+}
+.hero-character {
+  @apply tw:absolute;
+  inset: 0;
+  @apply tw:w-full tw:h-full tw:object-cover;
+  object-position: center 20%;
+}
 .hero-character.nene { object-position: center 22%; }
 .hero-character.natsume { object-position: center 12%; }
+.hero-stage-motes {
+  display: var(--hero-stage-mote-display, block);
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+  transform: translate3d(calc(var(--stage-px, 0) * 14px), calc(var(--stage-py, 0) * 9px), 0);
+}
+.hero-mote {
+  position: absolute;
+  left: var(--hm-x);
+  top: var(--hm-y);
+  width: var(--hm-size);
+  height: var(--hm-size);
+  border-radius: var(--atmosphere-mote-radius, 50%);
+  background: color-mix(in srgb, var(--character-accent) 64%, var(--on-art-primary));
+  opacity: 0;
+  animation: hero-mote-drift var(--hm-duration) var(--atmosphere-mote-timing, var(--ease-in-out)) var(--hm-delay) infinite;
+}
+.home-hero[data-stage-paused="true"] :is(.hero-stage-glow, .hero-portrait-breath, .hero-mote) {
+  animation-play-state: paused;
+}
+@keyframes hero-glow-breathe {
+  0% { opacity: 0.72; }
+  50% { opacity: 1; }
+  100% { opacity: 0.82; }
+}
+@keyframes hero-portrait-breathe {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(0, -3px, 0) scale(1.016); }
+}
+@keyframes hero-mote-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.55);
+  }
+  25% {
+    opacity: var(--atmosphere-mote-opacity, 0.62);
+    transform: translate3d(calc(var(--hm-dx) * 0.3), calc(var(--hm-dy) * 0.28), 0) scale(1);
+  }
+  72% {
+    opacity: calc(var(--atmosphere-mote-opacity, 0.62) * 0.76);
+    transform: translate3d(calc(var(--hm-dx) * 0.8), calc(var(--hm-dy) * 0.78), 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--hm-dx), var(--hm-dy), 0) scale(0.6);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes hero-scroll-depth {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(0, 26px, 0) scale(1.03); }
+    }
+    :root:not([data-motion='reduce']):not([data-motion='reduced']):not([data-reduced-motion='true']) .home-hero {
+      view-timeline: --home-hero-stage block;
+    }
+    :root:not([data-motion='reduce']):not([data-motion='reduced']):not([data-reduced-motion='true']) .home-hero .hero-orbit {
+      animation: hero-scroll-depth linear both;
+      animation-timeline: --home-hero-stage;
+      animation-range: exit 0% exit 90%;
+    }
+  }
+}
 .hero-preload { display:none; }
 /* The portrait keeps one fixed frame; only its visibility changes on selection. */
 .hero-fallback { @apply tw:absolute; z-index:var(--z-base); inset:0; @apply tw:grid; place-content:center; justify-items:center; @apply tw:gap-s-3 tw:p-s-4 tw:text-center; background:transparent; color:var(--text-secondary); opacity:0; transition:opacity var(--motion-hover) var(--ease-out); }
@@ -107,6 +200,11 @@
 .home-hero .hero-muses .animated-selection { background:color-mix(in srgb,var(--accent) 12%,var(--bg-surface)); border-color:var(--border-strong); }
 .home-hero[data-immediate="true"] :is(.hero-character, .hero-fallback) { transition:none; }
 :root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page :is(.hero-character, .hero-fallback, .pop-card-mini, .recent-card) { transition:none; }
+:root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page :is(.hero-stage-glow, .hero-portrait-breath, .hero-orbit, .hero-mote, .pop-track) { animation:none; transform:none; }
+:root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page .pop-viewport.is-marquee { overflow-x:auto; -webkit-mask-image:none; mask-image:none; }
+:root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page .pop-track-clone { display:none; }
+:root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page :is(.hero-copy, .hero-portrait-stage, .hero-stage-motes) { transform:none; }
+:root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page .hero-stage-motes { display:none; }
 :root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page :is(.pop-card-mini, .recent-card):hover { transform:none; }
 .muse-marker { @apply tw:w-[6px] tw:h-[6px]; border-radius: 50%; }
 .muse-marker-nene { background: var(--nene-violet); }
@@ -115,7 +213,7 @@
 .home-section-head { @apply tw:flex; align-items: end; @apply tw:justify-between tw:gap-s-4 tw:mb-s-5; }
 .home-section-head h2 { margin:0; font:500 var(--fs-title)/var(--lh-tight) var(--font-serif); }
 .home-section-head .link { @apply tw:text-label tw:shrink-0; }
-.tools-grid { @apply tw:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); @apply tw:gap-s-3; }
+.tools-grid { @apply tw:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); @apply tw:gap-s-3; }
 .atelier-archive-band { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--border-soft); }
 /* Authored illustrations and a larger drawing entry form one feature spread. */
 .home-atelier { padding-block:var(--s-4); }
@@ -131,9 +229,28 @@
 .pop-strip-head { margin-bottom: var(--s-4); }
 .pop-strip-title-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s-3); }
 .pop-strip-count { color: var(--text-muted); font: 400 var(--fs-label-sm)/var(--lh-label) var(--font-sans); font-variant-numeric: tabular-nums; }
+.pop-strip-actions { display: inline-flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.pop-cruise-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: var(--control-height-sm);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-pill);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font: 500 var(--fs-label-xs)/var(--lh-flush) var(--font-sans);
+  cursor: pointer;
+  transition: transform var(--motion-hover) var(--spring-soft), border-color var(--motion-hover) var(--ease-out), color var(--motion-hover) var(--ease-out);
+}
+.pop-cruise-toggle .archive-icon { width: 13px; height: 13px; flex: none; }
+.pop-cruise-toggle:hover { border-color: var(--border-strong); color: var(--text-primary); }
+.pop-cruise-toggle:active { transform: scale(var(--press-scale)); }
+.pop-cruise-toggle:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 @property --strip-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --strip-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
-.pop-scroll, .recent-scenes-row {
+.recent-scenes-row {
   @apply tw:flex tw:gap-s-3 tw:overflow-x-auto;
   padding: var(--s-1) var(--s-1) var(--s-3);
   scroll-snap-type: x proximity;
@@ -141,7 +258,7 @@
   scrollbar-width: thin;
 }
 @supports (animation-timeline: scroll()) {
-  .pop-scroll, .recent-scenes-row {
+  .recent-scenes-row {
     --strip-fade-size: 2.5rem;
     mask:
       linear-gradient(#000, #000) no-clip subtract,
@@ -154,9 +271,41 @@
 }
 @keyframes strip-reveal-fade-start { to { --strip-fade-start: var(--strip-fade-size); } }
 @keyframes strip-hide-fade-end { from { --strip-fade-end: var(--strip-fade-size); } }
+.pop-viewport {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: var(--s-2);
+  scrollbar-width: thin;
+}
+.pop-viewport.is-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+.pop-track {
+  display: flex;
+  width: max-content;
+}
+.pop-track-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--s-3);
+  padding-inline-end: var(--s-3);
+}
+.pop-viewport.is-marquee .pop-track {
+  animation: pop-marquee 56s linear infinite;
+}
+.pop-viewport.is-marquee:is(:hover, :focus-within, [data-paused="true"]) .pop-track {
+  animation-play-state: paused;
+}
+@keyframes pop-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
 .sc-link { @apply tw:block; color: inherit; text-decoration: none; scroll-snap-align: start; }
-.pop-card-mini { position: relative; overflow: hidden; flex: 0 0 144px; @apply tw:min-w-0; scroll-snap-align: start; text-decoration: none; @apply tw:rounded-lg; border: 1px solid var(--border-soft); background: var(--bg-surface); padding: var(--s-1) var(--s-1) var(--s-2); box-shadow: var(--shadow-card); transition: transform var(--motion-hover) var(--ease-out); }
-.pop-card-mini :deep(img) { @apply tw:block tw:w-full; aspect-ratio: 4 / 5; @apply tw:object-cover; object-position: center 22%; @apply tw:rounded-md; background: var(--bg-elevated); }
+.pop-card-mini { position: relative; overflow: hidden; flex: 0 0 144px; @apply tw:min-w-0; scroll-snap-align: start; text-decoration: none; @apply tw:rounded-lg; border: 1px solid var(--border-soft); background: var(--bg-surface); padding: var(--s-1) var(--s-1) var(--s-2); box-shadow: var(--shadow-card); transition: transform var(--motion-surface) var(--spring-soft); }
+.pop-card-mini :deep(img) { @apply tw:block tw:w-full; aspect-ratio: 4 / 5; @apply tw:object-cover; object-position: center 22%; @apply tw:rounded-md; background: var(--bg-elevated); transition: transform var(--motion-surface) var(--spring-soft); }
 /* 缩略图失败占位：沿用 img 的画幅与底色，姓名/作品标签在下方不受影响 */
 .pop-portrait-fallback { @apply tw:grid; place-items: center; @apply tw:w-full; aspect-ratio: 4 / 5; @apply tw:rounded-md; background: var(--bg-elevated); @apply tw:text-muted; }
 .pop-portrait-fallback .archive-icon { @apply tw:w-[26px] tw:h-[26px]; }
@@ -164,10 +313,10 @@
 .pop-cap-name { @apply tw:text-primary tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap; font: 500 var(--fs-label-sm)/var(--lh-label) var(--font-serif); }
 .pop-cap-franchise { @apply tw:text-muted tw:text-label-xs tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap; }
 .recent-grid { @apply tw:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); @apply tw:gap-s-4; }
-.recent-card { border: 1px solid var(--border-soft); @apply tw:rounded-xl tw:overflow-hidden; background: var(--bg-surface); @apply tw:text-primary; text-decoration: none; box-shadow: var(--shadow-card); transition: transform var(--motion-hover) var(--ease-out); }
+.recent-card { position: relative; isolation: isolate; border: 1px solid var(--border-soft); @apply tw:rounded-xl tw:overflow-hidden; background: var(--bg-surface); @apply tw:text-primary; text-decoration: none; box-shadow: var(--shadow-card); transition: transform var(--motion-surface) var(--spring-soft); }
 .recent-card { padding:0; font:inherit; text-align:left; cursor:var(--cursor-zoom-in, zoom-in); }
 .recent-cover { position:relative; aspect-ratio: 4/3; @apply tw:grid; place-items: center; background: var(--bg-deep); @apply tw:overflow-hidden; }
-.recent-cover :deep(img) { position:absolute; inset:0; @apply tw:w-full tw:h-full tw:object-cover; object-position:center 22%; opacity:0; transition:transform var(--motion-hover) var(--ease-out); }
+.recent-cover :deep(img) { position:absolute; inset:0; @apply tw:w-full tw:h-full tw:object-cover; object-position:center 22%; opacity:0; transition:transform var(--motion-route) var(--spring-soft); }
 .recent-cover :deep(img[data-painted]) { opacity:1; }
 .recent-cover :deep(.placeholder) { @apply tw:text-muted tw:w-[32px] tw:h-[32px]; }
 .recent-body { @apply tw:p-s-4; }
@@ -177,8 +326,9 @@
 .recent-grid .recent-empty-state { grid-column: 1 / -1; @apply tw:m-0; max-width: none; @apply tw:w-full; }
 .pop-card-mini:focus-visible, .sc-link:focus-visible, .recent-card:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 @media (hover: hover) and (pointer: fine) {
-  .pop-card-mini:hover, .recent-card:hover { transform:translateY(-2px); }
-  .recent-card:hover .recent-cover :deep(img) { transform:scale(1.03); }
+  .pop-card-mini:hover, .recent-card:hover { transform:translateY(-4px); }
+  .pop-card-mini:hover :deep(img) { transform:scale(1.045); }
+  .recent-card:hover .recent-cover :deep(img) { transform:scale(1.045); }
 }
 @media (max-width: 1000px) {
   .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -206,7 +356,14 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion='full']) .home-page :is(.hero-character, .hero-fallback, .pop-card-mini, .recent-card) { transition:none; }
+  :root:not([data-motion='full']) .home-page :is(.hero-stage-glow, .hero-portrait-breath, .hero-orbit, .hero-mote, .pop-track) { animation:none; transform:none; }
+  :root:not([data-motion='full']) .home-page .pop-viewport.is-marquee { overflow-x:auto; -webkit-mask-image:none; mask-image:none; }
+  :root:not([data-motion='full']) .home-page .pop-track-clone { display:none; }
+  :root:not([data-motion='full']) .home-page :is(.hero-copy, .hero-portrait-stage, .hero-stage-motes) { transform:none; }
+  :root:not([data-motion='full']) .home-page .hero-stage-motes { display:none; }
   :root:not([data-motion='full']) .home-page :is(.pop-card-mini, .recent-card):hover { transform: none; }
+  :root:not([data-motion='full']) .pop-card-mini:hover :deep(img),
   :root:not([data-motion='full']) .recent-card:hover .recent-cover :deep(img) { transform:none; }
 }
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .pop-card-mini:hover :deep(img),
 :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .recent-card:hover .recent-cover :deep(img) { transform:none; }

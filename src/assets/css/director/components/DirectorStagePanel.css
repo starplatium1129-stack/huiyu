@@ -47,6 +47,15 @@
 /* Reference and status share a paper surface; reference imagery is never a result. */
 .pb.atelier-workspace .stage-content { @apply tw:w-full tw:min-w-0; padding:var(--s-4); }
 .pb.atelier-workspace .stage-content .stage-idle { padding:var(--s-3) 0 0; }
+@keyframes stage-idle-float {
+  0% { translate:0 0; }
+  100% { translate:0 -5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']):not([data-motion='reduced']):not([data-reduced-motion='true']) .pb .stage-idle-guide .atelier-canvas-illustration {
+    animation: stage-idle-float 6.8s var(--hero-breath-timing, var(--ease-in-out)) infinite alternate;
+  }
+}
 .pb.atelier-workspace .stage-character-quote { margin:var(--s-1) auto var(--s-2); max-width:36ch; color:var(--character-ink, var(--accent)); font:400 var(--fs-body-sm)/var(--lh-body) var(--font-serif); }
 .pb.atelier-workspace .stage-content:has(.scene-reference) .atelier-canvas-illustration { @apply tw:hidden; }
 .pb.atelier-workspace .stage-content:has(.scene-reference) .stage-placeholder-title { @apply tw:text-body; }

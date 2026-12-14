@@ -10,6 +10,8 @@
   --frame-popover-radius: 6px;
   --elevation-popover: var(--m-shadow);
   --m-flip: cubic-bezier(.2,.8,.2,1);
+  --atmosphere-mote-radius: var(--r-xs);
+  --atmosphere-mote-opacity: 0.36;
   --r-xl: 10px;
   --r-lg: 7px;
   --r-md: 5px;

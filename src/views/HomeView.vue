@@ -1,7 +1,20 @@
 <template>
   <article class="home-page" :style="museThemeStyle">
     <section class="container home-opening tw:pt-s-4" aria-label="画室序章">
-      <div class="home-hero" :data-muse="homeMuse" :data-immediate="heroImmediate" @keydown.capture="heroImmediate = true" @pointerdown.capture="heroImmediate = false">
+      <div
+        ref="heroStage"
+        class="home-hero"
+        :data-muse="homeMuse"
+        :data-immediate="heroImmediate"
+        :data-stage-paused="!foreground ? 'true' : undefined"
+        @keydown.capture="heroImmediate = true"
+        @pointerdown.capture="heroImmediate = false"
+        @pointerenter="heroParallax.enter"
+        @pointermove="heroParallax.move"
+        @pointerleave="heroParallax.leave"
+        @pointercancel="heroParallax.leave"
+      >
+        <span class="hero-stage-glow" aria-hidden="true" />
         <div class="hero-copy" data-route-arrive>
           <div v-if="manga" class="manga-imprint" aria-hidden="true">
             <span>绘遇</span> STORY BOOK <b>／ 0{{ homeMuse === 'nene' ? 1 : 2 }}</b>
@@ -24,20 +37,24 @@
         <aside class="hero-orbit" data-route-arrive :class="{ 'has-fallback': heroFailed && !displayedMuse }" :data-portrait-dir="museDirection" :aria-label="`${portraitName}的角色视觉`" :aria-busy="!heroFailed && !heroLoaded">
           <img v-if="visibleHero !== heroImage && heroImage.src && !heroFailed" v-bind="heroImage" class="hero-preload"
             alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async" />
-          <Transition name="anime-portrait" :css="!!displayedMuse && !heroImmediate">
-            <img
-              v-if="visibleHero.src && (displayedMuse || !heroFailed)"
-              v-bind="visibleHero"
-              :key="runtimeResourceIdentity() + (displayedMuse || homeMuse)"
-              class="hero-character"
-              :class="displayedMuse || homeMuse"
-              :alt="portraitName"
-              width="1920"
-              height="1080"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </Transition>
+          <div class="hero-portrait-stage">
+            <div class="hero-portrait-breath">
+              <Transition name="anime-portrait" :css="!!displayedMuse && !heroImmediate">
+                <img
+                  v-if="visibleHero.src && (displayedMuse || !heroFailed)"
+                  v-bind="visibleHero"
+                  :key="runtimeResourceIdentity() + (displayedMuse || homeMuse)"
+                  class="hero-character"
+                  :class="displayedMuse || homeMuse"
+                  :alt="portraitName"
+                  width="1920"
+                  height="1080"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </Transition>
+            </div>
+          </div>
           <span
             v-if="themeStyle === 'atelier' && museSheenKey"
             :key="museSheenKey"
@@ -53,6 +70,9 @@
           </div>
           <p v-else-if="!heroLoaded" class="hero-loading" :class="{ 'over-art': displayedMuse }" role="status">正在加载{{ heroName }}的主视觉…</p>
         </aside>
+        <div class="hero-stage-motes" aria-hidden="true">
+          <span v-for="mote in HERO_MOTES" :key="mote.id" class="hero-mote" :style="mote.style" />
+        </div>
       </div>
     </section>
 
@@ -90,7 +110,7 @@
         <button
           v-for="h in recentWorks"
           :key="h.id"
-          class="recent-card"
+          class="recent-card card-glint"
           :disabled="recentWorksLoading"
           type="button" :aria-label="'查看完整作品：' + (h.sceneTitle || h.scene || '未命名')" @click="openRecentPreview(h, $event)"
         >
@@ -101,6 +121,7 @@
             <div class="recent-title">{{ h.sceneTitle || h.scene || '未命名' }}</div>
             <div class="recent-meta">{{ charName(h.character) }} · {{ fmtDate(h.timestamp) }}</div>
           </div>
+          <CardEdgeLight />
         </button>
       </div>
       <SavedArtworkPreview v-if="recentPreview" :item="recentPreview" :items="recentWorks" :source="recentPreviewSource" :source-for="recentImageSource" :thumbnail="previewUrl" :request="recentPreviewRequest"
@@ -138,26 +159,66 @@
               <h2 id="popStripLabel" data-screentone-furniture>角色发现</h2>
               <span class="pop-strip-count">{{ popularCharacters.length }} 位角色</span>
             </div>
-            <RouterLink to="/popular-scenes" class="link">查看全部 →</RouterLink>
+            <div class="pop-strip-actions">
+              <button
+                v-if="canPopMarquee && !motionReduced"
+                type="button"
+                class="pop-cruise-toggle"
+                :aria-label="popCruisePaused ? '继续自动巡游角色列表' : '暂停自动巡游角色列表'"
+                @click="popCruisePaused = !popCruisePaused"
+              >
+                <ArchiveIcon :name="popCruisePaused ? 'play' : 'pause'" />
+                <span>{{ popCruisePaused ? '继续巡游' : '暂停巡游' }}</span>
+              </button>
+              <RouterLink to="/popular-scenes" class="link">查看全部 →</RouterLink>
+            </div>
           </div>
-          <div class="pop-scroll">
-            <RouterLink
-              v-for="c in popularCharacters.slice(0, 12)"
-              :key="c.id"
-              class="pop-card-mini"
-              :to="`/popular-scenes?character=${encodeURIComponent(c.id)}`"
-            >
-              <RuntimeImage
-                :src="artworkReady.characters ? portraitSrc(c.id) : undefined"
-                :alt="c.displayName"
-                loading="lazy"
-                decoding="async"
-              ><template #fallback><span class="pop-portrait-fallback" aria-hidden="true"><ArchiveIcon name="image" /></span></template></RuntimeImage>
-              <span class="pop-cap">
-                <span class="pop-cap-name">{{ c.displayName }}</span>
-                <span class="pop-cap-franchise">{{ franchiseLabel(c.franchise) }}</span>
-              </span>
-            </RouterLink>
+          <div
+            class="pop-viewport"
+            :class="{ 'is-marquee': canPopMarquee && !motionReduced }"
+            :data-paused="(popCruisePaused || !foreground) ? 'true' : undefined"
+          >
+            <div class="pop-track">
+              <div class="pop-track-group">
+                <RouterLink
+                  v-for="c in popularStripCharacters"
+                  :key="c.id"
+                  class="pop-card-mini card-glint"
+                  :to="`/popular-scenes?character=${encodeURIComponent(c.id)}`"
+                >
+                  <RuntimeImage
+                    :src="artworkReady.characters ? portraitSrc(c.id) : undefined"
+                    :alt="c.displayName"
+                    loading="lazy"
+                    decoding="async"
+                  ><template #fallback><span class="pop-portrait-fallback" aria-hidden="true"><ArchiveIcon name="image" /></span></template></RuntimeImage>
+                  <span class="pop-cap">
+                    <span class="pop-cap-name">{{ c.displayName }}</span>
+                    <span class="pop-cap-franchise">{{ franchiseLabel(c.franchise) }}</span>
+                  </span>
+                </RouterLink>
+              </div>
+              <div v-if="canPopMarquee && !motionReduced" class="pop-track-group pop-track-clone" aria-hidden="true">
+                <RouterLink
+                  v-for="c in popularStripCharacters"
+                  :key="`clone-${c.id}`"
+                  class="pop-card-mini card-glint"
+                  tabindex="-1"
+                  :to="`/popular-scenes?character=${encodeURIComponent(c.id)}`"
+                >
+                  <RuntimeImage
+                    :src="artworkReady.characters ? portraitSrc(c.id) : undefined"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  ><template #fallback><span class="pop-portrait-fallback" aria-hidden="true"><ArchiveIcon name="image" /></span></template></RuntimeImage>
+                  <span class="pop-cap">
+                    <span class="pop-cap-name">{{ c.displayName }}</span>
+                    <span class="pop-cap-franchise">{{ franchiseLabel(c.franchise) }}</span>
+                  </span>
+                </RouterLink>
+              </div>
+            </div>
           </div>
         </div>
     </section>
@@ -176,7 +237,6 @@
       <div ref="toolsSection" class="atelier-archive-band" aria-label="资料与作品">
         <div class="tools-grid">
           <StudioIllustratedCard to="/character" title="角色档案" icon="character" compact><template #art><img v-if="artworkReady.tools" :src="characterSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
-          <StudioIllustratedCard to="/style" title="画风" icon="palette" compact><template #art><img v-if="artworkReady.tools" :src="paletteSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
           <StudioIllustratedCard to="/lora" title="模型" icon="model" compact><template #art><img v-if="artworkReady.tools" :src="modelSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
           <StudioIllustratedCard to="/gallery" title="我的作品" icon="gallery" compact><template #art><img v-if="artworkReady.tools" :src="collectionSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
         </div>
@@ -200,7 +260,7 @@ import StudioIllustratedCard from '@/components/ui/StudioIllustratedCard.vue'
 
 import { readPromptDraft, subscribePromptDraft } from '@/platform/web/promptDraft'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
-import { ref, reactive, computed, defineAsyncComponent, nextTick, onMounted, onActivated, onUnmounted, onDeactivated, shallowRef, watch } from 'vue'
+import { ref, reactive, computed, defineAsyncComponent, nextTick, onMounted, onActivated, onUnmounted, onDeactivated, shallowRef, watch, type CSSProperties } from 'vue'
 import { useRouter } from 'vue-router'
 import type { ArtworkRecord } from '@/types/artwork'
 import { artworkContinueTarget } from '@/utils/artworkNavigation'
@@ -248,6 +308,9 @@ import StudioSkeleton from '@/components/ui/StudioSkeleton.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
+import { useStageParallax } from '@/composables/useStageParallax'
+import { useMotionPreference } from '@/composables/useMotionPreference'
 import studioOriginal from '@/assets/illustrations/atelier-studio.webp'
 import studioPreview from '@/assets/illustrations/atelier-studio-768.webp'
 import scenePreview from '@/assets/illustrations/home-scene-768.webp'
@@ -259,7 +322,6 @@ import motionOriginal from '@/assets/illustrations/home-motion.webp'
 import roomOriginal from '@/assets/illustrations/home-room.webp'
 import archiveOriginal from '@/assets/illustrations/home-archive.webp'
 import characterOriginal from '@/assets/illustrations/atelier-character-spot.webp'
-import paletteOriginal from '@/assets/illustrations/atelier-palette-spot.webp'
 import modelOriginal from '@/assets/illustrations/atelier-model-spot.webp'
 import collectionOriginal from '@/assets/illustrations/atelier-collection-spot.webp'
 import { useThemeIllustration } from '@/composables/useThemeIllustration'
@@ -267,6 +329,18 @@ import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useSceneStore } from '@/stores/sceneStore'
 
 useScrollReveal()
+const heroStage = ref<HTMLElement | null>(null)
+const heroParallax = useStageParallax(heroStage)
+const motionReduced = useMotionPreference()
+const popCruisePaused = ref(false)
+const HERO_MOTES: ReadonlyArray<{ id: number; style: CSSProperties }> = [
+  { id: 1, style: { '--hm-x': '46%', '--hm-y': '22%', '--hm-size': '5px', '--hm-duration': '11s', '--hm-delay': '-2s', '--hm-dx': '14px', '--hm-dy': '-28px' } as CSSProperties },
+  { id: 2, style: { '--hm-x': '58%', '--hm-y': '68%', '--hm-size': '4px', '--hm-duration': '14s', '--hm-delay': '-7s', '--hm-dx': '-12px', '--hm-dy': '-34px' } as CSSProperties },
+  { id: 3, style: { '--hm-x': '71%', '--hm-y': '30%', '--hm-size': '6px', '--hm-duration': '13s', '--hm-delay': '-4s', '--hm-dx': '18px', '--hm-dy': '-30px' } as CSSProperties },
+  { id: 4, style: { '--hm-x': '82%', '--hm-y': '72%', '--hm-size': '4px', '--hm-duration': '15s', '--hm-delay': '-9s', '--hm-dx': '-16px', '--hm-dy': '-36px' } as CSSProperties },
+  { id: 5, style: { '--hm-x': '90%', '--hm-y': '42%', '--hm-size': '5px', '--hm-duration': '12s', '--hm-delay': '-5s', '--hm-dx': '-10px', '--hm-dy': '-26px' } as CSSProperties },
+  { id: 6, style: { '--hm-x': '36%', '--hm-y': '78%', '--hm-size': '3px', '--hm-duration': '16s', '--hm-delay': '-11s', '--hm-dx': '12px', '--hm-dy': '-32px' } as CSSProperties },
+]
 const inspirationSection = ref<HTMLElement | null>(null)
 const atelierSection = ref<HTMLElement | null>(null)
 const toolsSection = ref<HTMLElement | null>(null)
@@ -302,7 +376,6 @@ const motionArt = useThemeIllustration(motionOriginal, 'motion')
 const roomArt = useThemeIllustration(roomOriginal, 'room')
 const archiveArt = useThemeIllustration(archiveOriginal, 'collection')
 const characterSpot = useThemeIllustration(characterOriginal, 'character')
-const paletteSpot = useThemeIllustration(paletteOriginal, 'palette')
 const modelSpot = useThemeIllustration(modelOriginal, 'model')
 const collectionSpot = useThemeIllustration(collectionOriginal, 'collection')
 
@@ -409,6 +482,8 @@ function retryHero(event: MouseEvent) {
 
 // ── 热门角色：样张立绘横条（立绘来自展示库发布 assets/characters/popular-<id>.png） ──
 const popularCharacters = computed(() => sceneStore.directoryCharacters)
+const popularStripCharacters = computed(() => popularCharacters.value.slice(0, 16))
+const canPopMarquee = computed(() => popularStripCharacters.value.length >= 6)
 function loadPopularCharacters() {
   void sceneStore.loadCharacterDirectory().catch(error => console.warn('角色加载失败：', error))
 }

@@ -1,0 +1,32 @@
+/* ── 画卡釉面斜扫光泽：纯 transform/opacity 悬停微反光 ── */
+.card-glint {
+  position: relative;
+  overflow: hidden;
+}
+.card-glint::after {
+  content: '';
+  position: absolute;
+  inset: -24% -40%;
+  z-index: var(--z-raised);
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 38%,
+    color-mix(in srgb, var(--on-art-sheen) 48%, transparent) 48%,
+    color-mix(in srgb, var(--character-accent, var(--accent)) 20%, var(--on-art-sheen)) 52%,
+    transparent 62%
+  );
+  opacity: 0;
+  transform: translate3d(-92%, 0, 0);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']):not([data-motion='reduced']):not([data-reduced-motion='true']) .card-glint:hover:not(:focus-visible)::after {
+    animation: card-glint-sweep var(--motion-atmosphere) var(--ease-out) both;
+  }
+}
+@keyframes card-glint-sweep {
+  0% { opacity: 0; transform: translate3d(-92%, 0, 0); }
+  24% { opacity: 0.56; }
+  70% { opacity: 0.34; }
+  100% { opacity: 0; transform: translate3d(92%, 0, 0); }
+}

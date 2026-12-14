@@ -26,8 +26,8 @@
 .studio-projects .studio-assets li.is-selected,.studio-projects .studio-shot-tab[aria-pressed=true] { border-color:var(--accent); background:var(--bg-elevated); }
 .studio-projects .studio-asset-pick,.studio-projects .studio-shot-tab { color:var(--text-primary); font:inherit; text-align:start; }
 .studio-projects .studio-asset-pick { display:flex; gap:var(--s-2); width:100%; align-items:center; border:0; background:transparent; border-radius:var(--r-sm); padding:var(--s-1); }
-.studio-projects .studio-asset-pick[draggable=true] { cursor:grab; }
-.studio-projects .studio-asset-pick[draggable=true]:active { cursor:grabbing; }
+.studio-projects .studio-asset-pick[draggable=true] { cursor:var(--cursor-grab, pointer); }
+.studio-projects .studio-asset-pick[draggable=true]:active { cursor:var(--cursor-grabbing, pointer); }
 .studio-projects .studio-thumb { position:relative; display:grid; place-items:center; aspect-ratio:16/10; overflow:hidden; background:var(--art-mat); border-radius:var(--r-sm); color:var(--text-secondary); }
 .studio-projects .studio-thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 .studio-projects .studio-asset-pick .studio-thumb,.studio-projects .studio-ref-list .studio-thumb { inline-size:3.75rem; flex:none; }

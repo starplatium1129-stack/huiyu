@@ -218,6 +218,9 @@ onBeforeUnmount(() => {
 @reference "../../assets/css/tailwind.css";
 .photoswipe-stage { inset: 60px 48px; }
 .photoswipe-stage :deep(.pswp) { @apply tw:absolute; z-index: 0; }
+.photoswipe-stage :deep(.pswp--zoom-allowed .pswp__img) { cursor: var(--cursor-zoom-in, pointer); }
+.photoswipe-stage :deep(.pswp--zoomed-in .pswp__img) { cursor: var(--cursor-grab, pointer); }
+.photoswipe-stage :deep(.pswp--dragging .pswp__img) { cursor: var(--cursor-grabbing, pointer); }
 .photoswipe-stage :deep(.pswp__error-msg) { color: var(--on-art-primary); }
 .photoswipe-stage :deep(.pswp__top-bar) { @apply tw:hidden; }
 .photoswipe-tools { z-index: 1; inset: auto 0 0; color: var(--on-art-secondary); }

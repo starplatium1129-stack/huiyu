@@ -274,12 +274,12 @@ onBeforeUnmount(() => { activeView = false; observer?.disconnect(); visible = fa
   padding: var(--s-2) var(--s-3);
   border-bottom: 1px solid var(--border-soft);
   background: var(--bg-elevated);
-  cursor: grab;
+  cursor: var(--cursor-grab, pointer);
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
 }
-.companion-chat-image-header.is-dragging { cursor: grabbing; }
+.companion-chat-image-header.is-dragging { cursor: var(--cursor-grabbing, pointer); }
 .companion-chat-image-drag-handle,
 .companion-chat-image-action {
   display: grid;
@@ -295,8 +295,8 @@ onBeforeUnmount(() => { activeView = false; observer?.disconnect(); visible = fa
   cursor: pointer;
   transition: background-color var(--motion-hover) var(--ease-out), border-color var(--motion-hover) var(--ease-out), color var(--motion-hover) var(--ease-out);
 }
-.companion-chat-image-drag-handle { cursor: grab; }
-.companion-chat-image-header.is-dragging .companion-chat-image-drag-handle { cursor: grabbing; }
+.companion-chat-image-drag-handle { cursor: var(--cursor-grab, pointer); }
+.companion-chat-image-header.is-dragging .companion-chat-image-drag-handle { cursor: var(--cursor-grabbing, pointer); }
 @media (hover: hover) and (pointer: fine) {
   .companion-chat-image-drag-handle:hover,
   .companion-chat-image-action:hover {

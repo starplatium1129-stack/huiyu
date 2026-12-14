@@ -22,15 +22,12 @@ export const archiveGroups: Array<{ heading: string; items: NavItem[] }> = [
     items: [
       { id: 'studio-projects', label: '创作项目', to: '/studio-projects', icon: 'folder' },
       { id: 'video', label: '故事短片', to: '/video-studio', icon: 'play' },
-      { id: 'scenario', label: '剧本模式', to: '/scenario', icon: 'clap' },
-      { id: 'color-script', label: '色彩情绪', to: '/color-script', icon: 'palette' },
     ],
   },
   {
     heading: '素材资料',
     items: [
       { id: 'popular-scenes', label: '角色场景', to: '/popular-scenes', icon: 'character' },
-      { id: 'style',     label: '画风',     to: '/style',        icon: 'palette' },
       { id: 'lora', label: '模型资料', to: '/lora', icon: 'model' },
     ],
   },

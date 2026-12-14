@@ -12,6 +12,7 @@
   --glass-atmosphere-aura-secondary: 18%;
   --glass-atmosphere-highlight: color-mix(in srgb, var(--bg-surface) 70%, transparent);
   --glass-atmosphere-highlight-stop: 72%;
+  --atmosphere-mote-opacity: 0.48;
   --ink-base: #1b181a;
   --bg-deep: #eae4da;
   --bg-base: #f6f3ec;

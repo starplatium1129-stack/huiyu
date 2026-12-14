@@ -40,8 +40,6 @@ export const SCENARIO_RES_MAP = {
   'Mobile':    { dim:'768×1280',  vram:'~8GB',  reason:'手机竖屏壁纸' },
 } as const
 
-export const SCENARIO_CHARACTERS = ['nene', 'natsume'] as const
-
 const SCENARIO_CHAR_TRAITS: Record<ScenarioCharacter, string> = {
   nene: 'white_hair, very_long_hair, low_twintails, purple_eyes, ahoge, hair_ribbon',
   natsume: 'black_hair, long_hair, yellow_eyes, mole_under_eye, hairclip',

@@ -1,7 +1,7 @@
 <template>
   <div
     class="sc"
-    :class="[`sc-${mode}`, { 'sc-static': !clickable, 'sc-complete-preview': completePreview }]"
+    :class="[`sc-${mode}`, { 'sc-static': !clickable, 'sc-complete-preview': completePreview, 'card-glint': clickable }]"
     :style="previewStyle"
     :data-rating="sampleRating"
     @click="onCardClick"

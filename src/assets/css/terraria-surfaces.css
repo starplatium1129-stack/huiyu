@@ -15,6 +15,11 @@
   --terraria-wood:linear-gradient(var(--terraria-wood-wash),var(--terraria-wood-wash)),url('../illustrations/terraria-wood-tile.webp');
   --terraria-paper-wash:color-mix(in srgb,var(--bg-surface) 98%,transparent);
   --terraria-paper:linear-gradient(var(--terraria-paper-wash),var(--terraria-paper-wash)),url('../illustrations/terraria-paper-tile.webp');
+  --atmosphere-mote-radius:0;
+  --atmosphere-mote-opacity:0.72;
+  --atmosphere-mote-timing:steps(6, end);
+  --atmosphere-drift-timing:steps(12, end);
+  --hero-breath-timing:steps(4, end);
 }
 :root[data-theme-style='terraria'][data-theme='light'] { --terraria-paper-wash:color-mix(in srgb,var(--bg-surface) 82%,transparent); }
 /* Independent dialogue and native pets keep their transparent window root. */

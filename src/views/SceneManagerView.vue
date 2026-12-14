@@ -7,7 +7,13 @@
           :groups="destinations" label="资料目录" :disabled="busy || switchingSection" @update:model-value="navigateTo(String($event))" />
       </template>
       <template v-else>
-      <RouterLink to="/" class="catalog-brand"><BrandLogo class="catalog-brand-logo" /><strong>资料目录</strong></RouterLink>
+      <div class="catalog-sidebar-head">
+        <span class="catalog-sidebar-mark" aria-hidden="true"><ArchiveIcon name="manager" /></span>
+        <div class="catalog-sidebar-copy">
+          <strong>内容维护</strong>
+          <span>整理资料与备份</span>
+        </div>
+      </div>
       <div class="catalog-nav-group">
         <span class="catalog-nav-caption">创作资料</span>
         <button v-for="entry in kinds" :key="entry.value" type="button" :aria-current="section === 'records' && kind === entry.value ? 'page' : undefined" :disabled="busy || switchingSection" @click="switchKind(entry.value)">
@@ -22,10 +28,13 @@
       </template>
     </nav>
     <div class="catalog-main" data-route-arrive>
-      <header class="catalog-page-head" :class="{ 'has-changes': dirty }">
-        <div class="catalog-heading"><p>内容维护</p><h1 ref="pageTitle" tabindex="-1">{{ sectionTitle }}</h1></div>
+      <header class="catalog-page-head" :class="{ 'has-changes': dirty }" data-fluid-glass>
+        <div class="catalog-heading">
+          <p class="catalog-kicker">{{ section === 'records' ? '创作资料' : '整理与备份' }}</p>
+          <h1 ref="pageTitle" tabindex="-1" data-screentone-furniture>{{ sectionTitle }}</h1>
+        </div>
         <div v-if="section === 'records' || dirty" class="catalog-head-actions">
-          <span v-if="selected || dirty" class="catalog-save-status" :class="{ 'has-changes': dirty }" role="status" aria-atomic="true"><span v-content-motion:down="saveStatus" class="catalog-save-status-content">{{ saveStatus }}</span></span>
+          <span v-if="selected || dirty" class="catalog-save-status" :class="{ 'has-changes': dirty }" role="status" aria-atomic="true"><span class="catalog-status-dot" aria-hidden="true" /><span v-content-motion:down="saveStatus" class="catalog-save-status-content">{{ saveStatus }}</span></span>
           <button v-if="dirty" class="btn btn-ghost" type="button" :disabled="busy || detailLoading" @click="reviewEdits">查看修改</button>
           <button v-if="selected || dirty" class="btn btn-primary" type="button" :disabled="busy || detailLoading || !dirty" :data-loading="busy || undefined" :aria-busy="busy" @click="saveEdits">{{ busy ? '正在处理…' : '保存更改' }}</button>
           <StudioPopover label="更多整理操作">
@@ -44,9 +53,9 @@
       <div v-else-if="section === 'media'" v-content-motion="section" class="catalog-support-surface"><AsyncPanel :loader="loadCatalogMedia" label="样张与封面维护" v-slot="{ component }"><component :is="component" :record="selected" :character-names="characterNames" /></AsyncPanel></div>
       <section v-else-if="section === 'tools'" v-content-motion="section" class="catalog-support-surface" :aria-busy="checking">
         <div class="catalog-tool-options">
-          <button type="button" :disabled="busy" @click="exportSnapshot"><ArchiveIcon name="download" /><strong>下载内容库备份</strong></button>
-          <button type="button" :disabled="checking" :data-loading="checking || undefined" @click="listBackups"><ArchiveIcon name="image" /><strong>查看图片备份</strong></button>
-          <button type="button" :disabled="checking" :data-loading="checking || undefined" @click="checkContent"><ArchiveIcon name="manager" /><strong>检查资料关联</strong></button>
+          <button type="button" class="catalog-tool-card card-glint" :disabled="busy" @click="exportSnapshot"><span class="catalog-tool-icon" aria-hidden="true"><ArchiveIcon name="download" /></span><strong>下载内容库备份</strong><small>导出完整资料快照，随时可恢复</small></button>
+          <button type="button" class="catalog-tool-card card-glint" :disabled="checking" :data-loading="checking || undefined" @click="listBackups"><span class="catalog-tool-icon" aria-hidden="true"><ArchiveIcon name="image" /></span><strong>查看图片备份</strong><small>浏览已存档的样张与立绘备份记录</small></button>
+          <button type="button" class="catalog-tool-card card-glint" :disabled="checking" :data-loading="checking || undefined" @click="checkContent"><span class="catalog-tool-icon" aria-hidden="true"><ArchiveIcon name="manager" /></span><strong>检查资料关联</strong><small>核对角色、服装与场景之间的引用完整性</small></button>
         </div>
         <p class="catalog-feedback" role="status" aria-live="polite">{{ toolHint }}</p>
         <div v-for="entry in backups" :key="entry.id" class="catalog-history-row"><span>{{ entry.label }} · {{ catalogDate(entry.createdAt) }}</span><small>{{ entry.fileCount }} 个文件</small></div>
@@ -85,7 +94,7 @@
                 anchor
                 :content="`${catalogTitle(item.kind, item.id, item.title)} · ${rowSubtitle(item)}`"
               >
-                <button class="catalog-record-row" type="button" :aria-pressed="selected?.id === item.id && selected.kind === item.kind" :disabled="busy" @click="openContent(item, $event)">
+                <button class="catalog-record-row card-glint" type="button" :aria-pressed="selected?.id === item.id && selected.kind === item.kind" :disabled="busy" @click="openContent(item, $event)">
                   <span class="catalog-row-art"><RuntimeImage v-if="rowImage(item)" :src="rowImage(item)" v-slot="{ image, failed }"><img v-if="image.src && !failed" v-bind="image" loading="lazy" alt="" :class="{ 'is-mature': rowSampleRating(item) === 'R18' }" /><ArchiveIcon v-else :name="kindIcon(item.kind)" /></RuntimeImage><ArchiveIcon v-else :name="kindIcon(item.kind)" /></span>
                   <span class="catalog-row-copy"><strong>{{ catalogTitle(item.kind, item.id, item.title) }}</strong><small>{{ rowSubtitle(item) }}</small></span>
                   <span v-if="pendingIds.has(item.id) || selected?.id === item.id && selected.kind === item.kind" class="catalog-row-state"><ArchiveIcon v-if="selected?.id === item.id && selected.kind === item.kind" name="success" /><small v-if="pendingIds.has(item.id)">暂存</small></span>
@@ -145,7 +154,6 @@ import { useMediaQuery } from '@vueuse/core'
 import { useRoute } from 'vue-router'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
-import BrandLogo from '@/components/BrandLogo.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
