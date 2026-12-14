@@ -256,7 +256,7 @@ export function useChatConversation(options: ChatConversationOptions) {
     let watchdog = startTurnWatchdog(attemptController)
     const japaneseVoice = sendOptions.action !== 'generate-from-image' && isLocalStudioHost()
       && connection.provider !== 'muse' && options.voice.wantsJapanese(turn.character.voice)
-    const speechState: TurnSpeechState = { separateSpeech: false, spokenThrough: turn.continuePrefix?.length || 0 }
+    const speechState: TurnSpeechState = { separateSpeech: false, spokenThrough: turn.continuePrefix?.length || 0, spokenJapanese: false }
     let resetEmotion = () => {}
     const voiceTurn = {
       mid: turn.assistant.mid,
@@ -433,11 +433,13 @@ export function useChatConversation(options: ChatConversationOptions) {
             userAborted: controller.signal.aborted,
             attemptAborted: attemptController.signal.aborted || isAbortError(attemptError),
             watchdog, turn, usedToolsSize: usedTools.size, toolCallsLength: toolCalls.length,
-            separateSpeech: speechState.separateSpeech, connection, fallbackState, options, checkCurrent,
+            spokenJapanese: speechState.spokenJapanese, connection, fallbackState, options, checkCurrent,
           })
           if (nextCandidate) {
             syncToolOrigin(fallbackState.activeConnection)
             visionRound = useVision
+            speechState.separateSpeech = false
+            speechState.spokenThrough = 0
             tracker.reset()
             if (canPresent()) {
               options.onThinking?.(null)
@@ -462,6 +464,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         if (!toolCalls.length) {
           if (!roundResult.streamedSpeech && roundResult.legacySpeech && turn.assistant.content.slice(roundTextStart).trim()) {
             options.voice.appendJapanese(roundResult.legacySpeech)
+            speechState.spokenJapanese = true
             speechState.spokenThrough = turn.assistant.content.length
           }
           break
@@ -478,7 +481,9 @@ export function useChatConversation(options: ChatConversationOptions) {
 
       // 收尾：空回复兜底、屏幕阅读器播报、配音收轨。
       checkCurrent()
-      if (speechState.separateSpeech) options.voice.append(turn.assistant.content.slice(speechState.spokenThrough))
+      if (speechState.separateSpeech && !speechState.spokenJapanese) {
+        options.voice.append(turn.assistant.content.slice(speechState.spokenThrough))
+      }
       turn.assistant.content = turn.assistant.content.trim()
       if (turn.continuePrefix && turn.assistant.content === turn.continuePrefix.trim()) {
         throw new Error('模型没有返回续写内容，请重试；已有回复已保留。')

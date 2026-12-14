@@ -25,6 +25,15 @@ import { ArtworkMutationUnconfirmedError, ArtworkTrashConflictError } from '@/ap
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
 
+const NATIVE_MAX_SEED = 2_147_483_647
+
+function normalizeRestoredAnimaSeed(seed: number | undefined, nativeModel: boolean): number | null {
+  if (seed === undefined || !Number.isFinite(seed) || seed < 0) return null
+  const integer = Math.floor(seed)
+  if (nativeModel && integer > NATIVE_MAX_SEED) return integer % (NATIVE_MAX_SEED + 1)
+  return integer
+}
+
 interface PromptHistoryApplyDeps {
   pb: PromptBuilderStore
   animaState: AnimaSession['state']
@@ -143,7 +152,9 @@ async function applyHistoryParts(deps: PromptHistoryApplyDeps, record: ArtworkRe
         apply(entry[key], value => { Object.assign(patch, { [key]: value }) })
       }
       if (['Auto', 'Latent', 'Remacri', '4x-UltraSharp'].includes(entry.hiresUpscaler || '')) apply(entry.hiresUpscaler, value => { patch.hiresUpscaler = value as NonNullable<typeof patch.hiresUpscaler> })
-      apply(entry.seed, value => { patch.seed = value >= 0 ? value : null })
+      const targetModelId = entry.model || animaState.value.modelId
+      const nativeSeed = animaState.value.provider === 'native' || targetModelId.endsWith('-sdcpp')
+      apply(entry.seed, value => { patch.seed = normalizeRestoredAnimaSeed(value, nativeSeed) })
       apply(entry.model, value => { patch.modelId = value })
       if (entry.size) {
         const [width, height] = entry.size.replace('×', 'x').split('x').map(Number)
@@ -314,7 +325,7 @@ export function usePromptHistoryApply(deps: PromptHistoryApplyDeps) {
             cfg: finiteOr(entry.cfg, animaState.value.cfg),
             sampler: entry.sampler || animaState.value.sampler,
             scheduler: entry.scheduler || animaState.value.scheduler,
-            seed: entry.seed !== undefined && entry.seed >= 0 ? entry.seed : null,
+            seed: normalizeRestoredAnimaSeed(entry.seed, animaState.value.provider === 'native' || restoredModelId.endsWith('-sdcpp')),
           })
         }
       } else {
@@ -345,7 +356,10 @@ export function usePromptHistoryApply(deps: PromptHistoryApplyDeps) {
           cfg: finiteOr(entry.cfg, animaState.value.cfg),
           sampler: entry.sampler || animaState.value.sampler,
           scheduler: entry.scheduler || animaState.value.scheduler,
-          seed: entry.seed !== undefined && entry.seed >= 0 ? entry.seed : null,
+          seed: normalizeRestoredAnimaSeed(
+            entry.seed,
+            animaState.value.provider === 'native' || animaModelPatch(animaState.value.modelId).endsWith('-sdcpp'),
+          ),
         })
       } else if (!moss) {
         setDrawEngine('anima')

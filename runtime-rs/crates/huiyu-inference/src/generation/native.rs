@@ -126,6 +126,21 @@ impl Engine {
         self.gpu_owned.load(Ordering::SeqCst) || self.auxiliary_gpu_in_use()
     }
 
+    pub fn moss_vram_usage(&self) -> sd_cpp::MossVramUsage {
+        let gpu_busy = self.owns_gpu()
+            || self.prewarm.lock().unwrap_or_else(|e| e.into_inner()).is_some();
+        let warm_reclaimable_bytes = self
+            .standby
+            .try_lock()
+            .ok()
+            .and_then(|guard| guard.as_ref().map(sd_cpp::SdCppServer::moss_reclaimable_bytes))
+            .unwrap_or(0);
+        sd_cpp::MossVramUsage {
+            gpu_busy,
+            warm_reclaimable_bytes,
+        }
+    }
+
     fn auxiliary_gpu_in_use(&self) -> bool {
         self.manga_line.active_or_resident(|model| model.device == "directml")
             || self.clipseg.active_or_resident(|model| model.session.device == "directml")

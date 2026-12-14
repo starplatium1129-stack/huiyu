@@ -44,18 +44,18 @@
   & .nav .nav-brand { padding:4px 12px; }
   & .nav .nav-links { padding:3px 6px; }
   & .nav .nav-utilities { padding:3px 6px; gap:2px; }
-  & .nav .nav-utilities :is(.nav-search,.task-center-button,.dock-toggle,.app-theme-toggle,.sound-toggle) {
+  & .nav .nav-utilities :is(.nav-search,.task-center-button,.app-theme-toggle,.sound-toggle) {
     border-color:transparent;
     border-radius:5px;
     background:transparent;
     &:not(:focus-visible) { box-shadow:none; }
   }
-  & .nav .nav-utilities :is(.nav-search,.task-center-button,.dock-toggle,.app-theme-toggle,.sound-toggle):hover:not(:disabled) {
+  & .nav .nav-utilities :is(.nav-search,.task-center-button,.app-theme-toggle,.sound-toggle):hover:not(:disabled) {
     background:var(--bg-elevated);
     border-color:transparent;
     color:var(--m-ink);
   }
-  & .nav .nav-utilities :is(.sound-toggle.active,.dock-toggle[aria-expanded='true']) {
+  & .nav .nav-utilities .sound-toggle.active {
     background:color-mix(in srgb,var(--accent) 14%,var(--m-paper));
     border-color:transparent;
     color:var(--m-ink);

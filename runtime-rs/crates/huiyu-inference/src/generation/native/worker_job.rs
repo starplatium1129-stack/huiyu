@@ -11,8 +11,10 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
     if let Some(control) = control.as_ref().filter(|_| !manga || plan.sd_cpp || plan.input["autoLines"] == true) {
         let native_only = manga || plan.input["family"] == "keyframe" || plan.input["modelId"] == crate::studio_workflows::MODEL
             || plan.input["modelId"] == crate::studio_workflows::DIALOGUE;
+        let moss_max_speed = plan.input["family"] == "moss-image"
+            && plan.input["mossMemoryMode"] == "max";
         voice_kept = control
-            .ensure_native_drawing(token, native_only, plan.sd_cpp && !video)
+            .ensure_native_drawing(token, native_only, plan.sd_cpp && !video && !moss_max_speed)
             .await?;
     }
     if let Some(hooks) = &job.hooks {

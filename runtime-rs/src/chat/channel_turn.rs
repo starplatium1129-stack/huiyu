@@ -229,7 +229,7 @@ impl ChatService {
             let has_fallback = if primary_is_chatgpt {
                 fallback_host.is_some()
             } else {
-                api.is_some()
+                api.is_some() && self.client.chatgpt.vision_selection(settings).await.is_some()
             };
             let primary_budget = if has_fallback {
                 Duration::from_secs(75)

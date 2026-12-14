@@ -1,28 +1,40 @@
 import type { TranslateRequest } from '../../types/voice.ts'
+import { chatApi } from '../api/chatApi.ts'
 import { profileLocalStorage } from '../platform/web/profileStorage.ts'
 import { readChatPreferences } from '../storage/chatPreferences.ts'
 import { loadSavedStrataProfile } from '../storage/chatWindowState.ts'
 import { createChatCredentials } from './chatApiDrafts.ts'
 
-/** Reuse the user's active chat AI provider for zh->ja voice script translation. */
-export async function buildChatTranslateRequest(text: string): Promise<TranslateRequest> {
+export type ChatCompletionConfig = Omit<TranslateRequest, 'text'>
+
+/** Resolve the user's active chat AI provider for translation, video AI, and helper completions. */
+export async function buildChatCompletionContext(signal?: AbortSignal): Promise<ChatCompletionConfig> {
   let prefs = null
   try {
     prefs = readChatPreferences()
   } catch {
     prefs = null
   }
-  if (!prefs) return { text }
+  if (!prefs) return {}
   if (prefs.provider === 'strata') {
     const strataProfile = loadSavedStrataProfile()
-    return { text, provider: 'strata', ...(strataProfile ? { strataProfile } : {}) }
+    return { provider: 'strata', ...(strataProfile ? { strataProfile } : {}) }
   }
   if (prefs.provider === 'chatgpt') {
-    return { text, provider: 'chatgpt' }
+    try {
+      const status = await chatApi.getChatGptStatus({ signal })
+      return {
+        provider: 'chatgpt',
+        ...(status.activeClientId ? { chatgptClientId: status.activeClientId } : {}),
+        ...(status.selectedModel ? { model: status.selectedModel } : {}),
+      }
+    } catch {
+      return { provider: 'chatgpt' }
+    }
   }
   if (prefs.provider === 'local') {
     const savedModel = (prefs.model || profileLocalStorage.getItem('aics_chat_model') || '').trim()
-    return { text, provider: 'local', ...(savedModel ? { model: savedModel } : {}) }
+    return { provider: 'local', ...(savedModel ? { model: savedModel } : {}) }
   }
   if (prefs.provider === 'api' && prefs.apiConfiguredByUser === true) {
     const baseUrl = (prefs.apiBaseUrl || '').trim()
@@ -30,11 +42,17 @@ export async function buildChatTranslateRequest(text: string): Promise<Translate
     if (baseUrl && model) {
       try {
         const apiKey = await createChatCredentials().load(baseUrl, '')
-        return { text, provider: 'api', api: { baseUrl, model, apiKey } }
+        return { provider: 'api', api: { baseUrl, model, apiKey } }
       } catch {
-        return { text }
+        return {}
       }
     }
   }
-  return { text }
+  return {}
+}
+
+/** Reuse the user's active chat AI provider for zh->ja voice script translation. */
+export async function buildChatTranslateRequest(text: string): Promise<TranslateRequest> {
+  const context = await buildChatCompletionContext()
+  return { text, ...context }
 }

@@ -1,6 +1,6 @@
 import { isRecord as object } from './dataRecords.ts'
 import type { PersistedChatState } from './chatStorageCore'
-import type { ChatState, ChatMessage, ChatReplyVariant } from '@/composables/chat/chatStorageState'
+import type { ChatState, ChatMessage, ChatReplyVariant, ChatToolTraceEntry } from '@/composables/chat/chatStorageState'
 import type { CompanionDrawingDraft, CompanionChatImage } from '@/types/companion'
 
 type Settings = Omit<PersistedChatState['settings'], 'apiKey' | 'drafts' | 'volume' | 'live2dOutfit'>
@@ -32,15 +32,35 @@ export function canRegenerateChatMessage(messages: readonly ChatMessage[], mid: 
     : messages.slice(0, index).some(message => message.role === 'user')
 }
 export function replySnapshot(message: ChatReplyVariant): ChatReplyVariant {
-  const { mid, content, stopped, recalledMemories, matchedLore, drawingDrafts, drawingBatchId, images } = message
+  const { mid, content, stopped, recalledMemories, matchedLore, toolTrace, drawingDrafts, drawingBatchId, images } = message
   return JSON.parse(JSON.stringify({ mid, content, stopped, ...(recalledMemories?.length ? { recalledMemories } : {}),
     ...(matchedLore?.length ? { matchedLore } : {}),
+    ...(toolTrace?.length ? { toolTrace } : {}),
     ...(drawingDrafts?.length ? { drawingDrafts } : {}), ...(drawingBatchId ? { drawingBatchId } : {}), ...(images?.length ? { images } : {}) }))
 }
 export function applyReplyVariant(message: ChatMessage, variant: ChatReplyVariant) {
   const snapshot = replySnapshot(variant)
-  delete message.recalledMemories; delete message.matchedLore; delete message.drawingDrafts; delete message.drawingBatchId; delete message.images
+  delete message.recalledMemories; delete message.matchedLore; delete message.toolTrace; delete message.drawingDrafts; delete message.drawingBatchId; delete message.images
   Object.assign(message, snapshot)
+}
+function parseToolTrace(value: unknown): ChatToolTraceEntry[] {
+  if (!Array.isArray(value)) return []
+  const items: ChatToolTraceEntry[] = []
+  for (const raw of value) {
+    if (!object(raw)) continue
+    const id = text(raw.id, 120)
+    const name = text(raw.name, 80)
+    const label = text(raw.label, 80)
+    if (!id || !name || !label) continue
+    const status = raw.status === 'ok' ? 'ok' : 'error'
+    const detail = text(raw.detail, 160)
+    const summary = text(raw.summary, 200)
+    const durationMs = typeof raw.durationMs === 'number' && Number.isFinite(raw.durationMs) && raw.durationMs >= 0
+      ? Math.round(raw.durationMs) : undefined
+    items.push({ id, name, label, status, ...(detail ? { detail } : {}), ...(summary ? { summary } : {}), ...(durationMs !== undefined ? { durationMs } : {}) })
+    if (items.length >= 16) break
+  }
+  return items
 }
 function normalizeVariant(value: unknown, createId: () => string): ChatReplyVariant | null {
   if (!object(value)) return null
@@ -49,12 +69,14 @@ function normalizeVariant(value: unknown, createId: () => string): ChatReplyVari
   if (!content && !drawingBatchId) return null
   const recalledMemories = Array.isArray(value.recalledMemories) ? value.recalledMemories.map(item => text(item, 240)).filter(Boolean).slice(0, 6) : []
   const matchedLore = Array.isArray(value.matchedLore) ? value.matchedLore.map(item => text(item, 80)).filter(Boolean).slice(0, 16) : []
+  const toolTrace = parseToolTrace(value.toolTrace)
   const drawingDrafts = Array.isArray(value.drawingDrafts) ? value.drawingDrafts.map(parseCompanionDrawingDraft)
     .filter((item): item is CompanionDrawingDraft => Boolean(item)).slice(-4) : []
   const images = parseCompanionChatImages(value.images)
   return { mid: text(value.mid, 160) || text(value.id, 160) || createId(), content, stopped: value.stopped === true,
     ...(recalledMemories.length ? { recalledMemories } : {}),
     ...(matchedLore.length ? { matchedLore } : {}),
+    ...(toolTrace.length ? { toolTrace } : {}),
     ...(drawingDrafts.length ? { drawingDrafts } : {}),
     ...(drawingBatchId ? { drawingBatchId } : {}), ...(images.length ? { images } : {}) }
 }

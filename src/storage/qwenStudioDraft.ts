@@ -3,7 +3,7 @@ import { profileLocalStorage, writeProfileLocal } from '@/platform/web/profileSt
 import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 import { artworkRepository } from './artworkRepository'
 import { inspectDrawingImage, type DrawingImage } from '@/utils/drawingImage'
-import { qwenModels, mossModels, isMossAcceleration, isMossSampler, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, validMossSpectrumFlexWindow } from '@/config/directImageModels'
+import { qwenModels, mossModels, isMossAcceleration, isMossMemoryMode, isMossSampler, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, validMossSpectrumFlexWindow } from '@/config/directImageModels'
 
 // Registered model-draft namespace: profile media_refs recursively retains imageId.
 // All mounted instances hand off through one queue. A fullPath remount must
@@ -34,6 +34,7 @@ const validForm = (form: unknown, models: readonly { value: string }[]): form is
   && typeof form.prompt === 'string' && form.prompt.length <= 12000 && typeof form.negative === 'string' && form.negative.length <= 8000
   && (form.mossAcceleration === undefined || form.mossAcceleration === 'off'
     || isMossAcceleration(form.mossAcceleration) && mossModels.some(model => model.value === form.modelId))
+  && (form.mossMemoryMode === undefined || mossModels.some(model => model.value === form.modelId) && isMossMemoryMode(form.mossMemoryMode))
   && (form.mossSpectrumFlexWindow === undefined || mossModels.some(model => model.value === form.modelId) && validMossSpectrumFlexWindow(form.mossSpectrumFlexWindow))
   && (form.mossTextPrecision === undefined || mossModels.some(model => model.value === form.modelId)
     && (form.mossTextPrecision === 'auto' || form.mossTextPrecision === 'bf16' || form.mossTextPrecision === 'fp8' || form.mossTextPrecision === 'int8'))
@@ -49,7 +50,7 @@ const validForm = (form: unknown, models: readonly { value: string }[]): form is
   && ['width', 'height', 'steps', 'cfg', 'seed'].every(key => typeof form[key] === 'number' && Number.isFinite(form[key]))
 const copyForm = (form: QwenForm): QwenForm => ({ modelId: form.modelId, prompt: form.prompt, negative: form.negative,
   width: form.width, height: form.height, steps: form.steps, cfg: form.cfg, seed: form.seed,
-  ...(mossModels.some(model => model.value === form.modelId) ? { mossAcceleration: form.mossAcceleration ?? MOSS_DEFAULT_ACCELERATION, mossSpectrumFlexWindow: form.mossSpectrumFlexWindow ?? MOSS_DEFAULT_FLEX_WINDOW,
+  ...(mossModels.some(model => model.value === form.modelId) ? { mossAcceleration: form.mossAcceleration ?? MOSS_DEFAULT_ACCELERATION, mossMemoryMode: form.mossMemoryMode ?? 'auto', mossSpectrumFlexWindow: form.mossSpectrumFlexWindow ?? MOSS_DEFAULT_FLEX_WINDOW,
     mossTextPrecision: form.mossTextPrecision ?? 'auto', mossCompile: form.mossCompile ?? false, mossWeightPrecision: form.mossWeightPrecision ?? 'auto',
     mossSampler: form.mossSampler ?? 'euler', mossLayout: form.mossLayout ?? '', mossLayoutContext: form.mossLayoutContext, mossUseTaskPrompt: form.mossUseTaskPrompt ?? false } : {}) })
 function read(selectedKey: string, models: readonly { value: string }[]): StoredDraft | null {

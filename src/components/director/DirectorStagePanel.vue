@@ -4,7 +4,7 @@
     <div class="canvas-heading">
       <div>
         <ArchiveIcon name="image" />
-        <strong>{{ shownPreview ? '采样预览' : displayResultUrl ? '当前成片' : sceneTitle || '画布' }}</strong>
+        <strong>{{ shownPreview ? '采样预览' : generation.needsReview ? '任务待核对' : activeDrawing ? '铺纸起稿' : displayResultUrl ? '当前成片' : sceneTitle || '画布' }}</strong>
         <span v-if="sceneTitle && !displayResultUrl && !shownPreview && !stageStatus">场景参考</span>
         <Transition name="stage-feedback">
           <p v-if="stageStatus" class="stage-generation-feedback" :data-stopping="stopping || undefined"
@@ -17,7 +17,7 @@
       <button v-if="sceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" />更换场景</button>
     </div>
     <Transition name="stage-beam">
-      <BorderBeam v-if="showActivity && texturesEnabled" class="canvas-generation-beam"
+      <BorderBeam v-if="showActivity && !showDraftingStage && texturesEnabled" class="canvas-generation-beam"
         :duration="8.8" :border-width="1.1" color-variant="dual" :glow="true" border-radius="var(--r-xl)" />
     </Transition>
     <div ref="canvasViewport" class="stage-viewport" data-route-arrive tabindex="-1" role="group" aria-label="绘制画布">
@@ -27,17 +27,17 @@
         v-if="!displayResultUrl || generationBusy || showResultWait || failedResultUrl === displayResultUrl"
         class="stage-placeholder"
       :class="{
-        'is-generating': generationBusy || showResultWait,
+        'is-generating': activeDrawing || showResultWait,
         'is-awaiting-result': showResultWait,
-        'is-error': !generationBusy && !generation.needsReview && (!!generationError || Boolean(displayResultUrl && failedResultUrl === displayResultUrl)),
+        'is-error': !activeDrawing && !generation.needsReview && (!!generationError || Boolean(displayResultUrl && failedResultUrl === displayResultUrl)),
         'is-paused': generationStopped,
       }"
       aria-label="成片监看区"
     >
-      <CornerFrame v-if="!generationBusy && !showResultWait" variant="editorial" />
+      <CornerFrame v-if="!activeDrawing && !showResultWait" variant="editorial" />
       <div class="stage-message">
         <div class="stage-content" :class="{ 'is-covered': coveringResult }">
-        <template v-if="!generationBusy && !showResultWait">
+        <template v-if="!activeDrawing && !showResultWait">
         <DirectorSceneReference :size="canvasSize" />
         <div v-if="displayResultUrl && failedResultUrl === displayResultUrl" class="stage-idle" role="alert">
           <div class="stage-placeholder-title">成片加载失败</div>
@@ -93,12 +93,18 @@
     </section>
     </Transition>
 
-    <Transition name="stage-beam">
-      <div v-if="texturesEnabled && showParticles && !shownPreview && !stopping && !retryingResult && !coveringResult" class="stage-generation-orbit">
-        <GenerationParticles :progress="stageProgress" />
-      </div>
+    <Transition name="stage-preview-reveal">
+      <SamplerPreviewCanvas
+        v-if="showDraftingStage"
+        :src="shownPreview"
+        :aspect="previewAspect"
+        :progress="stageProgress"
+        :waiting="waitingForResult"
+        :status="stageStatus"
+        :animate="texturesEnabled"
+        :theme-key="emptyCharacterId"
+      />
     </Transition>
-    <SamplerPreviewCanvas v-if="shownPreview && !inpaintCompareActive" :src="shownPreview" />
 
     <!-- Result image -->
     <div v-if="displayResultUrl" class="result-image-wrap archive-canvas" :class="{ 'is-error': failedResultUrl === displayResultUrl }">
@@ -146,8 +152,9 @@
     </div>
     </div>
     <DirectorResultTools
-      v-if="displayResultUrl"
+      v-if="displayResultUrl || generationBusy || waitingForResult"
       v-bind="{ generationBusy, hasPrevResult, resultArchived, savingResult, resultTemporary, capturingScene }"
+      :has-result="Boolean(displayResultUrl)"
       :can-save-scene="canSaveScene"
       :size="resultSize"
       :tilt-enabled="tiltEnabled"
@@ -169,7 +176,6 @@ import AtelierEmptyArt from '@/components/visual/AtelierEmptyArt.vue'
 import CornerFrame from '@/components/visual/CornerFrame.vue'
 import ImageCompareSlider from '@/components/visual/ImageCompareSlider.vue'
 import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
-import GenerationParticles from '@/components/visual/GenerationParticles.vue'
 import BorderBeam from '@/components/visual/BorderBeam.vue'
 import DirectorSceneReference from './DirectorSceneReference.vue'
 import DirectorResultTools from './DirectorResultTools.vue'
@@ -245,6 +251,11 @@ const pressRipple = usePressRipple()
 const { playClear: dissolveResult, coveringResult } = useCanvasClearMotion(canvasViewport, texturesEnabled, () => props.displayResultUrl, () => props.generationBusy, () => props.inpaintCompareActive)
 
 const resultAspect = ref(1)
+const previewAspect = computed(() => {
+  const [width, height] = (props.canvasSize || '').split(/[x×]/).map(Number)
+  if (width > 0 && height > 0) return width / height
+  return resultAspect.value
+})
 const decodedSize = ref('')
 const resultSize = computed(() => decodedSize.value || props.canvasSize?.replace(/[x×]/, ' × ') || '')
 const loadedResultUrl = ref('')
@@ -319,17 +330,17 @@ watch([waitingForResult, retryingResult], ([waiting, retrying], _, onCleanup) =>
   onCleanup(() => clearTimeout(timer))
 }, { immediate: true, flush: 'sync' })
 const stopping = computed(() => props.generation.phase === 'cancelling')
+const activeDrawing = computed(() => props.generationBusy && !props.generation.needsReview)
 const stageStatus = computed(() => props.generationBusy ? props.generation.message || (stopping.value ? '正在等待停止确认…' : '正在准备绘图…')
   : showResultWait.value ? retryingResult.value ? '正在重新读取成片…' : '正在读取成片…' : '')
-const activityNeeded = computed(() => !stopping.value && !retryingResult.value && (props.generationBusy || waitingForResult.value))
-// Show the outer activity beam quickly; hold center particles longer so fast live previews do not flash them.
+const activityNeeded = computed(() => !stopping.value && !retryingResult.value && !props.generation.needsReview && (props.generationBusy || waitingForResult.value))
+const showDraftingStage = computed(() => !props.inpaintCompareActive && !stopping.value && !retryingResult.value && !coveringResult.value && !props.generation.needsReview
+  && Boolean(shownPreview.value || activeDrawing.value || showResultWait.value))
 const showActivity = ref(false)
-const showParticles = ref(false)
 watch(() => activityNeeded.value && texturesEnabled.value, (visible, _, onCleanup) => {
-  if (!visible) { showActivity.value = false; showParticles.value = false; return }
+  if (!visible) { showActivity.value = false; return }
   const beamTimer = setTimeout(() => { showActivity.value = true }, 180)
-  const particleTimer = setTimeout(() => { showParticles.value = true }, 420)
-  onCleanup(() => { clearTimeout(beamTimer); clearTimeout(particleTimer) })
+  onCleanup(() => { clearTimeout(beamTimer) })
 }, { immediate: true, flush: 'sync' })
 const stageProgress = computed(() => waitingForResult.value ? null : props.generation.progress)
 const tiltEnabled = ref(true)

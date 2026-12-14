@@ -92,7 +92,7 @@ pub(super) fn prepare(
         return Err(ApiError::invalid("cast 成员的自定义 bbox 仅适用于 MOSS 图像模型"));
     }
 
-    let (max_seed, variants) = submission::limits(&input, family)?;
+    let (max_seed, variants) = submission::limits(&input, model, family)?;
     let catalog = library::open_catalog(config)?;
     let wardrobe_db = library::open_bundled_library(config).ok();
 

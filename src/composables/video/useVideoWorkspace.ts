@@ -2,8 +2,6 @@ import { localModelIssue } from '@/application/engines/localModelIssue'
 import { bestVideoModel, videoPromptCapabilities } from '../../application/studio/videoModels'
 import { computed, shallowRef, onBeforeUnmount, onMounted, onScopeDispose, ref, watch, onActivated, onDeactivated, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useStudioDockReceiver } from '@/components/workspace/useStudioDock'
-import { resolveStudioDockVideoRecipe } from '@/components/workspace/studioDockVideoRecipe'
 import { generationTask } from '@/utils/generationTask'
 import { useTrackedTask } from '@/composables/useTaskCenter'
 import {
@@ -284,7 +282,7 @@ export function useVideoWorkspace() {
   // 编辑草稿归 useVideoStudioDraft；接收身份与恢复归 useVideoRequest。
   const {
     videoImageUrl, lastFrameUrl, uploadingImage, hasFirstFrame, hasLastFrame,
-    consumeVideoCtx, applyVideoContext, restorePreviews, clearFirstFrame, clearLastFrame, handleFrameFile, resolveSubmitFrames,
+    consumeVideoCtx, restorePreviews, clearFirstFrame, clearLastFrame, handleFrameFile, resolveSubmitFrames,
   } = useVideoFrames({
     selectedMode, aspectRatio, selectedModelId, prompt,
     videoImageId, lastFrameImageId, status, statusError,
@@ -474,28 +472,6 @@ export function useVideoWorkspace() {
 
   let activatedOnce = false
   let initialRestorePending = true
-  const dockHydrated = ref(false)
-  const dockReady = () => dockHydrated.value && pageActive && !disposed && selectedMode.value !== 'shots'
-    && !submitting.value && !cancelling.value && !uploadingImage.value && !requestUnconfirmed.value
-  useStudioDockReceiver('/video-studio', {
-    ready: dockReady,
-    async apply(recipe, admission) {
-      checkOwner()
-      const snapshot = JSON.stringify([selectedMode.value, prompt.value, promptRecipes.value, videoImageId.value, lastFrameImageId.value])
-      const resolved = await resolveStudioDockVideoRecipe(recipe, admission.signal)
-      if (!admission.current() || !dockReady()) return false
-      if (snapshot !== JSON.stringify([selectedMode.value, prompt.value, promptRecipes.value, videoImageId.value, lastFrameImageId.value]))
-        throw new Error('读取期间视频草稿已编辑，请核对后重试。')
-      checkOwner()
-      if (resolved.imageId) {
-        const applied = await applyVideoContext(resolved, admission.current)
-        if (applied) void restorePreviews()
-        return applied
-      }
-      prompt.value = resolved.prompt
-      return true
-    },
-  })
 
   watch(() => route.path === '/video-studio' && typeof route.query.job === 'string' ? route.query.job : '', id => {
     if (id === selectedTaskId.value) return
@@ -559,7 +535,7 @@ export function useVideoWorkspace() {
       if (route.query.mode === 'shots') void router.replace({ query: { ...route.query, mode: undefined }, hash: route.hash })
       if (mode !== 'shots' && mode !== 'reference') await consumeVideoCtx()
       void restorePreviews()
-      initialRestorePending = false; dockHydrated.value = true
+      initialRestorePending = false
       if (disposed || !pageActive) return
       // 新任务按原请求键恢复；旧 ID 仅沿原任务读取。
       if (typeof route.query.job === 'string') return

@@ -45,7 +45,8 @@ fn strip_code_fence(text: &str) -> Option<&str> {
 }
 
 fn parse_json_object(content: &str) -> Option<serde_json::Map<String, Value>> {
-    let trimmed = content.trim_start_matches('\u{feff}').trim();
+    let stripped = crate::chat::strip_reasoning_tags(content);
+    let trimmed = stripped.trim_start_matches('\u{feff}').trim();
     if trimmed.starts_with("```") {
         let body = strip_code_fence(trimmed)?;
         return match serde_json::from_str::<Value>(body) {

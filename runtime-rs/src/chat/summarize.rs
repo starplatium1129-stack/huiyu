@@ -1,7 +1,4 @@
-use super::{
-    ChatService, Error, body_error, compatible, local, request_body, responses, running, stream,
-    validation,
-};
+use super::{ChatService, Error, body_error, local, request_body, running};
 use crate::AppState;
 use axum::{
     Extension, Json,
@@ -25,7 +22,7 @@ pub(super) async fn summarize(
     let result = async {
         local(&headers, peer)?;
         running(&app)?;
-        let admission = request_body::admit(&scope).await?;
+        let _admission = request_body::admit(&scope).await?;
         let raw = body.map_err(body_error)?;
         let payload: Value =
             serde_json::from_slice(&raw).map_err(|_| Error::invalid("请求 JSON 格式错误"))?;
@@ -35,16 +32,6 @@ pub(super) async fn summarize(
                 "Muse 通道暂不支持自动生成摘要，请切换至本地模型、自定义 API 或 ChatGPT",
             ));
         }
-        let chatgpt_provider = provider == "chatgpt";
-        let chatgpt_client_id = if chatgpt_provider {
-            payload
-                .get("chatgptClientId")
-                .and_then(Value::as_str)
-                .filter(|id| !id.is_empty())
-                .map(str::to_owned)
-        } else {
-            None
-        };
         let char_name = payload["characterName"]
             .as_str()
             .map(str::trim)
@@ -110,22 +97,6 @@ pub(super) async fn summarize(
         user_prompt.push_str("【需要并入的最新对话片段】\n");
         user_prompt.push_str(&transcript);
 
-        let api = if provider == "strata" {
-            let strata_profile = payload["strataProfile"]
-                .as_str()
-                .map(str::trim)
-                .filter(|s| !s.is_empty());
-            Some(chat.strata.connection(strata_profile, &scope).await?.api)
-        } else if provider == "api" {
-            Some(if payload["hostConfig"] == true {
-                validation::ApiSource::Host
-            } else {
-                validation::ApiSource::Personal(validation::api(&payload["api"])?)
-            })
-        } else {
-            None
-        };
-
         let messages = vec![
             json!({
                 "role": "system",
@@ -136,42 +107,14 @@ pub(super) async fn summarize(
                 "content": user_prompt
             }),
         ];
-        let mut input =
-            validation::Input::plain(payload["model"].as_str().unwrap_or("").to_owned(), messages);
-        input.api = api;
-        input.sampling.temperature = Some(0.3);
-        input.sampling.max_tokens = Some(1000);
-        input.disable_bubble_split = true;
-        let settings = chat.settings(&app).await;
-        let managed_auth = app.control.as_ref().map(|control| control.llama_auth());
-        let prepared = if chatgpt_provider {
-            responses::prepare(
-                &chat.client,
-                settings,
-                input,
-                chatgpt_client_id.as_deref(),
-                Some(&admission),
-                &scope,
-            )
-            .await?
-        } else if input.api.is_some() {
-            compatible::prepare(
-                &chat.client.transport,
-                settings,
-                input,
-                false,
-                managed_auth.as_ref(),
-                Some(&admission),
-                &scope,
-            )
-            .await?
-        } else {
-            chat.client.ollama
-                .prepare(&chat.client.transport, settings, input, Some(&admission), &scope)
-                .await?
-        };
-        let summary = stream::collect_text(prepared, scope.clone()).await?;
-        let trimmed = summary.trim().chars().take(2800).collect::<String>();
+        let summary = chat
+            .complete_with_configured_chat(&app, messages, Some(&payload), 0.3, 2000, true, scope.clone())
+            .await?;
+        let cleaned = crate::chat::strip_reasoning_tags(&summary);
+        if cleaned.is_empty() {
+            return Err(Error::stream("EMPTY_RESPONSE", "AI 没有返回可用的剧情摘要"));
+        }
+        let trimmed = cleaned.chars().take(2800).collect::<String>();
         Ok::<Response, Error>(Json(json!({ "ok": true, "summary": trimmed })).into_response())
     };
     tokio::select! {
@@ -334,7 +277,7 @@ pub(super) async fn illustrate_prompt(
             json!({ "role": "user", "content": user_content }),
         ];
         let raw_visual = chat
-            .complete_with_configured_chat(&app, messages, Some(&payload), 0.35, 360, true, scope.clone())
+            .complete_with_configured_chat(&app, messages, Some(&payload), 0.35, 1600, true, scope.clone())
             .await?;
         let visual = clean_ascii_visual_description(&raw_visual);
         if visual.chars().filter(|c| c.is_ascii_alphabetic()).count() < 8 {

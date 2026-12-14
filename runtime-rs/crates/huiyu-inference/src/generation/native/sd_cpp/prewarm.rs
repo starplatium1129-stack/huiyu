@@ -136,7 +136,10 @@ impl ConditioningLookup {
         let raw_prompt = input["prompt"].as_str().unwrap_or("");
         let effective_prompt = effective_conditioning_prompt(spec, raw_prompt)
             .unwrap_or_else(|_| raw_prompt.to_owned());
-        let negative = input["negativePrompt"].as_str().unwrap_or("");
+        let negative = input["negativePrompt"]
+            .as_str()
+            .or_else(|| input["negative"].as_str())
+            .unwrap_or("");
         let character_recipe = input["characterRecipe"]
             .as_str()
             .or_else(|| input["characterId"].as_str());
@@ -316,7 +319,11 @@ pub(in super::super) async fn prewarm_sd_cpp(
         "simple shapes"
     };
     let warm_negative = if recipe_conditioning {
-        plan.input["negativePrompt"].as_str().unwrap_or("").trim()
+        plan.input["negative"]
+            .as_str()
+            .or_else(|| plan.input["negativePrompt"].as_str())
+            .unwrap_or("")
+            .trim()
     } else {
         ""
     };

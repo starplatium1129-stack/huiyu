@@ -1,6 +1,6 @@
 import { isRecord as object } from '../utils/dataRecords.ts'
 import { apiClient } from './client'
-import { getDesktopRuntime } from '@/platform/desktop/runtime'
+import { desktopRuntimeFetch, getDesktopRuntime } from '@/platform/desktop/runtime'
 
 const base = '/api/tasks/v1/companion-draw'
 const batchStates = ['draft', 'running', 'paused', 'cancelling', 'cancelled', 'failed', 'succeeded']
@@ -75,6 +75,19 @@ export function companionDrawingBatch(id: string, method: 'GET' | 'POST' | 'DELE
 export function callSharedDrawingTool(args: Record<string, unknown>, signal: AbortSignal, tool = 'huiyu_drawing') {
   const payload = tool === 'huiyu_drawing' ? args : { tool, args }
   return request<Record<string, unknown>>('/agent', 'POST', object, signal, payload, 65_000)
+}
+
+export async function fetchSharedDrawingImage(family: string, jobId: string, signal?: AbortSignal): Promise<Blob> {
+  const epoch = getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch
+  if (!epoch) throw new Error('私人工作区尚未连接')
+  const response = await desktopRuntimeFetch(
+    `${base}/agent-image/${encodeURIComponent(family)}/${encodeURIComponent(jobId)}`,
+    { cache: 'no-store', signal },
+  )
+  if (!response.ok) throw new Error('无法读取绘图结果')
+  const blob = await response.blob()
+  if (!blob.size || !blob.type.startsWith('image/')) throw new Error('绘图结果不是有效图片')
+  return blob
 }
 
 function validBatch(value: unknown, id: string): boolean {

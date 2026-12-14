@@ -4,6 +4,7 @@ use generation::native::{adapters, sd_cpp};
 pub(super) const KEYS: &[&str] = &[
     "mossSampler",
     "mossAcceleration",
+    "mossMemoryMode",
     "mossUpscaleScale",
     "mossUpscaleSourceTaskId",
     "mossSpectrumFlexWindow",
@@ -138,6 +139,21 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
             return Err(error(
                 "INVALID_PARAMETER",
                 "请选择此 MOSS 版本支持的缓存加速模式",
+            ));
+        }
+    };
+    let moss_memory_mode = match raw.get("mossMemoryMode") {
+        None => "auto",
+        Some(Value::String(value))
+            if spec["family"] == "moss-image"
+                && matches!(value.as_str(), "auto" | "max" | "eco") =>
+        {
+            value
+        }
+        _ => {
+            return Err(error(
+                "INVALID_PARAMETER",
+                "MOSS 显存档位模式仅支持 auto、max 和 eco",
             ));
         }
     };
@@ -314,6 +330,7 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
         "width":width,"height":height,"steps":steps,"cfg":cfg,"seed":seed,"initImage":image,
         "mossSampler":if spec["family"] == "moss-image" {Some(moss_sampler)}else{None},
         "mossAcceleration":if spec["family"] == "moss-image" {Some(moss_acceleration)}else{None},
+        "mossMemoryMode":if spec["family"] == "moss-image" {Some(moss_memory_mode)}else{None},
         "mossSpectrumFlexWindow":if spec["family"] == "moss-image" {Some(moss_flex_window)}else{None},
         "mossTextPrecision":if spec["family"] == "moss-image" {Some(moss_text_precision)}else{None},
         "mossCompile":if spec["family"] == "moss-image" {Some(moss_compile)}else{None},

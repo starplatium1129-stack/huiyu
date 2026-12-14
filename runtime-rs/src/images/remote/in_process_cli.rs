@@ -116,14 +116,14 @@ async fn dispatch(
     }
     match action {
         "draw" | "batch" | "upscale" => {
-            let key = call.required_key()?;
+            let key = call.submission_key(agent)?;
             if action != "upscale" {
                 call.params.remove("dryRun");
-                if call.params.get("requestKey").is_some_and(|v| v != key) {
+                if call.params.get("requestKey").is_some_and(|v| v != key.as_str()) {
                     return Err("--key 须与请求文件里的 requestKey 一致。".into());
                 }
             }
-            call.params.insert("requestKey".into(), key.into());
+            call.params.insert("requestKey".into(), key.clone().into());
             let path = match action {
                 "draw" => "/api/muse/jobs",
                 "batch" => "/api/muse/batches",
@@ -132,11 +132,11 @@ async fn dispatch(
             let value = client
                 .post(path, call.params)
                 .await
-                .map_err(|e| e.key(key))?;
+                .map_err(|e| e.key(&key))?;
             if (action != "upscale" || arguments::truthy(&value["batchKey"]))
                 && value["batchKey"] != key
             {
-                return Err(Failure::from("返回的批次编号与提交编号不符。").key(key));
+                return Err(Failure::from("返回的批次编号与提交编号不符。").key(&key));
             }
             Ok(value)
         }

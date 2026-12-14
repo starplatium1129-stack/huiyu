@@ -218,27 +218,43 @@ fn extract_first_sentence(
     }
     let stripped = MOOD_TAG_RE.replace_all(buffer, "");
 
+    let mut start = 0usize;
     let mut paren_depth = 0usize;
     let mut utf16_count = 0usize;
     for (byte_idx, ch) in stripped.char_indices() {
+        match ch {
+            '（' | '(' => {
+                paren_depth += 1;
+                continue;
+            }
+            '）' | ')' if paren_depth > 0 => {
+                paren_depth -= 1;
+                continue;
+            }
+            _ => {}
+        }
+        if paren_depth > 0 {
+            continue;
+        }
         utf16_count += ch.len_utf16();
         if utf16_count > MAX_SENTENCE_UTF16 {
             // Exceeded first-sentence limit without terminal punctuation; bail out safely.
             *fired = true;
             return None;
         }
-        match ch {
-            '（' | '(' => paren_depth += 1,
-            '）' | ')' if paren_depth > 0 => paren_depth -= 1,
-            '。' | '！' | '？' | '!' | '?' | '；' | ';' | '\n' if paren_depth == 0 => {
-                let end = byte_idx + ch.len_utf8();
-                let candidate = stripped[..end].trim();
-                if candidate.encode_utf16().count() >= FIRST_THRESHOLD_UTF16 {
-                    return Some((candidate.to_owned(), mood));
-                }
-                // Short interjection before threshold: keep accumulating.
+        if matches!(ch, '。' | '！' | '？' | '!' | '?' | '；' | ';' | '\n') {
+            let end = byte_idx + ch.len_utf8();
+            let candidate = stripped[start..end].trim();
+            let cleaned = clean_spoken_dialogue(candidate);
+            if cleaned.is_empty() {
+                start = end;
+                utf16_count = 0;
+                continue;
             }
-            _ => {}
+            if cleaned.encode_utf16().count() >= FIRST_THRESHOLD_UTF16 {
+                return Some((candidate.to_owned(), mood));
+            }
+            // Short interjection before threshold: keep accumulating.
         }
     }
     None

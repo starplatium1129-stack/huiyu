@@ -90,8 +90,9 @@ const status = computed(() => {
   return active.value ? `已处理 ${processed.value}/${current.jobs.length} 张` : `已完成 ${done}/${current.jobs.length} 张`
 })
 const shownImages = computed(() => {
-  if (!batch.value) return props.savedImages ?? []
-  return parseCompanionChatImages(batch.value.jobs.map((job, index) => {
+  const saved = parseCompanionChatImages(props.savedImages ?? [])
+  if (!batch.value) return saved
+  const batchImages = parseCompanionChatImages(batch.value.jobs.map((job, index) => {
     const result = job.status === 'succeeded' ? job : job.previousResult
     return result?.taskId && {
       path: `/api/tasks/v1/${result.taskId}/results/0`, taskId: result.taskId,
@@ -99,6 +100,15 @@ const shownImages = computed(() => {
       name: `第 ${index + 1} 张 · ${job.sceneTitle}${result === job ? '' : ' · 原图'}`.slice(0, 240),
     }
   }))
+  const knownTasks = new Set(batchImages.map(image => image.taskId).filter(Boolean))
+  const knownIds = new Set(batchImages.map(image => image.imageId).filter(Boolean))
+  const knownPaths = new Set(batchImages.map(image => image.path))
+  const extras = saved.filter(image =>
+    (!image.taskId || !knownTasks.has(image.taskId))
+    && (!image.imageId || !knownIds.has(image.imageId))
+    && !knownPaths.has(image.path),
+  )
+  return extras.length ? [...batchImages, ...extras] : batchImages
 })
 
 function canRerun(job: CompanionBatchJob) {

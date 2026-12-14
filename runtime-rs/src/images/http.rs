@@ -49,6 +49,7 @@ pub(super) fn router(service: Arc<Service>) -> Router<AppState> {
         .route("/api/manga/jobs/{id}/lineart", get(result))
         .route("/api/anima/prewarm", post(prewarm).layer(DefaultBodyLimit::max(32 * 1024)))
         .route("/api/moss/prewarm", post(prewarm).layer(DefaultBodyLimit::max(32 * 1024)))
+        .route("/api/moss/release-voice", post(release_voice))
         .layer(Extension(Arc::new(Http { service })))
         .layer(axum::middleware::from_fn_with_state(
             Arc::new(generation::RateLimit::new("Anima 出图")),
@@ -102,7 +103,7 @@ async fn prewarm(
             .map(str::trim)
             .filter(|s| !s.is_empty() && s.len() <= 8_000)
         {
-            raw["negativePrompt"] = json!(neg);
+            raw["negative"] = json!(neg);
         }
         if let Some(cfg) = request.cfg.filter(|v| v.is_finite() && (0.0..=20.0).contains(v)) {
             raw["cfg"] = json!(cfg);
@@ -226,7 +227,49 @@ async fn status(
             if let Some(Extension(index)) = reuse {
                 status["inputReuse"] = json!(index.has_uploads());
             }
+            if family == "moss-image" && http.service.is_local_native() {
+                status["mossRuntime"] = moss_runtime_for(&state, &http.service);
+            }
             Ok(status)
+        }
+        .await,
+        StatusCode::OK,
+    )
+}
+
+fn moss_runtime_for(state: &AppState, service: &Service) -> Value {
+    let policy = service
+        .backend
+        .native_settings()
+        .map(|s| s.adapter_memory_policy)
+        .unwrap_or_else(|_| "offload".into());
+    let voice_active = state
+        .voice
+        .as_ref()
+        .is_some_and(|v| v.native_ready() || v.voxcpm_ready());
+    let usage = service.backend.native_engine().moss_vram_usage();
+    generation::native::sd_cpp::moss_runtime_snapshot_with_usage(&policy, voice_active, usage)
+}
+
+async fn release_voice(
+    State(state): State<AppState>,
+    Extension(http): Extension<Arc<Http>>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+) -> Response {
+    response(
+        async {
+            state.host.check_running()?;
+            if !crate::security::is_direct_local(&headers, peer.ip()) {
+                return Err(ApiError::new(403, "LOCAL_ONLY", "释放语音显存仅供本机工作台使用"));
+            }
+            if let Some(control) = &state.control {
+                control.retire_voice_for_drawing_oom().await?;
+            }
+            Ok(json!({
+                "ok": true,
+                "mossRuntime": moss_runtime_for(&state, &http.service),
+            }))
         }
         .await,
         StatusCode::OK,

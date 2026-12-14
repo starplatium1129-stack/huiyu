@@ -62,7 +62,22 @@ const styleOptions = computed(() => props.state.styleLoras.map(style => ({
 const styleRecipeId = computed({ get: () => props.state.kreaStyleRecipeId, set: value => patch({ kreaStyleRecipeId: value }) })
 const recipeOptions = [{ value: '', label: '跟随场景' }, ...KREA_STYLE_RECIPES.map(recipe => ({ value: recipe.id, label: recipe.name }))]
 const loraStrength = computed({ get: () => props.state.loraStrength, set: value => patch({ loraStrength: value }) })
-const seed = computed({ get: () => props.state.seed ?? '', set: value => patch({ seed: value === '' ? null : Number(value) }) })
+const maxSeed = computed(() => (native.value || isSdCppModel.value) ? 2_147_483_647 : 9_007_199_254_740_991)
+const seed = computed({
+  get: () => props.state.seed ?? '',
+  set: value => {
+    if (value === '' || value === null || value === undefined) {
+      patch({ seed: null })
+      return
+    }
+    const parsed = Number(value)
+    if (!Number.isFinite(parsed) || parsed < 0) {
+      patch({ seed: null })
+      return
+    }
+    patch({ seed: Math.min(Math.floor(parsed), maxSeed.value) })
+  },
+})
 const steps = computed({ get: () => props.state.steps, set: value => patch({ steps: value }) })
 const cfg = computed({ get: () => props.state.cfg, set: value => patch({ cfg: value }) })
 const sampler = computed({ get: () => props.state.sampler || 'euler', set: value => patch({ sampler: value }) })
@@ -202,7 +217,7 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
         <div class="anima-field anima-seed-field">
           <label :for="idOf('seed')">随机种子</label>
           <div class="anima-seed-control">
-            <input :id="idOf('seed')" v-model.number="seed" type="number" min="0" step="1" placeholder="随机" class="input input-sm anima-num" :disabled="busy" spellcheck="false" autocorrect="off" />
+            <input :id="idOf('seed')" v-model.number="seed" type="number" min="0" :max="maxSeed" step="1" placeholder="随机" class="input input-sm anima-num" :disabled="busy" spellcheck="false" autocorrect="off" />
             <StudioTooltip content="生成随机种子" anchor><button type="button" class="btn btn-ghost btn-icon btn-sm" aria-label="生成随机种子" :disabled="busy" @click="randomSeed"><ArchiveIcon name="refresh" /></button></StudioTooltip>
           </div>
         </div>

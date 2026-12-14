@@ -62,7 +62,7 @@ async fn status(State(app): State<AppState>) -> Response {
             app.chat
                 .as_ref()
                 .ok_or_else(unavailable)?
-                .mechanical_status(&app.config, &app.shutdown)
+                .mechanical_status(&app, &app.shutdown)
                 .await
         }
         .await,
@@ -84,16 +84,56 @@ async fn complete(
             let action = uri.path().rsplit('/').next().unwrap_or("");
             let raw: Value =
                 serde_json::from_slice(&body).map_err(|_| invalid("请求体必须是 JSON 对象"))?;
+            let chat_config = raw.get("chatConfig").filter(|value| value.is_object()).cloned();
             let mut input = validation::validate(action, &raw)?;
             drop(raw);
             drop(body);
             let cancel = app.shutdown.child_token();
             let _guard = cancel.clone().drop_guard();
             let chat = app.chat.as_ref().ok_or_else(unavailable)?;
-            let source = chat.mechanical_status(&app.config, &cancel).await?;
-            if source["available"] != true {
-                return Err(unavailable());
-            }
+            let configured_source = chat_config.as_ref().and_then(|cfg| {
+                let provider = cfg.get("provider").and_then(Value::as_str).unwrap_or("");
+                match provider {
+                    "api" => {
+                        let model = cfg
+                            .pointer("/api/model")
+                            .and_then(Value::as_str)
+                            .or_else(|| cfg.get("model").and_then(Value::as_str))
+                            .unwrap_or("")
+                            .trim();
+                        if cfg["hostConfig"] == true || !model.is_empty() {
+                            Some(("api".to_owned(), model.to_owned()))
+                        } else {
+                            None
+                        }
+                    }
+                    "chatgpt" => Some((
+                        "chatgpt".to_owned(),
+                        cfg.get("model").and_then(Value::as_str).unwrap_or("").trim().to_owned(),
+                    )),
+                    "strata" => Some((
+                        "strata".to_owned(),
+                        cfg.get("model").and_then(Value::as_str).unwrap_or("strata").trim().to_owned(),
+                    )),
+                    "local" => Some((
+                        "ollama".to_owned(),
+                        cfg.get("model").and_then(Value::as_str).unwrap_or("").trim().to_owned(),
+                    )),
+                    _ => None,
+                }
+            });
+            let (source_name, source_model) = if let Some(pair) = configured_source {
+                pair
+            } else {
+                let source = chat.mechanical_status(&app, &cancel).await?;
+                if source["available"] != true {
+                    return Err(unavailable());
+                }
+                (
+                    source["source"].as_str().unwrap_or("api").to_owned(),
+                    source["model"].as_str().unwrap_or("").to_owned(),
+                )
+            };
             let messages = prompts::messages(action, &input);
             let shot_count = list(&input["shots"]).len();
             // Only rewrite needs the original fields for output fallbacks.
@@ -101,7 +141,7 @@ async fn complete(
                 input = Value::Null;
             }
             let text = chat
-                .mechanical_complete(&app.config, messages, cancel)
+                .mechanical_complete(&app, messages, chat_config.as_ref(), cancel)
                 .await?;
             let parsed = output::extract(&text);
             drop(text);
@@ -111,7 +151,7 @@ async fn complete(
                 "review" => "issues",
                 _ => "shots",
             };
-            let mut result = json!({"source":source["source"],"model":source["model"]});
+            let mut result = json!({"source":source_name,"model":source_model});
             result[field] = output::clean(action, &parsed, &input, shot_count);
             Ok(result)
         }
@@ -122,7 +162,7 @@ fn unavailable() -> ApiError {
     ApiError::new(
         StatusCode::CONFLICT.as_u16(),
         "AI_LLM_UNAVAILABLE",
-        "AI 整理暂不可用：请先在聊天设置中配置 API 或启动 Ollama",
+        "AI 整理暂不可用：请先在聊天设置中配置 API、ChatGPT、本地千问或启动 Ollama",
     )
 }
 fn invalid(message: impl Into<String>) -> ApiError {

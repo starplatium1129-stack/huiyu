@@ -48,10 +48,9 @@ impl Decoder {
                 if let Some(Value::String(delta)) = event.get_mut("delta")
                     && !delta.is_empty()
                 {
-                    if self.reasoning.len() + delta.len() > 20_000 {
-                        return Err(Error::stream("STREAM_BUDGET", "推理过程超限"));
+                    if self.reasoning.len() + delta.len() <= 64_000 {
+                        self.reasoning.push_str(delta);
                     }
-                    self.reasoning.push_str(delta);
                     return Ok(vec![Event::Reasoning {
                         content: std::mem::take(delta),
                     }]);
@@ -85,7 +84,7 @@ impl Decoder {
                         && !arguments.is_empty()
                         && (kind == "response.output_item.done" || entry.args.is_empty())
                     {
-                        if arguments.len() > 4000 {
+                        if arguments.len() > 65_536 {
                             return Err(Error::stream("STREAM_BUDGET", "工具参数超限"));
                         }
                         entry.args = arguments.to_owned();
@@ -102,7 +101,7 @@ impl Decoder {
                     && !delta.is_empty()
                 {
                     let entry = self.calls.entry(index).or_default();
-                    if entry.args.len() + delta.len() > 4000 {
+                    if entry.args.len() + delta.len() > 65_536 {
                         return Err(Error::stream("STREAM_BUDGET", "工具参数超限"));
                     }
                     entry.args.push_str(delta);
@@ -115,7 +114,7 @@ impl Decoder {
                     event.get("item_id").and_then(Value::as_str),
                 )?;
                 if let Some(arguments) = event["arguments"].as_str() {
-                    if arguments.len() > 4000 {
+                    if arguments.len() > 65_536 {
                         return Err(Error::stream("STREAM_BUDGET", "工具参数超限"));
                     }
                     let entry = self.calls.entry(index).or_default();

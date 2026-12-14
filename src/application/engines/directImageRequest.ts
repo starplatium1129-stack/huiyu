@@ -1,5 +1,5 @@
 import {
-  isMossAcceleration, validMossSpectrumFlexWindow, mossModels, qwenModels, validDirectSize, validDirectSteps, validDirectCfg,
+  isMossAcceleration, isMossMemoryMode, validMossSpectrumFlexWindow, mossModels, qwenModels, validDirectSize, validDirectSteps, validDirectCfg,
   type DirectImageModelStatus,
 } from '../../config/directImageModels.ts'
 import type { DirectImageForm } from '../../types/directImageForm'
@@ -28,6 +28,8 @@ function mossOptions(form: DirectImageForm, selected?: DirectImageModelStatus) {
     || form.mossWeightPrecision === 'int8' && !selected?.mossInt8Ready) throw new Error('所选主模型权重未准备，请选择自动或已导入的精度')
   return {
     mossAcceleration: form.mossAcceleration,
+    ...(selected?.zeroPython && isMossMemoryMode(form.mossMemoryMode) && form.mossMemoryMode !== 'auto'
+      ? { mossMemoryMode: form.mossMemoryMode } : {}),
     ...(selected?.mossErSde ? { mossSampler: form.mossSampler } : {}),
     ...(selected?.mossFlexWindow ? { mossSpectrumFlexWindow: form.mossSpectrumFlexWindow } : {}),
     mossTextPrecision: form.mossTextPrecision === 'auto' && !selected?.zeroPython

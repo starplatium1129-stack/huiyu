@@ -396,8 +396,9 @@ async fn create_inner(
                 "UltraSharp 或自定义倍率放大需要 Anima 模型 ID（默认优先 anima-miaomiao-v1.6-sdcpp）",
             ));
         }
-        if input.seed.is_some_and(|seed| seed > MAX_SEED) {
-            return Err(ApiError::invalid(format!("seed 须为 0–{MAX_SEED}")));
+        let max_seed = submission::max_seed_for(model, "anima");
+        if input.seed.is_some_and(|seed| seed > max_seed) {
+            return Err(ApiError::invalid(format!("seed 须为 0–{max_seed}")));
         }
         let default_prompt = match upscaler {
             UpscalerKind::UltraSharp => "masterpiece, best quality",
@@ -443,7 +444,7 @@ async fn create_inner(
                 model_id: model.to_owned(),
                 payload,
                 seed: input.seed,
-                max_seed: MAX_SEED,
+                max_seed,
                 variants: 1,
             },
             target_w,

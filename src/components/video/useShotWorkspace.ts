@@ -16,8 +16,6 @@ import { useNativeH3Recipe } from '@/composables/video/useVideoRequest'
 import { useShotDraft } from './useShotDraft';
 import { useShotFirstFrames } from './useShotFirstFrames';
 import { inferShotParams, useShotImport } from './useShotImport';
-import { useStudioDockReceiver } from '@/components/workspace/useStudioDock'
-import { resolveStudioDockVideoRecipe } from '@/components/workspace/studioDockVideoRecipe'
 import { useScenarioShotImport } from './useScenarioShotImport';
 import { confirmShotDraft } from '@/storage/videoDraftStorage';
 /** Owns workspace state and lifecycle; the view only binds presentation. */
@@ -458,33 +456,6 @@ export function useShotWorkspace(props: {
     });
     const { importScenarioActs, pendingScenarioCount, scenarioImportBlocked } = useScenarioShotImport({ shots, active: routeActive, batchError, persistShotsDraft, referenceCards, adoptOutfitProse,
         selectCharacter: (id, index, outfit) => selectCardCharacter(id, index, outfit, workspaceAbort.signal) });
-    const dockHydrated = ref(false)
-    const dockReady = () => dockHydrated.value && routeActive.value && workspaceCurrent(workspaceVisit)
-        && !batchActive.value && !submitting.value && !cancelling.value && !retrying.value && !concating.value;
-    useStudioDockReceiver('/video-studio', {
-        ready: dockReady,
-        async apply(recipe, admission) {
-            if (workspaceRead) throw new Error('正在恢复分镜，请稍后再试。');
-            if (shots.value.length >= 30) throw new Error('当前分镜已达到 30 镜上限。');
-            const visit = workspaceVisit;
-            const ctx = await resolveStudioDockVideoRecipe(recipe, admission.signal);
-            if (!admission.current() || !dockReady() || !workspaceCurrent(visit) || workspaceRead) return false;
-            if (shots.value.length >= 30) throw new Error('当前分镜已达到 30 镜上限。');
-            const prompt = ctx.prompt || ctx.story;
-            const shot: ShotDraft = { prompt, dialogue: '', shotSize: '', camera: 'still', motion: 'subtle', duration: 5, seedText: '',
-                imageName: '', imageUrl: '', cast: '', storyOrigin: ctx.storyOrigin, ...(ctx.imageId ? { imageId: ctx.imageId } : {}) };
-            Object.assign(shot, inferDraft(shot))
-            shots.value.push(shot);
-            const inserted = shots.value.at(-1);
-            if (!persistShotsDraft()) throw new Error('镜头已填入，但草稿尚未保存。请保持窗口打开并重试。');
-            await confirmShotDraft();
-            if (admission.current() && workspaceCurrent(visit) && ctx.imageId) {
-                const index = inserted ? shots.value.indexOf(inserted) : -1;
-                if (index >= 0) void retryShotFrame(index);
-            }
-            return admission.current();
-        },
-    });
     function retryScenarioImport() {
         if (!restoreReady || workspaceRead || !workspaceCurrent(workspaceVisit) || batchActive.value || submitting.value || scenarioImportBlocked.value) return;
         importScenarioActs();
@@ -520,7 +491,7 @@ export function useShotWorkspace(props: {
         });
     }
     onMounted(() => {
-        void restoreShotsDraft().then(() => { if (!workspaceDisposed) { restoreReady = true; dockHydrated.value = true; resumeWorkspace(); } });
+        void restoreShotsDraft().then(() => { if (!workspaceDisposed) { restoreReady = true; resumeWorkspace(); } });
     });
     const directoryFailed = computed(() => sceneStore.metaFailedFiles.has('popular-directory.json'));
     const readCharacters = () => sceneStore.loadCharacterDirectory().catch(() => {});

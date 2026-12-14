@@ -192,6 +192,20 @@ impl SdCppServer {
                     // reloading into that process with a stale, fixed startup cap.
                     let fitted = MossMemory::fit(identity.placement, identity.budget_gib, total, available, reserve);
                     self.identity.placement == fitted.placement && self.identity.budget_gib == fitted.budget_gib
+                } else if self.identity.placement != identity.placement {
+                    let estimated = available.map(|free| {
+                        let sum = free.saturating_add(self.identity.budget_gib.saturating_mul(GIB));
+                        total.map_or(sum, |bytes| sum.min(bytes))
+                    });
+                    let fitted = MossMemory::fit(
+                        identity.placement,
+                        identity.budget_gib,
+                        total,
+                        estimated,
+                        reserve,
+                    );
+                    fitted.placement == self.identity.placement
+                        && available.is_none_or(|free| free >= reserve)
                 } else {
                     available.is_none_or(|free| free >= reserve)
                 }

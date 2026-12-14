@@ -499,9 +499,11 @@ pub(super) async fn execute_image(
     if spec["family"] == "moss-image" {
         observation["mossWeightPlacement"] = json!(match server.identity.placement {
             WeightPlacement::MossResident => "resident",
-            WeightPlacement::MossCompact | WeightPlacement::MossStaged => "staged",
+            WeightPlacement::MossStaged => "staged",
+            WeightPlacement::MossCompact => "compact",
             _ => "disk",
         });
+        observation["mossAdaKernels"] = json!(server.ada_kernels);
         if let Some(ttl) = server.effective_idle_secs() {
             observation["mossWeightIdleSeconds"] = json!(ttl);
         }

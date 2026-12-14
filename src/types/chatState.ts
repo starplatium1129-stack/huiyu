@@ -2,12 +2,23 @@ import type { CompanionChatImage, CompanionDrawingDraft } from '@/types/companio
 
 export type ChatProvider = 'local' | 'api' | 'chatgpt' | 'muse' | 'strata'
 
+export interface ChatToolTraceEntry {
+  id: string
+  name: string
+  label: string
+  detail?: string
+  status: 'running' | 'ok' | 'error'
+  summary?: string
+  durationMs?: number
+}
+
 export interface ChatReplyVariant {
   content: string
   mid: string
   stopped: boolean
   recalledMemories?: string[]
   matchedLore?: string[]
+  toolTrace?: ChatToolTraceEntry[]
   drawingDrafts?: CompanionDrawingDraft[]
   drawingBatchId?: string
   images?: CompanionChatImage[]

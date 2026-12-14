@@ -315,7 +315,9 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       jobs.value = [...targets.values()].flatMap(item => Array.from({ length: amount }, (_, variant) => ({
         id: crypto.randomUUID(), requestKey: crypto.randomUUID(), sceneId: item.id, sceneTitle: item.title,
         subtitle: item.subtitle, avatarUrl: item.avatarUrl, kind: item.kind, variant,
-        seed: Number.isFinite(baseSeed) && baseSeed >= 0 ? baseSeed + variant * 1000 : -1, status: 'pending' as const, submitted: false,
+        seed: Number.isFinite(baseSeed) && baseSeed >= 0
+          ? (Math.floor(baseSeed) % 2_147_483_648 + variant * 1000) % 2_147_483_648
+          : -1, status: 'pending' as const, submitted: false,
       })))
       observer = new AbortController()
       for (const job of jobs.value) {

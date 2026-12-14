@@ -342,14 +342,16 @@ pub(crate) async fn item(
         }
         payload["prompt"] = json!(prompt);
     }
-    if change.operation == "rerun" && job["status"] == "succeeded" {
-        let max_seed = if matches!(family.as_str(), "anima" | "krea2") {
-            MAX_SEED
-        } else {
-            2_147_483_647
-        };
-        let seed = payload["seed"].as_u64().unwrap_or_default().min(max_seed);
-        payload["seed"] = json!((seed + 1) % (max_seed + 1));
+    if change.operation == "rerun" {
+        let model_id = payload["modelId"].as_str().unwrap_or_default();
+        let max_seed = submission::max_seed_for(model_id, &family);
+        let current = payload["seed"].as_u64();
+        if job["status"] == "succeeded" {
+            let seed = current.unwrap_or_default().min(max_seed);
+            payload["seed"] = json!((seed + 1) % (max_seed + 1));
+        } else if current.is_some_and(|seed| seed > max_seed) {
+            payload["seed"] = json!(current.unwrap_or_default() % (max_seed + 1));
+        }
     }
     submission::validate_payload(payload, &family).map_err(ApiError::not_accepted)?;
     state

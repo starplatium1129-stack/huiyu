@@ -39,6 +39,40 @@ pub(super) async fn companion_draw(
                 }),
             }
         }
+        ("GET", [_, endpoint, family, id]) if endpoint == "agent-image" => {
+            if !matches!(
+                family.as_str(),
+                "anima" | "qwen-image" | "keyframe" | "moss-image" | "manga-screen" | "krea2"
+            ) {
+                return Err(ApiError::invalid("无效的图片模型类型"));
+            }
+            let images = state
+                .images
+                .as_ref()
+                .ok_or_else(|| ApiError::new(503, "IMAGES_UNAVAILABLE", "绘图服务暂不可用"))?;
+            let owner = images
+                .remote_owner()
+                .ok_or_else(|| {
+                    ApiError::new(404, "RESULT_NOT_FOUND", "暂无可读取的代理绘图结果")
+                })?;
+            let output = images.result(id, &owner, family).await?;
+            let mime = output.mime().to_string();
+            let bytes = match output {
+                crate::execution::Output::Bytes { bytes, .. } => Bytes::copy_from_slice(&bytes),
+                crate::execution::Output::File { path, .. } => {
+                    let root = tokio::fs::canonicalize(
+                        state.config.runtime_root.join("outputs/anima"),
+                    )
+                    .await?;
+                    let file = tokio::fs::canonicalize(path).await?;
+                    if !file.starts_with(root) {
+                        return Err(ApiError::new(404, "RESULT_NOT_FOUND", "结果不存在"));
+                    }
+                    Bytes::from(tokio::fs::read(file).await?)
+                }
+            };
+            return Ok(([(axum::http::header::CONTENT_TYPE, mime)], bytes).into_response());
+        }
         ("GET", [_, catalog]) if catalog == "catalog" => {
             companion::catalog(state, uri)
                 .await

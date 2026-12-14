@@ -48,6 +48,26 @@ export const MOSS_DEFAULT_ACCELERATION = 'spectrum'
 export const MOSS_DEFAULT_FLEX_WINDOW = 0
 export const isMossAcceleration = (value: unknown): value is MossAcceleration =>
   value === 'off' || value === 'spectrum' || value === 'spectrum-adaptive'
+export type MossMemoryMode = 'auto' | 'max' | 'eco'
+export const isMossMemoryMode = (value: unknown): value is MossMemoryMode =>
+  value === 'auto' || value === 'max' || value === 'eco'
+export type MossMemoryTierId = 'resident' | 'staged' | 'compact' | 'disk'
+export interface MossTierSnapshot {
+  tier: MossMemoryTierId
+  budgetGiB: number
+  adaKernels: boolean
+}
+export interface MossRuntimeStatus {
+  totalVramMiB: number | null
+  freeVramMiB: number | null
+  effectiveFreeVramMiB?: number | null
+  gpuBusy?: boolean
+  mossWarm?: boolean
+  memoryPolicy: string
+  voiceActive: boolean
+  tiers: Record<MossMemoryMode, MossTierSnapshot>
+  largeTiers: Record<MossMemoryMode, MossTierSnapshot>
+}
 function mossOption<T extends keyof typeof models & `moss-${string}`>(value: T) {
   const spec = models[value]
   return { value, label: spec.label, licenseUrl: spec.licenseUrl, spec }

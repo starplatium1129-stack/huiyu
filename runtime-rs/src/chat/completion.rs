@@ -1,22 +1,29 @@
 use super::*;
-use crate::{config::Config, error::ApiError};
+use crate::error::ApiError;
 use tokio_util::sync::CancellationToken;
 
-// Video rewriting shares the host configuration, transport and Ollama queue.
-// It does not borrow persona/tool settings from a conversational chat request.
+// Video rewriting shares the host configuration, transport and Ollama queue,
+// and can also use the user's active chat provider when passed by the studio.
 impl ChatService {
     pub(crate) async fn mechanical_status(
         &self,
-        config: &Config,
+        app: &AppState,
         cancel: &CancellationToken,
     ) -> crate::error::Result<Value> {
         let work = async {
-            let settings = self
-                .settings
-                .get_or_init(|| settings::Settings::read(config))
-                .await;
+            let settings = self.settings(app).await;
             if let Some(api) = settings.read_host().await {
                 return json!({"available":true,"source":"api","model":api.model,"label":format!("API · {}",api.model)});
+            }
+            if let Ok(conn) = self.strata.connection(None, cancel).await {
+                let model = match &conn.api {
+                    validation::ApiSource::Personal(api) => api.model.as_str(),
+                    validation::ApiSource::Host => "",
+                };
+                return json!({"available":true,"source":"strata","model":model,"label":format!("本地千问 · {model}")});
+            }
+            if let Some((_, model, label)) = self.client.chatgpt.vision_selection(settings).await {
+                return json!({"available":true,"source":"chatgpt","model":model,"label":format!("ChatGPT · {label}")});
             }
             let status = self.client.ollama.status(&self.client.transport, settings).await;
             if status["online"] == true
@@ -25,33 +32,28 @@ impl ChatService {
                 let model = status["model"].as_str().unwrap_or("");
                 json!({"available":true,"source":"ollama","model":model,"label":format!("Ollama · {model}")})
             } else {
-                json!({"available":false,"source":null,"model":"","label":"","reason":"没有可用的 AI 模型：请在控制面板的聊天设置中配置 API，或启动本地 Ollama。"})
+                json!({"available":false,"source":null,"model":"","label":"","reason":"没有可用的 AI 模型：请在聊天设置或控制面板配置 API、ChatGPT、本地千问或启动 Ollama。"})
             }
         };
         tokio::select! { value=work=>Ok(value),_=cancel.cancelled()=>Err(cancelled()) }
     }
 
     pub(crate) async fn mechanical_complete(
-        &self,
-        config: &Config,
+        self: &Arc<Self>,
+        app: &AppState,
         messages: Vec<Value>,
+        chat_config: Option<&Value>,
         cancel: CancellationToken,
     ) -> crate::error::Result<String> {
-        let work = async {
-            let settings = self
-                .settings
-                .get_or_init(|| settings::Settings::read(config))
-                .await;
-            if let Some(api) = settings.read_host().await {
-                return complete_api(&self.client.transport, &api, messages, &cancel).await;
-            }
-            let input = validation::Input::plain(String::new(), messages);
-            let prepared = self.client
-                .ollama
-                .prepare(&self.client.transport, settings, input, None, &cancel)
-                .await?;
-            stream::collect_text(prepared, cancel.clone()).await
-        };
+        let work = self.complete_with_configured_chat(
+            app,
+            messages,
+            chat_config,
+            0.3,
+            4000,
+            true,
+            cancel.clone(),
+        );
         tokio::select! {
             value=work=>value.map_err(|error|ApiError::new(error.status.as_u16(),error.code,error.message)),
             _=cancel.cancelled()=>Err(cancelled()),
@@ -65,6 +67,44 @@ impl ChatService {
         payload: Option<&Value>,
         temperature: f64,
         max_tokens: u32,
+        allow_local_only: bool,
+        cancel: CancellationToken,
+    ) -> Result<String> {
+        let first = self
+            .complete_with_configured_chat_once(
+                app,
+                messages.clone(),
+                payload,
+                temperature,
+                Some(max_tokens),
+                allow_local_only,
+                cancel.clone(),
+            )
+            .await;
+        match first {
+            Err(ref error) if error.code == "EMPTY_RESPONSE" && !cancel.is_cancelled() => {
+                self.complete_with_configured_chat_once(
+                    app,
+                    messages,
+                    payload,
+                    temperature,
+                    None,
+                    allow_local_only,
+                    cancel,
+                )
+                .await
+            }
+            other => other,
+        }
+    }
+
+    async fn complete_with_configured_chat_once(
+        self: &Arc<Self>,
+        app: &AppState,
+        messages: Vec<Value>,
+        payload: Option<&Value>,
+        temperature: f64,
+        max_tokens: Option<u32>,
         allow_local_only: bool,
         cancel: CancellationToken,
     ) -> Result<String> {
@@ -85,7 +125,7 @@ impl ChatService {
             let mut input = validation::Input::plain(model, messages.clone());
             input.api = api;
             input.sampling.temperature = Some(temperature);
-            input.sampling.max_tokens = Some(max_tokens);
+            input.sampling.max_tokens = max_tokens;
             input.disable_bubble_split = true;
             input
         };
@@ -221,7 +261,7 @@ impl ChatService {
                     messages,
                     payload,
                     0.3,
-                    1200,
+                    2400,
                     allow_local_only,
                     cancel.clone(),
                 )
@@ -310,8 +350,39 @@ const ZH_JA_TRANSLATE_PROMPT: &str = concat!(
     "3. 如果原文有多行，保持对应分行。"
 );
 
+pub(crate) fn strip_reasoning_tags(raw: &str) -> String {
+    let mut stripped = raw.trim().to_owned();
+    for tag in ["think", "thought", "reasoning"] {
+        let open_prefix = format!("<{tag}");
+        let close = format!("</{tag}>");
+        let mut search_from = 0usize;
+        loop {
+            let lower = stripped.to_ascii_lowercase();
+            let Some(rel_start) = lower[search_from..].find(&open_prefix) else {
+                break;
+            };
+            let start = search_from + rel_start;
+            let after_tag = start + open_prefix.len();
+            let next_byte = lower.as_bytes().get(after_tag).copied();
+            if !matches!(next_byte, Some(b'>' | b' ' | b'\t' | b'\r' | b'\n' | b'/')) {
+                search_from = after_tag;
+                continue;
+            }
+            if let Some(rel_end) = lower[after_tag..].find(&close) {
+                stripped.replace_range(start..after_tag + rel_end + close.len(), "");
+                search_from = start;
+            } else {
+                stripped.truncate(start);
+                break;
+            }
+        }
+    }
+    stripped.trim().to_owned()
+}
+
 fn clean_translation(raw: &str) -> String {
-    let trimmed = raw.trim();
+    let stripped = strip_reasoning_tags(raw);
+    let trimmed = stripped.as_str();
     let unfenced = if let Some(rest) = trimmed.strip_prefix("```") {
         let body = rest.split_once('\n').map_or(rest, |(_, body)| body);
         body.trim().strip_suffix("```").unwrap_or(body).trim()
@@ -327,53 +398,4 @@ fn clean_translation(raw: &str) -> String {
 }
 fn cancelled() -> ApiError {
     ApiError::new(499, "ABORT_ERR", "AI 请求已取消")
-}
-
-// Keep non-conversational calls on the same provider parameter contract.
-pub(super) async fn complete_api(
-    client: &transport::Transport,
-    api: &validation::Api,
-    messages: Vec<Value>,
-    cancel: &CancellationToken,
-) -> Result<String> {
-    let target = url::Url::parse(&api.base_url)
-        .and_then(|base| base.join(&api.pathname))
-        .map_err(|_| Error::invalid("站主 API 地址无效"))?;
-    let input = validation::Input::plain(api.model.clone(), messages);
-    let session_id = input.session_id.clone();
-    let mut body = compatible::payload(input, api);
-    body["stream"] = json!(false);
-    let body = request_body::encode(body, None, cancel).await?;
-    let response = client
-        .send(
-            target,
-            transport::Request {
-                body: Some(body),
-                key: &api.key,
-                session_id: Some(&session_id),
-                public_only: false,
-                idle: Duration::from_secs(120),
-                total: Duration::from_secs(120),
-                accept: "application/json",
-            },
-        )
-        .await?;
-    let response = transport::success(response, 64 * 1024, "AI 上游返回").await?;
-    let mut value: Value =
-        serde_json::from_slice(transport::bounded(response, 1024 * 1024).await?.as_ref())
-            .map_err(|_| Error::stream("INVALID_UPSTREAM_JSON", "AI 上游返回了无法解析的响应"))?;
-    if let Some(error) = compatible::response_error(&value, &api.vendor) {
-        return Err(error);
-    }
-    let content = value
-        .get_mut("choices")
-        .and_then(Value::as_array_mut)
-        .and_then(|choices| choices.first_mut())
-        .and_then(|choice| choice.get_mut("message"))
-        .and_then(|message| message.get_mut("content"))
-        .map(Value::take);
-    match content {
-        Some(Value::String(content)) if !content.trim().is_empty() => Ok(content),
-        _ => Err(Error::stream("EMPTY_RESPONSE", "AI 上游返回空内容")),
-    }
 }

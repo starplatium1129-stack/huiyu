@@ -86,6 +86,9 @@ export function startTurnWatchdog(controller: AbortController) {
   }, WATCHDOG_INTERVAL_MS)
   return {
     touch() {
+      state.lastEventAt = Date.now()
+    },
+    markUpstreamActivity() {
       const now = Date.now()
       if (!state.firstEventAt) state.firstEventAt = now
       state.lastEventAt = now

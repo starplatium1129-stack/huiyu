@@ -1,5 +1,5 @@
 import type { ChatState } from '@/types/chatState'
-export type { ChatProvider, ChatReplyVariant, ChatMessage, ChatBranch, ChatConversation, ChatState } from '@/types/chatState'
+export type { ChatProvider, ChatToolTraceEntry, ChatReplyVariant, ChatMessage, ChatBranch, ChatConversation, ChatState } from '@/types/chatState'
 import { STORAGE_VERSION, MAX_LOCAL_MESSAGES, createMessageId } from '@/config/characters'
 import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL } from '@/config/chatApi'
 import {

@@ -1,8 +1,8 @@
 import { buildDirectImageRequest, directImageEngines } from '@/application/engines/directImageRequest'
 import { computed, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
-import { qwenStatus, uploadQwenImage, readQwenTaskInput, mossStatus } from '@/api/directModelApi'
+import { qwenStatus, uploadQwenImage, readQwenTaskInput, mossStatusWithRuntime, releaseVoiceForMoss } from '@/api/directModelApi'
 import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOSS_SAMPLING, mossSamplingDefaults, qwenModels, qwenFixedSampling, qwenSteps, qwenStandardSteps,
-  isMossAcceleration, isMossSampler, validMossSpectrumFlexWindow, type DirectImageModelStatus, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
+  isMossAcceleration, isMossMemoryMode, isMossSampler, validMossSpectrumFlexWindow, type DirectImageModelStatus, type MossAcceleration, type MossMemoryMode, type MossRuntimeStatus, type MossSampler } from '@/config/directImageModels'
 import { effectiveMossTextPrecision, effectiveMossWeightPrecision } from '@/application/artwork/mossArtworkMetadata'
 import { MOSS_NEGATIVE, MOSS_REALSKIN_NEGATIVE, mossDefaultNegative } from '@/utils/mossPrompt'
 import { createImageTaskArchiver, imageTaskArtworkId, settledCanvasResult, useImageTaskSession } from '@/composables/tasks/useImageTaskSession'
@@ -19,7 +19,7 @@ import { directModelSlot, readDirectModelMemory, saveDirectModelMemory, type Dir
 import { artworkRepository } from '@/storage/artworkRepository'
 import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
 
-const message = (cause: unknown) => cause instanceof Error ? cause.message : '操作未完成，请重试'
+const message = (cause: unknown) => cause instanceof Error && cause.message.trim() ? cause.message : '操作未完成，请重试'
 export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   const moss = mode === 'moss'
   const { family, label, modelOptions, alignment, maxSize } = directImageEngines[mode]
@@ -27,7 +27,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   const form = reactive({ modelId: moss ? MOSS_MODEL_ID : 'qwen-image-2.1-turbo', prompt: '', negative: moss ? MOSS_NEGATIVE : '',
     width: moss ? 768 : 1024, height: moss ? 1280 : 1024, steps: moss ? MOSS_SAMPLING.euler.steps : qwenStandardSteps, cfg: moss ? MOSS_SAMPLING.euler.cfg : 4, seed: 0,
     mossSampler: 'euler' as MossSampler,
-    mossAcceleration: MOSS_DEFAULT_ACCELERATION as MossAcceleration, mossTextPrecision: 'auto' as 'auto' | 'bf16' | 'fp8' | 'int8', mossCompile: false,
+    mossAcceleration: MOSS_DEFAULT_ACCELERATION as MossAcceleration, mossMemoryMode: 'auto' as MossMemoryMode, mossTextPrecision: 'auto' as 'auto' | 'bf16' | 'fp8' | 'int8', mossCompile: false,
     mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
     mossWeightPrecision: 'auto' as 'auto' | 'fp16' | 'int8', ...(moss ? { mossLayout: '', mossLayoutContext: undefined as string | undefined, mossUseTaskPrompt: false } : {}) })
   const randomSeed = ref(true), resize = ref(false), source = shallowRef<DrawingImage | null>(null), sourceUrl = ref('')
@@ -47,6 +47,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       ...(moss
         ? {
             mossAcceleration: form.mossAcceleration,
+            mossMemoryMode: form.mossMemoryMode,
             mossSpectrumFlexWindow: form.mossSpectrumFlexWindow,
             mossWeightPrecision: form.mossWeightPrecision,
             mossTextPrecision: form.mossTextPrecision,
@@ -96,6 +97,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
               ? (targetModel.mossSpectrum ? 'spectrum' : 'off')
               : desiredAcc
           form.mossSpectrumFlexWindow = remembered.mossSpectrumFlexWindow ?? MOSS_DEFAULT_FLEX_WINDOW
+          form.mossMemoryMode = isMossMemoryMode(remembered.mossMemoryMode) ? remembered.mossMemoryMode : 'auto'
           const desiredWeight = remembered.mossWeightPrecision ?? 'auto'
           form.mossWeightPrecision = desiredWeight === 'fp16' && targetModel && !targetModel.mossFp16Ready
             || desiredWeight === 'int8' && targetModel && !targetModel.mossInt8Ready
@@ -135,6 +137,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
           height: 1280,
           negative: mossDefaultNegative(form.modelId),
           mossAcceleration: sampler === 'euler' && (selected.value ? selected.value.mossSpectrum : true) ? MOSS_DEFAULT_ACCELERATION : 'off',
+          mossMemoryMode: 'auto',
           mossSpectrumFlexWindow: MOSS_DEFAULT_FLEX_WINDOW,
           mossWeightPrecision: 'auto',
           mossTextPrecision: 'auto',
@@ -181,7 +184,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       return false
     }
   }
-  const models = shallowRef<DirectImageModelStatus[]>([]), checking = ref(false), modelsChecked = ref(false), ready = ref(false), initializing = ref(false), statusError = ref('')
+  const models = shallowRef<DirectImageModelStatus[]>([]), mossRuntime = shallowRef<MossRuntimeStatus | null>(null), releasingVoice = ref(false), checking = ref(false), modelsChecked = ref(false), ready = ref(false), initializing = ref(false), statusError = ref('')
   const result = shallowRef<ImageTask | null>(null), resultBlob = shallowRef<Blob | null>(null), resultUrl = ref('')
   const resultReadFailed = ref(false)
   const busy = ref(false), importing = ref(false), observing = ref(false), cancelling = ref(false), saving = ref(false), saved = ref(false)
@@ -256,9 +259,34 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   async function refresh() {
     if (checking.value) return
     checking.value = true; statusError.value = ''
-    try { check(); const values = await (moss ? mossStatus : qwenStatus)(lifetime.signal); check(); models.value = values }
+    try {
+      check()
+      if (moss) {
+        const snapshot = await mossStatusWithRuntime(lifetime.signal); check()
+        models.value = snapshot.models
+        mossRuntime.value = snapshot.runtime
+      } else {
+        const values = await qwenStatus(lifetime.signal); check()
+        models.value = values
+      }
+    }
     catch (cause) { if (!lifetime.signal.aborted) { models.value = []; statusError.value = message(cause) } }
     finally { checking.value = false; modelsChecked.value = true }
+  }
+  async function releaseVoiceForSpeed() {
+    if (!moss || releasingVoice.value || locked.value) return
+    releasingVoice.value = true; error.value = ''
+    try {
+      check()
+      const updated = await releaseVoiceForMoss(lifetime.signal); check()
+      if (updated) mossRuntime.value = updated
+      else await refresh()
+      notice.value = '已释放本地语音显存，MOSS 档位已刷新'
+    } catch (cause) {
+      if (!lifetime.signal.aborted) error.value = message(cause)
+    } finally {
+      releasingVoice.value = false
+    }
   }
   async function loadSource(file: File) {
     if (moss || locked.value) return
@@ -431,7 +459,10 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         }
       }
     }
-    finally { observing.value = false }
+    finally {
+      observing.value = false
+      if (moss && !lifetime.signal.aborted) void refresh()
+    }
   }
   async function cancel() {
     cancelled = true
@@ -618,6 +649,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
             const rawSampler = isMossSampler(input.mossSampler) ? input.mossSampler : isMossSampler(input.sampler) ? input.sampler : 'euler'
             form.mossSampler = rawSampler
             form.mossAcceleration = isMossAcceleration(input.mossAcceleration) ? input.mossAcceleration : 'off'
+            form.mossMemoryMode = isMossMemoryMode(input.mossMemoryMode) ? input.mossMemoryMode : 'auto'
             form.mossSpectrumFlexWindow = validMossSpectrumFlexWindow(input.mossSpectrumFlexWindow) ? input.mossSpectrumFlexWindow : MOSS_DEFAULT_FLEX_WINDOW
             form.mossCompile = input.mossCompile === true
             const runtime = request.value ? input.nativeRuntime : task.value?.metadata.nativeRuntime ?? input.nativeRuntime
@@ -691,7 +723,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     finally { initializing.value = false }
   }
   onScopeDispose(() => { stopRuntime(); clearTimeout(draftTimer); void persistDraft(); lifetime.abort(); setUrl(sourceUrl, null); setUrl(resultUrl, null); for (const value of references.value) URL.revokeObjectURL(value.url) })
-  return { modelOptions, models, alignment, maxSize, form, selectMossSampler, resetModelDefaults, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, modelsChecked, statusError, task, request, result, resultUrl, resultBlob,
+  return { modelOptions, models, mossRuntime, releasingVoice, releaseVoiceForSpeed, alignment, maxSize, form, selectMossSampler, resetModelDefaults, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, modelsChecked, statusError, task, request, result, resultUrl, resultBlob,
     busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, canUpscale, upscaleResult, inputSize, progress, taskText, resultReadFailed, pendingDraftResult,
     ready, initializing, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftFailed, persistDraft,
     continueResult, retryInputs, moveReference, refresh, loadSource, removeSource, addReferences, removeReference, run, cancel, observe, exportResult, archiveSnapshot, clearResult, initialize }

@@ -424,6 +424,9 @@ impl Service {
             .wait_for_completion(id, owner, family, &self.shutdown)
             .await
     }
+    pub(crate) fn remote_owner(&self) -> Option<String> {
+        self.backend.remote_store().map(|store| store.owner.clone())
+    }
     pub async fn result(&self, id: &str, owner: &str, family: &str) -> Result<Output> {
         if let Some(remote) = &self.remote {
             return remote.result(id, owner, family, &self.shutdown).await;

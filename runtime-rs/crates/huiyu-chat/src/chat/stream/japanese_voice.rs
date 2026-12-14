@@ -142,22 +142,24 @@ impl JapaneseVoice {
         true
     }
 
-    pub(super) fn finish(mut self, events: &mut VecDeque<Event>) {
+    pub(super) fn finish(mut self, events: &mut VecDeque<Event>, speak: bool) {
         if self.reading {
-            let full = self.buffer.trim().to_owned();
-            let remainder = self
-                .buffer
-                .get(self.emitted_prefix..)
-                .map(str::trim)
-                .unwrap_or("")
-                .to_owned();
-            if !self.oversized && !full.is_empty() && Self::record_speech(&mut self.speech, &full) {
-                if !remainder.is_empty() {
-                    events.push_back(Event::JapaneseSpeechChunk { content: remainder });
+            if speak {
+                let full = self.buffer.trim().to_owned();
+                let remainder = self
+                    .buffer
+                    .get(self.emitted_prefix..)
+                    .map(str::trim)
+                    .unwrap_or("")
+                    .to_owned();
+                if !self.oversized && !full.is_empty() && Self::record_speech(&mut self.speech, &full) {
+                    if !remainder.is_empty() {
+                        events.push_back(Event::JapaneseSpeechChunk { content: remainder });
+                    }
+                } else if !remainder.is_empty() && !remainder.contains("[[") {
+                    // Model forgot to close the block and emitted regular prose instead; avoid dropping it silently.
+                    events.push_back(Event::Token { content: remainder });
                 }
-            } else if !remainder.is_empty() && !remainder.contains("[[") {
-                // Model forgot to close the block and emitted regular prose instead; avoid dropping it silently.
-                events.push_back(Event::Token { content: remainder });
             }
         } else if !self.buffer.is_empty() {
             events.push_back(Event::Token {
@@ -165,7 +167,7 @@ impl JapaneseVoice {
             });
         }
         // Clients that only support the terminal transcript still receive the complete script.
-        if !self.speech.is_empty() {
+        if speak && !self.speech.is_empty() {
             events.push_back(Event::JapaneseSpeech {
                 content: self.speech,
             });

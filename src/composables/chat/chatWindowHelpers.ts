@@ -49,7 +49,7 @@ function splitLongParagraph(paragraph: string): string[] {
 export function chatMessageBubbles(message: ChatMessage, disableSplit = false): string[] {
   const { content } = message
   if (disableSplit || message.role === 'user' || message.drawingBatchId || message.drawingDrafts?.length
-    || message.images?.length || FORMATTED_REPLY_RE.test(content)) return [content]
+    || message.images?.length || message.toolTrace?.length || FORMATTED_REPLY_RE.test(content)) return [content]
   return content.trim().split(/\r?\n(?:[ \t]*\r?\n)+/).flatMap(splitLongParagraph)
 }
 

@@ -8,7 +8,7 @@ pub(super) fn validate(action: &str, body: &Value) -> Result<Value> {
         "rewrite" => {
             for key in body.as_object().unwrap().keys() {
                 if ![
-                    "identity", "prompt", "shotSize", "camera", "motion", "dialogue",
+                    "identity", "prompt", "shotSize", "camera", "motion", "dialogue", "chatConfig",
                 ]
                 .contains(&key.as_str())
                 {

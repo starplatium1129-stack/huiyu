@@ -85,10 +85,19 @@ pub async fn prepare(
         super::stream::japanese_voice::prompt(&mut input.messages);
     }
     let session_id = std::mem::take(&mut input.session_id);
-    let body = request_body::encode(payload(input, &api), admission, cancel).await?;
+    let payload_value = payload(input, &api);
+    let openrouter_fallback = (api.vendor == "openrouter" && payload_value.get("reasoning").is_some())
+        .then(|| {
+            let mut fallback = payload_value.clone();
+            if let Some(obj) = fallback.as_object_mut() {
+                obj.remove("reasoning");
+            }
+            fallback
+        });
+    let body = request_body::encode(payload_value, admission, cancel).await?;
     let response = client
         .send(
-            destination,
+            destination.clone(),
             Request {
                 body: Some(body),
                 key: &api.key,
@@ -100,16 +109,44 @@ pub async fn prepare(
             },
         )
         .await?;
-    let response = transport::success(response, 64 * 1024, "自定义 API 返回")
-        .await
-        .map_err(|mut error| {
+    let response = match transport::success(response, 64 * 1024, "自定义 API 返回").await {
+        Ok(response) => response,
+        Err(error)
+            if error.status.as_u16() == 400
+                && openrouter_fallback.is_some()
+                && (error.message.to_ascii_lowercase().contains("reasoning")
+                    || error
+                        .upstream
+                        .as_ref()
+                        .is_some_and(|u| u.body.to_string().to_ascii_lowercase().contains("reasoning"))) =>
+        {
+            let fallback_body =
+                request_body::encode(openrouter_fallback.unwrap(), admission, cancel).await?;
+            let retry = client
+                .send(
+                    destination,
+                    Request {
+                        body: Some(fallback_body),
+                        key: &api.key,
+                        session_id: Some(&session_id),
+                        public_only,
+                        idle: Duration::from_secs(120),
+                        total: Duration::from_secs(600),
+                        accept: "text/event-stream, application/json",
+                    },
+                )
+                .await?;
+            transport::success(retry, 64 * 1024, "自定义 API 返回").await?
+        }
+        Err(mut error) => {
             if error.status.as_u16() == 403 && api.vendor == "opencode"
                 && api.pathname.contains("/go/") && api.model == "deepseek-v4.1-flash-free"
             {
                 error.message.push_str(" DeepSeek V4.1 Flash Free 当前列在普通 API 通道；请将服务改为 OpenCode Zen，保留 deepseek-v4.1-flash-free 模型，并填写该通道的密钥。");
             }
-            error
-        })?;
+            return Err(error);
+        }
+    };
     let sse = response
         .headers()
         .get("content-type")
@@ -190,6 +227,32 @@ pub fn payload(input: Input, api: &Api) -> Value {
         value["enable_thinking"] = json!(thinking);
     } else if api.vendor == "kimi" && api.model.starts_with("kimi-k2.6") {
         value["thinking"] = json!({"type":if thinking {"enabled"} else {"disabled"}});
+    } else if api.vendor == "openrouter" {
+        let model_lower = api.model.to_ascii_lowercase();
+        let model_leaf = model_lower.rsplit('/').next().unwrap_or(&model_lower);
+        let mandatory_reasoning = model_leaf.starts_with("o1")
+            || model_leaf.starts_with("o3")
+            || model_leaf.starts_with("o4")
+            || model_leaf.contains("deepseek-r1")
+            || model_leaf.contains("deepseek-reasoner")
+            || model_leaf.contains("qwq")
+            || model_leaf.contains("gemini-2.5-pro")
+            || model_leaf.contains("gemini-3")
+            || model_leaf.contains("thinking")
+            || model_leaf.contains("reasoner");
+        if thinking {
+            value["reasoning"] = json!({
+                "effort": match input.reasoning.as_str() {
+                    "low" => "low",
+                    "medium" => "medium",
+                    _ => "high",
+                }
+            });
+        } else if mandatory_reasoning {
+            value["reasoning"] = json!({ "effort": "low" });
+        } else {
+            value["reasoning"] = json!({ "enabled": false });
+        }
     } else if api.vendor == "opencode" && !input.reasoning.is_empty() && input.reasoning != "off" {
         value["reasoning_effort"] = json!(input.reasoning);
     }
@@ -429,7 +492,7 @@ impl Decoder {
                         Value::String(name) => persona::length(name),
                         value => persona::length(&persona::string(value)),
                     };
-                    if call.args.len() + args.len() > 4000
+                    if call.args.len() + args.len() > 65_536
                         || persona::length(&call.name) + name_length > 128
                     {
                         return Err(Error::stream("STREAM_BUDGET", "工具参数超限"));
@@ -470,10 +533,9 @@ impl Decoder {
         })
         .unwrap_or_default();
         if !reasoning.is_empty() {
-            if self.reasoning.len() + reasoning.len() > 20000 {
-                return Err(Error::stream("STREAM_BUDGET", "推理过程超限"));
+            if self.reasoning.len() + reasoning.len() <= 64_000 {
+                self.reasoning.push_str(&reasoning);
             }
-            self.reasoning.push_str(&reasoning);
             events[0] = Some(Event::Reasoning { content: reasoning });
         }
         let content = take_string(choice.get_mut("delta").and_then(|v| v.get_mut("content")))
@@ -520,6 +582,27 @@ impl Decoder {
 fn take_string(value: Option<&mut Value>) -> Option<String> {
     match value? {
         Value::String(value) => Some(std::mem::take(value)),
+        Value::Array(items) => {
+            let mut out = String::new();
+            for item in items.iter_mut() {
+                match item {
+                    Value::String(s) => out.push_str(s),
+                    Value::Object(map) => {
+                        let is_text = map
+                            .get("type")
+                            .and_then(Value::as_str)
+                            .is_none_or(|kind| matches!(kind, "text" | "output_text"));
+                        if is_text
+                            && let Some(Value::String(text)) = map.get_mut("text")
+                        {
+                            out.push_str(text);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            (!out.is_empty()).then_some(out)
+        }
         _ => None,
     }
 }
@@ -572,5 +655,38 @@ mod dry_tests {
         api.base_url = "http://[::1]:8070".into();
         api.pathname = "/wrong".into();
         assert!(!supports_dry(&api));
+    }
+
+    #[test]
+    fn openrouter_reasoning_payload_respects_mode_and_mandatory_models() {
+        let make_api = |model: &str| Api {
+            base_url: "https://openrouter.ai/api/v1".into(),
+            pathname: "/chat/completions".into(),
+            model: model.into(),
+            key: "sk-or-test".into(),
+            vendor: "openrouter".into(),
+        };
+        let off_input = Input::plain("qwen/qwen3-32b:free".into(), vec![json!({"role":"user","content":"hi"})]);
+        let off_body = payload(off_input, &make_api("qwen/qwen3-32b:free"));
+        assert_eq!(off_body["reasoning"], json!({"enabled": false}));
+
+        let mandatory_input = Input::plain("deepseek/deepseek-r1:free".into(), vec![json!({"role":"user","content":"hi"})]);
+        let mandatory_body = payload(mandatory_input, &make_api("deepseek/deepseek-r1:free"));
+        assert_eq!(mandatory_body["reasoning"], json!({"effort": "low"}));
+
+        let mut high_input = Input::plain("qwen/qwen3-32b:free".into(), vec![json!({"role":"user","content":"hi"})]);
+        high_input.reasoning = "high".into();
+        let high_body = payload(high_input, &make_api("qwen/qwen3-32b:free"));
+        assert_eq!(high_body["reasoning"], json!({"effort": "high"}));
+    }
+
+    #[test]
+    fn take_string_handles_structured_text_arrays() {
+        let mut value = json!([
+            {"type": "text", "text": "hello "},
+            {"type": "output_text", "text": "world"},
+            {"type": "image_url", "text": "ignored"}
+        ]);
+        assert_eq!(take_string(Some(&mut value)).as_deref(), Some("hello world"));
     }
 }

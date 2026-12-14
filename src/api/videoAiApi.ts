@@ -1,12 +1,15 @@
 import { isRecord as record } from '../utils/dataRecords.ts'
+import { buildChatCompletionContext, type ChatCompletionConfig } from '../utils/chatTranslateRequest.ts'
 import { apiClient, ApiClientError } from './client'
 import type { VideoDefaults, VideoShotSize } from './videoApi'
 import { isVideoShotSize, isVideoCamera, isVideoMotion, isVideoDuration } from './videoRequests'
 
+export type VideoAiSource = 'api' | 'ollama' | 'chatgpt' | 'strata'
+
 export interface VideoAiStatusResponse {
   ok: true
   available: boolean
-  source: 'api' | 'ollama' | null
+  source: VideoAiSource | null
   model: string
   label: string
   reason?: string
@@ -24,7 +27,7 @@ interface VideoAiRewriteInput {
 
 interface VideoAiRewriteResponse {
   ok: true
-  source: 'api' | 'ollama'
+  source: VideoAiSource
   model: string
   shot: {
     prompt: string
@@ -58,7 +61,7 @@ interface VideoAiPolishShot {
 
 interface VideoAiPolishResponse {
   ok: true
-  source: 'api' | 'ollama'
+  source: VideoAiSource
   model: string
   shots: VideoAiPolishShot[]
 }
@@ -77,7 +80,7 @@ interface VideoAiDialogueOption {
 
 interface VideoAiDialogueResponse {
   ok: true
-  source: 'api' | 'ollama'
+  source: VideoAiSource
   model: string
   options: VideoAiDialogueOption[]
 }
@@ -100,7 +103,7 @@ export interface VideoAiIssue {
 
 interface VideoAiReviewResponse {
   ok: true
-  source: 'api' | 'ollama'
+  source: VideoAiSource
   model: string
   issues: VideoAiIssue[]
 }
@@ -124,7 +127,7 @@ export interface VideoAiScriptShot {
 
 interface VideoAiScriptResponse {
   ok: true
-  source: 'api' | 'ollama'
+  source: VideoAiSource
   model: string
   shots: VideoAiScriptShot[]
 }
@@ -133,8 +136,11 @@ const text = (value: unknown): value is string => typeof value === 'string'
 function invalid(detail: string): never {
   throw new ApiClientError(`AI 分镜响应无效：${detail}，原镜头已保留。`, { kind: 'invalid-response' })
 }
+const isVideoAiSource = (value: unknown): value is VideoAiSource =>
+  value === 'api' || value === 'ollama' || value === 'chatgpt' || value === 'strata'
+
 function responseHeader(value: Record<string, unknown>): Pick<VideoAiRewriteResponse, 'ok' | 'source' | 'model'> {
-  if (value.ok !== true || (value.source !== 'api' && value.source !== 'ollama') || !text(value.model)) invalid('来源信息不完整')
+  if (value.ok !== true || !isVideoAiSource(value.source) || !text(value.model)) invalid('来源信息不完整')
   return { ok: true, source: value.source, model: value.model }
 }
 function responseList(value: unknown, field: string): unknown[] {
@@ -176,41 +182,67 @@ function readScriptShot(value: unknown): VideoAiScriptShot {
   return { ...shot, duration: value.duration }
 }
 
+async function resolveVideoChatConfig(signal?: AbortSignal): Promise<ChatCompletionConfig | undefined> {
+  const ctx = await buildChatCompletionContext(signal)
+  return ctx.provider ? ctx : undefined
+}
+
 export async function fetchVideoAiStatus(signal?: AbortSignal): Promise<VideoAiStatusResponse> {
   const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/status', { cache: 'no-store', signal, timeoutMs: 8_000 })
   if (value.ok !== true || typeof value.available !== 'boolean'
-    || !(value.source === null || value.source === 'api' || value.source === 'ollama')
+    || !(value.source === null || isVideoAiSource(value.source))
     || (value.available && value.source === null) || !text(value.model) || !text(value.label)
     || (value.reason !== undefined && !text(value.reason))) invalid('AI 状态字段无效')
+  if (!value.available) {
+    const personal = await resolveVideoChatConfig(signal)
+    if (personal?.provider === 'api' && personal.api?.model) {
+      return { ok: true, available: true, source: 'api', model: personal.api.model, label: `API · ${personal.api.model}` }
+    }
+  }
   return { ok: true, available: value.available, source: value.source, model: value.model, label: value.label,
     ...(value.reason === undefined ? {} : { reason: value.reason }) }
 }
 
 export async function rewriteVideoShot(input: VideoAiRewriteInput, signal?: AbortSignal): Promise<VideoAiRewriteResponse> {
-  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/rewrite', { method: 'POST', body: input, signal, timeoutMs: 150_000 })
+  const chatConfig = await resolveVideoChatConfig(signal)
+  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/rewrite', {
+    method: 'POST', body: chatConfig ? { ...input, chatConfig } : input, signal, timeoutMs: 150_000,
+  })
   return { ...responseHeader(value), shot: readShot(value.shot) }
 }
 
 export async function polishVideoShots(input: VideoAiPolishInput, signal?: AbortSignal): Promise<VideoAiPolishResponse> {
   const shotCount = input.shots.length
-  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/polish', { method: 'POST', body: input, signal, timeoutMs: 150_000 })
+  const chatConfig = await resolveVideoChatConfig(signal)
+  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/polish', {
+    method: 'POST', body: chatConfig ? { ...input, chatConfig } : input, signal, timeoutMs: 150_000,
+  })
   const header = responseHeader(value), suggestions = responseList(value.shots, '编排建议')
   if (suggestions.length > shotCount) invalid('编排建议超出原镜头数量')
   return { ...header, shots: suggestions.map(readPolishShot) }
 }
 
 export async function suggestDialogue(input: VideoAiDialogueInput, signal?: AbortSignal): Promise<VideoAiDialogueResponse> {
-  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/dialogue', { method: 'POST', body: input, signal, timeoutMs: 150_000 })
+  const chatConfig = await resolveVideoChatConfig(signal)
+  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/dialogue', {
+    method: 'POST', body: chatConfig ? { ...input, chatConfig } : input, signal, timeoutMs: 150_000,
+  })
   return { ...responseHeader(value), options: responseList(value.options, '台词选项').map(readDialogueOption) }
 }
 
 export async function reviewVideoShots(shots: VideoAiReviewShotInput[], signal?: AbortSignal): Promise<VideoAiReviewResponse> {
   const shotCount = shots.length
-  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/review', { method: 'POST', body: { shots }, signal, timeoutMs: 150_000 })
+  const chatConfig = await resolveVideoChatConfig(signal)
+  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/review', {
+    method: 'POST', body: chatConfig ? { shots, chatConfig } : { shots }, signal, timeoutMs: 150_000,
+  })
   return { ...responseHeader(value), issues: responseList(value.issues, '质量建议').map(issue => readIssue(issue, shotCount)) }
 }
 
 export async function generateVideoScript(input: VideoAiScriptInput, signal?: AbortSignal): Promise<VideoAiScriptResponse> {
-  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/script', { method: 'POST', body: input, signal, timeoutMs: 180_000 })
+  const chatConfig = await resolveVideoChatConfig(signal)
+  const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/script', {
+    method: 'POST', body: chatConfig ? { ...input, chatConfig } : input, signal, timeoutMs: 180_000,
+  })
   return { ...responseHeader(value), shots: responseList(value.shots, '脚本镜头').map(readScriptShot) }
 }

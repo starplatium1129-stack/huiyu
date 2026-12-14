@@ -304,7 +304,7 @@ impl RecipeLibrary {
         if scene.has_edit_fields() && family != "anima" {
             return Err(ApiError::invalid("目录出图的参考底图、蒙版和构图控制仅适用于 Anima"));
         }
-        let (max_seed, variants) = submission::limits(&scene, family)?;
+        let (max_seed, variants) = submission::limits(&scene, model, family)?;
         let mut recipe = self.read(&kind, id, outfit)?;
         let lora_supported = adapter_spec.is_none_or(|m| m["lora"] != false);
         let candidate = recipe.anima_with_lora.take().filter(|binding| {
@@ -478,9 +478,12 @@ pub(super) mod details {
         let record = scene_record(&library.catalog, Some(kind), id)?;
         let data = &record.data;
         let (seed, source) = if let Some(seed) = data["seed"].as_u64().filter(|seed| *seed <= MAX_SEED) {
-            (Some(seed), Some("scene"))
+            (Some(seed % (submission::ADAPTER_MAX_SEED + 1)), Some("scene"))
         } else {
-            let seed = data["audit"]["seed"].as_u64().filter(|seed| *seed <= MAX_SEED);
+            let seed = data["audit"]["seed"]
+                .as_u64()
+                .filter(|seed| *seed <= MAX_SEED)
+                .map(|seed| seed % (submission::ADAPTER_MAX_SEED + 1));
             (seed, seed.map(|_| "reference"))
         };
         Ok(json!({"scene": {

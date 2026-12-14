@@ -14,7 +14,8 @@ import {
   streamErrorCode,
   streamErrorMessage,
 } from '../../utils/stream.ts'
-import type { ChatMessage, ChatProvider } from './chatStorageState'
+import type { ChatMessage, ChatProvider, ChatToolTraceEntry } from './chatStorageState'
+import { describeCompanionToolCall, isReadOnlyCompanionTool, summarizeCompanionToolResult } from './chatToolPresentation'
 import { parseCompanionChatImages } from '@/utils/chatStorageSchema'
 import type { CompanionChatSendOptions } from '@/types/companion'
 import type { CompanionToolContext } from './companionChatTools'
@@ -199,6 +200,7 @@ export interface PendingToolCall {
 export interface TurnSpeechState {
   separateSpeech: boolean
   spokenThrough: number
+  spokenJapanese: boolean
 }
 
 export interface TurnFallbackState {
@@ -363,6 +365,7 @@ export async function streamChatAttempt(params: {
         if (event.matchedLore?.length) turn.assistant.matchedLore = [...event.matchedLore]
       }
       if (event.type === 'tool-call') {
+        watchdog.markUpstreamActivity()
         flushPendingTokens()
         if (event.id && event.name) {
           if (!toolCalls.length && streamedSpeech) options.voice.stop({ preserveMessageAudio: true, cancelSpeculativeReason: 'tool-call' })
@@ -371,11 +374,13 @@ export async function streamChatAttempt(params: {
         return
       }
       if (event.type === 'drawing' && museDrawing) {
+        watchdog.markUpstreamActivity()
         flushPendingTokens()
         drawing = event.drawing
         return
       }
       if (event.type === 'reasoning') {
+        watchdog.markUpstreamActivity()
         flushPendingTokens()
         roundReasoning += event.content || ''
         if (canPresent()) options.onThinking?.(event.content || '')
@@ -387,6 +392,7 @@ export async function streamChatAttempt(params: {
         return
       }
       if (event.type === 'japanese-speech-chunk' && speechState.separateSpeech) {
+        watchdog.markUpstreamActivity()
         flushPendingTokens()
         if (toolCalls.length) return
         const script = event.content?.trim()
@@ -395,27 +401,21 @@ export async function streamChatAttempt(params: {
           return
         }
         if (!speechFirst && !turn.assistant.content.slice(roundTextStart).trim()) return
-        if (speechFirst) {
-          // Each script owns the captions that follow it. Read an uncovered
-          // interval before advancing the cursor, not just the first prefix.
-          const pending = turn.assistant.content.slice(speechState.spokenThrough)
-          const unvoiced = pending
-            .replace(/\[(?:mood|emotion)\s*[:=][^\]\r\n]*(?:\]|(?=\r?\n|$))/gi, '')
-            .replace(/[\s…—\-·,.，。！？!?]/g, '')
-          if (unvoiced.length >= (textHasSpeech === false ? 1 : 4)) options.voice.append(pending)
-          textHasSpeech = true
-        }
+        textHasSpeech = true
+        speechState.spokenJapanese = true
         options.voice.appendJapanese(script)
         streamedSpeech = true
         speechState.spokenThrough = turn.assistant.content.length
         return
       }
       if (event.type === 'japanese-speech' && speechState.separateSpeech) {
+        watchdog.markUpstreamActivity()
         flushPendingTokens()
         legacySpeech = event.content || ''
         return
       }
       if (event.type !== 'token') return
+      watchdog.markUpstreamActivity()
       if (!pendingTokens && canPresent()) options.onThinking?.(null)
       const chunk = event.content || ''
       if (!chunk) return
@@ -446,7 +446,7 @@ export async function resolveChatFallback(params: {
   turn: ChatTurn
   usedToolsSize: number
   toolCallsLength: number
-  separateSpeech: boolean
+  spokenJapanese: boolean
   connection: ChatConnectionSnapshot
   fallbackState: TurnFallbackState
   options: ChatConversationOptions
@@ -454,14 +454,14 @@ export async function resolveChatFallback(params: {
 }): Promise<ChatFallbackCandidate | null> {
   const {
     attemptError, userAborted, attemptAborted, watchdog, turn, usedToolsSize,
-    toolCallsLength, separateSpeech, connection, fallbackState, options, checkCurrent,
+    toolCallsLength, spokenJapanese, connection, fallbackState, options, checkCurrent,
   } = params
   const canSwitch = !userAborted
     && !turn.assistant.content.length
     && !usedToolsSize
     && !toolCallsLength
     && !turn.assistant.drawingBatchId
-    && !separateSpeech
+    && !spokenJapanese
     && shouldFallbackOnError(attemptError, attemptAborted, watchdog.idleTimedOut, watchdog.sawFirstEvent)
   if (!canSwitch) return null
 
@@ -564,11 +564,26 @@ export async function executeChatToolRound(params: {
     () => import('./companionChatTools'),
     controller.signal,
   )
-  let nextVisionRound = false
-  for (const call of toolCalls) {
-    checkCurrent()
-    if (call.name !== 'search_web' && !options.companionTools.value) throw new Error('房间工具已关闭，已停止后续调用。')
-    report(call.name === 'search_web' ? '正在联网检索…' : call.name.startsWith('generate_') ? '正在准备图片…' : '正在处理你的请求…')
+  const traceEntries: ChatToolTraceEntry[] = toolCalls.map(call => {
+    const described = describeCompanionToolCall(call.name, call.arguments)
+    return {
+      id: call.id,
+      name: call.name,
+      label: described.label,
+      ...(described.detail ? { detail: described.detail } : {}),
+      status: 'running',
+    }
+  })
+  const pushTrace = () => {
+    const existing = turn.assistant.toolTrace || []
+    const byId = new Map(existing.map(item => [item.id, item]))
+    for (const entry of traceEntries) byId.set(entry.id, { ...entry })
+    turn.assistant.toolTrace = [...byId.values()].slice(-16)
+  }
+  pushTrace()
+
+  const runCall = async (call: PendingToolCall, entry: ChatToolTraceEntry): Promise<ToolCallResult> => {
+    const started = performance.now()
     let result: ToolCallResult
     try {
       result = await executeSerializedCompanionChatTool(call, toolContext, drawingResults)
@@ -576,7 +591,39 @@ export async function executeChatToolRound(params: {
       if (controller.signal.aborted) throw error
       result = { ok: false, output: error instanceof Error ? error.message : String(error) }
     }
+    entry.status = result.ok ? 'ok' : 'error'
+    entry.durationMs = Math.max(0, Math.round(performance.now() - started))
+    entry.summary = summarizeCompanionToolResult(call.name, result)
+    pushTrace()
+    return result
+  }
+
+  for (const call of toolCalls) {
+    if (call.name !== 'search_web' && !options.companionTools.value) throw new Error('房间工具已关闭，已停止后续调用。')
+  }
+
+  const parallelReadOnly = toolCalls.length > 1 && toolCalls.every(call => isReadOnlyCompanionTool(call.name))
+  let results: ToolCallResult[]
+  if (parallelReadOnly) {
+    report(`正在并行执行 ${toolCalls.length} 项查询…`)
+    results = await Promise.all(toolCalls.map((call, idx) => runCall(call, traceEntries[idx]!)))
+  } else {
+    results = []
+    for (let idx = 0; idx < toolCalls.length; idx++) {
+      checkCurrent()
+      const call = toolCalls[idx]!
+      const entry = traceEntries[idx]!
+      if (call.name !== 'search_web' && !options.companionTools.value) throw new Error('房间工具已关闭，已停止后续调用。')
+      report(`正在${entry.label}${entry.detail ? `（${entry.detail}）` : ''}…`)
+      results.push(await runCall(call, entry))
+    }
+  }
+
+  let nextVisionRound = false
+  for (let idx = 0; idx < toolCalls.length; idx++) {
     checkCurrent()
+    const call = toolCalls[idx]!
+    const result = results[idx]!
     if (call.name !== 'search_web') usedTools.add(call.name)
     const images = parseCompanionChatImages(result.images ?? (result.image ? [result.image] : []))
     if (images.length && appendCompanionImages(turn, images) && !turn.assistant.content.trim() && !turn.assistant.drawingBatchId) {
@@ -604,8 +651,11 @@ export async function executeChatToolRound(params: {
   }
   if (canPresent()) options.onToolActivity?.(null)
   if (options.nearBottom()) options.scrollBottom()
+  // Advance past intermediate tool-round text so later rounds never fall back
+  // and speak prelude Chinese before final Japanese dialogue.
+  speechState.spokenThrough = turn.assistant.content.length
   if (streamedSpeech) {
-    speechState.spokenThrough = turn.assistant.content.length
+    speechState.spokenJapanese = false
     options.voice.startTurn(voiceTurn)
   }
   return nextVisionRound

@@ -1,7 +1,7 @@
 //! Placement for the manifest-pinned ~5 GiB MOSS ConvRot checkpoints.
 //! Keep the same compute library when switching from streaming to staged weights.
-use super::server::{GIB, SdCppServer, WeightPlacement, cuda_free_bytes};
-use serde_json::Value;
+use super::server::{GIB, SdCppServer, WeightPlacement, cuda_free_bytes, cuda_vram_bytes};
+use serde_json::{Value, json};
 use std::time::{Duration, Instant};
 
 const RESIDENT_GIB: u64 = 14;
@@ -125,7 +125,103 @@ pub(super) fn moss_staged_budget_gib(vram_bytes: Option<u64>, default_gib: u64) 
     }
 }
 
+pub(super) fn moss_tier_name(placement: WeightPlacement) -> &'static str {
+    match placement {
+        WeightPlacement::MossResident => "resident",
+        WeightPlacement::MossStaged => "staged",
+        WeightPlacement::MossCompact => "compact",
+        _ => "disk",
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct MossVramUsage {
+    pub gpu_busy: bool,
+    pub warm_reclaimable_bytes: u64,
+}
+
+pub fn moss_runtime_snapshot(policy: &str, voice_active: bool) -> Value {
+    moss_runtime_snapshot_with_usage(policy, voice_active, MossVramUsage::default())
+}
+
+pub fn moss_runtime_snapshot_with_usage(
+    policy: &str,
+    voice_active: bool,
+    usage: MossVramUsage,
+) -> Value {
+    let total = cuda_vram_bytes("cuda0");
+    let free = cuda_free_bytes("cuda0");
+    moss_runtime_snapshot_from(policy, voice_active, total, free, usage)
+}
+
+fn moss_runtime_snapshot_from(
+    policy: &str,
+    voice_active: bool,
+    total: Option<u64>,
+    free: Option<u64>,
+    usage: MossVramUsage,
+) -> Value {
+    let effective_free = free.map(|bytes| {
+        let sum = bytes.saturating_add(usage.warm_reclaimable_bytes);
+        total.map_or(sum, |limit| sum.min(limit))
+    });
+    let tier_for = |mode: &str, reserve: u64| {
+        let effective_policy = match mode {
+            "max" => "resident",
+            "eco" => "offload",
+            _ => policy,
+        };
+        let preferred = WeightPlacement::moss(
+            "cuda0",
+            effective_policy,
+            Some(5_000_000_000),
+            total,
+        );
+        let fitted = MossMemory::fit(preferred, 8, total, effective_free, reserve);
+        json!({
+            "tier": moss_tier_name(fitted.placement),
+            "budgetGiB": fitted.budget_gib,
+            "adaKernels": matches!(fitted.placement, WeightPlacement::MossResident | WeightPlacement::MossStaged),
+        })
+    };
+    json!({
+        "totalVramMiB": total.map(|b| b >> 20),
+        "freeVramMiB": free.map(|b| b >> 20),
+        "effectiveFreeVramMiB": effective_free.map(|b| b >> 20),
+        "gpuBusy": usage.gpu_busy,
+        "mossWarm": usage.warm_reclaimable_bytes > 0,
+        "memoryPolicy": policy,
+        "voiceActive": voice_active,
+        "tiers": {
+            "auto": tier_for("auto", GIB),
+            "max": tier_for("max", GIB),
+            "eco": tier_for("eco", GIB),
+        },
+        "largeTiers": {
+            "auto": tier_for("auto", 2 * GIB),
+            "max": tier_for("max", 2 * GIB),
+            "eco": tier_for("eco", 2 * GIB),
+        },
+    })
+}
+
 impl SdCppServer {
+    pub(in super::super) fn moss_reclaimable_bytes(&self) -> u64 {
+        if !self.is_moss() || !self.model_loaded {
+            return 0;
+        }
+        match self.identity.placement {
+            WeightPlacement::MossResident => RESIDENT_GIB.saturating_mul(GIB),
+            WeightPlacement::MossStaged | WeightPlacement::MossCompact => {
+                if self.staged_weights_expired() {
+                    0
+                } else {
+                    self.identity.budget_gib.saturating_mul(GIB)
+                }
+            }
+            _ => 0,
+        }
+    }
     pub(super) fn effective_idle_secs(&self) -> Option<u64> {
         #[cfg(windows)]
         if self.worker.as_ref().and_then(|w| w.budget).is_some_and(|b| b.tight()) {

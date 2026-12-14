@@ -38,6 +38,7 @@ use std::{
 use tokio_util::sync::CancellationToken;
 
 pub use leases::{lora_path, parse_lora_prompt};
+pub use moss_memory::{MossVramUsage, moss_runtime_snapshot, moss_runtime_snapshot_with_usage};
 pub(super) use leases::{WeightIdentity, reject_reparse_chain};
 use leases::{file_mtime_ns, identify_loras, resolve_resources};
 pub(super) use media::{open_still_image, resolve_ffmpeg};
@@ -340,7 +341,11 @@ pub(super) async fn run_attempt(
     let models_root = plan.settings.models_root.clone();
     let resolved_id = model_id.to_owned();
     let memory_policy = plan.settings.memory_policy.clone();
-    let adapter_policy = plan.settings.adapter_memory_policy.clone();
+    let adapter_policy = match request["input"]["mossMemoryMode"].as_str() {
+        Some("max") => "resident".to_owned(),
+        Some("eco") => "offload".to_owned(),
+        _ => plan.settings.adapter_memory_policy.clone(),
+    };
     let has_loras = !loras.is_empty();
     let anima_loras = if cfg!(windows) && has_loras && !video && spec["family"] == "anima" && !crate::fast_trust::strict() {
         loras.to_vec()

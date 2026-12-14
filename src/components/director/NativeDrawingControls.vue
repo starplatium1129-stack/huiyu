@@ -15,6 +15,7 @@ import type { NativeDrawing } from '@/composables/prompt/useNativeDrawing'
 import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
 import { useRoute, useRouter } from 'vue-router'
 import { ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
+import type { MossMemoryMode, MossMemoryTierId } from '@/config/directImageModels'
 import { isSdCppModelId, setNativeRunnerMode, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
 
 const props = defineProps<{ drawing: NativeDrawing; busy: boolean }>()
@@ -56,6 +57,69 @@ const mossSamplerOptions = computed<SegmentOption<'euler' | 'er-sde'>[]>(() => [
   { value: 'euler', label: 'Euler', sub: '标准 50 步', tip: '标准 50 步推荐起步（30 步同样稳定快速）；切换时自动记住各配方已调参数' },
   { value: 'er-sde', label: 'ER-SDE', sub: '预览 25 步', tip: '预览 25 步推荐起步；切换时自动记住各配方已调参数', disabled: !state.value?.selected.value?.mossErSde },
 ])
+
+const mossMemoryOptions: SegmentOption<MossMemoryMode>[] = [
+  { value: 'auto', label: '自动', sub: '共存语音', tip: '按系统显存策略运行，16 GB 及以上显卡保留本地语音共存' },
+  { value: 'max', label: '满速', sub: '退让语音', tip: '出图前自动退让本地语音显存，并优先申请全常驻或最高分阶段预算以保持 Ada 加速核开启' },
+  { value: 'eco', label: '省显存', sub: '保语音', tip: '不申请全常驻，为语音、游戏或其他显卡程序留出更多空闲显存' },
+]
+
+function tierDisplay(tier: MossMemoryTierId, budgetGiB?: number, adaKernels?: boolean) {
+  if (tier === 'resident') {
+    return { label: adaKernels === false ? '极速常驻' : '极速常驻 · Ada', tone: 'fast' as const }
+  }
+  if (tier === 'staged') {
+    const budget = budgetGiB ? ` ${budgetGiB}G` : ''
+    return { label: `高速分阶段${budget}${adaKernels === false ? '' : ' · Ada'}`, tone: 'fast' as const }
+  }
+  if (tier === 'compact') {
+    return { label: '慢速降档 · 6G · 已关加速核', tone: 'slow' as const }
+  }
+  return { label: '流式兜底 · 最慢', tone: 'disk' as const }
+}
+
+const mossVramBusy = computed(() => {
+  const current = state.value
+  if (!current) return false
+  return props.busy
+    || props.drawing.prewarming.value
+    || current.busy.value
+    || current.unresolved.value
+    || current.observing.value
+    || current.mossRuntime.value?.gpuBusy === true
+})
+
+const mossPredictedTier = computed(() => {
+  const current = state.value
+  const rt = current?.mossRuntime.value
+  if (!isMoss.value || !current?.selected.value?.zeroPython || !rt || mossVramBusy.value) return null
+  const large = current.form.width * current.form.height > 1536 * 1024
+  const mode = current.form.mossMemoryMode
+  const snap = (large ? rt.largeTiers : rt.tiers)[mode]
+  const display = tierDisplay(snap.tier, snap.budgetGiB, snap.adaKernels)
+  const freeGiB = rt.freeVramMiB !== null ? (rt.freeVramMiB / 1024).toFixed(1) : null
+  const totalGiB = rt.totalVramMiB !== null ? (rt.totalVramMiB / 1024).toFixed(1) : null
+  const vramText = rt.mossWarm
+    ? (totalGiB ? `MOSS 已热驻留 · ${totalGiB} GB` : 'MOSS 已热驻留')
+    : (freeGiB && totalGiB ? `空闲 ${freeGiB} / ${totalGiB} GB` : '')
+  return {
+    ...snap,
+    ...display,
+    vramText,
+    voiceActive: rt.voiceActive,
+    willYieldVoice: mode === 'max' && rt.voiceActive,
+  }
+})
+
+const mossLastRunTier = computed(() => {
+  const rt = state.value?.result.value?.metadata?.nativeRuntime as Record<string, unknown> | undefined
+  if (!isMoss.value || !rt || typeof rt.mossWeightPlacement !== 'string') return null
+  const raw = rt.mossWeightPlacement
+  const tier: MossMemoryTierId = raw === 'resident' ? 'resident' : raw === 'staged' ? 'staged' : raw === 'compact' ? 'compact' : 'disk'
+  const budget = typeof rt.vramBudgetGiB === 'number' ? rt.vramBudgetGiB : undefined
+  const ada = typeof rt.mossAdaKernels === 'boolean' ? rt.mossAdaKernels : tier === 'resident' || tier === 'staged'
+  return tierDisplay(tier, budget, ada)
+})
 
 const mossAccelerationOptions = computed<SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[]>(() => {
   const base: SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[] = [
@@ -156,6 +220,25 @@ function editOriginal() {
           </div>
         </div>
         <p v-if="state.statusError.value || state.selected.value?.unavailableReason" class="native-readiness-note">{{ state.statusError.value || state.selected.value?.unavailableReason }}</p>
+        <div v-if="mossPredictedTier" class="native-moss-tier-strip" role="status">
+          <div class="native-moss-tier-row">
+            <span class="native-tier-badge" :data-tone="mossPredictedTier.tone">
+              <span class="native-status-dot" aria-hidden="true"></span>
+              {{ mossPredictedTier.label }}
+            </span>
+            <span v-if="mossPredictedTier.vramText" class="native-micro-hint">{{ mossPredictedTier.vramText }}</span>
+            <button v-if="mossPredictedTier.voiceActive" class="btn btn-quiet btn-sm native-release-voice" type="button"
+              :disabled="drawing.locked.value || state.releasingVoice.value" @click="state.releaseVoiceForSpeed()">
+              {{ state.releasingVoice.value ? '释放中…' : '释放语音' }}
+            </button>
+          </div>
+          <p v-if="mossPredictedTier.voiceActive || mossLastRunTier" class="native-micro-hint">
+            <template v-if="mossPredictedTier.willYieldVoice">语音占显存中 · 出图时自动退让以争取最高档</template>
+            <template v-else-if="mossPredictedTier.voiceActive">语音占显存中 · 切到「满速」或点释放可腾出约 2 GB 显存</template>
+            <template v-if="mossPredictedTier.voiceActive && mossLastRunTier"> · </template>
+            <template v-if="mossLastRunTier">上张实跑：{{ mossLastRunTier.label }}</template>
+          </p>
+        </div>
       </section>
 
       <GenerationSizePicker :engine="drawing.mode.value || ''" :size="drawing.size.value" :anima-sizes="drawing.sizes.value" :busy="drawing.sizeLocked.value" @update:size="setSize" />
@@ -180,6 +263,18 @@ function editOriginal() {
             <AnimatedSelection target="button[aria-checked='true']" />
             <StudioTooltip v-for="option in mossAccelerationOptions" :key="option.value" :content="option.tip" anchor>
               <button type="button" role="radio" :data-value="option.value" :aria-checked="state.form.mossAcceleration === option.value" :tabindex="state.form.mossAcceleration === option.value ? 0 : -1" :disabled="drawing.locked.value || option.disabled" @click="state.form.mossAcceleration = option.value">
+                <span class="seg-main">{{ option.label }}</span>
+                <small v-if="option.sub" class="seg-sub">{{ option.sub }}</small>
+              </button>
+            </StudioTooltip>
+          </div>
+        </div>
+        <div v-if="state.selected.value?.zeroPython" class="native-segment-block">
+          <span :id="idOf('memory-mode-label')" class="native-field-label">显存档位</span>
+          <div class="native-segments native-segments--3 studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('memory-mode-label')" @keydown="onRadioKeydown($event, mossMemoryOptions, state.form.mossMemoryMode, v => { if (state) state.form.mossMemoryMode = v })">
+            <AnimatedSelection target="button[aria-checked='true']" />
+            <StudioTooltip v-for="option in mossMemoryOptions" :key="option.value" :content="option.tip" anchor>
+              <button type="button" role="radio" :data-value="option.value" :aria-checked="state.form.mossMemoryMode === option.value" :tabindex="state.form.mossMemoryMode === option.value ? 0 : -1" :disabled="drawing.locked.value" @click="state.form.mossMemoryMode = option.value">
                 <span class="seg-main">{{ option.label }}</span>
                 <small v-if="option.sub" class="seg-sub">{{ option.sub }}</small>
               </button>
@@ -339,6 +434,13 @@ function editOriginal() {
 .native-speed-tag,.native-micro-badge { display:inline-flex; align-items:center; padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:var(--lh-label); font-variant-numeric:tabular-nums; }
 .native-readiness-actions { display:flex; align-items:center; gap:var(--s-1); margin-inline-start:auto; }
 .native-readiness-note { margin:0; color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:var(--lh-body); overflow-wrap:anywhere; }
+.native-moss-tier-strip { display:grid; gap:var(--s-1); padding-top:var(--s-1); border-top:1px dashed var(--border-soft); }
+.native-moss-tier-row { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); min-width:0; }
+.native-tier-badge { display:inline-flex; align-items:center; gap:var(--s-1); padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); font-size:var(--fs-label-xs); font-weight:500; line-height:var(--lh-label); font-variant-numeric:tabular-nums; color:var(--text-secondary); }
+.native-tier-badge[data-tone='fast'] { color:var(--success-text); }
+.native-tier-badge[data-tone='slow'] { color:var(--warning-text); }
+.native-tier-badge[data-tone='disk'] { color:var(--danger-text); }
+.native-release-voice { margin-inline-start:auto; }
 .native-upscale-card { display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-surface); }
 .native-upscale-head { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); font-size:var(--fs-label); color:var(--text-primary); }
 .native-drawing-controls p { margin:0; color:var(--text-secondary); font-size:var(--fs-label); line-height:var(--lh-body); overflow-wrap:anywhere; }

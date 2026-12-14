@@ -198,8 +198,20 @@ pub(super) fn prepare_batch(
         .collect()
 }
 
-pub(super) fn limits(input: &SceneSelection, family: &str) -> Result<(u64, u8)> {
-    let max_seed = if matches!(family, "anima" | "krea2") { MAX_SEED } else { 2_147_483_647 };
+pub(super) const ADAPTER_MAX_SEED: u64 = 2_147_483_647;
+
+pub(super) fn max_seed_for(model_id: &str, family: &str) -> u64 {
+    if matches!(family, "anima" | "krea2")
+        && generation::native::adapters::model(model_id).is_none()
+    {
+        MAX_SEED
+    } else {
+        ADAPTER_MAX_SEED
+    }
+}
+
+pub(super) fn limits(input: &SceneSelection, model_id: &str, family: &str) -> Result<(u64, u8)> {
+    let max_seed = max_seed_for(model_id, family);
     if input.seed.is_some_and(|seed| seed > max_seed) {
         return Err(ApiError::invalid(format!("种子须为 0–{max_seed} 的整数")));
     }
@@ -331,7 +343,7 @@ fn custom(input: SceneSelection, fallback: Option<&str>, loras: &std::path::Path
     }
     let (spec, family) = resolve_image_model(model)?;
     input.check_layout_family(family)?;
-    let (max_seed, variants) = limits(&input, family)?;
+    let (max_seed, variants) = limits(&input, model, family)?;
     let (width, height) =
         input.prompt_size(family, || spec["sizes"][0].as_str()?.split_once('x').and_then(size_pair))?;
     let resolved_prompt = if family == "moss-image" {

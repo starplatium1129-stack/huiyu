@@ -131,6 +131,89 @@ export async function executeSerializedCompanionChatTool(call: { name: string; a
 }
 
 const SHARED_CLI_TOOLS = new Set(['huiyu_drawing', 'huiyu_query', 'huiyu_draw', 'huiyu_vision', 'huiyu_media'])
+const SHARED_DRAW_TERMINAL = new Set(['succeeded', 'failed', 'cancelled'])
+
+function extractSharedDrawItems(receipt: Record<string, unknown> | null): Array<Record<string, unknown>> {
+  if (!receipt) return []
+  if (Array.isArray(receipt.items)) {
+    return receipt.items.filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object' && !Array.isArray(item)))
+  }
+  if (receipt.item && typeof receipt.item === 'object' && !Array.isArray(receipt.item)) {
+    return [receipt.item as Record<string, unknown>]
+  }
+  return []
+}
+
+async function pollAndAttachSharedDrawImages(
+  name: string,
+  args: Record<string, unknown>,
+  initialReceipt: Record<string, unknown> | null,
+  context: CompanionToolContext,
+): Promise<{ receipt: Record<string, unknown> | null; images: CompanionChatImage[] }> {
+  let receipt = initialReceipt
+  const action = typeof args.action === 'string' ? args.action : ''
+  const isDrawSubmit = (name === 'huiyu_draw' || name === 'huiyu_drawing')
+    && (action === 'draw' || action === 'batch' || action === 'upscale')
+    && args.dryRun !== true
+  const batchKey = typeof receipt?.batchKey === 'string' ? receipt.batchKey : ''
+
+  if (isDrawSubmit && receipt && receipt.ok !== false && batchKey) {
+    const { callSharedDrawingTool } = await import('@/api/companionDrawingApi')
+    const { abortableTask } = await import('@/utils/abortableTask')
+    const pollSignal = AbortSignal.any([context.signal, AbortSignal.timeout(15 * 60_000)])
+    const onCancel = () => {
+      if (context.signal.reason !== 'user-cancel') return
+      void callSharedDrawingTool({ action: 'cancel', batchKey }, AbortSignal.timeout(10_000), 'huiyu_draw').catch(() => {})
+    }
+    pollSignal.addEventListener('abort', onCancel, { once: true })
+    try {
+      while (true) {
+        const items = extractSharedDrawItems(receipt)
+        const total = items.length
+        const done = items.filter(item => SHARED_DRAW_TERMINAL.has(String(item.status || ''))).length
+        if (total > 0 && done >= total) break
+        context.report(total > 1 ? `本机绘图已处理 ${done}/${total} 张…` : '本机绘图进行中…')
+        await abortableTask(() => new Promise<void>(resolve => setTimeout(resolve, 2000)), pollSignal)
+        const polled = await callSharedDrawingTool({ action: 'job', batchKey }, pollSignal, 'huiyu_query')
+        if (!polled || polled.ok === false) break
+        receipt = polled
+      }
+    } finally {
+      pollSignal.removeEventListener('abort', onCancel)
+    }
+  }
+
+  const readyItems = extractSharedDrawItems(receipt)
+    .filter(item => item.status === 'succeeded' && item.resultAvailable === true
+      && typeof item.jobId === 'string' && typeof item.family === 'string')
+    .slice(0, 8)
+  if (!readyItems.length) return { receipt, images: [] }
+
+  const { fetchSharedDrawingImage } = await import('@/api/companionDrawingApi')
+  const { artworkRepository } = await import('@/storage/artworkRepository')
+  const images: CompanionChatImage[] = []
+  for (let idx = 0; idx < readyItems.length; idx++) {
+    context.signal.throwIfAborted()
+    const item = readyItems[idx]!
+    const family = String(item.family)
+    const jobId = String(item.jobId)
+    try {
+      const blob = await fetchSharedDrawingImage(family, jobId, context.signal)
+      const imageId = await artworkRepository.putImage(blob)
+      void artworkRepository.cacheThumbnail(imageId, blob).catch(() => {})
+      const title = typeof item.id === 'string' && item.id && item.id !== 'prompt'
+        ? item.id
+        : typeof item.modelId === 'string' && item.modelId
+          ? item.modelId
+          : '对话绘图'
+      const label = readyItems.length > 1 ? `第 ${idx + 1} 张 · ${title}` : title
+      images.push({ path: imageId, imageId, taskId: jobId, name: label.slice(0, 240) })
+    } catch {
+      // Preserve receipt output even if archiving one preview fails.
+    }
+  }
+  return { receipt, images }
+}
 
 export async function executeCompanionChatTool(name: string, args: Record<string, unknown>, context: CompanionToolContext, completedDrawings?: Map<string, CompanionToolResult>): Promise<CompanionToolResult> {
   context.signal.throwIfAborted()
@@ -158,8 +241,13 @@ export async function executeCompanionChatTool(name: string, args: Record<string
   }
   if (SHARED_CLI_TOOLS.has(name)) {
     const { callSharedDrawingTool } = await import('@/api/companionDrawingApi')
-    const receipt = await callSharedDrawingTool(args, context.signal, name)
-    return { ok: !!receipt && receipt.ok !== false, output: JSON.stringify(receipt) }
+    const initialReceipt = await callSharedDrawingTool(args, context.signal, name)
+    const { receipt, images } = await pollAndAttachSharedDrawImages(name, args, initialReceipt, context)
+    return {
+      ok: !!receipt && receipt.ok !== false,
+      output: JSON.stringify(receipt),
+      ...(images.length ? { images } : {}),
+    }
   }
   if (name === 'generate_drawing_batch') {
     const key = `${name}:${JSON.stringify(args)}`
@@ -169,7 +257,11 @@ export async function executeCompanionChatTool(name: string, args: Record<string
       return { ok: false, output: '这一轮已经有出图卡。后续批次请在下一轮提交。' }
     }
     const { generateCompanionDrawingBatch } = await import('./companionDrawingBatch')
-    const result = await generateCompanionDrawingBatch(args, context)
+    const background = (!args.action || args.action === 'generate') && Boolean(context.onDrawingBatch)
+    const result = await generateCompanionDrawingBatch(args, context, { background })
+    if (background && result.ok && result.drawingBatchId && !result.output) {
+      result.output = '已提交后台出图卡并挂载到本条对话，正在本机后台实时绘制与显示进度。无需再次调用出图工具，直接简短回复用户即可。'
+    }
     if (result.images?.length || result.drawingBatchId) completedDrawings?.set(key, result)
     return result
   }

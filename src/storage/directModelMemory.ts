@@ -1,9 +1,10 @@
 import {
-  isMossAcceleration, validDirectSize, validDirectSteps, validDirectCfg,
+  isMossAcceleration, isMossMemoryMode, validDirectSize, validDirectSteps, validDirectCfg,
   mossModels,
   qwenModels,
   validMossSpectrumFlexWindow,
   type MossAcceleration,
+  type MossMemoryMode,
   type MossSampler,
 } from '@/config/directImageModels'
 import { profileLocalStorage } from '@/platform/web/profileStorage'
@@ -19,6 +20,7 @@ export interface DirectModelMemory {
   steps: number
   cfg: number
   mossAcceleration?: MossAcceleration
+  mossMemoryMode?: MossMemoryMode
   mossSpectrumFlexWindow?: number
   mossWeightPrecision?: 'auto' | 'fp16' | 'int8'
   mossTextPrecision?: 'auto' | 'bf16' | 'fp8' | 'int8'
@@ -50,6 +52,7 @@ function isValidDirectMemory(mode: 'qwen' | 'moss', modelId: string, value: unkn
   if (!validDirectSteps(entry.steps) || !validDirectCfg(entry.cfg)) return false
   if (mode === 'moss') {
     if (entry.mossAcceleration !== undefined && !isMossAcceleration(entry.mossAcceleration)) return false
+    if (entry.mossMemoryMode !== undefined && !isMossMemoryMode(entry.mossMemoryMode)) return false
     if (entry.mossSpectrumFlexWindow !== undefined && !validMossSpectrumFlexWindow(entry.mossSpectrumFlexWindow)) return false
     if (entry.mossWeightPrecision !== undefined && !['auto', 'fp16', 'int8'].includes(String(entry.mossWeightPrecision))) return false
     if (entry.mossTextPrecision !== undefined && !['auto', 'bf16', 'fp8', 'int8'].includes(String(entry.mossTextPrecision))) return false
@@ -69,6 +72,7 @@ function normalizeDirectMemory(mode: 'qwen' | 'moss', value: DirectModelMemory):
   return {
     ...base,
     ...(value.mossAcceleration !== undefined ? { mossAcceleration: value.mossAcceleration } : {}),
+    ...(value.mossMemoryMode !== undefined ? { mossMemoryMode: value.mossMemoryMode } : {}),
     ...(value.mossSpectrumFlexWindow !== undefined ? { mossSpectrumFlexWindow: value.mossSpectrumFlexWindow } : {}),
     ...(value.mossWeightPrecision !== undefined ? { mossWeightPrecision: value.mossWeightPrecision } : {}),
     ...(value.mossTextPrecision !== undefined ? { mossTextPrecision: value.mossTextPrecision } : {}),

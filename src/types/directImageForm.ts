@@ -1,8 +1,8 @@
-import type { MossAcceleration, MossSampler } from '../config/directImageModels'
+import type { MossAcceleration, MossMemoryMode, MossSampler } from '../config/directImageModels'
 
 export interface DirectImageDraftForm {
   modelId: string; prompt: string; negative: string; width: number; height: number; steps: number; cfg: number; seed: number
-  mossAcceleration?: MossAcceleration; mossTextPrecision?: 'auto' | 'bf16' | 'fp8' | 'int8'; mossCompile?: boolean
+  mossAcceleration?: MossAcceleration; mossMemoryMode?: MossMemoryMode; mossTextPrecision?: 'auto' | 'bf16' | 'fp8' | 'int8'; mossCompile?: boolean
   mossSpectrumFlexWindow?: number
   mossSampler?: MossSampler
   mossWeightPrecision?: 'auto' | 'fp16' | 'int8'
@@ -13,4 +13,4 @@ export interface DirectImageDraftForm {
 
 // Legacy drafts can omit controls. The editor fills them before submission.
 export type DirectImageForm = DirectImageDraftForm & Required<Pick<DirectImageDraftForm,
-  'mossAcceleration' | 'mossTextPrecision' | 'mossCompile' | 'mossSpectrumFlexWindow' | 'mossSampler' | 'mossWeightPrecision'>>
+  'mossAcceleration' | 'mossMemoryMode' | 'mossTextPrecision' | 'mossCompile' | 'mossSpectrumFlexWindow' | 'mossSampler' | 'mossWeightPrecision'>>

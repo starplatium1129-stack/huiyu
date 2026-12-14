@@ -66,7 +66,7 @@
   },
   {
     "name": "huiyu_draw",
-    "description": "提交单图/多角色同框/换装/图生图/蒙版/MOSS布局绘图(draw)、配方预览(draw_preview)、批量出图(batch)、取消(cancel)或归档保存(save)。提交前先用 huiyu_query(action=key) 取号并传入 batchKey，重试沿用原编号。",
+    "description": "提交单图/多角色同框/换装/图生图/蒙版/MOSS布局绘图(draw)、配方预览(draw_preview)、批量出图(batch)、取消(cancel)或归档保存(save)。外部客户端提交前先用 huiyu_query(action=key) 取号并传入 batchKey，本机对话首次提交可省略 batchKey 自动编号，重试沿用原编号。",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -91,7 +91,7 @@
         "character": { "type": "string", "description": "Anima 单角色身份 ID（如 nene、natsume、rossy_arknights），搭配对应 loraId 使用。" },
         "loraId": { "type": "string", "description": "Anima 角色 LoRA 白名单 ID（从 models 响应读取）。" },
         "loraStrength": { "type": "number", "minimum": 0, "maximum": 2, "description": "Anima 角色 LoRA 强度。" },
-        "seed": { "type": "integer", "minimum": 0 },
+        "seed": { "type": "integer", "minimum": 0, "description": "随机种子（原生适配器模型如 -sdcpp、MOSS、Qwen 须为 0–2147483647；省略时自动生成）。" },
         "variants": { "type": "integer", "minimum": 1, "maximum": 8 },
         "upscale": { "type": "string", "enum": ["off", "ultrasharp", "remacri"] },
         "cast": {
@@ -148,7 +148,7 @@
         "hiresDenoise": { "type": "number", "minimum": 0.05, "maximum": 1.0 },
         "hiresSteps": { "type": "integer", "minimum": 1 },
         "hiresCfg": { "type": "number", "minimum": 0.1, "maximum": 30 },
-        "seed": { "type": "integer", "minimum": 0 },
+        "seed": { "type": "integer", "minimum": 0, "description": "随机种子（原生适配器模型须为 0–2147483647；省略时自动生成）。" },
         "mode": { "type": "string", "enum": ["tag", "caption"] },
         "threshold": { "type": "number", "minimum": 0.05, "maximum": 0.95 },
         "assist": { "type": "boolean" },

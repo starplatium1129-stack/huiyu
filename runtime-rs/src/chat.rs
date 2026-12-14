@@ -2,6 +2,7 @@ mod chatgpt_http;
 use huiyu_chat::chat::{Client, Error, Result, compatible, local_persona, persona, request_body, responses, settings, stream, transport, validation};
 mod card_library;
 mod completion;
+pub(crate) use completion::strip_reasoning_tags;
 mod channel_turn;
 pub(crate) use huiyu_channels::channel::{
     ChannelOwnerBond, ChannelProvider, ChannelReply, ChannelTool, ChannelTurnOptions,

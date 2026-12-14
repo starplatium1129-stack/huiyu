@@ -94,6 +94,7 @@ struct Events {
     _permit: Option<Permit>,
     japanese_voice: Option<JapaneseVoice>,
     voice_events: VecDeque<Event>,
+    saw_tool_call: bool,
     speculative_voice: Option<FirstSentenceSpeculator>,
     speculative_abort: Option<CancellationToken>,
     completed_cleanly: bool,
@@ -114,6 +115,7 @@ impl Events {
     fn observe_event(&mut self, event: &Event) {
         match event {
             Event::ToolCall(_) => {
+                self.saw_tool_call = true;
                 if let Some(spec) = self.speculative_voice.as_mut() {
                     spec.on_tool_call();
                 }
@@ -145,7 +147,8 @@ impl Events {
                     Event::Token { content } => {
                         if let Some(voice) = self.japanese_voice.as_mut() {
                             // Tool deltas may arrive before the decoder publishes validated calls.
-                            let speak = !self.decoder.has_tool_calls()
+                            let speak = !self.saw_tool_call
+                                && !self.decoder.has_tool_calls()
                                 && !self.responses.has_tool_calls()
                                 && !self
                                     .pending
@@ -160,7 +163,10 @@ impl Events {
                     }
                     Event::Done => {
                         if let Some(voice) = self.japanese_voice.take() {
-                            voice.finish(&mut self.voice_events);
+                            let speak = !self.saw_tool_call
+                                && !self.decoder.has_tool_calls()
+                                && !self.responses.has_tool_calls();
+                            voice.finish(&mut self.voice_events, speak);
                             self.voice_events.push_back(Event::Done);
                             continue;
                         }
@@ -395,6 +401,7 @@ fn events(
         _permit: prepared.permit,
         japanese_voice: prepared.japanese_voice.then(JapaneseVoice::default),
         voice_events: VecDeque::new(),
+        saw_tool_call: false,
         speculative_voice: spec_probe,
         speculative_abort: spec_abort,
         completed_cleanly: false,
@@ -413,14 +420,23 @@ pub async fn collect_vision(prepared: Prepared, cancel: CancellationToken) -> Re
 
 async fn collect_text_events(mut events: Events) -> Result<String> {
     let mut text = String::new();
+    let mut saw_reasoning = false;
     while let Some(event) = events.next().await? {
         match event {
             Event::Done => {
                 return if text.trim().is_empty() {
-                    Err(Error::stream("EMPTY_RESPONSE", "AI 返回空内容"))
+                    let message = if saw_reasoning {
+                        "AI 仅输出思考过程而未返回正文，请稍后重试或切换模型"
+                    } else {
+                        "AI 返回空内容"
+                    };
+                    Err(Error::stream("EMPTY_RESPONSE", message))
                 } else {
                     Ok(text)
                 };
+            }
+            Event::Reasoning { content } if !content.trim().is_empty() => {
+                saw_reasoning = true;
             }
             Event::Token { content: token } => {
                 if text.len().saturating_add(token.len()) > 1024 * 1024 {

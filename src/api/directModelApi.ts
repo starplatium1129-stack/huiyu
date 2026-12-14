@@ -1,5 +1,5 @@
 import { apiClient } from './client'
-import type { DirectImageModelStatus } from '@/config/directImageModels'
+import type { DirectImageModelStatus, MossMemoryMode, MossMemoryTierId, MossRuntimeStatus, MossTierSnapshot } from '@/config/directImageModels'
 import { readMossModels } from '../application/engines/mossStatus'
 import { readQwenModels } from '../application/engines/qwenStatus'
 import { desktopRuntimeFetch, assertRuntimeTaskSession, hasRuntimeTasks } from '@/platform/desktop/runtime'
@@ -7,10 +7,55 @@ import { imageMediaSession } from '@/platform/imageMediaSession'
 import type { TaskRecord } from '../../types/tasks'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
-export async function mossStatus(signal: AbortSignal): Promise<DirectImageModelStatus[]> {
+function parseMossTier(raw: unknown): MossTierSnapshot | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const r = raw as Record<string, unknown>
+  if (!['resident', 'staged', 'compact', 'disk'].includes(String(r.tier))) return null
+  if (typeof r.budgetGiB !== 'number' || !Number.isFinite(r.budgetGiB)) return null
+  return { tier: r.tier as MossMemoryTierId, budgetGiB: r.budgetGiB, adaKernels: r.adaKernels === true }
+}
+
+function parseMossTierMap(raw: unknown): Record<MossMemoryMode, MossTierSnapshot> | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const r = raw as Record<string, unknown>
+  const auto = parseMossTier(r.auto), max = parseMossTier(r.max), eco = parseMossTier(r.eco)
+  return auto && max && eco ? { auto, max, eco } : null
+}
+
+function parseMossRuntime(raw: unknown): MossRuntimeStatus | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const r = raw as Record<string, unknown>
+  const tiers = parseMossTierMap(r.tiers), largeTiers = parseMossTierMap(r.largeTiers)
+  if (!tiers || !largeTiers) return null
+  return {
+    totalVramMiB: typeof r.totalVramMiB === 'number' && Number.isFinite(r.totalVramMiB) ? r.totalVramMiB : null,
+    freeVramMiB: typeof r.freeVramMiB === 'number' && Number.isFinite(r.freeVramMiB) ? r.freeVramMiB : null,
+    effectiveFreeVramMiB: typeof r.effectiveFreeVramMiB === 'number' && Number.isFinite(r.effectiveFreeVramMiB) ? r.effectiveFreeVramMiB : null,
+    gpuBusy: r.gpuBusy === true,
+    mossWarm: r.mossWarm === true,
+    memoryPolicy: typeof r.memoryPolicy === 'string' ? r.memoryPolicy : 'offload',
+    voiceActive: r.voiceActive === true,
+    tiers,
+    largeTiers,
+  }
+}
+
+export async function mossStatusWithRuntime(signal: AbortSignal): Promise<{ models: DirectImageModelStatus[]; runtime: MossRuntimeStatus | null }> {
   const value = await apiClient.request<Record<string, unknown>>('/api/moss/status', { signal, timeoutMs: 15_000, cachePolicy: 'bypass' })
   if (value.ok !== true || value.provider !== 'native' || !Array.isArray(value.models)) throw new Error('请在控制室准备 MOSS 原生模型并重启')
-  return readMossModels(value.models)
+  return { models: readMossModels(value.models), runtime: parseMossRuntime(value.mossRuntime) }
+}
+
+export async function mossStatus(signal: AbortSignal): Promise<DirectImageModelStatus[]> {
+  return (await mossStatusWithRuntime(signal)).models
+}
+
+export async function releaseVoiceForMoss(signal?: AbortSignal): Promise<MossRuntimeStatus | null> {
+  const value = await apiClient.request<Record<string, unknown>>('/api/moss/release-voice', {
+    method: 'POST', signal, timeoutMs: 20_000, cachePolicy: 'bypass',
+    validate: v => v.ok === true,
+  })
+  return parseMossRuntime(value.mossRuntime)
 }
 
 export async function qwenStatus(signal: AbortSignal): Promise<DirectImageModelStatus[]> {

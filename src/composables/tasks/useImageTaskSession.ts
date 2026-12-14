@@ -126,7 +126,21 @@ function useAcceptedTaskSession(options: {
     const completed = await waitForRuntimeTask(value.taskId, options.readSignal?.() ?? options.signal, check,
       { timeoutMs: 11 * 60_000, onDetail: value => { accept(value) } })
     check(); accept(completed)
-    return completed
+    // A task can report succeeded + result available while recoveryState is still settling from reconciling.
+    if (!settled.value && completed.status === 'succeeded' && completed.upstreamSettled && completed.recoveryState === 'reconciling') {
+      const readSignal = options.readSignal?.() ?? options.signal
+      for (let attempt = 0; attempt < 6 && !settled.value; attempt++) {
+        await new Promise<void>((resolve, reject) => {
+          const stop = () => { clearTimeout(timer); readSignal.removeEventListener('abort', stop); reject(readSignal.reason) }
+          const timer = setTimeout(() => { readSignal.removeEventListener('abort', stop); resolve() }, 250)
+          readSignal.addEventListener('abort', stop, { once: true })
+        })
+        check()
+        const refreshed = await getRuntimeTask(value.taskId, readSignal)
+        check(); accept(refreshed)
+      }
+    }
+    return task.value ?? completed
   }
   async function release() {
     check()
@@ -336,14 +350,25 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
       await waitForDirectImageJob(options.family, value.taskId, signal, { timeoutMs: 11 * 60_000, immediate: true,
         update: job => { check(); accept(decode(job)) } })
       // A result can be readable before the final receipt confirms settlement.
-      // Recheck only the accepted job. Never resubmit or infer success from the image.
-      if (value.kind === 'anima' && !settled.value && request.value?.taskId === value.taskId) {
+      // Recheck only the accepted job for every direct family. Never resubmit or infer success from the image.
+      if (!settled.value && request.value?.taskId === value.taskId) {
         const owned = request.value
-        const receipt = await apiClient.request<Record<string, unknown>>(jobPath(options.family, value.taskId),
-          { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 15_000 })
-        signal.throwIfAborted()
-        guard(owned)
-        accept(decode(imageJob(receipt, value.taskId), owned))
+        for (let attempt = 0; attempt < 6 && !settled.value; attempt++) {
+          if (attempt > 0) {
+            await new Promise<void>((resolve, reject) => {
+              const stop = () => { clearTimeout(timer); signal.removeEventListener('abort', stop); reject(signal.reason) }
+              const timer = setTimeout(() => { signal.removeEventListener('abort', stop); resolve() }, 250)
+              signal.addEventListener('abort', stop, { once: true })
+            })
+          }
+          const receipt = await apiClient.request<Record<string, unknown>>(jobPath(options.family, value.taskId),
+            { signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 15_000 })
+          signal.throwIfAborted()
+          guard(owned)
+          const next = decode(imageJob(receipt, value.taskId), owned)
+          accept(next)
+          if (next.status !== 'succeeded' || !next.resultAvailable) break
+        }
       }
       return task.value!
     },

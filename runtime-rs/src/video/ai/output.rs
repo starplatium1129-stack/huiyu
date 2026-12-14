@@ -1,9 +1,23 @@
 use super::*;
 pub(super) fn extract(text: &str) -> Value {
-    text.find('{')
-        .zip(text.rfind('}'))
+    let cleaned = crate::chat::strip_reasoning_tags(text);
+    let candidate = if let Some(fence_start) = cleaned.find("```") {
+        let rest = &cleaned[fence_start + 3..];
+        let body = rest.split_once('\n').map_or(rest, |(_, body)| body);
+        body.rfind("```").map_or(cleaned.as_str(), |end| body[..end].trim())
+    } else {
+        cleaned.as_str()
+    };
+    if let Ok(value) = serde_json::from_str::<Value>(candidate)
+        && value.is_object()
+    {
+        return value;
+    }
+    cleaned
+        .find('{')
+        .zip(cleaned.rfind('}'))
         .filter(|(start, end)| end > start)
-        .and_then(|(start, end)| serde_json::from_str(&text[start..=end]).ok())
+        .and_then(|(start, end)| serde_json::from_str(&cleaned[start..=end]).ok())
         .unwrap_or(Value::Null)
 }
 fn choice(value: &Value, allowed: &[&str], fallback: Value, trimmed: bool) -> Value {

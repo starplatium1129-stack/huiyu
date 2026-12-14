@@ -126,7 +126,10 @@ impl Service {
                 "{}|{}|{}|{}",
                 plan.input["modelId"].as_str().unwrap_or(""),
                 plan.input["prompt"].as_str().unwrap_or(""),
-                plan.input["negativePrompt"].as_str().unwrap_or(""),
+                plan.input["negative"]
+                    .as_str()
+                    .or_else(|| plan.input["negativePrompt"].as_str())
+                    .unwrap_or(""),
                 plan.input["cfg"].as_f64().is_some_and(|v| v > 1.0),
             )
         });
