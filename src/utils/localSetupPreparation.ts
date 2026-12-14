@@ -71,7 +71,7 @@ export function setupTransferPhase(operation: SetupOperation | null): string {
 export const setupOperationLabels: Record<SetupOperation['kind'], string> = {
   'prepare-native-engine': '准备原生绘图',
   'install-native-runtime': '准备绘图运行库',
-  'install-native-runner': '准备原生推理器与共享 CUDA',
+  'install-native-runner': '准备原生推理器与共享运行库',
   'download-native-model': '准备绘图模型',
   'download-native-resource': '准备辅助模型与资源',
   'prepare-inference-runtime': '准备离线运行环境',

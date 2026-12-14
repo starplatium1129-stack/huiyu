@@ -177,7 +177,7 @@
           :status-unconfirmed="!!setupError"
           @refresh="!setupLoading && refreshSetup()"
           @started="notice = ''; localError = ''"
-          @prepared="refreshSetup(true)"
+          @prepared="refreshSetup"
         />
 
         <VoiceRunnerRepair
@@ -190,7 +190,7 @@
           :status-unconfirmed="!!setupError"
           @refresh="!setupLoading && refreshSetup()"
           @started="notice = ''; localError = ''"
-          @installed="refreshSetup(true)"
+          @installed="refreshSetup"
         />
 
         <div class="voice-field">

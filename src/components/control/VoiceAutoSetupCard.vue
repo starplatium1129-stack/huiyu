@@ -16,7 +16,7 @@ const props = defineProps<{
   blocked: boolean
   statusUnconfirmed: boolean
 }>()
-const emit = defineEmits<{ started: []; prepared: []; refresh: [] }>()
+const emit = defineEmits<{ started: []; prepared: [operation: VoiceSetupOperation]; refresh: [] }>()
 
 const plan = shallowRef<VoiceSetupPlan | null>(null)
 const operation = shallowRef<VoiceSetupOperation | null>(null)
@@ -110,7 +110,7 @@ async function followOperation(initial: VoiceSetupOperation) {
     message.value = operation.value?.message || '原生语音已自动准备并启用。'
     error.value = ''
     activeOpId = ''
-    emit('prepared')
+    emit('prepared', initial)
     await loadPlan()
   } catch (cause) {
     if (disposed) return

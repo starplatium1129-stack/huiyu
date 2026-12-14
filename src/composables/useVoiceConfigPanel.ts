@@ -3,6 +3,7 @@ import { ApiClientError } from '@/api/client'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { controlApi } from '@/api/controlApi'
 import { voiceApi } from '@/api/voiceApi'
+import type { InferenceSetupOperation, VoiceSetupOperation } from '@/api/inferenceSetupApi'
 import { useOptionalControlContext } from '@/composables/useControlContext'
 import { cancelSystemSpeech, isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
@@ -97,7 +98,7 @@ export function useVoiceConfigPanel(options?: {
     if (value === 'gpt-sovits-native' || value === 'gpt-sovits' || value === 'voxcpm2') {
       localEngine.value = value
     }
-  }, { immediate: true })
+  }, { immediate: true, flush: 'sync' })
 
   // Initial checks and mode changes can finish while the user edits the API form.
   // Only a receipt for that exact edit may discard the draft (including a new key).
@@ -138,7 +139,7 @@ export function useVoiceConfigPanel(options?: {
   }
 
   let setupRead: AbortController | undefined
-  async function refreshSetup(afterRepair = false) {
+  async function refreshSetup(receipt?: InferenceSetupOperation | VoiceSetupOperation) {
     setupRead?.abort()
     const read = setupRead = new AbortController()
     const owner = runtimeResourceIdentity()
@@ -147,12 +148,21 @@ export function useVoiceConfigPanel(options?: {
     try {
       const data = await voiceApi.getSetupStatus({ signal: read.signal })
       if (read.signal.aborted || owner !== runtimeResourceIdentity()) return
+      if (receipt && receipt.workspacePath !== data.workspacePath) throw new Error('语音操作属于其他工作区，请切回原目录核对。')
       setupStatus.value = data
-      if (afterRepair) {
-        // A background installation must never reload an unsaved API key,
-        // switch the selected engine or write voice/profile settings.
+      if (receipt?.kind === 'install-native-runner') {
+        // A repair only installs runtime files. It must not change the selected
+        // engine, overwrite API drafts or claim that voice models are ready.
         const checks = data.checks
-        if (!checks.voxcpmNativeBin || !checks.sharedCudaRuntime) {
+        if (receipt.runnerId === 'onnx-runtime' || receipt.runnerId === 'gsv-native') {
+          if (!checks.gsvOrtRuntime || (receipt.runnerId === 'gsv-native' && !checks.gsvNativeBin)) {
+            setupError.value = '安装已结束，但未检测到所需的 GPT-SoVITS 原生组件。请核对工作区后重试。'
+          } else {
+            notice.value = checks.gsvNativeReady
+              ? '已核验 GPT-SoVITS 执行器、ONNX Runtime 和基础模型。声线和设置未改动，请试听确认。'
+              : '已核验 ONNX Runtime。请继续补齐下方列出的 GPT-SoVITS 组件。'
+          }
+        } else if (!checks.voxcpmNativeBin || !checks.sharedCudaRuntime) {
           setupError.value = '安装已结束，但复查仍未找到原生执行器或共享 CUDA。请核对工作区后重试。'
         } else {
           notice.value = checks.voxcpmMissingModelFiles?.length || !checks.voxcpmBaseModel || !checks.voxcpmAudioVaeSafetensors
@@ -165,15 +175,29 @@ export function useVoiceConfigPanel(options?: {
       engineKnown.value = true
       if (status) status.ttsEngine.value = data.engineId
       standaloneEngine.value = data.engineId
-      if (receiptMissing.value) {
+      if (receiptMissing.value || receipt?.kind === 'prepare-voice-engine') {
         receiptMissing.value = false
         localError.value = ''
         options?.onChanged?.()
       }
+      if (receipt?.kind === 'prepare-voice-engine') {
+        const checks = data.checks
+        const ready = receipt.voiceEngine === 'gpt-sovits-native' ? checks.gsvNativeReady
+          : checks.voxcpmNativeBin && checks.sharedCudaRuntime && checks.voxcpmBaseModel
+            && checks.voxcpmAudioVaeSafetensors && !checks.voxcpmMissingModelFiles?.length
+        if (receipt.voiceEngine !== data.engineId) {
+          setupError.value = '语音准备已结束，但当前使用的引擎与请求不一致，请刷新核对。'
+        } else if (!ready) {
+          setupError.value = '语音准备已结束，但运行环境仍有缺项，请检查下方提示。'
+        } else {
+          notice.value = '已核验并启用「' + ENGINE_LABELS[data.engineId] + '」，请在聊天中试听。'
+        }
+        return
+      }
       syncApiFields(data.ttsApi)
       initialSynced = true
     } catch (error) {
-      if (!read.signal.aborted) setupError.value = readError(error, afterRepair ? '安装结束，语音环境复查失败，请刷新' : '读取语音环境状态失败')
+      if (!read.signal.aborted) setupError.value = readError(error, receipt ? '安装结束，语音环境复查失败，请刷新' : '读取语音环境状态失败')
     } finally {
       if (setupRead === read) setupLoading.value = false
     }
