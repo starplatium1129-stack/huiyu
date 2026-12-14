@@ -1,7 +1,7 @@
 [
   {
     "name": "huiyu_setup",
-    "description": "仅限本机终端。默认 Anima/MOSS/PixAI/漫画化已免 Python 原生运行；setup_resource 预览或下载受管辅助模型与 LoRA，setup_local_python 仅在需可选 Python 扩展（如 regions/sketchControl）时检查或保存本机 CUDA Python。只有 yes=true 才会执行下载或保存。",
+    "description": "本机资源及可选 Python 设置，yes=true 才执行。",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -66,7 +66,7 @@
   },
   {
     "name": "huiyu_draw",
-    "description": "提交单图/多角色同框/换装/图生图/蒙版/MOSS布局绘图(draw)、配方预览(draw_preview)、批量出图(batch)、取消(cancel)或归档保存(save)。外部客户端提交前先用 huiyu_query(action=key) 取号并传入 batchKey，本机对话首次提交可省略 batchKey 自动编号，重试沿用原编号。",
+    "description": "绘图、预览、批量出图、取消与保存。提交前用 key 取号，重试沿用 batchKey。",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -81,7 +81,7 @@
         "outfitId": { "type": "string", "description": "同角色换装服装 ID。" },
         "prompt": { "type": "string", "description": "正向提示词；多角色同框时只写共同环境/光影/镜头，勿重复写每个人。" },
         "negative": { "type": "string" },
-        "modelId": { "type": "string", "description": "模型 ID；优先选 zeroPython=true 的免 Python 原生模型（精修默认 anima-miaomiao-v1.6-sdcpp，1 秒级快速试构图可选 anima-miaomiao-8step-v1.0-sdcpp，多人布局选 moss-miaomiao-base-v1.1-sdcpp，参考 models 返回）。" },
+        "modelId": { "type": "string", "description": "用 models 查询可用模型 ID。" },
         "width": { "type": "integer" },
         "height": { "type": "integer" },
         "steps": { "type": "integer", "minimum": 1, "maximum": 60, "description": "采样步数（自定义 prompt/cast 可覆盖）。" },
@@ -131,7 +131,7 @@
   },
   {
     "name": "huiyu_vision",
-    "description": "独立图像放大(upscale，Remacri纯像素/UltraSharp重绘)与远程图像反推(interrogate_status/interrogate，支持 PixAI 标签、视觉描述与 MOSS 构图布局)。",
+    "description": "图片放大与反推，支持标签、描述及布局。",
     "inputSchema": {
       "type": "object",
       "properties": {

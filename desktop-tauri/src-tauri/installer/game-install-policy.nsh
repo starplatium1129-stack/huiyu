@@ -27,7 +27,9 @@ Var GamePreviousInstallDirectory
     !insertmacro GameTrackFile "${installRoot}\${MAINBINARYNAME}.exe"
     !insertmacro GameTrackFile "${installRoot}\ai-cg-studio-desktop.exe"
     !insertmacro GameTrackFile "${installRoot}\Engine\huiyu-runtime.exe"
+    ; Upgrade only. ResourceCleanup removes inventory-matched legacy files.
     !insertmacro GameTrackFile "${installRoot}\Engine\Node\node.exe"
+    !insertmacro GameTrackFile "${installRoot}\Tools\CLI\cli.mjs"
     !insertmacro GameTrackFile "${installRoot}\Bin\huiyu-cli.exe"
     !insertmacro GameTrackFile "${installRoot}\Bin\huiyu-mcp.exe"
     !insertmacro GameTrackFile "${installRoot}\Bin\cli-anything-huiyu.exe"

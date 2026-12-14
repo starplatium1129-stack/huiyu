@@ -6,18 +6,12 @@ import type { EngineId } from '../../types/engine-manifest.mts' with { 'resoluti
 
 const require = createRequire(new URL('../../package.json', import.meta.url))
 const { engineManifest, engineParameters, engineSpec } = require('./types/engine-manifest.mts') as typeof import('../../types/engine-manifest.mts', { with: { 'resolution-mode': 'import' } })
-type Property = { description?: string; minimum?: number; maximum?: number }
+type Property = { enum?: string[]; description?: string; minimum?: number; maximum?: number }
 type ToolSchema = { name: string; inputSchema: { properties: Record<string, Property>; required: string[] } }
-const { describeMcpEngineParameters, imageParameterHelp, videoParameterHelp } = require('./tools/cli-anything-huiyu/engines.mjs') as {
-  describeMcpEngineParameters: (tool: ToolSchema) => ToolSchema
-  imageParameterHelp: string
-  videoParameterHelp: string
-}
-const { DRAWING_FAMILIES, FAMILY_ROUTES, FAMILY_TO_ROUTE } = require('./tools/cli-anything-huiyu/muse.mjs') as {
-  DRAWING_FAMILIES: string[]
-  FAMILY_ROUTES: string[]
-  FAMILY_TO_ROUTE: Map<string, string>
-}
+const imageEngines = Object.values(engineManifest.engines).filter(e => e.kind === 'image')
+const DRAWING_FAMILIES = imageEngines.map(e => e.id)
+const FAMILY_ROUTES = imageEngines.map(e => e.route)
+const FAMILY_TO_ROUTE = new Map(imageEngines.flatMap(e => [e.id, ...e.aliases].map(id => [id, e.route] as const)))
 
 type ModelRow = {
   id: string
@@ -96,12 +90,13 @@ test('CLI and MCP describe the same bounds without widening or rejecting old req
   const schemas = load<ToolSchema[]>('tools/cli-anything-huiyu/mcp-tools.json')
   const draw = schemas.find(t => t.name === 'huiyu_draw')!
   const media = schemas.find(t => t.name === 'huiyu_media')!
-  const augmented = describeMcpEngineParameters(draw)
-  assert.match(augmented.inputSchema.properties.steps.description ?? "", /1–60.+1–100/)
-  assert.equal(augmented.inputSchema.properties.steps.minimum, engineParameters.anima.steps.min)
-  assert.equal(augmented.inputSchema.properties.steps.maximum, engineParameters.anima.steps.max)
-  assert.deepEqual(augmented.inputSchema.required, draw.inputSchema.required)
-  assert.equal(describeMcpEngineParameters(media).inputSchema.properties.duration.description, videoParameterHelp)
-  assert.match(imageParameterHelp, /固定采样/)
+  const steps = draw.inputSchema.properties.steps
+  assert.equal(steps.minimum, engineParameters.anima.steps.min)
+  assert.equal(steps.maximum, engineParameters.anima.steps.max)
+  assert.deepEqual(draw.inputSchema.required, ['action'])
+  assert.ok(media.inputSchema.properties.duration)
+  const legacy = load<{ function: { parameters: { properties: { action: { enum: string[] } } } } }>('tools/cli-anything-huiyu/tool.json')
+  const common = schemas.filter(t => t.name !== 'huiyu_setup').flatMap(t => t.inputSchema.properties.action.enum ?? [])
+  assert.deepEqual(new Set(common), new Set(legacy.function.parameters.properties.action.enum))
   assert.deepEqual(engineManifest.parameterMapping.lastFrame, { cli: 'last-frame', mcp: 'lastFrame' })
 })

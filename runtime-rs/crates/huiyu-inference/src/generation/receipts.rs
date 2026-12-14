@@ -20,12 +20,7 @@ pub struct Intent {
     owner: String,
     family: String,
 }
-pub fn valid_request_key(key: &str) -> bool {
-    (1..=160).contains(&key.len())
-        && key
-            .bytes()
-            .all(|c| c.is_ascii_alphanumeric() || b"_-".contains(&c))
-}
+pub use huiyu_core::request_key::valid_request_key;
 pub enum Acceptance<'a> {
     Existing(Receipt),
     New(PendingAcceptance<'a>),

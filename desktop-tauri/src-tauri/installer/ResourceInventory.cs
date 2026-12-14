@@ -171,15 +171,12 @@ namespace Huiyu.Installer {
           Ordinary(file);
           // Keep existing agent configurations working without creating a
           // legacy gateway tree on new installations. Only migrate known bytes.
-          if (group.Key == OldCli + "cli.mjs" || group.Key == OldCli + "cli-anything-huiyu.exe") {
+          if (group.Key == OldCli + "cli-anything-huiyu.exe") {
             string tmp = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try {
-              if (group.Key.EndsWith(".mjs")) File.WriteAllText(tmp, "import '../../../Tools/CLI/cli.mjs'\n");
-              else {
-                string launcher = Target(root, "Bin/cli-anything-huiyu.exe");
-                if (!SameFile(launcher, current.files.Where(f => f.path == "Bin/cli-anything-huiyu.exe"))) throw new IOException("命令行启动器校验失败。");
-                File.Copy(launcher, tmp);
-              }
+              string launcher = Target(root, "Bin/cli-anything-huiyu.exe");
+              if (!SameFile(launcher, current.files.Where(f => f.path == "Bin/cli-anything-huiyu.exe"))) throw new IOException("命令行程序校验失败。");
+              File.Copy(launcher, tmp);
               File.Replace(tmp, file, null);
             } finally { if (File.Exists(tmp)) File.Delete(tmp); }
             continue;

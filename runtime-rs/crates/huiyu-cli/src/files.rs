@@ -18,7 +18,7 @@ use tokio_util::sync::CancellationToken;
 const PNG: &[u8; 8] = b"\x89PNG\r\n\x1a\n";
 const MAX_IMAGE: i64 = 32 * 1024 * 1024;
 
-pub(super) async fn with_batch_preview(
+pub async fn with_batch_preview(
     client: &Client<'_>,
     mut receipt: Value,
     key: &str,
@@ -36,7 +36,7 @@ pub(super) async fn with_batch_preview(
     receipt
 }
 
-fn valid_hash(s: &str) -> bool {
+pub fn valid_hash(s: &str) -> bool {
     s.len() == 64
         && s.bytes()
             .all(|b| b.is_ascii_digit() || matches!(b, b'a'..=b'f'))
@@ -69,7 +69,7 @@ fn existing_error(path: &Path) -> Failure {
         format!("目标文件已存在且内容不同：{}", path.display()),
     )
 }
-fn image_mismatch() -> Failure {
+pub fn image_mismatch() -> Failure {
     Failure::new(
         "RESULT_INTEGRITY_MISMATCH",
         "原图与回执不一致，请重新查询任务后取图。",
@@ -83,14 +83,48 @@ fn voice_mismatch() -> Failure {
 }
 
 /// Retain the directory handle through publication. On Windows its sharing mode prevents renames.
-struct Output {
+pub struct Output {
     directory: File,
-    path: PathBuf,
+    pub path: PathBuf,
 }
 
 impl Output {
     fn open(root: &Path, filename: String) -> Result<Self> {
-        let dir = file_paths::absolute(&root.join("agent-drawings")).map_err(output_error)?;
+        Self::at(&root.join("agent-drawings").join(filename))
+    }
+
+    pub fn at(path: &Path) -> Result<Self> {
+        let path = file_paths::absolute(path).map_err(output_error)?;
+        let filename = path.file_name().ok_or("输出路径需要文件名")?;
+        let dir = path.parent().ok_or("缺少输出目录")?.to_path_buf();
+        // Windows TEMP may contain a DOS short name. Expand only existing
+        // aliases after rejecting reparse points, then run the usual checks.
+        #[cfg(windows)]
+        let dir = if dir.to_string_lossy().contains('~') {
+            use std::os::windows::fs::MetadataExt;
+            let mut expanded = PathBuf::new();
+            for part in dir.components() {
+                expanded.push(part);
+                if !matches!(part, std::path::Component::Normal(_)) {
+                    continue;
+                }
+                match std::fs::symlink_metadata(&expanded) {
+                    Ok(m) if m.file_attributes() & 0x400 != 0 => {
+                        return Err(output_error("拒绝重解析点"));
+                    }
+                    Ok(_) if part.as_os_str().to_string_lossy().contains('~') => {
+                        expanded =
+                            file_paths::absolute(&expanded.canonicalize().map_err(output_error)?)
+                                .map_err(output_error)?;
+                    }
+                    Err(e) if e.kind() != io::ErrorKind::NotFound => return Err(output_error(e)),
+                    _ => {}
+                }
+            }
+            expanded
+        } else {
+            dir
+        };
         checked::ensure(&dir).map_err(output_error)?;
         let mut options = OpenOptions::new();
         options.read(true);
@@ -135,21 +169,24 @@ impl Output {
         self.path.parent().unwrap().into()
     }
 
-    fn existing_png(&self, size: usize, digest: &str) -> Result<bool> {
+    pub fn existing(&self, size: usize, digest: &str, png: bool) -> Result<bool> {
         self.check_parent()?;
         let matches = checked::with_file(&self.path, true, |file, meta| {
-            if meta.len() != size as u64 {
+            if meta.len() != size as u64 || (png && size < 8) {
                 return Ok(false);
             }
-            let mut signature = [0; 8];
+            let mut signature = vec![0; if png { 8 } else { 0 }];
             file.read_exact(&mut signature)?;
-            if &signature != PNG {
+            if png && signature != PNG {
                 return Ok(false);
             }
             let mut sha = Sha256::new();
-            sha.update(signature);
-            let n = io::copy(&mut file.take(size as u64 - 8 + 1), &mut sha)?;
-            Ok(n == size as u64 - 8 && hex::encode(sha.finalize()) == digest)
+            sha.update(&signature);
+            let n = io::copy(
+                &mut file.take(size as u64 - signature.len() as u64 + 1),
+                &mut sha,
+            )?;
+            Ok(n == size as u64 - signature.len() as u64 && hex::encode(sha.finalize()) == digest)
         })
         .map_err(|_| existing_error(&self.path))?;
         match matches {
@@ -158,37 +195,57 @@ impl Output {
         }
     }
 
-    fn publish(
+    /// The no-clobber path uses tempfile's native MoveFileExW publication on Windows.
+    pub fn publish(
         &self,
         bytes: &[u8],
         hash: &str,
-        image: bool,
+        no_clobber: bool,
         cancel: &CancellationToken,
     ) -> Result<()> {
-        self.check_parent()?;
-        let dir = self.working_dir();
-        let mut pending = tempfile::Builder::new()
-            .prefix(".huiyu-")
-            .suffix(".tmp")
-            .rand_bytes(16)
-            .tempfile_in(&dir)
-            .map_err(output_error)?;
+        let mut pending = self.pending()?;
         for chunk in bytes.chunks(256 * 1024) {
             if cancel.is_cancelled() {
                 return Err(output_error("归档已取消"));
             }
             pending.write_all(chunk).map_err(output_error)?;
         }
+        self.finish(
+            pending,
+            bytes.len(),
+            hash,
+            no_clobber,
+            no_clobber && bytes.starts_with(PNG),
+            cancel,
+        )
+    }
+    pub fn pending(&self) -> Result<tempfile::NamedTempFile> {
+        self.check_parent()?;
+        let dir = self.working_dir();
+        tempfile::Builder::new()
+            .prefix(".huiyu-")
+            .suffix(".tmp")
+            .rand_bytes(16)
+            .tempfile_in(&dir)
+            .map_err(output_error)
+    }
+    pub fn finish(
+        &self,
+        mut pending: tempfile::NamedTempFile,
+        size: usize,
+        hash: &str,
+        no_clobber: bool,
+        png: bool,
+        cancel: &CancellationToken,
+    ) -> Result<()> {
+        let dir = self.working_dir();
         pending.as_file().sync_all().map_err(output_error)?;
         pending.as_file_mut().rewind().map_err(output_error)?;
         let mut sha = Sha256::new();
-        let written = io::copy(
-            &mut pending.as_file_mut().take(bytes.len() as u64 + 1),
-            &mut sha,
-        )
-        .map_err(output_error)?;
-        if written != bytes.len() as u64 || hex::encode(sha.finalize()) != hash {
-            return Err(if image {
+        let written = io::copy(&mut pending.as_file_mut().take(size as u64 + 1), &mut sha)
+            .map_err(output_error)?;
+        if written != size as u64 || hex::encode(sha.finalize()) != hash {
+            return Err(if no_clobber {
                 image_mismatch()
             } else {
                 voice_mismatch()
@@ -208,12 +265,12 @@ impl Output {
             return Err(output_error("归档已取消"));
         }
         let target = dir.join(self.path.file_name().unwrap());
-        if image {
+        if no_clobber {
             match pending.persist_noclobber(target) {
                 Ok(_) => {}
                 Err(e)
                     if e.error.kind() == io::ErrorKind::AlreadyExists
-                        && self.existing_png(bytes.len(), hash)? => {}
+                        && self.existing(size, hash, png)? => {}
                 Err(e) => return Err(output_error(e.error)),
             }
         } else {
@@ -223,54 +280,20 @@ impl Output {
     }
 }
 
-pub(super) async fn save_image(
+pub async fn save_image(
     client: &Client<'_>,
     root: &Path,
     key: &str,
     item: usize,
     row: &Value,
 ) -> Result<Value> {
-    if row["resultAvailable"] != true {
-        let status = row["status"].as_str().unwrap_or("undefined");
-        let mut e = Failure::new(
-            row["code"]
-                .as_str()
-                .filter(|s| !s.is_empty())
-                .unwrap_or("RESULT_UNAVAILABLE"),
-            row["error"]
-                .as_str()
-                .filter(|s| !s.is_empty())
-                .map(str::to_owned)
-                .unwrap_or_else(|| format!("原图还不可用，任务状态为 {status}。")),
-        );
-        if let Some(v) = row.get("deliveryStatus") {
-            e.fields.insert("deliveryStatus".into(), v.clone());
-        }
-        return Err(e);
-    }
-    let invalid = || {
-        Failure::new(
-            "RESULT_RECEIPT_INVALID",
-            "原图回执的地址、大小或 SHA-256 无效。",
-        )
-    };
-    let url = row["resultUrl"]
-        .as_str()
-        .filter(|s| result_url(s))
-        .ok_or_else(invalid)?;
-    let size = safe_integer(&row["resultBytes"])
-        .filter(|s| (8..=MAX_IMAGE).contains(s))
-        .ok_or_else(invalid)? as usize;
-    let hash = row["resultSha256"]
-        .as_str()
-        .filter(|s| valid_hash(s))
-        .ok_or_else(invalid)?;
+    let (url, size, hash) = image_meta(row)?;
     let name = format!("huiyu-{key}-{item}.png");
     let root = root.to_path_buf();
     let digest = hash.to_owned();
     let (output, exists) = tokio::task::spawn_blocking(move || {
         let out = Output::open(&root, name)?;
-        let found = out.existing_png(size, &digest)?;
+        let found = out.existing(size, &digest, true)?;
         Ok::<_, Failure>((out, found))
     })
     .await
@@ -318,7 +341,7 @@ pub(super) async fn save_image(
     Ok(receipt)
 }
 
-pub(super) async fn save_voice(
+pub async fn save_voice(
     root: &Path,
     key: &str,
     wav: bool,
@@ -375,4 +398,43 @@ pub(super) async fn save_voice(
     receipt["path"] = json!(path);
     receipt["verified"] = true.into();
     Ok(receipt)
+}
+
+pub fn image_meta(row: &Value) -> Result<(&str, usize, &str)> {
+    if row["resultAvailable"] != true {
+        let status = row["status"].as_str().unwrap_or("undefined");
+        let mut e = Failure::new(
+            row["code"]
+                .as_str()
+                .filter(|s| !s.is_empty())
+                .unwrap_or("RESULT_UNAVAILABLE"),
+            row["error"]
+                .as_str()
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned)
+                .unwrap_or_else(|| format!("原图还不可用，任务状态为 {status}。")),
+        );
+        if let Some(v) = row.get("deliveryStatus") {
+            e.fields.insert("deliveryStatus".into(), v.clone());
+        }
+        return Err(e);
+    }
+    let invalid = || {
+        Failure::new(
+            "RESULT_RECEIPT_INVALID",
+            "原图回执的地址、大小或 SHA-256 无效。",
+        )
+    };
+    let url = row["resultUrl"]
+        .as_str()
+        .filter(|s| result_url(s))
+        .ok_or_else(invalid)?;
+    let size = safe_integer(&row["resultBytes"])
+        .filter(|s| (8..=MAX_IMAGE).contains(s))
+        .ok_or_else(invalid)? as usize;
+    let hash = row["resultSha256"]
+        .as_str()
+        .filter(|s| valid_hash(s))
+        .ok_or_else(invalid)?;
+    Ok((url, size, hash))
 }

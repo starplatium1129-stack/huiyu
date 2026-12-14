@@ -7,6 +7,14 @@ use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, utf8_percent_encode};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 
+pub fn valid_project_id(id: &str) -> bool {
+    !id.trim().is_empty()
+        && id.chars().count() <= 160
+        && !id.chars().any(char::is_control)
+        && !id.contains(['/', '\\'])
+        && !id.contains("..")
+}
+
 type Query = BTreeMap<String, String>;
 const COMPONENT: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'-')
@@ -18,7 +26,7 @@ const COMPONENT: &AsciiSet = &NON_ALPHANUMERIC
     .remove(39)
     .remove(b'(')
     .remove(b')');
-pub(super) fn segment(s: &str) -> String {
+pub fn segment(s: &str) -> String {
     utf8_percent_encode(s, COMPONENT).to_string()
 }
 
@@ -32,7 +40,7 @@ fn path(route: &str, params: &Query) -> String {
     format!("{route}?{query}")
 }
 
-pub(super) async fn dispatch(client: &Client<'_>, call: Call<'_>) -> Result<Value> {
+pub async fn dispatch(client: &Client<'_>, call: Call<'_>) -> Result<Value> {
     match call.action {
         "health" => client.get("/api/muse/health").await,
         "queue" => {
@@ -50,9 +58,7 @@ pub(super) async fn dispatch(client: &Client<'_>, call: Call<'_>) -> Result<Valu
                 q.insert(name, text.into());
             }
             // This in-memory server always registers the options route in the shared Muse router.
-            let receipt = client
-                .get(&path(super::super::muse::companion::OPTIONS_PATH, &q))
-                .await?;
+            let receipt = client.get(&path("/api/muse/options", &q)).await?;
             if !receipt["models"].is_array() {
                 return Err(Failure::invalid_response("模型接口缺少模型列表。"));
             }
@@ -108,7 +114,7 @@ pub(super) async fn dispatch(client: &Client<'_>, call: Call<'_>) -> Result<Valu
                 }
                 "cards"
             } else {
-                if !super::super::ops::studio::valid_project_id(id) {
+                if !valid_project_id(id) {
                     return Err("工作室项目 ID 无效。".into());
                 }
                 "projects"
@@ -167,7 +173,7 @@ fn history_or_catalog_params(call: &Call<'_>) -> Result<Query> {
     Ok(q)
 }
 
-pub(super) fn check_history_params(call: &Call<'_>) -> Result<()> {
+pub fn check_history_params(call: &Call<'_>) -> Result<()> {
     history_or_catalog_params(call).map(|_| ())
 }
 
@@ -249,7 +255,7 @@ fn copy_fields(source: &Value, target: &mut Value, fields: &[&str]) {
     }
 }
 
-pub(super) fn errors(receipt: &Value, batch: Option<&str>, agent: Option<&str>) -> Result<Value> {
+pub fn errors(receipt: &Value, batch: Option<&str>, agent: Option<&str>) -> Result<Value> {
     let rows = receipt["items"]
         .as_array()
         .ok_or_else(|| Failure::invalid_response("回执缺少任务列表。"))?;

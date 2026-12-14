@@ -1529,6 +1529,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "huiyu-cli"
+version = "1.2.0"
+dependencies = [
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "futures-util",
+ "hex",
+ "huiyu-catalog",
+ "huiyu-core",
+ "libc",
+ "percent-encoding",
+ "regex",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "url",
+ "uuid",
+]
+
+[[package]]
 name = "huiyu-contracts"
 version = "0.1.0"
 dependencies = [
@@ -1676,6 +1701,7 @@ dependencies = [
  "huiyu-catalog",
  "huiyu-channels",
  "huiyu-chat",
+ "huiyu-cli",
  "huiyu-core",
  "huiyu-inference",
  "huiyu-media",

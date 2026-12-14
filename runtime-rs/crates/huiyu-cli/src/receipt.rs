@@ -6,11 +6,12 @@ static LEGACY_FIELD: LazyLock<regex::Regex> = LazyLock::new(|| {
     regex::Regex::new(r#"(?i)unknown field [`'"](?:cast|formation|castFormation|interaction|outfitPrompt|bbox)[`'"]"#).unwrap()
 });
 
-pub(super) type Result<T> = std::result::Result<T, Failure>;
+pub type Result<T> = std::result::Result<T, Failure>;
 
-pub(super) struct Failure {
-    code: String,
-    message: String,
+#[derive(Debug)]
+pub struct Failure {
+    pub code: String,
+    pub message: String,
     pub status: Option<StatusCode>,
     pub fields: Map<String, Value>,
 }
@@ -117,7 +118,7 @@ fn chat_len(v: &Value) -> usize {
     huiyu_core::canonical::stringify(v).encode_utf16().count()
 }
 
-pub(super) fn attach_preview(receipt: &mut Value, preview: Result<Value>) {
+pub fn attach_preview(receipt: &mut Value, preview: Result<Value>) {
     receipt["preview"] = match preview {
         Ok(mut value) => {
             value["available"] = true.into();
@@ -127,7 +128,7 @@ pub(super) fn attach_preview(receipt: &mut Value, preview: Result<Value>) {
     };
 }
 
-pub(super) fn chat_receipt(mut value: Value) -> Value {
+pub fn chat_receipt(mut value: Value) -> Value {
     // Strip image bytes even for tiny previews, before measuring the text budget.
     if value["mimeType"]
         .as_str()

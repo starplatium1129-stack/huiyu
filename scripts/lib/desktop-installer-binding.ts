@@ -42,8 +42,8 @@ const RESOURCE_PREFIX = 'desktop-tauri/src-tauri/resources/';
 const LEGACY_REQUIRED = ['ai-cg-studio-desktop.exe', 'gateway/huiyu-runtime.exe', 'gateway/native/libvips-42.dll'];
 export const REQUIRED = ['Huiyu.exe', 'Engine/huiyu-runtime.exe', 'Engine/native/libvips-42.dll',
   'System/Installer/ResourceCleanup.exe', 'System/Manifests/bundled-resource-inventory.json',
-  'Bin/huiyu-cli.exe', 'Bin/huiyu-mcp.exe', 'Bin/cli-anything-huiyu.exe', 'Engine/Node/node.exe',
-  'Tools/CLI/cli.mjs', 'Tools/CLI/mcp.mjs', 'Tools/CLI/mcp-tools.json'];
+  'Bin/huiyu-cli.exe', 'Bin/huiyu-mcp.exe', 'Bin/cli-anything-huiyu.exe', 'Tools/CLI/engine-manifest.json',
+  'Tools/CLI/tool.json', 'Tools/CLI/mcp-tools.json'];
 const catalogSeeds = [CATALOG_PACK, LEGACY_CATALOG_MANIFEST].map(name => 'Resources/' + name);
 export function hasBoundCatalogSeed(paths: ReadonlySet<string>) {
   return catalogSeeds.some(file => paths.has(file));

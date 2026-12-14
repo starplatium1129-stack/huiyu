@@ -72,77 +72,33 @@ function copyDir(src: string, dest: string, include: (file: string, entry: fs.Di
     else throw Error(`Staging input is not a regular file: ${from}`);
   }
 }
-const launcherFlags = ['--edition=2024', '-C', 'opt-level=s', '-C', 'strip=symbols'];
-
-function compileLauncher(root: string, launcher: string, executable: string, env: NodeJS.ProcessEnv) {
-  execFileSync('rustc', [...launcherFlags, launcher, '-o', executable],
-    { cwd: root, env, windowsHide: true, stdio: 'inherit' });
-  fs.rmSync(executable.replace(/\.exe$/, '.pdb'), { force: true });
-}
-
-function cachedLauncher(root: string, launcher: string, env: NodeJS.ProcessEnv) {
-  const compiler = execFileSync('rustc', ['-vV'], { cwd: root, env, windowsHide: true, encoding: 'utf8' });
-  const source = safe.fileEntry(root, 'tools/cli-anything-huiyu/launcher.rs');
-  if (source.status !== 'file') throw Error('Cannot bind CLI launcher source: ' + source.message);
-  const key = safe.sha256(JSON.stringify({ source: source.sha256, compiler, launcherFlags }));
-  const cache = 'runtime/desktop-build-cache/cli-anything-huiyu';
-  const executable = cache + '/' + key + '.exe', receipt = cache + '/' + key + '.json';
-  try {
-    const expected = safe.readJson(root, receipt).value, binary = safe.fileEntry(root, executable);
-    if (expected.key === key && binary.status === 'file' && binary.sha256 === expected.sha256 && binary.bytes === expected.bytes) {
-      return safe.resolveSafe(root, executable);
-    }
-  } catch (error) {
-    // A partial or stale cache is rebuildable. Unsafe paths still fail the
-    // path checks before any new file is created or replaced below.
-    void error;
-  }
-  const directory = safe.resolveSafe(root, cache, true);
-  fs.mkdirSync(directory, { recursive: true });
-  const scratch = fs.mkdtempSync(path.join(directory, 'build-'));
-  const binaryPath = path.join(scratch, 'cli-anything-huiyu.exe');
-  const receiptPath = path.join(scratch, 'receipt.json');
-  try {
-    compileLauncher(root, launcher, binaryPath, env);
-    const result = safe.fileEntry(scratch, 'cli-anything-huiyu.exe');
-    const after = safe.fileEntry(root, source.path);
-    if (result.status !== 'file' || after.status !== 'file' || after.sha256 !== source.sha256) throw Error('CLI launcher changed during compilation');
-    fs.writeFileSync(receiptPath, JSON.stringify({ key, sha256: result.sha256, bytes: result.bytes }), { flag: 'wx' });
-    fs.renameSync(binaryPath, safe.resolveSafe(root, executable, true));
-    fs.renameSync(receiptPath, safe.resolveSafe(root, receipt, true));
-    return safe.resolveSafe(root, executable);
-  } finally {
-    fs.rmSync(safe.resolveSafe(root, path.relative(root, scratch)), { recursive: true, force: true });
-  }
-}
-
 function stageDesktopCli(root: string, destination: string, io = directIO) {
-  const source = safe.resolveSafe(root, 'tools/cli-anything-huiyu');
+  const cwd = path.join(root, 'runtime-rs');
+  const env = desktopBuildEnvironment(root);
+  env.CARGO_TARGET_DIR = path.join(cwd, 'target');
+  execFileSync('cargo', ['build', '--locked', '--release', '-p', 'huiyu-cli', '--bin', 'huiyu-cli'],
+    { cwd, env, windowsHide: true, stdio: 'inherit' });
+  const binary = safe.resolveSafe(root, 'runtime-rs/target/release/huiyu-cli.exe');
+  const bin = path.join(destination, 'Bin');
+  io.directory(bin);
+  for (const name of ['huiyu-cli.exe', 'huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(binary, path.join(bin, name));
   const target = path.join(destination, 'Tools/CLI');
   io.directory(target);
-  const pkg = safe.readJson(root, 'tools/cli-anything-huiyu/package.json').value as { files?: unknown };
-  const pkgFiles = Array.isArray(pkg?.files) ? pkg.files.filter((f): f is string => typeof f === 'string') : [];
-  for (const name of [...new Set([...pkgFiles, 'package.json', 'LICENSE'])]) {
-    io.copy(safe.resolveSafe(source, name), path.join(target, name));
+  for (const name of ['LICENSE', 'tool.json', 'mcp-tools.json', 'engine-manifest.json']) {
+    io.copy(safe.resolveSafe(root, 'tools/cli-anything-huiyu/' + name), path.join(target, name));
   }
-  const launcher = safe.resolveSafe(source, 'launcher.rs');
-  const env = desktopBuildEnvironment(root);
-  const binary = cachedLauncher(root, launcher, env);
-  const bin = path.join(destination, 'Bin'), node = path.join(destination, 'Engine/Node');
-  io.directory(bin);
-  io.directory(node);
-  for (const name of ['huiyu-cli.exe', 'huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(binary, path.join(bin, name));
-  io.copy(safe.resolveSafe(root, 'node_modules/node-win-x64/bin/node.exe'), path.join(node, 'node.exe'));
-  io.copy(safe.resolveSafe(root, 'tools/qq/Node-LICENSE.txt'), path.join(node, 'Node-LICENSE.txt'));
 }
-// Exercise Node and the actual stdio entry point. --version is handled
-// entirely by the Rust launcher, so it cannot detect a missing runtime.
-function verifyDesktopCli(stage: string) {
+export function verifyDesktopCli(stage: string) {
   const env = { ...process.env };
   for (const key of Object.keys(env)) if (/^(?:HUIYU_CLI_|NODE_|MUSE_TOKEN)/i.test(key)) delete env[key];
   const run = (name: string, args: string[], input = '') => execFileSync(path.join(stage, 'Bin', name), args,
     { input, env, windowsHide: true, timeout: 15000, encoding: 'utf8', stdio: 'pipe' });
+  if (fs.existsSync(path.join(stage, 'Engine/Node/node.exe')) ||
+    fs.readdirSync(path.join(stage, 'Tools/CLI')).some(name => /\.mjs$/i.test(name))) throw Error('Legacy CLI runtime staged');
+  if (!JSON.parse(run('cli-anything-huiyu.exe', ['key'])).requestKey) throw Error('CLI alias failed');
   const help = JSON.parse(run('huiyu-cli.exe', ['--json', 'help', 'mcp']));
+  const draw = JSON.parse(run('huiyu-cli.exe', ['help', 'draw'])).commands.draw;
+  const video = JSON.parse(run('huiyu-cli.exe', ['help', 'video'])).commands.video;
   const config = JSON.parse(run('huiyu-cli.exe', ['--json', 'mcp-config']));
   if (!help.commands?.mcp || config.mcpServers?.huiyu?.command !== path.join(stage, 'Bin/huiyu-mcp.exe')) throw Error('CLI staging check failed');
   const messages = [
@@ -154,6 +110,13 @@ function verifyDesktopCli(stage: string) {
   const input = messages.map(message => JSON.stringify({ jsonrpc: '2.0', ...message }) + '\n').join('');
   const replies = run('huiyu-mcp.exe', [], input).trim().split(/\r?\n/).map(line => JSON.parse(line));
   const result = (id: number) => replies.find(reply => reply.id === id)?.result;
+  const properties = (name: string) => result(2)?.tools?.find((tool: { name: string }) => tool.name === name)?.inputSchema.properties;
+  const bounds = properties('huiyu_draw')?.steps?.description;
+  if (!/1–60.+1–100.+固定采样/.test(bounds) || !draw.about.includes(bounds) ||
+    !video.about.includes(properties('huiyu_media')?.duration?.description) ||
+    !properties('huiyu_query')?.action.enum.includes('wait') || !properties('huiyu_vision')?.action.enum.includes('upload')) {
+    throw Error('CLI/MCP parameter mismatch');
+  }
   if (!result(1)?.serverInfo || !result(2)?.tools?.some((tool: { name: string }) => tool.name === 'huiyu_query')
     || !result(3)?.structuredContent?.requestKey || result(3).isError) throw Error('MCP staging check failed');
 }
@@ -221,6 +184,8 @@ function stageQqSdk(root: string, gateway: string, io = directIO) {
   const wsModule = path.dirname(resolveSdkDep.resolve('ws/package.json'));
   const wsTarget = path.join(modules, 'ws');
   io.directory(qq);
+  io.copy(safe.resolveSafe(root, 'node_modules/node-win-x64/bin/node.exe'), path.join(qq, 'node.exe'));
+  io.copy(safe.resolveSafe(root, 'tools/qq/Node-LICENSE.txt'), path.join(qq, 'Node-LICENSE.txt'));
   io.copy(safe.resolveSafe(root, 'scripts/maintenance/qq-sdk-worker.mjs'), path.join(qq, 'sdk-worker.mjs'));
   copyDir(path.join(sdkModule, 'dist'), path.join(sdkTarget, 'dist'), file => fs.statSync(file).isDirectory() || file.endsWith('.js'), io);
   copyDir(path.join(wsModule, 'lib'), path.join(wsTarget, 'lib'), undefined, io);

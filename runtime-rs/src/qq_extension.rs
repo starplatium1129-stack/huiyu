@@ -146,19 +146,14 @@ impl Manifest {
 
 fn bundled(app: &Path, manifest: Option<&Manifest>) -> Option<(PathBuf, PathBuf)> {
     let extensions = huiyu_core::config::extension_root(app);
-    let node = if extensions == app {
-        app.join(NODE)
-    } else {
-        extensions.parent()?.join("Engine/Node/node.exe")
-    };
+    let node = extensions.join(NODE);
     let worker = extensions.join(WORKER);
-    if !node.is_file() { return None; }
-    if worker.is_file() { return Some((node, worker)); }
+    if node.is_file() && worker.is_file() { return Some((node, worker)); }
     // A pre-split installation may already own a complete SDK. Verify only
     // its subtree (gateway also holds compatibility shims and user files).
     let legacy = extensions.parent()?.join("gateway");
     (extensions != app && manifest?.verified_tree(&legacy, &legacy.join("qq-sdk")))
-        .then(|| (node, legacy.join(WORKER)))
+        .then(|| (legacy.join(NODE), legacy.join(WORKER)))
 }
 
 /// Resolve `(node.exe, sdk-worker.mjs)` for packaged desktop installs.
@@ -263,9 +258,7 @@ mod tests {
         assert_eq!(view(&app, &workspace).unwrap()["state"], "ready");
 
         let resources = app.join("Resources");
-        let node = app.join("Engine/Node/node.exe");
-        fs::create_dir_all(node.parent().unwrap()).unwrap();
-        fs::write(&node, node_bytes).unwrap();
+        fs::create_dir_all(app.join("Engine")).unwrap();
         fs::write(app.join("Engine/huiyu-runtime.exe"), b"").unwrap();
         fs::create_dir(app.join("Extensions")).unwrap();
         fs::write(app.join("Extensions").join(MANIFEST), manifest.to_string()).unwrap();
@@ -273,6 +266,6 @@ mod tests {
         fs::rename(&extension, &legacy).unwrap();
         assert!(resolve(&resources, &workspace).is_none());
         fs::write(legacy.join(WORKER), worker_bytes).unwrap();
-        assert_eq!(resolve(&resources, &workspace), Some((node, legacy.join(WORKER))));
+        assert_eq!(resolve(&resources, &workspace), Some((legacy.join(NODE), legacy.join(WORKER))));
     }
 }

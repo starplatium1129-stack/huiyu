@@ -1,10 +1,10 @@
 use super::{Failure, Params, Result};
-use crate::{error::ApiError, generation::receipts::valid_request_key};
+use huiyu_core::{error::ApiError, request_key::valid_request_key};
 use serde::Serialize;
 use serde_json::Value;
 use std::{collections::HashMap, io, sync::LazyLock};
 
-const SCOPED_ACTIONS: &[&str] = &[
+pub const SCOPED_ACTIONS: &[&str] = &[
     "status",
     "key",
     "catalog",
@@ -36,11 +36,10 @@ const BATCH_KEY_ACTIONS: &[&str] = &[
     "video_concat",
     "video_retry",
 ];
-const TOOLS: &str = include_str!("../../../../../tools/cli-anything-huiyu/mcp-tools.json");
-const LEGACY: &str = include_str!("../../../../../tools/cli-anything-huiyu/tool.json");
+pub const TOOLS: &str = include_str!("../../../../tools/cli-anything-huiyu/mcp-tools.json");
+pub const LEGACY: &str = include_str!("../../../../tools/cli-anything-huiyu/tool.json");
 static ACTIONS: LazyLock<HashMap<String, Vec<String>>> = LazyLock::new(|| {
     let tools: Vec<Value> = serde_json::from_str(TOOLS).expect("bundled MCP schema");
-    let legacy: Value = serde_json::from_str(LEGACY).expect("bundled CLI schema");
     let actions = |schema: &Value| {
         serde_json::from_value(schema["properties"]["action"]["enum"].clone()).expect("action enum")
     };
@@ -54,42 +53,18 @@ static ACTIONS: LazyLock<HashMap<String, Vec<String>>> = LazyLock::new(|| {
             )
         })
         .collect();
-    map.insert(
-        "huiyu_drawing".into(),
-        actions(&legacy["function"]["parameters"]),
-    );
-    // Keep both tool shapes usable across schema/runtime update order.
-    let queries: &[&str] = &[
-        "preview",
-        "memory_search",
-        "studio_projects",
-        "studio_project",
-        "card_list",
-        "card_show",
-    ];
-    for (tool, extra) in [
-        ("huiyu_query", queries),
-        ("huiyu_media", &["storyboard"][..]),
-    ] {
-        for name in [tool, "huiyu_drawing"] {
-            let actions = map.entry(name.to_owned()).or_default();
-            for &action in extra {
-                if !actions.iter().any(|value| value == action) {
-                    actions.push(action.to_owned());
-                }
-            }
-        }
-    }
+    let legacy = map.values().flatten().cloned().collect();
+    map.insert("huiyu_drawing".into(), legacy);
     map
 });
 
 /// Measure the old host envelope in UTF-8 without allocating another copy of a large model input.
-pub(super) fn check_size(
+pub fn check_size(
     tool: &str,
     args: &Value,
     agent: &str,
     scoped: bool,
-) -> crate::error::Result<()> {
+) -> huiyu_core::error::Result<()> {
     #[derive(Serialize)]
     struct Meta<'a> {
         agent: &'a str,
@@ -131,7 +106,7 @@ pub(super) fn check_size(
     .map_err(|_| ApiError::invalid("绘图工具请求过大"))
 }
 
-pub(super) struct Call<'a> {
+pub struct Call<'a> {
     pub action: &'a str,
     pub batch: Option<&'a Value>,
     item: Option<&'a Value>,
@@ -174,10 +149,17 @@ impl<'a> Call<'a> {
                 .unwrap_or_else(|| "undefined".into());
             return Err(format!("工具 {tool} 不支持 action={name}。").into());
         }
+        Self::from_parts(action, input, params)
+    }
+
+    pub fn from_parts(action: &'a str, input: &'a Value, params: Params) -> Result<Self> {
+        if !ACTIONS["huiyu_drawing"].iter().any(|name| name == action) {
+            return Err(format!("不支持 action={action}").into());
+        }
         Ok(Self {
             action,
-            batch: args.get("batchKey"),
-            item: args.get("item"),
+            batch: input.get("batchKey"),
+            item: input.get("item"),
             params,
         })
     }
@@ -268,19 +250,22 @@ impl<'a> Call<'a> {
     }
 }
 
-pub(super) fn key<'a>(v: Option<&'a Value>, label: &str) -> Result<&'a str> {
+pub fn key<'a>(v: Option<&'a Value>, label: &str) -> Result<&'a str> {
     v.and_then(Value::as_str)
         .filter(|key| valid_request_key(key))
         .ok_or_else(|| format!("{label}须为 1–160 个字母、数字、下划线或连字符。").into())
 }
 
-pub(super) fn new_key(agent: &str) -> String {
+pub fn new_key(agent: &str) -> String {
+    if agent.is_empty() {
+        return uuid::Uuid::new_v4().to_string();
+    }
     format!("{agent}_{}", uuid::Uuid::new_v4())
 }
 
 /// Both tool shapes keep action and batchKey at the top level. Scope must also
 /// deny a private action submitted under the wrong typed tool name.
-pub(super) fn check_scope(input: &Value, agent: &str, scoped: bool) -> Result<()> {
+pub fn check_scope(input: &Value, agent: &str, scoped: bool) -> Result<()> {
     agent_name(agent)?;
     let Some(action) = input.get("action").and_then(Value::as_str) else {
         return Ok(());
@@ -305,7 +290,7 @@ pub(super) fn check_scope(input: &Value, agent: &str, scoped: bool) -> Result<()
     Ok(())
 }
 
-pub(super) fn agent_name(s: &str) -> Result<()> {
+pub fn agent_name(s: &str) -> Result<()> {
     if !(1..=32).contains(&s.len())
         || !s.as_bytes()[0].is_ascii_alphanumeric()
         || !s.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-')
@@ -315,12 +300,12 @@ pub(super) fn agent_name(s: &str) -> Result<()> {
     Ok(())
 }
 
-pub(super) const MAX_SAFE_INTEGER: i64 = (1 << 53) - 1;
-pub(super) fn safe_integer(v: &Value) -> Option<i64> {
+pub const MAX_SAFE_INTEGER: i64 = (1 << 53) - 1;
+pub fn safe_integer(v: &Value) -> Option<i64> {
     let n = v.as_f64()?;
     (n.fract() == 0.0 && n.abs() <= MAX_SAFE_INTEGER as f64).then_some(n as i64)
 }
-pub(super) fn int_range(text: &str, max: i64, label: &str) -> Result<i64> {
+pub fn int_range(text: &str, max: i64, label: &str) -> Result<i64> {
     let n = text
         .parse::<i64>()
         .ok()
@@ -333,13 +318,13 @@ pub(super) fn int_range(text: &str, max: i64, label: &str) -> Result<i64> {
         }
     })
 }
-pub(super) fn safe_text<'a>(s: &'a str, max: usize, label: &str) -> Result<&'a str> {
+pub fn safe_text<'a>(s: &'a str, max: usize, label: &str) -> Result<&'a str> {
     if s.trim().is_empty() || s.chars().count() > max || s.chars().any(char::is_control) {
         return Err(format!("{label} 须为 1–{max} 字且不含控制字符。").into());
     }
     Ok(s.trim())
 }
-pub(super) fn truthy(v: &Value) -> bool {
+pub fn truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
         Value::Bool(b) => *b,
@@ -348,7 +333,7 @@ pub(super) fn truthy(v: &Value) -> bool {
         _ => true,
     }
 }
-pub(super) fn js_string(v: &Value) -> String {
+pub fn js_string(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
         Value::Object(_) => "[object Object]".into(),

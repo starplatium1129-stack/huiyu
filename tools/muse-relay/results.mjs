@@ -266,11 +266,20 @@ export class Results {
       if (range) return problem(400, 'INVALID_RANGE', '按编号取片时请省略 Range')
       const n = url.searchParams.get('part')
       if (!/^\d{1,9}$/.test(n) || Number(n) * PART >= file.size) return invalid()
-      const part = this.sql.exec('SELECT data,digest FROM parts WHERE path=? AND n=?', file.path, Number(n)).toArray()[0]
-      if (!part) return problem(502, 'MUSE_RESULT_INTEGRITY', '中转原图缺少分片，请检查出图机归档')
-      Object.assign(headers, { 'Content-Type': 'application/octet-stream', 'Content-Length': String(part.data.byteLength),
-        'X-Part-Sha256': part.digest, 'X-Result-Sha256': file.digest, 'X-Result-Bytes': String(file.size), 'X-Result-Offset': String(Number(n) * PART) })
-      return new Response(request.method === 'HEAD' ? null : part.data, { headers })
+      const count = url.searchParams.get('count') ?? '1'
+      if (!/^\d{1,2}$/.test(count) || Number(count) < 1 || Number(count) > 16) return invalid()
+      const start = Number(n), offset = start * PART
+      const window = new Uint8Array(Math.min(Number(count) * PART, file.size - offset))
+      for (let pos = 0; pos < window.length; pos += PART) {
+        const part = this.sql.exec('SELECT data,digest FROM parts WHERE path=? AND n=?', file.path, start + pos / PART).toArray()[0]
+        if (!part || part.data.byteLength !== Math.min(PART, window.length - pos) || hash(part.data) !== part.digest) {
+          return problem(502, 'MUSE_RESULT_INTEGRITY', '中转原图分片缺失或校验失败，请检查出图机归档')
+        }
+        window.set(new Uint8Array(part.data), pos)
+      }
+      Object.assign(headers, { 'Content-Type': 'application/octet-stream', 'Content-Length': String(window.byteLength),
+        'X-Part-Sha256': hash(window), 'X-Result-Sha256': file.digest, 'X-Result-Bytes': String(file.size), 'X-Result-Offset': String(offset) })
+      return new Response(request.method === 'HEAD' ? null : window, { headers })
     }
     let first = 0, last = file.size - 1, status = 200
     if (range && (!request.headers.has('If-Range') || request.headers.get('If-Range') === etag)) {

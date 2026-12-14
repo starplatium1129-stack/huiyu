@@ -1,23 +1,74 @@
-//! The built-in chat tools speak the external CLI's JSON protocol over a local Axum service.
-mod arguments;
-mod files;
-mod media;
-mod query;
-mod receipt;
-mod transport;
-
-use super::server;
+//! Local Axum adapter for the shared CLI protocol.
+use super::server::{self, MuseRoutes};
 use crate::{AppState, error::ApiError};
-use arguments::{Call, key, new_key};
-use axum::http::Method;
-use receipt::{Failure, Result, chat_receipt};
-use serde_json::{Map, Value, json};
-use std::{path::Path, time::Duration};
-use transport::Client;
+use axum::{
+    ServiceExt,
+    body::Body,
+    extract::{ConnectInfo, Request},
+    http::{Method, header},
+    response::Response,
+};
+use futures_util::future::BoxFuture;
+use huiyu_cli::{
+    Params,
+    arguments::{self, Call, new_key},
+    dispatch,
+    receipt::{Failure, Result, chat_receipt},
+    transport::{Client, Transport},
+};
+use serde_json::{Value, json};
+use std::time::Duration;
 
-type Params = Map<String, Value>;
-const FAMILIES: [&str; 6] = ["anima", "moss", "qwen", "creative", "keyframe", "manga"];
+use std::{convert::Infallible, future::poll_fn, net::SocketAddr};
 
+// Axum's ServiceExt exposes the locked tower-service supertrait through this bound.
+async fn call(
+    mut service: impl ServiceExt<Request, Response = Response, Error = Infallible>,
+    request: Request,
+) -> Response {
+    let Ok(()) = poll_fn(|cx| service.poll_ready(cx)).await;
+    let Ok(response) = service.call(request).await;
+    response
+}
+
+impl Transport for MuseRoutes {
+    fn send<'a>(
+        &'a self,
+        method: Method,
+        path: &'a str,
+        body: Option<Params>,
+    ) -> BoxFuture<'a, Result<Response>> {
+        Box::pin(async move {
+            let invalid_path =
+                || Failure::new("CLI_PATH_INVALID", "接口地址须是当前出图机的相对路径。");
+            if !path.starts_with('/') || path.starts_with("//") || path.contains(['\\', '\r', '\n'])
+            {
+                return Err(invalid_path());
+            }
+            let mut builder = Request::builder()
+                .method(method)
+                .uri(path)
+                .header("x-token", self.token.clone());
+            let body = match body {
+                Some(params) => {
+                    let bytes =
+                        huiyu_core::canonical::stringify(&Value::Object(params)).into_bytes();
+                    builder = builder
+                        .header(header::CONTENT_TYPE, "application/json")
+                        .header(header::CONTENT_LENGTH, bytes.len());
+                    Body::from(bytes)
+                }
+                None => Body::empty(),
+            };
+            let mut request = builder.body(body).map_err(|_| invalid_path())?;
+            request
+                .extensions_mut()
+                .insert(ConnectInfo(SocketAddr::from(([127, 0, 0, 1], 0))));
+            let response = call(self.internal.clone(), request).await;
+            Ok(response)
+        })
+    }
+}
 pub(crate) async fn invoke_tool(
     app: &AppState,
     tool: &str,
@@ -60,7 +111,7 @@ pub(crate) async fn invoke_tool(
                 return Ok(json!({"requestKey":new_key(agent)}));
             }
             let routes = server::routes(app).map_err(|e| Failure::new(e.code, e.message))?;
-            let client = Client(&routes);
+            let client = Client(routes.as_ref());
             if action == "status" {
                 call.no_params()?;
                 let guide = client.get(super::guide::PATH).await?;
@@ -99,142 +150,5 @@ pub(crate) async fn invoke_tool(
             "ok":false, "code":"DRAWING_CLI_TIMEOUT", "command":input["action"].as_str().unwrap_or("invoke"),
             "requestKey":input["batchKey"], "message":"等待绘图工具超时，请用原编号查回执后再决定是否重试。"
         }))),
-    }
-}
-
-async fn dispatch(
-    client: &Client<'_>,
-    mut call: Call<'_>,
-    agent: &str,
-    root: &Path,
-) -> Result<Value> {
-    let action = call.action;
-    if action == "draw_preview" || call.params.get("dryRun") == Some(&Value::Bool(true)) {
-        call.params.remove("dryRun");
-        call.params.remove("requestKey");
-        return client.post(super::muse::PREVIEW_PATH, call.params).await;
-    }
-    match action {
-        "draw" | "batch" | "upscale" => {
-            let key = call.submission_key(agent)?;
-            if action != "upscale" {
-                call.params.remove("dryRun");
-                if call.params.get("requestKey").is_some_and(|v| v != key.as_str()) {
-                    return Err("--key 须与请求文件里的 requestKey 一致。".into());
-                }
-            }
-            call.params.insert("requestKey".into(), key.clone().into());
-            let path = match action {
-                "draw" => "/api/muse/jobs",
-                "batch" => "/api/muse/batches",
-                _ => super::muse::upscale::UPSCALE_PATH,
-            };
-            let value = client
-                .post(path, call.params)
-                .await
-                .map_err(|e| e.key(&key))?;
-            if (action != "upscale" || arguments::truthy(&value["batchKey"]))
-                && value["batchKey"] != key
-            {
-                return Err(Failure::from("返回的批次编号与提交编号不符。").key(&key));
-            }
-            Ok(value)
-        }
-        "interrogate_status" => client.get(crate::interrogate::muse::STATUS_PATH).await,
-        "interrogate" => {
-            let key = call.submission_key(agent)?;
-            call.params.insert("requestKey".into(), key.clone().into());
-            client
-                .post(crate::interrogate::muse::INTERROGATE_PATH, call.params)
-                .await
-                .map_err(|e| e.key(&key))
-        }
-        "job" | "cancel" | "save" | "errors" if action != "errors" || call.batch.is_some() => {
-            let mut preview_edge = None;
-            if action == "errors" {
-                query::check_history_params(&call)?;
-                if !call.params.is_empty() {
-                    return Err(
-                        "按批次查询时只需批次编号。历史筛选参数适用于不带编号的查询。".into(),
-                    );
-                }
-            } else if matches!(action, "job" | "save") {
-                call.allow_params(&["includePreview", "previewMaxEdge"])?;
-                preview_edge = call.preview_edge()?;
-            } else {
-                call.no_params()?;
-            }
-            let key = call.required_key()?;
-            batch_action(client, action, key, call.item_number(), root, preview_edge)
-                .await
-                .map_err(|e| e.key(key))
-        }
-        "storyboard" | "voice_status" | "voice_say" | "video_status" | "video_preview"
-        | "video_create" | "video_batch" | "video_job" | "video_cancel" | "video_concat"
-        | "video_retry" => media::dispatch(client, call, agent, root).await,
-        _ => query::dispatch(client, call).await,
-    }
-}
-
-async fn batch_action(
-    client: &Client<'_>,
-    action: &str,
-    batch_key: &str,
-    item: Option<usize>,
-    root: &Path,
-    preview_edge: Option<u32>,
-) -> Result<Value> {
-    let path = format!("/api/muse/batches/{batch_key}");
-    let response = client.exchange(Method::GET, &path, None).await?;
-    let receipt = transport::parse_json(response)
-        .await
-        .map_err(|_| Failure::invalid_response("绘遇未返回完整的 JSON 回执。"))?;
-    let rows = receipt["items"]
-        .as_array()
-        .filter(|rows| {
-            receipt["batchKey"] == batch_key
-                && !rows.is_empty()
-                && rows.iter().all(|r| r["status"].is_string())
-        })
-        .ok_or_else(|| Failure::invalid_response("绘遇未返回与查询编号相符的完整批次回执。"))?;
-    match action {
-        "job" => Ok(files::with_batch_preview(
-            client,
-            receipt,
-            batch_key,
-            item.unwrap_or(1),
-            preview_edge,
-        )
-        .await),
-        "errors" => query::errors(&receipt, Some(batch_key), None),
-        "save" => {
-            let n = item.unwrap_or(1);
-            let row = rows
-                .get(n - 1)
-                .ok_or("批次中没有这一张图，请用 job 查看各项。")?;
-            let saved = files::save_image(client, root, batch_key, n, row).await?;
-            Ok(files::with_batch_preview(client, saved, batch_key, n, preview_edge).await)
-        }
-        _ => {
-            let (target, expected) = match item {
-                Some(n) => {
-                    let row = rows.get(n - 1).ok_or("请用 job 核对批次中的序号。")?;
-                    (
-                        row,
-                        format!("{path}/{}", key(row.get("requestKey"), "任务编号")?),
-                    )
-                }
-                None => (&receipt, path),
-            };
-            let cancel = target["cancelPath"].as_str().unwrap_or("");
-            if cancel != expected
-                && !FAMILIES
-                    .iter()
-                    .any(|f| cancel == format!("/api/{f}/requests/{batch_key}"))
-            {
-                return Err("绘遇返回的取消地址与任务不符。".into());
-            }
-            client.json(Method::DELETE, cancel, None).await
-        }
     }
 }

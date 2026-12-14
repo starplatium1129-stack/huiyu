@@ -42,13 +42,7 @@ pub(super) async fn storyboard(
     .await
 }
 
-pub(in crate::images::remote) fn valid_project_id(id: &str) -> bool {
-    !id.trim().is_empty()
-        && id.chars().count() <= 160
-        && !id.chars().any(char::is_control)
-        && !id.contains(['/', '\\'])
-        && !id.contains("..")
-}
+pub(in crate::images::remote) use huiyu_cli::query::valid_project_id;
 
 fn scalar_fields(source: &Value, fields: &[&str]) -> Value {
     let mut value = json!({});

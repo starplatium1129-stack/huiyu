@@ -360,7 +360,7 @@ function Get-DesktopNsisHostSha256 {
 function Assert-DesktopRuntimeMatches {
   param([string]$StageGateway, [string]$InstallDir, [string]$HostExecutable)
   $pairs = @(@{ Source = $HostExecutable; Target = (Resolve-DesktopChildPath $InstallDir 'Huiyu.exe'); NsisHost = $true })
-  foreach ($name in @('Engine\huiyu-runtime.exe','Engine\native\libvips-42.dll','Engine\Node\node.exe',
+  foreach ($name in @('Engine\huiyu-runtime.exe','Engine\native\libvips-42.dll',
       'System\Installer\ResourceCleanup.exe','Bin\huiyu-cli.exe','Bin\huiyu-mcp.exe','Bin\cli-anything-huiyu.exe')) {
     $pairs += @{ Source = (Resolve-DesktopChildPath $StageGateway $name); Target = (Resolve-DesktopChildPath $InstallDir $name) }
   }

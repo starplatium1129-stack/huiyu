@@ -18,6 +18,7 @@ pub mod image_resize;
 pub mod local_request;
 pub mod native_images;
 pub mod processes;
+pub mod request_key;
 pub mod search_semantics;
 pub mod scheduling;
 pub mod zip64;

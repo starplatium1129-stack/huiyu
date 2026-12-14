@@ -7,7 +7,7 @@ use axum::http::{Method, StatusCode};
 use serde_json::{Value, json};
 use std::{collections::HashSet, path::Path};
 
-pub(super) async fn dispatch(
+pub async fn dispatch(
     client: &Client<'_>,
     mut call: Call<'_>,
     agent: &str,
@@ -75,13 +75,16 @@ pub(super) async fn dispatch(
         }
         "video_create" | "video_batch" => {
             let key = call.submission_key(agent)?;
-            call.params.insert("requestKey".into(), key.into());
+            call.params.insert("requestKey".into(), key.clone().into());
             let path = if call.action == "video_batch" {
                 "/api/muse/video/batches"
             } else {
                 "/api/muse/video/jobs"
             };
-            client.post(path, call.params).await
+            client
+                .post(path, call.params)
+                .await
+                .map_err(|e| e.key(&key))
         }
         _ => {
             let id = call.batch.or_else(|| call.params.get("id"));

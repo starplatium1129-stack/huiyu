@@ -8,8 +8,7 @@ import { loadNativeLicenseMaterials, readNativeMaterialFromWorktree, verifyNativ
 
 const SOURCES = [{ kind: 'tree', path: 'runtime-rs/src' }, { kind: 'tree', path: 'runtime-rs/crates' },
   { kind: 'file', path: 'runtime-rs/Cargo.toml' }, { kind: 'file', path: 'runtime-rs/Cargo.lock' },
-  { kind: 'file', path: 'tools/cli-anything-huiyu/tool.json' },
-  { kind: 'file', path: 'tools/cli-anything-huiyu/mcp-tools.json' },
+  { kind: 'tree', path: 'tools/cli-anything-huiyu' },
   { kind: 'file', path: 'tools/inference/adapter-models.json' },
   { kind: 'file', path: 'tools/inference/manga-screen.json' },
   { kind: 'file', path: 'tools/inference/managed-runtime.windows-x64.json' }, { kind: 'file', path: 'tools/inference/managed-models.json' },
