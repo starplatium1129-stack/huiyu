@@ -8,7 +8,7 @@ import { publishCompanionLiveState } from '@/storage/companionLiveState'
 import { useCharacterRoomSession } from './useCharacterRoomSession.ts';
 import { useConversationReading, useRoomPresentation } from './chatWindowHelpers';
 import {
-  isChatRelayCancelled, publishChatReceipt,
+  isChatRelayCancelled, publishChatReceipt, screenRelayAuthority,
 } from '../../utils/companionChatRelay.ts'
 import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
 import type { CompanionChatCommand } from '@/types/companion'
@@ -18,6 +18,7 @@ import { useCompanionBehaviorRuntime, useCompanionPerformance } from '../useComp
 import { useCompanionClipboardImport } from '../useCompanionClipboardImport.ts';
 import { useCompanionSpeechInput } from '../useCompanionSpeechInput.ts';
 import { useCompanionScreenWatch } from './useCompanionScreenWatch';
+import { useCompanionScreenTarget } from './useCompanionScreenTarget';
 import { pickCompanionLine } from '../../config/characters.ts';
 type CompanionPresence = 'quiet' | 'available' | 'reaching-out' | 'attentive' | 'listening' | 'thinking' | 'speaking'
 interface CompanionPresenceInput { visible: boolean; dnd: boolean; quietHours: boolean; speaking: boolean; listening: boolean; thinking: boolean; composing: boolean; hasReminder: boolean }
@@ -33,7 +34,7 @@ function resolveCompanionPresence(input: CompanionPresenceInput) {
 }
 import { scrollBehavior } from '../../utils/motionPreference.ts';
 import { computed,onMounted,onUnmounted,ref,watch } from 'vue';
-import { loadCompanionDirectory, savedCompanionCharacter } from '@/router/companionResources'
+import { loadActiveCompanion, savedCompanionCharacter } from '@/router/companionResources'
 
 /** Companion keeps a draft locally; the desktop bridge owns the saved directory. */
 function useWorkspaceDirectorySettings(
@@ -236,7 +237,9 @@ export function useCompanionWorkspace() {
             cancelConversationIdle = () => clearTimeout(work);
         }
     }
-    const { voice, chatListRef, characterStageRef, activeChar, busy, voiceActive, chatError, chatErrorKind, toolActivity, thinkingActivity, voiceStatusText, voiceCapabilityState, isSpeaking, autoVoice, volume, preparingRoom, storage, chatProvider, strataVision, chatStatusText, statusKind, chatReady, currentCharacter, companionMessages, setupTitle, inputText, replyAnnouncement, onVolumeChange, handleSend, onInputChange, prepareRoom, stopEverything, switchCharacter, onAutoVoiceChange, refreshRoomState, branchId, storyBusy, handleStoryAction, screenWatchTarget } = useCharacterRoomSession(undefined, presentation);
+    const room = useCharacterRoomSession(undefined, presentation);
+    const screenTarget = useCompanionScreenTarget(room);
+    const { voice, chatListRef, characterStageRef, activeChar, busy, voiceActive, chatError, chatErrorKind, toolActivity, thinkingActivity, voiceStatusText, voiceCapabilityState, isSpeaking, autoVoice, volume, preparingRoom, storage, chatProvider, strataVision, chatStatusText, statusKind, chatReady, currentCharacter, companionMessages, setupTitle, inputText, replyAnnouncement, onVolumeChange, handleSend, onInputChange, prepareRoom, stopEverything, switchCharacter, onAutoVoiceChange, refreshRoomState, branchId, storyBusy, handleStoryAction, screenWatchTarget } = room;
     const presentationSuspended = useRoomPresentation('companion');
     const { getScore, getLevelInfo } = useCompanionAffection();
     const affectionScore = computed(() => getScore(activeChar.value));
@@ -290,11 +293,21 @@ export function useCompanionWorkspace() {
     });
     // ── 剪贴板浮卡 / 本地导入 / 看屏检视（已下沉 useCompanionClipboardImport）──
     // 剪贴板订阅、拖拽监听与浮卡 20s 计时器生命周期由 composable 自持。
-    const { importInputRef, importRecovery, openImportPicker, clipboardCard, capturingScreen, onImportInputChange, dismissClipboardCard, acceptClipboardCard, onCaptureAndInspectScreen, inspectClipboardImage } = useCompanionClipboardImport({
+    const { importInputRef, importRecovery, openImportPicker, clipboardCard, capturingScreen, cancelCapture, onImportInputChange, dismissClipboardCard, acceptClipboardCard, onCaptureAndInspectScreen, inspectClipboardImage } = useCompanionClipboardImport({
         activeChar,
         desktopBridge,
         listenClipboard: !desktopBridge,
-        onError: message => { chatError.value = message; chatErrorKind.value = 'warning' },
+        onError: message => room.setError(message, 'warning'),
+        isActive: () => pageVisible.value,
+        screenTarget,
+        sendScreen: (text, imageUrl, target, signal) => new Promise<void>((resolve, reject) => {
+            const current = () => !signal.aborted && screenTarget.value === target && desktopWindowVisible.value && pageVisible.value;
+            handleSend(text, imageUrl, accepted => {
+                if (!accepted || !current()) { reject(new Error('当前对话无法接收截图，请等对话空闲后重试。')); return false; }
+                resolve();
+                return true;
+            }, { screen: { origin: target.origin, native: Boolean(getDesktopCapabilities()), current } });
+        }),
         currentCharacterName: () => currentCharacter.value.name,
         noteReturn,
         noteReturnPlain,
@@ -318,9 +331,10 @@ export function useCompanionWorkspace() {
         character: () => activeChar.value,
         visible: () => pageVisible.value && desktopWindowVisible.value,
         chatting: () => busy.value || storyBusy.value || !chatReady.value || preparingRoom.value || capturingScreen.value
-            || presentationSuspended.value || Boolean(inputText.value.trim())
+            || presentationSuspended.value
             || ['acquiring', 'capturing', 'recognizing'].includes(speechState.value)
             || voiceActive.value && !voice.ownsTurn(screenVoiceMid),
+        drafting: () => Boolean(inputText.value.trim()),
         quiet: () => dnd.value || inQuietHours.value,
         onGesture: () => { if (autoVoice.value) voice.ensureAudioContext(); },
         onComment: (line, aloud) => {
@@ -374,17 +388,19 @@ export function useCompanionWorkspace() {
                 activeChar: activeChar.value,
                 chatReady: chatReady.value,
                 textOnly: textOnlyChatProvider(chatProvider.value, strataVision.value),
+                screenTarget: screenTarget.value,
                 chatError: chatError.value,
                 ts: Date.now(),
             });
         }
         catch { /* 隐私模式忽略 */ }
     }
-    watch([busy, storyBusy, thinkingActivity, toolActivity, isSpeaking, voiceActive, activeChar, chatReady, chatProvider, strataVision, chatError], publishLiveState, { flush: 'sync' });
+    watch([busy, storyBusy, thinkingActivity, toolActivity, isSpeaking, voiceActive, activeChar, chatReady, chatProvider, strataVision, screenTarget, chatError], publishLiveState, { flush: 'sync' });
     function openChatWindow() {
         startConversation();
         desktopBridge?.openChat?.();
     }
+    let switchRevision = 0;
     function onChatCommand(payload: CompanionChatCommand) {
         if (!viewAlive)
             return;
@@ -392,26 +408,51 @@ export function useCompanionWorkspace() {
             if (payload.character && payload.character !== activeChar.value) { publishChatReceipt(payload.requestId, false); return; }
             const image = parseCompanionChatImage(payload.image);
             if (payload.image && !image || payload.action && (payload.action !== 'generate-from-image' || !image)) { publishChatReceipt(payload.requestId, false); return; }
+            // Repository images keep their media authority. A raw screen frame instead
+            // carries the exact recipient revision shown in the dialogue confirmation.
+            const frame = payload.imageUrl && !image;
+            const target = screenTarget.value;
+            if (frame && (!target || payload.imageAuthority !== screenRelayAuthority(target) || isChatRelayCancelled(payload.requestId))) {
+                publishChatReceipt(payload.requestId, false);
+                return;
+            }
+            const screen = frame && target ? {
+                origin: target.origin, native: true, current: () => screenTarget.value === target,
+            } : undefined;
             // handleSend calls this admission only after acquiring its chat writer.
             const accept = (accepted: boolean) => {
+                if (accepted && screen && !screen.current()) { publishChatReceipt(payload.requestId, false); return false; }
                 if (accepted && image) {
                     try { assertWorkspaceMediaAuthority(payload.imageAuthority || ''); }
                     catch { publishChatReceipt(payload.requestId, false); return false; }
                 }
                 return publishChatReceipt(payload.requestId, accepted);
             };
-            handleSend(payload.text, payload.imageUrl, accept, { ...(image ? { image, imageAuthority: payload.imageAuthority } : {}), ...(payload.action ? { action: payload.action } : {}) });
+            handleSend(payload.text, payload.imageUrl, accept, { screen, ...(image ? { image, imageAuthority: payload.imageAuthority } : {}), ...(payload.action ? { action: payload.action } : {}) });
         }
         else if (payload.command === 'story-action' && payload.storyAction && payload.requestId) {
             if (payload.character !== activeChar.value || payload.branchId !== branchId.value) { publishChatReceipt(payload.requestId, false); return; }
             handleStoryAction(payload.storyAction, accepted => publishChatReceipt(payload.requestId, accepted), payload.branchId, () => isChatRelayCancelled(payload.requestId));
         }
         else if (payload.command === 'switch-character' && payload.character) {
-            const character = payload.character;
+            const character = payload.character, revision = ++switchRevision;
+            if (character === activeChar.value) return;
+            cancelCapture();
+            screenWatch.stopForChange();
             startConversation();
-            void loadCompanionDirectory().then(() => { if (viewAlive) switchCharacter(character); }).catch(() => {});
+            // Changing to a built-in character must not depend on the whole
+            // imported-card directory being online. Only the latest pick wins.
+            const current = activeChar.value;
+            void loadActiveCompanion(character).then(() => {
+                if (!viewAlive || revision !== switchRevision || current !== activeChar.value) return;
+                switchCharacter(character);
+                if (character !== activeChar.value) room.setError('没有找到这个角色，请重新选择。', 'warning');
+            }).catch(() => {
+                if (viewAlive && revision === switchRevision && current === activeChar.value) room.setError('角色未能加载，请重新选择。', 'warning');
+            });
         }
         else if (payload.command === 'stop') {
+            cancelCapture();
             stopEverything();
         }
     }
@@ -645,6 +686,6 @@ characterStageRef,
         speechError, speechHold, speechButtonText,
         speechStateText, speechAutoListening, speechSessionActive, onSpeechSessionEnd, speechSettingsOpen, voiceStatusText,
         inQuietHours, quietHoursText, onSpeechSettingsSaved, chatErrorKind, chatError, replyAnnouncement,
-        workspaceInput, saveWorkspace, workspaceSaving, workspaceError, openChatWindow, screenWatch,
+        workspaceInput, saveWorkspace, workspaceSaving, workspaceError, openChatWindow, screenWatch, screenTarget, cancelCapture,
     };
 }

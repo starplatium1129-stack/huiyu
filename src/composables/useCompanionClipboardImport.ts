@@ -1,4 +1,7 @@
 import { confirmAction } from './useConfirm'
+import type { CompanionScreenTarget } from '@/types/companion'
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { onMounted, onUnmounted, ref, watch, type Ref, onDeactivated, shallowRef } from 'vue'
 import type { CompanionDesktopBridge } from '@/types/desktop'
 import {
@@ -87,6 +90,8 @@ interface CompanionClipboardImportDeps {
   persistDraft: (text: string) => void
   scrollChatToBottom: () => void
   handleSend: (text?: string, imageUrl?: string) => unknown
+  screenTarget: Ref<CompanionScreenTarget | null>
+  sendScreen: (text: string, imageUrl: string, target: CompanionScreenTarget, signal: AbortSignal) => Promise<void>
   busy: Ref<boolean>
   chatReady: Ref<boolean>
   listenClipboard?: boolean
@@ -278,21 +283,39 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
     event.preventDefault()
   }
 
+  function cancelScreen() {
+    captureController?.abort()
+    captureController = null
+    capturingScreen.value = false
+  }
+  watch([active, runtimeResourceIdentity, () => deps.screenTarget.value?.revision, () => deps.screenTarget.value?.origin],
+    cancelScreen, { flush: 'sync' })
+  onDeactivated(cancelScreen)
+
   async function onCaptureAndInspectScreen() {
-    if (!active() || capturingScreen.value || clipboardCard.value?.saving || deps.busy.value || !deps.chatReady.value) return
-    const revision = characterRevision
-    const character = activeChar.value
+    if (!active() || capturingScreen.value || clipboardCard.value?.saving || deps.busy.value || maintenanceFrozen()) return
+    const character = activeChar.value, target = deps.screenTarget.value
+    if (!target || !deps.chatReady.value) {
+      deps.onError?.('请在角色房间连接支持图片的聊天模型，确认接收地址后再看屏。')
+      return
+    }
     capturingScreen.value = true
     const controller = new AbortController(); captureController = controller
+    const unregister = registerMaintenanceParticipant(cancelScreen)
     try {
-      const dataUrl = await captureScreenFrame(controller.signal)
-      if (!dataUrl || !active() || controller.signal.aborted || revision !== characterRevision || deps.busy.value || !deps.chatReady.value) return
-      const prompt = getCharacterInspectionPrompt(character)
-      await deps.handleSend(prompt, dataUrl)
+      const dataUrl = await captureScreenFrame(target.origin, controller.signal)
+      if (!dataUrl || !active() || controller.signal.aborted || maintenanceFrozen()) return
+      if (deps.busy.value || !deps.chatReady.value) {
+        deps.onError?.('当前对话已变化，截图未发送。请等对话空闲后重试。')
+        return
+      }
+      await deps.sendScreen(getCharacterInspectionPrompt(character), dataUrl, target, controller.signal)
     } catch (error) {
-      if (!controller.signal.aborted && alive) deps.onError?.(error instanceof DOMException && error.name === 'NotAllowedError'
-        ? '分享屏幕已取消或未获允许。' : error instanceof Error ? error.message : '看屏幕失败，请重试。')
+      if (!controller.signal.aborted && active()) deps.onError?.(error instanceof DOMException && error.name === 'NotAllowedError'
+        ? '分享屏幕已取消或未获允许。' : error instanceof DOMException && error.name === 'TimeoutError'
+          ? '看屏等待超时，请检查连接后重试。' : error instanceof Error ? error.message : '看屏幕失败，请重试。')
     } finally {
+      unregister()
       if (captureController === controller) { capturingScreen.value = false; captureController = null }
     }
   }
@@ -320,7 +343,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
     }
   }
 
-  function cancelCapture() { captureController?.abort(); inspectionController?.abort(); captureController = null; capturingScreen.value = false }
+  function cancelCapture() { cancelScreen(); inspectionController?.abort() }
   function onPaste(event: ClipboardEvent) {
     if (!active()) return
     const file = Array.from(event.clipboardData?.files || []).find(file => ['image/png', 'image/jpeg', 'image/webp'].includes(file.type))

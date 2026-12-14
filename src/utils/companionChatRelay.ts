@@ -1,6 +1,6 @@
 import type { CompanionDesktopBridge } from '@/types/desktop'
 import { CHAT_RELAY_RECEIPT_KEY as CHAT_RELAY_RECEIPT } from '@/utils/storageKeys'
-import type { CompanionChatCommand, CompanionChatSendOptions } from '@/types/companion'
+import type { CompanionChatCommand, CompanionChatRelayOptions, CompanionScreenTarget } from '@/types/companion'
 import { getCompanionCharacterConfig } from './companionRegistry'
 
 const cancellationPrefix = `${CHAT_RELAY_RECEIPT}:cancelled:`
@@ -29,7 +29,7 @@ export function isChatRelayCancelled(requestId: string | undefined): boolean {
 }
 
 /** IPC delivery alone is not acceptance: keep the draft until the runtime owns the turn. */
-export function relayChatTurn(bridge: CompanionDesktopBridge, text: string, character: string, imageUrl?: string, signal?: AbortSignal, options: CompanionChatSendOptions = {}): Promise<void> {
+export function relayChatTurn(bridge: CompanionDesktopBridge, text: string, character: string, imageUrl?: string, signal?: AbortSignal, options: CompanionChatRelayOptions = {}): Promise<void> {
   return relayChatCommand(bridge, { command: 'send', text, character, ...(imageUrl ? { imageUrl } : {}), ...options }, signal)
 }
 
@@ -61,6 +61,22 @@ export function relayChatCommand(bridge: CompanionDesktopBridge, payload: Compan
   })
 }
 
+/** A transient destination stamp, not a permission to capture. */
+export function screenRelayAuthority(target: CompanionScreenTarget) {
+  return `screen:${target.revision}:${target.origin}`
+}
+
+function readScreenTarget(value: unknown): CompanionScreenTarget | null {
+  if (!value || typeof value !== 'object') return null
+  const { origin, revision } = value as Partial<CompanionScreenTarget>
+  if (typeof origin !== 'string' || origin.length > 500 || typeof revision !== 'string' || !/^[0-9a-f-]{36}$/.test(revision)) return null
+  try {
+    const url = new URL(origin)
+    if (url.origin === origin && ['http:', 'https:'].includes(url.protocol)) return { origin, revision }
+  } catch { /* Never reuse the last destination on an invalid snapshot. */ }
+  return null
+}
+
 /** The character window publishes this snapshot; the chat window only consumes it. */
 export interface CompanionChatLiveState {
   busy: boolean
@@ -71,6 +87,7 @@ export interface CompanionChatLiveState {
   activeChar: string
   chatReady: boolean
   textOnly: boolean
+  screenTarget: CompanionScreenTarget | null
   chatError: string
   ts: number
 }
@@ -92,6 +109,7 @@ export function decodeCompanionChatLiveState(
       ? raw.activeChar : previous.activeChar,
     chatReady: typeof raw.chatReady === 'boolean' ? raw.chatReady : previous.chatReady,
     textOnly: raw.textOnly === true,
+    screenTarget: readScreenTarget(raw.screenTarget),
     chatError: typeof raw.chatError === 'string' ? raw.chatError.slice(0, 1200) : '',
     ts: Number(raw.ts) || 0,
   }

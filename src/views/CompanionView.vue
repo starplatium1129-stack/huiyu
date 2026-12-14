@@ -218,9 +218,10 @@
               @keydown.enter.exact="submitChatOnEnter($event, handleSend)" @input="onInputChange"
             ></textarea>
             <template #tools>
-              <StudioTooltip v-if="chatProvider !== 'muse'" anchor :content="capturingScreen ? '正在读取画面…' : `让${currentCharacter.name}看你当前的屏幕画面`">
-                <button class="companion-vision-btn" type="button" :disabled="busy || !chatReady || capturingScreen" aria-label="看屏幕" @click="onCaptureAndInspectScreen">
-                  <ArchiveIcon name="eye" />
+              <StudioTooltip v-if="chatProvider !== 'muse'" anchor :content="capturingScreen ? '取消本次看屏' : `选择一帧画面，确认后发给${currentCharacter.name}`">
+                <button class="companion-vision-btn" type="button" :disabled="!capturingScreen && (busy || !chatReady)"
+                  :aria-label="capturingScreen ? '取消看屏' : '看屏幕'" @click="capturingScreen ? cancelCapture() : onCaptureAndInspectScreen()">
+                  <ArchiveIcon :name="capturingScreen ? 'stop' : 'eye'" />
                 </button>
               </StudioTooltip>
               <StudioTooltip v-if="speechReady" anchor :content="speechError || '按住说话，松开识别；也可按住 Space'">
@@ -279,7 +280,7 @@
       />
 
       <CompanionOrbitMenu v-if="desktopBridge && orbitVisited" :open="petGestures.controlsOpen.value" :character-id="activeChar"
-        :pinned="alwaysOnTop"
+        :pinned="alwaysOnTop" :watching="screenWatch.state.value !== 'idle' || capturingScreen"
         :controls="characterStageRef?.petControls" :set-expression="characterStageRef?.setPetExpression"
         @close="petGestures.controlsOpen.value = false" @settings="settingsOpen = true" @appearance="openAppearance"
         @chat="petGestures.controlsOpen.value = false; openChatWindow()"
@@ -296,8 +297,13 @@
         :speech-capturing="speechState === 'capturing'"
         @open-chat="openChatWindow"
       />
-      <CompanionScreenWatch v-if="!desktopBridge || screenWatchOpen" :controller="screenWatch" show-entry
-        :open-initially="Boolean(desktopBridge)" @dismiss="screenWatchOpen = false" />
+      <!-- Closing the settings popover must not remove the active stream's
+           controls or their native hit regions. Keep the first open lazy. -->
+      <CompanionScreenWatch v-if="!desktopBridge || screenWatchOpen || screenWatch.state.value !== 'idle' || screenWatch.notice.value || capturingScreen"
+        v-model:open="screenWatchOpen" :controller="screenWatch" :show-entry="!desktopBridge" :desktop="Boolean(desktopBridge)"
+        :single-ready="Boolean(screenTarget)" :busy="busy" :capturing="Boolean(desktopBridge && capturingScreen)"
+        @capture="onCaptureAndInspectScreen" @cancel="cancelCapture"
+        @room="desktopBridge?.openAtelier(`/chat?character=${encodeURIComponent(activeChar)}`)" />
     </main>
   </article>
 </template>
@@ -397,6 +403,8 @@ handleSend,
 onInputChange,
 busy,
 capturingScreen,
+screenTarget,
+cancelCapture,
 onCaptureAndInspectScreen,
 voiceActive,
 stopEverything,

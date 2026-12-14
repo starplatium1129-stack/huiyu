@@ -6,6 +6,14 @@ html:has(.companion-dialogue-window) body::before,
 html:has(.companion-dialogue-window) body::after { display:none; }
 html:has(.companion-dialogue-window) dialog[data-fluid-dialog]::backdrop { background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; }
 
+/* The native dialogue sizes itself to its contents. Keep the recipient in
+   view even when the history is empty and only the composer is visible. */
+@media (max-height:320px) {
+  html:has(.companion-dialogue-window) .confirm-dialog { max-height:calc(100dvh - var(--s-3)); }
+  html:has(.companion-dialogue-window) .confirm-dialog :is(.studio-dialog-header,.studio-dialog-body,.studio-dialog-footer) { padding:var(--s-2) var(--s-3); }
+  html:has(.companion-dialogue-window) .confirm-dialog .studio-dialog-body { padding-top:0; }
+}
+
 .companion-dialogue-window {
   --character-accent:var(--accent);
   --dialogue-surface:var(--bg-elevated);
@@ -127,7 +135,9 @@ html:has(.companion-dialogue-window) dialog[data-fluid-dialog]::backdrop { backg
 .companion-dialogue-send[data-interrupt] .dialogue-stop-icon { opacity:1; transform:none; }
 .companion-dialogue-microphone { width:var(--control-height-sm); height:var(--control-height-sm); min-height:var(--control-height-sm); background:transparent; color:var(--text-secondary); }
 .companion-dialogue-window :is(.companion-dialogue-send,.companion-dialogue-microphone) .archive-icon { width:20px; height:20px; }
-.companion-dialogue-microphone:hover,
+.companion-dialogue-screen { display:inline-flex; align-items:center; gap:var(--s-1); width:auto; padding-inline:var(--s-2); font:500 var(--fs-label)/var(--lh-label) var(--font-sans); }
+.companion-dialogue-screen[aria-busy="true"] { background:var(--bg-hover); }
+.companion-dialogue-microphone:hover:not(:disabled),
 .companion-dialogue-microphone[data-state='capturing'] { background:var(--bg-hover); color:var(--text-primary); }
 .companion-dialogue-feedback,
 .companion-dialogue-connection { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:8px 0 0; padding:7px 10px; border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--dialogue-control-surface); color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.6; overflow-wrap:anywhere; }

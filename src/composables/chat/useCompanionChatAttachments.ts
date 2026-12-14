@@ -1,6 +1,6 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch, type Ref } from 'vue'
 import type { CompanionDesktopBridge } from '@/types/desktop'
-import type { CompanionChatImage } from '@/types/companion'
+import type { CompanionChatImage, CompanionScreenTarget } from '@/types/companion'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onRuntimeChange } from '@/platform/desktop/connection'
@@ -8,7 +8,7 @@ import { workspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource
 import { imageFormat, withImageMime } from '@/utils/imageMedia'
 import { imageForInspection } from '@/utils/companionVision'
 import { useCompanionClipboardImport } from '@/composables/useCompanionClipboardImport'
-import { relayChatTurn } from '@/utils/companionChatRelay'
+import { relayChatTurn, screenRelayAuthority } from '@/utils/companionChatRelay'
 
 interface SelectedImage {
   blob: Blob; name: string; previewUrl: string
@@ -151,6 +151,7 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
 
 export function useCompanionChatAttachments(options: {
   bridge?: CompanionDesktopBridge; activeChar: Ref<string>; inputText: Ref<string>; busy: Ref<boolean>; chatReady: Ref<boolean>
+  screenTarget: Ref<CompanionScreenTarget | null>
   visible: Ref<boolean>; characterName: () => string; persistDraft: (text: string) => void
   writeBlocked?: Ref<boolean>
   notice: (message: string) => void; error: (message: string) => void
@@ -160,6 +161,15 @@ export function useCompanionChatAttachments(options: {
   const media = useCompanionClipboardImport({
     activeChar: options.activeChar, desktopBridge: options.bridge, inputText: options.inputText,
     listenClipboard: false, importOnDrop: false,
+    screenTarget: options.screenTarget,
+    sendScreen: async (text, imageUrl, target, signal) => {
+      if (!options.bridge || options.writeBlocked?.value) throw new Error('当前对话不可写，截图未发送。')
+      try {
+        await relayChatTurn(options.bridge, text, options.activeChar.value, imageUrl, signal, {
+          imageAuthority: screenRelayAuthority(target),
+        })
+      } catch { throw new Error('角色窗未确认接收截图，请检查聊天连接后重试。') }
+    },
     busy: options.busy, chatReady: options.chatReady, currentCharacterName: options.characterName,
     isActive: () => options.visible.value, persistDraft: options.persistDraft, scrollChatToBottom: () => {},
     noteReturn: pick => options.notice(pick(0)), noteReturnPlain: options.notice, onError: options.error,

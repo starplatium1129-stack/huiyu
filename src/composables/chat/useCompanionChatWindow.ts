@@ -66,6 +66,7 @@ const liveState = reactive<CompanionChatLiveState>({
   activeChar: storage.state.active,
   chatReady: false,
   textOnly: false,
+  screenTarget: null,
   chatError: '',
   ts: 0,
 })
@@ -121,6 +122,7 @@ async function handleStoryAction(action: ChatStoryAction) {
 }
 const attachments = useCompanionChatAttachments({
   bridge, activeChar, inputText, busy: computed(() => sending.value || storyBusy.value || liveState.busy),
+  screenTarget: computed(() => pageHidden.value || storage.writeBlocked.value ? null : liveState.screenTarget),
   chatReady: computed(() => liveState.chatReady && !liveState.textOnly), visible: computed(() => bridge ? windowVisible.value : !pageHidden.value),
   writeBlocked: storage.writeBlocked,
   characterName: () => currentCharacter.value.name, persistDraft: text => storage.setDraft(activeChar.value, text),
@@ -203,13 +205,15 @@ watch(activeChar, cancelTextRelay, { flush: 'sync' })
 
 function onStop() {
   cancelTextRelay()
-  attachments.cancelAttachments()
+  if (attachments.capturingScreen.value) attachments.cancelCapture()
+  else attachments.cancelAttachments()
   if (bridge) void bridge.chatRelay({ command: 'stop' }).catch(() => listenerError('停止失败，请重试。'))
 }
 
 function switchCharacter(id: string) {
   if (!getCompanionCharacterConfig(id) || id === activeChar.value) return
   cancelTextRelay()
+  attachments.cancelCapture()
   if (bridge) {
     void bridge.chatRelay({ command: 'switch-character', character: id }).catch(() => listenerError('角色切换失败，请重试。'))
   } else {

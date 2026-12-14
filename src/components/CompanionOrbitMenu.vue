@@ -8,7 +8,7 @@
           <svg viewBox="0 0 440 440" aria-hidden="true"><path :d="orbitSector(index, actions.length)" /></svg>
           <button type="button" class="orbit-action" :class="{ 'orbit-settings-trigger': action.id === 'settings' }"
             :style="{ '--orbit-x': position(orbitAngle(index, actions.length), 127).left, '--orbit-y': position(orbitAngle(index, actions.length), 127).top }" :aria-label="action.label" :aria-pressed="action.toggle ? active(action) : undefined"
-            :aria-haspopup="action.id === 'characters' ? 'dialog' : undefined"
+            :aria-haspopup="action.id === 'characters' || action.id === 'watch' ? 'dialog' : undefined"
             :aria-expanded="action.id === 'characters' ? !!characterOpener : action.category ? category === action.category : undefined" :data-category-button="action.category || undefined">
             <ArchiveIcon :name="action.icon" /><span>{{ action.short }}</span>
           </button>
@@ -78,7 +78,7 @@ import '@/assets/css/companion-orbit.css'
 import { loadCompanionDirectory } from '@/router/companionResources'
 
 const props = defineProps<{
-  open: boolean; characterId: string; pinned: boolean
+  open: boolean; characterId: string; pinned: boolean; watching: boolean
   controls?: { ready: boolean; motions: { id: string; label: string }[]; expressions: { id: string; label: string }[]; hint: string }
   setExpression?: (id: string) => Promise<boolean>
 }>()
@@ -161,7 +161,7 @@ const actions: Action[] = [
   { id: 'motions', short: '动作', label: '互动动作', icon: 'spark', category: 'motions' },
   { id: 'pin', short: '置顶', label: '置顶窗口', icon: 'pin', toggle: true },
   { id: 'move', short: '移动', label: '移动桌宠，可用方向键调整，回车确定或 Esc 取消', icon: 'expand' },
-  { id: 'watch', short: '看屏', label: '打开陪看设置', icon: 'eye' },
+  { id: 'watch', short: '看屏', label: '看屏与陪看设置', icon: 'eye' },
   { id: 'hide', short: '隐藏', label: '隐藏桌宠', icon: 'moon' },
 ]
 const options = computed<Option[]>(() => category.value === 'motions' ? props.controls?.motions || []
@@ -174,7 +174,10 @@ function position(angle: number, radius: number) {
   const point = orbitPoint(angle, radius)
   return { left: `${point.x / 4.4}%`, top: `${point.y / 4.4}%` }
 }
-function active(action: Action) { return action.category ? category.value === action.category : action.id === 'pin' && props.pinned }
+function active(action: Action) {
+  if (action.id === 'watch') return props.watching
+  return action.category ? category.value === action.category : action.id === 'pin' && props.pinned
+}
 // The icon and painted sector share one click owner: a press/release crossing
 // their boundary targets this ancestor. Child handlers would silently lose it.
 function activate(action: Action, event: MouseEvent) {
