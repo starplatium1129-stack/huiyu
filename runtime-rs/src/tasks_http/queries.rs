@@ -186,7 +186,9 @@ async fn build_event_frame(
             .unwrap_or(Value::Null);
     }
     let terminal = (task["upstreamSettled"] == true
-        && (task["status"] != "succeeded" || task["resultState"] == "available"))
+        && (task["status"] != "succeeded"
+            || task["resultState"] == "available"
+            || task["deliveryState"] == "discarded"))
         || matches!(
             task["recoveryState"].as_str(),
             Some("unknown" | "interrupted")

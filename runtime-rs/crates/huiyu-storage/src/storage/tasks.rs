@@ -85,6 +85,20 @@ fn write(c: &Context, task: TaskRecord) -> Result<Value> {
     Ok(write_record(c, task)?.into_value()?)
 }
 fn write_record(c: &Context, mut task: TaskRecord) -> Result<TaskRecord> {
+    // Older clients could mark an empty queue slot as saved. Only repair
+    // provably unsubmitted native work, never a real receipt or discard.
+    if task.unsubmitted_native()
+        && matches!(task.delivery_state, DeliveryState::Seen | DeliveryState::Saved)
+    {
+        task.delivery_state = DeliveryState::Unseen;
+    }
+    // The cancellation fence won before dispatch. A parked job no longer needs
+    // confirmation, even if a stale recovery observation retries its CAS.
+    if task.cancelled_before_submission() {
+        task.recovery_state = crate::task_contract::RecoveryState::Normal;
+        task.error_code = None;
+        task.metadata.remove("nativeManualResume");
+    }
     task.revision = c.next_revision()?;
     task.updated_at = now() as u64;
     task.runtime_epoch = c.epoch.clone();
@@ -251,6 +265,19 @@ pub(super) fn patch_record(
         {
             patch.delivery_state = None;
         }
+        // Delivery is monotone. A premature acknowledgement would hide a
+        // future result from the inbox, even across a restart. A partial
+        // result may be viewed, but not acknowledged on behalf of its siblings.
+        if let Some(state @ (DeliveryState::Seen | DeliveryState::Saved)) = patch.delivery_state
+            && state > task.delivery_state
+            && (task.result_refs.is_empty()
+                || (state == DeliveryState::Saved && task.result_state != ResultState::Available))
+        {
+            return Err(conflict(
+                "TASK_DELIVERY_UNAVAILABLE",
+                "任务结果尚未保存完成，请稍后再确认接收",
+            ));
+        }
         if patch.delivery_state == Some(DeliveryState::Discarded)
             && task.delivery_state != DeliveryState::Discarded
         {
@@ -373,18 +400,15 @@ pub(super) fn cancel_studio_before_submission(
     c: &Context,
     principal: &str,
     request_key: &str,
-    kind: TaskKind,
-    context_field: &str,
-    run_id: &str,
+    run: &Value,
+    frame: Option<&Value>,
 ) -> Result<()> {
     let task = read(c, principal, None, Some(request_key))?;
-    if task.as_ref().is_some_and(|task| {
-        task.kind != kind
-            || task.provider != "native"
-            || task.metadata.get("context").and_then(|v| v[context_field].as_str()) != Some(run_id)
-            || task.submission_intent_at.is_some()
-            || task.upstream_settled
-    }) {
+    if !TaskRecord::studio_binding_valid(task.as_ref(), run, frame)
+        || task
+            .as_ref()
+            .is_some_and(|task| task.submission_intent_at.is_some() || task.upstream_settled)
+    {
         return Ok(());
     }
     let at = now();
@@ -419,6 +443,11 @@ fn cancel(c: &mut Context, principal: &str, request_key: &str) -> Result<Value> 
                 && task.cancel_requested_at.is_some()
                 && task.status == TaskStatus::Cancelling)
         {
+            if task.cancelled_before_submission()
+                && task.recovery_state != crate::task_contract::RecoveryState::Normal
+            {
+                return write(c, task);
+            }
             return Ok(task.into_value()?);
         }
         task.cancel_requested_at.get_or_insert(now() as u64);

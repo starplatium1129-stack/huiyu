@@ -28,16 +28,22 @@ export async function fetchImageTaskResult(task: ImageTask, signal: AbortSignal,
   return fetchResultImage(`${jobPath(task.kind === 'lineart' ? 'manga' : task.kind as 'anima' | 'qwen' | 'moss' | 'manga', task.taskId)}/${index === 1 ? 'lineart' : 'result'}`, signal)
 }
 
-export type RuntimeImageBatch = BatchDrawPlan & { id: string; state: 'running' | 'paused' | 'failed' | 'succeeded'; revision: number; error?: string }
+export type RuntimeImageBatch = BatchDrawPlan & { id: string; state: 'running' | 'paused' | 'failed' | 'succeeded' | 'cancelled'; revision: number; error?: string }
 export type RuntimeImageBatchInput = BatchDrawPlan & { jobs: Array<BatchDrawPlan['jobs'][number] & { taskInput: Record<string, unknown> }> }
 export async function imageBatchRequest(id: string, action?: 'create' | 'pause' | 'resume' | 'retry', plan?: RuntimeImageBatchInput, signal?: AbortSignal): Promise<RuntimeImageBatch | null> {
   const expected = epoch()
   if (!expected) throw new Error('私人工作区尚未连接')
   const body = action === 'create' ? plan : undefined
   const reply = await apiClient.request<{ result: RuntimeImageBatch | null; runtimeEpoch: string }>(
-    `${base}/image-batches/${encodeURIComponent(id)}${action && action !== 'create' ? `/${action}` : ''}`,
+    `${base}/image-batches/${encodeURIComponent(id)}${action && action !== 'create' ? `/${action}` : ''}?receipt=2`,
     { method: action ? 'POST' : 'GET', body, signal, timeoutMs: 30_000, cachePolicy: 'bypass' })
   if (expected !== reply.runtimeEpoch || expected !== epoch()) throw new Error('批次工作区已变化，请回到原连接')
-  if (reply.result && (reply.result.id !== id || !Array.isArray(reply.result.jobs) || !['running','paused','failed','succeeded'].includes(reply.result.state))) throw new Error('批次回执无效，请核对原批次')
-  return reply.result
+  if (reply.result && (reply.result.id !== id || !Array.isArray(reply.result.jobs) || !['running','paused','failed','succeeded','cancelled'].includes(reply.result.state))) throw new Error('批次回执无效，请核对原批次')
+  // Older runtimes return "succeeded" even when every item was cancelled.
+  const receipt = reply.result
+  if (receipt && (receipt.state === 'succeeded' || receipt.state === 'failed')
+    && receipt.jobs.some(job => job.status === 'cancelled') && !receipt.jobs.some(job => job.status === 'failed')) {
+    return { ...receipt, state: 'cancelled' }
+  }
+  return receipt
 }

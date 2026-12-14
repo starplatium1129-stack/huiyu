@@ -9,7 +9,14 @@ impl TaskRuntime {
         command: Value,
     ) -> Result<Value> {
         self.check_running()?;
-        let result = storage.request(command, &principal).await?;
+        let mut result = storage.request(command, &principal).await?;
+        // Older plans may have counted a cancelled job as a success. Correct
+        // the receipt on read, without rewriting history or triggering work.
+        if result["state"] == "succeeded"
+            && let Some(jobs) = result["jobs"].as_array()
+        {
+            result["state"] = completed_state(jobs).into();
+        }
         if needs_work(&result)
             && let Some(id) = result["id"].as_str()
         {
@@ -62,6 +69,9 @@ impl TaskRuntime {
         id: &str,
     ) -> Result<()> {
         self.start_recovery(storage.clone(), principal.into())?;
+        // A live item's recipe is immutable; retries and reruns get a new key.
+        // Verify once per worker and task, including the first poll after restart.
+        let mut verified_task: Option<(usize, String)> = None;
         loop {
             self.check_running()?;
             let plan = storage
@@ -82,10 +92,8 @@ impl TaskRuntime {
                 if cancelling || plan["state"] == "running" {
                     let state = if cancelling {
                         "cancelled"
-                    } else if jobs.iter().any(|job| job["status"] == "failed") {
-                        "failed"
                     } else {
-                        "succeeded"
+                        completed_state(jobs)
                     };
                     match storage.request(json!({"kind":"imageBatch.progress","id":id,"expectedRevision":plan["revision"],"state":state}), principal).await {
                         Err(error) if error.code == "REVISION_CONFLICT" => continue,
@@ -101,6 +109,21 @@ impl TaskRuntime {
             let mut settled = self.settled.subscribe();
             let existing = storage.task_record_by_request(key, principal).await?;
             let task = if let Some(task) = existing {
+                if !job["taskId"].is_null() && job["taskId"] != task.task_id {
+                    return Err(batch_identity_conflict());
+                }
+                if verified_task
+                    .as_ref()
+                    .is_none_or(|(slot, task_id)| *slot != index || task_id != &task.task_id)
+                {
+                    let frozen = frozen_item(storage, principal, id, index).await?;
+                    if frozen["kind"] != json!(task.kind)
+                        || !self.matches_frozen_request(&task, &frozen)?
+                    {
+                        return Err(batch_identity_conflict());
+                    }
+                    verified_task = Some((index, task.task_id.clone()));
+                }
                 if cancelling && !task.upstream_settled && task.cancel_requested_at.is_none() {
                     self.cancel(storage.clone(), principal.into(), key.into())
                         .await?;
@@ -108,6 +131,18 @@ impl TaskRuntime {
                 }
                 task
             } else {
+                // A restored plan may outlive its original receipt. Absence is
+                // not proof that a previously accepted request never ran.
+                if job["status"] != "pending"
+                    || job["submitted"] == true
+                    || !job["taskId"].is_null()
+                {
+                    return Err(ApiError::new(
+                        409,
+                        "BATCH_TASK_MISSING",
+                        "找不到已接收的原任务，已暂停批次。请先在任务中心核对，避免重复生成。",
+                    ));
+                }
                 if cancelling {
                     self.batch_progress(
                         storage,
@@ -130,15 +165,8 @@ impl TaskRuntime {
                         "请切回本机原生绘图引擎后继续此批次",
                     ));
                 }
-                let input = storage
-                    .request(
-                        json!({"kind":"imageBatch.input","id":id,"index":index}),
-                        principal,
-                    )
-                    .await?;
-                let kind = providers::batch_kind(input["snapshot"]["engine"].as_str());
-                let request = json!({"kind":kind,
-                    "requestKey":key,"input":input["taskInput"],"context":input["snapshot"]["context"]});
+                let mut request = frozen_item(storage, principal, id, index).await?;
+                request["requestKey"] = key.into();
                 match self
                     .submit_prioritized(storage.clone(), principal.into(), request, huiyu_core::scheduling::TaskPriority::Interactive)
                     .await
@@ -285,6 +313,36 @@ impl TaskRuntime {
         tokio::select! { _ = self.shutdown.cancelled() => self.check_running(), _ = tokio::time::sleep(Duration::from_secs(2)) => Ok(()) }
     }
 }
+
+async fn frozen_item(storage: &Storage, principal: &str, id: &str, index: usize) -> Result<Value> {
+    let input = storage
+        .request(
+            json!({"kind":"imageBatch.input","id":id,"index":index}),
+            principal,
+        )
+        .await?;
+    let kind = providers::batch_kind(input["snapshot"]["engine"].as_str());
+    Ok(json!({"kind":kind,"input":input["taskInput"],"context":input["snapshot"]["context"]}))
+}
+
+fn batch_identity_conflict() -> ApiError {
+    ApiError::new(
+        409,
+        "BATCH_TASK_IDENTITY",
+        "原任务和批次记录不一致，已暂停批次。请先在任务中心核对原任务。",
+    )
+}
+
+fn completed_state(jobs: &[Value]) -> &'static str {
+    if jobs.iter().any(|job| job["status"] == "failed") {
+        "failed"
+    } else if jobs.iter().any(|job| job["status"] == "cancelled") {
+        "cancelled"
+    } else {
+        "succeeded"
+    }
+}
+
 fn needs_work(plan: &Value) -> bool {
     matches!(plan["state"].as_str(), Some("running" | "cancelling"))
         || plan["jobs"].as_array().is_some_and(|jobs| {

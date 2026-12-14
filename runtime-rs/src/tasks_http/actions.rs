@@ -92,6 +92,7 @@ pub(super) async fn image_batch(
     state: &AppState,
     storage: &Storage,
     session: &Session,
+    uri: &Uri,
     method: &Method,
     path: &[String],
     body: &[u8],
@@ -115,9 +116,18 @@ pub(super) async fn image_batch(
         }
         _ => return Err(ApiError::invalid("Unknown image batch route")),
     };
-    let result = runtime
+    let mut result = runtime
         .image_batch(storage.clone(), session.principal_id.clone(), command)
         .await?;
+    // Old v1 readers reject any new state, losing all progress and retry
+    // controls. Use their terminal non-success state and retain the exact outcome.
+    if result["state"] == "cancelled"
+        && !url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
+            .any(|(key, value)| key == "receipt" && value == "2")
+    {
+        result["state"] = "failed".into();
+        result["outcome"] = "cancelled".into();
+    }
     encode_response(json!({"ok":true,"result":result,"runtimeEpoch":storage.runtime_epoch()}))
         .await
 }

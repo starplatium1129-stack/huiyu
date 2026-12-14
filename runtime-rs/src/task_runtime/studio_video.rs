@@ -3,12 +3,29 @@ mod frames;
 use std::time::Duration;
 use tokio::sync::Notify;
 
+fn hold_for_receipt(update: &mut Value, previous: &Value) {
+    update["status"] = previous["status"].clone();
+    update["awaitingCheck"] = true.into();
+    update["error"] = "无法核对原任务编号，请检查原工作区。未重新提交。".into();
+}
+
 // An unknown upstream is still owned by its original task. Do not treat
 // the projected "running" status as evidence of live inference or settlement.
 fn update_check_state(update: &mut Value, previous: &Value, task: &TaskRecord) {
     let awaiting = !task.upstream_settled && task.recovery_state == TaskRecoveryState::Unknown;
     if awaiting || previous["awaitingCheck"] == true {
         update["awaitingCheck"] = awaiting.into();
+    }
+    if let Some(code) = task.error_code.as_deref() {
+        update["error"] = task
+            .metadata
+            .get("errorMessage")
+            .and_then(Value::as_str)
+            .filter(|message| !message.is_empty())
+            .unwrap_or(code)
+            .into();
+    } else if !awaiting && !previous["error"].is_null() {
+        update["error"] = Value::Null;
     }
 }
 
@@ -181,21 +198,9 @@ impl TaskRuntime {
         let key = format!("studio-render-{id}");
         let record = storage.task_record_by_request(&key, principal).await?;
         let mut update = json!({"kind":"studio.videoAdvance","id":id,"status":"queued"});
-        if let Some(task) = record {
-            if task.kind != TaskKind::Video
-                || task.provider != "native"
-                || task
-                    .metadata
-                    .get("context")
-                    .and_then(|v| v["studioRunId"].as_str())
-                    != Some(id)
-            {
-                return Err(ApiError::new(
-                    409,
-                    "STUDIO_TASK_IDENTITY",
-                    "镜头与原生任务身份不一致",
-                ));
-            }
+        if !TaskRecord::studio_binding_valid(record.as_ref(), run, None) {
+            hold_for_receipt(&mut update, run);
+        } else if let Some(task) = record {
             if run["cancelRequested"] == true
                 && !task.upstream_settled
                 && task.cancel_requested_at.is_none()
@@ -244,13 +249,6 @@ impl TaskRuntime {
             update["status"] = state.into();
             update_check_state(&mut update, run, &task);
             update["taskId"] = task.task_id.clone().into();
-            if let Some(code) = task.error_code.as_ref() {
-                update["error"] = task
-                    .metadata
-                    .get("errorMessage")
-                    .cloned()
-                    .unwrap_or_else(|| json!(code));
-            }
             let retry = task.metadata.get("gpuRetry").cloned().or_else(|| {
                 task.checkpoint
                     .as_deref()
