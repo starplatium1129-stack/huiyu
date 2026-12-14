@@ -215,10 +215,13 @@ pub(super) fn verified_runner(
     }
     let candidate = variant(stock)?;
     let dir = cache.join(DIRECTORY);
-    if dir.is_dir()
-        && let Ok(verified) = verify_runtime_dir(&dir, &candidate, "sd-server.exe", cancel)
-    {
-        return Some(verified);
+    if dir.is_dir() {
+        let mut pinned = candidate.clone();
+        if super::cuda_ext::attach_optional_directstorage_pins(&dir, &mut pinned)
+            && let Ok(verified) = verify_runtime_dir(&dir, &pinned, "sd-server.exe", cancel)
+        {
+            return Some(verified);
+        }
     }
     let bundled = bundled_asset(LIBRARY, DIGEST.trim(), cancel)?;
     stage_from_bundled(cache, stock_dir, &bundled.path, &candidate, cancel)
@@ -370,7 +373,13 @@ mod tests {
                 .canonicalize()
                 .unwrap()
         );
-        assert_eq!(leases.len(), base.server_files.len() + usize::from(split));
+        let staged_dir = cache.join(expected);
+        let ds_staged = staged_dir.join("dstorage.dll").exists()
+            || staged_dir.join("dstoragecore.dll").exists();
+        assert_eq!(
+            leases.len(),
+            base.server_files.len() + usize::from(split) + if ds_staged { 2 } else { 0 }
+        );
         assert!(leases.iter().all(FileLease::valid));
     }
 }

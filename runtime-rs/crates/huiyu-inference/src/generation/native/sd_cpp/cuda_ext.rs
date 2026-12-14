@@ -7,7 +7,39 @@ use std::path::{Path, PathBuf};
 use tokio_util::sync::CancellationToken;
 
 const PINS: &str = include_str!("../../../../../../../tools/inference/sdcpp-ada/cuda-ext/pins.json");
+const DS_PINS: &str =
+    include_str!("../../../../../../../tools/inference/sdcpp-ada/directstorage-pins.json");
 pub(super) const DIRECTORY: &str = "sd-cpp-cuda-ext-v1";
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DirectStoragePins {
+    package: String,
+    version: String,
+    license: String,
+    files: std::collections::BTreeMap<String, String>,
+}
+
+pub(super) fn attach_optional_directstorage_pins(
+    dir: &Path,
+    candidate: &mut SdCppInstalledVariant,
+) -> bool {
+    let Ok(pins) = serde_json::from_str::<DirectStoragePins>(DS_PINS) else {
+        return false;
+    };
+    let _ = (&pins.package, &pins.version, &pins.license);
+    let any_present = pins.files.keys().any(|name| dir.join(name).exists());
+    if !any_present {
+        return true;
+    }
+    for (name, digest) in pins.files {
+        if digest.len() != 64 || !digest.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return false;
+        }
+        candidate.server_files.insert(name, digest.into());
+    }
+    true
+}
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -67,7 +99,11 @@ pub(super) fn verified(
     {
         return None;
     }
-    verify_runtime_dir(&dir, &candidate(stock, cc, PINS)?, "sd-server.exe", cancel).ok()
+    let mut chosen = candidate(stock, cc, PINS)?;
+    if !attach_optional_directstorage_pins(&dir, &mut chosen) {
+        return None;
+    }
+    verify_runtime_dir(&dir, &chosen, "sd-server.exe", cancel).ok()
 }
 
 #[cfg(test)]
@@ -106,5 +142,31 @@ mod tests {
         );
         assert!(candidate(&stock, (0, 0), PINS).is_none());
         assert!(candidate(&stock, cc, &PINS.replace(&pins.files.kernels, "")).is_none());
+    }
+
+    #[test]
+    fn optional_directstorage_pins_require_both_verified_dlls_when_present() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut base = SdCppInstalledVariant {
+            variant: "cuda12".into(),
+            runtime_id: crate::sd_cpp_distribution::STOCK_RUNTIME.into(),
+            backend: "cuda0".into(),
+            directory: "_runners/sd-cpp".into(),
+            server_files: serde_json::json!({"stable-diffusion.dll": "stock"})
+                .as_object()
+                .unwrap()
+                .clone(),
+        };
+        assert!(attach_optional_directstorage_pins(dir.path(), &mut base));
+        assert!(!base.server_files.contains_key("dstorage.dll"));
+        assert!(!base.server_files.contains_key("dstoragecore.dll"));
+
+        std::fs::write(dir.path().join("dstorage.dll"), b"stub").unwrap();
+        assert!(attach_optional_directstorage_pins(dir.path(), &mut base));
+        assert_eq!(base.server_files["dstorage.dll"].as_str().unwrap().len(), 64);
+        assert_eq!(
+            base.server_files["dstoragecore.dll"].as_str().unwrap().len(),
+            64
+        );
     }
 }

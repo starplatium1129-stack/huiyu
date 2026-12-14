@@ -31,6 +31,7 @@ param(
     [bool]$BuildDll = $true,
     [switch]$BuildPngServer,
     [switch]$CudaExtension,
+    [switch]$DirectStorage,
     [switch]$KernelsOnly,
     [int]$NvccThreads = 1,
     [switch]$UseSccache,
@@ -141,8 +142,12 @@ foreach ($tool in @('cmake', 'ninja', 'cl', 'nvcc')) {
 
 function Install-Patch([string]$Name) {
     $patch = Join-Path $AdaDir $Name
-    & git -C $SdRoot apply --reverse --check $patch 2>$null
-    if ($LASTEXITCODE -eq 0) { return }
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    & git -C $SdRoot apply --reverse --check $patch 2>&1 | Out-Null
+    $already = ($LASTEXITCODE -eq 0)
+    $ErrorActionPreference = $prev
+    if ($already) { return }
     & git -C $SdRoot apply $patch
     if ($LASTEXITCODE -ne 0) { throw "Failed to apply $Name to the pinned source." }
 }
@@ -151,6 +156,14 @@ if ($ApplyPatches) {
     Install-Patch 'fusion.patch'
     Install-Patch 'cuda-ext/kernels.patch'
     if ($CudaExtension) { Install-Patch 'cuda-ext/extension.patch' }
+    if ($DirectStorage) {
+        Install-Patch 'directstorage.patch'
+        $dsHeader = Join-Path $AdaDir 'directstorage_loader.h'
+        $dsDest = Join-Path $SdRoot 'src/directstorage_loader.h'
+        if (!(Test-Path -LiteralPath $dsDest) -or (Get-Sha256Lower $dsHeader) -ne (Get-Sha256Lower $dsDest)) {
+            Copy-Item -LiteralPath $dsHeader -Destination $dsDest -Force
+        }
+    }
     $header = Join-Path $AdaDir 'ada_h256.cuh'
     $dest = Join-Path $SdRoot 'src/core/cuda/ada_h256.cuh'
     if (!(Test-Path -LiteralPath $dest) -or (Get-Sha256Lower $header) -ne (Get-Sha256Lower $dest)) {
@@ -188,6 +201,15 @@ if ($BuildDll) {
         Write-Host "[OK] $pluginPath ($((Get-Item $pluginPath).Length) bytes, sha256=$(Get-Sha256Lower $pluginPath))"
     }
     if (!$KernelsOnly) { Write-Host "[OK] $dllPath ($((Get-Item $dllPath).Length) bytes, sha256=$(Get-Sha256Lower $dllPath))" }
+    if ($DirectStorage) {
+        $dsDir = Join-Path $AdaDir '.dstorage-1.2.4'
+        & (Join-Path $AdaDir 'fetch-dstorage.ps1') -DestDir $dsDir
+        $dsPins = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $AdaDir 'directstorage-pins.json') | ConvertFrom-Json
+        foreach ($entry in $dsPins.files.PSObject.Properties) {
+            Copy-Item -LiteralPath (Join-Path $dsDir $entry.Name) -Destination (Join-Path $BuildDir "bin/$($entry.Name)") -Force
+        }
+        Write-Host "[OK] Copied verified DirectStorage $($dsPins.version) DLLs to $(Join-Path $BuildDir 'bin')"
+    }
 }
 
 if ($RunCheck) {

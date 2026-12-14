@@ -1,0 +1,9 @@
+{
+  "package": "Microsoft.Direct3D.DirectStorage",
+  "version": "1.2.4",
+  "license": "MIT",
+  "files": {
+    "dstorage.dll": "66c5ffc2f525fb1ce33f9fec4eceda122545201a14c5397c42cd91fc956c7c6a",
+    "dstoragecore.dll": "07a228f5c0d669ed39297bd001430b77ea66de894e4a4190d8e0e1b78b53e96b"
+  }
+}

@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory)][string]$ModelsRoot,
     [Parameter(Mandatory)][string]$RuntimeRoot,
     [Parameter(Mandatory)][string]$Library,
-    [switch]$CudaExtension
+    [switch]$CudaExtension,
+    [switch]$DirectStorage
 )
 $ErrorActionPreference = 'Stop'
 $manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot '../managed-sdcpp-runtime.windows-x64.json') | ConvertFrom-Json
@@ -47,6 +48,18 @@ if ((Get-FileHash -LiteralPath $Library -Algorithm SHA256).Hash -ne $pin) {
 }
 if ($CudaExtension) {
     $files += [pscustomobject]@{ Name = 'huiyu-cuda-ext.dll'; Source = $extension; Sha256 = $pins.files.'huiyu-cuda-ext.dll' }
+}
+if ($DirectStorage) {
+    $dsDir = Join-Path $PSScriptRoot '.dstorage-1.2.4'
+    & (Join-Path $PSScriptRoot 'fetch-dstorage.ps1') -DestDir $dsDir
+    $dsPins = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'directstorage-pins.json') | ConvertFrom-Json
+    foreach ($entry in $dsPins.files.PSObject.Properties) {
+        $dsPath = Join-Path $dsDir $entry.Name
+        if ((Get-FileHash -LiteralPath $dsPath -Algorithm SHA256).Hash -ne $entry.Value) {
+            throw "DirectStorage checksum mismatch: $($entry.Name)"
+        }
+        $files += [pscustomobject]@{ Name = $entry.Name; Source = $dsPath; Sha256 = $entry.Value }
+    }
 }
 if (!(Test-Path -LiteralPath $cache)) {
     New-Item -ItemType Directory -Path $cache | Out-Null
