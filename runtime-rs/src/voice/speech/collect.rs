@@ -18,6 +18,7 @@ impl Speech {
                 .enter(reservation, &self.cancel, deadline, speech_timeout)
                 .await?
         });
+        self.check_dispatch(&value)?;
         if let Some(audio) = self.cached_audio(key) {
             return Ok((audio.bytes, audio.content_type));
         }
@@ -52,15 +53,12 @@ impl Speech {
                 self.native
                     .retire(permit.as_ref().unwrap().serial.clone())
                     .await?;
+                self.check_dispatch(&value)?;
                 let audio = self
                     .voxcpm
                     .synthesize_native(&value, permit.as_ref().unwrap(), deadline)
                     .await?;
-                *self.active.lock().unwrap() = Active {
-                    voice: value.voice.clone(),
-                    lora: value.profile.lora_weights_path.clone(),
-                    ..Default::default()
-                };
+                self.record_active(&value);
                 (audio, "audio/wav".to_owned())
             }
             Engine::GptSoVits => {

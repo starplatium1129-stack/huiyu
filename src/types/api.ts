@@ -50,6 +50,7 @@ export interface TtsApiPatch {
 }
 
 export interface TtsStatus {
+  voiceRevision?: string
   online: boolean
   available?: boolean
   voices: Record<string, boolean>
@@ -137,7 +138,7 @@ export interface VoiceApiTestResult {
   bytes: number
   audioBase64: string
 }
-export interface VoicePrepareResult { ok: true; voice: string; translation: boolean; prepared?: boolean; prepareMs?: number }
+export interface VoicePrepareResult { ok: true; voice: string; translation: boolean; prepared?: boolean; prepareMs?: number; engineId?: TtsEngine }
 export interface TranslateResult { sourceLanguage?: string; targetLanguage?: string; translation: string; segments?: unknown[] }
 export interface Live2DExtensionStatus {
   state: 'ready' | 'missing' | 'invalid' | 'restart-required'

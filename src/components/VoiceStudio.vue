@@ -84,6 +84,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import DeferredPanel from '@/components/director/DeferredPanel.vue'
 import type { TtsStatus } from '@/types/api'
 import { useToast } from '@/composables/useToast'
+import { ApiClientError } from '@/api/client'
 import { voiceApi, type VoiceSynthesisPayload } from '@/api/voiceApi'
 import { buildChatTranslateRequest } from '@/utils/chatTranslateRequest'
 
@@ -312,6 +313,9 @@ async function generateVoice() {
   const { callOptions, current, finish } = beginOperation('generate')
   voiceStatus.value = '正在生成 AI 角色声线…'
   const expectedVoice = voiceChar.value
+  const expectedEngine = voiceCatalog.value?.engineId
+  const expectedRevision = voiceCatalog.value?.voiceRevision
+  statusRequest++ // The generation check supersedes older panel refreshes.
   let statusChecked = false
   try {
     const status = await voiceApi.getStatus(callOptions)
@@ -320,6 +324,10 @@ async function generateVoice() {
     voiceCatalog.value = status
     statusFailed.value = false
     if (status.engineId === 'off') throw new Error('语音朗读已关闭，请先在控制室「语音配置」选择语音引擎。')
+    if ((expectedEngine && status.engineId && status.engineId !== expectedEngine)
+      || (expectedRevision && status.voiceRevision !== expectedRevision)) {
+      throw new Error('语音方式或声线配置已变化，请核对后再生成。')
+    }
     if (status.engineId === 'system') {
       finish()
       previewVoice()
@@ -327,6 +335,7 @@ async function generateVoice() {
     }
     if (expectedVoice && expectedVoice !== voiceChar.value) throw new Error('角色声线配置已变化，请核对声线后重新生成。')
     const payload: VoiceSynthesisPayload = {
+      expectedEngineId: status.engineId, expectedVoiceRevision: status.voiceRevision,
       voice: voiceChar.value, text, language: voiceLang.value, emotion: voiceEmotion.value,
       // 平静使用当前角色主参考音频；不静默替换为温柔声线。
       referenceEmotion: voiceEmotion.value, consistency: 'locked', speed: voiceSpeed.value,
@@ -352,6 +361,10 @@ async function generateVoice() {
   } catch (error) {
     if (!current()) return
     if (!statusChecked) statusFailed.value = true
+    if (error instanceof ApiClientError && error.code === 'VOICE_ENGINE_CHANGED') {
+      await refreshVoiceStatus()
+      if (!current()) return
+    }
     voiceStatus.value = errorMessage(error, '语音生成失败')
     if (voiceAudioUrl.value) voiceStatus.value += '（下方保留的是上一次的配音。）'
     toast.error(voiceStatus.value)

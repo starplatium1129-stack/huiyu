@@ -97,6 +97,7 @@ function playbackError(reason: AudioEndReason): string {
 
 export function createVoicePlaybackEngine(options: {
   getSession: () => number
+  refreshAvailability: () => Promise<unknown>
   canRequest: (voice: string, delivery: VoiceDelivery, retain?: boolean) => boolean
   hasPending: () => boolean
   isDestroyed: () => boolean
@@ -331,11 +332,13 @@ export function createVoicePlaybackEngine(options: {
         if (sess !== getSession() || currentPcm !== stream) return
         streamStarted = true
         onExpression(item.emotion); onSpeaking(true, item.mid, stream.speculativeHit); onStatus('播放中…'); startLipSync()
-      }).catch(e => {
+      }).catch(async e => {
         if (sess !== getSession() || currentPcm !== stream || isAbortError(e)) return
         // Graceful degradation: if PCM streaming fails before any audio has played,
         // fall back transparently to whole-clip WAV playback once.
         if (!streamStarted && item.url && item.retryLeft !== 0) {
+          await options.refreshAvailability()
+          if (sess !== getSession() || currentPcm !== stream) return
           degradedToFull = true
           queue.unshift({ ...item, stream: undefined, audio: undefined, retryLeft: 0 })
           return
@@ -364,8 +367,15 @@ export function createVoicePlaybackEngine(options: {
       onSlow: extension => { if (sess === getSession() && currentAudio === audio) onStatus(extension === 1 ? '语音生成较慢，继续等待…' : '语音生成很慢，还在排队…') },
     })
     cancelPlayback = playback.cancel
-    void playback.result.then(reason => {
+    void playback.result.then(async reason => {
       if (sess !== getSession() || currentAudio !== audio) return
+      // Media elements do not expose an HTTP 409. Verify that this turn
+      // still owns the selected engine before requesting a second copy.
+      if (reason === 'load-error' && item.retryLeft !== 0) {
+        onStatus('正在核对当前语音方式…')
+        await options.refreshAvailability()
+        if (sess !== getSession() || currentAudio !== audio) return
+      }
       cancelPlayback = null
       currentAudio = null; current = null
       // Only a loading/network failure gets one retry. An interrupted sentence

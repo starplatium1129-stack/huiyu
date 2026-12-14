@@ -137,6 +137,7 @@ impl Speech {
                 speech_timeout,
             )
             .await?;
+        self.check_dispatch(value)?;
         if let Some(mut response) = self.cached_response(&cache_key, true) {
             response.headers_mut().insert(
                 "x-voice-queue-wait",
@@ -149,15 +150,12 @@ impl Speech {
         }
         let wait = permit.wait_ms;
         self.native.retire(permit.serial.clone()).await?;
+        self.check_dispatch(value)?;
         let native_stream = self
             .voxcpm
             .start_native_stream(value, permit, deadline)
             .await?;
-        *self.active.lock().unwrap() = super::Active {
-            voice: value.voice.clone(),
-            lora: value.profile.lora_weights_path.clone(),
-            ..Default::default()
-        };
+        self.record_active(value);
         Ok(self.wrap_native_pcm_stream(native_stream, wait, cache_key, deadline))
     }
 
@@ -176,6 +174,7 @@ impl Speech {
                 speech_timeout,
             )
             .await?;
+        self.check_dispatch(&value)?;
         if let Some(mut response) = self.cached_response(&cache_key, true) {
             response.headers_mut().insert(
                 "x-voice-queue-wait",
@@ -188,11 +187,9 @@ impl Speech {
         }
         let wait = permit.wait_ms;
         self.voxcpm.retire().await?;
+        self.check_dispatch(&value)?;
         let native_stream = self.native.start_stream(&value, permit, deadline).await?;
-        *self.active.lock().unwrap() = super::Active {
-            voice: value.voice.clone(),
-            ..Default::default()
-        };
+        self.record_active(&value);
         Ok(self.wrap_native_pcm_stream(native_stream, wait, cache_key, deadline))
     }
 
@@ -330,6 +327,7 @@ impl Speech {
                 speech_timeout,
             )
             .await?;
+        self.check_dispatch(&value)?;
         // A queued duplicate can replay audio completed while it waited, before
         // switching voice weights or requesting another synthesis.
         if let Some(mut response) = self.cached_response(&cache_key, raw_pcm) {

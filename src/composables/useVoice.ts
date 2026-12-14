@@ -88,6 +88,7 @@ export function useVoice(options: {
 
   const engine = createVoicePlaybackEngine({
     getSession: () => session,
+    refreshAvailability,
     canRequest: (voice, delivery, retain = false) => matchesDelivery(voice, delivery, retain),
     hasPending: () => pending > 0,
     isDestroyed: () => destroyed,
@@ -165,7 +166,8 @@ export function useVoice(options: {
   function matchesDelivery(voice: string, delivery: VoiceDelivery, retain: boolean) {
     const next = preparation.confirmedDelivery(voice)
     if (!next) return retain && preparation.mayRetainDelivery(delivery)
-    return delivery.runtime === next.runtime && delivery.engineId === next.engineId && delivery.needsTranslation === next.needsTranslation
+    return delivery.runtime === next.runtime && delivery.engineId === next.engineId && delivery.voiceRevision === next.voiceRevision
+      && delivery.needsTranslation === next.needsTranslation
       && delivery.streamingPcm === next.streamingPcm
   }
 
@@ -337,10 +339,11 @@ export function useVoice(options: {
     }
   }
 
-  async function requestTts(request: PreparedSentence, meta: VoiceTurn): Promise<string> {
+  async function requestTts(request: PreparedSentence, meta: VoiceTurn, delivery: VoiceDelivery): Promise<string> {
     // Canonical whole-clip address remains available for replay and GPT.
     // VoxCPM2 uses the PCM route below to start playback before synthesis ends.
     const params = new URLSearchParams({
+      expectedEngineId: delivery.engineId,
       voice: meta.voice,
       text: request.text,
       language: request.language,
@@ -349,6 +352,7 @@ export function useVoice(options: {
       consistency: request.consistency,
       speed: '1',
     })
+    if (delivery.voiceRevision) params.set('expectedVoiceRevision', delivery.voiceRevision)
     return '/api/tts?' + params.toString()
   }
 
@@ -366,7 +370,7 @@ export function useVoice(options: {
         speechLanguage: request.language,
       }
     }
-    const url = await requestTts(request, meta)
+    const url = await requestTts(request, meta, delivery)
     const clip = { url, emotion: request.emotion, source: { voice: meta.voice, delivery } }
     if (!delivery.streamingPcm) return clip
     // A missing streaming chunk can still play the same sentence through the whole-clip route.
