@@ -175,7 +175,10 @@ impl TaskRuntime {
                     Err(error) if error.submission_not_accepted => {
                         // GPU preparation can report contention before ledger admission.
                         // Wait on the same item/key only after a definite rejection.
-                        if matches!(error.code.as_str(), "TASK_PROVIDER_BUSY" | "DRAWING_BUSY") {
+                        if matches!(
+                            error.code.as_str(),
+                            "TASK_PROVIDER_BUSY" | "DRAWING_BUSY" | "NATIVE_QUEUE_FULL"
+                        ) {
                             self.batch_pause().await?;
                             continue;
                         }

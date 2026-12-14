@@ -344,6 +344,30 @@ pub(super) fn patch_record(
         if patch.upstream_settled == Some(true) && !next_status.terminal() {
             patch.upstream_settled = None;
         }
+        // Close only an interrupted manga copy from a previous queue. Drop
+        // its uncommitted upload leases in this same transaction, preserving
+        // every committed page or line and all retry inputs.
+        if !task.upstream_settled
+            && patch.upstream_settled == Some(true)
+            && matches!(next_status, TaskStatus::Failed | TaskStatus::Cancelled)
+            && task
+                .native_queue_epoch()
+                .is_some_and(|epoch| epoch != c.epoch)
+            && matches!(
+                task.result_state,
+                ResultState::Collecting | ResultState::Available
+            )
+            && task
+                .manga_result_count()
+                .is_some_and(|count| task.result_refs.len() < count as usize)
+        {
+            outputs::discard(c, &task.task_id)?;
+            patch.result_state = Some(if task.result_refs.is_empty() {
+                ResultState::Unavailable
+            } else {
+                ResultState::Available
+            });
+        }
         if let (Some(current), Some(Some(next))) = (&task.upstream_id, &patch.upstream_id)
             && !current.is_empty()
             && !next.is_empty()
