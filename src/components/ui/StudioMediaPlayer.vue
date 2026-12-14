@@ -176,15 +176,18 @@ function formatTime(seconds: number): string {
 
 async function togglePlay() {
   if (!viewActive) return
-  if (pendingPlay.value) { pendingPlay.value = false; return }
+  if (pendingPlay.value) { pause(); return }
   const element = media.value
-  if (props.deferredPreviewRatio && !mediaSource.value && mediaError.value) {
-    await reloadMedia()
-    return
-  }
-  if (props.deferredPreviewRatio && (!mediaSource.value || !element?.getAttribute('src'))) {
-    // A click/Enter may precede the visibility observer or authorization reply.
+  const source = props.src
+  const waitsForSource = props.deferredPreviewRatio || (props.kind === 'video' && isRuntimeResultPath(source))
+  if (waitsForSource && (!mediaSource.value || !element?.getAttribute('src') || element.error)) {
+    // A missing or expired URL cannot play. Keep the click cancellable until
+    // the original media is actually ready, retrying a known failure once.
     pendingPlay.value = true
+    if (mediaError.value || element?.error) {
+      await nextTick()
+      if (pendingPlay.value && props.src === source) await reloadMedia()
+    }
     return
   }
   if (!element) return
@@ -251,7 +254,9 @@ async function reloadMedia() {
   try {
     await taskMedia.refresh()
     await nextTick()
-    if (!needed.value || revision !== reloadRevision || source !== props.src || element !== media.value || mediaError.value) return
+    if (!needed.value || revision !== reloadRevision || source !== props.src || element !== media.value) return
+    // A repeated authorization failure can reuse the same error message.
+    if (mediaError.value) { pendingPlay.value = false; return }
     // A renewed capability changes src itself; ordinary URLs need an explicit reload.
     if (mediaSource.value === previousUrl) {
       resumeAt = element.currentTime || 0
