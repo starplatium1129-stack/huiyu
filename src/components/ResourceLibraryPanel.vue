@@ -170,13 +170,18 @@
         <p v-if="status.task.error" class="resource-task-error" role="alert">{{ status.task.error.message }}</p>
       </div>
       <div v-if="!desktop && !status?.directoryRoot" class="resource-actions">
+        <!-- 按下到松开之间，轮询可能替换所选版本、待恢复任务或当前版本。 -->
         <div class="resource-primary-actions">
-          <button v-if="selected?.source === 'http'" class="btn" :class="selected.downloaded || status?.recoveryRequired ? 'btn-ghost' : 'btn-primary'" type="button" :disabled="!canDownload" @click="run('download')"><ArchiveIcon name="download" />下载资源</button>
-          <button v-if="selected" class="btn" :class="canImport && !status?.recoveryRequired ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="!canImport" @click="run('import')"><ArchiveIcon name="image" />安装所选版本</button>
-          <button v-if="status?.recoveryRequired" class="btn btn-primary" type="button" :disabled="!enabled" @click="run('recover')">继续恢复</button>
+          <button v-if="selected?.source === 'http'" :key="'download:' + selected.id"
+            class="btn" :class="selected.downloaded || status?.recoveryRequired ? 'btn-ghost' : 'btn-primary'" type="button" :disabled="!canDownload" @click="run('download')"><ArchiveIcon name="download" />下载资源</button>
+          <button v-if="selected" :key="'import:' + selected.id"
+            class="btn" :class="canImport && !status?.recoveryRequired ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="!canImport" @click="run('import')"><ArchiveIcon name="image" />安装所选版本</button>
+          <button v-if="status?.recoveryRequired" :key="'recover:' + status.task?.id"
+            class="btn btn-primary" type="button" :disabled="!enabled" @click="run('recover')">继续恢复</button>
           <button v-if="status?.busy" :key="status.task?.id" class="btn btn-ghost" type="button" :disabled="!canCancel" @click="cancel">{{ status.task?.state === 'cancelling' ? '正在取消…' : '取消操作' }}</button>
         </div>
-        <button v-if="status?.canRollback" class="btn btn-ghost btn-sm" type="button" :disabled="!enabled" @click="run('rollback')">回退上一版本</button>
+        <button v-if="status?.canRollback" :key="'rollback:' + (status.current?.identity ?? status.task?.id)"
+          class="btn btn-ghost btn-sm" type="button" :disabled="!enabled" @click="run('rollback')">回退上一版本</button>
       </div>
       <p class="resource-footnote tw:mb-0">取消可恢复 · 更新不覆盖作品</p>
     </template>
@@ -341,6 +346,7 @@ function useResourceLibrary(active: () => boolean) {
   async function run(action: ResourceAction) {
     if (!enabled.value || (action === 'import' && !canImport.value) || (action === 'download' && !canDownload.value)) return
     if (action === 'rollback' && !status.value?.canRollback) return
+    if (action === 'recover' && !status.value?.recoveryRequired) return
     const expected = { action, releaseId: selectedId.value, previousId: status.value?.task?.id }
     generation++
     request?.abort(); request = null; loading.value = false
