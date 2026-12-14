@@ -54,8 +54,8 @@
           </div>
           <p v-if="mediaPacks.task.value.error" class="resource-task-error" role="alert">{{ mediaPacks.task.value.error }}</p>
         </div>
-        <p v-else-if="mediaPacks.task.value?.state === 'completed'" class="media-task-ok" role="status">
-          <ArchiveIcon name="success" />{{ mediaPacks.task.value.message }}
+        <p v-else-if="mediaPacks.completedDownload.value" class="media-task-ok" role="status">
+          <ArchiveIcon name="success" />已下载：{{ mediaPacks.completedDownload.value }}
         </p>
         <p v-if="mediaPacks.error.value" class="resource-notice" role="alert">{{ mediaPacks.error.value }}</p>
 

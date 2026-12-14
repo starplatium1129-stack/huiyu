@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { ApiClientError } from '@/api/client'
-import { mediaPacksApi, type MediaPackId, type MediaPackItem, type MediaPacksStatus } from '@/api/resourceApi'
+import { mediaPacksApi, type MediaPackId, type MediaPackItem, type MediaPacksStatus, type MediaPacksTask } from '@/api/resourceApi'
 import { setDownloadedPortraitIdentity } from '@/platform/mediaPackPortraits'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -22,6 +22,14 @@ let activeRequest: {
 let statusRevision = 0
 let consumers = 0
 let checkedOwner: string | null = null
+interface InstallRequest {
+  owner: string
+  packs: MediaPackId[]
+  previousId?: string
+  id?: string
+  rejection?: string
+}
+let installRequest: InstallRequest | null = null
 let pauseIssue: { owner: string; id: string; message: string } | null = null
 
 export function formatPackBytes(bytes: number): string {
@@ -95,6 +103,43 @@ function readMediaPacksStatus(refreshRemote: boolean): Promise<MediaPacksStatus 
   return result
 }
 
+// The runtime keeps its last completed task even after uninstall. Only the
+// current inventory can confirm the files are still there, including when a
+// bundled fallback or an external directory is also available.
+function completedPackNames(snapshot: MediaPacksStatus): string {
+  const { task, packs } = snapshot
+  if (task?.state !== 'completed' || !task.id || !Array.isArray(task.queue) || !Array.isArray(task.completedPacks)) return ''
+  const names: string[] = []
+  for (const id of task.queue) {
+    const item = packs.find(pack => pack.id === id)
+    if (!item?.installed || !item.canUninstall || !task.completedPacks.includes(id)) return ''
+    names.push(item.label)
+  }
+  return names.join('、')
+}
+
+function matchesInstall(request: InstallRequest, task: MediaPacksTask | null): task is MediaPacksTask {
+  return !!task?.id && task.id !== request.previousId && (!request.id || task.id === request.id)
+    && Array.isArray(task.queue) && task.queue.length === request.packs.length
+    && request.packs.every((id, index) => task.queue[index] === id)
+}
+
+// Bind the first matching read after a lost receipt, then require that exact
+// task until it settles. A different window may have started its own queue.
+function reconcileInstall(owner: string, next: MediaPacksStatus) {
+  const request = installRequest
+  if (!request) return ''
+  if (owner !== request.owner || !next.busy) installRequest = null
+  if (owner !== request.owner) return ''
+  if (request.rejection) return request.rejection
+  if (!matchesInstall(request, next.task) || (next.task.state === 'completed' && !completedPackNames(next))) {
+    if (!next.busy) statusOwner.value = null
+    return '本次下载结果尚未确认。请重新检查资源状态，不要重复提交。'
+  }
+  request.id = next.task.id
+  return ''
+}
+
 async function loadMediaPacksStatus(refreshRemote: boolean, owner: string, controller: AbortController) {
   const revision = ++statusRevision
   const isCurrent = () => revision === statusRevision && !controller.signal.aborted
@@ -110,7 +155,8 @@ async function loadMediaPacksStatus(refreshRemote: boolean, owner: string, contr
     if (pauseIssue && (pauseIssue.owner !== owner || next.task?.id !== pauseIssue.id || next.task.state !== 'running')) {
       pauseIssue = null
     }
-    error.value = pauseIssue?.message ?? ''
+    const installIssue = reconcileInstall(owner, next)
+    error.value = pauseIssue?.message ?? installIssue
     return next
   } catch (err) {
     if (isCurrent() && owner === runtimeResourceIdentity() && !(err instanceof DOMException && err.name === 'AbortError')) {
@@ -157,6 +203,8 @@ export function useMediaPacks() {
   const showcasePack = computed(() => status.value?.packs.find(p => p.id === 'showcase') ?? null)
   const task = computed(() => status.value?.task ?? null)
 
+  const completedDownload = computed(() => status.value && statusOwner.value === runtimeResourceIdentity()
+    && !loading.value && !submitting.value && !error.value ? completedPackNames(status.value) : '')
   const canInstall = computed(() => !busy.value && !loading.value && statusOwner.value === runtimeResourceIdentity())
 
   const pauseAction = computed(() => {
@@ -191,13 +239,15 @@ export function useMediaPacks() {
   async function startInstall(packs: MediaPackId[]) {
     if (!isLocal || !canInstall.value || !packs.length) return false
     const owner = runtimeResourceIdentity()
-    const previousId = task.value?.id
+    const request: InstallRequest = { owner, packs, previousId: task.value?.id }
+    installRequest = request
     beginMutation()
     error.value = ''
     try {
       const result = await mediaPacksApi.install(packs)
       if (owner !== runtimeResourceIdentity()) return false
-      if (!result.ok || !result.task?.id) throw new Error('未收到下载任务编号')
+      if (!result.ok || !matchesInstall(request, result.task)) throw new Error('未收到匹配的下载任务')
+      request.id = result.task.id
       if (status.value) status.value = { ...status.value, busy: true, task: result.task }
       void readMediaPacksStatus(false)
       return true
@@ -205,18 +255,17 @@ export function useMediaPacks() {
       if (owner !== runtimeResourceIdentity()) return false
       const rejected = rejectedByService(err)
       if (rejected && err.status !== 409) {
+        installRequest = null
         error.value = err.message
         return false
       }
-      // Install has no client-supplied id. Reconcile the current task once,
-      // never replay the POST or mistake the previous task for this attempt.
+      if (rejected) request.rejection = err.message
       statusOwner.value = null
-      error.value = rejected ? err.message : '下载请求尚未确认，正在核对当前任务…'
+      error.value = request.rejection ?? '下载请求尚未确认，正在核对当前任务…'
       const latest = await readMediaPacksStatus(false)
-      if (owner !== runtimeResourceIdentity()) return false
-      if (!latest?.task || latest.task.id === previousId) {
-        if (!rejected) statusOwner.value = null
-        error.value = rejected ? err.message : '下载请求尚未确认。请重新检查资源状态，不要重复提交。'
+      if (!latest && owner === runtimeResourceIdentity()) {
+        installRequest = null
+        error.value = request.rejection ?? '下载请求尚未确认。请重新检查资源状态，不要重复提交。'
       }
       return false
     } finally {
@@ -356,6 +405,7 @@ export function useMediaPacks() {
     error,
     busy,
     task,
+    completedDownload,
     portraitsPack,
     showcasePack,
     onboardingVisible,
