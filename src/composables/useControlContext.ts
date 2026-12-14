@@ -285,29 +285,60 @@ function useControlActions(
   }
 
   async function doStart() {
-    if (status.opBusy.value || shareAction.value) return
-    if (status.statusError.value) { showToast('请先重新检测本机控制服务', true); return }
-    if (!status.lastStatus()) { showToast('控制面板仍在读取配置，请稍候再试', true); status.pollStatus(); return }
-    shareAction.value = 'start'
-    try {
-      await controlApi.start(true)
-      showToast('已请求启动公网分享，连接成功后会显示链接')
-      status.startPolling()
-    } catch (e) { showToast('启动失败：' + errorMessage(e, '未知原因'), true) }
-    finally { await status.pollStatus(true); shareAction.value = null }
+    if (!status.canSubmitService.value || status.tunnelActive.value) return
+    await changeShare('start')
   }
-
   async function doStop() {
+    // Allow an explicit stop even if the last active connection cannot be rechecked.
+    if (!status.tunnelActive.value) return
+    await changeShare('stop')
+  }
+  async function changeShare(action: 'start' | 'stop') {
     if (shareAction.value) return
-    shareAction.value = 'stop'
+    shareAction.value = action
+    const starting = action === 'start'
+    const verb = starting ? '开启' : '停止'
+    let issue = ''
+    let rejected = false
     try {
-      await controlApi.stop()
-      showToast('好友试玩已停止，邀请链接已失效')
-      status.clearShareLink()
-      status.tunnelStatus.value = 'disabled'
-      status.tunnelActive.value = false
-    } catch (e) { showToast('停止失败：' + errorMessage(e, '未知原因'), true) }
-    finally { await status.pollStatus(true); shareAction.value = null }
+      if (starting) {
+        await controlApi.start(true)
+        status.startPolling()
+      } else {
+        await controlApi.stop()
+        status.tunnelStatus.value = 'disabled'
+        status.tunnelActive.value = false
+      }
+    } catch (cause) {
+      rejected = actionRejected(cause)
+      issue = errorMessage(cause, '未收到明确回执')
+    }
+
+    // A lost receipt does not tell us whether public access is still open.
+    // Recheck once without replaying the command or reusing a previous invite.
+    status.clearShareLink()
+    try { await status.pollStatus(true) }
+    finally { shareAction.value = null }
+    if (rejected) {
+      showToast(verb + '请求被拒绝：' + issue, true)
+      return
+    }
+    if (!status.statusLoaded.value || status.statusError.value || status.serviceChecking.value) {
+      const result = issue ? verb + '结果尚未确认' : '已收到' + verb + '回执'
+      showToast(result + '，请重新连接核对好友试玩的公网访问状态。', true)
+      return
+    }
+    const active = status.tunnelActive.value
+    const current = !active ? '未开启' : status.tunnelStatus.value === 'connecting' ? '正在连接' : '公网可访问'
+    if (active !== starting) {
+      const retry = starting ? '请检查后重试。' : '请再次停止。'
+      const detail = issue ? '（' + issue + '）' : ''
+      showToast('已核对：好友试玩当前' + current + detail + '。' + retry, true)
+    } else if (issue) {
+      showToast('未收到明确回执。已核对：好友试玩当前' + current + '。')
+    } else {
+      showToast(starting ? '好友试玩' + current + '。' : '好友试玩已停止，邀请链接已失效')
+    }
   }
 
   const exportingDiag = ref(false)

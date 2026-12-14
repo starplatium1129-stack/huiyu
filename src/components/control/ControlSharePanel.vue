@@ -7,12 +7,22 @@
           {{ shareStatus }}
         </span>
       </div>
+      <!-- 轮询可能在按下和松开之间改变状态，不让同一个按钮改做相反的操作。 -->
       <button
-        class="btn btn-sm"
-        :class="tunnelActive ? 'btn-danger' : 'btn-primary'"
+        v-if="tunnelActive"
+        key="stop"
+        class="btn btn-sm btn-danger"
         type="button"
-        :disabled="!!shareAction || (!tunnelActive && (opBusy || !statusUsable))"
-        @click="tunnelActive ? doStop() : doStart()"
+        :disabled="!!shareAction"
+        @click="doStop"
+      >{{ mainBtnLabel }}</button>
+      <button
+        v-else
+        key="start"
+        class="btn btn-sm btn-primary"
+        type="button"
+        :disabled="!!shareAction || !canSubmitService"
+        @click="doStart"
       >{{ mainBtnLabel }}</button>
     </header>
 
@@ -67,7 +77,7 @@ import { copyText } from '@/utils/clipboard'
 import { showCopyResult } from '@/composables/useToast'
 import { useControlContext } from '@/composables/useControlContext'
 const { status, actions } = useControlContext()
-const { tunnelActive, statusLoaded, statusError, tunnelStatus, tunnelManaged, shareLink, shareLinkFailed, localLink, uptime, webBuild, opBusy } = status
+const { tunnelActive, statusLoaded, statusError, tunnelStatus, tunnelManaged, shareLink, shareLinkFailed, localLink, uptime, webBuild, opBusy, canSubmitService } = status
 const { doStart, doStop, buildWeb, buildingWeb, shareAction } = actions
 const statusUsable = computed(() => statusLoaded.value && !statusError.value)
 const mainBtnLabel = computed(() => {
@@ -82,6 +92,7 @@ const shareStatus = computed(() => {
 })
 const inviteDisplay = computed(() => {
   if (!statusUsable.value) return '连接状态待确认，暂时无法复制邀请链接'
+  if (shareAction.value === 'stop') return '正在停止好友试玩，暂时无法复制邀请链接'
   if (shareLinkFailed.value) return '暂未读到邀请链接，将自动重试'
   if (shareLink.value) return shareLink.value.split(/[?#]/, 1)[0]
   return tunnelActive.value ? '通过公网检查后即可复制' : '开启后生成邀请链接'

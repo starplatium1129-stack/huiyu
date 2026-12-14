@@ -257,8 +257,13 @@ export function useControlStatus({ showToast }: StatusHooks) {
     }
     statusLoaded.value = true
     statusError.value = data.ok === false ? (data.error || '服务状态暂时不可用') : ''
-    tunnelActive.value = data.tunnelStatus === 'active' || data.tunnelStatus === 'connecting' || data.shareLinkAvailable
-    tunnelManaged.value = data.tunnelManaged === true
+    // A degraded probe's defaults do not confirm a stop. Keep the previous
+    // stop action available; statusError still blocks starts and invitations.
+    if (data.ok) {
+      tunnelActive.value = data.tunnelStatus === 'active' || data.tunnelStatus === 'connecting' || data.shareLinkAvailable
+      tunnelManaged.value = data.tunnelManaged === true
+      tunnelStatus.value = data.tunnelStatus
+    }
     comfyOnline.value = !!data.comfyOnline
     ttsOnline.value = !!data.ttsOnline
     nativeRuntimeFilesReady.value = Boolean(data.nativeRuntimeFilesReady)
@@ -275,7 +280,6 @@ export function useControlStatus({ showToast }: StatusHooks) {
       statusRevision++
     }
     selfHealing.value = data.selfHealing && typeof data.selfHealing === 'object' ? data.selfHealing : null
-    tunnelStatus.value = data.tunnelStatus || ''
     // The invitation is only returned by the local-only share endpoint.
     syncShareLink()
     if (data.localLink) localLink.value = data.localLink
