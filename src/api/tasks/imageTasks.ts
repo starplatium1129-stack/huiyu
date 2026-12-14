@@ -30,10 +30,11 @@ export async function fetchImageTaskResult(task: ImageTask, signal: AbortSignal,
 
 export type RuntimeImageBatch = BatchDrawPlan & { id: string; state: 'running' | 'paused' | 'failed' | 'succeeded' | 'cancelled'; revision: number; error?: string }
 export type RuntimeImageBatchInput = BatchDrawPlan & { jobs: Array<BatchDrawPlan['jobs'][number] & { taskInput: Record<string, unknown> }> }
-export async function imageBatchRequest(id: string, action?: 'create' | 'pause' | 'resume' | 'retry', plan?: RuntimeImageBatchInput, signal?: AbortSignal): Promise<RuntimeImageBatch | null> {
+export async function imageBatchRequest(id: string, action?: 'create' | 'pause' | 'resume' | 'retry', plan?: RuntimeImageBatchInput, signal?: AbortSignal, expectedRevision?: number): Promise<RuntimeImageBatch | null> {
   const expected = epoch()
   if (!expected) throw new Error('私人工作区尚未连接')
-  const body = action === 'create' ? plan : undefined
+  const body = action === 'create' ? plan
+    : action === 'retry' && expectedRevision !== undefined ? { expectedRevision } : undefined
   const reply = await apiClient.request<{ result: RuntimeImageBatch | null; runtimeEpoch: string }>(
     `${base}/image-batches/${encodeURIComponent(id)}${action && action !== 'create' ? `/${action}` : ''}?receipt=2`,
     { method: action ? 'POST' : 'GET', body, signal, timeoutMs: 30_000, cachePolicy: 'bypass' })

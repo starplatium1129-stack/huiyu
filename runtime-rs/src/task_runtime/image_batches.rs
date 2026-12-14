@@ -82,16 +82,28 @@ impl TaskRuntime {
                 .ok_or_else(|| ApiError::invalid("Invalid image batch"))?;
             let cancelling = plan["state"] == "cancelling";
             let companion = plan["origin"] == "companion-chat";
-            let next = jobs.iter().enumerate().find(|(_, job)| {
-                matches!(
-                    job["status"].as_str(),
-                    Some("accepted" | "running" | "unknown")
-                ) || (cancelling || plan["state"] == "running") && job["status"] == "pending"
-            });
+            let retry_keys = plan.get("retryRequestKeys");
+            let next = jobs
+                .iter()
+                .enumerate()
+                .find(|(_, job)| match job["status"].as_str() {
+                    Some("accepted" | "running" | "unknown") => true,
+                    Some("pending") => {
+                        cancelling
+                            || plan["state"] == "running"
+                                && retry_keys.is_none_or(|keys| {
+                                    keys.as_array()
+                                        .is_some_and(|keys| keys.contains(&job["requestKey"]))
+                                })
+                    }
+                    _ => false,
+                });
             let Some((index, job)) = next else {
                 if cancelling || plan["state"] == "running" {
                     let state = if cancelling {
                         "cancelled"
+                    } else if jobs.iter().any(|job| job["status"] == "pending") {
+                        "paused"
                     } else {
                         completed_state(jobs)
                     };

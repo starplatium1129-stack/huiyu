@@ -186,13 +186,12 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
                             return Err(invalid("已停止的批次不能继续提交"));
                         }
                         if command["action"] == "retry" {
-                            for job in plan["jobs"].as_array_mut().unwrap() {
-                                if matches!(job["status"].as_str(), Some("failed" | "cancelled")) {
-                                    job["requestKey"] = json!(uuid::Uuid::new_v4().to_string());
-                                    job.as_object_mut().unwrap().remove("taskId"); job["status"] = json!("pending");
-                                    job["error"] = Value::Null; job["submitted"] = json!(false);
-                                }
+                            // The failed set can change after the client's last read.
+                            if command.get("expectedRevision")
+                                .is_some_and(|revision| revision != &plan["revision"]) {
+                                return Err(conflict("BATCH_RETRY_STALE", "批次结果已变化，请核对后再重试").not_accepted());
                             }
+                            if !retry_failed(&mut plan) { return Ok(plan); }
                         }
                         plan["state"] = json!("running"); plan["error"] = Value::Null;
                     }
@@ -216,6 +215,13 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
                 if !changed { return Ok(plan); }
             } else { return Err(invalid("Unknown image batch command")); }
         }
+        // Only this transaction can select the retry subset. An ordinary
+        // Resume intentionally releases the rest of the original queue.
+        if (kind == "imageBatch.create" || command["action"] == "resume" || plan["state"] != "running")
+            && let Some(fields) = plan.as_object_mut()
+        {
+            fields.remove("retryRequestKeys");
+        }
         let frozen = if kind == "imageBatch.create" { Some(split(&mut plan)?) } else { None };
         let revision = c.next_revision()?;
         plan["revision"] = json!(revision);
@@ -238,6 +244,53 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
         }
     }
     outcome
+}
+
+// Retry failed/cancelled items and leave the paused, never-started items
+// alone. Persist this selection with the new keys so a restart cannot expand
+// what the user requested. Repeated clicks while a retry runs are read-only.
+fn retry_failed(plan: &mut Value) -> bool {
+    let drawing = plan["origin"] != "companion-chat";
+    if drawing && plan["state"] == "running" {
+        return false;
+    }
+    let Some(jobs) = plan["jobs"].as_array_mut() else {
+        return false;
+    };
+    if drawing
+        && jobs.iter().any(|job| {
+            matches!(
+                job["status"].as_str(),
+                Some("accepted" | "running" | "unknown")
+            )
+        })
+    {
+        return false;
+    }
+    let mut selected = Vec::new();
+    let mut paused = false;
+    for job in jobs {
+        match job["status"].as_str() {
+            Some("failed" | "cancelled") => {
+                let key = uuid::Uuid::new_v4().to_string();
+                job["requestKey"] = json!(key);
+                selected.push(key);
+                job.as_object_mut().unwrap().remove("taskId");
+                job["status"] = json!("pending");
+                job["error"] = Value::Null;
+                job["submitted"] = json!(false);
+            }
+            Some("pending") => paused = true,
+            _ => {}
+        }
+    }
+    if drawing && selected.is_empty() {
+        return false;
+    }
+    if drawing && paused {
+        plan["retryRequestKeys"] = json!(selected);
+    }
+    true
 }
 
 fn change_item(c: &Context, id: &str, plan: &mut Value, command: &Value) -> Result<()> {

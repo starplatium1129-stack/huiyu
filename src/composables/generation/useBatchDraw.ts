@@ -150,7 +150,10 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     if (!id || isDisposed() || remoteCommand) return
     // A concurrent poll may restore the view while this GET is in flight.
     // The user's check must not turn into a resume or a new submission.
-    const verifyOnly = action === 'resume' && remoteUnverified.value
+    const verifyOnly = action !== 'pause' && remoteUnverified.value
+    // Retry only what was visible at the click, not another window's later failures.
+    const retryRevision = action === 'retry' ? remoteRevision : undefined
+    let sentRetry = false
     const ticket = begin(action === 'pause' ? 'cancelling' : action === 'retry' ? 'retrying' : 'recovering')
     if (!ticket) return
     const controller = new AbortController()
@@ -161,16 +164,31 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       checkOwner()
       const existing = await imageBatchRequest(id, undefined, undefined, signal)
       if (!current()) return
-      if (!existing && (backendAccepted || verifyOnly)) { missingRemote(); return }
+      if (!existing && (backendAccepted || verifyOnly || action === 'retry')) { missingRemote(); return }
       if (!existing && action === 'pause') { storageError.value = '批次尚未接收，请先核对原计划'; return }
       if (existing && verifyOnly) {
         applyRemote(existing)
         return
       }
-      const plan = await imageBatchRequest(id, existing ? action : 'create', existing ? undefined : runtimePlan(snapshot()), signal)
-      if (current() && plan) applyRemote(plan)
+      if (existing && action === 'retry' && existing.revision !== retryRevision) {
+        applyRemote(existing)
+        onFlash('已更新本批结果，本次未重试。请核对后再选择。')
+        return
+      }
+      sentRetry = action === 'retry'
+      const plan = await imageBatchRequest(id, existing ? action : 'create', existing ? undefined : runtimePlan(snapshot()), signal, retryRevision)
+      if (!current()) return
+      if (plan) applyRemote(plan)
+      else if (sentRetry) missingRemote()
     } catch (error) {
-      if (current()) storageError.value = error instanceof Error ? error.message : '批次操作尚未确认，请重新读取原批次'
+      if (!current()) return
+      if (sentRetry) {
+        observe('unverified')
+        pauseReason.value = error instanceof Error && 'code' in error && error.code === 'BATCH_RETRY_STALE'
+          ? '批次结果已变化，本次未重试。请重新核对后再选择。'
+          : '重试回执尚未确认。请重新核对原批次，不会重复提交。'
+        onFlash(pauseReason.value)
+      } else storageError.value = error instanceof Error ? error.message : '批次操作尚未确认，请重新读取原批次'
     } finally {
       if (remoteCommand === controller) { remoteCommand = null; dispatch({ type: 'settle', ticket }) }
     }

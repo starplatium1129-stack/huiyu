@@ -112,7 +112,17 @@ pub(super) async fn image_batch(
         ("POST", [_, id, action])
             if matches!(action.as_str(), "pause" | "resume" | "retry") =>
         {
-            json!({"kind":"imageBatch.control","id":id,"action":action})
+            let mut command = json!({"kind":"imageBatch.control","id":id,"action":action});
+            if action == "retry"
+                && let Some(revision) = input.get("expectedRevision")
+            {
+                let revision = revision
+                    .as_u64()
+                    .filter(|n| *n <= 9_007_199_254_740_991)
+                    .ok_or_else(|| ApiError::invalid("Invalid image batch revision"))?;
+                command["expectedRevision"] = revision.into();
+            }
+            command
         }
         _ => return Err(ApiError::invalid("Unknown image batch route")),
     };
