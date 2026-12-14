@@ -279,7 +279,8 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let handoverActive = step(0.5, u.accent.w);
   let handoverFromStandby = step(0.5, u.secondary.w);
   let handoverMix = clamp(u.tone.w, 0.0, 1.0);
-  let earlyToneWeight = (1.0 - smoothstep(0.42, 0.78, p)) * (1.0 - decodeMix) * (1.0 - handoverActive);
+  let handoverFade = handoverActive * smoothstep(0.0, 0.46, handoverMix);
+  let earlyToneWeight = (1.0 - smoothstep(0.42, 0.78, p)) * (1.0 - decodeMix) * (1.0 - handoverFade);
   let toneGain = mix(vec3f(1.0), u.tone.rgb, earlyToneWeight);
 
   // Top-level screen-space derivatives (strictly uniform control flow for Dawn/Tint).
@@ -408,7 +409,7 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   }
 
   // Gentle early softening converging smoothly to native sharpness right through the final steps.
-  let softAmt = mix(0.38, 0.0, smoothstep(0.05, 0.92, p)) * (1.0 - handoverActive);
+  let softAmt = mix(0.38, 0.0, smoothstep(0.05, 0.92, p)) * (1.0 - handoverFade);
   let crossMean = (ml + mr + tc + bc) * 0.25;
   baseRgb = mix(baseRgb, crossMean, softAmt * 0.42);
   baseRgb = clamp(baseRgb * toneGain, vec3f(0.0), vec3f(1.0));
@@ -518,9 +519,9 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let kuwaharaBlend = (1.0 - smoothstep(0.22, 0.86, p)) * 0.52 * (1.0 - decodeMix);
   let bridgedRgb = mix(baseRgb, kuwaharaRgb, kuwaharaBlend);
   let sCurve = bridgedRgb * bridgedRgb * (3.0 - 2.0 * bridgedRgb);
-  let polishedBase = mix(bridgedRgb, sCurve, 0.10 * (1.0 - handoverActive));
+  let polishedBase = mix(bridgedRgb, sCurve, 0.10 * (1.0 - handoverFade));
   let polishedLuma = luma(polishedBase);
-  let vibrantBase = clamp(mix(vec3f(polishedLuma), polishedBase, mix(1.05, 1.0, handoverActive)), vec3f(0.0), vec3f(1.0));
+  let vibrantBase = clamp(mix(vec3f(polishedLuma), polishedBase, mix(1.05, 1.0, handoverFade)), vec3f(0.0), vec3f(1.0));
   let settleInkFade = (1.0 - smoothstep(0.40, 0.90, p)) * smoothstep(-0.28, -0.01, sd) * (1.0 - decodeMix);
   var paintedRgb = mix(vibrantBase, inkCol, clamp(fineInkLine * settleInkFade * mix(0.22, 0.28, isManga), 0.0, 0.30));
 
@@ -734,8 +735,37 @@ export interface SamplerPreviewRenderer {
   renderImageUrl(url: string): Promise<boolean>
   handoverFinalImage(source: HTMLImageElement): Promise<boolean>
   setEffectState(state: SamplerPreviewEffectState): void
+  pause(): void
   clear(): void
   dispose(): void
+}
+
+const deferredPreviewDisposers = new WeakMap<Element, () => void>()
+
+export function registerDeferredPreviewDispose(el: Element, dispose: () => void, fallbackMs = 400): () => void {
+  let done = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const run = () => {
+    if (done) return
+    done = true
+    if (timer !== undefined) {
+      clearTimeout(timer)
+      timer = undefined
+    }
+    if (deferredPreviewDisposers.get(el) === run) {
+      deferredPreviewDisposers.delete(el)
+    }
+    dispose()
+  }
+  deferredPreviewDisposers.get(el)?.()
+  deferredPreviewDisposers.set(el, run)
+  timer = setTimeout(run, fallbackMs)
+  return run
+}
+
+export function flushDeferredPreviewDispose(el: Element | null | undefined): void {
+  if (!el) return
+  deferredPreviewDisposers.get(el)?.()
 }
 
 export function createSamplerPreviewRenderer(
@@ -743,6 +773,7 @@ export function createSamplerPreviewRenderer(
   options: SamplerPreviewOptions = {},
 ): SamplerPreviewRenderer {
   let disposed = false
+  let paused = false
   let gpu: WebGpuState | null = null
   let ctx2d: CanvasRenderingContext2D | null = null
   let prev2dCanvas: HTMLCanvasElement | null = null
@@ -1277,7 +1308,7 @@ export function createSamplerPreviewRenderer(
     // p2: texelW, texelH, decodeTime, frameReveal
     uniformScratch[8] = state.texWidth > 0 ? 1 / state.texWidth : 1 / 256
     uniformScratch[9] = state.texHeight > 0 ? 1 / state.texHeight : 1 / 256
-    uniformScratch[10] = animateEnabled && decodingEnabled && decodeStartMs > 0 ? Math.max(0, (nowMs - decodeStartMs) * 0.001) : 0
+    uniformScratch[10] = animateEnabled && decodeStartMs > 0 && (decodingEnabled || handoverActive) ? Math.max(0, (nowMs - decodeStartMs) * 0.001) : 0
     uniformScratch[11] = effectiveReveal
     // p3: focalX, focalY, brushX, brushY
     uniformScratch[12] = focalX
@@ -1429,7 +1460,7 @@ export function createSamplerPreviewRenderer(
   }
 
   function scheduleAnimLoop(): void {
-    if (disposed || animRaf || !animateEnabled) return
+    if (disposed || paused || animRaf || !animateEnabled) return
     const hasSurface = Boolean(gpu?.hasTexture || has2dFrame || standbyActive)
     if (!hasSurface) return
     // Keep the studio canvas continuously alive through standby, sampling, and VAE decode.
@@ -1438,7 +1469,7 @@ export function createSamplerPreviewRenderer(
 
   function tickAnim(nowMs: number): void {
     animRaf = 0
-    if (disposed || !animateEnabled) return
+    if (disposed || paused || !animateEnabled) return
     const handingOver = handoverActive && handoverMix < 0.999
     if (handingOver) {
       handoverMix = Math.min(1, (nowMs - handoverStartMs) / HANDOVER_DURATION_MS)
@@ -1537,7 +1568,7 @@ export function createSamplerPreviewRenderer(
 
   if (typeof ResizeObserver === 'function') {
     resizeObserver = new ResizeObserver(() => {
-      if (disposed || (!hasImageFrame && !standbyActive)) return
+      if (disposed || paused || (!hasImageFrame && !standbyActive)) return
       if (!syncDisplayCanvasSize()) return
       const now = performance.now()
       if (gpu?.hasTexture) {
@@ -1569,8 +1600,10 @@ export function createSamplerPreviewRenderer(
       frameReveal = 1
       blendProgress = 1
       stepPulse = 0
-      decodeMix = 0
-      displayedProgress = 1
+      if (!animateEnabled) {
+        decodeMix = 0
+        displayedProgress = 1
+      }
       targetProgress = 1
       hasImageFrame = true
       standbyActive = false
@@ -1688,6 +1721,7 @@ export function createSamplerPreviewRenderer(
     },
 
     setEffectState(state: SamplerPreviewEffectState): void {
+      if (disposed || paused) return
       if (typeof state.animate === 'boolean') {
         animateEnabled = state.animate
         if (!animateEnabled) {
@@ -1971,6 +2005,15 @@ export function createSamplerPreviewRenderer(
       } catch {
         return false
       }
+    },
+
+    pause(): void {
+      if (disposed || paused) return
+      paused = true
+      stopAnimLoop()
+      resizeObserver?.disconnect()
+      resizeObserver = null
+      flushHandoverResolvers()
     },
 
     clear(): void {

@@ -27,17 +27,17 @@
         v-if="!displayResultUrl || generationBusy || showResultWait || failedResultUrl === displayResultUrl"
         class="stage-placeholder"
       :class="{
-        'is-generating': activeDrawing || showResultWait,
+        'is-generating': holdingDraftingPlaceholder,
         'is-awaiting-result': showResultWait,
         'is-error': !activeDrawing && !generation.needsReview && (!!generationError || Boolean(displayResultUrl && failedResultUrl === displayResultUrl)),
         'is-paused': generationStopped,
       }"
       aria-label="成片监看区"
     >
-      <CornerFrame v-if="!activeDrawing && !showResultWait" variant="editorial" />
+      <CornerFrame v-if="!holdingDraftingPlaceholder" variant="editorial" />
       <div class="stage-message">
         <div class="stage-content" :class="{ 'is-covered': coveringResult }">
-        <template v-if="!activeDrawing && !showResultWait">
+        <template v-if="!holdingDraftingPlaceholder">
         <DirectorSceneReference :size="canvasSize" />
         <div v-if="displayResultUrl && failedResultUrl === displayResultUrl" class="stage-idle" role="alert">
           <div class="stage-placeholder-title">成片加载失败</div>
@@ -93,7 +93,12 @@
     </section>
     </Transition>
 
-    <Transition name="stage-preview-reveal">
+    <Transition
+      name="stage-preview-reveal"
+      :css="!skipPreviewLeaveTransition"
+      @after-leave="onPreviewAfterLeave"
+      @leave-cancelled="onPreviewAfterLeave"
+    >
       <SamplerPreviewCanvas
         v-if="showDraftingStage"
         ref="samplerPreviewRef"
@@ -189,6 +194,7 @@ import { usePressRipple } from '@/composables/usePressRipple'
 import type { GenerationPresentation } from '@/composables/prompt/promptPanelBindings'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import { createDrawingPreviewQueue, DRAWING_RESULT_WAIT_DELAY_MS } from '@/utils/drawingFeedback'
+import { flushDeferredPreviewDispose } from '@/utils/samplerPreviewCanvas'
 import { isShmPreviewToken } from '@/utils/webviewShmProtocol'
 import { useInterrogate } from '@/composables/useInterrogate'
 import type { InterrogateResult, InterrogateSubjectMode, InterrogateTarget } from '@/composables/useInterrogate'
@@ -266,8 +272,13 @@ const artPlane = ref<HTMLElement | null>(null), resultImage = ref<HTMLImageEleme
 const samplerPreviewRef = ref<InstanceType<typeof SamplerPreviewCanvas> | null>(null)
 const draftingSessionActive = ref(false)
 const handingOverResult = ref(false)
+const skipPreviewLeaveTransition = ref(false)
 const seamlessSettledUrl = ref('')
 const shownPreview = ref('')
+function onPreviewAfterLeave(el: Element) {
+  flushDeferredPreviewDispose(el)
+  skipPreviewLeaveTransition.value = false
+}
 const previews = createDrawingPreviewQueue(async url => {
   if (isShmPreviewToken(url)) return
   const image = new Image()
@@ -284,7 +295,10 @@ watch([canPresent, () => props.inpaintCompareActive, () => props.generation.prev
 onDeactivated(clearPreview)
 onBeforeUnmount(clearPreview)
 watch(() => props.generation.phase, phase => {
-  if (phase === 'preparing' || phase === 'submitting' || phase === 'cancelling' || phase === 'failed' || phase === 'cancelled' || phase === 'idle') clearPreview()
+  if (phase === 'preparing' || phase === 'submitting' || phase === 'cancelling' || phase === 'failed' || phase === 'cancelled' || phase === 'idle') {
+    clearPreview()
+    if (phase === 'preparing' || phase === 'submitting') samplerPreviewRef.value?.resetSession()
+  }
 }, { flush: 'sync' })
 watch(() => props.displayResultUrl, () => {
   resultArriving.value = false
@@ -342,10 +356,14 @@ async function decodeResult(event: Event) {
       return
     }
     if (!handedOver) seamlessSettledUrl.value = ''
-    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+    await nextTick()
+    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
     if (!current()) {
       handingOverResult.value = false
       return
+    }
+    if (handedOver && showDraftingStage.value) {
+      skipPreviewLeaveTransition.value = true
     }
     clearPreview()
     return
@@ -375,13 +393,20 @@ watch([waitingForResult, retryingResult], ([waiting, retrying], _, onCleanup) =>
 const stopping = computed(() => props.generation.phase === 'cancelling')
 const activeDrawing = computed(() => props.generationBusy && !props.generation.needsReview)
 watch(activeDrawing, active => {
-  if (active) draftingSessionActive.value = true
+  if (active) {
+    skipPreviewLeaveTransition.value = false
+    draftingSessionActive.value = true
+  }
 }, { immediate: true, flush: 'sync' })
 const stageStatus = computed(() => props.generationBusy ? props.generation.message || (stopping.value ? '正在等待停止确认…' : '正在准备绘图…')
   : showResultWait.value ? retryingResult.value ? '正在重新读取成片…' : '正在读取成片…' : '')
 const activityNeeded = computed(() => !stopping.value && !retryingResult.value && !props.generation.needsReview && (props.generationBusy || waitingForResult.value))
 const showDraftingStage = computed(() => !props.inpaintCompareActive && !stopping.value && !retryingResult.value && !coveringResult.value && !props.generation.needsReview
   && Boolean(shownPreview.value || activeDrawing.value || showResultWait.value || handingOverResult.value || (draftingSessionActive.value && waitingForResult.value)))
+const holdingDraftingPlaceholder = computed(() => activeDrawing.value || showResultWait.value || showDraftingStage.value)
+watch(showDraftingStage, visible => {
+  if (visible) skipPreviewLeaveTransition.value = false
+}, { flush: 'sync' })
 const showActivity = ref(false)
 watch(() => activityNeeded.value && texturesEnabled.value, (visible, _, onCleanup) => {
   if (!visible) { showActivity.value = false; return }

@@ -58,13 +58,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onDeactivated, onUnmounted, ref, watch } from 'vue'
 import { useTheme } from '@/composables/useTheme'
 import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 import { isShmPreviewToken } from '@/utils/webviewShmProtocol'
 import { consumeShmPreviewFrame } from '@/platform/desktop/webviewShm'
 import {
   createSamplerPreviewRenderer,
+  registerDeferredPreviewDispose,
   type PreviewThemeStyle,
   type SamplerPreviewPalette,
   type SamplerPreviewRenderer,
@@ -274,8 +275,11 @@ function schedulePaletteSync(): void {
 let renderer: SamplerPreviewRenderer | null = null
 let rendering = false
 let pendingSource = ''
+let lastRenderedSource = ''
 let epoch = 0
 let hadRenderedFrame = false
+let deferredDisposeTarget: Element | null = null
+let runDeferredDispose: (() => void) | null = null
 
 function pushEffectState(target: SamplerPreviewRenderer | null = renderer): void {
   target?.setEffectState({
@@ -294,14 +298,48 @@ function releaseRenderer(): void {
     cancelAnimationFrame(themeRefreshRaf)
     themeRefreshRaf = 0
   }
+  runDeferredDispose?.()
+  runDeferredDispose = null
+  deferredDisposeTarget = null
   epoch += 1
   pendingSource = ''
+  lastRenderedSource = ''
   hadRenderedFrame = false
   liveDominantColor.value = null
   isHandingOver.value = false
   renderer?.dispose()
   renderer = null
   rendererBackend.value = 'uninitialized'
+}
+
+/**
+ * Pause GPU/animation work on unmount without zeroing the canvas dimensions so
+ * the last rendered frame remains visible until Vue removes the element from DOM.
+ */
+function pauseAndDeferRelease(): void {
+  if (themeRefreshRaf) {
+    cancelAnimationFrame(themeRefreshRaf)
+    themeRefreshRaf = 0
+  }
+  epoch += 1
+  pendingSource = ''
+  lastRenderedSource = ''
+  hadRenderedFrame = false
+  const active = renderer
+  renderer = null
+  if (!active) return
+  active.pause()
+  const el = rootEl.value
+  if (!el || !el.isConnected) {
+    active.dispose()
+    return
+  }
+  deferredDisposeTarget = el
+  runDeferredDispose = registerDeferredPreviewDispose(el, () => {
+    deferredDisposeTarget = null
+    runDeferredDispose = null
+    active.dispose()
+  })
 }
 
 function ensureRenderer(): SamplerPreviewRenderer | null {
@@ -331,8 +369,11 @@ async function drainRenderQueue(): Promise<void> {
       const source = pendingSource
       const currentEpoch = epoch
       pendingSource = ''
+      if (source === lastRenderedSource) continue
       const activeRenderer = ensureRenderer()
       if (!activeRenderer) break
+      // Never let a stale non-final preview frame overwrite an active final-frame handover.
+      if (activeRenderer.hasFinalFrame && isHandingOver.value) continue
       // Sync live progress and palette before beginning a frame transition so the first frame anchors accurately.
       pushEffectState(activeRenderer)
       if (isShmPreviewToken(source)) {
@@ -341,12 +382,14 @@ async function drainRenderQueue(): Promise<void> {
           return activeRenderer.renderShmFrame(payload, header)
         })
         if (rendered.ok && rendered.value) {
+          lastRenderedSource = source
           hadRenderedFrame = true
           if (activeRenderer.hasFinalFrame) isHandingOver.value = true
         }
       } else {
         const rendered = await activeRenderer.renderImageUrl(source)
         if (rendered) {
+          lastRenderedSource = source
           hadRenderedFrame = true
         } else if (currentEpoch === epoch) {
           urlCanvasFailed.value = true
@@ -386,6 +429,7 @@ async function syncStandbySurface(reset: boolean): Promise<void> {
   pushEffectState(activeRenderer)
   if (reset) {
     hadRenderedFrame = false
+    lastRenderedSource = ''
     frameAspect.value = null
     liveDominantColor.value = null
     isHandingOver.value = false
@@ -399,7 +443,7 @@ async function syncStandbySurface(reset: boolean): Promise<void> {
 }
 
 watch(
-  [useCanvas, canvasEl, () => props.src, effectiveAspect],
+  [useCanvas, canvasEl, () => props.src],
   ([enabled, el, src]) => {
     if (!enabled || !el) {
       if (!enabled) releaseRenderer()
@@ -410,21 +454,48 @@ watch(
       void syncStandbySurface(hadRenderedFrame)
       return
     }
+    if (src === lastRenderedSource || isHandingOver.value) return
     pendingSource = src
     void drainRenderQueue()
   },
   { flush: 'post', immediate: true },
 )
 
+watch(
+  effectiveAspect,
+  () => {
+    if (!useCanvas.value || !canvasEl.value || props.src || hadRenderedFrame || isHandingOver.value) return
+    void syncStandbySurface(false)
+  },
+  { flush: 'post' },
+)
+
 async function handoverFinalImage(source: HTMLImageElement): Promise<boolean> {
   const activeRenderer = renderer
   if (!activeRenderer || !useCanvas.value || !props.animate) return false
   isHandingOver.value = true
+  if (source.naturalWidth > 0 && source.naturalHeight > 0) {
+    frameAspect.value = source.naturalWidth / source.naturalHeight
+  }
   return activeRenderer.handoverFinalImage(source)
 }
 
-defineExpose({ handoverFinalImage })
+function resetSession(): void {
+  isHandingOver.value = false
+  lastRenderedSource = ''
+  pendingSource = ''
+  if (useCanvas.value && canvasEl.value && !props.src) {
+    void syncStandbySurface(true)
+  }
+}
+
+defineExpose({ handoverFinalImage, resetSession })
 
 onDeactivated(releaseRenderer)
-onBeforeUnmount(releaseRenderer)
+onBeforeUnmount(pauseAndDeferRelease)
+onUnmounted(() => {
+  if (deferredDisposeTarget && !deferredDisposeTarget.isConnected) {
+    runDeferredDispose?.()
+  }
+})
 </script>
