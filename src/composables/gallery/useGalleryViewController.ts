@@ -1,10 +1,12 @@
 import { computed, nextTick, onActivated, onDeactivated, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
+import { useRoute } from 'vue-router'
 import type { ArtworkRecord } from '@/types/artwork'
 import { useGalleryWorkspace } from '@/composables/gallery/useGalleryWorkspace'
 import { useGalleryCollections } from '@/composables/gallery/useGalleryCollections'
 import { artworkCharacterIds } from '@/composables/gallery/galleryStorage'
 import { useArtworkViewerSurface } from '@/composables/useArtworkViewerSurface'
+import { useToast } from '@/composables/useToast'
 import { characterParticleTheme } from '@/utils/characterTheme'
 
 type GestureViewerHost = Pick<ReturnType<typeof useGalleryWorkspace>, 'current' | 'viewerIndex' | 'viewerEl' | 'closeBtn' | 'compareMode'>
@@ -133,15 +135,30 @@ export function useGalleryViewController() {
   })
   watch(idleMediaSuspended, suspended => viewerSurface.setMediaSuspended(suspended), { flush: 'sync' })
 
+  const route = useRoute()
+  const { show: showToast } = useToast()
+  let cardOpenRevision = 0
+  function cancelCardOpen() { cardOpenRevision++ }
+  // The cached gallery retains its cards, but a previous visit no longer owns a modal.
+  watch(() => route.path, cancelCardOpen, { flush: 'sync' })
+  onDeactivated(cancelCardOpen)
+  onScopeDispose(cancelCardOpen)
   async function openFromCard(index: number, event: MouseEvent, ensureReady?: () => Promise<void>) {
     const button = event.currentTarget as HTMLElement
     const item = visible.value[index]
     if (!item) return
+    const revision = ++cardOpenRevision
+    const current = () => revision === cardOpenRevision && route.name === 'gallery'
+      && button.isConnected && !selectMode.value && !trashMode.value && visible.value[index]?.id === item.id
     prefetchViewerImage(item)
+    try { await ensureReady?.() }
+    catch {
+      if (current()) showToast('作品查看器未能加载，请刷新页面后重试。', 'warning')
+      return
+    }
+    if (!current()) return
     const sourceImg = button.querySelector<HTMLImageElement>('.artwork-image-hd.is-loaded')
       ?? button.querySelector<HTMLImageElement>('.artwork-image:not(.artwork-image-hd)')
-    if (ensureReady) await ensureReady()
-    if (visible.value[index]?.id !== item.id) return
     viewerSurface.captureOrigin(sourceImg, item.id)
     void openViewer(index)
   }
