@@ -206,14 +206,15 @@ export function packNativeRunner(
   return archive;
 }
 
-// The standalone CUDA build is a machine-local executable, not a published
-// architecture variant. Never infer sm89, or advertise it as a release asset.
+// The standalone CUDA builds are machine-local executables, not published
+// architecture variants. Never infer sm89, or advertise them as release assets.
 const localVoiceBinary = 'runtime/tmp/voxcpm-native/huiyu-voxcpm2.exe';
+const localH3Binary = 'runtime/tmp/h3-native/huiyu-h3.exe';
 
-export function voiceBuildInputs(root: string) {
-  const spec = NATIVE_RUNNER_SPECS.voxcpm2;
+function engineBuildInputs(root: string, id: 'voxcpm2' | 'huiyu-h3', localBinary: string) {
+  const spec = NATIVE_RUNNER_SPECS[id];
   const present = (name: string) => fs.existsSync(safe.resolveSafe(root, name, true));
-  const inputs = present(localVoiceBinary) ? [localVoiceBinary] : [];
+  const inputs = present(localBinary) ? [localBinary] : [];
   if (!present(spec.distributionPrefix)) return inputs;
   const version = packageVersion(root);
   for (const arch of spec.architectures) {
@@ -223,19 +224,28 @@ export function voiceBuildInputs(root: string) {
   return inputs;
 }
 
-function localVoicePin(root: string) {
-  const entry = safe.fileEntry(root, localVoiceBinary);
+export function voiceBuildInputs(root: string) {
+  return engineBuildInputs(root, 'voxcpm2', localVoiceBinary);
+}
+
+export function h3BuildInputs(root: string) {
+  return engineBuildInputs(root, 'huiyu-h3', localH3Binary);
+}
+
+function localBinaryPin(root: string, relative: string, id: 'voxcpm2' | 'huiyu-h3', label: string) {
+  const spec = NATIVE_RUNNER_SPECS[id];
+  const entry = safe.fileEntry(root, relative);
   if (entry.status === 'missing') return;
-  if (entry.status !== 'file' || !entry.bytes || entry.bytes > NATIVE_RUNNER_SPECS.voxcpm2.maximumBytes) {
-    throw Error('本机 VoxCPM2 执行器无效，请重新构建：' + localVoiceBinary);
+  if (entry.status !== 'file' || !entry.bytes || entry.bytes > spec.maximumBytes) {
+    throw Error(`本机 ${label} 执行器无效，请重新构建：${relative}`);
   }
-  const raw = fs.readFileSync(safe.resolveSafe(root, localVoiceBinary));
+  const raw = fs.readFileSync(safe.resolveSafe(root, relative));
   const pe = raw.length >= 64 ? raw.readUInt32LE(60) : 0;
   if (raw.toString('ascii', 0, 2) !== 'MZ' || pe < 64 || pe + 6 > raw.length
     || raw.readUInt32LE(pe) !== 0x4550 || raw.readUInt16LE(pe + 4) !== 0x8664 || safe.sha256(raw) !== entry.sha256) {
-    throw Error('本机 VoxCPM2 必须是可核验的 Windows x64 执行器：' + localVoiceBinary);
+    throw Error(`本机 ${label} 必须是可核验的 Windows x64 执行器：${relative}`);
   }
-  return { name: NATIVE_RUNNER_SPECS.voxcpm2.artifact, bytes: entry.bytes, sha256: entry.sha256 };
+  return { name: spec.artifact, bytes: entry.bytes, sha256: entry.sha256 };
 }
 
 export function desktopRunnerPayload(root: string, local = false) {
@@ -244,10 +254,12 @@ export function desktopRunnerPayload(root: string, local = false) {
   const sdCpp = collectEngineDistribution(root, 'sd-cpp');
   const huiyuH3 = collectEngineDistribution(root, 'huiyu-h3');
   const voxcpm2 = collectEngineDistribution(root, 'voxcpm2');
-  const localVox = local ? localVoicePin(root) : undefined;
+  const localVox = local ? localBinaryPin(root, localVoiceBinary, 'voxcpm2', 'VoxCPM2') : undefined;
+  const localH3 = local ? localBinaryPin(root, localH3Binary, 'huiyu-h3', 'H3') : undefined;
   const manifest = JSON.stringify({
     schemaVersion: 1,
     ...(localVox ? { localVox } : {}),
+    ...(localH3 ? { localH3 } : {}),
     version,
     sharedCudaRuntime,
     engines: {
@@ -277,7 +289,10 @@ export function desktopRunnerPayload(root: string, local = false) {
   // Bind repair archives to this same manifest; never trust a user-selected EXE.
   const voiceFiles = voxcpm2.files.map(source => ({ source, path: 'Tools/voice/runners/' + path.basename(source) }));
   if (localVox) voiceFiles.push({ source: safe.resolveSafe(root, localVoiceBinary), path: 'Tools/voice/native/' + localVox.name });
-  return { manifest, files, voiceFiles };
+  const h3Files = localH3
+    ? [{ source: safe.resolveSafe(root, localH3Binary), path: 'Tools/h3/native/' + localH3.name }]
+    : [];
+  return { manifest, files, voiceFiles, h3Files };
 }
 
 export function desktopNativeRunnersManifest(root: string) {

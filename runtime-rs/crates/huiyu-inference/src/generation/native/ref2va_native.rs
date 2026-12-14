@@ -125,7 +125,15 @@ fn resolve_formal(models_root: &Path, app: &Path) -> Option<ResolvedEngine> {
         RunnerEngine::HuiyuH3,
         capability,
         &cancel,
-    )?;
+    )
+    .or_else(|| {
+        let mut local = native_runners::local_h3_runner(app, &cancel)?;
+        if let Some(shared) = native_runners::resolve_shared_cuda(models_root, &cancel) {
+            local.leases.extend(shared.leases);
+            local.cuda_dir = Some(shared.directory);
+        }
+        Some(local)
+    })?;
     let ffmpeg = super::sd_cpp::resolve_ffmpeg().ok()?;
     resolved
         .leases

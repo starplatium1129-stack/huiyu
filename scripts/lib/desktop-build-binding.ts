@@ -13,7 +13,7 @@ import {
 import { COMPRESSIBLE } from './precompressed-artifacts.ts';
 import { createHash, randomUUID } from 'node:crypto';
 import * as installerBinding from './desktop-installer-binding.ts';
-import { voiceBuildInputs } from './desktop-native-distribution.ts';
+import { voiceBuildInputs, h3BuildInputs } from './desktop-native-distribution.ts';
 
 const uiOutputs: Selection[] = ['dist', 'desktop-tauri/web'].map(path => ({ kind: 'tree', path }));
 const hostOutputs: Selection[] = [{ kind: 'file', path: desktopHostExecutable('desktop-local') }];
@@ -243,7 +243,7 @@ function sourceSelection(root: string): Selection[] {
     .filter(name => name && !/^(docs|plans)\//.test(name) && (!/\.md$/i.test(name) || name.startsWith('runtime-rs/native-licenses/') || name === 'tools/cli-anything-huiyu/SKILL.md'));
   // Native CUDA outputs are Git-ignored. A new or changed runner must still
   // invalidate the existing deployment receipt, even without a source change.
-  if (names.includes('package.json')) names.push(...voiceBuildInputs(root));
+  if (names.includes('package.json')) names.push(...voiceBuildInputs(root), ...h3BuildInputs(root));
   const deleted = new Set(execFileSync('git', ['ls-files', '-z', '--deleted'], { cwd:root, encoding:'utf8', windowsHide:true, maxBuffer: 16 * 1024 * 1024 }).split('\0').filter(Boolean));
   return [...new Set(names)].filter(name => {
     if (!deleted.has(name)) return true;

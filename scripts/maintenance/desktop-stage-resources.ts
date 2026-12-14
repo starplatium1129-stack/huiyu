@@ -317,7 +317,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     fs.writeFileSync(path.join(extensions, h3RuntimeManifest), desktopH3RuntimeManifest(root));
     const runners = desktopRunnerPayload(root, local);
     fs.writeFileSync(path.join(extensions, nativeRunnersManifest), runners.manifest);
-    for (const item of runners.voiceFiles) {
+    for (const item of [...runners.voiceFiles, ...runners.h3Files]) {
       const target = path.join(destination, item.path);
       io.directory(path.dirname(target));
       io.copy(item.source, target);

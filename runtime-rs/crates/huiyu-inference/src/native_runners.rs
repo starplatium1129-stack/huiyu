@@ -235,6 +235,8 @@ struct RawUnifiedManifest {
     shared_cuda_runtime: RawSharedCudaDescriptor,
     #[serde(default)]
     local_vox: Option<PinnedBinary>,
+    #[serde(default)]
+    local_h3: Option<PinnedBinary>,
     engines: RawUnifiedEngines,
 }
 
@@ -252,6 +254,7 @@ pub struct UnifiedManifest {
     pub h3_variants: Vec<RunnerVariant>,
     pub voxcpm_variants: Vec<RunnerVariant>,
     local_vox: Option<PinnedBinary>,
+    local_h3: Option<PinnedBinary>,
     pub sdcpp_variants: Vec<RunnerVariant>,
 }
 
@@ -423,6 +426,11 @@ pub fn parse_unified_manifest(bytes: &[u8]) -> Option<UnifiedManifest> {
                 || !(1..=MAX_EXE_BYTES).contains(&pin.bytes)
                 || !valid_sha256(&pin.sha256)
         })
+        || raw.local_h3.as_ref().is_some_and(|pin| {
+            pin.name != H3_EXECUTABLE
+                || !(1..=MAX_EXE_BYTES).contains(&pin.bytes)
+                || !valid_sha256(&pin.sha256)
+        })
     {
         return None;
     }
@@ -431,6 +439,7 @@ pub fn parse_unified_manifest(bytes: &[u8]) -> Option<UnifiedManifest> {
         h3_variants: raw.engines.huiyu_h3.variants,
         voxcpm_variants: raw.engines.voxcpm2.variants,
         local_vox: raw.local_vox,
+        local_h3: raw.local_h3,
         sdcpp_variants: raw.engines.sd_cpp.variants,
     })
 }
@@ -472,6 +481,7 @@ pub fn load_unified_manifest(app: &Path) -> Option<UnifiedManifest> {
             h3_variants: legacy.variants,
             voxcpm_variants: Vec::new(),
             local_vox: None,
+            local_h3: None,
             sdcpp_variants: Vec::new(),
         });
     }
@@ -481,12 +491,12 @@ pub fn load_unified_manifest(app: &Path) -> Option<UnifiedManifest> {
 // Split desktop layout: AICS_APP_ROOT is Resources, not the install root.
 // Only the exact app-owned directory is eligible; never walk back into a
 // developer checkout or trust an unbound executable in the installed tree.
-fn bundled_voice_dir(app: &Path, leaf: &str) -> Option<PathBuf> {
+fn bundled_tool_dir(app: &Path, tool: &str, leaf: &str) -> Option<PathBuf> {
     if !app.ends_with("Resources") || huiyu_core::config::extension_root(app) == app {
         return None;
     }
     let mut dir = app.parent()?.to_owned();
-    for part in ["Tools", "voice", leaf] {
+    for part in ["Tools", tool, leaf] {
         dir.push(part);
         let meta = fs::symlink_metadata(&dir).ok()?;
         if !meta.is_dir() || is_reparse_or_symlink(&meta) {
@@ -494,6 +504,10 @@ fn bundled_voice_dir(app: &Path, leaf: &str) -> Option<PathBuf> {
         }
     }
     Some(dir)
+}
+
+fn bundled_voice_dir(app: &Path, leaf: &str) -> Option<PathBuf> {
+    bundled_tool_dir(app, "voice", leaf)
 }
 
 pub fn bundled_voice_archive(app: &Path, version: &str, variant: &RunnerVariant) -> Option<PathBuf> {
@@ -512,6 +526,15 @@ pub fn bundled_voice_archive(app: &Path, version: &str, variant: &RunnerVariant)
 pub fn local_voice_runner(app: &Path, cancel: &CancellationToken) -> Option<ResolvedRunner> {
     let directory = bundled_voice_dir(app, "native")?;
     let pin = load_unified_manifest(app)?.local_vox?;
+    let executable = directory.join(&pin.name);
+    validate_runner_layout(&directory, &pin.name, &[])?;
+    let lease = pin_exact_cached(&executable, Some(pin.bytes), &pin.sha256, MAX_EXE_BYTES, cancel).ok()?;
+    Some(ResolvedRunner { directory, executable, cuda_dir: None, leases: vec![lease] })
+}
+
+pub fn local_h3_runner(app: &Path, cancel: &CancellationToken) -> Option<ResolvedRunner> {
+    let directory = bundled_tool_dir(app, "h3", "native")?;
+    let pin = load_unified_manifest(app)?.local_h3?;
     let executable = directory.join(&pin.name);
     validate_runner_layout(&directory, &pin.name, &[])?;
     let lease = pin_exact_cached(&executable, Some(pin.bytes), &pin.sha256, MAX_EXE_BYTES, cancel).ok()?;
@@ -1579,9 +1602,14 @@ pub fn inspect_status(
         let managed = arch.and_then(|a| {
             resolve_runner_files(&models_root, unified.as_ref(), engine, a, &cancel)
         });
-        let legacy_bin = engine == RunnerEngine::VoxCpm2 && managed.is_none()
-            && (crate::voxcpm::discover_legacy_binary(app_root, workspace).is_some()
-                || local_voice_runner(app_root, &cancel).is_some());
+        let legacy_bin = managed.is_none()
+            && match engine {
+                RunnerEngine::VoxCpm2 => {
+                    crate::voxcpm::discover_legacy_binary(app_root, workspace).is_some()
+                        || local_voice_runner(app_root, &cancel).is_some()
+                }
+                RunnerEngine::HuiyuH3 => local_h3_runner(app_root, &cancel).is_some(),
+            };
         let installed = managed.is_some() || legacy_bin;
         let active_version = if legacy_bin {
             Some("legacy")
@@ -1815,6 +1843,22 @@ mod tests {
         fs::remove_file(native.join("side.dll")).unwrap();
         fs::write(&bin, b"MZ-tamper-vox!").unwrap();
         assert!(local_voice_runner(&app, &cancel).is_none());
+
+        let mut bad_h3 = doc.clone();
+        bad_h3["localH3"] = json!({"name":"../huiyu-h3.exe","bytes":100,"sha256":h});
+        assert!(parse_unified_manifest(bad_h3.to_string().as_bytes()).is_none());
+        let h3_native = install.join("Tools/h3/native");
+        fs::create_dir_all(&h3_native).unwrap();
+        let h3_bin = h3_native.join("huiyu-h3.exe");
+        let h3_bytes = b"MZ-local-h3";
+        fs::write(&h3_bin, h3_bytes).unwrap();
+        assert!(local_h3_runner(&app, &cancel).is_none());
+        local["localH3"] = json!({"name":"huiyu-h3.exe","bytes":h3_bytes.len(),"sha256":sha_hex(h3_bytes)});
+        fs::write(extensions.join(UNIFIED_MANIFEST), local.to_string()).unwrap();
+        assert_eq!(local_h3_runner(&app, &cancel).unwrap().executable, h3_bin);
+        fs::write(&h3_bin, b"MZ-tamper-h3!").unwrap();
+        assert!(local_h3_runner(&app, &cancel).is_none());
+        fs::write(&h3_bin, h3_bytes).unwrap();
         assert_eq!(bundled_voice_archive(&app, "1.4.0", &variant), Some(archive.clone()));
         let workspace = install.join("user-ai");
         let root = engine_runners_root(&workspace.join("inference/models"), engine);

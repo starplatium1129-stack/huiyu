@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import {
-  desktopNativeRunnersManifest, desktopRunnerPayload, voiceBuildInputs,
+  desktopNativeRunnersManifest, desktopRunnerPayload, voiceBuildInputs, h3BuildInputs,
   packNativeRunner,
   releaseNativeRunners,
 } from '../lib/desktop-native-distribution.ts'
@@ -67,22 +67,29 @@ test('unified native distribution packs sd.cpp, H3, and VoxCPM2 with shared CUDA
     assert.equal(unified.engines.voxcpm2.variants.length, 1)
 
     const rawVoice = 'runtime/tmp/voxcpm-native/huiyu-voxcpm2.exe'
+    const rawH3 = 'runtime/tmp/h3-native/huiyu-h3.exe'
     const machine = path.join(root, rawVoice)
+    const machineH3 = path.join(root, rawH3)
     fs.mkdirSync(path.dirname(machine), { recursive: true })
+    fs.mkdirSync(path.dirname(machineH3), { recursive: true })
     const pe = Buffer.alloc(128)
     pe.write('MZ')
     pe.writeUInt32LE(64, 60)
     pe.writeUInt32LE(0x4550, 64)
     pe.writeUInt16LE(0x8664, 68)
     fs.writeFileSync(machine, pe)
+    fs.writeFileSync(machineH3, pe)
     const local = desktopRunnerPayload(root, true)
     assert.deepEqual(JSON.parse(local.manifest).localVox, { name: 'huiyu-voxcpm2.exe', bytes: pe.length, sha256: sha256(pe) })
+    assert.deepEqual(JSON.parse(local.manifest).localH3, { name: 'huiyu-h3.exe', bytes: pe.length, sha256: sha256(pe) })
     assert.equal(desktopNativeRunnersManifest(root), unifiedRaw) // Never publish an unclassified local EXE.
     assert.deepEqual(local.voiceFiles.map(entry => entry.path), [
       'Tools/voice/runners/' + path.basename(voxArchive), 'Tools/voice/native/huiyu-voxcpm2.exe',
     ])
-    assert.ok(local.voiceFiles.every(entry => isManagedDirectFile(entry.path)))
+    assert.deepEqual(local.h3Files.map(entry => entry.path), ['Tools/h3/native/huiyu-h3.exe'])
+    assert.ok([...local.voiceFiles, ...local.h3Files].every(entry => isManagedDirectFile(entry.path)))
     assert.deepEqual(voiceBuildInputs(root), [rawVoice, ...[voxArchive, voxArchive + '.json'].map(file => path.relative(root, file).split(path.sep).join('/'))])
+    assert.deepEqual(h3BuildInputs(root), [rawH3, ...[h3Archive, h3Archive + '.json'].map(file => path.relative(root, file).split(path.sep).join('/'))])
     pe.writeUInt16LE(0x14c, 68)
     fs.writeFileSync(machine, pe)
     assert.throws(() => desktopRunnerPayload(root, true), /Windows x64/)
