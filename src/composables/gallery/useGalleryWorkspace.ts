@@ -540,7 +540,10 @@ export function useGalleryWorkspace() {
     const { clearTrash, trashClearing, trashLoading, trashError } = trashActions;
     function loadTrash(): Promise<void> { return trashActions.loadTrash(); }
     function restoreTrashItem(id: string | number): Promise<void> { return trashActions.restoreTrashItem(id); }
-    async function toggleFavorite(item: ArtworkRecord): Promise<void> { await toggleFavoriteAction({ history, showToast, loadGalleryStorage }, history.value.find(entry => entry.id === item.id) ?? item); if (galleryQuery.enabled.value) await loadGalleryStorage(); }
+    async function toggleFavorite(item: ArtworkRecord): Promise<void> {
+        const refresh = await toggleFavoriteAction({ history, showToast, loadGalleryStorage }, history.value.find(entry => entry.id === item.id) ?? item);
+        if (refresh && galleryQuery.enabled.value) await loadGalleryStorage();
+    }
     const deleteMotion = useGalleryListMotion(shellEl, () => pagedVisible.value, () => galleryLoading.value,
         () => !trashMode.value && collectionPreviewItems.value === null);
     function confirmDelete(item: ArtworkRecord): Promise<void> {

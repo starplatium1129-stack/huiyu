@@ -10,6 +10,7 @@ import { artworkIdKey, artworkTags, dayGroup, searchHaystack } from './galleryHe
 import { buildMasonryGroups, type MasonryGroup } from './useGalleryListMotion';
 import {
   artworkCharacterIds,
+  beginGalleryArtworkRead,
   beginGalleryProjectRead,
   captureGallerySource,
   createSmartAlbumMatcher,
@@ -76,6 +77,7 @@ function useGalleryQuery(options: {
     const version = sequence, source = captureGallerySource(), abort = new AbortController(); controller = abort;
     const current = () => version === sequence && !abort.signal.aborted && source.isCurrent() && options.active();
     const projectRead = beginGalleryProjectRead(options.projects, source, current);
+    const artworkRead = beginGalleryArtworkRead(options.history);
     const query = cloneGalleryQuery(options.query()); requestedQuery = query;
     const firstCursor = reset ? null : cursor.value;
     const coldWall = reset && refreshCatalog && !catalog.value && cursor.value === null
@@ -95,7 +97,7 @@ function useGalleryQuery(options: {
             // while the slower directory is still aggregating facet counts.
             // Do not expose its cursor until both snapshots agree.
             if (coldWall && controller === abort && current() && page.items.length) {
-              options.history.value = page.items.slice();
+              options.history.value = artworkRead.apply(page.items.slice());
               total.value = page.total;
               options.loading.value = false;
               firstPaint = true;
@@ -127,7 +129,7 @@ function useGalleryQuery(options: {
           chunk = await source.repository.readGalleryPage!(query, chunk.nextCursor, abort.signal, limit);
           if (!current() || (!reset && options.history.value !== previous)) return false;
         }
-        if (!firstPaint || chunk !== page) options.history.value = items;
+        if (!firstPaint || chunk !== page) options.history.value = artworkRead.apply(items);
         total.value = page.total; cursor.value = chunk.nextCursor;
         if (directory) catalog.value = directory;
         if (projects) { publishingProjects = true; try { projectRead.publish(galleryProjects(projects)); } finally { publishingProjects = false; } }
@@ -136,7 +138,7 @@ function useGalleryQuery(options: {
         if (current()) options.error.value = error instanceof Error ? error.message : String(error);
         return false;
       } finally {
-        source.release(); projectRead.finish();
+        source.release(); projectRead.finish(); artworkRead.finish();
         if (version === sequence) { options.loading.value = false; options.reading.value = false; controller = null; flight = null; }
       }
     })();
