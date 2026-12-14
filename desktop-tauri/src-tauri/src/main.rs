@@ -76,6 +76,9 @@ fn main() {
         if let Err(error) = result { eprintln!("Live2D process: {error}"); std::process::exit(1); }
         return;
     }
+    if rustls::crypto::CryptoProvider::get_default().is_none() {
+        let _ = rustls::crypto::ring::default_provider().install_default();
+    }
     let mut context = tauri::generate_context!();
     let maintenance_namespace = maintenance::namespace().unwrap_or_else(|error| { eprintln!("{error}"); std::process::exit(2); });
     let maintenance_single_instance = ui_entry::isolated_profile().is_none() || maintenance_namespace.is_some();

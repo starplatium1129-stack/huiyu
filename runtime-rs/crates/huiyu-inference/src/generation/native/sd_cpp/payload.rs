@@ -135,6 +135,16 @@ pub(super) fn set_image_vae_tiling(payload: &mut Value, resident_vram: bool) {
     payload["vae_tiling_params"] = json!({"enabled": !(resident_vram && small_frame)});
 }
 
+pub(super) fn effective_conditioning_prompt(spec: &Value, raw_prompt: &str) -> Result<String> {
+    if spec["lora"] == true {
+        Ok(parse_lora_prompt(raw_prompt)?.0)
+    } else if spec["family"] == "moss-image" {
+        Ok(escape_moss_literal_prompt(raw_prompt))
+    } else {
+        Ok(raw_prompt.to_owned())
+    }
+}
+
 pub(super) fn image_payload(
     request: &Value,
     spec: &Value,
@@ -195,13 +205,7 @@ pub(super) fn image_payload(
         sampling["custom_sigmas"] = json!(sigmas);
     }
     let prompt = data["prompt"].as_str().ok_or_else(protocol_error)?;
-    let prompt = if spec["lora"] == true {
-        parse_lora_prompt(prompt)?.0
-    } else if spec["family"] == "moss-image" {
-        escape_moss_literal_prompt(prompt)
-    } else {
-        prompt.to_owned()
-    };
+    let prompt = effective_conditioning_prompt(spec, prompt)?;
     let mut payload = json!({
         "prompt": prompt,
         "negative_prompt": data["negativePrompt"].as_str().unwrap_or(""),
@@ -595,18 +599,22 @@ pub(super) fn escape_moss_literal_prompt(prompt: &str) -> String {
 
 /// Detect catastrophic neon-green output; only candidates passing both color
 /// gates need neighboring-pixel reads for the total-variation check.
-pub(super) fn moss_rgb_corrupted(rgb: &image::RgbImage) -> bool {
-    let (w, h) = rgb.dimensions();
-    if w < 16 || h < 16 {
+pub(super) fn moss_rgb_corrupted_slice(pixels: &[u8], w: u32, h: u32) -> bool {
+    if w < 16 || h < 16 || pixels.len() < (w as usize) * (h as usize) * 3 {
         return false;
     }
     let stride = 4usize;
+    let row_bytes = w as usize * 3;
     let samples = u64::from((w - 1).div_ceil(stride as u32)) * u64::from((h - 1).div_ceil(stride as u32));
     let mut neon_green = 0u64;
     let mut clipped = 0u64;
+    let pixel = |x: u32, y: u32| -> [u8; 3] {
+        let off = y as usize * row_bytes + x as usize * 3;
+        [pixels[off], pixels[off + 1], pixels[off + 2]]
+    };
     for y in (0..h - 1).step_by(stride) {
         for x in (0..w - 1).step_by(stride) {
-            let [r, g, b] = rgb.get_pixel(x, y).0;
+            let [r, g, b] = pixel(x, y);
             if g >= 180 && g >= r.saturating_add(60) && g >= b.saturating_add(60) {
                 neon_green += 1;
             }
@@ -621,14 +629,19 @@ pub(super) fn moss_rgb_corrupted(rgb: &image::RgbImage) -> bool {
     let mut tv_sum = 0u64;
     for y in (0..h - 1).step_by(stride) {
         for x in (0..w - 1).step_by(stride) {
-            let [r, g, b] = rgb.get_pixel(x, y).0;
-            let [rx, gx, bx] = rgb.get_pixel(x + 1, y).0;
-            let [ry, gy, by] = rgb.get_pixel(x, y + 1).0;
+            let [r, g, b] = pixel(x, y);
+            let [rx, gx, bx] = pixel(x + 1, y);
+            let [ry, gy, by] = pixel(x, y + 1);
             tv_sum += (r.abs_diff(rx) as u64 + g.abs_diff(gx) as u64 + b.abs_diff(bx) as u64)
                 + (r.abs_diff(ry) as u64 + g.abs_diff(gy) as u64 + b.abs_diff(by) as u64);
         }
     }
     tv_sum as f64 / (samples * 6) as f64 >= 12.0
+}
+
+pub(super) fn moss_rgb_corrupted(rgb: &image::RgbImage) -> bool {
+    let (w, h) = rgb.dimensions();
+    moss_rgb_corrupted_slice(rgb.as_raw(), w, h)
 }
 
 pub(super) fn moss_output_corrupted(image: &DynamicImage) -> bool {

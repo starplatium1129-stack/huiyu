@@ -221,20 +221,19 @@ async fn run_cli(
 }
 
 fn write_rgb_png(path: &Path, image: &RgbImage) -> Result<()> {
-    let err = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "无法保存放大 PNG");
-    let file = std::fs::OpenOptions::new()
+    let bytes = super::media::encode_parallel_png(
+        image.as_raw(),
+        image.width(),
+        image.height(),
+        png::ColorType::Rgb,
+        None,
+    )
+    .map_err(|_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "无法保存放大 PNG"))?;
+    let mut file = std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
         .open(path)?;
-    let mut writer = std::io::BufWriter::with_capacity(256 * 1024, file);
-    let mut encoder = png::Encoder::new(&mut writer, image.width(), image.height());
-    encoder.set_color(png::ColorType::Rgb);
-    encoder.set_compression(png::Compression::Fastest);
-    encoder.set_filter(png::Filter::Up);
-    let mut png_writer = encoder.write_header().map_err(err)?;
-    png_writer.write_image_data(image.as_raw()).map_err(err)?;
-    png_writer.finish().map_err(err)?;
-    writer.flush()?;
+    file.write_all(&bytes)?;
     Ok(())
 }
 

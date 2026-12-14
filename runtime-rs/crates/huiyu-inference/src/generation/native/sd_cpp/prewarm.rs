@@ -1,6 +1,6 @@
 use super::super::{Engine, Inner, Plan, PrewarmIntent, adapters, protocol_error};
 use super::leases::{WeightIdentity, file_mtime_ns, identify_loras, resolve_resources};
-use super::payload::image_payload;
+use super::payload::{effective_conditioning_prompt, image_payload};
 use super::moss_memory::{MossMemory, moss_activation_reserve};
 use super::server::{
     GIB, PendingHandoff, ReusePolicy, SdCppServer, ServerIdentity, WeightPlacement,
@@ -12,36 +12,212 @@ use crate::error::{ApiError, Result};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
+    collections::{HashMap, HashSet, VecDeque},
     sync::{Arc, atomic::{AtomicBool, Ordering}},
     time::{Duration, Instant},
 };
 use tokio_util::sync::CancellationToken;
 
-/// Deterministic 64-bit fingerprint for sd.cpp's 16-slot conditioning cache.
-pub(super) fn recipe_conditioning_fingerprint(
-    model_id: &str,
-    prompt: &str,
-    negative: &str,
-    cfg: f64,
-    loras: &[Value],
-) -> u64 {
+fn hash_u64(tag: &[u8], parts: &[&[u8]]) -> u64 {
     let mut hasher = Sha256::new();
-    hasher.update(model_id.as_bytes());
-    hasher.update(b"\0");
-    hasher.update(prompt.trim().as_bytes());
-    hasher.update(b"\0");
-    hasher.update(negative.trim().as_bytes());
-    hasher.update(b"\0");
-    let cfg_centi = (cfg * 100.0).round() as i64;
-    hasher.update(cfg_centi.to_le_bytes());
+    hasher.update(tag);
+    for part in parts {
+        hasher.update(b"\0");
+        hasher.update(part);
+    }
+    let digest = hasher.finalize();
+    u64::from_le_bytes(digest[..8].try_into().expect("sha256 has >= 8 bytes"))
+}
+
+fn lora_signature(loras: &[Value]) -> u64 {
+    let mut hasher = Sha256::new();
+    hasher.update(b"lora-sig");
     for lora in loras {
-        if let Some(bytes) = serde_json::to_vec(lora).ok() {
+        if let Ok(bytes) = serde_json::to_vec(lora) {
             hasher.update(b"\0");
             hasher.update(&bytes);
         }
     }
     let digest = hasher.finalize();
     u64::from_le_bytes(digest[..8].try_into().expect("sha256 has >= 8 bytes"))
+}
+
+fn split_prompt_segments(prompt: &str) -> Vec<String> {
+    prompt
+        .split(|c: char| matches!(c, ',' | '，' | '\n' | ';' | '；'))
+        .map(str::trim)
+        .filter(|segment| !segment.is_empty())
+        .map(|segment| segment.to_ascii_lowercase())
+        .collect()
+}
+
+/// Exact conditioning key indexed by model, LoRA stack, character recipe, and prompt fragments.
+/// Independent of image width/height/seed/steps and numeric CFG scale (only tracks whether CFG > 1.0
+/// evaluates a negative branch) to mirror sd.cpp's exact size-agnostic ConditioningCache.
+#[derive(Clone, Debug)]
+pub(super) struct ConditioningLookup {
+    positive_fp: u64,
+    negative_fp: Option<u64>,
+    character_recipe_fp: Option<u64>,
+    segments: HashSet<u64>,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub(super) struct ConditioningCacheProbe {
+    pub(super) positive_hit: bool,
+    pub(super) negative_hit: bool,
+    pub(super) exact_hit: bool,
+    pub(super) character_recipe_hit: bool,
+    pub(super) shared_segment_ratio: f64,
+}
+
+#[derive(Clone, Debug)]
+struct CachedPromptMeta {
+    character_recipe_fp: Option<u64>,
+    segments: HashSet<u64>,
+}
+
+/// Exact LRU index mirroring sd.cpp's ConditioningCache slots (positive and negative stored separately),
+/// augmented with character-recipe and prompt-fragment indexing for diagnostics and prewarm admission.
+#[derive(Clone, Debug)]
+pub(super) struct ConditioningCacheIndex {
+    capacity: usize,
+    lru: VecDeque<u64>,
+    meta: HashMap<u64, CachedPromptMeta>,
+}
+
+impl ConditioningLookup {
+    pub(super) fn new(
+        model_id: &str,
+        character_recipe: Option<&str>,
+        prompt: &str,
+        negative: &str,
+        uses_negative: bool,
+        loras: &[Value],
+    ) -> Self {
+        let lora_sig = lora_signature(loras).to_le_bytes();
+        let positive_fp = hash_u64(b"cond-pos", &[model_id.as_bytes(), &lora_sig, prompt.as_bytes()]);
+        let negative_fp = uses_negative.then(|| {
+            hash_u64(b"cond-neg", &[model_id.as_bytes(), &lora_sig, negative.as_bytes()])
+        });
+        let raw_segments = split_prompt_segments(prompt);
+        let character_recipe_fp = character_recipe
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(|recipe| {
+                let norm = recipe.to_ascii_lowercase();
+                hash_u64(b"cond-char", &[model_id.as_bytes(), &lora_sig, norm.as_bytes()])
+            })
+            .or_else(|| {
+                (raw_segments.len() >= 2).then(|| {
+                    let prefix = format!("{},{}", raw_segments[0], raw_segments[1]);
+                    hash_u64(b"cond-char-prefix", &[model_id.as_bytes(), &lora_sig, prefix.as_bytes()])
+                })
+            });
+        let segments = raw_segments
+            .into_iter()
+            .map(|seg| hash_u64(b"cond-seg", &[model_id.as_bytes(), &lora_sig, seg.as_bytes()]))
+            .collect();
+        Self {
+            positive_fp,
+            negative_fp,
+            character_recipe_fp,
+            segments,
+        }
+    }
+
+    pub(super) fn from_request(
+        model_id: &str,
+        spec: &Value,
+        input: &Value,
+        cfg: f64,
+        loras: &[Value],
+    ) -> Self {
+        let raw_prompt = input["prompt"].as_str().unwrap_or("");
+        let effective_prompt = effective_conditioning_prompt(spec, raw_prompt)
+            .unwrap_or_else(|_| raw_prompt.to_owned());
+        let negative = input["negativePrompt"].as_str().unwrap_or("");
+        let character_recipe = input["characterRecipe"]
+            .as_str()
+            .or_else(|| input["characterId"].as_str());
+        Self::new(model_id, character_recipe, &effective_prompt, negative, cfg > 1.0, loras)
+    }
+}
+
+impl ConditioningCacheIndex {
+    pub(super) fn new(capacity: usize) -> Self {
+        Self {
+            capacity,
+            lru: VecDeque::with_capacity(capacity),
+            meta: HashMap::new(),
+        }
+    }
+
+    pub(super) fn clear(&mut self) {
+        self.lru.clear();
+        self.meta.clear();
+    }
+
+    fn touch(&mut self, fp: u64) {
+        if self.capacity == 0 {
+            return;
+        }
+        if let Some(pos) = self.lru.iter().position(|&item| item == fp) {
+            self.lru.remove(pos);
+        }
+        self.lru.push_back(fp);
+        while self.lru.len() > self.capacity {
+            if let Some(evicted) = self.lru.pop_front() {
+                self.meta.remove(&evicted);
+            }
+        }
+    }
+
+    pub(super) fn probe(&self, lookup: &ConditioningLookup) -> ConditioningCacheProbe {
+        let positive_hit = self.lru.contains(&lookup.positive_fp);
+        let negative_hit = lookup.negative_fp.is_none_or(|fp| self.lru.contains(&fp));
+        let exact_hit = positive_hit && negative_hit;
+        let character_recipe_hit = lookup.character_recipe_fp.is_some_and(|char_fp| {
+            self.meta
+                .values()
+                .any(|entry| entry.character_recipe_fp == Some(char_fp))
+        });
+        let shared_segment_ratio = if lookup.segments.is_empty() {
+            if positive_hit { 1.0 } else { 0.0 }
+        } else {
+            let best = self
+                .meta
+                .values()
+                .map(|entry| lookup.segments.intersection(&entry.segments).count())
+                .max()
+                .unwrap_or(0);
+            ((best as f64 / lookup.segments.len() as f64) * 1000.0).round() / 1000.0
+        };
+        ConditioningCacheProbe {
+            positive_hit,
+            negative_hit,
+            exact_hit,
+            character_recipe_hit,
+            shared_segment_ratio,
+        }
+    }
+
+    pub(super) fn record(&mut self, lookup: &ConditioningLookup) {
+        if self.capacity == 0 {
+            return;
+        }
+        self.touch(lookup.positive_fp);
+        self.meta.insert(
+            lookup.positive_fp,
+            CachedPromptMeta {
+                character_recipe_fp: lookup.character_recipe_fp,
+                segments: lookup.segments.clone(),
+            },
+        );
+        if let Some(neg_fp) = lookup.negative_fp {
+            self.touch(neg_fp);
+        }
+    }
 }
 
 /// Extra free-VRAM cushion required on top of activation reserve before
@@ -159,8 +335,20 @@ pub(in super::super) async fn prewarm_sd_cpp(
     } else {
         default_cfg
     };
-    let recipe_fp = recipe_conditioning.then(|| {
-        recipe_conditioning_fingerprint(model_id, warm_prompt, warm_negative, prime_cfg, &plan.loras)
+    let recipe_lookup = recipe_conditioning.then(|| {
+        let effective_prompt = effective_conditioning_prompt(spec, warm_prompt)
+            .unwrap_or_else(|_| warm_prompt.to_owned());
+        let character_recipe = plan.input["characterRecipe"]
+            .as_str()
+            .or_else(|| plan.input["characterId"].as_str());
+        ConditioningLookup::new(
+            model_id,
+            character_recipe,
+            &effective_prompt,
+            warm_negative,
+            prime_cfg > 1.0,
+            &plan.loras,
+        )
     });
     let settings = plan.settings.clone();
     let model_dir = plan.model_dir.clone();
@@ -220,8 +408,8 @@ pub(in super::super) async fn prewarm_sd_cpp(
         };
         if let Some(mut server) = inner.native.take_sd_cpp(&identity, reuse).await? {
             let ttl = if server.completed > 0 { 600 } else { idle_seconds };
-            if let Some(fp) = recipe_fp {
-                if server.has_warmed_recipe(fp) {
+            if let Some(lookup) = recipe_lookup.as_ref() {
+                if server.probe_conditioning(lookup).exact_hit {
                     Engine::retain_sd_cpp(inner.clone(), server, Duration::from_secs(ttl)).await;
                     return Ok(json!({"state":"ready","recipeCached":true}));
                 }
@@ -246,7 +434,7 @@ pub(in super::super) async fn prewarm_sd_cpp(
                     }
                     return Ok(json!({"state":"skipped","reason":"preempted"}));
                 }
-                server.remember_warmed_recipe(fp);
+                server.record_conditioning(lookup);
                 server.last_image_at = Some(Instant::now());
                 Engine::retain_sd_cpp(inner.clone(), server, Duration::from_secs(ttl)).await;
                 return Ok(json!({"state":"ready","recipeWarm":true,"warmMs":warm_ms}));
@@ -294,21 +482,21 @@ pub(in super::super) async fn prewarm_sd_cpp(
         server.stop().await?;
         return Ok(json!({"state":"skipped","reason":"preempted"}));
     }
-    if let Some(fp) = recipe_fp {
-        server.remember_warmed_recipe(fp);
+    if let Some(lookup) = recipe_lookup.as_ref() {
+        server.record_conditioning(lookup);
     }
     server.last_image_at = Some(Instant::now());
     server.prewarmed = true;
     server.model_loaded = true;
     inner.native.gpu_owned.store(true, Ordering::SeqCst);
     Engine::retain_sd_cpp(inner.clone(), server, Duration::from_secs(idle_seconds)).await;
-    Ok(json!({"state":"ready","recipeWarm":recipe_fp.is_some(),"warmMs":warm_ms}))
+    Ok(json!({"state":"ready","recipeWarm":recipe_lookup.is_some(),"warmMs":warm_ms}))
 }
 
 async fn prime(server: &mut SdCppServer, payload: &Value, cancel: &CancellationToken) -> bool {
     #[cfg(windows)]
     if let Some(worker) = server.worker.as_mut() {
-        return worker.generate(None, payload, None, &[], None, cancel).await.is_ok();
+        return worker.generate_discard(payload, cancel).await.is_ok();
     }
     let accepted = tokio::select! {
         biased;
@@ -373,5 +561,63 @@ mod tests {
         assert_eq!(anima_prewarm_free_vram("anima-miaomiao-2.9b-beta1.1-sdcpp", 6 * GIB, true), 8 * GIB);
         assert_eq!(anima_prewarm_free_vram("anima-miaomiao-v1.6-sdcpp", 4 * GIB, false), 8 * GIB);
         assert_eq!(anima_prewarm_free_vram("anima-miaomiao-2.9b-beta1.1-sdcpp", 6 * GIB, false), 10 * GIB);
+    }
+
+    #[test]
+    fn conditioning_index_tracks_exact_pos_neg_character_and_segments() {
+        let mut cache = ConditioningCacheIndex::new(32);
+        let loras = vec![json!({"path": "style.safetensors", "strength": 0.8})];
+        let base = ConditioningLookup::new(
+            "anima-miaomiao-v1.6-sdcpp",
+            Some("char-alice"),
+            "1girl, silver hair, red eyes, sunlit classroom",
+            "lowres, bad anatomy",
+            true,
+            &loras,
+        );
+        assert!(!cache.probe(&base).exact_hit);
+        cache.record(&base);
+
+        // Same model/LoRA/prompt/negative hits even when numeric cfg or resolution changes.
+        let same_exact = ConditioningLookup::new(
+            "anima-miaomiao-v1.6-sdcpp",
+            Some("char-alice"),
+            "1girl, silver hair, red eyes, sunlit classroom",
+            "lowres, bad anatomy",
+            true,
+            &loras,
+        );
+        let hit = cache.probe(&same_exact);
+        assert!(hit.exact_hit && hit.positive_hit && hit.negative_hit && hit.character_recipe_hit);
+        assert_eq!(hit.shared_segment_ratio, 1.0);
+
+        // Same character + negative prompt, changed scene fragment: negative hits, exact misses.
+        let edited_scene = ConditioningLookup::new(
+            "anima-miaomiao-v1.6-sdcpp",
+            Some("char-alice"),
+            "1girl, silver hair, red eyes, rainy rooftop",
+            "lowres, bad anatomy",
+            true,
+            &loras,
+        );
+        let partial = cache.probe(&edited_scene);
+        assert!(!partial.exact_hit);
+        assert!(!partial.positive_hit);
+        assert!(partial.negative_hit);
+        assert!(partial.character_recipe_hit);
+        assert_eq!(partial.shared_segment_ratio, 0.75);
+
+        // Different model must never match.
+        let other_model = ConditioningLookup::new(
+            "moss-miaomiao-base-v1.1-sdcpp",
+            Some("char-alice"),
+            "1girl, silver hair, red eyes, sunlit classroom",
+            "lowres, bad anatomy",
+            true,
+            &loras,
+        );
+        let miss = cache.probe(&other_model);
+        assert!(!miss.positive_hit && !miss.negative_hit && !miss.character_recipe_hit);
+        assert_eq!(miss.shared_segment_ratio, 0.0);
     }
 }

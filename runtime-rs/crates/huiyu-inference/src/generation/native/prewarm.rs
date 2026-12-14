@@ -127,7 +127,7 @@ impl Service {
                 plan.input["modelId"].as_str().unwrap_or(""),
                 plan.input["prompt"].as_str().unwrap_or(""),
                 plan.input["negativePrompt"].as_str().unwrap_or(""),
-                plan.input["cfg"].as_f64().unwrap_or(0.0),
+                plan.input["cfg"].as_f64().is_some_and(|v| v > 1.0),
             )
         });
         let scope = crate::speculative::SpeculativeScope {

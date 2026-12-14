@@ -16,7 +16,7 @@ use crate::{
 use regex::Regex;
 use serde_json::Value;
 use std::{
-    collections::{BTreeMap, HashMap, VecDeque},
+    collections::{BTreeMap, HashMap},
     fs::File,
     io::{Read, Seek, SeekFrom, Write},
     net::TcpListener,
@@ -30,6 +30,8 @@ use tokio_util::sync::CancellationToken;
 const MAX_HTTP_RESPONSE_BYTES: usize = 128 * 1024 * 1024;
 pub(super) const SYNC_JSON_LIMIT: usize = 256 * 1024;
 const LOW_COMMIT_THRESHOLD: u64 = 512 * 1024 * 1024;
+pub(super) const CONDITIONING_CACHE_SIZE: usize = 32;
+const WAN_CONDITIONING_CACHE_SIZE: usize = 8;
 
 pub(super) static OOM_RE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
@@ -86,7 +88,7 @@ pub(in super::super) struct SdCppServer {
     pub(super) completed: u64,
     pub(super) last_image_at: Option<Instant>,
     pub(super) prewarmed: bool,
-    pub(super) warmed_recipes: VecDeque<u64>,
+    pub(super) conditioning_cache: super::prewarm::ConditioningCacheIndex,
     pub(super) pending_handoff: Option<PendingHandoff>,
     pub(in super::super) idle: CancellationToken,
     pub(in super::super) model: String,
@@ -130,25 +132,22 @@ impl SdCppServer {
         if let Some(worker) = self.worker.as_mut() {
             if worker.unload_weights().await.is_ok() {
                 self.model_loaded = false;
-                self.warmed_recipes.clear();
+                self.conditioning_cache.clear();
                 return true;
             }
         }
         false
     }
 
-    pub(super) fn has_warmed_recipe(&self, fingerprint: u64) -> bool {
-        self.warmed_recipes.contains(&fingerprint)
+    pub(super) fn probe_conditioning(
+        &self,
+        lookup: &super::prewarm::ConditioningLookup,
+    ) -> super::prewarm::ConditioningCacheProbe {
+        self.conditioning_cache.probe(lookup)
     }
 
-    pub(super) fn remember_warmed_recipe(&mut self, fingerprint: u64) {
-        if let Some(pos) = self.warmed_recipes.iter().position(|&fp| fp == fingerprint) {
-            self.warmed_recipes.remove(pos);
-        }
-        self.warmed_recipes.push_back(fingerprint);
-        while self.warmed_recipes.len() > 16 {
-            self.warmed_recipes.pop_front();
-        }
+    pub(super) fn record_conditioning(&mut self, lookup: &super::prewarm::ConditioningLookup) {
+        self.conditioning_cache.record(lookup);
     }
 
     pub(in super::super) fn exited(&self) -> Result<Option<bool>> {
@@ -729,6 +728,31 @@ impl WeightPlacement {
     pub(super) fn resident(self) -> bool {
         matches!(self, Self::AnimaResident | Self::MossResident)
     }
+
+    /// CUDA Graphs require stable device pointers across denoising steps without per-segment
+    /// weight eviction. Resident and staged DiT placements hold weights fixed for the full
+    /// denoising loop, whereas Disk and MossCompact stream/evict buffers and invalidate graphs.
+    pub(super) fn supports_cuda_graphs(self) -> bool {
+        matches!(self, Self::AnimaResident | Self::MossResident | Self::MossStaged)
+    }
+}
+
+pub(super) fn should_disable_cuda_graphs(
+    backend: &str,
+    placement: WeightPlacement,
+    has_high_noise: bool,
+    explicit_disable: bool,
+    env_override: Option<&str>,
+) -> bool {
+    if !backend.starts_with("cuda") {
+        return false;
+    }
+    match env_override.map(str::trim) {
+        Some("0") => return true,
+        Some("1") => return false,
+        _ => {}
+    }
+    explicit_disable || has_high_noise || !placement.supports_cuda_graphs()
 }
 
 pub(super) fn should_use_resident_vram(
@@ -847,9 +871,12 @@ pub(super) fn server_args(
         }
         args.extend(["--linear-type".into(), "dit=i8".into()]);
     }
-    if placement != WeightPlacement::Disk || int8_fused {
-        args.extend(["--conditioning-cache-size".into(), "4".into()]);
-    }
+    let cache_slots = if is_wan {
+        WAN_CONDITIONING_CACHE_SIZE
+    } else {
+        CONDITIONING_CACHE_SIZE
+    };
+    args.extend(["--conditioning-cache-size".into(), cache_slots.to_string()]);
     args.extend([
         "--flash-attn".into(),
         "on".into(),
@@ -1139,9 +1166,14 @@ pub(super) async fn spawn_server(
         .stdin(Stdio::null())
         .stdout(Stdio::from(stdout_file))
         .stderr(Stdio::from(stderr_file));
-    if identity.backend.starts_with("cuda")
-        && (disable_cuda_graphs || components.contains_key("high-noise-diffusion-model"))
-    {
+    let cuda_graphs_override = std::env::var("AICS_SDCPP_CUDA_GRAPHS").ok();
+    if should_disable_cuda_graphs(
+        &identity.backend,
+        identity.placement,
+        components.contains_key("high-noise-diffusion-model"),
+        disable_cuda_graphs,
+        cuda_graphs_override.as_deref(),
+    ) {
         command.env("GGML_CUDA_DISABLE_GRAPHS", "1");
     }
     if identity.placement == WeightPlacement::AnimaResident && !identity.int8_fused {
@@ -1179,7 +1211,7 @@ pub(super) async fn spawn_server(
         completed: 0,
         last_image_at: None,
         prewarmed: false,
-        warmed_recipes: VecDeque::with_capacity(16),
+        conditioning_cache: super::prewarm::ConditioningCacheIndex::new(CONDITIONING_CACHE_SIZE),
         pending_handoff: None,
         idle: CancellationToken::new(),
         model: identity.model_id,

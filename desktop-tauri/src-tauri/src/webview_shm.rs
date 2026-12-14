@@ -542,6 +542,9 @@ pub struct WebViewShmRegistry {
 
 impl Default for WebViewShmRegistry {
     fn default() -> Self {
+        if rustls::crypto::CryptoProvider::get_default().is_none() {
+            let _ = rustls::crypto::ring::default_provider().install_default();
+        }
         let preview_http = reqwest::Client::builder()
             .no_proxy()
             .pool_max_idle_per_host(4)

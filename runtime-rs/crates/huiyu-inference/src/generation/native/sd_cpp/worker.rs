@@ -8,7 +8,7 @@ mod pipeline;
 use super::super::protocol_error;
 use super::{
     Job,
-    server::{ServerIdentity, WeightPlacement},
+    server::ServerIdentity,
     set_progress, set_stage,
 };
 use crate::error::{ApiError, Result};
@@ -114,9 +114,7 @@ impl Launch {
             }
             context["linear_type"] = json!("dit=i8");
         }
-        if identity.placement != WeightPlacement::Disk || identity.int8_fused {
-            context["conditioning_cache_size"] = json!(16);
-        }
+        context["conditioning_cache_size"] = json!(super::server::CONDITIONING_CACHE_SIZE);
         if identity.backend.starts_with("cuda")
             && super::server::should_use_sage_attn(&identity.model_id)
         {
@@ -321,7 +319,7 @@ async fn event(pipe: &mut NamedPipeServer) -> io::Result<Event> {
 pub(super) struct Client {
     pub(super) budget: Option<super::dxgi::Budget>,
     pipe: NamedPipeServer,
-    shm: Option<Mapping>,
+    shm: Option<Arc<Mapping>>,
     shm_small_passes: u8,
     pub clean_cancel: bool,
 }
@@ -350,6 +348,27 @@ fn reuse_shm_slot(existing: Option<usize>, needed: usize, small_passes: &mut u8)
 pub(super) struct Output {
     pub image: RgbImage,
     pub recipe: String,
+}
+
+/// Zero-copy read-only view of the worker's completed RGB pixels inside the
+/// shared-memory mapping. While any `ShmOutput` is alive, `Arc::get_mut` keeps
+/// the parent from reusing that mapping for another pass.
+pub(super) struct ShmOutput {
+    mapping: Arc<Mapping>,
+    width: u32,
+    height: u32,
+    len: usize,
+    pub recipe: String,
+}
+
+impl ShmOutput {
+    pub fn dimensions(&self) -> (u32, u32) {
+        (self.width, self.height)
+    }
+
+    pub fn pixels(&self) -> io::Result<&[u8]> {
+        self.mapping.read(0, self.len)
+    }
 }
 
 impl Client {
@@ -407,7 +426,7 @@ impl Client {
         }
     }
 
-    pub async fn generate(
+    pub async fn generate_shm(
         &mut self,
         job: Option<&Arc<Job>>,
         payload: &Value,
@@ -415,7 +434,7 @@ impl Client {
         ref_images: &[RgbImage],
         mask: Option<&GrayImage>,
         cancel: &CancellationToken,
-    ) -> Result<Output> {
+    ) -> Result<ShmOutput> {
         self.clean_cancel = false;
         if cancel.is_cancelled() {
             return Err(closed());
@@ -441,19 +460,24 @@ impl Client {
         }
         let [width, height] = frame.output;
         let needed = frame.capacity()?;
-        let reuse = reuse_shm_slot(
-            self.shm.as_ref().map(Mapping::capacity),
-            needed,
-            &mut self.shm_small_passes,
-        );
+        let can_mutate_existing = self
+            .shm
+            .as_ref()
+            .is_some_and(|m| Arc::strong_count(m) == 1);
+        let reuse = can_mutate_existing
+            && reuse_shm_slot(
+                self.shm.as_ref().map(|m| m.capacity()),
+                needed,
+                &mut self.shm_small_passes,
+            );
         if reuse {
-            let existing = self.shm.as_mut().unwrap();
+            let existing = Arc::get_mut(self.shm.as_mut().unwrap()).ok_or_else(protocol_error)?;
             existing.reset_cancel();
             frame.id = existing.id();
         } else {
             frame.id = Uuid::new_v4();
             match Mapping::map(&frame, true) {
-                Ok(mapping) => self.shm = Some(mapping),
+                Ok(mapping) => self.shm = Some(Arc::new(mapping)),
                 Err(error) => {
                     // Shrinking is best effort. The old slot remains valid
                     // if reserving a second mapping briefly hits commit limits.
@@ -461,13 +485,14 @@ impl Client {
                         .shm
                         .as_mut()
                         .filter(|mapping| mapping.capacity() >= needed)
+                        .and_then(Arc::get_mut)
                         .ok_or(error)?;
                     existing.reset_cancel();
                     frame.id = existing.id();
                 }
             }
         }
-        let map = self.shm.as_mut().unwrap();
+        let map = Arc::get_mut(self.shm.as_mut().unwrap()).ok_or_else(protocol_error)?;
         let mut inputs: Vec<(usize, &[u8])> = Vec::with_capacity(ref_images.len() + 2);
         if let Some(image) = input {
             inputs.push((0, image.as_raw().as_slice()));
@@ -583,11 +608,43 @@ impl Client {
             result = &mut work => result.map_err(|err| ApiError::new(502,"NATIVE_WORKER_FAILED",format!("原生推理进程异常退出或返回错误（{err}）")))?,
             _=tokio::time::sleep(Duration::from_secs(40*60)) => return Err(ApiError::new(504,"NATIVE_TIMEOUT","原生推理超时")),
         }.ok_or_else(closed)?;
-        let completed = self
-            .shm
-            .as_ref()
-            .ok_or_else(protocol_error)?
-            .read(0, pixels([width, height])? * 3)?;
+        let len = pixels([width, height])? * 3;
+        let mapping = Arc::clone(self.shm.as_ref().ok_or_else(protocol_error)?);
+        let _ = mapping.read(0, len)?;
+        Ok(ShmOutput {
+            mapping,
+            width,
+            height,
+            len,
+            recipe,
+        })
+    }
+
+    pub async fn generate_discard(
+        &mut self,
+        payload: &Value,
+        cancel: &CancellationToken,
+    ) -> Result<()> {
+        let _ = self
+            .generate_shm(None, payload, None, &[], None, cancel)
+            .await?;
+        Ok(())
+    }
+
+    pub async fn generate(
+        &mut self,
+        job: Option<&Arc<Job>>,
+        payload: &Value,
+        input: Option<&RgbImage>,
+        ref_images: &[RgbImage],
+        mask: Option<&GrayImage>,
+        cancel: &CancellationToken,
+    ) -> Result<Output> {
+        let shm = self
+            .generate_shm(job, payload, input, ref_images, mask, cancel)
+            .await?;
+        let (width, height) = shm.dimensions();
+        let completed = shm.pixels()?;
         let bytes = match copy_output(completed, cancel).await {
             Ok(bytes) => bytes,
             Err(error) => {
@@ -599,7 +656,7 @@ impl Client {
         };
         Ok(Output {
             image: RgbImage::from_raw(width, height, bytes).ok_or_else(protocol_error)?,
-            recipe,
+            recipe: shm.recipe,
         })
     }
 }

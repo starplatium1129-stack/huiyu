@@ -210,6 +210,81 @@ impl Composite {
         })
     }
 
+    pub(super) fn paste_pixels_from_slice(
+        &self,
+        source: &[u8],
+        channels: usize,
+        cancel: &CancellationToken,
+    ) -> Result<Vec<u8>> {
+        if !matches!(channels, 3 | 4) || source.len() != self.mask.as_raw().len() * channels {
+            return Err(protocol_error());
+        }
+        let width = self.reference.width() as usize;
+        let row_stride = width * channels;
+        let ref_stride = width * 3;
+        let mut out = vec![0u8; source.len()];
+        use rayon::prelude::*;
+        out.par_chunks_exact_mut(row_stride)
+            .zip(source.par_chunks_exact(row_stride))
+            .zip(self.reference.as_raw().par_chunks_exact(ref_stride))
+            .zip(self.mask.as_raw().par_chunks_exact(width))
+            .with_min_len(16)
+            .try_for_each(|(((row, src), reference), mask)| -> Result<()> {
+                if cancel.is_cancelled() {
+                    return Err(closed());
+                }
+                if mask.iter().all(|&alpha| alpha == 0) {
+                    if channels == 3 {
+                        row.copy_from_slice(reference);
+                    } else {
+                        for (pixel, original) in
+                            row.chunks_exact_mut(4).zip(reference.chunks_exact(3))
+                        {
+                            pixel[..3].copy_from_slice(original);
+                            pixel[3] = 255;
+                        }
+                    }
+                    return Ok(());
+                }
+                if mask.iter().all(|&alpha| alpha == 255) {
+                    row.copy_from_slice(src);
+                    if channels == 4 {
+                        for pixel in row.chunks_exact_mut(4) {
+                            pixel[3] = 255;
+                        }
+                    }
+                    return Ok(());
+                }
+                for (((pixel, src_px), original), &alpha) in row
+                    .chunks_exact_mut(channels)
+                    .zip(src.chunks_exact(channels))
+                    .zip(reference.chunks_exact(3))
+                    .zip(mask)
+                {
+                    if alpha == 0 {
+                        pixel[..3].copy_from_slice(original);
+                    } else if alpha == 255 {
+                        pixel[..3].copy_from_slice(&src_px[..3]);
+                    } else {
+                        let a = u16::from(alpha);
+                        for ((dst, &val), &orig) in pixel[..3]
+                            .iter_mut()
+                            .zip(&src_px[..3])
+                            .zip(original)
+                        {
+                            *dst = ((u16::from(val) * a + u16::from(orig) * (255 - a) + 127) / 255)
+                                as u8;
+                        }
+                    }
+                    if channels == 4 {
+                        pixel[3] = 255;
+                    }
+                }
+                Ok(())
+            })?;
+        Ok(out)
+    }
+
     pub(super) fn paste_pixels(&self, mut result: Vec<u8>, channels: usize, cancel: &CancellationToken) -> Result<Vec<u8>> {
         if !matches!(channels, 3 | 4) || result.len() != self.mask.as_raw().len() * channels {
             return Err(protocol_error());

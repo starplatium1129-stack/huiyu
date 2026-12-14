@@ -3,16 +3,80 @@ use super::super::{
     Inner, Job, MOSS_CORRUPTED_OUTPUT_CODE,
     anima_inpaint::Composite,
     anima_rcas,
-    payload::{anima_hires, configure_anima_refinement, moss_rgb_corrupted},
+    media::encode_parallel_png,
+    payload::{anima_hires, configure_anima_refinement, moss_rgb_corrupted_slice},
     server::{CommitTracker, FailureContext, SdCppServer, WeightPlacement, build_failure},
     set_stage, upscale,
 };
-use super::{Output, closed, protocol_error};
+use super::{Output, ShmOutput, closed, protocol_error};
 use crate::error::{ApiError, Result};
 use image::RgbImage;
 use serde_json::Value;
 use std::{path::Path, sync::Arc, time::Instant};
 use tokio_util::sync::CancellationToken;
+
+async fn pass_shm(
+    server: &mut SdCppServer,
+    job: &Arc<Job>,
+    payload: &Value,
+    source: Option<&RgbImage>,
+    refs: &[RgbImage],
+    composite: Option<&Composite>,
+    cancel: &CancellationToken,
+) -> Result<ShmOutput> {
+    set_stage(job, "sampling").await;
+    {
+        let mut state = job.state.lock().await;
+        state.progress = None;
+        state.preview = None;
+    }
+    let log_path = server.log_path();
+    let log_offset = std::fs::metadata(&log_path).map_or(0, |m| m.len());
+    let mut commit = CommitTracker::new();
+    commit.observe();
+    let worker = server.worker.as_mut().ok_or_else(protocol_error)?;
+    let response = worker
+        .generate_shm(
+            Some(job),
+            payload,
+            source,
+            refs,
+            composite.map(|c| &c.mask),
+            cancel,
+        )
+        .await;
+    let output = match response {
+        Ok(output) => output,
+        Err(err) if err.code == "NATIVE_WORKER_FAILED" => {
+            commit.observe();
+            return Err(build_failure(
+                server,
+                &err.message,
+                &FailureContext {
+                    log_path: &log_path,
+                    log_offset,
+                    stage: "sampling",
+                    commit: &commit,
+                    diagnostic_file: None,
+                    video: false,
+                },
+            )
+            .await);
+        }
+        Err(err) => return Err(err),
+    };
+    let lease_started = Instant::now();
+    server.verify_leases(cancel).await?;
+    let verify_leases_ms = lease_started.elapsed().as_millis() as u64;
+    server.completed += 1;
+    server.last_image_at = Some(Instant::now());
+    {
+        let mut state = job.state.lock().await;
+        let meta = Arc::make_mut(&mut state.metadata);
+        meta["postStepTiming"]["verifyLeasesMs"] = serde_json::json!(verify_leases_ms);
+    }
+    Ok(output)
+}
 
 async fn pass(
     server: &mut SdCppServer,
@@ -77,6 +141,34 @@ async fn pass(
     Ok(output)
 }
 
+enum FinalFrame {
+    Owned(Output),
+    Shm(ShmOutput),
+}
+
+impl FinalFrame {
+    fn dimensions(&self) -> (u32, u32) {
+        match self {
+            Self::Owned(out) => out.image.dimensions(),
+            Self::Shm(out) => out.dimensions(),
+        }
+    }
+
+    fn pixels(&self) -> Result<&[u8]> {
+        match self {
+            Self::Owned(out) => Ok(out.image.as_raw().as_slice()),
+            Self::Shm(out) => out.pixels().map_err(|_| protocol_error()),
+        }
+    }
+
+    fn recipe(&self) -> &str {
+        match self {
+            Self::Owned(out) => &out.recipe,
+            Self::Shm(out) => &out.recipe,
+        }
+    }
+}
+
 fn finish(
     mut output: Output,
     composite: Option<&Composite>,
@@ -101,25 +193,60 @@ fn finish(
     Ok(output)
 }
 
+#[cfg(test)]
 fn png(output: Output) -> Result<Vec<u8>> {
-    let err = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "原生图像输出编码失败");
-    let estimated = (output.image.as_raw().len() / 2).max(64 * 1024);
-    let mut bytes = Vec::with_capacity(estimated);
-    let mut encoder = png::Encoder::new(&mut bytes, output.image.width(), output.image.height());
-    encoder.set_color(png::ColorType::Rgb);
-    encoder.set_compression(png::Compression::Fastest);
-    encoder.set_filter(png::Filter::Up);
-    if !output.recipe.is_empty() {
-        encoder
-            .add_itxt_chunk("dgl".into(), output.recipe)
-            .map_err(err)?;
+    encode_parallel_png(
+        output.image.as_raw(),
+        output.image.width(),
+        output.image.height(),
+        png::ColorType::Rgb,
+        Some(output.recipe.as_str()),
+    )
+}
+
+fn finish_and_encode(
+    frame: FinalFrame,
+    composite: Option<&Composite>,
+    sharpening: f32,
+    check_moss: bool,
+    cancel: &CancellationToken,
+) -> Result<(Vec<u8>, u64, u64)> {
+    let post_started = Instant::now();
+    let (w, h) = frame.dimensions();
+    let pixels = frame.pixels()?;
+    if check_moss && moss_rgb_corrupted_slice(pixels, w, h) {
+        return Err(ApiError::new(
+            502,
+            MOSS_CORRUPTED_OUTPUT_CODE,
+            "MOSS 图像输出异常，正在切换安全模式重试。",
+        ));
     }
-    let mut writer = encoder.write_header().map_err(err)?;
-    writer
-        .write_image_data(output.image.as_raw())
-        .map_err(err)?;
-    writer.finish().map_err(err)?;
-    Ok(bytes)
+    let processed = if let Some(composite) = composite {
+        Some(composite.paste_pixels_from_slice(pixels, 3, cancel)?)
+    } else if sharpening > 0.0 {
+        Some(anima_rcas::sharpen(
+            pixels,
+            w as usize,
+            h as usize,
+            3,
+            sharpening,
+            cancel,
+        )?)
+    } else {
+        None
+    };
+    let postprocess_ms = post_started.elapsed().as_millis() as u64;
+    let encode_started = Instant::now();
+    let encode_slice = processed.as_deref().unwrap_or(pixels);
+    let bytes = encode_parallel_png(
+        encode_slice,
+        w,
+        h,
+        png::ColorType::Rgb,
+        Some(frame.recipe()),
+    )?;
+    let png_encode_ms = encode_started.elapsed().as_millis() as u64;
+    Ok((bytes, postprocess_ms, png_encode_ms))
 }
 
 type PassResult = (Option<Value>, f32, Option<(Vec<u8>, &'static str)>);
@@ -233,15 +360,17 @@ pub(in super::super) async fn execute(
         && !server.identity.text_encoder_cpu
         && server.identity.backend.starts_with("cuda");
     let result = if pixels_only {
-        Output {
+        FinalFrame::Owned(Output {
             image: source.ok_or_else(protocol_error)?,
             recipe: String::new(),
-        }
+        })
     } else {
         let input = source
             .as_ref()
             .or_else(|| composite.as_ref().map(|c| &c.reference));
-        pass(server, job, payload, input, &refs, composite.as_deref(), cancel).await?
+        FinalFrame::Shm(
+            pass_shm(server, job, payload, input, &refs, composite.as_deref(), cancel).await?,
+        )
     };
     set_stage(job, "saving").await;
     let token = cancel.clone();
@@ -249,20 +378,7 @@ pub(in super::super) async fn execute(
         if token.is_cancelled() {
             return Err(closed());
         }
-        let post_started = Instant::now();
-        if check_moss && moss_rgb_corrupted(&result.image) {
-            return Err(ApiError::new(
-                502,
-                MOSS_CORRUPTED_OUTPUT_CODE,
-                "MOSS 图像输出异常，正在切换安全模式重试。",
-            ));
-        }
-        let finished = finish(result, composite.as_deref(), sharpening, &token)?;
-        let postprocess_ms = post_started.elapsed().as_millis() as u64;
-        let encode_started = Instant::now();
-        let bytes = png(finished)?;
-        let png_encode_ms = encode_started.elapsed().as_millis() as u64;
-        Ok((bytes, postprocess_ms, png_encode_ms))
+        finish_and_encode(result, composite.as_deref(), sharpening, check_moss, &token)
     })
     .await
     .map_err(|_| protocol_error())??;
@@ -300,5 +416,15 @@ mod tests {
             .read_info()
             .unwrap();
         assert_eq!(reader.info().utf8_text[0].get_text().unwrap(), "sample()");
+
+        // Verify paste_pixels_from_slice matches paste_pixels bit-for-bit on RGB and RGBA.
+        let src = vec![7u8, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+        let in_place = composite
+            .paste_pixels(src.clone(), 3, &CancellationToken::new())
+            .unwrap();
+        let from_slice = composite
+            .paste_pixels_from_slice(&src, 3, &CancellationToken::new())
+            .unwrap();
+        assert_eq!(from_slice, in_place);
     }
 }

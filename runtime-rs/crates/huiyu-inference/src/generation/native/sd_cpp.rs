@@ -50,7 +50,7 @@ use payload::{
 #[cfg(windows)]
 pub(super) use prewarm::prepare_anima_weights;
 pub(super) use prewarm::prewarm_sd_cpp;
-use prewarm::recipe_conditioning_fingerprint;
+use prewarm::{ConditioningCacheProbe, ConditioningLookup};
 pub use server::{cuda_free_bytes, cuda_vram_bytes};
 #[cfg(windows)]
 pub fn cuda_capability() -> Option<(i32, i32)> {
@@ -479,7 +479,9 @@ pub(super) async fn run_attempt(
                 identity.placement = fitted.placement;
                 identity.budget_gib = fitted.budget_gib;
             }
-            let disable_graphs = model_id == "minimax-h3-image-q4";
+            // Placement-aware CUDA Graphs policy in spawn_server disables Disk/Compact/dual-expert
+            // streaming paths (including minimax-h3-image-q4 in Disk mode) and allows resident/staged paths.
+            let disable_graphs = false;
             match spawn_server(
                 &inner.native,
                 Some(job),
@@ -514,17 +516,21 @@ pub(super) async fn run_attempt(
         }
     };
 
-    let recipe_fp = (!video && matches!(spec["family"].as_str(), Some("anima" | "moss-image")))
-        .then(|| {
-            let prompt = request["input"]["prompt"].as_str().unwrap_or("");
-            let negative = request["input"]["negativePrompt"].as_str().unwrap_or("");
-            let cfg = request["input"]["cfg"]
-                .as_f64()
-                .unwrap_or_else(|| spec["defaults"]["cfg"].as_f64().unwrap_or(1.0));
-            recipe_conditioning_fingerprint(model_id, prompt, negative, cfg, loras)
-        });
-    let recipe_warm_hit = reused
-        && recipe_fp.is_some_and(|fp| server.has_warmed_recipe(fp));
+    let conditioning_lookup = (!video && !is_h3).then(|| {
+        let cfg = request["input"]["cfg"]
+            .as_f64()
+            .unwrap_or_else(|| spec["defaults"]["cfg"].as_f64().unwrap_or(1.0));
+        ConditioningLookup::from_request(model_id, spec, &request["input"], cfg, loras)
+    });
+    let cache_probe = if reused {
+        conditioning_lookup
+            .as_ref()
+            .map(|lookup| server.probe_conditioning(lookup))
+            .unwrap_or_default()
+    } else {
+        ConditioningCacheProbe::default()
+    };
+    let recipe_warm_hit = cache_probe.exact_hit;
     let prepare_ms = prepare_started.elapsed().as_millis() as u64;
 
     // A previous cancellation allowed reuse once. Only this job's own
@@ -589,7 +595,7 @@ pub(super) async fn run_attempt(
                         state.progress = None;
                         state.preview = None;
                     }
-                    let disable_graphs = model_id == "minimax-h3-image-q4";
+                    let disable_graphs = false;
                     server = spawn_server(
                         &inner.native,
                         Some(job),
@@ -629,8 +635,8 @@ pub(super) async fn run_attempt(
             }
         };
         server.model_loaded = true;
-        if let Some(fp) = recipe_fp {
-            server.remember_warmed_recipe(fp);
+        if let Some(lookup) = conditioning_lookup.as_ref() {
+            server.record_conditioning(lookup);
         }
         completed_inference = true;
         let first_step_ms = {
@@ -638,10 +644,15 @@ pub(super) async fn run_attempt(
             let meta = Arc::make_mut(&mut state.metadata);
             meta["postStepTiming"]["prepareMs"] = json!(prepare_ms);
             meta["postStepTiming"]["recipeWarmHit"] = json!(recipe_warm_hit);
+            meta["postStepTiming"]["positiveCacheHit"] = json!(cache_probe.positive_hit);
+            meta["postStepTiming"]["negativeCacheHit"] = json!(cache_probe.negative_hit);
+            meta["postStepTiming"]["characterRecipeHit"] = json!(cache_probe.character_recipe_hit);
+            meta["postStepTiming"]["sharedSegmentRatio"] = json!(cache_probe.shared_segment_ratio);
             meta["postStepTiming"]["modelReused"] = json!(reused);
             meta["postStepTiming"]["firstStepMs"].as_u64()
         };
-        if recipe_fp.is_some()
+        if conditioning_lookup.is_some()
+            && matches!(spec["family"].as_str(), Some("anima" | "moss-image"))
             && let Some(spec_coord) = inner.speculative_coordinator()
         {
             spec_coord.record_recipe_prep(prepare_ms, first_step_ms, reused, recipe_warm_hit);

@@ -11,7 +11,7 @@ use super::moss_memory::{MossMemory, moss_activation_reserve, moss_staged_budget
 use super::server::{
     GIB, PreviewCursor, ServerIdentity, WeightPlacement, accepted_job_path,
     anima_activation_reserve, fit_anima_budget, job_error_message, job_poll_path,
-    parse_wan_log_metrics, server_args, should_use_anima_int8,
+    parse_wan_log_metrics, server_args, should_disable_cuda_graphs, should_use_anima_int8,
     should_use_resident_vram, should_use_sage_attn, valid_job_id,
 };
 use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
@@ -196,6 +196,7 @@ fn pinned_sdcpp_release_and_backend_arguments() {
     assert!(args.windows(2).any(|pair| pair == ["--model-args", "qwen_image_2_1_prefix_cache=on"]));
     assert!(args.windows(2).any(|pair| pair[0] == "--lora-model-dir" && Path::new(&pair[1]) == dir));
     assert!(args.windows(2).any(|pair| pair == ["--max-vram", "cuda0=12"]));
+    assert!(args.windows(2).any(|pair| pair == ["--conditioning-cache-size", "32"]));
     let args = server_args("vulkan0", false, false, &BTreeMap::new(), 8, WeightPlacement::Disk, false, false, true, None, None).unwrap();
     assert!(!args.iter().any(|arg| ["--sage-attn", "--model-args", "--lora-model-dir"].contains(&arg.as_str())));
     #[cfg(windows)]
@@ -216,25 +217,41 @@ fn anima_server_args_switch_between_resident_and_disk_parameters() {
     let resident_prepacked = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, true, true, false, None, None).unwrap();
     assert_eq!(resident_prepacked, [
         "--backend", "cuda0", "--eager-load", "--mmap",
-        "--linear-type", "dit=i8", "--conditioning-cache-size", "4",
+        "--linear-type", "dit=i8", "--conditioning-cache-size", "32",
         "--flash-attn", "on", "--rng", "cpu",
     ]);
     let resident_fallback = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, true, false, false, None, None).unwrap();
     assert_eq!(resident_fallback, [
         "--backend", "cuda0", "--eager-load", "--mmap",
-        "--type", "q8_0", "--linear-type", "dit=i8", "--conditioning-cache-size", "4",
+        "--type", "q8_0", "--linear-type", "dit=i8", "--conditioning-cache-size", "32",
         "--flash-attn", "on", "--rng", "cpu",
     ]);
     let resident_bf16 = server_args("cuda0", false, false, &components, 8, WeightPlacement::AnimaResident, false, false, false, None, None).unwrap();
     assert_eq!(resident_bf16, [
-        "--backend", "cuda0", "--eager-load", "--mmap", "--conditioning-cache-size", "4",
+        "--backend", "cuda0", "--eager-load", "--mmap", "--conditioning-cache-size", "32",
         "--flash-attn", "on", "--rng", "cpu",
     ]);
     let offload = server_args("cuda0", false, false, &components, 8, WeightPlacement::Disk, false, false, false, None, None).unwrap();
     assert_eq!(offload, [
         "--backend", "cuda0", "--max-vram", "cuda0=8", "--params-backend", "disk",
-        "--mmap", "--disable-prefetch", "--flash-attn", "on", "--rng", "cpu",
+        "--mmap", "--disable-prefetch", "--conditioning-cache-size", "32", "--flash-attn", "on", "--rng", "cpu",
     ]);
+}
+
+#[test]
+fn cuda_graphs_policy_allows_stable_resident_and_staged_paths_only() {
+    use WeightPlacement::*;
+    for safe in [AnimaResident, MossResident, MossStaged] {
+        assert!(!should_disable_cuda_graphs("cuda0", safe, false, false, None));
+        assert!(should_disable_cuda_graphs("cuda0", safe, true, false, None));
+        assert!(should_disable_cuda_graphs("cuda0", safe, false, true, None));
+        assert!(should_disable_cuda_graphs("cuda0", safe, false, false, Some("0")));
+    }
+    for streaming in [Disk, MossCompact] {
+        assert!(should_disable_cuda_graphs("cuda0", streaming, false, false, None));
+        assert!(!should_disable_cuda_graphs("cuda0", streaming, false, false, Some("1")));
+    }
+    assert!(!should_disable_cuda_graphs("vulkan0", Disk, true, true, Some("0")));
 }
 
 #[test]
@@ -295,7 +312,7 @@ fn moss_placement_respects_adapter_policy_and_preserves_int8_weights() {
         let args = server_args("cuda0", false, false, &BTreeMap::new(), 8, mode, false, false, false, None, None).unwrap();
         assert!(!args.iter().any(|arg| matches!(arg.as_str(), "--type" | "--linear-type" | "--params-backend" | "--sage-attn")));
         assert!(args.windows(2).any(|p| p == ["--flash-attn", "on"]));
-        assert!(args.windows(2).any(|p| p == ["--conditioning-cache-size", "4"]));
+        assert!(args.windows(2).any(|p| p == ["--conditioning-cache-size", "32"]));
         assert_eq!(args.windows(2).any(|p| p == ["--max-vram", "cuda0=8"]), mode != MossResident);
         let actual = args.windows(2).find(|p| p[0] == "--weight-residency-ttl").map(|p| p[1].as_str());
         assert_eq!(actual, ttl);

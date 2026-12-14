@@ -1,3 +1,237 @@
+diff --git a/src/conditioning/conditioner.h b/src/conditioning/conditioner.h
+index 450914d..adb84f9 100644
+--- a/src/conditioning/conditioner.h
++++ b/src/conditioning/conditioner.h
+@@ -112,6 +112,7 @@ struct ConditionerParams {
+ 
+ struct Conditioner {
+     virtual int resolve_clip_skip(int) const { return 0; }
++    virtual bool depends_on_image_size() const { return false; }
+     virtual bool supports_prompt_images() const { return false; }
+     virtual size_t max_reference_images() const { return 0; }
+     virtual bool supports_multimodal_prompt() const { return false; }
+diff --git a/src/conditioning/conditioner.hpp b/src/conditioning/conditioner.hpp
+index 6ec14be..8acc4ea 100644
+--- a/src/conditioning/conditioner.hpp
++++ b/src/conditioning/conditioner.hpp
+@@ -48,6 +48,8 @@ struct FrozenCLIPEmbedderWithCustomWords : public Conditioner {
+         return value > 0 ? value : ((sd_version_is_sd2(version) || sd_version_is_sdxl(version)) ? 2 : 1);
+     }
+ 
++    bool depends_on_image_size() const override { return true; }
++
+     FrozenCLIPEmbedderWithCustomWords(ggml_backend_t backend,
+                                       const String2TensorStorage& tensor_storage_map,
+                                       const std::map<std::string, std::string>& orig_embedding_map,
+@@ -1944,6 +1946,7 @@ struct LTXAVTextProjectionRunner : public GGMLRunner {
+ // Ref: LLaDAImagePipeline._encode_text.
+ struct LLaDAImageEmbedder : public Conditioner {
+     bool supports_prompt_formatting() const override { return true; }
++    bool depends_on_image_size() const override { return true; }
+     size_t max_reference_images() const override { return sigvq ? 1 : 0; }
+ 
+     std::shared_ptr<Tokenizer> tokenizer;
+diff --git a/src/conditioning/conditioning_cache.h b/src/conditioning/conditioning_cache.h
+index 5345877..c06b00d 100644
+--- a/src/conditioning/conditioning_cache.h
++++ b/src/conditioning/conditioning_cache.h
+@@ -2,8 +2,12 @@
+ #define __SD_CONDITIONING_CONDITIONING_CACHE_H__
+ 
+ #include <algorithm>
++#include <cinttypes>
++#include <cstdint>
++#include <cstring>
+ #include <list>
+ #include <tuple>
++#include <unordered_map>
+ 
+ #include "conditioning/conditioner.h"
+ #include "conditioning/textual_inversion.h"
+@@ -11,14 +15,15 @@
+ 
+ class ConditioningCache {
+     struct Entry {
++        uint64_t hash = 0;
+         ConditionerParams params;
+         std::vector<sd::Tensor<float>> ref_images;
+         sd::PromptInput prompt_input;
+         std::vector<MiniMaxH3PresentationItem> references;
+         SDCondition condition;
+ 
+-        Entry(const ConditionerParams& input, const SDCondition& output)
+-            : params(input), condition(output) {
++        Entry(uint64_t key_hash, const ConditionerParams& input, const SDCondition& output)
++            : hash(key_hash), params(input), condition(output) {
+             if (input.prompt_input != nullptr) {
+                 prompt_input        = *input.prompt_input;
+                 params.prompt_input = &prompt_input;
+@@ -38,8 +43,106 @@ class ConditioningCache {
+         Entry& operator=(const Entry&) = delete;
+     };
+ 
++    using EntryList = std::list<Entry>;
+     size_t capacity_ = 4;
+-    std::list<Entry> entries_;
++    EntryList entries_;
++    std::unordered_multimap<uint64_t, EntryList::iterator> index_;
++
++    static void hash_bytes(uint64_t& h, const void* data, size_t len) {
++        const auto* p = static_cast<const uint8_t*>(data);
++        for (size_t i = 0; i < len; ++i) {
++            h ^= p[i];
++            h *= 1099511628211ull;
++        }
++        h ^= 0xffull;
++        h *= 1099511628211ull;
++    }
++
++    template <typename T>
++    static void hash_pod(uint64_t& h, const T& v) {
++        hash_bytes(h, &v, sizeof(v));
++    }
++
++    static void hash_string(uint64_t& h, const std::string& s) {
++        hash_pod(h, s.size());
++        hash_bytes(h, s.data(), s.size());
++    }
++
++    static void hash_tensor(uint64_t& h, const sd::Tensor<float>& t) {
++        hash_pod(h, t.shape().size());
++        for (int64_t d : t.shape())
++            hash_pod(h, d);
++        if (!t.empty()) {
++            hash_bytes(h, t.data(), static_cast<size_t>(t.numel()) * sizeof(float));
++        }
++    }
++
++    static uint64_t hash_params(const ConditionerParams& p) {
++        uint64_t h = 14695981039346656037ull;
++        hash_string(h, p.text);
++        hash_pod(h, p.system_prompt.has_value());
++        if (p.system_prompt)
++            hash_string(h, *p.system_prompt);
++        hash_pod(h, p.raw);
++        hash_pod(h, p.clip_skip);
++        hash_pod(h, p.width);
++        hash_pod(h, p.height);
++        hash_pod(h, p.zero_out_masked);
++        hash_pod(h, p.textual_inversion != nullptr);
++        if (p.textual_inversion) {
++            hash_pod(h, p.textual_inversion->sources.size());
++            for (const auto& s : p.textual_inversion->sources) {
++                hash_string(h, s.path);
++                hash_pod(h, s.size);
++                hash_pod(h, s.modified);
++                hash_pod(h, s.exists);
++            }
++        }
++        hash_pod(h, p.prompt_input != nullptr);
++        if (p.prompt_input) {
++            hash_pod(h, p.prompt_input->size());
++            for (const auto& part : *p.prompt_input) {
++                hash_pod(h, static_cast<int>(part.type));
++                hash_string(h, part.content);
++                hash_pod(h, part.weight);
++                hash_pod(h, part.image != nullptr);
++                if (part.image)
++                    hash_tensor(h, *part.image);
++            }
++        }
++        hash_pod(h, p.ref_images != nullptr);
++        if (p.ref_images) {
++            hash_pod(h, p.ref_images->size());
++            for (const auto& img : *p.ref_images)
++                hash_tensor(h, img);
++        }
++        hash_pod(h, p.minimax_h3_references != nullptr);
++        if (p.minimax_h3_references) {
++            hash_pod(h, p.minimax_h3_references->size());
++            for (const auto& item : *p.minimax_h3_references) {
++                hash_pod(h, static_cast<int>(item.kind));
++                hash_pod(h, item.timestamps.size());
++                if (!item.timestamps.empty())
++                    hash_bytes(h, item.timestamps.data(), item.timestamps.size() * sizeof(float));
++                hash_pod(h, item.frames.size());
++                for (const auto& frame : item.frames)
++                    hash_tensor(h, frame);
++            }
++        }
++        return h;
++    }
++
++    void evict_back() {
++        auto last = std::prev(entries_.end());
++        auto range = index_.equal_range(last->hash);
++        for (auto it = range.first; it != range.second; ++it) {
++            if (it->second == last) {
++                index_.erase(it);
++                break;
++            }
++        }
++        entries_.pop_back();
++    }
+ 
+     static bool same_images(const std::vector<sd::Tensor<float>>& a,
+                             const std::vector<sd::Tensor<float>>& b) {
+@@ -98,11 +201,12 @@ public:
+     void set_capacity(size_t capacity) {
+         capacity_ = capacity;
+         while (entries_.size() > capacity_) {
+-            entries_.pop_back();
++            evict_back();
+         }
+     }
+ 
+     void clear() {
++        index_.clear();
+         entries_.clear();
+     }
+ 
+@@ -110,25 +214,37 @@ public:
+         if (capacity_ == 0) {
+             return conditioner.get_learned_condition(n_threads, params);
+         }
+-        for (auto it = entries_.begin(); it != entries_.end(); ++it) {
+-            if (same_params(it->params, params)) {
++        // Only conditioners that actually embed image dimensions (SDXL, LLaDA) need width/height
++        // in the cache key. Ignoring irrelevant canvas sizes lets prewarm, hires fix pass 2,
++        // and aspect-ratio changes reuse exact text conditioning with zero numerical difference.
++        ConditionerParams lookup = params;
++        if (!conditioner.depends_on_image_size()) {
++            lookup.width  = -1;
++            lookup.height = -1;
++        }
++        const uint64_t key_hash = hash_params(lookup);
++        auto range              = index_.equal_range(key_hash);
++        for (auto bucket = range.first; bucket != range.second; ++bucket) {
++            auto it = bucket->second;
++            if (same_params(it->params, lookup)) {
+                 if (it->params.textual_inversion) {
+                     bool changed = false;
+                     if (!ModelLoader::dependencies_changed(it->params.textual_inversion->dependencies, changed) || changed)
+                         continue;
+                 }
+                 entries_.splice(entries_.begin(), entries_, it);
+-                LOG_INFO("conditioning cache hit");
++                LOG_INFO("conditioning cache hit (hash=%016" PRIx64 ")", key_hash);
+                 return entries_.front().condition;
+             }
+         }
+         auto condition = conditioner.get_learned_condition(n_threads, params);
+         if (!condition.empty()) {
+             if (entries_.size() == capacity_) {
+-                entries_.pop_back();
++                evict_back();
+             }
+-            entries_.emplace_front(params, condition);
+-            LOG_VERBOSE("conditioning cache stored (%zu/%zu)", entries_.size(), capacity_);
++            entries_.emplace_front(key_hash, lookup, condition);
++            index_.emplace(key_hash, entries_.begin());
++            LOG_VERBOSE("conditioning cache stored (%zu/%zu, hash=%016" PRIx64 ")", entries_.size(), capacity_, key_hash);
+         }
+         return condition;
+     }
 diff --git a/src/core/compute_workspace.cpp b/src/core/compute_workspace.cpp
 index 9b01c3d..5eea264 100644
 --- a/src/core/compute_workspace.cpp
@@ -467,8 +701,22 @@ index d31a9db..2479430 100644
          void graph_end(bool success);
          void clear();
      };
+diff --git a/src/dgl/ops/image.cpp b/src/dgl/ops/image.cpp
+index be40bd9..009ffe9 100644
+--- a/src/dgl/ops/image.cpp
++++ b/src/dgl/ops/image.cpp
+@@ -19,6 +19,9 @@
+ #define STB_IMAGE_WRITE_STATIC
+ #define STB_IMAGE_WRITE_IMPLEMENTATION
+ #define STBIW_WINDOWS_UTF8
++// Keep STB's filters and the original DGL/infotext chunks. Only replace Deflate.
++extern "C" unsigned char* sd_png_deflate(unsigned char*, int, int*, int);
++#define STBIW_ZLIB_COMPRESS sd_png_deflate
+ #include "stb_image_write.h"
+ 
+ #ifdef SD_USE_WEBP
 diff --git a/src/dgl/ops/predictor.cpp b/src/dgl/ops/predictor.cpp
-index 6d8bcc0..ee4e7a7 100644
+index 6d8bcc0..6183abd 100644
 --- a/src/dgl/ops/predictor.cpp
 +++ b/src/dgl/ops/predictor.cpp
 @@ -1,6 +1,9 @@
@@ -624,7 +872,55 @@ index 6d8bcc0..ee4e7a7 100644
              if (options.cache && options.cache->mode != SD_CACHE_DISABLED && options.cache->mode != SD_CACHE_SPECTRUM && !caches.count(parameterization)) {
                  auto runtime = sd_sample::init_condition_cache_runtime(model.version(), options.cache, parameterization->native(), sigmas);
                  caches.emplace(parameterization, std::move(runtime));
-@@ -456,6 +576,14 @@ namespace sd::dgl::ops {
+@@ -229,8 +349,45 @@ namespace sd::dgl::ops {
+                     resources.add_windows(model->ip_adapters, windows.ip_adapters);
+                     resources.add_windows(model->pulid, windows.pulid);
+                 } else if (model->dit().version() == VERSION_QWEN_IMAGE_2_1) {
+-                    // This leaf's text, image slots and references are fixed for the sample.
+-                    resources.qwen_prefix_ids.emplace(model, resources.qwen_prefix_ids.size() + 1);
++                    // Derive a deterministic content-based prefix ID from the model identity,
++                    // conditioning embeddings, token types, reference latents, and options so
++                    // identical (model, recipe, prompt fragment, reference) branches share keys.
++                    auto mix_bytes = [](uint64_t& h, const void* data, size_t n) {
++                        const auto* p = static_cast<const uint8_t*>(data);
++                        for (size_t i = 0; i < n; ++i) {
++                            h ^= p[i];
++                            h *= 1099511628211ull;
++                        }
++                        h ^= 0xa5ull;
++                        h *= 1099511628211ull;
++                    };
++                    auto mix_pod = [&](uint64_t& h, const auto& v) { mix_bytes(h, &v, sizeof(v)); };
++                    auto mix_tensor = [&](uint64_t& h, const auto& t) {
++                        mix_pod(h, t.shape().size());
++                        for (int64_t d : t.shape())
++                            mix_pod(h, d);
++                        if (!t.empty())
++                            mix_bytes(h, t.data(), static_cast<size_t>(t.numel()) * sizeof(*t.data()));
++                    };
++                    uint64_t pid = 14695981039346656037ull;
++                    mix_pod(pid, static_cast<int>(model->dit().version()));
++                    const auto* model_ptr = model->dit().diffusion_model.get();
++                    mix_pod(pid, model_ptr);
++                    mix_tensor(pid, model->condition.c_crossattn);
++                    mix_tensor(pid, model->condition.c_token_types);
++                    const auto& refs = model->references.empty() ? model->condition.c_ref_images : model->references;
++                    mix_pod(pid, refs.size());
++                    for (const auto& ref : refs)
++                        mix_tensor(pid, ref);
++                    mix_pod(pid, static_cast<int>(model->options.ref_index_mode));
++                    mix_pod(pid, static_cast<int>(model->options.ref_rope_anchor));
++                    mix_pod(pid, model->options.force_ref_timestep_zero);
++                    mix_pod(pid, model->options.skip_layers.size());
++                    for (int layer : model->options.skip_layers)
++                        mix_pod(pid, layer);
++                    if (pid == 0)
++                        pid = 1;
++                    resources.qwen_prefix_ids.emplace(model, pid);
+                 }
+             } else if (const auto* branches = guidance_branches(predictor)) {
+                 self(self, *branches->positive);
+@@ -456,6 +613,14 @@ namespace sd::dgl::ops {
          const auto prefix   = qwen_prefix_ids.find(&leaf);
          step.qwen_prefix_id = prefix == qwen_prefix_ids.end() ? 0 : prefix->second;
          sd::ParallelScope tensor_scope(engine.tensor_executor.get());
@@ -639,7 +935,7 @@ index 6d8bcc0..ee4e7a7 100644
          auto prediction = engine.predict_diffusion(x, leaf.resolved_parameterization(), sigma, leaf.condition, leaf.references,
                                                     leaf.options, step);
          if (prediction.output.empty())
-@@ -576,6 +704,46 @@ namespace sd::dgl::ops {
+@@ -576,6 +741,46 @@ namespace sd::dgl::ops {
  
          Result cfg(const GuidanceBranches& branches) {
              const auto scale = branches.scale_at(step_.index);
@@ -686,7 +982,7 @@ index 6d8bcc0..ee4e7a7 100644
              if (scale != 1.f || branches.negative.get() == unconditional_)
                  batch_cfg(branches);
              const auto& pos = denoised(*branches.positive);
-@@ -666,8 +834,10 @@ namespace sd::dgl::ops {
+@@ -666,8 +871,10 @@ namespace sd::dgl::ops {
      sd::guidance::GuiderOutput PredictionExecution::evaluate(const Tensor<float>& x, float sigma, const models::DiffusionPredictionStep& step) {
          auto& resources = *resources_;
          EvaluationState state;
@@ -698,7 +994,7 @@ index 6d8bcc0..ee4e7a7 100644
          auto active = active_prediction(root_, sigma, step, resources.options.need_unconditional);
          for (const auto* leaf : active.models) {
              const auto windows = resources.windows.find(leaf);
-@@ -704,5 +874,23 @@ namespace sd::dgl::ops {
+@@ -704,5 +911,23 @@ namespace sd::dgl::ops {
          for (const auto& [parameterization, cache] : resources_->caches)
              sd_sample::log_condition_cache_summary(cache, resources_->sigmas.size() - 1);
          resources_->spectrum.log_summary();
@@ -723,22 +1019,24 @@ index 6d8bcc0..ee4e7a7 100644
      }
  }  // namespace sd::dgl::ops
 diff --git a/src/model/diffusion/anima.hpp b/src/model/diffusion/anima.hpp
-index 201a82f..b135147 100644
+index 201a82f..154394c 100644
 --- a/src/model/diffusion/anima.hpp
 +++ b/src/model/diffusion/anima.hpp
-@@ -2,9 +2,11 @@
+@@ -2,9 +2,13 @@
  #define __SD_MODEL_DIFFUSION_ANIMA_HPP__
  
  #include <algorithm>
 +#include <array>
  #include <cinttypes>
  #include <cmath>
++#include <cstdlib>
++#include <cstring>
  #include <memory>
 +#include <unordered_map>
  #include <utility>
  #include <vector>
  #include "core/pe_cache.h"
-@@ -13,6 +15,7 @@
+@@ -13,6 +17,7 @@
  #include "model/common/rope.hpp"
  #include "model/diffusion/flux.hpp"
  #include "model/diffusion/model.hpp"
@@ -746,7 +1044,7 @@ index 201a82f..b135147 100644
  
  namespace Anima {
      constexpr int ANIMA_GRAPH_SIZE = 65536;
-@@ -110,12 +113,13 @@ namespace Anima {
+@@ -110,12 +115,13 @@ namespace Anima {
          std::pair<ggml_tensor*, ggml_tensor*> forward(GGMLRunnerContext* ctx,
                                                        ggml_tensor* hidden_states,
                                                        ggml_tensor* embedded_timestep,
@@ -762,7 +1060,7 @@ index 201a82f..b135147 100644
              emb      = linear_1->forward(ctx, emb);
              emb      = linear_2->forward(ctx, emb);  // [N, 3*C]
  
-@@ -150,12 +154,13 @@ namespace Anima {
+@@ -150,12 +156,13 @@ namespace Anima {
          ggml_tensor* forward(GGMLRunnerContext* ctx,
                               ggml_tensor* hidden_states,
                               ggml_tensor* embedded_timestep,
@@ -778,7 +1076,7 @@ index 201a82f..b135147 100644
              emb      = linear_1->forward(ctx, emb);
              emb      = linear_2->forward(ctx, emb);  // [N, 2*C]
  
-@@ -213,52 +218,50 @@ namespace Anima {
+@@ -213,52 +220,50 @@ namespace Anima {
              auto k_norm   = std::dynamic_pointer_cast<RMSNorm>(blocks["k_norm"]);
              auto out_proj = std::dynamic_pointer_cast<Linear>(blocks[out_proj_name]);
  
@@ -868,7 +1166,7 @@ index 201a82f..b135147 100644
              return out_proj->forward(ctx, attn_out);
          }
      };
-@@ -403,12 +406,21 @@ namespace Anima {
+@@ -403,12 +408,21 @@ namespace Anima {
              blocks["mlp"]                         = std::make_shared<AnimaMLP>(hidden_size, hidden_size * mlp_ratio);
          }
  
@@ -891,7 +1189,7 @@ index 201a82f..b135147 100644
              auto norm1 = std::dynamic_pointer_cast<AdaLayerNormZero>(blocks["adaln_modulation_self_attn"]);
              auto attn1 = std::dynamic_pointer_cast<AnimaAttention>(blocks["self_attn"]);
              auto norm2 = std::dynamic_pointer_cast<AdaLayerNormZero>(blocks["adaln_modulation_cross_attn"]);
-@@ -416,15 +428,15 @@ namespace Anima {
+@@ -416,15 +430,15 @@ namespace Anima {
              auto norm3 = std::dynamic_pointer_cast<AdaLayerNormZero>(blocks["adaln_modulation_mlp"]);
              auto mlp   = std::dynamic_pointer_cast<AnimaMLP>(blocks["mlp"]);
  
@@ -910,7 +1208,7 @@ index 201a82f..b135147 100644
              h                     = mlp->forward(ctx, normed3);
              hidden_states         = ggml_add(ctx->ggml_ctx, hidden_states, apply_gate(ctx->ggml_ctx, h, gate3));
  
-@@ -448,11 +460,12 @@ namespace Anima {
+@@ -448,11 +462,12 @@ namespace Anima {
          ggml_tensor* forward(GGMLRunnerContext* ctx,
                               ggml_tensor* hidden_states,
                               ggml_tensor* embedded_timestep,
@@ -925,16 +1223,82 @@ index 201a82f..b135147 100644
              hidden_states = linear->forward(ctx, hidden_states);
              return hidden_states;
          }
-@@ -517,7 +530,7 @@ namespace Anima {
+@@ -488,7 +503,9 @@ namespace Anima {
+                              ggml_tensor* t5_weights               = nullptr,
+                              ggml_tensor* adapter_q_pe             = nullptr,
+                              ggml_tensor* adapter_k_pe             = nullptr,
+-                             std::vector<ggml_tensor*> ref_latents = {}) {
++                             std::vector<ggml_tensor*> ref_latents = {},
++                             const std::string& adapted_ctx_key    = {},
++                             bool reuse_adapted_ctx                = false) {
+             GGML_ASSERT(x->ne[3] == 1);
+ 
+             auto x_embedder       = std::dynamic_pointer_cast<XEmbedder>(blocks["x_embedder"]);
+@@ -517,29 +534,42 @@ namespace Anima {
  
              auto timestep_proj     = ggml_ext_timestep_embedding(ctx, timestep, static_cast<int>(config.hidden_size));
              auto temb              = t_embedder->forward(ctx, timestep_proj);
 -            auto embedded_timestep = t_embedding_norm->forward(ctx, timestep_proj);
+-
+-            if (t5_ids != nullptr) {
+-                auto adapted_context = llm_adapter->forward(ctx, encoder_hidden_states, t5_ids, adapter_q_pe, adapter_k_pe);
+-                if (t5_weights != nullptr) {
+-                    auto w = t5_weights;
+-                    if (ggml_n_dims(w) == 1) {
+-                        w = ggml_reshape_3d(ctx->ggml_ctx, w, 1, w->ne[0], 1);
 +            auto embedded_timestep = ggml_silu(ctx->ggml_ctx, t_embedding_norm->forward(ctx, timestep_proj));
++
++            if (t5_ids != nullptr || reuse_adapted_ctx) {
++                ggml_tensor* cached_ctx = (reuse_adapted_ctx && !adapted_ctx_key.empty())
++                                              ? ctx->load_cache_tensor(adapted_ctx_key)
++                                              : nullptr;
++                if (cached_ctx != nullptr) {
++                    encoder_hidden_states = cached_ctx;
++                } else {
++                    auto adapted_context = llm_adapter->forward(ctx, encoder_hidden_states, t5_ids, adapter_q_pe, adapter_k_pe);
++                    if (t5_weights != nullptr) {
++                        auto w = t5_weights;
++                        if (ggml_n_dims(w) == 1) {
++                            w = ggml_reshape_3d(ctx->ggml_ctx, w, 1, w->ne[0], 1);
++                        }
++                        w               = ggml_repeat_4d(ctx->ggml_ctx, w, adapted_context->ne[0], adapted_context->ne[1], adapted_context->ne[2], 1);
++                        adapted_context = ggml_mul(ctx->ggml_ctx, adapted_context, w);
++                    }
++                    if (adapted_context->ne[1] < 512) {
++                        auto pad_ctx    = ggml_ext_zeros(ctx,
++                                                         adapted_context->ne[0],
++                                                         512 - adapted_context->ne[1],
++                                                         adapted_context->ne[2],
++                                                         1);
++                        adapted_context = ggml_concat(ctx->ggml_ctx, adapted_context, pad_ctx, 1);
++                    } else if (adapted_context->ne[1] > 512) {
++                        adapted_context = ggml_ext_slice(ctx, adapted_context, 1, 0, 512);
++                    }
++                    if (!adapted_ctx_key.empty()) {
++                        auto adapted_cont = ggml_ext_cont(ctx, adapted_context);
++                        ctx->persist_cache_tensor(adapted_ctx_key, adapted_cont);
++                        encoder_hidden_states = adapted_cont;
++                    } else {
++                        encoder_hidden_states = adapted_context;
+                     }
+-                    w               = ggml_repeat_4d(ctx->ggml_ctx, w, adapted_context->ne[0], adapted_context->ne[1], adapted_context->ne[2], 1);
+-                    adapted_context = ggml_mul(ctx->ggml_ctx, adapted_context, w);
+-                }
+-                if (adapted_context->ne[1] < 512) {
+-                    auto pad_ctx    = ggml_ext_zeros(ctx,
+-                                                     adapted_context->ne[0],
+-                                                     512 - adapted_context->ne[1],
+-                                                     adapted_context->ne[2],
+-                                                     1);
+-                    adapted_context = ggml_concat(ctx->ggml_ctx, adapted_context, pad_ctx, 1);
+-                } else if (adapted_context->ne[1] > 512) {
+-                    adapted_context = ggml_ext_slice(ctx, adapted_context, 1, 0, 512);
+                 }
+-                encoder_hidden_states = adapted_context;
+             }
  
-             if (t5_ids != nullptr) {
-                 auto adapted_context = llm_adapter->forward(ctx, encoder_hidden_states, t5_ids, adapter_q_pe, adapter_k_pe);
-@@ -549,22 +562,524 @@ namespace Anima {
+             sd::ggml_graph_cut::mark_graph_cut(x, "anima.prelude", "x");
+@@ -549,22 +579,524 @@ namespace Anima {
  
              for (int i = 0; i < config.num_layers; i++) {
                  auto block = std::dynamic_pointer_cast<TransformerBlock>(blocks["blocks." + std::to_string(i)]);
@@ -1461,7 +1825,173 @@ index 201a82f..b135147 100644
      public:
          AnimaConfig config;
          AnimaNet net;
-@@ -731,13 +1246,26 @@ namespace Anima {
+@@ -636,17 +1168,61 @@ namespace Anima {
+             return result;
+         }
+ 
++        struct AdaptedContextSlot {
++            uint64_t hash = 0;
++            const void* adapter_ptr = nullptr;
++            sd::Tensor<float> context;
++            sd::Tensor<int32_t> t5_ids;
++            sd::Tensor<float> t5_weights;
++            std::string cache_key;
++        };
++        static constexpr size_t MAX_ADAPTED_CTX_SLOTS = 4;
++        std::vector<AdaptedContextSlot> adapted_ctx_slots_;
++        const void* adapted_ctx_adapter_ptr_ = nullptr;
++
++        template <typename T>
++        static void mix_tensor_hash(uint64_t& h, const sd::Tensor<T>& t) {
++            auto mix = [&](const void* p, size_t n) {
++                const auto* b = static_cast<const uint8_t*>(p);
++                for (size_t i = 0; i < n; ++i) {
++                    h ^= b[i];
++                    h *= 1099511628211ull;
++                }
++            };
++            const size_t nd = t.shape().size();
++            mix(&nd, sizeof(nd));
++            for (int64_t d : t.shape()) {
++                mix(&d, sizeof(d));
++            }
++            if (!t.empty()) {
++                mix(t.data(), static_cast<size_t>(t.numel()) * sizeof(T));
++            }
++        }
++
++        template <typename T>
++        static bool exact_tensor_equal(const sd::Tensor<T>& a, const sd::Tensor<T>& b) {
++            if (a.shape() != b.shape()) {
++                return false;
++            }
++            if (a.empty()) {
++                return true;
++            }
++            return std::memcmp(a.data(), b.data(), static_cast<size_t>(a.numel()) * sizeof(T)) == 0;
++        }
++
+         ggml_cgraph* build_graph(const sd::Tensor<float>& x_tensor,
+                                  const sd::Tensor<float>& timesteps_tensor,
+                                  const sd::Tensor<float>& context_tensor                  = {},
+                                  const sd::Tensor<int32_t>& t5_ids_tensor                 = {},
+                                  const sd::Tensor<float>& t5_weights_tensor               = {},
+-                                 const std::vector<sd::Tensor<float>>& ref_latents_tensor = {}) {
++                                 const std::vector<sd::Tensor<float>>& ref_latents_tensor = {},
++                                 const std::string& adapted_ctx_key                       = {},
++                                 bool reuse_adapted_ctx                                   = false) {
+             ggml_tensor* x          = make_input(x_tensor);
+             ggml_tensor* timesteps  = make_input(timesteps_tensor);
+-            ggml_tensor* context    = make_optional_input(context_tensor);
+-            ggml_tensor* t5_ids     = make_optional_input(t5_ids_tensor);
+-            ggml_tensor* t5_weights = make_optional_input(t5_weights_tensor);
++            ggml_tensor* context    = reuse_adapted_ctx ? nullptr : make_optional_input(context_tensor);
++            ggml_tensor* t5_ids     = reuse_adapted_ctx ? nullptr : make_optional_input(t5_ids_tensor);
++            ggml_tensor* t5_weights = reuse_adapted_ctx ? nullptr : make_optional_input(t5_weights_tensor);
+             std::vector<ggml_tensor*> ref_latents;
+             ref_latents.reserve(ref_latents_tensor.size());
+             for (const auto& ref_latent_tensor : ref_latents_tensor) {
+@@ -680,7 +1256,7 @@ namespace Anima {
+ 
+             ggml_tensor* adapter_q_pe = nullptr;
+             ggml_tensor* adapter_k_pe = nullptr;
+-            if (t5_ids != nullptr) {
++            if (t5_ids != nullptr && !reuse_adapted_ctx) {
+                 int64_t target_len = t5_ids->ne[0];
+                 int64_t source_len = context->ne[1];
+ 
+@@ -696,7 +1272,7 @@ namespace Anima {
+                 }));
+             }
+ 
+-            auto runner_ctx = get_context();
++            auto runner_ctx = get_context(gf);
+             auto out        = net.forward(&runner_ctx,
+                                           x,
+                                           timesteps,
+@@ -706,7 +1282,9 @@ namespace Anima {
+                                           t5_weights,
+                                           adapter_q_pe,
+                                           adapter_k_pe,
+-                                          ref_latents);
++                                          ref_latents,
++                                          adapted_ctx_key,
++                                          reuse_adapted_ctx);
+ 
+             ggml_build_forward_expand(gf, out);
+             return gf;
+@@ -719,10 +1297,68 @@ namespace Anima {
+                                   const sd::Tensor<int32_t>& t5_ids                 = {},
+                                   const sd::Tensor<float>& t5_weights               = {},
+                                   const std::vector<sd::Tensor<float>>& ref_latents = {}) {
++            if (!runner_started() || adapted_ctx_adapter_ptr_ != weight_adapter.get()) {
++                adapted_ctx_slots_.clear();
++                adapted_ctx_adapter_ptr_ = weight_adapter.get();
++            }
++            std::string adapted_ctx_key;
++            bool reuse_adapted_ctx = false;
++            uint64_t ctx_hash      = 0;
++            size_t slot_index      = 0;
++            static const bool ctx_cache_enabled = []() {
++                const char* raw = std::getenv("SD_ANIMA_CTX_CACHE");
++                return !raw || !*raw || std::string(raw) != "0";
++            }();
++            if (ctx_cache_enabled && !t5_ids.empty() && !context.empty()) {
++                ctx_hash = 14695981039346656037ull;
++                mix_tensor_hash(ctx_hash, context);
++                mix_tensor_hash(ctx_hash, t5_ids);
++                mix_tensor_hash(ctx_hash, t5_weights);
++                for (size_t i = 0; i < adapted_ctx_slots_.size(); ++i) {
++                    const auto& slot = adapted_ctx_slots_[i];
++                    if (slot.hash == ctx_hash &&
++                        slot.adapter_ptr == weight_adapter.get() &&
++                        exact_tensor_equal(slot.context, context) &&
++                        exact_tensor_equal(slot.t5_ids, t5_ids) &&
++                        exact_tensor_equal(slot.t5_weights, t5_weights) &&
++                        get_cache_tensor_by_name(slot.cache_key) != nullptr) {
++                        adapted_ctx_key   = slot.cache_key;
++                        reuse_adapted_ctx = true;
++                        slot_index        = i;
++                        break;
++                    }
++                }
++                if (!reuse_adapted_ctx) {
++                    if (adapted_ctx_slots_.size() < MAX_ADAPTED_CTX_SLOTS) {
++                        slot_index      = adapted_ctx_slots_.size();
++                        adapted_ctx_key = "anima.lossless.ctx." + std::to_string(slot_index);
++                    } else {
++                        // Reuse oldest slot key cleanly on overflow.
++                        slot_index      = 0;
++                        adapted_ctx_key = adapted_ctx_slots_[0].cache_key;
++                    }
++                }
++            }
+             auto get_graph = [&]() -> ggml_cgraph* {
+-                return build_graph(x, timesteps, context, t5_ids, t5_weights, ref_latents);
++                return build_graph(x, timesteps, context, t5_ids, t5_weights, ref_latents, adapted_ctx_key, reuse_adapted_ctx);
+             };
+-            return restore_trailing_singleton_dims(GGMLRunner::compute(get_graph, n_threads, false), x.dim());
++            auto out = restore_trailing_singleton_dims(GGMLRunner::compute(get_graph, n_threads, false), x.dim());
++            if (!out.empty() && !adapted_ctx_key.empty() && !reuse_adapted_ctx &&
++                get_cache_tensor_by_name(adapted_ctx_key) != nullptr) {
++                AdaptedContextSlot fresh;
++                fresh.hash        = ctx_hash;
++                fresh.adapter_ptr = weight_adapter.get();
++                fresh.context     = context;
++                fresh.t5_ids      = t5_ids;
++                fresh.t5_weights  = t5_weights;
++                fresh.cache_key   = adapted_ctx_key;
++                if (slot_index < adapted_ctx_slots_.size()) {
++                    adapted_ctx_slots_[slot_index] = std::move(fresh);
++                } else {
++                    adapted_ctx_slots_.push_back(std::move(fresh));
++                }
++            }
++            return out;
+         }
+ 
+         sd::Tensor<float> compute(int n_threads,
+@@ -731,13 +1367,26 @@ namespace Anima {
              GGML_ASSERT(diffusion_params.timesteps != nullptr);
              const auto* extra = diffusion_extra_as<AnimaDiffusionExtra>(diffusion_params);
              static const std::vector<sd::Tensor<float>> empty_ref_latents;
@@ -1689,6 +2219,278 @@ index c039f10..eb595e1 100644
          }
      };
  }  // namespace MOSSImage
+diff --git a/src/model/diffusion/qwen_image_2_1.hpp b/src/model/diffusion/qwen_image_2_1.hpp
+index 5122ae6..bfd8497 100644
+--- a/src/model/diffusion/qwen_image_2_1.hpp
++++ b/src/model/diffusion/qwen_image_2_1.hpp
+@@ -1,6 +1,8 @@
+ #ifndef __SD_MODEL_DIFFUSION_QWEN_IMAGE_2_1_H__
+ #define __SD_MODEL_DIFFUSION_QWEN_IMAGE_2_1_H__
+ 
++#include <cstring>
++#include <unordered_map>
+ #include "core/pe_cache.h"
+ #include "model/diffusion/qwen_image.hpp"
+ 
+@@ -436,7 +438,45 @@ namespace Qwen {
+             model.get_param_tensors(tensors, prefix);
+         }
+ 
+-        bool has_prefix_cache(const QwenImage21PrefixCache& cache) {
++        struct PrefixSignature {
++            uint64_t prefix_id      = 0;
++            const void* adapter_ptr = nullptr;
++            ggml_type type          = GGML_TYPE_COUNT;
++            bool circular_x         = false;
++            bool circular_y         = false;
++            sd::Tensor<float> context;
++            sd::Tensor<int32_t> image_slots;
++            std::vector<sd::Tensor<float>> refs;
++
++            template <typename T>
++            static bool same_tensor(const sd::Tensor<T>& a, const sd::Tensor<T>& b) {
++                return a.shape() == b.shape() &&
++                       (a.empty() || std::memcmp(a.data(), b.data(), static_cast<size_t>(a.numel()) * sizeof(T)) == 0);
++            }
++
++            bool matches(const PrefixSignature& other) const {
++                if (prefix_id != other.prefix_id || adapter_ptr != other.adapter_ptr || type != other.type ||
++                    circular_x != other.circular_x || circular_y != other.circular_y ||
++                    refs.size() != other.refs.size() || !same_tensor(context, other.context) ||
++                    !same_tensor(image_slots, other.image_slots)) {
++                    return false;
++                }
++                for (size_t i = 0; i < refs.size(); ++i) {
++                    if (!same_tensor(refs[i], other.refs[i])) {
++                        return false;
++                    }
++                }
++                return true;
++            }
++        };
++
++        std::unordered_map<std::string, PrefixSignature> prefix_signatures_;
++
++        bool has_prefix_cache(const QwenImage21PrefixCache& cache, const PrefixSignature& expected) {
++            auto sig_it = prefix_signatures_.find(cache.name);
++            if (sig_it == prefix_signatures_.end() || !sig_it->second.matches(expected)) {
++                return false;
++            }
+             for (int i = 0; i < config.num_layers; ++i) {
+                 const auto name = cache.name + "." + std::to_string(i);
+                 auto k          = get_cache_tensor_by_name(name + ".k");
+@@ -481,8 +521,10 @@ namespace Qwen {
+             if (!runner_started()) {
+                 prefix_cache_disabled = false;
+                 prefix_cache_auto_f32 = false;
++                prefix_signatures_.clear();
+             }
+             QwenImage21PrefixCache cache;
++            PrefixSignature current_sig;
+             if (prefix_cache_enabled && !prefix_cache_disabled && extra != nullptr && extra->prefix_id != 0 && layout.prefix_length > 0) {
+                 cache.name          = "qwen_image_2_1.prefix." + std::to_string(extra->prefix_id) +
+                                       ".circular." + std::to_string(circular_x_enabled) + std::to_string(circular_y_enabled);
+@@ -493,7 +535,15 @@ namespace Qwen {
+                            (attn_scale <= 0.f || attn_scale == 1.f)) {
+                     cache.type = GGML_TYPE_F16;
+                 }
+-                cache.mode = has_prefix_cache(cache) ? QwenImage21PrefixCache::Mode::REUSE : QwenImage21PrefixCache::Mode::STORE;
++                current_sig.prefix_id   = extra->prefix_id;
++                current_sig.adapter_ptr = weight_adapter.get();
++                current_sig.type        = cache.type;
++                current_sig.circular_x  = circular_x_enabled;
++                current_sig.circular_y  = circular_y_enabled;
++                current_sig.context     = context;
++                current_sig.image_slots = tensor_or_empty(extra->image_slots);
++                current_sig.refs        = refs;
++                cache.mode              = has_prefix_cache(cache, current_sig) ? QwenImage21PrefixCache::Mode::REUSE : QwenImage21PrefixCache::Mode::STORE;
+             }
+             bool flash_attn_used = true;
+             auto run             = [&](const QwenImage21PrefixCache& active_cache) {
+@@ -569,8 +619,10 @@ namespace Qwen {
+                 // Casting an F16 cache back to F32 cannot recover its original values.
+                 // Recompute the prefix before executing a graph that falls back from FA.
+                 free_cache_ctx_and_buffer();
++                prefix_signatures_.clear();
+                 prefix_cache_auto_f32 = true;
+                 cache.type            = GGML_TYPE_F32;
++                current_sig.type      = GGML_TYPE_F32;
+                 cache.mode            = QwenImage21PrefixCache::Mode::STORE;
+                 LOG_DEBUG("Qwen Image 2.1: Flash Attention unavailable; using F32 prefix caching for this sampling run");
+                 result = run(cache);
+@@ -579,13 +631,16 @@ namespace Qwen {
+                 (cache.mode != QwenImage21PrefixCache::Mode::NONE || has_cache_tensors())) {
+                 // The failed graph has ended before persistent inputs are released.
+                 free_cache_ctx_and_buffer();
++                prefix_signatures_.clear();
+                 prefix_cache_disabled = true;
+                 LOG_WARN("Qwen Image 2.1: insufficient memory for prefix caching; retrying without it for this sampling run");
+                 return run(QwenImage21PrefixCache{});
+             }
+             if (!result.empty() && cache.mode == QwenImage21PrefixCache::Mode::STORE) {
+-                if (!has_prefix_cache(cache)) {
++                prefix_signatures_[cache.name] = std::move(current_sig);
++                if (!has_prefix_cache(cache, prefix_signatures_.at(cache.name))) {
+                     free_cache_ctx_and_buffer();
++                    prefix_signatures_.clear();
+                     prefix_cache_disabled = true;
+                     LOG_WARN("Qwen Image 2.1: incomplete prefix cache; disabling it for this sampling run");
+                 } else {
+diff --git a/src/model/vae/auto_encoder_kl.hpp b/src/model/vae/auto_encoder_kl.hpp
+index afdc2a9..0327deb 100644
+--- a/src/model/vae/auto_encoder_kl.hpp
++++ b/src/model/vae/auto_encoder_kl.hpp
+@@ -2,13 +2,40 @@
+ #define __SD_MODEL_VAE_AUTO_ENCODER_KL_HPP__
+ 
+ #include <cinttypes>
++#include <cstdlib>
+ #include "core/ggml_tensor_utils.h"
++#include "core/ggml_extensions.h"
+ #include "model/vae/vae.hpp"
+ 
+ /*================================================== AutoEncoderKL ===================================================*/
+ 
+ #define VAE_GRAPH_SIZE 20480
+ 
++// A contiguous image tile is one frame. Reuse the frame kernel without
++// changing the FLUX.2 tile grid, group statistics or activation.
++class TileGroupNorm32 : public GroupNorm32 {
++    const bool fuse;
++public:
++    TileGroupNorm32(int64_t channels, bool fuse) : GroupNorm32(channels), fuse(fuse) {}
++
++    ggml_tensor* forward_silu(GGMLRunnerContext* ctx, ggml_tensor* x) {
++#ifndef SD_USE_UPSTREAM_GGML
++        const char* disabled = std::getenv("GGML_CUDA_DISABLE_FUSION");
++        if (fuse && (!disabled || !std::atoi(disabled)) && ctx->backend && sd_backend_is_cuda_family(ctx->backend) && !ctx->weight_adapter &&
++            x->ne[3] == 1 && x->ne[2] == num_channels && ggml_is_contiguous(x) && (x->ne[0] * x->ne[1]) % 1024 == 0) {
++            auto* frame = ggml_reshape_4d(ctx->ggml_ctx, x, x->ne[0], x->ne[1], 1, num_channels);
++            const SDVAEFrameNormParams norm{num_groups, eps};
++            ggml_tensor* inputs[] = {frame, params.at("weight"), params.at("bias")};
++            sd_ggml_register_extensions(ctx->backend);
++            auto* result = ggml_ext_op_create(ctx->ggml_ctx, sd_ggml_vae_frame_norm_op(), inputs, 3, &norm);
++            if (result && ggml_backend_supports_op(ctx->backend, result))
++                return ggml_reshape_4d(ctx->ggml_ctx, result, x->ne[0], x->ne[1], num_channels, 1);
++        }
++#endif
++        return ggml_silu_inplace(ctx->ggml_ctx, forward(ctx, x));
++    }
++};
++
+ class ResnetBlock : public UnaryBlock {
+ protected:
+     int64_t in_channels;
+@@ -16,14 +43,15 @@ protected:
+ 
+ public:
+     ResnetBlock(int64_t in_channels,
+-                int64_t out_channels)
++                int64_t out_channels,
++                bool fuse_norm = false)
+         : in_channels(in_channels),
+           out_channels(out_channels) {
+         // temb_channels is always 0
+-        blocks["norm1"] = std::shared_ptr<GGMLBlock>(new GroupNorm32(in_channels));
++        blocks["norm1"] = std::shared_ptr<GGMLBlock>(new TileGroupNorm32(in_channels, fuse_norm));
+         blocks["conv1"] = std::shared_ptr<GGMLBlock>(new Conv2d(in_channels, out_channels, {3, 3}, {1, 1}, {1, 1}));
+ 
+-        blocks["norm2"] = std::shared_ptr<GGMLBlock>(new GroupNorm32(out_channels));
++        blocks["norm2"] = std::shared_ptr<GGMLBlock>(new TileGroupNorm32(out_channels, fuse_norm));
+         blocks["conv2"] = std::shared_ptr<GGMLBlock>(new Conv2d(out_channels, out_channels, {3, 3}, {1, 1}, {1, 1}));
+ 
+         if (out_channels != in_channels) {
+@@ -34,19 +62,16 @@ public:
+     ggml_tensor* forward(GGMLRunnerContext* ctx, ggml_tensor* x) override {
+         // x: [N, in_channels, h, w]
+         // t_emb is always None
+-        auto norm1 = std::dynamic_pointer_cast<GroupNorm32>(blocks["norm1"]);
++        auto norm1 = std::dynamic_pointer_cast<TileGroupNorm32>(blocks["norm1"]);
+         auto conv1 = std::dynamic_pointer_cast<Conv2d>(blocks["conv1"]);
+-        auto norm2 = std::dynamic_pointer_cast<GroupNorm32>(blocks["norm2"]);
++        auto norm2 = std::dynamic_pointer_cast<TileGroupNorm32>(blocks["norm2"]);
+         auto conv2 = std::dynamic_pointer_cast<Conv2d>(blocks["conv2"]);
+ 
+-        auto h = x;
+-        h      = norm1->forward(ctx, h);
+-        h      = ggml_silu_inplace(ctx->ggml_ctx, h);  // swish
++        auto h = norm1->forward_silu(ctx, x);
+         h      = conv1->forward(ctx, h);
+         // return h;
+ 
+-        h = norm2->forward(ctx, h);
+-        h = ggml_silu_inplace(ctx->ggml_ctx, h);  // swish
++        h = norm2->forward_silu(ctx, h);
+         // dropout, skip for inference
+         h = conv2->forward(ctx, h);
+ 
+@@ -370,6 +395,7 @@ public:
+ // ldm.modules.diffusionmodules.model.Decoder
+ class Decoder : public GGMLBlock {
+ protected:
++    const bool fuse_norm;
+     int ch                   = 128;
+     int out_ch               = 3;
+     std::vector<int> ch_mult = {1, 2, 4, 4};
+@@ -395,7 +421,7 @@ protected:
+         if (video_decoder) {
+             return std::shared_ptr<GGMLBlock>(new VideoResnetBlock(in_channels, out_channels, video_kernel_size));
+         } else {
+-            return std::shared_ptr<GGMLBlock>(new ResnetBlock(in_channels, out_channels));
++            return std::shared_ptr<GGMLBlock>(new ResnetBlock(in_channels, out_channels, fuse_norm));
+         }
+     }
+ 
+@@ -407,8 +433,9 @@ public:
+             int z_channels,
+             bool use_linear_projection = false,
+             bool video_decoder         = false,
+-            int video_kernel_size      = 3)
+-        : ch(ch),
++            int video_kernel_size      = 3,
++            bool fuse_norm             = false)
++        : fuse_norm(fuse_norm), ch(ch),
+           out_ch(out_ch),
+           ch_mult(ch_mult),
+           num_res_blocks(num_res_blocks),
+@@ -439,7 +466,7 @@ public:
+             }
+         }
+ 
+-        blocks["norm_out"] = std::shared_ptr<GGMLBlock>(new GroupNorm32(block_in));
++        blocks["norm_out"] = std::shared_ptr<GGMLBlock>(new TileGroupNorm32(block_in, fuse_norm));
+         blocks["conv_out"] = get_conv_out(block_in, out_ch, {3, 3}, {1, 1}, {1, 1});
+     }
+ 
+@@ -453,7 +480,7 @@ public:
+         auto mid_block_1 = std::dynamic_pointer_cast<ResnetBlock>(blocks["mid.block_1"]);
+         auto mid_attn_1  = std::dynamic_pointer_cast<AttnBlock>(blocks["mid.attn_1"]);
+         auto mid_block_2 = std::dynamic_pointer_cast<ResnetBlock>(blocks["mid.block_2"]);
+-        auto norm_out    = std::dynamic_pointer_cast<GroupNorm32>(blocks["norm_out"]);
++        auto norm_out    = std::dynamic_pointer_cast<TileGroupNorm32>(blocks["norm_out"]);
+         auto conv_out    = std::dynamic_pointer_cast<Conv2d>(blocks["conv_out"]);
+ 
+         // conv_in
+@@ -487,8 +514,7 @@ public:
+             }
+         }
+ 
+-        h = norm_out->forward(ctx, h);
+-        h = ggml_silu_inplace(ctx->ggml_ctx, h);  // nonlinearity/swish
++        h = norm_out->forward_silu(ctx, h);
+         h = conv_out->forward(ctx, h);            // [N, out_ch, h*8, w*8]
+         return h;
+     }
+@@ -564,7 +590,8 @@ public:
+                                                                    dd_config.num_res_blocks,
+                                                                    dd_config.z_channels,
+                                                                    use_linear_projection,
+-                                                                   use_video_decoder));
++                                                                   use_video_decoder,
++                                                                   3, version == VERSION_MOSS_IMAGE));
+         if (use_quant) {
+             blocks["post_quant_conv"] = std::shared_ptr<GGMLBlock>(new Conv2d(dd_config.z_channels,
+                                                                               embed_dim,
 diff --git a/src/model/vae/wan_vae.hpp b/src/model/vae/wan_vae.hpp
 index 8a61ffe..b9f50e8 100644
 --- a/src/model/vae/wan_vae.hpp
@@ -1862,231 +2664,6 @@ index 8a61ffe..b9f50e8 100644
              if (is_2D) {
                  auto head_2 = std::dynamic_pointer_cast<Conv2dBut3d>(blocks["head.2"]);
                  x           = head_2->forward(ctx, x);
-diff --git a/src/runtime/sample-cache.h b/src/runtime/sample-cache.h
-index 327300c..58bfca3 100644
---- a/src/runtime/sample-cache.h
-+++ b/src/runtime/sample-cache.h
-@@ -67,6 +67,21 @@ namespace sd_sample {
- 
-     void log_sample_cache_summary(const SampleCacheRuntime& runtime, size_t total_steps);
- 
-+    struct AnimaTeaCacheContext {
-+        uint64_t run_id           = 0;
-+        const void* condition_key = nullptr;
-+        int step_index            = 0;
-+        int total_steps           = 0;
-+        float threshold           = 0.10f;
-+        float start_percent       = 0.15f;
-+        float end_percent         = 0.95f;
-+        int full_computes         = 0;
-+        int skipped_computes      = 0;
-+        bool disabled             = false;
-+    };
-+
-+    extern thread_local AnimaTeaCacheContext* g_sd_anima_teacache;
-+
- }  // namespace sd_sample
- 
- #endif  // __SD_RUNTIME_SAMPLE_CACHE_H__
-diff --git a/src/dgl/ops/image.cpp b/src/dgl/ops/image.cpp
-index be40bd9..009ffe9 100644
---- a/src/dgl/ops/image.cpp
-+++ b/src/dgl/ops/image.cpp
-@@ -18,8 +18,11 @@
- #include "stb_image.h"
- #define STB_IMAGE_WRITE_STATIC
- #define STB_IMAGE_WRITE_IMPLEMENTATION
- #define STBIW_WINDOWS_UTF8
-+// Keep STB's filters and the original DGL/infotext chunks. Only replace Deflate.
-+extern "C" unsigned char* sd_png_deflate(unsigned char*, int, int*, int);
-+#define STBIW_ZLIB_COMPRESS sd_png_deflate
- #include "stb_image_write.h"
-
- #ifdef SD_USE_WEBP
- #include <webp/decode.h>
-diff --git a/thirdparty/zip.c b/thirdparty/zip.c
-index 030c9a6..6998c02 100644
---- a/thirdparty/zip.c
-+++ b/thirdparty/zip.c
-@@ -39,8 +39,23 @@
- #define USE_EXTERNAL_MZCRC
- #include "miniz.h"
- #include "zip.h"
-
-+// Reuse miniz in this translation unit. Its heap allocator matches STBIW_FREE.
-+#include <limits.h>
-+unsigned char *sd_png_deflate(unsigned char *data, int length, int *written, int quality) {
-+  (void)quality;
-+  size_t size = 0;
-+  const mz_uint flags = tdefl_create_comp_flags_from_zip_params(2, 15, MZ_DEFAULT_STRATEGY);
-+  unsigned char *compressed = (unsigned char *)tdefl_compress_mem_to_heap(data, (size_t)length, &size, flags);
-+  if (!compressed || size > INT_MAX) {
-+    mz_free(compressed);
-+    return NULL;
-+  }
-+  *written = (int)size;
-+  return compressed;
-+}
-+
- #ifdef _MSC_VER
- #include <io.h>
-
- #define ftruncate(fd, sz) (-(_chsize_s((fd), (sz)) != 0))
-diff --git a/src/model/vae/auto_encoder_kl.hpp b/src/model/vae/auto_encoder_kl.hpp
-index afdc2a9..0327deb 100644
---- a/src/model/vae/auto_encoder_kl.hpp
-+++ b/src/model/vae/auto_encoder_kl.hpp
-@@ -2,13 +2,40 @@
- #define __SD_MODEL_VAE_AUTO_ENCODER_KL_HPP__
-
- #include <cinttypes>
-+#include <cstdlib>
- #include "core/ggml_tensor_utils.h"
-+#include "core/ggml_extensions.h"
- #include "model/vae/vae.hpp"
-
- /*================================================== AutoEncoderKL ===================================================*/
-
- #define VAE_GRAPH_SIZE 20480
-
-+// A contiguous image tile is one frame. Reuse the frame kernel without
-+// changing the FLUX.2 tile grid, group statistics or activation.
-+class TileGroupNorm32 : public GroupNorm32 {
-+    const bool fuse;
-+public:
-+    TileGroupNorm32(int64_t channels, bool fuse) : GroupNorm32(channels), fuse(fuse) {}
-+
-+    ggml_tensor* forward_silu(GGMLRunnerContext* ctx, ggml_tensor* x) {
-+#ifndef SD_USE_UPSTREAM_GGML
-+        const char* disabled = std::getenv("GGML_CUDA_DISABLE_FUSION");
-+        if (fuse && (!disabled || !std::atoi(disabled)) && ctx->backend && sd_backend_is_cuda_family(ctx->backend) && !ctx->weight_adapter &&
-+            x->ne[3] == 1 && x->ne[2] == num_channels && ggml_is_contiguous(x) && (x->ne[0] * x->ne[1]) % 1024 == 0) {
-+            auto* frame = ggml_reshape_4d(ctx->ggml_ctx, x, x->ne[0], x->ne[1], 1, num_channels);
-+            const SDVAEFrameNormParams norm{num_groups, eps};
-+            ggml_tensor* inputs[] = {frame, params.at("weight"), params.at("bias")};
-+            sd_ggml_register_extensions(ctx->backend);
-+            auto* result = ggml_ext_op_create(ctx->ggml_ctx, sd_ggml_vae_frame_norm_op(), inputs, 3, &norm);
-+            if (result && ggml_backend_supports_op(ctx->backend, result))
-+                return ggml_reshape_4d(ctx->ggml_ctx, result, x->ne[0], x->ne[1], num_channels, 1);
-+        }
-+#endif
-+        return ggml_silu_inplace(ctx->ggml_ctx, forward(ctx, x));
-+    }
-+};
-+
- class ResnetBlock : public UnaryBlock {
- protected:
-     int64_t in_channels;
-@@ -16,14 +43,15 @@ protected:
-
- public:
-     ResnetBlock(int64_t in_channels,
--                int64_t out_channels)
-+                int64_t out_channels,
-+                bool fuse_norm = false)
-         : in_channels(in_channels),
-           out_channels(out_channels) {
-         // temb_channels is always 0
--        blocks["norm1"] = std::shared_ptr<GGMLBlock>(new GroupNorm32(in_channels));
-+        blocks["norm1"] = std::shared_ptr<GGMLBlock>(new TileGroupNorm32(in_channels, fuse_norm));
-         blocks["conv1"] = std::shared_ptr<GGMLBlock>(new Conv2d(in_channels, out_channels, {3, 3}, {1, 1}, {1, 1}));
-
--        blocks["norm2"] = std::shared_ptr<GGMLBlock>(new GroupNorm32(out_channels));
-+        blocks["norm2"] = std::shared_ptr<GGMLBlock>(new TileGroupNorm32(out_channels, fuse_norm));
-         blocks["conv2"] = std::shared_ptr<GGMLBlock>(new Conv2d(out_channels, out_channels, {3, 3}, {1, 1}, {1, 1}));
-
-         if (out_channels != in_channels) {
-@@ -34,19 +62,16 @@ public:
-     ggml_tensor* forward(GGMLRunnerContext* ctx, ggml_tensor* x) override {
-         // x: [N, in_channels, h, w]
-         // t_emb is always None
--        auto norm1 = std::dynamic_pointer_cast<GroupNorm32>(blocks["norm1"]);
-+        auto norm1 = std::dynamic_pointer_cast<TileGroupNorm32>(blocks["norm1"]);
-         auto conv1 = std::dynamic_pointer_cast<Conv2d>(blocks["conv1"]);
--        auto norm2 = std::dynamic_pointer_cast<GroupNorm32>(blocks["norm2"]);
-+        auto norm2 = std::dynamic_pointer_cast<TileGroupNorm32>(blocks["norm2"]);
-         auto conv2 = std::dynamic_pointer_cast<Conv2d>(blocks["conv2"]);
-
--        auto h = x;
--        h      = norm1->forward(ctx, h);
--        h      = ggml_silu_inplace(ctx->ggml_ctx, h);  // swish
-+        auto h = norm1->forward_silu(ctx, x);
-         h      = conv1->forward(ctx, h);
-         // return h;
-
--        h = norm2->forward(ctx, h);
--        h = ggml_silu_inplace(ctx->ggml_ctx, h);  // swish
-+        h = norm2->forward_silu(ctx, h);
-         // dropout, skip for inference
-         h = conv2->forward(ctx, h);
-
-@@ -370,6 +395,7 @@ public:
- // ldm.modules.diffusionmodules.model.Decoder
- class Decoder : public GGMLBlock {
- protected:
-+    const bool fuse_norm;
-     int ch                   = 128;
-     int out_ch               = 3;
-     std::vector<int> ch_mult = {1, 2, 4, 4};
-@@ -395,7 +421,7 @@ protected:
-         if (video_decoder) {
-             return std::shared_ptr<GGMLBlock>(new VideoResnetBlock(in_channels, out_channels, video_kernel_size));
-         } else {
--            return std::shared_ptr<GGMLBlock>(new ResnetBlock(in_channels, out_channels));
-+            return std::shared_ptr<GGMLBlock>(new ResnetBlock(in_channels, out_channels, fuse_norm));
-         }
-     }
-
-@@ -407,8 +433,9 @@ public:
-             int z_channels,
-             bool use_linear_projection = false,
-             bool video_decoder         = false,
--            int video_kernel_size      = 3)
--        : ch(ch),
-+            int video_kernel_size      = 3,
-+            bool fuse_norm             = false)
-+        : fuse_norm(fuse_norm), ch(ch),
-           out_ch(out_ch),
-           ch_mult(ch_mult),
-           num_res_blocks(num_res_blocks),
-@@ -439,7 +466,7 @@ public:
-             }
-         }
-
--        blocks["norm_out"] = std::shared_ptr<GGMLBlock>(new GroupNorm32(block_in));
-+        blocks["norm_out"] = std::shared_ptr<GGMLBlock>(new TileGroupNorm32(block_in, fuse_norm));
-         blocks["conv_out"] = get_conv_out(block_in, out_ch, {3, 3}, {1, 1}, {1, 1});
-     }
-
-@@ -453,7 +480,7 @@ public:
-         auto mid_block_1 = std::dynamic_pointer_cast<ResnetBlock>(blocks["mid.block_1"]);
-         auto mid_attn_1  = std::dynamic_pointer_cast<AttnBlock>(blocks["mid.attn_1"]);
-         auto mid_block_2 = std::dynamic_pointer_cast<ResnetBlock>(blocks["mid.block_2"]);
--        auto norm_out    = std::dynamic_pointer_cast<GroupNorm32>(blocks["norm_out"]);
-+        auto norm_out    = std::dynamic_pointer_cast<TileGroupNorm32>(blocks["norm_out"]);
-         auto conv_out    = std::dynamic_pointer_cast<Conv2d>(blocks["conv_out"]);
-
-         // conv_in
-@@ -487,8 +514,7 @@ public:
-             }
-         }
-
--        h = norm_out->forward(ctx, h);
--        h = ggml_silu_inplace(ctx->ggml_ctx, h);  // nonlinearity/swish
-+        h = norm_out->forward_silu(ctx, h);
-         h = conv_out->forward(ctx, h);            // [N, out_ch, h*8, w*8]
-         return h;
-     }
-@@ -564,7 +590,8 @@ public:
-                                                                    dd_config.num_res_blocks,
-                                                                    dd_config.z_channels,
-                                                                    use_linear_projection,
--                                                                   use_video_decoder));
-+                                                                   use_video_decoder,
-+                                                                   3, version == VERSION_MOSS_IMAGE));
-         if (use_quant) {
-             blocks["post_quant_conv"] = std::shared_ptr<GGMLBlock>(new Conv2d(dd_config.z_channels,
-                                                                               embed_dim,
 diff --git a/src/model_loader.cpp b/src/model_loader.cpp
 index 442bd12..0717d21 100644
 --- a/src/model_loader.cpp
@@ -2105,7 +2682,7 @@ index 442bd12..0717d21 100644
          std::mutex backend_tensor_set_mutex;
 +        std::mutex progress_mutex;
 +        std::condition_variable progress_changed;
-
+ 
          for (int i = 0; i < n_threads; ++i) {
              workers.emplace_back([&, file_path, is_zip]() {
 @@ -1255,6 +1258,12 @@ bool ModelLoader::load_tensors(on_new_tensor_cb_t on_new_tensor_cb,
@@ -2133,7 +2710,7 @@ index 442bd12..0717d21 100644
 +                            read_buffer.resize(bytes);
                          read_buf   = (char*)read_buffer.data();
                          target_buf = read_buf;
-
+ 
 @@ -1446,7 +1459,9 @@ bool ModelLoader::load_tensors(on_new_tensor_cb_t on_new_tensor_cb,
                                    static_cast<int>(total_tensors_to_process),
                                    bytes_processed.load(),
@@ -2143,5 +2720,57 @@ index 442bd12..0717d21 100644
 +            progress_changed.wait_for(lock, std::chrono::milliseconds(total_tensors_to_process <= 4 ? 10 : 200),
 +                                      [&] { return tensor_idx.load() >= tensors_to_process.size() || failed.load(); });
          }
-
+ 
          for (auto& w : workers) {
+diff --git a/src/runtime/sample-cache.h b/src/runtime/sample-cache.h
+index 327300c..58bfca3 100644
+--- a/src/runtime/sample-cache.h
++++ b/src/runtime/sample-cache.h
+@@ -67,6 +67,21 @@ namespace sd_sample {
+ 
+     void log_sample_cache_summary(const SampleCacheRuntime& runtime, size_t total_steps);
+ 
++    struct AnimaTeaCacheContext {
++        uint64_t run_id           = 0;
++        const void* condition_key = nullptr;
++        int step_index            = 0;
++        int total_steps           = 0;
++        float threshold           = 0.10f;
++        float start_percent       = 0.15f;
++        float end_percent         = 0.95f;
++        int full_computes         = 0;
++        int skipped_computes      = 0;
++        bool disabled             = false;
++    };
++
++    extern thread_local AnimaTeaCacheContext* g_sd_anima_teacache;
++
+ }  // namespace sd_sample
+ 
+ #endif  // __SD_RUNTIME_SAMPLE_CACHE_H__
+diff --git a/thirdparty/zip.c b/thirdparty/zip.c
+index 030c9a6..6998c02 100644
+--- a/thirdparty/zip.c
++++ b/thirdparty/zip.c
+@@ -40,6 +40,21 @@
+ #include "miniz.h"
+ #include "zip.h"
+ 
++// Reuse miniz in this translation unit. Its heap allocator matches STBIW_FREE.
++#include <limits.h>
++unsigned char *sd_png_deflate(unsigned char *data, int length, int *written, int quality) {
++  (void)quality;
++  size_t size = 0;
++  const mz_uint flags = tdefl_create_comp_flags_from_zip_params(2, 15, MZ_DEFAULT_STRATEGY);
++  unsigned char *compressed = (unsigned char *)tdefl_compress_mem_to_heap(data, (size_t)length, &size, flags);
++  if (!compressed || size > INT_MAX) {
++    mz_free(compressed);
++    return NULL;
++  }
++  *written = (int)size;
++  return compressed;
++}
++
+ #ifdef _MSC_VER
+ #include <io.h>
+ 

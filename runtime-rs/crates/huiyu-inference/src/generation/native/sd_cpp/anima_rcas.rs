@@ -89,7 +89,8 @@ pub(super) fn sharpen(
         }
         return Ok(output);
     }
-    let mut output = pixels.to_vec();
+    // Every RGB byte is overwritten below; avoid copying the entire source image first.
+    let mut output = vec![0u8; pixels.len()];
     let limits = &*LOBE_LIMIT;
     let stride = width * channels;
     #[cfg(windows)]
@@ -137,6 +138,9 @@ pub(super) fn sharpen(
                 // For 0..=255, preserve ties-up without rounding the sum x + 0.5.
                 let truncated = scaled as u8;
                 row[offset + i] = truncated + u8::from(scaled - f32::from(truncated) >= 0.5);
+            }
+            if channels == 4 {
+                row[offset + 3] = center_row[offset + 3];
             }
         }
         Ok(())
