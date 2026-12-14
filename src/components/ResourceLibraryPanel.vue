@@ -127,7 +127,7 @@
                 class="studio-input"
                 placeholder="例如：https://gh-proxy.org"
               />
-              <button class="btn btn-ghost btn-sm" type="button" :disabled="mediaPacks.busy.value" :aria-busy="savingMirror" @click="applyMirrorSettings">
+              <button class="btn btn-ghost btn-sm" type="button" :disabled="!canSaveMirror" :aria-busy="savingMirror" @click="applyMirrorSettings">
                 {{ savingMirror ? mediaPacks.loading.value ? '检查中…' : '保存中…' : '保存并检查' }}
               </button>
             </div>
@@ -160,7 +160,7 @@
         <p v-else class="resource-description" role="status">请核对当前目录，重新选择要使用的资源版本。</p>
       </div>
       <div v-if="status?.task" class="resource-task" :data-state="status.task.state" :aria-busy="status.busy">
-        <span class="resource-label">本次任务</span>
+        <span class="resource-label">{{ status.busy ? '当前任务' : '上次任务' }}</span>
         <SetupTransferProgress v-if="status.busy" :title="taskMessage" :phase="status.task.phase"
           :received="status.task.bytes" :total="status.task.total" :message="taskDetail" scope="file" />
         <template v-else>
@@ -174,7 +174,7 @@
           <button v-if="selected?.source === 'http'" class="btn" :class="selected.downloaded || status?.recoveryRequired ? 'btn-ghost' : 'btn-primary'" type="button" :disabled="!canDownload" @click="run('download')"><ArchiveIcon name="download" />下载资源</button>
           <button v-if="selected" class="btn" :class="canImport && !status?.recoveryRequired ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="!canImport" @click="run('import')"><ArchiveIcon name="image" />安装所选版本</button>
           <button v-if="status?.recoveryRequired" class="btn btn-primary" type="button" :disabled="!enabled" @click="run('recover')">继续恢复</button>
-          <button v-if="status?.busy" class="btn btn-ghost" type="button" :disabled="submitting || status.task?.state === 'cancelling'" @click="cancel">{{ status.task?.state === 'cancelling' ? '正在取消…' : '取消操作' }}</button>
+          <button v-if="status?.busy" :key="status.task?.id" class="btn btn-ghost" type="button" :disabled="!canCancel" @click="cancel">{{ status.task?.state === 'cancelling' ? '正在取消…' : '取消操作' }}</button>
         </div>
         <button v-if="status?.canRollback" class="btn btn-ghost btn-sm" type="button" :disabled="!enabled" @click="run('rollback')">回退上一版本</button>
       </div>
@@ -215,6 +215,20 @@ function useResourceLibrary(active: () => boolean) {
   let command: AbortController | null = null
   let stopped = false
   let rejectedStart = ''
+  // A status read may still describe the previous job. Keep an uncertain
+  // submission blocked until a matching task appears or the user rechecks.
+  const pendingStart = ref<{ action: ResourceAction; releaseId: string; previousId?: string; id?: string } | null>(null)
+  const pendingNotice = '操作结果尚未确认。请点页面顶部的「重新检查」核对任务，暂勿重复提交。'
+  function checkStart(task: ResourceStatus['task'], fresh: boolean) {
+    const expected = pendingStart.value
+    if (!expected) return ''
+    const matches = task && task.id !== expected.previousId && task.action === expected.action
+      && (!expected.id || task.id === expected.id)
+      && (!['download', 'import'].includes(expected.action) || task.releaseId === expected.releaseId)
+    if (!fresh && !matches) return pendingNotice
+    pendingStart.value = null
+    return ''
+  }
   let unconfirmedCancel = ''
   const cancelNotice = '取消尚未确认，请检查任务状态或重试取消。'
   function cancellationNotice(task: ResourceStatus['task']) {
@@ -233,6 +247,10 @@ function useResourceLibrary(active: () => boolean) {
     item.source === 'http' && item.id === completedDownload.value?.releaseId,
   ))
   const enabled = computed(() => isLocal && status.value?.managementEnabled === true && !loading.value && !busy.value && !error.value)
+  // Replacing the task also replaces its button, so a press begun on an
+  // older record cannot cancel a different job when a poll finishes.
+  const canCancel = computed(() => isLocal && !loading.value && !submitting.value && !pendingStart.value
+    && status.value?.busy === true && status.value.task?.state === 'running')
   const canImport = computed(() => enabled.value && !!selected.value && (selected.value.source === 'offline' || selected.value.downloaded))
   const canDownload = computed(() => enabled.value && selected.value?.source === 'http')
   const messages: Record<string, string> = { cancelling: '正在安全取消', completed: '资源操作已完成',
@@ -301,7 +319,8 @@ function useResourceLibrary(active: () => boolean) {
       const previous = selected.value
       status.value = result
       if (fresh) rejectedStart = ''
-      error.value = cancellationNotice(result.task) || rejectedStart
+      const startNotice = checkStart(result.task, fresh)
+      error.value = cancellationNotice(result.task) || rejectedStart || startNotice
       const current = selected.value
       // A changed catalogue must not silently redirect an install to another package.
       if (previous && (!current || previous.identity !== current.identity || previous.source !== current.source || previous.kind !== current.kind)) {
@@ -312,7 +331,9 @@ function useResourceLibrary(active: () => boolean) {
         selectedId.value = result.releases[0]?.id ?? ''
       }
     } catch {
-      if (ticket === generation && !stopped) error.value = (unconfirmedCancel ? cancelNotice + ' ' : '') + '资源状态暂时无法读取，请重新检查。'
+      if (ticket === generation && !stopped) {
+        error.value = pendingStart.value ? pendingNotice : (unconfirmedCancel ? cancelNotice + ' ' : '') + '资源状态暂时无法读取，请重新检查。'
+      }
     } finally {
       if (ticket === generation) { loading.value = false; request = null; schedule() }
     }
@@ -320,20 +341,23 @@ function useResourceLibrary(active: () => boolean) {
   async function run(action: ResourceAction) {
     if (!enabled.value || (action === 'import' && !canImport.value) || (action === 'download' && !canDownload.value)) return
     if (action === 'rollback' && !status.value?.canRollback) return
+    const expected = { action, releaseId: selectedId.value, previousId: status.value?.task?.id }
     generation++
     request?.abort(); request = null; loading.value = false
     clearTimeout(poll)
     command = new AbortController()
     submitting.value = true
     try {
-      const result = await resourceApi.start(action, selectedId.value || undefined, command.signal)
+      const result = await resourceApi.start(action, expected.releaseId || undefined, command.signal)
       if (stopped) return
+      pendingStart.value = { ...expected, id: result.task.id }
       if (status.value) status.value = { ...status.value, busy: true, mounted: false, task: result.task }
       error.value = ''
     } catch (cause) {
       if (!stopped) {
-        rejectedStart = cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500
+        rejectedStart = cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500 && cause.status !== 408
           ? cause.message : ''
+        if (!rejectedStart) pendingStart.value = expected
         error.value = rejectedStart || '操作结果尚未确认，正在重新读取任务状态。请勿重复提交。'
       }
     } finally {
@@ -344,7 +368,7 @@ function useResourceLibrary(active: () => boolean) {
   }
   async function cancel() {
     const task = status.value?.task
-    if (!isLocal || !task || !status.value?.busy || submitting.value) return
+    if (!canCancel.value || !task) return
     generation++
     request?.abort(); request = null; loading.value = false
     clearTimeout(poll)
@@ -362,7 +386,7 @@ function useResourceLibrary(active: () => boolean) {
   function stop() {
     if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', syncVisibility)
     stopped = true; generation++; clearTimeout(poll); request?.abort(); command?.abort(); loading.value = false }
-  return { isLocal, status, error, loading, submitting, selectedId, selectRelease, selected, busy, enabled, canImport, canDownload,
+  return { isLocal, status, error, loading, submitting, selectedId, selectRelease, selected, busy, enabled, canImport, canDownload, canCancel,
     taskMessage, taskDetail, refresh, run, cancel, syncVisibility, start() {
       stopped = false
       if (isLocal && typeof document !== 'undefined') document.addEventListener('visibilitychange', syncVisibility)
@@ -374,7 +398,7 @@ const props = defineProps<{ active: boolean }>()
 const library = useResourceLibrary(() => props.active)
 const mediaPacks = useMediaPacks()
 const desktop = hasResourceAssistant()
-const { isLocal, status, error, loading, submitting, selectedId, selectRelease, selected, busy, enabled, canImport, canDownload,
+const { isLocal, status, error, loading, submitting, selectedId, selectRelease, selected, busy, enabled, canImport, canDownload, canCancel,
   taskMessage, taskDetail, refresh, run, cancel } = library
 const libraryRegion = ref<HTMLElement | null>(null)
 const downloadActive = computed(() => mediaPacks.task.value?.state === 'running' || mediaPacks.task.value?.state === 'cancelling')
@@ -382,15 +406,19 @@ const mirrorDraft = ref('')
 const savingMirror = ref(false)
 const mirrorIssue = ref('')
 const mirrorNotice = ref('')
-let mirrorRevision = 0
-let savedRevision = 0
+const mirrorRevision = ref(0)
+const savedRevision = ref(0)
+// A blank input before the first read is not an instruction to clear the mirror.
+// Still allow a deliberate edit to recover when the inventory is unavailable.
+const canSaveMirror = computed(() => !mediaPacks.loading.value && !mediaPacks.busy.value
+  && (mirrorRevision.value !== savedRevision.value || typeof mediaPacks.status.value?.settings?.mirrorOrigin === 'string'))
 function editMirror() {
-  mirrorRevision++
+  mirrorRevision.value++
   mirrorIssue.value = ''
   mirrorNotice.value = '有修改尚未保存'
 }
 watch(mediaPacks.status, next => {
-  if (typeof next?.settings?.mirrorOrigin !== 'string' || savingMirror.value || mirrorRevision !== savedRevision) return
+  if (typeof next?.settings?.mirrorOrigin !== 'string' || savingMirror.value || mirrorRevision.value !== savedRevision.value) return
   mirrorDraft.value = next.settings.mirrorOrigin
   mirrorNotice.value = ''
 }, { immediate: true })
@@ -412,8 +440,8 @@ function packSourceLabel(pack: MediaPackItem): string {
   return '已就绪'
 }
 async function applyMirrorSettings() {
-  if (savingMirror.value || mediaPacks.busy.value) return
-  const revision = mirrorRevision
+  if (savingMirror.value || !canSaveMirror.value) return
+  const revision = mirrorRevision.value
   savingMirror.value = true
   mirrorIssue.value = ''
   mirrorNotice.value = ''
@@ -423,11 +451,11 @@ async function applyMirrorSettings() {
       mirrorIssue.value = result?.message ?? '工作区已切换，请重新检查下载源设置。'
       return
     }
-    savedRevision = revision
-    if (mirrorRevision === revision) mirrorDraft.value = result.mirrorOrigin
+    savedRevision.value = revision
+    if (mirrorRevision.value === revision) mirrorDraft.value = result.mirrorOrigin
     mirrorNotice.value = (result.matchedOnRead ? '已核对，当前下载源与提交内容一致' : '下载源已保存')
       + (result.checked ? '' : '，索引检查未完成，请重试「检查更新」')
-      + (mirrorRevision === revision ? '。' : '；后续修改尚未保存。')
+      + (mirrorRevision.value === revision ? '。' : '；后续修改尚未保存。')
   } finally { savingMirror.value = false }
 }
 function recheck() {
