@@ -1,5 +1,5 @@
-import { computed, onBeforeUnmount, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
-import { readStageFrame, saveStageFrame, type Framing } from '@/storage/stageFraming'
+import { computed, onBeforeUnmount, onMounted, onScopeDispose, onUnmounted, ref, watch, type Ref } from 'vue'
+import { readStageFrame, resetStageFrame, saveStageFrame, watchStageFrames, type Framing } from '@/storage/stageFraming'
 import type { CharacterConfig } from '@/config/characters'
 import { useAnime25DStage } from '@/composables/useAnime25DStage'
 import {
@@ -100,23 +100,27 @@ function normalizeFraming(value: Partial<Framing> | null, fallback: Framing): Fr
 export function useStageFraming(character: Ref<string>, surface: () => StageSurface) {
   const defaults = (): Framing => defaultStageFraming(character.value, surface())
   const framing = ref<Framing>(defaults())
+  const key = () => `${surface()}:${character.value}`
   function read() {
-    try {
-      const saved = readStageFrame(`${surface()}:${character.value}`)
-      framing.value = normalizeFraming(saved, defaults())
-    } catch { framing.value = defaults() }
-  }
-  function save() {
-    try {
-      saveStageFrame(`${surface()}:${character.value}`, framing.value)
-    } catch { /* Storage may be unavailable; the current view remains adjustable. */ }
+    const baseline = defaults()
+    let next = baseline
+    try { next = normalizeFraming(readStageFrame(key()), baseline) }
+    catch { /* Invalid stored data remains available for recovery. */ }
+    const current = framing.value
+    if (next.zoom !== current.zoom || next.x !== current.x || next.y !== current.y) framing.value = next
   }
   function update(field: keyof Framing, value: number) {
     framing.value = normalizeFraming({ ...framing.value, [field]: value }, defaults())
-    save()
+    try { saveStageFrame(key(), field, framing.value[field]) }
+    catch { /* Keep the live preview when local storage is unavailable. */ }
   }
-  function reset() { framing.value = defaults(); save() }
+  function reset() {
+    framing.value = defaults()
+    try { resetStageFrame(key()) }
+    catch { /* Keep the live preview when local storage is unavailable. */ }
+  }
   watch([character, surface], read, { immediate: true })
+  onScopeDispose(watchStageFrames(read))
   const framingStyle = computed(() => ({
     '--stage-zoom': framing.value.zoom,
     '--stage-x': `${framing.value.x}%`,
