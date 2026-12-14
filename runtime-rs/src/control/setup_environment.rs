@@ -91,7 +91,7 @@ impl ControlService {
             return Err(ApiError::new(
                 409,
                 "SETUP_COMMIT_BUSY",
-                "正在保存并启用反推配置，请等待此步骤完成",
+                "正在保存并启用配置，请等待此步骤完成",
             ));
         }
         if state.operation.as_ref().is_some_and(|operation| {

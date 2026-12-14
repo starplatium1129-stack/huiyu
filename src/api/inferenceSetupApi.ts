@@ -595,6 +595,7 @@ export interface VoiceSetupEnginePlan {
   runnerReady: boolean
   baseReady: boolean
   packReady: boolean
+  profileConflict?: string
   missingSteps: string[]
   downloadBytes: number
   requiredBytes: number
@@ -636,6 +637,7 @@ function validVoiceEnginePlan(value: unknown): value is VoiceSetupEnginePlan {
     && typeof value.unsupportedReason === 'string' && typeof value.runtimeReady === 'boolean'
     && typeof value.runnerReady === 'boolean' && typeof value.baseReady === 'boolean'
     && typeof value.packReady === 'boolean' && strings(value.missingSteps)
+    && (value.profileConflict === undefined || typeof value.profileConflict === 'string')
     && bytes(value.downloadBytes) && bytes(value.requiredBytes) && nonempty(value.packLabel)
     && strings(value.characters)
 }

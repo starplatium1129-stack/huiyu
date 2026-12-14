@@ -522,6 +522,15 @@ mod settings {
         /// A single writer preserves unrelated settings. The lock moves into the
         /// blocking operation, so HTTP cancellation cannot release it mid-commit.
         pub(super) async fn patch(&self, patch: Value) -> Result<()> {
+            self.patch_checked(patch, |_| Ok(()), || {}).await
+        }
+        /// Check against the file reloaded under the same writer lock as the commit.
+        pub(super) async fn patch_checked(
+            &self,
+            patch: Value,
+            check: impl FnOnce(&Value) -> Result<()> + Send + 'static,
+            committed: impl FnOnce() + Send + 'static,
+        ) -> Result<()> {
             let effective = self.runtime_settings();
             for (key, env) in [
                 ("comfyHost", "COMFY_HOST"),
@@ -554,6 +563,7 @@ mod settings {
                         Err(e) if e.kind() == std::io::ErrorKind::NotFound => json!({}),
                         Err(e) => return Err(e.into()),
                     };
+                    check(&saved)?;
                     let object = saved.as_object_mut().ok_or_else(|| {
                         ApiError::new(409, "INVALID_SAVED_CONFIG", "现有配置无效，拒绝覆盖")
                     })?;
@@ -567,6 +577,7 @@ mod settings {
                     temp.as_file().sync_all()?;
                     temp.persist(&file)
                         .map_err(|error| ApiError::from(error.error))?;
+                    committed();
                     *snapshot.write().unwrap() = saved;
                     Ok(())
                 })

@@ -85,8 +85,7 @@ fn profile_files_status(id: &str, profile: &Value) -> Value {
         })
         .unwrap_or_default();
     json!({
-        "configured": !profile["refAudioPath"].as_str().unwrap_or("").trim().is_empty()
-            && !profile["promptText"].as_str().unwrap_or("").trim().is_empty(),
+        "configured": crate::voice::profile_configured(profile).unwrap_or(false),
         "displayName": display_name,
         "catalogId": catalog_id,
         "source": profile["source"].as_str().unwrap_or("").trim(),

@@ -313,6 +313,34 @@ fn resolve_profile_paths(base: &Path, profile: &Value) -> Value {
     Value::Object(map)
 }
 
+fn voice_plan_id(
+    workspace: &Path,
+    app: &Path,
+    voices: &Value,
+    engine: &Value,
+    reviewed_engines: &Value,
+) -> String {
+    // Consent to install a pack is tied to its actual manifest and to the
+    // voice settings shown when the user reviewed it, not just the image plan.
+    let mut hash = Sha256::new();
+    hash.update(plan_id(workspace, app));
+    hash.update(VOICE_ASSETS_JSON);
+    hash.update(voices.to_string());
+    hash.update(engine.to_string());
+    // What the user reviewed includes the missing components and bytes,
+    // but not fluctuating free space. During activation use the original view.
+    hash.update(reviewed_engines.to_string());
+    hex::encode(hash.finalize())
+}
+
+fn voice_setup_changed() -> ApiError {
+    ApiError::new(
+        409,
+        "VOICE_SETUP_CHANGED",
+        "语音方案或声线已变化，未改动现有设置，请刷新后重新确认",
+    )
+}
+
 fn merge_voice_profiles(existing: &Value, imported: &Value) -> Value {
     let mut merged = existing.as_object().cloned().unwrap_or_default();
     if let Some(new_map) = imported.as_object() {
@@ -320,23 +348,37 @@ fn merge_voice_profiles(existing: &Value, imported: &Value) -> Value {
             if !crate::voice::is_valid_voice_id(id) || !profile.is_object() {
                 continue;
             }
+            if merged.get(id).is_some_and(|old| !old.is_object()) {
+                // Preserve an unrecognized record; validation will prevent activation.
+                continue;
+            }
             let mut current = merged
                 .get(id)
                 .and_then(Value::as_object)
                 .cloned()
                 .unwrap_or_default();
+            // Never pair a user's recording with the official transcript or
+            // half a custom weight pair with a different model. An incomplete
+            // custom group needs explicit repair, not a silent replacement.
+            let populated = |value: &Value| {
+                !value.is_null() && !value.as_str().is_some_and(|s| s.trim().is_empty())
+            };
+            let has = |field: &str| current.get(field).is_some_and(populated);
+            let has_reference = has("refAudioPath") || has("promptText");
+            let has_gpt = has("gptWeightsPath") || has("sovitsWeightsPath");
             if let Some(fields) = profile.as_object() {
-                for (fk, fv) in fields {
-                    // Never clobber an existing non-empty weight path with an empty string.
-                    if fv.as_str().is_some_and(|s| s.trim().is_empty())
-                        && current
-                            .get(fk)
-                            .and_then(Value::as_str)
-                            .is_some_and(|s| !s.trim().is_empty())
-                    {
+                for (key, value) in fields {
+                    let reserved = match key.as_str() {
+                        "refAudioPath" | "promptText" | "promptLang" | "references" => {
+                            has_reference
+                        }
+                        "gptWeightsPath" | "sovitsWeightsPath" => has_gpt,
+                        _ => false,
+                    };
+                    if reserved || current.get(key).is_some_and(populated) {
                         continue;
                     }
-                    current.insert(fk.clone(), fv.clone());
+                    current.insert(key.clone(), value.clone());
                 }
             }
             merged.insert(id.clone(), Value::Object(current));
@@ -345,35 +387,73 @@ fn merge_voice_profiles(existing: &Value, imported: &Value) -> Value {
     Value::Object(merged)
 }
 
-fn pack_characters_ready(saved_voices: &Value, engine: &str, characters: &[String]) -> bool {
-    if characters.is_empty() {
-        return false;
+fn pack_characters_ready(
+    saved_voices: &Value,
+    engine: &str,
+    characters: &[String],
+) -> Result<bool> {
+    if !saved_voices.is_null() && !saved_voices.is_object() {
+        return Err(ApiError::new(
+            409,
+            "VOICE_PROFILE_CONFLICT",
+            "现有声线配置格式无效，无法自动补齐。请先核对原配置。",
+        ));
     }
-    characters.iter().all(|id| {
-        let profile = &saved_voices[id];
-        let ref_ok = profile["refAudioPath"]
-            .as_str()
-            .map(str::trim)
-            .is_some_and(|p| !p.is_empty() && Path::new(p).is_file());
-        let prompt_ok = profile["promptText"]
-            .as_str()
-            .map(str::trim)
-            .is_some_and(|s| !s.is_empty());
-        if !ref_ok || !prompt_ok {
-            return false;
-        }
-        if engine == "voxcpm2" {
-            let lora = profile["loraWeightsPath"].as_str().unwrap_or("");
-            let (weights, config) = crate::voice::voxcpm_native::lora_files_present(lora);
-            weights && config
-        } else {
-            crate::voice::native::resolve_voice_onnx_dir(
-                profile["sovitsWeightsPath"].as_str().unwrap_or(""),
-                profile["gptWeightsPath"].as_str().unwrap_or(""),
+    let mut ready = !characters.is_empty();
+    for id in characters {
+        let Some(profile) = saved_voices.get(id) else {
+            ready = false;
+            continue;
+        };
+        let conflict = |detail: &str| {
+            let label = match id.as_str() {
+                "nene" => "绫地宁宁",
+                "natsume" => "四季夏目",
+                other => other,
+            };
+            ApiError::new(
+                409,
+                "VOICE_PROFILE_CONFLICT",
+                format!(
+                    "{label}的{detail}，不能自动覆盖。请在「本机语音包」补全或手动导入后重新检查。"
+                ),
             )
-            .is_some()
+        };
+        let configured = crate::voice::profile_configured(profile)
+            .ok_or_else(|| conflict("声线配置格式无效"))?;
+        let field = |key: &str| profile[key].as_str().unwrap_or("").trim();
+        // A saved language or emotion sample belongs to the same recording
+        // group. Do not silently attach it to another pack's transcript.
+        let has_reference = !field("refAudioPath").is_empty()
+            || !field("promptText").is_empty()
+            || !field("promptLang").is_empty()
+            || profile["references"]
+                .as_object()
+                .is_some_and(|samples| !samples.is_empty());
+        let reference_ready = configured && Path::new(field("refAudioPath")).is_file();
+        if has_reference && !reference_ready {
+            return Err(conflict("参考音频或台词不完整"));
         }
-    })
+        let weights_ready = if engine == "voxcpm2" {
+            let path = field("loraWeightsPath");
+            if !path.is_empty()
+                && crate::voice::voxcpm_native::lora_files_present(path) != (true, true)
+            {
+                return Err(conflict("LoRA 权重或配置不完整"));
+            }
+            !path.is_empty()
+        } else {
+            let sovits = field("sovitsWeightsPath");
+            let gpt = field("gptWeightsPath");
+            let present = crate::voice::native::resolve_voice_onnx_dir(sovits, gpt).is_some();
+            if !present && (!sovits.is_empty() || !gpt.is_empty()) {
+                return Err(conflict("已有权重不适用于原生 ONNX 声线"));
+            }
+            present
+        };
+        ready &= reference_ready && weights_ready;
+    }
+    Ok(ready)
 }
 
 fn verify_sha256_file(path: &Path, expected_bytes: u64, expected_sha: &str, cancel: &CancellationToken) -> Result<bool> {
@@ -413,16 +493,22 @@ pub(super) async fn prepare_voice(
 
 impl ControlService {
     pub(super) async fn voice_setup_plan(self: &Arc<Self>) -> Result<Value> {
-        let assets = voice_assets_manifest()?;
         let native_plan = self.native_setup_plan(None).await?;
+        self.voice_plan_for(&native_plan).await
+    }
+
+    async fn voice_plan_for(&self, native_plan: &Value) -> Result<Value> {
+        let assets = voice_assets_manifest()?;
         let ai_root = self.config.ai_workspace_root.clone();
         let app_root = self.config.app_root.clone();
-        let saved_voices = self.saved.read().unwrap()["voices"].clone();
+        let (saved_voices, selected) = {
+            let saved = self.saved.read().unwrap();
+            (saved["voices"].clone(), saved["ttsEngine"].clone())
+        };
         let free_bytes = native_plan["freeBytes"].as_u64();
         let runners_view = native_plan["nativeRunners"].clone();
-        let p_id = plan_id(&ai_root, &app_root);
 
-        let engines = tokio::task::spawn_blocking(move || -> Value {
+        let (engines, p_id) = tokio::task::spawn_blocking(move || {
             let mut out = serde_json::Map::new();
             for engine_key in ["voxcpm2", "gpt-sovits-native"] {
                 let Some(spec) = assets.engines.get(engine_key) else {
@@ -459,7 +545,14 @@ impl ControlService {
                 } else {
                     crate::voice::native::gsv_base_models_present(&ai_root)
                 };
-                let pack_ready = pack_characters_ready(&saved_voices, engine_key, &spec.pack.characters);
+                let (pack_ready, profile_conflict) = match pack_characters_ready(
+                    &saved_voices,
+                    engine_key,
+                    &spec.pack.characters,
+                ) {
+                    Ok(ready) => (ready, String::new()),
+                    Err(error) => (false, error.message),
+                };
 
                 let runtime_supported = runtime_view["supported"] == true || runtime_ready;
                 let runner_supported = runner_ready
@@ -560,6 +653,7 @@ impl ControlService {
                         "runnerReady": runner_ready,
                         "baseReady": base_ready,
                         "packReady": pack_ready,
+                        "profileConflict": profile_conflict,
                         "missingSteps": missing_steps,
                         "downloadBytes": download_bytes,
                         "requiredBytes": required_bytes,
@@ -568,7 +662,9 @@ impl ControlService {
                     }),
                 );
             }
-            Value::Object(out)
+            let engines = Value::Object(out);
+            let id = voice_plan_id(&ai_root, &app_root, &saved_voices, &selected, &engines);
+            (engines, id)
         })
         .await
         .map_err(|_| ApiError::new(503, "VOICE_PLAN_FAILED", "语音准备计划检查中断"))?;
@@ -583,10 +679,7 @@ impl ControlService {
     }
 
     async fn start_voice_prepare(self: &Arc<Self>, body: VoicePrepareRequest) -> Result<Value> {
-        if !body.reviewed
-            || body.workspace_path != self.config.ai_workspace_root
-            || body.plan_id != plan_id(&self.config.ai_workspace_root, &self.config.app_root)
-        {
+        if !body.reviewed || body.workspace_path != self.config.ai_workspace_root {
             return Err(ApiError::new(
                 409,
                 "WORKSPACE_CHANGED",
@@ -597,8 +690,11 @@ impl ControlService {
             return Err(ApiError::invalid("仅支持自动准备 VoxCPM2 或零 Python GPT-SoVITS"));
         }
         let permit = self.setup_permit()?;
-        let voice_plan = self.voice_setup_plan().await?;
         let native_plan = self.native_setup_plan(None).await?;
+        let voice_plan = self.voice_plan_for(&native_plan).await?;
+        if voice_plan["planId"] != body.plan_id {
+            return Err(voice_setup_changed());
+        }
         let engine_view = &voice_plan["engines"][&body.engine];
         if engine_view["supported"] != true {
             return Err(ApiError::new(
@@ -609,6 +705,12 @@ impl ControlService {
                     .filter(|s| !s.is_empty())
                     .unwrap_or("当前设备暂不支持此原生语音引擎"),
             ));
+        }
+        if let Some(message) = engine_view["profileConflict"]
+            .as_str()
+            .filter(|s| !s.is_empty())
+        {
+            return Err(ApiError::new(409, "VOICE_PROFILE_CONFLICT", message));
         }
         let required = engine_view["requiredBytes"].as_u64().unwrap_or(0);
         flow::require_space(voice_plan["freeBytes"].as_u64(), required)?;
@@ -671,28 +773,32 @@ impl ControlService {
         let is_vox = body.engine == "voxcpm2";
         let ai_root = self.config.ai_workspace_root.clone();
         let models_root = ai_root.join("inference/models");
-        let mut download_offset = 0u64;
+        // The shared downloader reports each batch separately. Include bytes
+        // actually completed by prior stages, including the optional runner.
+        let download_step = || {
+            let mut step = operation.clone();
+            if let Some(current) = self
+                .state
+                .lock()
+                .unwrap()
+                .operation
+                .as_ref()
+                .filter(|current| current["id"] == operation["id"])
+            {
+                step["reusedBytes"] = current["downloadedBytes"].clone();
+            }
+            step
+        };
 
         // Stage 1: Shared runtime + native runner executable
         self.stage(operation, 1);
-        let mut step_op = operation.clone();
-        step_op["downloadOffset"] = json!(download_offset);
+        let step_op = download_step();
         if engine_view["runtimeReady"] != true {
             if is_vox {
                 self.ensure_shared_cuda_installed(&step_op, cancel).await?;
-                download_offset = download_offset.saturating_add(
-                    native_plan["nativeRunners"]["cudaRuntime"]["downloadBytes"]
-                        .as_u64()
-                        .unwrap_or(0),
-                );
             } else {
                 self.install_ort_runtime(&models_root, &step_op, cancel, false)
                     .await?;
-                download_offset = download_offset.saturating_add(
-                    native_plan["nativeRunners"]["onnxRuntime"]["downloadBytes"]
-                        .as_u64()
-                        .unwrap_or(0),
-                );
             }
         }
         stopped(cancel)?;
@@ -702,7 +808,7 @@ impl ControlService {
             } else {
                 RunnerEngine::GsvNative
             };
-            step_op["downloadOffset"] = json!(download_offset);
+            let step_op = download_step();
             self.install_managed_runner(runner_engine, &native_plan, &step_op, cancel)
                 .await?;
         }
@@ -733,7 +839,7 @@ impl ControlService {
                 }
             }
             if !pending_artifacts.is_empty() {
-                step_op["downloadOffset"] = json!(download_offset);
+                let step_op = download_step();
                 self.native_progress(
                     &step_op,
                     json!({
@@ -744,9 +850,6 @@ impl ControlService {
                 );
                 self.download_native_files(&cache_dir, &pending_artifacts, &step_op, cancel)
                     .await?;
-                download_offset = download_offset.saturating_add(
-                    pending_artifacts.iter().map(|a| a.bytes).sum::<u64>(),
-                );
                 stopped(cancel)?;
 
                 self.native_progress(
@@ -793,10 +896,12 @@ impl ControlService {
 
         // Stage 3: Official character pack download + safe ZIP64 extraction
         self.stage(operation, 3);
-        let mut imported_voices: Option<Value> = None;
+        let mut imported_pack = None;
         if engine_view["packReady"] != true {
             let cache_dir = ai_root.join("Voice/.downloads").join(&spec.pack.id);
-            let extract_root = ai_root.join(&spec.pack.extract_dir);
+            // Names in an official archive (e.g. references/nene/ref.wav)
+            // may already belong to a custom pack in this workspace.
+            let extract_root = ai_root.join(&spec.pack.extract_dir).join("managed-packs");
             plan::safe_directory(&cache_dir)?;
             plan::safe_directory(&extract_root)?;
             let pack_artifact = Artifact::plain(
@@ -805,7 +910,7 @@ impl ControlService {
                 spec.pack.bytes,
                 spec.pack.sha256.clone(),
             );
-            step_op["downloadOffset"] = json!(download_offset);
+            let step_op = download_step();
             self.native_progress(
                 &step_op,
                 json!({
@@ -825,9 +930,9 @@ impl ControlService {
             let zip_path = cache_dir.join(&spec.pack.file_name);
             let pack_bytes = spec.pack.bytes;
             let pack_sha = spec.pack.sha256.clone();
-            let extract_dest = extract_root.clone();
             let cancel_ext = cancel.clone();
-            let parsed_voices = tokio::task::spawn_blocking(move || -> Result<Value> {
+            let characters = spec.pack.characters.clone();
+            let parsed_pack = tokio::task::spawn_blocking(move || -> Result<_> {
                 if !verify_sha256_file(&zip_path, pack_bytes, &pack_sha, &cancel_ext)? {
                     return Err(ApiError::new(
                         502,
@@ -835,7 +940,13 @@ impl ControlService {
                         "角色声线压缩包 SHA-256 校验未通过",
                     ));
                 }
-                let profile_files = safe_extract_voice_pack(&zip_path, &extract_dest, &cancel_ext)?;
+                plan::safe_directory(&extract_root)?;
+                fs::create_dir_all(&extract_root)?;
+                let staged = tempfile::Builder::new()
+                    .prefix("voice-")
+                    .tempdir_in(&extract_root)?;
+                let extract_dest = staged.path();
+                let profile_files = safe_extract_voice_pack(&zip_path, extract_dest, &cancel_ext)?;
                 let mut combined = serde_json::Map::new();
                 for pf in profile_files {
                     let Ok(bytes) = fs::read(&pf) else {
@@ -847,10 +958,13 @@ impl ControlService {
                     let Ok(doc) = serde_json::from_slice::<Value>(&bytes) else {
                         continue;
                     };
-                    let base = pf.parent().unwrap_or(&extract_dest);
+                    let base = pf.parent().unwrap_or(extract_dest);
                     if let Some(entries) = doc.as_object() {
                         for (id, p) in entries {
-                            if crate::voice::is_valid_voice_id(id) && p.is_object() {
+                            if characters.contains(id)
+                                && crate::voice::is_valid_voice_id(id)
+                                && p.is_object()
+                            {
                                 combined.insert(id.clone(), resolve_profile_paths(base, p));
                             }
                         }
@@ -863,29 +977,72 @@ impl ControlService {
                         "角色声线包解压成功，但未发现有效的 profiles.json 配置",
                     ));
                 }
-                let _ = fs::remove_file(&zip_path);
-                Ok(Value::Object(combined))
+                Ok((staged, zip_path, combined))
             })
             .await
             .map_err(|_| ApiError::new(503, "VOICE_SETUP_FAILED", "角色声线包解压中断"))??;
-            imported_voices = Some(parsed_voices);
+            imported_pack = Some(parsed_pack);
         }
         stopped(cancel)?;
 
-        // Stage 4: Merge voice profiles non-destructively & activate target engine
+        // Stage 4: protect both the user's files and the configuration that
+        // points at them. Reject stale plans under the actual writer lock.
         self.stage(operation, 4);
         self.native_progress(
             operation,
-            json!({"stage": "activating", "phase": "activating", "message": "正在写入声线配置并启用本机语音…"}),
+            json!({"stage": "activating", "phase": "activating", "cancelAllowed": false,
+                "message": "正在写入声线配置并启用本机语音…"}),
         );
-        let mut patch = serde_json::Map::new();
-        if let Some(voices) = imported_voices {
-            let existing = self.saved.read().unwrap()["voices"].clone();
-            let merged = merge_voice_profiles(&existing, &voices);
-            patch.insert("voices".into(), merged);
+        stopped(cancel)?;
+        let existing = self.saved.read().unwrap()["voices"].clone();
+        if !existing.is_null() && !existing.is_object() {
+            return Err(voice_setup_changed());
         }
-        patch.insert("ttsEngine".into(), json!(body.engine));
-        self.patch(Value::Object(patch)).await?;
+        let mut patch = json!({"ttsEngine": body.engine});
+        let voices = if let Some((_, _, entries)) = &mut imported_pack {
+            entries.retain(|id, _| {
+                !matches!(
+                    pack_characters_ready(&existing, &body.engine, std::slice::from_ref(id)),
+                    Ok(true)
+                )
+            });
+            let merged = merge_voice_profiles(&existing, &Value::Object(std::mem::take(entries)));
+            patch["voices"] = merged.clone();
+            merged
+        } else {
+            existing
+        };
+        let app_root = self.config.app_root.clone();
+        let characters = spec.pack.characters;
+        let verify = move |saved: &Value| {
+            let current = voice_plan_id(
+                &ai_root,
+                &app_root,
+                &saved["voices"],
+                &saved["ttsEngine"],
+                &voice_plan["engines"],
+            );
+            if current != body.plan_id {
+                return Err(voice_setup_changed());
+            }
+            if !pack_characters_ready(&voices, &body.engine, &characters)? {
+                return Err(ApiError::new(
+                    409,
+                    "VOICE_PACK_INCOMPLETE",
+                    "声线文件不完整或与已有配置冲突，未改动原声线。请在「本机语音包」核对权重、参考音频和台词后再导入",
+                ));
+            }
+            Ok(())
+        };
+        // The writer owns the extraction until it publishes the matching
+        // config, even if the async caller goes away during the disk write.
+        self.patch_checked(patch, verify, move || {
+            if let Some((directory, archive, _)) = imported_pack {
+                let _ = directory.keep();
+                let _ = fs::remove_file(archive);
+            }
+        })
+        .await?;
         self.sync_voice_settings();
         self.native_progress(
             operation,

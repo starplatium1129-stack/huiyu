@@ -50,9 +50,17 @@ pub(super) struct Profile {
     #[serde(default)]
     pub references: HashMap<String, Reference>,
 }
+/// Match the parser used by Settings::load, including nested emotion samples.
+pub(crate) fn profile_configured(value: &Value) -> Option<bool> {
+    Profile::deserialize(value)
+        .ok()
+        .map(|profile| profile.configured())
+}
+
 impl Profile {
     pub fn configured(&self) -> bool {
-        !self.reference.ref_audio_path.is_empty() && !self.reference.prompt_text.is_empty()
+        !self.reference.ref_audio_path.trim().is_empty()
+            && !self.reference.prompt_text.trim().is_empty()
     }
 
     pub fn native_files_present(&self) -> bool {

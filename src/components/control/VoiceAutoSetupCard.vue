@@ -45,6 +45,7 @@ const blockReason = computed(() => {
   if (props.statusUnconfirmed) return '语音状态尚未确认，请先刷新检查。'
   if (!plan.value || !enginePlan.value) return ''
   if (!enginePlan.value.supported) return enginePlan.value.unsupportedReason || '当前设备暂不支持此原生语音引擎。'
+  if (enginePlan.value.profileConflict) return enginePlan.value.profileConflict
   if (plan.value.freeBytes === null || plan.value.freeBytes < enginePlan.value.requiredBytes) {
     return `工作区可用空间不足，至少需要 ${formatSetupBytes(enginePlan.value.requiredBytes)}。`
   }
