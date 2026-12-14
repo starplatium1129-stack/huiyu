@@ -10,6 +10,7 @@ import { sanitizeOutfitOverride, wardrobeTokens } from '@/utils/wardrobeContent'
 import type { Scene, StoryOrigin } from '@/types/scene'
 import { usePromptDraft } from '@/composables/prompt/usePromptDraft'
 import { usePromptArtworkHistory } from '@/composables/prompt/usePromptArtworkHistory'
+import type { randomPromptPlan } from '@/utils/randomPromptAssembler'
 import { activeRandomVariation, randomVariationContext, sceneStyleBaseline, withoutRandomOutfit } from '@/utils/randomVariationContext'
 import { inferBlueprintDecisions } from '@/utils/popularScenePresentation'
 import { DIRECTOR_CONTROL_KEYS, restoreDirectorSources, sceneDirectorSources } from '@/utils/promptPrimitives'
@@ -183,9 +184,9 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
       const source = next.kind === 'popular' ? sceneBlueprints.value.find(item => item.id === next.blueprintId) ?? null : activeScene.value
       const variation = activeRandomVariation(randomVariation.value, { char: oldChar, sceneId: oldScene, subject: old }, source)
       if (!variation) { clearRandomVariation(); return }
-      removeRandomOutfitTags()
       const adjusted = withoutRandomOutfit(variation, source, tags.value)
       randomVariation.value = { ...adjusted, context: randomVariationContext({ char: nextChar, sceneId: nextScene, subject: next }) }
+      removeRandomOutfitTags(variation)
     }
   }, { flush: 'sync' })
   const artistStyleIds = ref<string[]>([])
@@ -292,19 +293,115 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
   )
 
   // ── Mutations ───────────────────────────────────────────────────────────
-  function removeRandomOutfitTags() {
-    const outfit = new Set(randomVariation.value?.outfit.map(normalizeKey) ?? [])
-    if (outfit.size) manualTags.value = new Set([...manualTags.value].filter(token => !outfit.has(normalizeKey(token))))
+  // A roll is an editable layer, not a second copy of the whole workspace.
+  // Keep ownership with the draft so rerolls, Clear and a reopened tab agree.
+  function inspirationInputs() {
+    const generated = randomVariation.value?.generated
+    const keepControls: DirectorControlValues & { emotions?: string[] } = {}
+    for (const key of DIRECTOR_CONTROL_KEYS) {
+      const value = key === 'colorMood' ? colorMood.value : selections[key]
+      if (directorSources.value[key] === 'manual' && generated?.controls[key] !== value) keepControls[key] = value
+    }
+    const emotions = selections.emotion.filter(id => !generated?.emotions.includes(id))
+    if (emotions.length) keepControls.emotions = emotions
+    const additions = new Set(generated?.tags.map(tagDictionary.value.canonicalize))
+    return {
+      keepControls,
+      keepManualTags: [...manualTags.value].filter(tag => !additions.has(tag)),
+      keepArtists: artistStyleIds.value.filter(id => !generated?.artists.includes(id)),
+    }
   }
-  function clearRandomVariation() {
-    removeRandomOutfitTags()
+
+  function applyInspiration(draw: ReturnType<typeof randomPromptPlan>) {
+    const { keepControls, keepManualTags, keepArtists } = inspirationInputs()
+    const { emotions, ...controls } = keepControls
+    const sources = { ...draw.directorSources }
+    const generatedControls: DirectorControlValues = {}
+    for (const key of DIRECTOR_CONTROL_KEYS) {
+      if (key in controls) sources[key] = 'manual'
+      else if (sources[key] === 'manual') generatedControls[key] = draw[key]
+    }
+
     randomVariation.value = null
+    selections.emotion = [...(emotions ?? draw.emotions)]
+    restoreDirectorState({ ...draw, ...controls }, sources)
+    manualTags.value = new Set([...keepManualTags, ...draw.manualTags])
+    setArtistStyleIds([...keepArtists, ...draw.artistStyleIds])
+    const retained = new Set(keepManualTags)
+    randomVariation.value = {
+      ...draw.variation, tags: [...draw.variation.tags], outfit: [...draw.variation.outfit],
+      generated: {
+        tags: [...manualTags.value].filter(tag => !retained.has(tag)),
+        artists: artistStyleIds.value.filter(id => !keepArtists.includes(id)),
+        emotions: emotions ? [] : [...draw.emotions], controls: generatedControls,
+      },
+    }
+  }
+
+  // Removing an item releases it: adding the very same word/artist later is
+  // a new manual choice. Compare exact canonical chips, not stripped weights.
+  watch(() => [...manualTags.value], current => {
+    const active = randomVariation.value
+    if (!active) return
+    const present = new Set(current)
+    const retained = (tag: string) => present.has(tagDictionary.value.canonicalize(tag))
+    if (active.generated) active.generated.tags = active.generated.tags.filter(retained)
+    const outfit = active.outfit.filter(retained)
+    if (outfit.length === active.outfit.length) return
+    const currentSubject = subject.value
+    const source = currentSubject.kind === 'popular'
+      ? sceneBlueprints.value.find(item => item.id === currentSubject.blueprintId) ?? null : activeScene.value
+    randomVariation.value = withoutRandomOutfit(active, source, tags.value, outfit)
+  }, { flush: 'sync' })
+  watch(artistStyleIds, ids => {
+    const layer = randomVariation.value?.generated
+    if (layer) layer.artists = layer.artists.filter(id => ids.includes(id))
+  }, { deep: true, flush: 'sync' })
+  watch(() => selections.emotion, ids => {
+    const layer = randomVariation.value?.generated
+    if (layer) layer.emotions = layer.emotions.filter(id => ids.includes(id))
+  }, { deep: true, flush: 'sync' })
+
+  function removeRandomOutfitTags(variation: DraftRandomVariation) {
+    const owned = variation.generated?.tags
+    const outfit = new Set(variation.outfit.map(tagDictionary.value.canonicalize).filter(tag => !owned || owned.includes(tag)))
+    if (outfit.size) manualTags.value = new Set([...manualTags.value].filter(token => !outfit.has(token)))
+  }
+  function clearRandomVariation(resetLegacy = false) {
+    const variation = randomVariation.value
+    if (!variation) return
+    const { keepManualTags, keepArtists, keepControls } = inspirationInputs()
+    randomVariation.value = null
+    if (!variation.generated) {
+      // No ownership proof in older drafts. A context change may only release
+      // the known wardrobe. A confirmed full clear can reset the legacy layer.
+      removeRandomOutfitTags(variation)
+      if (resetLegacy) {
+        selections.emotion = []
+        restoreDirectorState(inheritedDirectorValues.value, sceneDirectorSources())
+        setArtistStyleIds([])
+      }
+      return
+    }
+    const { emotions, ...controls } = keepControls
+    const sources = sceneDirectorSources()
+    for (const key of DIRECTOR_CONTROL_KEYS) if (key in controls) sources[key] = 'manual'
+    restoreDirectorState({ ...inheritedDirectorValues.value, ...controls }, sources)
+    selections.emotion = emotions ?? []
+    manualTags.value = new Set(keepManualTags)
+    setArtistStyleIds(keepArtists)
   }
   function setStory(t: string) { story.value = t }
-  function setShot(id: string | null, source: DirectorControlSource = 'manual') { selections.shot = id; directorSources.value.shot = source }
-  function setLighting(id: string | null, source: DirectorControlSource = 'manual') { selections.lighting = id; directorSources.value.lighting = source }
-  function setComposition(id: string | null, source: DirectorControlSource = 'manual') { selections.composition = id; directorSources.value.composition = source }
-  function setColorMood(id: string | null, source: DirectorControlSource = 'manual') { colorMood.value = id; directorSources.value.colorMood = source }
+  function setDirection(key: keyof DirectorControlValues, id: string | null, source: DirectorControlSource) {
+    if (randomVariation.value?.generated) delete randomVariation.value.generated.controls[key]
+    if (key === 'colorMood') colorMood.value = id
+    else selections[key] = id
+    directorSources.value[key] = source
+  }
+  function setShot(id: string | null, source: DirectorControlSource = 'manual') { setDirection('shot', id, source) }
+  function setLighting(id: string | null, source: DirectorControlSource = 'manual') { setDirection('lighting', id, source) }
+  function setComposition(id: string | null, source: DirectorControlSource = 'manual') { setDirection('composition', id, source) }
+  function setColorMood(id: string | null, source: DirectorControlSource = 'manual') { setDirection('colorMood', id, source) }
   function restoreDirectorState(values: DirectorControlValues, sources: unknown, inherited = inheritedDirectorValues.value) {
     selections.shot = values.shot ?? null; selections.lighting = values.lighting ?? null
     selections.composition = values.composition ?? null; colorMood.value = values.colorMood ?? null
@@ -359,7 +456,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     selections, colorMood, directorSources, manualTags, referenceInput, outfitOverride,
     randomVariation, artistStyleIds, sdParams, sdParamsTouched, sdModelName, lastSeed,
     lastRecommendedSize, projectId, directorMode, activeScene, loraLine,
-    popularCharacters, sceneBlueprints, restoreDirectorState,
+    popularCharacters, sceneBlueprints, restoreDirectorState, clearRandomVariation,
   })
 
   function flash(msg: string, duration = 2500, type: 'info' | 'success' | 'warning' | 'error' = 'info') {
@@ -399,7 +496,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     activeScene, charPrompt, loraLine, emotionPrompt, filteredScenes, currentCuratedArtistStyles,
     setChar, setStory, setShot, setLighting, setComposition,
     setColorMood, toggleManualTag, addManualTag, addManualTags, setArtistStyleIds, loadScene, clearScene, flash,
-    setOutfitOverride, clearOutfitOverride, clearReferenceInput, clearRandomVariation,
+    setOutfitOverride, clearOutfitOverride, clearReferenceInput, clearRandomVariation, inspirationInputs, applyInspiration,
     snapshotStyleLayers, restoreStyleLayers,
     restoreDirectorState, clearInheritedDirectorValues,
     setStudioSubject, setUnboundSubject, setPopularSubject, setPopularBlueprint,

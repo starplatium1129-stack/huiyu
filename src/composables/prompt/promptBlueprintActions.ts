@@ -2,8 +2,8 @@ import { readKreaStyles, kreaStyleState } from '@/utils/kreaStyleSelection'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
 import type { Ref } from 'vue'
 import type { PromptDraftState } from './usePromptDraft'
-import { hasEditedSceneStyle, sceneStyleBaseline } from '@/utils/randomVariationContext'
-import { normalizeDirectorSources, restoreDirectorSources } from '@/utils/promptPrimitives'
+import { activeRandomVariation, hasEditedSceneStyle, sceneStyleBaseline } from '@/utils/randomVariationContext'
+import { DIRECTOR_CONTROL_KEYS, normalizeDirectorSources, restoreDirectorSources } from '@/utils/promptPrimitives'
 import { inferBlueprintDecisions } from '@/utils/popularScenePresentation'
 import { sceneLighting, sceneShot, sceneColorMood, sceneComposition, sceneRecommendedSize } from '@/utils/sceneInference'
 import { normalizeArtistStyleIds } from '@/config/artistStyles'
@@ -129,6 +129,9 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
     if (draft.blueprintId && (!blueprint || (blueprint.characterId && blueprint.characterId !== character.id))) {
       return { applied: false, message: '蓝图引用的角色场景已不可用或归属不一致', warnings }
     }
+    // Reusing the same character may not trigger a context change. Retire
+    // the previous wardrobe before adopting any matching saved tags.
+    pb.clearRandomVariation()
     ctx.selectPopularSource('popular')
     pb.setPopularSubject(character.id, outfit.id, blueprint?.id ?? null, { outfitExplicit: draft.outfitExplicit })
     if (blueprint) ctx.selectBlueprint(blueprint)
@@ -174,6 +177,13 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
   const outfitOverride = parseOutfitOverride(raw.outfitOverride)
   if (outfitOverride) pb.setOutfitOverride(outfitOverride.tokens, outfitOverride.replaced, outfitOverride)
   else pb.clearOutfitOverride()
+
+  // Adopt the editable layer last, just like a draft. A replaced scene
+  // must not receive an overlay based on a different source.
+  const source = pb.subject.kind === 'popular'
+    ? findBlueprint(pb.sceneBlueprints, pb.subject.blueprintId ?? '') : pb.activeScene
+  pb.randomVariation = activeRandomVariation(draft.randomVariation ?? null, pb, source)
+  if (draft.randomVariation && !pb.randomVariation) warnings.push('原灵感场景已变更，未套用旧场景改写')
 
   if(!retiredSD){
     const sdParams = safeSDParams(draft.sdParams)
@@ -279,7 +289,24 @@ function draftStrings(value: unknown): string[] {
 
 function parseRandomVariation(value: unknown): DraftRandomVariation | null {
   if (!draftRecord(value) || typeof value.prompt !== 'string' || typeof value.prose !== 'string' || typeof value.source !== 'string' || typeof value.context !== 'string') return null
-  return { context: value.context, source: value.source, prompt: value.prompt, prose: value.prose, tags: draftStrings(value.tags), outfit: draftStrings(value.outfit) }
+  const variation: DraftRandomVariation = {
+    context: value.context, source: value.source, prompt: value.prompt, prose: value.prose,
+    tags: draftStrings(value.tags), outfit: draftStrings(value.outfit),
+  }
+  const layer = value.generated
+  if (draftRecord(layer) && draftRecord(layer.controls) && Array.isArray(layer.tags)
+    && Array.isArray(layer.artists) && Array.isArray(layer.emotions)) {
+    const controls: NonNullable<DraftRandomVariation['generated']>['controls'] = {}
+    for (const key of DIRECTOR_CONTROL_KEYS) {
+      const stored = draftNullableText(layer.controls[key])
+      if (stored !== undefined) controls[key] = stored
+    }
+    variation.generated = {
+      tags: draftStrings(layer.tags), artists: normalizeArtistStyleIds(layer.artists),
+      emotions: draftStrings(layer.emotions), controls,
+    }
+  }
+  return variation
 }
 
 function parseSDParams(value: unknown): Partial<SDParams> {

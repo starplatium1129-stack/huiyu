@@ -42,6 +42,7 @@ export function usePromptSceneOperations(params: {
   loraLine: ComputedRef<string>
   popularCharacters: ComputedRef<PopularCharacter[]>
   sceneBlueprints: ComputedRef<SceneBlueprint[]>
+  clearRandomVariation: () => void
   restoreDirectorState: (values: DirectorControlValues, sources: unknown) => void
 }) {
   const {
@@ -49,12 +50,12 @@ export function usePromptSceneOperations(params: {
     selections, colorMood, directorSources, manualTags, referenceInput, outfitOverride,
     randomVariation, artistStyleIds, sdParams, sdParamsTouched, sdModelName, lastSeed,
     lastRecommendedSize, projectId, directorMode, activeScene, loraLine,
-    popularCharacters, sceneBlueprints, restoreDirectorState,
+    popularCharacters, sceneBlueprints, restoreDirectorState, clearRandomVariation,
   } = params
 
   function loadScene(scene: Scene) {
     storyOrigin.value = undefined
-    randomVariation.value = null
+    clearRandomVariation()
     // 工作室场景天然属于 studio 组装分支：热门角色(popular)模式下用 ?scene= 深链
     // （灵感场景/全景搜索/历史恢复）切回宁宁或夏目场景时，若不把 subject 兜底回
     // studio，isPopular 仍为 true，livePrompt 会继续走 usePopularPromptAssembly，
@@ -87,7 +88,7 @@ export function usePromptSceneOperations(params: {
 
   function clearScene(opts: { keepStory?: boolean } = {}) {
     storyOrigin.value = undefined
-    randomVariation.value = null
+    clearRandomVariation()
     sceneId.value = null; sceneBaseStory.value = ''; visualDescription.value = ''; manualTags.value = new Set()
     outfitOverride.value = null
     referenceInput.value = null
@@ -115,12 +116,13 @@ export function usePromptSceneOperations(params: {
 
   /** 回退到一组风格层快照（随机灵感撤销用）。 */
   function restoreStyleLayers(snapshot: ReturnType<typeof snapshotStyleLayers>) {
-    randomVariation.value = snapshot.randomVariation ? JSON.parse(JSON.stringify(snapshot.randomVariation)) : null
+    randomVariation.value = null
     selections.emotion = [...(snapshot.emotions ?? [])]
     restoreDirectorState(snapshot, snapshot.directorSources)
     manualTags.value = new Set(snapshot.manualTags ?? [])
     referenceInput.value = cloneReferenceInput(snapshot.referenceInput)
     artistStyleIds.value = normalizeArtistStyleIds(snapshot.artistStyleIds)
+    randomVariation.value = snapshot.randomVariation ? JSON.parse(JSON.stringify(snapshot.randomVariation)) : null
   }
 
   /** Compatibility adapter for incomplete old inputs; the use case captures it before waiting. */

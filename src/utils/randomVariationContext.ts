@@ -162,8 +162,15 @@ export function activeRandomVariation(variation: DraftRandomVariation | null, co
 }
 
 export function withoutRandomOutfit(variation: DraftRandomVariation, source: Source | null,
-  catalog: ReadonlyArray<{ en: string; cat: string }>): DraftRandomVariation {
+  catalog: ReadonlyArray<{ en: string; cat: string }>, remaining: string[] = []): DraftRandomVariation {
   if (!variation.outfit.length) return variation
+  const prose = source?.promptTokens ? source.promptProse ?? '' : source?.animaCaption ?? ''
+  if (remaining.length) {
+    // Rebuild the clause from the authored text. A deleted chip must not live on
+    // in the generated caption, even when some of the same outfit is retained.
+    return { ...variation, outfit: remaining,
+      prose: prose.replace(wardrobeClause, `wearing ${remaining.map(token => token.replace(/_/g, ' ')).join(', ')}`) }
+  }
   // The overlay originally removed the scene's clothing and rewrote its caption.
   // Restore those inputs so a replacement, and later clearing it, use the authored wardrobe.
   const isWardrobe = randomSceneWardrobe(catalog)
@@ -174,7 +181,7 @@ export function withoutRandomOutfit(variation: DraftRandomVariation, source: Sou
   return { ...variation,
     prompt: restore(source?.promptTokens ?? tokenize(source?.prompt ?? ''), tokenize(variation.prompt)).join(', '),
     tags: restore(source?.sceneTags ?? source?.tags ?? [], variation.tags),
-    prose: source?.promptTokens ? source.promptProse ?? '' : source?.animaCaption ?? '', outfit: [] }
+    prose, outfit: [] }
 }
 
 // The compiler's existing ASCII gate remains authoritative for user descriptions.
