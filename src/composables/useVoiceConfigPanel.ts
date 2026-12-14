@@ -1,13 +1,14 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { ApiClientError } from '@/api/client'
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { controlApi } from '@/api/controlApi'
 import { voiceApi } from '@/api/voiceApi'
 import { useOptionalControlContext } from '@/composables/useControlContext'
 import { cancelSystemSpeech, isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { loadChatCharacterProfiles } from '@/utils/chatCardApi'
-import { everyNonEmpty } from '@/utils/concurrencyContract'
 import type { StudioSelectGroup } from '@/components/ui/StudioSelect.vue'
-import type { TtsApiPatch, TtsEngine, VoicePackImportResult, VoiceProfileView, VoiceSetupStatus } from '@/types/api'
+import type { TtsApiPatch, TtsEngine, VoicePackImportResult, VoiceSetupStatus } from '@/types/api'
 
 const ENGINE_LABELS: Record<TtsEngine, string> = {
   off: '已关闭',
@@ -44,6 +45,9 @@ export function useVoiceConfigPanel(options?: {
   const notice = ref('')
   const localError = ref('')
   const saving = ref(false)
+  const receiptMissing = ref(false)
+  const engineKnown = ref(false)
+  const engineUnconfirmed = computed(() => receiptMissing.value || (!engineKnown.value && !(status?.statusLoaded.value && !status.statusError.value)))
   const standaloneEngine = ref<TtsEngine>('system')
 
   const localEngine = ref<'gpt-sovits-native' | 'gpt-sovits' | 'voxcpm2'>('gpt-sovits-native')
@@ -56,8 +60,10 @@ export function useVoiceConfigPanel(options?: {
   const apiVoiceNatsume = ref('')
   const apiDefaultVoice = ref('')
   const apiFormat = ref<'mp3' | 'wav' | 'opus' | 'aac'>('mp3')
-  const apiTesting = ref(false)
-  const testAudioUrl = ref('')
+  const testRequest = shallowRef<AbortController>()
+  const apiTesting = computed(() => !!testRequest.value)
+  const apiTestError = ref('')
+  const apiTestAudio = shallowRef<{ url: string; kb: number } | null>(null)
 
   const packFolderPath = ref('')
   const initialTarget = options?.defaultTargetChar?.trim()
@@ -68,7 +74,7 @@ export function useVoiceConfigPanel(options?: {
         ? `catalog:${initialTarget}`
         : 'auto',
   )
-  const packPromptOverride = ref('')
+  const packPrompts = ref<{ id: string; refAudioPath: string; text: string }[]>([])
   const packBusy = ref(false)
   const packPreview = ref<VoicePackImportResult | null>(null)
   const removingProfileId = ref('')
@@ -87,13 +93,21 @@ export function useVoiceConfigPanel(options?: {
   const speechSupported = isSystemSpeechSupported()
 
   watch(currentEngine, value => {
+    notice.value = ''
     if (value === 'gpt-sovits-native' || value === 'gpt-sovits' || value === 'voxcpm2') {
       localEngine.value = value
     }
   }, { immediate: true })
 
+  // Initial checks and mode changes can finish while the user edits the API form.
+  // Only a receipt for that exact edit may discard the draft (including a new key).
+  let apiRevision = 0, savedApiRevision = 0
+  watch([apiBaseUrl, apiModel, apiVoiceNene, apiVoiceNatsume, apiDefaultVoice, apiFormat, apiKey, clearApiKey],
+    () => { apiRevision++; clearApiTest() }, { flush: 'sync' })
+  watch(runtimeResourceIdentity, clearApiTest, { flush: 'sync' })
+
   function syncApiFields(cfg: NonNullable<VoiceSetupStatus['ttsApi']> | null | undefined) {
-    if (!cfg) return
+    if (!cfg || apiRevision !== savedApiRevision) return
     apiBaseUrl.value = cfg.baseUrl || ''
     apiModel.value = cfg.model || ''
     apiVoiceNene.value = cfg.voiceNene || ''
@@ -102,6 +116,7 @@ export function useVoiceConfigPanel(options?: {
     apiFormat.value = cfg.responseFormat || 'mp3'
     apiKey.value = ''
     clearApiKey.value = false
+    savedApiRevision = apiRevision
   }
 
   let initialSynced = false
@@ -114,25 +129,53 @@ export function useVoiceConfigPanel(options?: {
     }, { immediate: true })
   }
 
-  function revokeTestAudio() {
-    if (!testAudioUrl.value) return
-    URL.revokeObjectURL(testAudioUrl.value)
-    testAudioUrl.value = ''
+  function clearApiTest() {
+    testRequest.value?.abort()
+    testRequest.value = undefined
+    apiTestError.value = ''
+    if (apiTestAudio.value) URL.revokeObjectURL(apiTestAudio.value.url)
+    apiTestAudio.value = null
   }
 
-  async function refreshSetup() {
+  let setupRead: AbortController | undefined
+  async function refreshSetup(afterRepair = false) {
+    setupRead?.abort()
+    const read = setupRead = new AbortController()
+    const owner = runtimeResourceIdentity()
     setupLoading.value = true
     setupError.value = ''
     try {
-      const data = await voiceApi.getSetupStatus()
+      const data = await voiceApi.getSetupStatus({ signal: read.signal })
+      if (read.signal.aborted || owner !== runtimeResourceIdentity()) return
       setupStatus.value = data
+      if (afterRepair) {
+        // A background installation must never reload an unsaved API key,
+        // switch the selected engine or write voice/profile settings.
+        const checks = data.checks
+        if (!checks.voxcpmNativeBin || !checks.sharedCudaRuntime) {
+          setupError.value = '安装已结束，但复查仍未找到原生执行器或共享 CUDA。请核对工作区后重试。'
+        } else {
+          notice.value = checks.voxcpmMissingModelFiles?.length || !checks.voxcpmBaseModel || !checks.voxcpmAudioVaeSafetensors
+            ? '已核验执行器和共享 CUDA。下方列出的模型文件仍需从原生模型包补齐。'
+            : '已核验原生执行器和共享 CUDA。声线和设置未改动，请试听确认。'
+        }
+        return
+      }
+      if (!Object.hasOwn(ENGINE_LABELS, data.engineId)) throw new Error('未能确认当前语音方式，请刷新。')
+      engineKnown.value = true
+      if (status) status.ttsEngine.value = data.engineId
       standaloneEngine.value = data.engineId
+      if (receiptMissing.value) {
+        receiptMissing.value = false
+        localError.value = ''
+        options?.onChanged?.()
+      }
       syncApiFields(data.ttsApi)
       initialSynced = true
     } catch (error) {
-      setupError.value = readError(error, '读取语音环境状态失败')
+      if (!read.signal.aborted) setupError.value = readError(error, afterRepair ? '安装结束，语音环境复查失败，请刷新' : '读取语音环境状态失败')
     } finally {
-      setupLoading.value = false
+      if (setupRead === read) setupLoading.value = false
     }
   }
 
@@ -143,11 +186,15 @@ export function useVoiceConfigPanel(options?: {
         localEngine.value === 'gpt-sovits-native'
           ? check.gptWeights.present && check.sovitsWeights.present && check.refAudio.present
           : localEngine.value === 'voxcpm2'
-            ? check.loraWeights.present && check.refAudio.present
+            ? check.loraWeights.present && check.loraConfigPresent !== false && check.refAudio.present
             : check.refAudio.present
       )
+      const missing = localEngine.value === 'voxcpm2' && !ready && (check.configured || check.loraWeights.path)
+        ? [!check.loraWeights.present && 'LoRA 权重', check.loraConfigPresent === false && 'lora_config.json',
+            !check.refAudio.present && '参考音频', !check.promptText && '参考文本'].filter(Boolean).join('、')
+        : ''
       return {
-        id,
+        id, missing,
         displayName: check.displayName?.trim() || id,
         catalogId: check.catalogId?.trim() || '',
         emotions: check.emotions ?? [],
@@ -192,35 +239,6 @@ export function useVoiceConfigPanel(options?: {
     return groups
   })
 
-  function buildVoicesPayload(): Record<string, VoiceProfileView | undefined> | undefined {
-    if (!status) return undefined
-    const last = status.lastStatus()
-    const existing = (last?.restartRequired ? last.savedConfig?.voices : last?.voices) ?? {}
-    return {
-      ...existing,
-      nene: {
-        ...(existing.nene ?? {}),
-        loraWeightsPath: status.voiceNeneLora.value.trim(),
-        gptWeightsPath: status.voiceNeneGpt.value.trim(),
-        sovitsWeightsPath: status.voiceNeneSovits.value.trim(),
-        refAudioPath: status.voiceNeneRef.value.trim(),
-        promptText: status.voiceNenePrompt.value.trim(),
-        promptLang: 'ja',
-        textLang: 'ja',
-      },
-      natsume: {
-        ...(existing.natsume ?? {}),
-        loraWeightsPath: status.voiceNatsumeLora.value.trim(),
-        gptWeightsPath: status.voiceNatsumeGpt.value.trim(),
-        sovitsWeightsPath: status.voiceNatsumeSovits.value.trim(),
-        refAudioPath: status.voiceNatsumeRef.value.trim(),
-        promptText: status.voiceNatsumePrompt.value.trim(),
-        promptLang: 'ja',
-        textLang: 'ja',
-      },
-    }
-  }
-
   async function syncAfterVoiceMutation() {
     const tasks: Promise<unknown>[] = [refreshSetup()]
     if (status) tasks.push(status.pollStatus(true))
@@ -228,28 +246,57 @@ export function useVoiceConfigPanel(options?: {
     options?.onChanged?.()
   }
 
-  async function applyEngine(engine: TtsEngine, extraApi?: TtsApiPatch) {
+  async function applyEngine(engine: TtsEngine, extraApi?: TtsApiPatch, imported?: { voices?: VoicePackImportResult['voices'] }) {
+    if (saving.value || (packBusy.value && !imported) || removingProfileId.value) return
+    const owner = runtimeResourceIdentity()
+    const revision = apiRevision
     saving.value = true
     notice.value = ''
     localError.value = ''
     try {
-      const voices = buildVoicesPayload()
-      await controlApi.saveConfig({
-        ...(status ? {
-          sdHost: status.sdHost.value.trim(),
-          comfyHost: status.comfyHost.value.trim(),
-          ttsHost: status.ttsHost.value.trim(),
-        } : {}),
+      // /api/config replaces the entire voices map. A quick switch must not
+      // submit service defaults, unconfirmed drafts or stale voice profiles.
+      const result = await controlApi.saveConfig({
         ttsEngine: engine,
         ...(extraApi ? { ttsApi: extraApi } : {}),
-        ...(voices ? { voices } : {}),
+        ...(imported?.voices ? { voices: imported.voices } : {}),
       })
-      if (status) status.ttsEngine.value = engine
-      standaloneEngine.value = engine
+      if (owner !== runtimeResourceIdentity()) return
+      const confirmed = result.ttsEngine ?? engine
+      if (!Object.hasOwn(ENGINE_LABELS, confirmed)) throw new Error('无效的语音方式回执')
+      receiptMissing.value = false
+      engineKnown.value = true
+      if (status) status.ttsEngine.value = confirmed
+      standaloneEngine.value = confirmed
+      if (extraApi && confirmed === engine && revision === apiRevision) {
+        apiKey.value = ''
+        clearApiKey.value = false
+        savedApiRevision = apiRevision
+      }
       await syncAfterVoiceMutation()
-      notice.value = `已切换为「${ENGINE_LABELS[engine]}」并立即生效，无需重启。`
+      if (owner !== runtimeResourceIdentity()) return
+      if (confirmed !== engine || currentEngine.value !== engine) {
+        localError.value = '当前语音方式与请求不一致，请刷新核对。'
+        return
+      }
+      notice.value = imported
+        ? `已导入声线并切换到「${ENGINE_LABELS[engine]}」，无需重启。`
+        : `已切换为「${ENGINE_LABELS[engine]}」并立即生效，无需重启。`
+      if (extraApi && savedApiRevision !== apiRevision) notice.value += '后续修改尚未保存。'
     } catch (error) {
-      localError.value = readError(error, '保存语音配置失败')
+      if (owner !== runtimeResourceIdentity()) return
+      if (error instanceof ApiClientError && error.kind === 'http' && error.responseBody?.ok === false) {
+        localError.value = readError(error, '保存语音配置失败')
+      } else {
+        // A broken connection is not proof that the server rejected the write.
+        setupRead?.abort()
+        receiptMissing.value = true
+        localError.value = '未收到保存回执，请刷新核对当前语音方式。'
+      }
+      if (imported) {
+        localError.value = '声线已导入；' + localError.value
+        if (!engineUnconfirmed.value) await syncAfterVoiceMutation()
+      }
     } finally {
       saving.value = false
     }
@@ -317,6 +364,7 @@ export function useVoiceConfigPanel(options?: {
   }
 
   async function saveOpenAiTts() {
+    if (apiTesting.value) return
     if (!apiBaseUrl.value.trim() || !apiModel.value.trim()) {
       localError.value = '请填写语音接口地址（Base URL）和模型名称。'
       return
@@ -325,34 +373,63 @@ export function useVoiceConfigPanel(options?: {
   }
 
   async function testOpenAiTts() {
+    if (saving.value || apiTesting.value) return
+    clearApiTest()
     if (!apiBaseUrl.value.trim() || !apiModel.value.trim()) {
-      localError.value = '试听前请先填写接口地址与模型名称。'
+      apiTestError.value = '试听前请先填写接口地址与模型名称。'
       return
     }
-    apiTesting.value = true
-    localError.value = ''
-    notice.value = ''
+    const request = testRequest.value = new AbortController()
     try {
       const result = await voiceApi.testApi({
         ...collectApiPatch(),
         voice: apiVoiceNene.value.trim() || apiDefaultVoice.value.trim() || 'alloy',
         text: '你好，这是一段云端语音接口试听，听到这句话说明接口连接正常。',
-      })
-      revokeTestAudio()
-      testAudioUrl.value = base64ToBlobUrl(result.audioBase64, result.contentType)
-      notice.value = `试听音频生成成功（${Math.max(1, Math.round(result.bytes / 1024))} KB），请点击下方播放器试听。`
+      }, { signal: request.signal })
+      if (request.signal.aborted) return
+      apiTestAudio.value = {
+        url: base64ToBlobUrl(result.audioBase64, result.contentType),
+        kb: Math.max(1, Math.round(result.bytes / 1024)),
+      }
     } catch (error) {
-      localError.value = readError(error, '云端语音接口测试失败')
+      if (!request.signal.aborted) apiTestError.value = readError(error, '云端语音接口测试失败')
     } finally {
-      apiTesting.value = false
+      if (testRequest.value === request) testRequest.value = undefined
+    }
+  }
+
+  let packRevision = 0
+  watch([packFolderPath, packTargetChar, runtimeResourceIdentity, () => resolveImportTarget().characterId], () => {
+    packRevision++
+    if (packPreview.value && !packPreview.value.applied) notice.value = ''
+    packPreview.value = null
+    packPrompts.value = []
+  }, { flush: 'sync' })
+
+  // One folder can contain several speakers. Keep a draft on a retry only
+  // while both the speaker and the exact reference recording still match.
+  function showPackPreview(result: VoicePackImportResult, applying: boolean) {
+    const entries = Object.entries(result.voices)
+    if (!entries.length) throw new Error('没有收到可识别的声线，请重新预览目录。')
+    const previous = new Map(packPrompts.value.map(row => [row.id, row]))
+    packPreview.value = result
+    packPrompts.value = entries.flatMap(([id, profile]) => {
+      const refAudioPath = profile?.refAudioPath
+      if (!refAudioPath?.trim() || profile?.promptText?.trim()) return []
+      const draft = previous.get(id)
+      return [draft?.refAudioPath === refAudioPath ? draft : { id, refAudioPath, text: '' }]
+    })
+    if (applying && [...previous.values()].some(row => row.text.trim() && result.voices[row.id]?.refAudioPath !== row.refAudioPath)) {
+      throw new Error('参考音频已变更，请核对新预览并重新填写对应台词。')
     }
   }
 
   async function pickPackFolder() {
     if (!desktop?.pickWorkspace) return
+    const revision = packRevision
     try {
       const picked = await desktop.pickWorkspace(packFolderPath.value || setupStatus.value?.workspacePath)
-      if (picked) {
+      if (picked && revision === packRevision) {
         packFolderPath.value = picked
         await scanOrApplyPack(false)
       }
@@ -361,7 +438,7 @@ export function useVoiceConfigPanel(options?: {
     }
   }
 
-  function resolveImportTarget() {
+  function resolveImportTarget(): { characterId?: string; displayName?: string; catalogId?: string } {
     const selected = packTargetChar.value
     if (selected === 'auto') return {}
     if (selected.startsWith('catalog:')) {
@@ -383,71 +460,75 @@ export function useVoiceConfigPanel(options?: {
   }
 
   async function scanOrApplyPack(apply: boolean) {
+    if (packBusy.value || saving.value || removingProfileId.value) return
+    const owner = runtimeResourceIdentity()
+    const engine = localEngine.value
+    const revision = packRevision
+    const stale = () => revision !== packRevision || owner !== runtimeResourceIdentity()
     const folderPath = packFolderPath.value.trim()
     if (!folderPath) {
       localError.value = '请先选择或输入语音包所在文件夹路径。'
       return
     }
+    let applied = false
     packBusy.value = true
     localError.value = ''
     notice.value = ''
     try {
-      const target = resolveImportTarget()
-      const result = await voiceApi.importPack({
-        folderPath,
-        ...target,
-        apply,
-      })
-      const promptOverride = packPromptOverride.value.trim()
-      if (promptOverride) {
-        for (const profile of Object.values(result.voices)) {
-          if (profile && !profile.promptText?.trim()) {
-            profile.promptText = promptOverride
-            profile.promptLang = profile.promptLang || 'ja'
-          }
+      const request = { folderPath, ...resolveImportTarget() }
+      const preview = packPreview.value
+      // Import merges fields. A missing transcript must not silently inherit
+      // text from a different recording, even for a direct (no preview) import.
+      if (!apply || !preview || Object.keys(preview.voices).some(id => setupStatus.value?.profiles[id]?.promptText)) {
+        const scan = await voiceApi.importPack({ ...request, apply: false })
+        if (stale()) return
+        showPackPreview(scan, apply)
+        if (!apply) {
+          notice.value = `已识别 ${scan.detectedFiles.length} 个语音文件，确认后点击「导入并启用」。`
+          return
         }
       }
-      packPreview.value = result
-      if (apply) {
-        if (status) status.ttsEngine.value = localEngine.value
-        standaloneEngine.value = localEngine.value
-        const existing = buildVoicesPayload()
-        if (existing) {
-          const merged: Record<string, VoiceProfileView | undefined> = { ...existing }
-          for (const [id, profile] of Object.entries(result.voices)) {
-            if (!profile) continue
-            merged[id] = { ...(existing[id] ?? {}), ...profile }
-          }
-          await controlApi.saveConfig({
-            ...(status ? {
-              sdHost: status.sdHost.value.trim(),
-              comfyHost: status.comfyHost.value.trim(),
-              ttsHost: status.ttsHost.value.trim(),
-            } : {}),
-            ttsEngine: localEngine.value,
-            voices: merged,
-          })
-        } else {
-          // importPack(apply=true) already saved the scanned voice profiles on the host;
-          // only switch the active engine without clobbering untouched voice entries.
-          await controlApi.saveConfig({ ttsEngine: localEngine.value })
-        }
-        await syncAfterVoiceMutation()
-        notice.value = `已导入声线并切换到「${ENGINE_LABELS[localEngine.value]}」，无需重启。`
-      } else {
-        const firstMissingPrompt = everyNonEmpty(Object.values(result.voices), profile => !profile?.promptText?.trim())
-        if (!firstMissingPrompt) packPromptOverride.value = ''
-        notice.value = `已识别 ${result.detectedFiles.length} 个语音文件，确认后点击「导入并启用」。`
+
+      const blank = packPrompts.value.filter(row => !row.text.trim())
+      if (blank.length) {
+        const { voices } = await controlApi.savedVoiceProfiles()
+        if (stale()) return
+        const conflict = blank.find(({ id, refAudioPath }) =>
+          voices[id]?.promptText?.trim() && voices[id]?.refAudioPath !== refAudioPath)
+        if (conflict) throw new Error(`请先为「${conflict.id}」的新参考音频补填台词，原声线未改动。`)
+      }
+
+      const result = await voiceApi.importPack({ ...request, apply: true })
+      if (stale()) return
+      if (!result.applied) throw new Error('语音包尚未确认导入，请刷新核对。')
+      applied = true
+      showPackPreview(result, true)
+      let voices: VoicePackImportResult['voices'] | undefined
+      for (const { id, refAudioPath, text } of packPrompts.value) {
+        if (!text.trim()) continue
+        voices ??= (await controlApi.savedVoiceProfiles()).voices
+        if (stale()) return
+        const saved = voices[id]
+        if (!saved || saved.refAudioPath !== refAudioPath) throw new Error('声线已变更，未补写台词，请刷新核对。')
+        voices[id] = { ...saved, promptText: text.trim(), promptLang: saved.promptLang || 'ja' }
+      }
+      await applyEngine(engine, undefined, { voices })
+      if (!stale() && notice.value && !setupError.value && !localError.value &&
+        packPrompts.value.some(row => !row.text.trim() && setupStatus.value?.profiles[row.id]?.configured === false)) {
+        notice.value += '部分参考音频仍缺台词，请补填后重新导入对应声线。'
       }
     } catch (error) {
-      localError.value = readError(error, apply ? '导入语音包失败' : '扫描语音包失败')
+      if (stale()) return
+      const message = readError(error, apply ? '导入语音包失败' : '扫描语音包失败')
+      localError.value = applied ? '声线已导入，未补写台词或切换引擎。' + message : message
+      if (applied) await syncAfterVoiceMutation()
     } finally {
       packBusy.value = false
     }
   }
 
   async function removeVoiceProfile(id: string) {
-    if (removingProfileId.value || saving.value) return
+    if (removingProfileId.value || saving.value || packBusy.value) return
     removingProfileId.value = id
     localError.value = ''
     notice.value = ''
@@ -477,16 +558,17 @@ export function useVoiceConfigPanel(options?: {
     }).catch(() => {})
   })
   onUnmounted(() => {
+    setupRead?.abort()
     cancelSystemSpeech()
-    revokeTestAudio()
+    clearApiTest()
   })
 
   return {
     status, actions, desktop, setupStatus, setupLoading, setupError, notice, localError, saving,
-    currentEngine, currentEngineLabel, activeModeGroup, localEngine, speechSupported, systemPreviewBusy,
+    currentEngine, currentEngineLabel, engineUnconfirmed, activeModeGroup, localEngine, speechSupported, systemPreviewBusy,
     apiBaseUrl, apiKey, showApiKey, clearApiKey, apiModel, apiVoiceNene, apiVoiceNatsume, apiDefaultVoice,
-    apiFormat, hasSavedApiKey, apiTesting, testAudioUrl,
-    packFolderPath, packTargetChar, packTargetGroups, packPromptOverride, packBusy, packPreview,
+    apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearApiTest,
+    packFolderPath, packTargetChar, packTargetGroups, packPrompts, packBusy, packPreview,
     profileEntries, removingProfileId,
     refreshSetup, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,
     pickPackFolder, scanOrApplyPack, removeVoiceProfile,

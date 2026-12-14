@@ -1,4 +1,4 @@
-import { profileLocalStorage as localStorage } from '@/platform/web/profileStorage'
+import { profileLocalStorage as localStorage, subscribeProfileKey, writeProfileLocal } from '@/platform/web/profileStorage'
 import { runtimeFetch } from '@/platform/runtimeUrl'
 import type { ChatMessage, ChatProvider } from '@/composables/chat/chatStorageState'
 import { CHAT_STORY_SUMMARY_KEY } from './storageKeys'
@@ -13,6 +13,15 @@ interface StorySummaryEntry {
 }
 
 const DEFAULT_AUTO_SUMMARY = true
+
+// Browser storage events only reach other documents. Notify this page too, without
+// faking a global storage event or duplicating the desktop profile subscription.
+const pageListeners = new Set<() => void>()
+export function subscribeStorySummary(changed: () => void) {
+  const stop = subscribeProfileKey(CHAT_STORY_SUMMARY_KEY, changed)
+  pageListeners.add(changed)
+  return () => { pageListeners.delete(changed); stop() }
+}
 
 interface StorySummaryStore {
   version: 1
@@ -50,10 +59,6 @@ function loadStore(): StorySummaryStore {
   }
 }
 
-function writeStore(store: StorySummaryStore): void {
-  localStorage.setItem(CHAT_STORY_SUMMARY_KEY, JSON.stringify(store))
-}
-
 export function getStorySummary(characterId: string, branchId: string): StorySummaryEntry {
   const store = loadStore()
   return store.byKey[keyOf(characterId, branchId)] || {
@@ -69,6 +74,12 @@ export function saveStorySummary(
   branchId: string,
   patch: Partial<StorySummaryEntry>,
 ): StorySummaryEntry {
+  return queueStorySummary(characterId, branchId, patch).entry
+}
+
+/** Keep synchronous branch bookkeeping, but let the UI await this exact write, not an optimistic cache read. */
+export function queueStorySummary(characterId: string, branchId: string, patch: Partial<StorySummaryEntry> | null) {
+  patch ??= { text: '', summarizedThroughMid: '', updatedAt: 0 }
   const store = loadStore()
   const key = keyOf(characterId, branchId)
   const prev = store.byKey[key] || {
@@ -98,17 +109,15 @@ export function saveStorySummary(
     updatedAt: patch.updatedAt !== undefined ? patch.updatedAt : Date.now(),
   }
   store.byKey[key] = next
-  writeStore(store)
-  return next
+  const receipt = writeProfileLocal(CHAT_STORY_SUMMARY_KEY, JSON.stringify(store))
+  if (receipt.state === 'confirmed' && pageListeners.size) {
+    queueMicrotask(() => { for (const listener of pageListeners) listener() })
+  }
+  return { entry: next, receipt }
 }
 
 export function clearStorySummary(characterId: string, branchId: string): void {
-  saveStorySummary(characterId, branchId, {
-    text: '',
-    summarizedThroughMid: '',
-    needsReconcile: undefined,
-    updatedAt: 0,
-  })
+  queueStorySummary(characterId, branchId, null)
 }
 
 export function cloneStorySummary(

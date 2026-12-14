@@ -57,15 +57,18 @@
               <span class="history-seed">Seed {{ item.seed ?? -1 }}</span>
             </div>
             <div class="history-footer" role="group" aria-label="历史操作">
-              <button class="btn btn-ghost btn-sm history-resume-btn" type="button" @click="$emit('resume', item)">
-                <ArchiveIcon name="spark" /><span>继续创作</span>
+              <button class="btn btn-ghost btn-sm history-resume-btn" type="button" :disabled="item.engine === 'qwen-image' && !canOpenQwen" @click="resume(item, true)">
+                <ArchiveIcon name="spark" /><span>{{ resumeLabel(item) }}</span>
               </button>
               <div class="history-tool-group">
                 <StudioTooltip anchor content="把这张图加入分镜短片待带入列表">
                   <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" aria-label="加入分镜" :disabled="transferBusy" :aria-busy="transferBusy" @click="$emit('to-shots', item)"><ArchiveIcon name="gallery" /></button>
                 </StudioTooltip>
-                <StudioTooltip content="复制配方">
+                <StudioTooltip v-if="item.engine !== 'qwen-image'" content="复制配方">
                   <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" aria-label="复制配方" @click="$emit('duplicate', item)"><ArchiveIcon name="copy" /></button>
+                </StudioTooltip>
+                <StudioTooltip v-else-if="item.image_id && originalTask(item)" anchor content="查看 Qwen 原任务">
+                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" aria-label="查看 Qwen 原任务" :disabled="!canOpenQwen" @click="resume(item)"><ArchiveIcon name="queue" /></button>
                 </StudioTooltip>
                 <StudioTooltip content="删除历史">
                   <button class="btn btn-quiet btn-icon btn-sm history-tool-btn history-delete-btn" type="button" aria-label="删除历史" @click="$emit('delete', item)"><ArchiveIcon name="trash" /></button>
@@ -76,7 +79,7 @@
         </article>
       </div>
       <SavedArtworkPreview v-if="previewItem && active" :item="previewItem" :items="items" :source="previewSource" :source-for="previewImageSource" :thumbnail="item => thumbs.get(String(item.id)) || ''" :request="previewRequest"
-        :request-covers="requestCovers" @close="previewItem = null" @resume="$emit('resume', $event)" />
+        :request-covers="requestCovers" @close="previewItem = null" @resume="resume" />
     </ArtworkHistoryThumbnails>
   </section>
 </template>
@@ -87,7 +90,9 @@ import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import { computed, defineAsyncComponent, nextTick, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import { useIntersectionObserver } from '@vueuse/core'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { artworkContinueTarget } from '@/utils/artworkNavigation'
+import { useToast } from '@/composables/useToast'
 const SavedArtworkPreview = defineAsyncComponent(() => import('@/components/gallery/SavedArtworkPreview.vue'))
 import ArtworkHistoryThumbnails from '@/components/gallery/ArtworkHistoryThumbnails.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -99,8 +104,12 @@ import { useSceneStore } from '@/stores/sceneStore'
 
 const sceneStore = useSceneStore()
 
-const props = defineProps<{ history: ArtworkRecord[]; active: boolean; transferBusy: boolean; loading: boolean; error: string }>()
-defineEmits<{
+const props = defineProps<{
+  history: ArtworkRecord[]; active: boolean; transferBusy: boolean; loading: boolean; error: string
+  canOpenEditor: boolean
+  openQwen: (kind: 'artwork' | 'job', id: string) => Promise<boolean>
+}>()
+const emit = defineEmits<{
   retry: []
   resume: [entry: ArtworkRecord]
   duplicate: [entry: ArtworkRecord]
@@ -108,6 +117,36 @@ defineEmits<{
   'to-shots': [entry: ArtworkRecord]
   'to-shots-batch': [entries: ArtworkRecord[]]
 }>()
+
+const route = useRoute(), router = useRouter(), toast = useToast()
+const openingQwen = ref(false)
+const canOpenQwen = computed(() => props.active && props.canOpenEditor && !openingQwen.value
+  && route.path === '/prompt-builder' && !route.query.editor && !route.query.job && !route.query.artwork && !route.query.preparedModel)
+
+function originalTask(item: ArtworkRecord) {
+  return typeof item.taskId === 'string' && item.taskId.trim() ? item.taskId : ''
+}
+function resumeLabel(item: ArtworkRecord) {
+  if (item.engine !== 'qwen-image') return '继续创作'
+  return item.image_id ? '用 Qwen 编辑' : artworkContinueTarget(item).label
+}
+async function resume(item: ArtworkRecord, editImage = false) {
+  if (item.engine !== 'qwen-image') { emit('resume', item); return }
+  if (openingQwen.value) return
+  if (!canOpenQwen.value) { toast.show('请先完成当前操作，再打开 Qwen 作品', 'warning'); return }
+  openingQwen.value = true
+  try {
+    const job = originalTask(item)
+    // The editor resolves the original media from the artwork ID, not the task ID.
+    if (item.image_id && (editImage || !job)) {
+      if (await props.openQwen('artwork', String(item.id))) return
+    } else if (job) {
+      if (await props.openQwen('job', job)) return
+    } else if (!await router.push(artworkContinueTarget(item).to)) return
+  } catch { /* A failed navigation is reported below, just like an aborted one. */ }
+  finally { openingQwen.value = false }
+  toast.show('作品尚未打开，请重试', 'warning')
+}
 
 const selectedSet = ref(new Set<string | number>())
 watch(() => props.history, history => {

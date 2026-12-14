@@ -1,6 +1,9 @@
 :root[data-theme-style='terraria'] {
+  /* The wash is a solid tint. Repeat a single pixel instead of rasterizing
+     a new page-sized gradient for every texture as the route changes. */
+  --terraria-tile-size:1px 1px,256px 256px;
   --surface-popover-image: var(--terraria-paper);
-  --surface-popover-size: auto, 256px 256px;
+  --surface-popover-size: var(--terraria-tile-size);
   --frame-popover-radius: 0px;
   --border-popover: 3px solid var(--terraria-soil);
   --elevation-popover: inset 0 0 0 1px var(--terraria-edge), 2px 2px 0 var(--terraria-outline);
@@ -39,20 +42,20 @@
 }
 :root[data-theme-style='terraria'] .page-root > .page-main {
   border:6px solid var(--terraria-soil); border-image:url('../illustrations/terraria-wood-tile.webp') 16 / 6px / 0 repeat;
-  outline:2px solid var(--terraria-outline); background-color:var(--bg-surface); background-image:var(--terraria-paper); background-size:auto,256px 256px;
+  outline:2px solid var(--terraria-outline); background-color:var(--bg-surface); background-image:var(--terraria-paper); background-size:var(--terraria-tile-size);
   box-shadow:var(--shadow-md);
 }
-:root[data-theme-style='terraria'] .page-root > .site-footer { background-color:var(--bg-surface); background-image:var(--terraria-paper); background-size:auto,256px 256px; border:2px solid var(--terraria-soil); }
+:root[data-theme-style='terraria'] .page-root > .site-footer { background-color:var(--bg-surface); background-image:var(--terraria-paper); background-size:var(--terraria-tile-size); border:2px solid var(--terraria-soil); }
 :root[data-theme-style='terraria'] body :is(.nav,.control-rail,.companion-chat-titlebar,.companion-toolbar,.companion-desktop-float) {
   --text-primary:var(--terraria-on-wood); --text-secondary:var(--terraria-on-wood); --text-muted:var(--terraria-on-wood);
   --focus-color:var(--terraria-on-wood); --focus-shadow:inset 0 -2px 0 var(--focus-color);
-  color:var(--terraria-on-wood); background:var(--terraria-wood); background-size:auto,256px 256px;
+  color:var(--terraria-on-wood); background:var(--terraria-wood); background-size:var(--terraria-tile-size);
   border:3px solid var(--terraria-outline); box-shadow:inset 0 0 0 2px var(--terraria-soil),var(--shadow-sm);
 }
 /* This texture is fully opaque. Keep the low-transparency fallback from replacing wood with pale paper. */
-:root[data-theme-style='terraria'] body :is(.page-root > .nav,.control-page .nav,.control-rail,.companion-chat-titlebar,.companion-toolbar,.companion-desktop-float) { background:var(--terraria-wood) !important; background-size:auto,256px 256px !important; }
+:root[data-theme-style='terraria'] body :is(.page-root > .nav,.control-page .nav,.control-rail,.companion-chat-titlebar,.companion-toolbar,.companion-desktop-float) { background:var(--terraria-wood) !important; background-size:var(--terraria-tile-size) !important; }
 :root[data-theme-style='terraria'] .nav { --accent:var(--terraria-on-wood); --accent-soft:var(--terraria-grass); }
-:root[data-theme-style='terraria'] .nav :is(.nav-menu-toggle,.nav-links) { background:var(--terraria-wood); background-size:auto,256px 256px; }
+:root[data-theme-style='terraria'] .nav :is(.nav-menu-toggle,.nav-links) { background:var(--terraria-wood); background-size:var(--terraria-tile-size); }
 :root[data-theme-style='terraria'] .nav .nav-menu-toggle { border:2px solid var(--terraria-soil); }
 :root[data-theme-style='terraria'] .nav :is(a,button,.nav-brand-note) { color:var(--terraria-on-wood); }
 :root[data-theme-style='terraria'] .nav .nav-links > a:not(.active) { background:transparent; border-color:var(--terraria-soil); }
@@ -83,7 +86,7 @@
 :root[data-theme-style='terraria'] body :is(.nav,.control-rail,.companion-chat-titlebar,.companion-toolbar,.companion-desktop-float) kbd { color:var(--terraria-paper-text-primary); }
 :root[data-theme-style='terraria'] body :is(.guide-steps a,.inspiration-deck-card,.conversation-card,.card-info,.album-card,.appearance-dialog,.modal-card,.confirm-panel,.nav-more-menu,.chat-more-menu,.task-center,.studio-select-content,.status-tile,.model-card,.scenario-card) {
   border:3px solid var(--terraria-soil); border-radius:0;
-  background-color:var(--bg-surface); background-image:var(--terraria-paper); background-size:auto,256px 256px;
+  background-color:var(--bg-surface); background-image:var(--terraria-paper); background-size:var(--terraria-tile-size);
   box-shadow:inset 0 0 0 1px var(--terraria-edge),2px 2px 0 var(--terraria-outline);
 }
 :root[data-theme-style='terraria'] body :is(.btn,.app-theme-toggle,.sound-toggle,.appearance-close,.appearance-style-choices button) {
@@ -110,7 +113,7 @@
   border-image:url('../illustrations/terraria-wood-tile.webp') 16 / 4px / 0 repeat;
   background-color:var(--bg-surface);
   background-image:var(--terraria-paper);
-  background-size:auto,256px 256px;
+  background-size:var(--terraria-tile-size);
   box-shadow:var(--shadow-md);
 }
 :root[data-theme-style='terraria'] body .inspiration-deck-card { border-top:4px solid var(--terraria-grass); }
@@ -121,7 +124,7 @@
 :root[data-theme-style='terraria'] body .notfound-art-frame { width:min(320px,80%); height:min(280px,44vh); }
 :root[data-theme-style='terraria'] .appearance-style-preview.terraria { background:url('../illustrations/terraria-forest.webp') center / cover; image-rendering:pixelated; }
 :root[data-theme-style='terraria'] .appearance-style-preview.terraria i { visibility:hidden; }
-:root[data-theme-style='terraria'] body .control-page { background-color:var(--bg-surface); background-image:var(--terraria-paper); background-size:auto,256px 256px; }
+:root[data-theme-style='terraria'] body .control-page { background-color:var(--bg-surface); background-image:var(--terraria-paper); background-size:var(--terraria-tile-size); }
 :root[data-theme-style='terraria'] body .control-layout { border:6px solid var(--terraria-soil); border-image:url('../illustrations/terraria-wood-tile.webp') 16 / 6px / 0 repeat; }
 :root[data-theme-style='terraria'] body .companion-redesign .companion-conversation { background:var(--terraria-paper); border:2px solid var(--terraria-soil); }
 :root[data-theme-style='terraria'].companion-desktop body { background:transparent; background-image:none; }
@@ -165,26 +168,26 @@
   :root[data-theme-style='terraria'] .page-root > .nav .nav-links > :is(a,.nav-more) { flex:none; }
   :root[data-theme-style='terraria'] .page-root > .nav .nav-links > a { min-height:38px; padding:6px 8px; }
 }
-/* Keep decoration around the drawing workspace, rather than spending its
-   working height twice on the canopy and the viewport-sized three-column page. */
+/* Reserve the desk's geometry as soon as the route shell mounts. Its lazy
+   panel and the final canvas must not change the height of the canopy. */
+:root[data-theme-style='terraria'] .drawing-workspace-panel > .async-panel-content {
+  /* The route already owns the entrance, including cached returns. */
+  transition:none; translate:none;
+}
 @media (min-width:1024px) {
-  :root[data-theme-style='terraria'] .page-root:has(.pb) { padding-top:var(--app-navigation-height); padding-bottom:16px; }
-  :root[data-theme-style='terraria'] .page-root:has(.pb)::before { height:var(--app-navigation-height); background-size:auto 72px; }
-  :root[data-theme-style='terraria'] .page-root:has(.pb)::after { display:none; }
-  :root[data-theme-style='terraria'] .page-root > .page-main > .pb {
-    --drawing-viewport-height:calc(100dvh - var(--desktop-chrome-height,0px) - var(--app-navigation-height) - 12px);
-    max-width:none; width:100%;
+  :root[data-theme-style='terraria'] .page-root:has(> .page-main > .drawing-workspace) {
+    --pixel-desk-top:max(12px,var(--app-navigation-height));
+    /* Two 6px timber edges and a 12px bottom margin. The drawing layout
+       subtracts the horizontal navigation height separately. */
+    --pixel-desk-height:calc(100dvh - var(--desktop-chrome-height,0px) - var(--pixel-desk-top) - 24px);
+    padding-top:var(--pixel-desk-top); padding-bottom:16px;
+    &::before { height:var(--pixel-desk-top); background-size:auto 72px; }
+    &::after { display:none; }
+    & .drawing-workspace-panel { min-block-size:calc(var(--pixel-desk-height) - var(--app-navigation-visible-height)); }
+    & .drawing-workspace .pb { --drawing-viewport-height:var(--pixel-desk-height); }
   }
-}
-@media (min-width:1440px) {
-  :root[data-theme-style='terraria'] .page-root:has(.pb) { padding-top:12px; }
-  :root[data-theme-style='terraria'] .page-root:has(.pb)::before { height:12px; }
-  :root[data-theme-style='terraria'] .page-root > .page-main > .pb { --drawing-viewport-height:calc(100dvh - var(--desktop-chrome-height,0px) - 24px); }
-}
-@media (min-width:1024px) {
-  :root[data-theme-style='terraria'] .page-root:has(.pb.focus-mode) { --app-navigation-height:0px; padding:12px 12px 16px; }
-  :root[data-theme-style='terraria'] .page-root:has(.pb.focus-mode)::before { left:12px; right:12px; height:12px; }
-  :root[data-theme-style='terraria'] .page-root > .page-main > .pb.focus-mode { --drawing-viewport-height:calc(100dvh - var(--desktop-chrome-height,0px) - 24px); }
+  :root[data-theme-style='terraria'] .page-root:has(.pb.focus-mode) { --app-navigation-height:0px; padding-inline:12px; }
+  :root[data-theme-style='terraria'] .page-root:has(.pb.focus-mode)::before { left:12px; right:12px; }
 }
 /* OS high-contrast colors remain authoritative. The native pet stays transparent. */
 @media (forced-colors:active) {
@@ -223,10 +226,6 @@
   65% { opacity:1; transform:translateY(-2px) scale(1.015); }
   100% { opacity:1; transform:none; }
 }
-@keyframes terraria-hero-drop {
-  0% { opacity:0; transform:translateY(14px); }
-  100% { opacity:1; transform:none; }
-}
 @keyframes terraria-icon-hop {
   0% { transform:translateY(0); }
   50% { transform:translateY(-4px); }
@@ -237,9 +236,8 @@
   100% { opacity:1; transform:none; }
 }
 :root[data-theme-style='terraria'][data-reduced-motion='false'] {
-  /* Hero, pixel camp & RPG panel arrivals */
-  & .home-hero { animation:terraria-hero-drop .3s var(--pixel-step) backwards; }
-  & .pixel-camp { animation:terraria-hero-drop .32s var(--pixel-step) 60ms backwards; }
+  /* Navigation owns the hero entrance. Reserve stepped timing for sprites,
+     never hide the cover or camp again when their cached view returns. */
   & .camp-speech-bubble { animation:terraria-pop-in .22s var(--pixel-step) both; }
   & .atelier-entries > *,
   & .tools-grid > *,

@@ -309,35 +309,41 @@ impl ControlService {
                 )
             })?;
         let version = unified.version;
+        if body.plan_id != plan_id(&self.config.ai_workspace_root, &self.config.app_root) {
+            return Err(ApiError::new(409, "WORKSPACE_CHANGED", "运行库清单已变化，请重新检查"));
+        }
 
         // Shared CUDA runtime must be ready before activating the engine.
         self.ensure_shared_cuda_installed(operation, cancel).await?;
         stopped(cancel)?;
 
-        let archive_name = engine.archive_filename(arch, &version);
-        let cache = self
-            .config
-            .ai_workspace_root
-            .join("inference/.downloads")
-            .join(format!("{}-{arch}", engine.id()));
-        plan::safe_directory(&cache)?;
-        let spec = Artifact::plain(
-            archive_name.clone(),
-            engine.download_url(arch, &version),
-            variant.archive_bytes,
-            variant.archive_sha256.clone(),
-        );
+        let bundled = (engine == RunnerEngine::VoxCpm2)
+            .then(|| native_runners::bundled_voice_archive(&self.config.app_root, &version, &variant))
+            .flatten();
         self.native_stage(operation, 1);
-        self.native_progress(
-            operation,
-            json!({
-                "stage":"downloading",
-                "phase":"downloading",
+        let archive_path = if let Some(path) = bundled {
+            self.native_progress(operation, json!({
+                "stage":"validating","phase":"validating","message":"正在核验随包 VoxCPM2 执行器…"
+            }));
+            path
+        } else {
+            let archive_name = engine.archive_filename(arch, &version);
+            let cache = self.config.ai_workspace_root.join("inference/.downloads")
+                .join(format!("{}-{arch}", engine.id()));
+            plan::safe_directory(&cache)?;
+            let spec = Artifact::plain(
+                archive_name.clone(),
+                engine.download_url(arch, &version),
+                variant.archive_bytes,
+                variant.archive_sha256.clone(),
+            );
+            self.native_progress(operation, json!({
+                "stage":"downloading","phase":"downloading",
                 "message":format!("正在下载 {}（{arch} · v{version}）…", engine.label()),
-            }),
-        );
-        self.download_native_files(&cache, &[spec], operation, cancel)
-            .await?;
+            }));
+            self.download_native_files(&cache, &[spec], operation, cancel).await?;
+            cache.join(archive_name)
+        };
         stopped(cancel)?;
 
         self.native_stage(operation, 2);
@@ -349,11 +355,11 @@ impl ControlService {
                 "message":format!("正在校验并原子切换 {}…", engine.label()),
             }),
         );
-        let archive_path = cache.join(&archive_name);
         let engine_root = native_runners::engine_runners_root(
             &self.config.ai_workspace_root.join("inference/models"),
             engine,
         );
+        plan::safe_directory(&native_runners::variant_dir(&engine_root, arch, &variant.sha256))?;
         let cancel_install = cancel.clone();
         let version_owned = version.clone();
         let exe_path = tokio::task::spawn_blocking(move || {

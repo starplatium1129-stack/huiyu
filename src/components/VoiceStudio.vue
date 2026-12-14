@@ -19,7 +19,7 @@
       <DeferredPanel :active="!collapsed">
         <div class="voice-controls">
           <label class="voice-field">角色
-            <StudioSelect v-model="voiceChar" label="角色" :options="voiceCharOptions" />
+            <StudioSelect :model-value="voiceChar" label="角色" placeholder="自动匹配声线" :options="voiceCharOptions" @update:model-value="selectVoice" />
           </label>
           <label class="voice-field">情绪
             <StudioSelect v-model="voiceEmotion" label="情绪" :options="VOICE_EMOTIONS.map(e => ({ value: e.id, label: e.label }))" />
@@ -59,22 +59,22 @@
             {{ operationKind === 'generate' ? '生成中…' : '生成配音' }}
           </button>
           <button v-if="voiceBusy" class="btn btn-ghost" type="button" @click="cancelVoice">取消</button>
-          <button v-if="!voiceOnline" class="btn btn-ghost" type="button" :disabled="voiceBusy" @click="refreshVoiceStatus">刷新状态</button>
+          <button class="btn btn-ghost" type="button" :disabled="voiceBusy" @click="refreshVoiceStatus">刷新状态</button>
         </div>
-        <div class="voice-status" role="status">{{ voiceStatus }}</div>
+        <div class="voice-status" role="status">{{ voiceStatus || voiceAvailability }}</div>
         <RouterLink v-if="!voiceOnline || voiceEngineId === 'system' || voiceEngineId === 'off'" class="btn btn-quiet btn-sm voice-recovery" to="/control?section=control-voice"><ArchiveIcon name="gear" />{{ voiceOnline && voiceEngineId === 'system' ? '切换 AI 语音配置' : '前往语音配置' }}</RouterLink>
         <StudioMediaPlayer v-if="voiceAudioUrl" ref="voicePlayer" @play="stopOwnedSpeech" class="voice-audio" kind="audio" :src="resolveRuntimeUrl(voiceAudioUrl)" label="AI 声线试听" :transcript="voiceAudioTranscript" />
-        <a v-if="voiceAudioUrl" class="btn btn-ghost voice-download" :href="voiceAudioUrl" :download="voiceDownloadName">下载 WAV</a>
+        <a v-if="voiceAudioUrl" class="btn btn-ghost voice-download" :href="voiceAudioUrl" :download="voiceDownload.name">{{ voiceDownload.label }}</a>
       </DeferredPanel>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
+import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
-import { computed, onMounted, onUnmounted, onActivated, onDeactivated, nextTick, ref, useId, watch } from 'vue'
+import { computed, onMounted, onUnmounted, onActivated, onDeactivated, nextTick, ref, shallowRef, useId, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
@@ -82,7 +82,7 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import DeferredPanel from '@/components/director/DeferredPanel.vue'
-import type { TtsEngine } from '@/types/api'
+import type { TtsStatus } from '@/types/api'
 import { useToast } from '@/composables/useToast'
 import { voiceApi, type VoiceSynthesisPayload } from '@/api/voiceApi'
 import { buildChatTranslateRequest } from '@/utils/chatTranslateRequest'
@@ -108,41 +108,50 @@ const COLLAPSED_KEY = 'aics-voice-studio-collapsed'
 const storedCollapsed = localStorage.getItem(COLLAPSED_KEY)
 const collapsed = ref(storedCollapsed === null ? true : storedCollapsed === '1')
 watch(collapsed, value => localStorage.setItem(COLLAPSED_KEY, value ? '1' : '0'), { immediate: true })
-const availableVoices = ref<Record<string, boolean>>({ nene: false, natsume: false })
-const voiceLabels = ref<Record<string, string>>({ nene: '宁宁', natsume: '夏目' })
-const voiceCatalogMap = ref<Record<string, string>>({})
-function resolveInitialVoice(raw: string): string {
-  const key = raw.trim()
-  if (!key) return 'nene'
-  if (voiceCatalogMap.value[key]) return voiceCatalogMap.value[key]
-  if (Object.hasOwn(availableVoices.value, key)) return key
-  const prefixMatches = Object.keys(availableVoices.value).filter(id => key.startsWith(`${id}_`))
+// One status response describes every voice. A provisional default is not a manual selection.
+const voiceCatalog = shallowRef<TtsStatus>()
+const statusFailed = ref(false)
+const selectedVoice = ref('')
+const voiceChar = computed(() => {
+  if (selectedVoice.value) return selectedVoice.value
+  // Leave the select uncommitted while loading, so choosing even the default is explicit.
+  if (!voiceCatalog.value) return ''
+  const key = props.initialVoice.trim()
+  const { voices, voiceCatalogMap } = voiceCatalog.value
+  const mapped = voiceCatalogMap?.[key]
+  if (mapped && Object.hasOwn(voices, mapped)) return mapped
+  if (Object.hasOwn(voices, key)) return key
+  const prefixMatches = Object.keys(voices).filter(id => key.startsWith(`${id}_`))
   if (prefixMatches.length === 1) return prefixMatches[0]
   return key === 'natsume' ? 'natsume' : 'nene'
-}
+})
 const voiceCharOptions = computed(() => {
-  const ids = new Set(['nene', 'natsume', ...Object.keys(availableVoices.value)])
-  return Array.from(ids).map(id => ({
+  const catalog = voiceCatalog.value
+  const ids = new Set(['nene', 'natsume', ...Object.keys(catalog?.voices ?? {})])
+  const options = Array.from(ids).map(id => ({
     value: id,
-    label: voiceLabels.value[id] || (id === 'nene' ? '宁宁' : id === 'natsume' ? '夏目' : id),
+    label: catalog?.voiceLabels?.[id] || (id === 'nene' ? '宁宁' : id === 'natsume' ? '夏目' : id),
   }))
+  // A removed selection must not silently redirect the next request to a different character.
+  if (voiceChar.value && !ids.has(voiceChar.value)) options.push({ value: voiceChar.value, label: `${voiceChar.value}（未配置）` })
+  return options
 })
 const voiceLangOptions = [{ value: 'ja', label: '日语' }, { value: 'zh', label: '中文' }] as const
 const voiceSpeedOptions = [{ value: 0.85, label: '0.85×' }, { value: 1, label: '1.0×' }, { value: 1.15, label: '1.15×' }] as const
-const voiceChar = ref<string>(resolveInitialVoice(props.initialVoice))
 const voiceLang = ref<'ja' | 'zh'>('ja')
 const voiceCaption = ref('')
 const lastSuggestedCaption = ref('')
 const voiceScript = ref('')
-const voiceStatus = ref('选择角色并写下中文字幕后，可翻译或直接生成声线。')
+const voiceStatus = ref('')
 const operationKind = ref<'translate' | 'generate' | null>(null)
 const voiceBusy = computed(() => operationKind.value !== null)
 const translateButton = ref<HTMLButtonElement | null>(null)
 const generateButton = ref<HTMLButtonElement | null>(null)
-const voiceOnline = ref(false)
-const voiceLoaded = ref(false)
-const voiceConfigured = ref(false)
-const voiceEngineId = ref<TtsEngine | undefined>(undefined)
+const voiceService = computed(() => statusFailed.value ? undefined : voiceCatalog.value)
+const voiceOnline = computed(() => voiceService.value?.online || voiceService.value?.available === true)
+const voiceLoaded = computed(() => voiceService.value?.online)
+const voiceConfigured = computed(() => voiceService.value?.voices[voiceChar.value])
+const voiceEngineId = computed(() => voiceService.value?.engineId)
 const voiceAudioUrl = ref('')
 const voiceAudioTranscript = ref('')
 let voiceObjectUrl = ''
@@ -157,6 +166,7 @@ function stopOwnedSpeech() {
   if (!utterance) return
   utterance.onstart = null; utterance.onend = null; utterance.onerror = null
   window.speechSynthesis?.cancel()
+  voiceStatus.value = '系统试听已停止。'
 }
 function cancelOperation(message: string) {
   operationRevision++
@@ -201,6 +211,8 @@ const voiceStateKind = computed(() => {
 })
 const voiceStateLabel = computed(() => {
   if (voiceBusy.value) return operationKind.value === 'translate' ? '翻译中' : '生成中'
+  if (statusFailed.value) return '语音状态未知'
+  if (!voiceCatalog.value) return '声线待确认'
   if (voiceEngineId.value === 'off') return '语音已关闭'
   if (voiceEngineId.value === 'system') return '系统朗读就绪'
   if (voiceEngineId.value === 'openai-tts') return voiceOnline.value ? '云端语音就绪' : '云端语音未配置'
@@ -208,53 +220,41 @@ const voiceStateLabel = computed(() => {
   if (voiceOnline.value) return '声线未配置'
   return '语音未启动'
 })
-const voiceDownloadName = ref('')
+const voiceDownload = ref({ name: '', label: '' })
 
 function errorMessage(error: unknown, fallback: string) {
   if (error instanceof Error && error.message) return error.message
   return String(error ?? '').trim() || fallback
 }
 
+const voiceAvailability = computed(() => {
+  const data = voiceService.value
+  if (statusFailed.value) return '无法读取语音状态。'
+  if (!data) return '选择角色并写下中文字幕后，可翻译或直接生成声线。'
+  if (data.engineId === 'system') return '当前使用系统朗读；可点击「系统试听」，或前往「语音配置」接入云端/本地角色声线。'
+  if (data.engineId === 'off') return '语音已关闭；可点击「前往语音配置」启用系统朗读或 AI 语音。'
+  if (data.engineId === 'openai-tts') {
+    return data.online ? '云端语音接口已配置；可直接输入台词点击生成配音。' : '尚未填写云端语音接口，请先到「语音配置」设置。'
+  }
+  if (!voiceOnline.value) return '本地语音未启动；可在「语音配置」切换系统朗读或导入本地语音包。'
+  if (!voiceConfigured.value) return '当前角色声线尚未配置，请到「语音配置」导入声线。'
+  return data.online ? `${data.engine || '语音服务'} 已连接；可翻译或生成角色声线。` : '角色声线将在使用时加载。'
+})
+
 async function refreshVoiceStatus() {
   if (!viewActive) return
-  const controller = lifecycle, operation = operationRevision, callOptions = { signal: controller.signal }
+  const controller = lifecycle, operation = operationRevision
   const request = ++statusRequest
   try {
-    const data = await voiceApi.getStatus(callOptions)
+    const data = await voiceApi.getStatus({ signal: controller.signal })
     if (!viewActive || controller.signal.aborted || request !== statusRequest) return
-    availableVoices.value = data.voices
-    if (data.voiceLabels) voiceLabels.value = { nene: '宁宁', natsume: '夏目', ...data.voiceLabels }
-    if (data.voiceCatalogMap) voiceCatalogMap.value = data.voiceCatalogMap
-    const mapped = resolveInitialVoice(props.initialVoice)
-    if (!Object.hasOwn(data.voices, voiceChar.value) && Object.hasOwn(data.voices, mapped)) {
-      voiceChar.value = mapped
-    }
-    voiceEngineId.value = data.engineId
-    voiceOnline.value = data.online || data.available === true
-    voiceLoaded.value = data.online
-    voiceConfigured.value = Boolean(data.voices[voiceChar.value])
-    if (voiceBusy.value || ownedSpeech || operation !== operationRevision) return
-    if (data.engineId === 'system') {
-      voiceStatus.value = '当前使用系统朗读；可点击「系统试听」，或前往「语音配置」接入云端/本地角色声线。'
-    } else if (data.engineId === 'off') {
-      voiceStatus.value = '语音已关闭；可点击「前往语音配置」启用系统朗读或 AI 语音。'
-    } else if (data.engineId === 'openai-tts') {
-      voiceStatus.value = data.online ? '云端语音接口已配置；可直接输入台词点击生成配音。' : '尚未填写云端语音接口，请先到「语音配置」设置。'
-    } else if (voiceOnline.value && voiceConfigured.value) {
-      voiceStatus.value = data.online ? `${data.engine || '语音服务'} 已连接；可翻译或生成角色声线。` : '角色声线将在使用时加载。'
-    } else if (voiceOnline.value) {
-      voiceStatus.value = '当前角色声线尚未配置，请到「语音配置」导入声线。'
-    } else {
-      voiceStatus.value = '本地语音未启动；可在「语音配置」切换系统朗读或导入本地语音包。'
-    }
+    voiceCatalog.value = data
+    statusFailed.value = false
   } catch {
-    if (!viewActive || controller.signal.aborted || request !== statusRequest || voiceBusy.value || ownedSpeech || operation !== operationRevision) return
-    voiceEngineId.value = undefined
-    voiceOnline.value = false
-    voiceLoaded.value = false
-    voiceConfigured.value = false
-    voiceStatus.value = '无法读取语音状态。'
+    if (!viewActive || controller.signal.aborted || request !== statusRequest) return
+    statusFailed.value = true
   }
+  if (!voiceBusy.value && !ownedSpeech && operation === operationRevision) voiceStatus.value = ''
 }
 
 function clearVoiceAudio() {
@@ -294,8 +294,8 @@ function previewVoice() {
   voicePlayer.value?.pause()
   const utterance = new SpeechSynthesisUtterance(voicePlayText.value)
   utterance.lang = voiceLang.value === 'ja' ? 'ja-JP' : 'zh-CN'
-  utterance.rate = 1
-  utterance.pitch = voiceChar.value === 'nene' ? 1.08 : 0.95
+  utterance.rate = voiceSpeed.value
+  utterance.pitch = (voiceChar.value || props.initialVoice) === 'nene' ? 1.08 : 0.95
   ownedSpeech = utterance
   const owns = () => current() && ownedSpeech === utterance
   utterance.onstart = () => { if (owns()) voiceStatus.value = '正在用本机系统声音试听（仅检查语速与文本）' }
@@ -311,27 +311,29 @@ async function generateVoice() {
   if (!text) { toast.warning('请先准备配音文本'); return }
   const { callOptions, current, finish } = beginOperation('generate')
   voiceStatus.value = '正在生成 AI 角色声线…'
-  const payload: VoiceSynthesisPayload = {
-    voice: voiceChar.value, text, language: voiceLang.value, emotion: voiceEmotion.value,
-    // 平静使用当前角色主参考音频；不静默替换为温柔声线。
-    referenceEmotion: voiceEmotion.value, consistency: 'locked', speed: voiceSpeed.value,
-  }
+  const expectedVoice = voiceChar.value
+  let statusChecked = false
   try {
     const status = await voiceApi.getStatus(callOptions)
     if (!current()) return
-    voiceEngineId.value = status.engineId
-    voiceOnline.value = status.online || status.available === true
-    voiceLoaded.value = status.online
-    voiceConfigured.value = Boolean(status.voices[payload.voice])
+    statusChecked = true
+    voiceCatalog.value = status
+    statusFailed.value = false
     if (status.engineId === 'off') throw new Error('语音朗读已关闭，请先在控制室「语音配置」选择语音引擎。')
     if (status.engineId === 'system') {
       finish()
       previewVoice()
       return
     }
+    if (expectedVoice && expectedVoice !== voiceChar.value) throw new Error('角色声线配置已变化，请核对声线后重新生成。')
+    const payload: VoiceSynthesisPayload = {
+      voice: voiceChar.value, text, language: voiceLang.value, emotion: voiceEmotion.value,
+      // 平静使用当前角色主参考音频；不静默替换为温柔声线。
+      referenceEmotion: voiceEmotion.value, consistency: 'locked', speed: voiceSpeed.value,
+    }
     if (!status.voices[payload.voice]) throw new Error('当前角色还没配置声线，请到控制室「语音配置」完成设置。')
     // 台词已就绪。直接合成可命中音频缓存，也不会为已有日语台词启动翻译。
-    const { blob, queueWaitMs } = await voiceApi.synthesize(payload, callOptions)
+    const { blob, extension, queueWaitMs } = await voiceApi.synthesize(payload, callOptions)
     if (!current()) return
     const nextUrl = URL.createObjectURL(blob)
     voicePlayer.value?.pause()
@@ -339,24 +341,52 @@ async function generateVoice() {
     voiceObjectUrl = nextUrl
     voiceAudioUrl.value = voiceObjectUrl
     voiceAudioTranscript.value = text
-    const ext = blob.type.includes('mpeg') ? 'mp3' : blob.type.includes('ogg') ? 'opus' : blob.type.includes('aac') ? 'aac' : 'wav'
-    voiceDownloadName.value = `aics_voice_${payload.voice}_${payload.language}_${Date.now()}.${ext}`
-    voiceStatus.value = 'AI 声线已生成，可试听或下载音频。' + (queueWaitMs > 0 ? `（排队 ${Math.round(queueWaitMs / 100) / 10}s）` : '')
-    toast.success('配音已生成')
+    voiceDownload.value = {
+      name: `aics_voice_${payload.voice}_${payload.language}_${Date.now()}.${extension}`,
+      label: extension === 'bin' ? '下载原文件' : `下载 ${extension.toUpperCase()}`,
+    }
+    voiceStatus.value = extension === 'bin' ? '未识别配音格式，可下载原文件。' : 'AI 声线已生成，可试听或下载音频。'
+    if (queueWaitMs > 0) voiceStatus.value += `（排队 ${Math.round(queueWaitMs / 100) / 10}s）`
+    if (extension === 'bin') toast.show('已收到配音文件，格式未知')
+    else toast.success('配音已生成')
   } catch (error) {
     if (!current()) return
+    if (!statusChecked) statusFailed.value = true
     voiceStatus.value = errorMessage(error, '语音生成失败')
+    if (voiceAudioUrl.value) voiceStatus.value += '（下方保留的是上一次的配音。）'
     toast.error(voiceStatus.value)
   } finally { finish() }
 }
 
-// Synchronous invalidation also covers edits changed back before a response arrives.
-watch([voiceCaption, voiceScript, voiceChar, voiceLang, voiceEmotion, voiceSpeed], () => {
+// Invalidate on user intent, not when the first catalog resolves a provisional default.
+function invalidateInput() {
   if (voiceBusy.value) cancelOperation('配音内容或设置已修改，已取消本页请求；后台处理可能仍在继续。')
   stopOwnedSpeech()
+}
+function selectVoice(value: string | number) {
+  selectedVoice.value = String(value)
+  voiceStatus.value = ''
+  invalidateInput()
+  voicePlayer.value?.pause()
+}
+watch(collapsed, folded => {
+  if (!folded) return
+  stopOwnedSpeech()
+  voicePlayer.value?.pause()
+})
+watch([voiceCaption, voiceScript, voiceLang, voiceEmotion, voiceSpeed], invalidateInput, { flush: 'sync' })
+// Different characters can share the same resolved voice; their pending operations cannot.
+watch(() => props.initialVoice, () => selectVoice(''), { flush: 'sync' })
+watch(runtimeResourceIdentity, () => {
+  lifecycle.abort()
+  lifecycle = new AbortController()
+  cancelOperation('')
+  stopOwnedSpeech()
+  voicePlayer.value?.pause()
+  voiceCatalog.value = undefined
+  statusFailed.value = false
+  voiceStatus.value = '语音连接已变化，请刷新核对声线。'
 }, { flush: 'sync' })
-
-watch(() => props.initialVoice, voice => { voiceChar.value = resolveInitialVoice(voice) })
 watch(() => props.suggestedCaption, caption => {
   const nextCaption = caption?.trim() || ''
   // 场景切换时，若当前字幕仍是上一个场景自动填入的内容，就替换成新场景；
@@ -369,7 +399,6 @@ watch(() => props.suggestedCaption, caption => {
   }
   lastSuggestedCaption.value = nextCaption
 }, { immediate: true })
-watch(voiceChar, () => { void refreshVoiceStatus() })
 onMounted(() => { void refreshVoiceStatus() })
 function leaveVoiceStudio() {
   viewActive = false; statusRequest++; lifecycle.abort()

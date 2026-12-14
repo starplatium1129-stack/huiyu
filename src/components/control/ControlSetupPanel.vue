@@ -5,7 +5,8 @@
       <button type="button" :aria-pressed="mode === 'native'" @click="choose('native')">一键绘图（推荐新手）</button>
       <button type="button" :aria-pressed="mode === 'comfy'" @click="choose('comfy')">ComfyUI · 本地聊天（进阶）</button>
     </div>
-    <div v-if="localVisited" v-show="mode === 'comfy'" class="panel-card">
+    <p v-if="!mode" class="tw:text-label-sm tw:text-secondary" role="status">正在确认当前绘图引擎，也可直接选择上方入口。</p>
+    <div v-if="localVisited || recoverLocal" v-show="mode === 'comfy'" class="panel-card">
       <AvailableDrawingModels v-if="mode === 'comfy' && status.imageProvider.value === 'comfy' && !localBusy" provider="comfy" :active="active" />
       <AsyncPanel :loader="loadLocalSetup" label="绘图与本地聊天" v-slot="{ component }"><component :is="component" :blocked="nativeBusy" :settings-revision="nativeRevision" @busy="localBusy = $event" @configured="localRevision++" /></AsyncPanel>
     </div>
@@ -24,12 +25,13 @@ import InferenceSettingsPanel from '@/components/InferenceSettingsPanel.vue'
 import AvailableDrawingModels from './AvailableDrawingModels.vue'
 import { isInferenceSetupOperation } from '@/api/inferenceSetupApi'
 import { useControlContext } from '@/composables/useControlContext'
-defineProps<{ active: boolean }>()
+const props = defineProps<{ active: boolean; recoverLocal: boolean }>()
 const route = useRoute()
 const { status } = useControlContext()
 const loadLocalSetup = () => import('@/components/LocalSetupPanel.vue')
 const nativePanel = ref<HTMLElement | null>(null)
-const mode = ref<'native' | 'comfy'>(status.imageProvider.value === 'comfy' ? 'comfy' : 'native')
+// A pending provider is not a first visit to either setup workflow.
+const mode = ref<'native' | 'comfy' | null>(null)
 const nativeVisited = ref(false), localVisited = ref(false), chosen = ref(false)
 const nativeBusy = ref(false), localBusy = ref(false)
 const nativeRevision = ref(0), localRevision = ref(0)
@@ -40,11 +42,19 @@ const nativeLink = computed(() => ['#control-inference', '#control-image-resourc
     || ['anima', 'krea2'].includes(String(route.query.engine)) && (status.imageProvider.value === 'native' || status.imageProvider.value === 'remote')
     || /^(anima-.*-sdcpp|moss-image-base-sdcpp|moss-miaomiao-.*|anima-miaomiao-.*|anima-yume-.*|anima-base-.*|anima-aesthetic-.*|krea2|qwen-image|wan2\.2-i2v-a14b-gguf|flux-kontext-dev|minimax-h3-image-q4)/.test(String(route.query.model ?? ''))))
 function choose(value: 'native' | 'comfy') { chosen.value = true; mode.value = value }
-watch(mode, value => { if (value === 'native') nativeVisited.value = true; else localVisited.value = true }, { immediate: true })
-watch([() => route.fullPath, status.imageProvider, status.statusLoaded], () => {
+watch(mode, value => {
+  if (value === 'native') nativeVisited.value = true
+  if (value === 'comfy') localVisited.value = true
+})
+watch([() => route.fullPath, () => props.active, status.imageProvider, status.statusLoaded, status.statusError], ([path, active], [previous]) => {
+  // A saved ComfyUI/chat receipt mounts only its own observer in the background.
+  // A slow first probe must not undo a manual selection made while waiting.
+  if (!active || (chosen.value && path === previous)) return
   if (nativeLink.value) mode.value = 'native'
   else if (localLink.value) mode.value = 'comfy'
-  else if (!chosen.value && status.statusLoaded.value) mode.value = status.imageProvider.value === 'comfy' ? 'comfy' : 'native'
+  else if (!chosen.value && (status.statusLoaded.value || status.statusError.value)) {
+    mode.value = status.imageProvider.value === 'comfy' ? 'comfy' : 'native'
+  }
 }, { immediate: true })
 watch([() => route.fullPath, nativeLink, nativeReady], async () => {
   if (route.path !== '/control' || !nativeLink.value || !nativeReady.value) return

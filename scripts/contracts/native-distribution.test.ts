@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import {
-  desktopNativeRunnersManifest,
+  desktopNativeRunnersManifest, desktopRunnerPayload, voiceBuildInputs,
   packNativeRunner,
   releaseNativeRunners,
 } from '../lib/desktop-native-distribution.ts'
@@ -65,6 +65,27 @@ test('unified native distribution packs sd.cpp, H3, and VoxCPM2 with shared CUDA
     assert.equal(unified.engines['sd-cpp'].variants.length, 1)
     assert.equal(unified.engines['huiyu-h3'].variants.length, 1)
     assert.equal(unified.engines.voxcpm2.variants.length, 1)
+
+    const rawVoice = 'runtime/tmp/voxcpm-native/huiyu-voxcpm2.exe'
+    const machine = path.join(root, rawVoice)
+    fs.mkdirSync(path.dirname(machine), { recursive: true })
+    const pe = Buffer.alloc(128)
+    pe.write('MZ')
+    pe.writeUInt32LE(64, 60)
+    pe.writeUInt32LE(0x4550, 64)
+    pe.writeUInt16LE(0x8664, 68)
+    fs.writeFileSync(machine, pe)
+    const local = desktopRunnerPayload(root, true)
+    assert.deepEqual(JSON.parse(local.manifest).localVox, { name: 'huiyu-voxcpm2.exe', bytes: pe.length, sha256: sha256(pe) })
+    assert.equal(desktopNativeRunnersManifest(root), unifiedRaw) // Never publish an unclassified local EXE.
+    assert.deepEqual(local.voiceFiles.map(entry => entry.path), [
+      'Tools/voice/runners/' + path.basename(voxArchive), 'Tools/voice/native/huiyu-voxcpm2.exe',
+    ])
+    assert.ok(local.voiceFiles.every(entry => isManagedDirectFile(entry.path)))
+    assert.deepEqual(voiceBuildInputs(root), [rawVoice, ...[voxArchive, voxArchive + '.json'].map(file => path.relative(root, file).split(path.sep).join('/'))])
+    pe.writeUInt16LE(0x14c, 68)
+    fs.writeFileSync(machine, pe)
+    assert.throws(() => desktopRunnerPayload(root, true), /Windows x64/)
 
     // Legacy manifests stay aligned with the unified distribution.
     const legacyH3 = JSON.parse(desktopH3RuntimeManifest(root))
@@ -133,6 +154,7 @@ test('desktop direct-install accepts unified runner manifests and rolls back on 
       `Resources/${CATALOG_PACK}`,
       'Extensions/native-runners.json',
       'Extensions/h3-native-runtime.json',
+      'Tools/voice/native/huiyu-voxcpm2.exe',
     ]
     const writeFile = (base: string, rel: string, data: Buffer) => {
       const full = path.join(base, rel)
@@ -155,7 +177,7 @@ test('desktop direct-install accepts unified runner manifests and rolls back on 
           : Buffer.from(`content:${rel}`)
       writeFile(stageRoot, rel, stagedData)
       // Pre-populate installDir with older runner manifests so we can verify atomic upgrade & rollback.
-      const priorData = rel.startsWith('Extensions/') ? Buffer.from('{"schemaVersion":1,"version":"1.3.9"}') : stagedData
+      const priorData = rel.startsWith('Tools/voice/native/') ? Buffer.from('previous-exe') : rel.startsWith('Extensions/') ? Buffer.from('{"schemaVersion":1,"version":"1.3.9"}') : stagedData
       writeFile(installDir, rel, priorData)
       planFiles.push({ path: rel, bytes: stagedData.length, sha256: sha256(stagedData) })
     }
@@ -182,9 +204,14 @@ test('desktop direct-install accepts unified runner manifests and rolls back on 
 
     // 1. Apply valid upgrade of unified runner manifests.
     const idOk = '0123456789abcdef0123456789abcdef'
-    const hashOk = writePlan(idOk, planFiles, ['Extensions/native-runners.json', 'Extensions/h3-native-runtime.json'])
+    const voicePath = 'Tools/voice/native/huiyu-voxcpm2.exe'
+    const custom = 'AI/Voice/models/custom/lora_weights.safetensors'
+    writeFile(installDir, custom, Buffer.from('user weights'))
+    const hashOk = writePlan(idOk, planFiles, ['Extensions/native-runners.json', 'Extensions/h3-native-runtime.json', voicePath])
     const applied = await applyDirectInstall(root, installDir, idOk, hashOk)
-    assert.equal(applied.changed, 2)
+    assert.equal(applied.changed, 3)
+    assert.equal(fs.readFileSync(path.join(installDir, voicePath), 'utf8'), 'content:' + voicePath)
+    assert.equal(fs.readFileSync(path.join(installDir, custom), 'utf8'), 'user weights')
     assert.equal(fs.readFileSync(path.join(installDir, 'Extensions/native-runners.json'), 'utf8'), validManifest)
 
     // 2. Corrupted native-runners.json fails validation and leaves previous installed manifest intact.

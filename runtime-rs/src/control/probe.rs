@@ -29,6 +29,7 @@ impl ControlService {
                 Some("off") => return false,
                 Some("openai-tts") => return self.voice.openai_configured(),
                 Some("gpt-sovits-native") => return self.voice.native_ready(),
+                Some("voxcpm2") => return self.voice.voxcpm_native_ready(),
                 _ => {}
             }
         }
@@ -36,27 +37,6 @@ impl ControlService {
         let host = settings[if kind == ServiceKind::Comfy { "comfyHost" } else { "ttsHost" }]
             .as_str()
             .unwrap_or("");
-        if kind == ServiceKind::Voice && settings["ttsEngine"] == "voxcpm2" {
-            if self.voice.voxcpm_native_ready() {
-                return true;
-            }
-            return probes
-                .read(
-                    host,
-                    "/health",
-                    Duration::from_secs(3),
-                    8 * 1024 * 1024,
-                    fresh,
-                )
-                .await
-                .is_some_and(|probe| {
-                    (200..300).contains(&probe.status)
-                        && probe
-                            .json
-                            .as_ref()
-                            .is_some_and(|v| v["online"] == true && v["engine"] == "VoxCPM2")
-                });
-        }
         match probes
             .read(
                 host,

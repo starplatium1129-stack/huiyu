@@ -8,6 +8,7 @@
 import { ref, computed, nextTick, watch, getCurrentScope, onScopeDispose, type Ref } from 'vue'
 import { usePolling } from './usePolling.ts'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { ApiClientError } from '../api/client.ts'
 import { controlApi } from '../api/controlApi.ts'
 import type {
@@ -18,6 +19,15 @@ interface StatusHooks {
   showToast: (msg: string, isError?: boolean) => void
 }
 
+function isModeSwitch(op: ControlOperationView) {
+  return op.kind === 'mode-draw' || op.kind === 'mode-chat'
+}
+
+function sameModeSwitch(op: ControlOperationView, other: ControlOperationView | null) {
+  return isModeSwitch(op) && !!op.id && other?.id === op.id && other.kind === op.kind
+    && other.startedAt === op.startedAt && other.workspacePath === op.workspacePath
+}
+
 export function useControlStatus({ showToast }: StatusHooks) {
   const tunnelActive = ref(false)
   const comfyOnline = ref(false)
@@ -25,7 +35,9 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const nativeRuntimeFilesReady = ref(false)
   const ttsOnline = ref(false)
   const ollamaOnline = ref(false)
-  const llamaOnline=ref(false),llamaManaged=ref(false),llamaLabel=ref('')
+  const llamaOnline = ref(false), llamaLabel = ref('')
+  const llamaOwner = ref<string | null>(null)
+  const llamaManaged = computed(() => llamaOwner.value === runtimeResourceIdentity())
   const comfyManaged = ref(false)
   const ollamaModels = ref<string[]>([])
   const ollamaVram = ref(0)
@@ -44,7 +56,15 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const ttsHost = ref('http://127.0.0.1:9880')
   const ttsEngine = ref<TtsEngine>('system')
   const ttsApi = ref<TtsApiPublicConfig | null>(null)
-  const activeVoiceEngine = ref('系统朗读')
+  const engineLabels: Record<TtsEngine, string> = {
+    off: '已关闭',
+    system: '系统朗读',
+    'openai-tts': '云端语音接口',
+    'gpt-sovits-native': 'GPT-SoVITS 本机',
+    'gpt-sovits': 'GPT-SoVITS',
+    voxcpm2: 'VoxCPM2',
+  }
+  const activeVoiceEngine = computed(() => engineLabels[ttsEngine.value] ?? ttsEngine.value)
   const voiceNeneLora = ref('')
   const voiceNatsumeLora = ref('')
   const voiceNeneGpt = ref(''), voiceNeneSovits = ref(''), voiceNatsumeGpt = ref(''), voiceNatsumeSovits = ref('')
@@ -52,11 +72,16 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const voiceNenePrompt = ref('')
   const voiceNatsumeRef = ref('')
   const voiceNatsumePrompt = ref('')
-  const configFields = [sdHost, comfyHost, ttsHost, ttsEngine, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt, voiceNatsumeRef, voiceNatsumePrompt]
+  // 引擎由语音面板单独即时保存，收到的结果不是待提交的连接设置草稿。
+  const configFields = [sdHost, comfyHost, ttsHost, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt, voiceNatsumeRef, voiceNatsumePrompt]
   const configEdits = new Map(configFields.map(field => [field, { revision: 0, acknowledged: 0 }]))
   let syncingConfig = false
   for (const [field, edit] of configEdits) {
     watch(field, () => { if (!syncingConfig) edit.revision++ }, { flush: 'sync' })
+  }
+  function hasConfigEdit(field: Ref<string>) {
+    const edit = configEdits.get(field)!
+    return edit.revision !== edit.acknowledged
   }
   function captureConfigEdits() {
     return new Map([...configEdits].map(([field, edit]) => [field, edit.revision]))
@@ -71,9 +96,8 @@ export function useControlStatus({ showToast }: StatusHooks) {
   }
   function syncConfigField(field: Ref<string>, incoming: string | undefined) {
     if (incoming === undefined) return
-    const edit = configEdits.get(field)!
     // Even returning to the old server value is a new draft until a save confirms it.
-    if (edit.revision !== edit.acknowledged) return
+    if (hasConfigEdit(field)) return
     syncingConfig = true
     try { field.value = incoming }
     finally { syncingConfig = false }
@@ -92,7 +116,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const feedbackText = ref('正在检测本地服务…')
   const actionNote = ref('')
   const overviewFeedback = computed(() => {
-    if (serviceChecking.value) return {
+    if (serviceChecking.value || (!statusLoaded.value && !statusError.value)) return {
       title: statusLoaded.value ? '正在刷新本机服务状态…' : '正在检测本地服务…',
       note: '请稍候，正在确认本机连接状态。',
     }
@@ -107,7 +131,10 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const seenLogLines = new Set<string>()
   const logBoxEl = ref<HTMLElement | null>(null)
   const logIndex = ref(0)
+  let logRuntimeUptime = 0
   let disposed = false
+  let viewInactive = false
+  let freshOnReturn = false
   if (getCurrentScope()) onScopeDispose(() => { disposed = true; stopPolling() })
   let statusRevision = 0
   let lastStatus: ControlStatus | null = null
@@ -185,6 +212,12 @@ export function useControlStatus({ showToast }: StatusHooks) {
 
   function renderStatus(data: ControlStatus) {
     if (disposed) return
+    // The log fallback can already have settled this switch while the
+    // earlier health snapshot was in flight. Keep its other health fields.
+    if (data.operation?.status === 'running' && operation.value?.status !== 'running'
+      && sameModeSwitch(data.operation, operation.value)) {
+      data = { ...data, operation: operation.value, modeBusy: false }
+    }
     lastStatus = data
     statusLoaded.value = true
     statusError.value = data.ok === false ? (data.error || '服务状态暂时不可用') : ''
@@ -192,19 +225,11 @@ export function useControlStatus({ showToast }: StatusHooks) {
     tunnelManaged.value = data.tunnelManaged === true
     comfyOnline.value = !!data.comfyOnline
     ttsOnline.value = !!data.ttsOnline
-    const engineLabels: Record<TtsEngine, string> = {
-      off: '已关闭',
-      system: '系统朗读',
-      'openai-tts': '云端语音接口',
-      'gpt-sovits-native': 'GPT-SoVITS 本机',
-      'gpt-sovits': 'GPT-SoVITS',
-      voxcpm2: 'VoxCPM2',
-    }
-    activeVoiceEngine.value = engineLabels[data.ttsEngine ?? 'system'] ?? '系统朗读'
     nativeRuntimeFilesReady.value = Boolean(data.nativeRuntimeFilesReady)
     ttsApi.value = data.ttsApi ?? null
     ollamaOnline.value = !!data.ollamaOnline
-    llamaOnline.value=!!data.llama?.online;llamaManaged.value=!!data.llama?.managed;llamaLabel.value=data.llama?.label||''
+    llamaOnline.value = !!data.llama?.online
+    llamaLabel.value = data.llama?.label || ''
     comfyManaged.value = !!data.comfyManaged
     ollamaModels.value = Array.isArray(data.ollamaModels) ? data.ollamaModels : []
     ollamaVram.value = Number(data.ollamaVram) || 0
@@ -231,7 +256,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     syncConfigField(sdHost, displayedConfig.sdHost)
     syncConfigField(comfyHost, displayedConfig.comfyHost)
     syncConfigField(ttsHost, displayedConfig.ttsHost)
-    syncConfigField(ttsEngine, displayedConfig.ttsEngine ?? 'system')
+    if (data.ok && displayedConfig.ttsEngine) ttsEngine.value = displayedConfig.ttsEngine
     const voices = displayedConfig.voices || {}
     syncConfigField(voiceNeneRef, voices.nene?.refAudioPath)
     syncConfigField(voiceNenePrompt, voices.nene?.promptText)
@@ -298,7 +323,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     shareLink.value = ''
   }
   async function loadShareLink() {
-    if (disposed || shareRequest) return
+    if (disposed || viewInactive || shareRequest) return
     const controller = new AbortController()
     shareRequest = controller
     try {
@@ -315,6 +340,12 @@ export function useControlStatus({ showToast }: StatusHooks) {
   async function pollStatus(force = false) {
     // A timer must not abort a user's slower fresh probe and replace it with cached status.
     if (disposed || (statusRequest && !force)) return
+    // A late action receipt still settles its own edits and operation. Defer
+    // only its probe, folding freshness into the next activation's single read.
+    if (viewInactive) {
+      freshOnReturn ||= force
+      return
+    }
     if (force) serviceChecking.value = true
     statusRequest?.abort()
     const controller = new AbortController()
@@ -329,9 +360,18 @@ export function useControlStatus({ showToast }: StatusHooks) {
     }
     if (!force && !logsOpen.value && opBusy.value) fallback = window.setTimeout(readOperationIfStale, 750)
     try {
-      const data = await controlApi.getStatus({ fresh: force, signal: controller.signal })
+      const probeOwner = runtimeResourceIdentity()
+      const data = await controlApi.getStatus({ fresh: force || freshOnReturn, signal: controller.signal })
       if (statusRequest !== controller || controller.signal.aborted) return
+      // A restarted web runtime can already have caught up to the old log count.
+      // Degraded probes return conservative defaults, not an authoritative uptime.
+      if (data.ok) {
+        if (data.uptime < logRuntimeUptime) logIndex.value = 0
+        logRuntimeUptime = data.uptime
+      }
       renderStatus(data)
+      // A late probe must not grant control of a different runtime's process.
+      llamaOwner.value = data.llama?.managed ? probeOwner : null
       // 探测失败现在是 200 + ok:false + degraded（与三个同族 *-status 一致）。
       // 之前后端回 500，这里的 `if (!r.ok) return` 会把状态墙冻在上一次的值上，
       // 用户看到的是"点了没反应"而不是"探测失败"。
@@ -346,25 +386,53 @@ export function useControlStatus({ showToast }: StatusHooks) {
         window.clearTimeout(fallback)
         readOperationIfStale()
       }
-      if (statusRequest === controller) statusRequest = null
+      if (statusRequest === controller) {
+        statusRequest = null
+        freshOnReturn = false
+      }
     }
+  }
+
+  function applyLoggedOperation(next: ControlOperationView, revision: number) {
+    if (operationSubmitting.value) return
+    const current = operation.value
+    if (current && isModeSwitch(current)) {
+      const same = sameModeSwitch(current, next)
+      // Only a matching receipt can settle a pending switch. A terminal
+      // receipt also outranks a running snapshot that arrived mid-request.
+      if (current.status === 'running' && !same) return
+      if (same && current.status !== 'running') return
+      if (same && next.status !== 'running') {
+        operation.value = next
+        modeBusy.value = false
+        actionBusy.value = false
+        return
+      }
+    }
+    if (revision === statusRevision) operation.value = next
   }
 
   async function pollLogs(force = false) {
     // Operations retain their log fallback even when the optional console is closed.
-    if (disposed || (!force && !logsOpen.value && !opBusy.value) || (logsRequest && !force)) return
+    if (disposed || viewInactive || (!force && !logsOpen.value && !opBusy.value) || (logsRequest && !force)) return
     logsRequest?.abort()
     const controller = new AbortController()
     logsRequest = controller
     logsLoading.value = true
     const revision = statusRevision
     try {
-      const data: ControlLogs = await controlApi.getLogs(logIndex.value, { signal: controller.signal })
+      const since = logIndex.value
+      const data: ControlLogs = await controlApi.getLogs(since, { signal: controller.signal })
       if (logsRequest !== controller || controller.signal.aborted) return
-      if (data.operation && revision === statusRevision && !operationSubmitting.value) {
-        operation.value = data.operation
-      }
+      if (data.operation) applyLoggedOperation(data.operation, revision)
       let followingTail = false
+      // An out-of-range cursor returns file tails only. Re-read the new process's
+      // buffer once, without acknowledging unseen entries or waking a closed panel.
+      if (since > 0 && data.total > 0 && (data.total < since || logIndex.value === 0)) {
+        logIndex.value = 0
+        if (logsOpen.value) await pollLogs(true)
+        return
+      }
       if (data.logs.length) {
         const fresh: string[] = []
         for (const line of data.logs) {
@@ -392,8 +460,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     } catch (error) {
       if (logsRequest !== controller || controller.signal.aborted) return
       if (error instanceof ApiClientError && (error.status === 403 || error.status === 421)) {
-        clearLogs()
-        logsLoaded.value = false
+        resetLogSource()
       }
       logsError.value = '运行日志暂时无法读取，请检查连接后重试。'
     } finally {
@@ -410,6 +477,17 @@ export function useControlStatus({ showToast }: StatusHooks) {
     cancelLogRead()
     logs.value = []
   }
+  // Clearing the display keeps its cursor. A different desktop runtime or a lost
+  // permission must instead discard both the cursor and the old tail cache.
+  function resetLogSource() {
+    clearLogs()
+    seenLogLines.clear()
+    logRuntimeUptime = 0
+    logIndex.value = 0
+    logsLoaded.value = false
+    logsError.value = ''
+  }
+  watch(runtimeResourceIdentity, resetLogSource, { flush: 'sync' })
   watch(logsOpen, open => {
     if (open) void pollLogs()
     else if (!opBusy.value) cancelLogRead()
@@ -428,8 +506,13 @@ export function useControlStatus({ showToast }: StatusHooks) {
     paused: () => !pollingVisible,
     immediate: true,
   })
+  function setViewActive(active: boolean) {
+    viewInactive = !active
+    if (active) startPolling()
+    else stopPolling()
+  }
   function startPolling() {
-    if (disposed || polling.isActive()) return
+    if (disposed || viewInactive || polling.isActive()) return
     stopVisibility = observeWindowVisibility(visible => { pollingVisible = visible; polling.sync() })
     polling.start()
   }
@@ -443,6 +526,12 @@ export function useControlStatus({ showToast }: StatusHooks) {
     statusRequest = null
     shareRequest = null
     serviceChecking.value = false
+    // KeepAlive retains drafts and operations, not proof of the current engine.
+    // Invalidate before the next route resolves, not after its panels mount.
+    if (!disposed) {
+      statusLoaded.value = false
+      statusError.value = ''
+    }
   }
 
   return {
@@ -454,8 +543,9 @@ export function useControlStatus({ showToast }: StatusHooks) {
     logsOpen, logsLoading, logsLoaded, logsError, logsSummary,
     opBusy, opDisconnected, opStatusLabel, opProgress, opCompletedStages, ollamaMeta, voiceConfiguredCount,
     lastStatus: () => lastStatus,
-    captureConfigEdits, acknowledgeConfigEdits,
+    hasConfigEdit, captureConfigEdits, acknowledgeConfigEdits,
     pollStatus, pollLogs, clearLogs, startPolling, stopPolling, setShareVisible,
+    setViewActive,
     lineClass,
   }
 }

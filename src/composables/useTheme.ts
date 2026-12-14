@@ -184,11 +184,20 @@ export function runThemeReveal(origin: HTMLElement | null | undefined, commit: (
     return
   }
   const circle = (size: number) => `circle(${size}px at ${x}px ${y}px)`
+  // skipTransition still runs a queued update. Settle the accepted choice
+  // before the next input, and let a late browser callback do nothing.
+  let pending: typeof commit | undefined = commit
+  const commitOnce = () => {
+    const apply = pending
+    pending = undefined
+    return apply?.()
+  }
   const interrupt = () => { if (reveal === current) stopReveal() }
-  const onPointerDown = () => interrupt()
+  const onClick = (event: MouseEvent) => { if (event.detail === 0) interrupt() }
   const onMotion = () => { if (!canReveal(allowInsideDialog)) interrupt() }
   const releaseMotion = listenMotionChanges(onMotion)
-  document.addEventListener('pointerdown', onPointerDown, true)
+  document.addEventListener('pointerdown', interrupt, true)
+  document.addEventListener('click', onClick, true)
   document.addEventListener('keydown', interrupt, true)
   document.addEventListener('scroll', interrupt, true)
   window.addEventListener('resize', interrupt)
@@ -200,19 +209,21 @@ export function runThemeReveal(origin: HTMLElement | null | undefined, commit: (
     retarget: interrupt,
     release: () => {
       releaseMotion()
-      document.removeEventListener('pointerdown', onPointerDown, true)
+      document.removeEventListener('pointerdown', interrupt, true)
+      document.removeEventListener('click', onClick, true)
       document.removeEventListener('keydown', interrupt, true)
       document.removeEventListener('scroll', interrupt, true)
       window.removeEventListener('resize', interrupt)
       window.removeEventListener('pagehide', interrupt)
       window.removeEventListener('popstate', interrupt)
+      void commitOnce()
     },
   }
   reveal = current
   root.dataset.themeReveal = ''
   try {
     const transition = current.transition = document.startViewTransition(async () => {
-      await commit()
+      await commitOnce()
       await nextTick()
     })
     void transition.ready.then(() => {
@@ -226,7 +237,6 @@ export function runThemeReveal(origin: HTMLElement | null | undefined, commit: (
     void transition.finished.then(interrupt, interrupt)
   } catch {
     interrupt()
-    void commit()
   }
 }
 

@@ -6,6 +6,7 @@
 import { nextTick, onMounted, onUnmounted, ref, shallowRef, type Component } from 'vue'
 import { useRoute } from 'vue-router'
 import { useToast } from '@/composables/useToast'
+import { beginDialogOpening } from '@/composables/pendingDialog'
 
 type Section = 'appearance' | 'keyboard'
 const panel = shallowRef<Component>()
@@ -13,36 +14,34 @@ const preferences = ref<{ open: (section: Section, trigger: HTMLElement | null) 
 const route = useRoute()
 const toast = useToast()
 let download: Promise<{ default: Component }> | undefined
-let revision = 0
-let disposed = false
+let pending: ReturnType<typeof beginDialogOpening> | undefined
 
 async function open(section: Section) {
-  const path = route.fullPath
-  const current = ++revision
+  const request = pending = beginDialogOpening(() => route.fullPath)
   const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null
   try {
     download ??= import('./AppearancePreferences.vue').catch(error => { download = undefined; throw error })
     const component = await download
-    if (disposed || current !== revision || route.fullPath !== path) return
+    if (request.signal.aborted) return
     panel.value = component.default
     await nextTick()
-    if (!disposed && current === revision && route.fullPath === path) preferences.value?.open(section, trigger)
+    if (!request.signal.aborted) preferences.value?.open(section, trigger)
   } catch {
-    if (!disposed && current === revision) toast.warning('外观设置暂时无法打开，请重试。')
+    if (!request.signal.aborted) toast.warning('外观设置暂时无法打开，请重试。')
+  } finally {
+    request.finish()
+    if (pending === request) pending = undefined
   }
 }
 function appearance(event: Event) { void open((event as CustomEvent).detail?.section === 'keyboard' ? 'keyboard' : 'appearance') }
 function keyboardHelp() { void open('keyboard') }
-function cancel(event: KeyboardEvent) { if (!panel.value && event.key === 'Escape') revision++ }
 onMounted(() => {
   window.addEventListener('atelier:appearance-open', appearance)
   window.addEventListener('atelier:keyboard-help', keyboardHelp)
-  window.addEventListener('keydown', cancel)
 })
 onUnmounted(() => {
-  disposed = true
+  pending?.finish()
   window.removeEventListener('atelier:appearance-open', appearance)
   window.removeEventListener('atelier:keyboard-help', keyboardHelp)
-  window.removeEventListener('keydown', cancel)
 })
 </script>

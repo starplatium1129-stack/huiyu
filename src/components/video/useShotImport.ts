@@ -24,6 +24,7 @@ interface ShotImportDeps {
   shots: Ref<ShotDraft[]>
   frameRequests: Map<ShotDraft, AbortController>
   mediaRevision: Readonly<Ref<number>>
+  inferDraft?: (shot: ShotDraft) => ReturnType<typeof inferShotParams>
   referenceCards: Ref<ReferenceCard[]>
   /** 选择指定卡槽的角色与服装（返回文字资料是否就绪）。 */
   selectCardCharacter: (charId: string, cardIndex?: number, outfitId?: string) => Promise<boolean>
@@ -54,11 +55,18 @@ export function inferShotParams(prompt: string): {
   else if (/(全景|远景|全身|wide\s*shot|establishing|full\s+body|long\s*shot)/i.test(text)) shotSize = 'wide'
   else if (/(中景|腰部|medium\s*shot|waist)/i.test(text)) shotSize = 'medium'
 
+  // 只认完整的英文运镜词；场景里的 Japanese、panorama、煎锅和视线跟随不是横移指令。
+  let cameraText = text.replace(/[-_]/g, ' ')
+    .replace(/\b(?:eyes?|gaze|monitors?)\s+tracking\b(?!\s+shot\b)/gi, ' ')
+    .replace(/\bpan\s+fried\b/gi, ' ')
+  if (/\b(?:frying\s+pan|(?:in|into|on)\s+(?:a|the)\s+pan)\b/i.test(cameraText)) {
+    cameraText = cameraText.replace(/\bfrying\s+pan\b|\b(?:the|a)\s+pan\b(?!\s+(?:left|right|over|across|along|from|to|shot)\b)/gi, ' ')
+  }
   let camera: ShotDraft['camera'] = 'still'
-  if (/(推进|推近|推入|推镜|push\s*in|zoom\s*in|dolly\s*in|前推)/i.test(text)) camera = 'push'
-  else if (/(拉远|拉近|拉镜|拉出|pull\s*(?:out|back)|zoom\s*out|dolly\s*out)/i.test(text)) camera = 'pull'
-  else if (/(横移|平移|摇镜|pan(?:ning)?|tracking|跟拍)/i.test(text)) camera = 'pan'
-  else if (/(环绕|环绕镜头|orbit|arc\s*around|绕行)/i.test(text)) camera = 'orbit'
+  if (/(推进|推近|推入|推镜|前推|\b(?:push(?:ing)?|zoom|dolly)\s*in\b)/i.test(cameraText)) camera = 'push'
+  else if (/(拉远|拉近|拉镜|拉出|\b(?:pull\s*(?:out|back)|(?:zoom|dolly)\s*out)\b)/i.test(cameraText)) camera = 'pull'
+  else if (/(环绕|绕行|\b(?:orbit(?:s|ing|ed)?|arc\s*around)\b)/i.test(cameraText)) camera = 'orbit'
+  else if (/(横移|平移|摇镜|跟拍|\b(?:pan(?:s|ned|ning)?|tracking)\b)/i.test(cameraText)) camera = 'pan'
 
   let motion: ShotDraft['motion'] = 'subtle'
   if (/(表现力|夸张|激烈|戏剧|爆发|expressive|dramatic|intense|energetic)/i.test(text)) motion = 'expressive'
@@ -69,6 +77,8 @@ export function inferShotParams(prompt: string): {
 export function useShotImport(deps: ShotImportDeps) {
   const { shots, referenceCards, frameRequests } = deps
   const videoStore = useVideoStore()
+  const stagedFrames = new WeakSet<AbortController>()
+  const isStagedFrame = (request: AbortController) => stagedFrames.has(request)
   let disposed = false, active = true, viewVersion = 0
   if (getCurrentScope()) {
     onScopeDispose(() => { disposed = true })
@@ -80,6 +90,7 @@ export function useShotImport(deps: ShotImportDeps) {
   async function mountFrame(shot: ShotDraft, imageId: string, unpublished = false): Promise<boolean | undefined> {
     if (disposed || !active || (!unpublished && !shots.value.includes(shot)) || frameRequests.has(shot)) return
     const controller = new AbortController()
+    if (unpublished) stagedFrames.add(controller)
     frameRequests.set(shot, controller)
     const version = viewVersion
     const previous = [shot.imageId, shot.imageName, shot.imageUrl]
@@ -223,7 +234,6 @@ export function useShotImport(deps: ShotImportDeps) {
       if (!current()) return null
       if (!videoStore.pendingShotCtxs.includes(ctx)) continue
       if (alreadyImported(ctx)) { if (!consumePendingShot(ctx)) return null; continue }
-      const inferred = inferShotParams(ctx.prompt || '')
       const key = ctx.characterId ? pairKey(ctx.characterId, ctx.outfitId ?? '') : ''
       const cardIndex = key ? pairCardIndex.get(key) : undefined
       const source = readStoryOrigin(ctx.storyOrigin)
@@ -239,9 +249,9 @@ export function useShotImport(deps: ShotImportDeps) {
         storyOrigin: readStoryOrigin(ctx.storyOrigin),
         prompt: ctx.prompt || '',
         dialogue: '',
-        shotSize: inferred.shotSize,
-        camera: inferred.camera,
-        motion: inferred.motion,
+        shotSize: '',
+        camera: 'still',
+        motion: 'subtle',
         duration: 5,
         seedText: '',
         imageName: '',
@@ -263,7 +273,11 @@ export function useShotImport(deps: ShotImportDeps) {
       // session writes and the desktop profile outbox preserve this order.
       const attach = target && shots.value.includes(target) && JSON.stringify(target) === targetSnapshot && deps.canAttachStoryFrame(target)
       if (attach) Object.assign(target, { imageId: draft.imageId, imageName: draft.imageName, imageUrl: draft.imageUrl, importSourceImageId: draft.importSourceImageId })
-      else shots.value.push(draft)
+      else {
+        // 首帧读取期间提供者可能已确认；只在发布新镜头时推断，不改已有镜头的参数。
+        Object.assign(draft, deps.inferDraft?.(draft) ?? inferShotParams(draft.prompt))
+        shots.value.push(draft)
+      }
       if (!deps.persistShotsDraft()) {
         if (attach) Object.assign(target, { imageId: previous?.imageId, imageName: previous?.imageName,
           imageUrl: previous?.imageUrl, importSourceImageId: previous?.importSourceImageId })
@@ -281,5 +295,5 @@ export function useShotImport(deps: ShotImportDeps) {
     return { imported, framesReady, framesPending, charactersReady, charactersFailed }
   }
 
-  return { importShotsFromDrawing, retryPendingFrames, mountShotFrame }
+  return { importShotsFromDrawing, retryPendingFrames, mountShotFrame, isStagedFrame }
 }

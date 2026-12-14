@@ -7,7 +7,7 @@ import {
   type MossSampler,
 } from '@/config/directImageModels'
 import { profileLocalStorage } from '@/platform/web/profileStorage'
-import { saveSettingValue } from './settingWrites'
+import { saveSettingSlot } from './settingWrites'
 
 // Registered model-draft prefix: shared across desktop windows and profile backups.
 const KEY = 'aics-model-draft-direct-presets-v1'
@@ -31,9 +31,9 @@ export function directModelSlot(mode: 'qwen' | 'moss', modelId: string, sampler:
   return mode === 'moss' ? `moss:${modelId}:${sampler}` : `qwen:${modelId}`
 }
 
-function readAll(): StoredDirectMemory {
+function readAll(draft?: string): StoredDirectMemory {
   try {
-    const raw: unknown = JSON.parse(profileLocalStorage.getItem(KEY) || '{}')
+    const raw: unknown = JSON.parse(draft ?? profileLocalStorage.getItem(KEY) ?? '{}')
     return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as StoredDirectMemory : {}
   } catch {
     return {}
@@ -96,15 +96,17 @@ export async function saveDirectModelMemory(
   if (!isValidDirectMemory(mode, modelId, entry)) return false
   const normalized = normalizeDirectMemory(mode, entry)
   const slot = directModelSlot(mode, modelId, sampler)
-  const all = readAll()
-  if (JSON.stringify(all[slot]) === JSON.stringify(normalized)) return true
-  const next: StoredDirectMemory = { ...all }
-  delete next[slot]
-  next[slot] = normalized
-  const keys = Object.keys(next)
-  while (keys.length > MAX_SLOTS) {
-    const oldest = keys.shift()
-    if (oldest) delete next[oldest]
-  }
-  return saveSettingValue(KEY, JSON.stringify(next))
+  return saveSettingSlot(KEY, slot, stored => {
+    const all = readAll(stored)
+    if (JSON.stringify(all[slot]) === JSON.stringify(normalized)) return
+    const next: StoredDirectMemory = { ...all }
+    delete next[slot]
+    next[slot] = normalized
+    const keys = Object.keys(next)
+    while (keys.length > MAX_SLOTS) {
+      const oldest = keys.shift()
+      if (oldest) delete next[oldest]
+    }
+    return JSON.stringify(next)
+  })
 }

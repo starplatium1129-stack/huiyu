@@ -104,6 +104,13 @@ const currentYear = new Date().getFullYear()
 @reference "../assets/css/tailwind.css";
 .page-root { --app-navigation-visible-height:var(--app-navigation-height,80px); }
 .page-root:has(> .nav[data-scroll-hidden='true']) { --app-navigation-visible-height:0px; }
+/* The complete wordmark gets its own row before the six controls run out
+   of room. Keep menu and workspace offsets aligned with the taller header. */
+@media (max-width:359px), (pointer:coarse) and (max-width:383px) {
+  .page-root { --app-navigation-height:100px; }
+  .page-root :deep(.nav-inner) { display:grid; grid-template-columns:auto auto; place-content:center; gap:4px; padding-inline:0; }
+  .page-root :deep(.nav-brand) { grid-column:1 / -1; justify-self:center; }
+}
 .startup-profile-skeleton { align-self:start; padding-block:var(--s-4); }
 .page-main {
   overflow-x: clip;

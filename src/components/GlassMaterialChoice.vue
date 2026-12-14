@@ -3,7 +3,7 @@
     <legend>玻璃材质</legend>
     <RadioGroupRoot v-model="selectedGlass" class="glass-choice-grid tw:grid tw:gap-s-3 tw:mb-s-3" aria-label="玻璃材质">
       <RadioGroupItem v-for="choice in choices" :key="choice.value" :value="choice.value" class="glass-choice-option tw:relative tw:min-w-0 tw:p-0 tw:rounded-lg tw:cursor-pointer tw:text-left"
-        :data-value="choice.value" @focus="selectedGlass = choice.value">
+        :data-value="choice.value">
         <span class="glass-choice-body tw:flex tw:items-center tw:justify-between tw:gap-s-2 tw:p-s-3 tw:rounded-lg">
           <strong>{{ choice.title }}</strong>
           <span class="glass-choice-indicator" aria-hidden="true"><ArchiveIcon name="success" /></span>

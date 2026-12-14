@@ -1,17 +1,19 @@
 import { isReferenceSteps } from '@/application/studio/videoModels'
 import { engineParameters } from '../../../types/engine-manifest.mts'
 import { computed, shallowRef, ref, watch, onActivated, onDeactivated, onScopeDispose, type Ref } from 'vue'
-import { acceptVideoRequest, cancelVideoRequest } from '@/api/videoRequests'
+import { acceptVideoRequest, cancelVideoRequest, runtimeVideoState } from '@/api/videoRequests'
 import { WAN_720_MAX_SECONDS, WAN_A14B_VIDEO_MODEL, type WanResolution } from '@/api/videoApi'
 import { DirectRequestRejected } from '@/api/directImageApi'
 import { TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
-import { hasRuntimeTasks } from '@/api/runtimeTasks'
+import { hasRuntimeTasks, isRuntimeTaskId } from '@/api/runtimeTasks'
+import { assertRuntimeTaskSession } from '@/platform/desktop/runtime'
+import { runtimeTasks } from '@/stores/runtimeTaskState'
 import type {
   H3Decoder, H3StepChoice, H3Steps, VideoAttention, VideoBatch, VideoDefaults,
   VideoJob, VideoMode, VideoModelStatus, VideoStatusResponse,
 } from '@/api/videoApi'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
-import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/storage/requestDraft'
+import { assertRequestOwner, clearRequestDraft, initialRequestWriteRejected, writeRequestDraft } from '@/storage/requestDraft'
 import { newTaskRequestDraft, readTaskRequestDraft, type TaskRequestDraft } from '@/storage/taskRequestDraft'
 
 export type StudioMode = VideoMode | 'shots'
@@ -168,6 +170,26 @@ type Result = VideoJob | VideoBatch
 export const videoRequestSettled = (value: Result | null) => Boolean(value && value.upstreamSettled && !value.unknown
   && ('shots' in value ? value.status !== 'running' && !value.needsReview : ['succeeded', 'failed', 'cancelled'].includes(value.status)))
 
+/** Terminal views no longer poll. A newer inbox removal must also mask late
+ * responses, without using a summary to confirm or retire a pending request. */
+export function watchVideoDiscard(display: Ref<Result | null>, checkOwner: () => void) {
+  watch(() => {
+    const value = display.value
+    if (!value || value.resultDiscarded || !videoRequestSettled(value) || !isRuntimeTaskId(value.id) || !hasRuntimeTasks()) return
+    const kind = 'shots' in value ? 'batch' : 'video'
+    return runtimeTasks.value.find(task => task.taskId === value.id && task.kind === kind && task.deliveryState === 'discarded')
+  }, task => {
+    const value = display.value
+    if (!task || !value) return
+    try { checkOwner(); assertRuntimeTaskSession(task) } catch { return }
+    const needsReview = value.needsReview || runtimeVideoState(task).needsReview
+    display.value = 'shots' in value
+      ? { ...value, resultDiscarded: true, needsReview, concatStage: 'none', concatAvailable: false, concatUrl: null,
+          shots: value.shots.map(shot => ({ ...shot, resultAvailable: false, resultUrl: null })) }
+      : { ...value, resultDiscarded: true, needsReview, resultAvailable: false, resultUrl: null, error: null }
+  })
+}
+
 /** The submission journal owns admission; route selections only own presentation. */
 export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired?: (draft: TaskRequestDraft) => Promise<void>) {
   let lifetime = new AbortController()
@@ -281,7 +303,16 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
     const owned = { ...newTaskRequestDraft(kind, input, hasRuntimeTasks(), context, details), submitted: true }
     const current = () => guard(owned, observation, version)
     request.value = owned; verified.value = null
-    await writeRequestDraft(slot, owned)
+    try { await writeRequestDraft(slot, owned) }
+    catch (error) {
+      // Only the first journal write precedes admission. Never apply this
+      // rollback to an accepted task's ID, adoption receipt or later lookup.
+      check()
+      if (request.value !== owned || !initialRequestWriteRejected(slot, error)) throw error
+      request.value = null
+      const reason = error instanceof DOMException ? '本地存储空间不足' : '视频请求记录未保存'
+      throw new Error(reason + '，未提交生成，请重试。', { cause: error })
+    }
     try {
       current()
       return await accepted(await acceptVideoRequest(owned, { signal: observation }), current)

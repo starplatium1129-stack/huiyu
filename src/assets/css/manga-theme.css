@@ -5,6 +5,10 @@
   --m-line: color-mix(in srgb,var(--m-ink) 78%,var(--m-paper));
   --m-screen: radial-gradient(circle, color-mix(in srgb,var(--accent) 19%,transparent) 1px, transparent 1.25px) 0 0 / 6px 6px;
   --m-shadow: 3px 4px 0 var(--m-line);
+  --m-chapter: linear-gradient(100deg,var(--m-paper) 40%,transparent 78%,var(--m-paper)),var(--m-screen),var(--m-paper);
+  --border-popover: 1.5px solid var(--m-line);
+  --frame-popover-radius: 6px;
+  --elevation-popover: var(--m-shadow);
   --m-flip: cubic-bezier(.2,.8,.2,1);
   --r-xl: 10px;
   --r-lg: 7px;
@@ -31,11 +35,11 @@
     background: radial-gradient(ellipse at top left,var(--accent-soft),transparent 52%),
       radial-gradient(circle,var(--border-soft) .7px, transparent .95px) 0 0 / 9px 9px,var(--bg-base);
   }
-  & .nav :is(.nav-links,.nav-utilities,.nav-brand) {
+  & body .page-root .nav :is(.nav-links,.nav-utilities,.nav-brand) {
     background:var(--m-paper);
     border:1.5px solid var(--m-line);
     border-radius:8px;
-    box-shadow:2px 2px var(--m-line);
+    &:not(:focus-visible) { box-shadow:2px 2px var(--m-line); }
   }
   & .nav .nav-brand { padding:4px 12px; }
   & .nav .nav-links { padding:3px 6px; }
@@ -44,7 +48,7 @@
     border-color:transparent;
     border-radius:5px;
     background:transparent;
-    box-shadow:none;
+    &:not(:focus-visible) { box-shadow:none; }
   }
   & .nav .nav-utilities :is(.nav-search,.task-center-button,.dock-toggle,.app-theme-toggle,.sound-toggle):hover:not(:disabled) {
     background:var(--bg-elevated);
@@ -62,21 +66,22 @@
   @media (max-width:600px) {
     & .nav .nav-utilities { padding:2px 4px; gap:0; }
   }
-  & .nav-links > a.active .nav-item-label { text-decoration:underline 3px var(--accent); text-underline-offset:5px; }
+  /* AnimatedSelection already draws the current-page line. */
+  & .nav-links > a.active .nav-item-label { font-weight:800; }
   & .nav-links > a.active .archive-icon { transform:rotate(-10deg); }
   & .page-root .btn-primary:not(:disabled,[aria-disabled=true]), & .control-page .btn-primary:not(:disabled,[aria-disabled=true]) {
     border:1.5px solid var(--m-ink);
     border-radius:6px;
-    box-shadow:2px 3px 0 var(--m-ink);
+    &:not(:focus-visible) { box-shadow:2px 3px 0 var(--m-ink); }
     font-weight:700;
   }
-  & .page-main .studio-segments {
+  & :is(.page-main,.studio-popover,.task-center,.appearance-dialog) .studio-segments {
     border-radius:6px;
     background:color-mix(in srgb,var(--accent) 7%,var(--m-paper));
     border:1px solid var(--border-strong);
+    & .animated-selection { border-radius:4px; border-color:var(--m-line); box-shadow:1px 1px var(--m-line); }
   }
-  & .page-main .studio-segments .animated-selection { border-radius:4px; border-color:var(--m-line); box-shadow:1px 1px var(--m-line); }
-  & .page-main :is(.page-title,.pb-title,.gallery-title,.home-section-head h2) {
+  & .page-main :is(.page-title,.pb-title,h1[data-screentone-furniture],.home-section-head h2) {
     font-weight:800;
     letter-spacing:.035em;
     text-decoration:underline .29em color-mix(in srgb,var(--accent) 22%,transparent);
@@ -152,16 +157,24 @@
 :root[data-theme-style="manga"] body {
   /* Keep finished work and the generation viewport free of print textures. */
   & .pb.atelier-workspace :is(.material-drawer,.director-inspector,.stage-slot),
-  & :is(.inspiration-deck-card,.scenario-card,.mood-card,.style-mood-card,.pop-card,.recent-card,.conversation-card,.video-panel,.gallery-toolbar,.showcase-toolbar) {
+  & :is(.inspiration-deck-card,.scenario-card,.mood-card,.style-mood-card,.pop-card,.recent-card,.conversation-card,.video-panel),
+  & .page-main :is(.gallery-toolbar,.browse-toolbar,.character-directory,.directory-pocket)[data-fluid-glass],
+  & .page-main :is(.character-bookshelf,.guide-preparation,.guide-step-card,.style-artist-card,.lora-card),
+  & .studio-projects :is(.studio-project-bar,.studio-panel),
+  & .creative-library-page .archive-state-panel[data-kind=empty]:not(.illustrated,.compact) {
     border:1.5px solid var(--m-line);
     border-radius:6px;
     box-shadow:var(--m-shadow);
     background-color:var(--m-paper);
   }
+  & .page-main :is(.gallery-toolbar,.browse-toolbar)[data-fluid-glass] { padding-inline:var(--s-2); }
+  /* Keep keyboard rings above decorative shadows and the reduced-glass reset. */
+  & .page-root :is(.nav-brand,.directory-pocket,.manga-chapters a,.mood-card,.scenario-card,.recent-card):focus-visible { box-shadow:var(--focus-shadow); }
   & .pb.atelier-workspace :is(.canvas-heading,.material-heading,.inspector-heading),
-  & .conversation-head {
+  & .conversation-head,
+  & :is(.appearance-heading,.gs-heading,.nav-more-heading,.directory-sheet-heading,.task-center > header,.studio-dialog-header:not(.is-borderless)) {
     border-bottom:1px solid var(--border-strong);
-    background:linear-gradient(100deg,var(--m-paper) 36%,transparent),var(--m-screen),var(--m-paper);
+    background:var(--m-chapter);
   }
   & .pb.atelier-workspace .workbench-heading-icon {
     border:1px solid var(--m-line);
@@ -235,6 +248,34 @@
   & .video-studio .video-empty-reel { border:2px solid; border-radius:50%; background:var(--art-scrim-soft); }
   & .video-studio .video-queue-empty .btn { background:var(--m-paper); color:var(--m-ink); }
 
+  /* Bound volumes, profile plates and numbered chapters. Keep the original
+     cover stack, portrait rendering and character-specific ink accents. */
+  & .character-editorial { background:transparent; }
+  & :is(.bookshelf-stat,.guide-step-number) {
+    background:var(--m-ink);
+    border-color:var(--m-ink);
+    color:var(--m-paper);
+  }
+  & .bookshelf-stat :is(strong,.archive-icon) { color:inherit; }
+  & .bookshelf-search-row { border-bottom:1px solid var(--m-line); }
+  & .character-bookshelf :is(.bookshelf-open,.bookshelf-character) {
+    border-color:var(--m-line);
+    border-radius:5px;
+    &:not(:focus-visible,[aria-pressed=true]) { box-shadow:2px 3px var(--m-line); }
+    &[aria-pressed=true] { border-color:var(--accent); }
+  }
+  & .bookshelf-cover { border-radius:3px; box-shadow:0 0 0 1px var(--m-line),2px 3px var(--m-line); }
+  & .character-hero .character-particle-stage { border-color:var(--m-line); border-radius:6px; box-shadow:var(--m-shadow); }
+  & .character-editorial .character-name { font-weight:700; }
+  & .character-editorial .voice-block,
+  & .scene-atlas .companion-speech {
+    border:1.5px solid var(--m-line);
+    border-inline-start:3px solid var(--character-ornament,var(--companion-accent,var(--accent)));
+    border-radius:4px 18px 18px;
+    box-shadow:2px 3px var(--m-line);
+    background:var(--m-paper);
+  }
+
   /* Dialogue balloons and library pages */
   & .chat-page .conversation-card:not(.has-room-bg):has(.chat-empty) {
     background:radial-gradient(ellipse,var(--m-paper) 43%,transparent),var(--m-screen),var(--m-paper);
@@ -253,7 +294,27 @@
   & .page-root :is(.pop-card,.mood-card,.style-mood-card,.scenario-card,.recent-card) { box-shadow:2px 3px var(--m-line); }
   & .page-root .inspiration-deck-kicker { font:700 1rem var(--font-serif); }
   & .page-root .home-section-head { border-bottom:1px solid var(--m-line); padding-bottom:10px; }
-  & .control-panel-stack > :is(.control-start,.control-feature), & .control-feature-grid .control-feature { border-radius:6px; border:1px solid var(--m-line); box-shadow:var(--m-shadow); }
+  & .control-panel-stack > :is(.control-start,.control-feature), & .control-feature-grid .control-feature {
+    border-radius:6px; border:1px solid var(--m-line);
+    &:not(:focus-visible) { box-shadow:var(--m-shadow); }
+  }
+
+  /* These surfaces are teleported outside .page-main. Use opaque paper,
+     never filters or transforms on the positioned popover itself. */
+  & :is(.studio-popover,.studio-select-content,.studio-dropdown-menu)[data-fluid-glass] {
+    border:var(--border-popover);
+    border-radius:var(--frame-popover-radius);
+    box-shadow:var(--elevation-popover);
+  }
+  & :is(.global-search .gs-panel,.studio-dialog,.appearance-dialog,.task-center,.directory-sheet,.confirm-panel) {
+    border:2px solid var(--m-ink);
+    border-radius:6px;
+    box-shadow:var(--m-shadow);
+  }
+  & .appearance-style-choices button[aria-checked=true] {
+    border-color:var(--accent);
+    &:not(:focus-visible) { box-shadow:2px 2px var(--m-line); }
+  }
 }
 
 /* Motion is opt-in through the same resolved preference as route transitions. */
@@ -291,9 +352,5 @@
 }
 @media (forced-colors:active) {
   :root[data-theme-style="manga"] body .video-studio .video-queue-empty { background:Canvas; color:CanvasText; }
-}
-:root[data-theme-style="manga"] .studio-dialog {
-  border:2px solid var(--m-ink);
-  border-radius:6px;
-  box-shadow:var(--m-shadow);
+  :root[data-theme-style="manga"] .nav-links > a[aria-current=page] { text-decoration:underline; }
 }

@@ -6,10 +6,10 @@
           <h2 id="voice-mode-heading" class="panel-heading">语音方式</h2>
           <span class="voice-active-chip" role="status">
             <ArchiveIcon :name="currentEngine === 'off' ? 'mute' : 'sound'" />
-            {{ currentEngineLabel }}
+            {{ engineUnconfirmed ? '待确认' : currentEngineLabel }}
           </span>
         </div>
-        <button class="btn btn-quiet btn-sm" type="button" :disabled="setupLoading || saving" @click="refreshSetup">
+        <button class="btn btn-quiet btn-sm" type="button" :disabled="refreshBlocked" @click="refreshVoice">
           <ArchiveIcon name="refresh" />{{ setupLoading ? '检查中…' : '刷新' }}
         </button>
       </header>
@@ -17,24 +17,24 @@
       <p v-if="notice" class="voice-feedback" role="status">{{ notice }}</p>
       <p v-if="localError || setupError" class="voice-error" role="alert">{{ localError || setupError }}</p>
 
-      <fieldset class="voice-mode-fieldset" :disabled="saving">
+      <fieldset class="voice-mode-fieldset" :disabled="saving || packBusy || !!removingProfileId">
         <legend class="sr-only">选择语音方案</legend>
         <div class="voice-mode-grid">
-          <label v-for="mode in voiceModes" :key="mode.id" class="voice-mode-card" :data-active="activeModeGroup === mode.id">
+          <label v-for="mode in voiceModes" :key="mode.id" class="voice-mode-card" :data-active="!engineUnconfirmed && activeModeGroup === mode.id">
             <input
               class="sr-only"
               type="radio"
               name="voice-mode-group"
               :value="mode.id"
-              :checked="shownSection === mode.id"
+              :checked="!engineUnconfirmed && shownSection === mode.id"
               :disabled="saving"
               @change="selectVoiceMode(mode.id)"
             />
             <div class="voice-mode-title">
               <ArchiveIcon :name="mode.icon" />
               <strong>{{ mode.title }}</strong>
-              <span class="voice-badge" :data-live="activeModeGroup === mode.id">
-                {{ activeModeGroup === mode.id ? '使用中' : mode.tag }}
+              <span class="voice-badge" :data-live="!engineUnconfirmed && activeModeGroup === mode.id">
+                {{ !engineUnconfirmed && activeModeGroup === mode.id ? '使用中' : mode.tag }}
               </span>
             </div>
             <span class="voice-mode-meta">{{ mode.meta }}</span>
@@ -43,7 +43,8 @@
       </fieldset>
 
       <!-- Inline quick strip for zero-config modes (system / off) -->
-      <div v-if="shownSection === 'system'" class="voice-inline-strip" aria-label="系统朗读试听">
+      <p v-if="saving && (shownSection === 'off' || shownSection === 'system')" class="voice-feedback" role="status">正在切换语音方式…</p>
+      <div v-else-if="shownSection === 'system'" class="voice-inline-strip" aria-label="系统朗读试听">
         <span v-if="!speechSupported" class="voice-warn-inline" role="status">未检测到系统语音合成接口，建议改用云端语音接口。</span>
         <div class="voice-action-row">
           <button class="btn btn-ghost btn-sm" type="button" :disabled="!speechSupported || systemPreviewBusy === 'nene'" @click="previewSystemCharacter('nene')">
@@ -58,7 +59,7 @@
         </div>
       </div>
 
-      <div v-else-if="shownSection === 'off'" class="voice-inline-strip" aria-label="语音已关闭">
+      <div v-else-if="shownSection === 'off' && currentEngine === 'off' && !engineUnconfirmed" class="voice-inline-strip" aria-label="语音已关闭">
         <span class="voice-muted-inline">当前仅文字回复，不占用显存</span>
         <button class="btn btn-primary btn-sm" type="button" :disabled="saving" @click="applyEngine('system')">开启系统朗读</button>
       </div>
@@ -135,22 +136,23 @@
         </div>
       </form>
 
-      <div v-if="testAudioUrl" class="voice-preview-player">
-        <span class="setup-label">试听回放</span>
-        <StudioMediaPlayer kind="audio" :src="testAudioUrl" label="语音接口试听回放" />
+      <p v-if="apiTestError" class="voice-error" role="alert">{{ apiTestError }}</p>
+      <div v-if="apiTestAudio" class="voice-preview-player">
+        <p class="voice-feedback" role="status">试听音频生成成功（{{ apiTestAudio.kb }} KB），请点击下方播放器试听。</p>
+        <StudioMediaPlayer kind="audio" :src="apiTestAudio.url" label="语音接口试听回放" />
       </div>
     </section>
 
     <section v-else-if="shownSection === 'local'" class="panel-card voice-detail-card" aria-label="本机角色语音设置">
       <div class="voice-card-head">
         <h3 class="panel-heading">本机角色语音</h3>
-        <button v-if="currentEngine !== localEngine" class="btn btn-quiet btn-sm" type="button" :disabled="saving" @click="applyEngine(localEngine)">
+        <button v-if="currentEngine !== localEngine" class="btn btn-quiet btn-sm" type="button" :disabled="saving || packBusy || !!removingProfileId" @click="applyEngine(localEngine)">
           直接切到{{ localEngineLabel }}
         </button>
       </div>
 
       <div class="voice-form-grid">
-        <fieldset class="voice-field voice-fieldset voice-field-span">
+        <fieldset class="voice-field voice-fieldset voice-field-span" :disabled="packBusy || saving">
           <legend class="voice-legend">本机引擎</legend>
           <div class="studio-segments studio-segments--compact voice-engine-segments" role="radiogroup" aria-label="本机引擎类型">
             <AnimatedSelection target="[aria-checked='true']" />
@@ -166,6 +168,18 @@
           </div>
         </fieldset>
 
+        <VoiceRunnerRepair
+          ref="repairPanel"
+          v-if="localEngine === 'voxcpm2' && setupStatus && (!setupStatus.checks.voxcpmNativeBin || setupStatus.checks.sharedCudaRuntime === false)"
+          class="voice-field-span"
+          :status="setupStatus"
+          :blocked="setupLoading || saving || packBusy || !!removingProfileId"
+          :status-unconfirmed="!!setupError"
+          @refresh="!setupLoading && refreshSetup()"
+          @started="notice = ''; localError = ''"
+          @installed="refreshSetup(true)"
+        />
+
         <div class="voice-field">
           <label :for="ids.targetChar">归属角色</label>
           <StudioSelect
@@ -173,6 +187,7 @@
             v-model="packTargetChar"
             label="目录归属角色"
             :groups="packTargetGroups"
+            :disabled="packBusy || saving"
             searchable
             search-placeholder="搜索角色名或角色 ID…"
             empty-text="没有找到匹配的角色"
@@ -180,9 +195,9 @@
         </div>
 
         <div class="voice-field">
-          <label :for="ids.packPath">语音包目录（.ckpt / .pth / 参考音频）</label>
+          <label :for="ids.packPath">语音包目录（{{ localEngine === 'voxcpm2' ? 'LoRA / 参考音频' : '.ckpt / .pth / 参考音频' }}）</label>
           <div class="voice-key-row">
-            <input :id="ids.packPath" v-model.trim="packFolderPath" class="input input-mono" type="text" placeholder="选择包含权重与参考音频的目录" spellcheck="false" />
+            <input :id="ids.packPath" v-model.trim="packFolderPath" :disabled="packBusy || saving" class="input input-mono" type="text" placeholder="选择包含权重与参考音频的目录" spellcheck="false" />
             <button v-if="desktop" class="btn btn-ghost btn-sm" type="button" :disabled="packBusy || saving" @click="pickPackFolder">
               <ArchiveIcon name="folder" />选择
             </button>
@@ -191,10 +206,10 @@
       </div>
 
       <div class="voice-action-row">
-        <button class="btn btn-primary btn-sm" type="button" :disabled="packBusy || saving" @click="scanOrApplyPack(true)">
+        <button class="btn btn-primary btn-sm" type="button" :disabled="packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(true)">
           {{ packBusy || saving ? '处理中…' : '导入并启用' }}
         </button>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="packBusy || saving" @click="scanOrApplyPack(false)">
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(false)">
           {{ packBusy ? '扫描中…' : '预览目录文件' }}
         </button>
       </div>
@@ -205,9 +220,10 @@
           <li v-for="file in packPreview.detectedFiles" :key="file"><code>{{ file }}</code></li>
         </ul>
         <p v-for="warn in packPreview.warnings" :key="warn" class="voice-warn">{{ warn }}</p>
-        <div v-if="packPreview.warnings.length" class="voice-field voice-prompt-override">
-          <label :for="ids.packPrompt">参考音频台词（包内无 .txt 时补填）</label>
-          <input :id="ids.packPrompt" v-model.trim="packPromptOverride" class="input" type="text" placeholder="填入参考音频对应的原台词" spellcheck="false" />
+        <div v-for="prompt in packPrompts" :key="prompt.id" class="voice-field voice-prompt-override">
+          <label :for="`${ids.packPrompt}-${prompt.id}`">参考音频台词 · <code>{{ prompt.id }}</code>（包内缺失时补填）</label>
+          <input :id="`${ids.packPrompt}-${prompt.id}`" v-model.trim="prompt.text" :disabled="packBusy || saving"
+            class="input" type="text" placeholder="填入参考音频对应的原台词" spellcheck="false" />
         </div>
       </div>
 
@@ -224,7 +240,8 @@
       <div v-if="missingRuntimeItems.length" class="voice-env-guide" role="status">
         <div class="voice-env-guide-copy">
           <strong>当前引擎（{{ localEngineLabel }}）缺少运行环境</strong>
-          <p>请确认以下组件位于工作区目录内（若暂不部署本机语音，可切回上方「系统朗读」或「云端接口」）：</p>
+          <p v-if="localEngine === 'voxcpm2'">请从原生模型包补齐以下文件。基座可用 BF16 或带清单的 Q4，修复运行库不会重装模型。</p>
+          <p v-else>请确认以下组件位于工作区目录内：</p>
           <ul class="voice-env-missing-list">
             <li v-for="item in missingRuntimeItems" :key="item"><code>{{ item }}</code></li>
           </ul>
@@ -245,6 +262,7 @@
                 <span>
                   <strong>{{ entry.displayName }}</strong>
                   <code class="voice-profile-id">{{ entry.id }}</code>
+                  <small v-if="entry.missing" class="voice-profile-missing">缺少{{ entry.missing }}</small>
                   <span v-if="entry.catalogId" class="voice-profile-meta"> · {{ entry.catalogId }}</span>
                 </span>
               </div>
@@ -254,7 +272,7 @@
                   v-if="!entry.builtin"
                   class="btn btn-quiet btn-sm"
                   type="button"
-                  :disabled="removingProfileId === entry.id || saving"
+                  :disabled="!!removingProfileId || saving || packBusy"
                   @click="removeVoiceProfile(entry.id)"
                 >{{ removingProfileId === entry.id ? '移除中…' : '移除' }}</button>
               </div>
@@ -273,13 +291,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useId, watch } from 'vue'
+import { computed, defineAsyncComponent, onDeactivated, ref, useId, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { useVoiceConfigPanel } from '@/composables/useVoiceConfigPanel'
+
+const VoiceRunnerRepair = defineAsyncComponent(() => import('./VoiceRunnerRepair.vue'))
 
 const props = defineProps<{
   defaultTargetChar?: string
@@ -290,10 +311,10 @@ const emit = defineEmits<{
 
 const {
   setupStatus, setupLoading, setupError, notice, localError, saving,
-  currentEngine, currentEngineLabel, activeModeGroup, localEngine, speechSupported, systemPreviewBusy,
+  currentEngine, currentEngineLabel, engineUnconfirmed, activeModeGroup, localEngine, speechSupported, systemPreviewBusy,
   apiBaseUrl, apiKey, showApiKey, clearApiKey, apiModel, apiVoiceNene, apiVoiceNatsume, apiDefaultVoice,
-  apiFormat, hasSavedApiKey, apiTesting, testAudioUrl, desktop,
-  packFolderPath, packTargetChar, packTargetGroups, packPromptOverride, packBusy, packPreview,
+  apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearApiTest, desktop,
+  packFolderPath, packTargetChar, packTargetGroups, packPrompts, packBusy, packPreview,
   profileEntries, removingProfileId,
   refreshSetup, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,
   pickPackFolder, scanOrApplyPack, removeVoiceProfile,
@@ -301,6 +322,15 @@ const {
   defaultTargetChar: props.defaultTargetChar,
   onChanged: () => emit('changed'),
 })
+
+const repairPanel = ref<InstanceType<typeof VoiceRunnerRepair> | null>(null)
+const refreshBlocked = computed(() => setupLoading.value || saving.value || !!repairPanel.value?.retryBlocked)
+function refreshVoice() {
+  if (refreshBlocked.value) return
+  // An early status read could remove the repair panel before its receipt arrives.
+  if (repairPanel.value?.operationUncertain) repairPanel.value.recheck()
+  else void refreshSetup()
+}
 
 type VoiceModeId = 'system' | 'openai-tts' | 'local' | 'off'
 const voiceModes: readonly { id: VoiceModeId; icon: ArchiveIconName; title: string; tag: string; meta: string }[] = [
@@ -330,10 +360,17 @@ const localEngineLabel = computed(() =>
 const selectedView = ref<VoiceModeId>(activeModeGroup.value)
 watch(activeModeGroup, value => { selectedView.value = value }, { immediate: true })
 const shownSection = computed(() => selectedView.value)
+// Control sections use v-show: leaving the panel does not unmount its player.
+const route = useRoute()
+watch([shownSection, () => props.defaultTargetChar, () => route.fullPath], clearApiTest, { flush: 'sync' })
+onDeactivated(clearApiTest)
 
-function selectVoiceMode(id: VoiceModeId) {
+async function selectVoiceMode(id: VoiceModeId) {
   selectedView.value = id
-  if (id === 'system' || id === 'off') void applyEngine(id)
+  if (id === 'system' || id === 'off') {
+    await applyEngine(id)
+    selectedView.value = activeModeGroup.value
+  }
 }
 
 const readyProfileCount = computed(() => profileEntries.value.filter(entry => entry.ready).length)
@@ -344,7 +381,6 @@ const missingAppFiles = computed(() => {
   if (localEngine.value === 'gpt-sovits-native' && checks.nativeScript === false) {
     missing.push('native_gpt_sovits.py')
   }
-  if (localEngine.value === 'gpt-sovits' && checks.voiceScript === false) missing.push('managed-voice.ps1')
   return missing
 })
 const missingRuntimeItems = computed(() => {
@@ -352,12 +388,12 @@ const missingRuntimeItems = computed(() => {
   if (!checks) return []
   const missing: string[] = []
   if (localEngine.value === 'voxcpm2') {
-    if (checks.voxcpmNativeBin === false) missing.push('huiyu-voxcpm2.exe')
+    if (checks.voxcpmMissingModelFiles) return checks.voxcpmMissingModelFiles.map(file => 'Voice/models/pretrained/VoxCPM2/' + file)
     if (checks.voxcpmBaseModel === false) missing.push('Voice/models/pretrained/VoxCPM2/model.safetensors')
     if (checks.voxcpmAudioVaeSafetensors === false) missing.push('Voice/models/pretrained/VoxCPM2/audiovae.safetensors')
-  } else {
+  } else if (localEngine.value === 'gpt-sovits-native') {
     if (!checks.gptSovitsEnv) missing.push('GPT-SoVITS-env/python.exe')
-    if (!checks.gptSovitsDir) missing.push('GPT-SoVITS/')
+    if (!checks.gptSovitsDir) missing.push('GPT-SoVITS/GPT_SoVITS/TTS_infer_pack/TTS.py')
     if (!checks.ttsInferConfig) missing.push('Voice/config/tts_infer.yaml')
   }
   return missing
@@ -365,16 +401,20 @@ const missingRuntimeItems = computed(() => {
 const envChecks = computed(() => {
   const checks = setupStatus.value?.checks
   if (!checks) return []
-  const items = [
-    { label: 'GPT-SoVITS Python', ok: checks.gptSovitsEnv, optional: false },
-    { label: 'GPT-SoVITS 目录', ok: checks.gptSovitsDir, optional: false },
-    { label: 'tts_infer.yaml', ok: checks.ttsInferConfig, optional: false },
-    { label: '本机语音脚本', ok: checks.nativeScript ?? false, optional: localEngine.value !== 'gpt-sovits-native' },
-    { label: 'VoxCPM2 原生执行器', ok: checks.voxcpmNativeBin ?? false, optional: localEngine.value !== 'voxcpm2' },
-    { label: 'VoxCPM2 基座模型', ok: checks.voxcpmBaseModel ?? false, optional: localEngine.value !== 'voxcpm2' },
-    { label: 'VoxCPM2 AudioVAE', ok: checks.voxcpmAudioVaeSafetensors ?? false, optional: localEngine.value !== 'voxcpm2' },
+  if (localEngine.value === 'voxcpm2') return [
+    { label: 'VoxCPM2 原生执行器', ok: checks.voxcpmNativeBin, optional: false },
+    { label: '共享 CUDA（可复用系统库）', ok: checks.sharedCudaRuntime, optional: true },
+    { label: checks.voxcpmNativeQuantModel ? 'VoxCPM2 基座 · Q4' : 'VoxCPM2 基座', ok: checks.voxcpmBaseModel, optional: false },
+    { label: 'AudioVAE 与清单', ok: checks.voxcpmAudioVaeSafetensors, optional: false },
+    ...(checks.voxcpmMissingModelFiles ? [{ label: '模型配置与分词器', ok: !checks.voxcpmMissingModelFiles.some(file => file === 'config.json' || file === 'tokenizer.json'), optional: false }] : []),
   ]
-  return items
+  if (localEngine.value === 'gpt-sovits') return [{ label: '本机启停脚本', ok: checks.voiceScript, optional: true }]
+  return [
+    { label: 'GPT-SoVITS Python', ok: checks.gptSovitsEnv, optional: false },
+    { label: 'GPT-SoVITS 引擎', ok: checks.gptSovitsDir, optional: false },
+    { label: 'tts_infer.yaml', ok: checks.ttsInferConfig, optional: false },
+    { label: '本机语音脚本', ok: checks.nativeScript, optional: false },
+  ]
 })
 
 const ids = {
@@ -434,7 +474,7 @@ const ids = {
 }
 .voice-muted-inline { color: var(--text-secondary); font-size: var(--fs-label-sm); }
 .voice-warn-inline { color: var(--danger-text); font-size: var(--fs-label-sm); }
-.voice-detail-card { display: grid; gap: var(--s-4); }
+.voice-detail-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
 .voice-presets { display: flex; flex-wrap: wrap; gap: var(--s-1); }
 .voice-form { display: grid; gap: var(--s-4); }
 .voice-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
@@ -466,6 +506,7 @@ const ids = {
 .voice-profile-main { display: flex; align-items: center; gap: var(--s-2); min-inline-size: 0; }
 .voice-profile-end { display: flex; align-items: center; gap: var(--s-2); flex-shrink: 0; }
 .voice-profile-id { margin-left: var(--s-1); padding: 1px var(--s-2); border-radius: var(--r-sm); background: var(--bg-elevated); font-size: var(--fs-label-xs); }
+.voice-profile-missing { display: block; color: var(--danger-text); overflow-wrap: anywhere; }
 .voice-profile-meta { color: var(--text-tertiary); font-size: var(--fs-label-xs); }
 .voice-env-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
 .voice-env-item {
@@ -490,6 +531,7 @@ const ids = {
   padding: 2px var(--s-2); border-radius: var(--r-sm);
   background: var(--bg-elevated); font-size: var(--fs-label-xs);
 }
+.voice-env-missing-list code, .voice-pack-preview code, .voice-profile-main { overflow-wrap: anywhere; }
 .voice-env-missing-list {
   margin: var(--s-1) 0; padding-left: var(--s-4);
   display: grid; gap: 2px; font-size: var(--fs-label-xs); color: var(--text-secondary);

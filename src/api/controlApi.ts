@@ -32,6 +32,7 @@ interface ControlApi {
   getShareLink(options?: ControlCallOptions): Promise<ControlShareLinkResult>
   getLogs(since: number, options?: ControlCallOptions): Promise<ControlLogs>
   saveConfig(payload: ControlConfigPayload, options?: ControlCallOptions): Promise<ControlConfigResult>
+  savedVoiceProfiles(options?: ControlCallOptions): Promise<{ voices: ControlStatus['voices'] }>
   existingVoiceProfiles(options?: ControlCallOptions): Promise<{ voices: ControlStatus['voices'] }>
   savePreference(autoStartVoice: boolean, options?: ControlCallOptions): Promise<ControlPreferenceResult>
   serviceAction(service: ControlService, action: ControlServiceAction, options?: ControlCallOptions): Promise<ControlActionResult>
@@ -160,6 +161,12 @@ export const controlApi: ControlApi = {
   getShareLink: (options = {}) => get('/api/share-link', options, isShareLink),
   getLogs: (since, options = {}) => get(`/api/logs?since=${encodeURIComponent(String(since))}`, options, isLogs),
   saveConfig: (payload, options = {}) => post('/api/config', payload, options),
+  // A config POST replaces the entire map. Read the latest saved profiles,
+  // not discovered files or a health probe that may predate this edit.
+  savedVoiceProfiles: (options = {}) => apiClient.request('/api/control/config', {
+    cache: 'no-store', cachePolicy: 'bypass', signal: options.signal, timeoutMs: CONTROL_API_TIMEOUTS.quick,
+    validate: value => value.ok === true && isObject(value.voices) && Object.values(value.voices).every(isObject),
+  }),
   existingVoiceProfiles: (options = {}) => get('/api/voice/existing-profiles', options, isVoiceProfiles),
   savePreference: (autoStartVoice, options = {}) => post('/api/preference', { autoStartVoice }, options),
   serviceAction: (service, action, options = {}) => post(`/api/service/${service}`, { action }, options),

@@ -1,5 +1,6 @@
 
 use super::*;
+use crate::voice::voxcpm_native;
 use axum::{
     Extension, Json, Router,
     extract::Path as RoutePath,
@@ -60,6 +61,8 @@ fn profile_files_status(id: &str, profile: &Value) -> Value {
             "present": !raw.is_empty() && Path::new(raw).is_file(),
         })
     };
+    let lora = profile["loraWeightsPath"].as_str().unwrap_or("").trim();
+    let (lora_weights, lora_config) = voxcpm_native::lora_files_present(lora);
     let display_name = profile["displayName"]
         .as_str()
         .map(str::trim)
@@ -90,7 +93,8 @@ fn profile_files_status(id: &str, profile: &Value) -> Value {
         "emotions": emotions,
         "gptWeights": exists("gptWeightsPath"),
         "sovitsWeights": exists("sovitsWeightsPath"),
-        "loraWeights": exists("loraWeightsPath"),
+        "loraWeights": { "path": lora, "present": lora_weights },
+        "loraConfigPresent": lora_config,
         "refAudio": exists("refAudioPath"),
         "promptText": profile["promptText"].as_str().unwrap_or("").trim(),
         "promptLang": profile["promptLang"].as_str().unwrap_or("ja"),
@@ -158,18 +162,22 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
             .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
             .and_then(|doc| doc["packs"].as_array().cloned())
             .unwrap_or_default();
+        let model_dir = ai_root.join("Voice/models/pretrained/VoxCPM2");
+        let missing = voxcpm_native::native_missing_model_files(&model_dir);
         json!({
             "checks": {
-                "gptSovitsDir": ai_root.join("GPT-SoVITS").is_dir(),
+                "gptSovitsDir": ai_root.join("GPT-SoVITS/GPT_SoVITS/TTS_infer_pack/TTS.py").is_file(),
                 "gptSovitsEnv": ai_root.join("GPT-SoVITS-env").join("python.exe").is_file(),
                 "ttsInferConfig": ai_root.join("Voice/config/tts_infer.yaml").is_file(),
                 "profilesJson": ai_root.join("Voice/config/profiles.json").is_file(),
                 "nativeScript": tools.join("voice/native_gpt_sovits.py").is_file(),
-                "voxcpmBaseModel": ai_root.join("Voice/models/pretrained/VoxCPM2/model.safetensors").is_file(),
-                "voxcpmAudioVaeSafetensors": ai_root.join("Voice/models/pretrained/VoxCPM2/audiovae.safetensors").is_file()
-                    && ai_root.join("Voice/models/pretrained/VoxCPM2/audiovae.safetensors.manifest.json").is_file(),
-                "voxcpmNativeQuantModel": crate::voice::voxcpm_native::native_quant_files_present(&ai_root.join("Voice/models/pretrained/VoxCPM2")),
-                "voxcpmNativeBin": crate::voice::voxcpm_native::discover_native_binary(&app_root, &ai_root).is_some(),
+                "voxcpmBaseModel": !missing.iter().any(|name| name.starts_with("model.")),
+                "voxcpmAudioVaeSafetensors": !missing.iter().any(|name| name.starts_with("audiovae.")),
+                "voxcpmMissingModelFiles": missing,
+                "voxcpmNativeQuantModel": voxcpm_native::native_quant_files_present(&model_dir),
+                "voxcpmNativeBin": voxcpm_native::discover_native_binary(&app_root, &ai_root).is_some(),
+                "voxcpmNativeDisabled": huiyu_inference::voxcpm::disabled_by_env(),
+                "voxcpmNativeOverride": std::env::var_os("AICS_VOXCPM_NATIVE_BIN").is_some(),
                 "sharedCudaRuntime": crate::native_runners::resolve_shared_cuda(&ai_root.join("inference/models"), &CancellationToken::new()).is_some(),
                 "voiceScript": app_root.join("scripts/lib/managed-voice.ps1").is_file(),
             },

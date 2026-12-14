@@ -17,7 +17,7 @@ import { qqExtensionManifest } from '../lib/desktop-qq-extension.ts';
 import { live2dExtensionManifest } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, desktopAcceleratorManifest } from '../lib/desktop-sdcpp-distribution.ts';
 import { h3RuntimeManifest, desktopH3RuntimeManifest } from '../lib/desktop-h3-distribution.ts';
-import { nativeRunnersManifest, desktopNativeRunnersManifest } from '../lib/desktop-native-distribution.ts';
+import { nativeRunnersManifest, desktopRunnerPayload } from '../lib/desktop-native-distribution.ts';
 type Logger = (message: string) => void;
 interface StageOptions { root?: string; stage?: string; resourceProfile?: string; buildProfile?: DesktopBuildProfile; logger?: Logger; source?: Snapshot }
 type StagingIO = { directory: (file: string) => void; copy: (source: string, destination: string) => void };
@@ -315,7 +315,14 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     fs.writeFileSync(path.join(extensions, 'live2d-extension.json'), live2dExtensionManifest(root));
     fs.writeFileSync(path.join(extensions, acceleratorManifest), desktopAcceleratorManifest(root));
     fs.writeFileSync(path.join(extensions, h3RuntimeManifest), desktopH3RuntimeManifest(root));
-    fs.writeFileSync(path.join(extensions, nativeRunnersManifest), desktopNativeRunnersManifest(root));
+    const runners = desktopRunnerPayload(root, local);
+    fs.writeFileSync(path.join(extensions, nativeRunnersManifest), runners.manifest);
+    for (const item of runners.voiceFiles) {
+      const target = path.join(destination, item.path);
+      io.directory(path.dirname(target));
+      io.copy(item.source, target);
+    }
+    if (!runners.voiceFiles.length) logger('[stage] 未提供 VoxCPM2 执行器或分发包；此构建仅可使用工作区已有的兼容执行器。');
     if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqSdk(root, destination, io);
     stageDesktopCli(root, destination, io);
     if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, destination, io, logger);

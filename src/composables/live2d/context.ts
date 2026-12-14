@@ -106,7 +106,7 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 function readLive2DExtension(value: unknown): Live2DExtensionStatus | undefined {
   if (!isRecord(value)) return undefined
   const state = value.state
-  if (state !== 'ready' && state !== 'missing' && state !== 'invalid') return undefined
+  if (state !== 'ready' && state !== 'missing' && state !== 'invalid' && state !== 'restart-required') return undefined
   if (typeof value.directory !== 'string' || typeof value.version !== 'string' || typeof value.downloadUrl !== 'string') {
     return undefined
   }

@@ -4,7 +4,8 @@ import { useCharacterBlueprints } from '@/composables/scene/useCharacterBlueprin
 import type { ShotDraft } from './shotListTypes'
 import { inferShotParams } from './useShotImport'
 
-export function useShotStoryboard(shots: Ref<ShotDraft[]>, routeActive: Ref<boolean>, isLocked: () => boolean, batchError: Ref<string>) {
+export function useShotStoryboard(shots: Ref<ShotDraft[]>, routeActive: Ref<boolean>, isLocked: () => boolean, batchError: Ref<string>,
+  inferDraft = (shot: ShotDraft) => inferShotParams(shot.prompt)) {
   // ── 场景蓝图一键剧本（2026-08-23）：服务端起承转合四镜确定性派生 ──────────
   // 与「AI 生成脚本」互补：零 LLM 依赖、即时返回，台词取蓝图原文；生成会整体
   // 替换镜头草稿（用户主动点生成即明确意图，草稿未提交可随时撤销重生成）。
@@ -69,9 +70,9 @@ export function useShotStoryboard(shots: Ref<ShotDraft[]>, routeActive: Ref<bool
           shots.value.forEach((shot) => {
               if (!shot.prompt.trim()) {
                   shot.prompt = prose;
-                  const inferred = inferShotParams(prose);
+                  const inferred = inferDraft(shot);
                   shot.shotSize = inferred.shotSize;
-                  shot.camera = inferred.camera;
+                  if (shot.camera === 'still') shot.camera = inferred.camera;
                   shot.motion = inferred.motion;
               }
           });

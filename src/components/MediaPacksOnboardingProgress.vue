@@ -6,6 +6,7 @@ import { formatPackBytes, formatPackSpeed } from '@/composables/useMediaPacks'
 
 defineProps<{
   task: MediaPacksTask | null
+  pauseAction: { disabled: boolean; label: string }
   activePackLabel: string
   progressValue: number | undefined
   progressId: string
@@ -56,8 +57,8 @@ defineExpose({
 
     <div class="media-progress-actions">
       <button ref="backgroundButton" class="btn btn-primary" type="button" @click="$emit('background')">后台下载，先进入绘遇</button>
-      <button class="btn btn-ghost" type="button" :disabled="task?.state === 'cancelling'" @click="$emit('cancel')">
-        <ArchiveIcon name="stop" />{{ task?.state === 'cancelling' ? '正在暂停…' : '暂停下载（保留进度）' }}
+      <button :key="task?.id" class="btn btn-ghost" type="button" :disabled="pauseAction.disabled" @click="$emit('cancel')">
+        <ArchiveIcon name="stop" />{{ pauseAction.disabled ? pauseAction.label : '暂停下载（保留进度）' }}
       </button>
     </div>
   </div>

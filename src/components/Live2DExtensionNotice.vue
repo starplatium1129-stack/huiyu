@@ -1,27 +1,30 @@
 <template>
   <div v-if="extension && extension.state !== 'ready'" class="live2d-ext-notice" role="status">
-    <p class="live2d-ext-copy">
-      {{
-        extension.state === 'invalid'
-          ? '角色扩展校验未通过。请将匹配的安装包放入以下目录，重启后自动修复：'
-          : '下载角色包后重启绘遇即可自动安装。也可将压缩包放入以下目录：'
-      }}
-    </p>
-    <code class="live2d-ext-dir">{{ extension.directory }}</code>
-    <div class="live2d-ext-actions">
-      <a
-        class="btn btn-primary btn-sm"
-        :href="extension.downloadUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-      >下载 Live2D 扩展 {{ extension.version }}</a>
-      <StudioCopyButton
-        class="btn btn-ghost btn-sm"
-        label="复制扩展目录"
-        :content-key="extension.directory"
-        :action="() => showCopyResult(copyText(extension!.directory))"
-      />
-    </div>
+    <p v-if="extension.state === 'restart-required'" class="live2d-ext-copy">角色包已通过校验。请重启绘遇加载，无需重新下载。</p>
+    <template v-else>
+      <p class="live2d-ext-copy">
+        {{
+          extension.state === 'invalid'
+            ? '角色文件缺失或校验未通过。请将匹配的角色包放入以下目录，重启后自动修复：'
+            : '下载角色包后重启绘遇即可自动安装。也可将压缩包放入以下目录：'
+        }}
+      </p>
+      <code class="live2d-ext-dir">{{ extension.directory }}</code>
+      <div class="live2d-ext-actions">
+        <a
+          class="btn btn-primary btn-sm"
+          :href="extension.downloadUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >下载 Live2D 扩展 {{ extension.version }}</a>
+        <StudioCopyButton
+          class="btn btn-ghost btn-sm"
+          label="复制扩展目录"
+          :content-key="extension.directory"
+          :action="() => showCopyResult(copyText(extension!.directory))"
+        />
+      </div>
+    </template>
   </div>
 </template>
 

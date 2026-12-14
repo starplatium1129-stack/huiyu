@@ -19,6 +19,7 @@ interface VoiceTurn {
   session: number
   referenceEmotion: string
   delivery: VoiceDelivery | null
+  bufferedLanguage?: 'zh' | 'ja'
   /** Explicit mood from [mood=...] protocol tag or companion performance cue. */
   explicitEmotion: string
   /** Heuristic emotion inferred from the companion Chinese stream for Japanese voice fallback. */
@@ -231,27 +232,24 @@ export function useVoice(options: {
     _neutralStreak = 0
   }
 
-  function append(text: string) {
+  function appendText(text: string, language: 'zh' | 'ja') {
+    if (!text) return
     const activeTurn = turn
     const delivery = activeTurn && deliveryFor(activeTurn)
-    if (!activeTurn || !delivery) return
-    sentenceBuffer.push(text, false).forEach(s => enqueue(s, activeTurn, delivery))
-  }
-
-  function appendJapanese(text: string) {
-    const activeTurn = turn
-    const delivery = activeTurn && deliveryFor(activeTurn)
-    if (!activeTurn || !delivery?.needsTranslation) return
-    // Let SentenceBuffer honor minimum/first sentence merging instead of chopping tiny chunks.
-    sentenceBuffer.push(text, false).forEach(sentence => enqueue(sentence, activeTurn, delivery, true))
+    if (!activeTurn || !delivery || language === 'ja' && !delivery.needsTranslation) return
+    // Merge short sentences only within their source language. A held Japanese
+    // tail can be all kanji; kana detection cannot recover its original route.
+    if (activeTurn.bufferedLanguage && activeTurn.bufferedLanguage !== language) finishTurn()
+    activeTurn.bufferedLanguage = language
+    sentenceBuffer.push(text, false).forEach(s => enqueue(s, activeTurn, delivery, language === 'ja'))
   }
 
   function finishTurn() {
     const activeTurn = turn
     const delivery = activeTurn && deliveryFor(activeTurn)
     if (!activeTurn || !delivery) return
-    const flushAsJapanese = Boolean(delivery.needsTranslation && activeTurn.delivery?.needsTranslation)
-    sentenceBuffer.push('', true).forEach(s => enqueue(s, activeTurn, delivery, flushAsJapanese && /[ぁ-んァ-ヶ]/.test(s)))
+    sentenceBuffer.push('', true).forEach(s => enqueue(s, activeTurn, delivery, activeTurn.bufferedLanguage === 'ja'))
+    activeTurn.bufferedLanguage = undefined
   }
 
   function enqueue(sentence: string, meta: VoiceTurn, delivery: VoiceDelivery, directJapanese = false) {
@@ -405,8 +403,8 @@ export function useVoice(options: {
     speculativeVoiceHint,
     startTurn,
     setTurnEmotion,
-    append,
-    appendJapanese,
+    append: (text: string) => appendText(text, 'zh'),
+    appendJapanese: (text: string) => appendText(text, 'ja'),
     finishTurn,
     stop,
     destroy,

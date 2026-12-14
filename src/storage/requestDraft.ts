@@ -1,3 +1,4 @@
+import { isDefinitiveProfileWriteRejection } from '@/platform/desktop/profileQueryCache'
 import { profileDraftStorage, writeProfileDraft } from '@/platform/web/profileStorage'
 import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 
@@ -29,6 +30,13 @@ export function assertRequestOwner(draft: RequestDraft, runtime: boolean) {
   if (!sameTempResultOwner(draft.owner) || (draft.transport === 'runtime') !== runtime)
     throw new Error('原请求属于另一连接或工作区，请回到原连接核对；不会重新提交')
 }
+
+/** A missing key alone is not proof: an uncertain save still owns its request. */
+export function initialRequestWriteRejected(slot: string, error: unknown): boolean {
+  return (isDefinitiveProfileWriteRejection(error) || error instanceof DOMException && error.name === 'QuotaExceededError')
+    && profileDraftStorage.getItem(slot) === null
+}
+
 export async function writeRequestDraft(slot: string, draft: RequestDraft) {
   if (!sameTempResultOwner(draft.owner)) throw new Error('请求所属资料来源已变化')
   const current = readRequestDraft(slot)

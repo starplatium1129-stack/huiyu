@@ -22,7 +22,13 @@ type Submission = { kind: 'prepare-inference-runtime'; input: RuntimePreparation
 
 const recommendedNativeModel = 'anima-base-v1.0-sdcpp'
 
-export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: Ref<boolean>, onActivated: () => void,
+// The voice panel uses the same plan, operation journal, cancellation and
+// workspace guards as the inference page, without selecting a drawing model.
+export function useVoiceRunnerSetup(blocked: Ref<boolean>, installed: () => void) {
+  return useInferenceSetup(null, blocked, installed, ref(''), ref(false))
+}
+
+export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blocked: Ref<boolean>, onActivated: () => void,
     requestedModel: Readonly<Ref<string>>, videoRequested: Readonly<Ref<boolean>>) {
   const desktop = getDesktopCapabilities()
   const plan = shallowRef<NativeSetupPlan | null>(null)
@@ -102,7 +108,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   const canPrepare = computed(() => !locked.value && currentPlan.value
     && (!plan.value?.pythonExtension || plan.value.pythonExtension.state === 'ready')
     && !preparedPaths.value && runtimeReviewed.value && !!basePython.value.trim() && !!wheelhouse.value.trim())
-  const canInspect = computed(() => !locked.value && currentPlan.value && !!sourceDir.value.trim() && !!configured.value.modelsRoot)
+  const canInspect = computed(() => !locked.value && currentPlan.value && !!sourceDir.value.trim() && !!configured?.value.modelsRoot)
   const canImport = computed(() => !locked.value && currentPlan.value && !!inspection.value && importReviewed.value)
   const canCancel = computed(() => hasRunningOperation.value && operation.value?.cancelAllowed !== false && !['pending', 'accepted'].includes(cancelState.value))
   let disposed = false, observing = false, inspectionVersion = 0, planVersion = 0, workspaceOpenVersion = 0
@@ -135,7 +141,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   function invalidateInspection() {
     inspectionVersion++; inspectionController?.abort(); inspection.value = null; importReviewed.value = false
   }
-  watch([importModelId, sourceDir, () => configured.value.modelsRoot, () => configured.value.python, () => configured.value.worker], invalidateInspection, { flush: 'sync' })
+  watch([importModelId, sourceDir, () => configured?.value.modelsRoot, () => configured?.value.python, () => configured?.value.worker], invalidateInspection, { flush: 'sync' })
   watch([basePython, wheelhouse, workspacePath], () => { runtimeReviewed.value = false; preparedPaths.value = null }, { flush: 'sync' })
   watch([modelId, () => plan.value?.planId, workspacePending], () => { reviewed.value = false }, { flush: 'sync' })
   watch(modelId, () => {
@@ -211,7 +217,8 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       let [result, binding] = await Promise.all([inferenceSetupApi.getPlan(signal, modelId.value || undefined), desktop?.getWorkspace()])
       if (disposed || revision !== planVersion) return
       if (binding && binding.activeRoot !== result.workspacePath) throw new Error('当前 AI 工作区与运行时目录不一致，请重启绘遇后重新检查')
-      if (!modelId.value) {
+      if (!configured) modelId.value = result.selectedModelId
+      else if (!modelId.value) {
         const choices = videoRequested.value ? result.models.filter(model => model.family === 'video') : result.models
         const available = videoRequested.value ? choices.find(model => model.installed) ?? choices.find(model => model.localVideoImport) : undefined
         const defaultModel = videoRequested.value ? choices[0]?.id
@@ -243,6 +250,9 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
   }
   function belongsToWorkspace(value: InferenceSetupOperation): boolean {
     if (!plan.value) return false
+    if (!configured) return value.kind === 'install-native-runner'
+      && (value.runnerId === 'voxcpm2' || value.runnerId === 'cuda-runtime')
+      && value.workspacePath === plan.value.workspacePath
     if (value.workspacePath) return value.workspacePath === plan.value.workspacePath
     // Legacy imports have no workspace field; only recover the current configured target.
     return value.kind === 'import-inference-model' && value.modelsRoot === configured.value.modelsRoot
@@ -261,6 +271,15 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       : '原生模型已下载并完成组件校验，接下来启用原生引擎。'
     if (cancelState.value === 'accepted') message.value += ' 取消请求前操作已完成，以此终态为准。'
     if (value.kind === 'prepare-native-engine' || value.kind === 'install-native-runner' || value.kind === 'install-native-runtime' && coreOperation.value) onActivated()
+  }
+  // Another window may have replaced this workspace's recovery record while
+  // the status request was in flight. Its reply must not retire the new id.
+  function assertCurrentRecovery(workspace: string, expected: SetupRecovery | null) {
+    const current = readSetupRecovery(workspace)
+    if (workspace === plan.value?.workspacePath && current?.workspace === expected?.workspace
+      && current?.id === expected?.id && current?.runtimeId === expected?.runtimeId) return
+    operation.value = null
+    throw new Error('准备记录或工作区已变化，请重新核对进度。')
   }
   async function observe(result: InferenceSetupResult) {
     if (disposed || observing) return
@@ -296,8 +315,10 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
         busy.value = hasRunningOperation.value || operationUncertain.value
         if (finished) {
           if (recovery?.id === id) {
-            try { await saveSetupRecovery(recovery.workspace, null); recovery = null }
-            catch (cause) { operationUncertain.value = true; error.value = '操作已结束，但恢复记录未能清除：' + causeText(cause) }
+            try {
+              assertCurrentRecovery(recovery.workspace, recovery)
+              await saveSetupRecovery(recovery.workspace, null); recovery = null
+            } catch (cause) { operationUncertain.value = true; error.value = '操作已结束，但恢复记录未能清除：' + causeText(cause) }
           }
           await refreshPlan()
         }
@@ -308,28 +329,41 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     if (!local() || checking.value || observing || !plan.value) return
     checking.value = true
     try {
-      recovery = readSetupRecovery(plan.value.workspacePath)
-      if (recovery && recovery.workspace !== plan.value.workspacePath) throw new Error('原操作属于其他 AI 工作区，请切回原目录核对结果')
+      const workspace = plan.value.workspacePath
+      const requested = readSetupRecovery(workspace)
+      recovery = requested
+      if (recovery && recovery.workspace !== workspace) throw new Error('原操作属于其他 AI 工作区，请切回原目录核对结果')
       const result = await localSetupApi.getOperation(undefined, recovery?.id ?? operation.value?.id)
       if (disposed) return
+      assertCurrentRecovery(workspace, requested)
       if (recovery && !result.operation && result.runtimeId !== recovery.runtimeId) {
         await saveSetupRecovery(recovery.workspace, null); recovery = null; operation.value = null
         operationUncertain.value = false; busy.value = false; error.value = ''; message.value = '上次请求未被后台接收，可以重新确认清单。'; return
       }
       const value = result.operation
+      if (!configured && (recovery || value?.status === 'running')
+        && (!isInferenceSetupOperation(value) || !belongsToWorkspace(value))) {
+        throw new Error('另有准备任务待核对。请先在原安装入口确认结果，再重新检查语音环境。')
+      }
       if (recovery && isInferenceSetupOperation(value) && value.id === recovery.id
         && belongsToWorkspace(value) && value.status !== 'running') {
         await saveSetupRecovery(recovery.workspace, null); recovery = null
         operation.value = null; operationUncertain.value = false; busy.value = false
-        error.value = ''
-        message.value = value.status === 'failed'
-          ? '上次准备未完成：' + (value.error || value.message) + '。请重新确认许可后继续；这条记录不代表本次检查失败。'
+        error.value = value.status === 'failed'
+          ? '上次准备未完成：' + (value.error.trim() || value.message.trim() || '请核对当前清单后再试。')
+          : ''
+        message.value = value.status === 'failed' ? ''
           : '上次准备已结束，已重新读取当前安装状态。'
+        if (!configured) {
+          if (value.status === 'failed') error.value = value.error || value.message || '上次语音修复未完成，请重新检查或重试。'
+          else onActivated()
+        }
         return
       }
       // A completed historic receipt is not evidence for the current plan. The
       // plan reads installed resources; recover only an operation still in flight.
       if (!operation.value && !recovery && value?.status !== 'running') {
+        if (operationUncertain.value) error.value = ''
         operationUncertain.value = false; busy.value = false
         return
       }
@@ -383,6 +417,9 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
       if (disposed) return
       if (before.operation?.status === 'running') throw new Error('控制室另有操作正在运行，请等待结束后重试')
       if (!before.runtimeId) throw new Error('运行时版本尚不支持操作恢复，请更新并重启绘遇')
+      if (!configured && readSetupRecovery(workspacePath.value)) {
+        throw new Error('另有准备任务待核对，请先重新检查语音环境')
+      }
       const id = crypto.randomUUID()
       recovery = { id, workspace: workspacePath.value, runtimeId: before.runtimeId }
       await saveSetupRecovery(recovery.workspace, recovery)
@@ -507,7 +544,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings>, blocked: R
     finally { if (!disposed) inspecting.value = false }
   }
   async function importModel() {
-    if (!local() || !canImport.value) return
+    if (!configured || !local() || !canImport.value) return
     invalidateInspection()
     await start({ kind: 'import-inference-model', input: { modelId: importModelId.value, sourceDir: sourceDir.value.trim(), modelsRoot: configured.value.modelsRoot, reviewed: true } })
   }

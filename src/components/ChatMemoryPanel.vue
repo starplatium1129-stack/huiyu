@@ -13,7 +13,7 @@
           <span v-if="summaryState.updatedAt" class="story-summary-time">更新于 {{ new Date(summaryState.updatedAt).toLocaleString() }}</span>
         </div>
         <p class="story-summary-desc">超长对话裁切前自动注入上下文，保障主线事件、约定与关系连续性。</p>
-        <ToggleSwitch :model-value="summaryState.autoEnabled" label="自动滚动摘要" @update:model-value="toggleAutoSummary">
+        <ToggleSwitch :model-value="summaryState.autoEnabled" :disabled="!!summaryWrite" label="自动滚动摘要" @update:model-value="toggleAutoSummary">
           消息超出上下文预算后自动在后台滚动归纳摘要
         </ToggleSwitch>
         <label class="sr-only" for="story-summary-editor">编辑当前分支前情提要</label>
@@ -30,13 +30,14 @@
           <button
             type="button"
             class="btn btn-primary btn-sm"
-            :disabled="summaryGenerating || !canGenerateSummary"
+            :disabled="summaryBusy || !canGenerateSummary"
             @click="generateSummaryNow"
           >
             {{ summaryGenerating ? '生成中…' : summaryDraft.trim() ? '更新摘要' : '立即生成摘要' }}
           </button>
-          <button type="button" class="btn btn-ghost btn-sm" :disabled="summaryGenerating" @click="saveManualSummary">保存提要</button>
-          <button v-if="summaryDraft.trim() || summaryState.text" type="button" class="btn btn-quiet btn-sm" :disabled="summaryGenerating" @click="clearBranchSummary">清空</button>
+          <button type="button" class="btn btn-ghost btn-sm" :disabled="summaryBusy" @click="submitSummary('manual', { text: summaryDraft })">保存提要</button>
+          <button v-if="summaryDraft.trim() || summaryState.text" type="button" class="btn btn-quiet btn-sm" :disabled="summaryBusy" @click="submitSummary('clear', null)">清空</button>
+          <button v-if="summaryWrite && !confirming" type="button" class="btn btn-ghost btn-sm" @click="confirmSummary">重新确认</button>
         </div>
         <p v-if="summaryMessage || autoSummaryError" class="story-summary-status" role="status">{{ summaryMessage || `上次自动摘要未完成：${autoSummaryError}` }}</p>
       </section>
@@ -64,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onScopeDispose, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import { storySummaryBatch } from '@/utils/chatStorySummaryBatch'
@@ -74,14 +75,11 @@ import type { ChatMemoryItem } from '@/utils/chatMemory'
 import { normalizeChatMemoryText } from '@/utils/chatMemoryCore'
 import { selectChatFacts } from '@/utils/chatMemoryCore'
 import {
-  clearStorySummary,
   getStorySummary,
   requestStorySummary,
-  saveStorySummary,
+  queueStorySummary,
+  subscribeStorySummary,
 } from '@/utils/chatStorySummary'
-
-import { subscribeProfileKey } from '@/platform/web/profileStorage'
-import { CHAT_STORY_SUMMARY_KEY } from '@/utils/storageKeys'
 
 export interface SummaryContext {
   provider: ChatProvider
@@ -118,6 +116,16 @@ const summaryState = ref(props.characterId ? getStorySummary(props.characterId, 
 const summaryDraft = ref(summaryState.value.text)
 const summaryGenerating = ref(false)
 const summaryMessage = ref('')
+const successMessage = {
+  manual: '前情提要已保存。',
+  clear: '前情提要已清空。',
+  generated: '前情提要已更新并保存。',
+  toggle: '自动摘要设置已保存。',
+}
+type SummaryAction = keyof typeof successMessage
+const summaryWrite = shallowRef<{ kind: SummaryAction; revision: number; write: ReturnType<typeof queueStorySummary> }>()
+const confirming = ref(false)
+const summaryBusy = computed(() => summaryGenerating.value || !!summaryWrite.value)
 let summaryAbort: AbortController | null = null
 let summaryDraftRevision = 0
 
@@ -127,12 +135,17 @@ const canGenerateSummary = computed(() => Boolean(
   && props.summaryContext.messages.some(m => typeof m.content === 'string' && m.content.trim()),
 ))
 
-watch(summaryDraft, () => { summaryDraftRevision++ }, { flush: 'sync' })
+watch(summaryDraft, () => {
+  summaryDraftRevision++
+  if (!summaryWrite.value) summaryMessage.value = ''
+}, { flush: 'sync' })
 watch([() => props.characterId, branch], ([charId, activeBranch]) => {
   summaryDraftRevision++
   summaryAbort?.abort()
   summaryAbort = null
   summaryGenerating.value = false
+  summaryWrite.value = undefined
+  confirming.value = false
   const next = charId ? getStorySummary(charId, activeBranch) : {
     text: '', summarizedThroughMid: '', autoEnabled: true, updatedAt: 0,
   }
@@ -141,46 +154,88 @@ watch([() => props.characterId, branch], ([charId, activeBranch]) => {
   summaryMessage.value = ''
 }, { flush: 'sync' })
 
-const unsubscribeSummary = subscribeProfileKey(CHAT_STORY_SUMMARY_KEY, () => {
-  if (!props.characterId) return
+const unsubscribeSummary = subscribeStorySummary(() => {
+  // The outbox publishes the tentative value and its rollback before confirmation.
+  // Neither may replace the editor's in-flight text, even if it equals the tentative value.
+  if (!props.characterId || summaryWrite.value) return
   const previous = summaryState.value, next = getStorySummary(props.characterId, branch.value)
   if (next.text === previous.text && next.autoEnabled === previous.autoEnabled
     && next.summarizedThroughMid === previous.summarizedThroughMid && next.updatedAt === previous.updatedAt) return
   if (summaryDraft.value === previous.text) summaryDraft.value = next.text
+  summaryMessage.value = ''
   summaryState.value = next
   if (summaryAbort) { summaryAbort.abort(); summaryAbort = null; summaryGenerating.value = false }
 })
 onScopeDispose(unsubscribeSummary)
 
 function toggleAutoSummary(enabled: boolean) {
-  if (!props.characterId) return
-  const next = saveStorySummary(props.characterId, branch.value, { autoEnabled: enabled })
-  summaryState.value = next
+  summaryAbort?.abort()
+  summaryAbort = null
+  summaryGenerating.value = false
+  submitSummary('toggle', { autoEnabled: enabled })
 }
 
-function saveManualSummary() {
-  if (!props.characterId) return
-  summaryDraftRevision++
-  const next = saveStorySummary(props.characterId, branch.value, {
-    text: summaryDraft.value,
-  })
-  summaryState.value = next
-  summaryDraft.value = next.text
-  summaryMessage.value = '前情提要已保存。'
+function submitSummary(kind: SummaryAction, patch: Parameters<typeof queueStorySummary>[2]) {
+  if (!props.characterId || disposed || summaryBusy.value) return
+  try {
+    const write = queueStorySummary(props.characterId, branch.value, patch)
+    summaryWrite.value = { kind, revision: summaryDraftRevision, write }
+    void confirmSummary()
+  } catch {
+    summaryMessage.value = '尚未保存，当前内容已保留，请重试。'
+  }
 }
 
-function clearBranchSummary() {
-  if (!props.characterId) return
-  summaryDraftRevision++
-  clearStorySummary(props.characterId, branch.value)
-  summaryState.value = getStorySummary(props.characterId, branch.value)
-  summaryDraft.value = ''
-  summaryMessage.value = '前情提要已清空。'
+// A reconnect or the global recovery button may settle the same write while this panel is idle.
+watch([summaryWrite, confirming], ([pending, active], _, cleanup) => {
+  if (!pending || active) return
+  cleanup(pending.write.receipt.onSettled(() => {
+    if (summaryWrite.value === pending) void confirmSummary()
+  }))
+})
+
+async function confirmSummary() {
+  const pending = summaryWrite.value
+  if (!pending || confirming.value || disposed || !props.characterId) return
+  const { kind, write, revision } = pending
+  const current = () => !disposed && summaryWrite.value === pending
+  confirming.value = true
+  summaryMessage.value = '正在保存…'
+  try {
+    await write.receipt.confirm()
+    if (!current()) return
+    const next = getStorySummary(props.characterId, branch.value)
+    const cleanDraft = summaryDraft.value === summaryState.value.text
+    summaryState.value = next
+    summaryWrite.value = undefined
+    const matches = kind === 'toggle' ? next.autoEnabled === write.entry.autoEnabled
+      : next.text === write.entry.text && next.summarizedThroughMid === write.entry.summarizedThroughMid
+    if (!matches) {
+      summaryMessage.value = '前情提要已有其他修改，已保留当前内容，请核对。'
+      return
+    }
+    if ((kind !== 'toggle' || cleanDraft) && revision === summaryDraftRevision) summaryDraft.value = next.text
+    summaryMessage.value = summaryDraft.value === next.text ? successMessage[kind]
+      : kind === 'toggle' ? '自动摘要设置已保存，正文修改尚未保存。'
+        : kind === 'clear' ? '原提要已清空，当前修改尚未保存。' : '提交时的提要已保存，之后的修改尚未保存。'
+  } catch {
+    if (!current()) return
+    if (write.receipt.retired) {
+      summaryState.value = getStorySummary(props.characterId, branch.value)
+      summaryWrite.value = undefined
+      summaryMessage.value = '本机未保存，当前内容已保留，请重试。'
+    } else {
+      // Unknown delivery: retry this receipt, never enqueue a second write or run the model again.
+      summaryMessage.value = '保存尚未确认，请恢复连接后重新确认。'
+    }
+  } finally {
+    if (!disposed && (!summaryWrite.value || current())) confirming.value = false
+  }
 }
 
 async function generateSummaryNow() {
   const targetCharId = props.characterId, targetBranch = branch.value, context = props.summaryContext
-  if (!targetCharId || !context || disposed || summaryGenerating.value) return
+  if (!targetCharId || !context || disposed || summaryBusy.value) return
   const saved = getStorySummary(targetCharId, targetBranch)
   const draft = summaryDraft.value.trim()
   const cursor = draft === saved.text ? saved.summarizedThroughMid : ''
@@ -216,14 +271,9 @@ async function generateSummaryNow() {
       summaryMessage.value = '已有更新的摘要，已保留原记录。'
       return
     }
-    const next = saveStorySummary(targetCharId, targetBranch, {
-      text: generated,
-      summarizedThroughMid: batch.throughMid,
-      coverageVerified: true,
-    })
-    summaryState.value = next
-    summaryDraft.value = next.text
-    summaryMessage.value = '前情提要已更新并保存。'
+    summaryGenerating.value = false
+    summaryDraft.value = generated
+    submitSummary('generated', { text: generated, summarizedThroughMid: batch.throughMid, coverageVerified: true })
   } catch (error) {
     if (isCurrent()) {
       summaryMessage.value = error instanceof Error ? error.message : '生成摘要失败，请重试。'

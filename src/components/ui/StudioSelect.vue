@@ -15,6 +15,7 @@ import {
   SelectGroup,
   SelectLabel,
   SelectItem,
+  type SelectItemSelectEvent,
   SelectItemText,
   SelectItemIndicator,
 } from 'reka-ui'
@@ -135,8 +136,12 @@ const open = ref(false)
 usePageScrollLock(() => open.value)
 const pointerOpened = ref(false)
 
+let optionBeforeSearch: HTMLElement | null = null
 watch(open, value => {
-  if (!value) searchQuery.value = ''
+  if (!value) {
+    searchQuery.value = ''
+    optionBeforeSearch = null
+  }
 })
 
 // Reka handles pointer and key events. Assistive activation can deliver only a click.
@@ -145,6 +150,19 @@ function onTriggerClick(event: MouseEvent) {
   event.preventDefault()
   pointerOpened.value = false
   open.value = !open.value
+}
+function onSelectKeydown(event: KeyboardEvent) {
+  pointerOpened.value = false
+  // 激活后焦点会在按钮与选项间切换，长按不能把同一次操作反复执行。
+  if (!event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return
+  if (event.target instanceof Element && event.target.matches('[role=combobox], [role=option]')) {
+    event.preventDefault()
+  }
+}
+function onOptionSelect(event: SelectItemSelectEvent<unknown>) {
+  // Reka 会完成选中并把焦点还给按钮。只取消原按键的默认点击，避免 Enter 又打开菜单。
+  const original = event.detail.originalEvent
+  if ('key' in original && original.key === 'Enter') original.preventDefault()
 }
 function onOptionClick(event: MouseEvent, option: StudioSelectOption) {
   if (event.detail !== 0 || event.defaultPrevented || !open.value || props.disabled || option.disabled) return
@@ -160,12 +178,46 @@ function clearSearch() {
   searchQuery.value = ''
   searchInput.value?.focus({ preventScroll: true })
 }
-function focusFirstVisibleOption() {
+function optionViewport() {
   const host = viewportHost.value && '$el' in viewportHost.value ? viewportHost.value.$el : viewportHost.value
-  const first = host instanceof HTMLElement
-    ? host.querySelector<HTMLElement>('.studio-select-item:not([data-disabled])')
+  return host instanceof HTMLElement ? host : null
+}
+function onSearchInput(event: Event) {
+  if ('isComposing' in event && event.isComposing) return
+  // Enter 采用第一条匹配项，不能让视口还停在筛选前的列表末尾。
+  optionViewport()?.scrollTo({ top: 0, behavior: 'instant' })
+}
+function focusSearchResult(restore = false) {
+  const host = optionViewport()
+  const origin = restore && optionBeforeSearch && host?.contains(optionBeforeSearch) && !optionBeforeSearch.hasAttribute('data-disabled')
+    ? optionBeforeSearch
     : null
-  first?.focus({ preventScroll: true })
+  const target = origin ?? host?.querySelector<HTMLElement>('.studio-select-item:not([data-disabled])')
+  if (target) target.focus()
+  else searchInput.value?.focus({ preventScroll: true })
+}
+// 保留 Reka 打开时的当前选项；只有主动输入或按 Tab 才转到筛选框。
+function onListKeydown(event: KeyboardEvent) {
+  const input = searchInput.value
+  if (!input || event.defaultPrevented || event.isComposing || event.keyCode === 229) return
+  if (event.ctrlKey || event.altKey || event.metaKey) return
+  if (!(event.target instanceof HTMLElement) || !event.target.matches('[role=option]')) return
+  if (event.key === 'Tab') event.preventDefault()
+  else if (event.key.length !== 1 || event.key === ' ') return
+  // 不取消可打印字符的默认输入，让浏览器把首字写入新焦点。
+  event.stopPropagation()
+  optionBeforeSearch = event.target
+  input.focus({ preventScroll: true })
+}
+function onSearchTab(event: KeyboardEvent) {
+  const input = searchInput.value
+  if (!input || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.altKey || event.metaKey) return
+  event.stopPropagation()
+  // 有查询时正向 Tab 按文档顺序到「清除搜索」。
+  if (event.target === input && searchQuery.value && !event.shiftKey) return
+  event.preventDefault()
+  if (event.target !== input && event.shiftKey) input.focus({ preventScroll: true })
+  else focusSearchResult(!searchQuery.value)
 }
 function onSearchKeydown(event: KeyboardEvent) {
   if (event.isComposing || event.keyCode === 229) {
@@ -186,7 +238,7 @@ function onSearchKeydown(event: KeyboardEvent) {
     event.preventDefault()
     event.stopPropagation()
     pointerOpened.value = false
-    focusFirstVisibleOption()
+    focusSearchResult()
     return
   }
   if (event.key === 'Enter') {
@@ -267,7 +319,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
           :data-value="String(modelValue ?? '')"
           @click="onTriggerClick"
           @pointerdown="pointerOpened = true"
-          @keydown="pointerOpened = false"
+          @keydown="onSelectKeydown"
           @keydown.esc="onEscape"
         >
           <SelectValue class="studio-select-value" :placeholder="placeholder"><slot name="value" :label="selectedLabel" :option="optionByKey.get(currentKey)">{{ selectedLabel || placeholder }}</slot></SelectValue>
@@ -293,12 +345,12 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
           :aria-label="accessibleName"
           :data-pointer-open="pointerOpened"
           @open-auto-focus="onOpenAutoFocus"
-          @keydown.capture="pointerOpened = false"
+          @keydown.capture="onSelectKeydown"
           @keydown.esc="onEscape"
           @escape-key-down="handleDismissEscape"
           @close-auto-focus="onCloseAutoFocus"
         >
-          <div v-if="searchable" class="studio-select-search" @pointerdown.stop @pointermove.stop>
+          <div v-if="searchable" class="studio-select-search" @pointerdown.stop @pointermove.stop @keydown.tab.capture="onSearchTab">
             <ArchiveIcon name="search" class="studio-select-search-icon" />
             <input
               ref="searchInput"
@@ -308,6 +360,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
               :placeholder="searchPlaceholder"
               :aria-label="searchPlaceholder"
               autocomplete="off"
+              @input="onSearchInput"
               @keydown="onSearchKeydown"
             />
             <button
@@ -321,7 +374,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
             </button>
           </div>
           <slot name="header" />
-          <SelectViewport ref="viewportHost" class="studio-select-viewport">
+          <SelectViewport ref="viewportHost" class="studio-select-viewport" @keydown.capture="onListKeydown">
             <template v-if="groups">
               <SelectGroup v-for="group in filteredGroups" :key="group.label" class="studio-select-group">
                 <SelectLabel class="studio-select-group-label">{{ group.label }}</SelectLabel>
@@ -332,6 +385,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
                   :disabled="option.disabled"
                   :text-value="option.label"
                   class="studio-select-item"
+                  @select="onOptionSelect"
                   @click="onOptionClick($event, option)"
                 >
                   <!-- data-value 与原生 option 的 value 语义一致，e2e 按值选择靠它定位。
@@ -352,6 +406,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
                 :disabled="option.disabled"
                 :text-value="option.label"
                 class="studio-select-item"
+                @select="onOptionSelect"
                 @click="onOptionClick($event, option)"
               >
                 <SelectItemText class="studio-select-item-text" :data-value="String(option.value)"><slot name="option" :option="option">{{ option.label }}</slot></SelectItemText>

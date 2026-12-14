@@ -134,4 +134,33 @@ async function act(id: string, action: 'cancel' | 'retry') {
   box-shadow: 0 0 8px -1px var(--accent-glow);
 }
 @media (max-height:600px) { .task-center { @apply tw:p-s-4; } .task-center[open] { @apply tw:gap-s-3; } }
+/* On short screens, keep the controls, legacy disclosure and footer in the
+   dialog's scroll flow. The task list still owns its page and scroll position. */
+@media (max-height:520px), (max-width:600px) and (max-height:640px) {
+  .task-center[open] {
+    --task-list-window:clamp(144px,45dvh,240px);
+    padding:var(--s-3);
+    gap:var(--s-2);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scroll-padding-block:var(--s-2);
+  }
+  .task-center > header { padding-bottom:var(--s-2); }
+  .task-center > header p { margin-top:var(--s-1); }
+  .task-center[open] > details:not([open]) { flex:none; }
+  .task-center > details[open] { min-height:var(--task-list-window); overscroll-behavior:auto; }
+  .task-runtime-panel,
+  .task-runtime-panel > :deep(.async-panel-content),
+  .task-runtime-panel :deep(.runtime-task-list) { flex:none; overflow:visible; }
+  .task-runtime-panel :deep(.runtime-task-items) {
+    flex:none;
+    max-height:var(--task-list-window);
+    /* Fractional card heights must not trap wheel input at the painted edge. */
+    contain:paint;
+    overscroll-behavior:auto;
+  }
+  .task-runtime-panel :deep(.runtime-task-items[data-browsing]) { flex-basis:var(--task-list-window); }
+  /* Paging moves keyboard focus to the first card without scrolling it. */
+  .task-runtime-panel :deep(.runtime-task-list > nav button) { scroll-margin-block-start:calc(var(--task-list-window) + var(--s-3)); }
+}
 </style>

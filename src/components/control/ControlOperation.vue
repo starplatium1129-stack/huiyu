@@ -82,7 +82,15 @@ const { canCancelOperation, operationCancelling, cancelOperation } = actions
 const { operation, opDisconnected, opStatusLabel, opCompletedStages, opProgress } = status
 const showOperation = computed(() => !opDisconnected.value || status.imageProvider.value === 'comfy'
   || props.activeSection === 'control-services' || route.hash === '#control-comfy')
-const operationTitle = computed(() => opDisconnected.value ? '上次启动绘图服务' : ({ 'prepare-environment': '准备运行环境', 'comfy-start': '启动绘图服务', 'comfy-stop': '停止绘图服务' })[operation.value?.kind as 'prepare-environment' | 'comfy-start' | 'comfy-stop'] ?? operation.value?.label)
+const operationTitles: Record<string, string> = {
+  'prepare-environment': '准备运行环境',
+  'comfy-start': '启动绘图服务',
+  'comfy-stop': '停止绘图服务',
+  'mode-draw': '切换到绘图优先',
+  'mode-chat': '切换到聊天与语音优先',
+}
+const operationTitle = computed(() => opDisconnected.value
+  ? '上次启动绘图服务' : operationTitles[operation.value?.kind ?? ''] ?? operation.value?.label)
 const transfer = computed(() => isInferenceSetupOperation(operation.value) || isInterrogateSetupOperation(operation.value) ? operation.value : null)
 const transferSection = computed(() => transfer.value?.kind === 'prepare-pixai' ? 'control-interrogate' : 'control-setup')
 const inSetupPanel = computed(() => !!transfer.value && props.activeSection === transferSection.value)

@@ -1,8 +1,9 @@
-import { VIDEO_CONTEXT_KEY, VIDEO_SHOTS_DRAFT_KEY, VIDEO_SHOTS_CONTEXT_KEY } from '@/utils/storageKeys'
+import { VIDEO_CONTEXT_KEY, VIDEO_DRAFT_KEY, VIDEO_SHOTS_DRAFT_KEY, VIDEO_SHOTS_CONTEXT_KEY } from '@/utils/storageKeys'
 import { ref } from 'vue'
 import { profileDraftStorage, writeProfileDraft, flushProfileWrites, confirmProfileKeys, hasPendingProfileWrites, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
 import { decodeVideoDraft } from './videoDraftCodec'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
+import { isDefinitiveProfileWriteRejection } from '@/platform/desktop/profileQueryCache'
 import { sameTempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 
 interface PendingVideoDraft {
@@ -46,26 +47,45 @@ export function createVideoDraftStorage() {
   const deletions = new Map<string, ProfileWriteReceipt>()
   const writeErrors = ref<Record<string, string>>({})
   const writes = new Map<string, PendingVideoDraft>()
-  async function confirmWrite(key: string, entry: PendingVideoDraft) {
+  // Only an explicit editor retry can replace a retired operation. Handoffs and
+  // uncertain deliveries must keep their original receipt and operation identity.
+  const editorBase = new Map<string, string | null>()
+  const isEditor = (key: string) => key === VIDEO_DRAFT_KEY || key === VIDEO_SHOTS_DRAFT_KEY
+  async function confirmWrite(key: string, entry: PendingVideoDraft, retry = false) {
     try {
       if (entry.owner !== owner()) throw new Error('草稿所属工作区已变化，请回到原工作区后重试')
-      if (!entry.receipt) {
+      if (!entry.receipt || (retry && isEditor(key) && isDefinitiveProfileWriteRejection(entry.receipt.error))) {
         if (issues.value[key]) throw new Error(issues.value[key])
+        if (entry.receipt && editorBase.get(key) !== profileDraftStorage.getItem(key)) {
+          throw new Error('原草稿已变化，请先导出未保存草稿，再重新读取')
+        }
         entry.receipt = writeProfileDraft(key, entry.raw)
       }
       await entry.receipt.confirm()
+      if (isEditor(key)) editorBase.set(key, entry.raw)
       if (writes.get(key) === entry) { writes.delete(key); delete writeErrors.value[key] }
     } catch (error) {
       if (writes.get(key) === entry) writeErrors.value[key] = error instanceof Error ? error.message : '草稿尚未保存'
       throw error
     }
   }
+  function pendingDeletion(key: string) {
+    const receipt = deletions.get(key)
+    if (!isDefinitiveProfileWriteRejection(receipt?.error)) return receipt
+    // A rejected clear did not run. Re-read or compare the original bytes again
+    // before the user can approve another clear.
+    deletions.delete(key)
+    return undefined
+  }
   function read<T>(key: string, decode: (value: unknown) => T): T | null {
     let raw: string | null = null
     try {
-      if (deletions.has(key)) throw new Error('清除回执尚未确认，请重试清除')
+      const deletion = pendingDeletion(key)
+      if (deletion && deletion.state !== 'confirmed') throw new Error('清除回执尚未确认，请重试清除')
+      if (deletion) deletions.delete(key)
       raw = profileDraftStorage.getItem(key)
       const value = raw === null ? null : decodeVideoDraft(raw, decode)
+      if (isEditor(key)) editorBase.set(key, raw)
       delete issues.value[key]; originals.delete(key); owners.delete(key)
       return value
     } catch (error) {
@@ -104,17 +124,17 @@ export function createVideoDraftStorage() {
     const keys = Object.keys(issues.value)
     for (const key of keys) {
       if (!originals.has(key) || owners.get(key) !== owner()) throw new Error('无法确认原草稿所属工作区，请重新读取')
-      if (!deletions.has(key) && profileDraftStorage.getItem(key) !== originals.get(key)) throw new Error('草稿已变化，请重新读取后再决定')
+      if (!pendingDeletion(key) && profileDraftStorage.getItem(key) !== originals.get(key)) throw new Error('草稿已变化，请重新读取后再决定')
     }
-    for (const key of keys) {
-      if (deletions.has(key)) continue
-      deletions.set(key, writeProfileDraft(key, null))
-    }
-    await Promise.all(keys.map(key => deletions.get(key)!.confirm()))
-    for (const key of keys) {
+    await Promise.all(keys.map(async key => {
+      const receipt = deletions.get(key) ?? writeProfileDraft(key, null)
+      deletions.set(key, receipt)
+      await receipt.confirm()
+      if (deletions.get(key) !== receipt) return
       if (owners.get(key) !== owner()) throw new Error('工作区已变化，请回到原工作区确认清除')
+      if (isEditor(key)) editorBase.set(key, null)
       delete issues.value[key]; originals.delete(key); owners.delete(key); deletions.delete(key)
-    }
+    }))
   }
   function exportOriginals() {
     return new Blob([JSON.stringify({ format: 'huiyu-video-draft-recovery', records: Object.fromEntries(originals) }, null, 2)], { type: 'application/json' })
@@ -130,7 +150,7 @@ export function createVideoDraftStorage() {
   }
   async function retryFailedWrites() {
     const failed = [...writes].filter(([key]) => key in writeErrors.value)
-    await Promise.all(failed.map(([key, entry]) => confirmWrite(key, entry)))
+    await Promise.all(failed.map(([key, entry]) => confirmWrite(key, entry, true)))
   }
   async function confirm(keys: readonly string[] = [...writes.keys()]) {
     await Promise.all(keys.map(key => {

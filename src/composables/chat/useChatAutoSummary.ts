@@ -89,7 +89,10 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
 
   const lastAutoSummaryError = ref('')
   let autoSummarizeAbort: AbortController | null = null
+  let stopRecovery: (() => void) | undefined
   function cancelAutoSummary() {
+    stopRecovery?.()
+    stopRecovery = undefined
     autoSummarizeAbort?.abort()
     autoSummarizeAbort = null
     lastAutoSummaryError.value = ''
@@ -99,7 +102,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
 
   async function maybeAutoSummarize(charId: string, completedBranchId: string) {
     const isCurrent = () => activeChar.value === charId && branchId.value === completedBranchId
-    if (autoSummarizeAbort || chatProvider.value === 'muse' || !isCurrent()) return
+    if (autoSummarizeAbort || stopRecovery || chatProvider.value === 'muse' || !isCurrent()) return
     const maxMessages = rpSettings.rpState.value.contextBudget.maxMessages
     const currentList = storage.messages(charId)
     // Start rolling summaries before local storage trims at 120 messages or exceeds the active budget.
@@ -107,7 +110,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
     const controller = new AbortController()
     autoSummarizeAbort = controller
     try {
-      const { getStorySummary, requestStorySummary, saveStorySummary } = await import('@/utils/chatStorySummary')
+      const { getStorySummary, requestStorySummary, queueStorySummary } = await import('@/utils/chatStorySummary')
       if (controller.signal.aborted || !isCurrent()) return
       const entry = getStorySummary(charId, completedBranchId)
       if (!entry.autoEnabled) return
@@ -131,12 +134,30 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
       if (controller.signal.aborted || !isCurrent()) return
       const latest = getStorySummary(charId, completedBranchId)
       if (!latest.autoEnabled || latest.text !== entry.text || latest.summarizedThroughMid !== entry.summarizedThroughMid) return
-      saveStorySummary(charId, completedBranchId, {
+      const write = queueStorySummary(charId, completedBranchId, {
         text: summary,
         summarizedThroughMid: batch.throughMid,
         coverageVerified: true,
         needsReconcile: undefined,
       })
+      try {
+        await write.receipt.confirm()
+      } catch {
+        if (controller.signal.aborted || !isCurrent()) return
+        const rejected = '本机未保存本次自动摘要，下次对话后将重试。'
+        if (write.receipt.retired) lastAutoSummaryError.value = rejected
+        else {
+          lastAutoSummaryError.value = '前情提要保存尚未确认，请检查本机资料保存状态。'
+          stopRecovery = write.receipt.onSettled(() => {
+            stopRecovery = undefined
+            if (isCurrent()) lastAutoSummaryError.value = write.receipt.retired ? rejected : ''
+          })
+        }
+        return
+      }
+      if (controller.signal.aborted || !isCurrent()) return
+      const confirmed = getStorySummary(charId, completedBranchId)
+      if (!confirmed.autoEnabled || confirmed.text !== write.entry.text || confirmed.summarizedThroughMid !== batch.throughMid) return
       lastAutoSummaryError.value = ''
       setError('已自动滚动更新前情提要。', 'info', 2500)
     } catch (error) {

@@ -20,7 +20,7 @@ import { MAX_VIDEO_REFERENCES, useVideoReferences } from '@/components/video/use
 import { useVideoStudioDraft } from '@/components/video/useVideoStudioDraft'
 import { hasVideoPromptContent } from '@/components/video/videoPromptPresets'
 import type { VideoPromptDrafts, VideoPromptMode, VideoPromptPreviewRequest, VideoPromptRecipe, VideoPromptSource } from '../../../types/videoPrompt'
-import { useNativeH3Recipe, useVideoModeOptions, useVideoRequest, type StudioMode } from './useVideoRequest'
+import { useNativeH3Recipe, useVideoModeOptions, useVideoRequest, watchVideoDiscard, type StudioMode } from './useVideoRequest'
 import { useVideoJobCommands, useVideoJobObservation } from './useVideoJobCommands'
 
 export function formatSeconds(total: number) {
@@ -265,7 +265,7 @@ export function useVideoWorkspace() {
     return null
   })
 
-  const jobStatusLabel = computed(() => job.value?.needsReview ? '状态待核对' : cancelling.value ? '请求停止中' : ({
+  const jobStatusLabel = computed(() => job.value?.needsReview ? '状态待核对' : job.value?.resultDiscarded ? '已移出收件箱' : cancelling.value ? '请求停止中' : ({
     queued: '排队中',
     running: '生成中',
     cancelling: '等待停止确认',
@@ -313,6 +313,7 @@ export function useVideoWorkspace() {
     finally { if (referencePreview.value === preview) referencePreview.value = undefined }
   }
 
+  watchVideoDiscard(job, checkOwner)
   const observation = useVideoJobObservation({
     job, selectedId: () => selectedTaskId.value,
     available: () => !disposed && pageActive && !submitting.value && !cancelling.value,

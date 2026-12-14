@@ -16,6 +16,7 @@
 import { nextTick, onMounted, onUnmounted, shallowRef, watch } from 'vue'
 import type { Component, ShallowRef } from 'vue'
 import { useRoute } from 'vue-router'
+import { claimPanelOpening } from '@/composables/pendingDialog'
 import { openGlobalSearch, useGlobalSearchRequest } from '@/router/navigationRequests'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
@@ -73,6 +74,9 @@ function retry() {
   void loadPanel(pending.value)
 }
 
+watch(pending, (opening, _previous, onCleanup) => {
+  if (opening) onCleanup(claimPanelOpening(() => cancelPending(true)))
+}, { flush: 'sync' })
 watch(openRequest, () => startOpening(), { flush: 'sync' })
 watch(closeRequest, () => cancelPending(), { flush: 'sync' })
 watch(() => route.fullPath, () => cancelPending(), { flush: 'sync' })

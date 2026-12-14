@@ -5,7 +5,7 @@ import { localSetupApi } from '@/api/localSetupApi'
 import { controlApi, type ControlService, type ControlServiceAction } from '../api/controlApi.ts'
 import { maintenanceApi } from '../api/maintenanceApi.ts'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import type { ControlStatus } from '@/types/api'
+import type { ControlConfigPayload, ControlStatus, VoiceProfileView } from '@/types/api'
 import { useControlStatus } from './useControlStatus'
 import { useToast } from './useToast'
 
@@ -49,37 +49,53 @@ function useControlActions(
     const text = String(error ?? '').trim()
     return text || fallback
   }
-  function buildConfigPayload() {
-    if (importedVoiceIdentity !== null && importedVoiceIdentity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请重新读取声线配置')
-    const last = status.lastStatus()
-    const voices = last?.restartRequired ? last.savedConfig?.voices : last?.voices
-    const combine = (id: 'nene' | 'natsume') => {
-      const engine = status.ttsEngine.value
-      const imported = (engine === 'gpt-sovits-native' || engine === 'voxcpm2') ? importedVoices.value[id] : undefined, saved = voices?.[id] || {}
-      if (!imported) return saved
-      const fields = engine === 'voxcpm2'
-        ? (id === 'nene' ? [status.voiceNeneRef, status.voiceNenePrompt, status.voiceNeneLora] : [status.voiceNatsumeRef, status.voiceNatsumePrompt, status.voiceNatsumeLora])
-        : (id === 'nene' ? [status.voiceNeneRef, status.voiceNenePrompt, status.voiceNeneGpt, status.voiceNeneSovits] : [status.voiceNatsumeRef, status.voiceNatsumePrompt, status.voiceNatsumeGpt, status.voiceNatsumeSovits])
-      const values = engine === 'voxcpm2'
-        ? [imported.refAudioPath, imported.promptText, imported.loraWeightsPath]
-        : [imported.refAudioPath, imported.promptText, imported.gptWeightsPath, imported.sovitsWeightsPath]
-      if (fields.some((field, index) => field.value.trim() !== values[index]?.trim())) return saved
-      const refs = (value: unknown) => value && typeof value === 'object' && !Array.isArray(value) ? value : {}
-      return { ...imported, ...saved, references: { ...refs(imported.references), ...refs(saved.references) } }
+  async function buildConfigPayload(identity: string) {
+    if (importedVoiceIdentity !== null && importedVoiceIdentity !== identity) throw new Error('工作区已切换，请重新读取声线配置')
+    const payload: ControlConfigPayload = {}
+    const edited = status.hasConfigEdit
+    if (edited(status.comfyHost)) payload.comfyHost = status.comfyHost.value.trim()
+    if (edited(status.ttsHost)) payload.ttsHost = status.ttsHost.value.trim()
+
+    // Capture exactly what was edited before awaiting the read. Import metadata
+    // still belongs to the displayed profile only while its chosen files match.
+    const engine = status.ttsEngine.value
+    const changes: { id: string; patch: VoiceProfileView; imported?: VoiceProfileView }[] = []
+    for (const id of ['nene', 'natsume'] as const) {
+      const nene = id === 'nene'
+      const fields = {
+        refAudioPath: nene ? status.voiceNeneRef : status.voiceNatsumeRef,
+        promptText: nene ? status.voiceNenePrompt : status.voiceNatsumePrompt,
+        loraWeightsPath: nene ? status.voiceNeneLora : status.voiceNatsumeLora,
+        gptWeightsPath: nene ? status.voiceNeneGpt : status.voiceNatsumeGpt,
+        sovitsWeightsPath: nene ? status.voiceNeneSovits : status.voiceNatsumeSovits,
+      }
+      const patch: VoiceProfileView = {}
+      for (const [key, field] of Object.entries(fields)) {
+        if (edited(field)) patch[key] = field.value.trim()
+      }
+      const imported = engine === 'gpt-sovits-native' || engine === 'voxcpm2' ? importedVoices.value[id] : undefined
+      const required: (keyof typeof fields)[] = engine === 'voxcpm2'
+        ? ['refAudioPath', 'promptText', 'loraWeightsPath']
+        : ['refAudioPath', 'promptText', 'gptWeightsPath', 'sovitsWeightsPath']
+      if (imported && required.every(key => fields[key].value.trim() === imported[key]?.trim())) {
+        changes.push({ id, patch, imported })
+      } else if (Object.keys(patch).length) changes.push({ id, patch })
     }
-    const neneBase = combine('nene')
-    const natBase = combine('natsume')
-    return {
-      sdHost: status.sdHost.value.trim(),
-      comfyHost: status.comfyHost.value.trim(),
-      ttsHost: status.ttsHost.value.trim(),
-      ttsEngine: status.ttsEngine.value,
-      voices: {
-        ...voices,
-        nene: { ...neneBase, loraWeightsPath: status.voiceNeneLora.value.trim(), ...(status.ttsEngine.value === 'gpt-sovits-native' ? { gptWeightsPath: status.voiceNeneGpt.value.trim(), sovitsWeightsPath: status.voiceNeneSovits.value.trim() } : {}), refAudioPath: status.voiceNeneRef.value.trim(), promptText: status.voiceNenePrompt.value.trim(), promptLang: 'ja', textLang: 'ja' },
-        natsume: { ...natBase, loraWeightsPath: status.voiceNatsumeLora.value.trim(), ...(status.ttsEngine.value === 'gpt-sovits-native' ? { gptWeightsPath: status.voiceNatsumeGpt.value.trim(), sovitsWeightsPath: status.voiceNatsumeSovits.value.trim() } : {}), refAudioPath: status.voiceNatsumeRef.value.trim(), promptText: status.voiceNatsumePrompt.value.trim(), promptLang: 'ja', textLang: 'ja' },
-      },
+    if (!changes.length) return payload
+    const { voices } = await controlApi.savedVoiceProfiles()
+    const refs = (value: unknown) => value && typeof value === 'object' && !Array.isArray(value) ? value : {}
+    for (const { id, patch, imported } of changes) {
+      const saved = voices[id]
+      const profile = { ...imported, ...saved, ...patch }
+      if (imported) profile.references = { ...refs(imported.references), ...refs(saved?.references) }
+      if (!saved) {
+        profile.promptLang ??= 'ja'
+        profile.textLang ??= 'ja'
+      }
+      voices[id] = profile
     }
+    payload.voices = voices
+    return payload
   }
 
   async function readExistingVoices() {
@@ -123,10 +139,18 @@ function useControlActions(
   }
 
   async function saveConfigDraft() {
-    const payload = buildConfigPayload()
+    const identity = runtimeResourceIdentity()
     const snapshot = status.captureConfigEdits()
+    const payload = await buildConfigPayload(identity)
+    if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请重新读取配置')
+    if (!Object.keys(payload).length) return null
     const result = await controlApi.saveConfig(payload)
+    if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请核对原工作区中的保存结果')
     const hasNewerEdits = status.acknowledgeConfigEdits(snapshot)
+    if (!hasNewerEdits && payload.voices) {
+      importedVoices.value = {}
+      importedVoiceIdentity = null
+    }
     status.pollStatus(true)
     return { result, hasNewerEdits }
   }
@@ -142,7 +166,13 @@ function useControlActions(
     configSaved.value = false
     status.feedbackText.value = '正在保存并重新检测…'
     try {
-      const { result, hasNewerEdits } = await saveConfigDraft()
+      const saved = await saveConfigDraft()
+      if (!saved) {
+        status.feedbackText.value = '当前没有未保存的修改'
+        showToast(status.feedbackText.value)
+        return
+      }
+      const { result, hasNewerEdits } = saved
       configSaved.value = !hasNewerEdits
       const message = result?.restartRequired ? (result.message || '配置已保存，重新启动应用后生效') : '生成服务配置已保存'
       showToast(hasNewerEdits ? message + '；后续修改尚未保存' : message)

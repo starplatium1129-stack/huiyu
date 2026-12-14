@@ -23,7 +23,7 @@ const IDLE_WARM_ROUTES = [
 ] as const
 
 const router = useRouter()
-const { loading, pendingTitle } = useNavigationFeedback()
+const { loading, pendingTitle, pendingPath } = useNavigationFeedback()
 
 /** Warm route JS/CSS and nested panels, never catalog or API data. */
 function prefetchRouteChunk(path: string) {
@@ -105,6 +105,8 @@ onMounted(() => {
     IDLE_WARM_ROUTES.map(path => () => prefetchRouteChunk(path)),
     1200,
     140,
+    // Only speculative work waits. Hover, focus and activation still load their target immediately.
+    () => !!pendingPath.value || !!document.querySelector('[data-route-entering], [data-route-leaving]'),
   )
 })
 onUnmounted(() => {

@@ -326,6 +326,7 @@ export function usePromptWorkspace() {
         handleHistoryToShots, handleHistoryToShotsBatch, generationBusy, generationError, generationStopped, generationStatusText,
         generationProgress, generationPresentation, animaState, drawEngine, inpaintOriginalUrl, inpaintCompareActive,
         shotsPending, transferBusy, prevResult, resultArchived, savingResult, resultTemporary, hasStashedResult,
+        getRestoreOwner, displayedResultHistoryId,
         callGenerate, inpaintOpen, inspector, materialDrawer, upscaleCurrentResult, goToVideo,
         addToShots, goToShots, saveResult, compareOpen, onClearResult, onRestoreStashed,
         captureInterrogateTarget, handleInterrogateError, genBarSize, animaBarSizes, generationPresetSummary, generateBlockReason,

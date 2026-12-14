@@ -86,6 +86,7 @@ interface VoiceProfileCheck {
   gptWeights: VoiceProfileFileCheck
   sovitsWeights: VoiceProfileFileCheck
   loraWeights: VoiceProfileFileCheck
+  loraConfigPresent?: boolean
   refAudio: VoiceProfileFileCheck
   promptText: string
   promptLang: string
@@ -107,6 +108,9 @@ export interface VoiceSetupStatus {
     voxcpmAudioVaeSafetensors?: boolean
     voxcpmNativeQuantModel?: boolean
     voxcpmNativeBin?: boolean
+    voxcpmNativeDisabled?: boolean
+    voxcpmNativeOverride?: boolean
+    voxcpmMissingModelFiles?: string[]
     sharedCudaRuntime?: boolean
     voiceScript?: boolean
     translationScript?: boolean
@@ -131,7 +135,7 @@ export interface VoiceApiTestResult {
 export interface VoicePrepareResult { ok: true; voice: string; translation: boolean; prepared?: boolean; prepareMs?: number }
 export interface TranslateResult { sourceLanguage?: string; targetLanguage?: string; translation: string; segments?: unknown[] }
 export interface Live2DExtensionStatus {
-  state: 'ready' | 'missing' | 'invalid'
+  state: 'ready' | 'missing' | 'invalid' | 'restart-required'
   directory: string
   version: string
   downloadUrl: string
@@ -146,6 +150,7 @@ export interface SDStatusResponse { online: boolean; checkpoint: string; models:
 type TunnelStatus = 'active' | 'connecting' | 'waiting' | 'disabled'
 
 export interface ControlOperationView {
+  workspacePath?: string
   cancelAllowed?: boolean
   cancelled?: boolean
   id: string
@@ -267,6 +272,7 @@ export interface ControlConfigPayload {
 
 export interface ControlConfigResult {
   ok: true
+  ttsEngine?: TtsEngine
   sdHost: string
   comfyHost: string
   ttsHost: string

@@ -55,6 +55,12 @@ impl TaskRuntime {
                     .await?;
                 drop(task);
                 let task = Self::get(&storage, &principal, &id).await?;
+                if action == "concat"
+                    && task.checkpoint.as_deref().is_some_and(|cp| cp["concatStage"] == "available")
+                {
+                    verify_concat(&storage, &task).await?;
+                    return Ok(task.into_value()?);
+                }
                 let job = task
                     .checkpoint
                     .as_ref()
@@ -100,4 +106,41 @@ impl TaskRuntime {
             )
         })?
     }
+}
+
+// Recovery has already checked the ordered shot checkpoint and the provider
+// files under the operation lock. A committed concat needs no second upload.
+// Check the durable aliases too: a valid temporary file cannot prove that its
+// workspace copy is intact. Resolve by slot, not insertion order in older tasks.
+async fn verify_concat(storage: &Storage, task: &TaskRecord) -> Result<()> {
+    let invalid = || ApiError::new(409, "TASK_RESULT_INVALID", "拼接结果与分镜回执不一致");
+    let count = task.batch_shot_count().filter(|&n| n >= 2).ok_or_else(invalid)?;
+    if task.status != TaskStatus::Succeeded
+        || !task.upstream_settled
+        || task.cancel_requested_at.is_some()
+        || task.recovery_state != TaskRecoveryState::Normal
+        || task.checkpoint.as_deref().is_none_or(|cp| cp["status"] != "done")
+        || task.delivery_state == DeliveryState::Discarded
+        || task.result_state != ResultState::Available
+        || task.result_refs.len() != count as usize + 1
+    {
+        return Err(invalid());
+    }
+    for index in 0..=count {
+        let receipt = task.result_refs.iter().find(|r| r.index == index).ok_or_else(invalid)?;
+        if receipt.alias != format!("task-{}-{index}", task.task_id) {
+            return Err(invalid());
+        }
+        let media = storage.media(&receipt.alias).await?;
+        if media.sha256 != receipt.sha256
+            || media.total_bytes != receipt.bytes
+            || media.mime != receipt.mime
+        {
+            return Err(invalid());
+        }
+    }
+    if revision(storage, &task.principal_id, &task.task_id).await? != task.revision {
+        return Err(ApiError::new(409, "REVISION_CONFLICT", "分镜任务已改变，请重新读取"));
+    }
+    Ok(())
 }

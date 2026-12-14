@@ -13,7 +13,7 @@
               <button v-if="startingService === service.key && canCancelOperation" class="btn btn-ghost btn-sm" type="button" :disabled="operationCancelling" @click="cancelOperation">{{ operationCancelling ? '正在取消…' : '取消启动' }}</button>
               <template v-if="service.key === 'llama'">
                 <RouterLink :to="{ query: route.query, hash: '#setup-chat-options' }" class="btn btn-ghost btn-sm">准备模型</RouterLink>
-                <button v-if="llamaManaged" class="btn btn-danger btn-sm" type="button" :disabled="opBusy" @click="serviceAction('llama','stop')">释放显存</button>
+                <button v-if="llamaManaged" class="btn btn-danger btn-sm" type="button" :disabled="!canReleaseLlama" @click="releaseLlama">释放显存</button>
               </template>
               <template v-else-if="service.key === 'voice' && (virtualVoiceMode || (!['gpt-sovits-native', 'voxcpm2'].includes(ttsEngine) && !scripts.voiceStart))">
                 <RouterLink to="/control?section=control-voice" class="btn btn-ghost btn-sm">语音配置</RouterLink>
@@ -24,7 +24,7 @@
                   <button class="btn btn-sm" :class="requestedService === service.key ? 'btn-primary' : 'btn-ghost'" type="button"
                     :disabled="!statusUsable || opBusy || service.online || recovering(service.key)" @click="serviceAction(service.key, 'start')">启动</button>
                 </StudioTooltip>
-                <StudioTooltip v-else anchor content="停止服务">
+                <StudioTooltip v-else-if="service.key !== 'comfy' || canStopComfy" anchor content="停止服务">
                   <button class="btn btn-danger btn-sm" type="button" :disabled="!statusUsable || opBusy || !service.online"
                     @click="confirmServiceAction(service.key, 'stop')">停止</button>
                 </StudioTooltip>
@@ -54,14 +54,13 @@
           </button>
         </div>
 
-        <ToggleSwitch v-if="localScriptVoiceMode && scripts.voiceStart" v-model="autoStartVoice" :disabled="savingAutoStartVoice || !statusLoaded" class="autostart-row" @change="saveAutoStartVoice">
+        <ToggleSwitch v-if="ttsEngine === 'voxcpm2' || (localScriptVoiceMode && scripts.voiceStart)" v-model="autoStartVoice" :disabled="savingAutoStartVoice || !statusLoaded" class="autostart-row" @change="saveAutoStartVoice">
           <span>进入控制面板时启动语音<span class="autostart-hint">显存不足建议关闭</span></span>
         </ToggleSwitch>
-        <p v-if="(imageProvider === 'comfy' && !scripts.comfy) || (localScriptVoiceMode && !scripts.voiceStart)" class="script-hint">
+        <p v-if="localScriptVoiceMode && !scripts.voiceStart" class="script-hint">
           未检测到快捷启停脚本（服务仍可手动运行后连接）：
-          <span v-if="imageProvider === 'comfy' && !scripts.comfy">ComfyUI 脚本 </span>
-          <span v-if="localScriptVoiceMode && !scripts.voiceStart">语音启动脚本 </span>
-          <span v-if="localScriptVoiceMode && !scripts.voiceStop">语音停止脚本 </span>
+          <span>语音启动脚本 </span>
+          <span v-if="!scripts.voiceStop">语音停止脚本 </span>
         </p>
       </section>
 
@@ -83,7 +82,7 @@
         </div>
 
         <template v-if="localScriptVoiceMode">
-        <label class="field-label" for="tts-host">本地语音服务地址（GPT-SoVITS / VoxCPM2）</label>
+        <label class="field-label" for="tts-host">本地语音服务地址（GPT-SoVITS）</label>
         <div class="field-row tw:flex tw:gap-s-2">
           <StudioTooltip :content="ttsHost">
             <input id="tts-host" v-model="ttsHost" class="input input-mono" type="text" placeholder="http://127.0.0.1:9880" spellcheck="false" @keydown.enter="saveConfig" />
@@ -124,6 +123,7 @@ import GpuQueueStatus from './GpuQueueStatus.vue'
 import CompanionQqPanel from './CompanionQqPanel.vue'
 import CompanionWeChatPanel from './CompanionWeChatPanel.vue'
 import { isDesktopHost } from '@/platform/initializePlatform'
+import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 defineProps<{ active: boolean }>()
 const desktop = isDesktopHost()
 import { useRoute } from 'vue-router'
@@ -145,6 +145,7 @@ const { comfyOnline, ttsOnline, ollamaOnline, comfyManaged, ollamaModels, modeBu
   llamaOnline, llamaManaged, llamaLabel, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt,
   voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice, overviewFeedback, imageProvider,
   opBusy, operation, ollamaMeta, voiceConfiguredCount, pollStatus } = status
+const canReleaseLlama = computed(() => statusUsable.value && llamaManaged.value && !serviceChecking.value && !opBusy.value)
 const neneVoiceSchema = voiceProfileFieldSchema('nene')
 const natsumeVoiceSchema = voiceProfileFieldSchema('natsume')
 function voiceFields(fields: Record<'reference' | 'prompt' | 'lora' | 'gpt' | 'sovits', Ref<string>>) {
@@ -164,9 +165,12 @@ const voiceNeneFields = voiceFields({ reference: voiceNeneRef, prompt: voiceNene
 const voiceNatsumeFields = voiceFields({ reference: voiceNatsumeRef, prompt: voiceNatsumePrompt,
   lora: voiceNatsumeLora, gpt: voiceNatsumeGpt, sovits: voiceNatsumeSovits })
 const virtualVoiceMode = computed(() => ['system', 'openai-tts', 'off'].includes(ttsEngine.value))
-const localScriptVoiceMode = computed(() => ['gpt-sovits', 'voxcpm2'].includes(ttsEngine.value))
+const localScriptVoiceMode = computed(() => ttsEngine.value === 'gpt-sovits')
 const { serviceAction, switchMode, saveAutoStartVoice, saveConfig, savingConfig, configSaved, canCancelOperation, operationCancelling, cancelOperation, readExistingVoices, readingVoices } = actions
 const startingService = computed(() => operation.value?.status === 'running' && operation.value.kind.endsWith('-start') ? operation.value.kind.slice(0, -6) : '')
+function releaseLlama() {
+  if (canReleaseLlama.value) void serviceAction('llama', 'stop')
+}
 function recheckStatus() { if (!serviceChecking.value && !opBusy.value) void pollStatus(true) }
 function recovering(key: ControlService) {
   const service = selfHealing.value?.services?.[key === 'voice' ? 'tts' : key]
@@ -184,10 +188,17 @@ function serviceState(key: ControlService, online: boolean) {
   if (online) return '已连接'
   if (recovering(key)) return '自动恢复中'
   if (key === 'llama') return llamaManaged.value ? '暂不可用' : '按需加载'
-  if (key === 'comfy' && !scripts.value.comfy) return '需手动连接'
+  if (key === 'comfy') return '未连接'
   if (key === 'voice' && localScriptVoiceMode.value && !scripts.value.voiceStart) return '待配置'
   return key === 'ollama' ? '未连接' : '未启动或未连接'
 }
+// The runtime launches ComfyUI directly and can only stop its own process.
+const canStopComfy = computed(() => statusUsable.value && comfyOnline.value && comfyManaged.value)
+const comfyDetail = computed(() => {
+  const usage = imageProvider.value === 'comfy' ? 'Anima · Krea 2 · 视频' : '兼容引擎 · 视频'
+  if (!statusUsable.value || !comfyOnline.value) return usage
+  return usage + (comfyManaged.value ? ' · 受控' : ' · 手动接入，请在原启动窗口停止')
+})
 const SERVICE_STOP_LABELS: Record<string, string> = {
   comfy: 'ComfyUI 绘图服务',
   voice: '角色语音服务',
@@ -195,6 +206,7 @@ const SERVICE_STOP_LABELS: Record<string, string> = {
 
 async function confirmServiceAction(service: ControlService, action: ControlServiceAction): Promise<void> {
   if (action !== 'stop') { serviceAction(service, action); return }
+  const owner = runtimeResourceIdentity()
   const label = SERVICE_STOP_LABELS[service] || service
   const confirmed = await confirmAction({
     title: `停止${label}？`,
@@ -203,6 +215,10 @@ async function confirmServiceAction(service: ControlService, action: ControlServ
     danger: true,
   })
   if (!confirmed) return
+  if (service === 'comfy' && (!canStopComfy.value || owner !== runtimeResourceIdentity())) {
+    recheckStatus()
+    return
+  }
   serviceAction(service, action)
 }
 
@@ -210,7 +226,7 @@ const requestedService = computed(() => route.query.engine === 'video' || imageP
 const requestedEngineLabel = computed(() => ({ anima: 'Anima 绘图', krea2: 'Krea 2 绘图', video: '故事短片' } as Record<string, string>)[String(route.query.engine)] || '当前创作')
 const serviceCards = computed<Array<{ key: ControlService; name: string; icon: ArchiveIconName; online: boolean; detail: string }>>(() => [
   { key: 'llama', name: 'llama.cpp 本地聊天', icon: 'chat', online: llamaOnline.value, detail: llamaLabel.value || '按需加载' },
-  { key: 'comfy', name: 'ComfyUI', icon: 'model', online: comfyOnline.value, detail: `${imageProvider.value !== 'comfy' ? '兼容引擎 · 视频' : 'Anima · Krea 2 · 视频'}${comfyOnline.value ? (comfyManaged.value ? ' · 受控' : ' · 手动') : ''}` },
+  { key: 'comfy', name: 'ComfyUI', icon: 'model', online: comfyOnline.value, detail: comfyDetail.value },
   {
     key: 'voice',
     name: `${activeVoiceEngine.value} 语音`,

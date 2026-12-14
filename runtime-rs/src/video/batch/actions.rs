@@ -374,10 +374,7 @@ impl Service {
             if let Some(output) = s.concat.clone() {
                 let index = s.shots.len();
                 drop(s);
-                if let Some(h) = &batch.hooks {
-                    h.collect_indexed(vec![(index, output)]).await?;
-                }
-                return batch.save().await;
+                return publish_concat(&batch, index, output).await;
             }
             let outputs = s
                 .shots
@@ -412,19 +409,7 @@ impl Service {
         tokio::pin!(work);
         let result = tokio::select! {result=&mut work=>result,_=cancel.cancelled()=>{scope.cancel();work.await}};
         match result {
-            Ok(output) => {
-                let mut s = batch.state.lock().await;
-                s.concat = Some(output.clone());
-                s.concat_stage = "available";
-                drop(s);
-                if let Some(h) = &batch.hooks
-                    && let Err(e) = h.collect_indexed(vec![(index, output)]).await
-                {
-                    let _ = batch.save().await;
-                    return Err(e);
-                }
-                batch.save().await
-            }
+            Ok(output) => publish_concat(&batch, index, output).await,
             Err(e) => {
                 batch.state.lock().await.concat_stage = "none";
                 let _ = batch.save().await;
@@ -432,4 +417,20 @@ impl Service {
             }
         }
     }
+}
+
+// Only publish a durable concat after storage acknowledges it. Keep the file
+// for a retry when collection fails, without advertising a missing receipt.
+async fn publish_concat(batch: &Batch, index: usize, output: Output) -> Result<()> {
+    let collected = match &batch.hooks {
+        Some(hooks) => hooks.collect_indexed(vec![(index, output.clone())]).await,
+        None => Ok(()),
+    };
+    {
+        let mut state = batch.state.lock().await;
+        state.concat = Some(output);
+        state.concat_stage = if collected.is_ok() { "available" } else { "none" };
+    }
+    let saved = batch.save().await;
+    collected.and(saved)
 }

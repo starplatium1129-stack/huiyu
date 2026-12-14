@@ -5,8 +5,9 @@ import { MOSS_MODEL_ID, MOSS_DEFAULT_ACCELERATION, MOSS_DEFAULT_FLEX_WINDOW, MOS
   isMossAcceleration, isMossSampler, validMossSpectrumFlexWindow, type DirectImageModelStatus, type MossAcceleration, type MossSampler } from '@/config/directImageModels'
 import { effectiveMossTextPrecision, effectiveMossWeightPrecision } from '@/application/artwork/mossArtworkMetadata'
 import { MOSS_NEGATIVE, MOSS_REALSKIN_NEGATIVE, mossDefaultNegative } from '@/utils/mossPrompt'
-import { createImageTaskArchiver, imageTaskArtworkId, useImageTaskSession } from '@/composables/tasks/useImageTaskSession'
-import { imageTaskSettled as terminal, imageTaskMessage, imageTaskProgress, fetchImageTaskResult, type ImageTask } from '@/api/runtimeTasks'
+import { createImageTaskArchiver, imageTaskArtworkId, settledCanvasResult, useImageTaskSession } from '@/composables/tasks/useImageTaskSession'
+import { runtimeTasks } from '@/stores/runtimeTaskState'
+import { taskMessage, imageTaskSettled as terminal, imageTaskMessage, imageTaskProgress, fetchImageTaskResult, type ImageTask } from '@/api/runtimeTasks'
 import { MOSS_REQUEST_DRAFT_KEY, QWEN_REQUEST_DRAFT_KEY, QWEN_EDITOR_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onRuntimeChange } from '@/platform/desktop/connection'
@@ -16,6 +17,7 @@ import {
 import { createQwenDraftStorage, qwenParentId, type QwenDraftState } from '@/storage/qwenStudioDraft'
 import { directModelSlot, readDirectModelMemory, saveDirectModelMemory, type DirectModelMemory } from '@/storage/directModelMemory'
 import { artworkRepository } from '@/storage/artworkRepository'
+import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
 
 const message = (cause: unknown) => cause instanceof Error ? cause.message : '操作未完成，请重试'
 export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
@@ -341,9 +343,10 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     finally { importing.value = false }
   }
   async function canvasResultTask() {
-    // A validated completion already identifies the PNG; don't reopen a silent stream.
+    // A validated completion already identifies the image or its explicit removal.
     const current = task.value
-    if (current?.status === 'succeeded' && session.settled.value && current.resultAvailable && current.outputs.includes(0)) return current
+    if (current?.status === 'succeeded' && session.settled.value
+      && (current.runtimeTask ? settledCanvasResult(current.runtimeTask) : current.resultAvailable && current.outputs.includes(0))) return current
     const previous = previousMossResult
     if (!previous) return session.observe()
 
@@ -367,6 +370,19 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     }
     return found
   }
+  function reportRemoval(image: ImageTask | null) {
+    const original = image?.runtimeTask
+    if (!original || !settledCanvasResult(original) || sourceChanged.value || imageMediaSession() !== owner) return false
+    // The inbox may have already acknowledged removal while the PNG was in flight.
+    // A later summary can only hide that exact settled image, never release a live job.
+    const receipt = original.deliveryState === 'discarded' ? original : runtimeTasks.value.find(next =>
+      next.taskId === original.taskId && next.requestKey === original.requestKey && next.kind === original.kind
+      && next.workspaceId === original.workspaceId && next.principalId === original.principalId
+      && next.runtimeEpoch === original.runtimeEpoch && next.revision > original.revision)
+    if (!receipt || settledCanvasResult(receipt) !== 'discarded') return false
+    notice.value = taskMessage(receipt)
+    return true
+  }
   async function observe() {
     if (observing.value || !request.value && !task.value && !pendingDraftResult.value) return
     observing.value = true; resultReadFailed.value = false; error.value = ''
@@ -378,22 +394,27 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       }
       pendingDraftResult.value = null
       const completed = await canvasResultTask()
-      if (!completed.outputs.includes(0)) throw new Error('任务尚无完整 PNG 结果')
+      check()
+      if (reportRemoval(completed)) return
+      if (completed.runtimeTask?.deliveryState === 'discarded' || !completed.outputs.includes(0)) throw new Error('任务尚无完整 PNG 结果')
       let blob: Blob
       try {
         blob = await fetchImageTaskResult(completed, lifetime.signal)
       } catch (firstReadError) {
         check()
+        if (reportRemoval(completed)) return
         await new Promise<void>((resolve, reject) => {
           const stop = () => { clearTimeout(timer); lifetime.signal.removeEventListener('abort', stop); reject(lifetime.signal.reason) }
           const timer = setTimeout(() => { lifetime.signal.removeEventListener('abort', stop); resolve() }, 600)
           lifetime.signal.addEventListener('abort', stop, { once: true })
         })
         check()
+        if (reportRemoval(completed)) return
         try { blob = await fetchImageTaskResult(completed, lifetime.signal) }
         catch { throw firstReadError }
       }
       check()
+      if (reportRemoval(completed)) return
       if (!blob.size || blob.type.split(';')[0] !== 'image/png') throw new Error('结果不是有效的 PNG 图片')
       // Commit the canvas only after the original task's PNG has been read.
       if (result.value?.taskId !== completed.taskId) saved.value = false
@@ -404,7 +425,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     } catch (cause) {
       if (!lifetime.signal.aborted) {
         if (pendingDraftResult.value) notice.value = '上次成片暂未读取，已保留原任务编号：' + message(cause)
-        else {
+        else if (!reportRemoval(task.value)) {
           resultReadFailed.value = task.value?.status === 'succeeded' && terminal(task.value)
           error.value = message(cause)
         }
@@ -473,7 +494,10 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     try {
       check()
       if (kind === 'save') {
-        await archiveImage(output, blob); check()
+        const history = usePromptHistoryStore()
+        const entry = await archiveImage(output, blob)
+        check()
+        history.rememberArtwork(entry)
         if (isCurrent()) { saved.value = true; notice.value = '已存入我的作品' }
       } else if (blob) {
         const downloaded = await downloadDrawingPng(blob, `绘遇-${label}-${output.taskId}.png`); check()
@@ -628,7 +652,13 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
             for (const value of references.value) URL.revokeObjectURL(value.url)
             references.value = []; parentId.value = artwork.id
             setUrl(sourceUrl, source.value.blob); restoredInputMissing.value = false; form.prompt = ''; task.value = null
-            if (qwenModels.some(model => model.value === artwork.checkpoint)) form.modelId = artwork.checkpoint!
+            const checkpoint = qwenModels.find(model => model.value === artwork.checkpoint)?.value
+            if (checkpoint) {
+              form.modelId = checkpoint
+              // The model watcher is still paused. Keep a matching editor draft;
+              // otherwise restore this model's controls before the first autosave.
+              if (checkpoint !== draft?.form.modelId && !draftRecoveryNeeded.value) applyDirectSlot(checkpoint, form.mossSampler)
+            }
             notice.value = '已导入作品副本，请填写编辑指令；原作品保持不变'
           } catch (cause) { check(); error.value = message(cause) }
         }
@@ -637,6 +667,11 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       // The model watcher is paused during initialization. Treat a different
       // control-room selection like a manual switch, never a restored task.
       const selectPreset = preparedModel ? preparedModel !== draft?.form.modelId : !draft && !modelId
+      if (!moss && preparedModel && selectPreset && !draftRecoveryNeeded.value && !taskId && !artworkId && !input) {
+        // Qwen's preset is local. Restore it before autosave can write the old
+        // draft's settings to the new slot, without waiting for a status probe.
+        applyDirectSlot(preparedModel, form.mossSampler)
+      }
       if (moss && selectPreset && !draftRecoveryNeeded.value && !taskId && !request.value && !task.value) {
         await modelCheck
         check()

@@ -5,6 +5,7 @@ import { computed, effectScope, nextTick, onActivated, onDeactivated, onScopeDis
 import { useRoute, useRouter } from 'vue-router'
 import { useDrawingNavigation, type GenerationPresentation } from './promptPanelBindings'
 import type { usePromptWorkspace } from './usePromptWorkspace'
+import { imageTaskArtworkId } from '@/composables/tasks/useImageTaskSession'
 import { useQwenStudio } from '@/composables/generation/useQwenStudio'
 import { useSdCppPrewarm } from './useSdCppPrewarm'
 import { cancelSpeculative } from '@/api/speculativeApi'
@@ -524,6 +525,12 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
       set: value => { if (enabled.value) native.size.value = value; else workspace.genBarSize.value = value },
     }),
     animaBarSizes: computed(() => enabled.value ? native.sizes.value : workspace.animaBarSizes.value),
+    // Read the displayed result, not the latest attempted task or the hidden Anima canvas.
+    displayedResultHistoryId: computed(() => {
+      if (!enabled.value) return workspace.displayedResultHistoryId.value
+      const output = state.value?.result.value
+      return output && output.kind === native.mode.value && state.value?.saved.value ? imageTaskArtworkId(output) : null
+    }),
     resultArchived: computed(() => enabled.value ? state.value?.result.value ? state.value.saved.value : null : workspace.resultArchived.value),
     savingResult: computed(() => enabled.value ? !!state.value?.saving.value : workspace.savingResult.value),
     resultTemporary: computed(() => enabled.value ? !!state.value?.result.value && !state.value.saved.value : workspace.resultTemporary.value),

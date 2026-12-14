@@ -1,6 +1,7 @@
 <template>
   <div ref="automationRoot" class="setup-automation">
     <p v-if="automation.error.value" ref="errorEl" tabindex="-1" class="setup-error" role="alert">{{ automation.error.value }}</p>
+    <p v-else-if="automation.recoveryNotice.value && !automation.busy.value" class="setup-note" role="status">{{ automation.recoveryNotice.value }}</p>
     <div v-if="automation.operationUncertain.value" class="setup-blocker" role="status"><ArchiveIcon name="info" /><span>后台进度尚未确认</span><button class="btn btn-primary btn-sm" type="button" @click="automation.retryOperation">继续核对进度</button></div>
     <template v-if="automation.completed.value">
       <div class="setup-finished" role="status">
@@ -340,6 +341,7 @@ function packageName(model: LocalSetupModel) { return model.id === 'qwen-encoder
 .setup-blocker > span { flex:1; }
 .setup-existing small, .setup-existing .setup-buttons { flex-basis:100%; }
 .setup-existing small { color:var(--text-secondary); line-height:var(--lh-body); }
+.setup-note { color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:var(--lh-body); }
 .setup-error { padding:var(--s-3); border:1px solid var(--danger-text); border-radius:var(--r-md); color:var(--danger-text); overflow-wrap:anywhere; line-height:var(--lh-body); }
 .setup-pipeline { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s-2); margin:0; padding:0; list-style:none; }
 .setup-pipeline li { display:grid; justify-items:center; gap:var(--s-2); padding:var(--s-3); color:var(--text-secondary); font-size:var(--fs-label-sm); }

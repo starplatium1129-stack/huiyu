@@ -9,7 +9,7 @@
       </RouterLink>
 
       <div id="primary-navigation" ref="linksEl" class="nav-links" data-fluid-glass="regular" data-liquid-only v-glass-optics="!compactLayout" :class="{ open: menuOpen, 'show-secondary': menuOpen && moreOpen }" @keydown="onNavigationKey">
-        <AnimatedSelection target=":scope > a.active" :variant="effectiveGlassMode === 'liquid' && !compactLayout ? 'pill' : 'underline'" stretch />
+        <AnimatedSelection v-if="!pixelRail" target=":scope > a.active" :variant="effectiveGlassMode === 'liquid' && !compactLayout ? 'pill' : 'underline'" stretch />
         <!-- 主导航。aria-current 让读屏也能知道当前页,不只靠 class 上色 -->
         <RouterLink
           v-for="item in primaryNav"
@@ -22,7 +22,7 @@
           :aria-current="activeId === item.id ? 'page' : undefined"
           :data-pending="pendingPath === item.to || undefined"
           :data-intent="intentRoutePath === item.to || undefined"
-          @click="closeMenu"
+          @click="selectPage"
         >
           <ArchiveIcon :name="item.icon" />
           <span class="nav-item-label">{{ item.label }}</span>
@@ -33,7 +33,7 @@
           :data-intent="secondaryNav.some(item => item.to === intentRoutePath) || undefined">
           <AppMoreMenu v-model:open="moreOpen" :compact="compactLayout" :groups="archiveGroups" :active-id="activeId"
             :pending-path="pendingPath" :intent-path="intentRoutePath" :open-beside-task="openBesideTask"
-            @navigate="closeMenu" @guide="openGuide" @appearance="closeMenu"
+            @navigate="selectPage" @guide="openGuide" @appearance="closeMenu"
             @close-auto-focus="onMoreCloseAutoFocus" />
         </div>
       </div>
@@ -82,6 +82,7 @@ import {
   onScopeDispose, type Ref,
 } from 'vue'
 import { useRoute } from 'vue-router'
+import { useMediaQuery } from '@vueuse/core'
 import AppMoreMenu from './AppMoreMenu.vue'
 import AppSoundToggle from './AppSoundToggle.vue'
 import AppThemeToggle from './AppThemeToggle.vue'
@@ -98,20 +99,22 @@ import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 // Lucian UX/UI Prompt #212 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#212
 
 const TOP_REVEAL_MARGIN = 12
+const { effectiveGlassMode, themeStyle } = useDesktopPreferences()
+const wideLayout = useMediaQuery('(min-width:1440px)')
+// The timber rail draws its own active frame; it never displays a moving underline.
+const pixelRail = computed(() => themeStyle.value === 'terraria' && wideLayout.value)
 
 function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expanded: () => boolean) {
   const hidden = ref(false), scrolled = ref(false), progress = ref<HTMLElement | null>(null)
   const reduced = useMotionPreference()
   let frame = 0, attached = false
-  let observer: MutationObserver | undefined
   let layout: ResizeObserver | undefined
-  let position = 0, viewportWidth = window.innerWidth
+  let position = 0
   let headerTop = 0, headerHeight = 0, headerBottom = 0, headerTopDirty = true, pointerHeld = false
   function reveal() { hidden.value = false }
   function update() {
     frame = 0
-    const sidebar = document.documentElement.dataset.themeStyle === 'terraria' && viewportWidth >= 1440
-    const pinned = sidebar || ['/prompt-builder', '/chat', '/video-studio'].includes(path())
+    const pinned = pixelRail.value || ['/prompt-builder', '/chat', '/video-studio'].includes(path())
     const y = pinned ? 0 : position
     const keyboardFocus = !pinned && host.value?.contains(document.activeElement) && document.activeElement?.matches(':focus-visible')
     scrolled.value = !pinned && y > 20
@@ -139,7 +142,6 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
     headerBottom = headerTop + headerHeight
   }
   function resize() {
-    viewportWidth = window.innerWidth
     headerTopDirty = true
     schedule()
   }
@@ -163,7 +165,6 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
   function start() {
     if (attached) return
     attached = true
-    viewportWidth = window.innerWidth
     headerTopDirty = true
     window.addEventListener('scroll', scroll, { passive: true })
     window.addEventListener('resize', resize)
@@ -171,8 +172,6 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
     document.documentElement.addEventListener('pointerleave', releasePointer)
     window.addEventListener('blur', releasePointer)
     document.addEventListener('keydown', onKey, true)
-    observer = new MutationObserver(schedule)
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme-style'] })
     // Route, image and async-panel size changes are measured after natural
     // layout. Read header height directly from ResizeObserver entries with zero forced reflow.
     layout = new ResizeObserver((entries) => {
@@ -202,11 +201,10 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
     window.removeEventListener('blur', releasePointer)
     pointerHeld = false
     document.removeEventListener('keydown', onKey, true)
-    observer?.disconnect(); observer = undefined
     layout?.disconnect(); layout = undefined
     reveal()
   }
-  watch(path, () => { releasePointer(); schedule() }, { flush:'post' })
+  watch([path, pixelRail], () => { releasePointer(); schedule() }, { flush:'post' })
   watch(expanded, value => { if (value) reveal() })
   onMounted(start)
   onActivated(start)
@@ -225,7 +223,6 @@ watch(() => [route.path, route.query.engine] as const, ([path, engine]) => {
 const drawingDestination = computed(() => lastDrawingEngine.value
   ? { path: '/prompt-builder', query: { engine: lastDrawingEngine.value } }
   : '/prompt-builder')
-const { effectiveGlassMode } = useDesktopPreferences()
 const appleKeys = /Mac|iPhone|iPad/.test(navigator.platform)
 const searchShortcut = appleKeys ? '⇧⌘ K' : 'Ctrl ⇧ K'
 const directorShortcut = appleKeys ? '⌘ K' : 'Ctrl K'
@@ -280,6 +277,18 @@ function closeMenu() {
   menuOpen.value = false
   moreOpen.value = false
 }
+function selectPage(event: MouseEvent) {
+  // A different route takes keyboard focus on arrival; the current route won't.
+  // Pointer clicks can still match :focus-visible just after keyboard navigation.
+  const repeat = (menuOpen.value || moreOpen.value) && event.detail === 0
+    && event.currentTarget instanceof Element && event.currentTarget.matches('a[aria-current="page"]')
+  const compact = menuOpen.value
+  closeMenu()
+  if (repeat) {
+    const trigger = compact ? menuToggleEl.value : moreEl.value?.querySelector<HTMLElement>('.nav-more-trigger')
+    trigger?.focus({ preventScroll:true })
+  }
+}
 function onMoreCloseAutoFocus(event: Event) {
   // Route navigation and settings dialogs own focus after selecting an entry.
   if (moreHandoff) event.preventDefault()
@@ -322,11 +331,29 @@ function isNavigationTarget(target: EventTarget | null) {
   return target instanceof Node && Boolean(linksEl.value?.contains(target) || menuToggleEl.value?.contains(target)
     || target instanceof Element && target.closest('.nav-more-menu'))
 }
+// The two compact menus share a scrollport. Keep focus in that port without
+// scrolling the page behind it, including after the window gets shorter.
+function revealMenuFocus() {
+  const panel = linksEl.value, item = document.activeElement
+  if (!menuOpen.value || !panel || !item || !panel.contains(item) || panel.scrollHeight <= panel.clientHeight) return
+  const bounds = panel.getBoundingClientRect(), target = item.getBoundingClientRect()
+  const inset = panel.clientTop + 4
+  const before = target.top - bounds.top - inset
+  const after = target.bottom - bounds.bottom + inset
+  if (before < 0 || after > 0) panel.scrollBy({ top: before < 0 ? before : after, behavior:'instant' })
+}
+watch(menuOpen, (open, _, onCleanup) => {
+  if (!open || !linksEl.value) return
+  const size = new ResizeObserver(revealMenuFocus)
+  size.observe(linksEl.value)
+  onCleanup(() => size.disconnect())
+}, { flush:'post' })
 function onDocFocus(event: FocusEvent) {
   // CSS hiding a focused link can fall back to body before the media query callback.
   if (event.target instanceof HTMLElement && event.target !== document.body) {
     lastNavigationFocus = isNavigationTarget(event.target) ? event.target : null
     if (menuOpen.value && !lastNavigationFocus) closeMenu()
+    else if (menuOpen.value) revealMenuFocus()
   }
 }
 function onDocKey(e: KeyboardEvent) {
@@ -347,7 +374,7 @@ function onNavigationKey(event: KeyboardEvent) {
   const links = [...(linksEl.value?.querySelectorAll<HTMLAnchorElement>(':scope > a') ?? [])]
   const index = links.indexOf(event.target as HTMLAnchorElement)
   if (index < 0) return
-  const vertical = document.documentElement.dataset.themeStyle === 'terraria' && matchMedia('(min-width:1440px)').matches
+  const vertical = pixelRail.value
   const next = event.key === 'Home' ? 0 : event.key === 'End' ? links.length - 1
     : event.key === 'ArrowRight' || vertical && event.key === 'ArrowDown' ? (index + 1) % links.length
       : event.key === 'ArrowLeft' || vertical && event.key === 'ArrowUp' ? (index - 1 + links.length) % links.length : -1
@@ -511,12 +538,17 @@ onUnmounted(deactivateNavigation)
   .nav-utilities .nav-search { width:40px; padding:0; }
   .nav-search-label { display:none; }
 }
-@container app-navigation (max-width:390px) {
+/* Reserve enough width for the menu even with the director shortcut and task count. */
+@container app-navigation (max-width:480px) {
   .nav-inner { padding-inline:var(--s-2); }
-  .nav-brand { min-width:0; flex-shrink:1; }
-  .nav-logo { width:min(100%,5rem); height:auto; }
+  .nav-brand { min-width:0; min-height:44px; flex-shrink:1; }
+  .nav-logo { width:5rem; max-width:100%; height:auto; }
   .nav-utilities :deep(.app-theme-toggle),.nav-utilities :deep(.task-center-button) { width:40px; padding:0; }
   .nav-utilities :deep(.task-center-label) { display:none; }
-  .nav-utilities :deep(.task-center-content strong) { position:absolute; inset:auto auto 50% 50%; padding-inline:2px; border-radius:var(--r-sm); color:var(--text-primary); background:var(--bg-elevated); font-size:var(--fs-label-xs); line-height:1.1; }
+  .nav-utilities :deep(.task-center-content) { flex-direction:column; gap:2px; }
+  .nav-utilities :deep(.task-center-content strong) { padding-inline:2px; border-radius:var(--r-sm); color:var(--text-primary); background:var(--bg-elevated); font-size:var(--fs-label-xs); line-height:1.1; }
+}
+@container app-navigation (max-width:380px) {
+  .nav-inner { padding-inline:var(--s-1); }
 }
 </style>

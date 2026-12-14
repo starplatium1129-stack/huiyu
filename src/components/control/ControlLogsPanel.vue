@@ -15,9 +15,7 @@
           <div v-if="logsError" class="control-alert" role="alert"><ArchiveIcon name="warning" /><span>{{ logsError }}</span></div>
           <div v-memo="[logs, logs.length, logsLoading, logsLoaded, logsError]" class="log-box" ref="logBoxEl" role="region" aria-label="运行日志输出" tabindex="0">
             <div v-if="!logs.length && !logsError" class="log-empty" role="status">{{ logsLoading ? '读取中…' : logsLoaded ? '暂无日志' : '待读取日志' }}</div>
-            <div v-for="(line, i) in logs" :key="i" :class="lineClass(line)">
-              <span class="time">{{ line.slice(0, 10) }}</span> {{ line.slice(11) }}
-            </div>
+            <div v-for="(line, i) in logs" :key="i" :class="lineClass(line)">{{ line }}</div>
           </div>
         </div>
       </section>

@@ -13,7 +13,7 @@
             <p class="media-packs-lead">安装包默认仅保留角色缩略图，可在此按需下载高清立绘或样张库，完成后自动生效无需重启。</p>
           </div>
           <div class="media-packs-toolbar-actions">
-            <button v-if="hasMissingMediaPack" class="btn btn-primary btn-sm" type="button" :disabled="mediaPacks.busy.value" @click="mediaPacks.installPreset('full')">
+            <button v-if="hasMissingMediaPack" class="btn btn-primary btn-sm" type="button" :disabled="!mediaPacks.canInstall.value" @click="mediaPacks.installPreset('missing')">
               <ArchiveIcon name="download" />一键补齐缺失
             </button>
             <button class="btn btn-ghost btn-sm" type="button" :disabled="mediaPacks.loading.value" @click="mediaPacks.refresh(true)">
@@ -48,8 +48,8 @@
               {{ formatPackBytes(mediaPacks.task.value.bytes) }} / {{ formatPackBytes(mediaPacks.task.value.total) }}
             </span>
             <span v-if="mediaPacks.task.value.speedBps > 0">{{ formatPackSpeed(mediaPacks.task.value.speedBps) }}</span>
-            <button class="btn btn-ghost btn-sm" type="button" :disabled="mediaPacks.task.value.state === 'cancelling'" @click="mediaPacks.cancel()">
-              <ArchiveIcon name="stop" />{{ mediaPacks.task.value.state === 'cancelling' ? '正在暂停…' : '暂停下载' }}
+            <button :key="mediaPacks.task.value.id" class="btn btn-ghost btn-sm" type="button" :disabled="mediaPacks.pauseAction.value.disabled" @click="mediaPacks.cancel()">
+              <ArchiveIcon name="stop" />{{ mediaPacks.pauseAction.value.label }}
             </button>
           </div>
           <p v-if="mediaPacks.task.value.error" class="resource-task-error" role="alert">{{ mediaPacks.task.value.error }}</p>
@@ -86,7 +86,7 @@
                 class="btn btn-sm"
                 :class="pack.installed ? 'btn-ghost' : 'btn-primary'"
                 type="button"
-                :disabled="mediaPacks.busy.value"
+                :disabled="!mediaPacks.canInstall.value"
                 @click="mediaPacks.startInstall([pack.id])"
               >
                 <ArchiveIcon name="download" />
@@ -96,7 +96,7 @@
                 v-else-if="pack.source === 'downloaded'"
                 class="btn btn-ghost btn-sm"
                 type="button"
-                :disabled="mediaPacks.busy.value"
+                :disabled="!mediaPacks.canInstall.value"
                 @click="mediaPacks.startInstall([pack.id])"
               >
                 <ArchiveIcon name="refresh" />重新下载校验
@@ -149,9 +149,10 @@
       <p v-else-if="!desktop && status && !status.managementEnabled" class="resource-description">已配置资源库的管理操作需在本机启用。</p>
       <div v-if="!desktop && status?.releases.length && !status.directoryRoot" class="resource-selection tw:grid tw:gap-s-2">
         <label for="resource-release">选择资源版本</label>
-        <StudioSelect id="resource-release" v-model="selectedId" :disabled="busy"
+        <StudioSelect id="resource-release" :model-value="selectedId" :disabled="busy" @update:model-value="selectRelease"
           :options="status?.releases.map(release => ({ value: release.id, label: `${release.label} · ${release.kind === 'delta' ? '增量更新' : '完整资源'}` }))" />
         <p v-if="selected" class="resource-description">{{ selected.source === 'offline' ? '本地资源包 · 安装时校验' : selected.downloaded ? '下载缓存已就绪 · 安装时重新校验' : '在线资源 · 先下载，再安装' }}</p>
+        <p v-else class="resource-description" role="status">请核对当前目录，重新选择要使用的资源版本。</p>
       </div>
       <div v-if="status?.task" class="resource-task" :data-state="status.task.state" :aria-busy="status.busy">
         <span class="resource-label">本次任务</span>
@@ -198,6 +199,11 @@ function useResourceLibrary(active: () => boolean) {
   const loading = ref(false)
   const submitting = ref(false)
   const selectedId = ref('')
+  let selectionPinned = false
+  function selectRelease(id: string | number) {
+    selectedId.value = String(id)
+    selectionPinned = true
+  }
   let generation = 0
   let poll: ReturnType<typeof setTimeout> | undefined
   let request: AbortController | null = null
@@ -212,6 +218,15 @@ function useResourceLibrary(active: () => boolean) {
   }
   const busy = computed(() => submitting.value || status.value?.busy === true)
   const selected = computed(() => status.value?.releases.find(item => item.id === selectedId.value) || null)
+  const completedDownload = computed(() => {
+    const task = status.value?.task
+    if (task?.state !== 'completed' || (task.resumeAction || task.action) !== 'download') return null
+    if (task.result && !['downloaded', 'already-downloaded'].includes(task.result.action)) return null
+    return task
+  })
+  const downloadRelease = computed(() => status.value?.releases.find(item =>
+    item.source === 'http' && item.id === completedDownload.value?.releaseId,
+  ))
   const enabled = computed(() => isLocal && status.value?.managementEnabled === true && !busy.value && !error.value)
   const canImport = computed(() => enabled.value && !!selected.value && (selected.value.source === 'offline' || selected.value.downloaded))
   const canDownload = computed(() => enabled.value && selected.value?.source === 'http')
@@ -222,7 +237,15 @@ function useResourceLibrary(active: () => boolean) {
     if (!task) return ''
     const action = task.resumeAction || task.action
     if (task.state === 'completed' && task.result?.action === 'rolled-back') return '已恢复上一版本'
-    if (task.state === 'completed' && action === 'download') return '资源下载已完成，请安装该版本后使用'
+    if (completedDownload.value) {
+      const release = downloadRelease.value
+      if (!release) return '上次下载的版本与当前资源目录不匹配，请重新确认版本。'
+      const name = `「${release.label}」（${release.id}）`
+      if (!release.downloaded) return `${name} 的下载缓存未就绪，请重新检查或下载。`
+      return selectedId.value === release.id
+        ? `${name} 已下载，安装时会重新校验。`
+        : `${name} 已下载，安装前请确认所选版本。`
+    }
     if (task.state !== 'running') return messages[task.state]
     if (action === 'download') return '正在下载资源'
     if (action === 'import') return '正在安装资源'
@@ -269,10 +292,19 @@ function useResourceLibrary(active: () => boolean) {
     try {
       const result = await resourceApi.status(fresh, request.signal)
       if (ticket !== generation || stopped) return
+      const previous = selected.value
       status.value = result
       if (fresh) rejectedStart = ''
       error.value = cancellationNotice(result.task) || rejectedStart
-      if (!result.releases.some(item => item.id === selectedId.value)) selectedId.value = result.releases[0]?.id || ''
+      const current = selected.value
+      // A changed catalogue must not silently redirect an install to another package.
+      if (previous && (!current || previous.identity !== current.identity || previous.source !== current.source || previous.kind !== current.kind)) {
+        selectRelease('')
+      } else if (!selectionPinned && completedDownload.value) {
+        selectedId.value = downloadRelease.value?.id ?? ''
+      } else if (!selectionPinned && !current) {
+        selectedId.value = result.releases[0]?.id ?? ''
+      }
     } catch {
       if (ticket === generation && !stopped) error.value = (unconfirmedCancel ? cancelNotice + ' ' : '') + '资源状态暂时无法读取，请重新检查。'
     } finally {
@@ -324,7 +356,7 @@ function useResourceLibrary(active: () => boolean) {
   function stop() {
     if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', syncVisibility)
     stopped = true; generation++; clearTimeout(poll); request?.abort(); command?.abort(); loading.value = false }
-  return { isLocal, status, error, loading, submitting, selectedId, selected, busy, enabled, canImport, canDownload,
+  return { isLocal, status, error, loading, submitting, selectedId, selectRelease, selected, busy, enabled, canImport, canDownload,
     taskMessage, taskDetail, refresh, run, cancel, syncVisibility, start() {
       stopped = false
       if (isLocal && typeof document !== 'undefined') document.addEventListener('visibilitychange', syncVisibility)
@@ -336,16 +368,14 @@ const props = defineProps<{ active: boolean }>()
 const library = useResourceLibrary(() => props.active)
 const mediaPacks = useMediaPacks()
 const desktop = hasResourceAssistant()
-const { isLocal, status, error, loading, submitting, selectedId, selected, busy, enabled, canImport, canDownload,
+const { isLocal, status, error, loading, submitting, selectedId, selectRelease, selected, busy, enabled, canImport, canDownload,
   taskMessage, taskDetail, refresh, run, cancel } = library
 const libraryRegion = ref<HTMLElement | null>(null)
 const mirrorDraft = ref('')
 watch(() => mediaPacks.status.value?.settings.mirrorOrigin, value => {
   if (typeof value === 'string') mirrorDraft.value = value
 }, { immediate: true })
-const hasMissingMediaPack = computed(() =>
-  (mediaPacks.status.value?.packs ?? []).some(pack => !pack.installed),
-)
+const hasMissingMediaPack = computed(() => Boolean(mediaPacks.presetPlan('missing')?.length))
 const mediaProgressPct = computed<number | undefined>(() => {
   const t = mediaPacks.task.value
   if (!t) return undefined
@@ -375,7 +405,10 @@ onMounted(() => {
   library.start()
   mediaPacks.retain()
 })
-watch(() => props.active, library.syncVisibility)
+watch(() => props.active, active => {
+  library.syncVisibility()
+  if (active && !document.hidden) void mediaPacks.refresh()
+})
 onUnmounted(() => {
   library.stop()
   mediaPacks.release()

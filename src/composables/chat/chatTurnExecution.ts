@@ -256,7 +256,8 @@ export async function streamChatAttempt(params: {
   let roundReasoning = ''
   let drawing: Record<string, unknown> | undefined
   let speechFirst = false
-  let textHasSpeech = false
+  // Undefined before the first script; an explicit empty block requests fallback even for a short reply.
+  let textHasSpeech: boolean | undefined
   let streamedSpeech = false
   let legacySpeech = ''
 
@@ -389,16 +390,20 @@ export async function streamChatAttempt(params: {
         flushPendingTokens()
         if (toolCalls.length) return
         const script = event.content?.trim()
-        if (speechFirst) textHasSpeech = Boolean(script)
-        if (!script || (!speechFirst && !turn.assistant.content.slice(roundTextStart).trim())) return
+        if (!script) {
+          if (speechFirst) textHasSpeech = false
+          return
+        }
+        if (!speechFirst && !turn.assistant.content.slice(roundTextStart).trim()) return
         if (speechFirst) {
-          const unvoiced = turn.assistant.content.slice(speechState.spokenThrough)
+          // Each script owns the captions that follow it. Read an uncovered
+          // interval before advancing the cursor, not just the first prefix.
+          const pending = turn.assistant.content.slice(speechState.spokenThrough)
+          const unvoiced = pending
             .replace(/\[(?:mood|emotion)\s*[:=][^\]\r\n]*(?:\]|(?=\r?\n|$))/gi, '')
             .replace(/[\s…—\-·,.，。！？!?]/g, '')
-          if (unvoiced.length >= 4 && !streamedSpeech) {
-            options.voice.append(turn.assistant.content.slice(speechState.spokenThrough))
-            options.voice.finishTurn()
-          }
+          if (unvoiced.length >= (textHasSpeech === false ? 1 : 4)) options.voice.append(pending)
+          textHasSpeech = true
         }
         options.voice.appendJapanese(script)
         streamedSpeech = true

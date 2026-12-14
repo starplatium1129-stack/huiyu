@@ -67,6 +67,30 @@ pub(super) fn discard(c: &Context, id: &str) -> Result<()> {
     Ok(())
 }
 
+// Available means at least one durable shot, not that every batch slot is
+// closed. Only an unsettled batch can collect another shot; once completed,
+// the sole new output is the concat of an intact, successful sequence.
+fn check_batch_slot(task: &TaskRecord, index: u64) -> Result<()> {
+    let allowed = task.batch_shot_count().is_some_and(|count| {
+        if index < count {
+            return !task.upstream_settled
+                && !task.status.terminal()
+                && !task.result_refs.iter().any(|item| item.index == index);
+        }
+        index == count
+            && count >= 2
+            && task.upstream_settled
+            && task.status == TaskStatus::Succeeded
+            && task.cancel_requested_at.is_none()
+            && task.result_refs.len() == count as usize
+            && (0..count).all(|i| task.result_refs.iter().any(|item| item.index == i))
+    });
+    if allowed {
+        return Ok(());
+    }
+    Err(conflict("TASK_RESULT_SETTLED", "Batch output slot is unavailable"))
+}
+
 fn prepare(c: &mut Context, task: TaskRecord, media: &Value) -> Result<Value> {
     let id = task.task_id.clone();
     let index = media["index"]
@@ -94,7 +118,9 @@ fn prepare(c: &mut Context, task: TaskRecord, media: &Value) -> Result<Value> {
     if existing.as_ref().is_some_and(|(_, committed)| *committed) {
         return Ok(json!({"offset": media["bytes"]}));
     }
-    if task.result_state == ResultState::Available
+    if task.kind == TaskKind::Batch {
+        check_batch_slot(&task, index as u64)?;
+    } else if task.result_state == ResultState::Available
         || (task.upstream_settled && task.status != TaskStatus::Succeeded)
     {
         return Err(conflict(
@@ -112,9 +138,13 @@ fn prepare(c: &mut Context, task: TaskRecord, media: &Value) -> Result<Value> {
             "INSERT OR IGNORE INTO leases(id,kind,hash,created_at) VALUES(?,'task-result',?,?)",
             params![key, string(media, "sha256")?, now()],
         )?;
-        let mut task = task;
-        task.result_state = ResultState::Collecting;
-        write(c, task)?;
+        // Leave completed shots readable if another write is interrupted.
+        // The appended reference advances the task revision at commit.
+        if task.result_state != ResultState::Available {
+            let mut task = task;
+            task.result_state = ResultState::Collecting;
+            write_record(c, task)?;
+        }
         Ok(json!({"offset": media::uploaded(c, &key, media)?}))
     })
 }

@@ -119,7 +119,8 @@ impl Batch {
             if let Some(observed) = &s.native_runtime { row["nativeRuntime"] = observed.clone(); }
             row
         }).collect();
-        let mut value = json!({"id":self.id,"status":s.status,"upstreamSettled":settled,"unknown":unknown,"modelId":self.input["modelId"],"aspectRatio":self.input["aspectRatio"],"quality":self.input["quality"],"steps":self.input["steps"],"linkLastFrame":self.input["linkLastFrame"],"progress":{"total":s.shots.len(),"succeeded":s.shots.iter().filter(|s|s.status=="succeeded").count(),"failed":s.shots.iter().filter(|s|s.status=="failed").count()},"createdAt":self.created,"shots":null,"concatAvailable":s.concat.is_some(),"concatUrl":s.concat.as_ref().map(|_|format!("/api/video/batches/{}/result",self.id))});
+        let concat_available = s.concat_stage == "available" && s.concat.is_some();
+        let mut value = json!({"id":self.id,"status":s.status,"upstreamSettled":settled,"unknown":unknown,"modelId":self.input["modelId"],"aspectRatio":self.input["aspectRatio"],"quality":self.input["quality"],"steps":self.input["steps"],"linkLastFrame":self.input["linkLastFrame"],"progress":{"total":s.shots.len(),"succeeded":s.shots.iter().filter(|s|s.status=="succeeded").count(),"failed":s.shots.iter().filter(|s|s.status=="failed").count()},"createdAt":self.created,"shots":null,"concatAvailable":concat_available,"concatUrl":concat_available.then(||format!("/api/video/batches/{}/result",self.id))});
         if self.input["inferenceEngine"] == "native" {
             value["h3Decoder"] = self.input["h3Decoder"].clone();
             value["videoAttention"] = self.input["videoAttention"].clone();
@@ -398,13 +399,11 @@ impl Service {
         })
     }
     pub async fn batch_result(&self, id: &str, owner: &str) -> Result<Output> {
-        self.batch(id, owner)
-            .await?
-            .state
-            .lock()
-            .await
-            .concat
-            .clone()
+        let batch = self.batch(id, owner).await?;
+        let state = batch.state.lock().await;
+        state.concat.as_ref()
+            .filter(|_| state.concat_stage == "available")
+            .cloned()
             .ok_or_else(|| error(404, "RESULT_NOT_FOUND", "拼接结果不存在"))
     }
 }

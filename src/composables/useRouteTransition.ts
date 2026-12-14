@@ -35,13 +35,13 @@ function routeArrivalCurve() {
   return cachedRouteCurve
 }
 
-function collectArrivalSurfaces(content: HTMLElement): HTMLElement[] {
+function collectArrivalSurfaces(content: HTMLElement, limit = MAX_STAGGER_SURFACES): HTMLElement[] {
   const candidates: HTMLElement[] = []
   for (const node of content.querySelectorAll<HTMLElement>('[data-route-arrive]')) {
     if (node.parentElement?.closest('[data-route-arrive]') || node.hasAttribute('data-reveal')
       || node.closest('[hidden], [inert]')) continue
     candidates.push(node)
-    if (candidates.length === MAX_STAGGER_SURFACES) break
+    if (candidates.length === limit) break
   }
   if (candidates.length) return candidates
   const heading = content.querySelector<HTMLElement>('h1:not(.sr-only), [data-route-arrive] h2')
@@ -109,6 +109,10 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
     root.dataset.routeEntering = 'true'
   }
 
+  function isPixelPage() {
+    return !isShell && document.documentElement.dataset.themeStyle === 'terraria'
+  }
+
   function onEnter(element: Element, done: () => void) {
     const root = element as HTMLElement
     finishLeave(root)
@@ -158,53 +162,54 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
     const surfaceContainer = isControlPage ? root.querySelector<HTMLElement>('#control-main') : outerTarget
     if (!path || !outerTarget?.animate || document.hidden) { finish(); return }
 
+    function playArrival() {
+      arrival = { root, finish, accelerate }
+      root.addEventListener('pointerdown', accelerate, true)
+      root.addEventListener('keydown', accelerate, true)
+      void Promise.all(effects.map(effect => effect.finished)).then(finish, finish)
+    }
+
     if (prefersReducedMotion() || quickSwitch) {
       effects.push(outerTarget.animate(
         [{ opacity: quickSwitch ? 0.84 : 0.65 }, { opacity: 1 }],
         { duration: quickSwitch ? 90 : REDUCED_FADE_DURATION, easing: 'ease-out' },
       ))
-      arrival = { root, finish, accelerate }
-      root.addEventListener('pointerdown', accelerate, true)
-      root.addEventListener('keydown', accelerate, true)
-      void Promise.all(effects.map(effect => effect.finished)).then(finish, finish)
+      playArrival()
+      return
+    }
+
+    if (isPixelPage()) {
+      // Let the destination paint at once. Move just the lead panel, not a
+      // second copy of the whole workspace or a staggered grid of artwork.
+      const lead = collectArrivalSurfaces(outerTarget, 1)[0]
+      const horizontal = relation.axis === 'horizontal' && relation.direction !== 0
+      const offset = (relation.direction || 1) * 10
+      const start = horizontal ? `${offset}px 0` : `0 ${offset}px`
+      effects.push((lead ?? outerTarget).animate(
+        lead ? [{ translate: start, opacity: 0.82 }, { translate: '0 0', opacity: 1 }]
+          : [{ opacity: 0.82 }, { opacity: 1 }],
+        { duration: 165, easing: ROUTE_EASING, fill: 'backwards' },
+      ))
+      playArrival()
       return
     }
 
     const themeStyle = document.documentElement.dataset.themeStyle || 'atelier'
-    const terraria = themeStyle === 'terraria'
     const manga = themeStyle === 'manga'
-    const fadeDuration = Math.round(ROUTE_DURATION * (isShell ? 0.48 : terraria ? 0.28 : 0.35))
+    const fadeDuration = Math.round(ROUTE_DURATION * (isShell ? 0.48 : 0.35))
     // Keep outer route/shell animation to opacity only so sticky chrome and fixed tools retain viewport context.
     effects.push(outerTarget.animate(
       [{ opacity: 0 }, { opacity: 1 }],
-      { duration: fadeDuration, easing: terraria ? 'steps(4, end)' : ROUTE_EASING, fill: 'both' },
+      { duration: fadeDuration, easing: ROUTE_EASING, fill: 'both' },
     ))
 
     const surfaces = (!isPageRoot && surfaceContainer) ? collectArrivalSurfaces(surfaceContainer) : []
     if (surfaces.length) {
       const { samples, duration: springDuration } = routeArrivalCurve()
-      const travelDuration = terraria ? 210 : Math.min(springDuration, Math.round(ROUTE_DURATION * (manga ? 0.58 : 0.64)))
+      const travelDuration = Math.min(springDuration, Math.round(ROUTE_DURATION * (manga ? 0.58 : 0.64)))
       const horizontal = !isControlPage && relation.axis === 'horizontal' && relation.direction !== 0
       for (let index = 0; index < surfaces.length; index++) {
         const surface = surfaces[index]!
-        if (terraria) {
-          // 12-FPS pixel cadence: quantized integer pixel steps keep retro borders razor sharp.
-          const startX = horizontal ? relation.direction * 18 : 0
-          const startY = horizontal ? 0 : (relation.direction < 0 ? -12 : 14) + index * 4
-          effects.push(surface.animate(
-            [
-              { translate: `${startX}px ${startY}px`, opacity: 0.45 },
-              { translate: '0px 0px', opacity: 1 },
-            ],
-            {
-              duration: travelDuration,
-              delay: index * 34,
-              fill: 'both',
-              easing: 'steps(5, end)',
-            },
-          ))
-          continue
-        }
         // Manga keeps slanted comic gutters; Atelier glides like turning an illustrated folio.
         const startX = horizontal ? relation.direction * (manga ? 22 : ENTER_OFFSET_X) : manga ? 6 : 0
         const startY = horizontal
@@ -229,10 +234,7 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
         }))
       }
     }
-    arrival = { root, finish, accelerate }
-    root.addEventListener('pointerdown', accelerate, true)
-    root.addEventListener('keydown', accelerate, true)
-    void Promise.all(effects.map(effect => effect.finished)).then(finish, finish)
+    playArrival()
   }
 
   function onEnterCancelled(element: Element) {
@@ -257,7 +259,9 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
     const canAnimateLeave = isShell
       ? (root.classList.contains('control-page') || root.classList.contains('page-root'))
       : root.classList.contains('route-view')
-    if (quickSwitch || !canAnimateLeave || !root.animate || document.hidden || prefersReducedMotion()) {
+    // Even an absolutely positioned outgoing desk still matches :has().
+    // Release it before the next pixel page chooses its canopy height.
+    if (quickSwitch || !canAnimateLeave || !root.animate || document.hidden || prefersReducedMotion() || isPixelPage()) {
       done()
       return
     }

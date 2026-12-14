@@ -215,7 +215,7 @@ async fn status(
     };
     let mut body = snapshot.status.clone();
     if security::is_direct_local(&headers, peer.ip())
-        && let Some(ext) = extension::view(&service.app_root, &service.workspace_root, &service.default_builtins)
+        && let Some(ext) = extension::view(&service, &snapshot)
     {
         body["live2dExtension"] = ext;
     }

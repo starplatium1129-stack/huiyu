@@ -1,6 +1,7 @@
 import { isRecord as isObject } from '../utils/dataRecords.ts'
 import type { TranslateRequest, TtsRequest, VoicePrepareRequest } from '../../types/voice.ts'
 import { ApiClientError, apiClient, type ApiResponseObject } from './client.ts'
+import { readVoiceMedia } from '../utils/voiceMedia.ts'
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
 import type {
   TranslateResult,
@@ -22,7 +23,7 @@ const VOICE_API_TIMEOUTS = {
 interface VoiceCallOptions { signal?: AbortSignal }
 type VoicePreparePayload = Required<Pick<VoicePrepareRequest, 'voice' | 'translation'>> & Pick<VoicePrepareRequest, 'background'>
 export type VoiceSynthesisPayload = Required<TtsRequest> & { consistency: 'locked' }
-interface VoiceAudioResult { blob: Blob; queueWaitMs: number }
+interface VoiceAudioResult { blob: Blob; extension: string; queueWaitMs: number }
 
 /** TTS returns audio, while the shared JSON client handles status and translation. */
 async function synthesizeVoice(payload: VoiceSynthesisPayload, options: VoiceCallOptions): Promise<VoiceAudioResult> {
@@ -48,8 +49,11 @@ async function synthesizeVoice(payload: VoiceSynthesisPayload, options: VoiceCal
     }
     const blob = await response.blob()
     if (!blob.size) throw new ApiClientError('语音服务返回了空音频', { kind: 'invalid-response', status: response.status })
+    const media = await readVoiceMedia(blob)
+    controller.signal.throwIfAborted()
+    if (!media) throw new ApiClientError('配音服务没有返回音频，请检查语音配置。', { kind: 'invalid-response', status: response.status })
     const wait = Number(response.headers.get('X-Voice-Queue-Wait'))
-    return { blob, queueWaitMs: Number.isFinite(wait) && wait > 0 ? wait : 0 }
+    return { ...media, queueWaitMs: Number.isFinite(wait) && wait > 0 ? wait : 0 }
   } catch (error) {
     if (timedOut) throw new ApiClientError('语音生成超时，请稍后重试', { kind: 'timeout' })
     if (options.signal?.aborted) throw new ApiClientError('请求已取消', { kind: 'aborted' })

@@ -6,7 +6,7 @@ import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import { useSceneStore } from '@/stores/sceneStore';
 import { useShotStoryboard } from './useShotStoryboard'
-import { computed,onActivated,onBeforeUnmount,onDeactivated,onMounted,ref,watch } from 'vue';
+import { computed,onActivated,onBeforeUnmount,onDeactivated,onMounted,reactive,ref,watch,watchEffect } from 'vue';
 import { useRoute,useRouter } from 'vue-router';
 import type { ShotDraft } from './shotListTypes';
 import { useReferenceCards, removeCastSlot } from './useReferenceCards';
@@ -55,6 +55,20 @@ export function useShotWorkspace(props: {
     const linkLastFrame = ref(true);
     const identityCard = ref('');
     const shots = ref<ShotDraft[]>([]);
+    // 原生 H3 只接受描述中的景别。只跟踪本次自动填入的建议，不从已保存草稿反推来源。
+    type Size = ShotDraft['shotSize']
+    const sizeSuggestions = reactive(new Map<ShotDraft, { prompt: string; suggested: Size; applied: Size }>())
+    const supportedSize = (size: Size) => props.status && !nativeVideo.value ? size : ''
+    function inferDraft(shot: ShotDraft) {
+        const params = inferShotParams(shot.prompt)
+        if (shot.shotSize) params.shotSize = shot.shotSize
+        else if (params.shotSize) {
+            const suggested = params.shotSize
+            params.shotSize = supportedSize(suggested)
+            sizeSuggestions.set(shot, { prompt: shot.prompt, suggested, applied: params.shotSize })
+        }
+        return params
+    }
     // Vue 的 v-for ref 数组并不保证跟随镜头换序。用镜头对象查找实际的文件选择器。
     const frameInputs = new WeakMap<ShotDraft, HTMLInputElement>();
     type FramePicker = { shot: ShotDraft; visit: number; revision: number; repository: typeof artworkRepository; mediaSession: string;
@@ -77,6 +91,7 @@ export function useShotWorkspace(props: {
     function refreshFramesSession() {
         const next = imageMediaSession();
         if (framesSession === next) return;
+        sizeSuggestions.clear()
         framesSession = next; frameRevision.value++; invalidateFramePickers(); cancelFrameRequests();
         shots.value.forEach(shot => {
             if (shot.imageUrl) URL.revokeObjectURL(shot.imageUrl);
@@ -86,13 +101,10 @@ export function useShotWorkspace(props: {
     const stopFramesRuntime = onRuntimeChange(refreshFramesSession);
     watch(imageMediaSession, refreshFramesSession, { flush: 'sync' });
     onDeactivated(() => { invalidateFramePickers(); cancelFrameRequests(); });
-    watch(() => [...shots.value], next => {
-        for (const [shot, request] of frameRequests) if (!next.includes(shot)) request.abort();
-    });
     /** 本组件共用的用户可见错误通道：批量提交/轮询/重抽、首帧与参考图上传失败都回写这里。 */
     const batchError = ref('');
     const routeActive = ref(true);
-    const { stopStoryboard, ...storyboard } = useShotStoryboard(shots, routeActive, () => batchActive.value || submitting.value, batchError);
+    const { stopStoryboard, ...storyboard } = useShotStoryboard(shots, routeActive, () => batchActive.value || submitting.value, batchError, inferDraft);
     const { storyboardBusy } = storyboard;
     // ── 一键首帧（2026-08-23）：逐镜 Krea2 增强链路出图 → 上传受控文件 → 回填 ──
     const { firstFrameBusy, firstFrameProgress, generateFirstFrames } = useShotFirstFrames({
@@ -144,6 +156,24 @@ export function useShotWorkspace(props: {
         onSubmissionRejected: (targets) => finishShotSubmission(targets),
         onSubmitted: (tokens, batchId) => recoverShotSubmission(tokens, batchId),
     });
+    // 初次检测和缓存页重新检测都可能晚于导入。描述或手选已改、已提交的镜头不再跟随检测结果。
+    watchEffect(() => {
+        if (!sizeSuggestions.size) return
+        if (submitting.value) { sizeSuggestions.clear(); return }
+        const current = new Set(shots.value)
+        for (const [shot, entry] of sizeSuggestions) {
+            if (!current.has(shot) || shot.prompt !== entry.prompt || shot.shotSize !== entry.applied || getShotSubmission(shot)) {
+                sizeSuggestions.delete(shot)
+                continue
+            }
+            if (!props.status) continue
+            const size = supportedSize(entry.suggested)
+            if (size !== entry.applied) {
+                entry.applied = size
+                shot.shotSize = size
+            }
+        }
+    })
     // ── AI 整理链路（逐镜整理/整批编排/脚本/台词/质检）已下沉 useShotAiTools ──
     const { aiBusy, aiNote, aiSnapshot, polishSnapshot, aiFlowStep, flowHint, scriptOpen, scriptStory, scriptCount, scriptTotal, scriptBusy, scriptNote, runAiRewrite, restoreAiSnapshot, runAiPolish, restorePolishSnapshot, runAiScript, dialogueIndex, dialogueOptions, dialogueBusy, runAiDialogue, applyDialogueOption, reviewIssues, reviewBusy, runAiReview, applyReviewSuggestion, shotIssueCount } = useShotAiTools({
         shots,
@@ -152,13 +182,17 @@ export function useShotWorkspace(props: {
         referenceCards,
     });
     // ── 绘图页「加入分镜」导入（逐镜确认 + 失败可重试，已下沉 useShotImport）──
-    const { importShotsFromDrawing, retryPendingFrames, mountShotFrame } = useShotImport({
+    const { importShotsFromDrawing, retryPendingFrames, mountShotFrame, isStagedFrame } = useShotImport({
         shots, frameRequests, mediaRevision: frameRevision,
-        referenceCards,
+        referenceCards, inferDraft,
         selectCardCharacter: (id, index, outfit) => selectCardCharacter(id, index, outfit, workspaceAbort.signal),
         onError: (message) => { batchError.value = message; },
         persistShotsDraft: () => persistShotsDraft(),
         canAttachStoryFrame: shot => !getShotSubmission(shot) && !batchActive.value && !submitting.value, adoptOutfitProse,
+    });
+    watch(() => [...shots.value], next => {
+        // 上一镜入列触发的回调可能晚于下一镜开始读取。仅跳过尚未发布的导入请求。
+        for (const [shot, request] of frameRequests) if (!next.includes(shot) && !isStagedFrame(request)) request.abort();
     });
     /** 单镜首帧重试（F4）：导入失败/草稿恢复图失效的镜头可单独补救。 */
     async function retryShotFrame(index: number) {
@@ -201,10 +235,12 @@ export function useShotWorkspace(props: {
             return '在控制面板启动 ComfyUI 后，回到这里重新检测。';
         return '';
     });
-    const batchStatusLabel = computed(() => batch.value?.needsReview ? '状态待核对' : ({
+    const batchStatusLabel = computed(() => batch.value?.needsReview ? '状态待核对' : batch.value?.resultDiscarded ? '已移出收件箱' : ({
         running: '正在逐镜生成…',
         paused: '有镜头失败，可单独重抽',
-        done: '全部完成',
+        done: concating.value ? '正在拼接成片…'
+            : !batch.value?.concatAvailable && (batch.value?.concatStage === 'processing' || batch.value?.concatStage === 'available') ? '拼接结果待核对'
+            : batchReadError.value && !batchReadRetryable.value ? '镜头已完成，拼接未完成' : '全部完成',
         cancelled: '已取消',
     })[batch.value?.status ?? 'running']);
     const qualityLabel = computed(() => props.status?.qualities.find((item) => item.id === quality.value)?.label ?? quality.value);
@@ -400,7 +436,9 @@ export function useShotWorkspace(props: {
     }
     // ── 绘图页「加入分镜」批量带入（F4：逐镜确认 + 如实汇报；实现已下沉 useShotImport）──
     async function runImportFromDrawing(visit: number) {
-        const outcome = await importShotsFromDrawing();
+        // 整批带入期间，不能将已经显示的前几镜当作全部镜头提交。
+        frameUploads.value++;
+        const outcome = await importShotsFromDrawing().finally(() => { frameUploads.value--; });
         if (!outcome || !workspaceCurrent(visit))
             return;
         const parts = [`已从绘图页带入 ${outcome.imported} 个镜头`, `首帧就绪 ${outcome.framesReady} 张`];
@@ -433,8 +471,9 @@ export function useShotWorkspace(props: {
             if (!admission.current() || !dockReady() || !workspaceCurrent(visit) || workspaceRead) return false;
             if (shots.value.length >= 30) throw new Error('当前分镜已达到 30 镜上限。');
             const prompt = ctx.prompt || ctx.story;
-            const shot: ShotDraft = { ...inferShotParams(prompt), prompt, dialogue: '', duration: 5, seedText: '',
+            const shot: ShotDraft = { prompt, dialogue: '', shotSize: '', camera: 'still', motion: 'subtle', duration: 5, seedText: '',
                 imageName: '', imageUrl: '', cast: '', storyOrigin: ctx.storyOrigin, ...(ctx.imageId ? { imageId: ctx.imageId } : {}) };
+            Object.assign(shot, inferDraft(shot))
             shots.value.push(shot);
             const inserted = shots.value.at(-1);
             if (!persistShotsDraft()) throw new Error('镜头已填入，但草稿尚未保存。请保持窗口打开并重试。');

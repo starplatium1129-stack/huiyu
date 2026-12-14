@@ -32,6 +32,7 @@ interface DrawingNavigation {
   mode: Readonly<Ref<'moss' | 'qwen' | null>>
   selectEngine: (engine: DrawingEngine) => Promise<void>
   editImage: (url: string) => Promise<void>
+  openRecentQwen: (kind: 'artwork' | 'job', id: string) => Promise<boolean>
   importing: Ref<boolean>
   openingEditor: Ref<boolean>
   error: Ref<string>

@@ -169,6 +169,12 @@ impl Output {
                 "Task output identity changed during verification",
             ));
         }
+        // A cancellation can settle the batch during the off-actor copy.
+        if let Target::Result(index) = &self.target
+            && task.kind == TaskKind::Batch
+        {
+            check_batch_slot(&task, *index as u64)?;
+        }
         if lease(c, &self.key, &self.media, &self.target)? != self.lease_created {
             return Err(conflict(
                 "TASK_RESULT_LEASE",
@@ -253,6 +259,10 @@ impl Output {
                     {
                         task.result_refs
                             .push(serde_json::from_value(self.media.clone())?);
+                        if task.kind == TaskKind::Batch {
+                            // Recovery can fill an earlier gap after a later shot.
+                            task.result_refs.sort_unstable_by_key(|item| item.index);
+                        }
                     }
                     task.result_state = if task.manga_result_count().is_some_and(|count| {
                         (0..count)

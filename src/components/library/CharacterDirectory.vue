@@ -14,7 +14,8 @@
       <div class="directory-tools">
         <label class="directory-heading" :for="inputId">搜索角色或作品 <span v-if="!catalog">{{ items.length }}</span></label>
         <StudioSearch :id="inputId" v-model="query" class="directory-search" label="搜索角色或作品" placeholder="角色名、作品或别名…" :autofocus="catalog" :clear-on-escape="false" @keydown="onSearchKeydown" />
-        <StudioSelect v-if="!catalog || compactCatalog" v-model="series" label="筛选角色作品" :options="seriesOptions" />
+        <StudioSelect v-if="!catalog || compactCatalog" v-model="series" label="筛选角色作品" :options="seriesOptions"
+          :searchable="compactCatalog && groups.length > 6" search-placeholder="搜索作品…" />
         <div class="directory-count"><span role="status">找到 {{ results.length }} 位角色</span><button v-if="query || series" type="button" @click="clearFilters">清除筛选</button></div>
       </div>
       <div ref="list" v-content-motion:up="`${series}:${page}`" class="directory-list tw:min-h-[120px] tw:overflow-y-auto" role="group" aria-label="角色列表" @keydown="onListKeys">
@@ -43,6 +44,7 @@
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 
 import { computed, nextTick, onUnmounted, ref, useId, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CharacterPortrait from './CharacterPortrait.vue'
 import { franchiseKey, franchiseLabel } from '@/utils/franchiseLabel'
@@ -50,10 +52,23 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 export interface DirectoryCharacter { id: string; name: string; source: string; image?: string; fullImage?: string; aliases?: string[] }
-const props = withDefaults(defineProps<{ items: DirectoryCharacter[]; selectedId: string; catalog?: boolean; compactCatalog?: boolean; pageSize?: number }>(), { catalog: false, pageSize: 0 })
+const props = withDefaults(defineProps<{ items: DirectoryCharacter[]; selectedId: string; catalog?: boolean; pageSize?: number }>(), { catalog: false, pageSize: 0 })
 const emit = defineEmits<{ select: [id: string]; dismiss: [] }>()
 const inputId = useId()
 const seriesInputId = useId()
+const compactViewport = useMediaQuery('(max-width: 640px)')
+const compactCatalog = computed(() => props.catalog && compactViewport.value)
+// The series rail and the compact select replace one another. Only repair
+// focus if this swap removed the active control inside a still-open dialog.
+watch(compactCatalog, async () => {
+  const input = document.getElementById(inputId)
+  const dialog = input?.closest('dialog[open]')
+  const previous = document.activeElement
+  if (!dialog || !previous || !dialog.contains(previous)) return
+  await nextTick()
+  if (!previous.isConnected && dialog.matches('[open]') && (document.activeElement === document.body || document.activeElement === dialog))
+    input?.focus({ preventScroll: true })
+})
 const seriesQuery = ref('')
 const query = defineModel<string>('search', { default: '' })
 const series = ref('')
@@ -253,13 +268,13 @@ function onSeriesSearchKeydown(event: KeyboardEvent) {
 .directory-catalog .directory-label small { @apply tw:whitespace-normal tw:leading-body; }
 .directory-catalog .directory-selected { @apply tw:absolute tw:top-s-3 tw:right-s-3 tw:grid; place-items: center; @apply tw:w-[28px] tw:h-[28px]; border:1px solid var(--border-strong); @apply tw:rounded-pill; background:var(--bg-surface); }
 .directory-catalog .directory-item:hover { @apply tw:border-strong; }
-.directory-catalog .directory-item[aria-pressed="true"] { background:var(--bg-elevated); border-color:var(--border-strong); box-shadow:var(--shadow-sm); }
+.directory-catalog .directory-item[aria-pressed="true"] { background:var(--bg-elevated); border-color:var(--border-strong); }
+.directory-catalog .directory-item[aria-pressed="true"]:not(:focus-visible) { box-shadow:var(--shadow-sm); }
 .directory-catalog .directory-label strong { overflow-wrap: anywhere; @apply tw:leading-body; }
 .directory-catalog .directory-empty { grid-column: 1 / -1; }
 .directory-catalog .directory-current { padding-inline: 0; }
-/* 窄屏：作品筛选折叠成单行横向条，不再用固定高度裁掉第三行。 */
+/* Tablet catalogs retain a separate series rail; compact dialogs use the existing select. */
 @media (max-width:900px) { .directory-catalog { grid-template-columns:minmax(140px,170px) minmax(0,1fr); gap:var(--s-3); } .directory-rail { padding-right:var(--s-2); } }
-@media (max-width: 540px) { .directory-catalog .directory-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .directory-catalog .directory-item :deep(.character-portrait) { @apply tw:h-[138px]; } }
 /* At 900×500 the catalogue has ~128px of result height for ~275px cover cards.
    They only fit from roughly 650px tall; 680px leaves room for focus and paging.
    The studio picker also has a subtitle, so compact rows stay near 82px. */
@@ -279,4 +294,9 @@ function onSeriesSearchKeydown(event: KeyboardEvent) {
 .directory-compact .directory-item :deep(.character-portrait) { width:44px; height:48px; }
 .directory-compact .directory-selected { position:static; grid-column:3; grid-row:1; width:22px; height:22px; }
 .directory-compact .directory-label { padding:0; }
+@media (max-height:520px) {
+  /* If the fixed tools and pager would leave no rows, scroll them together. */
+  .directory-compact .directory-main { overflow-y:auto; overscroll-behavior:contain; }
+  .directory-compact .directory-list { flex:none; overflow:visible; }
+}
 </style>

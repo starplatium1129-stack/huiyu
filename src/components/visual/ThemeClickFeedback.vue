@@ -3,14 +3,15 @@
     <svg
       v-if="mark"
       :key="mark.id"
+      :data-spark-id="mark.id"
       class="theme-click-spark"
       :class="`theme-click-spark--${mark.style}`"
       :style="{ left: mark.x + 'px', top: mark.y + 'px' }"
       viewBox="-48 -48 96 96"
       :shape-rendering="mark.style === 'terraria' ? 'crispEdges' : undefined"
       aria-hidden="true"
-      @animationend.self="clearMark(mark.id)"
-      @animationcancel.self="clearMark(mark.id)"
+      @animationend.self="onMarkEnd"
+      @animationcancel.self="onMarkEnd"
     >
       <template v-if="mark.style === 'manga'">
         <path
@@ -89,6 +90,12 @@ function clearMark(id?: number) {
   clearTimeout(fallbackTimer)
   fallbackTimer = undefined
   mark.value = null
+}
+
+// The fallback timer or a newer click can win the race with a queued
+// animation event. Only the SVG that actually finished owns this clear.
+function onMarkEnd(event: AnimationEvent) {
+  if (event.currentTarget instanceof SVGSVGElement) clearMark(Number(event.currentTarget.dataset.sparkId))
 }
 
 function activeStyle(): SparkStyle {

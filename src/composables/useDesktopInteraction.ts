@@ -229,15 +229,36 @@ export function installDesktopInteraction(router: Router, actionFeedback = false
     const element = event.target
     if (element instanceof HTMLElement && main()?.contains(element)) remembered.set(router.currentRoute.value.path, { element: new WeakRef(element), id: element.id })
   }
-  function contentFocus() {
+  function visibleFocusBox(element: HTMLElement) {
+    const box = element.getBoundingClientRect()
+    const x = box.left + box.width / 2, y = box.top + box.height / 2
+    if (!box.width || !box.height || x < 0 || x >= innerWidth || y < 0 || y >= innerHeight) return
+    if (element.contains(document.elementFromPoint(x, y)) && element.checkVisibility?.({ checkOpacity: true }) !== false) return box
+  }
+  // Only F6 returns to the viewport the user is reading. After a long scroll,
+  // focusing an offscreen heading with preventScroll sends the next Tab to the top.
+  function readingTarget(content: HTMLElement, saved: HTMLElement) {
+    if (saved !== content && visibleFocusBox(saved)) return saved
+    const headings = 'h1,h2,h3,[role="heading"]'
+    let oversized: HTMLElement | undefined
+    for (const item of content.querySelectorAll<HTMLElement>(`${headings},a[href],button,input,select,textarea,summary,[tabindex="0"]`)) {
+      const box = visibleFocusBox(item)
+      if (!box || !usableFocus(item) || (item.tabIndex < 0 && !item.matches(headings))) continue
+      if (box.width <= innerWidth && box.height <= innerHeight) return item
+      oversized ??= item
+    }
+    return oversized ?? saved
+  }
+  function contentFocus(fromNav = false) {
     const content = main()
     if (!content) return
     const saved = remembered.get(router.currentRoute.value.path)
     const previous = saved?.element.deref() ?? null
     const candidate = usableFocus(previous) ? previous : saved?.id ? document.getElementById(saved.id) : null
     const heading = [...content.querySelectorAll<HTMLElement>('h1')].reverse().find(usableFocus)
-    const target = candidate && content.contains(candidate) && usableFocus(candidate) ? candidate : heading || content
-    if (!target.matches('a[href],button,input,select,textarea,[tabindex]')) target.tabIndex = -1
+    const preferred = candidate && content.contains(candidate) && usableFocus(candidate) ? candidate : heading || content
+    const target = fromNav && content.id === 'main' ? readingTarget(content, preferred) : preferred
+    if (!target.matches('a[href],button,input,select,textarea,summary,[tabindex]')) target.tabIndex = -1
     target.focus({ preventScroll: true })
   }
   function keydown(event: KeyboardEvent) {
@@ -252,7 +273,7 @@ export function installDesktopInteraction(router: Router, actionFeedback = false
       const navigation = nav()
       if (!navigation || !main()) return
       event.preventDefault()
-      if (navigation.contains(document.activeElement) || document.activeElement?.closest('.nav-more-menu')) contentFocus()
+      if (navigation.contains(document.activeElement) || document.activeElement?.closest('.nav-more-menu')) contentFocus(true)
       else {
         const active = navigation.querySelector<HTMLElement>('[aria-current]')
         const toggle = navigation.querySelector<HTMLElement>('.nav-menu-toggle')

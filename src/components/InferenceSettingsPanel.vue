@@ -28,6 +28,13 @@
       </p>
 
       <template v-if="snapshot">
+        <div v-if="setupFeedbackHidden && (setup.error.value || setup.operationUncertain.value)" class="inference-banner inference-banner--error inference-recovery">
+          <ArchiveIcon name="warning" />
+          <span role="alert">{{ setup.error.value || '上次准备进度尚未确认。' }}</span>
+          <button v-if="setup.operationUncertain.value" class="btn btn-ghost btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">
+            {{ setup.checking.value ? '核对中…' : '继续核对进度' }}
+          </button>
+        </div>
         <section v-if="!videoSetupRequested" class="inference-perf-card inference-core" aria-labelledby="inference-core-title">
           <div class="inference-card-head">
             <h3 id="inference-core-title">零 Python 原生核心（sd.cpp）</h3>
@@ -59,7 +66,7 @@
             <button v-if="setup.operationUncertain.value" class="btn btn-quiet btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">继续核对进度</button>
             <button v-else class="btn btn-quiet btn-sm" type="button" :disabled="!setup.canCancel.value" @click="setup.cancel">{{ ['pending', 'accepted'].includes(setup.cancelState.value) ? '正在取消…' : '取消准备' }}</button>
           </SetupTransferProgress>
-          <p v-if="setup.error.value && (coreOperation || coreAttempted && !setup.operation.value || !setup.plan.value)" class="inference-inline-error" role="alert">{{ setup.error.value }}</p>
+          <p v-if="setup.error.value && feedbackInCore" class="inference-inline-error" role="alert">{{ setup.error.value }}</p>
           <details v-if="nativeRunners" class="inference-runners-drawer">
             <StudioDisclosureSummary>
               <span>共享 CUDA 与原生推理器</span>
@@ -584,6 +591,11 @@ const setupProminent = computed(() =>
 )
 const coreProgressAtTop = computed(() => !videoSetupRequested.value
   && (coreAttempted.value || !showLocalSetup.value || !setupProminent.value && !setupDrawerOpen.value))
+// Recovery also runs before the model drawer is opened, including on remote
+// setups. Keep its error and retry reachable without mounting the hidden panel.
+const feedbackInCore = computed(() => !!coreOperation.value || coreAttempted.value && !setup.operation.value || !setup.plan.value)
+const setupFeedbackHidden = computed(() => !feedbackInCore.value &&
+  (!showLocalSetup.value || !setupProminent.value && !setupDrawerOpen.value))
 const showAvailableModels = computed(() => {
   const current = snapshot.value
   if (!current || current.restartRequired || dirty.value || videoSetupRequested.value) return false
@@ -875,6 +887,8 @@ onMounted(async () => { await refresh(); emit('ready') })
   background: var(--bg-elevated); color: var(--text-secondary); font-size: var(--fs-label-sm);
 }
 .inference-banner--error { color: var(--text-primary); border-color: var(--border-strong); }
+.inference-recovery { flex-wrap: wrap; }
+.inference-recovery span { flex: 1 1 14rem; overflow-wrap: anywhere; }
 
 .inference-perf-card {
   display: grid; gap: var(--s-4);

@@ -37,21 +37,40 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
   const nextSceneId = ref('')
   const lastOnboardedCharacter = ref('')
   const characterNames = ref<Record<string, string>>({})
+  const characterNamesUnavailable = ref(false)
   let namesVersion = -1, namesController: AbortController | null = null
   let namesLoadingVersion: number | null = null, statsVersion = -1
   async function loadCharacterNames(version: number) {
     if (version === namesVersion || version === namesLoadingVersion) return
     namesController?.abort()
     const controller = new AbortController(); namesController = controller
+    // 角色改名后先回退到编号，不能拿旧姓名标注新目录，也不能把不同版本的分页拼在一起。
     namesLoadingVersion = version
+    namesVersion = -1
+    characterNames.value = {}
+    characterNamesUnavailable.value = false
+    const pageSize = 100
+    async function readPage(page: number) {
+      const result = await catalogApi.query({ kind: 'character', page, pageSize }, controller.signal)
+      controller.signal.throwIfAborted()
+      if ((result.characterVersion ?? result.version) !== version) throw new Error('角色目录已更新')
+      return result
+    }
     try {
-      const first = await catalogApi.query({ kind: 'character', pageSize: 100 }, controller.signal)
-      const remaining = await Promise.all(Array.from({ length: Math.max(0, Math.ceil(first.total / 100) - 1) }, (_, index) => catalogApi.query({ kind: 'character', pageSize: 100, page: index + 2 }, controller.signal)))
+      const first = await readPage(1)
+      const remaining = await Promise.all(Array.from({ length: Math.ceil(first.total / pageSize) - 1 }, (_, i) => readPage(i + 2)))
       if (controller.signal.aborted) return
-      characterNames.value = Object.fromEntries([first, ...remaining].flatMap(result => result.items).map(item => [item.id, item.title]))
+      const names = Object.fromEntries([first, ...remaining].flatMap(result => result.items).map(item => [item.id, item.title]))
+      if (Object.keys(names).length !== first.total) throw new Error('角色目录读取不完整')
+      characterNames.value = names
       namesVersion = version
-    } catch { /* The content list stays usable while display names are unavailable. */ }
-    finally { if (namesController === controller) namesLoadingVersion = null }
+    } catch {
+      if (controller.signal.aborted) return
+      controller.abort()
+      characterNamesUnavailable.value = true
+    } finally {
+      if (namesController === controller) { namesController = null; namesLoadingVersion = null }
+    }
   }
   const importSnapshot = ref<CatalogSnapshot | null>(null), importPreview = ref(false)
   let listController: AbortController | null = null, detailController: AbortController | null = null, historyController: AbortController | null = null
@@ -504,5 +523,5 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
   onMounted(() => { window.addEventListener('beforeunload', beforeUnload); void load() })
   onBeforeUnmount(() => { disposed = true; ++bulkReadSeq; ++listSeq; invalidateDetail(); clearHistory(); listController?.abort(); detailController?.abort(); namesController?.abort(); clearTimeout(timer); release(); window.removeEventListener('beforeunload', beforeUnload) })
   onBeforeRouteLeave(async () => !busy.value && (!dirty.value || await confirmAction({ title: '离开内容维护？', message: '未保存修改将丢失，可先导出草稿。', confirmLabel: '离开', danger: true })))
-  return { kind, changeKind, search, character, category, rating, sort, page, result, listScope, listMatchesKind, counts, loading, error, hint, selected, currentServer, detailLoading, pending, busy, preview, history, historyLoading, historyError, loadHistory, advanced, advancedError, fieldError, editorSession, updateAdvanced, applyAdvanced, discardAdvanced, dirtyEditor, dirty, editorPendingNotice, totalPages, bulkInput, bulkError, importSnapshot, importPreview, importContent, load, select, add, stage, remove, withdrawPending, submit, compareCurrent, adoptRevision, lastOnboardedCharacter, restore, loadBulk, readBulkFile, exportDraft, exportSnapshot, characterNames }
+  return { kind, changeKind, search, character, category, rating, sort, page, result, listScope, listMatchesKind, counts, loading, error, hint, selected, currentServer, detailLoading, pending, busy, preview, history, historyLoading, historyError, loadHistory, advanced, advancedError, fieldError, editorSession, updateAdvanced, applyAdvanced, discardAdvanced, dirtyEditor, dirty, editorPendingNotice, totalPages, bulkInput, bulkError, importSnapshot, importPreview, importContent, load, select, add, stage, remove, withdrawPending, submit, compareCurrent, adoptRevision, lastOnboardedCharacter, restore, loadBulk, readBulkFile, exportDraft, exportSnapshot, characterNames, characterNamesUnavailable }
 }

@@ -15,7 +15,7 @@ defineProps<{
 }>()
 const open = defineModel<boolean>('open', { default:false })
 const [DefineLinks, MenuLinks] = createReusableTemplate()
-const emit = defineEmits<{ navigate: []; guide: []; appearance: []; closeAutoFocus:[event:Event] }>()
+const emit = defineEmits<{ navigate: [event: MouseEvent]; guide: []; appearance: []; closeAutoFocus:[event:Event] }>()
 const menuContent = ref<HTMLElement | null>(null)
 const inlineContent = ref<HTMLElement | null>(null)
 const inlineTrigger = ref<HTMLButtonElement | null>(null)
@@ -63,7 +63,7 @@ function focusFirstPage(event: Event) {
         :rel="openBesideTask(item.to) ? 'noopener' : undefined"
         :class="{ active:activeId === item.id }" :aria-current="activeId === item.id ? 'page' : undefined"
         :data-pending="pendingPath === item.to || undefined" :data-intent="intentPath === item.to || undefined"
-        @click="emit('navigate')">
+        @click="emit('navigate', $event)">
         <ArchiveIcon :name="item.icon" /><span>{{ item.label }}</span>
         <small v-if="activeId === item.id" class="nav-current-label">当前</small>
         <small v-if="openBesideTask(item.to)" class="nav-current-label">新窗口<span class="sr-only">，当前创作任务继续运行</span></small>

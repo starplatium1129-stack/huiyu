@@ -192,15 +192,38 @@ pub(super) fn resolve_builtins(app: &Path, workspace: &Path, default_builtins: P
     default_builtins
 }
 
-pub(super) fn view(app: &Path, workspace: &Path, default_builtins: &Path) -> Option<Value> {
-    let manifest = read_manifest(app)?;
+pub(super) fn view(
+    service: &super::Live2dService,
+    snapshot: &super::catalog::Snapshot,
+) -> Option<Value> {
+    let manifest = read_manifest(&service.app_root)?;
+    let workspace = &service.workspace_root;
     let target = manifest.destination(workspace);
-    let has_bundled = default_builtins.join("nene/nene.model3.json").is_file()
-        || default_builtins.join("natsume/natsume.model3.json").is_file();
-    let state = if has_bundled || manifest.verified(&target)
-        || manifest.verified(&target.with_file_name(format!("{}.repaired", manifest.directory))) {
+    let repaired = target.with_file_name(format!("{}.repaired", manifest.directory));
+
+    // Only models that the active catalog can actually serve count. A lone
+    // .model3.json or a working user import cannot vouch for the built-in pack.
+    let mut expected = ["nene", "natsume"].into_iter().filter(|id| {
+        let name = format!("{ASSETS_SUBDIR}/{id}/{id}.model3.json");
+        manifest.files.iter().any(|file| file.path == name)
+    }).peekable();
+    let complete = expected.peek().is_some() && expected.all(|id| {
+        snapshot.models.iter().any(|model| model.id == id && model.receipt.is_none())
+    });
+    let bundled = service.builtins == service.default_builtins;
+    let active = |dir: &Path| dir.join(ASSETS_SUBDIR) == service.builtins;
+    let roots = [&target, &repaired];
+    let state = if complete && (bundled || roots.iter().any(|dir| active(dir) && manifest.verified(dir))) {
         "ready"
-    } else if fs::symlink_metadata(&target).is_ok() {
+    } else if roots.iter().any(|dir| !active(dir) && manifest.verified(dir)) {
+        // The service fixes its asset root at launch. A verified pack copied
+        // later is usable on restart, not in the current model catalog.
+        "restart-required"
+    } else if !bundled || roots.iter().any(|dir| fs::symlink_metadata(dir).is_ok())
+        || ["nene", "natsume"].iter().any(|id| {
+            service.default_builtins.join(id).join(format!("{id}.model3.json")).is_file()
+        })
+    {
         "invalid"
     } else {
         "missing"
@@ -228,45 +251,65 @@ mod tests {
         let bundled = app.join("assets/live2d");
         fs::create_dir_all(&app).unwrap();
         let directory = "live2d-1234567890abcdef12345678";
-        let model_bytes = br#"{"Version":3}"#;
+        let model_bytes = br#"{"Version":3,"FileReferences":{"Moc":"nene.moc3","Textures":["a.png"]}}"#;
         let extension = workspace.join("extensions").join(directory);
         let rel = "assets/live2d/nene/Motions_Tap外框_0.mp3";
+        let files = [
+            rel, "assets/live2d/nene/nene.model3.json",
+            "assets/live2d/nene/nene.moc3", "assets/live2d/nene/a.png",
+        ];
         let manifest = json!({
             "schemaVersion": 1,
             "version": "1.3.1",
             "directory": directory,
-            "files": [
-                {"path": rel, "bytes": model_bytes.len(), "sha256": hex::encode(Sha256::digest(model_bytes))}
-            ]
+            "files": files.iter().map(|path| json!({
+                "path": path, "bytes": model_bytes.len(), "sha256": hex::encode(Sha256::digest(model_bytes))
+            })).collect::<Vec<_>>()
         });
         fs::write(app.join(MANIFEST), manifest.to_string()).unwrap();
+        let state = |root: &Path| {
+            let mut service = super::super::Live2dService::with_roots(
+                root.to_owned(), temporary.path().join("local"), tokio_util::sync::CancellationToken::new(),
+            );
+            service.app_root = app.clone();
+            service.workspace_root = workspace.clone();
+            service.default_builtins = bundled.clone();
+            let catalog = super::super::catalog::scan(root, None, None).unwrap();
+            view(&service, &catalog).unwrap()["state"].clone()
+        };
 
         assert_eq!(resolve_builtins(&app, &workspace, bundled.clone()), bundled);
-        assert_eq!(view(&app, &workspace, &bundled).unwrap()["state"], "missing");
+        assert_eq!(state(&bundled), "missing");
 
         fs::create_dir_all(extension.join("assets/live2d/nene")).unwrap();
-        fs::write(extension.join(rel), model_bytes).unwrap();
+        for file in files {
+            fs::write(extension.join(file), model_bytes).unwrap();
+        }
         assert_eq!(
             resolve_builtins(&app, &workspace, bundled.clone()),
             extension.join(ASSETS_SUBDIR)
         );
-        assert_eq!(view(&app, &workspace, &bundled).unwrap()["state"], "ready");
+        assert_eq!(state(&bundled), "restart-required");
+        assert_eq!(state(&extension.join(ASSETS_SUBDIR)), "ready");
 
         // Extra file invalidates
         let extra = extension.join("assets/live2d/nene/extra.txt");
         fs::write(&extra, b"extra").unwrap();
         assert_eq!(resolve_builtins(&app, &workspace, bundled.clone()), bundled);
-        assert_eq!(view(&app, &workspace, &bundled).unwrap()["state"], "invalid");
+        assert_eq!(state(&bundled), "invalid");
         fs::remove_file(&extra).unwrap();
 
         // Tampered file invalidates
         fs::write(extension.join(rel), b"tampered").unwrap();
         assert_eq!(resolve_builtins(&app, &workspace, bundled.clone()), bundled);
-        assert_eq!(view(&app, &workspace, &bundled).unwrap()["state"], "invalid");
+        assert_eq!(state(&bundled), "invalid");
 
-        // Bundled fallback marks ready
+        // The bundled fallback needs all referenced files, not just the model descriptor.
         fs::create_dir_all(bundled.join("nene")).unwrap();
         fs::write(bundled.join("nene/nene.model3.json"), model_bytes).unwrap();
-        assert_eq!(view(&app, &workspace, &bundled).unwrap()["state"], "ready");
+        assert_eq!(state(&bundled), "invalid");
+        fs::write(bundled.join("nene/a.png"), model_bytes).unwrap();
+        fs::write(bundled.join("nene/nene.moc3"), model_bytes).unwrap();
+        assert_eq!(state(&bundled), "ready");
     }
 }

@@ -176,6 +176,24 @@ impl TaskRecord {
             && self.recovery_state == RecoveryState::Normal
             && self.cancel_requested_at.is_none()
     }
+
+    /// A durable video batch owns zero-based shot slots and one optional
+    /// concat at N. Older workspaces may retain the list only in the checkpoint.
+    pub fn batch_shot_count(&self) -> Option<u64> {
+        if self.kind != TaskKind::Batch {
+            return None;
+        }
+        let saved = self.checkpoint.as_deref().and_then(|v| v.get("shots"));
+        let frozen = self.input.get("shots").filter(|v| !v.is_null());
+        let count = saved.or(frozen)?.as_array()?.len();
+        if !(1..=30).contains(&count)
+            || frozen.is_some_and(|rows| rows.as_array().map(Vec::len) != Some(count))
+        {
+            return None;
+        }
+        Some(count as u64)
+    }
+
     /// Manga pages may also own a line sidecar; an extracted line is output 0.
     pub fn manga_result_count(&self) -> Option<u64> {
         self.kind.is_manga().then(|| {

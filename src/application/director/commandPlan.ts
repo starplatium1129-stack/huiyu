@@ -19,6 +19,7 @@ export interface DirectorPlan {
   engine: DirectorImageEngine
   shots: number
   speech: string
+  requiresVoiceChoice?: boolean
   actions: DirectorAction[]
 }
 
@@ -29,22 +30,32 @@ const ENGINE_BY_FORM: ReadonlyArray<readonly [RegExp, DirectorImageEngine]> = [
   [/\bqwen\b|千问/i, 'qwen'],
   [/\banima\b/i, 'anima'],
 ]
+const VOICE_ACTION = /配音|语音|朗读|念(?:一段|一下)|旁白|\bvoice\b|\bnarrat(?:e|ion)\b/iu
+// A quoted line can have more instructions after it. After a bare colon,
+// the rest of the final line is the script, as in the original editor.
+const SPOKEN_TEXT = new RegExp(
+  '(' + VOICE_ACTION.source + ')\\s*(?:(?:[:：]\\s*)?(「[^」]*」|“[^”]*”|『[^』]*』|"[^"]*")|[:：]\\s*(.+)$)', 'giu',
+)
 const ACTION_WORDS: ReadonlyArray<readonly [RegExp, DirectorAction]> = [
   [/出图|生图|画(?:一|两|二|三|四|五|六|个|幅|张|出|成)|画一张|绘(?:制|图|画)|插画|\bcg\b|\bdraw\b|\bimage\b/iu, 'draw'],
   [/分镜|短片|视频|\bstoryboard\b|\bvideo\b/iu, 'video'],
-  [/配音|语音|朗读|念(?:一段|一下)|旁白|\bvoice\b|\bnarrat(?:e|ion)\b/iu, 'voice'],
+  [VOICE_ACTION, 'voice'],
 ]
 const CHINESE_NUMBERS: Readonly<Record<string, number>> = { 一:1, 二:2, 两:2, 三:3, 四:4, 五:5, 六:6, 七:7, 八:8, 九:9, 十:10 }
 const MAX_INSTRUCTION = 1600
 const MAX_SHOTS = 8
 
-function uniqueMatch<T extends DirectorEntity>(text: string, input: readonly T[]): T | undefined {
+interface Mention { id: string; name: string }
+
+function uniqueMatch<T extends DirectorEntity>(text: string, input: readonly T[], mentions?: Mention[]): T | undefined {
   let best = 1
   const matched = new Map<string, T>()
   for (const entity of input) {
     for (const raw of [entity.label, ...entity.aliases ?? [], entity.id]) {
       const candidate = normalize(raw)
-      if (candidate.length < best || !candidate || !text.includes(candidate)) continue
+      if (!candidate || !text.includes(candidate)) continue
+      mentions?.push({ id: entity.id, name: candidate })
+      if (candidate.length < best) continue
       if (candidate.length > best) { matched.clear(); best = candidate.length }
       matched.set(entity.id, entity)
     }
@@ -53,11 +64,34 @@ function uniqueMatch<T extends DirectorEntity>(text: string, input: readonly T[]
   return matched.size === 1 ? matched.values().next().value : undefined
 }
 
+function requiresVoiceChoice(text: string, character: DirectorCharacter | undefined, mentions: readonly Mention[]) {
+  // Tied aliases stay unresolved even after the user edits the visual subject.
+  if (!character) return mentions.length > 0
+  // A full name can contain someone else's alias (四季夏目 / 夏目).
+  // Only a separate mention should stop the voice following the visual role.
+  const rest = text.replaceAll(normalize(character.label), ' ')
+  return mentions.some(({ id, name }) => {
+    if (id === character.id) return false
+    // Single-character aliases also occur in ordinary words (樱 in 樱花).
+    if (name.length === 1) return rest.includes(name + '配音') || rest.includes('让' + name) || rest.includes('由' + name)
+    return rest.includes(name)
+  })
+}
+
 export function parseDirectorIntent(instruction: string, directory: DirectorDirectory): DirectorPlan {
   const cleaned = instruction.trim()
   if (!cleaned || cleaned.length > MAX_INSTRUCTION) throw new Error('导演指令需要 1–1600 个字符')
-  const text = normalize(cleaned)
-  let character = uniqueMatch(text, directory.characters)
+  // Literal speech can name other characters, scenes and actions. Match only
+  // the command around it; keep the original text for review and synthesis.
+  let dialogue: string | undefined
+  const command = cleaned.replace(SPOKEN_TEXT, (_, action: string, quoted?: string, plain?: string) => {
+    dialogue ??= quoted?.slice(1, -1) ?? plain
+    return action + ' '
+  })
+  dialogue ??= cleaned.match(/[「“]([^」”]+)[」”]/u)?.[1]
+  const text = normalize(command)
+  const mentions: Mention[] = []
+  let character = uniqueMatch(text, directory.characters, mentions)
   if (!character && /当前角色|这个角色|\bcurrent character\b/i.test(text)) {
     character = directory.characters.find(item => item.id === directory.currentCharacterId)
   }
@@ -70,11 +104,10 @@ export function parseDirectorIntent(instruction: string, directory: DirectorDire
   let shots = rawShots ? (CHINESE_NUMBERS[rawShots] ?? Number(rawShots)) : 3
   if (!Number.isInteger(shots)) shots = 3
   shots = Math.max(1, Math.min(MAX_SHOTS, shots))
-  const dialogue = cleaned.match(/[「“]([^」”]+)[」”]/u)?.[1]
-    ?? cleaned.match(/(?:配音|朗读|旁白|语音)\s*[:：]\s*(.+)$/u)?.[1]
   return {
     instruction: cleaned, characterId: character?.id ?? null, loraId: character?.loraId ?? null,
     sceneId: scene?.id ?? null, outfitId: outfit?.id ?? null, engine, shots, actions,
+    ...(actions.includes('voice') && requiresVoiceChoice(text, character, mentions) ? { requiresVoiceChoice: true } : {}),
     speech: actions.includes('voice') ? (dialogue?.trim().slice(0, 1000) || '') : '',
   }
 }

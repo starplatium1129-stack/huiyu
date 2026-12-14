@@ -70,7 +70,7 @@
       <p v-if="drawing.error.value" class="image-tools-error" role="alert">{{ drawing.error.value }}</p>
     </section>
 
-    <section v-if="displayResultUrl && supportsContinuation || shotsPending > 0" class="image-tools-section" aria-labelledby="image-continuation-heading">
+    <section v-if="displayResultUrl || shotsPending > 0" class="image-tools-section" aria-labelledby="image-continuation-heading">
       <h4 id="image-continuation-heading">延续创作</h4>
       <div class="image-tool-list">
         <button v-if="displayResultUrl && supportsContinuation" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" :aria-busy="transferBusy" @click="$emit('goVideo')"><ArchiveIcon name="play" /><span>生成短片</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>

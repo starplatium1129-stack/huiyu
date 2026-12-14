@@ -5,6 +5,7 @@ param(
     [ValidateSet("80","86","89","90","120")][string]$Arch = "89"
 )
 $ErrorActionPreference = "Stop"
+$packLocalVariant = !$Output
 if (!$Output) { $Output = Join-Path $PSScriptRoot "..\..\runtime\tmp\voxcpm-native" }
 if (!$JsonInclude) {
     $candidate = Join-Path $PSScriptRoot "..\..\runtime\tmp\ada-opt-1212\sd-src\thirdparty"
@@ -45,7 +46,19 @@ try {
         -o huiyu-voxcpm2.exe
     if ($LASTEXITCODE) { throw "CUDA compilation failed" }
 
-    Write-Output (Resolve-Path huiyu-voxcpm2.exe).Path
+    $binary = (Resolve-Path huiyu-voxcpm2.exe).Path
+    # The default project build also makes the matching local repair payload.
+    # Keep explicit -Output builds standalone; this does not publish anything.
+    if ($packLocalVariant) {
+        $pack = Join-Path $PSScriptRoot "..\..\scripts\lib\desktop-native-distribution.ts"
+        if (Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue) {
+            & node.exe $pack voxcpm2 $binary "sm$Arch" | Out-Host
+            if ($LASTEXITCODE) { throw "VoxCPM2 repair package generation failed" }
+        } else {
+            Write-Warning "Node.js unavailable: generated only the local VoxCPM2 executable, not a repair package."
+        }
+    }
+    Write-Output $binary
 } finally {
     Pop-Location
 }

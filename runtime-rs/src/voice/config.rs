@@ -68,12 +68,8 @@ impl Profile {
 
     pub fn voxcpm_files_present(&self) -> bool {
         self.configured()
-            && [&self.lora_weights_path, &self.reference.ref_audio_path]
-                .iter()
-                .all(|path| {
-                    let trimmed = path.trim();
-                    !trimmed.is_empty() && std::path::Path::new(trimmed).is_file()
-                })
+            && std::path::Path::new(self.reference.ref_audio_path.trim()).is_file()
+            && super::voxcpm_native::lora_files_present(&self.lora_weights_path) == (true, true)
     }
 }
 

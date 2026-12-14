@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useId } from 'vue'
-import { useMediaQuery } from '@vueuse/core'
 import CharacterDirectory from './library/CharacterDirectory.vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
@@ -11,7 +10,6 @@ const props = defineProps<{ opener: HTMLElement; selectedId: string }>()
 const emit = defineEmits<{ select: [id: string]; dismiss: [] }>()
 const dialog = ref<HTMLDialogElement | null>(null)
 const title = useId()
-const compact = useMediaQuery('(max-width: 640px)')
 const motion = useFluidDialog(dialog)
 const items = computed(() => listCompanionUiCharacters().map(character => {
   const image = character.presentation?.image
@@ -39,7 +37,7 @@ function select(id: string) {
           <button class="btn btn-quiet btn-icon" type="button" aria-label="关闭角色选择" @click="motion.close()"><ArchiveIcon name="close" /></button>
         </span>
       </header>
-      <CharacterDirectory :items="items" :selected-id="selectedId" catalog :compact-catalog="compact"
+      <CharacterDirectory :items="items" :selected-id="selectedId" catalog
         :page-size="12" @select="select" @dismiss="motion.close()" />
     </dialog>
   </Teleport>

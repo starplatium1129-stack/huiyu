@@ -1,6 +1,6 @@
 import { computed, onScopeDispose, shallowRef } from 'vue'
 import { drawingPreviewUrl, nextDrawingProgress } from '@/utils/drawingFeedback'
-import type { TaskRecord } from '../../../types/tasks'
+import type { TaskRecord, TaskSummary } from '../../../types/tasks'
 import type { AnimaPublicJob } from '@/types/anima'
 import type { ArtworkRecord } from '@/types/artwork'
 import {
@@ -23,6 +23,17 @@ import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/stor
 
 const taskSettled = (task: TaskRecord | null) => !!task && task.upstreamSettled && task.recoveryState === 'normal'
   && ['succeeded', 'failed', 'cancelled'].includes(task.status)
+
+/** Only a settled canvas receipt can skip progress observation. An unavailable
+ * result by itself is not proof that its owner removed it from the inbox. */
+export function settledCanvasResult(task?: TaskSummary | null) {
+  if (!task || (task.kind !== 'moss' && task.kind !== 'qwen') || task.status !== 'succeeded'
+    || task.upstreamSettled !== true || task.recoveryState !== 'normal') return
+  if (task.deliveryState === 'discarded') {
+    return task.resultState === 'unavailable' && task.resultRefs.length === 0 ? 'discarded' : undefined
+  }
+  if (task.resultState === 'available' && task.resultRefs.some(ref => ref.index === 0 && ref.mime === 'image/png')) return 'available'
+}
 
 /** A rejected first draft cannot have reached the generation endpoint. Don't
  * keep a phantom request after a confirmed rollback. An uncertain write stays
@@ -108,6 +119,10 @@ function useAcceptedTaskSession(options: {
     const value = await resolve()
     if (!value) throw new Error('接收状态仍待确认，请在任务中心查询原操作，或请求取消；不会重复提交')
     if (value.kind === 'anima' && taskSettled(value) && (value.status !== 'succeeded' || value.resultState === 'available')) return value
+    // resolve() may have received a finished image since the page first opened.
+    // Use the accepted revision, not a late response that accept() ignored.
+    const current = task.value
+    if (current?.taskId === value.taskId && settled.value && settledCanvasResult(current)) return current
     const completed = await waitForRuntimeTask(value.taskId, options.readSignal?.() ?? options.signal, check,
       { timeoutMs: 11 * 60_000, onDetail: value => { accept(value) } })
     check(); accept(completed)

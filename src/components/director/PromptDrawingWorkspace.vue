@@ -240,6 +240,8 @@
         </template>
         <template #history="{ active }">
         <AsyncPanel :loader="loadHistoryPanel" skeleton="list" label="作品历史" v-slot="{ component }"><component :is="component" class="advanced-decision"
+          :open-qwen="drawingNavigation.openRecentQwen"
+          :can-open-editor="dockReady() && !reuseRequest && !reuseBusy && !reuseLoading && !drawingNavigation.importing.value && !drawingNavigation.openingEditor.value"
           :history="pb.history" :active="active" :transfer-busy="transferBusy" :loading="pb.historyLoading" :error="pb.historyError" @retry="pb.loadHistory()"
           @resume="resumeHistory"
           @duplicate="duplicateHistory"
@@ -299,8 +301,8 @@
                 @goVideo="goToVideo"
                 @addToShots="addToShots"
                 @goShots="goToShots"
-                @setRoomBackground="setCurrentResultAsRoomBackground"
-                @goChatWithResult="goChatWithCurrentResult"
+                @setRoomBackground="transferToRoom('background')"
+                @goChatWithResult="transferToRoom('chat')"
               /></AsyncPanel>
               <p v-else role="status">画布准备完成后，可继续使用图像工具。</p>
         </template>
@@ -337,7 +339,9 @@ import { imageMediaSession } from '@/platform/imageMediaSession'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
 import { publishStudioLiveEvent, stageStudioRoomHandoff } from '@/utils/studioLiveBridge'
-import { setChatRoomBackground } from '@/storage/chatPreferences'
+import { setConfirmedChatRoomBackground } from '@/storage/chatPreferences'
+import { artworkRepository } from '@/storage/artworkRepository'
+import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
 import { useRouter } from 'vue-router'
 import { DropdownMenuItem, ToggleGroupItem, ToggleGroupRoot, type AcceptableValue } from 'reka-ui'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
@@ -368,6 +372,7 @@ import GenerationActionBar from '@/components/director/GenerationActionBar.vue'
 import GenerationSizePicker from '@/components/director/GenerationSizePicker.vue'
 import { useStudioDockReceiver } from '@/components/workspace/useStudioDock'
 import { usePromptWorkspace } from '@/composables/prompt/usePromptWorkspace'
+import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
 import { useDrawingCanvas } from '@/composables/prompt/useNativeDrawing'
 
 const loadGeneratedSceneDialog = () => import('@/components/maintenance/GeneratedSceneDialog.vue')
@@ -416,6 +421,7 @@ onMounted(() => {
 })
 onUnmounted(() => stopDirectorIdlePrewarm())
 
+const drawingNavigation = useDrawingNavigation()
 const workspace = useDrawingCanvas(usePromptWorkspace())
 const { native, engineConnected } = workspace
 const dockReady = () => workspace.draftReady.value && workspace.pb.dataReady && !workspace.generationBusy.value
@@ -539,38 +545,64 @@ function handleInspirationApplied() {
   }
 }
 const router = useRouter()
-async function setCurrentResultAsRoomBackground() {
-  const char = activeCharacterId.value
-  if (char !== 'nene' && char !== 'natsume') return
-  if (!resultArchived.value) await saveResult()
-  const historyId = dialogBindings.inpaintImageSource.value.historyId
-  const imageId = historyId != null && String(historyId).trim() ? String(historyId).trim() : undefined
-  const runtimePath = animaState.value.result?.metadata.resultUrl || ''
-  const path = imageId || runtimePath
-  if (!path) {
-    pb.flash('当前成片尚未保存成功，无法设为房间背景')
+async function transferToRoom(kind: 'chat' | 'background') {
+  if (generationBusy.value || transferBusy.value || !displayResultUrl.value) return
+  if (savingResult.value) { pb.flash('成片正在保存，请稍后再试'); return }
+  const target = activeCharacterId.value
+  if (kind === 'background' && target !== 'nene' && target !== 'natsume') return
+  const character = target === 'natsume' ? target : 'nene'
+  const owner = workspace.getRestoreOwner(), repository = artworkRepository
+  if (!owner.current() || canvasSessions.get(displayResultUrl.value) !== imageMediaSession()) {
+    pb.flash('画布来源已切换，请从当前工作区重新选择图片')
     return
   }
-  const name = currentSceneTitle.value || `${currentCharacterLabel.value} · 画室成片`
-  setChatRoomBackground(char, { path, name, ...(imageId ? { imageId } : {}) })
-  pb.flash(`已设为${char === 'nene' ? '宁宁' : '夏目'}的房间背景，打开角色房间即可查看`)
-}
-async function goChatWithCurrentResult() {
-  const char = activeCharacterId.value === 'nene' || activeCharacterId.value === 'natsume' ? activeCharacterId.value : 'nene'
-  if (!resultArchived.value) await saveResult()
-  const historyId = dialogBindings.inpaintImageSource.value.historyId
-  const imageId = historyId != null && String(historyId).trim() ? String(historyId).trim() : undefined
-  const runtimePath = animaState.value.result?.metadata.resultUrl || ''
-  const path = imageId || runtimePath
-  if (path) {
-    const name = currentSceneTitle.value || `${currentCharacterLabel.value} · 画室成片`
-    stageStudioRoomHandoff({
-      character: char,
-      image: { path, name, ...(imageId ? { imageId } : {}) },
-      sceneTitle: currentSceneTitle.value || undefined,
-    })
+
+  const selection = new AbortController()
+  const stop = watch([displayResultUrl, drawEngine, activeCharacterId, generationBusy, native.session],
+    () => selection.abort(), { flush: 'sync' })
+  const signal = AbortSignal.any([owner.signal, selection.signal])
+  const current = () => !signal.aborted && owner.current() && repository === artworkRepository
+  transferBusy.value = true
+  let failure = '当前成片尚未保存成功，请先入册后重试'
+  try {
+    if (!resultArchived.value) await saveResult()
+    if (!current()) return
+    const historyId = workspace.displayedResultHistoryId.value
+    // The ordinary canvas already reports its specific save error (e.g. an
+    // unresolved earlier receipt). Do not cover it with a generic second toast.
+    if (!resultArchived.value) { if (native.mode.value) pb.flash(failure); return }
+    if (historyId == null) { pb.flash(failure); return }
+    // Artwork keys (including numeric legacy ids) are not media aliases. A copied
+    // task may use a different alias even when its artwork id starts with "task-".
+    failure = '无法读取当前成片的入册记录，请在作品册中核对'
+    const entry = await repository.readArtwork(historyId, signal)
+    if (!current() || workspace.displayedResultHistoryId.value !== historyId) return
+    const sceneTitle = typeof entry?.sceneTitle === 'string' ? entry.sceneTitle.trim() || undefined : undefined
+    const name = (sceneTitle || currentCharacterLabel.value + ' · 画室成片').slice(0, 240)
+    const image = parseCompanionChatImage({ path: entry?.image_id, imageId: entry?.image_id, name })
+    if (!entry || String(entry.id) !== String(historyId) || !image?.imageId) { pb.flash(failure); return }
+
+    if (kind === 'background') {
+      failure = '房间背景尚未保存成功，请重试'
+      const confirmed = await setConfirmedChatRoomBackground(character, image)
+      if (current()) pb.flash(confirmed ? '已设为' + (character === 'nene' ? '宁宁' : '夏目') + '的房间背景，打开角色房间即可查看' : failure)
+      return
+    }
+    failure = '成片未能带入角色房间，请重试'
+    const rollback = stageStudioRoomHandoff({ character, image, sceneTitle })
+    if (!rollback) { pb.flash(failure); return }
+    try {
+      const rejected = await router.push({ path: '/chat', query: { character, from: 'studio' } })
+      if (!rejected && route.path === '/chat' && route.query.from === 'studio') return
+    } catch { /* Cancelled navigation must not leave an image for the next visit. */ }
+    rollback()
+    if (current()) pb.flash(failure)
+  } catch {
+    if (current()) pb.flash(failure)
+  } finally {
+    stop()
+    transferBusy.value = false
   }
-  await router.push({ path: '/chat', query: { character: char, from: 'studio' } })
 }
 </script>
 

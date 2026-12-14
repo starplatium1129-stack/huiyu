@@ -131,6 +131,7 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
   // Initialize from verified installation evidence once; later refreshes must preserve the user's choice.
   const environment=ref(installed?.state==='verified'?installed.environment:draft?.environment??suggestedComfy(snapshot.value)),llamaEnvironment=ref(draft?.llamaEnvironment??suggestedChat(snapshot.value))
   const recoveryPending=ref(!!draft?.operation)
+  const recoveryNotice=ref('')
   const busy=ref(!!draft?.operation),message=ref(''),error=ref(''),completed=ref(false)
   const engineRestartRequired=ref(false)
   const workProgress=ref<{done:number;total:number}|null>(null)
@@ -147,7 +148,7 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
   let disposed=false,cancelled=false
   let activeOperation:ControlActionResult|null=null
   let operationWorkspace=''
-  let recoveryRequest=false
+  let recoveryRequest:'reading'|'retry'|null=null
   let cancelRequest:Promise<void>|null=null
   // Hardware may be unknown until the service is started; absence of a report is not a negative GPU check.
   const unmanagedPortable=computed(()=>hasComfy.value&&snapshot.value.comfy.layout==='portable'&&snapshot.value.comfy.managedEnvironment?.state!=='verified')
@@ -161,6 +162,8 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
   }
   watch([modelId,chatId,drawing,loras,environment,llamaEnvironment,rebuildComfy],()=>{reviewed.value=false;completed.value=false;if(!restoringDraft)saveDraft()},{flush:'sync'})
   watch(workspace,()=>{
+    recoveryNotice.value=''
+    if(!busy.value)error.value=''
     reviewed.value=false;completed.value=false;restoringDraft=true;rebuildComfy.value=false
     const saved=readSetupDraft(workspace.value),value=snapshot.value,receipt=value.comfy.managedEnvironment
     modelId.value=saved&&value.models.some(model=>model.id===saved.modelId&&model.id.startsWith('anima-')&&model.preparation)?saved.modelId:value.recommendedModel??value.models.find(model=>model.required&&model.id.startsWith('anima-'))?.id??'anima-miaomiao-v1.6'
@@ -168,6 +171,7 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
     drawing.value=saved?.drawing??true;loras.value=saved?.loras??false
     environment.value=receipt?.state==='verified'?receipt.environment:saved?.environment??suggestedComfy(value)
     llamaEnvironment.value=saved?.llamaEnvironment??suggestedChat(value);restoringDraft=false
+    if(recoveryRequest==='retry'||(!busy.value&&saved?.operation))void recoverOperation()
   },{flush:'sync'})
   const needsComfyPreparation=computed(()=>!externalEnvironment.value&&(rebuildComfy.value||!hasComfy.value))
   const serviceMustStop=computed(()=>drawing.value&&needsComfyPreparation.value&&snapshot.value.comfy.connection==='online')
@@ -239,9 +243,11 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
     if(!id)throw new Error('准备操作尚未确认，请重新检查控制室')
     const kind=result.operation?.kind
     operationWorkspace=confirmedWorkspace
-    const lateCancellation=cancelled&&!activeOperation
+    const lateCancellation=cancelled&&!activeOperation&&!recoveryRequest
     activeOperation=result;operationUncertain.value=true
-    if(setupOperationKind(kind)&&confirmedWorkspace===workspace.value){
+    // A recovered id is already persisted. Re-saving a mounted form here can
+    // overwrite a newer selection or another window's draft.
+    if(!recoveryRequest&&setupOperationKind(kind)&&confirmedWorkspace===workspace.value){
       if (!await saveDraft({id,kind})) throw new Error('准备操作已开始，恢复编号尚未保存；请先重试保存设置。')
       if(disposed)window.dispatchEvent(new Event('huiyu:setup-operation'))
     }
@@ -252,6 +258,9 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
       if(lateCancellation)void cancel()
       await waitLocalSetupOperation(result,{timeoutMs:60*60*1000,onOperation:operation=>{
         if(disposed)checkpoint()
+        if(recoveryRequest&&result.operation){
+          verifyReceipt(operation,result.operation,confirmedWorkspace)
+        }
         workProgress.value=operation?.status==='running'?{done:operation.workDone??0,total:operation.workTotal??0}:null
         if(operation?.id!==id||operation.status==='failed'||operation.status==='completed'){
           activeOperation=null;clearSetupOperation(confirmedWorkspace,id)
@@ -292,6 +301,7 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
     onConfigured()
   }
   function beginRun(){
+    recoveryNotice.value=''
     workProgress.value=null;message.value='';stage.value=null
     busy.value=true;cancelled=false;cancelState.value='idle';operationUncertain.value=false;completed.value=false;engineRestartRequired.value=false;error.value=''
   }
@@ -374,36 +384,83 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
     })()
     await cancelRequest
   }
+  function verifyReceipt(op:ControlActionResult['operation'],owned:{id:string;kind:string},path:string){
+    const latest=readSetupDraft(path)?.operation
+    if(!latest&&!activeOperation)return false
+    const draftMatches=latest?.id===owned.id&&latest.kind===owned.kind
+    const replyMatches=!op||(op.id===owned.id&&op.kind===owned.kind&&(!('workspacePath' in op)||op.workspacePath===path))
+    if(workspace.value!==path||!draftMatches||!replyMatches){
+      // Do not let a mismatched reply enable cancellation or settle another step.
+      activeOperation=null
+      recoveryPending.value=true
+      throw new Error('准备记录或工作区已变化，请重新核对进度。')
+    }
+    return true
+  }
   async function recoverOperation(){
-    if(disposed||recoveryRequest||activeOperation)return
-    const saved=readSetupDraft(workspace.value),owned=saved?.operation
-    if(!owned){recoveryPending.value=false;return}
+    if(disposed||recoveryRequest==='reading'||(activeOperation&&recoveryRequest!=='retry'))return
     const confirmedWorkspace=workspace.value
-    recoveryRequest=true;recoveryPending.value=true;busy.value=true;operationUncertain.value=false;error.value=''
+    const owned=readSetupDraft(confirmedWorkspace)?.operation
+    if(!activeOperation||operationWorkspace!==confirmedWorkspace||activeOperation.operation?.id!==owned?.id){
+      cancelled=false;cancelState.value='idle'
+    }
+    if(recoveryRequest==='retry'){
+      activeOperation=null;operationUncertain.value=false;error.value='';recoveryRequest=null
+    }
+    if(!owned){recoveryPending.value=false;busy.value=false;return}
+    recoveryRequest='reading';recoveryPending.value=true;busy.value=true;operationUncertain.value=false;error.value=''
+    recoveryNotice.value=''
     message.value='正在核对上次准备步骤…'
     try{
       const result=await localSetupApi.getOperation(undefined,owned.id)
-      if(disposed)return
-      if(workspace.value!==confirmedWorkspace){recoveryPending.value=false;return}
-      if(result.operation?.id!==owned.id||result.operation.kind!==owned.kind){
+      // A manual recheck must neither resubmit cancellation nor unlock the
+      // form while the previous cancellation acknowledgement is still pending.
+      if(cancelRequest)await cancelRequest
+      if(disposed||workspace.value!==confirmedWorkspace)return
+      const op=result.operation
+      const current=verifyReceipt(op,owned,confirmedWorkspace)
+      recoveryPending.value=false
+      if(!current)return
+      if(!op){
         clearSetupOperation(confirmedWorkspace,owned.id)
-        message.value='上次步骤已结束或改变，请确认当前检查与清单后继续。'
-        recoveryPending.value=false
+        recoveryNotice.value='上次步骤已结束或改变，请确认当前检查与清单后继续。'
         return
       }
-      recoveryPending.value=false
       stage.value=owned.kind==='prepare-environment'?'environment':'service'
-      await waitOperation(result,confirmedWorkspace)
-      message.value='上次步骤已完成，正在重新检查环境；后续准备需重新确认清单。'
+      // Keep observing running and legacy replies, but never turn a complete
+      // journal receipt back into an uncertain result by reading it twice.
+      if('workspacePath' in op&&Number.isSafeInteger(op.startedAt)&&Number.isSafeInteger(op.finishedAt)
+        &&op.startedAt>0&&op.finishedAt>=op.startedAt&&typeof op.message==='string'&&typeof op.error==='string'
+        &&(op.status==='completed'||op.status==='failed')){
+        clearSetupOperation(confirmedWorkspace,owned.id)
+        if(op.status==='failed')throw new Error(op.error||op.message||'上次准备未完成，请重新检查。')
+        if(cancelled)throw new Error('当前步骤已完成；后续准备已停止，已完成文件保留')
+      }else{
+        await waitOperation(result,confirmedWorkspace)
+      }
+      if(!disposed&&workspace.value===confirmedWorkspace){
+        recoveryNotice.value='上次准备步骤已完成。请核对当前清单，确认后再继续。'
+      }
     }catch(cause){
-      if(!disposed){operationUncertain.value=recoveryPending.value||!!activeOperation;error.value=cause instanceof Error?cause.message:'准备状态尚未确认'}
+      if(!disposed&&workspace.value===confirmedWorkspace){
+        operationUncertain.value=recoveryPending.value||!!activeOperation
+        error.value=cause instanceof Error?cause.message:'准备状态尚未确认'
+      }
     }finally{
-      recoveryRequest=false
-      if(!disposed){busy.value=recoveryPending.value||!!activeOperation;if(!busy.value)refresh()}
+      recoveryRequest=operationUncertain.value?'retry':null
+      if(!disposed){
+        if(workspace.value!==confirmedWorkspace){
+          activeOperation=null;recoveryPending.value=false;operationUncertain.value=false;recoveryRequest=null
+          void recoverOperation()
+        }else{
+          busy.value=recoveryPending.value||!!activeOperation
+          if(!busy.value)refresh()
+        }
+      }
     }
   }
   async function retryOperation(){
-    if(recoveryPending.value){await recoverOperation();return}
+    if(recoveryRequest==='retry'){await recoverOperation();return}
 
     if(disposed||!operationUncertain.value||!activeOperation)return
     error.value=''
@@ -414,5 +471,5 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
   function recoverLateOperation(){if(!busy.value)void recoverOperation()}
   onMounted(()=>{window.addEventListener('huiyu:setup-operation',recoverLateOperation);void recoverOperation()})
   onUnmounted(()=>{disposed=true;download.cancel();window.removeEventListener('huiyu:setup-operation',recoverLateOperation)})
-  return {modelId,chatId,drawing,loras,reviewed,environment,llamaEnvironment,rebuildComfy,busy,message,error,completed,engineRestartRequired,workProgress,recommendation,imageModels,chatModels,plan,downloadBytes,estimatedRequiredBytes,workspaceFreeBytes,spaceEnough,comfyDriverNote,enterChatSetup,download,hasSelection,ready,externalEnvironment,canStartExisting,environmentRequired,serviceMustStop,stage,startExisting,run,cancel,cancelState,operationUncertain,recoveryPending,retryOperation}
+  return {modelId,chatId,drawing,loras,reviewed,environment,llamaEnvironment,rebuildComfy,busy,message,error,completed,engineRestartRequired,workProgress,recommendation,imageModels,chatModels,plan,downloadBytes,estimatedRequiredBytes,workspaceFreeBytes,spaceEnough,comfyDriverNote,enterChatSetup,download,hasSelection,ready,externalEnvironment,canStartExisting,environmentRequired,serviceMustStop,stage,startExisting,run,cancel,cancelState,operationUncertain,recoveryPending,recoveryNotice,retryOperation}
 }

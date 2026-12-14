@@ -1,5 +1,5 @@
 <script lang="ts">
-import { onUnmounted, ref, watch, defineAsyncComponent, onMounted } from 'vue'
+import { onUnmounted, ref, watch, shallowRef, onMounted, type Component } from 'vue'
 import {
   hydrateTasks, updateTask, useTaskCenter, type TaskRecord, type TaskSummary,
   consumeTaskReloadApproval,
@@ -164,14 +164,31 @@ export function useTaskRecovery() {
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
 import { startRuntimeTaskPolling } from '@/api/runtimeTasks'
+import { beginDialogOpening } from '@/composables/pendingDialog'
+import { useToast } from '@/composables/useToast'
 
-const TaskCenterDialog = defineAsyncComponent(() => import('./TaskCenterDialog.vue'))
+const TaskCenterDialog = shallowRef<Component>()
+const toast = useToast()
 const recovery = useTaskRecovery()
 const { opened, openRuntimeTasks, pageActiveCount } = useTaskCenter()
 const route = useRoute(), router = useRouter()
 const selected = ref('all')
-const inspected = ref(opened.value)
-watch(opened, value => { if (value) inspected.value = true })
+
+// Retain the mounted panel between visits, but don't latch a failed import.
+// Inbox navigation removes its own query parameter, so only a path change cancels.
+watch(opened, async (active, _previous, onCleanup) => {
+  if (!active || TaskCenterDialog.value) return
+  const request = beginDialogOpening(() => route.path, () => { opened.value = false })
+  onCleanup(request.finish)
+  try {
+    const component = await import('./TaskCenterDialog.vue')
+    if (!request.signal.aborted) TaskCenterDialog.value = component.default
+  } catch {
+    if (request.signal.aborted) return
+    opened.value = false
+    toast.warning('任务中心暂时无法打开，请重试。')
+  } finally { request.finish() }
+}, { immediate: true, flush: 'sync' })
 
 watch(() => route.query.tasks, async intent => {
   if (intent !== 'inbox') return
@@ -191,5 +208,5 @@ onUnmounted(() => stopRuntime())
 </script>
 
 <template>
-  <TaskCenterDialog v-if="inspected" v-model:selected="selected" :recovery="recovery" />
+  <component :is="TaskCenterDialog" v-if="TaskCenterDialog" v-model:selected="selected" :recovery="recovery" />
 </template>

@@ -494,7 +494,8 @@ export function useGalleryExports({ current, stamp, sceneTitle, characterName, s
             // 捕获作品记录；翻页后也不能拿另一张图的查看器 URL 配上本图文件名。
             let rawBlob: Blob | null = null;
             let readError: Error | undefined;
-            try { rawBlob = await repository.getImage(String(item.image_id || item.id), controller.signal); }
+            // 作品编号可能与别幅作品的媒体编号重合；无媒体引用的旧记录只读自身原图。
+            try { rawBlob = item.image_id ? await repository.getImage(String(item.image_id), controller.signal) : null; }
             catch (error) {
                 check(); // A cancelled source cannot start its fallback against a new runtime.
                 readError = error instanceof Error ? error : new Error('原图暂时无法读取，请重试');

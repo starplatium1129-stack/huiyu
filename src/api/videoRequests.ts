@@ -212,7 +212,7 @@ function taskProjectionStamp(task: TaskSummary): string {
   // Ownership can change the read-only recovery projection without a durable
   // revision. All other persisted fields belong to the task revision.
   return JSON.stringify([task.taskId, task.workspaceId, task.principalId, task.runtimeEpoch,
-    task.revision, task.recoveryState, task.errorCode, task.upstreamSettled, task.resultState])
+    task.revision, task.recoveryState, task.errorCode, task.upstreamSettled, task.resultState, task.deliveryState])
 }
 export async function readRuntimeVideoBatch(id: string, signal?: AbortSignal): Promise<VideoBatch> {
   const previous = lastBatch
@@ -262,19 +262,30 @@ function videoTaskProgress(task: TaskSummary): number | null {
   return task.status === 'running' && task.recoveryState === 'normal' && !task.upstreamSettled
     && isFiniteNumber(value) && value >= 0 && value <= 1 ? value : null
 }
-export function taskVideoJob(task: TaskRecord): VideoJob {
-  const input = task.input, metadata = task.metadata
+export function runtimeVideoState(task: TaskSummary) {
   const terminal = ['succeeded', 'failed', 'cancelled'].includes(task.status)
   const unknown = task.recoveryState !== 'normal'
-  const needsReview = unknown || task.resultState === 'unavailable' || terminal && !task.upstreamSettled
+  // Discard clears the references and marks the result unavailable atomically.
+  // A missing result alone never proves that the original request is settled.
+  const resultDiscarded = task.deliveryState === 'discarded'
+  const resultNeedsReview = resultDiscarded
+    ? !terminal || task.resultState !== 'unavailable' || task.resultRefs.length !== 0
+    : task.resultState === 'unavailable'
+  const needsReview = unknown || resultNeedsReview || terminal && task.upstreamSettled !== true
+  return { terminal, unknown, needsReview, resultDiscarded }
+}
+export function taskVideoJob(task: TaskRecord): VideoJob {
+  const input = task.input, metadata = task.metadata
+  const { terminal, unknown, needsReview, resultDiscarded } = runtimeVideoState(task)
+  const resultAvailable = !resultDiscarded && task.resultRefs.some(ref => ref.index === 0)
   const elapsed = Math.max(0, Math.floor(((terminal ? task.updatedAt : Date.now()) - task.createdAt) / 1000))
   return { id: task.taskId, status: task.status === 'submitting' ? 'queued' : task.status, provider: task.provider === 'native' ? 'native' : 'comfy',
     progress: videoTaskProgress(task), upstreamSettled: task.upstreamSettled, unknown, needsReview, estimatedSeconds: number(metadata.estimatedSeconds), elapsedSeconds: terminal ? Math.max(0, number(metadata.elapsedSeconds, elapsed)) : elapsed,
     modelId: text(input.modelId), prompt: text(input.originalPrompt || input.prompt), width: number(input.width), height: number(input.height), duration: number(input.duration), fps: number(input.fps), seed: number(input.seed),
-    createdAt: task.createdAt, resultAvailable: task.resultRefs.some(ref => ref.index === 0),
-    resultUrl: task.resultRefs.some(ref => ref.index === 0) ? runtimeResultPath(task) : null,
+    createdAt: task.createdAt, resultDiscarded, resultAvailable,
+    resultUrl: resultAvailable ? runtimeResultPath(task) : null,
     execution: videoJobExecution(task.provider, task.status, metadata),
-    error: needsReview || task.status === 'failed' ? taskMessage(task) : null, code: task.errorCode }
+    error: !resultDiscarded && (needsReview || task.status === 'failed') ? taskMessage(task) : null, code: task.errorCode }
 }
 let lastVideo: { id: string; stamp: string; job: VideoJob } | undefined
 /** Keep the displayed recipe from a full receipt; live progress is not part of its revision. */
@@ -315,9 +326,10 @@ export function taskVideoBatch(task: TaskRecord): VideoBatch {
   if (!isShotList(entries)) {
     throw new ApiClientError('分镜列表为空或超出 30 镜，请在任务中心核对原任务。', { kind: 'invalid-response' })
   }
+  const { unknown, needsReview, resultDiscarded } = runtimeVideoState(task)
   const shots = entries.map((value, position): VideoBatchShot => {
     const item = record(value), shot = record(item.input ?? item)
-    const result = task.resultRefs.some(ref => ref.index === position)
+    const result = !resultDiscarded && task.resultRefs.some(ref => ref.index === position)
     return { index: position + 1, status: result ? 'succeeded' : (text(item.status) || 'pending') as VideoBatchShot['status'],
       execution: videoJobExecution(task.provider, result ? 'succeeded' : text(item.status), item),
       prompt: text(shot.originalPrompt || shot.prompt), dialogue: text(shot.dialogue) || null,
@@ -326,14 +338,11 @@ export function taskVideoBatch(task: TaskRecord): VideoBatch {
       error: item.errorCode ? '镜头需要核对，可在任务中心查看。' : null, code: text(item.errorCode) || null,
       resultAvailable: result, resultUrl: result ? runtimeResultPath(task, position) : null }
   })
-  const concatAvailable = task.resultRefs.some(ref => ref.index === shots.length)
-  const rawConcatStage = task.checkpoint?.concatStage
+  const concatAvailable = !resultDiscarded && task.resultRefs.some(ref => ref.index === shots.length)
+  const rawConcatStage = resultDiscarded ? 'none' : task.checkpoint?.concatStage
   const concatStage = rawConcatStage === 'none' || rawConcatStage === 'processing' || rawConcatStage === 'available'
     ? rawConcatStage : undefined
-  const unknown = task.recoveryState !== 'normal'
-  const terminal = ['succeeded', 'failed', 'cancelled'].includes(task.status)
-  const needsReview = unknown || task.resultState === 'unavailable' || terminal && !task.upstreamSettled
-  return { id: task.taskId, retrySource: videoRetrySource(task), upstreamSettled: task.upstreamSettled, unknown, needsReview, status: task.status === 'succeeded' ? 'done' : task.status === 'cancelled' ? 'cancelled' : task.recoveryState !== 'normal' || task.status === 'failed' ? 'paused' : 'running',
+  return { id: task.taskId, resultDiscarded, retrySource: videoRetrySource(task), upstreamSettled: task.upstreamSettled, unknown, needsReview, status: task.status === 'succeeded' ? 'done' : task.status === 'cancelled' ? 'cancelled' : task.recoveryState !== 'normal' || task.status === 'failed' ? 'paused' : 'running',
     modelId: text(input.modelId), aspectRatio: text(input.aspectRatio) as VideoBatch['aspectRatio'], quality: text(input.quality) as VideoQuality,
     steps: input.modelId === REFERENCE_VIDEO_MODEL && isReferenceSteps(input.steps) ? input.steps
       : input.steps === 2 || input.steps === 4 ? input.steps : 8, linkLastFrame: input.linkLastFrame === true,
@@ -345,7 +354,8 @@ export async function prepareRuntimeVideoRetry(id: string, indices: number[], si
   const task = await getRuntimeTask(id, signal)
   signal?.throwIfAborted()
   assertRuntimeTaskSession(task)
-  if (task.kind !== 'batch' || !task.upstreamSettled || task.recoveryState !== 'normal')
+  if (task.deliveryState === 'discarded') throw new Error('原分镜已移出收件箱，请从草稿新建批次。')
+  if (task.kind !== 'batch' || !task.upstreamSettled || runtimeVideoState(task).needsReview)
     throw new Error('原分镜尚未确认结束，请先在任务中心核对。')
   const entries = task.checkpoint?.shots as Array<{ input: Record<string, unknown>; status: string }> | undefined
   if (!indices.length || new Set(indices).size !== indices.length || indices.some(index => !Number.isSafeInteger(index) || index < 1 || !entries?.[index - 1]))

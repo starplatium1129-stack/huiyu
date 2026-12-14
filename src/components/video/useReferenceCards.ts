@@ -251,9 +251,10 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
     referenceCards.value.forEach((card, idx) => {
       if (!card.characterId && !card.label) return
       const profile = card.characterId ? profiles.value[card.characterId] : undefined
-      const baseProse = profile?.identityProse || ''
-      const outfitObj = profile?.outfits?.find(o => o.id === card.outfitId)
-      const wardrobe = card.outfitProseOverride || outfitObj?.prose
+      // 剧本衣装也可能保留默认服装编号，但不应继承该套服装专属的发型等外观。
+      const outfit = card.outfitProseOverride ? undefined : profile?.outfits.find(o => o.id === card.outfitId)
+      const baseProse = outfit?.identityProseOverride || profile?.identityProse || ''
+      const wardrobe = card.outfitProseOverride || outfit?.prose
       const outfitProse = wardrobe ? `, ${wardrobe}` : ''
       const fullProse = (baseProse + outfitProse).trim()
 

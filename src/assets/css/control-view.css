@@ -152,7 +152,8 @@
 .control-page .log-box { min-height:200px; max-height:60dvh; overflow:auto; padding:var(--s-4); background:var(--bg-base); border:1px solid var(--border-soft); border-radius:var(--r-md); font:400 var(--fs-label-xs)/var(--lh-loose) var(--font-mono); color:var(--text-secondary); overflow-wrap:anywhere; }
 .control-page .log-box .err { color:var(--danger-text); }
 .control-page .log-box .info { color:var(--info-text); }
-.control-page .log-box .time, .control-page .log-empty { color:var(--text-muted); }
+.control-page .log-box > div { white-space:pre-wrap; }
+.control-page .log-empty { color:var(--text-muted); }
 .control-page :is(.control-rail-link,.control-home-link,.control-feature,.control-bottom-links a,.mode-card,#control-section-heading,.log-box):focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 @media (hover:hover) and (pointer:fine) {
   .control-page :is(.control-rail-link:not([aria-current]),.control-home-link):hover { background:var(--bg-surface); color:var(--text-primary); }

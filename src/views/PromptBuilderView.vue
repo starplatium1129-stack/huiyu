@@ -19,19 +19,39 @@ function useDrawingWorkspace() {
     () => { error.value = 'Qwen 编辑窗口未能加载，请重试' },
   )
   let transfer: AbortController | null = null
+  let openingRecent = ''
+  async function openRecentQwen(kind: 'artwork' | 'job', id: string) {
+    if (openingRecent || importing.value || editor.open.value || editor.loading.value) return false
+    const query = { ...route.query, editor: 'qwen', [kind]: id }
+    openingRecent = router.resolve({ query, hash: route.hash }).fullPath
+    try {
+      const failure = await router.replace(openingRecent)
+      await nextTick()
+      return !failure
+    } finally { openingRecent = '' }
+  }
   watch([() => route.path, () => route.query.editor, () => route.query.artwork, () => route.query.job], async (next, previous, onCleanup) => {
     if (route.path !== '/prompt-builder' || route.query.editor !== 'qwen') return
     if (previous?.[0] === route.path && previous?.[1] === 'qwen' && !next.slice(2).some((value, index) => value && value !== previous[index + 2])) return
+    const recentEntry = openingRecent
     const source = document.activeElement instanceof HTMLElement ? document.activeElement : null
     let current = true
-    onCleanup(() => { current = false })
+    onCleanup(() => {
+      current = false
+      // A later canvas job must not be read as an editor task by a slow import.
+      if (recentEntry && editor.loading.value && route.query.editor !== 'qwen') editor.requested.value = false
+    })
     // A cached dialog module can resolve synchronously, before KeepAlive has
     // reactivated its launcher on the return to the drawing workspace.
     await nextTick()
     if (!current || route.path !== next[0] || route.query.editor !== next[1]
       || route.query.artwork !== next[2] || route.query.job !== next[3]) return
     opener.value = source
-    editorEntry.value++; void showEditor()
+    editorEntry.value++
+    await showEditor()
+    // Esc, focus leaving the opener, or a failed chunk can cancel a cold open.
+    // Release only this in-page entry, never a deep link or a later visit.
+    if (current && recentEntry === route.fullPath && !editor.loading.value && !editor.open.value) await closeEditor()
   }, { immediate: true })
   async function showEditor() {
     if (editor.loading.value || editor.open.value) return
@@ -75,10 +95,10 @@ function useDrawingWorkspace() {
     editor.update(false); sourceImage.value = null
     if (route.query.editor === 'qwen') {
       const query = { ...route.query }; delete query.editor; delete query.artwork; delete query.job
-      await router.replace({ query })
+      await router.replace({ query, hash: route.hash })
     }
   }
-  provide(drawingNavigationKey, { mode, selectEngine, editImage, importing, openingEditor: editor.loading, error })
+  provide(drawingNavigationKey, { mode, selectEngine, editImage, openRecentQwen, importing, openingEditor: editor.loading, error })
   onDeactivated(() => { transfer?.abort(); editor.update(false); sourceImage.value = null })
   onScopeDispose(() => { transfer?.abort(); sourceImage.value = null })
   return { mode, editorPanel: editor.panel, editorOpen: editor.open, editorEntry, sourceImage, opener, closeEditor }

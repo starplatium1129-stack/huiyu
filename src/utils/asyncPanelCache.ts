@@ -89,7 +89,12 @@ export function prefetchAsyncPanel(loader: AsyncPanelLoader, key?: string): void
 }
 
 /** Run lightweight prewarm tasks one-by-one during browser idle slices so they never compete with input or paint. */
-export function scheduleIdlePrewarm(tasks: ReadonlyArray<() => void>, initialDelayMs = 260, stepDelayMs = 90): () => void {
+export function scheduleIdlePrewarm(
+  tasks: ReadonlyArray<() => void>,
+  initialDelayMs = 260,
+  stepDelayMs = 90,
+  shouldYield?: () => boolean,
+): () => void {
   if (typeof window === 'undefined' || !tasks.length || !connectionAllowsPrewarm()) return () => {}
   let index = 0
   let visible = false
@@ -113,7 +118,11 @@ export function scheduleIdlePrewarm(tasks: ReadonlyArray<() => void>, initialDel
   function run() {
     idleId = undefined
     if (cancelled || !visible || document.hidden) return
-    try { tasks[index++]?.() } catch { /* Prefetch errors stay silent until explicitly opened. */ }
+    // An idle callback can arrive during a network wait or a composited
+    // transition. Retry the same task next time instead of skipping it.
+    if (!shouldYield?.()) {
+      try { tasks[index++]?.() } catch { /* Prefetch errors stay silent until explicitly opened. */ }
+    }
     if (index >= tasks.length) { stop(); return }
     due = performance.now() + stepDelayMs
     scheduleNext()

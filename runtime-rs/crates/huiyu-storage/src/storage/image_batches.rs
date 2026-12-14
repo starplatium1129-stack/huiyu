@@ -3,7 +3,25 @@ use rusqlite::{OptionalExtension, params};
 
 const RECOVERY_LIMIT: usize = 100;
 const RECOVERY_ITEM: &str = "json_object('id',id,'state',json_extract(body,'$.state'))";
-const RECOVERABLE: &str = "(json_extract(body,'$.state') IN ('running','cancelling') OR EXISTS(SELECT 1 FROM json_each(body,'$.jobs') j WHERE json_extract(j.value,'$.status') IN ('accepted','running')))";
+
+// Recovery scans historical plans on the first task-center read. Keep each
+// job binary between the iterator and json_extract instead of rendering and
+// reparsing it. Persisted plans remain text, including on older SQLite builds.
+fn recoverable(db: &Connection) -> &'static str {
+    static FILTER: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    FILTER.get_or_init(|| {
+        let each = if db.prepare("SELECT value FROM jsonb_each('[]')").is_ok() {
+            "jsonb_each"
+        } else {
+            "json_each"
+        };
+        format!(
+            "(json_extract(body,'$.state') IN ('running','cancelling') OR EXISTS(\
+             SELECT 1 FROM {each}(body,'$.jobs') j \
+             WHERE json_extract(j.value,'$.status') IN ('accepted','running')))"
+        )
+    })
+}
 
 fn refresh_recovery(c: &mut Context, principal: &str, id: &str) {
     let Some((owner, plans)) = c.image_batch_recovery.as_mut() else {
@@ -19,8 +37,9 @@ fn refresh_recovery(c: &mut Context, principal: &str, id: &str) {
         return;
     };
     let updated = (|| -> Result<Option<Value>> {
+        let filter = recoverable(&c.db);
         let mut statement = c.db.prepare_cached(&format!(
-            "SELECT {RECOVERY_ITEM} FROM image_batch_plans WHERE id=?1 AND principal=?2 AND {RECOVERABLE}"
+            "SELECT {RECOVERY_ITEM} FROM image_batch_plans WHERE id=?1 AND principal=?2 AND {filter}"
         ))?;
         let row = statement
             .query_row(params![id, principal], |row| row.get::<_, String>(0))
@@ -67,8 +86,9 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
         // Keep complete job arrays inside SQLite and reuse this bounded list
         // between batch writes, including empty task-center delta polls.
         let plans = {
+            let filter = recoverable(&c.db);
             let mut statement = c.db.prepare_cached(&format!(
-                "SELECT {RECOVERY_ITEM} FROM image_batch_plans WHERE principal=? AND {RECOVERABLE} ORDER BY revision LIMIT {RECOVERY_LIMIT}"
+                "SELECT {RECOVERY_ITEM} FROM image_batch_plans WHERE principal=? AND {filter} ORDER BY revision LIMIT {RECOVERY_LIMIT}"
             ))?;
             let mut rows = statement.query([principal])?;
             let mut plans = Vec::new();

@@ -73,6 +73,10 @@
               v-model:category="category" v-model:rating="rating" :facets="listMatchesKind ? result?.facets : undefined"
               :character-names="characterNames" :visible="libraryVisible" />
             <ArchiveStatePanel v-if="error" compact kind="error" title="内容读取失败" :message="error"><button class="btn btn-ghost btn-sm" type="button" @click="load">重新读取</button></ArchiveStatePanel>
+            <div v-else-if="!loading && characterNamesUnavailable" class="catalog-actions" role="alert">
+              <span>角色名称暂未读全，筛选先显示角色编号。</span>
+              <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="retryCharacterNames">重新读取角色名称</button>
+            </div>
             <div ref="recordList" v-content-motion:right="loading ? false : listScope" class="catalog-record-list">
               <ArchiveStatePanel v-if="loading && !listMatchesKind" compact kind="loading" title="正在读取资料" />
               <StudioTooltip
@@ -189,7 +193,7 @@ const supportSections = [
   { value: 'portraits', label: '角色立绘', icon: 'character' }, { value: 'media', label: '样张与封面', icon: 'gallery' },
   { value: 'bulk', label: '批量整理', icon: 'upload' }, { value: 'tools', label: '文件与备份', icon: 'download' },
 ] as const
-const { kind, changeKind, search, character, category, rating, sort, page, result, listScope, listMatchesKind, counts, loading, error, hint, selected, currentServer, detailLoading, pending, busy, preview, history, historyLoading, historyError, loadHistory, advanced, advancedError, fieldError, editorSession, updateAdvanced, applyAdvanced, discardAdvanced, dirtyEditor, dirty, editorPendingNotice, totalPages, bulkInput, bulkError, importSnapshot, importPreview, importContent, load, select, add, stage, remove, withdrawPending: withdrawChange, submit, compareCurrent, adoptRevision, lastOnboardedCharacter, restore, loadBulk, readBulkFile: readBulkSource, exportDraft, exportSnapshot, characterNames } = useCatalogMaintenance(editorPane)
+const { kind, changeKind, search, character, category, rating, sort, page, result, listScope, listMatchesKind, counts, loading, error, hint, selected, currentServer, detailLoading, pending, busy, preview, history, historyLoading, historyError, loadHistory, advanced, advancedError, fieldError, editorSession, updateAdvanced, applyAdvanced, discardAdvanced, dirtyEditor, dirty, editorPendingNotice, totalPages, bulkInput, bulkError, importSnapshot, importPreview, importContent, load, select, add, stage, remove, withdrawPending: withdrawChange, submit, compareCurrent, adoptRevision, lastOnboardedCharacter, restore, loadBulk, readBulkFile: readBulkSource, exportDraft, exportSnapshot, characterNames, characterNamesUnavailable } = useCatalogMaintenance(editorPane)
 watch(listScope, () => { recordList.value?.scrollTo(0, 0) }, { flush: 'post' })
 const needsSamples = computed(() => section.value === 'records' && (kind.value === 'scene' || kind.value === 'blueprint'))
 const { entryFor, thumbUrl, reload: reloadAssets } = useShowcaseAssets(undefined, () => needsSamples.value)
@@ -282,6 +286,10 @@ function rowSubtitle(item: CatalogSummary) {
   if (item.kind === 'document') return ({ tags: '常用关键词与显示名称', curation: '精选故事与展示顺序', 'tag-dictionary-policy': '让同义词指向正确的内容', 'prompt-pinned-scenes': '已确认的内容，在此查看', loras: '绘图资源，在此查看', 'retired-scenes': '保留已经归档的故事' } as Record<string, string>)[item.id] || '创作资料'
   const role = item.kind !== 'character' ? characterNames.value[item.characterId] : ''
   return [role, catalogCategory(item.category), item.rating === 'R18' ? catalogRating(item.rating) : ''].filter(Boolean).join(' · ') || CATALOG_LABELS[item.kind]
+}
+function retryCharacterNames(event: MouseEvent) {
+  if (document.activeElement === event.currentTarget) listFilters.value?.focusSearch()
+  void load()
 }
 function retryHistory(event: MouseEvent) {
   const button = event.currentTarget

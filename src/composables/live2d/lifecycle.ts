@@ -455,7 +455,9 @@ export function createLifecycleController(
       setVisible(false)
       ctx.interactionHint.value = ''
       const ext = ctx.extension.value
-      if (ext && ext.state !== 'ready') {
+      if (ext?.state === 'restart-required') {
+        setState('fallback', '重启后可用', 'Live2D 角色包已通过校验，请重启绘遇加载。')
+      } else if (ext && ext.state !== 'ready') {
         setState(
           'fallback',
           ext.state === 'invalid' ? 'Live2D 扩展需更新' : 'Live2D 扩展未安装',

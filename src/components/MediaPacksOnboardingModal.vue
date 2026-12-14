@@ -19,26 +19,46 @@ const {
   busy,
   task,
   error,
-  portraitsPack,
-  showcasePack,
+  loading,
+  refresh,
+  presetPlan,
   onboardingVisible,
   retain,
   release,
   installPreset,
+  pauseAction,
   cancel,
   dismissOnboarding,
   closeOnboarding,
 } = useMediaPacks()
 
-const portraitsBytes = computed(() => portraitsPack.value?.remote.bytes || 436_500_000)
-const showcaseBytes = computed(() => showcasePack.value?.remote.bytes || 1_650_000_000)
-const fullBytes = computed(() => {
-  let sum = 0
-  if (!portraitsPack.value?.installed) sum += portraitsBytes.value
-  if (!showcasePack.value?.installed) sum += showcaseBytes.value
-  return sum || portraitsBytes.value + showcaseBytes.value
+const fullPlan = computed(() => presetPlan('full'))
+const litePlan = computed(() => presetPlan('lite'))
+const selectedPlan = computed(() => selectedMode.value === 'full' ? fullPlan.value : litePlan.value)
+const actionLabel = computed(() => {
+  const plan = selectedPlan.value
+  if (loading.value) return '正在确认资源…'
+  if (!plan) return '重新读取资源状态'
+  if (!plan.length) return '所选资源已就绪'
+  if (plan.every(pack => pack.installed)) return '更新所选资源'
+  return plan.some(pack => pack.installed) ? '下载并更新所选资源' : '下载所选资源'
 })
-const liteBytes = computed(() => portraitsBytes.value)
+
+function downloadSize(plan: ReturnType<typeof presetPlan>) {
+  if (!plan) return '资源状态待确认'
+  if (!plan.length) return '已就绪，无需下载'
+  let total = 0
+  for (const pack of plan) {
+    const size = pack.remote.downloadBytes || pack.remote.bytes
+    if (!Number.isFinite(size) || size <= 0) return '下载大小待确认'
+    total += size
+  }
+  return `预计下载 ${formatPackBytes(total)}`
+}
+
+function planDetails(plan: ReturnType<typeof presetPlan>) {
+  return plan?.map(pack => (pack.installed ? '更新' : '下载') + (pack.id === 'portraits' ? '立绘' : '样张')).join(' + ')
+}
 
 const progressValue = computed<number | undefined>(() => {
   const current = task.value
@@ -99,7 +119,8 @@ function onDialogClick(event: MouseEvent) {
 }
 
 async function beginSelected() {
-  await installPreset(selectedMode.value)
+  if (!selectedPlan.value) await refresh()
+  else await installPreset(selectedMode.value)
 }
 
 async function openOfflineAssistant() {
@@ -108,7 +129,7 @@ async function openOfflineAssistant() {
 }
 
 onMounted(() => {
-  retain()
+  retain({ onboarding: true })
   if (onboardingVisible.value) syncDialog(true)
 })
 onUnmounted(() => release())
@@ -142,10 +163,16 @@ onUnmounted(() => release())
         </button>
       </header>
 
+      <p v-if="error || task?.error" class="media-onboarding-error" role="alert">
+        <ArchiveIcon name="warning" />
+        <span>{{ error || task?.error }}</span>
+      </p>
+
       <MediaPacksOnboardingProgress
         v-if="isRunning"
         ref="progressPanel"
         :task="task"
+        :pause-action="pauseAction"
         :active-pack-label="activePackLabel"
         :progress-value="progressValue"
         :progress-id="progressId"
@@ -162,10 +189,10 @@ onUnmounted(() => release())
               <strong :id="`${titleId}-full-label`">全量资源包</strong>
               <span class="media-preset-badge">推荐</span>
             </span>
-            <span class="media-preset-description">自动下载「人物高清立绘包 + 场景样张资源库」，角色原画欣赏、聊天室立绘与画册样张一步到位。</span>
+            <span class="media-preset-description">补齐人物高清立绘和场景样张，并更新已下载的旧版资源。已有本地和离线资源会保留。</span>
             <span class="media-preset-meta">
-              <span>预计下载 {{ formatPackBytes(fullBytes) }}</span>
-              <span>含立绘 + 样张</span>
+              <span>{{ downloadSize(fullPlan) }}</span>
+              <span>{{ planDetails(fullPlan) }}</span>
             </span>
           </label>
 
@@ -175,18 +202,13 @@ onUnmounted(() => release())
               <strong :id="`${titleId}-lite-label`">精简模式（仅立绘）</strong>
               <span class="media-preset-badge subtle">省空间</span>
             </span>
-            <span class="media-preset-description">默认只下载「人物高清立绘包」，节省约 {{ formatPackBytes(showcaseBytes) }} 空间；安装后随时可在控制室补下样张库。</span>
+            <span class="media-preset-description">仅下载或更新人物高清立绘，不改动场景样张。需要时可在控制室补齐样张。</span>
             <span class="media-preset-meta">
-              <span>预计下载 {{ formatPackBytes(liteBytes) }}</span>
-              <span>{{ portraitsPack?.installed ? '立绘已就绪' : '仅人物立绘' }}</span>
+              <span>{{ downloadSize(litePlan) }}</span>
+              <span>{{ planDetails(litePlan) }}</span>
             </span>
           </label>
         </fieldset>
-
-        <p v-if="error || task?.error" class="media-onboarding-error" role="alert">
-          <ArchiveIcon name="warning" />
-          <span>{{ error || task?.error }}</span>
-        </p>
 
         <footer class="media-onboarding-foot">
           <div class="media-onboarding-secondary">
@@ -195,9 +217,9 @@ onUnmounted(() => release())
               <ArchiveIcon name="folder" />导入本地离线包
             </button>
           </div>
-          <button class="btn btn-primary" type="button" autofocus :disabled="busy" @click="beginSelected">
+          <button class="btn btn-primary" type="button" autofocus :disabled="busy || loading || selectedPlan?.length === 0" @click="beginSelected">
             <ArchiveIcon name="download" />
-            {{ selectedMode === 'full' ? '开始下载全量资源' : '仅下载人物立绘' }}
+            {{ actionLabel }}
           </button>
         </footer>
       </template>

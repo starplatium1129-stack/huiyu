@@ -1,7 +1,6 @@
 //! Resident native C++ CUDA VoxCPM2 worker client (stdin/stdout JSONL + raw PCM).
 //! Supports streaming 48 kHz PCM synthesis, WAV synthesis, prompt preparation,
-//! and explicit `reclaim` VRAM release while keeping the existing Python VoxCPM2
-//! server as automatic fallback when the native binary or safetensors assets are absent.
+//! and explicit `reclaim` VRAM release. No Python or HTTP fallback.
 use super::{
     config::Settings,
     native::NativePcmStream,
@@ -95,18 +94,27 @@ fn resolve_managed_runner(
     cancel: &CancellationToken,
 ) -> Option<crate::native_runners::ResolvedRunner> {
     #[cfg(windows)]
-    let capability = crate::generation::native::sd_cpp::cuda_capability()?;
-    #[cfg(not(windows))]
-    let capability: (i32, i32) = return None;
-
-    let models_root = ai_root.join("inference/models");
-    crate::native_runners::resolve_runner(
-        &models_root,
-        app_root,
-        crate::native_runners::RunnerEngine::VoxCpm2,
-        capability,
-        cancel,
-    )
+    if let Some(capability) = crate::generation::native::sd_cpp::cuda_capability()
+        && let Some(managed) = crate::native_runners::resolve_runner(
+            &ai_root.join("inference/models"),
+            app_root,
+            crate::native_runners::RunnerEngine::VoxCpm2,
+            capability,
+            cancel,
+        )
+    {
+        return Some(managed);
+    }
+    // Keep explicitly configured and existing workspace runners authoritative.
+    if discover_legacy_binary(app_root, ai_root).is_some() {
+        return None;
+    }
+    let mut local = crate::native_runners::local_voice_runner(app_root, cancel)?;
+    if let Some(cuda) = crate::native_runners::resolve_shared_cuda(&ai_root.join("inference/models"), cancel) {
+        local.cuda_dir = Some(cuda.directory);
+        local.leases.extend(cuda.leases);
+    }
+    Some(local)
 }
 
 pub(crate) fn discover_native_binary(app_root: &Path, ai_root: &Path) -> Option<PathBuf> {
@@ -126,24 +134,51 @@ pub(crate) fn discover_native_binary(app_root: &Path, ai_root: &Path) -> Option<
     discover_legacy_binary(app_root, ai_root)
 }
 
-pub(crate) fn native_model_files_present(model_dir: &Path) -> bool {
-    [
-        "model.safetensors",
+/// Match the C++ worker's file selection, not the retired Python directory
+/// layout. The worker still validates sizes and hashes before loading weights.
+const QUANT_FILES: [&str; 2] = ["model.q4.safetensors", "model.q4.safetensors.manifest.json"];
+
+fn missing_model_files(model_dir: &Path, preference: &str) -> Vec<&'static str> {
+    let mut missing: Vec<_> = [
         "audiovae.safetensors",
         "audiovae.safetensors.manifest.json",
         "config.json",
         "tokenizer.json",
     ]
-    .iter()
-    .all(|name| model_dir.join(name).is_file())
+    .into_iter()
+    .filter(|name| !model_dir.join(name).is_file())
+    .collect();
+    let has_bf16 = model_dir.join("model.safetensors").is_file();
+    if matches!(preference, "q4" | "q4_int8")
+        || (preference != "bf16" && !has_bf16 && QUANT_FILES.iter().any(|name| model_dir.join(name).is_file()))
+    {
+        missing.extend(QUANT_FILES.into_iter().filter(|name| !model_dir.join(name).is_file()));
+    } else if !has_bf16 {
+        missing.push("model.safetensors");
+    }
+    missing
+}
+
+pub(crate) fn native_missing_model_files(model_dir: &Path) -> Vec<&'static str> {
+    missing_model_files(model_dir, &env::var("AICS_VOXCPM_QUANT").unwrap_or_default())
+}
+
+pub(crate) fn native_model_files_present(model_dir: &Path) -> bool {
+    native_missing_model_files(model_dir).is_empty()
 }
 
 pub(crate) fn native_quant_files_present(model_dir: &Path) -> bool {
-    if env::var_os("AICS_VOXCPM_QUANT").as_deref() == Some(OsStr::new("bf16")) {
-        return false;
+    env::var_os("AICS_VOXCPM_QUANT").as_deref() != Some(OsStr::new("bf16"))
+        && QUANT_FILES.iter().all(|name| model_dir.join(name).is_file())
+}
+
+pub(crate) fn lora_files_present(raw: &str) -> (bool, bool) {
+    let path = Path::new(raw.trim());
+    if raw.trim().is_empty() {
+        return (false, false);
     }
-    model_dir.join("model.q4.safetensors").is_file()
-        && model_dir.join("model.q4.safetensors.manifest.json").is_file()
+    let weights = if path.is_dir() { path.join("lora_weights.safetensors") } else { path.to_owned() };
+    (weights.is_file(), weights.with_file_name("lora_config.json").is_file())
 }
 
 pub(super) struct VoxCpmNative {
@@ -236,6 +271,9 @@ impl VoxCpmNative {
         let paths = self.paths.read().unwrap().clone();
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
+        }
+        if disabled_by_env() {
+            return Err(unavailable());
         }
         let (bin, cuda_dir, leases) = if env::var_os("AICS_VOXCPM_NATIVE_BIN").is_none()
             && let Some(managed) = resolve_managed_runner(&paths.app_root, &paths.ai_root, &self.cancel)
@@ -910,14 +948,21 @@ mod tests {
         for name in ["model.safetensors", "config.json", "tokenizer.json", "audiovae.safetensors"] {
             std::fs::write(root.join(name), b"stub").unwrap();
         }
-        // Missing manifest must fail check -> falls back to Python VoxCPM2
+        // A missing manifest is not a usable native AudioVAE.
         assert!(!native_model_files_present(root));
         std::fs::write(root.join("audiovae.safetensors.manifest.json"), b"{}").unwrap();
-        assert!(native_model_files_present(root));
+        assert!(missing_model_files(root, "auto").is_empty());
+        assert_eq!(missing_model_files(root, "q4"), QUANT_FILES);
         assert!(!native_quant_files_present(root));
         std::fs::write(root.join("model.q4.safetensors"), b"stub").unwrap();
         assert!(!native_quant_files_present(root));
+        assert_eq!(missing_model_files(root, "q4_int8"), [QUANT_FILES[1]]);
+        std::fs::remove_file(root.join("model.safetensors")).unwrap();
+        assert_eq!(missing_model_files(root, "auto"), [QUANT_FILES[1]]);
         std::fs::write(root.join("model.q4.safetensors.manifest.json"), b"{}").unwrap();
+        assert!(missing_model_files(root, "auto").is_empty());
+        assert!(missing_model_files(root, "q4").is_empty());
+        assert_eq!(missing_model_files(root, "bf16"), ["model.safetensors"]);
         if env::var_os("AICS_VOXCPM_QUANT").as_deref() != Some(OsStr::new("bf16")) {
             assert!(native_quant_files_present(root));
         }

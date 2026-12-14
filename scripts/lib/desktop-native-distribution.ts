@@ -206,14 +206,48 @@ export function packNativeRunner(
   return archive;
 }
 
-function unifiedDistribution(root: string) {
+// The standalone CUDA build is a machine-local executable, not a published
+// architecture variant. Never infer sm89, or advertise it as a release asset.
+const localVoiceBinary = 'runtime/tmp/voxcpm-native/huiyu-voxcpm2.exe';
+
+export function voiceBuildInputs(root: string) {
+  const spec = NATIVE_RUNNER_SPECS.voxcpm2;
+  const present = (name: string) => fs.existsSync(safe.resolveSafe(root, name, true));
+  const inputs = present(localVoiceBinary) ? [localVoiceBinary] : [];
+  if (!present(spec.distributionPrefix)) return inputs;
+  const version = packageVersion(root);
+  for (const arch of spec.architectures) {
+    const archive = `${spec.distributionPrefix}/${version}/${spec.archiveName(arch, version)}`;
+    if (present(archive)) inputs.push(archive, archive + '.json');
+  }
+  return inputs;
+}
+
+function localVoicePin(root: string) {
+  const entry = safe.fileEntry(root, localVoiceBinary);
+  if (entry.status === 'missing') return;
+  if (entry.status !== 'file' || !entry.bytes || entry.bytes > NATIVE_RUNNER_SPECS.voxcpm2.maximumBytes) {
+    throw Error('本机 VoxCPM2 执行器无效，请重新构建：' + localVoiceBinary);
+  }
+  const raw = fs.readFileSync(safe.resolveSafe(root, localVoiceBinary));
+  const pe = raw.length >= 64 ? raw.readUInt32LE(60) : 0;
+  if (raw.toString('ascii', 0, 2) !== 'MZ' || pe < 64 || pe + 6 > raw.length
+    || raw.readUInt32LE(pe) !== 0x4550 || raw.readUInt16LE(pe + 4) !== 0x8664 || safe.sha256(raw) !== entry.sha256) {
+    throw Error('本机 VoxCPM2 必须是可核验的 Windows x64 执行器：' + localVoiceBinary);
+  }
+  return { name: NATIVE_RUNNER_SPECS.voxcpm2.artifact, bytes: entry.bytes, sha256: entry.sha256 };
+}
+
+export function desktopRunnerPayload(root: string, local = false) {
   const version = packageVersion(root);
   const sharedCudaRuntime = sharedCudaDescriptor(root);
   const sdCpp = collectEngineDistribution(root, 'sd-cpp');
   const huiyuH3 = collectEngineDistribution(root, 'huiyu-h3');
   const voxcpm2 = collectEngineDistribution(root, 'voxcpm2');
+  const localVox = local ? localVoicePin(root) : undefined;
   const manifest = JSON.stringify({
     schemaVersion: 1,
+    ...(localVox ? { localVox } : {}),
     version,
     sharedCudaRuntime,
     engines: {
@@ -239,15 +273,19 @@ function unifiedDistribution(root: string) {
     },
   }) + '\n';
   const files = [...new Set([...sdCpp.files, ...huiyuH3.files, ...voxcpm2.files])];
-  return { manifest, files };
+  // Local deployments may predate publication of /releases/download/v… .
+  // Bind repair archives to this same manifest; never trust a user-selected EXE.
+  const voiceFiles = voxcpm2.files.map(source => ({ source, path: 'Tools/voice/runners/' + path.basename(source) }));
+  if (localVox) voiceFiles.push({ source: safe.resolveSafe(root, localVoiceBinary), path: 'Tools/voice/native/' + localVox.name });
+  return { manifest, files, voiceFiles };
 }
 
 export function desktopNativeRunnersManifest(root: string) {
-  return unifiedDistribution(root).manifest;
+  return desktopRunnerPayload(root).manifest;
 }
 
 export function releaseNativeRunners(root: string, stagedManifest: string) {
-  const { manifest, files } = unifiedDistribution(root);
+  const { manifest, files } = desktopRunnerPayload(root);
   if (manifest !== fs.readFileSync(stagedManifest, 'utf8')) {
     throw Error('Native runner artifacts differ from the desktop installer manifest');
   }

@@ -5,6 +5,8 @@
  * 在 8 GB 显存或批量出图期间同样安全可用。
  */
 
+import { imageMediaSession } from '@/platform/imageMediaSession'
+
 export type StudioLiveEvent =
   | {
       kind: 'drawing-completed'
@@ -38,12 +40,15 @@ export interface StudioRoomHandoff {
   at: number
 }
 
-export function stageStudioRoomHandoff(handoff: Omit<StudioRoomHandoff, 'at'>): void {
+/** Roll back only this handoff if navigation fails, never a newer selection. */
+export function stageStudioRoomHandoff(handoff: Omit<StudioRoomHandoff, 'at'>): (() => void) | null {
   try {
-    if (typeof sessionStorage === 'undefined') return
-    const payload: StudioRoomHandoff = { ...handoff, at: Date.now() }
-    sessionStorage.setItem(ROOM_HANDOFF_KEY, JSON.stringify(payload))
-  } catch { /* ignore private-mode storage restrictions */ }
+    const raw = JSON.stringify({ ...handoff, at: Date.now(), mediaSession: imageMediaSession() })
+    sessionStorage.setItem(ROOM_HANDOFF_KEY, raw)
+    return () => {
+      if (sessionStorage.getItem(ROOM_HANDOFF_KEY) === raw) sessionStorage.removeItem(ROOM_HANDOFF_KEY)
+    }
+  } catch { return null }
 }
 
 export function takeStudioRoomHandoff(character?: string): StudioRoomHandoff | null {
@@ -51,8 +56,9 @@ export function takeStudioRoomHandoff(character?: string): StudioRoomHandoff | n
     if (typeof sessionStorage === 'undefined') return null
     const raw = sessionStorage.getItem(ROOM_HANDOFF_KEY)
     if (!raw) return null
-    const parsed = JSON.parse(raw) as Partial<StudioRoomHandoff> | null
-    if (!parsed || typeof parsed.at !== 'number' || Date.now() - parsed.at > MAX_HANDOFF_AGE_MS) {
+    const parsed = JSON.parse(raw) as (Partial<StudioRoomHandoff> & { mediaSession?: string }) | null
+    if (!parsed || typeof parsed.at !== 'number' || Date.now() - parsed.at > MAX_HANDOFF_AGE_MS
+      || (parsed.mediaSession !== undefined && parsed.mediaSession !== imageMediaSession())) {
       sessionStorage.removeItem(ROOM_HANDOFF_KEY)
       return null
     }

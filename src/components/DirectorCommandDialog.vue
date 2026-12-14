@@ -36,10 +36,13 @@
         </label>
         <label v-if="plan.actions.includes('video')">分镜模型
           <StudioSelect label="分镜模型" v-model="videoId" :options="videoOptions" :disabled="loadingVideo || !videoChoices.length"
-            :placeholder="loadingVideo ? '检查模型中…' : '没有准备好的分镜模型'" />
+            :placeholder="loadingVideo ? '检查模型中…' : videoChoices.length ? '请重新选择分镜模型' : '没有准备好的分镜模型'" />
+          <small v-if="!loadingVideo && videoChoices.length && !videoId">之前的模型不支持当前输入，请重新选择。</small>
         </label>
         <label v-if="plan.actions.includes('voice')">配音音色
-          <StudioSelect label="配音音色" v-model="voiceId" :options="directorVoices" />
+          <StudioSelect label="配音音色" :model-value="voiceId" :options="directorVoices" placeholder="请选择配音音色"
+            @update:model-value="manualVoiceId = String($event)" />
+          <small v-if="!voiceId">没有匹配到唯一音色，请手动选择。</small>
         </label>
         <label v-if="plan.actions.includes('video')">镜头数
           <StudioSelect label="镜头数" v-model="plan.shots" :options="shotOptions" />
@@ -56,22 +59,26 @@
           <span><strong>{{ actionNames[action] }}</strong> {{ statusText(steps[action]) }}</span>
           <button v-if="!started && plan.actions.length > 1" type="button" class="btn btn-quiet btn-sm"
             :aria-label="'移除' + actionNames[action]" @click="removeAction(action)">移除</button>
-          <a v-if="steps[action]?.output?.resultUrl" :href="resultLink(steps[action]?.output?.resultUrl)" target="_blank"
+          <a v-if="action === 'voice' && completedVoice" :href="completedVoice.url" :download="completedVoice.name"
+            class="btn btn-quiet btn-sm">下载配音</a>
+          <a v-else-if="action !== 'voice' && steps[action]?.output?.resultUrl" :href="resultLink(steps[action]?.output?.resultUrl)" target="_blank"
             rel="noopener" class="btn btn-quiet btn-sm">{{ steps[action]?.output?.label || '打开结果' }}</a>
         </li>
       </ol>
+      <StudioMediaPlayer v-if="completedVoice" kind="audio" :src="completedVoice.url" label="合成配音" :transcript="plan.speech" />
+      <p v-if="completedVoice" class="director-note">关闭窗口或开始新指令前，请先下载需要保留的配音。</p>
       <p v-if="message" role="status" aria-live="polite" class="director-note">{{ message }}</p>
       <p v-if="error || videoError" role="alert" class="director-error">{{ error || videoError }}</p>
       <div class="director-actions" v-if="!started">
         <button type="button" class="btn btn-ghost" @click="editInstruction">返回修改</button>
         <button type="button" class="btn btn-ghost" @click="visible = false">取消</button>
-        <button type="button" class="btn btn-primary" :disabled="outfitLoading || loadingVideo || plan.actions.includes('video') && !videoId"
+        <button type="button" class="btn btn-primary" :disabled="outfitLoading || loadingVideo || needsVoice || plan.actions.includes('video') && !videoId"
           @click="execute">确认执行</button>
       </div>
       <div class="director-actions" v-else>
         <button v-if="busy" type="button" class="btn btn-ghost" :disabled="stopping" @click="stop">{{ stopping ? '正在中止…' : '中止执行' }}</button>
-        <button type="button" class="btn btn-ghost" :disabled="busy" @click="monitor">打开任务中心</button>
-        <RouterLink v-if="!busy && succeeded" to="/gallery" class="btn btn-primary" @click="visible = false">我的作品</RouterLink>
+        <button v-if="hasVisualStep" type="button" class="btn btn-ghost" :disabled="busy" @click="monitor">打开任务中心</button>
+        <RouterLink v-if="!busy && succeeded && hasVisualStep" to="/gallery" class="btn btn-primary" @click="visible = false">我的作品</RouterLink>
         <button v-if="!busy" type="button" class="btn btn-ghost" @click="editInstruction">新指令</button>
       </div>
     </div>
@@ -79,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onScopeDispose, ref, shallowRef, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
@@ -92,6 +99,7 @@ import { buildDirectorExecutors, directorEngines, directorVoices, directorVideoC
 import { parseDirectorIntent, validateDirectorPlan, type DirectorAction, type DirectorDirectory, type DirectorPlan } from '@/application/director/commandPlan'
 import { executeDirectorPlan, type DirectorStepUpdate } from '@/application/director/commandExecution'
 
+const StudioMediaPlayer = defineAsyncComponent(() => import('@/components/ui/StudioMediaPlayer.vue'))
 const props = defineProps<{ request: number; trigger?: HTMLElement | null }>()
 const route = useRoute()
 const tasks = useTaskCenter()
@@ -103,9 +111,19 @@ const directory = shallowRef<DirectorDirectory>({ characters: [], outfits: [], s
 const plan = ref<DirectorPlan | null>(null)
 const steps = ref<Partial<Record<DirectorAction, DirectorStepUpdate>>>({})
 const videoChoices = shallowRef<Awaited<ReturnType<typeof directorVideoChoices>>>([])
-const voiceId = ref('nene')
+const manualVoiceId = ref('')
+const voiceId = computed(() => {
+  if (manualVoiceId.value || plan.value?.requiresVoiceChoice) return manualVoiceId.value
+  return directorVoices.find(choice => choice.value === plan.value?.characterId)?.value ?? ''
+})
+const needsVoice = computed(() => plan.value?.actions.includes('voice') && !voiceId.value)
 const videoId = ref(''), loadingVideo = ref(false), videoError = ref(''), outfitLoading = ref(false)
-const objectUrls = new Set<string>()
+const hasVisualStep = computed(() => plan.value?.actions.some(action => action !== 'voice'))
+const voiceFile = shallowRef<{ url: string; name: string }>()
+const completedVoice = computed(() => {
+  const step = steps.value.voice
+  return step?.status === 'succeeded' && step.output?.resultUrl === voiceFile.value?.url ? voiceFile.value : undefined
+})
 let preparation: AbortController | undefined
 let outfits: AbortController | undefined
 let videoStatus: AbortController | undefined
@@ -115,7 +133,7 @@ const examples = [
   '用学院制服的宁宁画一张雨夜樱花 CG',
   '把当前角色做成 3 镜头分镜短片',
   '用 Krea 2 绘制一张窗边日常插画',
-  '让夏目配音：「画室还亮着灯，慢慢来吧。」',
+  '让四季夏目配音：「画室还亮着灯，慢慢来吧。」',
 ] as const
 const actionNames = { draw: '绘制画面', video: '生成并拼接分镜', voice: '合成配音' }
 const shotOptions = Array.from({ length: 8 }, (_, index) => ({ value: index + 1, label: `${index + 1} 镜` }))
@@ -125,18 +143,33 @@ const characterOptions = computed(() => optionsFor(directory.value.characters))
 const sceneOptions = computed(() => optionsFor(directory.value.scenes))
 const outfitOptions = computed(() => optionsFor(directory.value.outfits.filter(row => !row.characterId || row.characterId === plan.value?.characterId)))
 useTrackedTask(() => ({
-  title: '导演指令', kind: plan.value?.actions.includes('video') ? 'video' : 'image',
+  title: hasVisualStep.value ? '导演指令' : '导演指令 · 配音', kind: plan.value?.actions.includes('video') ? 'video' : 'image',
   status: trackedStatus.value, message: error.value || message.value, route: route.path,
-  ...(succeeded.value ? { resultRoute: '/gallery' } : {}),
+  ...(succeeded.value && hasVisualStep.value ? { resultRoute: '/gallery' } : {}),
 }), { cancel: stop }, () => !hasRuntimeTasks())
 const videoOptions = computed(() => videoChoices.value.map(item => ({ value: item.model.id, label: item.model.label })))
 const selectedVideo = computed(() => videoChoices.value.find(item => item.model.id === videoId.value))
 
-function clearObjects() { for (const url of objectUrls) URL.revokeObjectURL(url); objectUrls.clear() }
+const audioExtensions: Readonly<Record<string, string>> = {
+  'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/wave': 'wav', 'audio/vnd.wave': 'wav',
+  'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/ogg': 'ogg', 'audio/opus': 'opus',
+  'audio/aac': 'aac', 'audio/mp4': 'm4a', 'audio/flac': 'flac', 'audio/webm': 'webm',
+}
+function clearVoice() {
+  if (voiceFile.value) URL.revokeObjectURL(voiceFile.value.url)
+  voiceFile.value = undefined
+}
+function registerVoice(blob: Blob) {
+  const mime = blob.type.split(';')[0].trim().toLowerCase()
+  if (!mime.startsWith('audio/')) throw new Error('配音服务没有返回音频，请检查语音配置。')
+  clearVoice()
+  const url = URL.createObjectURL(blob)
+  voiceFile.value = { url, name: `huiyu-${voiceId.value}-${Date.now()}.${audioExtensions[mime] ?? 'bin'}` }
+  return url
+}
 function messageOf(value: unknown) { return value instanceof Error ? value.message : String(value) }
 function resultLink(url: string | undefined) {
   if (!url) return undefined
-  if (objectUrls.has(url)) return url
   if (!/^\/api\/(?:tasks\/v1|anima|creative|qwen|moss|video)\//.test(url) || url.startsWith('//')) return undefined
   const resolved = resolveRuntimeUrl(url)
   return resolved || undefined
@@ -151,8 +184,8 @@ function statusText(step: DirectorStepUpdate | undefined) {
 function editInstruction() {
   if (busy.value) return
   preparation?.abort(); outfits?.abort(); videoStatus?.abort()
-  clearObjects()
-  trackedStatus.value = 'idle'
+  clearVoice()
+  trackedStatus.value = 'idle'; succeeded.value = false; manualVoiceId.value = ''
   plan.value = null; started.value = false; steps.value = {}; message.value = ''; error.value = ''; videoError.value = ''
   void nextTick(() => { if (visible.value) input.value?.focus() })
 }
@@ -182,7 +215,6 @@ async function preview() {
       parsed = parseDirectorIntent(source, data)
     }
     request.signal.throwIfAborted()
-    voiceId.value = directorVoices.find(choice => choice.value === parsed.characterId)?.value ?? 'nene'
     directory.value = data; plan.value = parsed
   } catch (cause) {
     if (preparation === request && !request.signal.aborted) error.value = messageOf(cause)
@@ -196,9 +228,7 @@ async function changeCharacter(id: string) {
   const current = plan.value
   const baseline = directory.value.outfits.filter(row => !row.characterId)
   directory.value = { ...directory.value, outfits: baseline }
-  const previousRole = current.characterId
   current.characterId = id || null
-  if (previousRole === voiceId.value && directorVoices.some(choice => choice.value === id)) voiceId.value = id
   current.loraId = directory.value.characters.find(item => item.id === id)?.loraId ?? null
   current.outfitId = baseline.some(item => item.id === current.outfitId) ? current.outfitId : null
   if (!id) { outfitLoading.value = false; return }
@@ -213,15 +243,24 @@ async function changeCharacter(id: string) {
     if (outfits === request) { outfits = undefined; outfitLoading.value = false }
   }
 }
-watch(() => plan.value?.actions.join(','), async () => {
+// Only adding/removing the input image changes model compatibility.
+const videoMode = computed(() => {
+  const actions = plan.value?.actions
+  if (!actions?.includes('video')) return null
+  return actions.includes('draw') ? 'image' : 'text'
+})
+watch(videoMode, async mode => {
+  const previous = videoId.value
   videoStatus?.abort(); videoChoices.value = []; videoId.value = ''; loadingVideo.value = false; videoError.value = ''
-  if (!plan.value?.actions.includes('video')) return
+  if (!mode) return
   const request = new AbortController()
   videoStatus = request; loadingVideo.value = true
   try {
-    const choices = await directorVideoChoices(plan.value.actions.includes('draw'), request.signal)
+    const choices = await directorVideoChoices(mode === 'image', request.signal)
     request.signal.throwIfAborted()
-    videoChoices.value = choices; videoId.value = choices[0]?.model.id ?? ''
+    videoChoices.value = choices
+    const selected = previous ? choices.find(choice => choice.model.id === previous) : choices[0]
+    videoId.value = selected?.model.id ?? ''
     if (!choices.length) videoError.value = '没有已准备且支持此分镜输入的模型。可移除此步骤，或先到控制面板准备。'
   } catch (cause) {
     if (!request.signal.aborted) videoError.value = messageOf(cause)
@@ -239,20 +278,21 @@ async function execute() {
   const video = selectedVideo.value
   try {
     validateDirectorPlan(current, directory.value)
+    if (needsVoice.value) throw new Error('请先选择配音音色。')
     if (current.actions.includes('video') && !video) throw new Error('请先选择已准备的分镜模型。')
   } catch (cause) { error.value = messageOf(cause); return }
   const request = new AbortController()
   run = request; started.value = true; busy.value = true; stopping.value = false; trackedStatus.value = 'running'
   try {
-    const executors = buildDirectorExecutors({ directory: directory.value, video, voiceId: voiceId.value, registerBlob(blob) {
-      const url = URL.createObjectURL(blob); objectUrls.add(url); return url
-    } })
+    const executors = buildDirectorExecutors({ directory: directory.value, video, voiceId: voiceId.value, registerBlob: registerVoice })
     await executeDirectorPlan(current, executors, request.signal, update => {
       if (run !== request) return
       steps.value = { ...steps.value, [update.action]: update }
       message.value = update.message || `${actionNames[update.action]}：${statusText(update)}`
     })
-    succeeded.value = true; message.value = '已完成所有步骤。原结果可直接打开。'; trackedStatus.value = 'succeeded'
+    succeeded.value = true
+    message.value = completedVoice.value ? '已完成所有步骤。配音不会自动存入作品册。' : '已完成所有步骤。原结果可直接打开。'
+    trackedStatus.value = 'succeeded'
   } catch (cause) {
     if (!request.signal.aborted) error.value = messageOf(cause)
     trackedStatus.value = request.signal.aborted ? 'cancelled' : 'failed'
@@ -269,7 +309,7 @@ watch(() => props.request, () => {
   returnTarget = props.trigger ?? null
   visible.value = true
 }, { immediate: true })
-onScopeDispose(() => { preparation?.abort(); outfits?.abort(); videoStatus?.abort(); run?.abort(); clearObjects() })
+onScopeDispose(() => { preparation?.abort(); outfits?.abort(); videoStatus?.abort(); run?.abort(); clearVoice() })
 </script>
 
 <style scoped>

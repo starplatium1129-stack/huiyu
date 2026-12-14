@@ -5,20 +5,20 @@
         <span class="panel-kicker">画室入门</span>
         <h2 id="control-start-title">准备绘图环境</h2>
         <div class="control-start-actions">
-          <RouterLink class="btn btn-primary" to="/control#control-inference"><ArchiveIcon name="download" />{{ drawingReady ? '管理绘图模型' : '一键准备本机绘图' }}</RouterLink>
-          <RouterLink class="btn btn-ghost" to="/control#control-voice"><ArchiveIcon name="sound" />语音（{{ activeVoiceEngine }}）</RouterLink>
+          <RouterLink class="btn btn-primary" :to="{ path: '/control', hash: '#' + drawing.destination }"><ArchiveIcon name="download" />{{ drawing.action }}</RouterLink>
+          <RouterLink class="btn btn-ghost" to="/control#control-voice"><ArchiveIcon name="sound" />语音（{{ pending || activeVoiceEngine }}）</RouterLink>
           <RouterLink class="btn btn-quiet" to="/scene-explorer">浏览场景<ArchiveIcon name="chevron-down" class="control-forward-icon" /></RouterLink>
         </div>
       </div>
       <img :src="modelArt" width="512" height="512" class="control-start-art" alt="" />
       <ol class="control-start-steps" aria-label="入门流程">
-        <li :data-done="drawingReady">
-          <span><ArchiveIcon v-if="drawingReady" name="success" /><template v-else>1</template></span>
-          <div><strong>绘图引擎</strong><small>{{ drawingReady ? '已就绪' : '安装 Anima 底模' }}</small></div>
+        <li :data-done="drawing.ready">
+          <span><ArchiveIcon v-if="drawing.ready" name="success" /><template v-else>1</template></span>
+          <div><strong>绘图引擎</strong><small>{{ drawing.badge }}</small></div>
         </li>
         <li :data-done="voiceOrChatReady">
           <span><ArchiveIcon v-if="voiceOrChatReady" name="success" /><template v-else>2</template></span>
-          <div><strong>语音与聊天</strong><small>{{ voiceOrChatReady ? activeVoiceEngine : '按需配置' }}</small></div>
+          <div><strong>语音与聊天</strong><small>{{ pending || (ttsOnline ? activeVoiceEngine : chatReady ? '聊天已连接' : '按需配置') }}</small></div>
         </li>
         <li>
           <span>3</span>
@@ -26,7 +26,7 @@
         </li>
       </ol>
     </section>
-    <section class="control-health" aria-labelledby="control-health-title" :aria-busy="serviceChecking">
+    <section class="control-health" aria-labelledby="control-health-title" :aria-busy="checking">
       <span class="control-health-mark"><ArchiveIcon :name="statusError ? 'warning' : 'info'" /></span>
       <div><h2 id="control-health-title">{{ overviewFeedback.title }}</h2><p>{{ overviewFeedback.note }}</p></div>
       <button class="btn btn-ghost btn-sm" type="button" :disabled="serviceChecking || opBusy" @click="pollStatus(true)"><ArchiveIcon name="refresh" />{{ serviceChecking ? '检测中…' : '刷新状态' }}</button>
@@ -36,7 +36,7 @@
         <h2 id="control-next-title">快捷入口</h2>
       </div>
       <div class="control-feature-grid">
-        <RouterLink v-for="feature in features" :key="feature.id" class="control-feature" data-control-motion :to="{ query: route.query, hash: '#' + feature.id }">
+        <RouterLink v-for="feature in features" :key="feature.id" class="control-feature" data-control-motion :to="{ query: route.query, hash: '#' + (feature.destination || feature.id) }">
           <div class="control-feature-head">
             <ArchiveIcon :name="feature.icon" />
             <h3>{{ feature.title }}</h3>
@@ -66,32 +66,56 @@ import { useThemeIllustration } from '@/composables/useThemeIllustration'
 const route = useRoute()
 const { status } = useControlContext()
 const {
-  overviewFeedback, serviceChecking, statusError, opBusy, pollStatus,
+  overviewFeedback, serviceChecking, statusLoaded, statusError, opBusy, pollStatus,
   nativeRuntimeFilesReady, comfyOnline, imageProvider, ttsOnline, activeVoiceEngine, llamaOnline, ollamaOnline,
 } = status
 const modelArt = useThemeIllustration(modelOriginal, 'model')
 
-const drawingReady = computed(() =>
-  imageProvider.value === 'comfy'
-    ? comfyOnline.value
-    : nativeRuntimeFilesReady.value || comfyOnline.value,
-)
-const voiceOrChatReady = computed(() => ttsOnline.value || llamaOnline.value || ollamaOnline.value)
+const checking = computed(() => serviceChecking.value || (!statusLoaded.value && !statusError.value))
+const pending = computed(() => checking.value ? '检测中' : statusError.value ? '待确认' : '')
+const chatReady = computed(() => !pending.value && (llamaOnline.value || ollamaOnline.value))
+const voiceOrChatReady = computed(() => !pending.value && (ttsOnline.value || chatReady.value))
 
-const features = computed<Array<{ id: string; icon: ArchiveIconName; title: string; badge: string; description: string; action: string }>>(() => [
+// ComfyUI can be online for video while the selected image provider is missing.
+// Keep the step, badge and primary link tied to the same confirmed provider.
+const drawing = computed(() => {
+  if (pending.value || !imageProvider.value) return {
+    ready: false, badge: pending.value || '待确认', destination: 'control-setup', action: '查看绘图设置',
+    description: '绘图引擎 · 模型与运行环境',
+  }
+  if (imageProvider.value === 'comfy') return {
+    ready: comfyOnline.value, badge: comfyOnline.value ? '已连接' : '待连接',
+    destination: comfyOnline.value ? 'control-comfy' : 'control-service-comfy',
+    action: comfyOnline.value ? '管理绘图模型' : '检查 ComfyUI',
+    description: 'ComfyUI · 本机模型与服务连接',
+  }
+  const ready = nativeRuntimeFilesReady.value
+  if (imageProvider.value === 'remote') return {
+    ready, badge: ready ? '已连接' : '待连接', destination: 'control-remote', action: '远程连接设置',
+    description: '远程绘遇 · 连接地址与远端资源',
+  }
+  return {
+    ready, badge: ready ? '运行库就绪' : '待准备', destination: 'control-inference',
+    action: ready ? '管理绘图模型' : '一键准备本机绘图',
+    description: 'Anima 原生运行库 · 底模 · 断点续传',
+  }
+})
+
+const features = computed<Array<{ id: string; destination?: string; icon: ArchiveIconName; title: string; badge: string; description: string; action: string }>>(() => [
   {
     id: 'control-inference',
+    destination: drawing.value.destination,
     icon: 'download',
     title: '绘图与模型',
-    badge: drawingReady.value ? '已就绪' : '推荐',
-    description: 'Anima 原生运行库 · 底模 · 断点续传',
-    action: '配置绘图',
+    badge: drawing.value.badge,
+    description: drawing.value.description,
+    action: drawing.value.action,
   },
   {
     id: 'control-voice',
     icon: 'sound',
     title: '语音与朗读',
-    badge: activeVoiceEngine.value,
+    badge: pending.value || activeVoiceEngine.value,
     description: '系统朗读 · 云端接口 · 本地语音包',
     action: '语音配置',
   },
@@ -99,7 +123,7 @@ const features = computed<Array<{ id: string; icon: ArchiveIconName; title: stri
     id: 'setup-chat-options',
     icon: 'chat',
     title: '本地聊天与进阶',
-    badge: llamaOnline.value || ollamaOnline.value ? '已连接' : '按需',
+    badge: pending.value || (chatReady.value ? '已连接' : '按需'),
     description: '本机 Qwen 模型 · ComfyUI 管理',
     action: '配置聊天',
   },

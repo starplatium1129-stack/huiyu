@@ -1,5 +1,5 @@
 import {
-  profileLocalStorage, writeProfileLocal, type ProfileWriteReceipt,
+  confirmProfileKeys, profileLocalStorage, writeProfileLocal, type ProfileWriteReceipt,
   profileLocalStorage as localStorage,
 } from '../platform/web/profileStorage.ts'
 import { CHAT_PREFERENCES_KEY, CHAT_USER_PROFILE_KEY, CHAT_ROOM_BG_KEY } from '../utils/storageKeys.ts'
@@ -164,6 +164,14 @@ export function setChatRoomBackground(characterId: string, image: CompanionChatI
   store[characterId] = entry
   const saved = saveChatRoomBackgrounds(store)
   return { entry, saved }
+}
+
+/** A queued profile write is not a saved background yet. */
+export async function setConfirmedChatRoomBackground(characterId: string, image: CompanionChatImage) {
+  if (!setChatRoomBackground(characterId, image).saved) return false
+  await confirmProfileKeys([CHAT_ROOM_BG_KEY])
+  const current = loadChatRoomBackgrounds()[characterId]
+  return !!current?.enabled && current.image.path === image.path && current.image.imageId === image.imageId
 }
 
 export function updateChatRoomBackground(characterId: string, patch: Partial<Pick<ChatRoomBackgroundEntry, 'opacity' | 'enabled'>>): boolean {

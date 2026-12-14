@@ -1,12 +1,14 @@
 import { readonly, shallowRef, type ShallowRef } from 'vue'
-import { getRejectedSettingDiscard, writeProfileLocal, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
+import { getRejectedSettingDiscard, profileLocalStorage, writeProfileLocal, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
 import { isDefinitiveProfileWriteRejection } from '@/platform/desktop/profileQueryCache'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'failed' | 'unconfirmed'
 interface Feedback { label: string; state: ShallowRef<SaveState> }
+type SlotEdit = (stored: string) => string | undefined
 interface Write {
+  edits?: Map<string, SlotEdit>
   key: string; value: string; owner: string; receipt?: ProfileWriteReceipt; error: string; flight?: Promise<boolean>
   feedback?: Feedback; timer?: ReturnType<typeof setTimeout>
 }
@@ -33,6 +35,18 @@ function attempt(write: Write): Promise<boolean> {
   write.flight = (async () => {
     try {
       if (owner() !== write.owner) throw new Error('设置属于原工作区，请恢复原连接后重试保存。')
+      if (!write.receipt && write.edits) {
+        // Rebase only edits that never reached storage. Another window may
+        // have saved other models since a synchronous failure.
+        const stored = profileLocalStorage.getItem(write.key) ?? '{}'
+        let value = stored
+        for (const edit of write.edits.values()) value = edit(value) ?? value
+        if (value === stored) {
+          writes.delete(write.key)
+          return true
+        }
+        write.value = value
+      }
       // A final rejection retired the operation. Only that case permits a new
       // submission; disconnected writes must resume their original identity.
       if (!write.receipt || feedback && getRejectedSettingDiscard(write.receipt)) write.receipt = writeProfileLocal(write.key, write.value)
@@ -45,7 +59,9 @@ function attempt(write: Write): Promise<boolean> {
       }
       return true
     } catch (error) {
-      write.error = error instanceof Error ? error.message : '设置尚未保存，请重试。'
+      write.error = write.edits && error instanceof DOMException && error.name === 'QuotaExceededError'
+        ? '本机存储空间不足，绘图参数尚未保存。请释放空间后重试。'
+        : error instanceof Error ? error.message : '设置尚未保存，请重试。'
       if (feedback && writes.get(write.key) === write) {
         const failed = !write.receipt || getRejectedSettingDiscard(write.receipt)
         feedback.state.value = failed ? 'failed' : 'unconfirmed'
@@ -57,6 +73,23 @@ function attempt(write: Write): Promise<boolean> {
   void write.flight.finally(() => { write.flight = undefined })
   return write.flight
 }
+// Keep one immutable edit per model/sampler, with the latest selection last.
+// Once admitted, an operation is retried through its receipt, never rebuilt.
+export function saveSettingSlot(key: string, slot: string, edit: SlotEdit): Promise<boolean> {
+  const previous = writes.get(key)
+  const identity = owner()
+  if (previous && previous.owner !== identity) return Promise.resolve(false)
+  if (previous?.value && edit(previous.value) === undefined) {
+    return previous.flight ?? Promise.resolve(previous.receipt?.state === 'confirmed')
+  }
+  const edits = new Map(previous?.receipt ? undefined : previous?.edits)
+  edits.delete(slot)
+  edits.set(slot, edit)
+  const write: Write = { key, value: '', owner: identity, error: '', edits }
+  writes.set(key, write); publish()
+  return attempt(write)
+}
+
 /** Preferences update immediately; the returned result confirms durable storage. */
 export function saveSettingValue(key: string, value: string): Promise<boolean> {
   const write: Write = { key, value, owner: owner(), error: '' }

@@ -40,7 +40,7 @@
             class="control-section" :data-control-section="item.id" v-content-motion:[sectionMotionDir]="activeSection === item.id" :data-route-arrive="activeSection === item.id ? '' : undefined">
             <template v-if="visited.has(item.id) || item.id === 'control-setup' && localSetupRequested">
               <ControlWelcome v-if="item.id === 'control-overview'" />
-              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" cache-key="control:setup" skeleton="form" label="绘图与模型" v-slot="{ component }"><component :is="component" :active="$route.name === 'control' && activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" cache-key="control:setup" skeleton="form" label="绘图与模型" v-slot="{ component }"><component :is="component" :active="$route.name === 'control' && activeSection === item.id" :recover-local="localSetupRequested" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-voice'" :loader="loadVoice" skeleton="form" label="语音与朗读" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-interrogate'" :loader="loadInterrogateSetup" skeleton="form" label="图片反推" v-slot="{ component }"><component :is="component" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-library'" :loader="loadLibrary" skeleton="cards" label="资源与素材" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
@@ -65,7 +65,7 @@ import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { settingsRepository } from '@/storage/settingsRepository'
 import { LOCAL_SETUP_DRAFT_SETTING } from '@/storage/inferenceSetupRecovery'
 import '@/assets/css/fluid-workspaces.css'
-import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch, computed, nextTick, reactive, type Ref } from 'vue'
+import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch, computed, nextTick, reactive } from 'vue'
 import { prefetchAsyncPanel, scheduleIdlePrewarm, type AsyncPanelLoader } from '@/utils/asyncPanelCache'
 import { useRouter, useRoute } from 'vue-router'
 import AppearanceLaunchers from '@/components/AppearanceLaunchers.vue'
@@ -129,7 +129,7 @@ const aliases: Record<string, string> = {
   'control-service-comfy': 'control-services', 'control-service-llama': 'control-services',
   'control-service-voice': 'control-voice', 'control-service-ollama': 'control-services',
 }
-function useControlNavigation(imageProvider: Ref<'native' | 'remote' | 'comfy' | null | undefined>) {
+function useControlNavigation({ imageProvider, statusLoaded, statusError }: ReturnType<typeof provideControlContext>['status']) {
   const route = useRoute()
   const activeSection = computed(() => {
     const id = route.hash.slice(1) || (typeof route.query.section === 'string' ? route.query.section : '')
@@ -138,11 +138,18 @@ function useControlNavigation(imageProvider: Ref<'native' | 'remote' | 'comfy' |
     if (route.query.resource === 'pixai') return 'control-interrogate'
     if (route.query.model || route.query.resource) return 'control-setup'
     if (route.query.engine === 'native') return 'control-setup'
-    if (route.query.engine) return ['sd', 'video'].includes(String(route.query.engine)) || imageProvider.value === 'comfy' ? 'control-services' : 'control-setup'
+    if (route.query.engine) {
+      if (['sd', 'video'].includes(String(route.query.engine))) return 'control-services'
+      // Anima and Krea links depend on the active provider. Do not mount and
+      // probe a native installer just to replace it with the ComfyUI controls.
+      if (!statusLoaded.value && !statusError.value) return 'control-resolving'
+      return imageProvider.value === 'comfy' ? 'control-services' : 'control-setup'
+    }
     return 'control-overview'
   })
   const visited = reactive(new Set<string>([activeSection.value]))
-  const currentSection = computed(() => controlSections.find(section => section.id === activeSection.value)!)
+  const currentSection = computed(() => controlSections.find(section => section.id === activeSection.value)
+    ?? { label: '绘图服务', group: '开始使用', description: '正在确认当前绘图引擎…' })
   const groups = [...new Set(controlSections.map(section => section.group))].map(label => ({
     label, sections: controlSections.filter(section => section.group === label),
   }))
@@ -189,7 +196,7 @@ function useControlNavigation(imageProvider: Ref<'native' | 'remote' | 'comfy' |
 const router = useRouter()
 const { status } = provideControlContext()
 const { statusError, serviceChecking, opBusy, pollStatus } = status
-const { activeSection, currentSection, groups, visited, focusNavigation, panelReady } = useControlNavigation(status.imageProvider)
+const { activeSection, currentSection, groups, visited, focusNavigation, panelReady } = useControlNavigation(status)
 const sectionMotionDir = ref<'up' | 'down'>('up')
 watch(activeSection, (next, prev) => {
   const nextIndex = controlSections.findIndex(section => section.id === next)
@@ -241,8 +248,8 @@ watch(
   { immediate: true },
 )
 onMounted(status.startPolling)
-onActivated(status.startPolling)
-onDeactivated(status.stopPolling)
+onActivated(() => status.setViewActive(true))
+onDeactivated(() => status.setViewActive(false))
 onUnmounted(status.stopPolling)
 </script>
 <style src="@/assets/css/control-view.css"></style>

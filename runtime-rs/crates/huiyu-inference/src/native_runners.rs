@@ -233,6 +233,8 @@ struct RawUnifiedManifest {
     schema_version: u32,
     version: String,
     shared_cuda_runtime: RawSharedCudaDescriptor,
+    #[serde(default)]
+    local_vox: Option<PinnedBinary>,
     engines: RawUnifiedEngines,
 }
 
@@ -249,6 +251,7 @@ pub struct UnifiedManifest {
     pub version: String,
     pub h3_variants: Vec<RunnerVariant>,
     pub voxcpm_variants: Vec<RunnerVariant>,
+    local_vox: Option<PinnedBinary>,
     pub sdcpp_variants: Vec<RunnerVariant>,
 }
 
@@ -415,6 +418,11 @@ pub fn parse_unified_manifest(bytes: &[u8]) -> Option<UnifiedManifest> {
         || !validate_variants(&raw.engines.sd_cpp.variants, 256 * 1024 * 1024)
         || !validate_variants(&raw.engines.huiyu_h3.variants, MAX_EXE_BYTES)
         || !validate_variants(&raw.engines.voxcpm2.variants, MAX_EXE_BYTES)
+        || raw.local_vox.as_ref().is_some_and(|pin| {
+            pin.name != "huiyu-voxcpm2.exe"
+                || !(1..=MAX_EXE_BYTES).contains(&pin.bytes)
+                || !valid_sha256(&pin.sha256)
+        })
     {
         return None;
     }
@@ -422,6 +430,7 @@ pub fn parse_unified_manifest(bytes: &[u8]) -> Option<UnifiedManifest> {
         version: raw.version,
         h3_variants: raw.engines.huiyu_h3.variants,
         voxcpm_variants: raw.engines.voxcpm2.variants,
+        local_vox: raw.local_vox,
         sdcpp_variants: raw.engines.sd_cpp.variants,
     })
 }
@@ -462,10 +471,51 @@ pub fn load_unified_manifest(app: &Path) -> Option<UnifiedManifest> {
             version: legacy.version,
             h3_variants: legacy.variants,
             voxcpm_variants: Vec::new(),
+            local_vox: None,
             sdcpp_variants: Vec::new(),
         });
     }
     None
+}
+
+// Split desktop layout: AICS_APP_ROOT is Resources, not the install root.
+// Only the exact app-owned directory is eligible; never walk back into a
+// developer checkout or trust an unbound executable in the installed tree.
+fn bundled_voice_dir(app: &Path, leaf: &str) -> Option<PathBuf> {
+    if !app.ends_with("Resources") || huiyu_core::config::extension_root(app) == app {
+        return None;
+    }
+    let mut dir = app.parent()?.to_owned();
+    for part in ["Tools", "voice", leaf] {
+        dir.push(part);
+        let meta = fs::symlink_metadata(&dir).ok()?;
+        if !meta.is_dir() || is_reparse_or_symlink(&meta) {
+            return None;
+        }
+    }
+    Some(dir)
+}
+
+pub fn bundled_voice_archive(app: &Path, version: &str, variant: &RunnerVariant) -> Option<PathBuf> {
+    if !valid_semver(version) || !valid_arch(&variant.architecture) {
+        return None;
+    }
+    let archive = bundled_voice_dir(app, "runners")?
+        .join(RunnerEngine::VoxCpm2.archive_filename(&variant.architecture, version));
+    let meta = fs::symlink_metadata(&archive).ok()?;
+    // Planning checks layout only. install_runner_brotli always verifies both
+    // archive and decompressed executable before changing the active pointer.
+    (meta.is_file() && !is_reparse_or_symlink(&meta) && meta.len() == variant.archive_bytes)
+        .then_some(archive)
+}
+
+pub fn local_voice_runner(app: &Path, cancel: &CancellationToken) -> Option<ResolvedRunner> {
+    let directory = bundled_voice_dir(app, "native")?;
+    let pin = load_unified_manifest(app)?.local_vox?;
+    let executable = directory.join(&pin.name);
+    validate_runner_layout(&directory, &pin.name, &[])?;
+    let lease = pin_exact_cached(&executable, Some(pin.bytes), &pin.sha256, MAX_EXE_BYTES, cancel).ok()?;
+    Some(ResolvedRunner { directory, executable, cuda_dir: None, leases: vec![lease] })
 }
 
 pub fn invalid_error(message: &str) -> ApiError {
@@ -1172,6 +1222,32 @@ pub fn rollback_shared_cuda(
     Ok(Some(rev_dir))
 }
 
+fn validate_runner_layout(dir: &Path, executable: &str, extra_dlls: &[PinnedBinary]) -> Option<()> {
+    let dir_meta = fs::symlink_metadata(dir).ok()?;
+    if !dir_meta.is_dir() || is_reparse_or_symlink(&dir_meta) {
+        return None;
+    }
+    // Reject symlinks and unpinned DLLs/EXEs in the runner directory to prevent
+    // Windows DLL sideloading ahead of PATH and System32.
+    let mut allowed_bins: HashSet<String> = extra_dlls
+        .iter()
+        .map(|d| d.name.to_ascii_lowercase())
+        .collect();
+    allowed_bins.insert(executable.to_ascii_lowercase());
+    for entry in fs::read_dir(dir).ok()? {
+        let entry = entry.ok()?;
+        let emeta = fs::symlink_metadata(entry.path()).ok()?;
+        if is_reparse_or_symlink(&emeta) {
+            return None;
+        }
+        let lower = entry.file_name().to_string_lossy().to_ascii_lowercase();
+        if (lower.ends_with(".dll") || lower.ends_with(".exe")) && !allowed_bins.contains(&lower) {
+            return None;
+        }
+    }
+    Some(())
+}
+
 /// Atomically unpack, SHA-256 verify, and publish a Brotli-compressed native
 /// executable (`huiyu-h3.exe` or `huiyu-voxcpm2.exe`), recording the previous
 /// active revision for rollback.
@@ -1233,6 +1309,12 @@ pub fn install_runner_brotli(
         return Err(invalid_error("原生引擎二进制 PE 头或 SHA-256 校验未通过"));
     }
     staging.as_file_mut().sync_all()?;
+    // Never publish an unusable repair over a working active revision.
+    validate_runner_layout(&target_dir, executable, &variant.dlls)
+        .ok_or_else(|| invalid_error("原生引擎目录含未受信任的程序、动态库或链接，请检查后重试"))?;
+    let _dll_leases = variant.dlls.iter().map(|dll| {
+        pin_exact_cached(&target_dir.join(&dll.name), Some(dll.bytes), &dll.sha256, MAX_DLL_BYTES, cancel)
+    }).collect::<Result<Vec<_>>>()?;
     let fp = crate::fast_trust::Fingerprint::of(staging.as_file()).ok();
     let exe_path = target_dir.join(executable);
     if cancel.is_cancelled() {
@@ -1303,8 +1385,24 @@ pub fn resolve_runner(
 ) -> Option<ResolvedRunner> {
     let arch = architecture_for_capability(capability)?;
     let manifest = load_unified_manifest(app_root);
+    let mut runner = resolve_runner_files(models_root, manifest.as_ref(), engine, arch, cancel)?;
+    if let Some(shared) = resolve_shared_cuda(models_root, cancel) {
+        runner.leases.extend(shared.leases);
+        runner.cuda_dir = Some(shared.directory);
+    }
+    Some(runner)
+}
+
+// Setup and launch must agree on what is installed, including the executable
+// hash, pinned DLLs, explicit rollback and absence of untrusted sibling files.
+fn resolve_runner_files(
+    models_root: &Path,
+    manifest: Option<&UnifiedManifest>,
+    engine: RunnerEngine,
+    arch: &str,
+    cancel: &CancellationToken,
+) -> Option<ResolvedRunner> {
     let manifest_variant = manifest
-        .as_ref()
         .and_then(|m| m.variant(engine, arch).map(|v| (m.version.as_str(), v)));
 
     let engine_root = engine_runners_root(models_root, engine);
@@ -1346,29 +1444,7 @@ pub fn resolve_runner(
         _ => return None,
     };
 
-    let dir_meta = fs::symlink_metadata(&dir).ok()?;
-    if !dir_meta.is_dir() || is_reparse_or_symlink(&dir_meta) {
-        return None;
-    }
-    // Reject symlinks and unpinned DLLs/EXEs in the runner directory to prevent
-    // Windows DLL sideloading ahead of PATH and System32.
-    let mut allowed_bins: HashSet<String> = extra_dlls
-        .iter()
-        .map(|d| d.name.to_ascii_lowercase())
-        .collect();
-    allowed_bins.insert(engine.executable().to_ascii_lowercase());
-    for entry in fs::read_dir(&dir).ok()? {
-        let entry = entry.ok()?;
-        let emeta = fs::symlink_metadata(entry.path()).ok()?;
-        if is_reparse_or_symlink(&emeta) {
-            return None;
-        }
-        let lower = entry.file_name().to_string_lossy().to_ascii_lowercase();
-        if (lower.ends_with(".dll") || lower.ends_with(".exe")) && !allowed_bins.contains(&lower) {
-            return None;
-        }
-    }
-
+    validate_runner_layout(&dir, engine.executable(), extra_dlls)?;
     let executable = dir.join(engine.executable());
     let mut leases = Vec::with_capacity(4 + extra_dlls.len());
     let exe_lease = if expected_bytes.is_some() {
@@ -1386,21 +1462,7 @@ pub fn resolve_runner(
         );
     }
 
-    // Attach shared CUDA runtime leases (preferring _runners/cuda-runtime, falling back to legacy sd-cpp).
-    let cuda = resolve_shared_cuda(models_root, cancel);
-    let cuda_dir = if let Some(shared) = cuda {
-        leases.extend(shared.leases);
-        Some(shared.directory)
-    } else {
-        None
-    };
-
-    Some(ResolvedRunner {
-        directory: dir,
-        executable,
-        cuda_dir,
-        leases,
-    })
+    Some(ResolvedRunner { directory: dir, executable, cuda_dir: None, leases })
 }
 
 fn can_rollback_engine(engine_root: &Path, executable: &str, arch: &str) -> Option<String> {
@@ -1514,43 +1576,37 @@ pub fn inspect_status(
         let active_ptr = arch.and_then(|a| read_pointer(&engine_root.join(a).join("active.json")));
         let prev_ver = arch.and_then(|a| can_rollback_engine(&engine_root, engine.executable(), a));
 
-        let (installed, active_version, legacy_bin) = if let Some(a) = arch
-            && let Some(ptr) = &active_ptr
-            && variant_dir(&engine_root, a, &ptr.sha256)
-                .join(engine.executable())
-                .is_file()
-        {
-            (true, Some(ptr.version.clone()), false)
-        } else if engine == RunnerEngine::VoxCpm2
-            && crate::voxcpm::discover_legacy_binary(app_root, workspace).is_some()
-        {
-            (true, Some("legacy".to_owned()), true)
+        let managed = arch.and_then(|a| {
+            resolve_runner_files(&models_root, unified.as_ref(), engine, a, &cancel)
+        });
+        let legacy_bin = engine == RunnerEngine::VoxCpm2 && managed.is_none()
+            && (crate::voxcpm::discover_legacy_binary(app_root, workspace).is_some()
+                || local_voice_runner(app_root, &cancel).is_some());
+        let installed = managed.is_some() || legacy_bin;
+        let active_version = if legacy_bin {
+            Some("legacy")
         } else {
-            (false, None, false)
+            managed.as_ref().and_then(|found| {
+                active_ptr.as_ref()
+                    .filter(|p| found.directory.ends_with(&p.sha256))
+                    .map(|p| p.version.as_str())
+                    .or_else(|| variant.map(|(version, _)| version))
+            })
         };
-
-        let outdated = match (&active_ptr, variant) {
-            (Some(ptr), Some((_, v))) => ptr.sha256 != v.sha256,
-            (None, Some(_)) => legacy_bin,
-            _ => false,
-        };
+        let outdated = variant.is_some_and(|(_, v)| {
+            installed && managed.as_ref().is_none_or(|found| !found.directory.ends_with(&v.sha256))
+        });
         let manifest_available = variant.is_some();
         let supported = cfg!(all(windows, target_arch = "x86_64")) && arch.is_some() && cuda_supported;
-        let engine_download = match variant {
-            Some((_, v)) if !installed || outdated => v.archive_bytes,
-            _ => 0,
-        };
-        let total_download = if manifest_available && (!installed || outdated) {
-            engine_download.saturating_add(if cuda_installed { 0 } else { cuda_download_bytes })
-        } else {
-            0
-        };
-        let total_required = match variant {
-            Some((_, v)) if !installed || outdated => v
-                .bytes
-                .saturating_add(v.archive_bytes)
-                .saturating_add(if cuda_installed { 0 } else { cuda_required_bytes }),
-            _ => 0,
+        let (total_download, total_required) = match variant {
+            Some((version, v)) if !installed || outdated => {
+                let bundled = engine == RunnerEngine::VoxCpm2
+                    && bundled_voice_archive(app_root, version, v).is_some();
+                let download = if bundled { 0 } else { v.archive_bytes };
+                (download.saturating_add(cuda_download_bytes),
+                    v.bytes.saturating_add(download).saturating_add(cuda_required_bytes))
+            }
+            _ => (0, 0),
         };
 
         json!({
@@ -1730,6 +1786,57 @@ mod tests {
         let bad_dll = doc.to_string().replace("cublas64_12.dll", "..\\evil.dll");
         assert!(parse_unified_manifest(bad_dll.as_bytes()).is_none());
 
+        let mut local = doc.clone();
+        local["localVox"] = json!({"name":"../huiyu-voxcpm2.exe","bytes":100,"sha256":h});
+        assert!(parse_unified_manifest(local.to_string().as_bytes()).is_none());
+        let temp = tempfile::tempdir().unwrap();
+        let install = temp.path();
+        let app = install.join("Resources");
+        let native = install.join("Tools/voice/native");
+        let archives = install.join("Tools/voice/runners");
+        let extensions = install.join("Extensions");
+        for path in [&app, &native, &archives, &extensions, &install.join("Engine")] {
+            fs::create_dir_all(path).unwrap();
+        }
+        fs::write(install.join("Engine/huiyu-runtime.exe"), b"MZ-runtime").unwrap();
+        let bin = native.join("huiyu-voxcpm2.exe");
+        let bytes = b"MZ-local-voice";
+        fs::write(&bin, bytes).unwrap();
+        let cancel = CancellationToken::new();
+        assert!(local_voice_runner(&app, &cancel).is_none());
+        local["localVox"] = json!({"name":"huiyu-voxcpm2.exe","bytes":bytes.len(),"sha256":sha_hex(bytes)});
+        let engine = RunnerEngine::VoxCpm2;
+        let (archive, variant) = pack_brotli(&archives, &engine.archive_filename("sm89", "1.4.0"), bytes);
+        local["engines"]["voxcpm2"]["variants"] = json!([variant]);
+        fs::write(extensions.join(UNIFIED_MANIFEST), local.to_string()).unwrap();
+        assert_eq!(local_voice_runner(&app, &cancel).unwrap().executable, bin);
+        fs::write(native.join("side.dll"), b"MZ-dll").unwrap();
+        assert!(local_voice_runner(&app, &cancel).is_none());
+        fs::remove_file(native.join("side.dll")).unwrap();
+        fs::write(&bin, b"MZ-tamper-vox!").unwrap();
+        assert!(local_voice_runner(&app, &cancel).is_none());
+        assert_eq!(bundled_voice_archive(&app, "1.4.0", &variant), Some(archive.clone()));
+        let workspace = install.join("user-ai");
+        let root = engine_runners_root(&workspace.join("inference/models"), engine);
+        let hardware = json!({"devices":[{"computeCapability":"8.9"}]});
+        let inspect = || {
+            let status = inspect_status(&workspace, &app, &hardware, &json!({})).unwrap();
+            let voice = status["runners"].as_array().unwrap().iter().find(|v| v["id"] == "voxcpm2").unwrap();
+            if voice["installed"] == false {
+                assert_eq!(voice["downloadBytes"], status["cudaRuntime"]["downloadBytes"]);
+            }
+            voice["installed"].as_bool().unwrap()
+        };
+        assert!(!inspect());
+        let repair = || install_runner_brotli(&root, engine.executable(), "1.4.0", &variant, &archive, &cancel);
+        let runner = repair().unwrap();
+        assert!(inspect());
+        fs::write(&runner, b"MZ-tamper-vox!").unwrap();
+        assert!(!inspect());
+        repair().unwrap();
+        assert_eq!(fs::read(runner).unwrap(), bytes);
+        assert!(inspect());
+
         let mut extra_field = doc.clone();
         extra_field["unexpected"] = json!(true);
         assert!(parse_unified_manifest(extra_field.to_string().as_bytes()).is_none());
@@ -1902,6 +2009,12 @@ mod tests {
         // Verification failure: non-PE payload rejected even with matching digest.
         let (bad_pe, bad_pe_var) = pack_brotli(temp.path(), "badpe.br", b"NOT-MZ-PAYLOAD");
         assert!(install_runner_brotli(&engine_root, VOXCPM_EXECUTABLE, "1.4.1", &bad_pe_var, &bad_pe, &cancel).is_err());
+
+        let rogue = variant_dir(&engine_root, "sm89", &v2.sha256).join("untrusted.dll");
+        fs::write(&rogue, b"MZ-extra").unwrap();
+        assert!(install_runner_brotli(&engine_root, VOXCPM_EXECUTABLE, "1.4.1", &v2, &a2, &cancel).is_err());
+        assert_eq!(read_pointer(&engine_root.join("sm89/active.json")).unwrap().sha256, v1.sha256);
+        fs::remove_file(rogue).unwrap();
 
         // Upgrade to v2 and verify rollback restores v1.
         let exe2 = install_runner_brotli(&engine_root, VOXCPM_EXECUTABLE, "1.4.1", &v2, &a2, &cancel).unwrap();

@@ -51,6 +51,8 @@ export interface VideoJob {
   unknown: boolean
   /** Recovery requires checking the original task rather than fresh generation. */
   needsReview?: boolean
+  /** Runtime receipt: removed from the inbox, not a missing provider response. */
+  resultDiscarded?: boolean
   /** 预估总时长（秒）；0 表示尚无实测估算。 */
   estimatedSeconds: number
   /** 已运行秒数，仅用于展示耗时。 */
@@ -197,6 +199,8 @@ export interface VideoBatch {
   upstreamSettled: boolean
   unknown: boolean
   needsReview?: boolean
+  /** Runtime receipt: removed from the inbox, not a missing provider response. */
+  resultDiscarded?: boolean
   id: string
   status: VideoBatchStatus
   modelId: string

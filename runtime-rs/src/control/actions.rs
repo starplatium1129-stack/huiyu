@@ -163,7 +163,7 @@ impl ControlService {
         if kind == ServiceKind::Voice {
             let engine = settings["ttsEngine"].as_str().unwrap_or("system");
             if matches!(engine, "off" | "system" | "openai-tts")
-                || (!start && !self.voice_script().is_file())
+                || (!start && engine == "gpt-sovits" && !self.voice_script().is_file())
             {
                 if !op["kind"]
                     .as_str()
@@ -189,10 +189,9 @@ impl ControlService {
             }
             return Ok(());
         }
-        if kind == ServiceKind::Voice
-            && self.voice.voxcpm_selected()
-            && (start && self.voice.voxcpm_files_present() || !start && self.voice.voxcpm_ready())
-        {
+        // No Python fallback: do not let the compatibility PowerShell stub
+        // acknowledge a missing native worker as a successful start.
+        if kind == ServiceKind::Voice && self.voice.voxcpm_selected() {
             if start {
                 self.voice.start_voxcpm().await?;
             } else {
@@ -232,11 +231,7 @@ impl ControlService {
         let result = if kind == ServiceKind::Comfy {
             self.run_comfy(start).await
         } else {
-            let seconds = match (start, settings["ttsEngine"].as_str()) {
-                (true, Some("voxcpm2")) => 390,
-                (true, _) => 120,
-                (false, _) => 30,
-            };
+            let seconds = if start { 120 } else { 30 };
             self.run_script(self.voice_script(), self.voice_args(start, &settings), seconds)
                 .await
         };
@@ -432,10 +427,15 @@ impl ControlService {
                             service.release_comfy_models().await?;
                             service.stage(&op, 1);
                             service.log("当前语音模式无需启动本地语音服务");
-                        } else if service.voice.native_selected() {
+                        } else if service.voice.native_selected()
+                            || (engine == "voxcpm2" && service.voice.voxcpm_files_present())
+                        {
+                            // Both native workers take their own drawing permit in
+                            // native_voice_handoff. Holding a chat permit here would
+                            // block the same request on GPUs without coexistence.
                             service.stop_comfy_for_native().await?;
                             service.stage(&op, 1);
-                            if service.voice.native_files_present() {
+                            if engine == "voxcpm2" || service.voice.native_files_present() {
                                 if let Err(error) = service.service_action(ServiceKind::Voice, true, &op).await {
                                     service.log(&format!("未启用本机语音（{}），仍可进入聊天", error.message));
                                 }
@@ -443,27 +443,17 @@ impl ControlService {
                                 service.log("尚未导入本地 GPT-SoVITS 环境或声线配置，仍可进入聊天并在「语音配置」切换系统朗读");
                             }
                         } else {
-                            let keep_drawing = engine == "voxcpm2"
-                                && service.can_coexist_voice_with_sd_cpp(
-                                    service.voice.voxcpm_coexist_kind(),
-                                    service.voice.voxcpm_ready(),
-                                );
-                            let _handoff = if keep_drawing {
-                                None
-                            } else {
-                                service.native_chat_handoff().await?
-                            };
+                            let _handoff = service.native_chat_handoff().await?;
                             service.release_comfy_models().await?;
                             service.stage(&op, 1);
-                            let dir = if engine == "voxcpm2" { "VoxCPM" } else { "GPT-SoVITS" };
-                            if service.voice_script().is_file()
-                                && service.config.ai_workspace_root.join(dir).is_dir()
+                            if engine == "gpt-sovits" && service.voice_script().is_file()
+                                && service.config.ai_workspace_root.join("GPT-SoVITS").is_dir()
                             {
                                 if let Err(error) = service.service_action(ServiceKind::Voice, true, &op).await {
                                     service.log(&format!("本地语音未启动（{}），仍可进入聊天", error.message));
                                 }
                             } else {
-                                service.log("尚未安装本地语音环境，已跳过本地语音启动；可在控制室「语音配置」改用系统朗读或云端接口");
+                                service.log("尚未备齐本地语音组件，仍可进入聊天。请到控制室「语音与朗读」检查或修复。");
                             }
                         }
                         service.stage(&op, 2);
