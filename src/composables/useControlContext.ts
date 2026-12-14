@@ -24,38 +24,53 @@ function useControlActions(
   let importedVoiceIdentity: string | null = null
   const readingVoices = ref(false)
   const shareAction = ref<'start' | 'stop' | null>(null)
-  const cancellingOperation = ref('')
+  // Polling can replace the displayed task before its action settles. An
+  // older reply must not unlock the next task or report an error against it.
+  const operationId = computed(() => {
+    const id = status.operation.value?.id
+    return typeof id === 'string' && id.trim() ? id : ''
+  })
+  const cancellingOperations = ref(new Set<string>())
+  const dismissingOperations = ref(new Set<string>())
   const cancellationRequested = ref('')
-  const dismissingOperation = ref('')
   const canCancelOperation = computed(() => {
     const op = status.operation.value
-    return op?.status === 'running' && op.cancelAllowed !== false
+    return !!operationId.value && op?.status === 'running' && op.cancelAllowed !== false
       && ['comfy-start', 'llama-start', 'prepare-environment'].includes(op.kind)
   })
-  const operationCancelling = computed(() => !!status.operation.value?.id
-    && [cancellingOperation.value, cancellationRequested.value].includes(status.operation.value.id))
-  const operationDismissing = computed(() => !!status.operation.value?.id
-    && dismissingOperation.value === status.operation.value.id)
+  const operationCancelling = computed(() => !!operationId.value
+    && (cancellingOperations.value.has(operationId.value) || cancellationRequested.value === operationId.value))
+  const operationDismissing = computed(() => dismissingOperations.value.has(operationId.value))
   async function cancelOperation() {
-    const op = status.operation.value
-    if (!op || !canCancelOperation.value || operationCancelling.value) return
-    cancellingOperation.value = op.id
+    const id = operationId.value
+    if (!id || !canCancelOperation.value || operationCancelling.value) return
+    cancellingOperations.value.add(id)
+    const stillRunning = () => operationId.value === id && status.operation.value?.status === 'running'
     try {
-      await localSetupApi.cancelEnvironment(op.id)
-      cancellationRequested.value = op.id
+      await localSetupApi.cancelEnvironment(id)
+      if (!stillRunning()) return
+      cancellationRequested.value = id
       showToast('正在取消，已下载文件保留')
-    } catch (cause) { showToast(errorMessage(cause, '取消未确认，请重试'), true) }
-    finally { cancellingOperation.value = ''; await status.pollStatus(true) }
+    } catch (cause) {
+      if (stillRunning()) showToast(errorMessage(cause, '取消未确认，请重试'), true)
+    } finally {
+      cancellingOperations.value.delete(id)
+      if (operationId.value === id) await status.pollStatus(true)
+    }
   }
   async function dismissOperation() {
-    const op = status.operation.value
-    if (!op || op.status === 'running' || operationDismissing.value) return
-    dismissingOperation.value = op.id
+    const id = operationId.value
+    if (!id || status.operation.value?.status === 'running' || operationDismissing.value) return
+    dismissingOperations.value.add(id)
     try {
-      await controlApi.dismissOperation(op.id)
-      if (status.operation.value?.id === op.id) status.operation.value = null
-    } catch (cause) { showToast(errorMessage(cause, '关闭记录失败，请重试'), true) }
-    finally { dismissingOperation.value = ''; await status.pollStatus(true) }
+      await controlApi.dismissOperation(id)
+      if (operationId.value === id) status.operation.value = null
+    } catch (cause) {
+      if (operationId.value === id) showToast(errorMessage(cause, '关闭记录失败，请重试'), true)
+    } finally {
+      dismissingOperations.value.delete(id)
+      if (!status.operation.value || operationId.value === id) await status.pollStatus(true)
+    }
   }
 
   function errorMessage(error: unknown, fallback: string): string {
@@ -244,9 +259,10 @@ function useControlActions(
     showToast((action === 'start' ? '正在启动' : action === 'stop' ? '正在停止' : '正在处理') + '…')
     try {
       const data = await controlApi.serviceAction(service, action)
-      if (data.operation) status.operation.value = data.operation
-      showToast(data.message || '已提交')
-      status.pollStatus(true); status.pollLogs(true)
+      const admitted = status.applyOperationAdmission(data.operation)
+      if (admitted) showToast(data.message || '已提交')
+      void status.pollStatus(true)
+      if (admitted) void status.pollLogs(true)
     } catch (e) { checkServiceSubmission(e, '操作失败') }
     finally { status.operationSubmitting.value = false }
   }
@@ -257,10 +273,13 @@ function useControlActions(
     showToast(mode === 'draw' ? '切换到绘图优先…' : '切换到聊天优先…')
     try {
       const data = await controlApi.switchMode(mode)
-      if (data.operation) status.operation.value = data.operation
-      status.modeBusy.value = true
-      showToast(data.message || '模式切换已开始')
-      status.pollStatus(true); status.pollLogs(true)
+      const admitted = status.applyOperationAdmission(data.operation)
+      if (admitted) {
+        status.modeBusy.value = !data.operation || data.operation.status === 'running'
+        showToast(data.message || '模式切换已开始')
+      }
+      void status.pollStatus(true)
+      if (admitted) void status.pollLogs(true)
     } catch (e) { checkServiceSubmission(e, '模式切换失败') }
     finally { status.operationSubmitting.value = false }
   }
@@ -337,7 +356,7 @@ function useControlActions(
   return {
     errorMessage, saveConfig, savingConfig, configSaved, configIssue, configNotice, saveAutoStartVoice, readExistingVoices, readingVoices, shareAction,
     serviceAction, switchMode, doStart, doStop, exportDiag, exportingDiag,
-    buildWeb, buildingWeb, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation,
+    buildWeb, buildingWeb, operationId, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation,
   }
 }
 

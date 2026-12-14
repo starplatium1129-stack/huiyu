@@ -152,10 +152,24 @@ export function useControlStatus({ showToast }: StatusHooks) {
   let shareRequest: AbortController | null = null
   let shareVisible = false
 
-  watch(operationSubmitting, submitting => { if (submitting) statusRevision++ }, { flush: 'sync' })
-
-  // A log read begun before dismiss must not resurrect the dismissed card.
-  watch(operation, (next, previous) => { if (!next && previous) statusRevision++ }, { flush: 'sync' })
+  // The POST returns the initial snapshot. While it is in flight a status
+  // read may already have shown the result, even one the user then dismissed.
+  let observedDuringSubmit: ControlOperationView | null = null
+  watch(operationSubmitting, submitting => {
+    observedDuringSubmit = null
+    if (submitting) statusRevision++
+  }, { flush: 'sync' })
+  watch(operation, (next, previous) => {
+    if (operationSubmitting.value && next?.id && next.id !== previous?.id) observedDuringSubmit = next
+    // A log read begun before dismiss must not resurrect the dismissed card.
+    if (!next && previous) statusRevision++
+  }, { flush: 'sync' })
+  function applyOperationAdmission(next: ControlOperationView | null | undefined) {
+    const observed = observedDuringSubmit
+    if (observed && (!next || observed.id === next.id || observed.startedAt >= next.startedAt)) return false
+    if (next) operation.value = next
+    return true
+  }
 
   // Refresh is read-only. A running operation may itself need a reconnect.
   const canRecheckStatus = computed(() => !serviceChecking.value && !operationSubmitting.value)
@@ -573,7 +587,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
 
   return {
     tunnelActive, comfyOnline, ttsOnline, ollamaOnline, llamaOnline,llamaManaged,llamaLabel,comfyManaged, ollamaModels, ollamaVram, selfHealing,
-    modeBusy, operation, operationSubmitting, serviceChecking, statusLoaded, statusError, scripts,
+    modeBusy, operation, operationSubmitting, applyOperationAdmission, serviceChecking, statusLoaded, statusError, scripts,
     sdHost, comfyHost, ttsHost, ttsEngine, ttsApi, activeVoiceEngine, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt, voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice,
     pendingAutoStartVoice, autoStartVoiceIssue, canSaveAutoStartVoice,
     tunnelStatus, tunnelManaged, shareLink, shareLinkFailed, clearShareLink, localLink, uptime, actionBusy, webBuild,

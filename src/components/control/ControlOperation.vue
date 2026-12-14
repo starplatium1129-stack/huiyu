@@ -1,5 +1,5 @@
 <template>
-  <div v-if="operation && showOperation" class="panel-card operation-panel" :class="opDisconnected ? 'disconnected' : operation.cancelled ? 'cancelled' : operation.status">
+  <div v-if="operation && showOperation" :key="operationId" class="panel-card operation-panel" :class="opDisconnected ? 'disconnected' : operation.cancelled ? 'cancelled' : operation.status">
     <details v-if="operation.status === 'completed' && !opDisconnected" class="operation-history">
       <StudioDisclosureSummary><span>上次操作 · {{ transfer ? setupOperationLabels[transfer.kind] : operationTitle }}</span><span class="op-state">已完成</span></StudioDisclosureSummary>
       <div class="operation-detail" data-disclosure-content>
@@ -25,11 +25,12 @@
           class="btn btn-ghost btn-sm" :to="{ query: route.query, hash: failedService }">检查服务</RouterLink>
         <RouterLink v-if="failedService && activeSection !== 'control-logs'"
           class="btn btn-ghost btn-sm" :to="{ query: route.query, hash: '#control-logs' }">查看日志</RouterLink>
-        <button v-if="operation.status !== 'running' && !opDisconnected" class="btn btn-quiet btn-sm" type="button" :disabled="operationDismissing" @click="dismissOperation">
+        <button v-if="operationId && operation.status !== 'running' && !opDisconnected" class="btn btn-quiet btn-sm" type="button" :disabled="operationDismissing" @click="dismissOperation">
           {{ operationDismissing ? '关闭中…' : '关闭' }}
         </button>
       </div>
     </div>
+    <p v-if="!operationId" class="operation-msg" role="status">没有读到操作编号，暂不能取消或关闭。请在「服务与连接」重新检测。</p>
     <ActionReceiptCard v-if="operation.status === 'running' && operation.stages?.length && !opDisconnected"
       :receipt="{ phase: 'running', title: operationTitle || '操作', progress: opProgress }">
       <template #presentation="{ progress }">
@@ -87,7 +88,7 @@ import { useControlContext } from '@/composables/useControlContext'
 const props = defineProps<{ activeSection: string }>()
 const route = useRoute()
 const { status, actions } = useControlContext()
-const { canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation } = actions
+const { operationId, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation } = actions
 const { operation, opDisconnected, opStatusLabel, opCompletedStages, opProgress } = status
 const staleVoiceFailure = computed(() => {
   const op = operation.value
