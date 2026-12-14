@@ -204,13 +204,107 @@ fn png(output: Output) -> Result<Vec<u8>> {
     )
 }
 
+/// Fits comfortably inside the 2 MiB WebView2 SHM preview slot (450k px * 4 B ~= 1.72 MiB).
+const MAX_FINAL_PREVIEW_PIXELS: u64 = 450_000;
+
+fn build_final_preview_rgba(rgb: &[u8], w: u32, h: u32) -> Option<(u32, u32, Vec<u8>)> {
+    if w == 0 || h == 0 {
+        return None;
+    }
+    let expected = (w as usize).checked_mul(h as usize)?.checked_mul(3)?;
+    if rgb.len() != expected {
+        return None;
+    }
+    let total_px = u64::from(w).checked_mul(u64::from(h))?;
+    if total_px <= MAX_FINAL_PREVIEW_PIXELS {
+        let mut rgba = Vec::with_capacity((total_px as usize) * 4);
+        for px in rgb.chunks_exact(3) {
+            rgba.extend_from_slice(&[px[0], px[1], px[2], 255]);
+        }
+        return Some((w, h, rgba));
+    }
+    let scale = (MAX_FINAL_PREVIEW_PIXELS as f64 / total_px as f64).sqrt();
+    let dst_w = ((f64::from(w) * scale).floor() as u32).clamp(1, w);
+    let dst_h = ((f64::from(h) * scale).floor() as u32).clamp(1, h);
+    let dst_px = (dst_w as usize).checked_mul(dst_h as usize)?;
+    if u64::try_from(dst_px).ok()? > MAX_FINAL_PREVIEW_PIXELS {
+        return None;
+    }
+    let x_ratio = w as f32 / dst_w as f32;
+    let y_ratio = h as f32 / dst_h as f32;
+    let span = |index: u32, ratio: f32, limit: u32| {
+        let edge = index as f32 * ratio;
+        let first = (edge.ceil() as u32).min(limit - 1);
+        let last = ((edge + ratio).ceil() as u32).clamp(first + 1, limit);
+        (first as usize, last as usize)
+    };
+    let cols: Vec<(usize, usize)> = (0..dst_w).map(|x| span(x, x_ratio, w)).collect();
+    let stride = w as usize * 3;
+    let mut rgba = vec![255u8; dst_px * 4];
+    for (y, row) in rgba.chunks_exact_mut(dst_w as usize * 4).enumerate() {
+        let (start, end) = span(y as u32, y_ratio, h);
+        let rows = &rgb[start * stride..end * stride];
+        for ((left, right), pixel) in cols.iter().copied().zip(row.chunks_exact_mut(4)) {
+            let mut sum = [0u32; 3];
+            for source in rows.chunks_exact(stride) {
+                for p in source[left * 3..right * 3].chunks_exact(3) {
+                    sum[0] += u32::from(p[0]);
+                    sum[1] += u32::from(p[1]);
+                    sum[2] += u32::from(p[2]);
+                }
+            }
+            let count = ((right - left) * (end - start)) as u32;
+            pixel[0] = ((sum[0] + count / 2) / count) as u8;
+            pixel[1] = ((sum[1] + count / 2) / count) as u8;
+            pixel[2] = ((sum[2] + count / 2) / count) as u8;
+            pixel[3] = 255;
+        }
+    }
+    Some((dst_w, dst_h, rgba))
+}
+
+fn publish_final_preview_sync(job: &Arc<Job>, rgb: &[u8], w: u32, h: u32) -> u64 {
+    let started = Instant::now();
+    let Some((pw, ph, rgba)) = build_final_preview_rgba(rgb, w, h) else {
+        return 0;
+    };
+    let Ok(handle) = tokio::runtime::Handle::try_current() else {
+        return 0;
+    };
+    let version = uuid::Uuid::new_v4().simple().to_string();
+    let preview = crate::generation::SamplerPreview::Rgba {
+        version,
+        width: pw,
+        height: ph,
+        bytes: rgba.into(),
+        final_frame: true,
+    };
+    handle.block_on(async {
+        {
+            let mut state = job.state.lock().await;
+            if state.status == "running" {
+                state.preview = Some(preview);
+                state.progress = Some(1.0);
+            } else {
+                return;
+            }
+        }
+        job.bump_events();
+        if let Some(hooks) = &job.hooks {
+            hooks.progress_changed();
+        }
+    });
+    started.elapsed().as_millis() as u64
+}
+
 fn finish_and_encode(
+    job: Option<&Arc<Job>>,
     frame: FinalFrame,
     composite: Option<&Composite>,
     sharpening: f32,
     check_moss: bool,
     cancel: &CancellationToken,
-) -> Result<(Vec<u8>, u64, u64)> {
+) -> Result<(Vec<u8>, u64, u64, u64)> {
     let post_started = Instant::now();
     let (w, h) = frame.dimensions();
     let pixels = frame.pixels()?;
@@ -236,8 +330,15 @@ fn finish_and_encode(
         None
     };
     let postprocess_ms = post_started.elapsed().as_millis() as u64;
-    let encode_started = Instant::now();
     let encode_slice = processed.as_deref().unwrap_or(pixels);
+    // Push the sharp post-VAE RGBA frame into the live preview channel BEFORE
+    // lossless PNG encoding begins so the desktop canvas settles immediately.
+    let final_preview_ms = if !cancel.is_cancelled() {
+        job.map_or(0, |target| publish_final_preview_sync(target, encode_slice, w, h))
+    } else {
+        0
+    };
+    let encode_started = Instant::now();
     let bytes = encode_parallel_png(
         encode_slice,
         w,
@@ -246,7 +347,7 @@ fn finish_and_encode(
         Some(frame.recipe()),
     )?;
     let png_encode_ms = encode_started.elapsed().as_millis() as u64;
-    Ok((bytes, postprocess_ms, png_encode_ms))
+    Ok((bytes, postprocess_ms, final_preview_ms, png_encode_ms))
 }
 
 type PassResult = (Option<Value>, f32, Option<(Vec<u8>, &'static str)>);
@@ -374,11 +475,12 @@ pub(in super::super) async fn execute(
     };
     set_stage(job, "saving").await;
     let token = cancel.clone();
-    let (bytes, postprocess_ms, png_encode_ms) = tokio::task::spawn_blocking(move || {
+    let preview_job = Arc::clone(job);
+    let (bytes, postprocess_ms, final_preview_ms, png_encode_ms) = tokio::task::spawn_blocking(move || {
         if token.is_cancelled() {
             return Err(closed());
         }
-        finish_and_encode(result, composite.as_deref(), sharpening, check_moss, &token)
+        finish_and_encode(Some(&preview_job), result, composite.as_deref(), sharpening, check_moss, &token)
     })
     .await
     .map_err(|_| protocol_error())??;
@@ -389,6 +491,7 @@ pub(in super::super) async fn execute(
         let mut state = job.state.lock().await;
         let meta = Arc::make_mut(&mut state.metadata);
         meta["postStepTiming"]["postprocessMs"] = serde_json::json!(postprocess_ms);
+        meta["postStepTiming"]["finalPreviewMs"] = serde_json::json!(final_preview_ms);
         meta["postStepTiming"]["pngEncodeMs"] = serde_json::json!(png_encode_ms);
         meta["postStepTiming"]["pngBytes"] = serde_json::json!(bytes.len());
     }

@@ -38,7 +38,7 @@ use windows_sys::Win32::System::Pipes::GetNamedPipeClientProcessId;
 
 pub(super) use pipeline::{execute, execute_single_ref};
 const MAX_CONTROL: usize = 4 * 1024 * 1024;
-const MAX_PREVIEW: usize = 512 * 1024;
+const MAX_PREVIEW: usize = 1024 * 1024;
 const MAX_REF_IMAGES: usize = 8;
 const SHM_SMALL_CAPACITY: usize = 64 * 1024 * 1024;
 const SHM_SHRINK_STREAK: u8 = 3;
@@ -270,6 +270,10 @@ enum Event {
         step: u64,
         total: u64,
         preview: usize,
+        #[serde(default)]
+        width: u32,
+        #[serde(default)]
+        height: u32,
     },
     Decoding,
     VideoMemory(super::dxgi::Budget),
@@ -532,18 +536,32 @@ impl Client {
                         step,
                         total,
                         preview,
+                        width,
+                        height,
                     } if preview <= MAX_PREVIEW => {
                         if first_step_ms.is_none() && step >= 1 {
                             first_step_ms = Some(pass_started.elapsed().as_millis() as u64);
                         }
-                        let mut jpeg = vec![0; preview];
-                        pipe.read_exact(&mut jpeg).await?;
+                        let mut bytes = vec![0; preview];
+                        pipe.read_exact(&mut bytes).await?;
                         if let Some(job) = job {
-                            let frame = (!jpeg.is_empty()).then(|| {
+                            let frame = (!bytes.is_empty()).then(|| {
                                 preview_frames_sent += 1;
-                                crate::generation::SamplerPreview::Jpeg(
-                                    uuid::Uuid::new_v4().simple().to_string(), jpeg.into(),
-                                )
+                                let version = uuid::Uuid::new_v4().simple().to_string();
+                                let rgba_len = (width as usize)
+                                    .checked_mul(height as usize)
+                                    .and_then(|px| px.checked_mul(4));
+                                if width > 0 && height > 0 && rgba_len == Some(bytes.len()) {
+                                    crate::generation::SamplerPreview::Rgba {
+                                        version,
+                                        width,
+                                        height,
+                                        bytes: bytes.into(),
+                                        final_frame: false,
+                                    }
+                                } else {
+                                    crate::generation::SamplerPreview::Jpeg(version, bytes.into())
+                                }
                             });
                             set_progress(job, step, total, frame).await;
                         }

@@ -5,7 +5,8 @@
     :class="{
       'is-animated': animate,
       'is-standby': !hasFrame,
-      'is-decoding': isDecoding,
+      'is-decoding': isDecoding && !isHandingOver,
+      'is-handover': isHandingOver,
       'is-webgpu': rendererBackend === 'webgpu',
     }"
     :style="stageStyle"
@@ -102,6 +103,8 @@ const hasFrame = computed(() => Boolean(props.src))
 const useCanvas = computed(() => !props.src || isShmPreviewToken(props.src) || !urlCanvasFailed.value)
 const rendererBackend = ref<'webgpu' | 'canvas2d' | 'uninitialized'>('uninitialized')
 const frameAspect = ref<number | null>(null)
+const liveDominantColor = ref<string | null>(null)
+const isHandingOver = ref(false)
 
 const prevImgSrc = ref('')
 const currImgSrc = ref(props.src)
@@ -187,6 +190,7 @@ const stageStyle = computed(() => ({
   '--preview-clarity': String(clarity.value),
   '--preview-progress': String(effectiveProgress.value),
   '--preview-sketch': String(props.animate ? sketchWeight.value : 0),
+  ...(liveDominantColor.value ? { '--preview-live-accent': liveDominantColor.value } : {}),
 }))
 
 const progressBarStyle = computed(() => {
@@ -293,6 +297,8 @@ function releaseRenderer(): void {
   epoch += 1
   pendingSource = ''
   hadRenderedFrame = false
+  liveDominantColor.value = null
+  isHandingOver.value = false
   renderer?.dispose()
   renderer = null
   rendererBackend.value = 'uninitialized'
@@ -307,6 +313,9 @@ function ensureRenderer(): SamplerPreviewRenderer | null {
       getAmbientCanvas: () => ambientCanvasEl.value,
       onDimensions(width, height) {
         if (width > 0 && height > 0) frameAspect.value = width / height
+      },
+      onDominantColor(cssRgb) {
+        liveDominantColor.value = cssRgb
       },
     })
     pushEffectState(renderer)
@@ -331,7 +340,10 @@ async function drainRenderQueue(): Promise<void> {
           if (currentEpoch !== epoch) return false
           return activeRenderer.renderShmFrame(payload, header)
         })
-        if (rendered) hadRenderedFrame = true
+        if (rendered.ok && rendered.value) {
+          hadRenderedFrame = true
+          if (activeRenderer.hasFinalFrame) isHandingOver.value = true
+        }
       } else {
         const rendered = await activeRenderer.renderImageUrl(source)
         if (rendered) {
@@ -375,6 +387,8 @@ async function syncStandbySurface(reset: boolean): Promise<void> {
   if (reset) {
     hadRenderedFrame = false
     frameAspect.value = null
+    liveDominantColor.value = null
+    isHandingOver.value = false
     await activeRenderer.resetStandby(effectiveAspect.value)
   } else {
     await activeRenderer.renderStandby(effectiveAspect.value)
@@ -392,6 +406,7 @@ watch(
       return
     }
     if (!src) {
+      if (isHandingOver.value) return
       void syncStandbySurface(hadRenderedFrame)
       return
     }
@@ -400,6 +415,15 @@ watch(
   },
   { flush: 'post', immediate: true },
 )
+
+async function handoverFinalImage(source: HTMLImageElement): Promise<boolean> {
+  const activeRenderer = renderer
+  if (!activeRenderer || !useCanvas.value || !props.animate) return false
+  isHandingOver.value = true
+  return activeRenderer.handoverFinalImage(source)
+}
+
+defineExpose({ handoverFinalImage })
 
 onDeactivated(releaseRenderer)
 onBeforeUnmount(releaseRenderer)

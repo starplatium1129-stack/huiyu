@@ -180,23 +180,75 @@ struct Lost {
     owner: String,
     family: Option<String>,
 }
+pub struct PreviewPayload {
+    pub content_type: &'static str,
+    pub bytes: axum::body::Bytes,
+    pub width: u32,
+    pub height: u32,
+    pub final_frame: bool,
+}
+
 enum SamplerPreview {
     Inline(String),
     Jpeg(String, axum::body::Bytes),
+    Rgba {
+        version: String,
+        width: u32,
+        height: u32,
+        bytes: axum::body::Bytes,
+        final_frame: bool,
+    },
 }
 
 pub enum PreviewMode<'a> {
     Inline,
     Version,
-    Frame(&'a str, &'a mut Option<axum::body::Bytes>),
+    Frame {
+        version: &'a str,
+        prefer_rgba: bool,
+        out: &'a mut Option<PreviewPayload>,
+    },
 }
 
-pub fn preview_response(frame: Option<axum::body::Bytes>) -> axum::response::Response {
-    use axum::response::IntoResponse;
-    match frame {
-        Some(bytes) => ([("content-type", "image/jpeg"), ("cache-control", "no-store"), ("x-content-type-options", "nosniff")], bytes).into_response(),
-        None => axum::http::StatusCode::NOT_FOUND.into_response(),
+pub fn preview_response(frame: Option<PreviewPayload>) -> axum::response::Response {
+    use axum::{
+        http::{HeaderMap, HeaderName, HeaderValue, StatusCode},
+        response::IntoResponse,
+    };
+    let Some(frame) = frame else {
+        return StatusCode::NOT_FOUND.into_response();
+    };
+    let mut headers = HeaderMap::new();
+    headers.insert(
+        axum::http::header::CONTENT_TYPE,
+        HeaderValue::from_static(frame.content_type),
+    );
+    headers.insert(
+        axum::http::header::CACHE_CONTROL,
+        HeaderValue::from_static("no-store"),
+    );
+    headers.insert(
+        HeaderName::from_static("x-content-type-options"),
+        HeaderValue::from_static("nosniff"),
+    );
+    if frame.content_type == "application/vnd.huiyu.rgba8" && frame.width > 0 && frame.height > 0 {
+        if let Ok(v) = HeaderValue::from_str(&frame.width.to_string()) {
+            headers.insert(HeaderName::from_static("x-preview-width"), v);
+        }
+        if let Ok(v) = HeaderValue::from_str(&frame.height.to_string()) {
+            headers.insert(HeaderName::from_static("x-preview-height"), v);
+        }
+        if let Ok(v) = HeaderValue::from_str(&frame.width.saturating_mul(4).to_string()) {
+            headers.insert(HeaderName::from_static("x-preview-stride"), v);
+        }
     }
+    if frame.final_frame {
+        headers.insert(
+            HeaderName::from_static("x-preview-final"),
+            HeaderValue::from_static("1"),
+        );
+    }
+    (headers, frame.bytes).into_response()
 }
 
 struct JobState {

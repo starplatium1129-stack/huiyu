@@ -96,6 +96,7 @@
     <Transition name="stage-preview-reveal">
       <SamplerPreviewCanvas
         v-if="showDraftingStage"
+        ref="samplerPreviewRef"
         :src="shownPreview"
         :aspect="previewAspect"
         :progress="stageProgress"
@@ -262,6 +263,10 @@ const loadedResultUrl = ref('')
 const failedResultUrl = ref('')
 const imageRetry = ref(0), retryingResult = ref(false)
 const artPlane = ref<HTMLElement | null>(null), resultImage = ref<HTMLImageElement | null>(null)
+const samplerPreviewRef = ref<InstanceType<typeof SamplerPreviewCanvas> | null>(null)
+const draftingSessionActive = ref(false)
+const handingOverResult = ref(false)
+const seamlessSettledUrl = ref('')
 const shownPreview = ref('')
 const previews = createDrawingPreviewQueue(async url => {
   if (isShmPreviewToken(url)) return
@@ -269,7 +274,7 @@ const previews = createDrawingPreviewQueue(async url => {
   image.src = url
   await image.decode()
 }, url => { shownPreview.value = url })
-function clearPreview() { previews.reset(); shownPreview.value = '' }
+function clearPreview() { previews.reset(); shownPreview.value = ''; handingOverResult.value = false; draftingSessionActive.value = false }
 // Progress stays live outside the viewport. On return, decode only the newest
 // frame; any decode in flight when presentation stops is no longer publishable.
 watch([canPresent, () => props.inpaintCompareActive, () => props.generation.previewUrl], ([visible, comparing, url]) => {
@@ -283,6 +288,8 @@ watch(() => props.generation.phase, phase => {
 }, { flush: 'sync' })
 watch(() => props.displayResultUrl, () => {
   resultArriving.value = false
+  handingOverResult.value = false
+  seamlessSettledUrl.value = ''
   const [width, height] = (props.canvasSize || '').split('x').map(Number)
   resultAspect.value = width > 0 && height > 0 ? width / height : 1
   decodedSize.value = ''
@@ -306,8 +313,44 @@ async function decodeResult(event: Event) {
   if (!current()) return
   resultAspect.value = image.naturalWidth / image.naturalHeight
   decodedSize.value = `${image.naturalWidth} × ${image.naturalHeight}`
-  loadedResultUrl.value = url
   retryingResult.value = false
+  const previewComp = samplerPreviewRef.value
+  const canHandover = texturesEnabled.value
+    && !props.inpaintCompareActive
+    && Boolean(shownPreview.value || draftingSessionActive.value)
+    && Boolean(previewComp)
+  if (canHandover && previewComp) {
+    handingOverResult.value = true
+    // Pre-commit the decoded <img> underneath the opaque preview stage so it is
+    // already laid out and GPU-composited before the preview canvas unmounts.
+    seamlessSettledUrl.value = url
+    loadedResultUrl.value = url
+    let handedOver = false
+    let handoverTimer: ReturnType<typeof setTimeout> | undefined
+    try {
+      handedOver = await Promise.race([
+        previewComp.handoverFinalImage(image),
+        new Promise<boolean>(resolve => { handoverTimer = setTimeout(() => resolve(false), 760) }),
+      ])
+    } catch {
+      handedOver = false
+    } finally {
+      clearTimeout(handoverTimer)
+    }
+    if (!current()) {
+      handingOverResult.value = false
+      return
+    }
+    if (!handedOver) seamlessSettledUrl.value = ''
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+    if (!current()) {
+      handingOverResult.value = false
+      return
+    }
+    clearPreview()
+    return
+  }
+  loadedResultUrl.value = url
   clearPreview()
 }
 
@@ -316,7 +359,7 @@ const revealedResults = ref(new Set<string>())
 watch([loadedResultUrl, () => props.resultRevealUrl], ([loaded, reveal]) => {
   if (loaded && loaded === reveal && !props.inpaintCompareActive && !revealedResults.value.has(loaded)) {
     rememberResultReveal()
-    resultArriving.value = texturesEnabled.value
+    resultArriving.value = loaded === seamlessSettledUrl.value ? false : texturesEnabled.value
   }
 })
 const waitingForResult = computed(() => retryingResult.value || props.generation.resultRead === 'reading' || Boolean(props.displayResultUrl
@@ -331,11 +374,14 @@ watch([waitingForResult, retryingResult], ([waiting, retrying], _, onCleanup) =>
 }, { immediate: true, flush: 'sync' })
 const stopping = computed(() => props.generation.phase === 'cancelling')
 const activeDrawing = computed(() => props.generationBusy && !props.generation.needsReview)
+watch(activeDrawing, active => {
+  if (active) draftingSessionActive.value = true
+}, { immediate: true, flush: 'sync' })
 const stageStatus = computed(() => props.generationBusy ? props.generation.message || (stopping.value ? '正在等待停止确认…' : '正在准备绘图…')
   : showResultWait.value ? retryingResult.value ? '正在重新读取成片…' : '正在读取成片…' : '')
 const activityNeeded = computed(() => !stopping.value && !retryingResult.value && !props.generation.needsReview && (props.generationBusy || waitingForResult.value))
 const showDraftingStage = computed(() => !props.inpaintCompareActive && !stopping.value && !retryingResult.value && !coveringResult.value && !props.generation.needsReview
-  && Boolean(shownPreview.value || activeDrawing.value || showResultWait.value))
+  && Boolean(shownPreview.value || activeDrawing.value || showResultWait.value || handingOverResult.value || (draftingSessionActive.value && waitingForResult.value)))
 const showActivity = ref(false)
 watch(() => activityNeeded.value && texturesEnabled.value, (visible, _, onCleanup) => {
   if (!visible) { showActivity.value = false; return }
@@ -344,7 +390,7 @@ watch(() => activityNeeded.value && texturesEnabled.value, (visible, _, onCleanu
 }, { immediate: true, flush: 'sync' })
 const stageProgress = computed(() => waitingForResult.value ? null : props.generation.progress)
 const tiltEnabled = ref(true)
-const restingResult = computed(() => tiltEnabled.value && canAnimate.value && !!loadedResultUrl.value && !props.generationBusy && !waitingForResult.value
+const restingResult = computed(() => tiltEnabled.value && canAnimate.value && !!loadedResultUrl.value && !props.generationBusy && !waitingForResult.value && !handingOverResult.value
   && !coveringResult.value && !props.inpaintCompareActive && !failedResultUrl.value)
 const tilt = useArtworkTilt(artPlane, () => restingResult.value)
 function toggleTilt() {

@@ -289,9 +289,20 @@ async fn get_job(
         if guest.is_some() { return generation::preview_response(None); }
         if let Err(err) = state.host.check_running() { return err.into_response(); }
         let owner = generation::request_owner(&headers, peer, &query);
+        let prefer_rgba = query.get("previewFormat").is_some_and(|v| v == "rgba8")
+            || headers
+                .get(axum::http::header::ACCEPT)
+                .and_then(|v| v.to_str().ok())
+                .is_some_and(|v| v.contains("application/vnd.huiyu.rgba8"));
         let mut frame = None;
         if let Ok(Some(sub)) = http.service.subscribe_job(&id, &owner, family(&uri)).await {
-            let _ = sub.snapshot(generation::PreviewMode::Frame(version, &mut frame)).await;
+            let _ = sub
+                .snapshot(generation::PreviewMode::Frame {
+                    version,
+                    prefer_rgba,
+                    out: &mut frame,
+                })
+                .await;
         }
         return generation::preview_response(frame);
     }

@@ -216,7 +216,7 @@ pub(super) fn image_payload(
         "sample_params": sampling,
         "output_format": "png",
         "preview": "proj",
-        "preview_interval": 2,
+        "preview_interval": 1,
     });
     if spec["family"] == "moss-image" {
         // 512x512 tiling curbs the 256x256 local GroupNorm highlight glow while preserving

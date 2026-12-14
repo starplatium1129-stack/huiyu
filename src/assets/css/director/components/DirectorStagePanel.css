@@ -129,8 +129,10 @@
 :root:not([data-theme='light']) .pb .stage-preview-ambient {
   opacity:calc(.18 + var(--preview-progress, 0) * .10);
 }
-.pb .stage-live-preview.is-standby .stage-preview-ambient {
+.pb .stage-live-preview.is-standby .stage-preview-ambient,
+.pb .stage-live-preview.is-handover .stage-preview-ambient {
   opacity:0;
+  transition:opacity 360ms var(--ease-out);
 }
 .pb .stage-preview-ambient-layer {
   width:100%; height:100%; object-fit:cover;
@@ -144,9 +146,23 @@
   aspect-ratio:var(--preview-aspect, 1);
   border-radius:var(--r-sm);
   overflow:hidden;
-  border:1px solid color-mix(in srgb, var(--preview-ink) 12%, var(--border-soft));
   box-shadow:var(--shadow-lg);
   background:var(--preview-paper);
+  transition:box-shadow 320ms var(--ease-out);
+}
+.pb .stage-preview-frame::after {
+  content:"";
+  position:absolute; inset:0; z-index:4;
+  border-radius:inherit;
+  border:1px solid color-mix(in srgb, var(--preview-live-accent, var(--preview-ink)) 18%, var(--border-soft));
+  pointer-events:none;
+  transition:opacity 280ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+.pb .stage-live-preview.is-handover .stage-preview-frame {
+  box-shadow:none;
+}
+.pb .stage-live-preview.is-handover .stage-preview-frame::after {
+  opacity:0;
 }
 .pb .stage-preview-media {
   position:relative; width:100%; height:100%; overflow:hidden;
@@ -185,13 +201,17 @@
   overflow:hidden;
   background:color-mix(in srgb, var(--preview-ink) 8%, transparent);
   pointer-events:none;
+  transition:opacity 180ms var(--ease-out);
+}
+.pb .stage-live-preview.is-handover .stage-preview-progress {
+  opacity:0;
 }
 .pb .stage-preview-progress-bar {
   display:block; width:100%; height:100%;
-  background:linear-gradient(90deg, color-mix(in srgb, var(--preview-accent) 76%, var(--preview-ink)), var(--preview-accent));
+  background:linear-gradient(90deg, color-mix(in srgb, var(--preview-live-accent, var(--preview-accent)) 64%, var(--preview-ink)), color-mix(in srgb, var(--preview-live-accent, var(--preview-accent)) 58%, var(--preview-accent)));
   transform-origin:left center;
   transform:scaleX(0);
-  transition:transform 280ms var(--ease-out), opacity 240ms var(--ease-out);
+  transition:transform 280ms var(--ease-out), opacity 240ms var(--ease-out), background 320ms var(--ease-out);
 }
 .pb .stage-preview-progress.is-indeterminate .stage-preview-progress-bar {
   width:38%;
@@ -212,18 +232,26 @@
 }
 .pb .stage-preview-reveal-enter-active { transition:opacity 240ms var(--ease-out); }
 .pb .stage-preview-reveal-leave-active { transition:opacity 180ms var(--ease-out); }
+.pb .stage-live-preview.is-handover.stage-preview-reveal-leave-active { transition:none; }
 .pb .stage-preview-reveal-enter-from,
 .pb .stage-preview-reveal-leave-to { opacity:0; }
 
 :root[data-theme-style='manga'] .pb .stage-preview-frame {
-  border:1.5px solid var(--m-line);
-  border-radius:6px;
+  border-radius:var(--r-sm);
   box-shadow:var(--m-shadow);
+}
+:root[data-theme-style='manga'] .pb .stage-preview-frame::after {
+  border:1.5px solid var(--m-line);
+}
+:root[data-theme-style='manga'] .pb .stage-live-preview.is-handover .stage-preview-frame {
+  box-shadow:none;
 }
 :root[data-theme-style='terraria'] .pb .stage-preview-frame {
   border-radius:0;
-  border:2px solid var(--border-strong);
   box-shadow:none;
+}
+:root[data-theme-style='terraria'] .pb .stage-preview-frame::after {
+  border:2px solid var(--border-strong);
 }
 @media (prefers-reduced-motion:reduce) {
   :root:not([data-motion='full']) .pb .stage-preview-ambient { display:none; }

@@ -204,20 +204,121 @@ fn delivery_duration(job: &Job, state: &JobState) -> Option<i64> {
         .filter(|_| started > 0)
         .map(|end| (end - started).max(0))
 }
+fn encode_rgba_preview_jpeg(width: u32, height: u32, rgba: &[u8]) -> Option<Vec<u8>> {
+    use image::{DynamicImage, RgbaImage, codecs::jpeg::JpegEncoder, imageops::FilterType};
+    if width == 0 || height == 0 {
+        return None;
+    }
+    let expected = (width as usize).checked_mul(height as usize)?.checked_mul(4)?;
+    if rgba.len() != expected {
+        return None;
+    }
+    let img = RgbaImage::from_raw(width, height, rgba.to_vec())?;
+    let dyn_img = DynamicImage::ImageRgba8(img);
+    let thumb = if width > 384 || height > 384 {
+        dyn_img.resize(384, 384, FilterType::Triangle)
+    } else {
+        dyn_img
+    };
+    let rgb = thumb.to_rgb8();
+    let mut out = Vec::new();
+    JpegEncoder::new_with_quality(&mut out, 76)
+        .encode_image(&rgb)
+        .ok()?;
+    (out.len() <= 512 * 1024).then_some(out)
+}
+
 fn project_preview(state: &JobState, value: &mut Value, mode: PreviewMode<'_>) {
     use base64::{Engine as _, engine::general_purpose::STANDARD};
     if state.status != "running" { return; }
     match (&state.preview, mode) {
-        (Some(SamplerPreview::Jpeg(version, bytes)), PreviewMode::Frame(requested, out)) if version == requested => {
-            *out = Some(bytes.clone());
+        (
+            Some(SamplerPreview::Jpeg(version, bytes)),
+            PreviewMode::Frame {
+                version: requested,
+                out,
+                ..
+            },
+        ) if version == requested => {
+            *out = Some(super::PreviewPayload {
+                content_type: "image/jpeg",
+                bytes: bytes.clone(),
+                width: 0,
+                height: 0,
+                final_frame: false,
+            });
         }
-        (Some(SamplerPreview::Jpeg(version, _)), PreviewMode::Version) => value["previewVersion"] = json!(version),
+        (
+            Some(SamplerPreview::Rgba {
+                version,
+                width,
+                height,
+                bytes,
+                final_frame,
+            }),
+            PreviewMode::Frame {
+                version: requested,
+                prefer_rgba,
+                out,
+            },
+        ) if version == requested => {
+            if prefer_rgba {
+                *out = Some(super::PreviewPayload {
+                    content_type: "application/vnd.huiyu.rgba8",
+                    bytes: bytes.clone(),
+                    width: *width,
+                    height: *height,
+                    final_frame: *final_frame,
+                });
+            } else if let Some(jpeg) = encode_rgba_preview_jpeg(*width, *height, bytes) {
+                *out = Some(super::PreviewPayload {
+                    content_type: "image/jpeg",
+                    bytes: jpeg.into(),
+                    width: 0,
+                    height: 0,
+                    final_frame: *final_frame,
+                });
+            }
+        }
+        (Some(SamplerPreview::Jpeg(version, _)), PreviewMode::Version) => {
+            value["previewVersion"] = json!(version);
+        }
+        (
+            Some(SamplerPreview::Rgba {
+                version,
+                final_frame,
+                ..
+            }),
+            PreviewMode::Version,
+        ) => {
+            value["previewVersion"] = json!(version);
+            if *final_frame {
+                value["previewFinal"] = json!(true);
+            }
+        }
         (Some(SamplerPreview::Jpeg(_, bytes)), PreviewMode::Inline) => {
             let mut url = String::from("data:image/jpeg;base64,");
             STANDARD.encode_string(bytes, &mut url);
             value["previewDataUrl"] = Value::String(url);
         }
-        (Some(SamplerPreview::Inline(url)), PreviewMode::Inline | PreviewMode::Version) => value["previewDataUrl"] = json!(url),
+        (
+            Some(SamplerPreview::Rgba {
+                width,
+                height,
+                bytes,
+                ..
+            }),
+            PreviewMode::Inline,
+        ) => {
+            if let Some(jpeg) = encode_rgba_preview_jpeg(*width, *height, bytes) {
+                let mut url = String::from("data:image/jpeg;base64,");
+                STANDARD.encode_string(&jpeg, &mut url);
+                value["previewDataUrl"] = Value::String(url);
+            }
+        }
+        (Some(SamplerPreview::Inline(url)), PreviewMode::Inline | PreviewMode::Version) => {
+            value["previewDataUrl"] = json!(url);
+        }
         _ => {}
     }
 }

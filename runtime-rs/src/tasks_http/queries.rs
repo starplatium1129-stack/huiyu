@@ -127,8 +127,21 @@ pub(super) async fn read(
             if let Some((_, version)) = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
                 .find(|(k, _)| k == "previewFrame")
             {
+                let prefer_rgba = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
+                    .any(|(k, v)| k == "previewFormat" && v == "rgba8");
                 let mut frame = None;
-                runtime.live_progress(storage, &session.principal_id, &result, PreviewMode::Frame(&version, &mut frame)).await;
+                runtime
+                    .live_progress(
+                        storage,
+                        &session.principal_id,
+                        &result,
+                        PreviewMode::Frame {
+                            version: &version,
+                            prefer_rgba,
+                            out: &mut frame,
+                        },
+                    )
+                    .await;
                 return Ok(preview_response(frame));
             }
             result["liveProgress"] = runtime

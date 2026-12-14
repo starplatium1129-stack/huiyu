@@ -20,6 +20,7 @@
  */
 
 import {
+  SHM_FLAG_FINAL_FRAME,
   SHM_FORMAT_JPEG,
   SHM_FORMAT_RGBA8,
   type ShmDecodedHeader,
@@ -122,10 +123,12 @@ struct Uniforms {
   paper: vec4f,
   // rgb: ink color, w: standbyProgress (0..1)
   ink: vec4f,
-  // rgb: theme accent color, w: reserved
+  // rgb: theme accent color, w: handoverActive (0 or 1)
   accent: vec4f,
   // rgb: secondary glaze color, w: reserved
   secondary: vec4f,
+  // rgb: early-step exposure/white-balance stabilization gain, w: handoverMix (0..1)
+  tone: vec4f,
 };
 
 struct VsOut {
@@ -197,8 +200,9 @@ fn sampleMorph(uv: vec2f, t: f32) -> vec3f {
 
 fn sampleCleanTex(tex: texture_2d<f32>, uv: vec2f) -> vec3f {
   let c0 = textureSampleLevel(tex, previewSampler, clampUv(uv), 0.0).rgb;
-  let ox = vec2f(u.p2.x * 1.15, 0.0);
-  let oy = vec2f(0.0, u.p2.y * 1.15);
+  let invDim = vec2f(1.0) / max(vec2f(textureDimensions(tex)), vec2f(1.0));
+  let ox = vec2f(invDim.x * 1.15, 0.0);
+  let oy = vec2f(0.0, invDim.y * 1.15);
   let cL = textureSampleLevel(tex, previewSampler, clampUv(uv - ox), 0.0).rgb;
   let cR = textureSampleLevel(tex, previewSampler, clampUv(uv + ox), 0.0).rgb;
   let cU = textureSampleLevel(tex, previewSampler, clampUv(uv - oy), 0.0).rgb;
@@ -219,6 +223,25 @@ fn sampleCleanMorph(uv: vec2f, t: f32) -> vec3f {
   let lo = min(min(cL, cR), min(cU, cD));
   let hi = max(max(cL, cR), max(cU, cD));
   return mix(c0, clamp(c0, lo, hi), 0.94);
+}
+
+fn sampleOpticalFocus(tex: texture_2d<f32>, uv: vec2f, radiusUv: vec2f) -> vec3f {
+  let c0 = textureSampleLevel(tex, previewSampler, clampUv(uv), 0.0).rgb;
+  if (radiusUv.x <= 0.00008 && radiusUv.y <= 0.00008) {
+    return c0;
+  }
+  let r1 = radiusUv * 0.55;
+  let r2 = radiusUv;
+  var acc = c0 * 0.24;
+  acc += textureSampleLevel(tex, previewSampler, clampUv(uv + vec2f( r1.x,  0.0)), 0.0).rgb * 0.11;
+  acc += textureSampleLevel(tex, previewSampler, clampUv(uv + vec2f(-r1.x,  0.0)), 0.0).rgb * 0.11;
+  acc += textureSampleLevel(tex, previewSampler, clampUv(uv + vec2f( 0.0,  r1.y)), 0.0).rgb * 0.11;
+  acc += textureSampleLevel(tex, previewSampler, clampUv(uv + vec2f( 0.0, -r1.y)), 0.0).rgb * 0.11;
+  acc += textureSampleLevel(tex, previewSampler, clampUv(uv + vec2f( r2.x * 0.7071,  r2.y * 0.7071)), 0.0).rgb * 0.08;
+  acc += textureSampleLevel(tex, previewSampler, clampUv(uv + vec2f(-r2.x * 0.7071,  r2.y * 0.7071)), 0.0).rgb * 0.08;
+  acc += textureSampleLevel(tex, previewSampler, clampUv(uv + vec2f( r2.x * 0.7071, -r2.y * 0.7071)), 0.0).rgb * 0.08;
+  acc += textureSampleLevel(tex, previewSampler, clampUv(uv + vec2f(-r2.x * 0.7071, -r2.y * 0.7071)), 0.0).rgb * 0.08;
+  return acc;
 }
 
 fn sectorVariance(a: vec3f, b: vec3f, c: vec3f, d: vec3f, mean: vec3f) -> f32 {
@@ -253,6 +276,11 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let inkCol = u.ink.rgb;
   let accentCol = u.accent.rgb;
   let secondaryCol = u.secondary.rgb;
+  let handoverActive = step(0.5, u.accent.w);
+  let handoverFromStandby = step(0.5, u.secondary.w);
+  let handoverMix = clamp(u.tone.w, 0.0, 1.0);
+  let earlyToneWeight = (1.0 - smoothstep(0.42, 0.78, p)) * (1.0 - decodeMix) * (1.0 - handoverActive);
+  let toneGain = mix(vec3f(1.0), u.tone.rgb, earlyToneWeight);
 
   // Top-level screen-space derivatives (strictly uniform control flow for Dawn/Tint).
   let pHatch = in.uv * aspectVec * 112.0;
@@ -279,90 +307,87 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let toneDist = length(toneCell);
   let toneFw = max(fwidth(toneDist), 0.012);
 
-  // Subtle manga manuscript inner bleed margin (内框线, top-level fwidth).
+  // Subtle manga manuscript inner bleed margin & crisp corner crop marks (トンボ, top-level fwidth).
   let marginX = min(in.uv.x, 1.0 - in.uv.x) * aspect;
   let marginY = min(in.uv.y, 1.0 - in.uv.y);
   let marginDist = min(marginX, marginY);
   let marginFw = max(fwidth(marginDist), 0.0008);
   let mangaInnerFrame = (1.0 - smoothstep(marginFw * 0.4, marginFw * 1.5, abs(marginDist - 0.036))) * isManga;
+  let cropLen = 0.022;
+  let cropOff = 0.018;
+  let cropArmH = (1.0 - smoothstep(marginFw * 0.4, marginFw * 1.5, abs(marginY - cropOff)))
+    * smoothstep(cropOff - 0.002, cropOff, marginX)
+    * (1.0 - smoothstep(cropOff + cropLen - 0.002, cropOff + cropLen, marginX));
+  let cropArmV = (1.0 - smoothstep(marginFw * 0.4, marginFw * 1.5, abs(marginX - cropOff)))
+    * smoothstep(cropOff - 0.002, cropOff, marginY)
+    * (1.0 - smoothstep(cropOff + cropLen - 0.002, cropOff + cropLen, marginY));
+  let mangaCropMarks = max(cropArmH, cropArmV) * isManga;
 
   // Fine tactile art paper grain (cold-pressed cotton / Kent board / warm parchment).
-  let fineGrain = (hash21(floor(in.uv * aspectVec * 420.0)) - 0.5) * mix(0.018, 0.012, isDark);
-  let fiberWave = (valueNoise(in.uv * aspectVec * vec2f(42.0, 128.0)) - 0.5) * mix(0.014, 0.010, isDark);
+  let fineGrain = (hash21(floor(in.uv * aspectVec * 420.0)) - 0.5) * mix(0.016, 0.011, isDark);
+  let fiberWave = (valueNoise(in.uv * aspectVec * vec2f(42.0, 128.0)) - 0.5) * mix(0.012, 0.009, isDark);
   let paperTone = clamp(paperCol + vec3f(fineGrain + fiberWave), vec3f(0.0), vec3f(1.0));
   let edgeVignette = smoothstep(0.32, 0.96, length((in.uv - vec2f(0.5)) * vec2f(1.05, 1.0)));
   let paperBase = mix(
     paperTone,
-    mix(paperTone * 0.965, paperTone * 0.88, isDark),
-    edgeVignette * mix(0.45, 0.35, isManga)
+    mix(paperTone * 0.972, paperTone * 0.89, isDark),
+    edgeVignette * mix(0.42, 0.28, isManga)
   );
 
-  // ── Act 0 (0%..30%): Living Studio Paper (Watercolor Breath + Calligraphic Gestures) ──
-  // Zero CAD grids, zero radar circles, zero laser scanbeams.
-  let driftA = vec2f(time * 0.045, -time * 0.032);
-  let driftB = vec2f(-time * 0.035, time * 0.048);
-  let wCoord = in.uv * aspectVec * 2.35;
+  // ── Act 0 (Standby Paper): Serene Theme-Authentic Drafting Surface (Zero Stray Lines) ──
+  let driftA = vec2f(time * 0.040, -time * 0.028);
+  let driftB = vec2f(-time * 0.030, time * 0.042);
+  let wCoord = in.uv * aspectVec * 2.15;
   let warpOffset = vec2f(
     fbm2(wCoord + driftA) - 0.5,
     fbm2(wCoord + driftB + vec2f(4.7, 2.3)) - 0.5
-  ) * 0.85;
-  let washFieldA = fbm2(wCoord + warpOffset + vec2f(0.0, time * 0.02));
-  let washFieldB = fbm2(wCoord * 1.4 - warpOffset * 0.75 + vec2f(8.2, 3.1));
+  ) * 0.72;
+  let washFieldA = fbm2(wCoord + warpOffset + vec2f(0.0, time * 0.018));
+  let washFieldB = fbm2(wCoord * 1.35 - warpOffset * 0.65 + vec2f(8.2, 3.1));
 
   // Center-weighted organic pigment bloom that slowly warms as standby steps advance.
-  let standbyCenter = vec2f(0.5 + sin(time * 0.34) * 0.05, 0.44 + cos(time * 0.27) * 0.04);
+  let standbyCenter = vec2f(0.5 + sin(time * 0.30) * 0.04, 0.45 + cos(time * 0.24) * 0.035);
   let dStandby = length((in.uv - standbyCenter) * vec2f(aspect * 0.92, 0.86));
-  let bloomReach = mix(0.48, 0.68, standbyProg);
-  let washMaskA = smoothstep(bloomReach + 0.14, 0.08, dStandby + (washFieldA - 0.5) * 0.42);
-  let washMaskB = smoothstep(bloomReach + 0.22, 0.16, dStandby + (washFieldB - 0.5) * 0.48);
+  let bloomReach = mix(0.44, 0.64, standbyProg);
+  let washMaskA = smoothstep(bloomReach + 0.18, 0.08, dStandby + (washFieldA - 0.5) * 0.38);
+  let washMaskB = smoothstep(bloomReach + 0.24, 0.16, dStandby + (washFieldB - 0.5) * 0.44);
 
-  // Flowing hand-drawn calligraphic composition arcs (receding gently like pencil tests on tracing paper).
-  let gPhaseA = fract(time * 0.14);
-  let gFadeA = sin(gPhaseA * 3.14159265);
-  let arcX = in.uv.x;
-  let arcCurveA = 0.44 + 0.14 * sin(arcX * 4.2 + 0.65) + 0.045 * cos(arcX * 8.0 - time * 0.25);
-  let arcDistA = abs(in.uv.y - arcCurveA);
-  let arcWindowA = smoothstep(gPhaseA - 0.34, gPhaseA - 0.04, arcX) * (1.0 - smoothstep(gPhaseA - 0.02, gPhaseA + 0.06, arcX));
-  let arcStrokeA = (1.0 - smoothstep(0.0014, 0.0046, arcDistA)) * arcWindowA * gFadeA;
-
-  let gPhaseB = fract(time * 0.14 + 0.5);
-  let gFadeB = sin(gPhaseB * 3.14159265);
-  let arcY = in.uv.y;
-  let arcCurveB = 0.50 + 0.15 * sin(arcY * 3.6 - 0.9) + 0.035 * sin(arcY * 7.2 + time * 0.2);
-  let arcDistB = abs(in.uv.x - arcCurveB) * aspect;
-  let arcWindowB = smoothstep(gPhaseB - 0.36, gPhaseB - 0.04, arcY) * (1.0 - smoothstep(gPhaseB - 0.02, gPhaseB + 0.06, arcY));
-  let arcStrokeB = (1.0 - smoothstep(0.0014, 0.0046, arcDistB)) * arcWindowB * gFadeB;
-
-  let standbyBreath = 0.85 + 0.15 * sin(time * 1.15);
+  let standbyBreath = 0.86 + 0.14 * sin(time * 1.05);
   var standbySheet = paperBase;
-  let washAlphaA = washMaskA * mix(0.11, 0.18, isDark) * standbyBreath;
-  let washAlphaB = washMaskB * mix(0.075, 0.13, isDark) * standbyBreath;
-  standbySheet = mix(standbySheet, accentCol, washAlphaA * (1.0 - isManga * 0.28));
-  standbySheet = mix(standbySheet, secondaryCol, washAlphaB * (1.0 - isManga * 0.45));
+  let washAlphaA = washMaskA * mix(0.095, 0.16, isDark) * standbyBreath;
+  let washAlphaB = washMaskB * mix(0.065, 0.115, isDark) * standbyBreath;
+  standbySheet = mix(standbySheet, accentCol, washAlphaA * (1.0 - isManga * 0.58));
+  standbySheet = mix(standbySheet, secondaryCol, washAlphaB * (1.0 - isManga * 0.68));
 
-  // In Manga theme, whisper-light screentone dots breathe gently inside the standby wash.
-  let standbyToneDot = (1.0 - smoothstep(washMaskA * 0.22 - toneFw, washMaskA * 0.22 + toneFw, toneDist)) * isManga * washMaskA;
-  standbySheet = mix(standbySheet, accentCol, standbyToneDot * mix(0.16, 0.24, isDark));
-  standbySheet = mix(standbySheet, inkCol, mangaInnerFrame * mix(0.16, 0.22, isDark));
+  // In Manga theme, keep the manuscript sheet pristine: whisper-soft diagonal sheen + subtle corner crop marks.
+  let standbyDiag = in.uv.x * 0.58 + in.uv.y * 0.52;
+  let standbySweep = fract(time * 0.16) * 1.70 - 0.35;
+  let mangaSheenBand = exp(-pow((standbyDiag - standbySweep) * 4.2, 2.0)) * isManga;
+  let mangaToneRadius = clamp((0.08 + mangaSheenBand * 0.16) * washMaskA, 0.0, 0.24);
+  let standbyToneDot = (1.0 - smoothstep(mangaToneRadius - toneFw, mangaToneRadius + toneFw, toneDist))
+    * smoothstep(0.04, 0.10, mangaToneRadius)
+    * isManga;
+  let mangaSubtleInk = mix(inkCol, accentCol, mix(0.22, 0.30, isDark));
+  standbySheet = mix(standbySheet, mangaSubtleInk, standbyToneDot * mix(0.08, 0.13, isDark));
+  standbySheet = mix(standbySheet, inkCol, mangaInnerFrame * mix(0.13, 0.20, isDark));
+  standbySheet = mix(standbySheet, inkCol, mangaCropMarks * mix(0.22, 0.30, isDark));
 
-  // Delicate calligraphic pencil/sumi gesture strokes on the blank paper.
-  let gestureInk = mix(inkCol, accentCol, mix(0.35, 0.22, isManga));
-  let gestureStrength = max(arcStrokeA, arcStrokeB) * mix(0.24, 0.34, isDark) * (0.65 + 0.35 * standbyProg);
-  standbySheet = mix(standbySheet, gestureInk, gestureStrength);
-
-  // ── Act 1 & 2 (30%..100%): Despeckled 3x3 Neighborhood for Optical Flow, Structure Tensor & Soft-Kuwahara ──
+  // ── Act 1 & 2 (Sampling): Despeckled 3x3 Neighborhood for Optical Flow, Structure Tensor & Soft-Kuwahara ──
+  // During final handover, lock sampling morph strictly to prevTex (t = 0) so the starting
+  // state matches the exact previous preview frame with zero jump before optical rack-focus.
+  let sampleT = select(t, 0.0, handoverActive > 0.5);
   let centerUv = clampUv(in.uv);
   let prevRgb = sampleCleanTex(prevTex, centerUv);
   let currRgb = sampleCleanTex(currTex, centerUv);
   let eStep = texel * mix(1.20, 0.88, p);
-  let tl = sampleCleanMorph(in.uv + vec2f(-eStep.x, -eStep.y), t);
-  let tc = sampleCleanMorph(in.uv + vec2f(0.0, -eStep.y), t);
-  let tr = sampleCleanMorph(in.uv + vec2f( eStep.x, -eStep.y), t);
-  let ml = sampleCleanMorph(in.uv + vec2f(-eStep.x, 0.0), t);
-  let mr = sampleCleanMorph(in.uv + vec2f( eStep.x, 0.0), t);
-  let bl = sampleCleanMorph(in.uv + vec2f(-eStep.x,  eStep.y), t);
-  let bc = sampleCleanMorph(in.uv + vec2f(0.0,  eStep.y), t);
-  let br = sampleCleanMorph(in.uv + vec2f( eStep.x,  eStep.y), t);
+  let tl = sampleCleanMorph(in.uv + vec2f(-eStep.x, -eStep.y), sampleT);
+  let tc = sampleCleanMorph(in.uv + vec2f(0.0, -eStep.y), sampleT);
+  let tr = sampleCleanMorph(in.uv + vec2f( eStep.x, -eStep.y), sampleT);
+  let ml = sampleCleanMorph(in.uv + vec2f(-eStep.x, 0.0), sampleT);
+  let mr = sampleCleanMorph(in.uv + vec2f( eStep.x, 0.0), sampleT);
+  let bl = sampleCleanMorph(in.uv + vec2f(-eStep.x,  eStep.y), sampleT);
+  let bc = sampleCleanMorph(in.uv + vec2f(0.0,  eStep.y), sampleT);
+  let br = sampleCleanMorph(in.uv + vec2f( eStep.x,  eStep.y), sampleT);
 
   let gxL = -luma(tl) - 2.0 * luma(ml) - luma(bl) + luma(tr) + 2.0 * luma(mr) + luma(br);
   let gyL = -luma(tl) - 2.0 * luma(tc) - luma(tr) + luma(bl) + 2.0 * luma(bc) + luma(br);
@@ -371,21 +396,22 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let sobelRaw = max(lumaGrad * 1.18, chromaGrad * 0.52);
 
   // Invisible Craft #1: Regularized Lucas-Kanade optical-flow warp for smooth step transitions.
-  var baseRgb = mix(prevRgb, currRgb, t);
-  if (t > 0.005 && t < 0.995) {
+  var baseRgb = mix(prevRgb, currRgb, sampleT);
+  if (sampleT > 0.005 && sampleT < 0.995) {
     let dt = luma(currRgb) - luma(prevRgb);
     let flowDenom = gxL * gxL + gyL * gyL + 0.055;
     let flowTex = clamp(-vec2f(gxL, gyL) * (dt / flowDenom), vec2f(-1.5), vec2f(1.5));
     let flowUv = flowTex * texel;
-    let warpedPrev = sampleCleanTex(prevTex, centerUv - flowUv * t * 0.62);
-    let warpedCurr = sampleCleanTex(currTex, centerUv + flowUv * (1.0 - t) * 0.62);
-    baseRgb = mix(warpedPrev, warpedCurr, t);
+    let warpedPrev = sampleCleanTex(prevTex, centerUv - flowUv * sampleT * 0.62);
+    let warpedCurr = sampleCleanTex(currTex, centerUv + flowUv * (1.0 - sampleT) * 0.62);
+    baseRgb = mix(warpedPrev, warpedCurr, sampleT);
   }
 
   // Gentle early softening converging smoothly to native sharpness right through the final steps.
-  let softAmt = mix(0.38, 0.0, smoothstep(0.05, 0.92, p));
+  let softAmt = mix(0.38, 0.0, smoothstep(0.05, 0.92, p)) * (1.0 - handoverActive);
   let crossMean = (ml + mr + tc + bc) * 0.25;
   baseRgb = mix(baseRgb, crossMean, softAmt * 0.42);
+  baseRgb = clamp(baseRgb * toneGain, vec3f(0.0), vec3f(1.0));
   let baseLuma = luma(baseRgb);
 
   // Invisible Craft #2: 2x2 Structure Tensor for tangent-aligned strokes & coherent lineart.
@@ -419,10 +445,10 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let wStep = texel * 2.35;
   let wMean = (
     baseLuma
-    + luma(sampleCleanMorph(in.uv + vec2f( wStep.x, 0.0), t))
-    + luma(sampleCleanMorph(in.uv + vec2f(-wStep.x, 0.0), t))
-    + luma(sampleCleanMorph(in.uv + vec2f(0.0,  wStep.y), t))
-    + luma(sampleCleanMorph(in.uv + vec2f(0.0, -wStep.y), t))
+    + luma(sampleCleanMorph(in.uv + vec2f( wStep.x, 0.0), sampleT))
+    + luma(sampleCleanMorph(in.uv + vec2f(-wStep.x, 0.0), sampleT))
+    + luma(sampleCleanMorph(in.uv + vec2f(0.0,  wStep.y), sampleT))
+    + luma(sampleCleanMorph(in.uv + vec2f(0.0, -wStep.y), sampleT))
   ) * 0.2;
   let dogRidge = max(0.0, wMean - baseLuma);
 
@@ -488,15 +514,15 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   let sketchLineCol = mix(mix(inkCol, accentCol, mix(0.32, 0.10, isManga)), inkCol, smoothstep(0.18, 0.72, p));
   sketchRgb = mix(sketchRgb, sketchLineCol, clamp(gengaLine * mix(0.84, 0.76, isDark), 0.0, 0.88));
 
-  // Painterly gouache/watercolor -> crisp native detail (continues refining all the way to p = 0.99).
-  let kuwaharaBlend = (1.0 - smoothstep(0.28, 0.99, p)) * 0.56 * (1.0 - decodeMix);
+  // Painterly gouache/watercolor -> crisp native detail (finishes early enough that late steps already read clearly).
+  let kuwaharaBlend = (1.0 - smoothstep(0.22, 0.86, p)) * 0.52 * (1.0 - decodeMix);
   let bridgedRgb = mix(baseRgb, kuwaharaRgb, kuwaharaBlend);
   let sCurve = bridgedRgb * bridgedRgb * (3.0 - 2.0 * bridgedRgb);
-  let polishedBase = mix(bridgedRgb, sCurve, 0.12);
+  let polishedBase = mix(bridgedRgb, sCurve, 0.10 * (1.0 - handoverActive));
   let polishedLuma = luma(polishedBase);
-  let vibrantBase = clamp(mix(vec3f(polishedLuma), polishedBase, 1.06), vec3f(0.0), vec3f(1.0));
-  let settleInkFade = (1.0 - smoothstep(0.45, 0.99, p)) * smoothstep(-0.28, -0.01, sd) * (1.0 - decodeMix);
-  var paintedRgb = mix(vibrantBase, inkCol, clamp(fineInkLine * settleInkFade * mix(0.24, 0.32, isManga), 0.0, 0.34));
+  let vibrantBase = clamp(mix(vec3f(polishedLuma), polishedBase, mix(1.05, 1.0, handoverActive)), vec3f(0.0), vec3f(1.0));
+  let settleInkFade = (1.0 - smoothstep(0.40, 0.90, p)) * smoothstep(-0.28, -0.01, sd) * (1.0 - decodeMix);
+  var paintedRgb = mix(vibrantBase, inkCol, clamp(fineInkLine * settleInkFade * mix(0.22, 0.28, isManga), 0.0, 0.30));
 
   // Composite hand-drawn sketch -> vibrant painted illustration across the organic wavefront.
   var artworkColor = mix(sketchRgb, paintedRgb, paintedMask);
@@ -533,20 +559,40 @@ fn fs_main(in: VsOut) -> @location(0) vec4f {
   }
 
   // ── Act 3 (VAE Decode & Final Polish): Continuous Meditative Sunlit Studio Glaze (Never Freezes!) ──
-  if (decodeMix > 0.005) {
+  let activeDecode = decodeMix * (1.0 - handoverActive * smoothstep(0.0, 0.55, handoverMix));
+  if (activeDecode > 0.005) {
     let diag = in.uv.x * 0.62 + in.uv.y * 0.54;
     // Continuous repeating ~3.2s warm studio light wash until the final PNG lands.
     let cycle = fract(decodeTime * 0.31);
     let sweep = mix(-0.32, 1.48, smoothstep(0.0, 0.82, cycle));
     let cycleEnv = smoothstep(0.0, 0.10, cycle) * (1.0 - smoothstep(0.76, 0.92, cycle));
-    let sheen = exp(-pow((diag - sweep) * 7.2, 2.0)) * cycleEnv * decodeMix;
-    let warmBreath = (0.5 + 0.5 * sin(decodeTime * 1.9)) * decodeMix * (0.025 + 0.035 * polishedLuma);
+    let sheen = exp(-pow((diag - sweep) * 7.2, 2.0)) * cycleEnv * activeDecode;
+    let warmBreath = (0.5 + 0.5 * sin(decodeTime * 1.9)) * activeDecode * (0.025 + 0.035 * polishedLuma);
     let glazeTone = mix(vec3f(1.0, 0.985, 0.955), mix(accentCol, secondaryCol, 0.55), mix(0.20, 0.38, isDark));
     artworkColor = mix(artworkColor, glazeTone, clamp(sheen * mix(0.18, 0.22, isDark) + warmBreath, 0.0, 0.26));
   }
 
-  // Seamless handoff from 0%..30% blank theme paper into 30%..100% live artwork.
-  let color = mix(standbySheet, artworkColor, reveal);
+  // ── Act 4 (Optical Rack-Focus Handover): Color-first, detail-second progressive focus settle ──
+  // 1) Bridge from the exact previous preview frame (prevTex) into a softly defocused version of currTex
+  //    so latent -> VAE color/shape alignment has zero double-vision ghosting or sudden snap.
+  // 2) Continuously shrink the optical bokeh radius from focalCenter outward to 0.0 (exact 1:1 native pixels).
+  if (handoverActive > 0.5) {
+    let h = clamp(handoverMix, 0.0, 1.0);
+    let startColor = mix(artworkColor, standbySheet, handoverFromStandby);
+    let maxBlurUv = vec2f(0.0145 / aspect, 0.0145);
+    let focusField = clamp(rBalanced * 0.64 + (flowNoise - 0.5) * 0.08, 0.0, 1.0);
+    let localFocus = smoothstep(0.14 + focusField * 0.34, 0.72 + focusField * 0.26, h);
+    var focusEase = localFocus * localFocus * (3.0 - 2.0 * localFocus);
+    focusEase = mix(focusEase, 1.0, smoothstep(0.92, 0.996, h));
+    let blurScale = pow(max(0.0, 1.0 - focusEase), 1.55);
+    let focusedTarget = sampleOpticalFocus(currTex, in.uv, maxBlurUv * blurScale);
+    let bridgeT = smoothstep(0.0, 0.46, h);
+    artworkColor = mix(startColor, focusedTarget, bridgeT);
+  }
+
+  // Seamless handoff from standby paper into live artwork, guaranteed 1.0 during handover.
+  let finalReveal = max(reveal, handoverActive);
+  let color = mix(standbySheet, artworkColor, finalReveal);
   return vec4f(clamp(color, vec3f(0.0), vec3f(1.0)), 1.0);
 }
 `
@@ -556,8 +602,9 @@ const GPU_TEXTURE_USAGE_COPY_DST = 0x02
 const GPU_TEXTURE_USAGE_RENDER_ATTACHMENT = 0x10
 const GPU_BUFFER_USAGE_COPY_DST = 0x08
 const GPU_BUFFER_USAGE_UNIFORM = 0x40
-const UNIFORM_BYTE_LENGTH = 128
+const UNIFORM_BYTE_LENGTH = 144
 const MORPH_DURATION_MS = 260
+const HANDOVER_DURATION_MS = 520
 const FRAME_REVEAL_DURATION_MS = 460
 const STEP_PULSE_DURATION_MS = 620
 const MAX_DISPLAY_DIM = 1024
@@ -650,6 +697,10 @@ interface WebGpuState {
   uniformBuffer: GpuBufferLike
   texA: GpuTextureLike | null
   texB: GpuTextureLike | null
+  texAWidth: number
+  texAHeight: number
+  texBWidth: number
+  texBHeight: number
   bindGroupAB: unknown
   bindGroupBA: unknown
   activeSlot: 0 | 1
@@ -661,6 +712,7 @@ interface WebGpuState {
 export interface SamplerPreviewOptions {
   getAmbientCanvas?: () => HTMLCanvasElement | null
   onDimensions?: (width: number, height: number) => void
+  onDominantColor?: (cssRgb: string | null) => void
 }
 
 export interface SamplerPreviewEffectState {
@@ -675,10 +727,12 @@ export interface SamplerPreviewEffectState {
 
 export interface SamplerPreviewRenderer {
   readonly backend: 'webgpu' | 'canvas2d' | 'uninitialized'
+  readonly hasFinalFrame: boolean
   renderStandby(aspect: number): Promise<boolean>
   resetStandby(aspect: number): Promise<boolean>
   renderShmFrame(payload: Uint8Array, header: ShmDecodedHeader): Promise<boolean>
   renderImageUrl(url: string): Promise<boolean>
+  handoverFinalImage(source: HTMLImageElement): Promise<boolean>
   setEffectState(state: SamplerPreviewEffectState): void
   clear(): void
   dispose(): void
@@ -736,11 +790,40 @@ export function createSamplerPreviewRenderer(
   let targetBrushX = 0.50
   let targetBrushY = 0.42
 
+  // Early-step exposure & white-balance stabilization + live dominant pigment harmony.
+  let hasToneEma = false
+  let emaR = 0.5
+  let emaG = 0.5
+  let emaB = 0.5
+  let toneGainR = 1
+  let toneGainG = 1
+  let toneGainB = 1
+  let targetToneGainR = 1
+  let targetToneGainG = 1
+  let targetToneGainB = 1
+  let hasLiveDominant = false
+  let domR = 0.5
+  let domG = 0.5
+  let domB = 0.5
+
+  // Seamless final-frame optical focus handover state.
+  let handoverActive = false
+  let handoverFromStandby = false
+  let handoverMix = 0
+  let handoverStartMs = 0
+  let handoverResolvers: Array<() => void> = []
+
   let animRaf = 0
   let lastFramePaintMs = 0
   const startedAtMs = performance.now()
-  const uniformScratch = new Float32Array(32)
+  const uniformScratch = new Float32Array(36)
   let resizeObserver: ResizeObserver | null = null
+
+  function flushHandoverResolvers(): void {
+    if (handoverResolvers.length === 0) return
+    const pending = handoverResolvers.splice(0)
+    for (const resolve of pending) resolve()
+  }
 
   function currentPalette(): SamplerPreviewPalette {
     if (hasCustomPalette) return activePalette
@@ -770,27 +853,14 @@ export function createSamplerPreviewRenderer(
     if (currentBackend === 'webgpu') currentBackend = 'uninitialized'
   }
 
-  function ensureGpuTextures(state: WebGpuState, width: number, height: number): boolean {
-    if (state.texA && state.texB && state.texWidth === width && state.texHeight === height) {
-      return false
-    }
-    state.texA?.destroy()
-    state.texB?.destroy()
-    const descriptor = {
-      size: [width, height, 1],
-      format: 'rgba8unorm',
-      usage: GPU_TEXTURE_USAGE_TEXTURE_BINDING | GPU_TEXTURE_USAGE_COPY_DST | GPU_TEXTURE_USAGE_RENDER_ATTACHMENT,
-    }
-    const texA = state.device.createTexture(descriptor)
-    const texB = state.device.createTexture(descriptor)
-    state.texA = texA
-    state.texB = texB
+  function rebuildBindGroups(state: WebGpuState): void {
+    if (!state.texA || !state.texB) return
     state.bindGroupAB = state.device.createBindGroup({
       layout: state.bindGroupLayout,
       entries: [
         { binding: 0, resource: state.sampler },
-        { binding: 1, resource: texA.createView() },
-        { binding: 2, resource: texB.createView() },
+        { binding: 1, resource: state.texA.createView() },
+        { binding: 2, resource: state.texB.createView() },
         { binding: 3, resource: { buffer: state.uniformBuffer } },
       ],
     })
@@ -798,16 +868,83 @@ export function createSamplerPreviewRenderer(
       layout: state.bindGroupLayout,
       entries: [
         { binding: 0, resource: state.sampler },
-        { binding: 1, resource: texB.createView() },
-        { binding: 2, resource: texA.createView() },
+        { binding: 1, resource: state.texB.createView() },
+        { binding: 2, resource: state.texA.createView() },
         { binding: 3, resource: { buffer: state.uniformBuffer } },
       ],
     })
+  }
+
+  function createGpuTexture(state: WebGpuState, width: number, height: number): GpuTextureLike {
+    return state.device.createTexture({
+      size: [width, height, 1],
+      format: 'rgba8unorm',
+      usage: GPU_TEXTURE_USAGE_TEXTURE_BINDING | GPU_TEXTURE_USAGE_COPY_DST | GPU_TEXTURE_USAGE_RENDER_ATTACHMENT,
+    })
+  }
+
+  function ensureGpuTextures(state: WebGpuState, width: number, height: number): boolean {
+    if (
+      state.texA && state.texB
+      && state.texAWidth === width && state.texAHeight === height
+      && state.texBWidth === width && state.texBHeight === height
+    ) {
+      return false
+    }
+    state.texA?.destroy()
+    state.texB?.destroy()
+    state.texA = createGpuTexture(state, width, height)
+    state.texB = createGpuTexture(state, width, height)
+    state.texAWidth = width
+    state.texAHeight = height
+    state.texBWidth = width
+    state.texBHeight = height
+    rebuildBindGroups(state)
     state.texWidth = width
     state.texHeight = height
     state.activeSlot = 0
     state.hasTexture = false
     return true
+  }
+
+  /**
+   * Allocates or reuses ONLY the next ping-pong texture slot at `(width, height)`,
+   * keeping the previous slot intact even across resolution jumps (e.g. 104x152
+   * latent preview -> 554x810 or 832x1216 final VAE artwork).
+   */
+  function prepareTargetSlot(
+    state: WebGpuState,
+    width: number,
+    height: number,
+  ): { target: GpuTextureLike; nextSlot: 0 | 1; hadPrev: boolean } {
+    const canKeepPrev = hasImageFrame && state.hasTexture && Boolean(state.texA && state.texB)
+    if (!canKeepPrev) {
+      ensureGpuTextures(state, width, height)
+      return { target: state.texA!, nextSlot: 0, hadPrev: false }
+    }
+    const nextSlot: 0 | 1 = state.activeSlot === 0 ? 1 : 0
+    if (nextSlot === 1) {
+      if (!state.texB || state.texBWidth !== width || state.texBHeight !== height) {
+        state.texB?.destroy()
+        state.texB = createGpuTexture(state, width, height)
+        state.texBWidth = width
+        state.texBHeight = height
+        rebuildBindGroups(state)
+      }
+      state.texWidth = width
+      state.texHeight = height
+      return { target: state.texB!, nextSlot: 1, hadPrev: true }
+    }
+    if (!state.texA || state.texAWidth !== width || state.texAHeight !== height) {
+      state.texA?.destroy()
+      state.texA = createGpuTexture(state, width, height)
+      state.texAWidth = width
+      state.texAHeight = height
+      rebuildBindGroups(state)
+    }
+    state.texWidth = width
+    state.texHeight = height
+    return { target: state.texA!, nextSlot: 0, hadPrev: true }
   }
 
   function ensurePlaceholderGpuTexture(state: WebGpuState): void {
@@ -863,6 +1000,10 @@ export function createSamplerPreviewRenderer(
           uniformBuffer,
           texA: null,
           texB: null,
+          texAWidth: 0,
+          texAHeight: 0,
+          texBWidth: 0,
+          texBHeight: 0,
           bindGroupAB: null,
           bindGroupBA: null,
           activeSlot: 0,
@@ -902,7 +1043,7 @@ export function createSamplerPreviewRenderer(
     return surface
   }
 
-  function analyzeMiniFrame(data: Uint8ClampedArray): void {
+  function analyzeMiniFrame(data: Uint8ClampedArray, isFinalFrame = false): void {
     const n = AMBIENT_SIZE
     let focalW = 0
     let focalSumX = 0
@@ -910,6 +1051,14 @@ export function createSamplerPreviewRenderer(
     let deltaW = 0
     let deltaSumX = 0
     let deltaSumY = 0
+    let sumR = 0
+    let sumG = 0
+    let sumB = 0
+    let sampleCount = 0
+    let domW = 0
+    let domSumR = 0
+    let domSumG = 0
+    let domSumB = 0
 
     const lumaAt = (x: number, y: number): number => {
       const idx = (y * n + x) * 4
@@ -924,9 +1073,22 @@ export function createSamplerPreviewRenderer(
         const r = data[idx]! / 255
         const g = data[idx + 1]! / 255
         const b = data[idx + 2]! / 255
+        sumR += r
+        sumG += g
+        sumB += b
+        sampleCount += 1
         const gx = Math.abs(lumaAt(x + 1, y) - lumaAt(x - 1, y))
         const gy = Math.abs(lumaAt(x, y + 1) - lumaAt(x, y - 1))
         const sat = Math.max(r, g, b) - Math.min(r, g, b)
+        const lum = r * 0.299 + g * 0.587 + b * 0.114
+        const midWeight = Math.max(0.08, 1 - Math.abs(lum - 0.52) * 1.4)
+        const pigmentW = sat * sat * midWeight
+        if (pigmentW > 0.002) {
+          domW += pigmentW
+          domSumR += r * pigmentW
+          domSumG += g * pigmentW
+          domSumB += b * pigmentW
+        }
         const dx0 = nx - 0.5
         const dy0 = ny - 0.44
         const prior = Math.exp(-(dx0 * dx0 + dy0 * dy0) * 2.1)
@@ -950,6 +1112,72 @@ export function createSamplerPreviewRenderer(
           }
         }
       }
+    }
+
+    if (sampleCount > 0) {
+      const mr = sumR / sampleCount
+      const mg = sumG / sampleCount
+      const mb = sumB / sampleCount
+      if (isFinalFrame) {
+        targetToneGainR = 1
+        targetToneGainG = 1
+        targetToneGainB = 1
+        toneGainR = 1
+        toneGainG = 1
+        toneGainB = 1
+      } else if (!hasToneEma) {
+        emaR = mr
+        emaG = mg
+        emaB = mb
+        hasToneEma = true
+        targetToneGainR = 1
+        targetToneGainG = 1
+        targetToneGainB = 1
+      } else {
+        const visualP = effectiveVisualProgress()
+        const stabStrength = Math.max(0, Math.min(1, 1 - (visualP - 0.12) / 0.58)) * 0.65
+        const clampGain = (ema: number, cur: number) => {
+          const ratio = (ema + 0.04) / (cur + 0.04)
+          return Math.max(0.84, Math.min(1.18, 1 + (ratio - 1) * stabStrength))
+        }
+        targetToneGainR = clampGain(emaR, mr)
+        targetToneGainG = clampGain(emaG, mg)
+        targetToneGainB = clampGain(emaB, mb)
+        emaR += (mr - emaR) * 0.34
+        emaG += (mg - emaG) * 0.34
+        emaB += (mb - emaB) * 0.34
+      }
+    }
+
+    if (domW > 0.015) {
+      let dr = domSumR / domW
+      let dg = domSumG / domW
+      let db = domSumB / domW
+      const lum = dr * 0.299 + dg * 0.587 + db * 0.114
+      const minLum = darkModeEnabled ? 0.52 : 0.28
+      const maxLum = darkModeEnabled ? 0.80 : 0.58
+      if (lum > 0.001 && lum < minLum) {
+        const lift = minLum / lum
+        dr = Math.min(1, dr * lift)
+        dg = Math.min(1, dg * lift)
+        db = Math.min(1, db * lift)
+      } else if (lum > maxLum) {
+        const scale = maxLum / lum
+        dr *= scale
+        dg *= scale
+        db *= scale
+      }
+      if (!hasLiveDominant) {
+        domR = dr
+        domG = dg
+        domB = db
+        hasLiveDominant = true
+      } else {
+        domR += (dr - domR) * 0.36
+        domG += (dg - domG) * 0.36
+        domB += (db - domB) * 0.36
+      }
+      options.onDominantColor?.(rgbTupleCss([domR, domG, domB]))
     }
 
     if (focalW > 0.0005) {
@@ -976,7 +1204,7 @@ export function createSamplerPreviewRenderer(
   }
 
   let ambientCanvasBound: HTMLCanvasElement | null = null
-  function paintAmbientFromSource(source: CanvasImageSource | ImageData): void {
+  function paintAmbientFromSource(source: CanvasImageSource | ImageData, isFinalFrame = false): void {
     if (disposed) return
     const target = options.getAmbientCanvas?.()
     let analysisCtx: CanvasRenderingContext2D | null = null
@@ -1008,7 +1236,7 @@ export function createSamplerPreviewRenderer(
         analysisCtx.drawImage(source, 0, 0, AMBIENT_SIZE, AMBIENT_SIZE)
       }
       const mini = analysisCtx.getImageData(0, 0, AMBIENT_SIZE, AMBIENT_SIZE)
-      analyzeMiniFrame(mini.data)
+      analyzeMiniFrame(mini.data, isFinalFrame)
     } catch {
       // Ambient glow & focal tracking are purely decorative.
     }
@@ -1066,16 +1294,24 @@ export function createSamplerPreviewRenderer(
     uniformScratch[21] = pal.ink[1]
     uniformScratch[22] = pal.ink[2]
     uniformScratch[23] = standbyProg
-    // accent: rgb
-    uniformScratch[24] = pal.accent[0]
-    uniformScratch[25] = pal.accent[1]
-    uniformScratch[26] = pal.accent[2]
-    uniformScratch[27] = 1
-    // secondary: rgb
+    // accent: rgb (gently harmonized with live artwork pigment) + handoverActive
+    const domBlend = hasLiveDominant && hasImageFrame
+      ? (activeThemeStyle === 'manga' ? 0.16 : 0.42)
+      : 0
+    uniformScratch[24] = pal.accent[0] + (domR - pal.accent[0]) * domBlend
+    uniformScratch[25] = pal.accent[1] + (domG - pal.accent[1]) * domBlend
+    uniformScratch[26] = pal.accent[2] + (domB - pal.accent[2]) * domBlend
+    uniformScratch[27] = handoverActive ? 1 : 0
+    // secondary: rgb + handoverFromStandby flag
     uniformScratch[28] = pal.secondary[0]
     uniformScratch[29] = pal.secondary[1]
     uniformScratch[30] = pal.secondary[2]
-    uniformScratch[31] = 1
+    uniformScratch[31] = handoverFromStandby ? 1 : 0
+    // tone: early-step stabilization gain rgb + handoverMix
+    uniformScratch[32] = toneGainR
+    uniformScratch[33] = toneGainG
+    uniformScratch[34] = toneGainB
+    uniformScratch[35] = handoverActive ? (animateEnabled ? handoverMix : 1) : 0
 
     state.device.queue.writeBuffer(state.uniformBuffer, 0, uniformScratch)
     const bindGroup = state.activeSlot === 1 ? state.bindGroupAB : state.bindGroupBA
@@ -1132,6 +1368,17 @@ export function createSamplerPreviewRenderer(
     ctx.imageSmoothingEnabled = true
     ctx.imageSmoothingQuality = 'high'
     ctx.globalAlpha = 1
+    if (handoverActive) {
+      if (animateEnabled && prev2dCanvas && handoverMix < 0.999) {
+        ctx.drawImage(prev2dCanvas, 0, 0, w, h)
+        ctx.globalAlpha = handoverMix * handoverMix * (3 - 2 * handoverMix)
+        ctx.drawImage(curr2dCanvas, 0, 0, w, h)
+        ctx.globalAlpha = 1
+      } else {
+        ctx.drawImage(curr2dCanvas, 0, 0, w, h)
+      }
+      return
+    }
     if (animateEnabled && prev2dCanvas && blendProgress < 0.999) {
       ctx.drawImage(prev2dCanvas, 0, 0, w, h)
       ctx.globalAlpha = blendProgress * blendProgress * (3 - 2 * blendProgress)
@@ -1192,6 +1439,14 @@ export function createSamplerPreviewRenderer(
   function tickAnim(nowMs: number): void {
     animRaf = 0
     if (disposed || !animateEnabled) return
+    const handingOver = handoverActive && handoverMix < 0.999
+    if (handingOver) {
+      handoverMix = Math.min(1, (nowMs - handoverStartMs) / HANDOVER_DURATION_MS)
+      if (handoverMix >= 0.999) {
+        handoverMix = 1
+        flushHandoverResolvers()
+      }
+    }
     const morphing = blendProgress < 0.999
     if (morphing) {
       blendProgress = Math.min(1, (nowMs - blendStartMs) / MORPH_DURATION_MS)
@@ -1206,7 +1461,7 @@ export function createSamplerPreviewRenderer(
     } else {
       stepPulse = 0
     }
-    const targetDecodeMix = decodingEnabled ? 1 : 0
+    const targetDecodeMix = decodingEnabled && !handoverActive ? 1 : 0
     if (Math.abs(targetDecodeMix - decodeMix) > 0.003) {
       decodeMix += (targetDecodeMix - decodeMix) * 0.12
     } else {
@@ -1222,9 +1477,12 @@ export function createSamplerPreviewRenderer(
     focalY += (targetFocalY - focalY) * 0.09
     brushX += (targetBrushX - brushX) * 0.11
     brushY += (targetBrushY - brushY) * 0.11
+    toneGainR += (targetToneGainR - toneGainR) * 0.18
+    toneGainG += (targetToneGainG - toneGainG) * 0.18
+    toneGainB += (targetToneGainB - toneGainB) * 0.18
 
-    // Keep active morphs & reveals silky at 60fps; cap gentle breathing motion to ~30fps.
-    if (morphing || revealing || stepPulse > 0.05 || nowMs - lastFramePaintMs >= 32) {
+    // Keep active morphs, reveals & handover silky at 60fps; stop ticking once handover settled.
+    if (handingOver || morphing || revealing || stepPulse > 0.05 || (!handoverActive && nowMs - lastFramePaintMs >= 32)) {
       lastFramePaintMs = nowMs
       if (gpu?.hasTexture) {
         try {
@@ -1235,6 +1493,10 @@ export function createSamplerPreviewRenderer(
       } else if (has2dFrame || standbyActive) {
         drawCanvas2dPass(nowMs)
       }
+    }
+    if (handoverActive && handoverMix >= 0.999) {
+      flushHandoverResolvers()
+      return
     }
     scheduleAnimLoop()
   }
@@ -1297,8 +1559,25 @@ export function createSamplerPreviewRenderer(
     if (displayedProgress < firstFrameProgress) displayedProgress = firstFrameProgress
   }
 
-  function beginFrameTransition(hasPreviousImage: boolean): void {
+  function beginFrameTransition(hasPreviousImage: boolean, isFinalFrame = false): void {
     const now = performance.now()
+    if (isFinalFrame) {
+      handoverActive = true
+      handoverFromStandby = !hasPreviousImage
+      handoverStartMs = now
+      handoverMix = animateEnabled ? 0 : 1
+      frameReveal = 1
+      blendProgress = 1
+      stepPulse = 0
+      decodeMix = 0
+      displayedProgress = 1
+      targetProgress = 1
+      hasImageFrame = true
+      standbyActive = false
+      lastFramePaintMs = now
+      if (handoverMix >= 0.999) flushHandoverResolvers()
+      return
+    }
     if (!hasPreviousImage) {
       if (hasKnownProgress) {
         anchorFirstFrameProgress(targetProgress)
@@ -1341,6 +1620,18 @@ export function createSamplerPreviewRenderer(
     focalY = targetFocalY = 0.42
     brushX = targetBrushX = 0.50
     brushY = targetBrushY = 0.42
+    hasToneEma = false
+    emaR = emaG = emaB = 0.5
+    toneGainR = toneGainG = toneGainB = 1
+    targetToneGainR = targetToneGainG = targetToneGainB = 1
+    hasLiveDominant = false
+    domR = domG = domB = 0.5
+    handoverActive = false
+    handoverFromStandby = false
+    handoverMix = 0
+    handoverStartMs = 0
+    flushHandoverResolvers()
+    options.onDominantColor?.(null)
     sourceWidth = 0
     sourceHeight = 0
   }
@@ -1370,9 +1661,30 @@ export function createSamplerPreviewRenderer(
     return true
   }
 
+  function waitForHandoverSettle(timeoutMs = HANDOVER_DURATION_MS + 180): Promise<void> {
+    if (!handoverActive || handoverMix >= 0.999 || !animateEnabled || disposed) {
+      return Promise.resolve()
+    }
+    return new Promise<void>(resolve => {
+      let done = false
+      const finish = () => {
+        if (done) return
+        done = true
+        clearTimeout(timer)
+        resolve()
+      }
+      const timer = setTimeout(finish, timeoutMs)
+      handoverResolvers.push(finish)
+    })
+  }
+
   return {
     get backend() {
       return currentBackend
+    },
+
+    get hasFinalFrame() {
+      return handoverActive
     },
 
     setEffectState(state: SamplerPreviewEffectState): void {
@@ -1443,6 +1755,7 @@ export function createSamplerPreviewRenderer(
 
     async renderShmFrame(payload: Uint8Array, header: ShmDecodedHeader): Promise<boolean> {
       if (disposed || payload.byteLength === 0) return false
+      const isFinalFrame = (header.flags & SHM_FLAG_FINAL_FRAME) !== 0
       const gpuState = await initWebGpu()
       if (disposed) return false
 
@@ -1456,24 +1769,22 @@ export function createSamplerPreviewRenderer(
         syncCanvasSize(width, height)
         if (stride === width * 4) {
           const clamped = new Uint8ClampedArray(payload.buffer as ArrayBuffer, payload.byteOffset, width * height * 4)
-          paintAmbientFromSource(new ImageData(clamped, width, height))
+          paintAmbientFromSource(new ImageData(clamped, width, height), isFinalFrame)
         }
         if (gpuState) {
           try {
-            const resized = ensureGpuTextures(gpuState, width, height)
-            const hadPrevImage = hasImageFrame && gpuState.hasTexture && !resized
+            const { target, nextSlot, hadPrev } = prepareTargetSlot(gpuState, width, height)
             const view = new Uint8Array(payload.buffer as ArrayBuffer, payload.byteOffset, payload.byteLength)
-            if (!hadPrevImage) {
+            if (!hadPrev) {
               gpuState.activeSlot = 0
               gpuState.device.queue.writeTexture({ texture: gpuState.texA! }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
               gpuState.device.queue.writeTexture({ texture: gpuState.texB! }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
               gpuState.hasTexture = true
             } else {
-              gpuState.activeSlot = gpuState.activeSlot === 0 ? 1 : 0
-              const target = gpuState.activeSlot === 1 ? gpuState.texB! : gpuState.texA!
+              gpuState.activeSlot = nextSlot
               gpuState.device.queue.writeTexture({ texture: target }, view, { bytesPerRow: stride, rowsPerImage: height }, { width, height })
             }
-            beginFrameTransition(hadPrevImage)
+            beginFrameTransition(hadPrev, isFinalFrame)
             drawGpuPass(gpuState, performance.now())
             scheduleAnimLoop()
             return true
@@ -1483,16 +1794,16 @@ export function createSamplerPreviewRenderer(
         }
         const ctx = ensureCanvas2d()
         if (!ctx || stride !== width * 4) return false
-        const hadPrevImage = has2dFrame && curr2dCanvas?.width === width && curr2dCanvas?.height === height
+        const hadPrevImage = has2dFrame && Boolean(curr2dCanvas)
         if (hadPrevImage && curr2dCanvas) {
-          prev2dCanvas = ensureOffscreen2d(prev2dCanvas, width, height)
+          prev2dCanvas = ensureOffscreen2d(prev2dCanvas, curr2dCanvas.width, curr2dCanvas.height)
           prev2dCanvas.getContext('2d')?.drawImage(curr2dCanvas, 0, 0)
         }
         curr2dCanvas = ensureOffscreen2d(curr2dCanvas, width, height)
         const clamped = new Uint8ClampedArray(payload.buffer as ArrayBuffer, payload.byteOffset, width * height * 4)
         curr2dCanvas.getContext('2d')?.putImageData(new ImageData(clamped, width, height), 0, 0)
         has2dFrame = true
-        beginFrameTransition(hadPrevImage)
+        beginFrameTransition(hadPrevImage, isFinalFrame)
         drawCanvas2dPass(performance.now())
         scheduleAnimLoop()
         return true
@@ -1504,22 +1815,20 @@ export function createSamplerPreviewRenderer(
         try {
           if (disposed) return false
           syncCanvasSize(decoded.width, decoded.height)
-          paintAmbientFromSource(decoded.source)
+          paintAmbientFromSource(decoded.source, isFinalFrame)
           if (gpuState) {
             try {
-              const resized = ensureGpuTextures(gpuState, decoded.width, decoded.height)
-              const hadPrevImage = hasImageFrame && gpuState.hasTexture && !resized
-              if (!hadPrevImage) {
+              const { target, nextSlot, hadPrev } = prepareTargetSlot(gpuState, decoded.width, decoded.height)
+              if (!hadPrev) {
                 gpuState.activeSlot = 0
                 gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: gpuState.texA! }, [decoded.width, decoded.height])
                 gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: gpuState.texB! }, [decoded.width, decoded.height])
                 gpuState.hasTexture = true
               } else {
-                gpuState.activeSlot = gpuState.activeSlot === 0 ? 1 : 0
-                const target = gpuState.activeSlot === 1 ? gpuState.texB! : gpuState.texA!
+                gpuState.activeSlot = nextSlot
                 gpuState.device.queue.copyExternalImageToTexture({ source: decoded.source }, { texture: target }, [decoded.width, decoded.height])
               }
-              beginFrameTransition(hadPrevImage)
+              beginFrameTransition(hadPrev, isFinalFrame)
               drawGpuPass(gpuState, performance.now())
               scheduleAnimLoop()
               return true
@@ -1529,15 +1838,15 @@ export function createSamplerPreviewRenderer(
           }
           const ctx = ensureCanvas2d()
           if (!ctx) return false
-          const hadPrevImage = has2dFrame && curr2dCanvas?.width === decoded.width && curr2dCanvas?.height === decoded.height
+          const hadPrevImage = has2dFrame && Boolean(curr2dCanvas)
           if (hadPrevImage && curr2dCanvas) {
-            prev2dCanvas = ensureOffscreen2d(prev2dCanvas, decoded.width, decoded.height)
+            prev2dCanvas = ensureOffscreen2d(prev2dCanvas, curr2dCanvas.width, curr2dCanvas.height)
             prev2dCanvas.getContext('2d')?.drawImage(curr2dCanvas, 0, 0)
           }
           curr2dCanvas = ensureOffscreen2d(curr2dCanvas, decoded.width, decoded.height)
           curr2dCanvas.getContext('2d')?.drawImage(decoded.source, 0, 0, decoded.width, decoded.height)
           has2dFrame = true
-          beginFrameTransition(hadPrevImage)
+          beginFrameTransition(hadPrevImage, isFinalFrame)
           drawCanvas2dPass(performance.now())
           scheduleAnimLoop()
           return true
@@ -1568,19 +1877,17 @@ export function createSamplerPreviewRenderer(
       paintAmbientFromSource(img)
       if (gpuState) {
         try {
-          const resized = ensureGpuTextures(gpuState, width, height)
-          const hadPrevImage = hasImageFrame && gpuState.hasTexture && !resized
-          if (!hadPrevImage) {
+          const { target, nextSlot, hadPrev } = prepareTargetSlot(gpuState, width, height)
+          if (!hadPrev) {
             gpuState.activeSlot = 0
             gpuState.device.queue.copyExternalImageToTexture({ source: img }, { texture: gpuState.texA! }, [width, height])
             gpuState.device.queue.copyExternalImageToTexture({ source: img }, { texture: gpuState.texB! }, [width, height])
             gpuState.hasTexture = true
           } else {
-            gpuState.activeSlot = gpuState.activeSlot === 0 ? 1 : 0
-            const target = gpuState.activeSlot === 1 ? gpuState.texB! : gpuState.texA!
+            gpuState.activeSlot = nextSlot
             gpuState.device.queue.copyExternalImageToTexture({ source: img }, { texture: target }, [width, height])
           }
-          beginFrameTransition(hadPrevImage)
+          beginFrameTransition(hadPrev)
           drawGpuPass(gpuState, performance.now())
           scheduleAnimLoop()
           return true
@@ -1591,9 +1898,9 @@ export function createSamplerPreviewRenderer(
       const ctx = ensureCanvas2d()
       if (!ctx) return false
       try {
-        const hadPrevImage = has2dFrame && curr2dCanvas?.width === width && curr2dCanvas?.height === height
+        const hadPrevImage = has2dFrame && Boolean(curr2dCanvas)
         if (hadPrevImage && curr2dCanvas) {
-          prev2dCanvas = ensureOffscreen2d(prev2dCanvas, width, height)
+          prev2dCanvas = ensureOffscreen2d(prev2dCanvas, curr2dCanvas.width, curr2dCanvas.height)
           prev2dCanvas.getContext('2d')?.drawImage(curr2dCanvas, 0, 0)
         }
         curr2dCanvas = ensureOffscreen2d(curr2dCanvas, width, height)
@@ -1603,6 +1910,64 @@ export function createSamplerPreviewRenderer(
         drawCanvas2dPass(performance.now())
         scheduleAnimLoop()
         return true
+      } catch {
+        return false
+      }
+    },
+
+    async handoverFinalImage(source: HTMLImageElement): Promise<boolean> {
+      if (disposed || (!hasImageFrame && !standbyActive)) return false
+      if (!animateEnabled) return false
+      // If a pre-PNG SHM final frame is already active, let its optical rack-focus
+      // settle complete without restarting a second morph.
+      if (handoverActive) {
+        await waitForHandoverSettle()
+        return !disposed
+      }
+      const width = source.naturalWidth
+      const height = source.naturalHeight
+      if (width <= 0 || height <= 0) return false
+      const gpuState = await initWebGpu()
+      if (disposed) return false
+      syncCanvasSize(width, height)
+      paintAmbientFromSource(source, true)
+      if (gpuState) {
+        try {
+          const { target, nextSlot, hadPrev } = prepareTargetSlot(gpuState, width, height)
+          if (!hadPrev) {
+            gpuState.activeSlot = 0
+            gpuState.device.queue.copyExternalImageToTexture({ source }, { texture: gpuState.texA! }, [width, height])
+            gpuState.device.queue.copyExternalImageToTexture({ source }, { texture: gpuState.texB! }, [width, height])
+            gpuState.hasTexture = true
+          } else {
+            gpuState.activeSlot = nextSlot
+            gpuState.device.queue.copyExternalImageToTexture({ source }, { texture: target }, [width, height])
+          }
+          beginFrameTransition(hadPrev, true)
+          drawGpuPass(gpuState, performance.now())
+          scheduleAnimLoop()
+          await waitForHandoverSettle()
+          return !disposed
+        } catch {
+          destroyGpu()
+        }
+      }
+      const ctx = ensureCanvas2d()
+      if (!ctx) return false
+      try {
+        const hadPrevImage = has2dFrame && Boolean(curr2dCanvas)
+        if (hadPrevImage && curr2dCanvas) {
+          prev2dCanvas = ensureOffscreen2d(prev2dCanvas, curr2dCanvas.width, curr2dCanvas.height)
+          prev2dCanvas.getContext('2d')?.drawImage(curr2dCanvas, 0, 0)
+        }
+        curr2dCanvas = ensureOffscreen2d(curr2dCanvas, width, height)
+        curr2dCanvas.getContext('2d')?.drawImage(source, 0, 0, width, height)
+        has2dFrame = true
+        beginFrameTransition(hadPrevImage, true)
+        drawCanvas2dPass(performance.now())
+        scheduleAnimLoop()
+        await waitForHandoverSettle()
+        return !disposed
       } catch {
         return false
       }

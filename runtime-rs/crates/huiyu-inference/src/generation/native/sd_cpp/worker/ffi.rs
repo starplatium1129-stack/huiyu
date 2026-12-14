@@ -1,7 +1,7 @@
 //! Private to the isolated worker. ABI from stable-diffusion.h at 6f3aac6.
 //! The gateway pins every DLL and input file for the entire child lifetime.
 use super::{Event, Launch, MAX_PREVIEW, Mapping, Request, encode, invalid, pixels};
-use image::{RgbImage, codecs::jpeg::JpegEncoder};
+use image::RgbImage;
 use libloading::os::windows::{
     LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR, LOAD_LIBRARY_SEARCH_SYSTEM32, Library,
 };
@@ -307,13 +307,15 @@ impl ProgressQueue {
         })
     }
 
-    fn send_progress(pipe: &mut File, (step, total): (u64, u64), jpeg: &[u8]) -> io::Result<()> {
+    fn send_progress(pipe: &mut File, (step, total): (u64, u64), dims: (u32, u32), payload: &[u8]) -> io::Result<()> {
         pipe.write_all(&encode(&Event::Progress {
             step,
             total,
-            preview: jpeg.len(),
+            preview: payload.len(),
+            width: dims.0,
+            height: dims.1,
         })?)?;
-        pipe.write_all(jpeg)
+        pipe.write_all(payload)
     }
 
     fn drain(&self, pipe: &mut File, stop: &std::sync::atomic::AtomicU32) {
@@ -332,11 +334,12 @@ impl ProgressQueue {
                     || (state.sampling.is_none() && state.preview.is_none() && !state.decoding)) {
                     return;
                 }
-                let emit_decoding = std::mem::take(&mut state.decoding) && !state.decoding_sent;
+                let already_decoding = state.decoding_sent;
+                let emit_decoding = std::mem::take(&mut state.decoding) && !already_decoding;
                 if emit_decoding {
                     state.decoding_sent = true;
                 }
-                let preview = state.preview.take().filter(|_| !state.decoding_sent);
+                let preview = state.preview.take().filter(|_| !already_decoding);
                 state.preview_in_flight = preview.is_some();
                 (state.sampling.take(), preview, emit_decoding)
             };
@@ -346,15 +349,15 @@ impl ProgressQueue {
             let sent = (|| -> io::Result<()> {
                 let mut preview_progress = None;
                 if let Some(PreviewFrame { progress, dims: [w, h], rgb }) = preview {
-                    if let Some(jpeg) = encode_preview_jpeg(w, h, rgb) {
-                        Self::send_progress(pipe, progress, &jpeg)?;
+                    if let Some((pw, ph, rgba)) = encode_preview_rgba(w, h, rgb) {
+                        Self::send_progress(pipe, progress, (pw, ph), &rgba)?;
                         preview_progress = Some(progress);
                     }
                 }
                 // Keep the actual frame's step separate from newer progress.
                 // A slow preview must not mislabel its pixels or suppress ticks.
                 if let Some(progress) = sampling.filter(|progress| Some(*progress) != preview_progress) {
-                    Self::send_progress(pipe, progress, &[])?;
+                    Self::send_progress(pipe, progress, (0, 0), &[])?;
                 }
                 if decoding {
                     pipe.write_all(&encode(&Event::Decoding)?)?;
@@ -404,7 +407,7 @@ fn resize_preview_rgb(image: &RgbImage, width: u32, height: u32) -> RgbImage {
     output
 }
 
-fn encode_preview_jpeg(w: u32, h: u32, bytes: Vec<u8>) -> Option<Vec<u8>> {
+fn encode_preview_rgba(w: u32, h: u32, bytes: Vec<u8>) -> Option<(u32, u32, Vec<u8>)> {
     if w == 0 || h == 0 {
         return None;
     }
@@ -415,22 +418,32 @@ fn encode_preview_jpeg(w: u32, h: u32, bytes: Vec<u8>) -> Option<Vec<u8>> {
     } else {
         image
     };
-    let mut jpeg = Vec::new();
-    JpegEncoder::new_with_quality(&mut jpeg, 74)
-        .encode_image(&scaled)
-        .ok()?;
-    (jpeg.len() <= MAX_PREVIEW).then_some(jpeg)
+    let (sw, sh) = scaled.dimensions();
+    let byte_len = (sw as usize).checked_mul(sh as usize)?.checked_mul(4)?;
+    if byte_len == 0 || byte_len > MAX_PREVIEW {
+        return None;
+    }
+    let mut rgba = Vec::with_capacity(byte_len);
+    for px in scaled.as_raw().chunks_exact(3) {
+        rgba.extend_from_slice(&[px[0], px[1], px[2], 255]);
+    }
+    Some((sw, sh, rgba))
 }
 
-/// Progressive disclosure for live previews: skip high-noise early steps (<30%)
-/// and the final step right before VAE decode, while keeping progress ticks live.
+/// Progressive disclosure for live previews: show early composition quickly
+/// (>=12% and at least step 2 on 6+ step runs) and include the final step
+/// right before VAE decode, while keeping 1-3 step ultra-fast runs silent.
 fn should_emit_preview(completed: u64, total: u64) -> bool {
-    // The callback ABI exposes signed 64-bit counters. Keep even malformed
-    // but nonnegative progress from overflowing before the panic barrier.
-    total >= 4
-        && completed > 0
-        && completed < total
-        && u128::from(completed) * 10 >= u128::from(total) * 3
+    if total < 4 || completed == 0 || completed > total {
+        return false;
+    }
+    let first = if total <= 5 {
+        1
+    } else {
+        let scaled = (u128::from(total) * 12).div_ceil(100);
+        (scaled as u64).max(2)
+    };
+    completed >= first
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -1038,14 +1051,14 @@ mod preview_gate_tests {
 
     #[test]
     fn skips_early_blurry_steps_final_step_and_tiny_runs() {
-        // 20-step run: steps 0..5 (<30%) and step 20 (final) are skipped; 6..19 emit.
+        // 20-step run: steps 0..2 (<12%) skipped; 3..=20 emit including final step before VAE decode.
         let mut emitted = Vec::new();
         for step in 0..=20 {
             if should_emit_preview(step, 20) {
                 emitted.push(step);
             }
         }
-        assert_eq!(emitted, (6..=19).collect::<Vec<_>>());
+        assert_eq!(emitted, (3..=20).collect::<Vec<_>>());
         assert!(!emitted.is_empty());
 
         // Fast 1-3 step runs (e.g. live brush) emit zero intermediate previews.
@@ -1055,9 +1068,13 @@ mod preview_gate_tests {
             }
         }
 
-        // 8-step turbo run: step 3..7 emit, steps 1-2 and 8 skipped.
+        // 8-step turbo run: steps 2..=8 emit.
         let turbo: Vec<u64> = (0..=8).filter(|&s| should_emit_preview(s, 8)).collect();
-        assert_eq!(turbo, vec![3, 4, 5, 6, 7]);
+        assert_eq!(turbo, vec![2, 3, 4, 5, 6, 7, 8]);
+
+        // 12-step Anima/MOSS run: steps 2..=12 emit.
+        let twelve: Vec<u64> = (0..=12).filter(|&s| should_emit_preview(s, 12)).collect();
+        assert_eq!(twelve, (2..=12).collect::<Vec<_>>());
     }
 
     #[test]

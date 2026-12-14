@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {
   SHM_CHANNEL_CATALOG,
   SHM_CHANNEL_PREVIEW,
+  SHM_FLAG_FINAL_FRAME,
+  SHM_FLAG_HAS_TAG,
   SHM_FLAG_READ_ONLY_SNAPSHOT,
   SHM_FORMAT_JSON_UTF8,
   SHM_FORMAT_RGBA8,
@@ -34,6 +36,7 @@ function writeSlot(
     width?: number
     height?: number
     stride?: number
+    flags?: number
   },
 ) {
   const view = new DataView(buffer)
@@ -48,7 +51,7 @@ function writeSlot(
   view.setUint32(0x20, opts.width ?? 0, true)
   view.setUint32(0x24, opts.height ?? 0, true)
   view.setUint32(0x28, opts.stride ?? 0, true)
-  view.setUint32(0x2c, SHM_FLAG_READ_ONLY_SNAPSHOT, true)
+  view.setUint32(0x2c, opts.flags ?? SHM_FLAG_READ_ONLY_SNAPSHOT, true)
   view.setBigUint64(0x30, 0x1122334455667788n, true)
   view.setBigUint64(0x38, opts.seqEnd, true)
   new Uint8Array(buffer, SHM_HEADER_BYTES, opts.payload.byteLength).set(opts.payload)
@@ -108,7 +111,15 @@ test('WebView2 SHM protocol validates header, zero-copy view, and seqlock tearin
     width: 2,
     height: 2,
     stride: 8,
+    flags: SHM_FLAG_READ_ONLY_SNAPSHOT | SHM_FLAG_HAS_TAG | SHM_FLAG_FINAL_FRAME,
   })
+  const rgbaHeader = decodeShmHeader(buf)
+  assert.ok(rgbaHeader)
+  assert.equal(rgbaHeader.payloadFormat, SHM_FORMAT_RGBA8)
+  assert.equal(rgbaHeader.width, 2)
+  assert.equal(rgbaHeader.height, 2)
+  assert.equal(rgbaHeader.stride, 8)
+  assert.notEqual(rgbaHeader.flags & SHM_FLAG_FINAL_FRAME, 0)
   const torn = await readShmPayloadZeroCopyAsync(buf, SHM_CHANNEL_PREVIEW, 0, 6, 3, rgba.byteLength, async () => {
     new DataView(buf).setBigUint64(0x08, 7n, true)
     return 'decoded'

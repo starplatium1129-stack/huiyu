@@ -16,6 +16,8 @@ export const SHM_FORMAT_JPEG = 2
 export const SHM_FORMAT_JSON_UTF8 = 3
 
 export const SHM_FLAG_READ_ONLY_SNAPSHOT = 1 << 0
+export const SHM_FLAG_HAS_TAG = 1 << 1
+export const SHM_FLAG_FINAL_FRAME = 1 << 2
 
 export type ShmChannelName = 'preview' | 'catalog'
 

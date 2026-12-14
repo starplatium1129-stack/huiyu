@@ -25,8 +25,8 @@ pub const PREVIEW_SLOT_CAPACITY: usize = 2 * 1024 * 1024;
 /// 16 MiB + 4 KiB page-aligned catalog slot (fits MAX 16 MiB rkyv projection payload + 64 B header).
 pub const CATALOG_SLOT_CAPACITY: usize = 16 * 1024 * 1024 + 4096;
 pub const MAX_PREVIEW_BYTES: usize = 512 * 1024;
+pub const MAX_PREVIEW_RGBA_BYTES: usize = PREVIEW_SLOT_CAPACITY - SHM_HEADER_BYTES;
 
-#[allow(dead_code)]
 pub const FORMAT_RGBA8: u32 = 1;
 pub const FORMAT_JPEG: u32 = 2;
 pub const FORMAT_JSON_UTF8: u32 = 3;
@@ -35,6 +35,7 @@ pub const FORMAT_RKYV_RAW: u32 = 4;
 
 pub const FLAG_READ_ONLY_SNAPSHOT: u32 = 1 << 0;
 pub const FLAG_HAS_TAG: u32 = 1 << 1;
+pub const FLAG_FINAL_FRAME: u32 = 1 << 2;
 
 const RKYV_MAGIC: &[u8; 8] = b"HYPJ0001";
 const RKYV_HEAD_BYTES: usize = 80;
@@ -1001,8 +1002,10 @@ pub async fn read_preview_frame(
     } else {
         ""
     };
-    let target_url = format!("{gateway_url}{path}?previewFrame={version}{suffix}");
-    let mut req = client.get(&target_url).header("Accept", "image/jpeg");
+    let target_url = format!("{gateway_url}{path}?previewFrame={version}&previewFormat=rgba8{suffix}");
+    let mut req = client
+        .get(&target_url)
+        .header("Accept", "application/vnd.huiyu.rgba8, image/jpeg");
     if let Some(token) = session_token.filter(|v| !v.is_empty() && v.len() <= 1024) {
         req = req.header("x-aics-workspace-session", token);
     }
@@ -1012,22 +1015,54 @@ pub async fn read_preview_frame(
     if !response.status().is_success() {
         return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
     }
-    let is_jpeg = response
+    let content_type = response
         .headers()
         .get("content-type")
         .and_then(|v| v.to_str().ok())
-        .is_some_and(|ct| ct.eq_ignore_ascii_case("image/jpeg"));
-    if !is_jpeg {
+        .unwrap_or("");
+    let is_rgba = content_type.eq_ignore_ascii_case("application/vnd.huiyu.rgba8");
+    let is_jpeg = content_type.eq_ignore_ascii_case("image/jpeg");
+    if !is_rgba && !is_jpeg {
         return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
     }
+    let is_final = response
+        .headers()
+        .get("x-preview-final")
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|v| v == "1");
+    let (payload_format, width, height, stride, max_bytes, exact_bytes) = if is_rgba {
+        let parse_u32 = |name: &str| {
+            response
+                .headers()
+                .get(name)
+                .and_then(|v| v.to_str().ok())
+                .and_then(|v| v.parse::<u32>().ok())
+        };
+        let (Some(w), Some(h)) = (parse_u32("x-preview-width"), parse_u32("x-preview-height")) else {
+            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
+        };
+        let Some(stride) = w.checked_mul(4) else {
+            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
+        };
+        let Some(expected_len) = (stride as usize).checked_mul(h as usize) else {
+            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
+        };
+        if w == 0 || h == 0 || expected_len == 0 || expected_len > MAX_PREVIEW_RGBA_BYTES {
+            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
+        }
+        (FORMAT_RGBA8, w, h, stride, expected_len, Some(expected_len))
+    } else {
+        (FORMAT_JPEG, 0, 0, 0, MAX_PREVIEW_BYTES, None)
+    };
     if let Some(len) = response.content_length() {
-        if len == 0 || len as usize > MAX_PREVIEW_BYTES {
+        let len_usize = len as usize;
+        if len_usize == 0 || len_usize > max_bytes || exact_bytes.is_some_and(|want| len_usize != want) {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
         }
     }
 
     // Stream bounded chunks from loopback, then copy straight into the double-buffered SHM slot.
-    let mut chunks = Vec::with_capacity(4);
+    let mut chunks = Vec::with_capacity(if is_rgba { 16 } else { 4 });
     let mut total_len: usize = 0;
     while let Ok(Some(chunk)) = response.chunk().await {
         if chunk.is_empty() {
@@ -1036,27 +1071,31 @@ pub async fn read_preview_frame(
         let Some(next_total) = total_len.checked_add(chunk.len()) else {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
         };
-        if next_total > MAX_PREVIEW_BYTES {
+        if next_total > max_bytes {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
         }
         total_len = next_total;
         chunks.push(chunk);
     }
-    if total_len == 0 {
+    if total_len == 0 || exact_bytes.is_some_and(|want| total_len != want) {
         return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
     }
 
     let (slot_index, frame_version, slot_arc) = entry.select_slot();
+    let mut flags = FLAG_READ_ONLY_SNAPSHOT | FLAG_HAS_TAG;
+    if is_final {
+        flags |= FLAG_FINAL_FRAME;
+    }
     let meta = FrameMeta {
         channel_id: entry.kind.id(),
         slot_index,
         frame_version,
-        payload_format: FORMAT_JPEG,
+        payload_format,
         payload_length: total_len as u32,
-        width: 0,
-        height: 0,
-        stride: 0,
-        flags: FLAG_READ_ONLY_SNAPSHOT | FLAG_HAS_TAG,
+        width,
+        height,
+        stride,
+        flags,
         content_tag_lo: hex_prefix_u64(&version),
     };
     let mut slot = slot_arc.recover_lock();
@@ -1079,11 +1118,11 @@ pub async fn read_preview_frame(
             slot_index,
             frame_version,
             seq,
-            payload_format: FORMAT_JPEG,
+            payload_format,
             payload_length: actual_len,
-            width: 0,
-            height: 0,
-            stride: 0,
+            width,
+            height,
+            stride,
             etag: None,
             version: Some(version),
         }),
