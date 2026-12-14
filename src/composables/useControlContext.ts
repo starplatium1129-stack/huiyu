@@ -25,6 +25,7 @@ function useControlActions(
   const shareAction = ref<'start' | 'stop' | null>(null)
   const cancellingOperation = ref('')
   const cancellationRequested = ref('')
+  const dismissingOperation = ref('')
   const canCancelOperation = computed(() => {
     const op = status.operation.value
     return op?.status === 'running' && op.cancelAllowed !== false
@@ -32,6 +33,8 @@ function useControlActions(
   })
   const operationCancelling = computed(() => !!status.operation.value?.id
     && [cancellingOperation.value, cancellationRequested.value].includes(status.operation.value.id))
+  const operationDismissing = computed(() => !!status.operation.value?.id
+    && dismissingOperation.value === status.operation.value.id)
   async function cancelOperation() {
     const op = status.operation.value
     if (!op || !canCancelOperation.value || operationCancelling.value) return
@@ -42,6 +45,16 @@ function useControlActions(
       showToast('正在取消，已下载文件保留')
     } catch (cause) { showToast(errorMessage(cause, '取消未确认，请重试'), true) }
     finally { cancellingOperation.value = ''; await status.pollStatus(true) }
+  }
+  async function dismissOperation() {
+    const op = status.operation.value
+    if (!op || op.status === 'running' || operationDismissing.value) return
+    dismissingOperation.value = op.id
+    try {
+      await controlApi.dismissOperation(op.id)
+      if (status.operation.value?.id === op.id) status.operation.value = null
+    } catch (cause) { showToast(errorMessage(cause, '关闭记录失败，请重试'), true) }
+    finally { dismissingOperation.value = ''; await status.pollStatus(true) }
   }
 
   function errorMessage(error: unknown, fallback: string): string {
@@ -296,7 +309,7 @@ function useControlActions(
   return {
     errorMessage, saveConfig, savingConfig, configSaved, saveAutoStartVoice, readExistingVoices, readingVoices, shareAction,
     serviceAction, switchMode, doStart, doStop, exportDiag, exportingDiag,
-    buildWeb, buildingWeb, canCancelOperation, operationCancelling, cancelOperation,
+    buildWeb, buildingWeb, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation,
   }
 }
 

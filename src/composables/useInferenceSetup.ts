@@ -83,6 +83,10 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       const cuda = runners.cudaRuntime
       return cuda.supported && (!cuda.installed || cuda.outdated || cuda.legacyAdopted) && current.freeBytes >= cuda.requiredBytes
     }
+    if (id === 'onnx-runtime') {
+      const ort = runners.onnxRuntime
+      return !!ort && ort.supported && !ort.installed && current.freeBytes >= ort.requiredBytes
+    }
     const item = runners.runners.find(entry => entry.id === id)
     if (!item || !item.supported || !item.manifestAvailable) return false
     return (!item.installed || item.outdated) && current.freeBytes >= item.requiredBytes

@@ -138,15 +138,19 @@ interface SdCppCoreStatus {
   downloadBytes: number; requiredBytes: number; reason?: string; sources?: SetupSource[]
   acceleration?: { architecture: string; installed: boolean; downloadBytes: number }
 }
-export type NativeRunnerId = 'cuda-runtime' | 'sd-cpp' | 'huiyu-h3' | 'voxcpm2'
+export type NativeRunnerId = 'cuda-runtime' | 'onnx-runtime' | 'sd-cpp' | 'huiyu-h3' | 'voxcpm2' | 'gsv-native'
 export interface RunnerActionInput { operationId?: string; workspacePath: string; planId: string; reviewed: true; runnerId: NativeRunnerId }
 export interface SharedCudaRuntimeStatus {
   id: 'cuda-runtime'; label: string; installed: boolean; legacyAdopted: boolean; outdated: boolean; supported: boolean
   activeVersion: string | null; targetVersion: string; canRollback: boolean; previousVersion: string | null
   downloadBytes: number; requiredBytes: number; directory: string; dllCount: number; sources?: SetupSource[]
 }
+export interface SharedOnnxRuntimeStatus {
+  id: 'onnx-runtime'; label: string; installed: boolean; outdated: boolean; supported: boolean
+  downloadBytes: number; requiredBytes: number; directory: string; sources?: SetupSource[]
+}
 export interface NativeRunnerStatus {
-  id: 'sd-cpp' | 'huiyu-h3' | 'voxcpm2'; label: string; architecture: string | null
+  id: 'sd-cpp' | 'huiyu-h3' | 'voxcpm2' | 'gsv-native'; label: string; architecture: string | null
   installed: boolean; legacyAdopted: boolean; outdated: boolean; supported: boolean; manifestAvailable: boolean
   activeVersion: string | null; targetVersion: string | null; canRollback: boolean; previousVersion: string | null
   downloadBytes: number; requiredBytes: number; requiresSharedCuda: boolean; directory: string
@@ -154,6 +158,7 @@ export interface NativeRunnerStatus {
 export interface NativeRunnersPlan {
   architecture: string | null
   cudaRuntime: SharedCudaRuntimeStatus
+  onnxRuntime?: SharedOnnxRuntimeStatus | null
   runners: NativeRunnerStatus[]
 }
 export interface RunnerRollbackResult {
@@ -561,6 +566,104 @@ export const interrogateSetupApi = {
   },
   cancel(operationId: string, signal?: AbortSignal): Promise<{ ok: true }> {
     requireLocalInterrogate()
+    if (!nonempty(operationId)) throw new Error('准备操作尚未确认')
+    return apiClient.request<{ ok: true }>('/api/local-setup/environment-cancel', {
+      method: 'POST', body: { operationId }, signal, timeoutMs: 15_000, validate: value => value.ok === true,
+    })
+  },
+}
+
+export type VoiceSetupEngineId = 'voxcpm2' | 'gpt-sovits-native'
+export interface VoiceSetupEnginePlan {
+  engine: VoiceSetupEngineId
+  label: string
+  ready: boolean
+  supported: boolean
+  unsupportedReason: string
+  runtimeReady: boolean
+  runnerReady: boolean
+  baseReady: boolean
+  packReady: boolean
+  missingSteps: string[]
+  downloadBytes: number
+  requiredBytes: number
+  packLabel: string
+  characters: string[]
+}
+export interface VoiceSetupPlan {
+  ok: true
+  planId: string
+  workspacePath: string
+  freeBytes: number | null
+  engines: Partial<Record<VoiceSetupEngineId, VoiceSetupEnginePlan>>
+}
+export interface VoiceSetupInput {
+  operationId?: string
+  workspacePath: string
+  planId: string
+  reviewed: true
+  engine: VoiceSetupEngineId
+}
+export interface VoiceSetupOperation extends ControlOperationView {
+  kind: 'prepare-voice-engine'
+  workspacePath: string
+  planId: string
+  voiceEngine?: VoiceSetupEngineId
+  stage?: string
+  phase?: string
+  currentFile?: string
+  downloadedBytes: number
+  totalBytes: number
+  cancelAllowed?: boolean
+}
+function validVoiceEnginePlan(value: unknown): value is VoiceSetupEnginePlan {
+  return object(value) && (value.engine === 'voxcpm2' || value.engine === 'gpt-sovits-native')
+    && nonempty(value.label) && typeof value.ready === 'boolean' && typeof value.supported === 'boolean'
+    && typeof value.unsupportedReason === 'string' && typeof value.runtimeReady === 'boolean'
+    && typeof value.runnerReady === 'boolean' && typeof value.baseReady === 'boolean'
+    && typeof value.packReady === 'boolean' && strings(value.missingSteps)
+    && bytes(value.downloadBytes) && bytes(value.requiredBytes) && nonempty(value.packLabel)
+    && strings(value.characters)
+}
+function validVoiceSetupPlan(value: ApiResponseObject): boolean {
+  if (value.ok !== true || !nonempty(value.planId) || !nonempty(value.workspacePath)) return false
+  if (value.freeBytes !== null && !bytes(value.freeBytes)) return false
+  if (!object(value.engines)) return false
+  return Object.values(value.engines).every(validVoiceEnginePlan)
+}
+export function isVoiceSetupOperation(value: unknown): value is VoiceSetupOperation {
+  return validOperation(value) && object(value) && value.kind === 'prepare-voice-engine'
+    && nonempty(value.workspacePath) && nonempty(value.planId)
+    && bytes(value.downloadedBytes) && bytes(value.totalBytes)
+}
+function requireLocalVoiceSetup() { if (!isLocalStudioHost()) throw new Error('原生语音准备仅限本机使用') }
+
+export const voiceSetupApi = {
+  getPlan(signal?: AbortSignal): Promise<VoiceSetupPlan> {
+    requireLocalVoiceSetup()
+    return apiClient.request<VoiceSetupPlan>('/api/voice/setup/plan', {
+      signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 20_000, validate: validVoiceSetupPlan,
+    })
+  },
+  prepare(input: VoiceSetupInput, signal?: AbortSignal): Promise<{ ok: true; operation: VoiceSetupOperation }> {
+    requireLocalVoiceSetup()
+    if (!nonempty(input.workspacePath) || !nonempty(input.planId) || input.reviewed !== true) throw new Error('请先读取当前语音准备计划')
+    return apiClient.request<{ ok: true; operation: VoiceSetupOperation }>('/api/voice/setup/prepare', {
+      method: 'POST', body: input, signal, timeoutMs: 15_000,
+      validate: value => value.ok === true && isVoiceSetupOperation(value.operation)
+        && value.operation.workspacePath === input.workspacePath && value.operation.planId === input.planId,
+    })
+  },
+  getOperation(signal?: AbortSignal): Promise<OperationEnvelope> {
+    requireLocalVoiceSetup()
+    return apiClient.request<OperationEnvelope>('/api/local-setup/operation', {
+      signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 10_000,
+      validate: value => value.ok === true && (value.operation === null || validOperation(value.operation)
+        && (value.operation.kind !== 'prepare-voice-engine' || isVoiceSetupOperation(value.operation))),
+    })
+  },
+  cancel(operationId: string, signal?: AbortSignal): Promise<{ ok: true }> {
+    requireLocalVoiceSetup()
     if (!nonempty(operationId)) throw new Error('准备操作尚未确认')
     return apiClient.request<{ ok: true }>('/api/local-setup/environment-cancel', {
       method: 'POST', body: { operationId }, signal, timeoutMs: 15_000, validate: value => value.ok === true,

@@ -145,7 +145,7 @@ export function useVoice(options: {
   function speculativeVoiceHint(voice: string): SpeculativeVoiceHint | undefined {
     if (!enabled() || !voice) return undefined
     const delivery = preparation.confirmedDelivery(voice)
-    if (!delivery || delivery.engineId !== 'voxcpm2') return undefined
+    if (!delivery || (delivery.engineId !== 'voxcpm2' && delivery.engineId !== 'gpt-sovits-native')) return undefined
     return {
       voice,
       language: delivery.needsTranslation ? 'ja' : 'zh',

@@ -296,6 +296,7 @@ impl ControlService {
             *current = Arc::new(next);
         }
         self.state.lock().unwrap().health_at = None;
+        self.dismiss_stale_voice_operation();
         self.voice.reload(&self.config);
     }
     fn log(&self, message: &str) {

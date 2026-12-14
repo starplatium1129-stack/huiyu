@@ -184,7 +184,7 @@ export function useVoiceConfigPanel(options?: {
     return Object.entries(profiles).map(([id, check]) => {
       const ready = check.configured && (
         localEngine.value === 'gpt-sovits-native'
-          ? check.gptWeights.present && check.sovitsWeights.present && check.refAudio.present
+          ? (Boolean(check.gsvOnnxPresent) || (check.gptWeights.present && check.sovitsWeights.present)) && check.refAudio.present
           : localEngine.value === 'voxcpm2'
             ? check.loraWeights.present && check.loraConfigPresent !== false && check.refAudio.present
             : check.refAudio.present

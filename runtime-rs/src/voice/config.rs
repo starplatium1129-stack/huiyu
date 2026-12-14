@@ -56,14 +56,17 @@ impl Profile {
     }
 
     pub fn native_files_present(&self) -> bool {
-        self.configured()
-            && [
-                &self.gpt_weights_path,
-                &self.sovits_weights_path,
-                &self.reference.ref_audio_path,
-            ]
-            .iter()
-            .all(|path| std::path::Path::new(path).is_file())
+        if !self.configured() || !std::path::Path::new(&self.reference.ref_audio_path).is_file() {
+            return false;
+        }
+        let onnx_ready = super::native::resolve_voice_onnx_dir(
+            &self.sovits_weights_path,
+            &self.gpt_weights_path,
+        )
+        .is_some();
+        let ckpt_ready = std::path::Path::new(&self.gpt_weights_path).is_file()
+            && std::path::Path::new(&self.sovits_weights_path).is_file();
+        onnx_ready || ckpt_ready
     }
 
     pub fn voxcpm_files_present(&self) -> bool {

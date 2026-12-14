@@ -28,7 +28,13 @@ pub const CUDA_RUNTIME_SUBDIR: &str = "cuda-runtime";
 pub const CUDA_RECEIPT: &str = "huiyu-cuda-runtime.json";
 pub const H3_SUBDIR: &str = "h3-native";
 pub const VOXCPM_SUBDIR: &str = "voxcpm-native";
+pub const GSV_SUBDIR: &str = "gsv-native";
 pub const H3_EXECUTABLE: &str = "huiyu-h3.exe";
+pub const GSV_EXECUTABLE: &str = if cfg!(windows) {
+    "huiyu-gsv.exe"
+} else {
+    "huiyu-gsv"
+};
 pub const VOXCPM_EXECUTABLE: &str = if cfg!(windows) {
     "huiyu-voxcpm2.exe"
 } else {
@@ -39,6 +45,7 @@ pub const CUDA_MANIFEST_JSON: &str =
 
 const RELEASE_BASE: &str = "https://github.com/starplatium1129-stack/huiyu/releases/download";
 const MAX_EXE_BYTES: u64 = 64 * 1024 * 1024;
+const MAX_GSV_EXE_BYTES: u64 = 80 * 1024 * 1024;
 const MAX_DLL_BYTES: u64 = 1024 * 1024 * 1024;
 const MAX_MANIFEST_BYTES: u64 = 128 * 1024;
 const MAX_ZIP_FILES: usize = 128;
@@ -48,6 +55,7 @@ const MAX_ZIP_TOTAL_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 pub enum RunnerEngine {
     HuiyuH3,
     VoxCpm2,
+    GsvNative,
 }
 
 impl RunnerEngine {
@@ -55,6 +63,7 @@ impl RunnerEngine {
         match id {
             "huiyu-h3" => Some(Self::HuiyuH3),
             "voxcpm2" => Some(Self::VoxCpm2),
+            "gsv-native" => Some(Self::GsvNative),
             _ => None,
         }
     }
@@ -63,6 +72,7 @@ impl RunnerEngine {
         match self {
             Self::HuiyuH3 => "huiyu-h3",
             Self::VoxCpm2 => "voxcpm2",
+            Self::GsvNative => "gsv-native",
         }
     }
 
@@ -70,6 +80,7 @@ impl RunnerEngine {
         match self {
             Self::HuiyuH3 => "H3 原生参考图视频引擎",
             Self::VoxCpm2 => "VoxCPM2 原生语音引擎",
+            Self::GsvNative => "GPT-SoVITS 原生语音引擎",
         }
     }
 
@@ -77,6 +88,7 @@ impl RunnerEngine {
         match self {
             Self::HuiyuH3 => H3_SUBDIR,
             Self::VoxCpm2 => VOXCPM_SUBDIR,
+            Self::GsvNative => GSV_SUBDIR,
         }
     }
 
@@ -84,6 +96,18 @@ impl RunnerEngine {
         match self {
             Self::HuiyuH3 => H3_EXECUTABLE,
             Self::VoxCpm2 => VOXCPM_EXECUTABLE,
+            Self::GsvNative => GSV_EXECUTABLE,
+        }
+    }
+
+    pub fn requires_shared_cuda(self) -> bool {
+        !matches!(self, Self::GsvNative)
+    }
+
+    pub fn max_bytes(self) -> u64 {
+        match self {
+            Self::GsvNative => MAX_GSV_EXE_BYTES,
+            _ => MAX_EXE_BYTES,
         }
     }
 
@@ -91,6 +115,7 @@ impl RunnerEngine {
         match self {
             Self::HuiyuH3 => format!("HUIYU-h3-{arch}-{version}.exe.br"),
             Self::VoxCpm2 => format!("HUIYU-voxcpm2-{arch}-{version}.exe.br"),
+            Self::GsvNative => format!("HUIYU-gsv-{arch}-{version}.exe.br"),
         }
     }
 
@@ -225,6 +250,8 @@ struct RawUnifiedEngines {
     #[serde(rename = "huiyu-h3")]
     huiyu_h3: RawEngineSection,
     voxcpm2: RawEngineSection,
+    #[serde(default, rename = "gsv-native")]
+    gsv_native: Option<RawEngineSection>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -237,6 +264,8 @@ struct RawUnifiedManifest {
     local_vox: Option<PinnedBinary>,
     #[serde(default)]
     local_h3: Option<PinnedBinary>,
+    #[serde(default)]
+    local_gsv: Option<PinnedBinary>,
     engines: RawUnifiedEngines,
 }
 
@@ -253,8 +282,10 @@ pub struct UnifiedManifest {
     pub version: String,
     pub h3_variants: Vec<RunnerVariant>,
     pub voxcpm_variants: Vec<RunnerVariant>,
+    pub gsv_variants: Vec<RunnerVariant>,
     local_vox: Option<PinnedBinary>,
     local_h3: Option<PinnedBinary>,
+    local_gsv: Option<PinnedBinary>,
     pub sdcpp_variants: Vec<RunnerVariant>,
 }
 
@@ -263,6 +294,7 @@ impl UnifiedManifest {
         match engine {
             RunnerEngine::HuiyuH3 => &self.h3_variants,
             RunnerEngine::VoxCpm2 => &self.voxcpm_variants,
+            RunnerEngine::GsvNative => &self.gsv_variants,
         }
     }
 
@@ -313,6 +345,10 @@ pub fn valid_dll_name(name: &str) -> bool {
 }
 
 pub fn valid_arch(arch: &str) -> bool {
+    matches!(arch, "sm80" | "sm86" | "sm89" | "sm90" | "sm120" | "x64")
+}
+
+fn valid_cuda_arch(arch: &str) -> bool {
     matches!(arch, "sm80" | "sm86" | "sm89" | "sm90" | "sm120")
 }
 
@@ -350,13 +386,17 @@ fn validate_dlls(dlls: &[PinnedBinary]) -> bool {
     true
 }
 
-fn validate_variants(variants: &[RunnerVariant], max_bytes: u64) -> bool {
+fn validate_variants_with(
+    variants: &[RunnerVariant],
+    max_bytes: u64,
+    arch_ok: fn(&str) -> bool,
+) -> bool {
     if variants.len() > 8 {
         return false;
     }
     let mut seen_arch = HashSet::new();
     for variant in variants {
-        if !valid_arch(&variant.architecture)
+        if !arch_ok(&variant.architecture)
             || !seen_arch.insert(variant.architecture.clone())
             || !(1..=max_bytes).contains(&variant.bytes)
             || !(1..=max_bytes).contains(&variant.archive_bytes)
@@ -368,6 +408,10 @@ fn validate_variants(variants: &[RunnerVariant], max_bytes: u64) -> bool {
         }
     }
     true
+}
+
+fn validate_variants(variants: &[RunnerVariant], max_bytes: u64) -> bool {
+    validate_variants_with(variants, max_bytes, valid_cuda_arch)
 }
 
 pub fn cuda_runtime_manifest() -> Result<&'static CudaRuntimeManifest> {
@@ -421,6 +465,9 @@ pub fn parse_unified_manifest(bytes: &[u8]) -> Option<UnifiedManifest> {
         || !validate_variants(&raw.engines.sd_cpp.variants, 256 * 1024 * 1024)
         || !validate_variants(&raw.engines.huiyu_h3.variants, MAX_EXE_BYTES)
         || !validate_variants(&raw.engines.voxcpm2.variants, MAX_EXE_BYTES)
+        || raw.engines.gsv_native.as_ref().is_some_and(|section| {
+            !validate_variants_with(&section.variants, MAX_GSV_EXE_BYTES, |a| a == "x64")
+        })
         || raw.local_vox.as_ref().is_some_and(|pin| {
             pin.name != "huiyu-voxcpm2.exe"
                 || !(1..=MAX_EXE_BYTES).contains(&pin.bytes)
@@ -431,6 +478,11 @@ pub fn parse_unified_manifest(bytes: &[u8]) -> Option<UnifiedManifest> {
                 || !(1..=MAX_EXE_BYTES).contains(&pin.bytes)
                 || !valid_sha256(&pin.sha256)
         })
+        || raw.local_gsv.as_ref().is_some_and(|pin| {
+            pin.name != GSV_EXECUTABLE
+                || !(1..=MAX_GSV_EXE_BYTES).contains(&pin.bytes)
+                || !valid_sha256(&pin.sha256)
+        })
     {
         return None;
     }
@@ -438,8 +490,14 @@ pub fn parse_unified_manifest(bytes: &[u8]) -> Option<UnifiedManifest> {
         version: raw.version,
         h3_variants: raw.engines.huiyu_h3.variants,
         voxcpm_variants: raw.engines.voxcpm2.variants,
+        gsv_variants: raw
+            .engines
+            .gsv_native
+            .map(|section| section.variants)
+            .unwrap_or_default(),
         local_vox: raw.local_vox,
         local_h3: raw.local_h3,
+        local_gsv: raw.local_gsv,
         sdcpp_variants: raw.engines.sd_cpp.variants,
     })
 }
@@ -480,8 +538,10 @@ pub fn load_unified_manifest(app: &Path) -> Option<UnifiedManifest> {
             version: legacy.version,
             h3_variants: legacy.variants,
             voxcpm_variants: Vec::new(),
+            gsv_variants: Vec::new(),
             local_vox: None,
             local_h3: None,
+            local_gsv: None,
             sdcpp_variants: Vec::new(),
         });
     }
@@ -510,24 +570,33 @@ fn bundled_voice_dir(app: &Path, leaf: &str) -> Option<PathBuf> {
     bundled_tool_dir(app, "voice", leaf)
 }
 
-pub fn bundled_voice_archive(app: &Path, version: &str, variant: &RunnerVariant) -> Option<PathBuf> {
+pub fn bundled_runner_archive(
+    app: &Path,
+    engine: RunnerEngine,
+    version: &str,
+    variant: &RunnerVariant,
+) -> Option<PathBuf> {
     if !valid_semver(version) || !valid_arch(&variant.architecture) {
         return None;
     }
     let archive = bundled_voice_dir(app, "runners")?
-        .join(RunnerEngine::VoxCpm2.archive_filename(&variant.architecture, version));
+        .join(engine.archive_filename(&variant.architecture, version));
     let meta = fs::symlink_metadata(&archive).ok()?;
-    // Planning checks layout only. install_runner_brotli always verifies both
-    // archive and decompressed executable before changing the active pointer.
     (meta.is_file() && !is_reparse_or_symlink(&meta) && meta.len() == variant.archive_bytes)
         .then_some(archive)
 }
 
+pub fn bundled_voice_archive(app: &Path, version: &str, variant: &RunnerVariant) -> Option<PathBuf> {
+    bundled_runner_archive(app, RunnerEngine::VoxCpm2, version, variant)
+}
+
 pub fn local_voice_runner(app: &Path, cancel: &CancellationToken) -> Option<ResolvedRunner> {
     let directory = bundled_voice_dir(app, "native")?;
-    let pin = load_unified_manifest(app)?.local_vox?;
+    let manifest = load_unified_manifest(app)?;
+    let pin = manifest.local_vox?;
     let executable = directory.join(&pin.name);
-    validate_runner_layout(&directory, &pin.name, &[])?;
+    let siblings: Vec<PinnedBinary> = manifest.local_gsv.into_iter().collect();
+    validate_runner_layout(&directory, &pin.name, &siblings)?;
     let lease = pin_exact_cached(&executable, Some(pin.bytes), &pin.sha256, MAX_EXE_BYTES, cancel).ok()?;
     Some(ResolvedRunner { directory, executable, cuda_dir: None, leases: vec![lease] })
 }
@@ -538,6 +607,17 @@ pub fn local_h3_runner(app: &Path, cancel: &CancellationToken) -> Option<Resolve
     let executable = directory.join(&pin.name);
     validate_runner_layout(&directory, &pin.name, &[])?;
     let lease = pin_exact_cached(&executable, Some(pin.bytes), &pin.sha256, MAX_EXE_BYTES, cancel).ok()?;
+    Some(ResolvedRunner { directory, executable, cuda_dir: None, leases: vec![lease] })
+}
+
+pub fn local_gsv_runner(app: &Path, cancel: &CancellationToken) -> Option<ResolvedRunner> {
+    let directory = bundled_voice_dir(app, "native")?;
+    let manifest = load_unified_manifest(app)?;
+    let pin = manifest.local_gsv?;
+    let executable = directory.join(&pin.name);
+    let siblings: Vec<PinnedBinary> = manifest.local_vox.into_iter().collect();
+    validate_runner_layout(&directory, &pin.name, &siblings)?;
+    let lease = pin_exact_cached(&executable, Some(pin.bytes), &pin.sha256, MAX_GSV_EXE_BYTES, cancel).ok()?;
     Some(ResolvedRunner { directory, executable, cuda_dir: None, leases: vec![lease] })
 }
 
@@ -1291,7 +1371,7 @@ pub fn install_runner_brotli(
         archive_path,
         Some(variant.archive_bytes),
         Some(&variant.archive_sha256),
-        MAX_EXE_BYTES,
+        MAX_GSV_EXE_BYTES,
         false,
         cancel,
     )?;
@@ -1389,7 +1469,7 @@ pub fn rollback_runner(
         return Ok(None);
     }
     let exe = variant_dir(engine_root, arch, &previous.sha256).join(executable);
-    if pin_exact_full(&exe, None, Some(&previous.sha256), MAX_EXE_BYTES, true, cancel).is_err() {
+    if pin_exact_full(&exe, None, Some(&previous.sha256), MAX_GSV_EXE_BYTES, true, cancel).is_err() {
         return Ok(None);
     }
     write_pointer(&arch_root.join("active.json"), &previous)?;
@@ -1414,6 +1494,16 @@ pub fn resolve_runner(
         runner.cuda_dir = Some(shared.directory);
     }
     Some(runner)
+}
+
+/// Resolve a verified x64 `huiyu-gsv.exe` managed runner (no CUDA requirement).
+pub fn resolve_gsv_managed_runner(
+    models_root: &Path,
+    app_root: &Path,
+    cancel: &CancellationToken,
+) -> Option<ResolvedRunner> {
+    let manifest = load_unified_manifest(app_root);
+    resolve_runner_files(models_root, manifest.as_ref(), RunnerEngine::GsvNative, "x64", cancel)
 }
 
 // Setup and launch must agree on what is installed, including the executable
@@ -1471,9 +1561,9 @@ fn resolve_runner_files(
     let executable = dir.join(engine.executable());
     let mut leases = Vec::with_capacity(4 + extra_dlls.len());
     let exe_lease = if expected_bytes.is_some() {
-        pin_exact_cached(&executable, expected_bytes, &sha256, MAX_EXE_BYTES, cancel).ok()?
+        pin_exact_cached(&executable, expected_bytes, &sha256, engine.max_bytes(), cancel).ok()?
     } else {
-        pin_exact_full(&executable, None, Some(&sha256), MAX_EXE_BYTES, true, cancel).ok()?
+        pin_exact_full(&executable, None, Some(&sha256), engine.max_bytes(), true, cancel).ok()?
     };
     leases.push(exe_lease);
 
@@ -1588,18 +1678,42 @@ pub fn inspect_status(
         "sources": cuda_manifest.sources,
     });
 
+    let ort_manifest = crate::onnx_runtime::manifest().ok();
+    let ort_installed = crate::onnx_runtime::is_installed(&models_root);
+    let ort_supported = ort_manifest.is_some_and(|ort| {
+        cfg!(all(windows, target_arch = "x86_64"))
+            && hardware["windowsBuild"]
+                .as_u64()
+                .is_none_or(|b| b >= ort.minimum_windows_build)
+    });
+    let ort_download_bytes = if ort_installed {
+        0
+    } else {
+        ort_manifest.map_or(0, |ort| ort.download_bytes)
+    };
+    let ort_required_bytes = if ort_installed {
+        0
+    } else {
+        ort_manifest.map_or(0, |ort| ort.required_free_bytes)
+    };
+
     let unified = load_unified_manifest(app_root);
     let build_engine_view = |engine: RunnerEngine| -> Value {
+        let engine_arch = if engine == RunnerEngine::GsvNative {
+            Some("x64")
+        } else {
+            arch
+        };
         let engine_root = engine_runners_root(&models_root, engine);
-        let variant = arch.and_then(|a| {
+        let variant = engine_arch.and_then(|a| {
             unified
                 .as_ref()
                 .and_then(|m| m.variant(engine, a).map(|v| (m.version.as_str(), v)))
         });
-        let active_ptr = arch.and_then(|a| read_pointer(&engine_root.join(a).join("active.json")));
-        let prev_ver = arch.and_then(|a| can_rollback_engine(&engine_root, engine.executable(), a));
+        let active_ptr = engine_arch.and_then(|a| read_pointer(&engine_root.join(a).join("active.json")));
+        let prev_ver = engine_arch.and_then(|a| can_rollback_engine(&engine_root, engine.executable(), a));
 
-        let managed = arch.and_then(|a| {
+        let managed = engine_arch.and_then(|a| {
             resolve_runner_files(&models_root, unified.as_ref(), engine, a, &cancel)
         });
         let legacy_bin = managed.is_none()
@@ -1609,6 +1723,11 @@ pub fn inspect_status(
                         || local_voice_runner(app_root, &cancel).is_some()
                 }
                 RunnerEngine::HuiyuH3 => local_h3_runner(app_root, &cancel).is_some(),
+                RunnerEngine::GsvNative => {
+                    local_gsv_runner(app_root, &cancel).is_some()
+                        || app_root.join("runtime/tmp/gsv-native").join(GSV_EXECUTABLE).is_file()
+                        || workspace.join("Voice/native").join(GSV_EXECUTABLE).is_file()
+                }
             };
         let installed = managed.is_some() || legacy_bin;
         let active_version = if legacy_bin {
@@ -1625,14 +1744,20 @@ pub fn inspect_status(
             installed && managed.as_ref().is_none_or(|found| !found.directory.ends_with(&v.sha256))
         });
         let manifest_available = variant.is_some();
-        let supported = cfg!(all(windows, target_arch = "x86_64")) && arch.is_some() && cuda_supported;
+        let supported = if engine == RunnerEngine::GsvNative {
+            cfg!(all(windows, target_arch = "x86_64")) && ort_supported
+        } else {
+            cfg!(all(windows, target_arch = "x86_64")) && engine_arch.is_some() && cuda_supported
+        };
+        let dep_download = if engine.requires_shared_cuda() { cuda_download_bytes } else { ort_download_bytes };
+        let dep_required = if engine.requires_shared_cuda() { cuda_required_bytes } else { ort_required_bytes };
         let (total_download, total_required) = match variant {
             Some((version, v)) if !installed || outdated => {
-                let bundled = engine == RunnerEngine::VoxCpm2
-                    && bundled_voice_archive(app_root, version, v).is_some();
+                let bundled = matches!(engine, RunnerEngine::VoxCpm2 | RunnerEngine::GsvNative)
+                    && bundled_runner_archive(app_root, engine, version, v).is_some();
                 let download = if bundled { 0 } else { v.archive_bytes };
-                (download.saturating_add(cuda_download_bytes),
-                    v.bytes.saturating_add(download).saturating_add(cuda_required_bytes))
+                (download.saturating_add(dep_download),
+                    v.bytes.saturating_add(download).saturating_add(dep_required))
             }
             _ => (0, 0),
         };
@@ -1640,7 +1765,7 @@ pub fn inspect_status(
         json!({
             "id": engine.id(),
             "label": engine.label(),
-            "architecture": arch,
+            "architecture": engine_arch,
             "installed": installed,
             "legacyAdopted": legacy_bin,
             "outdated": outdated,
@@ -1652,7 +1777,7 @@ pub fn inspect_status(
             "previousVersion": prev_ver,
             "downloadBytes": total_download,
             "requiredBytes": total_required,
-            "requiresSharedCuda": true,
+            "requiresSharedCuda": engine.requires_shared_cuda(),
             "directory": engine_root,
         })
     };
@@ -1676,13 +1801,29 @@ pub fn inspect_status(
         "directory": runners_root(&models_root).join("sd-cpp"),
     });
 
+    let ort_view = ort_manifest.map(|ort| {
+        json!({
+            "id": "onnx-runtime",
+            "label": "Microsoft ONNX Runtime（DirectML / WebGPU 免 Python）",
+            "installed": ort_installed,
+            "outdated": false,
+            "supported": ort_supported,
+            "downloadBytes": ort_download_bytes,
+            "requiredBytes": ort_required_bytes,
+            "directory": crate::onnx_runtime::runtime_dir(&models_root),
+            "sources": ort.sources,
+        })
+    });
+
     Ok(json!({
         "architecture": arch,
         "cudaRuntime": cuda_view,
+        "onnxRuntime": ort_view,
         "runners": [
             sd_cpp_view,
             build_engine_view(RunnerEngine::HuiyuH3),
             build_engine_view(RunnerEngine::VoxCpm2),
+            build_engine_view(RunnerEngine::GsvNative),
         ],
     }))
 }
@@ -1841,6 +1982,28 @@ mod tests {
         fs::write(native.join("side.dll"), b"MZ-dll").unwrap();
         assert!(local_voice_runner(&app, &cancel).is_none());
         fs::remove_file(native.join("side.dll")).unwrap();
+        fs::write(&bin, b"MZ-tamper-vox!").unwrap();
+        assert!(local_voice_runner(&app, &cancel).is_none());
+
+        let mut bad_gsv = doc.clone();
+        bad_gsv["localGsv"] = json!({"name":"../huiyu-gsv.exe","bytes":100,"sha256":h});
+        assert!(parse_unified_manifest(bad_gsv.to_string().as_bytes()).is_none());
+        let gsv_bin = native.join(GSV_EXECUTABLE);
+        let gsv_bytes = b"MZ-local-gsv";
+        fs::write(&gsv_bin, gsv_bytes).unwrap();
+        assert!(local_gsv_runner(&app, &cancel).is_none());
+        local["localGsv"] = json!({"name":GSV_EXECUTABLE,"bytes":gsv_bytes.len(),"sha256":sha_hex(gsv_bytes)});
+        fs::write(extensions.join(UNIFIED_MANIFEST), local.to_string()).unwrap();
+        fs::write(&bin, bytes).unwrap();
+        assert_eq!(local_voice_runner(&app, &cancel).unwrap().executable, bin);
+        assert_eq!(local_gsv_runner(&app, &cancel).unwrap().executable, gsv_bin);
+        fs::write(native.join("side.dll"), b"MZ-dll").unwrap();
+        assert!(local_voice_runner(&app, &cancel).is_none());
+        assert!(local_gsv_runner(&app, &cancel).is_none());
+        fs::remove_file(native.join("side.dll")).unwrap();
+        fs::write(&gsv_bin, b"MZ-tamper-gsv!").unwrap();
+        assert!(local_gsv_runner(&app, &cancel).is_none());
+        fs::remove_file(&gsv_bin).unwrap();
         fs::write(&bin, b"MZ-tamper-vox!").unwrap();
         assert!(local_voice_runner(&app, &cancel).is_none());
 

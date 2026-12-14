@@ -10,6 +10,7 @@ mod pixai;
 mod plan;
 mod runners;
 mod sd_cpp_runtime;
+mod voice_setup;
 
 use super::*;
 use crate::generation::native::adapters::PinnedDigest;
@@ -139,6 +140,8 @@ pub(super) fn routes() -> Router<crate::AppState> {
         .route("/api/inference/setup/runtime", post(install))
         .route("/api/inference/runners/install", post(runners::install_runner))
         .route("/api/inference/runners/rollback", post(runners::rollback_runner))
+        .route("/api/voice/setup/plan", get(voice_setup::get_voice_plan))
+        .route("/api/voice/setup/prepare", post(voice_setup::prepare_voice))
         .route("/api/inference/models/download", post(download))
         .route(
             "/api/inference/resources/download",

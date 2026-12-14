@@ -1,5 +1,5 @@
 import type { LocalSetupModel, LocalSetupResponse } from '../../types/local-setup.ts'
-import type { InferenceSetupOperation, InterrogateSetupOperation } from '@/api/inferenceSetupApi'
+import type { InferenceSetupOperation, InterrogateSetupOperation, VoiceSetupOperation } from '@/api/inferenceSetupApi'
 import type { LocationQuery } from 'vue-router'
 import { everyNonEmpty } from './concurrencyContract.ts'
 
@@ -38,7 +38,7 @@ export function drawingSetupReadiness(snapshot: LocalSetupResponse, modelId?: st
   return { complete, steps, nextStep }
 }
 
-type SetupOperation = InferenceSetupOperation | InterrogateSetupOperation
+type SetupOperation = InferenceSetupOperation | InterrogateSetupOperation | VoiceSetupOperation
 
 // Match the stage contracts in native_setup/jobs.rs, flow.rs and pixai/flow.rs.
 // Installer output may update `stage` while leaving the last file's `phase` intact.
@@ -60,6 +60,11 @@ export function setupTransferPhase(operation: SetupOperation | null): string {
       : (kind === 'install-native-runtime' || kind === 'install-native-runner') && stage !== 'validating' ? 'installing' : 'validating'
     return stageIndex === 0 ? 'preparing' : 'prepared'
   }
+  if (kind === 'prepare-voice-engine') {
+    if (stageIndex === 1 || stageIndex === 2 || stageIndex === 3) return phase || 'downloading'
+    if (stageIndex === 4) return 'activating'
+    return stageIndex === 0 ? 'preparing' : 'prepared'
+  }
   return phase || 'preparing'
 }
 
@@ -72,6 +77,7 @@ export const setupOperationLabels: Record<SetupOperation['kind'], string> = {
   'prepare-inference-runtime': '准备离线运行环境',
   'import-inference-model': '导入绘图模型',
   'prepare-pixai': '准备图片反推',
+  'prepare-voice-engine': '一键准备本机语音',
 }
 
 export type SetupDrawingFamily = 'anima' | 'krea2' | 'moss-image' | 'qwen-image' | 'keyframe'

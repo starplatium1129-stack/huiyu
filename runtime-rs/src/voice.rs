@@ -3,7 +3,7 @@ pub(crate) use config::{is_valid_voice_id, tools_root};
 mod http;
 pub use http::router;
 pub(crate) mod muse;
-mod native;
+pub(crate) mod native;
 mod payload;
 mod queue;
 mod speech;
@@ -89,8 +89,12 @@ impl VoiceService {
     ) {
         self.speech.bind_speculative(coordinator);
     }
-    pub(crate) fn voxcpm_native_available(&self) -> bool {
-        self.speech.voxcpm.native_available()
+    pub(crate) fn speculative_native_available(&self) -> bool {
+        match self.speech.current_settings().engine {
+            config::Engine::VoxCpm2 => self.speech.voxcpm.native_available(),
+            config::Engine::GptSoVitsNative => self.speech.native.zero_python_available(),
+            _ => false,
+        }
     }
     pub(crate) fn cancel_speculative(&self, session_id: Option<&str>) {
         self.speech.cancel_speculative(session_id);

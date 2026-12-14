@@ -168,10 +168,23 @@
           </div>
         </fieldset>
 
+        <VoiceAutoSetupCard
+          ref="autoSetupCard"
+          v-if="localEngine === 'voxcpm2' || localEngine === 'gpt-sovits-native'"
+          class="voice-field-span"
+          :engine="localEngine"
+          :blocked="setupLoading || saving || packBusy || !!removingProfileId"
+          :status-unconfirmed="!!setupError"
+          @refresh="!setupLoading && refreshSetup()"
+          @started="notice = ''; localError = ''"
+          @prepared="refreshSetup(true)"
+        />
+
         <VoiceRunnerRepair
           ref="repairPanel"
-          v-if="localEngine === 'voxcpm2' && setupStatus && (!setupStatus.checks.voxcpmNativeBin || setupStatus.checks.sharedCudaRuntime === false)"
+          v-if="(localEngine === 'voxcpm2' && setupStatus && (!setupStatus.checks.voxcpmNativeBin || setupStatus.checks.sharedCudaRuntime === false)) || (localEngine === 'gpt-sovits-native' && setupStatus && setupStatus.checks.gsvOrtRuntime === false)"
           class="voice-field-span"
+          :engine="localEngine === 'gpt-sovits-native' ? 'gpt-sovits-native' : 'voxcpm2'"
           :status="setupStatus"
           :blocked="setupLoading || saving || packBusy || !!removingProfileId"
           :status-unconfirmed="!!setupError"
@@ -300,6 +313,7 @@ import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { useVoiceConfigPanel } from '@/composables/useVoiceConfigPanel'
 
+const VoiceAutoSetupCard = defineAsyncComponent(() => import('./VoiceAutoSetupCard.vue'))
 const VoiceRunnerRepair = defineAsyncComponent(() => import('./VoiceRunnerRepair.vue'))
 
 const props = defineProps<{
@@ -323,13 +337,17 @@ const {
   onChanged: () => emit('changed'),
 })
 
+const autoSetupCard = ref<InstanceType<typeof VoiceAutoSetupCard> | null>(null)
 const repairPanel = ref<InstanceType<typeof VoiceRunnerRepair> | null>(null)
 const refreshBlocked = computed(() => setupLoading.value || saving.value || !!repairPanel.value?.retryBlocked)
 function refreshVoice() {
   if (refreshBlocked.value) return
   // An early status read could remove the repair panel before its receipt arrives.
   if (repairPanel.value?.operationUncertain) repairPanel.value.recheck()
-  else void refreshSetup()
+  else {
+    void refreshSetup()
+    void autoSetupCard.value?.recheck()
+  }
 }
 
 type VoiceModeId = 'system' | 'openai-tts' | 'local' | 'off'
@@ -378,8 +396,8 @@ const missingAppFiles = computed(() => {
   const checks = setupStatus.value?.checks
   if (!checks) return []
   const missing: string[] = []
-  if (localEngine.value === 'gpt-sovits-native' && checks.nativeScript === false) {
-    missing.push('native_gpt_sovits.py')
+  if (localEngine.value === 'gpt-sovits-native' && !checks.gsvNativeReady && !checks.gsvNativeBin && checks.nativeScript === false) {
+    missing.push('huiyu-gsv.exe')
   }
   return missing
 })
@@ -391,10 +409,10 @@ const missingRuntimeItems = computed(() => {
     if (checks.voxcpmMissingModelFiles) return checks.voxcpmMissingModelFiles.map(file => 'Voice/models/pretrained/VoxCPM2/' + file)
     if (checks.voxcpmBaseModel === false) missing.push('Voice/models/pretrained/VoxCPM2/model.safetensors')
     if (checks.voxcpmAudioVaeSafetensors === false) missing.push('Voice/models/pretrained/VoxCPM2/audiovae.safetensors')
-  } else if (localEngine.value === 'gpt-sovits-native') {
-    if (!checks.gptSovitsEnv) missing.push('GPT-SoVITS-env/python.exe')
-    if (!checks.gptSovitsDir) missing.push('GPT-SoVITS/GPT_SoVITS/TTS_infer_pack/TTS.py')
-    if (!checks.ttsInferConfig) missing.push('Voice/config/tts_infer.yaml')
+  } else if (localEngine.value === 'gpt-sovits-native' && !checks.gsvNativeReady) {
+    if (!checks.gsvNativeBin) missing.push('Tools/voice/native/huiyu-gsv.exe')
+    if (!checks.gsvOrtRuntime) missing.push('inference/models/_runners/onnxruntime/onnxruntime.dll')
+    if (!checks.gsvBaseModels) missing.push('Voice/models/pretrained/gsv-native/base.manifest.json')
   }
   return missing
 })
@@ -410,10 +428,9 @@ const envChecks = computed(() => {
   ]
   if (localEngine.value === 'gpt-sovits') return [{ label: '本机启停脚本', ok: checks.voiceScript, optional: true }]
   return [
-    { label: 'GPT-SoVITS Python', ok: checks.gptSovitsEnv, optional: false },
-    { label: 'GPT-SoVITS 引擎', ok: checks.gptSovitsDir, optional: false },
-    { label: 'tts_infer.yaml', ok: checks.ttsInferConfig, optional: false },
-    { label: '本机语音脚本', ok: checks.nativeScript, optional: false },
+    { label: 'GPT-SoVITS 原生执行器', ok: checks.gsvNativeBin, optional: false },
+    { label: 'ONNX Runtime 运行库', ok: checks.gsvOrtRuntime, optional: false },
+    { label: '基础声学模型（免 Python）', ok: checks.gsvBaseModels, optional: false },
   ]
 })
 

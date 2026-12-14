@@ -200,8 +200,7 @@ async fn chat(
             .map(str::to_owned);
         let speculative_voice = if direct && muse_character.is_none()
             && let Some(voice_service) = app.voice.as_ref()
-            && voice_service.voxcpm_selected()
-            && voice_service.voxcpm_native_available()
+            && voice_service.speculative_native_available()
             && let Some(hint) = body.get("speculativeVoice").filter(|v| v.is_object())
             && let Some(voice_id) = hint["voice"].as_str().map(str::trim).filter(|v| !v.is_empty())
         {

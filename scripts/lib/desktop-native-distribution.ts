@@ -3,7 +3,7 @@ import path from 'node:path';
 import { brotliCompressSync, brotliDecompressSync, constants } from 'node:zlib';
 import * as safe from './delivery-paths.ts';
 
-export type NativeRunnerId = 'sd-cpp' | 'huiyu-h3' | 'voxcpm2';
+export type NativeRunnerId = 'sd-cpp' | 'huiyu-h3' | 'voxcpm2' | 'gsv-native';
 
 export type PinnedDll = {
   name: string;
@@ -71,6 +71,17 @@ export const NATIVE_RUNNER_SPECS: Record<NativeRunnerId, EngineSpec> = {
     requiresSharedCuda: true,
     includeDlls: true,
     archiveName: (architecture, version) => `HUIYU-voxcpm2-${architecture}-${version}.exe.br`,
+  },
+  'gsv-native': {
+    id: 'gsv-native',
+    directory: '_runners/gsv-native',
+    artifact: 'huiyu-gsv.exe',
+    distributionPrefix: 'runtime/gsv-distribution',
+    architectures: ['x64'],
+    maximumBytes: 80 * 1024 * 1024,
+    requiresSharedCuda: false,
+    includeDlls: false,
+    archiveName: (architecture, version) => `HUIYU-gsv-${architecture}-${version}.exe.br`,
   },
 };
 
@@ -210,8 +221,11 @@ export function packNativeRunner(
 // architecture variants. Never infer sm89, or advertise them as release assets.
 const localVoiceBinary = 'runtime/tmp/voxcpm-native/huiyu-voxcpm2.exe';
 const localH3Binary = 'runtime/tmp/h3-native/huiyu-h3.exe';
+const localGsvBinary = 'runtime/tmp/gsv-native/huiyu-gsv.exe';
+const localGsvArtifact = 'huiyu-gsv.exe';
+const localGsvMaxBytes = 80 * 1024 * 1024;
 
-function engineBuildInputs(root: string, id: 'voxcpm2' | 'huiyu-h3', localBinary: string) {
+function engineBuildInputs(root: string, id: 'voxcpm2' | 'huiyu-h3' | 'gsv-native', localBinary: string) {
   const spec = NATIVE_RUNNER_SPECS[id];
   const present = (name: string) => fs.existsSync(safe.resolveSafe(root, name, true));
   const inputs = present(localBinary) ? [localBinary] : [];
@@ -225,18 +239,20 @@ function engineBuildInputs(root: string, id: 'voxcpm2' | 'huiyu-h3', localBinary
 }
 
 export function voiceBuildInputs(root: string) {
-  return engineBuildInputs(root, 'voxcpm2', localVoiceBinary);
+  return [
+    ...engineBuildInputs(root, 'voxcpm2', localVoiceBinary),
+    ...engineBuildInputs(root, 'gsv-native', localGsvBinary),
+  ];
 }
 
 export function h3BuildInputs(root: string) {
   return engineBuildInputs(root, 'huiyu-h3', localH3Binary);
 }
 
-function localBinaryPin(root: string, relative: string, id: 'voxcpm2' | 'huiyu-h3', label: string) {
-  const spec = NATIVE_RUNNER_SPECS[id];
+function localExecutablePin(root: string, relative: string, artifact: string, maximumBytes: number, label: string) {
   const entry = safe.fileEntry(root, relative);
   if (entry.status === 'missing') return;
-  if (entry.status !== 'file' || !entry.bytes || entry.bytes > spec.maximumBytes) {
+  if (entry.status !== 'file' || !entry.bytes || entry.bytes > maximumBytes) {
     throw Error(`本机 ${label} 执行器无效，请重新构建：${relative}`);
   }
   const raw = fs.readFileSync(safe.resolveSafe(root, relative));
@@ -245,7 +261,12 @@ function localBinaryPin(root: string, relative: string, id: 'voxcpm2' | 'huiyu-h
     || raw.readUInt32LE(pe) !== 0x4550 || raw.readUInt16LE(pe + 4) !== 0x8664 || safe.sha256(raw) !== entry.sha256) {
     throw Error(`本机 ${label} 必须是可核验的 Windows x64 执行器：${relative}`);
   }
-  return { name: spec.artifact, bytes: entry.bytes, sha256: entry.sha256 };
+  return { name: artifact, bytes: entry.bytes, sha256: entry.sha256 };
+}
+
+function localBinaryPin(root: string, relative: string, id: 'voxcpm2' | 'huiyu-h3', label: string) {
+  const spec = NATIVE_RUNNER_SPECS[id];
+  return localExecutablePin(root, relative, spec.artifact, spec.maximumBytes, label);
 }
 
 export function desktopRunnerPayload(root: string, local = false) {
@@ -254,12 +275,15 @@ export function desktopRunnerPayload(root: string, local = false) {
   const sdCpp = collectEngineDistribution(root, 'sd-cpp');
   const huiyuH3 = collectEngineDistribution(root, 'huiyu-h3');
   const voxcpm2 = collectEngineDistribution(root, 'voxcpm2');
+  const gsvNative = collectEngineDistribution(root, 'gsv-native');
   const localVox = local ? localBinaryPin(root, localVoiceBinary, 'voxcpm2', 'VoxCPM2') : undefined;
   const localH3 = local ? localBinaryPin(root, localH3Binary, 'huiyu-h3', 'H3') : undefined;
+  const localGsv = local ? localExecutablePin(root, localGsvBinary, localGsvArtifact, localGsvMaxBytes, 'GPT-SoVITS 原生') : undefined;
   const manifest = JSON.stringify({
     schemaVersion: 1,
     ...(localVox ? { localVox } : {}),
     ...(localH3 ? { localH3 } : {}),
+    ...(localGsv ? { localGsv } : {}),
     version,
     sharedCudaRuntime,
     engines: {
@@ -282,13 +306,23 @@ export function desktopRunnerPayload(root: string, local = false) {
         requiresSharedCuda: voxcpm2.spec.requiresSharedCuda,
         variants: voxcpm2.variants,
       },
+      'gsv-native': {
+        directory: gsvNative.spec.directory,
+        artifact: gsvNative.spec.artifact,
+        requiresSharedCuda: gsvNative.spec.requiresSharedCuda,
+        variants: gsvNative.variants,
+      },
     },
   }) + '\n';
-  const files = [...new Set([...sdCpp.files, ...huiyuH3.files, ...voxcpm2.files])];
+  const files = [...new Set([...sdCpp.files, ...huiyuH3.files, ...voxcpm2.files, ...gsvNative.files])];
   // Local deployments may predate publication of /releases/download/v… .
   // Bind repair archives to this same manifest; never trust a user-selected EXE.
-  const voiceFiles = voxcpm2.files.map(source => ({ source, path: 'Tools/voice/runners/' + path.basename(source) }));
+  const voiceFiles = [...voxcpm2.files, ...gsvNative.files].map(source => ({
+    source,
+    path: 'Tools/voice/runners/' + path.basename(source),
+  }));
   if (localVox) voiceFiles.push({ source: safe.resolveSafe(root, localVoiceBinary), path: 'Tools/voice/native/' + localVox.name });
+  if (localGsv) voiceFiles.push({ source: safe.resolveSafe(root, localGsvBinary), path: 'Tools/voice/native/' + localGsv.name });
   const h3Files = localH3
     ? [{ source: safe.resolveSafe(root, localH3Binary), path: 'Tools/h3/native/' + localH3.name }]
     : [];
@@ -309,8 +343,8 @@ export function releaseNativeRunners(root: string, stagedManifest: string) {
 
 if (import.meta.main) {
   const [engineArg, binaryPath, architecture, ...dllPaths] = process.argv.slice(2);
-  if (engineArg !== 'sd-cpp' && engineArg !== 'huiyu-h3' && engineArg !== 'voxcpm2') {
-    throw Error('Pass engine id (sd-cpp | huiyu-h3 | voxcpm2), binary path, and CUDA architecture such as sm89');
+  if (engineArg !== 'sd-cpp' && engineArg !== 'huiyu-h3' && engineArg !== 'voxcpm2' && engineArg !== 'gsv-native') {
+    throw Error('Pass engine id (sd-cpp | huiyu-h3 | voxcpm2 | gsv-native), binary path, and architecture such as sm89 or x64');
   }
   if (!binaryPath || !architecture) {
     throw Error('Pass a built binary path and a CUDA architecture such as sm89');

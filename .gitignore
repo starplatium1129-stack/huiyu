@@ -162,5 +162,6 @@ runtime-rs/runtime/
 tools/inference/sdcpp-ada/stable-diffusion.dll
 tools/inference/sdcpp-ada/sd-server-png.exe
 tools/inference/sdcpp-ada/.dstorage-*/
+tools/gsv-native/target/
 
 

@@ -5,20 +5,27 @@ import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { formatSetupBytes } from '@/utils/localSetupPreparation'
 import type { VoiceSetupStatus } from '@/types/api'
 
-const props = defineProps<{ status: VoiceSetupStatus; blocked: boolean; statusUnconfirmed: boolean }>()
+const props = defineProps<{
+  status: VoiceSetupStatus
+  engine?: 'voxcpm2' | 'gpt-sovits-native'
+  blocked: boolean
+  statusUnconfirmed: boolean
+}>()
 const emit = defineEmits<{ started: []; installed: []; refresh: [] }>()
 const setup = useVoiceRunnerSetup(computed(() => props.blocked), () => emit('installed'))
 const { plan, nativeRunners, busy, checking, canCancel, message, error, operationUncertain, runnerOperation } = setup
-const target = computed(() => props.status.checks.voxcpmNativeBin ? 'cuda-runtime' : 'voxcpm2')
+const isGsv = computed(() => props.engine === 'gpt-sovits-native')
+const target = computed(() => isGsv.value ? 'onnx-runtime' : props.status.checks.voxcpmNativeBin ? 'cuda-runtime' : 'voxcpm2')
 const cuda = computed(() => nativeRunners.value?.cudaRuntime)
+const ort = computed(() => nativeRunners.value?.onnxRuntime)
 const runner = computed(() => nativeRunners.value?.runners.find(item => item.id === 'voxcpm2'))
-const item = computed(() => target.value === 'cuda-runtime' ? cuda.value : runner.value)
+const item = computed(() => target.value === 'onnx-runtime' ? ort.value : target.value === 'cuda-runtime' ? cuda.value : runner.value)
 const license = computed(() => cuda.value?.sources?.find(source => source.licenseUrl)?.licenseUrl)
 const unavailable = computed(() => {
   const checks = props.status.checks
   if (!isLocalStudioHost()) return '请在运行绘遇的本机打开语音设置。'
-  if (checks.voxcpmNativeDisabled) return 'AICS_VOXCPM_NATIVE=0 已禁用原生语音。请先解除禁用并重启绘遇。'
-  if (checks.voxcpmNativeOverride && !checks.voxcpmNativeBin) return '自定义 AICS_VOXCPM_NATIVE_BIN 路径无效。请修正路径或取消指定后重启绘遇。'
+  if (!isGsv.value && checks.voxcpmNativeDisabled) return 'AICS_VOXCPM_NATIVE=0 已禁用原生语音。请先解除禁用并重启绘遇。'
+  if (!isGsv.value && checks.voxcpmNativeOverride && !checks.voxcpmNativeBin) return '自定义 AICS_VOXCPM_NATIVE_BIN 路径无效。请修正路径或取消指定后重启绘遇。'
   return ''
 })
 const reason = computed(() => {
@@ -27,7 +34,9 @@ const reason = computed(() => {
   if (!plan.value || checking.value || busy.value) return ''
   if (setup.workspacePending.value || props.status.workspacePath !== plan.value.workspacePath) return '工作区已变更，请重启绘遇后重新检查。'
   if (!item.value) return '此版本没有语音修复清单，请更新桌面端。'
-  if (!item.value.supported) return '自动修复需要受支持的 Windows x64、NVIDIA 显卡和驱动。'
+  if (!item.value.supported) return target.value === 'onnx-runtime'
+    ? 'ONNX Runtime 需要受支持的 Windows 10 22H2 或更新版本（x64）。'
+    : '自动修复需要受支持的 Windows x64、NVIDIA 显卡和驱动。'
   if (target.value === 'voxcpm2' && !runner.value?.manifestAvailable) return '安装包未提供适配本机显卡的 VoxCPM2 执行器。请使用含对应架构的安装包，保留现有 AI 工作区。'
   if (plan.value.freeBytes === null || plan.value.freeBytes < item.value.requiredBytes) return '请确认工作区可用空间至少为 ' + formatSetupBytes(item.value.requiredBytes)
   if (item.value.installed && !item.value.outdated) return '安装清单和语音检查结果不一致，请刷新语音状态。'
@@ -64,15 +73,15 @@ watch(() => props.status, inspect)
 </script>
 
 <template>
-  <div class="voice-repair" aria-label="VoxCPM2 运行环境">
-    <strong>{{ target === 'voxcpm2' ? '未检测到可用的 VoxCPM2 执行器' : '未检测到共享 CUDA 运行库' }}</strong>
+  <div class="voice-repair" :aria-label="isGsv ? 'GPT-SoVITS 原生运行环境' : 'VoxCPM2 运行环境'">
+    <strong>{{ target === 'onnx-runtime' ? '未检测到共享 ONNX Runtime 运行库' : target === 'voxcpm2' ? '未检测到可用的 VoxCPM2 执行器' : '未检测到共享 CUDA 运行库' }}</strong>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-else-if="reason">{{ reason }}</p>
     <p v-else-if="busy || checking" role="status">{{ busy ? message || '正在准备原生语音组件…' : '正在检查本机组件…' }} {{ progress }}</p>
     <template v-if="item && !reason && !busy && !checking && !operationUncertain">
-      <p>{{ target === 'voxcpm2' ? '补齐执行器与所需的共享 CUDA' : '只补齐共享 CUDA，若 VoxCPM2 已能正常朗读可跳过' }}。保留模型、声线和设置。</p>
+      <p>{{ target === 'onnx-runtime' ? '补齐 Microsoft ONNX Runtime（DirectML GPU 免 Python），即可运行零 Python GPT-SoVITS' : target === 'voxcpm2' ? '补齐执行器与所需的共享 CUDA' : '只补齐共享 CUDA，若 VoxCPM2 已能正常朗读可跳过' }}。保留模型、声线和设置。</p>
       <p>{{ item.downloadBytes ? '最多下载 ' + formatSetupBytes(item.downloadBytes) : '可从本机恢复，无需下载' }}。
-        <template v-if="cuda?.downloadBytes">点击修复即接受 <a :href="license || 'https://docs.nvidia.com/cuda/eula/index.html'" target="_blank" rel="noopener noreferrer">NVIDIA CUDA 许可</a>。</template>
+        <template v-if="target !== 'onnx-runtime' && cuda?.downloadBytes">点击修复即接受 <a :href="license || 'https://docs.nvidia.com/cuda/eula/index.html'" target="_blank" rel="noopener noreferrer">NVIDIA CUDA 许可</a>。</template>
       </p>
     </template>
     <div v-if="!unavailable" class="voice-repair-actions">

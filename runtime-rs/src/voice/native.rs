@@ -40,7 +40,8 @@ struct InFlight {
 // configuration directory may be released before the worker has exited.
 struct Lifetime {
     operation: SyncMutex<Option<InFlight>>,
-    _directory: tempfile::TempDir,
+    _directory: Option<tempfile::TempDir>,
+    _leases: Vec<std::fs::File>,
 }
 
 struct Worker {
@@ -49,17 +50,23 @@ struct Worker {
     output: BufReader<ChildStdout>,
     lifetime: Arc<Lifetime>,
     ready: Arc<AtomicBool>,
+    vram_loaded: Arc<AtomicBool>,
+    zero_python: bool,
     idle: CancellationToken,
 }
 impl Drop for Worker {
     fn drop(&mut self) {
         self.idle.cancel();
         self.ready.store(false, Ordering::Release);
+        self.vram_loaded.store(false, Ordering::Release);
     }
 }
 
 #[derive(Clone)]
 struct NativePaths {
+    app_root: PathBuf,
+    ai_root: PathBuf,
+    gsv_base_dir: PathBuf,
     python: PathBuf,
     source: PathBuf,
     config: PathBuf,
@@ -71,6 +78,9 @@ struct NativePaths {
 impl From<&Settings> for NativePaths {
     fn from(settings: &Settings) -> Self {
         Self {
+            app_root: settings.voxcpm_app_root.clone(),
+            ai_root: settings.voxcpm_ai_root.clone(),
+            gsv_base_dir: settings.voxcpm_ai_root.join("Voice/models/pretrained/gsv-native"),
             python: settings.native_python.clone(),
             source: settings.native_source.clone(),
             config: settings.native_config.clone(),
@@ -79,6 +89,94 @@ impl From<&Settings> for NativePaths {
             log: settings.native_log.clone(),
         }
     }
+}
+
+pub(crate) fn gsv_native_disabled() -> bool {
+    std::env::var("AICS_GSV_NATIVE").as_deref() == Ok("0")
+}
+
+pub(crate) fn resolve_ort_dll(ai_root: &std::path::Path) -> Option<PathBuf> {
+    let models_root = ai_root.join("inference/models");
+    if !huiyu_inference::onnx_runtime::is_installed(&models_root) {
+        return None;
+    }
+    let dll = models_root.join("_runners/onnxruntime/onnxruntime.dll");
+    dll.is_file().then_some(dll)
+}
+
+pub(crate) fn gsv_base_models_present(ai_root: &std::path::Path) -> bool {
+    let base = ai_root.join("Voice/models/pretrained/gsv-native");
+    ["base.manifest.json", "cnhubert.onnx", "sv_eres2net.onnx"]
+        .iter()
+        .all(|name| base.join(name).is_file())
+}
+
+pub(crate) fn resolve_voice_onnx_dir(sovits_path: &str, gpt_path: &str) -> Option<PathBuf> {
+    for raw in [sovits_path, gpt_path] {
+        let trimmed = raw.trim();
+        if trimmed.is_empty() {
+            continue;
+        }
+        let p = std::path::Path::new(trimmed);
+        if p.is_dir() && p.join("voice.manifest.json").is_file() {
+            return Some(p.to_path_buf());
+        }
+        if let Some(parent) = p.parent() {
+            if let Some(grandparent) = parent.parent() {
+                let sibling = grandparent.join("onnx");
+                if sibling.join("voice.manifest.json").is_file() {
+                    return Some(sibling);
+                }
+            }
+            let child = parent.join("onnx");
+            if child.join("voice.manifest.json").is_file() {
+                return Some(child);
+            }
+            if parent.join("voice.manifest.json").is_file() {
+                return Some(parent.to_path_buf());
+            }
+        }
+    }
+    None
+}
+
+fn resolve_gsv_runner(
+    app_root: &std::path::Path,
+    ai_root: &std::path::Path,
+    cancel: &CancellationToken,
+) -> Option<(PathBuf, Vec<std::fs::File>)> {
+    if gsv_native_disabled() {
+        return None;
+    }
+    if let Some(explicit) = std::env::var_os("AICS_GSV_NATIVE_BIN") {
+        let p = PathBuf::from(explicit);
+        return p.is_file().then_some((p, Vec::new()));
+    }
+    if let Some(managed) = huiyu_inference::native_runners::resolve_gsv_managed_runner(
+        &ai_root.join("inference/models"),
+        app_root,
+        cancel,
+    ) {
+        return Some((managed.executable, managed.leases));
+    }
+    if let Some(managed) = huiyu_inference::native_runners::local_gsv_runner(app_root, cancel) {
+        return Some((managed.executable, managed.leases));
+    }
+    let exe_name = huiyu_inference::native_runners::GSV_EXECUTABLE;
+    for candidate in [
+        app_root.join("Tools/voice/native").join(exe_name),
+        app_root.join("runtime/tmp/gsv-native").join(exe_name),
+        ai_root.join("Voice/native").join(exe_name),
+    ] {
+        if candidate.is_file() {
+            return Some((candidate, Vec::new()));
+        }
+    }
+    None
+}
+
+pub(crate) fn discover_gsv_native_binary(app_root: &std::path::Path, ai_root: &std::path::Path) -> Option<PathBuf> {
+    resolve_gsv_runner(app_root, ai_root, &CancellationToken::new()).map(|(exe, _)| exe)
 }
 
 pub(super) struct NativePcmStream {
@@ -97,6 +195,7 @@ pub(super) struct Native {
     tasks: TaskTracker,
     cancel: CancellationToken,
     ready: Arc<AtomicBool>,
+    vram_loaded: Arc<AtomicBool>,
     failed_release: AtomicBool,
 }
 impl Native {
@@ -109,6 +208,7 @@ impl Native {
             tasks: TaskTracker::new(),
             cancel,
             ready: Arc::new(AtomicBool::new(false)),
+            vram_loaded: Arc::new(AtomicBool::new(false)),
             failed_release: AtomicBool::new(false),
         })
     }
@@ -121,16 +221,32 @@ impl Native {
         *self.control.write().unwrap() = Arc::downgrade(control);
     }
 
+    pub fn zero_python_available(&self) -> bool {
+        if self.failed_release.load(Ordering::Acquire) || gsv_native_disabled() {
+            return false;
+        }
+        let paths = self.paths.read().unwrap().clone();
+        discover_gsv_native_binary(&paths.app_root, &paths.ai_root).is_some()
+            && resolve_ort_dll(&paths.ai_root).is_some()
+            && gsv_base_models_present(&paths.ai_root)
+    }
+
     pub fn files_present(&self) -> bool {
         let paths = self.paths.read().unwrap().clone();
-        !self.failed_release.load(Ordering::Acquire)
-            && paths.python.is_file()
+        if self.failed_release.load(Ordering::Acquire) {
+            return false;
+        }
+        let native_zero_py = discover_gsv_native_binary(&paths.app_root, &paths.ai_root).is_some()
+            && resolve_ort_dll(&paths.ai_root).is_some()
+            && gsv_base_models_present(&paths.ai_root);
+        let legacy_py = paths.python.is_file()
             && paths.script.is_file()
             && paths.config.is_file()
             && paths
                 .source
                 .join("GPT_SoVITS/TTS_infer_pack/TTS.py")
-                .is_file()
+                .is_file();
+        native_zero_py || legacy_py
     }
 
     pub fn ready(&self) -> bool {
@@ -143,12 +259,13 @@ impl Native {
                     }
                     Err(_) => {
                         self.ready.store(false, Ordering::Release);
+                        self.vram_loaded.store(false, Ordering::Release);
                         self.failed_release.store(true, Ordering::Release);
                     }
                 }
             }
         }
-        self.ready.load(Ordering::Acquire)
+        self.ready.load(Ordering::Acquire) && self.vram_loaded.load(Ordering::Acquire)
     }
 
     fn spawn(&self) -> Result<Worker> {
@@ -160,34 +277,89 @@ impl Native {
                 "本机语音进程释放异常，请重启绘遇后再试",
             ));
         }
-        let mut missing = Vec::new();
-        if !paths_cfg.python.is_file() {
-            missing.push("GPT-SoVITS-env (python.exe)");
-        }
-        if !paths_cfg
-            .source
-            .join("GPT_SoVITS/TTS_infer_pack/TTS.py")
-            .is_file()
+        // Prefer the zero-Python native Rust/ONNX worker when available.
+        let native_bin = resolve_gsv_runner(&paths_cfg.app_root, &paths_cfg.ai_root, &self.cancel);
+        let ort_dll = resolve_ort_dll(&paths_cfg.ai_root);
+        let base_ready = gsv_base_models_present(&paths_cfg.ai_root);
+        if let (Some((executable, leases)), Some(ort_dll)) = (native_bin, ort_dll)
+            && base_ready
         {
-            missing.push("GPT-SoVITS 目录");
+            let mut command = Command::new(&executable);
+            command
+                .arg("--serve")
+                .arg("--ort-dll")
+                .arg(&ort_dll)
+                .arg("--base-dir")
+                .arg(&paths_cfg.gsv_base_dir)
+                .arg("--ep")
+                .arg(std::env::var("AICS_GSV_NATIVE_EP").unwrap_or_else(|_| "dml".into()))
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped());
+            if let Some(ort_dir) = ort_dll.parent() {
+                let mut paths = vec![ort_dir.to_path_buf()];
+                paths.extend(std::env::split_paths(
+                    &std::env::var_os("PATH").unwrap_or_default(),
+                ));
+                command.env(
+                    "PATH",
+                    std::env::join_paths(paths).map_err(|_| unavailable())?,
+                );
+            }
+            if let Some(parent) = paths_cfg.log.parent() {
+                std::fs::create_dir_all(parent)?;
+            }
+            let log = std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(&paths_cfg.log)?;
+            command.stderr(log);
+            let lifetime = Arc::new(Lifetime {
+                operation: SyncMutex::new(None),
+                _directory: None,
+                _leases: leases,
+            });
+            let process = self
+                .processes
+                .spawn_with_keep_alive(&mut command, lifetime.clone())?;
+            let input = process.take_input().ok_or_else(unavailable)?;
+            let (output, _) = process.take_output();
+            return Ok(Worker {
+                process,
+                input,
+                output: BufReader::new(output.ok_or_else(unavailable)?),
+                lifetime,
+                ready: self.ready.clone(),
+                vram_loaded: self.vram_loaded.clone(),
+                zero_python: true,
+                idle: CancellationToken::new(),
+            });
         }
-        if !paths_cfg.config.is_file() {
-            missing.push("Voice/config/tts_infer.yaml");
-        }
-        if !paths_cfg.script.is_file() {
-            return Err(ApiError::new(
-                503,
-                "VOICE_APP_FILES_MISSING",
-                "绘遇安装缺少随包语音脚本（native_gpt_sovits.py），请重新部署应用，保留原 AI 工作区",
-            ));
-        }
-        if !missing.is_empty() {
+
+        // Legacy Python fallback only when every Python file is already present.
+        let legacy_ready = paths_cfg.python.is_file()
+            && paths_cfg.script.is_file()
+            && paths_cfg.config.is_file()
+            && paths_cfg
+                .source
+                .join("GPT_SoVITS/TTS_infer_pack/TTS.py")
+                .is_file();
+        if !legacy_ready {
+            let mut missing_native = Vec::new();
+            if discover_gsv_native_binary(&paths_cfg.app_root, &paths_cfg.ai_root).is_none() {
+                missing_native.push("GPT-SoVITS 原生执行器 (huiyu-gsv.exe)");
+            }
+            if resolve_ort_dll(&paths_cfg.ai_root).is_none() {
+                missing_native.push("ONNX Runtime 运行库");
+            }
+            if !base_ready {
+                missing_native.push("基础声学模型 (Voice/models/pretrained/gsv-native)");
+            }
             return Err(ApiError::new(
                 503,
                 "TTS_UNAVAILABLE",
                 format!(
-                    "缺少 GPT-SoVITS 运行环境（{}），请前往「控制室 → 语音与朗读」查看环境状态与安装指引",
-                    missing.join("、")
+                    "缺少 GPT-SoVITS 原生运行环境（{}），请前往「控制室 → 语音与朗读」查看环境状态",
+                    missing_native.join("、")
                 ),
             ));
         }
@@ -235,7 +407,8 @@ impl Native {
         command.stderr(log);
         let lifetime = Arc::new(Lifetime {
             operation: SyncMutex::new(None),
-            _directory: directory,
+            _directory: Some(directory),
+            _leases: Vec::new(),
         });
         let process = self
             .processes
@@ -248,20 +421,44 @@ impl Native {
             output: BufReader::new(output.ok_or_else(unavailable)?),
             lifetime,
             ready: self.ready.clone(),
+            vram_loaded: self.vram_loaded.clone(),
+            zero_python: false,
             idle: CancellationToken::new(),
         })
     }
 
-    fn park(self: &Arc<Self>, mut worker: Worker, slot: &mut Option<Worker>) {
+    fn park(self: &Arc<Self>, mut worker: Worker, slot: &mut Option<Worker>, vram_loaded: bool) {
         worker.lifetime.operation.lock().unwrap().take();
         worker.ready.store(true, Ordering::Release);
+        worker.vram_loaded.store(vram_loaded, Ordering::Release);
         worker.idle = CancellationToken::new();
         let idle = worker.idle.clone();
+        let zero_python = worker.zero_python;
         *slot = Some(worker);
+        if !vram_loaded {
+            return;
+        }
         let owner = self.clone();
         self.tasks.spawn(async move {
-            // Keep a recently used voice between messages, but yield early
-            // under memory pressure. Drawing and shutdown can still retire it.
+            if zero_python {
+                // Keep zero-Python GSV weights warm between chat lines, then send `reclaim`
+                // to free VRAM after 10 min idle or 5 min under memory pressure.
+                for minute in 1..=10 {
+                    tokio::select! {
+                        _ = idle.cancelled() => return,
+                        _ = owner.cancel.cancelled() => return,
+                        _ = tokio::time::sleep(Duration::from_secs(60)) => {}
+                    }
+                    if minute >= 5 && !crate::control::voice_memory_headroom() {
+                        break;
+                    }
+                }
+                if !idle.is_cancelled() {
+                    let _ = owner.reclaim_vram(false).await;
+                }
+                return;
+            }
+            // Legacy Python fallback keeps the previous stop-process idle retirement.
             for minute in 1..=20 {
                 tokio::select! {
                     _ = idle.cancelled() => return,
@@ -392,7 +589,7 @@ impl Native {
         };
         match result {
             Ok(audio) => {
-                self.park(worker, &mut slot);
+                self.park(worker, &mut slot, true);
                 Ok(audio)
             }
             Err(error) => {
@@ -511,15 +708,17 @@ impl Native {
             let _permit = permit;
             let mut total_bytes = first_len;
             let mut finished_cleanly = false;
-            // Playback stops immediately. Give an interrupted short sentence a
-            // bounded chance to finish so the next reply can reuse its weights.
-            // Never interrupt a partial frame and then reuse the same pipe.
+            let mut cancel_sent = false;
             let drain_timeout = async {
                 worker_cancel.cancelled().await;
                 tokio::time::sleep(Duration::from_millis(1200)).await;
             };
             tokio::pin!(drain_timeout);
             loop {
+                if worker.zero_python && worker_cancel.is_cancelled() && !cancel_sent {
+                    cancel_sent = true;
+                    let _ = write_json_line(&mut worker.input, &json!({"id": id, "op": "cancel"})).await;
+                }
                 let next_frame = tokio::select! {
                     biased;
                     _ = owner.cancel.cancelled() => break,
@@ -541,6 +740,10 @@ impl Native {
                     }
                 };
                 if reply["event"] == "done" {
+                    finished_cleanly = true;
+                    break;
+                }
+                if reply["event"] == "cancelled" {
                     finished_cleanly = true;
                     break;
                 }
@@ -583,7 +786,7 @@ impl Native {
                 }
             }
             if finished_cleanly {
-                owner.park(worker, &mut slot);
+                owner.park(worker, &mut slot, true);
                 producer_complete.store(!worker_cancel.is_cancelled(), Ordering::Release);
             } else if worker.process.stop().await.is_err() {
                 owner.failed_release.store(true, Ordering::Release);
@@ -598,31 +801,226 @@ impl Native {
         })
     }
 
-    pub async fn retire(self: &Arc<Self>, idle: Arc<OwnedSemaphorePermit>) -> Result<()> {
-        let owner = self.clone();
-        // Keep voice admission until the process has exited, even if its caller
-        // is cancelled while waiting for release.
-        self.tasks
-            .spawn(async move {
-                let _idle = idle;
-                owner.retire_worker().await
-            })
-            .await
-            .map_err(|_| release_error())?
+    /// Low-priority speculative synthesis for zero-Python GPT-SoVITS.
+    /// Preemption or cancellation sends `op: "cancel"` and drains briefly so
+    /// loaded VRAM weights remain warm for foreground playback.
+    pub async fn synthesize_speculative(
+        self: &Arc<Self>,
+        value: &Validated,
+        permit: &Permit,
+        cancel: &CancellationToken,
+        deadline: Deadline,
+    ) -> Result<Option<(Vec<u8>, u32)>> {
+        if cancel.is_cancelled() || self.cancel.is_cancelled() || !self.zero_python_available() {
+            return Ok(None);
+        }
+        if resolve_voice_onnx_dir(
+            &value.profile.sovits_weights_path,
+            &value.profile.gpt_weights_path,
+        )
+        .is_none()
+        {
+            return Ok(None);
+        }
+        if self.failed_release.load(Ordering::Acquire) {
+            return Err(release_error());
+        }
+        let control = self.control.read().unwrap().upgrade();
+        if let Some(control) = control.as_ref() {
+            if !control
+                .can_prewarm_voice(VoiceCoexistKind::GptSoVits, self.ready())
+                .await
+            {
+                return Ok(None);
+            }
+        }
+        let Ok(mut slot) = self.worker.clone().try_lock_owned() else {
+            return Ok(None);
+        };
+        if cancel.is_cancelled() || self.cancel.is_cancelled() {
+            return Ok(None);
+        }
+        if self.failed_release.load(Ordering::Acquire) {
+            return Err(release_error());
+        }
+        let mut worker = match slot.take() {
+            Some(worker) => match worker.process.exited() {
+                Ok(None) => worker,
+                Ok(Some(_)) => {
+                    if worker.process.stop().await.is_err() {
+                        self.failed_release.store(true, Ordering::Release);
+                        return Err(release_error());
+                    }
+                    self.spawn()?
+                }
+                Err(_) => {
+                    self.failed_release.store(true, Ordering::Release);
+                    return Err(release_error());
+                }
+            },
+            None => self.spawn()?,
+        };
+        if !worker.zero_python {
+            self.park(worker, &mut slot, true);
+            return Ok(None);
+        }
+        worker.idle.cancel();
+        let _voice_serial = permit.serial.clone();
+        let id = uuid::Uuid::new_v4().to_string();
+        let input = json!({
+            "id": id,
+            "op": "synthesize_stream",
+            "gpt": value.profile.gpt_weights_path,
+            "sovits": value.profile.sovits_weights_path,
+            "payload": value.payload,
+        });
+        if write_json_line(&mut worker.input, &input).await.is_err() {
+            if worker.process.stop().await.is_err() {
+                self.failed_release.store(true, Ordering::Release);
+                return Err(release_error());
+            }
+            return Ok(None);
+        }
+        let mut pcm = Vec::new();
+        let mut sample_rate: Option<u32> = None;
+        let mut finished_cleanly = false;
+        let mut completed_audio = false;
+        let mut cancel_sent = false;
+        let drain_timeout = async {
+            cancel.cancelled().await;
+            tokio::time::sleep(Duration::from_millis(800)).await;
+        };
+        tokio::pin!(drain_timeout);
+        loop {
+            if cancel.is_cancelled() && !cancel_sent {
+                cancel_sent = true;
+                let _ = write_json_line(&mut worker.input, &json!({"id": id, "op": "cancel"})).await;
+            }
+            let next_frame = tokio::select! {
+                biased;
+                _ = self.cancel.cancelled() => break,
+                _ = &mut drain_timeout => break,
+                _ = tokio::time::sleep_until(deadline) => {
+                    if !cancel_sent {
+                        let _ = write_json_line(&mut worker.input, &json!({"id": id, "op": "cancel"})).await;
+                    }
+                    break;
+                }
+                header = read_worker_header(&mut worker.output, &id) => header,
+            };
+            let Ok(reply) = next_frame else {
+                break;
+            };
+            if reply["event"] == "done" {
+                finished_cleanly = true;
+                completed_audio = !cancel.is_cancelled() && !pcm.is_empty() && sample_rate.is_some();
+                break;
+            }
+            if reply["event"] == "cancelled" {
+                finished_cleanly = true;
+                break;
+            }
+            if reply["event"] != "chunk" {
+                break;
+            }
+            let Some(rate) = reply["rate"]
+                .as_u64()
+                .filter(|r| (8000..=96000).contains(r))
+                .map(|r| r as u32)
+            else {
+                break;
+            };
+            let Some(length) = reply["bytes"]
+                .as_u64()
+                .filter(|n| *n > 0 && *n % 2 == 0)
+                .map(|n| n as usize)
+            else {
+                break;
+            };
+            if pcm.len().saturating_add(length) > AUDIO_LIMIT {
+                break;
+            }
+            sample_rate = Some(rate);
+            let mut buf = vec![0u8; length];
+            let read_ok = tokio::select! {
+                biased;
+                _ = self.cancel.cancelled() => false,
+                _ = &mut drain_timeout => false,
+                _ = tokio::time::sleep_until(deadline) => false,
+                res = worker.output.read_exact(&mut buf) => res.is_ok(),
+            };
+            if !read_ok {
+                break;
+            }
+            if !cancel.is_cancelled() {
+                pcm.extend_from_slice(&buf);
+            }
+        }
+        if finished_cleanly {
+            self.park(worker, &mut slot, true);
+            if completed_audio && !cancel.is_cancelled() {
+                if let Some(rate) = sample_rate {
+                    return Ok(Some((pcm, rate)));
+                }
+            }
+            return Ok(None);
+        }
+        if worker.process.stop().await.is_err() {
+            self.failed_release.store(true, Ordering::Release);
+            return Err(release_error());
+        }
+        Ok(None)
     }
 
-    async fn retire_worker(&self) -> Result<()> {
+    /// Release GPU VRAM using the resident zero-Python worker's `reclaim` command.
+    /// Falls back to stopping the process for legacy Python workers or if `reclaim` fails.
+    pub async fn reclaim_vram(self: &Arc<Self>, stop_process: bool) -> Result<()> {
         let mut slot = self.worker.lock().await;
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        if let Some(worker) = slot.take()
-            && worker.process.stop().await.is_err()
-        {
+        let Some(mut worker) = slot.take() else {
+            self.vram_loaded.store(false, Ordering::Release);
+            return Ok(());
+        };
+        worker.idle.cancel();
+        if !stop_process && worker.zero_python && matches!(worker.process.exited(), Ok(None)) {
+            let id = uuid::Uuid::new_v4().to_string();
+            let req = json!({"id": id, "op": "reclaim"});
+            let ok = tokio::time::timeout(Duration::from_secs(8), async {
+                write_json_line(&mut worker.input, &req).await?;
+                let reply = read_worker_header(&mut worker.output, &id).await?;
+                Ok::<bool, ApiError>(
+                    reply["event"] == "reclaimed" && reply["vramLoaded"] == false,
+                )
+            })
+            .await
+            .ok()
+            .and_then(Result::ok)
+            .unwrap_or(false);
+            if ok {
+                self.park(worker, &mut slot, false);
+                return Ok(());
+            }
+        }
+        if worker.process.stop().await.is_err() {
             self.failed_release.store(true, Ordering::Release);
             return Err(release_error());
         }
         Ok(())
+    }
+
+    pub async fn retire(self: &Arc<Self>, idle: Arc<OwnedSemaphorePermit>) -> Result<()> {
+        let owner = self.clone();
+        // Keep voice admission until VRAM release/exit is confirmed, even if its
+        // caller is cancelled while waiting for release.
+        self.tasks
+            .spawn(async move {
+                let _idle = idle;
+                owner.reclaim_vram(false).await
+            })
+            .await
+            .map_err(|_| release_error())?
     }
 
     pub async fn close(&self) {
@@ -632,6 +1030,14 @@ impl Native {
         self.tasks.close();
         self.tasks.wait().await;
     }
+}
+
+async fn write_json_line(input: &mut ChildStdin, value: &Value) -> Result<()> {
+    let mut bytes = serde_json::to_vec(value)?;
+    bytes.push(b'\n');
+    input.write_all(&bytes).await?;
+    input.flush().await?;
+    Ok(())
 }
 
 async fn read_worker_header(output: &mut BufReader<ChildStdout>, expected_id: &str) -> Result<Value> {

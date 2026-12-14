@@ -67,7 +67,7 @@ impl Journal {
             None => self
                 .db
                 .query_row(
-                    "SELECT body FROM operations ORDER BY rowid DESC LIMIT 1",
+                    "SELECT body FROM operations WHERE COALESCE(json_extract(body,'$.dismissed'),0)!=1 ORDER BY rowid DESC LIMIT 1",
                     [],
                     |row| row.get(0),
                 )
@@ -158,6 +158,44 @@ impl ControlService {
         }
         state.operation = Some(operation);
         Ok(())
+    }
+    pub(super) fn dismiss_operation(&self, id: Option<&str>) -> Result<bool> {
+        let mut state = self.state.lock().unwrap();
+        let Some(current) = state.operation.as_ref() else {
+            return Ok(false);
+        };
+        if let Some(requested) = id
+            && current["id"].as_str() != Some(requested)
+        {
+            return Ok(false);
+        }
+        if current["status"] == "running" {
+            return Err(ApiError::new(
+                409,
+                "OPERATION_RUNNING",
+                "操作仍在进行中，请等待完成或先取消",
+            ));
+        }
+        let mut dismissed = current.clone();
+        dismissed["dismissed"] = json!(true);
+        self.persist_operation(&dismissed, false)?;
+        state.operation = None;
+        state.operation_checkpoint = None;
+        Ok(true)
+    }
+    pub(super) fn dismiss_stale_voice_operation(&self) {
+        let stale_id = {
+            let state = self.state.lock().unwrap();
+            state.operation.as_ref().and_then(|op| {
+                (op["status"] != "running"
+                    && matches!(op["kind"].as_str(), Some("voice-start" | "voice-stop")))
+                .then(|| op["id"].as_str().map(str::to_owned))
+                .flatten()
+            })
+        };
+        if let Some(id) = stale_id {
+            let _ = self.dismiss_operation(Some(&id));
+        }
     }
     pub(super) fn checkpoint_operation(&self, state: &mut ControlState, force: bool) {
         if !force

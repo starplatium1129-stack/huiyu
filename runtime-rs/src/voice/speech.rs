@@ -182,11 +182,14 @@ impl Speech {
             return;
         }
         let settings = self.current_settings();
-        // Strictly restrict speculative synthesis to local native VoxCPM2.
-        // Never trigger cloud/paid TTS providers.
-        if settings.engine != Engine::VoxCpm2 || !self.voxcpm.native_available() {
+        // Strictly restrict speculative synthesis to local zero-Python native engines
+        // (VoxCPM2 or zero-Python GPT-SoVITS). Never trigger cloud/paid TTS providers.
+        let use_voxcpm = settings.engine == Engine::VoxCpm2 && self.voxcpm.native_available();
+        let use_gsv_native =
+            settings.engine == Engine::GptSoVitsNative && self.native.zero_python_available();
+        if !use_voxcpm && !use_gsv_native {
             if let Some(coord) = coordinator.as_ref() {
-                coord.record_skip(crate::speculative::SpeculativeLane::Voice, "non_local_voxcpm2");
+                coord.record_skip(crate::speculative::SpeculativeLane::Voice, "non_local_native");
             }
             return;
         }
@@ -205,7 +208,22 @@ impl Speech {
             }
             return;
         };
-        let key = self.cache_key(&value);
+        if use_gsv_native
+            && super::native::resolve_voice_onnx_dir(
+                &value.profile.sovits_weights_path,
+                &value.profile.gpt_weights_path,
+            )
+            .is_none()
+        {
+            if let Some(coord) = coordinator.as_ref() {
+                coord.record_skip(crate::speculative::SpeculativeLane::Voice, "gsv_onnx_missing");
+            }
+            return;
+        }
+        let mut key = self.cache_key(&value);
+        if use_gsv_native {
+            key.insert_str(0, "pcm:");
+        }
         if self.cached_audio(&key).is_some() {
             if let Some(coord) = coordinator.as_ref() {
                 coord.record_skip(crate::speculative::SpeculativeLane::Voice, "already_cached");
@@ -266,10 +284,17 @@ impl Speech {
         tokio::spawn(async move {
             let _permit = spec_permit;
             let deadline = Deadline::now() + Duration::from_secs(20);
-            let synth = speech
-                .voxcpm
-                .synthesize_speculative_native(&value, &_permit.permit, &token, deadline)
-                .await;
+            let synth = if use_voxcpm {
+                speech
+                    .voxcpm
+                    .synthesize_speculative_native(&value, &_permit.permit, &token, deadline)
+                    .await
+            } else {
+                speech
+                    .native
+                    .synthesize_speculative(&value, &_permit.permit, &token, deadline)
+                    .await
+            };
             let mut produced: Option<CachedAudio> = None;
             if let Ok(Some((pcm, rate))) = synth
                 && !token.is_cancelled()

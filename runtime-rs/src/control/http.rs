@@ -34,6 +34,7 @@ pub fn router(service: Arc<ControlService>) -> Router<crate::AppState> {
         .route("/api/stop", post(stop))
         .route("/api/service/{service}", post(action))
         .route("/api/control/service", post(control_service))
+        .route("/api/control/operation/dismiss", post(dismiss_operation))
         .route("/api/mode", post(mode))
         .route("/api/maintenance/build-web", post(build))
         .layer(DefaultBodyLimit::max(32 * 1024))
@@ -98,6 +99,17 @@ async fn mode(
         return Err(ApiError::invalid("mode 必须是 draw 或 chat"));
     }
     Ok(Json(s.launch(format!("mode-{mode}"))?))
+}
+async fn dismiss_operation(
+    Extension(s): Extension<Arc<ControlService>>,
+    body: Option<Json<Value>>,
+) -> Result<Json<Value>> {
+    let id = body
+        .as_ref()
+        .and_then(|Json(value)| value["id"].as_str())
+        .filter(|value| !value.is_empty());
+    let dismissed = s.dismiss_operation(id)?;
+    Ok(Json(json!({"ok":true,"dismissed":dismissed,"operation":Value::Null})))
 }
 async fn start(
     State(state): State<crate::AppState>,

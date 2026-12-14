@@ -85,6 +85,7 @@ interface VoiceProfileCheck {
   emotions?: string[]
   gptWeights: VoiceProfileFileCheck
   sovitsWeights: VoiceProfileFileCheck
+  gsvOnnxPresent?: boolean
   loraWeights: VoiceProfileFileCheck
   loraConfigPresent?: boolean
   refAudio: VoiceProfileFileCheck
@@ -104,6 +105,10 @@ export interface VoiceSetupStatus {
     ttsInferConfig: boolean
     profilesJson: boolean
     nativeScript?: boolean
+    gsvNativeBin?: boolean
+    gsvOrtRuntime?: boolean
+    gsvBaseModels?: boolean
+    gsvNativeReady?: boolean
     voxcpmBaseModel?: boolean
     voxcpmAudioVaeSafetensors?: boolean
     voxcpmNativeQuantModel?: boolean

@@ -43,18 +43,22 @@ test('unified native distribution packs sd.cpp, H3, and VoxCPM2 with shared CUDA
     const sdDll = path.join(binDir, 'stable-diffusion.dll')
     const h3Exe = path.join(binDir, 'huiyu-h3.exe')
     const voxExe = path.join(binDir, 'huiyu-voxcpm2.exe')
+    const gsvExe = path.join(binDir, 'huiyu-gsv.exe')
     const badBin = path.join(binDir, 'not-pe.exe')
     fs.writeFileSync(sdDll, Buffer.from('MZ-sdcpp-sm89-fixture'))
     fs.writeFileSync(h3Exe, Buffer.from('MZ-h3-sm89-fixture'))
     fs.writeFileSync(voxExe, Buffer.from('MZ-voxcpm2-sm89-fixture'))
+    fs.writeFileSync(gsvExe, Buffer.from('MZ-gsv-x64-fixture'))
     fs.writeFileSync(badBin, Buffer.from('ELF-not-windows-pe'))
 
     assert.throws(() => packNativeRunner(root, 'voxcpm2', badBin, 'sm89'), /PE binary/)
     assert.throws(() => packNativeRunner(root, 'voxcpm2', voxExe, 'sm75'), /Unsupported/)
+    assert.throws(() => packNativeRunner(root, 'gsv-native', gsvExe, 'sm89'), /Unsupported/)
 
     const sdArchive = packDesktopAccelerator(root, sdDll, 'sm89')
     const h3Archive = packDesktopH3Engine(root, h3Exe, 'sm89')
     const voxArchive = packNativeRunner(root, 'voxcpm2', voxExe, 'sm89')
+    const gsvArchive = packNativeRunner(root, 'gsv-native', gsvExe, 'x64')
 
     const unifiedRaw = desktopNativeRunnersManifest(root)
     const unified = JSON.parse(unifiedRaw)
@@ -65,12 +69,17 @@ test('unified native distribution packs sd.cpp, H3, and VoxCPM2 with shared CUDA
     assert.equal(unified.engines['sd-cpp'].variants.length, 1)
     assert.equal(unified.engines['huiyu-h3'].variants.length, 1)
     assert.equal(unified.engines.voxcpm2.variants.length, 1)
+    assert.equal(unified.engines['gsv-native'].variants.length, 1)
+    assert.equal(unified.engines['gsv-native'].requiresSharedCuda, false)
 
     const rawVoice = 'runtime/tmp/voxcpm-native/huiyu-voxcpm2.exe'
+    const rawGsv = 'runtime/tmp/gsv-native/huiyu-gsv.exe'
     const rawH3 = 'runtime/tmp/h3-native/huiyu-h3.exe'
     const machine = path.join(root, rawVoice)
+    const machineGsv = path.join(root, rawGsv)
     const machineH3 = path.join(root, rawH3)
     fs.mkdirSync(path.dirname(machine), { recursive: true })
+    fs.mkdirSync(path.dirname(machineGsv), { recursive: true })
     fs.mkdirSync(path.dirname(machineH3), { recursive: true })
     const pe = Buffer.alloc(128)
     pe.write('MZ')
@@ -78,17 +87,27 @@ test('unified native distribution packs sd.cpp, H3, and VoxCPM2 with shared CUDA
     pe.writeUInt32LE(0x4550, 64)
     pe.writeUInt16LE(0x8664, 68)
     fs.writeFileSync(machine, pe)
+    fs.writeFileSync(machineGsv, pe)
     fs.writeFileSync(machineH3, pe)
     const local = desktopRunnerPayload(root, true)
     assert.deepEqual(JSON.parse(local.manifest).localVox, { name: 'huiyu-voxcpm2.exe', bytes: pe.length, sha256: sha256(pe) })
+    assert.deepEqual(JSON.parse(local.manifest).localGsv, { name: 'huiyu-gsv.exe', bytes: pe.length, sha256: sha256(pe) })
     assert.deepEqual(JSON.parse(local.manifest).localH3, { name: 'huiyu-h3.exe', bytes: pe.length, sha256: sha256(pe) })
     assert.equal(desktopNativeRunnersManifest(root), unifiedRaw) // Never publish an unclassified local EXE.
     assert.deepEqual(local.voiceFiles.map(entry => entry.path), [
-      'Tools/voice/runners/' + path.basename(voxArchive), 'Tools/voice/native/huiyu-voxcpm2.exe',
+      'Tools/voice/runners/' + path.basename(voxArchive),
+      'Tools/voice/runners/' + path.basename(gsvArchive),
+      'Tools/voice/native/huiyu-voxcpm2.exe',
+      'Tools/voice/native/huiyu-gsv.exe',
     ])
     assert.deepEqual(local.h3Files.map(entry => entry.path), ['Tools/h3/native/huiyu-h3.exe'])
     assert.ok([...local.voiceFiles, ...local.h3Files].every(entry => isManagedDirectFile(entry.path)))
-    assert.deepEqual(voiceBuildInputs(root), [rawVoice, ...[voxArchive, voxArchive + '.json'].map(file => path.relative(root, file).split(path.sep).join('/'))])
+    assert.deepEqual(voiceBuildInputs(root), [
+      rawVoice,
+      ...[voxArchive, voxArchive + '.json'].map(file => path.relative(root, file).split(path.sep).join('/')),
+      rawGsv,
+      ...[gsvArchive, gsvArchive + '.json'].map(file => path.relative(root, file).split(path.sep).join('/')),
+    ])
     assert.deepEqual(h3BuildInputs(root), [rawH3, ...[h3Archive, h3Archive + '.json'].map(file => path.relative(root, file).split(path.sep).join('/'))])
     pe.writeUInt16LE(0x14c, 68)
     fs.writeFileSync(machine, pe)
@@ -106,7 +125,7 @@ test('unified native distribution packs sd.cpp, H3, and VoxCPM2 with shared CUDA
     fs.writeFileSync(stagedUnified, unifiedRaw)
     fs.writeFileSync(stagedH3, desktopH3RuntimeManifest(root))
     fs.writeFileSync(stagedSd, desktopAcceleratorManifest(root))
-    assert.deepEqual(new Set(releaseNativeRunners(root, stagedUnified)), new Set([sdArchive, h3Archive, voxArchive]))
+    assert.deepEqual(new Set(releaseNativeRunners(root, stagedUnified)), new Set([sdArchive, h3Archive, voxArchive, gsvArchive]))
     assert.deepEqual(releaseH3Engines(root, stagedH3), [h3Archive])
     assert.deepEqual(releaseAccelerators(root, stagedSd), [sdArchive])
 

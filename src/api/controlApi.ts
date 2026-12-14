@@ -36,6 +36,7 @@ interface ControlApi {
   existingVoiceProfiles(options?: ControlCallOptions): Promise<{ voices: ControlStatus['voices'] }>
   savePreference(autoStartVoice: boolean, options?: ControlCallOptions): Promise<ControlPreferenceResult>
   serviceAction(service: ControlService, action: ControlServiceAction, options?: ControlCallOptions): Promise<ControlActionResult>
+  dismissOperation(id?: string, options?: ControlCallOptions): Promise<ControlActionResult>
   switchMode(mode: 'draw' | 'chat', options?: ControlCallOptions): Promise<ControlActionResult>
   start(enableTunnel: boolean, options?: ControlCallOptions): Promise<ControlActionResult>
   stop(options?: ControlCallOptions): Promise<ControlActionResult>
@@ -170,6 +171,7 @@ export const controlApi: ControlApi = {
   existingVoiceProfiles: (options = {}) => get('/api/voice/existing-profiles', options, isVoiceProfiles),
   savePreference: (autoStartVoice, options = {}) => post('/api/preference', { autoStartVoice }, options),
   serviceAction: (service, action, options = {}) => post(`/api/service/${service}`, { action }, options),
+  dismissOperation: (id, options = {}) => post('/api/control/operation/dismiss', id ? { id } : {}, options),
   switchMode: (mode, options = {}) => post('/api/mode', { mode }, options),
   start: (enableTunnel, options = {}) => post('/api/start', { enableTunnel }, options),
   stop: (options = {}) => post('/api/stop', {}, options),

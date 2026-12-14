@@ -93,6 +93,10 @@ fn profile_files_status(id: &str, profile: &Value) -> Value {
         "emotions": emotions,
         "gptWeights": exists("gptWeightsPath"),
         "sovitsWeights": exists("sovitsWeightsPath"),
+        "gsvOnnxPresent": crate::voice::native::resolve_voice_onnx_dir(
+            profile["sovitsWeightsPath"].as_str().unwrap_or(""),
+            profile["gptWeightsPath"].as_str().unwrap_or(""),
+        ).is_some(),
         "loraWeights": { "path": lora, "present": lora_weights },
         "loraConfigPresent": lora_config,
         "refAudio": exists("refAudioPath"),
@@ -164,6 +168,10 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
             .unwrap_or_default();
         let model_dir = ai_root.join("Voice/models/pretrained/VoxCPM2");
         let missing = voxcpm_native::native_missing_model_files(&model_dir);
+        let gsv_native_bin = crate::voice::native::discover_gsv_native_binary(&app_root, &ai_root).is_some();
+        let gsv_ort_runtime = crate::voice::native::resolve_ort_dll(&ai_root).is_some();
+        let gsv_base_models = crate::voice::native::gsv_base_models_present(&ai_root);
+        let gsv_native_ready = gsv_native_bin && gsv_ort_runtime && gsv_base_models;
         json!({
             "checks": {
                 "gptSovitsDir": ai_root.join("GPT-SoVITS/GPT_SoVITS/TTS_infer_pack/TTS.py").is_file(),
@@ -171,6 +179,10 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
                 "ttsInferConfig": ai_root.join("Voice/config/tts_infer.yaml").is_file(),
                 "profilesJson": ai_root.join("Voice/config/profiles.json").is_file(),
                 "nativeScript": tools.join("voice/native_gpt_sovits.py").is_file(),
+                "gsvNativeBin": gsv_native_bin,
+                "gsvOrtRuntime": gsv_ort_runtime,
+                "gsvBaseModels": gsv_base_models,
+                "gsvNativeReady": gsv_native_ready,
                 "voxcpmBaseModel": !missing.iter().any(|name| name.starts_with("model.")),
                 "voxcpmAudioVaeSafetensors": !missing.iter().any(|name| name.starts_with("audiovae.")),
                 "voxcpmMissingModelFiles": missing,

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "engines": {
+    "voxcpm2": {
+      "label": "VoxCPM2 原生 Q4（48 kHz 中日双语）",
+      "baseDir": "Voice/models/pretrained/VoxCPM2",
+      "baseFiles": [
+        {
+          "path": "model.q4.safetensors",
+          "releaseName": "huiyu-voxcpm2-q4-model.safetensors",
+          "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voxcpm2-q4-model.safetensors",
+          "bytes": 1830422440,
+          "sha256": "9a431eb929b0e65e44c4594bb64b6bc423806e11fc2de41aa7e4ea4edeaa3039"
+        },
+        {
+          "path": "model.q4.safetensors.manifest.json",
+          "releaseName": "huiyu-voxcpm2-q4-model.manifest.json",
+          "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voxcpm2-q4-model.manifest.json",
+          "bytes": 748,
+          "sha256": "1ff1946562fa76c1bd589fc68f12cf25cd9a154038b5be1642d499ad9a5b9ed1"
+        },
+        {
+          "path": "audiovae.safetensors",
+          "releaseName": "huiyu-voxcpm2-audiovae.safetensors",
+          "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voxcpm2-audiovae.safetensors",
+          "bytes": 376890156,
+          "sha256": "24be158fdab26c42f77dc867498230129cd54eb6d597cbbcfdab822eefcc8031"
+        },
+        {
+          "path": "audiovae.safetensors.manifest.json",
+          "releaseName": "huiyu-voxcpm2-audiovae.manifest.json",
+          "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voxcpm2-audiovae.manifest.json",
+          "bytes": 352,
+          "sha256": "dce29bf4244515205f878010ea555051ac16c9101ade026a93459e9e6a894ff5"
+        },
+        {
+          "path": "config.json",
+          "releaseName": "huiyu-voxcpm2-config.json",
+          "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voxcpm2-config.json",
+          "bytes": 4336,
+          "sha256": "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c"
+        },
+        {
+          "path": "tokenizer.json",
+          "releaseName": "huiyu-voxcpm2-tokenizer.json",
+          "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voxcpm2-tokenizer.json",
+          "bytes": 3676772,
+          "sha256": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20"
+        }
+      ],
+      "pack": {
+        "id": "nene-natsume-voxcpm2-v17",
+        "label": "绫地宁宁 & 四季夏目 · VoxCPM2 v17 语音包（推荐）",
+        "fileName": "huiyu-voice-nene-natsume-voxcpm2-v17.zip",
+        "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voice-nene-natsume-voxcpm2-v17.zip",
+        "bytes": 148683155,
+        "sha256": "6a621be9a2f9dea0619c080caaa8cb68cd93d4fa1f9f763337510a600c867605",
+        "extractDir": "Voice",
+        "characters": [
+          "nene",
+          "natsume"
+        ]
+      }
+    },
+    "gpt-sovits-native": {
+      "label": "GPT-SoVITS 零 Python 日语原生（32 kHz）",
+      "baseDir": "Voice/models/pretrained/gsv-native",
+      "baseFiles": [
+        {
+          "path": "cnhubert.onnx",
+          "releaseName": "huiyu-gsv-cnhubert.onnx",
+          "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-gsv-cnhubert.onnx",
+          "bytes": 377704342,
+          "sha256": "064edf29e420e74f8e3b46d93c2b66f67976eeeb87b9db3ec31e5bf3e0f4e339"
+        },
+        {
+          "path": "sv_eres2net.onnx",
+          "releaseName": "huiyu-gsv-sv-eres2net.onnx",
+          "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-gsv-sv-eres2net.onnx",
+          "bytes": 182585091,
+          "sha256": "4d1520ff505e69e50a52b401ca69f762e7ab42dbf807f02c01701acb59ebfe91"
+        },
+        {
+          "path": "base.manifest.json",
+          "releaseName": "huiyu-gsv-base.manifest.json",
+          "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-gsv-base.manifest.json",
+          "bytes": 366,
+          "sha256": "ce4b42fb62ba20a2438131071bdf1bac23eff269730d3d274ecf591525e4fe1a"
+        }
+      ],
+      "pack": {
+        "id": "nene-natsume-gsv-onnx-v16",
+        "label": "绫地宁宁 & 四季夏目 · GPT-SoVITS 零 Python 日语包",
+        "fileName": "huiyu-voice-nene-natsume-gsv-onnx-v16.zip",
+        "url": "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/huiyu-voice-nene-natsume-gsv-onnx-v16.zip",
+        "bytes": 1267325482,
+        "sha256": "8abbca3065fa0297deb5008ba854a2d6d27cee6f7fccd407d3eaf4aefe4f6f37",
+        "extractDir": "Voice",
+        "characters": [
+          "nene",
+          "natsume"
+        ]
+      }
+    }
+  }
+}

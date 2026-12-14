@@ -30,7 +30,7 @@ fn check_runner_request(service: &ControlService, request: &RunnerRequest) -> Re
     }
     if !matches!(
         request.runner_id.as_str(),
-        "cuda-runtime" | "sd-cpp" | "huiyu-h3" | "voxcpm2"
+        "cuda-runtime" | "onnx-runtime" | "sd-cpp" | "huiyu-h3" | "voxcpm2" | "gsv-native"
     ) {
         return Err(ApiError::invalid("未知的原生推理器或运行库标识"));
     }
@@ -68,13 +68,17 @@ pub(super) async fn rollback_runner(
                 "当前核心不支持单独版本回滚",
             ));
         };
-        let arch = native_runners::architecture_from_hardware(&hardware).ok_or_else(|| {
-            ApiError::new(
-                409,
-                "NATIVE_DEVICE_UNSUPPORTED",
-                "未检测到受支持的 NVIDIA CUDA 架构，无法回滚原生引擎",
-            )
-        })?;
+        let arch = if engine == RunnerEngine::GsvNative {
+            "x64"
+        } else {
+            native_runners::architecture_from_hardware(&hardware).ok_or_else(|| {
+                ApiError::new(
+                    409,
+                    "NATIVE_DEVICE_UNSUPPORTED",
+                    "未检测到受支持的 NVIDIA CUDA 架构，无法回滚原生引擎",
+                )
+            })?
+        };
         let engine_root = native_runners::engine_runners_root(&models_root, engine);
         native_runners::rollback_runner(&engine_root, engine.executable(), arch, &cancel)
     })
@@ -107,6 +111,8 @@ impl ControlService {
         let runners_view = &plan["nativeRunners"];
         let item_view = if body.runner_id == "cuda-runtime" {
             runners_view["cudaRuntime"].clone()
+        } else if body.runner_id == "onnx-runtime" {
+            runners_view["onnxRuntime"].clone()
         } else {
             runners_view["runners"]
                 .as_array()
@@ -122,6 +128,7 @@ impl ControlService {
             ));
         }
         if body.runner_id != "cuda-runtime"
+            && body.runner_id != "onnx-runtime"
             && body.runner_id != "sd-cpp"
             && item_view["manifestAvailable"] != true
         {
@@ -171,7 +178,7 @@ impl ControlService {
         Ok(json!({ "ok": true, "operation": returned }))
     }
 
-    async fn ensure_shared_cuda_installed(
+    pub(super) async fn ensure_shared_cuda_installed(
         self: &Arc<Self>,
         operation: &Value,
         cancel: &CancellationToken,
@@ -281,6 +288,19 @@ impl ControlService {
             return Ok(());
         }
 
+        if body.runner_id == "onnx-runtime" {
+            let models_root = self.config.ai_workspace_root.join("inference/models");
+            self.native_stage(operation, 1);
+            self.install_ort_runtime(&models_root, operation, cancel, false)
+                .await?;
+            self.native_stage(operation, 3);
+            self.native_progress(
+                operation,
+                json!({"stage":"prepared","phase":"prepared","message":"共享 ONNX Runtime 运行库已就绪"}),
+            );
+            return Ok(());
+        }
+
         if body.runner_id == "sd-cpp" {
             let variant = sd_cpp_runtime::select_variant(&plan["hardware"])?;
             if variant.variant == "cuda12" {
@@ -293,9 +313,45 @@ impl ControlService {
 
         let engine = RunnerEngine::from_id(&body.runner_id)
             .ok_or_else(|| ApiError::invalid("不支持的原生推理器"))?;
-        let arch = native_runners::architecture_from_hardware(&plan["hardware"]).ok_or_else(|| {
-            ApiError::new(409, "NATIVE_DEVICE_UNSUPPORTED", "当前 GPU 架构不在支持列表中")
-        })?;
+        if body.plan_id != plan_id(&self.config.ai_workspace_root, &self.config.app_root) {
+            return Err(ApiError::new(409, "WORKSPACE_CHANGED", "运行库清单已变化，请重新检查"));
+        }
+        let (arch, version, exe_path) = self
+            .install_managed_runner(engine, &plan, operation, cancel)
+            .await?;
+
+        self.native_stage(operation, 3);
+        self.native_progress(
+            operation,
+            json!({
+                "stage":"prepared",
+                "phase":"prepared",
+                "message":format!("{}（{arch} · v{version}）已就绪", engine.label()),
+                "result": {
+                    "runnerId": engine.id(),
+                    "architecture": arch,
+                    "version": version,
+                    "executable": exe_path,
+                }
+            }),
+        );
+        Ok(())
+    }
+
+    pub(super) async fn install_managed_runner(
+        self: &Arc<Self>,
+        engine: RunnerEngine,
+        plan: &Value,
+        operation: &Value,
+        cancel: &CancellationToken,
+    ) -> Result<(&'static str, String, PathBuf)> {
+        let arch = if engine == RunnerEngine::GsvNative {
+            "x64"
+        } else {
+            native_runners::architecture_from_hardware(&plan["hardware"]).ok_or_else(|| {
+                ApiError::new(409, "NATIVE_DEVICE_UNSUPPORTED", "当前 GPU 架构不在支持列表中")
+            })?
+        };
         let unified = native_runners::load_unified_manifest(&self.config.app_root)
             .ok_or_else(|| ApiError::new(409, "NATIVE_RUNNER_MANIFEST_MISSING", "缺少统一原生分发清单"))?;
         let variant = unified
@@ -309,21 +365,26 @@ impl ControlService {
                 )
             })?;
         let version = unified.version;
-        if body.plan_id != plan_id(&self.config.ai_workspace_root, &self.config.app_root) {
-            return Err(ApiError::new(409, "WORKSPACE_CHANGED", "运行库清单已变化，请重新检查"));
-        }
 
-        // Shared CUDA runtime must be ready before activating the engine.
-        self.ensure_shared_cuda_installed(operation, cancel).await?;
+        if engine.requires_shared_cuda() {
+            // Shared CUDA runtime must be ready before activating the engine.
+            self.ensure_shared_cuda_installed(operation, cancel).await?;
+        } else {
+            let models_root = self.config.ai_workspace_root.join("inference/models");
+            self.install_ort_runtime(&models_root, operation, cancel, false)
+                .await?;
+        }
         stopped(cancel)?;
 
-        let bundled = (engine == RunnerEngine::VoxCpm2)
-            .then(|| native_runners::bundled_voice_archive(&self.config.app_root, &version, &variant))
+        let bundled = matches!(engine, RunnerEngine::VoxCpm2 | RunnerEngine::GsvNative)
+            .then(|| native_runners::bundled_runner_archive(&self.config.app_root, engine, &version, &variant))
             .flatten();
-        self.native_stage(operation, 1);
+        if operation["kind"] == "install-native-runner" {
+            self.native_stage(operation, 1);
+        }
         let archive_path = if let Some(path) = bundled {
             self.native_progress(operation, json!({
-                "stage":"validating","phase":"validating","message":"正在核验随包 VoxCPM2 执行器…"
+                "stage":"validating","phase":"validating","message":format!("正在核验随包 {}…", engine.label())
             }));
             path
         } else {
@@ -346,7 +407,9 @@ impl ControlService {
         };
         stopped(cancel)?;
 
-        self.native_stage(operation, 2);
+        if operation["kind"] == "install-native-runner" {
+            self.native_stage(operation, 2);
+        }
         self.native_progress(
             operation,
             json!({
@@ -374,22 +437,6 @@ impl ControlService {
         })
         .await
         .map_err(|_| ApiError::new(503, "NATIVE_INSTALL_FAILED", "原生推理器安装任务中断"))??;
-
-        self.native_stage(operation, 3);
-        self.native_progress(
-            operation,
-            json!({
-                "stage":"prepared",
-                "phase":"prepared",
-                "message":format!("{}（{arch} · v{version}）已就绪", engine.label()),
-                "result": {
-                    "runnerId": engine.id(),
-                    "architecture": arch,
-                    "version": version,
-                    "executable": exe_path,
-                }
-            }),
-        );
-        Ok(())
+        Ok((arch, version, exe_path))
     }
 }
