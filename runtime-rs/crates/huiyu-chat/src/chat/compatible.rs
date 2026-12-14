@@ -86,14 +86,9 @@ pub async fn prepare(
     }
     let session_id = std::mem::take(&mut input.session_id);
     let payload_value = payload(input, &api);
-    let openrouter_fallback = (api.vendor == "openrouter" && payload_value.get("reasoning").is_some())
-        .then(|| {
-            let mut fallback = payload_value.clone();
-            if let Some(obj) = fallback.as_object_mut() {
-                obj.remove("reasoning");
-            }
-            fallback
-        });
+    let openrouter_fallback = (api.vendor == "openrouter")
+        .then(|| openrouter_fallback_payload(&payload_value))
+        .flatten();
     let body = request_body::encode(payload_value, admission, cancel).await?;
     let response = client
         .send(
@@ -113,12 +108,8 @@ pub async fn prepare(
         Ok(response) => response,
         Err(error)
             if error.status.as_u16() == 400
-                && openrouter_fallback.is_some()
-                && (error.message.to_ascii_lowercase().contains("reasoning")
-                    || error
-                        .upstream
-                        .as_ref()
-                        .is_some_and(|u| u.body.to_string().to_ascii_lowercase().contains("reasoning"))) =>
+                && error.code == "UPSTREAM_PARAMETERS"
+                && openrouter_fallback.is_some() =>
         {
             let fallback_body =
                 request_body::encode(openrouter_fallback.unwrap(), admission, cancel).await?;
@@ -161,6 +152,24 @@ pub async fn prepare(
         japanese_voice,
     })
 }
+// Some OpenRouter endpoints reject explicit reasoning toggles or custom sampling overrides
+// on mandatory-reasoning models. Strip those optional fields for a single clean retry.
+fn openrouter_fallback_payload(payload_value: &Value) -> Option<Value> {
+    let mut fallback = payload_value.clone();
+    let obj = fallback.as_object_mut()?;
+    let mut changed = false;
+    for key in [
+        "reasoning",
+        "temperature",
+        "top_p",
+        "frequency_penalty",
+        "presence_penalty",
+    ] {
+        changed |= obj.remove(key).is_some();
+    }
+    changed.then_some(fallback)
+}
+
 // A cloud model may share a name, but cannot receive local sampler extensions.
 fn supports_dry(api: &Api) -> bool {
     api.model == "huiyu-local"
@@ -678,6 +687,16 @@ mod dry_tests {
         high_input.reasoning = "high".into();
         let high_body = payload(high_input, &make_api("qwen/qwen3-32b:free"));
         assert_eq!(high_body["reasoning"], json!({"effort": "high"}));
+
+        let mut sampled_input = Input::plain("moonshotai/kimi-k2.5".into(), vec![json!({"role":"user","content":"hi"})]);
+        sampled_input.sampling.temperature = Some(0.35);
+        sampled_input.sampling.max_tokens = Some(1600);
+        let sampled_body = payload(sampled_input, &make_api("moonshotai/kimi-k2.5"));
+        let fallback = openrouter_fallback_payload(&sampled_body).expect("openrouter fallback payload");
+        assert!(fallback.get("reasoning").is_none());
+        assert!(fallback.get("temperature").is_none());
+        assert_eq!(fallback["max_tokens"], json!(1600));
+        assert_eq!(fallback["model"], json!("moonshotai/kimi-k2.5"));
     }
 
     #[test]
