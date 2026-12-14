@@ -17,7 +17,7 @@
       <p v-if="notice" class="voice-feedback" role="status">{{ notice }}</p>
       <p v-if="localError || setupError" class="voice-error" role="alert">{{ localError || setupError }}</p>
 
-      <fieldset class="voice-mode-fieldset" :disabled="saving || packBusy || !!removingProfileId">
+      <fieldset class="voice-mode-fieldset" :disabled="voiceSetupLocked || saving || packBusy || !!removingProfileId">
         <legend class="sr-only">选择语音方案</legend>
         <div class="voice-mode-grid">
           <label v-for="mode in voiceModes" :key="mode.id" class="voice-mode-card" :data-active="!engineUnconfirmed && activeModeGroup === mode.id">
@@ -146,13 +146,13 @@
     <section v-else-if="shownSection === 'local'" class="panel-card voice-detail-card" aria-label="本机角色语音设置">
       <div class="voice-card-head">
         <h3 class="panel-heading">本机角色语音</h3>
-        <button v-if="currentEngine !== localEngine" class="btn btn-quiet btn-sm" type="button" :disabled="saving || packBusy || !!removingProfileId" @click="applyEngine(localEngine)">
+        <button v-if="currentEngine !== localEngine" class="btn btn-quiet btn-sm" type="button" :disabled="voiceSetupLocked || saving || packBusy || !!removingProfileId" @click="applyEngine(localEngine)">
           直接切到{{ localEngineLabel }}
         </button>
       </div>
 
       <div class="voice-form-grid">
-        <fieldset class="voice-field voice-fieldset voice-field-span" :disabled="packBusy || saving">
+        <fieldset class="voice-field voice-fieldset voice-field-span" :disabled="voiceSetupLocked || packBusy || saving">
           <legend class="voice-legend">本机引擎</legend>
           <div class="studio-segments studio-segments--compact voice-engine-segments" role="radiogroup" aria-label="本机引擎类型">
             <AnimatedSelection target="[aria-checked='true']" />
@@ -170,10 +170,12 @@
 
         <VoiceAutoSetupCard
           ref="autoSetupCard"
-          v-if="localEngine === 'voxcpm2' || localEngine === 'gpt-sovits-native'"
+          v-if="setupStatus && (localEngine === 'voxcpm2' || localEngine === 'gpt-sovits-native')"
+          :key="setupStatus.workspacePath"
           class="voice-field-span"
           :engine="localEngine"
-          :blocked="setupLoading || saving || packBusy || !!removingProfileId"
+          :workspace="setupStatus.workspacePath"
+          :blocked="setupLoading || saving || packBusy || !!removingProfileId || !!repairPanel?.locked"
           :status-unconfirmed="!!setupError"
           @refresh="!setupLoading && refreshSetup()"
           @started="notice = ''; localError = ''"
@@ -182,7 +184,7 @@
 
         <VoiceRunnerRepair
           ref="repairPanel"
-          v-if="(localEngine === 'voxcpm2' && setupStatus && (!setupStatus.checks.voxcpmNativeBin || setupStatus.checks.sharedCudaRuntime === false)) || (localEngine === 'gpt-sovits-native' && setupStatus && setupStatus.checks.gsvOrtRuntime === false)"
+          v-if="!autoSetupCard?.locked && setupStatus && ((localEngine === 'voxcpm2' && (!setupStatus.checks.voxcpmNativeBin || setupStatus.checks.sharedCudaRuntime === false)) || (localEngine === 'gpt-sovits-native' && setupStatus.checks.gsvOrtRuntime === false))"
           class="voice-field-span"
           :engine="localEngine === 'gpt-sovits-native' ? 'gpt-sovits-native' : 'voxcpm2'"
           :status="setupStatus"
@@ -190,7 +192,7 @@
           :status-unconfirmed="!!setupError"
           @refresh="!setupLoading && refreshSetup()"
           @started="notice = ''; localError = ''"
-          @installed="refreshSetup"
+          @installed="verifyRunner"
         />
 
         <div class="voice-field">
@@ -200,7 +202,7 @@
             v-model="packTargetChar"
             label="目录归属角色"
             :groups="packTargetGroups"
-            :disabled="packBusy || saving"
+            :disabled="voiceSetupLocked || packBusy || saving"
             searchable
             search-placeholder="搜索角色名或角色 ID…"
             empty-text="没有找到匹配的角色"
@@ -210,8 +212,8 @@
         <div class="voice-field">
           <label :for="ids.packPath">语音包目录（{{ localEngine === 'voxcpm2' ? 'LoRA / 参考音频' : '.ckpt / .pth / 参考音频' }}）</label>
           <div class="voice-key-row">
-            <input :id="ids.packPath" v-model.trim="packFolderPath" :disabled="packBusy || saving" class="input input-mono" type="text" placeholder="选择包含权重与参考音频的目录" spellcheck="false" />
-            <button v-if="desktop" class="btn btn-ghost btn-sm" type="button" :disabled="packBusy || saving" @click="pickPackFolder">
+            <input :id="ids.packPath" v-model.trim="packFolderPath" :disabled="voiceSetupLocked || packBusy || saving" class="input input-mono" type="text" placeholder="选择包含权重与参考音频的目录" spellcheck="false" />
+            <button v-if="desktop" class="btn btn-ghost btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving" @click="pickPackFolder">
               <ArchiveIcon name="folder" />选择
             </button>
           </div>
@@ -219,10 +221,10 @@
       </div>
 
       <div class="voice-action-row">
-        <button class="btn btn-primary btn-sm" type="button" :disabled="packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(true)">
+        <button class="btn btn-primary btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(true)">
           {{ packBusy || saving ? '处理中…' : '导入并启用' }}
         </button>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(false)">
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(false)">
           {{ packBusy ? '扫描中…' : '预览目录文件' }}
         </button>
       </div>
@@ -235,7 +237,7 @@
         <p v-for="warn in packPreview.warnings" :key="warn" class="voice-warn">{{ warn }}</p>
         <div v-for="prompt in packPrompts" :key="prompt.id" class="voice-field voice-prompt-override">
           <label :for="`${ids.packPrompt}-${prompt.id}`">参考音频台词 · <code>{{ prompt.id }}</code>（包内缺失时补填）</label>
-          <input :id="`${ids.packPrompt}-${prompt.id}`" v-model.trim="prompt.text" :disabled="packBusy || saving"
+          <input :id="`${ids.packPrompt}-${prompt.id}`" v-model.trim="prompt.text" :disabled="voiceSetupLocked || packBusy || saving"
             class="input" type="text" placeholder="填入参考音频对应的原台词" spellcheck="false" />
         </div>
       </div>
@@ -285,7 +287,7 @@
                   v-if="!entry.builtin"
                   class="btn btn-quiet btn-sm"
                   type="button"
-                  :disabled="!!removingProfileId || saving || packBusy"
+                  :disabled="voiceSetupLocked || !!removingProfileId || saving || packBusy"
                   @click="removeVoiceProfile(entry.id)"
                 >{{ removingProfileId === entry.id ? '移除中…' : '移除' }}</button>
               </div>
@@ -311,6 +313,8 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
+import type { InferenceSetupOperation } from '@/api/inferenceSetupApi'
+import { readVoiceSetupRecovery } from '@/storage/inferenceSetupRecovery'
 import { useVoiceConfigPanel } from '@/composables/useVoiceConfigPanel'
 
 const VoiceAutoSetupCard = defineAsyncComponent(() => import('./VoiceAutoSetupCard.vue'))
@@ -339,11 +343,17 @@ const {
 
 const autoSetupCard = ref<InstanceType<typeof VoiceAutoSetupCard> | null>(null)
 const repairPanel = ref<InstanceType<typeof VoiceRunnerRepair> | null>(null)
-const refreshBlocked = computed(() => setupLoading.value || saving.value || !!repairPanel.value?.retryBlocked)
+const voiceSetupLocked = computed(() => !!autoSetupCard.value?.locked || !!repairPanel.value?.locked)
+const refreshBlocked = computed(() => setupLoading.value || saving.value || !!repairPanel.value?.retryBlocked || !!autoSetupCard.value?.retryBlocked)
+async function verifyRunner(receipt: InferenceSetupOperation) {
+  await refreshSetup(receipt)
+  if (!setupError.value) void autoSetupCard.value?.recheck()
+}
 function refreshVoice() {
   if (refreshBlocked.value) return
   // An early status read could remove the repair panel before its receipt arrives.
-  if (repairPanel.value?.operationUncertain) repairPanel.value.recheck()
+  if (autoSetupCard.value?.operationUncertain) void autoSetupCard.value.recheck()
+  else if (repairPanel.value?.operationUncertain) repairPanel.value.recheck()
   else {
     void refreshSetup()
     void autoSetupCard.value?.recheck()
@@ -378,12 +388,25 @@ const localEngineLabel = computed(() =>
 const selectedView = ref<VoiceModeId>(activeModeGroup.value)
 watch(activeModeGroup, value => { selectedView.value = value }, { immediate: true })
 const shownSection = computed(() => selectedView.value)
+watch(setupStatus, (next, previous) => {
+  if (!next || previous?.workspacePath === next.workspacePath) return
+  try {
+    const pending = readVoiceSetupRecovery(next.workspacePath)
+    if (pending) {
+      localEngine.value = pending.engine
+      selectedView.value = 'local'
+    }
+  } catch {
+    localError.value = '无法读取原语音准备编号，请在本机语音包中核对。'
+  }
+}, { flush: 'post' })
 // Control sections use v-show: leaving the panel does not unmount its player.
 const route = useRoute()
 watch([shownSection, () => props.defaultTargetChar, () => route.fullPath], clearApiTest, { flush: 'sync' })
 onDeactivated(clearApiTest)
 
 async function selectVoiceMode(id: VoiceModeId) {
+  if (voiceSetupLocked.value) return
   selectedView.value = id
   if (id === 'system' || id === 'off') {
     await applyEngine(id)

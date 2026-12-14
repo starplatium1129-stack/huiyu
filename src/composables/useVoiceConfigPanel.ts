@@ -139,7 +139,12 @@ export function useVoiceConfigPanel(options?: {
   }
 
   let setupRead: AbortController | undefined
-  async function refreshSetup(receipt?: InferenceSetupOperation | VoiceSetupOperation) {
+  async function refreshSetup(receipt?: InferenceSetupOperation | VoiceSetupOperation, planVerified = true) {
+    if (receipt?.kind === 'prepare-voice-engine') {
+      receiptMissing.value = true
+      notice.value = ''
+      void status?.pollStatus(true)
+    }
     setupRead?.abort()
     const read = setupRead = new AbortController()
     const owner = runtimeResourceIdentity()
@@ -187,8 +192,8 @@ export function useVoiceConfigPanel(options?: {
             && checks.voxcpmAudioVaeSafetensors && !checks.voxcpmMissingModelFiles?.length
         if (receipt.voiceEngine !== data.engineId) {
           setupError.value = '语音准备已结束，但当前使用的引擎与请求不一致，请刷新核对。'
-        } else if (!ready) {
-          setupError.value = '语音准备已结束，但运行环境仍有缺项，请检查下方提示。'
+        } else if (!ready || !planVerified) {
+          setupError.value = '已收到语音准备回执，但尚未核实全部运行环境和声线，请刷新核对。'
         } else {
           notice.value = '已核验并启用「' + ENGINE_LABELS[data.engineId] + '」，请在聊天中试听。'
         }
@@ -566,6 +571,13 @@ export function useVoiceConfigPanel(options?: {
       removingProfileId.value = ''
     }
   }
+
+  watch(runtimeResourceIdentity, () => {
+    setupStatus.value = null
+    receiptMissing.value = true
+    notice.value = ''
+    void refreshSetup()
+  }, { flush: 'sync' })
 
   onMounted(() => {
     void refreshSetup()

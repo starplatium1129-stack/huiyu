@@ -2,14 +2,23 @@ import { localSetupApi } from './localSetupApi'
 import { readTaskStatus } from './taskStatusRead'
 import type { ControlActionResult } from '../types/api'
 
-export async function waitLocalSetupOperation(result:ControlActionResult,options:{signal?:AbortSignal;timeoutMs?:number;recoverJournal?:boolean;onMessage?:(message:string)=>void;onOperation?:(operation:ControlActionResult['operation'])=>void}={}) {
+export async function waitLocalSetupOperation(result: ControlActionResult, options: {
+  signal?: AbortSignal
+  timeoutMs?: number
+  recoverJournal?: boolean
+  runtimeId?: string
+  /** Route changes can stop watching an already submitted job without cancelling it. */
+  observeOnly?: boolean
+  onMessage?: (message: string) => void
+  onOperation?: (operation: ControlActionResult['operation']) => void
+} = {}) {
   const original=result.operation
   const id=original?.id
   if(!id)throw new Error('准备操作尚未确认，请查看控制室')
   const timeout = AbortSignal.timeout(options.timeoutMs ?? 210_000)
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
   const read = (): ReturnType<typeof localSetupApi.getOperation> => localSetupApi.getOperation(signal, id)
-  let runtimeId = ''
+  let runtimeId = options.runtimeId ?? ''
   try {
     for (;;) {
       signal.throwIfAborted()
@@ -32,7 +41,7 @@ export async function waitLocalSetupOperation(result:ControlActionResult,options
       await new Promise<void>(resolve => setTimeout(resolve, 500))
     }
   } catch (error) {
-    if (options.signal?.aborted) void localSetupApi.cancelEnvironment(id).catch(() => {})
+    if (options.signal?.aborted && !options.observeOnly) void localSetupApi.cancelEnvironment(id).catch(() => {})
     if (timeout.aborted && !options.signal?.aborted) throw new Error('准备状态待确认，请到控制室重新查看')
     throw error
   }

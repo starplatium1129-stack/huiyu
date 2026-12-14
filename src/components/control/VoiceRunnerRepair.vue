@@ -68,7 +68,7 @@ function recheck() {
   if (operationUncertain.value) inspect()
   else emit('refresh')
 }
-defineExpose({ operationUncertain, retryBlocked, recheck })
+defineExpose({ operationUncertain, retryBlocked, recheck, locked: busy })
 onMounted(inspect)
 watch(() => props.status, inspect)
 </script>
