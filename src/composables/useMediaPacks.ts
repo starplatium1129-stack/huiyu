@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue'
+import { ApiClientError } from '@/api/client'
 import { mediaPacksApi, type MediaPackId, type MediaPackItem, type MediaPacksStatus } from '@/api/resourceApi'
 import { setDownloadedPortraitIdentity } from '@/platform/mediaPackPortraits'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
@@ -58,6 +59,10 @@ function schedulePoll() {
 function onVisibilityChange() {
   if (document.hidden) stopPolling()
   else if (consumers > 0) void refreshMediaPacks(false)
+}
+
+function rejectedByService(cause: unknown): cause is ApiClientError {
+  return cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500 && cause.status !== 408
 }
 
 function beginMutation() {
@@ -185,20 +190,38 @@ export function useMediaPacks() {
 
   async function startInstall(packs: MediaPackId[]) {
     if (!isLocal || !canInstall.value || !packs.length) return false
+    const owner = runtimeResourceIdentity()
+    const previousId = task.value?.id
     beginMutation()
     error.value = ''
     try {
       const result = await mediaPacksApi.install(packs)
-      if (status.value) {
-        status.value = { ...status.value, busy: true, task: result.task }
-      }
+      if (owner !== runtimeResourceIdentity()) return false
+      if (!result.ok || !result.task?.id) throw new Error('未收到下载任务编号')
+      if (status.value) status.value = { ...status.value, busy: true, task: result.task }
       void readMediaPacksStatus(false)
       return true
     } catch (err) {
-      error.value = err instanceof Error ? err.message : '启动资源包下载失败'
+      if (owner !== runtimeResourceIdentity()) return false
+      const rejected = rejectedByService(err)
+      if (rejected && err.status !== 409) {
+        error.value = err.message
+        return false
+      }
+      // Install has no client-supplied id. Reconcile the current task once,
+      // never replay the POST or mistake the previous task for this attempt.
+      statusOwner.value = null
+      error.value = rejected ? err.message : '下载请求尚未确认，正在核对当前任务…'
+      const latest = await readMediaPacksStatus(false)
+      if (owner !== runtimeResourceIdentity()) return false
+      if (!latest?.task || latest.task.id === previousId) {
+        if (!rejected) statusOwner.value = null
+        error.value = rejected ? err.message : '下载请求尚未确认。请重新检查资源状态，不要重复提交。'
+      }
       return false
     } finally {
       endMutation()
+      if (owner !== runtimeResourceIdentity()) void refreshMediaPacks(false)
     }
   }
 
@@ -253,19 +276,34 @@ export function useMediaPacks() {
     }
   }
 
+  function canUninstall(packId: MediaPackId) {
+    return canInstall.value && status.value?.packs.some(pack => pack.id === packId && pack.canUninstall) === true
+  }
+
   async function uninstall(packId: MediaPackId) {
-    if (!isLocal || submitting.value) return false
+    if (!isLocal || !canUninstall(packId)) return false
+    const owner = runtimeResourceIdentity()
     beginMutation()
     error.value = ''
     try {
-      await mediaPacksApi.uninstall(packId)
+      const result = await mediaPacksApi.uninstall(packId)
+      if (owner !== runtimeResourceIdentity()) return false
+      if (!result.ok) throw new Error('未收到卸载回执')
       await readMediaPacksStatus(false)
       return true
     } catch (err) {
-      error.value = err instanceof Error ? err.message : '卸载资源包失败'
+      if (owner !== runtimeResourceIdentity()) return false
+      const latest = await readMediaPacksStatus(false)
+      if (owner !== runtimeResourceIdentity()) return false
+      if (rejectedByService(err)) error.value = err.message
+      else if (latest?.packs.find(pack => pack.id === packId)?.canUninstall !== false) {
+        statusOwner.value = null
+        error.value = '卸载结果尚未确认。请重新检查资源状态，不要重复提交。'
+      }
       return false
     } finally {
       endMutation()
+      if (owner !== runtimeResourceIdentity()) void refreshMediaPacks(false)
     }
   }
 
@@ -279,18 +317,34 @@ export function useMediaPacks() {
   }
 
   async function saveSettings(patch: { mirrorOrigin?: string; manifestUrl?: string }) {
-    if (!isLocal || submitting.value) return false
+    if (!isLocal || busy.value) return
+    const owner = runtimeResourceIdentity()
     beginMutation()
     error.value = ''
     try {
-      await mediaPacksApi.updateSettings(patch)
-      await readMediaPacksStatus(true)
-      return true
+      const result = await mediaPacksApi.updateSettings(patch)
+      if (owner !== runtimeResourceIdentity()) return
+      if (!result.ok || typeof result.settings?.mirrorOrigin !== 'string') throw new Error('未收到下载源设置回执')
+      // Saving and checking the remote index are separate outcomes.
+      const latest = await readMediaPacksStatus(true)
+      if (owner !== runtimeResourceIdentity()) return
+      return { saved: true as const, mirrorOrigin: result.settings.mirrorOrigin, checked: !!latest?.remoteReady && !latest.remoteError, matchedOnRead: false }
     } catch (err) {
-      error.value = err instanceof Error ? err.message : '保存下载源设置失败'
-      return false
+      if (owner !== runtimeResourceIdentity()) return
+      if (rejectedByService(err)) return { saved: false as const, message: err.message }
+      // A gateway timeout may follow a successful write. Verify the same
+      // normalized values as the runtime; matching state is not a POST receipt.
+      const latest = await readMediaPacksStatus(true)
+      if (owner !== runtimeResourceIdentity()) return
+      if (latest && patch.mirrorOrigin !== undefined
+        && latest.settings?.mirrorOrigin === patch.mirrorOrigin.trim().replace(/\/+$/, '')
+        && (patch.manifestUrl === undefined || patch.manifestUrl.trim() === latest.settings.manifestUrl)) {
+        return { saved: true as const, mirrorOrigin: latest.settings.mirrorOrigin, checked: latest.remoteReady && !latest.remoteError, matchedOnRead: true }
+      }
+      return { saved: false as const, message: '保存结果尚未确认。已保留输入，请核对下载源设置后重试。' }
     } finally {
       endMutation()
+      if (owner !== runtimeResourceIdentity()) void refreshMediaPacks(false)
     }
   }
 
@@ -314,6 +368,7 @@ export function useMediaPacks() {
     installPreset,
     pauseAction,
     cancel,
+    canUninstall,
     uninstall,
     dismissOnboarding,
     saveSettings,
