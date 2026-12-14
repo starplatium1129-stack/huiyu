@@ -2,6 +2,9 @@ use super::*;
 const SETTINGS: &str = "/api/inference/settings";
 const OP: &str = "/api/local-setup/operation";
 const PIXAI: &str = "/api/interrogate/setup/plan";
+const VOICE_PLAN: &str = "/api/voice/setup/plan";
+const VOICE_ENGINES: &[&str] = &["off", "system", "openai-tts", "voxcpm2", "gpt-sovits-native", "gpt-sovits"];
+const LOCAL_VOICE_ENGINES: &[&str] = &["gpt-sovits-native", "voxcpm2", "gpt-sovits"];
 async fn probe(port: u64) -> Option<(Http, Value)> {
     let h = Http { mode: "setup", endpoint: format!("http://127.0.0.1:{port}") };
     let v = tokio::time::timeout(Duration::from_millis(900), Client(&h).get("/api/health")).await.ok()?.ok()?;
@@ -95,12 +98,28 @@ async fn settings(h: &Http, a: &str, v: &Value, health: Value) -> Result<Value> 
     }
     let mut out = json!({"ok":true,"endpoint":h.endpoint,"remoteServe":cfg["remoteServe"],"remotePort":cfg["remotePort"].as_u64().unwrap_or(3211),"remoteListening":current["remoteListening"],"hasRemoteKey":valid(&cfg["remoteKey"]),"restartRequired":current["restartRequired"]});
     if a == "status" {
-        let (ctrl, op) = tokio::join!(c.get("/api/control/status"), c.get(OP));
+        let (ctrl, op, tts, cfg_ctrl) = tokio::join!(
+            c.get("/api/control/status"),
+            c.get(OP),
+            c.get("/api/tts-status"),
+            c.get("/api/control/config"),
+        );
         out["activeEngine"] = current["active"]["engine"].clone();
         out["configuredEngine"] = cfg["engine"].clone();
         out["videoEngine"] = cfg["videoEngine"].clone();
+        let tts_val = tts.unwrap_or_default();
+        let cfg_val = cfg_ctrl.unwrap_or_default();
+        let voice = json!({
+            "configuredEngine": cfg_val["ttsEngine"],
+            "engineId": tts_val["engineId"],
+            "engine": tts_val["engine"],
+            "online": tts_val["online"] == true,
+            "available": tts_val["available"] == true || tts_val["online"] == true,
+            "activeVoice": tts_val["activeVoice"],
+            "voices": tts_val["voices"],
+        });
         return Ok(
-            json!({"ok":true,"endpoint":h.endpoint,"port":h.endpoint.split(':').next_back().unwrap().parse::<u16>().unwrap(),"health":health,"controlReady":ctrl.is_ok(),"operation":op.unwrap_or_default()["operation"],"inference":out}),
+            json!({"ok":true,"endpoint":h.endpoint,"port":h.endpoint.split(':').next_back().unwrap().parse::<u16>().unwrap(),"health":health,"controlReady":ctrl.is_ok(),"operation":op.unwrap_or_default()["operation"],"inference":out,"voice":voice}),
         );
     }
     if v["revealKey"] == true && out["hasRemoteKey"] == true {
@@ -108,19 +127,281 @@ async fn settings(h: &Http, a: &str, v: &Value, health: Value) -> Result<Value> 
     }
     Ok(out)
 }
+async fn wait_operation(c: &Client<'_>, id: &str, timeout: u64, interval: u64, out: &mut Value) -> Result<()> {
+    let mut last_key = String::new();
+    let poll = async {
+        loop {
+            let snap = c.get(&format!("{OP}?id={}", segment(id))).await?;
+            let op = snap["operation"].clone();
+            let st = text(&op["status"]).to_owned();
+            let stage = text(&op["stage"]).to_owned();
+            let msg = text(&op["message"]).to_owned();
+            let pct = op.get("progress").or_else(|| op.get("percent")).cloned().unwrap_or(Value::Null);
+            let key = format!("{st}|{stage}|{msg}|{pct}");
+            if key != last_key {
+                eprintln!("{}", json!({"event":"progress","operationId":id,"status":st,"stage":stage,"message":msg,"progress":pct}));
+                last_key = key;
+            }
+            out["operation"] = op;
+            if !matches!(st.as_str(), "running" | "pending" | "queued" | "waiting" | "cancelling" | "starting") {
+                out["ok"] = matches!(st.as_str(), "succeeded" | "completed" | "").into();
+                break;
+            }
+            tokio::time::sleep(Duration::from_secs(interval)).await
+        }
+        Ok::<_, Failure>(())
+    };
+    match tokio::time::timeout(Duration::from_secs(timeout), poll).await {
+        Ok(x) => x?,
+        Err(_) => out["timedOut"] = true.into(),
+    }
+    Ok(())
+}
+
+pub async fn voice_local_status(v: &Value) -> Result<Value> {
+    let (h, _) = discover(v).await?;
+    let c = Client(&h);
+    let (tts, cfg, plan) = tokio::join!(c.get("/api/tts-status?fresh=1"), c.get("/api/control/config"), c.get(VOICE_PLAN));
+    let tts = tts?;
+    let cfg = cfg.unwrap_or_default();
+    let mut out = tts;
+    let running = out["online"] == true;
+    let available = out["available"] == true || running;
+    out["ok"] = true.into();
+    out["source"] = "local-gateway".into();
+    out["endpoint"] = h.endpoint.into();
+    out["configuredEngine"] = cfg["ttsEngine"].clone();
+    out["running"] = running.into();
+    out["coldStartReady"] = (available && !running).into();
+    if let Ok(p) = plan
+        && let Some(engines) = p["engines"].as_object()
+    {
+        let mut summary = serde_json::Map::new();
+        for (k, info) in engines {
+            summary.insert(
+                k.clone(),
+                json!({"label":info["label"],"ready":info["ready"],"supported":info["supported"],"missingSteps":info["missingSteps"]}),
+            );
+        }
+        out["localEngines"] = Value::Object(summary);
+    }
+    Ok(out)
+}
+
+async fn voice_control(h: &Http, a: &str, v: &Value, timeout: u64, interval: u64) -> Result<Value> {
+    let c = Client(h);
+    let no_wait = v["noWait"] == true;
+    if a == "voice_engine" {
+        let engine = text(&v["engine"]).trim();
+        if engine.is_empty() {
+            return voice_local_status(v).await;
+        }
+        if !VOICE_ENGINES.contains(&engine) {
+            return Err(format!("不支持的语音引擎 {engine}，可选：{}", VOICE_ENGINES.join(", ")).into());
+        }
+        let mut body = Params::new();
+        body.insert("ttsEngine".into(), engine.into());
+        let saved = c.post("/api/config", body).await?;
+        let tts = c.get("/api/tts-status?fresh=1").await.unwrap_or_default();
+        return Ok(json!({
+            "ok": true,
+            "action": "voice_engine",
+            "endpoint": h.endpoint,
+            "ttsEngine": saved["ttsEngine"],
+            "running": tts["online"] == true,
+            "available": tts["available"] == true || tts["online"] == true,
+            "activeVoice": tts["activeVoice"],
+            "voices": tts["voices"],
+        }));
+    }
+    if a == "voice_stop" {
+        let mut body = Params::new();
+        body.insert("action".into(), "stop".into());
+        let started = c.post("/api/service/voice", body).await?;
+        let mut out = json!({"ok":true,"action":"voice_stop","endpoint":h.endpoint,"started":started});
+        if !no_wait
+            && let Some(op_id) = started["operation"]["id"].as_str()
+        {
+            wait_operation(&c, op_id, timeout, interval, &mut out).await?;
+        }
+        if let Ok(tts) = c.get("/api/tts-status?fresh=1").await {
+            out["engineId"] = tts["engineId"].clone();
+            out["running"] = (tts["online"] == true).into();
+            out["online"] = tts["online"].clone();
+            out["available"] = tts["available"].clone();
+        }
+        return Ok(out);
+    }
+    // voice_start
+    let req_engine = text(&v["engine"]).trim();
+    let voice = text(&v["voice"]).trim();
+    if !req_engine.is_empty() {
+        if !LOCAL_VOICE_ENGINES.contains(&req_engine) {
+            return Err(format!("voice start 的 engine 须为 {}", LOCAL_VOICE_ENGINES.join(" / ")).into());
+        }
+        let mut body = Params::new();
+        body.insert("ttsEngine".into(), req_engine.into());
+        c.post("/api/config", body).await?;
+    }
+    let cfg = c.get("/api/control/config").await?;
+    let active_engine = text(&cfg["ttsEngine"]).to_owned();
+    if !LOCAL_VOICE_ENGINES.contains(&active_engine.as_str()) {
+        let ready: Vec<String> = c
+            .get(VOICE_PLAN)
+            .await
+            .ok()
+            .and_then(|p| p["engines"].as_object().cloned())
+            .map(|m| {
+                m.into_iter()
+                    .filter(|(_, info)| info["ready"] == true)
+                    .map(|(k, _)| k)
+                    .collect()
+            })
+            .unwrap_or_default();
+        let mut f = Failure::new(
+            if active_engine == "off" { "VOICE_DISABLED" } else { "VOICE_CLIENT_SIDE" },
+            format!("当前桌面端语音引擎为 {active_engine}，请指定 --engine gpt-sovits-native 或 --engine voxcpm2 切换并启动"),
+        );
+        f.fields.insert("configuredEngine".into(), active_engine.into());
+        f.fields.insert("readyEngines".into(), json!(ready));
+        return Err(f);
+    }
+    if !voice.is_empty() {
+        let mut body = Params::new();
+        body.insert("voice".into(), voice.into());
+        let prep = c.post("/api/voice/prepare", body).await?;
+        let tts = c.get("/api/tts-status?fresh=1").await.unwrap_or_default();
+        return Ok(json!({
+            "ok": true,
+            "action": "voice_start",
+            "endpoint": h.endpoint,
+            "engineId": prep["engineId"],
+            "voice": prep["voice"],
+            "prepareMs": prep["prepareMs"],
+            "running": tts["online"] == true,
+            "online": tts["online"] == true,
+            "available": tts["available"] == true || tts["online"] == true,
+            "activeVoice": tts["activeVoice"],
+            "voices": tts["voices"],
+        }));
+    }
+    let mut body = Params::new();
+    body.insert("action".into(), "start".into());
+    let started = c.post("/api/service/voice", body).await?;
+    let mut out = json!({"ok":true,"action":"voice_start","endpoint":h.endpoint,"configuredEngine":active_engine,"started":started});
+    if !no_wait
+        && let Some(op_id) = started["operation"]["id"].as_str()
+    {
+        wait_operation(&c, op_id, timeout, interval, &mut out).await?;
+    }
+    if let Ok(tts) = c.get("/api/tts-status?fresh=1").await {
+        out["engineId"] = tts["engineId"].clone();
+        out["running"] = (tts["online"] == true).into();
+        out["online"] = tts["online"].clone();
+        out["available"] = tts["available"].clone();
+        out["activeVoice"] = tts["activeVoice"].clone();
+        out["voices"] = tts["voices"].clone();
+    }
+    Ok(out)
+}
+
+async fn voice_setup(h: &Http, a: &str, v: &Value, timeout: u64, interval: u64) -> Result<Value> {
+    let c = Client(h);
+    let plan = c.get(VOICE_PLAN).await?;
+    let engine = text(&v["engine"]).trim();
+    if !engine.is_empty() && !matches!(engine, "gpt-sovits-native" | "voxcpm2") {
+        return Err("setup voice 的 engine 须为 gpt-sovits-native 或 voxcpm2".into());
+    }
+    let mut out = json!({
+        "ok": true,
+        "action": a,
+        "endpoint": h.endpoint,
+        "workspacePath": plan["workspacePath"],
+        "planId": plan["planId"],
+        "freeBytes": plan["freeBytes"],
+    });
+    if engine.is_empty() {
+        out["engines"] = plan["engines"].clone();
+    } else {
+        out["engine"] = engine.into();
+        out["spec"] = plan["engines"][engine].clone();
+    }
+    if a == "voice_plan" || v["yes"] != true {
+        out["dryRun"] = true.into();
+        return Ok(out);
+    }
+    if engine.is_empty() {
+        return Err("执行语音一键准备需要指定 --engine gpt-sovits-native 或 --engine voxcpm2".into());
+    }
+    let mut body = Params::new();
+    body.insert("workspacePath".into(), plan["workspacePath"].clone());
+    body.insert("planId".into(), plan["planId"].clone());
+    body.insert("reviewed".into(), true.into());
+    body.insert("engine".into(), engine.into());
+    let started = c.post("/api/voice/setup/prepare", body).await?;
+    if v["wait"] != true {
+        out.as_object_mut().unwrap().extend(started.as_object().ok_or("缺少语音准备回执")?.clone());
+        return Ok(out);
+    }
+    let op_id = started["operation"]["id"].as_str().or_else(|| started["operationId"].as_str()).ok_or("缺少 operationId")?;
+    wait_operation(&c, op_id, timeout, interval, &mut out).await?;
+    out["started"] = started;
+    Ok(out)
+}
+
+async fn service_control(h: &Http, v: &Value, timeout: u64, interval: u64) -> Result<Value> {
+    let service = text(&v["service"]).trim();
+    let act = text(&v["serviceAction"]).trim();
+    let supported = match service {
+        "voice" | "comfy" => matches!(act, "start" | "stop"),
+        "ollama" => act == "unload",
+        "llama" => act == "stop",
+        _ => false,
+    };
+    if !supported {
+        return Err("服务操作须为 voice/comfy (start|stop)、ollama (unload) 或 llama (stop)".into());
+    }
+    let c = Client(h);
+    let mut body = Params::new();
+    body.insert("action".into(), act.into());
+    let started = c.post(&format!("/api/service/{service}"), body).await?;
+    let mut out = json!({"ok":true,"action":"service","service":service,"serviceAction":act,"endpoint":h.endpoint,"started":started});
+    if v["noWait"] != true
+        && let Some(op_id) = started["operation"]["id"].as_str()
+    {
+        wait_operation(&c, op_id, timeout, interval, &mut out).await?;
+    }
+    Ok(out)
+}
+
 pub async fn run(a: &str, v: &Value) -> Result<Value> {
-    for k in ["yes", "wait"] {
+    for k in ["yes", "wait", "noWait"] {
         if v.get(k).is_some_and(|x| !x.is_boolean()) {
             return Err(format!("{k} 须为布尔值").into());
         }
     }
-    let timeout = number(v, "timeout", 1, 2147483, if matches!(a, "resource" | "pixai") { 1800 } else { 3600 })?;
+    let default_timeout = match a {
+        "voice_stop" => 60,
+        "voice_start" | "service" => 240,
+        "resource" | "pixai" => 1800,
+        _ => 3600,
+    };
+    let timeout = number(v, "timeout", 1, 2147483, default_timeout)?;
     let interval = number(v, "interval", 2, 2147483, 2)?;
     let (h, health) = discover(v).await?;
     let c = Client(&h);
     let id = text(&v["id"]);
     if matches!(a, "status" | "local_python" | "remote") {
         return settings(&h, a, v, health).await;
+    }
+    if matches!(a, "voice_start" | "voice_stop" | "voice_engine") {
+        return voice_control(&h, a, v, timeout, interval).await;
+    }
+    if matches!(a, "voice" | "voice_plan" | "voice_prepare") {
+        return voice_setup(&h, a, v, timeout, interval).await;
+    }
+    if a == "service" {
+        return service_control(&h, v, timeout, interval).await;
     }
     if matches!(a, "operation" | "cancel") {
         let mut r = if a == "cancel" {
@@ -205,23 +486,7 @@ pub async fn run(a: &str, v: &Value) -> Result<Value> {
         return Ok(out);
     }
     let id = started["operation"]["id"].as_str().or_else(|| started["operationId"].as_str()).ok_or("缺少 operationId")?;
-    let poll = async {
-        loop {
-            let snap = c.get(&format!("{OP}?id={}", segment(id))).await?;
-            out["operation"] = snap["operation"].clone();
-            let st = text(&snap["operation"]["status"]);
-            if !matches!(st, "running" | "pending" | "queued" | "waiting" | "cancelling" | "starting") {
-                out["ok"] = matches!(st, "succeeded" | "completed" | "").into();
-                break;
-            }
-            tokio::time::sleep(Duration::from_secs(interval)).await
-        }
-        Ok::<_, Failure>(())
-    };
-    match tokio::time::timeout(Duration::from_secs(timeout), poll).await {
-        Ok(x) => x?,
-        Err(_) => out["timedOut"] = true.into(),
-    }
+    wait_operation(&c, id, timeout, interval, &mut out).await?;
     out["started"] = started;
     Ok(out)
 }

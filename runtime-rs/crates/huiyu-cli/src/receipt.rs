@@ -64,11 +64,26 @@ impl Failure {
             "INTERROGATE_UNAVAILABLE" => {
                 Some("请确认主力机图像反推模型已就绪，可运行 interrogate status 或 health 检查。")
             }
+            "VOICE_DISABLED" => {
+                Some("当前语音引擎已关闭；本机可运行 voice start --engine gpt-sovits-native 或 voice engine gpt-sovits-native 启用。")
+            }
+            "VOICE_CLIENT_SIDE" => {
+                Some("当前为系统朗读模式；本机可运行 voice start --engine gpt-sovits-native 切换为本机神经网络语音。")
+            }
+            "TTS_UNAVAILABLE" | "VOICE_UNCONFIGURED" => {
+                Some("语音引擎尚未启动或缺少声线组件；本机可运行 voice start 拉起引擎，或运行 setup voice 预览并一键准备组件。")
+            }
+            "LOCAL_GATEWAY_UNAVAILABLE" => {
+                Some("未检测到本机绘遇桌面端网关，请确认桌面端已启动并完成初始化，或通过 --port 指定端口。")
+            }
+            "ECONNREFUSED" => {
+                Some("无法连接目标地址；本机可先运行 setup status 与 setup remote 确认桌面端及 Muse 服务已开启。")
+            }
             "NATIVE_UPSCALER_UNAVAILABLE" => {
                 Some("请确认主力机已安装 Remacri/UltraSharp 放大权重，可用 models 检查。")
             }
             _ if matches!(status, Some(401 | 403)) || self.code == "CLI_TOKEN_INVALID" => {
-                Some("核对当前连接方式和对应密钥后运行 status。")
+                Some("核对当前连接方式与 HUIYU_CLI_TOKEN / MUSE_TOKEN；本机可运行 setup remote 检查连接服务状态。")
             }
             _ if retryable && matches!(command, "draw" | "batch") => {
                 Some("先用 job 和原请求编号查询。仍需重发时沿用同一编号和请求体。")

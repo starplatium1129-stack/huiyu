@@ -12,7 +12,7 @@ pub fn bounds(video: bool) -> String {
         |id: &str| format!("步数 {}–{}，CFG {}–{}", p[id]["steps"]["min"], p[id]["steps"]["max"], p[id]["cfg"]["min"], p[id]["cfg"]["max"]);
     format!("Anima / Krea 2：{}；Qwen / MOSS：{}。固定采样由具体模型决定。", range("anima"), range("nativeImage"))
 }
-fn help(topics: &[&str]) -> Result<Value> {
+fn help(topics: &[&str], small: bool) -> Result<Value> {
     let mut cmds = match topics {
         [] => COMMANDS.clone(),
         [k] => json!({(*k):COMMANDS[*k]}),
@@ -28,6 +28,23 @@ fn help(topics: &[&str]) -> Result<Value> {
         }
         if matches!(k.as_str(), "draw" | "batch" | "video" | "video create" | "video preview") {
             v["about"] = format!("{} {}", text(&v["about"]), bounds(k.starts_with("video"))).into()
+        }
+        if small && topics.is_empty() && let Some(obj) = v.as_object_mut() {
+            let subs = obj
+                .get("subcommands")
+                .and_then(Value::as_object)
+                .map(|m| m.keys().cloned().collect::<Vec<_>>());
+            let mut brief = serde_json::Map::new();
+            if let Some(u) = obj.get("usage") {
+                brief.insert("usage".into(), u.clone());
+            }
+            if let Some(a) = obj.get("about") {
+                brief.insert("about".into(), a.clone());
+            }
+            if let Some(s) = subs {
+                brief.insert("subcommands".into(), json!(s));
+            }
+            *obj = brief;
         }
     }
     Ok(json!({"name":NAME,"version":VERSION,"skill":null,"commands":cmds}))
@@ -69,7 +86,7 @@ fn value(k: &str, s: &str, action: &str) -> Result<Value> {
     let invalid = || Failure::from(format!("参数 {k} 的值无效：{s}"));
     let schema = properties(action);
     let scalar = match k {
-        "timeout" | "interval" | "remotePort" | "shot" | "wait" => "integer",
+        "timeout" | "interval" | "remotePort" | "shot" | "wait" | "port" => "integer",
         "teaCache" => "switch",
         _ => text(&schema[k]["type"]),
     };
@@ -89,7 +106,7 @@ fn value(k: &str, s: &str, action: &str) -> Result<Value> {
         _ => Ok(s.into()),
     }
 }
-fn parse(spec: &Value, a: &str, args: &[&str]) -> Result<(Value, Value)> {
+fn parse(spec: &Value, a: &str, display: &str, args: &[&str]) -> Result<(Value, Value)> {
     let mut v = json!({"action":a});
     let mut o = json!({});
     let mut pos = vec![];
@@ -106,7 +123,7 @@ fn parse(spec: &Value, a: &str, args: &[&str]) -> Result<(Value, Value)> {
         let (k, inline) = flag.split_once('=').map_or((flag, None), |(k, x)| (k, Some(x)));
         let has = |name: &str| rows(&spec[name]).iter().any(|x| x == k);
         if !has("options") {
-            return Err(format!("未知参数 --{k}，{a} 可用参数 {}", spec["options"]).into());
+            return Err(format!("未知参数 --{k}，{display} 可用参数 {}", spec["options"]).into());
         }
         let name = field(k);
         let x = if has("booleans") {
@@ -123,6 +140,7 @@ fn parse(spec: &Value, a: &str, args: &[&str]) -> Result<(Value, Value)> {
             }
             v[&name].as_array_mut().unwrap().push(x)
         } else if !a.starts_with("setup_")
+            && !matches!(a, "voice_start" | "voice_stop" | "voice_engine" | "voice_status")
             && !a.ends_with("_inbox")
             && matches!(
                 name.as_str(),
@@ -136,7 +154,7 @@ fn parse(spec: &Value, a: &str, args: &[&str]) -> Result<(Value, Value)> {
     }
     let max = spec["args"].as_u64().unwrap_or(0);
     if !(spec["minArgs"].as_u64().unwrap_or(max)..=max).contains(&(pos.len() as u64)) {
-        return Err(format!("用法 {a} {}", text(&spec["usage"])).into());
+        return Err(format!("用法 {display} {}", text(&spec["usage"])).into());
     }
     let p = v.as_object_mut().unwrap();
     if p.remove("noSemantic").is_some() && p.insert("semantic".into(), false.into()).is_some() {
@@ -159,6 +177,11 @@ fn parse(spec: &Value, a: &str, args: &[&str]) -> Result<(Value, Value)> {
             "interrogate" => v["path"] = x.into(),
             "batch" | "video_batch" => v["file"] = x.into(),
             "voice_say" => v["text"] = media::stdin_text(x)?.trim().into(),
+            "voice_engine" => v["engine"] = x.into(),
+            "setup_service" => {
+                v["service"] = x.into();
+                v["serviceAction"] = pos[1].into();
+            }
             "memory_search" => v["search"] = x.into(),
             "storyboard" => v["blueprintId"] = x.into(),
             "gallery_show" | "gallery_save" | "studio_project" | "card_show" => v["id"] = x.into(),
@@ -246,27 +269,29 @@ pub fn compact(r: &mut Value, a: &str) {
 async fn command(args: &[&str], small: bool) -> Result<Value> {
     let name = args.first().copied().unwrap_or("help");
     if matches!(name, "help" | "-h" | "--help") {
-        return help(args.get(1..).unwrap_or_default());
+        return help(args.get(1..).unwrap_or_default(), small);
     }
     let mut spec = &COMMANDS[name];
     let mut a = name.to_owned();
+    let mut display = name.to_owned();
     let mut start = 1;
     if spec.is_null() {
         return Err(format!("未知命令 {name}").into());
     }
     if spec["subcommands"].is_object() {
         if args.len() == 1 || matches!(args[1], "help" | "--help" | "-h") {
-            return help(&[name]);
+            return help(&[name], small);
         }
         spec = &spec["subcommands"][args[1]];
         if spec.is_null() {
             return Err(format!("未知子命令 {}", args[1]).into());
         }
         a = format!("{name}_{}", args[1].replace('-', "_"));
+        display = format!("{name} {}", args[1]);
         start = 2;
     }
     if args[start..].iter().any(|s| matches!(*s, "-h" | "--help")) {
-        return help(&args[..start]);
+        return help(&args[..start], small);
     }
     let a = match a.as_str() {
         "memory" => "memory_search",
@@ -275,7 +300,7 @@ async fn command(args: &[&str], small: bool) -> Result<Value> {
         "studio_storyboard" => "storyboard",
         k => k,
     };
-    let (v, o) = parse(spec, a, &args[start..])?;
+    let (v, o) = parse(spec, a, &display, &args[start..])?;
     match a {
         "mcp-config" => {
             let exe = std::env::current_exe().map_err(err)?;

@@ -40,7 +40,12 @@ async fn rpc(v: Value) -> Value {
     let p = &v["params"];
     let result = match text(&v["method"]) {
         "initialize" => {
-            json!({"protocolVersion":p["protocolVersion"].as_str().unwrap_or("2024-11-05"),"capabilities":{"tools":{}},"serverInfo":{"name":NAME,"version":VERSION}})
+            json!({
+                "protocolVersion": p["protocolVersion"].as_str().unwrap_or("2024-11-05"),
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": NAME, "version": VERSION},
+                "instructions": "绘遇 AI-CG-Studio 工具：先用 huiyu_query(status/models/catalog) 或 huiyu_media(voice_status) 探测能力；本机语音未启动或需切换引擎时用 huiyu_setup(setup_voice_start/setup_voice_stop/setup_voice_plan/setup_voice_prepare/setup_service)；绘图或视频提交前先用 key 获取 batchKey，重试必须沿用原 batchKey，超时只查回执不重发；可用 wait / video_wait 一步等待完成。"
+            })
         }
         "ping" => json!({}),
         "tools/list" => json!({"tools":*SCHEMA}),

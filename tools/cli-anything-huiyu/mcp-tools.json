@@ -1,21 +1,42 @@
 [
   {
     "name": "huiyu_setup",
-    "description": "本机资源及可选 Python 设置，yes=true 才执行。",
+    "description": "仅限本机 127.0.0.1 的桌面服务与环境控制：查看本机网关/语音状态、启动或停止本机语音引擎及其他托管服务、预览并安装语音或辅助资源（下载与配置写入需 yes=true 才执行）。",
     "inputSchema": {
       "type": "object",
       "properties": {
-        "action": { "type": "string", "enum": ["setup_resource", "setup_local_python"] },
-        "id": { "type": "string", "description": "setup_resource 的受管资源 ID。" },
+        "action": {
+          "type": "string",
+          "enum": [
+            "setup_status",
+            "setup_operation",
+            "setup_resource",
+            "setup_local_python",
+            "setup_voice_plan",
+            "setup_voice_prepare",
+            "setup_voice_start",
+            "setup_voice_stop",
+            "setup_service"
+          ]
+        },
+        "id": { "type": "string", "description": "setup_resource 的受管资源 ID，或 setup_operation 的操作 ID。" },
+        "engine": { "type": "string", "enum": ["gpt-sovits-native", "voxcpm2", "gpt-sovits"], "description": "setup_voice_plan/prepare/start 的语音引擎 ID。" },
+        "voice": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$", "description": "setup_voice_start 可选预热的声线 ID（如 nene、natsume）。" },
+        "service": { "type": "string", "enum": ["voice", "comfy", "ollama", "llama"], "description": "setup_service 目标服务。" },
+        "serviceAction": { "type": "string", "enum": ["start", "stop", "unload"], "description": "setup_service 操作：voice/comfy 支持 start/stop，ollama 支持 unload，llama 支持 stop。" },
         "path": { "type": "string", "description": "setup_local_python 的 python.exe 绝对路径。yes=true 时省略则采用首个可用候选。" },
-        "yes": { "type": "boolean", "default": false },
-        "wait": { "type": "boolean", "default": false, "description": "等待 setup_resource 下载完成。" },
+        "yes": { "type": "boolean", "default": false, "description": "涉及下载或修改环境配置时须显式传 true 才执行。" },
+        "wait": { "type": "boolean", "default": false, "description": "等待 setup_resource 或 setup_voice_prepare 下载安装完成。" },
+        "noWait": { "type": "boolean", "default": false, "description": "setup_voice_start/stop 与 setup_service 默认等到完成；传 true 立即返回 operation。" },
         "timeout": { "type": "number", "default": 1800 },
         "interval": { "type": "number", "default": 2 },
         "port": { "type": "integer", "minimum": 1, "maximum": 65535 }
       },
       "required": ["action"],
-      "allOf": [{ "if": { "properties": { "action": { "const": "setup_resource" } } }, "then": { "required": ["id"] } }],
+      "allOf": [
+        { "if": { "properties": { "action": { "const": "setup_resource" } } }, "then": { "required": ["id"] } },
+        { "if": { "properties": { "action": { "const": "setup_service" } } }, "then": { "required": ["service", "serviceAction"] } }
+      ],
       "additionalProperties": false
     }
   },

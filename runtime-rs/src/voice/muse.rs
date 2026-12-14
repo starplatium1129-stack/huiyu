@@ -36,13 +36,15 @@ static SLOTS: Semaphore = Semaphore::const_new(2);
 pub(crate) fn router() -> Router<AppState> {
     Router::new()
         .route("/api/muse/voice/status", get(status))
+        .route("/api/muse/voice/prepare", post(prepare))
         .route("/api/muse/voice/synthesize", post(synthesize))
         .layer(DefaultBodyLimit::max(64 * 1024))
 }
 
 fn inactive_status(engine: Engine) -> Value {
     json!({"engineId":engine.id(), "engine":engine.label(), "online":false,
-        "available":false, "voices":{"nene":false,"natsume":false}})
+        "running":false, "coldStartReady":false, "available":false, "activeVoice":"",
+        "voices":{"nene":false,"natsume":false}})
 }
 
 async fn engine_status(speech: &Speech, settings: &Settings) -> Value {
@@ -51,13 +53,17 @@ async fn engine_status(speech: &Speech, settings: &Settings) -> Value {
     }
     let observed = speech.status_for(settings, false).await;
     let voices = &observed["voices"];
+    let running = observed["online"] == true;
+    let cold_ready = observed["available"] == true && !running;
     // A configured local model can serve its first request from cold.
-    let reachable = observed["online"] == true || observed["available"] == true;
+    let reachable = running || observed["available"] == true;
     let has_voice = voices
         .as_object()
         .is_some_and(|voices| voices.values().any(|v| v.as_bool() == Some(true)));
     json!({"engineId":settings.engine.id(), "engine":settings.engine.label(), "voices":voices,
-        "online":reachable, "available":reachable && has_voice})
+        "online":reachable, "running":running, "coldStartReady":cold_ready,
+        "activeVoice":observed["activeVoice"].as_str().unwrap_or(""),
+        "available":reachable && has_voice})
 }
 
 async fn status(State(state): State<AppState>) -> Result<Json<Value>> {
@@ -83,6 +89,77 @@ async fn status(State(state): State<AppState>) -> Result<Json<Value>> {
     result["formats"] = json!(["mp3", "wav"]);
     result["engines"] = engines.into();
     Ok(Json(result))
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+struct PrepareInput {
+    engine: Option<String>,
+    voice: Option<String>,
+}
+
+async fn prepare(State(state): State<AppState>, Json(input): Json<PrepareInput>) -> Result<Response> {
+    state.host.check_running()?;
+    let service = state
+        .voice
+        .as_ref()
+        .ok_or_else(|| ApiError::new(409, "VOICE_DISABLED", "语音服务未启用"))?;
+    service.running(&state)?;
+    let Ok(_slot) = SLOTS.try_acquire() else {
+        return Ok((
+            [(header::RETRY_AFTER, "3")],
+            ApiError::new(429, "MUSE_VOICE_BUSY", "远程语音正在忙"),
+        )
+            .into_response());
+    };
+    let started = Instant::now();
+    let mut settings = service.speech.current_settings();
+    if let Some(id) = input.engine.as_deref() {
+        let engine = LOCAL_ENGINES
+            .into_iter()
+            .find(|engine| engine.id() == id)
+            .ok_or_else(|| {
+                ApiError::new(
+                    400,
+                    "VOICE_INVALID",
+                    "engine 须为 voxcpm2 或 gpt-sovits-native",
+                )
+            })?;
+        if settings.engine != Engine::Off {
+            settings = settings.for_engine(engine);
+        }
+    }
+    let voice = match input.voice.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+        Some(v) => v.to_owned(),
+        None => settings
+            .voice_ids()
+            .into_iter()
+            .find(|id| {
+                settings.profiles.get(id).is_some_and(|p| match settings.engine {
+                    Engine::VoxCpm2 => p.voxcpm_files_present(),
+                    Engine::GptSoVitsNative => p.native_files_present(),
+                    _ => p.configured(),
+                })
+            })
+            .unwrap_or_else(|| "nene".into()),
+    };
+    let deadline = started + service.speech.timeout_for(settings.engine, 200);
+    let value = payload::validate(&json!({"voice": voice, "text": "準備"}), &settings)?;
+    service
+        .speech
+        .prepare(&value, deadline)
+        .await
+        .map_err(|mut err| {
+            if err.status.is_server_error() || err.code == "TTS_FAILED" {
+                err.message = "主力机语音引擎启动失败".into();
+            }
+            err
+        })?;
+    let mut status = engine_status(&service.speech, &settings).await;
+    status["ok"] = true.into();
+    status["voice"] = voice.into();
+    status["prepareMs"] = (started.elapsed().as_millis() as u64).into();
+    Ok(Json(status).into_response())
 }
 
 #[derive(Deserialize)]

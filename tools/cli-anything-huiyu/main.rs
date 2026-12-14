@@ -43,6 +43,8 @@ fn external_tools() -> Vec<Value> {
                 if actions.is_empty() {
                     return None;
                 }
+            } else if name == "huiyu_setup" && !local {
+                return None;
             } else if name == "huiyu_query" {
                 actions.push(json!("wait"));
                 p["timeout"] = json!({"type":"integer","default":300,"minimum":1});
@@ -52,6 +54,10 @@ fn external_tools() -> Vec<Value> {
                 actions.push(json!("upload"));
                 p["path"] = json!({"type":"string","description":"本机图片路径，upload、interrogate 或 upscale 可用。"});
                 p["family"] = json!({"type":"string"});
+            } else if name == "huiyu_media" {
+                actions.push(json!("video_wait"));
+                p["timeout"] = json!({"type":"integer","default":1800,"minimum":1,"description":"video_wait 等待超时秒数（默认 1800）。"});
+                p["interval"] = json!({"type":"integer","minimum":2,"description":"video_wait 轮询间隔秒数（默认 3）。"});
             }
             if name == "huiyu_draw" {
                 for k in ["steps", "cfg"] {
@@ -214,22 +220,66 @@ async fn run(tool: &str, input: Value, opts: &Value, meta: &Value) -> Result<Val
         arguments::check_scope(&v, &agent, scoped.is_some())?
     }
     let cli = tool.is_empty();
-    if a.starts_with("setup_") {
+    if a.starts_with("setup_") || matches!(a, "voice_stop" | "voice_engine") {
         if !cli {
             validate(a, &v)?;
+            let allowed_mcp = matches!(
+                a,
+                "setup_status"
+                    | "setup_operation"
+                    | "setup_resource"
+                    | "setup_local_python"
+                    | "setup_voice_plan"
+                    | "setup_voice_prepare"
+                    | "setup_voice_start"
+                    | "setup_voice_stop"
+                    | "setup_service"
+            );
+            if tool != "huiyu_setup" || !allowed_mcp {
+                return Err("仅 huiyu_setup 可调用本机向导与服务控制".into());
+            }
             for k in v.as_object().unwrap().keys() {
-                if !matches!(k.as_str(), "action" | "port" | "yes")
-                    && !(a == "setup_resource" && matches!(k.as_str(), "id" | "wait" | "timeout" | "interval")
-                        || a == "setup_local_python" && k == "path")
-                {
+                let ok = matches!(k.as_str(), "action" | "port")
+                    || match a {
+                        "setup_operation" => k == "id",
+                        "setup_resource" => matches!(k.as_str(), "id" | "yes" | "wait" | "timeout" | "interval"),
+                        "setup_local_python" => matches!(k.as_str(), "path" | "yes"),
+                        "setup_voice_plan" => k == "engine",
+                        "setup_voice_prepare" => matches!(k.as_str(), "engine" | "yes" | "wait" | "timeout" | "interval"),
+                        "setup_voice_start" => matches!(k.as_str(), "engine" | "voice" | "noWait" | "timeout" | "interval"),
+                        "setup_voice_stop" => matches!(k.as_str(), "noWait" | "timeout" | "interval"),
+                        "setup_service" => matches!(k.as_str(), "service" | "serviceAction" | "noWait" | "timeout" | "interval"),
+                        _ => false,
+                    };
+                if !ok {
                     return Err(format!("{a} 不支持 {k}").into());
                 }
             }
         }
-        if !cli && !(tool == "huiyu_setup" && matches!(a, "setup_resource" | "setup_local_python")) {
-            return Err("仅 huiyu_setup 可调用安装向导".into());
+        let sub = a.strip_prefix("setup_").unwrap_or(a);
+        return setup::run(sub, &v).await;
+    }
+    if a == "voice_start" {
+        if !cli {
+            return Err("MCP 模式请使用 huiyu_setup(action=\"setup_voice_start\") 启动本机语音引擎".into());
         }
-        return setup::run(&a[6..], &v).await;
+        if v.get("port").is_some() || Http::connect().is_ok_and(|h| h.mode == "local") {
+            return setup::run("voice_start", &v).await;
+        }
+        let h = Http::connect()?;
+        let mut body = Params::new();
+        for k in ["engine", "voice"] {
+            if let Some(val) = v.get(k).filter(|x| !x.is_null()) {
+                body.insert(k.into(), val.clone());
+            }
+        }
+        return Client(&h).post("/api/muse/voice/prepare", body).await;
+    }
+    if a == "voice_status" && cli && scoped.is_none() {
+        let local_no_token = Http::connect().is_ok_and(|h| h.mode == "local" && !h.credentials().2);
+        if v.get("port").is_some() || local_no_token {
+            return setup::voice_local_status(&v).await;
+        }
     }
     if matches!(a, "key" | "status" | "queue") && v.as_object().unwrap().len() != 1 {
         return Err(format!("{a} 不接受额外参数").into());
@@ -288,9 +338,21 @@ async fn run(tool: &str, input: Value, opts: &Value, meta: &Value) -> Result<Val
     if a == "wait" || a == "save" {
         return transfer::batch(&h, &v, opts, None).await.map_err(|e| if let Some(k) = v["batchKey"].as_str() { e.key(k) } else { e });
     }
-    if matches!(a, "video_wait" | "video_save" | "gallery_save") && !cli {
+    if matches!(a, "video_save" | "gallery_save") && !cli {
         return Err("该操作仅限 CLI".into());
     }
+    let mcp_wait_opts = if a == "video_wait" && !cli {
+        let mut o = serde_json::Map::new();
+        if let Some(t) = v.as_object_mut().unwrap().remove("timeout") {
+            o.insert("timeout".into(), t);
+        }
+        if let Some(i) = v.as_object_mut().unwrap().remove("interval") {
+            o.insert("interval".into(), i);
+        }
+        Value::Object(o)
+    } else {
+        Value::Null
+    };
     let action = match a {
         "video_wait" | "video_save" => "video_job",
         "gallery_save" => "gallery_show",
@@ -318,6 +380,7 @@ async fn run(tool: &str, input: Value, opts: &Value, meta: &Value) -> Result<Val
     if a == "voice_say" {
         let id = call.required_key()?;
         let mut params = call.params;
+        let inline_base64 = params.remove("base64") == Some(Value::Bool(true));
         params.insert("requestKey".into(), id.into());
         params.entry("language").or_insert("ja".into());
         let mut r = client.post("/api/muse/voice/synthesize", params).await.map_err(|e| e.key(id))?;
@@ -331,7 +394,7 @@ async fn run(tool: &str, input: Value, opts: &Value, meta: &Value) -> Result<Val
         if let Some(path) = opts["out"].as_str() {
             r["path"] = media::write(path, &b)?;
             r.as_object_mut().unwrap().remove("data");
-        } else if !cli {
+        } else if !cli || !inline_base64 {
             let ext = if r["mimeType"] == "audio/wav" || payload["format"] == "wav" { "wav" } else { "mp3" };
             let path = PathBuf::from(env("HUIYU_CLI_OUTPUT_DIR").unwrap_or_else(|| ".".into())).join(format!("huiyu-voice-{id}.{ext}"));
             r["path"] = media::write(&path.to_string_lossy(), &b)?;
@@ -349,8 +412,9 @@ async fn run(tool: &str, input: Value, opts: &Value, meta: &Value) -> Result<Val
         let k = key(result.get("batchKey"), "batchKey")?.to_owned();
         return transfer::batch(&h, &json!({"action":"wait","batchKey":k}), opts, Some(result)).await.map_err(|e| e.key(&k));
     }
-    if cli && (a.starts_with("video_") || a == "gallery_save") {
-        return media::finish(&h, a, &payload, result, opts)
+    if (cli && (a.starts_with("video_") || a == "gallery_save")) || a == "video_wait" {
+        let finish_opts = if cli { opts } else { &mcp_wait_opts };
+        return media::finish(&h, a, &payload, result, finish_opts)
             .await
             .map_err(|e| if let Some(k) = payload["batchKey"].as_str() { e.key(k) } else { e });
     }

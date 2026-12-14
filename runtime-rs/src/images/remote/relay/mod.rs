@@ -326,7 +326,8 @@ mod routes {
 
     pub(in super::super) fn voice_route(method: &Method, path: &str) -> bool {
         (*method == Method::GET && path == "/api/muse/voice/status")
-            || (*method == Method::POST && path == "/api/muse/voice/synthesize")
+            || (*method == Method::POST
+                && matches!(path, "/api/muse/voice/prepare" | "/api/muse/voice/synthesize"))
     }
 
     pub(in super::super) fn interrogate_route(method: &Method, path: &str, has_query: bool) -> bool {

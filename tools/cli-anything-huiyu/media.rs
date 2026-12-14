@@ -504,7 +504,12 @@ pub async fn diagnose(h: &Http, a: &str) -> Result<Value> {
         }
         let path = if doctor && !valid { "/" } else { "/api/muse/guide" };
         let g = if doctor && valid {
-            let (g, opt, health) = tokio::join!(c.get(path), c.get("/api/muse/options"), c.get("/api/muse/health"));
+            let (g, opt, health, voice) = tokio::join!(
+                c.get(path),
+                c.get("/api/muse/options"),
+                c.get("/api/muse/health"),
+                c.get("/api/muse/voice/status"),
+            );
             if let Ok(o) = opt {
                 r["capabilities"]["options"] = o["models"].is_array().into();
                 r["capabilities"]["standaloneUpscale"] = o["standaloneUpscale"].clone()
@@ -515,6 +520,17 @@ pub async fn diagnose(h: &Http, a: &str) -> Result<Value> {
                 if let Some(p) = v["capabilities"].as_object() {
                     r["capabilities"].as_object_mut().unwrap().extend(p.clone())
                 }
+            }
+            if let Ok(vo) = voice {
+                r["capabilities"]["voice"] = vo["available"].clone();
+                r["health"]["voice"] = json!({
+                    "engineId": vo["engineId"],
+                    "online": vo["online"],
+                    "running": vo["running"],
+                    "coldStartReady": vo["coldStartReady"],
+                    "available": vo["available"],
+                    "activeVoice": vo["activeVoice"],
+                });
             }
             g?
         } else {
@@ -548,7 +564,15 @@ pub async fn diagnose(h: &Http, a: &str) -> Result<Value> {
         r["error"] = json!({"code":e.code,"message":e.message})
     }
     if doctor && !valid {
-        r["error"] = json!({"code":"CLI_TOKEN_INVALID"})
+        r["error"] = json!({
+            "code": "CLI_TOKEN_INVALID",
+            "message": format!("请核对 {name} 连接密钥。"),
+            "hint": if h.mode == "local" {
+                "本机可先运行 setup status / setup remote 检查桌面端与 Muse 服务；setup 与 voice start/stop/engine 无需密钥即可本机运行。"
+            } else {
+                "请设置有效的远程连接密钥后重试。"
+            }
+        })
     }
     Ok(r)
 }
