@@ -5,7 +5,7 @@
         <p v-if="requestedService" class="service-context">{{ requestedEngineLabel }}需要 ComfyUI。</p>
         <RouterLink v-if="route.query.engine === 'video'" class="btn btn-quiet btn-sm" :to="videoReturnLocation(route.query)">返回故事短片</RouterLink>
         <div class="status-wall service-rows">
-          <article v-for="service in serviceCards" :key="service.key" :id="`control-service-${service.key}`" class="status-tile service-row"
+          <article v-for="service in serviceCards" :key="service.key" :id="`control-service-${service.key}`" class="status-tile service-row" tabindex="-1" :aria-label="service.name"
             :class="{ 'service-required': requestedService === service.key }" :data-state="!statusUsable ? 'checking' : service.online ? 'on' : 'off'">
             <div class="service-row-copy"><h3 class="status-tile-head service-row-name"><ArchiveIcon :name="service.icon" />{{ service.name }}</h3><p class="status-tile-detail">{{ service.detail }}</p></div>
             <strong>{{ serviceState(service.key, service.online) }}</strong>
@@ -22,14 +22,14 @@
                 <RouterLink v-if="service.key === 'voice' && !service.online" to="/control?section=control-voice" class="btn btn-quiet btn-sm">环境与配置</RouterLink>
                 <StudioTooltip v-if="!service.online" anchor content="启动服务">
                   <button class="btn btn-sm" :class="requestedService === service.key ? 'btn-primary' : 'btn-ghost'" type="button"
-                    :disabled="!statusUsable || opBusy || service.online || recovering(service.key) || confirmingStart(service.key)" @click="serviceAction(service.key, 'start')">启动</button>
+                    :disabled="!canSubmitService || service.online || recovering(service.key) || confirmingStart(service.key)" @click="serviceAction(service.key, 'start')">启动</button>
                 </StudioTooltip>
                 <StudioTooltip v-else-if="service.key !== 'comfy' || canStopComfy" anchor content="停止服务">
-                  <button class="btn btn-danger btn-sm" type="button" :disabled="!statusUsable || opBusy || !service.online"
+                  <button class="btn btn-danger btn-sm" type="button" :disabled="!canSubmitService || !service.online"
                     @click="confirmServiceAction(service.key, 'stop')">停止</button>
                 </StudioTooltip>
               </template>
-              <button v-else-if="service.key === 'ollama' && ollamaModels.length" class="btn btn-danger btn-sm" type="button" :disabled="!statusUsable || opBusy"
+              <button v-else-if="service.key === 'ollama' && ollamaModels.length" class="btn btn-danger btn-sm" type="button" :disabled="!canSubmitService"
                 @click="serviceAction('ollama', 'unload')">释放显存</button>
             </div>
           </article>
@@ -40,15 +40,15 @@
       <CompanionQqPanel v-if="desktop" :active="active" />
       <CompanionWeChatPanel v-if="desktop" :active="active" />
 
-      <section id="control-resources" class="panel-card resource-panel">
+      <section id="control-resources" class="panel-card resource-panel" tabindex="-1" aria-label="显存与运行偏好">
         <div class="panel-kicker">常用操作</div>
         <h2 class="panel-heading">显存与运行偏好</h2>
         <div class="mode-grid">
-          <button class="mode-card" type="button" :disabled="!statusUsable || opBusy || modeBusy" @click="switchMode('draw')">
+          <button class="mode-card" type="button" :disabled="!canSubmitService" @click="switchMode('draw')">
             <span class="mode-title"><ArchiveIcon name="spark" /> 绘图优先<ArchiveIcon class="mode-arrow" name="chevron-down" /></span>
             <span class="mode-desc">{{ imageProvider === 'remote' ? '连接远程原生绘图' : imageProvider === 'native' ? '释放聊天与语音显存' : '释放显存，启动 ComfyUI' }}</span>
           </button>
-          <button class="mode-card" type="button" :disabled="!statusUsable || opBusy || modeBusy" @click="switchMode('chat')">
+          <button class="mode-card" type="button" :disabled="!canSubmitService" @click="switchMode('chat')">
             <span class="mode-title"><ArchiveIcon name="coffee" /> 聊天与语音优先<ArchiveIcon class="mode-arrow" name="chevron-down" /></span>
             <span class="mode-desc">释放绘图显存，启动语音</span>
           </button>
@@ -144,12 +144,12 @@ import StudioLiquidButton from '@/components/ui/StudioLiquidButton.vue'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { confirmAction } from '@/composables/useConfirm'
 import type { ControlService, ControlServiceAction } from '@/api/controlApi'
-const { comfyOnline, ttsOnline, ollamaOnline, comfyManaged, ollamaModels, modeBusy,
+const { comfyOnline, ttsOnline, ollamaOnline, comfyManaged, ollamaModels, canSubmitService,
   selfHealing, serviceChecking, statusLoaded, statusError, scripts, comfyHost, ttsHost, ttsEngine, activeVoiceEngine,
   llamaOnline, llamaManaged, llamaLabel, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt,
   voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice, overviewFeedback, imageProvider,
   opBusy, operation, ollamaMeta, voiceConfiguredCount, canRecheckStatus, recheckStatus } = status
-const canReleaseLlama = computed(() => statusUsable.value && llamaManaged.value && !serviceChecking.value && !opBusy.value)
+const canReleaseLlama = computed(() => canSubmitService.value && llamaManaged.value)
 const neneVoiceSchema = voiceProfileFieldSchema('nene')
 const natsumeVoiceSchema = voiceProfileFieldSchema('natsume')
 function voiceFields(fields: Record<'reference' | 'prompt' | 'lora' | 'gpt' | 'sovits', Ref<string>>) {

@@ -170,7 +170,14 @@ function useControlNavigation({ imageProvider, statusLoaded, statusError }: Retu
     } else if (window.scrollY > 2) {
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
-    if (focus) document.getElementById('control-section-heading')?.focus({ preventScroll: true })
+    const heading = document.getElementById('control-section-heading')
+    // The service panel may load after the link is followed. Move the next
+    // Tab to that row, but do not steal focus if the user has moved on.
+    if (activeSection.value === 'control-services' && target?.matches('.service-row, #control-service-status, #control-resources')
+      && target.getClientRects().length
+      && (focus || document.activeElement === heading || document.activeElement === document.body)) {
+      target.focus({ preventScroll: true })
+    } else if (focus) heading?.focus({ preventScroll: true })
   }
   watch([() => route.fullPath, activeSection], () => { if (route.path === '/control') void reveal(true) })
   function panelReady(id: string) {

@@ -3,7 +3,7 @@
     <header class="share-head">
       <div class="share-head-title">
         <h2 id="control-share-title" class="panel-heading">好友试玩</h2>
-        <span class="share-status-pill" :data-state="tunnelStatus === 'active' ? 'active' : tunnelStatus === 'connecting' ? 'connecting' : 'idle'" role="status">
+        <span class="share-status-pill" :data-state="!statusUsable ? 'idle' : tunnelStatus === 'active' ? 'active' : tunnelStatus === 'connecting' ? 'connecting' : 'idle'" role="status">
           {{ shareStatus }}
         </span>
       </div>
@@ -31,7 +31,7 @@
         <article class="access-card">
           <header class="access-card-head">
             <span class="access-title">{{ tunnelManaged ? '固定域名邀请' : '临时邀请' }}</span>
-            <StudioCopyButton class="btn btn-ghost btn-sm" label="复制链接" :content-key="shareLink" :disabled="!shareLink" :action="() => showCopyResult(copyText(shareLink))" />
+            <StudioCopyButton class="btn btn-ghost btn-sm" label="复制链接" :content-key="shareLink" :disabled="!statusUsable || !!shareAction || !shareLink" :action="() => showCopyResult(copyText(shareLink))" />
           </header>
           <div class="link-value" :class="{ waiting: !shareLink }">{{ inviteDisplay }}</div>
         </article>
@@ -67,7 +67,7 @@ import { copyText } from '@/utils/clipboard'
 import { showCopyResult } from '@/composables/useToast'
 import { useControlContext } from '@/composables/useControlContext'
 const { status, actions } = useControlContext()
-const { tunnelActive, statusLoaded, statusError, tunnelStatus, tunnelManaged, shareLink, localLink, uptime, webBuild, opBusy } = status
+const { tunnelActive, statusLoaded, statusError, tunnelStatus, tunnelManaged, shareLink, shareLinkFailed, localLink, uptime, webBuild, opBusy } = status
 const { doStart, doStop, buildWeb, buildingWeb, shareAction } = actions
 const statusUsable = computed(() => statusLoaded.value && !statusError.value)
 const mainBtnLabel = computed(() => {
@@ -81,6 +81,8 @@ const shareStatus = computed(() => {
   return tunnelStatus.value === 'active' ? '公网可访问' : '未开启'
 })
 const inviteDisplay = computed(() => {
+  if (!statusUsable.value) return '连接状态待确认，暂时无法复制邀请链接'
+  if (shareLinkFailed.value) return '暂未读到邀请链接，将自动重试'
   if (shareLink.value) return shareLink.value.split(/[?#]/, 1)[0]
   return tunnelActive.value ? '通过公网检查后即可复制' : '开启后生成邀请链接'
 })

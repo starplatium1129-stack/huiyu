@@ -50,7 +50,14 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const sdHost = ref('http://127.0.0.1:7860')
   const comfyHost = ref('http://127.0.0.1:8188')
   const ttsHost = ref('http://127.0.0.1:9880')
-  const ttsEngine = ref<TtsEngine>('system')
+  const currentEngine = ref<TtsEngine>('system')
+  // A later confirmation by the voice panel outranks an in-flight health
+  // probe, even when it confirms the same engine as the preceding save.
+  let engineConfirmation = 0
+  const ttsEngine = computed({
+    get: () => currentEngine.value,
+    set(engine: TtsEngine) { engineConfirmation++; currentEngine.value = engine },
+  })
   const ttsApi = ref<TtsApiPublicConfig | null>(null)
   const engineLabels: Record<TtsEngine, string> = {
     off: '已关闭',
@@ -106,6 +113,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const tunnelManaged = ref(false)
   const actionBusy = ref(false)
   const shareLink = ref('')
+  const shareLinkFailed = ref(false)
   const localLink = ref('http://127.0.0.1:3000/')
   const uptime = ref('')
   /** 前端构建信息：公网分享伺服 dist/，源码过期时提示重建 */
@@ -150,6 +158,9 @@ export function useControlStatus({ showToast }: StatusHooks) {
   function recheckStatus() { if (canRecheckStatus.value) void pollStatus(true) }
 
   const opBusy = computed(() => operationSubmitting.value || !!(operation.value && operation.value.status === 'running') || modeBusy.value)
+  // A failed POST may already have started work. While its explicit probe
+  // is pending, leave reconnect and logs available but do not replay a write.
+  const canSubmitService = computed(() => statusLoaded.value && !statusError.value && !serviceChecking.value && !opBusy.value)
   // A successful log receipt is not evidence that a pre-start health probe
   // still describes this service. Only offer a restart after a matching probe.
   const opDisconnected = computed(() => statusLoaded.value && !statusError.value && !serviceChecking.value
@@ -217,7 +228,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     return ''
   }
 
-  function renderStatus(data: ControlStatus) {
+  function renderStatus(data: ControlStatus, engineAtProbe: number) {
     if (disposed) return
     lastStatus = data
     // A terminal receipt from the log fallback can overtake the health probe.
@@ -263,7 +274,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     syncConfigField(sdHost, displayedConfig.sdHost)
     syncConfigField(comfyHost, displayedConfig.comfyHost)
     syncConfigField(ttsHost, displayedConfig.ttsHost)
-    if (data.ok && displayedConfig.ttsEngine) ttsEngine.value = displayedConfig.ttsEngine
+    if (data.ok && displayedConfig.ttsEngine && engineConfirmation === engineAtProbe) currentEngine.value = displayedConfig.ttsEngine
     const voices = displayedConfig.voices || {}
     syncConfigField(voiceNeneRef, voices.nene?.refAudioPath)
     syncConfigField(voiceNenePrompt, voices.nene?.promptText)
@@ -321,13 +332,17 @@ export function useControlStatus({ showToast }: StatusHooks) {
     syncShareLink()
   }
   function syncShareLink() {
-    if (shareVisible && lastStatus?.shareLinkAvailable) {
+    if (shareVisible && statusLoaded.value && !statusError.value && tunnelActive.value && lastStatus?.shareLinkAvailable) {
       void loadShareLink()
-      return
-    }
+    } else clearShareLink()
+  }
+  // An invitation belongs only to the last confirmed active connection.
+  // Dropping the text alone lets a late read restore it after a stop.
+  function clearShareLink() {
     shareRequest?.abort()
     shareRequest = null
     shareLink.value = ''
+    shareLinkFailed.value = false
   }
   async function loadShareLink() {
     if (disposed || viewInactive || shareRequest) return
@@ -337,8 +352,12 @@ export function useControlStatus({ showToast }: StatusHooks) {
       const data = await controlApi.getShareLink({ signal: controller.signal })
       if (shareRequest !== controller || controller.signal.aborted) return
       shareLink.value = data.shareLink
+      shareLinkFailed.value = !data.shareLink
     } catch {
-      if (shareRequest === controller) shareLink.value = ''
+      if (shareRequest === controller) {
+        shareLink.value = ''
+        shareLinkFailed.value = true
+      }
     } finally {
       if (shareRequest === controller) shareRequest = null
     }
@@ -368,6 +387,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     if (!force && !logsOpen.value && opBusy.value) fallback = window.setTimeout(readOperationIfStale, 750)
     try {
       const probeOwner = runtimeResourceIdentity()
+      const engineAtProbe = engineConfirmation
       const data = await controlApi.getStatus({ fresh: force || freshOnReturn, signal: controller.signal })
       if (statusRequest !== controller || controller.signal.aborted) return
       // A restarted web runtime can already have caught up to the old log count.
@@ -376,7 +396,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
         if (data.uptime < logRuntimeUptime) logIndex.value = 0
         logRuntimeUptime = data.uptime
       }
-      renderStatus(data)
+      renderStatus(data, engineAtProbe)
       // A late probe must not grant control of a different runtime's process.
       llamaOwner.value = data.llama?.managed ? probeOwner : null
       // 探测失败现在是 200 + ok:false + degraded（与三个同族 *-status 一致）。
@@ -387,6 +407,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
       if (statusRequest === controller && !controller.signal.aborted) {
         serviceChecking.value = false
         statusError.value = '无法连接本机控制服务'
+        clearShareLink()
       }
     } finally {
       if (fallback !== undefined) {
@@ -494,7 +515,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     logsLoaded.value = false
     logsError.value = ''
   }
-  watch(runtimeResourceIdentity, resetLogSource, { flush: 'sync' })
+  watch(runtimeResourceIdentity, () => { resetLogSource(); clearShareLink() }, { flush: 'sync' })
   watch(logsOpen, open => {
     if (open) void pollLogs()
     else if (!opBusy.value) cancelLogRead()
@@ -529,9 +550,8 @@ export function useControlStatus({ showToast }: StatusHooks) {
     polling.stop()
     statusRequest?.abort()
     cancelLogRead()
-    shareRequest?.abort()
+    clearShareLink()
     statusRequest = null
-    shareRequest = null
     serviceChecking.value = false
     // KeepAlive retains drafts and operations, not proof of the current engine.
     // Invalidate before the next route resolves, not after its panels mount.
@@ -545,13 +565,13 @@ export function useControlStatus({ showToast }: StatusHooks) {
     tunnelActive, comfyOnline, ttsOnline, ollamaOnline, llamaOnline,llamaManaged,llamaLabel,comfyManaged, ollamaModels, ollamaVram, selfHealing,
     modeBusy, operation, operationSubmitting, serviceChecking, statusLoaded, statusError, scripts,
     sdHost, comfyHost, ttsHost, ttsEngine, ttsApi, activeVoiceEngine, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt, voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice,
-    tunnelStatus, tunnelManaged, shareLink, localLink, uptime, actionBusy, webBuild,
+    tunnelStatus, tunnelManaged, shareLink, shareLinkFailed, clearShareLink, localLink, uptime, actionBusy, webBuild,
     feedbackText, actionNote, overviewFeedback, imageProvider, nativeRuntimeFilesReady, logs, logBoxEl,
     logsOpen, logsLoading, logsLoaded, logsError, logsSummary,
     opBusy, opDisconnected, opStatusLabel, opProgress, opCompletedStages, ollamaMeta, voiceConfiguredCount,
     lastStatus: () => lastStatus,
     configRevision, hasConfigEdit, captureConfigEdits, acknowledgeConfigEdits,
-    canRecheckStatus, recheckStatus, pollStatus, pollLogs, clearLogs, startPolling, stopPolling, setShareVisible,
+    canRecheckStatus, canSubmitService, recheckStatus, pollStatus, pollLogs, clearLogs, startPolling, stopPolling, setShareVisible,
     setViewActive,
     lineClass,
   }

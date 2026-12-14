@@ -156,7 +156,7 @@
 .control-page .log-box .info { color:var(--info-text); }
 .control-page .log-box > div { white-space:pre-wrap; }
 .control-page .log-empty { color:var(--text-muted); }
-.control-page :is(.control-rail-link,.control-home-link,.control-feature,.control-bottom-links a,.mode-card,#control-section-heading,.log-box):focus-visible { outline:none; box-shadow:var(--focus-shadow); }
+.control-page :is(.control-rail-link,.control-home-link,.control-feature,.control-bottom-links a,.mode-card,#control-section-heading,.log-box,.service-row,#control-service-status,#control-resources):focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 @media (hover:hover) and (pointer:fine) {
   .control-page :is(.control-rail-link:not([aria-current]),.control-home-link):hover { background:var(--bg-surface); color:var(--text-primary); }
   .control-page .control-feature:hover { border-color:var(--border-strong); }

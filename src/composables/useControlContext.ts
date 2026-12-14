@@ -63,6 +63,9 @@ function useControlActions(
     const text = String(error ?? '').trim()
     return text || fallback
   }
+  function actionRejected(cause: unknown) {
+    return cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500 && cause.status !== 408
+  }
   async function buildConfigPayload(identity: string) {
     if (importedVoiceIdentity !== null && importedVoiceIdentity !== identity) throw new Error('工作区已切换，请重新读取声线配置')
     const payload: ControlConfigPayload = {}
@@ -159,7 +162,7 @@ function useControlActions(
     if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请重新读取配置')
     if (!Object.keys(payload).length) return null
     const result = await controlApi.saveConfig(payload).catch(cause => {
-      if (cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500) throw cause
+      if (actionRejected(cause)) throw cause
       throw new Error('保存结果尚未确认：' + errorMessage(cause, '连接中断') + '。请核对设置后再试。')
     })
     if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请核对原工作区中的保存结果')
@@ -224,8 +227,14 @@ function useControlActions(
     }
   }
 
+  function checkServiceSubmission(cause: unknown, fallback: string) {
+    const reason = errorMessage(cause, fallback)
+    showToast(actionRejected(cause) ? reason : '提交结果尚未确认，正在核对服务状态。' + reason, true)
+    void status.pollStatus(true)
+  }
+
   async function serviceAction(service: ControlService, action: ControlServiceAction) {
-    if (status.opBusy.value) { showToast('有操作正在进行，请稍候', true); return }
+    if (!status.canSubmitService.value) { showToast('请等待服务状态确认后重试', true); return }
     status.operationSubmitting.value = true
     showToast((action === 'start' ? '正在启动' : action === 'stop' ? '正在停止' : '正在处理') + '…')
     try {
@@ -233,12 +242,12 @@ function useControlActions(
       if (data.operation) status.operation.value = data.operation
       showToast(data.message || '已提交')
       status.pollStatus(true); status.pollLogs(true)
-    } catch (e) { showToast(errorMessage(e, '操作失败'), true); status.pollStatus(true) }
+    } catch (e) { checkServiceSubmission(e, '操作失败') }
     finally { status.operationSubmitting.value = false }
   }
 
   async function switchMode(mode: 'draw' | 'chat') {
-    if (status.opBusy.value) { showToast('有操作正在进行，请稍候', true); return }
+    if (!status.canSubmitService.value) { showToast('请等待服务状态确认后重试', true); return }
     status.operationSubmitting.value = true
     showToast(mode === 'draw' ? '切换到绘图优先…' : '切换到聊天优先…')
     try {
@@ -247,7 +256,7 @@ function useControlActions(
       status.modeBusy.value = true
       showToast(data.message || '模式切换已开始')
       status.pollStatus(true); status.pollLogs(true)
-    } catch (e) { showToast(errorMessage(e, '模式切换失败'), true); status.pollStatus(true) }
+    } catch (e) { checkServiceSubmission(e, '模式切换失败') }
     finally { status.operationSubmitting.value = false }
   }
 
@@ -270,7 +279,7 @@ function useControlActions(
     try {
       await controlApi.stop()
       showToast('好友试玩已停止，邀请链接已失效')
-      status.shareLink.value = ''
+      status.clearShareLink()
       status.tunnelStatus.value = 'disabled'
       status.tunnelActive.value = false
     } catch (e) { showToast('停止失败：' + errorMessage(e, '未知原因'), true) }

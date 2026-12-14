@@ -47,11 +47,11 @@
     <div v-else-if="opDisconnected" class="operation-detail" role="status">
       <p class="operation-msg">ComfyUI 未连接，请重启或查看日志。</p>
       <div class="operation-controls">
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="status.actionBusy.value || status.opBusy.value" @click="actions.serviceAction('comfy', 'start')">重启</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="status.actionBusy.value || !status.canSubmitService.value" @click="actions.serviceAction('comfy', 'start')">重启</button>
         <RouterLink class="btn btn-quiet btn-sm" :to="{ query: route.query, hash: '#control-logs' }">查看日志</RouterLink>
       </div>
     </div>
-    <p v-else-if="operation.status !== 'running'" class="operation-msg">{{ operation.error || operation.message }}</p>
+    <p v-else-if="operation.status !== 'running'" class="operation-msg">{{ (failedService && operation.error) || operation.message }}</p>
     <div v-else-if="!transfer" class="operation-detail">
       <div class="operation-current-stage">
         <span>{{ operation.stages?.[operation.stageIndex] || '正在处理' }}</span>
