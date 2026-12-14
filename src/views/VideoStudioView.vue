@@ -175,7 +175,7 @@
             <small v-if="referenceInsertError && selectedMode === 'reference'" class="video-inline-message error" role="alert">{{ referenceInsertError }}</small>
           </div>
 
-          <VideoPromptWorkbench :key="promptMode" v-model="promptRecipe" :mode="promptMode"
+          <VideoPromptWorkbench :key="recipeMode" v-model="promptRecipe" :mode="promptMode"
             :supports-audio="supportsGeneratedAudio" :supports-dialogue-and-music="supportsDialogueAndMusic"
             :disabled="submitting" />
 
@@ -525,6 +525,7 @@ clearLastFrame,
 referenceImages, references, appendReference, referencePreview,
 prompt,
 promptMode,
+recipeMode,
 promptRecipe,
 promptPreviewRequest,
 supportsGeneratedAudio,

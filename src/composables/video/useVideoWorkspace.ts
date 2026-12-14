@@ -574,7 +574,7 @@ export function useVideoWorkspace() {
     driverKind, driver, driverBusy, chooseDriver, clearDriver: () => { driverSource.value = null },
     statusLoading, loadStatus, modes, selectedMode, nativeVideo,
     t8State, status, videoImageUrl, clearFirstFrame, hasFirstFrame, hasLastFrame,
-    uploadingImage, handleFrameFile, lastFrameUrl, clearLastFrame, prompt, promptMode, promptRecipe, promptPreviewRequest,
+    uploadingImage, handleFrameFile, lastFrameUrl, clearLastFrame, prompt, promptMode, recipeMode, promptRecipe, promptPreviewRequest,
     referenceImages, references, appendReference, referencePreview,
     supportsGeneratedAudio, supportsDialogueAndMusic, supportsNegative, aspectOptions,
     aspectRatio, aspectSize, motion, motionOptions,
