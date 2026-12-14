@@ -172,11 +172,13 @@ impl TaskRuntime {
                     .await
                 {
                     Ok(value) => serde_json::from_value::<TaskRecord>(value)?,
-                    Err(error) if error.code == "TASK_PROVIDER_BUSY" => {
-                        self.batch_pause().await?;
-                        continue;
-                    }
                     Err(error) if error.submission_not_accepted => {
+                        // GPU preparation can report contention before ledger admission.
+                        // Wait on the same item/key only after a definite rejection.
+                        if matches!(error.code.as_str(), "TASK_PROVIDER_BUSY" | "DRAWING_BUSY") {
+                            self.batch_pause().await?;
+                            continue;
+                        }
                         self.batch_progress(
                             storage,
                             principal,

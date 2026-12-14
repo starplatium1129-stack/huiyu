@@ -324,12 +324,16 @@ pub(super) fn patch_record(
                 !matches!(status, TaskStatus::Cancelled | TaskStatus::Cancelling)
             })
         {
-            patch.status = Some(TaskStatus::Cancelling);
-            // A non-terminal Cancelling task must never be marked upstream_settled,
-            // otherwise watchers, cancel(), and startup recovery permanently skip it.
-            if patch.upstream_settled == Some(true) {
-                patch.upstream_settled = None;
-            }
+            // A cancellation can win the CAS after the watcher's final read.
+            // Keep its intent AND the provider's terminal acknowledgement: the
+            // watcher retires on settlement, so there may be no later poll.
+            let settled = patch.upstream_settled == Some(true)
+                && patch.status.is_some_and(TaskStatus::terminal);
+            patch.status = Some(if settled {
+                TaskStatus::Cancelled
+            } else {
+                TaskStatus::Cancelling
+            });
         }
         // submission_intent_at is write-once: a stale CAS retry cannot erase a committed intent.
         if task.submission_intent_at.is_some() && patch.submission_intent_at == Some(None) {
