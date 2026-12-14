@@ -61,10 +61,15 @@ class VoiceReplayCache {
   }
 }
 
+export interface VoiceMessageSource {
+  matches: (prefix?: string) => boolean
+  previous?: { mid: string; content: string }
+}
+
 interface ReplayClip {
   url: string
   emotion: string
-  source?: { voice: string; delivery: VoiceDelivery }
+  source?: { voice: string; delivery: VoiceDelivery; message?: VoiceMessageSource }
   speechText?: string
   speechVoice?: string
   speechLanguage?: 'zh' | 'ja'
@@ -398,8 +403,30 @@ export function createVoicePlaybackEngine(options: {
     })
   }
 
+  // Continue speaks only the new suffix. A manual replay or an album needs
+  // the complete line, not the suffix alone. Reuse the original clip objects
+  // so eviction, pinning and voice changes keep working across variants.
+  function recordingFor(mid: string): ReplayClip[] | undefined {
+    const current = messageAudio.get(mid)
+    const message = current?.[0]?.source?.message
+    if (!current?.length || (message && !message.matches())) return
+    let previous = message?.previous
+    if (!previous) return current
+    const parts = [current], seen = new Set([mid])
+    while (previous) {
+      if (seen.has(previous.mid)) return
+      seen.add(previous.mid)
+      const clips = messageAudio.get(previous.mid)
+      const source = clips?.[0]?.source?.message
+      if (!clips?.length || !source?.matches(previous.content)) return
+      parts.push(clips)
+      previous = source.previous
+    }
+    return parts.reverse().flat()
+  }
+
   async function playMessage(mid: string, resumeTurn = false): Promise<boolean> {
-    const recorded = messageAudio.get(mid)
+    const recorded = recordingFor(mid)
     if (!recorded) return false
     // Replay only the admitted prefix. A prefetched sentence may already have
     // a blob, but it still belongs to the live queue, as do later translations.
@@ -482,7 +509,7 @@ export function createVoicePlaybackEngine(options: {
   }
 
   function hasAudio(mid: string) {
-    const clips = messageAudio.get(mid)
+    const clips = recordingFor(mid)
     return Boolean(clips?.length && clips.every(canReplay))
   }
 
@@ -525,7 +552,12 @@ export function createVoicePlaybackEngine(options: {
     playMessage,
     hasAudio,
     replayAvailable: () => !replayClips || replayClips.every(canReplay),
-    cachedAudio: (mid: string) => replayCache.blobs(messageAudio.get(mid) ?? []),
+    cachedAudio: (mid: string) => {
+      const clips = recordingFor(mid)
+      if (!clips) return []
+      const blobs = replayCache.blobs(clips)
+      return clips.at(-1)?.source?.message?.previous && blobs.length !== clips.length ? [] : blobs
+    },
     clearMessages,
     setVolume,
     stopPlayback,

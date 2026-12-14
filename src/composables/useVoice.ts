@@ -7,13 +7,14 @@ import { desktopRuntimeIdentity, onDesktopRuntime } from '../platform/desktop/co
 import { cancelSpeculative } from '../api/speculativeApi.ts'
 import { recordVoiceFirstAudioMetric } from '../utils/localDiagnostics.ts'
 import { VoicePcmStream } from './voicePcmStream.ts'
-import { createVoicePlaybackEngine, type SynthesizedClip } from './voice/voicePlaybackEngine.ts'
+import { createVoicePlaybackEngine, type SynthesizedClip, type VoiceMessageSource } from './voice/voicePlaybackEngine.ts'
 
 export type { VoiceAvailability } from './useVoicePreparation.ts'
 import { useVoicePreparation, voiceErrorMessage, type VoiceDelivery } from './useVoicePreparation.ts'
 
 interface VoiceTurn {
   mid: string
+  message?: VoiceMessageSource
   voice: string
   character: string
   session: number
@@ -181,7 +182,10 @@ export function useVoice(options: {
     }
   }
 
-  function startTurn(meta: { mid: string; voice: string; character: string; emotion?: string; directJapanese?: boolean; deferPreparation?: boolean }) {
+  function startTurn(meta: {
+    mid: string; voice: string; character: string; emotion?: string; directJapanese?: boolean; deferPreparation?: boolean
+    message?: VoiceMessageSource
+  }) {
     if (destroyed) return
     const translate = !meta.directJapanese && availability.value.needsTranslation !== false
     stop({ preserveMessageAudio: true, silent: true, preservePreparation: !meta.deferPreparation && enabled() && preparation.matches(meta.voice, translate) })
@@ -193,6 +197,7 @@ export function useVoice(options: {
     pending = 0
     turn = {
       mid: meta.mid,
+      message: meta.message,
       voice: meta.voice,
       character: meta.character,
       session,
@@ -364,18 +369,19 @@ export function useVoice(options: {
     // Playback or next-sentence prefetch starts the request. Each player owns
     // its errors and cancellation; this step only selects the playback route.
     if (signal.aborted) throw new DOMException('aborted', 'AbortError')
+    const source = { voice: meta.voice, delivery, message: meta.message }
     if (delivery.engineId === 'system') {
       return {
         url: '',
         emotion: request.emotion,
         speechText: request.text,
-        source: { voice: meta.voice, delivery },
+        source,
         speechVoice: meta.voice,
         speechLanguage: request.language,
       }
     }
     const url = await requestTts(request, meta, delivery)
-    const clip = { url, emotion: request.emotion, source: { voice: meta.voice, delivery } }
+    const clip = { url, emotion: request.emotion, source }
     if (!delivery.streamingPcm) return clip
     // A missing streaming chunk can still play the same sentence through the whole-clip route.
     return { ...clip, stream: new VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) }
