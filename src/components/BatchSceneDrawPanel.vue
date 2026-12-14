@@ -163,7 +163,10 @@
           <div class="batch-progress-head">
             <strong>{{ isRunning ? (batchDraw.pendingRemotePause.value ? '正在请求停止…' : batchDraw.cancelRequested.value ? '当前张完成后停止…' : '正在逐张出图…') : (batchDraw.remoteUnverified.value && batchDraw.storageError.value ? '本批待核对（连接中断）' : progress.unresolved ? '本批待核对' : progress.remaining ? '本批已暂停' : resultTitle) }}</strong>
             <span v-if="progress.total" class="batch-count-label">
-              {{ progress.succeeded }} / {{ progress.total }} 张成功<template v-if="progress.failed"> · {{ progress.failed }} 失败</template><template v-if="progress.cancelled"> · {{ progress.cancelled }} 已取消</template><template v-if="progress.remaining"> · {{ progress.remaining }} 未执行</template><template v-if="progress.unresolved"> · {{ progress.unresolved }} 待核对</template>
+              <template v-if="batchDraw.remoteUnverified.value">上次确认 {{ progress.succeeded }} / {{ progress.total }} 张成功</template>
+              <template v-else>
+                {{ progress.succeeded }} / {{ progress.total }} 张成功<template v-if="progress.failed"> · {{ progress.failed }} 失败</template><template v-if="progress.cancelled"> · {{ progress.cancelled }} 已取消</template><template v-if="progress.remaining"> · {{ progress.remaining }} 未执行</template><template v-if="progress.unresolved"> · {{ progress.unresolved }} 待核对</template>
+              </template>
             </span>
             <span v-else class="batch-count-label">尚未取得任务明细</span>
           </div>
