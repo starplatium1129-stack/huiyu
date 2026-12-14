@@ -83,7 +83,7 @@ import { apiClient } from '@/api/client'
 import { mossStatus, qwenStatus } from '@/api/directModelApi'
 import { mossModels, qwenModels } from '@/config/directImageModels'
 import type { AnimaStatusResponse } from '@/composables/generation/animaSessionContract'
-import { stripSdCppLabelSuffix, syncNativeRunnerModeFromModel } from '@/storage/nativeRunnerMode'
+import { nativeRunnerMode, stripSdCppLabelSuffix, syncNativeRunnerModeFromModel } from '@/storage/nativeRunnerMode'
 import { firstDrawingRoute, type SetupDrawingFamily } from '@/utils/localSetupPreparation'
 
 interface ReadyModel { value: string; label: string; family: SetupDrawingFamily; zeroPython: boolean }
@@ -112,18 +112,25 @@ const checking = computed(() => lists.value.filter(list => list.state === 'check
 const loading = computed(() => !lists.value.length || checking.value.length > 0)
 const failures = computed(() => lists.value.filter(list => list.state === 'failed'))
 const available = computed(() => lists.value.filter(list => list.state === 'ready').flatMap(list => list.models))
-const preferredModel = ref('')
+const rememberedDefault = ref('')
+const explicitModel = ref('')
+// Drawing recovery links also request a specific model. Preserve the last
+// target across section navigation, but let an explicit choice replace it.
+watch(() => route.query.model, model => {
+  if (route.path === '/control' && typeof model === 'string' && model) explicitModel.value = model
+}, { immediate: true })
 const selected = computed(() => {
-  // Never link a stale card or silently swap a pending preference for a faster reply.
-  for (const id of [preferredModel.value, route.query.model]) {
-    if (typeof id !== 'string' || !id) continue
-    const match = available.value.find(model => model.value === id)
+  // A manual choice is an exact target, not a hint. Never send a different
+  // model or runner to the studio while that card is absent or still checking.
+  if (explicitModel.value) return available.value.find(model => model.value === explicitModel.value)
+  if (rememberedDefault.value) {
+    const match = available.value.find(model => model.value === rememberedDefault.value)
     if (match || loading.value) return match
   }
   const first = lists.value.find(list => list.state === 'checking' || list.models.length)
   if (!first || first.state === 'checking') return
-  return first.models.find(model => model.value === 'anima-miaomiao-v1.6-sdcpp')
-    ?? first.models.find(model => model.value === 'anima-miaomiao-v1.6') ?? first.models[0]
+  const group = groupedModels.value.find(item => item.baseId === 'anima-miaomiao-v1.6') ?? groupedModels.value[0]
+  return group && !group.checking ? preferredVariant(group) : undefined
 })
 const modelId = computed(() => selected.value?.value ?? '')
 const statusNote = computed(() => {
@@ -133,7 +140,10 @@ const statusNote = computed(() => {
   if (failures.value.length === lists.value.length) return remote.value
     ? '暂未读取到远端状态，请确认远端绘遇运行中且密钥正确。'
     : '暂未读取到' + label + '的状态，请确认服务已启动后刷新。'
+  const missing = explicitModel.value && !selected.value
   if (failures.value.length) return '暂未读到' + label + '的 ' + failures.value.map(list => list.label).join('、') + ' 清单。'
+    + (missing ? '所选模型暂不可用，请重试或另选模型。' : '')
+  if (missing) return '所选模型暂不可用，请刷新或另选模型。'
   return available.value.length ? '' : label + '尚无可用的绘图模型。'
 })
 const groupedModels = computed<GroupedReadyModel[]>(() => {
@@ -167,13 +177,19 @@ function isGroupSelected(group: GroupedReadyModel): boolean {
 }
 function selectVariant(id: string) {
   if (!available.value.some(model => model.value === id)) return
-  preferredModel.value = id
-  syncNativeRunnerModeFromModel(id, true)
+  explicitModel.value = id
+  // Only the runner buttons express a mode change. A ComfyUI model ID can
+  // look like a native Python ID and must not overwrite the local preference.
+  if (props.provider !== 'comfy') syncNativeRunnerModeFromModel(id, true)
+}
+function preferredVariant(group: GroupedReadyModel) {
+  if (props.provider === 'native' && nativeRunnerMode.value === 'python' && group.python) return group.python
+  return group.sdcpp ?? group.python
 }
 function selectGroup(group: GroupedReadyModel) {
   if (group.checking || isGroupSelected(group)) return
-  const preferred = group.sdcpp?.value ?? group.python?.value
-  if (preferred) selectVariant(preferred)
+  const model = preferredVariant(group)
+  if (model) explicitModel.value = model.value
 }
 let controller: AbortController | null = null
 
@@ -220,7 +236,7 @@ function requestRefresh(event: MouseEvent, failedOnly = false) {
 }
 
 async function refresh(failedOnly = false) {
-  if (controller) return
+  if (!props.active || controller) return
   controller = new AbortController()
   const { signal } = controller
   const sources = [{ label: 'Anima / Krea 2', read: readCreative }]
@@ -229,7 +245,7 @@ async function refresh(failedOnly = false) {
     { label: 'MOSS', read: signal => readDirect('moss-image', signal) },
   )
   // Keep the catalogue order and old card positions, but unlock each list only on its own fresh response.
-  if (!preferredModel.value && !route.query.model && selected.value) preferredModel.value = selected.value.value
+  if (!explicitModel.value && !rememberedDefault.value && selected.value) rememberedDefault.value = selected.value.value
   lists.value = sources.map(({ label }, index) => {
     const previous = lists.value[index]
     if (failedOnly && previous?.state === 'ready') return previous
@@ -245,19 +261,17 @@ async function refresh(failedOnly = false) {
   }))
   if (!signal.aborted) controller = null
 }
-// Background setup recovery still owns its checks. Only fetch drawing choices once their panel opens.
-let stale = true
-watch([() => props.provider, () => props.revision, () => props.active], ([provider, revision, active], [previousProvider, previousRevision]) => {
-  if (provider !== previousProvider || revision !== previousRevision) {
-    controller?.abort()
-    controller = null
-    if (provider !== previousProvider) { lists.value = []; preferredModel.value = '' }
-    stale = true
+// A model can disappear while the panel is closed. Recheck on entry and
+// discard any reply from the previous visit, even for the same provider.
+watch([() => props.provider, () => props.revision, () => props.active], ([provider, , active], [previousProvider]) => {
+  controller?.abort()
+  controller = null
+  if (provider !== previousProvider) {
+    lists.value = []
+    rememberedDefault.value = ''
+    if (previousProvider) explicitModel.value = ''
   }
-  if (active && stale) {
-    stale = false
-    void refresh()
-  }
+  if (active) void refresh()
 }, { immediate: true })
 onScopeDispose(() => controller?.abort())
 </script>
