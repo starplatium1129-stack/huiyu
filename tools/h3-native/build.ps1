@@ -1,11 +1,27 @@
 param(
-    [Parameter(Mandatory)][string]$JsonInclude,
+    [string]$JsonInclude = "",
     [string]$Cuda = $env:CUDA_PATH,
     [string]$Output = "",
     [ValidateSet("80","86","89","90","120")][string]$Arch = "89"
 )
 $ErrorActionPreference = "Stop"
+$packLocalVariant = !$Output
 if (!$Output) { $Output = Join-Path $PSScriptRoot "..\..\runtime\tmp\h3-native" }
+if (!$JsonInclude) {
+    foreach ($candidate in @(
+        (Join-Path $PSScriptRoot "..\..\runtime\cache\nlohmann"),
+        (Join-Path $PSScriptRoot "..\..\runtime\tmp\ada-opt-1212\sd-src\thirdparty")
+    )) {
+        if (Test-Path -LiteralPath "$candidate\json.hpp") {
+            $JsonInclude = $candidate
+            break
+        }
+    }
+    if (!$JsonInclude) { throw "Pass -JsonInclude pointing to directory containing json.hpp (nlohmann/json)" }
+}
+if (!$Cuda) {
+    $Cuda = "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8"
+}
 $JsonInclude = (Resolve-Path -LiteralPath $JsonInclude).Path
 if (!(Test-Path -LiteralPath "$JsonInclude\json.hpp")) { throw "Expected json.hpp (nlohmann/json)" }
 if (!(Get-Command cl.exe -ErrorAction SilentlyContinue)) {
@@ -24,7 +40,22 @@ try {
     if ($LASTEXITCODE) { throw "Host compilation failed" }
     & "$Cuda\bin\nvcc.exe" -std=c++17 "-arch=sm_$Arch" -O3 -diag-suppress=108 -Xcompiler="/utf-8,/EHsc" --cudart static "-I$PSScriptRoot\thirdparty" "$PSScriptRoot\engine.cu" main.obj -lcublas -lcublasLt -lonecore -lbcrypt -lpsapi -licu -lnormaliz -lole32 -lwindowscodecs -o huiyu-h3.exe
     if ($LASTEXITCODE) { throw "CUDA compilation failed" }
-    Write-Output (Resolve-Path huiyu-h3.exe).Path
+    $binary = (Resolve-Path huiyu-h3.exe).Path
+    if ($packLocalVariant) {
+        $pack = Join-Path $PSScriptRoot "..\..\scripts\lib\desktop-native-distribution.ts"
+        $node = Join-Path $PSScriptRoot "..\..\node_modules\node-win-x64\bin\node.exe"
+        if (!(Test-Path -LiteralPath $node)) {
+            $n = Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue
+            if ($n) { $node = $n.Source } else { $node = "" }
+        }
+        if ($node) {
+            & $node --experimental-strip-types $pack huiyu-h3 $binary "sm$Arch" | Out-Host
+            if ($LASTEXITCODE) { throw "H3 repair package generation failed" }
+        } else {
+            Write-Warning "Node.js unavailable: generated only the local H3 executable, not a repair package."
+        }
+    }
+    Write-Output $binary
 } finally {
     Pop-Location
 }

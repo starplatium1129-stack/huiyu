@@ -8,10 +8,16 @@ $ErrorActionPreference = "Stop"
 $packLocalVariant = !$Output
 if (!$Output) { $Output = Join-Path $PSScriptRoot "..\..\runtime\tmp\voxcpm-native" }
 if (!$JsonInclude) {
-    $candidate = Join-Path $PSScriptRoot "..\..\runtime\tmp\ada-opt-1212\sd-src\thirdparty"
-    if (Test-Path -LiteralPath "$candidate\json.hpp") {
-        $JsonInclude = $candidate
-    } else {
+    foreach ($candidate in @(
+        (Join-Path $PSScriptRoot "..\..\runtime\cache\nlohmann"),
+        (Join-Path $PSScriptRoot "..\..\runtime\tmp\ada-opt-1212\sd-src\thirdparty")
+    )) {
+        if (Test-Path -LiteralPath "$candidate\json.hpp") {
+            $JsonInclude = $candidate
+            break
+        }
+    }
+    if (!$JsonInclude) {
         throw "Pass -JsonInclude pointing to directory containing json.hpp (nlohmann/json)"
     }
 }
@@ -51,8 +57,13 @@ try {
     # Keep explicit -Output builds standalone; this does not publish anything.
     if ($packLocalVariant) {
         $pack = Join-Path $PSScriptRoot "..\..\scripts\lib\desktop-native-distribution.ts"
-        if (Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue) {
-            & node.exe $pack voxcpm2 $binary "sm$Arch" | Out-Host
+        $node = Join-Path $PSScriptRoot "..\..\node_modules\node-win-x64\bin\node.exe"
+        if (!(Test-Path -LiteralPath $node)) {
+            $n = Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue
+            if ($n) { $node = $n.Source } else { $node = "" }
+        }
+        if ($node) {
+            & $node --experimental-strip-types $pack voxcpm2 $binary "sm$Arch" | Out-Host
             if ($LASTEXITCODE) { throw "VoxCPM2 repair package generation failed" }
         } else {
             Write-Warning "Node.js unavailable: generated only the local VoxCPM2 executable, not a repair package."

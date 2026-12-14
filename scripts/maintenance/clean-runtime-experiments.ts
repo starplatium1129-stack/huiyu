@@ -10,7 +10,8 @@ const DATA = path.join(ROOT, 'data');
 const UPDATES = path.join(RUNTIME, 'desktop-updates');
 const ARCHIVE = path.join(ROOT, 'scripts', 'archive');
 
-const PROTECTED_DIR = /^(?:\.git|\.cache|ai|archive|cache|catalog-backups|checkpoints|content|content-sync-backups|delivery-evidence|desktop-build-cache|desktop-build-sdk|desktop-deploy-logs|desktop-deploy-packages|desktop-updates|downloads|git-backups|history|inference|inputs|jobs|keys|live2d-imports|logs|maintenance-backups|media|models|node_modules|outputs|pixai|pose-openpose-full|projects|render-batch|review|rust-evidence|scene-repair|state|tmp|translation|user-data|user-workspace|workspace)$/i;
+const PROTECTED_DIR = /^(?:\.git|\.cache|ai|archive|cache|catalog-backups|checkpoints|content|content-sync-backups|delivery-evidence|desktop-build-cache|desktop-build-sdk|desktop-deploy-logs|desktop-deploy-packages|desktop-updates|downloads|git-backups|gsv-distribution|h3-distribution|history|inference|inputs|jobs|keys|live2d-imports|logs|maintenance-backups|media|models|node_modules|outputs|pixai|pose-openpose-full|projects|render-batch|review|rust-evidence|scene-repair|sdcpp-distribution|state|tmp|translation|user-data|user-workspace|voxcpm-distribution|workspace)$/i;
+const PROTECTED_TMP = /^(?:gsv-native|voxcpm-native|h3-native|voice-release-assets)$/i;
 const PROTECTED_FILE = /^(?:ai-workspace\.json|desktop-deploy-last\.log|desktop-deploy-build\.log|offline-install-pending\.json|desktop-deploy-timing\.json|desktop-deploy\.lock|\.env(?:\..*)?)$|\.(?:sqlite3?|db)(?:[-.].*)?$|\.(?:safetensors|ckpt|gguf|onnx|bin|pt|pth|keras|h5|pb|npz|pkl|joblib|weights|tflite)$|\.model3\.json$/i;
 const EXPERIMENT = /^(?:tmp-|anima-|adult-blueprint-|functional-|frontend-|moss-|natsume-|nene-|roxy-|gpu-|native-|character-|recipe-|showcase-|catalog-|upstream-|h3-|wan-|adult-|qq-|release-|python-|manga-|ui-|global-|voice-|reart-|muse-|priority-|perf(?:$|[-_.])|phase\d*(?:$|[-_.])|desktop-(?:png-cache|reference-sync|ui-)$|desktop-ui-|video-studio-|navbar-browser-|pixai-cold-load-|artist-reference-|karin-hair-|polish-|scratch-|cold-load-|page-browse-|blue-archive-tag-|asada-cafe-|comfy-native-parity-|companion-|duo-scene-|model-cold-|png-lossless-|rating-adjustment-|bookshelf-canvas-|canvas-docked-|surtr-colorful-|offline-session-|resources\.previous-)/i;
 const TEMP_FILE = /\.(?:log|jsonl?|png|jpe?g|webp|py|m?js|cjs|patch|txt|headers|md|html|zip)$/i;
@@ -71,10 +72,12 @@ function runtimeEntries(): Entry[] {
     return [];
   });
   const tmpRoot = path.join(RUNTIME, 'tmp');
-  const tmpItems = list(tmpRoot).map(entry => ({
-    locations: [path.join(tmpRoot, entry.name)],
-    kind: 'experiment' as const,
-  }));
+  const tmpItems = list(tmpRoot)
+    .filter(entry => !PROTECTED_TMP.test(entry.name))
+    .map(entry => ({
+      locations: [path.join(tmpRoot, entry.name)],
+      kind: 'experiment' as const,
+    }));
   return [...rootItems, ...tmpItems];
 }
 
