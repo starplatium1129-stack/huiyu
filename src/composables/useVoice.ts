@@ -174,7 +174,11 @@ export function useVoice(options: {
   function checkActiveDelivery() {
     // A known capability or runtime change must also cancel already queued
     // sentences, rather than letting the queue pick up the replacement backend.
-    if ((turn?.delivery && !deliveryFor(turn)) || !engine.replayAvailable()) stop({ preserveMessageAudio: true })
+    const replayUnavailable = !engine.replayAvailable()
+    if ((turn?.delivery && !deliveryFor(turn)) || replayUnavailable) {
+      stop({ preserveMessageAudio: true })
+      if (replayUnavailable && enabled()) onError('原声线已更改或暂时不可用，已停止重播。')
+    }
   }
 
   function startTurn(meta: { mid: string; voice: string; character: string; emotion?: string; directJapanese?: boolean; deferPreparation?: boolean }) {

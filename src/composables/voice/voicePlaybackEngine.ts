@@ -454,6 +454,13 @@ export function createVoicePlaybackEngine(options: {
       cancelReplay = playback.cancel
       const reason = await playback.result
       if (!ownsReplay()) return false
+      // A replay URL may now refer to an obsolete voice configuration.
+      // Recheck it without resending the old text or retrying recorded blobs.
+      if (reason === 'load-error' && !clip.url.startsWith('blob:')) {
+        onStatus('正在核对重播声线…')
+        await options.refreshAvailability()
+        if (!ownsReplay()) return false
+      }
       if (replayAudio === audio) { replayAudio = null; cancelReplay = null }
       if (reason !== 'ended') { succeeded = false; const message = playbackError(reason); if (message) onError(message); break }
     }
