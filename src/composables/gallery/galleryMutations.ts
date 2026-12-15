@@ -1,5 +1,5 @@
 import { getCurrentInstance, getCurrentScope, onActivated, onDeactivated, onScopeDispose, onUnmounted, readonly, ref, watch, type Ref } from 'vue';
-import { captureGallerySource, publishGalleryProjectChange, recordGalleryMutation, type GalleryProject } from './galleryStorage';
+import { captureGallerySource, publishGalleryProjectChange, recordGalleryMutation, stageGalleryFavorite, type GalleryProject } from './galleryStorage';
 import { artworkIdKey, safeImageUrl } from './galleryHelpers';
 import { confirmAction } from '@/composables/useConfirm';
 import { copyText } from '@/utils/clipboard'
@@ -49,10 +49,11 @@ interface FavoriteWrite {
     source: ReturnType<typeof captureGallerySource>;
     tail: Promise<void>;
     confirmed: boolean;
+    desired: boolean;
     unconfirmed: boolean;
     revision: number;
 }
-const favoriteWrites = new WeakMap<object, Map<string | number, FavoriteWrite>>();
+const favoriteWrites = new WeakMap<object, Map<string, FavoriteWrite>>();
 function presentDeleted(ctx: Context, ids: Array<string | number>): void {
     if (ctx.isCurrentView?.() === false) return;
     try {
@@ -64,24 +65,28 @@ function presentDeleted(ctx: Context, ids: Array<string | number>): void {
         console.warn('delete artwork presentation failed', error);
     }
 }
-export async function toggleFavoriteAction(ctx: Pick<Context, 'history' | 'showToast' | 'loadGalleryStorage'>, item: ArtworkRecord): Promise<void> {
+export async function toggleFavoriteAction(ctx: Pick<Context, 'history' | 'showToast' | 'loadGalleryStorage'>, item: ArtworkRecord): Promise<boolean> {
+    const key = artworkIdKey(item.id);
     let writes = favoriteWrites.get(ctx.history);
     if (!writes) {
         writes = new Map();
         favoriteWrites.set(ctx.history, writes);
     }
-    let state = writes.get(item.id);
+    let state = writes.get(key);
     if (!state || !state.source.isCurrent()) {
-        state = { source: captureGallerySource(), tail: Promise.resolve(), confirmed: Boolean(item.favorite), unconfirmed: false, revision: 0 };
-        writes.set(item.id, state);
+        const confirmed = Boolean(item.favorite);
+        state = { source: captureGallerySource(), tail: Promise.resolve(), confirmed, desired: confirmed, unconfirmed: false, revision: 0 };
+        writes.set(key, state);
     }
     const currentWrite = state;
     const { source } = currentWrite;
-    const revision = ++state.revision;
-    const desired = !item.favorite;
+    const revision = ++currentWrite.revision;
+    // A gallery refresh carries storage state, not the last click still in flight.
+    const desired = currentWrite.desired = !currentWrite.desired;
+    const clearIntent = stageGalleryFavorite(ctx.history, item.id, source, desired);
     function updateFavorite(favorite: boolean) {
         const history = ctx.history.value;
-        const index = history.findIndex(record => record.id === item.id);
+        const index = history.findIndex(record => artworkIdKey(record.id) === key);
         if (index >= 0 && Boolean(history[index].favorite) !== favorite) {
             ctx.history.value = history.toSpliced(index, 1, { ...history[index], favorite });
         }
@@ -107,20 +112,28 @@ export async function toggleFavoriteAction(ctx: Pick<Context, 'history' | 'showT
                 // An older confirmed value is not a rollback target after a lost
                 // commit. Re-read only for the latest click; never replay its write.
                 ctx.showToast('收藏结果尚未确认，请以重新读取的作品册为准，核对后再操作', 'warning');
-                if (revision === currentWrite.revision) await ctx.loadGalleryStorage();
+                if (revision === currentWrite.revision) {
+                    clearIntent();
+                    await ctx.loadGalleryStorage();
+                }
             } else if (revision === currentWrite.revision) {
+                clearIntent();
                 updateFavorite(currentWrite.confirmed);
             }
             if (!currentWrite.unconfirmed) ctx.showToast(storageWriteMessage(error, '收藏状态'), 'error');
         }
         finally {
             if (revision === currentWrite.revision) {
+                clearIntent();
                 source.release();
-                if (writes.get(item.id) === currentWrite) writes.delete(item.id);
+                if (writes.get(key) === currentWrite) writes.delete(key);
             }
         }
     });
     await state.tail;
+    // Only the last click needs a fresh directory. An unknown result already
+    // re-read the authority in its own recovery path.
+    return source.isCurrent() && revision === currentWrite.revision && !currentWrite.unconfirmed;
 }
 export async function confirmDeleteAction(ctx: Context, item: ArtworkRecord): Promise<void> {
     const { showToast, deleting, deletingIds, viewerIndex, visible, closeViewer, openViewer } = ctx;

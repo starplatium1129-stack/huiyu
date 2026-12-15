@@ -141,13 +141,50 @@ export function cancelGalleryStorageLoad(history: object) {
   loadControllers.get(history)?.abort(); loadControllers.delete(history)
 }
 
-const pendingMutations = new WeakMap<object, Map<string, Pick<ArtworkRecord, 'favorite'> | null>>()
+type GalleryPatch = Partial<Pick<ArtworkRecord, 'favorite' | 'project' | 'collectionTags'>>
+const pendingMutations = new WeakMap<object, Map<string, GalleryPatch | null>>()
+interface FavoriteIntent { source: GallerySource; favorite: boolean }
+const favoriteIntents = new WeakMap<object, Map<string, FavoriteIntent>>()
+
+/** An unsettled favorite click owns that field, not the rest of a gallery row. */
+export function stageGalleryFavorite(history: object, id: string | number, source: GallerySource, favorite: boolean) {
+  const intents = favoriteIntents.get(history) ?? new Map<string, FavoriteIntent>()
+  favoriteIntents.set(history, intents)
+  const key = artworkIdKey(id), intent = { source, favorite }
+  intents.set(key, intent)
+  return () => {
+    if (intents.get(key) === intent) intents.delete(key)
+    if (!intents.size && favoriteIntents.get(history) === intents) favoriteIntents.delete(history)
+  }
+}
 
 /** Overlay confirmed changes onto an outstanding snapshot; null means deleted. */
-export function recordGalleryMutation(history: object, id: string | number, patch: Pick<ArtworkRecord, 'favorite'> | null): void {
+export function recordGalleryMutation(history: object, id: string | number, patch: GalleryPatch | null): void {
   const pending = pendingMutations.get(history)
-  const key = artworkIdKey(id)
-  if (pending && pending.get(key) !== null) pending.set(key, patch)
+  const key = artworkIdKey(id), previous = pending?.get(key)
+  if (pending && previous !== null) pending.set(key, patch === null ? null : { ...previous, ...patch })
+}
+
+/** Both full and paged snapshots can finish after a favorite click. */
+export function beginGalleryArtworkRead(history: object) {
+  const changes = new Map<string, GalleryPatch | null>()
+  pendingMutations.set(history, changes)
+  return {
+    apply(records: ArtworkRecord[]) {
+      const intents = favoriteIntents.get(history)
+      if (!changes.size && !intents?.size) return records
+      return records.flatMap(item => {
+        const key = artworkIdKey(item.id), patch = changes.get(key), intent = intents?.get(key)
+        if (patch === null) return []
+        if (intent?.source.isCurrent()) return [{ ...item, ...patch, favorite: intent.favorite }]
+        return [patch ? { ...item, ...patch } : item]
+      })
+    },
+    removed: (id: string | number) => changes.get(artworkIdKey(id)) === null,
+    finish() {
+      if (pendingMutations.get(history) === changes) pendingMutations.delete(history)
+    },
+  }
 }
 
 function unchangedRecords(current: object[], incoming: object[]): boolean {
@@ -169,8 +206,7 @@ export async function loadGalleryStorageAction({ galleryLoading, galleryIndexLoa
   const controller = new AbortController(); loadControllers.set(history, controller)
   const version = (loadVersions.get(history) || 0) + 1
   loadVersions.set(history, version)
-  const mutations = new Map<string, Pick<ArtworkRecord, 'favorite'> | null>()
-  pendingMutations.set(history, mutations)
+  const artworkRead = beginGalleryArtworkRead(history)
   const source = captureGallerySource()
   const isCurrent = () => !controller.signal.aborted && loadVersions.get(history) === version && source.isCurrent()
   const projectRead = beginGalleryProjectRead(projects, source, isCurrent)
@@ -183,13 +219,10 @@ export async function loadGalleryStorageAction({ galleryLoading, galleryIndexLoa
     if (!isCurrent()) return
     // A refresh still reads the authority, but unchanged metadata must not
     // invalidate every filter, album and keyed image card on a cached return.
-    const nextHistory = snapshot.history.flatMap(item => {
-      const patch = mutations.get(artworkIdKey(item.id))
-      return patch === null ? [] : [patch ? { ...item, ...patch } : item]
-    })
+    const nextHistory = artworkRead.apply(snapshot.history)
     if (!unchangedRecords(history.value, nextHistory)) history.value = nextHistory
     const nextProjects = galleryProjects(snapshot.projects).map(project => ({
-      ...project, history_ids: project.history_ids.filter(id => mutations.get(artworkIdKey(id)) !== null),
+      ...project, history_ids: project.history_ids.filter(id => !artworkRead.removed(id)),
     }))
     projectRead.publish(nextProjects)
     galleryLoading.value = false
@@ -201,9 +234,9 @@ export async function loadGalleryStorageAction({ galleryLoading, galleryIndexLoa
   } catch (error) {
     if (isCurrent()) galleryError.value = error instanceof Error ? error.message : String(error)
   } finally {
-    projectRead.finish(); source.release()
+    artworkRead.finish(); projectRead.finish(); source.release()
     if (loadVersions.get(history) === version) {
-      pendingMutations.delete(history); galleryLoading.value = false; galleryIndexLoading.value = false
+      galleryLoading.value = false; galleryIndexLoading.value = false
       if (loadControllers.get(history) === controller) loadControllers.delete(history)
     }
   }
