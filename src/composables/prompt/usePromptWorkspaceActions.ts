@@ -170,7 +170,8 @@ function freeReferenceDraft(pb: Store) {
     pb.outfitOverride, pb.snapshotStyleLayers(), pb.concise])
 }
 
-async function applyInterrogateResult(pb: Store, result: InterrogateResult, current: () => boolean, usingMoss: boolean, before: string | null) {
+async function applyInterrogateResult(pb: Store, result: InterrogateResult, current: () => boolean, usingMoss: boolean,
+  before: string | null, canReplaceScene: () => boolean) {
   if (!current()) return
   if ((result as { engine?: string }).engine === 'heuristic') {
     pb.flash('反推暂不可用，请稍后重试')
@@ -267,6 +268,12 @@ async function applyInterrogateResult(pb: Store, result: InterrogateResult, curr
   // never overwrite the user's own prose.
   if (!reference.tags.length && !artistTags.length && !assistCaption && !assistLayout) {
     return unchanged('未找到可安全套用的非身份词条；人物特征与无法拆分的描述未写入，请核对后手动补充衣服、姿势或背景')
+  }
+  if (!canReplaceScene()) {
+    const message = '已保留你刚选择的场景。可在「图像 → 图片反推」查看本次结果。'
+    flash(message)
+    return { message, review: [assistCaption, [...reference.tags, ...artistTags].join(', '),
+      assistLayout && JSON.stringify(assistLayout, null, 2)].filter(Boolean).join('\n\n') }
   }
   const subject = pb.subject
   const popularChar = subject.kind === 'popular' ? findCharacter(pb.popularCharacters, subject.characterId) : null
@@ -440,10 +447,20 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   onScopeDispose(cancelHiresPreparation, true)
   onScopeDispose(cancelGenerationPreparation, true)
 
+  // A bound reference may follow a new role, but must not replace a scene
+  // chosen while its image was being read. Track each choice, including A→B→A.
+  let sceneRevision = 0
+  watch(() => pb.subject.kind === 'popular'
+    ? pb.subject.blueprintId && `popular:${pb.subject.blueprintId}`
+    : pb.sceneId && `studio:${pb.sceneId}`, scene => {
+    if (scene) sceneRevision++
+  }, { flush: 'sync' })
+
   function captureInterrogateTarget(): InterrogateTarget {
     const owner = restore.getRestoreOwner()
     const { projectId, isUnbound } = pb
     const before = isUnbound ? freeReferenceDraft(pb) : null
+    const scene = sceneRevision
     const usingMoss = route.query.engine === 'moss'
     return {
       signal: owner.signal,
@@ -453,7 +470,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
         // Bound-mode filtering always needs aliases. Free results only need
         // the catalog to infer missing copyright tags for a known character.
         if (!pb.isUnbound || (result.characterTags.length && !result.copyrightTags.length)) await pb.loadPopularCatalog()
-        if (current()) return applyInterrogateResult(pb, result, current, usingMoss, before)
+        if (current()) return applyInterrogateResult(pb, result, current, usingMoss, before, () => scene === sceneRevision)
       },
     }
   }

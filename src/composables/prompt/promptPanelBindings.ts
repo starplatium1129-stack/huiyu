@@ -195,13 +195,12 @@ export interface PromptStyleBindings {
 
 export interface PromptHealthBindings {
   structuredPlan: Assembly['structuredPlan']
-  pb: Pick<Store, 'directorMode' | 'isPopular' | 'manualTags'>
+  loraText: Readonly<Ref<string>>
   previewPromptView: Assembly['previewPrompt']
   previewContext: Assembly['previewContext']
   modelProfileView: Assembly['modelProfile']
   reportView: Assembly['promptReport']
   artViolationsView: Assembly['artViolations']
-  loraSpecs: Assembly['studio']['loraSpecs']
   copyPrompt: () => Promise<boolean>
   saveDraft: Store['saveDraft']
 }
@@ -397,18 +396,19 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
   }
 
   const healthBindings: PromptHealthBindings = {
-    pb: reactive({
-      directorMode: toRef(pb, 'directorMode'),
-      isPopular: toRef(pb, 'isPopular'),
-      manualTags: toRef(pb, 'manualTags'),
-    }),
     structuredPlan: unified.structuredPlan,
+    loraText: computed(() => {
+      if (drawEngine.value === 'sd') {
+        return pb.isPopular ? '' : unified.studio.loraSpecs.value.map(spec => `${spec.name}:${spec.weight}`).join(' · ')
+      }
+      const request = engine.buildAnimaRequest(true)
+      return request?.loraId ? `${request.loraId}${request.loraStrength == null ? '' : `:${request.loraStrength}`}` : ''
+    }),
     previewPromptView: unified.previewPrompt,
     previewContext: unified.previewContext,
     modelProfileView: unified.modelProfile,
     reportView: unified.promptReport,
     artViolationsView: unified.artViolations,
-    loraSpecs: unified.studio.loraSpecs,
     copyPrompt,
     saveDraft: pb.saveDraft,
   }
