@@ -18,6 +18,7 @@ const {
   status,
   busy,
   task,
+  completedDownload,
   error,
   loading,
   refresh,
@@ -91,8 +92,10 @@ function syncDialog(visible: boolean) {
 }
 
 watch(onboardingVisible, visible => syncDialog(visible))
-watch(() => task.value?.state, state => {
-  if (state === 'completed' && onboardingVisible.value) closeOnboarding()
+watch(task, (current, previous) => {
+  // A completed history entry may arrive while the user is still choosing.
+  if (onboardingVisible.value && completedDownload.value && previous?.id === current?.id
+    && (previous?.state === 'running' || previous?.state === 'cancelling')) closeOnboarding()
 })
 watch(isRunning, async running => {
   if (!running || !dialogRef.value?.contains(document.activeElement)) return
@@ -119,8 +122,11 @@ function onDialogClick(event: MouseEvent) {
 }
 
 async function beginSelected() {
-  if (!selectedPlan.value) await refresh()
-  else await installPreset(selectedMode.value)
+  if (!selectedPlan.value) return refresh()
+  const previous = task.value?.id
+  await installPreset(selectedMode.value)
+  // A lost POST receipt can be recovered directly as a completed download.
+  if (onboardingVisible.value && completedDownload.value && task.value?.id !== previous) closeOnboarding()
 }
 
 async function openOfflineAssistant() {

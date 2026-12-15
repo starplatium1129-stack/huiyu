@@ -1,5 +1,5 @@
 <template>
-  <div v-if="operation && showOperation" class="panel-card operation-panel" :class="opDisconnected ? 'disconnected' : operation.cancelled ? 'cancelled' : operation.status">
+  <div v-if="operation && showOperation" :key="operationId" class="panel-card operation-panel" :class="opDisconnected ? 'disconnected' : operation.cancelled ? 'cancelled' : operation.status">
     <details v-if="operation.status === 'completed' && !opDisconnected" class="operation-history">
       <StudioDisclosureSummary><span>上次操作 · {{ transfer ? setupOperationLabels[transfer.kind] : operationTitle }}</span><span class="op-state">已完成</span></StudioDisclosureSummary>
       <div class="operation-detail" data-disclosure-content>
@@ -21,11 +21,16 @@
         </button>
         <RouterLink v-if="operation.status === 'failed' && operation.kind === 'voice-start' && activeSection !== 'control-voice'"
           class="btn btn-ghost btn-sm" :to="{ query: route.query, hash: '#control-voice' }">语音设置</RouterLink>
-        <button v-if="operation.status !== 'running' && !opDisconnected" class="btn btn-quiet btn-sm" type="button" :disabled="operationDismissing" @click="dismissOperation">
+        <RouterLink v-if="failedService && activeSection !== 'control-services'"
+          class="btn btn-ghost btn-sm" :to="{ query: route.query, hash: failedService }">检查服务</RouterLink>
+        <RouterLink v-if="failedService && activeSection !== 'control-logs'"
+          class="btn btn-ghost btn-sm" :to="{ query: route.query, hash: '#control-logs' }">查看日志</RouterLink>
+        <button v-if="operationId && operation.status !== 'running' && !opDisconnected" class="btn btn-quiet btn-sm" type="button" :disabled="operationDismissing" @click="dismissOperation">
           {{ operationDismissing ? '关闭中…' : '关闭' }}
         </button>
       </div>
     </div>
+    <p v-if="!operationId" class="operation-msg" role="status">没有读到操作编号，暂不能取消或关闭。请在「服务与连接」重新检测。</p>
     <ActionReceiptCard v-if="operation.status === 'running' && operation.stages?.length && !opDisconnected"
       :receipt="{ phase: 'running', title: operationTitle || '操作', progress: opProgress }">
       <template #presentation="{ progress }">
@@ -43,17 +48,17 @@
     <div v-else-if="opDisconnected" class="operation-detail" role="status">
       <p class="operation-msg">ComfyUI 未连接，请重启或查看日志。</p>
       <div class="operation-controls">
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="status.actionBusy.value || status.opBusy.value" @click="actions.serviceAction('comfy', 'start')">重启</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="status.actionBusy.value || !status.canSubmitService.value" @click="actions.serviceAction('comfy', 'start')">重启</button>
         <RouterLink class="btn btn-quiet btn-sm" :to="{ query: route.query, hash: '#control-logs' }">查看日志</RouterLink>
       </div>
     </div>
-    <p v-else-if="operation.status !== 'running'" class="operation-msg">{{ operation.message }}</p>
+    <p v-else-if="operation.status !== 'running'" class="operation-msg">{{ (failedService && operation.error) || operation.message }}</p>
     <div v-else-if="!transfer" class="operation-detail">
       <div class="operation-current-stage">
         <span>{{ operation.stages?.[operation.stageIndex] || '正在处理' }}</span>
         <span v-if="operation.workTotal" class="operation-work-count">（{{ operation.workDone ?? 0 }} / {{ operation.workTotal }}）</span>
       </div>
-      <p v-if="operation.message" class="operation-msg">{{ operation.message }}</p>
+      <p v-if="operation.message && operation.message !== operation.stages?.[operation.stageIndex]" class="operation-msg">{{ operation.message }}</p>
     </div>
     <RouterLink v-if="transfer && operation.status === 'running' && inSetupPanel" class="btn btn-ghost btn-sm" :to="{ query: route.query, hash: transferHash }">查看任务与取消</RouterLink>
     <div v-if="operation.stages?.length && !opDisconnected" class="operation-stages">
@@ -64,7 +69,7 @@
           done: operation.status === 'completed' || i < opCompletedStages,
           current: operation.status === 'running' && i === opCompletedStages
         }"
-      >{{ stage }}</span>
+      >{{ stage }}<template v-if="failedService && i === operation.stageIndex"> · 失败</template></span>
     </div>
     </template>
   </div>
@@ -83,7 +88,7 @@ import { useControlContext } from '@/composables/useControlContext'
 const props = defineProps<{ activeSection: string }>()
 const route = useRoute()
 const { status, actions } = useControlContext()
-const { canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation } = actions
+const { operationId, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation } = actions
 const { operation, opDisconnected, opStatusLabel, opCompletedStages, opProgress } = status
 const staleVoiceFailure = computed(() => {
   const op = operation.value
@@ -100,12 +105,23 @@ const operationTitles: Record<string, string> = {
   'comfy-stop': '停止绘图服务',
   'voice-start': '启动语音服务',
   'voice-stop': '停止语音服务',
+  'llama-start': '启动本地聊天服务',
   'llama-stop': '停止本地聊天服务',
   'ollama-unload': '卸载 Ollama 模型',
   'build-web': '构建前端资源',
   'mode-draw': '切换到绘图优先',
   'mode-chat': '切换到聊天与语音优先',
 }
+const serviceTargets: Record<string, string> = {
+  'comfy-start': '#control-service-comfy', 'comfy-stop': '#control-service-comfy',
+  'llama-start': '#control-service-llama', 'llama-stop': '#control-service-llama',
+  'ollama-unload': '#control-service-ollama',
+  'mode-draw': '#control-resources', 'mode-chat': '#control-resources',
+}
+const failedService = computed(() => {
+  const op = operation.value
+  return op?.status === 'failed' && !op.cancelled ? serviceTargets[op.kind] : undefined
+})
 const operationTitle = computed(() => opDisconnected.value
   ? '上次启动绘图服务' : operationTitles[operation.value?.kind ?? ''] ?? operation.value?.label)
 const transfer = computed(() => isInferenceSetupOperation(operation.value) || isInterrogateSetupOperation(operation.value) || isVoiceSetupOperation(operation.value) ? operation.value : null)

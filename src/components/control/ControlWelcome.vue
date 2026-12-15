@@ -29,7 +29,7 @@
     <section class="control-health" aria-labelledby="control-health-title" :aria-busy="checking">
       <span class="control-health-mark"><ArchiveIcon :name="statusError ? 'warning' : 'info'" /></span>
       <div><h2 id="control-health-title">{{ overviewFeedback.title }}</h2><p>{{ overviewFeedback.note }}</p></div>
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="serviceChecking || opBusy" @click="pollStatus(true)"><ArchiveIcon name="refresh" />{{ serviceChecking ? '检测中…' : '刷新状态' }}</button>
+      <button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" @click="recheckStatus"><ArchiveIcon name="refresh" />{{ serviceChecking ? '检测中…' : '刷新状态' }}</button>
     </section>
     <section aria-labelledby="control-next-title">
       <div class="control-section-heading">
@@ -66,7 +66,7 @@ import { useThemeIllustration } from '@/composables/useThemeIllustration'
 const route = useRoute()
 const { status } = useControlContext()
 const {
-  overviewFeedback, serviceChecking, statusLoaded, statusError, opBusy, pollStatus,
+  overviewFeedback, serviceChecking, statusLoaded, statusError, canRecheckStatus, recheckStatus,
   nativeRuntimeFilesReady, comfyOnline, imageProvider, ttsOnline, activeVoiceEngine, llamaOnline, ollamaOnline,
 } = status
 const modelArt = useThemeIllustration(modelOriginal, 'model')

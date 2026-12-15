@@ -2,6 +2,7 @@ import { computed, inject, provide, ref, watch, type InjectionKey } from 'vue'
 import { getDesktopCapabilities } from '../platform/desktop/capabilities.ts'
 import { downloadBlob } from '../utils/artworkDownload.ts'
 import { localSetupApi } from '@/api/localSetupApi'
+import { ApiClientError } from '@/api/client'
 import { controlApi, type ControlService, type ControlServiceAction } from '../api/controlApi.ts'
 import { maintenanceApi } from '../api/maintenanceApi.ts'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -23,44 +24,62 @@ function useControlActions(
   let importedVoiceIdentity: string | null = null
   const readingVoices = ref(false)
   const shareAction = ref<'start' | 'stop' | null>(null)
-  const cancellingOperation = ref('')
+  // Polling can replace the displayed task before its action settles. An
+  // older reply must not unlock the next task or report an error against it.
+  const operationId = computed(() => {
+    const id = status.operation.value?.id
+    return typeof id === 'string' && id.trim() ? id : ''
+  })
+  const cancellingOperations = ref(new Set<string>())
+  const dismissingOperations = ref(new Set<string>())
   const cancellationRequested = ref('')
-  const dismissingOperation = ref('')
   const canCancelOperation = computed(() => {
     const op = status.operation.value
-    return op?.status === 'running' && op.cancelAllowed !== false
+    return !!operationId.value && op?.status === 'running' && op.cancelAllowed !== false
       && ['comfy-start', 'llama-start', 'prepare-environment'].includes(op.kind)
   })
-  const operationCancelling = computed(() => !!status.operation.value?.id
-    && [cancellingOperation.value, cancellationRequested.value].includes(status.operation.value.id))
-  const operationDismissing = computed(() => !!status.operation.value?.id
-    && dismissingOperation.value === status.operation.value.id)
+  const operationCancelling = computed(() => !!operationId.value
+    && (cancellingOperations.value.has(operationId.value) || cancellationRequested.value === operationId.value))
+  const operationDismissing = computed(() => dismissingOperations.value.has(operationId.value))
   async function cancelOperation() {
-    const op = status.operation.value
-    if (!op || !canCancelOperation.value || operationCancelling.value) return
-    cancellingOperation.value = op.id
+    const id = operationId.value
+    if (!id || !canCancelOperation.value || operationCancelling.value) return
+    cancellingOperations.value.add(id)
+    const stillRunning = () => operationId.value === id && status.operation.value?.status === 'running'
     try {
-      await localSetupApi.cancelEnvironment(op.id)
-      cancellationRequested.value = op.id
+      await localSetupApi.cancelEnvironment(id)
+      if (!stillRunning()) return
+      cancellationRequested.value = id
       showToast('正在取消，已下载文件保留')
-    } catch (cause) { showToast(errorMessage(cause, '取消未确认，请重试'), true) }
-    finally { cancellingOperation.value = ''; await status.pollStatus(true) }
+    } catch (cause) {
+      if (stillRunning()) showToast(errorMessage(cause, '取消未确认，请重试'), true)
+    } finally {
+      cancellingOperations.value.delete(id)
+      if (operationId.value === id) await status.pollStatus(true)
+    }
   }
   async function dismissOperation() {
-    const op = status.operation.value
-    if (!op || op.status === 'running' || operationDismissing.value) return
-    dismissingOperation.value = op.id
+    const id = operationId.value
+    if (!id || status.operation.value?.status === 'running' || operationDismissing.value) return
+    dismissingOperations.value.add(id)
     try {
-      await controlApi.dismissOperation(op.id)
-      if (status.operation.value?.id === op.id) status.operation.value = null
-    } catch (cause) { showToast(errorMessage(cause, '关闭记录失败，请重试'), true) }
-    finally { dismissingOperation.value = ''; await status.pollStatus(true) }
+      await controlApi.dismissOperation(id)
+      if (operationId.value === id) status.operation.value = null
+    } catch (cause) {
+      if (operationId.value === id) showToast(errorMessage(cause, '关闭记录失败，请重试'), true)
+    } finally {
+      dismissingOperations.value.delete(id)
+      if (!status.operation.value || operationId.value === id) await status.pollStatus(true)
+    }
   }
 
   function errorMessage(error: unknown, fallback: string): string {
     if (error instanceof Error && error.message) return error.message
     const text = String(error ?? '').trim()
     return text || fallback
+  }
+  function actionRejected(cause: unknown) {
+    return cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500 && cause.status !== 408
   }
   async function buildConfigPayload(identity: string) {
     if (importedVoiceIdentity !== null && importedVoiceIdentity !== identity) throw new Error('工作区已切换，请重新读取声线配置')
@@ -157,7 +176,10 @@ function useControlActions(
     const payload = await buildConfigPayload(identity)
     if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请重新读取配置')
     if (!Object.keys(payload).length) return null
-    const result = await controlApi.saveConfig(payload)
+    const result = await controlApi.saveConfig(payload).catch(cause => {
+      if (actionRejected(cause)) throw cause
+      throw new Error('保存结果尚未确认：' + errorMessage(cause, '连接中断') + '。请核对设置后再试。')
+    })
     if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请核对原工作区中的保存结果')
     const hasNewerEdits = status.acknowledgeConfigEdits(snapshot)
     if (!hasNewerEdits && payload.voices) {
@@ -170,97 +192,153 @@ function useControlActions(
 
   const savingConfig = ref(false)
   const configSaved = ref(false)
-  watch([status.sdHost, status.comfyHost, status.ttsHost, status.ttsEngine, status.voiceNeneLora, status.voiceNatsumeLora, status.voiceNeneGpt, status.voiceNeneSovits, status.voiceNatsumeGpt, status.voiceNatsumeSovits,
-    status.voiceNeneRef, status.voiceNenePrompt, status.voiceNatsumeRef, status.voiceNatsumePrompt], () => { configSaved.value = false })
+  const configIssue = ref('')
+  const configNotice = ref('')
+  // Server normalization and background probes are not new edits.
+  watch(status.configRevision, () => {
+    configSaved.value = false
+    configIssue.value = ''
+    configNotice.value = '有修改尚未保存'
+  }, { flush: 'sync' })
   async function saveConfig(event?: Event) {
     if (event instanceof KeyboardEvent && (event.isComposing || event.keyCode === 229)) return
     if (savingConfig.value || status.opBusy.value || !status.statusLoaded.value) return
     savingConfig.value = true
     configSaved.value = false
-    status.feedbackText.value = '正在保存并重新检测…'
+    configIssue.value = ''
+    configNotice.value = ''
     try {
       const saved = await saveConfigDraft()
       if (!saved) {
-        status.feedbackText.value = '当前没有未保存的修改'
-        showToast(status.feedbackText.value)
+        configNotice.value = '当前没有未保存的修改'
         return
       }
       const { result, hasNewerEdits } = saved
       configSaved.value = !hasNewerEdits
       const message = result?.restartRequired ? (result.message || '配置已保存，重新启动应用后生效') : '生成服务配置已保存'
-      showToast(hasNewerEdits ? message + '；后续修改尚未保存' : message)
-    } catch (e) { showToast(errorMessage(e, '保存失败'), true); status.pollStatus() }
-    finally { savingConfig.value = false }
+      configNotice.value = hasNewerEdits ? message + '；后续修改尚未保存' : message
+      showToast(configNotice.value)
+    } catch (e) {
+      configIssue.value = errorMessage(e, '保存失败，请检查设置后重试')
+      showToast(configIssue.value, true)
+      void status.pollStatus(true)
+    } finally { savingConfig.value = false }
   }
 
-  async function saveAutoStartVoice() {
-    if (status.savingAutoStartVoice.value) return
-    const requested = status.autoStartVoice.value
+  async function saveAutoStartVoice(requested: boolean) {
+    if (!status.canSaveAutoStartVoice.value || requested === status.autoStartVoice.value) return
+    const previous = status.autoStartVoice.value
     status.savingAutoStartVoice.value = true
+    status.autoStartVoiceIssue.value = ''
+    status.autoStartVoice.value = requested
     try {
       const result = await controlApi.savePreference(requested)
-      const acknowledged = typeof result.autoStartVoice === 'boolean' ? result.autoStartVoice : requested
-      status.autoStartVoice.value = acknowledged
-      showToast(acknowledged ? '已开启：下次自动启动语音' : '已关闭：语音改为按需启动')
-    } catch (e) {
-      showToast('保存结果尚未确认：' + errorMessage(e, '连接中断') + '；正在重新读取设置', true)
+      if (typeof result.autoStartVoice !== 'boolean') throw new Error('未收到偏好设置回执')
+      status.autoStartVoice.value = result.autoStartVoice
+      showToast(result.autoStartVoice ? '已保存语音自动启动偏好：开启' : '已保存语音自动启动偏好：关闭')
+    } catch (cause) {
+      // A disconnected recheck must not leave an optimistic switch looking saved.
+      status.autoStartVoice.value = previous
+      if (actionRejected(cause)) status.autoStartVoiceIssue.value = '未能保存：' + errorMessage(cause, '请检查设置后重试')
+      else status.pendingAutoStartVoice.value = requested
     } finally {
       status.savingAutoStartVoice.value = false
       await status.pollStatus(true)
     }
   }
 
+  function checkServiceSubmission(cause: unknown, fallback: string) {
+    const reason = errorMessage(cause, fallback)
+    showToast(actionRejected(cause) ? reason : '提交结果尚未确认，正在核对服务状态。' + reason, true)
+    void status.pollStatus(true)
+  }
+
   async function serviceAction(service: ControlService, action: ControlServiceAction) {
-    if (status.opBusy.value) { showToast('有操作正在进行，请稍候', true); return }
+    if (!status.canSubmitService.value) { showToast('请等待服务状态确认后重试', true); return }
     status.operationSubmitting.value = true
     showToast((action === 'start' ? '正在启动' : action === 'stop' ? '正在停止' : '正在处理') + '…')
     try {
       const data = await controlApi.serviceAction(service, action)
-      if (data.operation) status.operation.value = data.operation
-      showToast(data.message || '已提交')
-      status.pollStatus(true); status.pollLogs(true)
-    } catch (e) { showToast(errorMessage(e, '操作失败'), true); status.pollStatus(true) }
+      const admitted = status.applyOperationAdmission(data.operation)
+      if (admitted) showToast(data.message || '已提交')
+      void status.pollStatus(true)
+      if (admitted) void status.pollLogs(true)
+    } catch (e) { checkServiceSubmission(e, '操作失败') }
     finally { status.operationSubmitting.value = false }
   }
 
   async function switchMode(mode: 'draw' | 'chat') {
-    if (status.opBusy.value) { showToast('有操作正在进行，请稍候', true); return }
+    if (!status.canSubmitService.value) { showToast('请等待服务状态确认后重试', true); return }
     status.operationSubmitting.value = true
     showToast(mode === 'draw' ? '切换到绘图优先…' : '切换到聊天优先…')
     try {
       const data = await controlApi.switchMode(mode)
-      if (data.operation) status.operation.value = data.operation
-      status.modeBusy.value = true
-      showToast(data.message || '模式切换已开始')
-      status.pollStatus(true); status.pollLogs(true)
-    } catch (e) { showToast(errorMessage(e, '模式切换失败'), true); status.pollStatus(true) }
+      const admitted = status.applyOperationAdmission(data.operation)
+      if (admitted) {
+        status.modeBusy.value = !data.operation || data.operation.status === 'running'
+        showToast(data.message || '模式切换已开始')
+      }
+      void status.pollStatus(true)
+      if (admitted) void status.pollLogs(true)
+    } catch (e) { checkServiceSubmission(e, '模式切换失败') }
     finally { status.operationSubmitting.value = false }
   }
 
   async function doStart() {
-    if (status.opBusy.value || shareAction.value) return
-    if (status.statusError.value) { showToast('请先重新检测本机控制服务', true); return }
-    if (!status.lastStatus()) { showToast('控制面板仍在读取配置，请稍候再试', true); status.pollStatus(); return }
-    shareAction.value = 'start'
-    try {
-      await controlApi.start(true)
-      showToast('已请求启动公网分享，连接成功后会显示链接')
-      status.startPolling()
-    } catch (e) { showToast('启动失败：' + errorMessage(e, '未知原因'), true) }
-    finally { await status.pollStatus(true); shareAction.value = null }
+    if (!status.canSubmitService.value || status.tunnelActive.value) return
+    await changeShare('start')
   }
-
   async function doStop() {
+    // Allow an explicit stop even if the last active connection cannot be rechecked.
+    if (!status.tunnelActive.value) return
+    await changeShare('stop')
+  }
+  async function changeShare(action: 'start' | 'stop') {
     if (shareAction.value) return
-    shareAction.value = 'stop'
+    shareAction.value = action
+    const starting = action === 'start'
+    const verb = starting ? '开启' : '停止'
+    let issue = ''
+    let rejected = false
     try {
-      await controlApi.stop()
-      showToast('好友试玩已停止，邀请链接已失效')
-      status.shareLink.value = ''
-      status.tunnelStatus.value = 'disabled'
-      status.tunnelActive.value = false
-    } catch (e) { showToast('停止失败：' + errorMessage(e, '未知原因'), true) }
-    finally { await status.pollStatus(true); shareAction.value = null }
+      if (starting) {
+        await controlApi.start(true)
+        status.startPolling()
+      } else {
+        await controlApi.stop()
+        status.tunnelStatus.value = 'disabled'
+        status.tunnelActive.value = false
+      }
+    } catch (cause) {
+      rejected = actionRejected(cause)
+      issue = errorMessage(cause, '未收到明确回执')
+    }
+
+    // A lost receipt does not tell us whether public access is still open.
+    // Recheck once without replaying the command or reusing a previous invite.
+    status.clearShareLink()
+    try { await status.pollStatus(true) }
+    finally { shareAction.value = null }
+    if (rejected) {
+      showToast(verb + '请求被拒绝：' + issue, true)
+      return
+    }
+    if (!status.statusLoaded.value || status.statusError.value || status.serviceChecking.value) {
+      const result = issue ? verb + '结果尚未确认' : '已收到' + verb + '回执'
+      showToast(result + '，请重新连接核对好友试玩的公网访问状态。', true)
+      return
+    }
+    const active = status.tunnelActive.value
+    const current = !active ? '未开启' : status.tunnelStatus.value === 'connecting' ? '正在连接' : '公网可访问'
+    if (active !== starting) {
+      const retry = starting ? '请检查后重试。' : '请再次停止。'
+      const detail = issue ? '（' + issue + '）' : ''
+      showToast('已核对：好友试玩当前' + current + detail + '。' + retry, true)
+    } else if (issue) {
+      showToast('未收到明确回执。已核对：好友试玩当前' + current + '。')
+    } else {
+      showToast(starting ? '好友试玩' + current + '。' : '好友试玩已停止，邀请链接已失效')
+    }
   }
 
   const exportingDiag = ref(false)
@@ -307,9 +385,9 @@ function useControlActions(
   }
 
   return {
-    errorMessage, saveConfig, savingConfig, configSaved, saveAutoStartVoice, readExistingVoices, readingVoices, shareAction,
+    errorMessage, saveConfig, savingConfig, configSaved, configIssue, configNotice, saveAutoStartVoice, readExistingVoices, readingVoices, shareAction,
     serviceAction, switchMode, doStart, doStop, exportDiag, exportingDiag,
-    buildWeb, buildingWeb, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation,
+    buildWeb, buildingWeb, operationId, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation,
   }
 }
 

@@ -32,7 +32,7 @@
           </ControlIntro>
           <div v-if="statusError" class="control-alert" role="alert">
             <ArchiveIcon name="warning" /><span>{{ statusError }}</span>
-            <button class="btn btn-ghost btn-sm" type="button" :disabled="serviceChecking || opBusy" @click="pollStatus(true)">{{ serviceChecking ? '检测中…' : '重新连接' }}</button>
+            <button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" @click="recheckStatus">{{ serviceChecking ? '检测中…' : '重新连接' }}</button>
           </div>
           <ControlOperation :active-section="activeSection" />
           <!-- Retain opened panels so switching never discards downloads, recovery or unsaved drafts. -->
@@ -170,7 +170,14 @@ function useControlNavigation({ imageProvider, statusLoaded, statusError }: Retu
     } else if (window.scrollY > 2) {
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
-    if (focus) document.getElementById('control-section-heading')?.focus({ preventScroll: true })
+    const heading = document.getElementById('control-section-heading')
+    // The service panel may load after the link is followed. Move the next
+    // Tab to that row, but do not steal focus if the user has moved on.
+    if (activeSection.value === 'control-services' && target?.matches('.service-row, #control-service-status, #control-resources')
+      && target.getClientRects().length
+      && (focus || document.activeElement === heading || document.activeElement === document.body)) {
+      target.focus({ preventScroll: true })
+    } else if (focus) heading?.focus({ preventScroll: true })
   }
   watch([() => route.fullPath, activeSection], () => { if (route.path === '/control') void reveal(true) })
   function panelReady(id: string) {
@@ -195,7 +202,7 @@ function useControlNavigation({ imageProvider, statusLoaded, statusError }: Retu
 
 const router = useRouter()
 const { status } = provideControlContext()
-const { statusError, serviceChecking, opBusy, pollStatus } = status
+const { statusError, serviceChecking, canRecheckStatus, recheckStatus } = status
 const { activeSection, currentSection, groups, visited, focusNavigation, panelReady } = useControlNavigation(status)
 const sectionMotionDir = ref<'up' | 'down'>('up')
 watch(activeSection, (next, prev) => {
