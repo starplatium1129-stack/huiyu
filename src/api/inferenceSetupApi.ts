@@ -138,7 +138,11 @@ interface SdCppCoreStatus {
   downloadBytes: number; requiredBytes: number; reason?: string; sources?: SetupSource[]
   acceleration?: { architecture: string; installed: boolean; downloadBytes: number }
 }
-export type NativeRunnerId = 'cuda-runtime' | 'onnx-runtime' | 'sd-cpp' | 'huiyu-h3' | 'voxcpm2' | 'gsv-native'
+const runnerIds = ['sd-cpp', 'huiyu-h3', 'voxcpm2', 'gsv-native'] as const
+type RunnerId = typeof runnerIds[number]
+export type NativeRunnerId = 'cuda-runtime' | 'onnx-runtime' | RunnerId
+const isRunnerId = (id: unknown): id is RunnerId => runnerIds.some(value => value === id)
+const isNativeRunnerId = (id: unknown): id is NativeRunnerId => id === 'cuda-runtime' || id === 'onnx-runtime' || isRunnerId(id)
 export interface RunnerActionInput { operationId?: string; workspacePath: string; planId: string; reviewed: true; runnerId: NativeRunnerId }
 export interface SharedCudaRuntimeStatus {
   id: 'cuda-runtime'; label: string; installed: boolean; legacyAdopted: boolean; outdated: boolean; supported: boolean
@@ -150,7 +154,7 @@ export interface SharedOnnxRuntimeStatus {
   downloadBytes: number; requiredBytes: number; directory: string; sources?: SetupSource[]
 }
 export interface NativeRunnerStatus {
-  id: 'sd-cpp' | 'huiyu-h3' | 'voxcpm2' | 'gsv-native'; label: string; architecture: string | null
+  id: RunnerId; label: string; architecture: string | null
   installed: boolean; legacyAdopted: boolean; outdated: boolean; supported: boolean; manifestAvailable: boolean
   activeVersion: string | null; targetVersion: string | null; canRollback: boolean; previousVersion: string | null
   downloadBytes: number; requiredBytes: number; requiresSharedCuda: boolean; directory: string
@@ -281,8 +285,14 @@ function validSharedCudaRuntime(value: unknown): boolean {
     && bytes(value.downloadBytes) && bytes(value.requiredBytes) && nonempty(value.directory)
     && bytes(value.dllCount) && (value.sources === undefined || setupSources(value.sources))
 }
+function validSharedOnnxRuntime(value: unknown): boolean {
+  return object(value) && value.id === 'onnx-runtime' && nonempty(value.label)
+    && typeof value.installed === 'boolean' && typeof value.outdated === 'boolean'
+    && typeof value.supported === 'boolean' && bytes(value.downloadBytes) && bytes(value.requiredBytes)
+    && nonempty(value.directory) && (value.sources === undefined || setupSources(value.sources))
+}
 function validNativeRunnerEntry(value: unknown): boolean {
-  return object(value) && ['sd-cpp', 'huiyu-h3', 'voxcpm2'].includes(String(value.id)) && nonempty(value.label)
+  return object(value) && isRunnerId(value.id) && nonempty(value.label)
     && optionalNonempty(value.architecture) && typeof value.installed === 'boolean'
     && typeof value.legacyAdopted === 'boolean' && typeof value.outdated === 'boolean'
     && typeof value.supported === 'boolean' && typeof value.manifestAvailable === 'boolean'
@@ -294,6 +304,7 @@ function validNativeRunnerEntry(value: unknown): boolean {
 function validNativeRunners(value: unknown): boolean {
   return object(value) && optionalNonempty(value.architecture)
     && validSharedCudaRuntime(value.cudaRuntime)
+    && (value.onnxRuntime == null || validSharedOnnxRuntime(value.onnxRuntime))
     && Array.isArray(value.runners) && value.runners.every(validNativeRunnerEntry)
 }
 function validPlan(value: ApiResponseObject): boolean {
@@ -352,7 +363,7 @@ export function isPreparedInferencePaths(value: unknown): value is PreparedInfer
 export function isInferenceSetupOperation(value: unknown): value is InferenceSetupOperation {
   return object(value) && nonempty(value.id)
     && ['prepare-inference-runtime', 'import-inference-model', 'install-native-runtime', 'install-native-runner', 'download-native-model', 'download-native-resource', 'prepare-native-engine'].includes(String(value.kind))
-    && (value.runnerId === undefined || ['cuda-runtime', 'sd-cpp', 'huiyu-h3', 'voxcpm2'].includes(String(value.runnerId)))
+    && (value.runnerId === undefined || isNativeRunnerId(value.runnerId))
     && (value.flowStep === undefined || ['runtime', 'model', 'activate'].includes(String(value.flowStep)))
     && ['running', 'completed', 'failed'].includes(String(value.status))
     && typeof value.message === 'string' && typeof value.error === 'string'
@@ -407,7 +418,7 @@ export const inferenceSetupApi: InferenceSetupApi = {
   async installRunner(body) {
     localOnly()
     if (!body.reviewed || !nonempty(body.workspacePath) || !nonempty(body.planId)
-      || !['cuda-runtime', 'sd-cpp', 'huiyu-h3', 'voxcpm2'].includes(body.runnerId)) {
+      || !isNativeRunnerId(body.runnerId)) {
       throw new Error('请先核对当前工作区与运行库清单')
     }
     return apiClient.request<InferenceSetupResult>('/api/inference/runners/install', {
@@ -422,7 +433,7 @@ export const inferenceSetupApi: InferenceSetupApi = {
   async rollbackRunner(body, signal) {
     localOnly()
     if (!body.reviewed || !nonempty(body.workspacePath) || !nonempty(body.planId)
-      || !['cuda-runtime', 'sd-cpp', 'huiyu-h3', 'voxcpm2'].includes(body.runnerId)) {
+      || !isNativeRunnerId(body.runnerId) || body.runnerId === 'onnx-runtime') {
       throw new Error('请先核对当前工作区与回滚目标')
     }
     return apiClient.request<RunnerRollbackResult>('/api/inference/runners/rollback', {
@@ -584,6 +595,7 @@ export interface VoiceSetupEnginePlan {
   runnerReady: boolean
   baseReady: boolean
   packReady: boolean
+  profileConflict?: string
   missingSteps: string[]
   downloadBytes: number
   requiredBytes: number
@@ -598,7 +610,7 @@ export interface VoiceSetupPlan {
   engines: Partial<Record<VoiceSetupEngineId, VoiceSetupEnginePlan>>
 }
 export interface VoiceSetupInput {
-  operationId?: string
+  operationId: string
   workspacePath: string
   planId: string
   reviewed: true
@@ -608,7 +620,7 @@ export interface VoiceSetupOperation extends ControlOperationView {
   kind: 'prepare-voice-engine'
   workspacePath: string
   planId: string
-  voiceEngine?: VoiceSetupEngineId
+  voiceEngine: VoiceSetupEngineId
   stage?: string
   phase?: string
   currentFile?: string
@@ -616,12 +628,16 @@ export interface VoiceSetupOperation extends ControlOperationView {
   totalBytes: number
   cancelAllowed?: boolean
 }
+function isVoiceEngine(value: unknown): value is VoiceSetupEngineId {
+  return value === 'voxcpm2' || value === 'gpt-sovits-native'
+}
 function validVoiceEnginePlan(value: unknown): value is VoiceSetupEnginePlan {
-  return object(value) && (value.engine === 'voxcpm2' || value.engine === 'gpt-sovits-native')
+  return object(value) && isVoiceEngine(value.engine)
     && nonempty(value.label) && typeof value.ready === 'boolean' && typeof value.supported === 'boolean'
     && typeof value.unsupportedReason === 'string' && typeof value.runtimeReady === 'boolean'
     && typeof value.runnerReady === 'boolean' && typeof value.baseReady === 'boolean'
     && typeof value.packReady === 'boolean' && strings(value.missingSteps)
+    && (value.profileConflict === undefined || typeof value.profileConflict === 'string')
     && bytes(value.downloadBytes) && bytes(value.requiredBytes) && nonempty(value.packLabel)
     && strings(value.characters)
 }
@@ -629,11 +645,13 @@ function validVoiceSetupPlan(value: ApiResponseObject): boolean {
   if (value.ok !== true || !nonempty(value.planId) || !nonempty(value.workspacePath)) return false
   if (value.freeBytes !== null && !bytes(value.freeBytes)) return false
   if (!object(value.engines)) return false
-  return Object.values(value.engines).every(validVoiceEnginePlan)
+  const entries = Object.entries(value.engines)
+  return entries.length > 0 && entries.every(([id, plan]) => validVoiceEnginePlan(plan) && plan.engine === id)
 }
 export function isVoiceSetupOperation(value: unknown): value is VoiceSetupOperation {
   return validOperation(value) && object(value) && value.kind === 'prepare-voice-engine'
-    && nonempty(value.workspacePath) && nonempty(value.planId)
+    && nonempty(value.workspacePath) && nonempty(value.planId) && isVoiceEngine(value.voiceEngine)
+    && optionalBoolean(value.cancelAllowed) && optionalBoolean(value.cancelled)
     && bytes(value.downloadedBytes) && bytes(value.totalBytes)
 }
 function requireLocalVoiceSetup() { if (!isLocalStudioHost()) throw new Error('原生语音准备仅限本机使用') }
@@ -647,19 +665,22 @@ export const voiceSetupApi = {
   },
   prepare(input: VoiceSetupInput, signal?: AbortSignal): Promise<{ ok: true; operation: VoiceSetupOperation }> {
     requireLocalVoiceSetup()
-    if (!nonempty(input.workspacePath) || !nonempty(input.planId) || input.reviewed !== true) throw new Error('请先读取当前语音准备计划')
+    if (!nonempty(input.operationId) || !nonempty(input.workspacePath) || !nonempty(input.planId)
+      || !isVoiceEngine(input.engine) || input.reviewed !== true) throw new Error('请先读取当前语音准备计划')
     return apiClient.request<{ ok: true; operation: VoiceSetupOperation }>('/api/voice/setup/prepare', {
       method: 'POST', body: input, signal, timeoutMs: 15_000,
       validate: value => value.ok === true && isVoiceSetupOperation(value.operation)
+        && value.operation.id === input.operationId && value.operation.voiceEngine === input.engine
         && value.operation.workspacePath === input.workspacePath && value.operation.planId === input.planId,
     })
   },
-  getOperation(signal?: AbortSignal): Promise<OperationEnvelope> {
+  getOperation(signal?: AbortSignal, id?: string): Promise<OperationEnvelope & { runtimeId: string }> {
     requireLocalVoiceSetup()
-    return apiClient.request<OperationEnvelope>('/api/local-setup/operation', {
+    return apiClient.request<OperationEnvelope & { runtimeId: string }>('/api/local-setup/operation' + (id ? '?id=' + encodeURIComponent(id) : ''), {
       signal, cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 10_000,
-      validate: value => value.ok === true && (value.operation === null || validOperation(value.operation)
-        && (value.operation.kind !== 'prepare-voice-engine' || isVoiceSetupOperation(value.operation))),
+      validate: value => value.ok === true && nonempty(value.runtimeId)
+        && (value.operation === null || validOperation(value.operation) && (!id || value.operation.id === id)
+          && (value.operation.kind !== 'prepare-voice-engine' || isVoiceSetupOperation(value.operation))),
     })
   },
   cancel(operationId: string, signal?: AbortSignal): Promise<{ ok: true }> {

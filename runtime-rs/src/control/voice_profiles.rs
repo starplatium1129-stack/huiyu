@@ -85,8 +85,7 @@ fn profile_files_status(id: &str, profile: &Value) -> Value {
         })
         .unwrap_or_default();
     json!({
-        "configured": !profile["refAudioPath"].as_str().unwrap_or("").trim().is_empty()
-            && !profile["promptText"].as_str().unwrap_or("").trim().is_empty(),
+        "configured": crate::voice::profile_configured(profile).unwrap_or(false),
         "displayName": display_name,
         "catalogId": catalog_id,
         "source": profile["source"].as_str().unwrap_or("").trim(),
@@ -225,6 +224,38 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
     })))
 }
 
+/// Edits from separate windows touch individual speakers, not a previously
+/// observed copy of the entire voice library.
+async fn edit_profiles(
+    service: &Arc<ControlService>,
+    edit: impl FnOnce(&mut serde_json::Map<String, Value>) -> Result<bool> + Send + 'static,
+) -> Result<bool> {
+    service
+        .patch_voice(
+            json!({}),
+            move |saved, patch| {
+                let mut profiles = match &saved["voices"] {
+                    Value::Object(entries) => entries.clone(),
+                    Value::Null => serde_json::Map::new(),
+                    _ => {
+                        return Err(ApiError::new(
+                            409,
+                            "INVALID_VOICE_PROFILES",
+                            "已有声线配置无效，未改动原声线",
+                        ));
+                    }
+                };
+                if !edit(&mut profiles)? {
+                    return Ok(false);
+                }
+                patch["voices"] = Value::Object(profiles);
+                Ok(true)
+            },
+            || {},
+        )
+        .await
+}
+
 async fn remove_profile(
     Extension(service): Extension<Arc<ControlService>>,
     RoutePath(id): RoutePath<String>,
@@ -232,18 +263,8 @@ async fn remove_profile(
     if !crate::voice::is_valid_voice_id(&id) {
         return Err(ApiError::invalid("无效的声线 ID"));
     }
-    let mut merged = service
-        .saved
-        .read()
-        .unwrap()["voices"]
-        .as_object()
-        .cloned()
-        .unwrap_or_default();
-    let existed = merged.remove(&id).is_some();
-    if existed {
-        service.patch(json!({ "voices": Value::Object(merged) })).await?;
-        service.sync_voice_settings();
-    }
+    let existed =
+        edit_profiles(&service, move |profiles| Ok(profiles.remove(&id).is_some())).await?;
     Ok(Json(json!({ "ok": true, "removed": existed })))
 }
 
@@ -335,6 +356,8 @@ mod import {
     use super::super::*;
     use axum::{Extension, Json};
     use serde::Deserialize;
+    use sha2::{Digest, Sha256};
+    use std::collections::BTreeMap;
     use std::path::PathBuf;
 
     #[derive(Deserialize)]
@@ -346,6 +369,40 @@ mod import {
         catalog_id: Option<String>,
         #[serde(default)]
         apply: bool,
+        expected_preview_id: Option<String>,
+        #[serde(default)]
+        prompt_overrides: BTreeMap<String, String>,
+    }
+
+    // Bind the reviewed metadata and only the speakers being edited. A second
+    // window can still import an unrelated character without invalidating this pack.
+    fn preview_id(voices: &Value, existing: Option<&serde_json::Map<String, Value>>) -> String {
+        let mut selected = serde_json::Map::new();
+        if let (Some(entries), Some(existing)) = (voices.as_object(), existing) {
+            for id in entries.keys() {
+                if let Some(profile) = existing.get(id) {
+                    selected.insert(id.clone(), profile.clone());
+                }
+            }
+        }
+        let mut reviewed = json!([voices, selected]);
+        reviewed.sort_all_objects();
+        hex::encode(Sha256::digest(reviewed.to_string()))
+    }
+
+    fn pack_changed() -> ApiError {
+        ApiError::new(
+            409,
+            "VOICE_PACK_CHANGED",
+            "语音包或已有声线已变更，未改动原声线。请重新预览并核对台词",
+        )
+    }
+
+    fn text<'a>(profile: &'a Value, key: &str) -> Option<&'a str> {
+        profile[key]
+            .as_str()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
     }
 
     pub(super) async fn import_pack(
@@ -473,43 +530,77 @@ mod import {
                 obj.insert("catalogId".into(), Value::String(cid));
             }
         }
-        let mut applied = false;
-        if body.apply {
-            let mut merged = service
-                .saved
-                .read()
-                .unwrap()["voices"]
-                .as_object()
-                .cloned()
-                .unwrap_or_default();
-            if let Some(new_map) = voices.as_object() {
-                for (k, v) in new_map {
-                    let mut current = merged
-                        .get(k)
-                        .and_then(Value::as_object)
-                        .cloned()
-                        .unwrap_or_default();
-                    if let Some(fields) = v.as_object() {
-                        for (fk, fv) in fields {
-                            current.insert(fk.clone(), fv.clone());
+        let mut review = body.expected_preview_id;
+        let applied = if body.apply {
+            let reviewed = review.clone().map(|id| (id, voices.clone()));
+            for (id, prompt) in &body.prompt_overrides {
+                let profile = voices.get_mut(id).ok_or_else(pack_changed)?;
+                if reviewed.is_none()
+                    || text(profile, "refAudioPath").is_none()
+                    || text(profile, "promptText").is_some()
+                    || prompt.trim().is_empty()
+                {
+                    return Err(pack_changed());
+                }
+                profile["promptText"] = json!(prompt.trim());
+            }
+            let imports = voices.clone();
+            super::edit_profiles(&service, move |profiles| {
+                if let Some((expected, scanned)) = &reviewed
+                    && *expected != preview_id(scanned, Some(profiles))
+                {
+                    return Err(pack_changed());
+                }
+                if let Value::Object(entries) = imports {
+                    for (id, profile) in entries {
+                        let supplied = body.prompt_overrides.contains_key(&id);
+                        let current = profiles.entry(id).or_insert_with(|| json!({}));
+                        if reviewed.is_some()
+                            && text(&profile, "refAudioPath").is_some()
+                            && text(&profile, "refAudioPath") != text(current, "refAudioPath")
+                            && text(&profile, "promptText").is_none()
+                            && text(current, "promptText").is_some()
+                        {
+                            return Err(ApiError::new(
+                                409,
+                                "VOICE_PACK_PROMPT_REQUIRED",
+                                "参考音频已更换，请先补填新录音的台词，原声线未改动",
+                            ));
+                        }
+                        let fields = current.as_object_mut().ok_or_else(|| {
+                            ApiError::new(
+                                409,
+                                "INVALID_VOICE_PROFILES",
+                                "已有声线配置无效，未改动原声线",
+                            )
+                        })?;
+                        if let Value::Object(incoming) = profile {
+                            fields.extend(incoming);
+                        }
+                        if supplied && text(current, "promptLang").is_none() {
+                            current["promptLang"] = json!("ja");
                         }
                     }
-                    merged.insert(k.clone(), Value::Object(current));
                 }
-            }
-            service
-                .patch(json!({ "voices": Value::Object(merged) }))
-                .await?;
-            service.sync_voice_settings();
-            applied = true;
-        }
-        Ok(Json(json!({
+                Ok(true)
+            })
+            .await?
+        } else {
+            let saved = service.saved.read().unwrap();
+            review = Some(preview_id(&voices, saved["voices"].as_object()));
+            false
+        };
+        let mut response = json!({
             "ok": true,
             "voices": voices,
             "detectedFiles": detected_files,
             "warnings": warnings,
             "applied": applied,
-        })))
+        });
+        if let Some(id) = review {
+            response["previewId"] = json!(id);
+        }
+        Ok(Json(response))
     }
 }
 

@@ -35,6 +35,25 @@ export function useChatConversation(options: ChatConversationOptions) {
   watch(inputText, () => { inputRevision++ }, { flush: 'sync' })
   const streamingMid = ref('')
   const replyAnnouncement = ref('')
+
+  // Edits and forks keep the message ID. Match the completed text too, so
+  // returning to the unedited branch can still use its original recording.
+  const replayMessages = computed(() => new Map(
+    options.storage.messages(options.activeChar.value).map(message => [message.mid, message] as const),
+  ))
+  function trackVoiceMessage(character: string, mid: string) {
+    const original = ref<string>()
+    return {
+      seal(content: string) { original.value = content },
+      matches(prefix?: string) {
+        if (options.activeChar.value !== character) return false
+        if (prefix !== undefined) return original.value === prefix
+        if (original.value === undefined) return true
+        const message = replayMessages.value.get(mid)
+        return message?.role === 'assistant' && message.content === original.value
+      },
+    }
+  }
   let turnState = initialChatTurnState
   let requestEffect: { ticket: ChatTurnTicket; controller: AbortController } | undefined
   let disposed = false
@@ -260,8 +279,15 @@ export function useChatConversation(options: ChatConversationOptions) {
       && connection.provider !== 'muse' && options.voice.wantsJapanese(turn.character.voice)
     const speechState: TurnSpeechState = { separateSpeech: false, spokenThrough: turn.continuePrefix?.length || 0, spokenJapanese: false }
     let resetEmotion = () => {}
+    const recording = trackVoiceMessage(turn.characterId, turnMid)
     const voiceTurn = {
-      mid: turn.assistant.mid,
+      mid: turnMid,
+      message: {
+        matches: recording.matches,
+        previous: turn.regeneration && turn.continuePrefix
+          ? { mid: turn.regeneration.previousMid, content: turn.continuePrefix }
+          : undefined,
+      },
       voice: turn.character.voice,
       character: turn.characterId,
       directJapanese: japaneseVoice,
@@ -543,6 +569,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         }
       }
     } finally {
+      recording.seal(turn.assistant.content)
       controller.signal.removeEventListener('abort', forwardAbort)
       sourceImage?.release()
       originalImages?.release()

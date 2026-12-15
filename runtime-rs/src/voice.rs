@@ -1,5 +1,5 @@
 mod config;
-pub(crate) use config::{is_valid_voice_id, tools_root};
+pub(crate) use config::{is_valid_voice_id, profile_configured, tools_root};
 mod http;
 pub use http::router;
 pub(crate) mod muse;
@@ -100,8 +100,17 @@ impl VoiceService {
         self.speech.cancel_speculative(session_id);
     }
     pub(crate) fn reload(&self, config: &Config) {
-        let next = Arc::new(Settings::load(config));
-        self.speech.update_settings(next);
+        let mut next = Settings::load(config);
+        let previous = self.speech.current_settings();
+        // A no-op save must not invalidate queued playback or a manual replay.
+        if previous.engine == next.engine
+            && previous.tts_host == next.tts_host
+            && previous.openai == next.openai
+            && previous.profiles == next.profiles
+        {
+            next.voice_revision = previous.voice_revision.clone();
+        }
+        self.speech.update_settings(Arc::new(next));
         self.probes.invalidate();
     }
     pub(crate) fn engine_id(&self) -> &'static str {
@@ -132,6 +141,7 @@ impl VoiceService {
         text: &str,
     ) -> Result<(Vec<u8>, String)> {
         let mut settings = Settings {
+            voice_revision: String::new(),
             engine: config::Engine::OpenAiTts,
             tts_host: self.speech.current_settings().tts_host.clone(),
             openai: config::OpenAiTtsConfig {

@@ -24,11 +24,13 @@ const recommendedNativeModel = 'anima-base-v1.0-sdcpp'
 
 // The voice panel uses the same plan, operation journal, cancellation and
 // workspace guards as the inference page, without selecting a drawing model.
-export function useVoiceRunnerSetup(blocked: Ref<boolean>, installed: () => void) {
-  return useInferenceSetup(null, blocked, installed, ref(''), ref(false))
+export function useVoiceRunnerSetup(blocked: Ref<boolean>, installed: (operation: InferenceSetupOperation) => void) {
+  return useInferenceSetup(null, blocked, operation => {
+    if (operation?.kind === 'install-native-runner') installed(operation)
+  }, ref(''), ref(false))
 }
 
-export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blocked: Ref<boolean>, onActivated: () => void,
+export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blocked: Ref<boolean>, onActivated: (operation?: InferenceSetupOperation) => void,
     requestedModel: Readonly<Ref<string>>, videoRequested: Readonly<Ref<boolean>>) {
   const desktop = getDesktopCapabilities()
   const plan = shallowRef<NativeSetupPlan | null>(null)
@@ -255,7 +257,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
   function belongsToWorkspace(value: InferenceSetupOperation): boolean {
     if (!plan.value) return false
     if (!configured) return value.kind === 'install-native-runner'
-      && (value.runnerId === 'voxcpm2' || value.runnerId === 'cuda-runtime')
+      && (value.runnerId === 'voxcpm2' || value.runnerId === 'cuda-runtime' || value.runnerId === 'onnx-runtime' || value.runnerId === 'gsv-native')
       && value.workspacePath === plan.value.workspacePath
     if (value.workspacePath) return value.workspacePath === plan.value.workspacePath
     // Legacy imports have no workspace field; only recover the current configured target.
@@ -270,11 +272,11 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       : value.kind === 'import-inference-model' ? '完整目录已复制。此导入仅检查布局，请继续核对组件与兼容性。'
       : value.kind === 'prepare-native-engine' ? '准备完成，原生引擎设置已保存。'
       : value.kind === 'install-native-runtime' ? '运行库已就绪。'
-      : value.kind === 'install-native-runner' ? '原生推理器与共享 CUDA 运行库已就绪。'
+      : value.kind === 'install-native-runner' ? value.message || '原生组件安装已结束。'
       : value.kind === 'download-native-resource' ? `所选资源已完成完整文件校验${value.resourceRoot ? `，保存于 ${value.resourceRoot}` : ''}。回到创作页重新检测资源；若刚修改了模型目录，请先重启绘遇。实际生成效果仍待设备验收。`
       : '原生模型已下载并完成组件校验，接下来启用原生引擎。'
     if (cancelState.value === 'accepted') message.value += ' 取消请求前操作已完成，以此终态为准。'
-    if (value.kind === 'prepare-native-engine' || value.kind === 'install-native-runner' || value.kind === 'install-native-runtime' && coreOperation.value) onActivated()
+    if (value.kind === 'prepare-native-engine' || value.kind === 'install-native-runner' || value.kind === 'install-native-runtime' && coreOperation.value) onActivated(value)
   }
   // Another window may have replaced this workspace's recovery record while
   // the status request was in flight. Its reply must not retire the new id.
@@ -360,7 +362,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
           : '上次准备已结束，已重新读取当前安装状态。'
         if (!configured) {
           if (value.status === 'failed') error.value = value.error || value.message || '上次语音修复未完成，请重新检查或重试。'
-          else onActivated()
+          else onActivated(value)
         }
         return
       }

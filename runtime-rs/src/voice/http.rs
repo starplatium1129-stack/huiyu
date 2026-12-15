@@ -91,6 +91,7 @@ async fn prepare(
     service.running(&state)?;
     let voice = input["voice"].as_str().unwrap_or("");
     let settings = service.speech.current_settings();
+    let pinned = payload::check_engine(&input, &settings)?;
     let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 200);
     match settings.engine {
         config::Engine::Off | config::Engine::System => {
@@ -112,7 +113,8 @@ async fn prepare(
         }
         _ => {}
     }
-    let value = payload::validate(&json!({"voice": voice, "text": "準備"}), &settings)?;
+    let mut value = payload::validate(&json!({"voice": voice, "text": "準備"}), &settings)?;
+    value.pinned = pinned;
     let background = input["background"] == true;
     if background {
         use crate::control::VoiceCoexistKind;

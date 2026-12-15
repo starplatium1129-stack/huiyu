@@ -13,6 +13,7 @@ static JAPANESE_REPLACEMENTS: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"绫地宁宁|綾地寧々|綾地寧寧|四季夏目|四季ナツメ|\.\.\.").unwrap());
 pub(super) struct Validated {
     pub settings: Arc<Settings>,
+    pub pinned: bool,
     pub voice: String,
     pub profile: Arc<Profile>,
     pub payload: Value,
@@ -27,7 +28,31 @@ fn numeric(value: Option<f64>, default: f64, min: f64, max: f64, round: bool) ->
     let value = value.filter(|v| v.is_finite()).unwrap_or(default);
     (if round { value.round() } else { value }).clamp(min, max)
 }
+pub(super) fn engine_changed() -> ApiError {
+    ApiError::new(
+        409,
+        "VOICE_ENGINE_CHANGED",
+        "语音方式或声线配置已更改，请核对后重试",
+    )
+}
+
+/// A queued chat sentence can outlive a settings change in another window.
+/// Check the same settings snapshot used by the provider, before dispatch.
+pub(super) fn check_engine(input: &Value, settings: &Settings) -> Result<bool> {
+    if input
+        .get("expectedEngineId")
+        .is_some_and(|engine| engine.as_str() != Some(settings.engine.id()))
+        || input
+            .get("expectedVoiceRevision")
+            .is_some_and(|id| id.as_str() != Some(settings.voice_revision.as_str()))
+    {
+        return Err(engine_changed());
+    }
+    Ok(input.get("expectedEngineId").is_some() || input.get("expectedVoiceRevision").is_some())
+}
+
 pub(super) fn validate(input: &Value, settings: &Arc<Settings>) -> Result<Validated> {
+    let pinned = check_engine(input, settings)?;
     let voice = field(input, "voice", "");
     let language = field(input, "language", "ja").to_lowercase();
     let raw = field(input, "text", "").trim();
@@ -83,6 +108,7 @@ pub(super) fn validate(input: &Value, settings: &Arc<Settings>) -> Result<Valida
             });
             return Ok(Validated {
                 settings: Arc::clone(settings),
+                pinned,
                 voice: voice.into(),
                 profile: Arc::new(Profile::default()),
                 payload,
@@ -173,6 +199,7 @@ pub(super) fn validate(input: &Value, settings: &Arc<Settings>) -> Result<Valida
     }
     Ok(Validated {
         settings: Arc::clone(settings),
+        pinned,
         voice: voice.into(),
         profile,
         payload,

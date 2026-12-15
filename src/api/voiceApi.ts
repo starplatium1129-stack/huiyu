@@ -1,5 +1,5 @@
 import { isRecord as isObject } from '../utils/dataRecords.ts'
-import type { TranslateRequest, TtsRequest, VoicePrepareRequest } from '../../types/voice.ts'
+import type { TranslateRequest, TtsRequest, VoiceBinding, VoicePrepareRequest } from '../../types/voice.ts'
 import { ApiClientError, apiClient, type ApiResponseObject } from './client.ts'
 import { readVoiceMedia } from '../utils/voiceMedia.ts'
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
@@ -21,8 +21,8 @@ const VOICE_API_TIMEOUTS = {
 } as const
 
 interface VoiceCallOptions { signal?: AbortSignal }
-type VoicePreparePayload = Required<Pick<VoicePrepareRequest, 'voice' | 'translation'>> & Pick<VoicePrepareRequest, 'background'>
-export type VoiceSynthesisPayload = Required<TtsRequest> & { consistency: 'locked' }
+type VoicePreparePayload = VoicePrepareRequest & Required<Pick<VoicePrepareRequest, 'voice' | 'translation'>>
+export type VoiceSynthesisPayload = VoiceBinding & Required<Omit<TtsRequest, keyof VoiceBinding>> & { consistency: 'locked' }
 interface VoiceAudioResult { blob: Blob; extension: string; queueWaitMs: number }
 
 /** TTS returns audio, while the shared JSON client handles status and translation. */
@@ -45,7 +45,10 @@ async function synthesizeVoice(payload: VoiceSynthesisPayload, options: VoiceCal
       const message = response.status === 502 && /ECONNREFUSED|9880/.test(detail)
         ? '角色语音服务未启动。到控制面板点「启动语音」。'
         : [typeof error.error === 'string' ? error.error : '', detail].filter(Boolean).join('：') || `语音生成失败 (${response.status})`
-      throw new ApiClientError(message, { kind: 'http', status: response.status, detail, responseBody: error })
+      throw new ApiClientError(message, {
+        kind: 'http', status: response.status, detail, responseBody: error,
+        code: typeof error.code === 'string' ? error.code : undefined,
+      })
     }
     const blob = await response.blob()
     if (!blob.size) throw new ApiClientError('语音服务返回了空音频', { kind: 'invalid-response', status: response.status })
@@ -68,11 +71,14 @@ async function synthesizeVoice(payload: VoiceSynthesisPayload, options: VoiceCal
 function isTtsStatus(value: ApiResponseObject): boolean {
   return typeof value.online === 'boolean' && isObject(value.voices)
     && (value.available === undefined || typeof value.available === 'boolean')
+    && (value.voiceRevision === undefined || (typeof value.voiceRevision === 'string' && !!value.voiceRevision.trim()))
     && Object.values(value.voices).every(item => typeof item === 'boolean')
 }
 
 function isPrepare(value: ApiResponseObject): boolean {
   return value.ok === true && typeof value.voice === 'string' && typeof value.translation === 'boolean'
+    && (value.prepared === undefined || typeof value.prepared === 'boolean')
+    && (value.engineId === undefined || typeof value.engineId === 'string')
 }
 
 function isTranslation(value: ApiResponseObject): boolean {
@@ -85,7 +91,10 @@ interface VoiceApi {
   translate(payload: string | TranslateRequest, options?: VoiceCallOptions): Promise<TranslateResult>
   synthesize(payload: VoiceSynthesisPayload, options?: VoiceCallOptions): Promise<VoiceAudioResult>
   getSetupStatus(options?: VoiceCallOptions): Promise<VoiceSetupStatus>
-  importPack(payload: { folderPath: string; characterId?: string; displayName?: string; catalogId?: string; apply?: boolean }, options?: VoiceCallOptions): Promise<VoicePackImportResult>
+  importPack(payload: {
+    folderPath: string; characterId?: string; displayName?: string; catalogId?: string; apply?: boolean
+    expectedPreviewId?: string; promptOverrides?: Record<string, string>
+  }, options?: VoiceCallOptions): Promise<VoicePackImportResult>
   removeProfile(id: string, options?: VoiceCallOptions): Promise<{ ok: true; removed: boolean }>
   testApi(payload: Partial<TtsApiPatch> & { voice?: string; text?: string }, options?: VoiceCallOptions): Promise<VoiceApiTestResult>
 }
@@ -123,7 +132,8 @@ export const voiceApi: VoiceApi = {
     return apiClient.request<VoicePackImportResult>('/api/voice/import-pack', {
       method: 'POST', cache: 'no-store', body: payload, signal: options.signal,
       timeoutMs: VOICE_API_TIMEOUTS.status,
-      validate: value => value.ok === true && isObject(value.voices),
+      validate: value => value.ok === true && isObject(value.voices)
+        && (value.previewId === undefined || (typeof value.previewId === 'string' && value.previewId.length > 0)),
     })
   },
   removeProfile(id, options = {}) {

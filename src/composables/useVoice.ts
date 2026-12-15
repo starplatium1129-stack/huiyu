@@ -7,13 +7,14 @@ import { desktopRuntimeIdentity, onDesktopRuntime } from '../platform/desktop/co
 import { cancelSpeculative } from '../api/speculativeApi.ts'
 import { recordVoiceFirstAudioMetric } from '../utils/localDiagnostics.ts'
 import { VoicePcmStream } from './voicePcmStream.ts'
-import { createVoicePlaybackEngine, type SynthesizedClip } from './voice/voicePlaybackEngine.ts'
+import { createVoicePlaybackEngine, type SynthesizedClip, type VoiceMessageSource } from './voice/voicePlaybackEngine.ts'
 
 export type { VoiceAvailability } from './useVoicePreparation.ts'
 import { useVoicePreparation, voiceErrorMessage, type VoiceDelivery } from './useVoicePreparation.ts'
 
 interface VoiceTurn {
   mid: string
+  message?: VoiceMessageSource
   voice: string
   character: string
   session: number
@@ -88,7 +89,8 @@ export function useVoice(options: {
 
   const engine = createVoicePlaybackEngine({
     getSession: () => session,
-    canRequest: (voice, delivery) => matchesDelivery(voice, delivery, false),
+    refreshAvailability,
+    canRequest: (voice, delivery, retain = false) => matchesDelivery(voice, delivery, retain),
     hasPending: () => pending > 0,
     isDestroyed: () => destroyed,
     stopForReplay: () => stop({ preserveMessageAudio: true, silent: true }),
@@ -165,17 +167,25 @@ export function useVoice(options: {
   function matchesDelivery(voice: string, delivery: VoiceDelivery, retain: boolean) {
     const next = preparation.confirmedDelivery(voice)
     if (!next) return retain && preparation.mayRetainDelivery(delivery)
-    return delivery.runtime === next.runtime && delivery.engineId === next.engineId && delivery.needsTranslation === next.needsTranslation
+    return delivery.runtime === next.runtime && delivery.engineId === next.engineId && delivery.voiceRevision === next.voiceRevision
+      && delivery.needsTranslation === next.needsTranslation
       && delivery.streamingPcm === next.streamingPcm
   }
 
   function checkActiveDelivery() {
     // A known capability or runtime change must also cancel already queued
     // sentences, rather than letting the queue pick up the replacement backend.
-    if ((turn?.delivery && !deliveryFor(turn)) || !engine.replayAvailable()) stop({ preserveMessageAudio: true })
+    const replayUnavailable = !engine.replayAvailable()
+    if ((turn?.delivery && !deliveryFor(turn)) || replayUnavailable) {
+      stop({ preserveMessageAudio: true })
+      if (replayUnavailable && enabled()) onError('原声线已更改或暂时不可用，已停止重播。')
+    }
   }
 
-  function startTurn(meta: { mid: string; voice: string; character: string; emotion?: string; directJapanese?: boolean; deferPreparation?: boolean }) {
+  function startTurn(meta: {
+    mid: string; voice: string; character: string; emotion?: string; directJapanese?: boolean; deferPreparation?: boolean
+    message?: VoiceMessageSource
+  }) {
     if (destroyed) return
     const translate = !meta.directJapanese && availability.value.needsTranslation !== false
     stop({ preserveMessageAudio: true, silent: true, preservePreparation: !meta.deferPreparation && enabled() && preparation.matches(meta.voice, translate) })
@@ -187,6 +197,7 @@ export function useVoice(options: {
     pending = 0
     turn = {
       mid: meta.mid,
+      message: meta.message,
       voice: meta.voice,
       character: meta.character,
       session,
@@ -337,10 +348,11 @@ export function useVoice(options: {
     }
   }
 
-  async function requestTts(request: PreparedSentence, meta: VoiceTurn): Promise<string> {
+  async function requestTts(request: PreparedSentence, meta: VoiceTurn, delivery: VoiceDelivery): Promise<string> {
     // Canonical whole-clip address remains available for replay and GPT.
     // VoxCPM2 uses the PCM route below to start playback before synthesis ends.
     const params = new URLSearchParams({
+      expectedEngineId: delivery.engineId,
       voice: meta.voice,
       text: request.text,
       language: request.language,
@@ -349,6 +361,7 @@ export function useVoice(options: {
       consistency: request.consistency,
       speed: '1',
     })
+    if (delivery.voiceRevision) params.set('expectedVoiceRevision', delivery.voiceRevision)
     return '/api/tts?' + params.toString()
   }
 
@@ -356,17 +369,19 @@ export function useVoice(options: {
     // Playback or next-sentence prefetch starts the request. Each player owns
     // its errors and cancellation; this step only selects the playback route.
     if (signal.aborted) throw new DOMException('aborted', 'AbortError')
+    const source = { voice: meta.voice, delivery, message: meta.message }
     if (delivery.engineId === 'system') {
       return {
         url: '',
         emotion: request.emotion,
         speechText: request.text,
+        source,
         speechVoice: meta.voice,
         speechLanguage: request.language,
       }
     }
-    const url = await requestTts(request, meta)
-    const clip = { url, emotion: request.emotion, source: { voice: meta.voice, delivery } }
+    const url = await requestTts(request, meta, delivery)
+    const clip = { url, emotion: request.emotion, source }
     if (!delivery.streamingPcm) return clip
     // A missing streaming chunk can still play the same sentence through the whole-clip route.
     return { ...clip, stream: new VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) }

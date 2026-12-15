@@ -9,8 +9,12 @@ export interface TranslateRequest {
   strataProfile?: string
   chatgptClientId?: string
 }
-export interface VoicePrepareRequest { voice?: string; translation?: boolean; background?: boolean }
-export interface TtsRequest {
+export interface VoiceBinding {
+  expectedEngineId?: string
+  expectedVoiceRevision?: string
+}
+export interface VoicePrepareRequest extends VoiceBinding { voice?: string; translation?: boolean; background?: boolean }
+export interface TtsRequest extends VoiceBinding {
   voice?: string
   text?: string
   language?: string

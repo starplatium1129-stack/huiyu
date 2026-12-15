@@ -1,3 +1,4 @@
+import type { VoiceSetupEngineId } from '@/api/inferenceSetupApi'
 import { settingsRepository, type SettingDefinition } from './settingsRepository'
 import { LOCAL_SETUP_DRAFT_KEY } from '../utils/storageKeys'
 import { profileLocalStorage, writeProfileLocal } from '@/platform/web/profileStorage'
@@ -48,8 +49,8 @@ export function clearSetupOperation(workspace: string, id: string) {
 const key = (workspace: string) => 'aics-model-draft-inference-setup-' + encodeURIComponent(workspace)
 const modelKey = (workspace: string) => 'aics-model-draft-inference-model-' + encodeURIComponent(workspace)
 export interface SetupRecovery { id: string; workspace: string; runtimeId: string }
-export function readSetupRecovery(workspace: string): SetupRecovery | null {
-  const raw = profileLocalStorage.getItem(key(workspace))
+function readRecovery(storageKey: string) {
+  const raw = profileLocalStorage.getItem(storageKey)
   if (!raw) return null
   const value: unknown = JSON.parse(raw)
   if (!value || typeof value !== 'object' || !('id' in value) || !('workspace' in value) || !('runtimeId' in value)
@@ -57,13 +58,50 @@ export function readSetupRecovery(workspace: string): SetupRecovery | null {
     || !value.workspace || typeof value.runtimeId !== 'string' || !value.runtimeId) {
     throw new Error('原生准备恢复编号无法读取，请保留原记录并检查资料存储')
   }
-  return { id: value.id, workspace: value.workspace, runtimeId: value.runtimeId }
+  return { id: value.id, workspace: value.workspace, runtimeId: value.runtimeId, raw: value }
+}
+export function readSetupRecovery(workspace: string): SetupRecovery | null {
+  const value = readRecovery(key(workspace))
+  return value && { id: value.id, workspace: value.workspace, runtimeId: value.runtimeId }
+}
+export function saveSetupRecovery(workspace: string, value: SetupRecovery | null) {
+  return storeRecovery(key(workspace), value)
 }
 /** Store only identity and workspace; never store request payloads or credentials. */
-export async function saveSetupRecovery(workspace: string, value: SetupRecovery | null) {
+async function storeRecovery(storageKey: string, value: SetupRecovery | null) {
   const owner = tempResultOwner()
-  await writeProfileLocal(key(workspace), value ? JSON.stringify(value) : null).confirm()
+  await writeProfileLocal(storageKey, value ? JSON.stringify(value) : null).confirm()
   if (!sameTempResultOwner(owner)) throw new Error('保存恢复编号期间资料来源已变化，请回到原工作区检查')
+}
+
+// A one-click voice preparation also selects an engine. A separate runner
+// repair must never consume its receipt, even in the same workspace.
+const voiceKey = (workspace: string) => 'aics-model-draft-voice-setup-' + encodeURIComponent(workspace)
+export interface VoiceSetupRecovery extends SetupRecovery {
+  engine: VoiceSetupEngineId
+  planId: string
+  startedAt?: number
+}
+
+export function readVoiceSetupRecovery(workspace: string): VoiceSetupRecovery | null {
+  const record = readRecovery(voiceKey(workspace))
+  if (!record) return null
+  const { id, runtimeId, raw } = record
+  if (record.workspace !== workspace || !('engine' in raw) || (raw.engine !== 'voxcpm2' && raw.engine !== 'gpt-sovits-native')
+    || !('planId' in raw) || typeof raw.planId !== 'string' || !raw.planId
+    || ('startedAt' in raw && (!Number.isSafeInteger(raw.startedAt) || Number(raw.startedAt) < 0))) {
+    throw new Error('语音准备恢复编号无法读取，请保留原记录并核对工作区')
+  }
+  return { id, workspace, runtimeId, engine: raw.engine, planId: raw.planId,
+    startedAt: 'startedAt' in raw ? Number(raw.startedAt) : undefined }
+}
+
+export async function saveVoiceSetupRecovery(workspace: string, value: VoiceSetupRecovery | null, previousId?: string) {
+  const current = readVoiceSetupRecovery(workspace)
+  if (current?.id !== previousId || (value && value.workspace !== workspace)) {
+    throw new Error('语音准备记录已变化，请重新核对进度。')
+  }
+  await storeRecovery(voiceKey(workspace), value)
 }
 
 export function savedSetupModel(workspace: string) {

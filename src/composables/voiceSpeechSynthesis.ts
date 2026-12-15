@@ -62,26 +62,26 @@ export function playVoiceAudio(audio: AudioWithSource, options: {
   return { result, cancel: () => finish('cancelled') }
 }
 
-interface SystemSpeechRequest {
+type SystemSpeechRequest = {
   text: string
-  voice: string
   language: 'zh' | 'ja'
   volume: number
   onStarted?: () => void
   onMouth?: (value: number) => void
   onAudioLevel?: (level: number, peak: number) => void
-}
+} & ({ voice: string } | { rate: number; pitch: number })
 
 export function isSystemSpeechSupported(): boolean {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window
+  try {
+    return typeof window !== 'undefined' && typeof window.SpeechSynthesisUtterance === 'function'
+      && typeof window.speechSynthesis?.speak === 'function' && typeof window.speechSynthesis.cancel === 'function'
+  } catch { return false }
 }
 
-export function cancelSystemSpeech(): void {
-  if (!isSystemSpeechSupported()) return
-  try {
-    window.speechSynthesis.cancel()
-  } catch { /* 桌面内核关闭阶段忽略 */ }
-}
+type SystemSpeechPlayback = { cancel: () => void; result: Promise<AudioEndReason> }
+// Browsers expose a single speech queue, shared by chat, replay and previews.
+// Detach callbacks and settle the previous owner even if cancel emits no event.
+let activeSpeech: SystemSpeechPlayback | null = null
 
 function pickSystemVoice(language: 'zh' | 'ja'): SpeechSynthesisVoice | null {
   if (!isSystemSpeechSupported()) return null
@@ -94,17 +94,31 @@ function pickSystemVoice(language: 'zh' | 'ja'): SpeechSynthesisVoice | null {
     ?? null
 }
 
-export function playSystemSpeech(request: SystemSpeechRequest): {
-  cancel: () => void
-  result: Promise<AudioEndReason>
-} {
-  if (!isSystemSpeechSupported()) {
+export function playSystemSpeech(request: SystemSpeechRequest): SystemSpeechPlayback {
+  let utterance: SpeechSynthesisUtterance
+  try {
+    if (!isSystemSpeechSupported()) throw new Error('系统朗读不可用')
+    utterance = new SpeechSynthesisUtterance(request.text)
+    utterance.lang = request.language === 'ja' ? 'ja-JP' : 'zh-CN'
+    utterance.volume = Math.max(0, Math.min(1, request.volume))
+    if ('voice' in request) {
+      utterance.pitch = request.voice === 'nene' ? 1.08 : 0.96
+      utterance.rate = request.voice === 'nene' ? 1.02 : 0.97
+      const matchedVoice = pickSystemVoice(request.language)
+      if (matchedVoice) utterance.voice = matchedVoice
+    } else {
+      // The studio previews pacing with the system default, not a chat voice.
+      utterance.rate = request.rate
+      utterance.pitch = request.pitch
+    }
+  } catch {
     return { cancel: () => {}, result: Promise.resolve('play-error') }
   }
   let settled = false
   let frame = 0
   let speaking = false
-  let resolvedByCancel = false
+  let started = false
+  let timer: ReturnType<typeof setTimeout>
   let finish: (reason: AudioEndReason) => void = () => {}
   const result = new Promise<AudioEndReason>((resolve) => {
     finish = resolve
@@ -119,7 +133,7 @@ export function playSystemSpeech(request: SystemSpeechRequest): {
   }
 
   const startEnvelope = () => {
-    if (speaking || document.hidden) return
+    if (speaking || document.hidden || (!request.onMouth && !request.onAudioLevel)) return
     speaking = true
     const t0 = performance.now()
     const tick = () => {
@@ -141,46 +155,38 @@ export function playSystemSpeech(request: SystemSpeechRequest): {
     frame = requestAnimationFrame(tick)
   }
 
-  const utterance = new SpeechSynthesisUtterance(request.text)
-  utterance.lang = request.language === 'ja' ? 'ja-JP' : 'zh-CN'
-  utterance.volume = Math.max(0, Math.min(1, request.volume))
-  utterance.pitch = request.voice === 'nene' ? 1.08 : 0.96
-  utterance.rate = request.voice === 'nene' ? 1.02 : 0.97
-  const matchedVoice = pickSystemVoice(request.language)
-  if (matchedVoice) utterance.voice = matchedVoice
-
-  const settle = (reason: AudioEndReason) => {
+  const settle = (reason: AudioEndReason, stopNative = false) => {
     if (settled) return
     settled = true
-    stopEnvelope()
+    clearTimeout(timer)
     utterance.onstart = null
     utterance.onend = null
     utterance.onerror = null
+    if (activeSpeech === handle) {
+      activeSpeech = null
+      if (stopNative) {
+        try { window.speechSynthesis.cancel() } catch { /* desktop is closing */ }
+      }
+    }
+    stopEnvelope()
     finish(reason)
   }
-
+  const handle: SystemSpeechPlayback = { result, cancel: () => settle('cancelled', true) }
   utterance.onstart = () => {
-    if (settled) return
+    if (settled || started) return
+    started = true
+    clearTimeout(timer)
+    timer = setTimeout(() => settle('play-timeout', true), 270_000)
     request.onStarted?.()
     startEnvelope()
   }
-  utterance.onend = () => settle(resolvedByCancel ? 'cancelled' : 'ended')
-  utterance.onerror = () => settle(resolvedByCancel ? 'cancelled' : 'play-error')
+  utterance.onend = () => settle('ended')
+  utterance.onerror = () => settle('play-error')
 
-  try {
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(utterance)
-  } catch {
-    settle('play-error')
-  }
-
-  return {
-    cancel: () => {
-      if (settled) return
-      resolvedByCancel = true
-      cancelSystemSpeech()
-      settle('cancelled')
-    },
-    result,
-  }
+  activeSpeech?.cancel()
+  activeSpeech = handle
+  timer = setTimeout(() => settle('load-timeout', true), 90_000)
+  try { window.speechSynthesis.speak(utterance) }
+  catch { settle('play-error') }
+  return handle
 }

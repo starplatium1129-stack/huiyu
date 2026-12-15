@@ -12,14 +12,12 @@ impl Speech {
         synthesize: bool,
     ) -> Result<Vec<u8>> {
         self.voxcpm.retire().await?;
+        self.check_dispatch(value)?;
         let audio = self
             .native
             .execute(value, permit, deadline, synthesize)
             .await?;
-        *self.active.lock().unwrap() = Active {
-            voice: value.voice.clone(),
-            ..Default::default()
-        };
+        self.record_active(value);
         Ok(audio)
     }
     async fn activate(&self, value: &Validated, _permit: &Permit, deadline: Deadline) -> Result<()> {
@@ -40,7 +38,11 @@ impl Speech {
             // Dropping a request future during a partial model switch skips
             // error handlers. Invalidate first so the next voice restores both.
             let active = std::mem::take(&mut *self.active.lock().unwrap());
-            (active.sovits, active.gpt)
+            if active.revision == settings.voice_revision {
+                (active.sovits, active.gpt)
+            } else {
+                (String::new(), String::new())
+            }
         };
         for (endpoint, wanted, previous) in [
             (
@@ -53,6 +55,7 @@ impl Speech {
             if wanted.is_empty() || *wanted == previous {
                 continue;
             }
+            self.check_dispatch(value)?;
             let query = url::form_urlencoded::Serializer::new(String::new())
                 .append_pair("weights_path", wanted)
                 .finish();
@@ -79,12 +82,7 @@ impl Speech {
                 }
             }
         }
-        *self.active.lock().unwrap() = Active {
-            gpt: value.profile.gpt_weights_path.clone(),
-            sovits: value.profile.sovits_weights_path.clone(),
-            voice: value.voice.clone(),
-            lora: String::new(),
-        };
+        self.record_active(value);
         Ok(())
     }
     pub async fn prepare(&self, value: &Validated, deadline: Deadline) -> Result<()> {
@@ -115,6 +113,7 @@ impl Speech {
                     speech_timeout,
                 )
                 .await?;
+            self.check_dispatch(value)?;
             if settings.engine == Engine::GptSoVitsNative {
                 self.execute_native(value, &permit, deadline, false).await?;
                 return Ok(());
@@ -128,12 +127,9 @@ impl Speech {
                     ));
                 }
                 self.native.retire(permit.serial.clone()).await?;
+                self.check_dispatch(value)?;
                 self.voxcpm.prepare_native(value, &permit, deadline).await?;
-                *self.active.lock().unwrap() = Active {
-                    voice: value.voice.clone(),
-                    lora: value.profile.lora_weights_path.clone(),
-                    ..Default::default()
-                };
+                self.record_active(value);
                 return Ok(());
             }
             // A profile without weight paths still needs a real reachability check.
@@ -152,7 +148,8 @@ impl Speech {
             .await
             .map_err(|_| speech_timeout())?;
         remaining(deadline, Duration::MAX, speech_timeout)?;
-        result
+        result?;
+        self.check_dispatch(value)
     }
     pub(in crate::voice) async fn synthesize_openai(
         &self,
@@ -260,6 +257,9 @@ impl Speech {
             .map_err(|_| speech_timeout())?;
         remaining(deadline, Duration::MAX, speech_timeout)?;
         prepared?;
+        // Switching weights can take long enough for a different control
+        // window to select another service. Do not send the sentence then.
+        self.check_dispatch(value)?;
         let request = self
             .transport
             .client

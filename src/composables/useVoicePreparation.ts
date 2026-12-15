@@ -3,12 +3,14 @@ import { ref } from 'vue'
 import { voiceApi } from '../api/voiceApi.ts'
 import { ApiClientError } from '../api/client.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
+import { isSystemSpeechSupported } from './voiceSpeechSynthesis.ts'
 import { isAbortError } from '../utils/stream.ts'
 
 export interface VoiceAvailability {
   online: boolean; available?: boolean
   engine?: string
   engineId?: TtsEngine
+  voiceRevision?: string
   needsTranslation?: boolean
   clientSide?: boolean
   voices?: Record<string, boolean>
@@ -25,6 +27,7 @@ const KNOWN_ENGINES = new Set<string>(['off', 'system', 'openai-tts', 'gpt-sovit
 export interface VoiceDelivery {
   runtime: string
   engineId: TtsEngine
+  voiceRevision?: string
   needsTranslation: boolean
   streamingPcm: boolean
 }
@@ -62,6 +65,7 @@ function readVoiceAvailability(value: unknown): VoiceAvailability {
   return {
     online: Boolean(value.online), available: value.available === true,
     engine: typeof value.engine === 'string' ? value.engine : undefined,
+    voiceRevision: typeof value.voiceRevision === 'string' ? value.voiceRevision : undefined,
     engineId: typeof value.engineId === 'string' && KNOWN_ENGINES.has(value.engineId) ? value.engineId as TtsEngine : undefined,
     needsTranslation: typeof value.needsTranslation === 'boolean' ? value.needsTranslation : undefined,
     clientSide: value.clientSide === true,
@@ -114,19 +118,23 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     const { engineId, voices, online, available } = availability.value
     if (!engineId || engineId === 'off') return false
     if (engineId === 'system') {
-      return Boolean(voice && (online || available)) && voices?.[voice] !== false && typeof window !== 'undefined' && 'speechSynthesis' in window
+      return Boolean(voice && (online || available)) && voices?.[voice] !== false && isSystemSpeechSupported()
     }
     return Boolean((online || available) && voices?.[voice] === true)
   }
 
   function confirmedDelivery(voice: string): VoiceDelivery | null {
-    const { engineId, needsTranslation, streamingPcm } = availability.value
+    const { engineId, voiceRevision, needsTranslation, streamingPcm } = availability.value
     if (!engineId || !readyFor(voice)) return null
-    return { runtime: runtimeResourceIdentity(), engineId, needsTranslation: needsTranslation !== false, streamingPcm: streamingPcm === true }
+    return { runtime: runtimeResourceIdentity(), engineId, voiceRevision, needsTranslation: needsTranslation !== false, streamingPcm: streamingPcm === true }
   }
 
   function mayRetainDelivery(delivery: VoiceDelivery) {
     return observation === 'transient' && observedRuntime === delivery.runtime && delivery.runtime === runtimeResourceIdentity()
+  }
+
+  function preparationKey(voice: string, delivery: VoiceDelivery) {
+    return JSON.stringify([voice, delivery.runtime, delivery.engineId, delivery.voiceRevision, delivery.streamingPcm, delivery.needsTranslation])
   }
 
   function prepare(voice: string, _needsTranslation = false, background = false): Promise<boolean> {
@@ -137,8 +145,9 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
       if (ok) onStatus('')
       return Promise.resolve(ok)
     }
-    if (!readyFor(voice)) return Promise.resolve(false)
-    const key = voice + ':false'
+    const delivery = confirmedDelivery(voice)
+    if (!delivery) return Promise.resolve(false)
+    const key = preparationKey(voice, delivery)
     if (preparing && prepareKey === key) return preparing
     if (!background && !preparing && availability.value.activeVoice === voice) { prepareKey = key; return Promise.resolve(true) }
     const revision = ++prepareRevision
@@ -146,13 +155,32 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     prepareController = new AbortController()
     prepareKey = key
     if (!background) onStatus('正在准备语音播放…')
-    preparing = voiceApi.prepare({ voice, translation: false, background }, { signal: prepareController.signal }).then(result => {
-      if (revision !== prepareRevision || destroyed || result.prepared === false || result.voice !== voice) return false
+    const current = () => !destroyed && revision === prepareRevision && delivery.runtime === runtimeResourceIdentity()
+    const engineChanged = () => {
+      if (!current()) return false
+      // Revoke the old turn before refreshing: a late sentence must not be
+      // synthesized by the replacement provider, even on the same gateway.
+      observation = 'unknown'
+      availability.value = { online: false, voices: {} }
+      onAvailabilityChange()
+      if (!background) onError('语音方式或声线配置已更改，本次朗读已停止，文字回复不受影响。')
+      void refreshAvailability()
+      return false
+    }
+    preparing = voiceApi.prepare({
+      voice, translation: false, background,
+      expectedEngineId: delivery.engineId, expectedVoiceRevision: delivery.voiceRevision,
+    }, { signal: prepareController.signal }).then(result => {
+      if (!current()) return false
+      if (result.engineId !== undefined && result.engineId !== delivery.engineId) return engineChanged()
+      const active = confirmedDelivery(voice)
+      if (!active || preparationKey(voice, active) !== key || result.prepared === false || result.voice !== voice) return false
       availability.value.activeVoice = voice
       if (!background) onStatus('')
       return true
     }).catch((e) => {
-      if (!background && revision === prepareRevision && !destroyed && !isAbortError(e)) {
+      if (e instanceof ApiClientError && e.code === 'VOICE_ENGINE_CHANGED') return engineChanged()
+      if (!background && current() && !isAbortError(e)) {
         if (e instanceof ApiClientError && ['COMFY_RELEASE_UNCONFIRMED', 'DRAWING_BUSY', 'VOICE_BUSY', 'TTS_UNAVAILABLE', 'TTS_FAILED', 'TERMINATION_UNCONFIRMED'].includes(e.code || '')) onError(e.message)
         else onStatus('声线会在首次播放时加载')
       }
@@ -167,5 +195,8 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
   }
   function dispose() { destroyed = true; availabilityRevision++; cancelPreparation() }
   return { availability, refreshAvailability, readyFor, prepare, cancelPreparation, dispose, confirmedDelivery, mayRetainDelivery,
-    matches: (voice: string, _translation?: boolean) => prepareKey === voice + ':false' }
+    matches: (voice: string, _translation?: boolean) => {
+      const active = confirmedDelivery(voice)
+      return !!active && prepareKey === preparationKey(voice, active)
+    } }
 }

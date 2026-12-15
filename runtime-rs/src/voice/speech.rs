@@ -58,11 +58,18 @@ type SharedResult = std::result::Result<(Bytes, String), (u16, String, String)>;
 // Only request-owned receivers count as consumers. The cache retains a sender,
 // so an abandoned whole-clip request can release its queue slot.
 type Flight = Arc<watch::Sender<Option<SharedResult>>>;
+// Completed audio is identified by its settings revision and payload. Work
+// still waiting for a permit must also share the same dispatch precondition.
+#[derive(Clone, PartialEq, Eq, Hash)]
+struct FlightKey {
+    audio: String,
+    pinned: bool,
+}
 struct Subscriber {
     receiver: Option<watch::Receiver<Option<SharedResult>>>,
     flight: Flight,
     cache: Arc<Mutex<AudioCache>>,
-    key: String,
+    key: FlightKey,
 }
 impl Drop for Subscriber {
     fn drop(&mut self) {
@@ -83,6 +90,7 @@ impl Drop for Subscriber {
 const AUDIO_LIMIT: usize = 128 * 1024 * 1024;
 #[derive(Default)]
 struct Active {
+    revision: String,
     gpt: String,
     sovits: String,
     voice: String,
@@ -93,7 +101,7 @@ struct Active {
 struct AudioCache {
     entries: VecDeque<(String, CachedAudio)>,
     bytes: usize,
-    flights: HashMap<String, Flight>,
+    flights: HashMap<FlightKey, Flight>,
 }
 #[derive(Clone)]
 struct CachedAudio {
@@ -437,6 +445,33 @@ impl Speech {
     pub fn current_settings(&self) -> Arc<Settings> {
         self.settings.read().unwrap().clone()
     }
+    // A request that waited for a permit must still refer to the active
+    // profile. The provider then uses the original immutable snapshot.
+    fn check_dispatch(&self, value: &Validated) -> Result<()> {
+        if value.pinned && self.current_settings().voice_revision != value.settings.voice_revision {
+            return Err(super::payload::engine_changed());
+        }
+        Ok(())
+    }
+    // A late activation can complete after update_settings cleared active.
+    // It names the old worker, even when the next host uses identical paths.
+    fn record_active(&self, value: &Validated) {
+        *self.active.lock().unwrap() = Active {
+            revision: value.settings.voice_revision.clone(),
+            voice: value.voice.clone(),
+            gpt: value.profile.gpt_weights_path.clone(),
+            sovits: value.profile.sovits_weights_path.clone(),
+            lora: value.profile.lora_weights_path.clone(),
+        };
+    }
+    fn active_voice(&self, settings: &Settings) -> String {
+        let active = self.active.lock().unwrap();
+        if active.revision == settings.voice_revision {
+            active.voice.clone()
+        } else {
+            String::new()
+        }
+    }
     pub fn update_settings(&self, next: Arc<Settings>) {
         self.native.update_paths(&next);
         self.voxcpm.update_paths(&next);
@@ -446,7 +481,11 @@ impl Speech {
     }
     pub async fn status_observed(&self, fresh: bool) -> Value {
         let settings = self.current_settings();
-        self.status_for(&settings, fresh).await
+        let mut status = self.status_for(&settings, fresh).await;
+        if !matches!(settings.engine, Engine::System | Engine::Off) {
+            status["voiceRevision"] = json!(settings.voice_revision);
+        }
+        status
     }
     pub(super) async fn status_for(&self, settings: &Settings, fresh: bool) -> Value {
         let voice_ids = settings.voice_ids();
@@ -528,7 +567,7 @@ impl Speech {
                 });
             (online, online)
         };
-        let voice = self.active.lock().unwrap().voice.clone();
+        let voice = self.active_voice(settings);
         let configured = |id: &str| {
             settings.profiles.get(id).is_some_and(|p| {
                 if vox {
@@ -571,6 +610,10 @@ impl Speech {
             if let Some((_, audio)) = cache.entries.iter().find(|(cached, _)| *cached == key) {
                 return Ok((audio.bytes.clone(), audio.content_type.clone(), true, "miss"));
             }
+            let key = FlightKey {
+                audio: key,
+                pinned: value.pinned,
+            };
             let (receiver, flight, hit) = if let Some(flight) = cache.flights.get(&key) {
                 (flight.subscribe(), flight.clone(), true)
             } else {
@@ -590,7 +633,7 @@ impl Speech {
                     let result = tokio::select! {
                         biased;
                         _ = task_send.closed() => None,
-                        result = speech.collect(value, reservation, &task_key, deadline) => Some(result),
+                        result = speech.collect(value, reservation, &task_key.audio, deadline) => Some(result),
                     };
                     if let Some(result) = result {
                         let result = result
@@ -651,11 +694,12 @@ impl Speech {
     fn cache_key(&self, value: &Validated) -> String {
         let settings = &value.settings;
         let mut hash = BufWriter::with_capacity(8 * 1024, Sha256::new());
-        // A tuple preserves the existing JSON array encoding while borrowing
-        // the validated payload instead of copying its tree and encoded bytes.
+        // A late result can repopulate the cache after close(). Partition by
+        // revision as well as payload, including a switch away and back.
         serde_json::to_writer(
             &mut hash,
             &(
+                &settings.voice_revision,
                 settings.engine.id(),
                 &settings.openai.base_url,
                 &settings.openai.model,

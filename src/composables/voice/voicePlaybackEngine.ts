@@ -2,7 +2,7 @@ import { reactive, shallowReactive } from 'vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '../../platform/runtimeUrl.ts'
 import { isAbortError } from '../../utils/stream.ts'
 import type { VoicePcmStream } from '../voicePcmStream.ts'
-import { cancelSystemSpeech, playSystemSpeech, playVoiceAudio, removeAudioSource, type AudioWithSource, type AudioEndReason } from '../voiceSpeechSynthesis.ts'
+import { playSystemSpeech, playVoiceAudio, removeAudioSource, type AudioWithSource, type AudioEndReason } from '../voiceSpeechSynthesis.ts'
 import { voiceErrorMessage, type VoiceDelivery } from '../useVoicePreparation.ts'
 
 // Only WAV blobs are bounded; lightweight /api/tts URLs remain replayable.
@@ -61,10 +61,15 @@ class VoiceReplayCache {
   }
 }
 
+export interface VoiceMessageSource {
+  matches: (prefix?: string) => boolean
+  previous?: { mid: string; content: string }
+}
+
 interface ReplayClip {
   url: string
   emotion: string
-  source?: { voice: string; delivery: VoiceDelivery }
+  source?: { voice: string; delivery: VoiceDelivery; message?: VoiceMessageSource }
   speechText?: string
   speechVoice?: string
   speechLanguage?: 'zh' | 'ja'
@@ -97,7 +102,8 @@ function playbackError(reason: AudioEndReason): string {
 
 export function createVoicePlaybackEngine(options: {
   getSession: () => number
-  canRequest: (voice: string, delivery: VoiceDelivery) => boolean
+  refreshAvailability: () => Promise<unknown>
+  canRequest: (voice: string, delivery: VoiceDelivery, retain?: boolean) => boolean
   hasPending: () => boolean
   isDestroyed: () => boolean
   stopForReplay: () => void
@@ -269,6 +275,16 @@ export function createVoicePlaybackEngine(options: {
     replayTail.resolve(ok); replayTail = null
   }
 
+  function systemSpeechInterrupted(reason: AudioEndReason) {
+    if (reason !== 'cancelled' && reason !== 'load-timeout' && reason !== 'play-timeout') return false
+    // Another owner (e.g. a voice preview) took over, or the speech driver
+    // never signalled completion. Don't dispatch the queued tail over it.
+    stopForReplay()
+    onStatus('')
+    if (reason !== 'cancelled') onError('系统朗读超时，已停止播放。请检查系统语音包后重试。')
+    return true
+  }
+
   function pump(sess: number) {
     if (isPlaying() || !queue.length || sess !== getSession()) return
     const item = queue.shift()
@@ -298,6 +314,7 @@ export function createVoicePlaybackEngine(options: {
       void speech.result.then(reason => {
         if (sess !== getSession() || current !== item) return
         cancelPlayback = null; current = null
+        if (systemSpeechInterrupted(reason)) return
         settleReplayTail(reason === 'ended', item)
         if (reason === 'play-error') onError('系统朗读失败，可在聊天页或控制室「语音配置」切换语音引擎。')
         if (!queue.length || reason !== 'ended') {
@@ -320,11 +337,13 @@ export function createVoicePlaybackEngine(options: {
         if (sess !== getSession() || currentPcm !== stream) return
         streamStarted = true
         onExpression(item.emotion); onSpeaking(true, item.mid, stream.speculativeHit); onStatus('播放中…'); startLipSync()
-      }).catch(e => {
+      }).catch(async e => {
         if (sess !== getSession() || currentPcm !== stream || isAbortError(e)) return
         // Graceful degradation: if PCM streaming fails before any audio has played,
         // fall back transparently to whole-clip WAV playback once.
         if (!streamStarted && item.url && item.retryLeft !== 0) {
+          await options.refreshAvailability()
+          if (sess !== getSession() || currentPcm !== stream) return
           degradedToFull = true
           queue.unshift({ ...item, stream: undefined, audio: undefined, retryLeft: 0 })
           return
@@ -353,8 +372,15 @@ export function createVoicePlaybackEngine(options: {
       onSlow: extension => { if (sess === getSession() && currentAudio === audio) onStatus(extension === 1 ? '语音生成较慢，继续等待…' : '语音生成很慢，还在排队…') },
     })
     cancelPlayback = playback.cancel
-    void playback.result.then(reason => {
+    void playback.result.then(async reason => {
       if (sess !== getSession() || currentAudio !== audio) return
+      // Media elements do not expose an HTTP 409. Verify that this turn
+      // still owns the selected engine before requesting a second copy.
+      if (reason === 'load-error' && item.retryLeft !== 0) {
+        onStatus('正在核对当前语音方式…')
+        await options.refreshAvailability()
+        if (sess !== getSession() || currentAudio !== audio) return
+      }
       cancelPlayback = null
       currentAudio = null; current = null
       // Only a loading/network failure gets one retry. An interrupted sentence
@@ -377,8 +403,30 @@ export function createVoicePlaybackEngine(options: {
     })
   }
 
+  // Continue speaks only the new suffix. A manual replay or an album needs
+  // the complete line, not the suffix alone. Reuse the original clip objects
+  // so eviction, pinning and voice changes keep working across variants.
+  function recordingFor(mid: string): ReplayClip[] | undefined {
+    const current = messageAudio.get(mid)
+    const message = current?.[0]?.source?.message
+    if (!current?.length || (message && !message.matches())) return
+    let previous = message?.previous
+    if (!previous) return current
+    const parts = [current], seen = new Set([mid])
+    while (previous) {
+      if (seen.has(previous.mid)) return
+      seen.add(previous.mid)
+      const clips = messageAudio.get(previous.mid)
+      const source = clips?.[0]?.source?.message
+      if (!clips?.length || !source?.matches(previous.content)) return
+      parts.push(clips)
+      previous = source.previous
+    }
+    return parts.reverse().flat()
+  }
+
   async function playMessage(mid: string, resumeTurn = false): Promise<boolean> {
-    const recorded = messageAudio.get(mid)
+    const recorded = recordingFor(mid)
     if (!recorded) return false
     // Replay only the admitted prefix. A prefetched sentence may already have
     // a blob, but it still belongs to the live queue, as do later translations.
@@ -415,6 +463,7 @@ export function createVoicePlaybackEngine(options: {
         const reason = await speech.result
         if (!ownsReplay()) return false
         cancelReplay = null
+        if (systemSpeechInterrupted(reason)) return false
         if (reason !== 'ended') { succeeded = false; if (reason === 'play-error') onError('系统朗读失败。'); break }
         continue
       }
@@ -432,6 +481,13 @@ export function createVoicePlaybackEngine(options: {
       cancelReplay = playback.cancel
       const reason = await playback.result
       if (!ownsReplay()) return false
+      // A replay URL may now refer to an obsolete voice configuration.
+      // Recheck it without resending the old text or retrying recorded blobs.
+      if (reason === 'load-error' && !clip.url.startsWith('blob:')) {
+        onStatus('正在核对重播声线…')
+        await options.refreshAvailability()
+        if (!ownsReplay()) return false
+      }
       if (replayAudio === audio) { replayAudio = null; cancelReplay = null }
       if (reason !== 'ended') { succeeded = false; const message = playbackError(reason); if (message) onError(message); break }
     }
@@ -445,12 +501,15 @@ export function createVoicePlaybackEngine(options: {
   }
 
   function canReplay(clip: ReplayClip) {
-    if (clip.speechText || clip.url.startsWith('blob:')) return true
+    if (clip.url.startsWith('blob:')) return true
+    // System replay synthesizes text again; it is not an existing recording.
+    // Keep it through a brief status outage, but not after switching engines.
+    if (clip.speechText) return !!clip.source && options.canRequest(clip.source.voice, clip.source.delivery, true)
     return Boolean(clip.url && clip.source && options.canRequest(clip.source.voice, clip.source.delivery))
   }
 
   function hasAudio(mid: string) {
-    const clips = messageAudio.get(mid)
+    const clips = recordingFor(mid)
     return Boolean(clips?.length && clips.every(canReplay))
   }
 
@@ -463,7 +522,6 @@ export function createVoicePlaybackEngine(options: {
     replayClips = null; settleReplayTail(false)
     cancelPlayback?.(); cancelPlayback = null
     cancelReplay?.(); cancelReplay = null
-    cancelSystemSpeech()
     if (currentAudio) { currentAudio.pause(); removeAudioSource(currentAudio); currentAudio.removeAttribute('src') }
     if (replayAudio) { replayAudio.pause(); removeAudioSource(replayAudio); replayAudio.removeAttribute('src') }
     currentPcm = null; currentAudio = null; replayAudio = null; current = null; stopLipSync()
@@ -494,7 +552,12 @@ export function createVoicePlaybackEngine(options: {
     playMessage,
     hasAudio,
     replayAvailable: () => !replayClips || replayClips.every(canReplay),
-    cachedAudio: (mid: string) => replayCache.blobs(messageAudio.get(mid) ?? []),
+    cachedAudio: (mid: string) => {
+      const clips = recordingFor(mid)
+      if (!clips) return []
+      const blobs = replayCache.blobs(clips)
+      return clips.at(-1)?.source?.message?.previous && blobs.length !== clips.length ? [] : blobs
+    },
     clearMessages,
     setVolume,
     stopPlayback,

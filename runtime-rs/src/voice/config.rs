@@ -18,7 +18,7 @@ pub(crate) fn is_valid_voice_id(id: &str) -> bool {
         })
 }
 
-#[derive(Clone, Default, Deserialize)]
+#[derive(Clone, Default, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct Reference {
     #[serde(default)]
@@ -28,7 +28,7 @@ pub(super) struct Reference {
     #[serde(default)]
     pub prompt_lang: String,
 }
-#[derive(Clone, Default, Deserialize)]
+#[derive(Clone, Default, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct Profile {
     #[serde(flatten)]
@@ -50,9 +50,17 @@ pub(super) struct Profile {
     #[serde(default)]
     pub references: HashMap<String, Reference>,
 }
+/// Match the parser used by Settings::load, including nested emotion samples.
+pub(crate) fn profile_configured(value: &Value) -> Option<bool> {
+    Profile::deserialize(value)
+        .ok()
+        .map(|profile| profile.configured())
+}
+
 impl Profile {
     pub fn configured(&self) -> bool {
-        !self.reference.ref_audio_path.is_empty() && !self.reference.prompt_text.is_empty()
+        !self.reference.ref_audio_path.trim().is_empty()
+            && !self.reference.prompt_text.trim().is_empty()
     }
 
     pub fn native_files_present(&self) -> bool {
@@ -76,7 +84,7 @@ impl Profile {
     }
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub(super) struct OpenAiTtsConfig {
     pub base_url: String,
     pub api_key: String,
@@ -142,6 +150,8 @@ fn parse_openai_tts(value: &Value) -> OpenAiTtsConfig {
 
 #[derive(Clone)]
 pub(super) struct Settings {
+    // Opaque identity, not an endpoint or a digest of credentials.
+    pub voice_revision: String,
     pub engine: Engine,
     pub tts_host: String,
     pub openai: OpenAiTtsConfig,
@@ -351,6 +361,7 @@ impl Settings {
             _ => Engine::System,
         };
         Self {
+            voice_revision: uuid::Uuid::new_v4().to_string(),
             engine,
             tts_host,
             openai: parse_openai_tts(&saved["ttsApi"]),

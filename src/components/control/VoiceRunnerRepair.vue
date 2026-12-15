@@ -4,6 +4,7 @@ import { useVoiceRunnerSetup } from '@/composables/useInferenceSetup'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { formatSetupBytes } from '@/utils/localSetupPreparation'
 import type { VoiceSetupStatus } from '@/types/api'
+import type { InferenceSetupOperation } from '@/api/inferenceSetupApi'
 
 const props = defineProps<{
   status: VoiceSetupStatus
@@ -11,8 +12,8 @@ const props = defineProps<{
   blocked: boolean
   statusUnconfirmed: boolean
 }>()
-const emit = defineEmits<{ started: []; installed: []; refresh: [] }>()
-const setup = useVoiceRunnerSetup(computed(() => props.blocked), () => emit('installed'))
+const emit = defineEmits<{ started: []; installed: [operation: InferenceSetupOperation]; refresh: [] }>()
+const setup = useVoiceRunnerSetup(computed(() => props.blocked), op => emit('installed', op))
 const { plan, nativeRunners, busy, checking, canCancel, message, error, operationUncertain, runnerOperation } = setup
 const isGsv = computed(() => props.engine === 'gpt-sovits-native')
 const target = computed(() => isGsv.value ? 'onnx-runtime' : props.status.checks.voxcpmNativeBin ? 'cuda-runtime' : 'voxcpm2')
@@ -67,7 +68,7 @@ function recheck() {
   if (operationUncertain.value) inspect()
   else emit('refresh')
 }
-defineExpose({ operationUncertain, retryBlocked, recheck })
+defineExpose({ operationUncertain, retryBlocked, recheck, locked: busy })
 onMounted(inspect)
 watch(() => props.status, inspect)
 </script>
@@ -79,7 +80,7 @@ watch(() => props.status, inspect)
     <p v-else-if="reason">{{ reason }}</p>
     <p v-else-if="busy || checking" role="status">{{ busy ? message || '正在准备原生语音组件…' : '正在检查本机组件…' }} {{ progress }}</p>
     <template v-if="item && !reason && !busy && !checking && !operationUncertain">
-      <p>{{ target === 'onnx-runtime' ? '补齐 Microsoft ONNX Runtime（DirectML GPU 免 Python），即可运行零 Python GPT-SoVITS' : target === 'voxcpm2' ? '补齐执行器与所需的共享 CUDA' : '只补齐共享 CUDA，若 VoxCPM2 已能正常朗读可跳过' }}。保留模型、声线和设置。</p>
+      <p>{{ target === 'onnx-runtime' ? '仅补齐 Microsoft ONNX Runtime。GPT-SoVITS 还需原生执行器、基础模型和声线' : target === 'voxcpm2' ? '补齐执行器与所需的共享 CUDA' : '只补齐共享 CUDA，若 VoxCPM2 已能正常朗读可跳过' }}。保留模型、声线和设置。</p>
       <p>{{ item.downloadBytes ? '最多下载 ' + formatSetupBytes(item.downloadBytes) : '可从本机恢复，无需下载' }}。
         <template v-if="target !== 'onnx-runtime' && cuda?.downloadBytes">点击修复即接受 <a :href="license || 'https://docs.nvidia.com/cuda/eula/index.html'" target="_blank" rel="noopener noreferrer">NVIDIA CUDA 许可</a>。</template>
       </p>

@@ -112,12 +112,13 @@ pub(crate) fn gsv_base_models_present(ai_root: &std::path::Path) -> bool {
 }
 
 pub(crate) fn resolve_voice_onnx_dir(sovits_path: &str, gpt_path: &str) -> Option<PathBuf> {
+    // The synthesis payload needs both paths even when they refer to the
+    // same ONNX directory. Do not advertise a half-configured voice as ready.
+    if sovits_path.trim().is_empty() || gpt_path.trim().is_empty() {
+        return None;
+    }
     for raw in [sovits_path, gpt_path] {
-        let trimmed = raw.trim();
-        if trimmed.is_empty() {
-            continue;
-        }
-        let p = std::path::Path::new(trimmed);
+        let p = std::path::Path::new(raw.trim());
         if p.is_dir() && p.join("voice.manifest.json").is_file() {
             return Some(p.to_path_buf());
         }

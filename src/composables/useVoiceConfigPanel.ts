@@ -3,8 +3,9 @@ import { ApiClientError } from '@/api/client'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { controlApi } from '@/api/controlApi'
 import { voiceApi } from '@/api/voiceApi'
+import type { InferenceSetupOperation, VoiceSetupOperation } from '@/api/inferenceSetupApi'
 import { useOptionalControlContext } from '@/composables/useControlContext'
-import { cancelSystemSpeech, isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
+import { isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { loadChatCharacterProfiles } from '@/utils/chatCardApi'
 import type { StudioSelectGroup } from '@/components/ui/StudioSelect.vue'
@@ -97,14 +98,14 @@ export function useVoiceConfigPanel(options?: {
     if (value === 'gpt-sovits-native' || value === 'gpt-sovits' || value === 'voxcpm2') {
       localEngine.value = value
     }
-  }, { immediate: true })
+  }, { immediate: true, flush: 'sync' })
 
   // Initial checks and mode changes can finish while the user edits the API form.
   // Only a receipt for that exact edit may discard the draft (including a new key).
   let apiRevision = 0, savedApiRevision = 0
   watch([apiBaseUrl, apiModel, apiVoiceNene, apiVoiceNatsume, apiDefaultVoice, apiFormat, apiKey, clearApiKey],
     () => { apiRevision++; clearApiTest() }, { flush: 'sync' })
-  watch(runtimeResourceIdentity, clearApiTest, { flush: 'sync' })
+  watch(runtimeResourceIdentity, clearPreviews, { flush: 'sync' })
 
   function syncApiFields(cfg: NonNullable<VoiceSetupStatus['ttsApi']> | null | undefined) {
     if (!cfg || apiRevision !== savedApiRevision) return
@@ -138,7 +139,12 @@ export function useVoiceConfigPanel(options?: {
   }
 
   let setupRead: AbortController | undefined
-  async function refreshSetup(afterRepair = false) {
+  async function refreshSetup(receipt?: InferenceSetupOperation | VoiceSetupOperation, planVerified = true) {
+    if (receipt?.kind === 'prepare-voice-engine') {
+      receiptMissing.value = true
+      notice.value = ''
+      void status?.pollStatus(true)
+    }
     setupRead?.abort()
     const read = setupRead = new AbortController()
     const owner = runtimeResourceIdentity()
@@ -147,12 +153,21 @@ export function useVoiceConfigPanel(options?: {
     try {
       const data = await voiceApi.getSetupStatus({ signal: read.signal })
       if (read.signal.aborted || owner !== runtimeResourceIdentity()) return
+      if (receipt && receipt.workspacePath !== data.workspacePath) throw new Error('语音操作属于其他工作区，请切回原目录核对。')
       setupStatus.value = data
-      if (afterRepair) {
-        // A background installation must never reload an unsaved API key,
-        // switch the selected engine or write voice/profile settings.
+      if (receipt?.kind === 'install-native-runner') {
+        // A repair only installs runtime files. It must not change the selected
+        // engine, overwrite API drafts or claim that voice models are ready.
         const checks = data.checks
-        if (!checks.voxcpmNativeBin || !checks.sharedCudaRuntime) {
+        if (receipt.runnerId === 'onnx-runtime' || receipt.runnerId === 'gsv-native') {
+          if (!checks.gsvOrtRuntime || (receipt.runnerId === 'gsv-native' && !checks.gsvNativeBin)) {
+            setupError.value = '安装已结束，但未检测到所需的 GPT-SoVITS 原生组件。请核对工作区后重试。'
+          } else {
+            notice.value = checks.gsvNativeReady
+              ? '已核验 GPT-SoVITS 执行器、ONNX Runtime 和基础模型。声线和设置未改动，请试听确认。'
+              : '已核验 ONNX Runtime。请继续补齐下方列出的 GPT-SoVITS 组件。'
+          }
+        } else if (!checks.voxcpmNativeBin || !checks.sharedCudaRuntime) {
           setupError.value = '安装已结束，但复查仍未找到原生执行器或共享 CUDA。请核对工作区后重试。'
         } else {
           notice.value = checks.voxcpmMissingModelFiles?.length || !checks.voxcpmBaseModel || !checks.voxcpmAudioVaeSafetensors
@@ -165,15 +180,29 @@ export function useVoiceConfigPanel(options?: {
       engineKnown.value = true
       if (status) status.ttsEngine.value = data.engineId
       standaloneEngine.value = data.engineId
-      if (receiptMissing.value) {
+      if (receiptMissing.value || receipt?.kind === 'prepare-voice-engine') {
         receiptMissing.value = false
         localError.value = ''
         options?.onChanged?.()
       }
+      if (receipt?.kind === 'prepare-voice-engine') {
+        const checks = data.checks
+        const ready = receipt.voiceEngine === 'gpt-sovits-native' ? checks.gsvNativeReady
+          : checks.voxcpmNativeBin && checks.sharedCudaRuntime && checks.voxcpmBaseModel
+            && checks.voxcpmAudioVaeSafetensors && !checks.voxcpmMissingModelFiles?.length
+        if (receipt.voiceEngine !== data.engineId) {
+          setupError.value = '语音准备已结束，但当前使用的引擎与请求不一致，请刷新核对。'
+        } else if (!ready || !planVerified) {
+          setupError.value = '已收到语音准备回执，但尚未核实全部运行环境和声线，请刷新核对。'
+        } else {
+          notice.value = '已核验并启用「' + ENGINE_LABELS[data.engineId] + '」，请在聊天中试听。'
+        }
+        return
+      }
       syncApiFields(data.ttsApi)
       initialSynced = true
     } catch (error) {
-      if (!read.signal.aborted) setupError.value = readError(error, afterRepair ? '安装结束，语音环境复查失败，请刷新' : '读取语音环境状态失败')
+      if (!read.signal.aborted) setupError.value = readError(error, receipt ? '安装结束，语音环境复查失败，请刷新' : '读取语音环境状态失败')
     } finally {
       if (setupRead === read) setupLoading.value = false
     }
@@ -302,6 +331,14 @@ export function useVoiceConfigPanel(options?: {
     }
   }
 
+  let systemPreview: ReturnType<typeof playSystemSpeech> | null = null
+  function clearPreviews() {
+    clearApiTest()
+    systemPreview?.cancel()
+    systemPreview = null
+    systemPreviewBusy.value = null
+  }
+
   function previewSystemCharacter(id: 'nene' | 'natsume') {
     notice.value = ''
     localError.value = ''
@@ -309,6 +346,7 @@ export function useVoiceConfigPanel(options?: {
       localError.value = '当前浏览器或桌面内核不支持系统朗读。'
       return
     }
+    systemPreview?.cancel()
     systemPreviewBusy.value = id
     const text = id === 'nene'
       ? '你好，我是绫地宁宁。现在的系统朗读已经准备好了。'
@@ -319,9 +357,13 @@ export function useVoiceConfigPanel(options?: {
       language: 'zh',
       volume: 1,
     })
+    systemPreview = speech
     void speech.result.then(reason => {
-      if (systemPreviewBusy.value === id) systemPreviewBusy.value = null
+      if (systemPreview !== speech) return
+      systemPreview = null
+      systemPreviewBusy.value = null
       if (reason === 'play-error') localError.value = '系统朗读试听失败，请检查系统语音包。'
+      if (reason === 'load-timeout' || reason === 'play-timeout') localError.value = '系统朗读试听超时，请检查语音包后重试。'
     })
   }
 
@@ -470,7 +512,7 @@ export function useVoiceConfigPanel(options?: {
       localError.value = '请先选择或输入语音包所在文件夹路径。'
       return
     }
-    let applied = false
+    let importState: 'scanning' | 'submitted' | 'applied' = 'scanning'
     packBusy.value = true
     localError.value = ''
     notice.value = ''
@@ -479,7 +521,8 @@ export function useVoiceConfigPanel(options?: {
       const preview = packPreview.value
       // Import merges fields. A missing transcript must not silently inherit
       // text from a different recording, even for a direct (no preview) import.
-      if (!apply || !preview || Object.keys(preview.voices).some(id => setupStatus.value?.profiles[id]?.promptText)) {
+      const legacyRescan = preview && !preview.previewId && Object.keys(preview.voices).some(id => setupStatus.value?.profiles[id]?.promptText)
+      if (!apply || !preview || preview.applied || legacyRescan) {
         const scan = await voiceApi.importPack({ ...request, apply: false })
         if (stale()) return
         showPackPreview(scan, apply)
@@ -498,14 +541,27 @@ export function useVoiceConfigPanel(options?: {
         if (conflict) throw new Error(`请先为「${conflict.id}」的新参考音频补填台词，原声线未改动。`)
       }
 
-      const result = await voiceApi.importPack({ ...request, apply: true })
+      const previewId = packPreview.value?.previewId
+      const prompts = Object.fromEntries(packPrompts.value
+        .filter(row => row.text.trim()).map(row => [row.id, row.text.trim()]))
+      importState = 'submitted'
+      const result = await voiceApi.importPack({
+        ...request, apply: true,
+        ...(previewId ? { expectedPreviewId: previewId, promptOverrides: prompts } : {}),
+      })
       if (stale()) return
       if (!result.applied) throw new Error('语音包尚未确认导入，请刷新核对。')
-      applied = true
+      importState = 'applied'
+      if (previewId && (result.previewId !== previewId ||
+        Object.entries(prompts).some(([id, text]) => result.voices[id]?.promptText !== text))) {
+        throw new Error('台词或语音包回执不一致，请刷新核对。')
+      }
       showPackPreview(result, true)
+      // Only older runtimes need the separate transcript save. A reviewed
+      // import committed the speaker and its transcript in one operation.
       let voices: VoicePackImportResult['voices'] | undefined
       for (const { id, refAudioPath, text } of packPrompts.value) {
-        if (!text.trim()) continue
+        if (previewId || !text.trim()) continue
         voices ??= (await controlApi.savedVoiceProfiles()).voices
         if (stale()) return
         const saved = voices[id]
@@ -519,9 +575,15 @@ export function useVoiceConfigPanel(options?: {
       }
     } catch (error) {
       if (stale()) return
+      const rejected = error instanceof ApiClientError && error.kind === 'http' && error.responseBody?.ok === false
+      if (importState === 'submitted' && !rejected) {
+        localError.value = '未收到声线导入回执，未切换引擎。请核对下方声线状态，重试前重新预览目录。'
+        await syncAfterVoiceMutation()
+        return
+      }
       const message = readError(error, apply ? '导入语音包失败' : '扫描语音包失败')
-      localError.value = applied ? '声线已导入，未补写台词或切换引擎。' + message : message
-      if (applied) await syncAfterVoiceMutation()
+      localError.value = importState === 'applied' ? '已收到声线导入回执，启用未完成。' + message : message
+      if (importState === 'applied') await syncAfterVoiceMutation()
     } finally {
       packBusy.value = false
     }
@@ -543,6 +605,13 @@ export function useVoiceConfigPanel(options?: {
     }
   }
 
+  watch(runtimeResourceIdentity, () => {
+    setupStatus.value = null
+    receiptMissing.value = true
+    notice.value = ''
+    void refreshSetup()
+  }, { flush: 'sync' })
+
   onMounted(() => {
     void refreshSetup()
     void loadChatCharacterProfiles().then(rows => {
@@ -559,15 +628,14 @@ export function useVoiceConfigPanel(options?: {
   })
   onUnmounted(() => {
     setupRead?.abort()
-    cancelSystemSpeech()
-    clearApiTest()
+    clearPreviews()
   })
 
   return {
     status, actions, desktop, setupStatus, setupLoading, setupError, notice, localError, saving,
     currentEngine, currentEngineLabel, engineUnconfirmed, activeModeGroup, localEngine, speechSupported, systemPreviewBusy,
     apiBaseUrl, apiKey, showApiKey, clearApiKey, apiModel, apiVoiceNene, apiVoiceNatsume, apiDefaultVoice,
-    apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearApiTest,
+    apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearPreviews,
     packFolderPath, packTargetChar, packTargetGroups, packPrompts, packBusy, packPreview,
     profileEntries, removingProfileId,
     refreshSetup, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,
