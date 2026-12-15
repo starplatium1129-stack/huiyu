@@ -22,6 +22,7 @@ import { legacySdHistoryFields } from '@/application/artwork/taskResultHistory';
 
 
 import { usePromptLifecycle, usePromptMaterials } from './usePromptLifecycle';
+import { promptWorkspaceEntry } from './promptWorkspaceEntry';
 import { usePromptHistoryReuse } from './usePromptHistoryApply';
 import type { ArtworkRecord } from '@/types/artwork';
 import { useDirectorEngine } from '@/composables/scene/useDirectorEngine';
@@ -223,8 +224,8 @@ export function usePromptWorkspace() {
     const { applyHistory, resumeHistory, duplicateHistory, deleteHistory, reuseSuccessfulRecipe } = historyReuse;
     watch(() => route.fullPath, () => historyReuse.cancelReuse());
     // ── 深链参数应用（已下沉 usePromptDeepLink）───────────────────────────────
-    const { applyDeepLink, deepLinkNeeded, deepLinkError, retryingDeepLink, retryDeepLink, hasFailedDeepLink } = usePromptDeepLink({
-        pb, route, getSettingsRevision: animaSession.getSettingsRevision,
+    const { applyDeepLink, deepLinkNeeded, deepLinkError, retryingDeepLink, retryDeepLink, hasFailedDeepLink, isSceneLink, isAppliedSceneLink, confirmAppliedSceneLink } = usePromptDeepLink({
+        pb, route, router, getSettingsRevision: animaSession.getSettingsRevision,
         draftRecovery,
         generationBusy,
         sdSize: computed({ get: () => sdSize.value, set: applyRecommendedSize }),
@@ -235,9 +236,17 @@ export function usePromptWorkspace() {
         applyHistory,
     });
     // 组件复用 / 后退恢复（bfcache）时 onMounted 不重跑：按「状态与 URL 不一致」重放深链。
-    watch(() => route.query, async (q) => {
-        if (route.path !== '/prompt-builder' || !deepLinkNeeded(q)) return;
-        if (await applyDeepLink(q) && !generationBusy.value) void refreshManagedRoute();
+    watch(() => promptWorkspaceEntry(route.path, route.query), async (entry, _previous, cleanup) => {
+        const q = route.query, sceneLink = isSceneLink(q);
+        // Cold scene imports are owned by initialization, not by this cached visit.
+        if (route.path !== '/prompt-builder' || sceneLink && !draftRecovery.initialized || !deepLinkNeeded(q)) return;
+        let active = true;
+        cleanup(() => { active = false; });
+        const current = () => active && promptWorkspaceEntry(route.path, route.query) === entry;
+        const applied = await applyDeepLink(q, current);
+        if (!current() || generationBusy.value) return;
+        if (applied) void refreshManagedRoute();
+        if (sceneLink && !hasFailedDeepLink(q)) await completeSceneLink(q, current, applied);
     });
     const {
         compositionBindings, materialBindings, renderBindings, styleBindings,
@@ -251,10 +260,10 @@ export function usePromptWorkspace() {
         onArtistLimitReached, copyPrompt, queuePausedReason,
         retryInitialization: () => retryInitialization(),
     });
-    const retryInitialization = usePromptLifecycle({
+    const { retryInitialization, completeSceneLink } = usePromptLifecycle({
         draftRecovery, getRestoreOwner,
         router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd,
-        pb, sceneCollection, applyDeepLink, hasFailedDeepLink, route, displayResultUrl, restoreTempResult, sdSize,
+        pb, sceneCollection, applyDeepLink, hasFailedDeepLink, isSceneLink, isAppliedSceneLink, confirmAppliedSceneLink, route, displayResultUrl, restoreTempResult, sdSize,
         refreshManagedRoute, restorePopularDraft,
         engineOnline, livePrompt, callGenerate, effectiveNegative,
         updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories,

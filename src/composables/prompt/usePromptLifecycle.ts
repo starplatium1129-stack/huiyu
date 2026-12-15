@@ -11,6 +11,7 @@ import type { Scene } from '@/stores/promptBuilderStore';
 import { kreaStyleFields, kreaStylesFromState } from '@/utils/kreaStyleSelection';
 import { readHiddenScenes, recordSceneUsage, rememberRecent } from '@/utils/sceneUX';
 import type { usePromptDeepLink } from './usePromptDeepLink';
+import { promptWorkspaceEntry } from './promptWorkspaceEntry';
 import type { PromptDraftRecovery } from './usePromptDraftRecovery';
 import type { useTempResult } from './useTempResult';
 import type { usePromptVideoBridge } from './usePromptResultActions';
@@ -126,14 +127,14 @@ interface PromptLifecycleDeps extends
     Pick<ReturnType<typeof useDirectorPopular>, 'applyPreparedModel' | 'refreshManagedRoute' | 'restorePopularDraft' | 'syncManagedRoute' | 'popularBlueprintPool' | 'blueprintCategories' | 'popularCategory'>,
     Pick<ReturnType<typeof useDirectorEngine>, 'displayResultUrl' | 'engineOnline' | 'updateAnimaPromptState'>,
     Pick<ReturnType<typeof usePromptMaterials>, 'sceneCollection' | 'sceneLimit'>,
-    Pick<ReturnType<typeof usePromptDeepLink>, 'applyDeepLink' | 'hasFailedDeepLink'>,
+    Pick<ReturnType<typeof usePromptDeepLink>, 'applyDeepLink' | 'hasFailedDeepLink' | 'isSceneLink' | 'isAppliedSceneLink' | 'confirmAppliedSceneLink'>,
     Pick<ReturnType<typeof useTempResult>, 'restoreTempResult'>,
     Pick<ReturnType<typeof usePromptVideoBridge>, 'refreshShotsPending'> {
     route: RouteLocationNormalizedLoaded;
     draftRecovery: PromptDraftRecovery;
     router: Router;
     syncAnimaCharacter: ReturnType<typeof useAnimaSession>['syncCharacter'];
-    animaSession: Pick<ReturnType<typeof useAnimaSession>, 'hadSavedSettings' | 'modelId' | 'startStatusPolling' | 'stopStatusPolling' | 'pauseStatusPolling' | 'restorePending' | 'recover'>;
+    animaSession: Pick<ReturnType<typeof useAnimaSession>, 'hadSavedSettings' | 'modelId' | 'getSettingsRevision' | 'startStatusPolling' | 'stopStatusPolling' | 'pauseStatusPolling' | 'restorePending' | 'recover'>;
     livePrompt: ReturnType<typeof useUnifiedPromptAssembly>['positivePrompt'];
     effectiveNegative: ReturnType<typeof useUnifiedPromptAssembly>['negativePrompt'];
     callGenerate: () => Promise<void>;
@@ -141,7 +142,7 @@ interface PromptLifecycleDeps extends
 }
 
 /** Installed once by the workspace owner, independent of how its view exposes panels. */
-export function usePromptLifecycle({ draftRecovery, router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd, pb, sceneCollection, applyDeepLink, hasFailedDeepLink, route, displayResultUrl, restoreTempResult, sdSize, refreshManagedRoute, restorePopularDraft, engineOnline, livePrompt, callGenerate, effectiveNegative, updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories, popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession, getRestoreOwner }: PromptLifecycleDeps): () => Promise<void> {
+export function usePromptLifecycle({ draftRecovery, router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd, pb, sceneCollection, applyDeepLink, hasFailedDeepLink, isSceneLink, isAppliedSceneLink, confirmAppliedSceneLink, route, displayResultUrl, restoreTempResult, sdSize, refreshManagedRoute, restorePopularDraft, engineOnline, livePrompt, callGenerate, effectiveNegative, updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories, popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession, getRestoreOwner }: PromptLifecycleDeps) {
     // A newer visit owns setup; KeepAlive deactivation only retains jobs already started.
     let disposed = false;
     let viewActive = true;
@@ -149,7 +150,7 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
     let initializationRequest = 0;
     let preparedTarget: { entry: string } | null = null;
     // Task-center navigation only reveals UI; consuming it must not restart setup.
-    const entryKey = () => JSON.stringify([route.path, { ...route.query, taskCenter: undefined }]);
+    const entryKey = () => promptWorkspaceEntry(route.path, route.query);
     async function applyPreparedLink() {
         const q = route.query, request = initializationRequest;
         if (route.path !== '/prompt-builder' || q.engine === 'moss' || q.engine === 'qwen' || typeof q.preparedModel !== 'string' || q === consumedPreparedQuery) return;
@@ -166,7 +167,7 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         }
         const query = { ...route.query }; delete query.preparedModel;
         const target = router.resolve({ path: route.path, query, hash: route.hash });
-        const targetEntry = JSON.stringify([target.path, { ...target.query, taskCenter: undefined }]);
+        const targetEntry = promptWorkspaceEntry(target.path, target.query);
         const prepared = { entry: targetEntry };
         preparedTarget = prepared;
         try { await router.replace(target.fullPath); }
@@ -227,6 +228,35 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         viewActive = true;
         await retryInitialization();
     });
+    async function runLinkedDrawing(query: Record<string, unknown>, current: () => boolean) {
+        const quick = query.quick === '1';
+        if (typeof query.companionDraft === 'string' || !quick && query.generate !== '1') return;
+        if (drawEngine.value === 'sd') { pb.flash('当前正在查看旧 SD 成片，请切换绘图引擎后生成'); return; }
+        await nextTick();
+        if (!current() || generationBusy.value) return;
+        if (!engineOnline.value) {
+            const model = drawEngine.value === 'anima' ? 'Anima' : 'Krea 2';
+            pb.flash(quick ? `快速出图未启动：${model} 当前未连接，提示词已保留` : `${model} 未连接，场景与词条已就位，可稍后生成`);
+        } else if (livePrompt.value) {
+            pb.flash(quick ? '正在使用当前推荐参数快速出图' : '正在按调整后的场景生成');
+            await callGenerate();
+        }
+    }
+    async function completeSceneLink(query: Record<string, unknown>, current: () => boolean, applied: boolean, editedWhileLoading = false) {
+        if (!current() || isAppliedSceneLink(query)) return;
+        const auto = query.quick === '1' || query.generate === '1';
+        const inputs = () => JSON.stringify([livePrompt.value, effectiveNegative.value, drawEngine.value, sdSize.value, animaSession.getSettingsRevision()]);
+        const originalInputs = auto ? inputs() : '';
+        const confirmed = applied && await confirmAppliedSceneLink(query, current);
+        if (!current() || !auto) return;
+        if (!confirmed || editedWhileLoading || generationBusy.value || inputs() !== originalInputs) {
+            if (!generationBusy.value && (confirmed || !isAppliedSceneLink(query))) pb.flash(applied
+                ? '未自动出图：场景尚未写稳或当前输入已改变。请核对后手动生成。'
+                : '链接场景未找到，未自动出图。当前草稿已保留。');
+            return;
+        }
+        await runLinkedDrawing(query, () => current() && inputs() === originalInputs);
+    }
     // ── Lifecycle ─────────────────────────────────────────────────────────────
     async function initializeWorkspace(restoreMode = true) {
         if (disposed || !viewActive || route.path !== '/prompt-builder') return;
@@ -271,7 +301,8 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
             if (!current()) return;
             if (generationBusy.value) { draftRecovery.initialized = true; saveWorkspaceDraft(); return; }
         }
-        const handledDeepLink = await applyDeepLink(query, current);
+        const adoptedScene = isAppliedSceneLink(query);
+        const handledDeepLink = !adoptedScene && await applyDeepLink(query, current);
         const failedDeepLink = hasFailedDeepLink(query);
         if (!current()) return;
         if (!handledDeepLink) {
@@ -305,35 +336,13 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         }
         if (!failedDeepLink) await applyPreparedLink();
         if (!current()) return;
+        const editedWhileLoading = recoveryRevision !== draftRecovery.textRevision;
         draftRecovery.initialized = true;
         saveWorkspaceDraft();
         // Failed navigation must never generate the fallback draft or apply quick settings.
-        if (failedDeepLink || typeof query.popular === 'string' && !handledDeepLink) return;
-        if (query.quick === '1' && typeof query.companionDraft !== 'string') {
-            if (drawEngine.value === 'sd') { pb.flash('当前正在查看旧 SD 成片，请切换绘图引擎后生成'); return; }
-            await nextTick();
-            if (!current()) return;
-            if (!engineOnline.value) {
-                pb.flash(`快速出图未启动：${drawEngine.value === 'anima' ? 'Anima' : 'Krea 2'} 当前未连接，提示词已保留`);
-            }
-            else if (livePrompt.value) {
-                pb.flash('正在使用当前推荐参数快速出图');
-                await callGenerate();
-            }
-        }
-        else if (query.generate === '1' && typeof query.companionDraft !== 'string') {
-            if (drawEngine.value === 'sd') { pb.flash('当前正在查看旧 SD 成片，请切换绘图引擎后生成'); return; }
-            // 样张/场景抽屉的「调整后生成」：场景与词条已在上面载入，这里直接出图
-            await nextTick();
-            if (!current()) return;
-            if (!engineOnline.value) {
-                pb.flash(`${drawEngine.value === 'anima' ? 'Anima' : 'Krea 2'} 未连接，场景与词条已就位，可稍后生成`);
-            }
-            else if (livePrompt.value) {
-                pb.flash('正在按调整后的场景生成');
-                await callGenerate();
-            }
-        }
+        if (adoptedScene || failedDeepLink || typeof query.popular === 'string' && !handledDeepLink) return;
+        if (isSceneLink(query)) await completeSceneLink(query, current, handledDeepLink, editedWhileLoading);
+        else await runLinkedDrawing(query, current);
     }
     onMounted(initializeWorkspace);
     // 离开导演台仅解除页面观察，已提交请求保留原键与冻结参数。
@@ -402,5 +411,5 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         else
             animaSession.startStatusPolling();
     });
-    return retryInitialization;
+    return { retryInitialization, completeSceneLink };
 }

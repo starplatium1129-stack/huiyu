@@ -1,5 +1,6 @@
-import type { RouteLocationNormalizedLoaded } from 'vue-router'
+import type { RouteLocationNormalizedLoaded, Router } from 'vue-router'
 import { confirmAction } from '@/composables/useConfirm'
+import { tempResultOwner } from '@/utils/tempResult'
 import type { ArtworkRecord } from '@/types/artwork'
 import { getCurrentInstance, getCurrentScope, onDeactivated, onScopeDispose, ref, watch, type Ref } from 'vue'
 import type { usePromptBuilderStore, Scene } from '@/stores/promptBuilderStore'
@@ -10,8 +11,10 @@ import { type ScenarioCharacter, scenarioCastPrompt } from '@/config/scenarios'
 import { isCompanionDrawingPath, parseCompanionDrawingDraft } from '@/utils/chatStorageSchema'
 import { defaultOutfit, findBlueprint as findPopularBlueprint, findCharacter as findPopularCharacter, findOutfit, type SceneBlueprint } from '@/utils/popularContent'
 import type { PromptDraftRecovery } from './usePromptDraftRecovery'
+import { promptWorkspaceEntry } from './promptWorkspaceEntry'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
+type SceneLinkAdoption = { receipt: string; entry: string; position: unknown }
 
 function isCharKey(value: unknown): value is CharKey {
   return value === 'nene' || value === 'natsume' || value === 'triad' || value === 'none'
@@ -20,6 +23,7 @@ function isCharKey(value: unknown): value is CharKey {
 interface PromptDeepLinkDeps {
   pb: PromptBuilderStore
   route: RouteLocationNormalizedLoaded
+  router: Router
   getSettingsRevision: () => number
   draftRecovery: PromptDraftRecovery
   generationBusy: Readonly<Ref<boolean>>
@@ -218,13 +222,16 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
   let historyRequest = 0, disposed = false
   const deepLinkError = ref(''), retryingDeepLink = ref(false)
   let failedQuery: Record<string, unknown> | null = null
-  const entryKey = () => JSON.stringify([deps.route.path, deps.route.query])
+  let sceneAdoption: SceneLinkAdoption | null = null
+  let sceneAwaitingSave: SceneLinkAdoption | null = null
+  const entryKey = () => promptWorkspaceEntry(deps.route.path, deps.route.query)
   const clearFailure = () => { deepLinkError.value = ''; failedQuery = null }
-  watch(entryKey, () => { historyRequest++; clearFailure() }, { flush: 'sync' })
+  const clearSceneAdoption = () => { sceneAdoption = null; sceneAwaitingSave = null }
+  watch(entryKey, () => { historyRequest++; clearFailure(); clearSceneAdoption() }, { flush: 'sync' })
   const hasFailedDeepLink = (query: Record<string, unknown>) => failedQuery !== null
-    && JSON.stringify(query) === JSON.stringify(failedQuery)
+    && promptWorkspaceEntry(deps.route.path, query) === promptWorkspaceEntry(deps.route.path, failedQuery)
   if (getCurrentScope()) onScopeDispose(() => { disposed = true; historyRequest += 1 })
-  if (getCurrentInstance()) onDeactivated(() => { historyRequest += 1; lastHistoryLink = ''; lastContextLink = '' })
+  if (getCurrentInstance()) onDeactivated(() => { historyRequest += 1; lastHistoryLink = ''; lastContextLink = ''; clearSceneAdoption() })
   function historyKey(q: Record<string, unknown>) {
     const mode = ['remix', 'regen', 'variant'].find(key => typeof q[key] === 'string')
     return mode ? mode + ':' + q[mode] : ''
@@ -235,9 +242,71 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
     return fields.length ? JSON.stringify(fields) : ''
   }
 
+  // Scene links adopt the initial edit once per history entry. Keep the address
+  // shareable; an explicit new visit still imports the scene from scratch.
+  const sceneReceipt = 'huiyuAppliedDrawingScene'
+  function isSceneLink(q: Record<string, unknown>) {
+    return q.scene !== undefined && !historyKey(q) && q.resume !== '1'
+      && typeof q.popular !== 'string' && typeof q.scenario !== 'string' && typeof q.companionDraft !== 'string'
+      && q.engine !== 'moss' && q.engine !== 'qwen'
+  }
+  function sceneLinkIdentity(q: Record<string, unknown>) {
+    return isSceneLink(q) && typeof q.scene === 'string' && q.scene
+      ? JSON.stringify([q.scene, q.char, q.mood, q.artists, q.quick === '1', q.generate === '1']) : ''
+  }
+  function sceneOwnerKey(q: Record<string, unknown>) {
+    const link = sceneLinkIdentity(q)
+    if (!link) return ''
+    try { return JSON.stringify([link, tempResultOwner()]) } catch { return '' }
+  }
+  function isAppliedSceneLink(q: Record<string, unknown>) {
+    const receipt = sceneOwnerKey(q)
+    const history = deps.router.options.history
+    return Boolean(receipt && history.location === deps.route.fullPath && history.state[sceneReceipt] === receipt)
+  }
+  function currentSceneEntry(adoption: SceneLinkAdoption) {
+    const history = deps.router.options.history
+    return !disposed && deps.route.path === '/prompt-builder' && history.location === deps.route.fullPath
+      && history.state.position === adoption.position && entryKey() === adoption.entry
+      && sceneOwnerKey(deps.route.query) === adoption.receipt
+  }
+  function rememberSceneEntry(adoption: SceneLinkAdoption) {
+    if (!currentSceneEntry(adoption)) return false
+    const history = deps.router.options.history
+    try {
+      history.replace(history.location, { [sceneReceipt]: adoption.receipt })
+      return history.state[sceneReceipt] === adoption.receipt
+    } catch { return false }
+  }
+  watch(() => pb.draftSaveState, saved => {
+    // A later successful save can retain the edits, but cannot start a draw
+    // originally blocked by a failed draft write.
+    if (saved !== 'saved' || !sceneAwaitingSave) return
+    const adoption = sceneAwaitingSave
+    sceneAwaitingSave = null
+    rememberSceneEntry(adoption)
+  })
+  async function confirmAppliedSceneLink(q: Record<string, unknown>, current: () => boolean) {
+    const adoption = sceneAdoption
+    if (!adoption || adoption.receipt !== sceneOwnerKey(q) || !current() || !currentSceneEntry(adoption)) return false
+    if (isAppliedSceneLink(q)) return false
+    try {
+      // Never retire the source or start its automatic draw before the editor
+      // has a durable snapshot to recover on reload.
+      await pb.persistDraft()
+    } catch {
+      if (currentSceneEntry(adoption)) sceneAwaitingSave = adoption
+      return false
+    }
+    return current() && !isAppliedSceneLink(q) && rememberSceneEntry(adoption)
+  }
+
   async function applyDeepLink(q: Record<string, unknown>, stillCurrent: () => boolean = () => true, inputsCurrent = () => true): Promise<boolean> {
     const request = ++historyRequest
-    if (disposed || !stillCurrent() || (!historyKey(q) && !contextKey(q))) return false
+    if (disposed || !stillCurrent() || isAppliedSceneLink(q) || (!historyKey(q) && !contextKey(q))) return false
+    // A missing source cannot adopt its partial character/style hints or
+    // replace an unrelated draft, whether or not the URL requested a draw.
+    if (isSceneLink(q) && !pb.scenes.some(scene => scene.id === q.scene)) return false
     const query = { ...q }, entry = entryKey()
     const isCurrent = () => !disposed && request === historyRequest && entry === entryKey() && stillCurrent()
     const linkedCharacter = typeof query.cast === 'string' && typeof query.scenario === 'string' ? query.cast : query.popular
@@ -265,6 +334,10 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
       clearFailure()
       if (result.historyApplied) lastHistoryLink = historyKey(query)
       if (result.handled && !historyKey(query)) lastContextLink = contextKey(query)
+      // Capture successful adoption here, not after optional startup reads.
+      // The user may detach or replace the scene before the editor can save.
+      const receipt = result.handled && pb.sceneId === query.scene ? sceneOwnerKey(query) : ''
+      if (receipt) sceneAdoption = { receipt, entry, position: deps.router.options.history.state.position }
       return result.handled
     } catch (error) {
       if (isCurrent()) {
@@ -295,12 +368,14 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
       const inputsCurrent = () => !edited && revision === deps.getSettingsRevision()
       if (!inputsCurrent()) { deepLinkError.value = '当前输入已改变，链接场景尚未载入。请确认当前草稿后重试。'; return }
       // applyDeepLink takes ownership of the request; keep only entry/busy checks here.
-      await applyDeepLink(query, () => entry === entryKey() && !deps.generationBusy.value, inputsCurrent)
+      const active = () => entry === entryKey() && !deps.generationBusy.value
+      if (await applyDeepLink(query, active, inputsCurrent)) await confirmAppliedSceneLink(query, active)
     } finally { stop(); retryingDeepLink.value = false }
   }
 
   /** URL 场景参数与当前选中不一致时才需要重放深链（避免覆盖用户手动编辑的状态）。 */
   function deepLinkNeeded(q: Record<string, unknown>): boolean {
+    if (isAppliedSceneLink(q)) return false
     const history = historyKey(q)
     if (history) return history !== lastHistoryLink
     lastHistoryLink = ''
@@ -325,5 +400,5 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
     return context !== lastContextLink
   }
 
-  return { applyDeepLink, deepLinkNeeded, deepLinkError, retryingDeepLink, retryDeepLink, hasFailedDeepLink }
+  return { applyDeepLink, deepLinkNeeded, deepLinkError, retryingDeepLink, retryDeepLink, hasFailedDeepLink, isSceneLink, isAppliedSceneLink, confirmAppliedSceneLink }
 }

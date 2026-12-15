@@ -26,6 +26,7 @@ import { cloneReferenceInput } from '@/utils/promptBuilderPersistence'
 import { isCustomCastOutfit } from '@/utils/promptCast'
 import { normalizeKey, tokenize } from '@/utils/promptPolicy'
 import type { usePromptSdQueue } from './usePromptSdQueue'
+import { promptWorkspaceEntry } from './promptWorkspaceEntry'
 
 const FREE_INTERROGATE_MIN_WINNING_SCORE = 0.6
 const FREE_INTERROGATE_MIN_SCORE_GAP = 0.2
@@ -123,7 +124,7 @@ export function useResultRestoreOwner(route: RouteLocationNormalizedLoaded) {
   }
   const stopRestoreRuntime = onRuntimeChange(refreshRestoreMedia)
   watch(runtimeResourceIdentity, refreshRestoreMedia, { flush: 'sync' })
-  watch(() => JSON.stringify([route.path, route.query]), renewRestoreVisit, { flush: 'sync' })
+  watch(() => promptWorkspaceEntry(route.path, route.query), renewRestoreVisit, { flush: 'sync' })
   onActivated(() => { interrogateActive = true; if (restoreVisit.signal.aborted) restoreVisit = new AbortController() })
   onDeactivated(() => { interrogateActive = false; restoreVisit.abort() })
   onScopeDispose(() => { disposed = true; restoreVisit.abort(); stopRestoreRuntime() }, true)
