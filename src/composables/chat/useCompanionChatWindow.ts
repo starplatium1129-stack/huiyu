@@ -66,6 +66,7 @@ const liveState = reactive<CompanionChatLiveState>({
   activeChar: storage.state.active,
   chatReady: false,
   textOnly: false,
+  screenTarget: null,
   chatError: '',
   ts: 0,
 })
@@ -86,7 +87,8 @@ const windowVisible = ref(true)
 const pageHidden = ref(document.hidden)
 const windowFocused = ref(document.hasFocus())
 let alive = true
-let liveInitialized = false
+let loadingDraft = true
+let draftEdited = false
 let textRelay: AbortController | null = null
 let storyRelay: AbortController | null = null
 const listRef = ref<HTMLDivElement>()
@@ -121,11 +123,13 @@ async function handleStoryAction(action: ChatStoryAction) {
 }
 const attachments = useCompanionChatAttachments({
   bridge, activeChar, inputText, busy: computed(() => sending.value || storyBusy.value || liveState.busy),
+  screenTarget: computed(() => pageHidden.value || storage.writeBlocked.value ? null : liveState.screenTarget),
   chatReady: computed(() => liveState.chatReady && !liveState.textOnly), visible: computed(() => bridge ? windowVisible.value : !pageHidden.value),
   writeBlocked: storage.writeBlocked,
   characterName: () => currentCharacter.value.name, persistDraft: text => storage.setDraft(activeChar.value, text),
   notice: listenerNotice, error: listenerError,
 })
+watch(branchId, attachments.cancelAttachments, { flush: 'sync' })
 const canSend = computed(() => Boolean(bridge && inputText.value.trim()) && !sending.value && !storyBusy.value && !liveState.busy && liveState.chatReady && !storage.writeBlocked.value && !attachments.sendingImage.value)
 
 const speechInput = useVoiceInput({ config: () => speechConfig.value, onText: onSpeechText })
@@ -159,15 +163,8 @@ const speechButtonText = computed(() => {
 
 function readLive() {
   try {
-    const previousCharacter = activeChar.value
     const snapshot = readCompanionLiveState(liveState)
-    if (!snapshot) return
-    Object.assign(liveState, snapshot)
-    if (liveInitialized && previousCharacter !== activeChar.value) {
-      draft.clear()
-      storage.setDraft(previousCharacter, inputText.value)
-      inputText.value = storage.draft(activeChar.value)
-    }
+    if (snapshot) Object.assign(liveState, snapshot)
   } catch { /* 解析失败保持现状 */ }
 }
 
@@ -203,18 +200,18 @@ watch(activeChar, cancelTextRelay, { flush: 'sync' })
 
 function onStop() {
   cancelTextRelay()
-  attachments.cancelAttachments()
+  if (attachments.capturingScreen.value) attachments.cancelCapture()
+  else attachments.cancelAttachments()
   if (bridge) void bridge.chatRelay({ command: 'stop' }).catch(() => listenerError('停止失败，请重试。'))
 }
 
 function switchCharacter(id: string) {
   if (!getCompanionCharacterConfig(id) || id === activeChar.value) return
   cancelTextRelay()
+  attachments.cancelCapture()
   if (bridge) {
     void bridge.chatRelay({ command: 'switch-character', character: id }).catch(() => listenerError('角色切换失败，请重试。'))
   } else {
-    draft.clear()
-    storage.setDraft(activeChar.value, inputText.value)
     storage.setActive(id)
     liveState.activeChar = id
   }
@@ -223,8 +220,7 @@ function switchCharacter(id: string) {
 function openFullRoom() {
   cancelTextRelay()
   attachments.cancelAttachments()
-  draft.clear()
-  storage.setDraft(activeChar.value, inputText.value)
+  saveDraftInput()
   speechHold.cancel(); speechSession.endSession()
   if (bridge) { bridge.openAtelier(`/chat?character=${encodeURIComponent(activeChar.value)}`); return }
   // 2026-08-30 UX 审计：无桥（浏览器形态）时这里原来是空操作，页面无任何
@@ -235,16 +231,16 @@ function openFullRoom() {
 function closeWindow() {
   cancelWindowDrag()
   cancelTextRelay()
-  attachments.cancelAttachments()
-  draft.clear()
-  storage.setDraft(activeChar.value, inputText.value)
+  saveDraftInput()
   speechHold.cancel(); speechSession.endSession()
   // 直接 hide 聊天窗（不触发 window.close → CloseRequested 链路），避免
   // WebView2 内容被卸载、再次打开显示空白白板。
   if (bridge?.hideChatWindow) {
-    void bridge.hideChatWindow()
+    attachments.suspendAttachments()
+    void bridge.hideChatWindow().catch(() => listenerError('收起对白失败，请重试。'))
     return
   }
+  attachments.cancelAttachments()
   // 2026-08-30 UX 审计：window.close() 只对脚本打开的窗口生效，浏览器里直接
   // 打开这个地址时它什么都不做——关窗按钮点了没反应，页面又无任何出口。
   // 有历史就后退，没有就回桌宠页。
@@ -367,6 +363,25 @@ function onWindowKeyup(event: KeyboardEvent) {
 
 /* —— 草稿回填与保存（与角色窗同键位，跨窗可接力） —— */
 const draft = createChatDraftPersistence((character, value) => storage.setDraft(character, value))
+function restoreDraftInput() {
+  inputText.value = storage.draft(activeChar.value)
+  draftEdited = false
+}
+function saveDraftInput(character = activeChar.value) {
+  draft.clear()
+  // An empty, untouched input must not replace storage before its first read.
+  if (!loadingDraft || draftEdited) storage.setDraft(character, inputText.value)
+}
+watch(inputText, () => { draftEdited = true }, { flush: 'sync' })
+watch(activeChar, (_character, previous) => {
+  saveDraftInput(previous)
+  restoreDraftInput()
+}, { flush: 'sync' })
+// Preferences arrive asynchronously. Populate the visible draft as soon as
+// they do, but never undo text the user has already typed.
+watch(() => storage.draft(activeChar.value), () => {
+  if (loadingDraft && !draftEdited) restoreDraftInput()
+}, { flush: 'post' })
 const releaseMaintenance = registerMaintenanceParticipant(() => { if (sending.value || liveState.busy) throw new Error('CHAT_BUSY') })
 function onInput() {
   draft.schedule(activeChar.value, inputText.value)
@@ -396,7 +411,10 @@ let stopVisibility: (() => void) | undefined
 function onVisibilityChange() {
   pageHidden.value = document.hidden
   windowFocused.value = document.hasFocus()
-  if (!windowVisible.value || pageHidden.value) cancelTextRelay()
+  if (!windowVisible.value || pageHidden.value) {
+    cancelTextRelay()
+    draft.flush()
+  }
   quietClock.sync()
   reconcileAutoListen()
 }
@@ -404,10 +422,9 @@ function onVisibilityChange() {
 onMounted(() => {
   quietClock.start()
   document.documentElement.classList.add('companion-mode')
-  storage.load()
   readLive()
-  inputText.value = storage.draft(activeChar.value)
-  liveInitialized = true
+  restoreDraftInput()
+  void storage.load().finally(() => { loadingDraft = false })
   window.addEventListener('focus', onVisibilityChange)
   window.addEventListener('blur', onVisibilityChange)
   speechSession.applyConfig(speechConfig.value, currentCharacter.value.name)
@@ -426,6 +443,7 @@ function onStorageChange(event: StorageEvent) {
   if (!event.key || event.key === CHAT_USER_PROFILE_KEY || event.key === CHAT_RESET_KEY) callName.value = loadChatUserProfile().callName
   if (event.key === CHAT_RESET_KEY) {
     cancelSpeechActivity(); speechSession.endSession()
+    attachments.cancelAttachments()
     draft.clear()
     inputText.value = ''
     storage.canWrite()
@@ -449,7 +467,7 @@ onUnmounted(() => {
   cancelTextRelay()
   attachments.cancelAttachments()
   quietClock.stop()
-  storage.setDraft(activeChar.value, inputText.value)
+  saveDraftInput()
   window.removeEventListener('focus', onVisibilityChange)
   window.removeEventListener('blur', onVisibilityChange)
   stopSpeechSessionWatch()
@@ -471,7 +489,6 @@ watch(activeChar, () => {
   speechHold.cancel()
   noticeText.value = ''
   speechSession.applyConfig(speechConfig.value, currentCharacter.value.name)
-  inputText.value = storage.draft(activeChar.value)
   reconcileAutoListen()
 })
 

@@ -1,4 +1,5 @@
-import { runtimeFetch } from '../platform/runtimeUrl.ts'
+import { executeCompanionTool } from '@/composables/chat/executeCompanionTool'
+import { confirmAction } from '@/composables/useConfirm'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 /**
  * 桌宠屏幕感知与多模态视觉工具集
@@ -23,29 +24,28 @@ export function getCharacterInspectionPrompt(character: string): string {
 /**
  * 抓取当前屏幕的一帧画面并转为压缩后的 DataURL (1080p 紧凑格式，防传输超限)
  */
-export async function captureScreenFrame(signal?: AbortSignal): Promise<string | null> {
-  signal?.throwIfAborted()
+export async function captureScreenFrame(origin: string, signal: AbortSignal): Promise<string | null> {
+  signal.throwIfAborted()
   if (getDesktopCapabilities()) {
-    const res = await runtimeFetch('/api/desktop-tools', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: 'capture_screen', args: {} }),
-      signal: AbortSignal.any([AbortSignal.timeout(15_000), ...(signal ? [signal] : [])]),
-    })
-    const data = await res.json()
-    if (!res.ok || !data.ok || typeof data.imageDataUrl !== 'string' || !/^data:image\/jpeg;base64,/.test(data.imageDataUrl)) {
-      throw new Error(typeof data.output === 'string' ? data.output : '没有截取到屏幕，请重试。')
+    const result = await executeCompanionTool('capture_screen', {}, signal, origin)
+    signal.throwIfAborted()
+    if (result.cancelled) return null
+    if (!result.ok) throw new Error(result.output || '没有截取到屏幕，请重试。')
+    if (!result.imageDataUrl) throw new Error('没有收到有效的屏幕图片，请重试。')
+    try {
+      const frame = await fetch(result.imageDataUrl, { signal }).then(response => response.blob())
+      return await imageForInspection(frame, signal)
+    } catch {
+      signal.throwIfAborted()
+      throw new Error('屏幕图片无法读取，请重新截图。')
     }
-    signal?.throwIfAborted()
-    const frame = await fetch(data.imageDataUrl).then(response => response.blob())
-    return imageForInspection(frame, signal)
   }
   // Browser sharing starts in the original click, before any network await.
   if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getDisplayMedia) {
     throw new Error('当前浏览器不支持分享屏幕，请使用桌面客户端或支持分享的浏览器。')
   }
   let stream: MediaStream | null = null
-  const deadline = AbortSignal.any([AbortSignal.timeout(45_000), ...(signal ? [signal] : [])])
+  const deadline = AbortSignal.any([AbortSignal.timeout(45_000), signal])
   const stopTracks = () => stream?.getTracks().forEach(track => track.stop())
   let rejectInterrupted = () => {}
   const interrupted = new Promise<never>((_, reject) => {
@@ -53,6 +53,7 @@ export async function captureScreenFrame(signal?: AbortSignal): Promise<string |
     deadline.addEventListener('abort', rejectInterrupted, { once: true })
   })
   let video: HTMLVideoElement | null = null
+  let dataUrl: string
   try {
     const acquisition = navigator.mediaDevices.getDisplayMedia({
       video: {
@@ -67,7 +68,7 @@ export async function captureScreenFrame(signal?: AbortSignal): Promise<string |
     deadline.throwIfAborted()
     deadline.addEventListener('abort', stopTracks, { once: true })
     const videoTrack = stream.getVideoTracks()[0]
-    if (!videoTrack) throw new Error('没有获取到屏幕画面。')
+    if (!videoTrack || videoTrack.readyState !== 'live') throw new Error('没有获取到屏幕画面。')
 
     video = document.createElement('video')
     video.srcObject = stream
@@ -76,21 +77,28 @@ export async function captureScreenFrame(signal?: AbortSignal): Promise<string |
     deadline.throwIfAborted()
 
     const canvas = document.createElement('canvas')
-    canvas.width = video.videoWidth || 1280
-    canvas.height = video.videoHeight || 720
+    if (videoTrack.readyState !== 'live' || videoTrack.muted || !video.videoWidth || !video.videoHeight) {
+      throw new Error('画面暂不可用，请恢复共享窗口后重试。')
+    }
+    const scale = Math.min(1, 1920 / Math.max(video.videoWidth, video.videoHeight))
+    canvas.width = Math.max(1, Math.round(video.videoWidth * scale))
+    canvas.height = Math.max(1, Math.round(video.videoHeight * scale))
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('无法读取屏幕画面，请重试。')
 
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.82)
-
-    return dataUrl
+    dataUrl = canvas.toDataURL('image/jpeg', 0.82)
   } finally {
     deadline.removeEventListener('abort', stopTracks)
     deadline.removeEventListener('abort', rejectInterrupted)
     stopTracks()
     if (video) { video.pause(); video.srcObject = null }
   }
+  // The picker authorizes local acquisition, not transmission. Release its
+  // tracks before asking the user about the destination of this single frame.
+  return await confirmAction({ title: '发送这一帧画面？',
+    message: `共享已停止。只将刚才选中的一帧发送给 ${origin} 识别，画面可能包含私人信息。`,
+    confirmLabel: '发送这一帧', cancelLabel: '不发送', timeoutMs: 60_000, signal }) ? dataUrl : null
 }
 
 /** Bound the vision payload while leaving clipboard/gallery originals intact. */

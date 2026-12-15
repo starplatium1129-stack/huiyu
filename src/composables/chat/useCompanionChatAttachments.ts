@@ -1,6 +1,6 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch, type Ref } from 'vue'
 import type { CompanionDesktopBridge } from '@/types/desktop'
-import type { CompanionChatImage } from '@/types/companion'
+import type { CompanionChatImage, CompanionScreenTarget } from '@/types/companion'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onRuntimeChange } from '@/platform/desktop/connection'
@@ -8,7 +8,7 @@ import { workspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource
 import { imageFormat, withImageMime } from '@/utils/imageMedia'
 import { imageForInspection } from '@/utils/companionVision'
 import { useCompanionClipboardImport } from '@/composables/useCompanionClipboardImport'
-import { relayChatTurn } from '@/utils/companionChatRelay'
+import { relayChatTurn, screenRelayAuthority } from '@/utils/companionChatRelay'
 
 interface SelectedImage {
   blob: Blob; name: string; previewUrl: string
@@ -123,14 +123,15 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
     }
   }
   watch(options.activeChar, cancelImageInput, { flush: 'sync' })
-  watch(options.visible, visible => { if (!visible) cancelImageInput() }, { flush: 'sync' })
   let mediaSession = imageMediaSession()
   function refreshSession() {
     const next = imageMediaSession()
     if (next === mediaSession) return
     mediaSession = next
-    // Keep the selected Blob, but never revive its upload or cached alias on reconnect.
-    stopSending()
+    // A hidden preview belongs to the previous workspace. Never carry it
+    // across a session change or revive its upload/alias on reconnect.
+    if (!options.visible.value) cancelImageInput()
+    else stopSending()
   }
   const stopRuntime = onRuntimeChange(refreshSession)
   watch(imageMediaSession, refreshSession, { flush: 'sync' })
@@ -151,6 +152,7 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
 
 export function useCompanionChatAttachments(options: {
   bridge?: CompanionDesktopBridge; activeChar: Ref<string>; inputText: Ref<string>; busy: Ref<boolean>; chatReady: Ref<boolean>
+  screenTarget: Ref<CompanionScreenTarget | null>
   visible: Ref<boolean>; characterName: () => string; persistDraft: (text: string) => void
   writeBlocked?: Ref<boolean>
   notice: (message: string) => void; error: (message: string) => void
@@ -160,6 +162,15 @@ export function useCompanionChatAttachments(options: {
   const media = useCompanionClipboardImport({
     activeChar: options.activeChar, desktopBridge: options.bridge, inputText: options.inputText,
     listenClipboard: false, importOnDrop: false,
+    screenTarget: options.screenTarget,
+    sendScreen: async (text, imageUrl, target, signal) => {
+      if (!options.bridge || options.writeBlocked?.value) throw new Error('当前对话不可写，截图未发送。')
+      try {
+        await relayChatTurn(options.bridge, text, options.activeChar.value, imageUrl, signal, {
+          imageAuthority: screenRelayAuthority(target),
+        })
+      } catch { throw new Error('角色窗未确认接收截图，请检查聊天连接后重试。') }
+    },
     busy: options.busy, chatReady: options.chatReady, currentCharacterName: options.characterName,
     isActive: () => options.visible.value, persistDraft: options.persistDraft, scrollChatToBottom: () => {},
     noteReturn: pick => options.notice(pick(0)), noteReturnPlain: options.notice, onError: options.error,
@@ -174,9 +185,20 @@ export function useCompanionChatAttachments(options: {
     busy: computed(() => options.busy.value || imagePending.value || media.capturingScreen.value),
   })
   const sendingImage = computed(() => imagePending.value || images.preparingImage.value || media.capturingScreen.value || Boolean(media.clipboardCard.value?.saving))
-  function cancelAttachments() { relayController?.abort(); relayController = null; imagePending.value = false; media.cancelCapture(); images.cancelImageInput() }
-  watch(options.visible, visible => { if (!visible) { cancelAttachments(); media.dismissClipboardCard() } })
+  function cancelAttachmentRequests() {
+    relayController?.abort(); relayController = null; imagePending.value = false
+    media.cancelCapture()
+  }
+  function cancelAttachments() { cancelAttachmentRequests(); images.cancelImageInput() }
+  function suspendAttachments() {
+    cancelAttachmentRequests()
+    // Only an unsent, local choice can survive a temporary hide. Keep the
+    // existing cancellation behavior if a send is already being prepared.
+    if (images.preparingImage.value) images.cancelImageInput()
+    media.dismissClipboardCard()
+  }
+  watch(options.visible, visible => { if (!visible) suspendAttachments() }, { flush: 'sync' })
   watch(options.activeChar, cancelAttachments, { flush: 'sync' })
   onUnmounted(cancelAttachments)
-  return { ...media, ...images, sendingImage, cancelAttachments }
+  return { ...media, ...images, sendingImage, suspendAttachments, cancelAttachments }
 }

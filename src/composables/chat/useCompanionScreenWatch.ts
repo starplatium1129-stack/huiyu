@@ -1,4 +1,4 @@
-import { computed, onScopeDispose, ref, watch } from 'vue'
+import { computed, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import { requestScreenWatchComment, type ScreenWatchConnection } from '@/api/chatApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
@@ -129,6 +129,7 @@ interface ScreenWatchOptions {
   character: () => string
   visible: () => boolean
   chatting: () => boolean
+  drafting: () => boolean
   quiet: () => boolean
   onGesture: () => void
   onComment: (line: string, aloud: boolean) => void
@@ -152,6 +153,7 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     if (state.value === 'paused') return '已暂停'
     if (inspecting.value) return '正在看画面'
     if (options.chatting()) return '等待对话空闲'
+    if (options.drafting()) return '编辑草稿中'
     if (options.quiet()) return '勿扰中'
     if (!frameAvailable.value) return '等待共享画面'
     if (audioBusy.value) return '等待声音空档'
@@ -224,6 +226,7 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     state.value = 'choosing'
     notice.value = ''
     const withAudio = listenForGaps.value && typeof AudioContext === 'function'
+    let pendingStream: MediaStream | undefined
     try {
       // Start the browser picker in the original click. A late grant after
       // cancellation owns no session and its tracks must be stopped immediately.
@@ -237,17 +240,16 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
           void audio.resume().catch(() => {})
         } catch { audio = undefined }
       }
+      // A stop can win after the picker resolves but before the await
+      // resumes. Keep ownership local until capture can release the tracks.
       void selection.then(stream => {
-        if (picking.aborted) for (const track of stream.getTracks()) track.stop()
+        if (!picking.aborted) pendingStream = stream
+        else for (const track of stream.getTracks()) track.stop()
       }, () => {})
       const stream = await abortableTask(() => selection, picking)
-      try {
-        picking.throwIfAborted()
-        capture = createScreenWatchCapture(stream, audio ?? null)
-      } catch (error) {
-        for (const track of stream.getTracks()) track.stop()
-        throw error
-      }
+      picking.throwIfAborted()
+      capture = createScreenWatchCapture(stream, audio ?? null)
+      pendingStream = undefined
       capture.track.addEventListener('ended', () => {
         if (owner === current) release('屏幕共享已结束。')
       }, { once: true, signal: current.signal })
@@ -261,6 +263,7 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
       startAudioMeter()
       schedule()
     } catch (error) {
+      for (const track of pendingStream?.getTracks() ?? []) track.stop()
       if (owner !== current) return
       const message = error instanceof DOMException && error.name === 'NotAllowedError' ? '屏幕共享已取消或未获允许。'
         : picking.reason instanceof DOMException && picking.reason.name === 'TimeoutError' ? '等待选择画面超时。'
@@ -305,7 +308,8 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     if (!current || !source || state.value !== 'watching' || request) return
     let active: AbortController | undefined
     try {
-      if (options.chatting()) return
+      if (source.track.readyState !== 'live') { release('屏幕共享已结束。'); return }
+      if (options.chatting() || !manual && options.drafting()) return
       const now = performance.now()
       trackAudio()
       const frame = source.sample()
@@ -334,7 +338,7 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
       notice.value = ''
       const signal = AbortSignal.any([active.signal, current.signal, AbortSignal.timeout(25_000)])
       const line = await requestScreenWatchComment({ connection, character, frame: jpeg, manual, previous: comment.value, signal })
-      if (signal.aborted || owner !== current || state.value !== 'watching' || options.chatting() || (!manual && options.quiet())) return
+      if (signal.aborted || owner !== current || state.value !== 'watching' || options.chatting() || (!manual && (options.quiet() || options.drafting()))) return
       if (!line) {
         if (manual) notice.value = '这次没有收到可展示的短评。'
         return
@@ -367,14 +371,15 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     void sample(true)
   }
 
-  watch([options.connection, options.character, runtimeResourceIdentity], () => {
+  function stopForChange() {
     if (owner) release('角色或视觉连接已变化，请重新选择共享画面。')
-  }, { flush: 'sync' })
+  }
+  watch([options.connection, options.character, runtimeResourceIdentity], stopForChange, { flush: 'sync' })
   watch(options.visible, visible => {
     if (!visible && owner) release('桌宠已隐藏，屏幕共享已结束。')
   }, { flush: 'sync' })
-  watch(options.chatting, busy => {
-    if (!busy || !owner) return
+  watch([options.chatting, options.drafting], ([busy, drafting]) => {
+    if (!owner || !busy && (!drafting || manualRequest)) return
     unanswered = 0
     request?.abort()
     if (state.value === 'watching') options.onInterrupt()
@@ -385,8 +390,9 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     options.onInterrupt()
   }, { flush: 'sync' })
   const unregister = registerMaintenanceParticipant(() => release())
+  onDeactivated(() => release())
   onScopeDispose(() => { unregister(); release() })
 
   return { state, pace, listenForGaps, audioAvailable, comment, notice, supported, origin, canInspect, status, inspecting,
-    start, pause, resume, inspectNow, stop: () => release() }
+    start, pause, resume, inspectNow, stopForChange, stop: () => release() }
 }

@@ -82,6 +82,7 @@ export function useCompanionToolPermissions() {
 export interface CompanionToolResult {
   ok: boolean
   output: string
+  cancelled?: boolean
   imageDataUrl?: string
   image?: CompanionChatImage
   images?: CompanionChatImage[]
@@ -89,16 +90,21 @@ export interface CompanionToolResult {
 }
 
 export async function executeCompanionTool(name: string, args: Record<string, unknown>, signal?: AbortSignal, screenDestination?: string): Promise<CompanionToolResult> {
-  if (name !== 'search_web' && !companionToolAllowed(name, await loadCompanionToolPermissions(signal))) throw new Error('此项房间工具权限已关闭。')
+  if (name !== 'search_web' && !companionToolAllowed(name, await loadCompanionToolPermissions(signal))) {
+    if (name === 'capture_screen') throw new Error('请到角色房间的「聊天设置 → 更多选项」，开启「房间工具」和「屏幕截图」。仍需逐次确认。')
+    throw new Error('此项房间工具权限已关闭。')
+  }
   let screenAuthorized = false
   if (name === 'capture_screen') {
     if (!screenDestination) throw new Error('无法确认截图将发送到哪个 API，已停止截图。')
-    screenAuthorized = await confirmAction({ title: '允许本次截图并发送？', message: `将截取当前屏幕，并把截图发送给 ${screenDestination}。可能包含屏幕上的私人内容；授权仅适用于本次调用。`,
-      confirmLabel: '截图并发送', cancelLabel: '拒绝', danger: false, signal })
-    if (!screenAuthorized) return { ok: false, output: '用户拒绝本次截图与外发；不要重复请求。' }
+    screenAuthorized = await confirmAction({ title: '允许看屏？', message: `发送给 ${screenDestination}\n仅截一次主屏幕，先遮住私人内容。`,
+      confirmLabel: '截图并发送', cancelLabel: '拒绝', timeoutMs: 60_000, signal })
+    if (!screenAuthorized) return { ok: false, cancelled: true, output: '用户拒绝本次截图与外发；不要重复请求。' }
     if (!companionToolAllowed(name, await loadCompanionToolPermissions(signal))) throw new Error('屏幕截图权限已关闭。')
   }
   signal?.throwIfAborted()
+  // Bound the native operation separately from the time spent deciding.
+  if (screenAuthorized) signal = AbortSignal.any([AbortSignal.timeout(15_000), ...(signal ? [signal] : [])])
   const response = await runtimeFetch(name === 'search_web' ? '/api/chat/search' : '/api/desktop-tools', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, signal,
     body: JSON.stringify({ name, args, ...(screenAuthorized ? { screenAuthorized: true } : {}) }),

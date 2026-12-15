@@ -104,9 +104,12 @@
         <button class="companion-dialogue-microphone" type="button" aria-label="添加图片" :disabled="attachments.preparingImage.value"
           @click="attachments.pickImage"><ArchiveIcon name="image" /></button>
       </StudioTooltip>
-      <StudioTooltip v-if="bridge && !liveState.textOnly" anchor :content="!liveState.chatReady ? '请先连接聊天模型' : replyPending || attachments.sendingImage.value ? '请等待当前回复或图片发送完成' : '让角色看当前屏幕（需支持图片的聊天模型）'">
-        <button class="companion-dialogue-microphone" type="button" aria-label="看屏幕"
-          :disabled="!liveState.chatReady || replyPending || attachments.sendingImage.value" @click="attachments.onCaptureAndInspectScreen"><ArchiveIcon name="eye" /></button>
+      <StudioTooltip v-if="bridge && !liveState.textOnly" anchor :content="!liveState.chatReady ? '请先连接聊天模型' : attachments.capturingScreen.value ? '可按停止取消看屏' : replyPending || attachments.sendingImage.value ? '请等待当前回复或图片发送完成' : '确认后截取一次主屏幕，交给当前模型识别'">
+        <button class="companion-dialogue-microphone companion-dialogue-screen" type="button" aria-label="看屏幕"
+          :aria-busy="attachments.capturingScreen.value" :disabled="!liveState.chatReady || replyPending || attachments.sendingImage.value"
+          @click="attachments.onCaptureAndInspectScreen">
+          <ArchiveIcon name="eye" />{{ attachments.capturingScreen.value ? '看屏中…' : '看屏幕' }}
+        </button>
       </StudioTooltip>
       <StudioTooltip v-if="speechReady" anchor :content="speechError || (replyPending ? '请等待当前回复完成' : speechSettingsOpen ? '关闭对白设置后可按住说话' : speechButtonText)">
         <button class="companion-dialogue-microphone" type="button" :data-state="speechState"
@@ -121,8 +124,8 @@
         :placeholder="`对${currentCharacter.name}说…`"
         @input="onInput" @keydown.enter.exact="submitChatOnEnter($event, sendChat)"></textarea>
       <template #commit>
-        <StudioTooltip anchor :content="interruptible ? '停止回复或语音' : !bridge ? '请在桌面客户端中发送消息' : !liveState.chatReady ? '请先连接聊天模型' : selectedImage && liveState.textOnly ? '当前模型支持文字聊天，移除图片即可发文字' : selectedImage ? '发送图片' : !inputText.trim() ? '先写一条消息' : '发送 · Enter（Shift+Enter 换行）'">
-          <button id="dialogue-chat-submit" class="companion-dialogue-send" type="button" :aria-label="interruptible ? '停止回复或语音' : selectedImage ? '发送图片' : '发送消息'"
+        <StudioTooltip anchor :content="attachments.capturingScreen.value ? '取消看屏' : interruptible ? '停止回复或语音' : !bridge ? '请在桌面客户端中发送消息' : !liveState.chatReady ? '请先连接聊天模型' : selectedImage && liveState.textOnly ? '当前模型支持文字聊天，移除图片即可发文字' : selectedImage ? '发送图片' : !inputText.trim() ? '先写一条消息' : '发送 · Enter（Shift+Enter 换行）'">
+          <button id="dialogue-chat-submit" class="companion-dialogue-send" type="button" :aria-label="attachments.capturingScreen.value ? '取消看屏' : interruptible ? '停止回复或语音' : selectedImage ? '发送图片' : '发送消息'"
             :data-interrupt="interruptible || undefined" :disabled="!interruptible && (selectedImage ? !attachments.canSendImage.value : !canSend)"
             @click="handleSubmitClick($event)">
             <ArchiveIcon class="dialogue-send-icon" name="send" /><ArchiveIcon class="dialogue-stop-icon" name="stop" />

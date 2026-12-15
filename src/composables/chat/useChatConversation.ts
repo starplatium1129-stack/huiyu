@@ -240,8 +240,10 @@ export function useChatConversation(options: ChatConversationOptions) {
   async function runTurn(request: NonNullable<typeof requestEffect>, turn: ChatTurn, imageUrl?: string, sendOptions: CompanionChatSendOptions = {}) {
     options.onError('')
     const connection = captureConnection(), text = turn.text, turnMid = turn.assistant.mid
+    const screen = sendOptions.screen
     const fallbackState: TurnFallbackState = {
-      activeConnection: connection,
+      // A one-shot screen request cannot grant tool access or web search.
+      activeConnection: screen ? { ...connection, tools: false, webSearch: false } : connection,
       activeFallbackLabel: '',
       fallbackCandidates: null,
       fallbackIndex: 0,
@@ -276,6 +278,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         if (!controller.signal.aborted) throw new DOMException('Chat turn superseded', 'AbortError')
       }
       controller.signal.throwIfAborted()
+      if (screen && !screen.current()) throw new Error('角色或视觉连接已改变，请重新确认看屏。')
     }
     const enter = (type: 'stream' | 'tool') => { checkCurrent(); dispatch({ type, ticket }) }
     const report = (message: string) => { watchdog.touch(); if (canPresent()) options.onToolActivity?.(message) }
@@ -318,7 +321,7 @@ export function useChatConversation(options: ChatConversationOptions) {
     try {
       checkCurrent()
       options.voice.startTurn(voiceTurn)
-      sourceImage = turn.restricted ? undefined : captureCompanionImageSource(
+      sourceImage = turn.restricted || screen ? undefined : captureCompanionImageSource(
         sendOptions.image || turn.messages.findLast(message => message.images?.length)?.images?.[0],
         sendOptions.imageAuthority, controller)
       toolContext.readImage = sourceImage?.read
@@ -386,7 +389,7 @@ export function useChatConversation(options: ChatConversationOptions) {
           await waitLocalSetupOperation(result, { signal: controller.signal, onMessage: report })
         }
       }
-      const toolsAvailable = !turn.restricted && supportsRoomTools(connection.provider) && isLocalStudioHost()
+      const toolsAvailable = !screen && !turn.restricted && supportsRoomTools(connection.provider) && isLocalStudioHost()
       const toolsEnabled = toolsAvailable && connection.tools
       const searchEnabled = toolsAvailable && connection.webSearch
       const museDrawing = !turn.restricted && connection.provider === 'muse' && connection.tools
@@ -406,6 +409,12 @@ export function useChatConversation(options: ChatConversationOptions) {
           ],
         })
       }
+      if (screen?.native) {
+        // The dialogue may have refreshed a new grant before this writer.
+        // Recheck the grant here; checkCurrent pins the recipient separately.
+        const policy = await loadCompanionToolPermissions(controller.signal)
+        if (!companionToolAllowed('capture_screen', policy)) throw new Error('屏幕截图权限已关闭，截图未发送。')
+      }
       while (true) {
         checkCurrent()
         if (usedTools.size) {
@@ -422,12 +431,14 @@ export function useChatConversation(options: ChatConversationOptions) {
         try {
           roundResult = await streamChatAttempt({
             turn, imageUrls, hostMode, useVision, toolsEnabled, museDrawing, japaneseVoice,
-            toolResultOrigin: usedTools.size ? toolOrigin : undefined,
+            toolResultOrigin: screen?.origin ?? (usedTools.size ? toolOrigin : undefined),
             roundMessages, activeConnection: fallbackState.activeConnection, activeFallbackLabel: fallbackState.activeFallbackLabel,
             memories, options, attemptSignal: attemptController.signal, watchdog, tracker, speechState, toolCalls, roundTextStart,
             buildChatRequestBody, applyModelWriteback, checkCurrent, canPresent, canKeepPartial, onStreaming: () => enter('stream'),
           })
         } catch (attemptError) {
+          // Consent names a single recipient: never forward this frame to a backup model.
+          if (screen) throw attemptError
           const nextCandidate = await resolveChatFallback({
             attemptError,
             userAborted: controller.signal.aborted,

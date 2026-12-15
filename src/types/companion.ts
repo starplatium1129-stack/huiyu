@@ -13,11 +13,21 @@ export interface CompanionChatImage {
   artworkId?: string
 }
 
-export interface CompanionChatSendOptions {
+export interface CompanionScreenTarget {
+  origin: string
+  revision: string
+}
+
+export interface CompanionChatRelayOptions {
   image?: CompanionChatImage
   /** Current relay admission only; never persisted with message references. */
   imageAuthority?: string
   action?: 'generate-from-image'
+}
+
+export interface CompanionChatSendOptions extends CompanionChatRelayOptions {
+  /** Writer-local only: never put this callback onto the desktop bridge. */
+  screen?: { origin: string; native: boolean; current: () => boolean }
 }
 
 export type ChatStoryAction =
@@ -26,7 +36,7 @@ export type ChatStoryAction =
   | { kind: 'select-variant'; messageId: string; variantId: string }
   | { kind: 'switch-branch'; branchId: string }
 
-export interface CompanionChatCommand extends CompanionChatSendOptions {
+export interface CompanionChatCommand extends CompanionChatRelayOptions {
   command: 'send' | 'stop' | 'switch-character' | 'story-action'
   text?: string
   imageUrl?: string
