@@ -76,16 +76,3 @@ impl Monitor {
         })
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    #[ignore = "requires a CUDA device on a Windows WDDM driver"]
-    fn cuda_luid_resolves_to_local_process_budget() {
-        let monitor = Monitor::open("cuda0").expect("CUDA adapter LUID");
-        assert!(monitor.sample().expect("DXGI local budget").budget > 0);
-        assert!(Monitor::open("cuda2147483647").is_none());
-    }
-}

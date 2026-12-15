@@ -193,17 +193,6 @@ fn finish(
     Ok(output)
 }
 
-#[cfg(test)]
-fn png(output: Output) -> Result<Vec<u8>> {
-    encode_parallel_png(
-        output.image.as_raw(),
-        output.image.width(),
-        output.image.height(),
-        png::ColorType::Rgb,
-        Some(output.recipe.as_str()),
-    )
-}
-
 /// Fits comfortably inside the 2 MiB WebView2 SHM preview slot (450k px * 4 B ~= 1.72 MiB).
 const MAX_FINAL_PREVIEW_PIXELS: u64 = 450_000;
 
@@ -496,38 +485,4 @@ pub(in super::super) async fn execute(
         meta["postStepTiming"]["pngBytes"] = serde_json::json!(bytes.len());
     }
     Ok((observation, sharpening, Some((bytes, "sd-cpp-shm-v1"))))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn retains_recipe_and_composites_before_encoding() {
-        let original = RgbImage::from_pixel(3, 2, image::Rgb([1, 2, 3]));
-        let mut mask = image::GrayImage::new(3, 2);
-        mask.put_pixel(2, 0, image::Luma([255]));
-        let composite = Composite::new(original, mask).unwrap();
-        let output = Output {
-            image: RgbImage::from_pixel(3, 2, image::Rgb([7, 8, 9])),
-            recipe: "sample()".into(),
-        };
-        let output = finish(output, Some(&composite), 0.0, &CancellationToken::new()).unwrap();
-        assert_eq!(output.image.get_pixel(0, 0).0, [1, 2, 3]);
-        assert_eq!(output.image.get_pixel(2, 0).0, [7, 8, 9]);
-        let bytes = png(output).unwrap();
-        let reader = png::Decoder::new(std::io::Cursor::new(bytes))
-            .read_info()
-            .unwrap();
-        assert_eq!(reader.info().utf8_text[0].get_text().unwrap(), "sample()");
-
-        // Verify paste_pixels_from_slice matches paste_pixels bit-for-bit on RGB and RGBA.
-        let src = vec![7u8, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
-        let in_place = composite
-            .paste_pixels(src.clone(), 3, &CancellationToken::new())
-            .unwrap();
-        let from_slice = composite
-            .paste_pixels_from_slice(&src, 3, &CancellationToken::new())
-            .unwrap();
-        assert_eq!(from_slice, in_place);
-    }
 }

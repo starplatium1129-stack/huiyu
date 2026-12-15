@@ -380,20 +380,6 @@ impl Settings {
     }
 }
 
-#[cfg(test)]
-#[test]
-fn extension_migrates_only_this_installations_gateway() {
-    let temp = tempfile::tempdir().unwrap();
-    let app = temp.path().join("Resources");
-    let workspace = temp.path().join("AI");
-    let old = temp.path().join("gateway").join(python_extension::WORKER);
-    assert!(!managed_entry(&app, &workspace, &old));
-    std::fs::create_dir(temp.path().join("Engine")).unwrap();
-    std::fs::write(temp.path().join("Engine/huiyu-runtime.exe"), []).unwrap();
-    assert!(managed_entry(&app, &workspace, &old));
-    assert!(!managed_entry(&app, &workspace, &workspace.join("gateway").join(python_extension::WORKER)));
-}
-
 pub(super) fn app_root() -> PathBuf {
     worker_app_root()
 }

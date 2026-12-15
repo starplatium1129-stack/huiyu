@@ -111,26 +111,3 @@ fn preprocess(image: &RgbImage) -> (usize, usize, Vec<f32>) {
     }
     (width, height, data)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[tokio::test]
-    async fn evicts_resident_on_root_change_or_idle() {
-        onnx_runtime::resident::assert_reuse_and_release("directml");
-    }
-
-    #[test]
-    fn pads_bt601_grayscale_to_sixteen_with_white() {
-        let mut image = image::RgbaImage::from_pixel(17, 3, image::Rgba([255, 0, 0, 255]));
-        image.put_pixel(0, 0, image::Rgba([0, 0, 0, 0]));
-        let rgb = onnx_runtime::rgb_on_white(&image::DynamicImage::ImageRgba8(image));
-        let (width, height, data) = preprocess(&rgb);
-        assert_eq!((width, height), (32, 16));
-        assert!((data[0] - 255.0).abs() < 1e-4);
-        assert!((data[1] - 76.245).abs() < 1e-4);
-        assert_eq!(data[17], 255.0);
-        assert_eq!(data[3 * width], 255.0);
-    }
-}

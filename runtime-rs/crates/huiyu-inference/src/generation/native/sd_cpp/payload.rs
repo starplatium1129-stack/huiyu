@@ -28,8 +28,6 @@ use std::{
 use tokio_util::sync::CancellationToken;
 
 pub(super) use video::{execute_video, graph_budget, h3_turbo_prompt, wan_tile_pixels};
-#[cfg(test)]
-pub(super) use video::{h3_video_payload, lightx2v_sigmas};
 
 pub(super) const MOSS_CORRUPTED_OUTPUT_CODE: &str = "MOSS_CORRUPTED_OUTPUT";
 

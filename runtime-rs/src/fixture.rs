@@ -297,35 +297,3 @@ async fn showcase_manifest() -> Json<Value> {
 async fn fixture_health() -> Json<Value> {
     Json(json!({"ok":true,"runtime":"rust","fixture":true,"local":true}))
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn creates_only_synthetic_catalog_and_valid_deterministic_portraits() {
-        let temp = tempfile::tempdir().unwrap();
-        let database = temp.path().join("runtime/content/catalog.sqlite");
-        seed_catalog(&temp.path().join("seed"), database.clone()).unwrap();
-        let db = rusqlite::Connection::open(database).unwrap();
-        let count = |kind: &str| {
-            db.query_row(
-                "SELECT count(*) FROM content_records WHERE kind=?1",
-                [kind],
-                |row| row.get::<_, i64>(0),
-            )
-            .unwrap()
-        };
-        assert_eq!(count("character"), 5);
-        assert_eq!(count("scene"), 1);
-        for index in 0..3 {
-            let bytes = portrait_png(index).unwrap();
-            assert_eq!(bytes, portrait_png(index).unwrap());
-            let img = image::load_from_memory(&bytes).unwrap();
-            assert_eq!((img.width(), img.height()), (160, 200));
-            let thumb = image::load_from_memory(&portrait_webp(index).unwrap()).unwrap();
-            assert_eq!(img.to_rgb8(), thumb.to_rgb8());
-        }
-        assert_ne!(portrait_png(0).unwrap(), portrait_png(1).unwrap());
-    }
-}

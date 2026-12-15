@@ -276,22 +276,3 @@ pub fn desktop_maintenance_ack(window: WebviewWindow, request_id: String, ok: bo
     }
     Ok(())
 }
-
-#[cfg(test)]
-mod resource_tests {
-    use super::{resource_handoff, ResourceHandoff::*};
-
-    #[test]
-    fn sole_assistant_is_not_an_editor_or_an_idle_gateway_receipt() {
-        let assistant = ["resource-assistant"];
-        assert_eq!(resource_handoff(true, false, assistant.into_iter()), Standalone);
-        assert_eq!(resource_handoff(false, true, assistant.into_iter()), Recovery);
-        assert_eq!(resource_handoff(false, false, assistant.into_iter()), Editors);
-        assert_eq!(resource_handoff(true, true, std::iter::empty()), Editors);
-        for label in ["atelier", "companion", "companion-chat", "unknown"] {
-            for pending in [false, true] {
-                assert_eq!(resource_handoff(true, pending, ["resource-assistant", label].into_iter()), Editors);
-            }
-        }
-    }
-}

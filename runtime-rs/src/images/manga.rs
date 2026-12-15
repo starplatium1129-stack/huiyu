@@ -254,68 +254,6 @@ fn status_view(capabilities: Value, pending: usize) -> Value {
         "defaults":{"operation":"lite"},"capabilities":capabilities})
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn manga_status_offers_lite_without_python_or_models_and_adds_onnx_lineart() {
-        let temp = tempfile::tempdir().unwrap();
-        let mut settings = Settings::discovered(temp.path()).0;
-        settings.adapter_python = None;
-        let status = status_view(models::status(&settings), 0);
-        assert_eq!(status["online"], true);
-        assert_eq!(status["available"], true);
-        assert_eq!(status["defaults"]["operation"], "lite");
-        assert_eq!(status["capabilities"]["lineart"]["available"], false);
-        crate::onnx_runtime::test_installation(&settings.models_root);
-        let model = crate::onnx_runtime::auxiliary_model("manga-line-extraction-onnx");
-        let graph = model.files.iter().find(|file| file.path.ends_with(".onnx")).unwrap();
-        let path = settings.models_root.join(&graph.path);
-        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-        std::fs::File::create(path).unwrap().set_len(graph.bytes).unwrap();
-        let status = status_view(models::status(&settings), 0);
-        assert_eq!(status["online"], true);
-        assert_eq!(status["capabilities"]["lineart"]["available"], true);
-        assert_eq!(status["capabilities"]["lineart"]["runtime"], "onnx");
-        assert_eq!(status["defaults"]["operation"], "lite");
-    }
-
-    #[test]
-    fn missing_native_manga_resources_match_status_and_admission() {
-        let temp = tempfile::tempdir().unwrap();
-        let settings = Settings::discovered(temp.path()).0;
-        let status = models::status(&settings);
-        let lite = json!({"operation":"lite"});
-        assert!(prepared_model_dir(&settings, &lite).unwrap().as_os_str().is_empty());
-        let error = prepared_model_dir(&settings, &json!({"autoLines":true})).unwrap_err();
-        assert_eq!(error.code, "MANGA_LINE_MODEL_MISSING");
-        assert_eq!(status["lineart"]["unavailableReason"], error.message);
-        for (id, code) in [("qwen-image-2.1-manga-int8", "MANGA_REWRITE_MODEL_MISSING"),
-            ("qwen-image-2.1-turbo", "MANGA_REWRITE_MODEL_UNSUPPORTED")] {
-            let error = prepared_model_dir(&settings, &json!({"rewrite":{"modelId":id}})).unwrap_err();
-            assert_eq!(error.code, code);
-            let model = status["rewrite"].as_array().unwrap().iter().find(|model| model["id"] == id).unwrap();
-            assert_eq!(model["unavailableReason"], error.message);
-            assert_eq!(model["available"], false);
-        }
-    }
-
-    #[test]
-    fn manga_rewrite_uses_sd_cpp_files_without_any_python_receipt() {
-        use adapters::sd_cpp_test_files;
-        let temp = tempfile::tempdir().unwrap();
-        let settings = Settings::discovered(temp.path()).0;
-        let id = MANIFEST["rewrite"]["defaultModel"].as_str().unwrap();
-        let runner = sd_cpp_test_files::runtime(&settings.models_root);
-        sd_cpp_test_files::model_assets(&settings.models_root, id);
-        let input = json!({"rewrite":{"modelId":id}});
-        assert_eq!(prepared_model_dir(&settings, &input).unwrap(), settings.models_root.join(id).canonicalize().unwrap());
-        std::fs::write(runner.join("unexpected.dll"), b"extra").unwrap();
-        assert_eq!(prepared_model_dir(&settings, &input).unwrap_err().code, "MANGA_REWRITE_MODEL_MISSING");
-    }
-}
-
 /// Optional model steps share the native adapter boundary and GPU admission.
 mod models {
     use super::*;

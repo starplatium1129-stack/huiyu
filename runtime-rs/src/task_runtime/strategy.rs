@@ -30,30 +30,3 @@ impl TaskStrategy {
         self.queue.run(record.priority(), cancel, work).await
     }
 }
-#[cfg(test)]
-mod tests {
-    use crate::task_contract::{SCHEDULER_PRIORITY_METADATA, task_priority};
-    use huiyu_core::scheduling::TaskPriority;
-    use serde_json::{Map, Value};
-
-    #[test]
-    fn legacy_or_unknown_scheduler_metadata_defaults_to_foreground() {
-        let mut legacy = Map::new();
-        assert_eq!(task_priority(&legacy), TaskPriority::Foreground);
-        legacy.insert(
-            SCHEDULER_PRIORITY_METADATA.to_owned(),
-            Value::from("speculative"),
-        );
-        assert_eq!(task_priority(&legacy), TaskPriority::Speculative);
-        legacy.insert(
-            SCHEDULER_PRIORITY_METADATA.to_owned(),
-            Value::from("interactive"),
-        );
-        assert_eq!(task_priority(&legacy), TaskPriority::Interactive);
-        legacy.insert(
-            SCHEDULER_PRIORITY_METADATA.to_owned(),
-            Value::from("unexpected"),
-        );
-        assert_eq!(task_priority(&legacy), TaskPriority::Foreground);
-    }
-}

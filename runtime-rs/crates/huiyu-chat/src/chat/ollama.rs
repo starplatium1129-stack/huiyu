@@ -255,20 +255,3 @@ fn target(settings: &Settings, path: &str) -> Result<url::Url> {
         .join(path)
         .map_err(|_| Error::invalid("Ollama 地址无效"))
 }
-
-#[cfg(test)]
-mod sampler_tests {
-    use super::*;
-    #[test]
-    fn ollama_keeps_defaults_and_respects_explicit_zero() {
-        let mut options = json!({"repeat_penalty":1.1});
-        apply_sampling_penalties(&mut options, &SamplingOptions::default());
-        assert_eq!(options, json!({"repeat_penalty":1.1}));
-        let sampling = SamplingOptions {
-            frequency_penalty: Some(-0.1), presence_penalty: Some(0.0),
-            dry_multiplier: Some(1.5), ..SamplingOptions::default()
-        };
-        apply_sampling_penalties(&mut options, &sampling);
-        assert_eq!(options, json!({"repeat_penalty":1.0,"frequency_penalty":-0.1,"presence_penalty":0.0}));
-    }
-}

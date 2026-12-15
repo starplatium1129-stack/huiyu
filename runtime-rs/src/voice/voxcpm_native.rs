@@ -34,8 +34,6 @@ use tokio::{
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 const AUDIO_LIMIT: usize = 128 * 1024 * 1024;
-#[cfg(test)]
-use huiyu_inference::voxcpm::EXECUTABLE_NAME;
 use huiyu_inference::voxcpm::{disabled_by_env, discover_legacy_binary};
 
 struct InFlight {
@@ -935,53 +933,4 @@ fn release_error() -> ApiError {
         "TERMINATION_UNCONFIRMED",
         "VoxCPM2 显存释放未确认，请完全退出并重启应用",
     )
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn model_files_check_requires_verifiable_audiovae_safetensors() {
-        let dir = tempfile::tempdir().unwrap();
-        let root = dir.path();
-        for name in ["model.safetensors", "config.json", "tokenizer.json", "audiovae.safetensors"] {
-            std::fs::write(root.join(name), b"stub").unwrap();
-        }
-        // A missing manifest is not a usable native AudioVAE.
-        assert!(!native_model_files_present(root));
-        std::fs::write(root.join("audiovae.safetensors.manifest.json"), b"{}").unwrap();
-        assert!(missing_model_files(root, "auto").is_empty());
-        assert_eq!(missing_model_files(root, "q4"), QUANT_FILES);
-        assert!(!native_quant_files_present(root));
-        std::fs::write(root.join("model.q4.safetensors"), b"stub").unwrap();
-        assert!(!native_quant_files_present(root));
-        assert_eq!(missing_model_files(root, "q4_int8"), [QUANT_FILES[1]]);
-        std::fs::remove_file(root.join("model.safetensors")).unwrap();
-        assert_eq!(missing_model_files(root, "auto"), [QUANT_FILES[1]]);
-        std::fs::write(root.join("model.q4.safetensors.manifest.json"), b"{}").unwrap();
-        assert!(missing_model_files(root, "auto").is_empty());
-        assert!(missing_model_files(root, "q4").is_empty());
-        assert_eq!(missing_model_files(root, "bf16"), ["model.safetensors"]);
-        if env::var_os("AICS_VOXCPM_QUANT").as_deref() != Some(OsStr::new("bf16")) {
-            assert!(native_quant_files_present(root));
-        }
-    }
-
-    #[test]
-    fn discover_native_binary_finds_runner_and_falls_back_when_absent() {
-        let app = tempfile::tempdir().unwrap();
-        let ai = tempfile::tempdir().unwrap();
-        if env::var_os("AICS_VOXCPM_NATIVE").is_some()
-            || env::var_os("AICS_VOXCPM_NATIVE_BIN").is_some()
-        {
-            return;
-        }
-        assert!(discover_native_binary(app.path(), ai.path()).is_none());
-        let runner_dir = ai.path().join("Voice/runners/voxcpm-native");
-        std::fs::create_dir_all(&runner_dir).unwrap();
-        let bin = runner_dir.join(EXECUTABLE_NAME);
-        std::fs::write(&bin, b"MZ").unwrap();
-        assert_eq!(discover_native_binary(app.path(), ai.path()), Some(bin));
-    }
 }

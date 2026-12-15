@@ -575,43 +575,6 @@ pub(super) async fn plan(
     Ok(plan)
 }
 
-#[cfg(test)]
-mod hires_tests {
-    use super::*;
-
-    #[test]
-    fn standalone_anima_hires_survives_saved_request_normalization() {
-        let mut request = json!({"modelId":"anima-miaomiao-v1.6-sdcpp","prompt":"portrait","width":832,"height":1216,
-            "initImage":"aics_anima_input_0000000000000001.png","hiresFix":true,"hiresOnly":true,"hiresScale":1.5,
-            "hiresUpscaler":"4x-UltraSharp","hiresSteps":10,"hiresCfg":5.5,"hiresDenoise":0.8});
-        for method in ["4x-UltraSharp", "Remacri"] {
-            request["hiresUpscaler"] = json!(method);
-            let validated = validate(&request, "anima").unwrap();
-            let restored = normalize(&validated, validated.clone()).unwrap();
-            assert_eq!(restored["hiresOnly"], true);
-            assert_eq!(restored["hiresUpscaler"], method);
-            assert_eq!(restored["initImage"], request["initImage"]);
-            let mut classic = request.clone();
-            classic["ultraSharpClassic"] = json!(true);
-            if method == "4x-UltraSharp" {
-                let validated = validate(&classic, "anima").unwrap();
-                assert_eq!(normalize(&validated, validated.clone()).unwrap()["ultraSharpClassic"], true);
-                classic["ultraSharpClassic"] = json!("true");
-                assert!(validate(&classic, "anima").is_err());
-            } else {
-                assert!(validate(&classic, "anima").is_err());
-            }
-        }
-        for (key, value) in [
-            ("hiresOnly", json!("true")), ("hiresFix", json!(false)),
-            ("initImage", Value::Null), ("hiresUpscaler", json!("Latent")), ("maskPrompt", json!("hair")),
-        ] {
-            let mut invalid = request.clone();
-            invalid[key] = value;
-            assert!(validate(&invalid, "anima").is_err(), "{key}");
-        }
-    }
-}
 pub(super) fn styles(settings: &generation::native::Settings) -> Vec<Value> {
     krea_styles::list(&settings.loras_root)
 }

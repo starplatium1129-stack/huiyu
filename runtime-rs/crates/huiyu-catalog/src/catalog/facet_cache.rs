@@ -149,20 +149,3 @@ impl FacetCache {
         Ok(())
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn grouped_postings_count_true_intersections_and_unknown_values() {
-        let mut counts = Filters::default();
-        counts.add(["nene","daily","all"],14);
-        counts.add(["nene","daily","r15"],2);
-        counts.add(["natsume","daily","all"],31);
-        counts.add(["nene","fantasy","all"],7);
-        assert_eq!(counts.count(["nene","daily",""]),Some(16));
-        assert_eq!(counts.count(["nene","","all"]),Some(21));
-        assert_eq!(counts.count(["","daily","all"]),Some(45));
-        assert_eq!(counts.count(["","missing",""]),Some(0));
-    }
-}

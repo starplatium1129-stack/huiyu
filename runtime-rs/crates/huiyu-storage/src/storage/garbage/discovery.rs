@@ -70,21 +70,6 @@ impl Completion {
         c.owner()?.check()?;
         self.paths()
     }
-    #[cfg(test)]
-    pub(super) fn for_test() -> Self {
-        let zero = file_identity::Identity { dev: 0, ino: 0, links: 1 };
-        Self {
-            key: String::new(),
-            operation_id: Value::Null,
-            cancel: Arc::new(AtomicBool::new(false)),
-            root: PathBuf::new(),
-            root_id: zero.clone(),
-            database_id: zero.clone(),
-            owner_id: zero,
-            workspace_id: String::new(),
-            epoch: String::new(),
-        }
-    }
 }
 impl Discovery {
     pub fn new(c: &Context, key: String, operation_id: Value) -> Result<Self> {

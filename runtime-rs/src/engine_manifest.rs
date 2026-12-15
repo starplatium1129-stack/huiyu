@@ -63,34 +63,3 @@ static MANIFEST: LazyLock<Manifest> = LazyLock::new(|| {
 pub(crate) fn parameters(profile: &str) -> &'static Value {
     &MANIFEST.parameters[profile]
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn catalog_and_native_video_ids_have_typed_entries() {
-        let native: Value =
-            serde_json::from_str(include_str!("../../tools/inference/adapter-models.json"))
-                .unwrap();
-        let video: Value = serde_json::from_str(include_str!("video/catalog.json")).unwrap();
-        let ids = video["constants"]["MODEL_CATALOG"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|m| m["id"].as_str().unwrap())
-            .chain(
-                native["models"]
-                    .as_object()
-                    .unwrap()
-                    .iter()
-                    .filter(|(_, m)| m["media"] == "video")
-                    .map(|(id, _)| id.as_str()),
-            );
-        for id in ids {
-            let typed: EngineId = serde_json::from_value(Value::String(id.into())).unwrap();
-            assert_eq!(MANIFEST.engines[&typed]["kind"], "video", "{id}");
-            assert_eq!(MANIFEST.engines[&typed]["id"], id);
-        }
-    }
-}

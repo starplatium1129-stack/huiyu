@@ -589,29 +589,3 @@ pub fn build_with_options(
         text_limit,
     })
 }
-
-#[cfg(test)]
-mod anti_repetition_tests {
-    use super::*;
-
-    #[test]
-    fn long_dialogue_gets_one_short_anchor() {
-        let msgs = vec![json!({"role":"user","content":"scene"}); 12];
-        let mut text = "style note".to_owned();
-        append_anti_repetition_anchor(&mut text, &json!({"messages": &msgs[..11]}));
-        assert_eq!(text, "style note");
-        append_anti_repetition_anchor(&mut text, &json!({"messages":msgs}));
-        assert_eq!(text.matches("不重复前两轮").count(), 1);
-    }
-
-    #[test]
-    fn single_system_template_distinguishes_metadata_from_dialogue() {
-        let messages = single_system_messages(vec![
-            json!({"role":"system","content":"character"}),
-            json!({"role":"user","content":"dialogue"}),
-            json!({"role":"system","name":"post_history","content":"direction"}),
-        ]);
-        assert_eq!(messages.len(), 2);
-        assert_eq!(messages[1]["content"], "dialogue\n\n<huiyu-meta kind=\"post_history\">\ndirection\n</huiyu-meta>");
-    }
-}

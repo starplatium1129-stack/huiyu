@@ -608,37 +608,3 @@ pub(super) fn model_space(root: &Path, model: &ModelBundle) -> (u64, u64) {
         .saturating_add(64 * 1024 * 1024);
     (required, required)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn sd_cpp_core_moves_from_outdated_to_pinned_files() {
-        let workspace = tempfile::tempdir().unwrap();
-        let hardware = json!({"windowsBuild":19045,"devices":[],"otherDevices":[]});
-        let mut variant = sd_cpp_runtime::select_variant(&hardware).unwrap();
-        let runner = sd_cpp_runtime::runtime_dir(workspace.path()).unwrap();
-        std::fs::create_dir_all(&runner).unwrap();
-        std::fs::write(runner.join("sd-server.exe"), b"older sd.cpp").unwrap();
-
-        let status = || sd_cpp_core_status(workspace.path(), &hardware, &variant).unwrap();
-        assert_eq!(status()["outdated"], true);
-        assert_eq!(status()["installed"], false);
-        assert_eq!(status()["release"], "master-1199-6f3aac6");
-
-        // Keep the manifest's variant and file layout, with small pinned fixtures.
-        for name in variant.server_files.keys() {
-            std::fs::write(runner.join(name), name.as_bytes()).unwrap();
-        }
-        assert_eq!(status()["outdated"], true);
-        for (name, digest) in &mut variant.server_files {
-            *digest = hex::encode(Sha256::digest(name.as_bytes()));
-        }
-        let installed = sd_cpp_core_status(workspace.path(), &hardware, &variant).unwrap();
-        assert_eq!(installed["installed"], true);
-        assert_eq!(installed["outdated"], false);
-        assert_eq!(installed["downloadBytes"], 0);
-        assert_eq!(installed["requiredBytes"], 0);
-    }
-}

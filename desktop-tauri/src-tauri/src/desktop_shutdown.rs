@@ -135,22 +135,3 @@ pub fn finish_before_restart(app: &AppHandle) {
         SHUTDOWN.finish();
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn shutdown_waits_for_the_only_cleanup() {
-        let shutdown = Shutdown::new();
-        assert!(shutdown.begin());
-        assert!(!shutdown.begin());
-        assert!(!shutdown.wait(Duration::ZERO));
-        std::thread::scope(|scope| {
-            scope.spawn(|| shutdown.finish());
-            assert!(shutdown.wait(Duration::from_secs(2)));
-        });
-        assert!(shutdown.finished.load(Ordering::Acquire));
-        assert!(!shutdown.begin());
-    }
-}

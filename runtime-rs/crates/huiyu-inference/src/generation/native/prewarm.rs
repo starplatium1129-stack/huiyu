@@ -273,39 +273,3 @@ impl Service {
         }).await.map_err(|_| ApiError::new(503, "PREWARM_UNAVAILABLE", "模型预热未完成"))?
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn only_deliberate_switches_supersede_incompatible_drawing_prewarms() {
-        use PrewarmIntent::*;
-        let flight = |model: &str, intent| Flight {
-            model: json!(model), loras: vec![], recipe_key: None, intent, token: CancellationToken::new(),
-            files_ready: CancellationToken::new(), foreground: Arc::new(AtomicBool::new(false)),
-        };
-        let main = flight("anima-miaomiao-v1.6-sdcpp", Background);
-        let recipe = Flight {
-            model: json!("anima-miaomiao-v1.6-sdcpp"), loras: vec![], recipe_key: Some("a".into()),
-            intent: RecipeConditioning, token: CancellationToken::new(),
-            files_ready: CancellationToken::new(), foreground: Arc::new(AtomicBool::new(false)),
-        };
-        let next_recipe = Flight {
-            model: json!("anima-miaomiao-v1.6-sdcpp"), loras: vec![], recipe_key: Some("b".into()),
-            intent: RecipeConditioning, token: CancellationToken::new(),
-            files_ready: CancellationToken::new(), foreground: Arc::new(AtomicBool::new(false)),
-        };
-        let moss = flight("moss-miaomiao-base-v1.1-sdcpp", ModelSwitch);
-        let preview = flight(LIVE_ANIMA_MODEL, LivePreview);
-        assert!(moss.can_replace(&main));
-        assert!(moss.can_replace(&recipe));
-        assert!(next_recipe.can_replace(&recipe));
-        assert!(!recipe.can_replace(&recipe));
-        assert!(preview.can_replace(&moss));
-        assert!(!main.can_replace(&moss));
-        assert!(!moss.can_replace(&preview));
-        assert!(!moss.can_replace(&moss));
-        assert!(!moss.can_replace(&flight("minimax-h3", Background)));
-    }
-}

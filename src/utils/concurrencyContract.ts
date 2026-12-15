@@ -111,30 +111,10 @@ export function createDeadlockFreeQueue(): DeadlockFreeQueue {
   }
 }
 
-export interface VacuousAllResult {
-  /** 是否非空且全部满足条件（严格排除空真）。 */
-  readonly matched: boolean
-  /** 输入集合是否为空（vacuously true 边界）。 */
-  readonly vacuous: boolean
-  readonly count: number
-}
-
 /**
  * 严格全称判定（拒绝 Vacuously True）：
  * 空集合返回 false，仅当集合非空且每一项都满足 predicate 时才返回 true。
  */
 export function everyNonEmpty<T>(items: readonly T[], predicate: (item: T, index: number) => boolean): boolean {
   return items.length > 0 && items.every(predicate)
-}
-
-/** 显式区分「非空全部满足」与「空集合（vacuously true）」的结构化判定。 */
-export function vacuousAwareAll<T>(items: readonly T[], predicate: (item: T, index: number) => boolean): VacuousAllResult {
-  if (items.length === 0) {
-    return { matched: false, vacuous: true, count: 0 }
-  }
-  return {
-    matched: items.every(predicate),
-    vacuous: false,
-    count: items.length,
-  }
 }

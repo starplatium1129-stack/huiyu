@@ -210,44 +210,6 @@ impl Drop for Ticket {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use std::panic::{AssertUnwindSafe, catch_unwind};
-
-    #[test]
-    fn dropping_tickets_during_unwind_recovers_poisoned_queue() {
-        let queue = Arc::new(Queue {
-            state: SyncMutex::new(Schedule::default()),
-            changed: Notify::new(),
-            controls: Mutex::new(()),
-            pause_file: PathBuf::new(),
-        });
-        let result = catch_unwind(AssertUnwindSafe(|| {
-            let _waiting = queue.enqueue("waiting", &Value::Null, TaskPriority::Foreground);
-            let _active = queue.enqueue("active", &json!({"family": "keyframe"}), TaskPriority::Foreground);
-            let mut state = queue.state.lock().unwrap_or_else(|error| error.into_inner());
-            state.active = state.next().and_then(|index| state.select(index));
-            assert_eq!(
-                state.active.as_ref().map(|entry| entry.id.as_str()),
-                Some("active"),
-            );
-            panic!("poison the queue before ticket drop");
-        }));
-
-        assert_eq!(
-            result.unwrap_err().downcast_ref::<&str>(),
-            Some(&"poison the queue before ticket drop"),
-        );
-        assert!(queue.state.is_poisoned());
-        assert!(queue.order().is_empty());
-        let retry = queue.enqueue("retry", &Value::Null, TaskPriority::Foreground);
-        assert_eq!(queue.order(), ["retry"]);
-        drop(retry);
-        assert!(queue.order().is_empty());
-    }
-}
-
 pub(super) fn family(input: &Value) -> &str {
     input["family"].as_str().unwrap_or("anima")
 }

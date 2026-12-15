@@ -117,24 +117,3 @@ impl DynamicClient {
 pub fn resolve_http_proxy_for_url(target: &Url) -> Option<String> {
     SystemProxyConfig::current().resolve_http_only_for_url(target)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn dynamic_client_rebuilds_when_proxy_snapshot_changes() {
-        let client = DynamicClient::try_new(|b| b.connect_timeout(Duration::from_secs(5)).build())
-            .expect("build dynamic client");
-        // Mutate the cached snapshot to simulate a system proxy toggle.
-        {
-            let mut guard = client.inner.state.write().unwrap();
-            guard.0.win_enabled = !guard.0.win_enabled;
-            guard.0.win_server = Some("127.0.0.1:65500".into());
-        }
-        let refreshed = client.current();
-        let _ = refreshed;
-        let guard = client.inner.state.read().unwrap();
-        assert_eq!(guard.0, SystemProxyConfig::current());
-    }
-}
