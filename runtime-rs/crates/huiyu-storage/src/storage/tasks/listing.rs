@@ -114,7 +114,11 @@ fn page<T>(
         return Err(invalid("Recovery requires complete task records"));
     }
     let recovery = if query.recoverable {
-        " AND json_extract(record_json,'$.deliveryState') != 'discarded' AND (upstream_settled=0 OR (json_extract(record_json,'$.status')='succeeded' AND json_extract(record_json,'$.resultState')!='available'))"
+        // Older workspaces may still advertise a cancelled queue item as resumable.
+        " AND json_extract(record_json,'$.deliveryState') != 'discarded' AND (
+            upstream_settled=0 OR (json_extract(record_json,'$.status')='succeeded' AND json_extract(record_json,'$.resultState')!='available')
+            OR (json_extract(record_json,'$.status')='cancelled' AND json_extract(record_json,'$.recoveryState')!='normal'
+                AND json_extract(record_json,'$.submissionIntentAt') IS NULL AND json_extract(record_json,'$.cancelRequestedAt') IS NOT NULL))"
     } else {
         ""
     };

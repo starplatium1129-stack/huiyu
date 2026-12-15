@@ -173,7 +173,7 @@ async fn perform(
                 return actions::companion_draw(state, &storage, &session, peer, uri, method, headers, &path, body).await;
             }
             Some("image-batches") => {
-                return actions::image_batch(state, &storage, &session, method, &path, body).await;
+                return actions::image_batch(state, &storage, &session, uri, method, &path, body).await;
             }
             _ => {}
         }

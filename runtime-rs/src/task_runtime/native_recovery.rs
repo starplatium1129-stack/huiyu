@@ -132,9 +132,13 @@ impl TaskRuntime {
         };
         // A commit can be durable even when the gateway crashed between
         // removing its temporary result and publishing the terminal status.
-        if task.result_state == ResultState::Available
-            && task.result_refs.len() == task.manga_result_count().unwrap_or(1) as usize
-        {
+        let expected = task.manga_result_count().unwrap_or(1) as usize;
+        let complete =
+            task.result_state == ResultState::Available && task.result_refs.len() == expected;
+        let interrupted_copy = task.result_refs.len() < expected
+            && task.native_queue_epoch() != Some(storage.runtime_epoch())
+            && finished_cpu_manga(task, job, &owner);
+        if complete || interrupted_copy {
             for (index, item) in task.result_refs.iter().enumerate() {
                 let saved = storage.task_result_reference(&task.task_id, index as u64, &task.principal_id).await?;
                 if saved.workspace_id != task.workspace_id || saved.principal_id != task.principal_id
@@ -185,6 +189,47 @@ impl TaskRuntime {
         }
         Ok(interrupted)
     }
+}
+
+// The in-process CPU renderer has no worker PID. Its collect hook records
+// completion before the first media write. A restored workspace can retain
+// that receipt and only part of the page/line pair, without the temporary files.
+fn finished_cpu_manga(task: &TaskRecord, job: &str, owner: &str) -> bool {
+    if task.kind != TaskKind::Manga
+        || !matches!(task.status, TaskStatus::Running | TaskStatus::Cancelling)
+        || task.submission_intent_at.is_none()
+        || task.submission_observed_at.is_none()
+        || task.upstream_id.as_deref() != Some(job)
+        || task.metadata.get("nativeTaskProof").and_then(Value::as_str) != Some(owner)
+        || task.metadata.contains_key("nativeWorker")
+        || !(task.result_state == ResultState::Collecting
+            || task.result_state == ResultState::Available && !task.result_refs.is_empty())
+    {
+        return false;
+    }
+    let Some(receipt) = task
+        .checkpoint
+        .as_deref()
+        .and_then(|cp| cp.get("mangaResultMetadata"))
+    else {
+        return false;
+    };
+    let runtime = &receipt["nativeRuntime"];
+    receipt["id"] == job
+        && receipt["family"] == "manga-screen"
+        && receipt["autoLines"] == false
+        && receipt["rewrite"].is_null()
+        && task
+            .input
+            .iter()
+            .all(|(key, value)| receipt.get(key) == Some(value))
+        && runtime["processor"] == "manga-screen"
+        && runtime["runner"] == "rust"
+        && runtime["device"] == "cpu"
+        && runtime["rewrite"].is_null()
+        && runtime["generationVerified"] == true
+        && runtime["sourceRevision"].is_string()
+        && runtime["sourceRevision"] == receipt["processorRevision"]
 }
 
 pub(super) fn gateway(task: &TaskRecord) -> Option<&str> {

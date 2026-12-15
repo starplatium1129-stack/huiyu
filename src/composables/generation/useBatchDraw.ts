@@ -57,6 +57,11 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
   const cancelRequested = computed(() => operations.value.type === 'cancelling' || operations.value.status === 'paused')
   const remoteUnverified = computed(() => operations.value.status === 'unverified')
   const restored = ref(false), storageError = ref(''), engine = ref<BatchEngine>('anima')
+  const readError = ref(''), pauseReason = ref('')
+  function clearRemoteNotice() {
+    readError.value = ''
+    pauseReason.value = ''
+  }
   function dispatch(event: StudioQueueEvent) {
     return dispatchTransition('drawing-queue', transitionStudioQueue(operations.value, event), next => { operations.value = next }, { dev: import.meta.env?.DEV })
   }
@@ -81,18 +86,33 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
   let remoteRevision = 0
   let backendAccepted = false, referenceSaved = false
   function applyRemote(plan: RuntimeImageBatch) {
-    if (isDisposed() || plan.id !== backendId) return
-    if (remoteUnverified.value ? plan.revision < remoteRevision : plan.revision <= remoteRevision) return
+    if (isDisposed() || plan.id !== backendId || plan.revision < remoteRevision) return
+    // A successful poll clears a transport error even when no job changed.
+    // It says nothing about local writes or why the runtime paused the plan.
+    readError.value = ''
+    if (plan.revision === remoteRevision && !remoteUnverified.value) return
     remoteRevision = plan.revision
     remoteConsecutiveFailures = 0
     backendAccepted = true
     jobs.value = structuredClone(plan.jobs)
     observe(plan.state === 'paused' ? 'paused'
       : plan.state === 'running' || plan.jobs.some(job => ['running','accepted'].includes(job.status)) ? 'running'
-      : plan.jobs.some(job => job.status === 'failed') ? 'failed'
-      : plan.jobs.some(job => job.status === 'pending') ? 'queued' : 'succeeded')
-    storageError.value = plan.error || ''
-    if (!referenceSaved) void persist().then(saved => { if (saved && plan.revision === remoteRevision && !isDisposed()) storageError.value = plan.error || '' })
+      : plan.jobs.some(job => job.status === 'pending' || job.status === 'unknown') ? 'queued'
+      : plan.state)
+    pauseReason.value = plan.error || ''
+    storageError.value = ''
+    if (!referenceSaved) void persist()
+  }
+  function missingRemote() {
+    if (backendAccepted) {
+      // A saved reference has no second copy of the recipe. Keep its ID.
+      observe('unverified')
+      readError.value = ''
+      pauseReason.value = '后台已确认的批次暂不可读取，请恢复原工作区或备份后重新核对。'
+    } else {
+      observe('queued')
+      readError.value = '批次尚未接收，可点“继续剩余”重新交接原计划'
+    }
   }
   async function observeRemote() {
     if (!backendId || isDisposed() || remoteRead) return
@@ -105,11 +125,11 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       checkOwner()
       remoteConsecutiveFailures = 0
       if (plan) applyRemote(plan)
-      else { observe('queued'); storageError.value = '批次尚未接收，可点“继续剩余”重新交接原计划'; }
+      else missingRemote()
     } catch (error) {
       if (current()) {
         remoteConsecutiveFailures += 1
-        storageError.value = error instanceof Error ? error.message : '后台批次暂不可读取，原计划已保留'
+        readError.value = error instanceof Error ? error.message : '后台批次暂不可读取，原计划已保留'
         if (remoteConsecutiveFailures >= REMOTE_DISCONNECT_THRESHOLD) {
           observe('unverified')
           jobs.value.forEach(job => {
@@ -128,6 +148,12 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
   async function controlRemote(action: 'pause' | 'resume' | 'retry') {
     const id = backendId
     if (!id || isDisposed() || remoteCommand) return
+    // A concurrent poll may restore the view while this GET is in flight.
+    // The user's check must not turn into a resume or a new submission.
+    const verifyOnly = action !== 'pause' && remoteUnverified.value
+    // Retry only what was visible at the click, not another window's later failures.
+    const retryRevision = action === 'retry' ? remoteRevision : undefined
+    let sentRetry = false
     const ticket = begin(action === 'pause' ? 'cancelling' : action === 'retry' ? 'retrying' : 'recovering')
     if (!ticket) return
     const controller = new AbortController()
@@ -138,30 +164,48 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       checkOwner()
       const existing = await imageBatchRequest(id, undefined, undefined, signal)
       if (!current()) return
-      if (!existing && backendAccepted) throw new Error('后台已确认的批次暂不可读取，请恢复原工作区或备份后重试')
+      if (!existing && (backendAccepted || verifyOnly || action === 'retry')) { missingRemote(); return }
       if (!existing && action === 'pause') { storageError.value = '批次尚未接收，请先核对原计划'; return }
-      if (existing && action === 'resume' && remoteUnverified.value
-        && (existing.state === 'running' || existing.jobs.some(job => ['running', 'accepted'].includes(job.status)))) {
+      if (existing && verifyOnly) {
         applyRemote(existing)
         return
       }
-      const plan = await imageBatchRequest(id, existing ? action : 'create', existing ? undefined : runtimePlan(snapshot()), signal)
-      if (current() && plan) applyRemote(plan)
+      if (existing && action === 'retry' && existing.revision !== retryRevision) {
+        applyRemote(existing)
+        onFlash('已更新本批结果，本次未重试。请核对后再选择。')
+        return
+      }
+      sentRetry = action === 'retry'
+      const plan = await imageBatchRequest(id, existing ? action : 'create', existing ? undefined : runtimePlan(snapshot()), signal, retryRevision)
+      if (!current()) return
+      if (plan) applyRemote(plan)
+      else if (sentRetry) missingRemote()
     } catch (error) {
-      if (current()) storageError.value = error instanceof Error ? error.message : '批次操作尚未确认，请重新读取原批次'
+      if (!current()) return
+      if (sentRetry) {
+        observe('unverified')
+        pauseReason.value = error instanceof Error && 'code' in error && error.code === 'BATCH_RETRY_STALE'
+          ? '批次结果已变化，本次未重试。请重新核对后再选择。'
+          : '重试回执尚未确认。请重新核对原批次，不会重复提交。'
+        onFlash(pauseReason.value)
+      } else storageError.value = error instanceof Error ? error.message : '批次操作尚未确认，请重新读取原批次'
     } finally {
       if (remoteCommand === controller) { remoteCommand = null; dispatch({ type: 'settle', ticket }) }
     }
   }
   const checkOwner = () => { if (owner && !sameTempResultOwner(owner)) throw new Error('原批次所属资料来源已变化，请恢复原连接') }
+  // A local stop parks untouched items for Resume, not a fresh retry key.
+  const isParked = (job: BatchDrawJob) => job.status === 'cancelled' && !job.taskId && job.submitted === false
   const progress = computed(() => {
     const count = (status: BatchDrawJob['status']) => jobs.value.filter(job => job.status === status).length
-    const succeeded = count('succeeded'), failed = count('failed'), cancelled = count('cancelled')
+    const succeeded = count('succeeded'), failed = count('failed')
+    const parked = jobs.value.filter(isParked).length
+    const cancelled = count('cancelled') - parked
     const baseUnresolved = count('unknown') + count('accepted')
     const unresolved = remoteUnverified.value && baseUnresolved === 0
       ? Math.max(1, jobs.value.length - (succeeded + failed + cancelled))
       : baseUnresolved
-    const remaining = count('pending') + jobs.value.filter(job => job.status === 'cancelled' && !job.taskId && job.submitted === false).length
+    const remaining = count('pending') + parked
     return { total: jobs.value.length, done: succeeded + failed + cancelled, succeeded, failed, cancelled, unresolved, remaining }
   })
 
@@ -276,7 +320,8 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       }
     } finally {
       const status = cancelRequested.value ? 'paused' : jobs.value.some(job => ['pending', 'unknown', 'accepted'].includes(job.status))
-        ? 'queued' : jobs.value.some(job => job.status === 'failed') ? 'failed' : 'succeeded'
+        ? 'queued' : jobs.value.some(job => job.status === 'failed') ? 'failed'
+        : jobs.value.some(job => job.status === 'cancelled') ? 'cancelled' : 'succeeded'
       dispatch({ type: 'settle', ticket, status })
       observer = null; activeJobId = ''; submissionStarted = false
     }
@@ -306,6 +351,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     }
 
     async function prepareAndExecute(ticket: QueueTicket) {
+      clearRemoteNotice()
       backendId = undefined; backendAccepted = false; referenceSaved = false; remoteRevision = 0; remoteConsecutiveFailures = 0; observe('idle', ticket); remoteRead?.abort(); remoteRead = null
       if (remoteTimer) clearTimeout(remoteTimer)
       targets = new Map(items.map(item => [item.id, { ...item }]))
@@ -358,7 +404,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       if (backendId) { await controlRemote('resume'); void observeRemote(); return }
     }
     const unresolved = jobs.value.filter(job => job.status === 'unknown' || job.status === 'accepted')
-    const remaining = jobs.value.filter(job => job.status === 'pending' || job.status === 'cancelled' && !job.taskId && job.submitted === false)
+    const remaining = jobs.value.filter(job => job.status === 'pending' || isParked(job))
     await execute([...unresolved, ...remaining], '正在核对原任务，继续本批剩余项…', 'recovering')
   }
   async function retryFailed(): Promise<void> {
@@ -366,7 +412,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     if (running.value || resetting.value || isDisposed()) return
     if (engine.value === 'sd') { onFlash('旧 SD 批次只核对已接收任务，不能重新生成失败项'); return }
     if (progress.value.unresolved) { onFlash('请先核对本批已接收任务，再重试失败项。'); return }
-    const list = jobs.value.filter(job => job.status === 'failed' || job.status === 'cancelled')
+    const list = jobs.value.filter(job => job.status === 'failed' || (job.status === 'cancelled' && !isParked(job)))
     if (!list.length) return
     const ticket = begin('retrying')
     if (!ticket) return
@@ -400,6 +446,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       if (storage) { await persistenceTail; await storage.clear() }
       if (isDisposed()) return
       storageError.value = ''
+      clearRemoteNotice()
       backendId = undefined; backendAccepted = false; referenceSaved = false; remoteRevision = 0; remoteConsecutiveFailures = 0; observe('idle'); remoteRead?.abort(); remoteRead = null; if (remoteTimer) clearTimeout(remoteTimer)
       targets.clear(); jobs.value = []; restored.value = false
     }
@@ -417,6 +464,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     if (save) void persist()
   }
   return { jobs: readonly(jobs), running: readonly(running), progress, engine: readonly(engine), runtimeOwned: () => runtimeOwned,
-    restored: readonly(restored), storageError: readonly(storageError), resetting: readonly(resetting), background: () => Boolean(backendId), start, resume, retryFailed, cancel, reset, dispose,
+    restored: readonly(restored), storageError: computed(() => storageError.value || readError.value), pauseReason: readonly(pauseReason),
+    resetting: readonly(resetting), background: () => Boolean(backendId), start, resume, retryFailed, cancel, reset, dispose,
     cancelRequested: computed(() => pendingRemotePause.value || cancelRequested.value), pendingRemotePause: readonly(pendingRemotePause), remoteUnverified: readonly(remoteUnverified) }
 }

@@ -238,7 +238,7 @@ impl TaskRuntime {
             self.provider.release_native_result(&current).await;
             self.jobs.lock().unwrap().remove(&identity(storage, id));
             let known = current.recovery_state == TaskRecoveryState::Normal;
-            return clear_collection_diagnostic(storage, principal, id, current, known).await;
+            return clear_settled_diagnostic(storage, principal, id, current, known).await;
         }
         if !self.can_observe(&current) {
             self.jobs.lock().unwrap().remove(&identity(storage, id));
@@ -373,7 +373,7 @@ impl TaskRuntime {
             self.jobs.lock().unwrap().remove(&identity(storage, id));
             let known =
                 observation.settled && !observation.unknown && observation.status == "succeeded";
-            return clear_collection_diagnostic(storage, principal, id, latest, known).await;
+            return clear_settled_diagnostic(storage, principal, id, latest, known).await;
         }
         if observation.settled
             && !observation.unknown
@@ -437,13 +437,25 @@ impl TaskRuntime {
     }
 }
 
-async fn clear_collection_diagnostic(
+async fn clear_settled_diagnostic(
     storage: &Storage,
     principal: &str,
     id: &str,
     task: TaskRecord,
     known: bool,
 ) -> Result<TaskRecord> {
+    if task.cancelled_before_submission() && task.recovery_state != TaskRecoveryState::Normal {
+        return patch(
+            storage,
+            principal,
+            id,
+            TaskPatch {
+                recovery_state: Some(TaskRecoveryState::Normal),
+                ..Default::default()
+            },
+        )
+        .await;
+    }
     if known
         && task.status == TaskStatus::Succeeded
         && task.result_state == ResultState::Available

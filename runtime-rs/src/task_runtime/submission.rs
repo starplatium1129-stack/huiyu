@@ -20,6 +20,16 @@ impl TaskRuntime {
         self.submit_prioritized(storage, principal, request, TaskPriority::Foreground).await
     }
 
+    /// Replays must use the original ledger's locale, not today's system locale.
+    pub(super) fn matches_frozen_request(&self, task: &TaskRecord, frozen: &Value) -> Result<bool> {
+        let codec = task
+            .request_fingerprint_locale
+            .as_deref()
+            .map(Fingerprint::new)
+            .transpose()?;
+        Ok(task.request_fingerprint == codec.as_ref().unwrap_or(&self.fingerprint).hash(frozen))
+    }
+
     pub(super) async fn submit_prioritized(
         self: &Arc<Self>,
         storage: Storage,
@@ -68,15 +78,8 @@ impl TaskRuntime {
                 );
             }
         }
-        let existing = storage.task_record_by_request(&key, &principal).await?;
-        let codec = existing
-            .as_ref()
-            .and_then(|task| task.request_fingerprint_locale.as_deref())
-            .map(Fingerprint::new)
-            .transpose()?;
-        let fingerprint = codec.as_ref().unwrap_or(&self.fingerprint).hash(&frozen);
-        if let Some(existing) = existing {
-            if existing.request_fingerprint != fingerprint {
+        if let Some(existing) = storage.task_record_by_request(&key, &principal).await? {
+            if !self.matches_frozen_request(&existing, &frozen)? {
                 return Err(ApiError::new(
                     409,
                     "TASK_KEY_CONFLICT",
@@ -85,6 +88,7 @@ impl TaskRuntime {
             }
             return Ok(existing.into_value()?);
         }
+        let fingerprint = self.fingerprint.hash(&frozen);
         // No acceptance command has been transferred yet. Validation and model
         // preparation failures are definite rejections, never a lost receipt.
         let has_dependencies = dependencies::validate(&storage, &principal, &frozen["context"])

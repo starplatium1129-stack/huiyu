@@ -28,21 +28,12 @@ impl TaskRuntime {
             }
             let key = text(child, "requestKey")?;
             let mut update = json!({"kind":"studio.videoFrame","id":run["id"],"slot":child["slot"],"status":"queued"});
-            if let Some(task) = store.task_record_by_request(key, owner).await? {
-                if task.kind != TaskKind::Keyframe
-                    || task.provider != "native"
-                    || task
-                        .metadata
-                        .get("context")
-                        .and_then(|v| v.get("studioFrameRunId"))
-                        != Some(&run["id"])
-                {
-                    return Err(ApiError::new(
-                        409,
-                        "STUDIO_TASK_IDENTITY",
-                        "补帧任务与提交记录不一致",
-                    ));
-                }
+            let record = store.task_record_by_request(key, owner).await?;
+            if key != format!("studio-frame-{}-{}", text(run, "id")?, text(child, "slot")?)
+                || !TaskRecord::studio_binding_valid(record.as_ref(), run, Some(child))
+            {
+                hold_for_receipt(&mut update, child);
+            } else if let Some(task) = record {
                 if cancelling && !task.upstream_settled && task.cancel_requested_at.is_none() {
                     self.cancel(store.clone(), owner.into(), key.into()).await?;
                     settled = false;
@@ -84,13 +75,6 @@ impl TaskRuntime {
                     _ => "running",
                 }
                 .into();
-                if let Some(msg) = task.error_code {
-                    update["error"] = task
-                        .metadata
-                        .get("errorMessage")
-                        .cloned()
-                        .unwrap_or_else(|| json!(msg));
-                }
                 if let Some(info) = task.metadata.get("nativeRuntime") {
                     update["telemetry"] = info.clone();
                 }

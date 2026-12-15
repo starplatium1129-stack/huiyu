@@ -142,8 +142,8 @@ pub(super) fn advance(c: &mut Context, principal: &str, cmd: &Value) -> Result<V
     if let Some(task) = cmd.get("taskId").filter(|v| !v.is_null()) {
         row["taskId"] = task.clone();
     }
-    if let Some(message) = cmd["error"].as_str() {
-        row["error"] = message.into();
+    if let Some(message) = cmd.get("error").filter(|v| v.is_string() || v.is_null()) {
+        row["error"] = message.clone();
     }
     if let Some(data) = cmd.get("telemetry") {
         row["telemetry"] = data.clone();

@@ -145,24 +145,62 @@ impl TaskRecord {
     pub fn native_queue_epoch(&self) -> Option<&str> {
         self.metadata.get("nativeGpuQueueEpoch")?.as_str().filter(|epoch| !epoch.is_empty())
     }
+    fn has_no_submission_or_results(&self) -> bool {
+        self.submission_intent_at.is_none()
+            && self.submission_observed_at.is_none()
+            && self.upstream_id.is_none()
+            && self.result_state == ResultState::None
+            && self.result_refs.is_empty()
+            && !self.metadata.contains_key("nativeWorker")
+    }
+    pub fn cancelled_before_submission(&self) -> bool {
+        self.status == TaskStatus::Cancelled
+            && self.upstream_settled
+            && self.cancel_requested_at.is_some()
+            && self.has_no_submission_or_results()
+    }
     pub fn unsubmitted_native(&self) -> bool {
         self.provider == "native"
             && self.native_queue_epoch().is_some()
             && !matches!(self.kind, TaskKind::Batch | TaskKind::Generation | TaskKind::Video)
             && self.status == TaskStatus::Queued
-            && self.submission_intent_at.is_none()
-            && self.submission_observed_at.is_none()
-            && self.upstream_id.is_none()
             && self.cancel_requested_at.is_none()
             && !self.upstream_settled
-            && self.result_state == ResultState::None
-            && self.result_refs.is_empty()
-            && !self.metadata.contains_key("nativeWorker")
+            && self.has_no_submission_or_results()
     }
     pub fn awaiting_native_resume(&self) -> bool {
         self.unsubmitted_native()
             && self.recovery_state == RecoveryState::Interrupted
             && self.error_code.as_deref() == Some("TASK_AWAITING_RESUME")
+    }
+
+    /// Bind both the durable receipt and the original shot. The first and
+    /// last frame share a run ID, but never a result or cancellation target.
+    pub fn studio_binding_valid(task: Option<&Self>, run: &Value, frame: Option<&Value>) -> bool {
+        let previous = frame.unwrap_or(run);
+        // Only a queued item without a receipt can still be submitted or
+        // fenced by key. Losing its ledger entry is not a rejection.
+        let Some(task) = task else {
+            return previous["taskId"].is_null()
+                && previous["status"] != "running"
+                && previous["awaitingCheck"] != true;
+        };
+        let Some(context) = task.metadata.get("context") else {
+            return false;
+        };
+        task.provider == "native"
+            && (previous["taskId"].is_null() || previous["taskId"] == task.task_id)
+            && context["projectId"] == run["projectId"]
+            && context["shotId"] == run["shotId"]
+            && match frame {
+                Some(child) => {
+                    task.kind == TaskKind::Keyframe
+                        && context["studioFrameRunId"] == run["id"]
+                        && context["slot"] == child["slot"]
+                        && child["requestKey"] == task.request_key
+                }
+                None => task.kind == TaskKind::Video && context["studioRunId"] == run["id"],
+            }
     }
 
     pub fn is_legacy_webui(&self) -> bool {

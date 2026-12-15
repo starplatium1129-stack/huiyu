@@ -164,17 +164,24 @@ fn advance(c: &mut Context, principal: &str, cmd: &Value) -> Result<Value> {
         return Ok(run);
     }
     if cmd["kind"] == "studio.videoCancel" {
-        use crate::task_contract::TaskKind;
         let run_id = id(&run, "id")?;
         super::super::tasks::cancel_studio_before_submission(
-            c, principal, &format!("studio-render-{run_id}"), TaskKind::Video, "studioRunId", run_id,
+            c,
+            principal,
+            &format!("studio-render-{run_id}"),
+            &run,
+            None,
         )?;
         for child in run["preparation"]["tasks"].as_array().into_iter().flatten() {
             if let Some(slot @ ("first" | "last")) = child["slot"].as_str() {
                 let key = format!("studio-frame-{run_id}-{slot}");
                 if child["requestKey"] == key {
                     super::super::tasks::cancel_studio_before_submission(
-                        c, principal, &key, TaskKind::Keyframe, "studioFrameRunId", run_id,
+                        c,
+                        principal,
+                        &key,
+                        &run,
+                        Some(child),
                     )?;
                 }
             }
@@ -196,7 +203,7 @@ fn advance(c: &mut Context, principal: &str, cmd: &Value) -> Result<Value> {
         run["taskId"] = task.into();
     }
     for k in ["error", "gpuRetry", "effective", "telemetry", "awaitingCheck"] {
-        if let Some(v) = cmd.get(k).filter(|value| !value.is_null()) {
+        if let Some(v) = cmd.get(k).filter(|value| k == "error" || !value.is_null()) {
             run[k] = v.clone();
         }
     }

@@ -158,12 +158,17 @@
         <!-- ── 结果态（进行中与完成后统一，完成后不自动弹回配置）── -->
         <template v-else>
           <div v-content-motion="contentMotionKey" class="batch-body">
-          <p v-if="batchDraw.storageError.value" class="batch-card-error" role="alert">计划尚未保存或读取失败：{{ batchDraw.storageError.value }}。恢复资料连接后再继续。</p>
+          <p v-if="batchDraw.storageError.value" class="batch-card-error" role="alert">批次计划保存或读取失败，请检查资料连接：{{ batchDraw.storageError.value }}</p>
+          <p v-else-if="batchDraw.pauseReason.value" class="batch-card-error" role="alert">{{ batchDraw.pauseReason.value }}</p>
           <div class="batch-progress-head">
-            <strong>{{ isRunning ? (batchDraw.pendingRemotePause.value ? '正在请求停止…' : batchDraw.cancelRequested.value ? '当前张完成后停止…' : '正在逐张出图…') : (batchDraw.remoteUnverified.value ? '本批待核对（连接中断）' : progress.unresolved ? '本批待核对' : progress.remaining ? '本批已暂停' : '本批完成') }}</strong>
-            <span class="batch-count-label">
-              {{ progress.succeeded }} / {{ progress.total }} 张成功<template v-if="progress.failed"> · {{ progress.failed }} 失败</template><template v-if="progress.remaining"> · {{ progress.remaining }} 未执行</template><template v-if="progress.unresolved"> · {{ progress.unresolved }} 待核对</template>
+            <strong>{{ isRunning ? (batchDraw.pendingRemotePause.value ? '正在请求停止…' : batchDraw.cancelRequested.value ? '当前张完成后停止…' : '正在逐张出图…') : (batchDraw.remoteUnverified.value && batchDraw.storageError.value ? '本批待核对（连接中断）' : progress.unresolved ? '本批待核对' : progress.remaining ? '本批已暂停' : resultTitle) }}</strong>
+            <span v-if="progress.total" class="batch-count-label">
+              <template v-if="batchDraw.remoteUnverified.value">上次确认 {{ progress.succeeded }} / {{ progress.total }} 张成功</template>
+              <template v-else>
+                {{ progress.succeeded }} / {{ progress.total }} 张成功<template v-if="progress.failed"> · {{ progress.failed }} 失败</template><template v-if="progress.cancelled"> · {{ progress.cancelled }} 已取消</template><template v-if="progress.remaining"> · {{ progress.remaining }} 未执行</template><template v-if="progress.unresolved"> · {{ progress.unresolved }} 待核对</template>
+              </template>
             </span>
+            <span v-else class="batch-count-label">尚未取得任务明细</span>
           </div>
           <div class="batch-progress"><i :style="{ '--progress': progressPercent + '%' }"></i></div>
           <p v-if="batchDraw.restored.value" class="batch-hint">已恢复上次计划与原参数；本次尚未自动生成。核对原请求时，未查到的项会先保存取消意图，确认结算后才允许重试。</p>
@@ -207,14 +212,14 @@
               <button class="btn btn-danger" type="button" :disabled="batchDraw.cancelRequested.value" @click="batchDraw.cancel">停止</button>
             </template>
             <template v-else>
-              <span class="batch-hint">{{ progress.unresolved ? '任务状态待确认，核对后继续。' : progress.remaining ? '继续时沿用原参数与种子。' : '成片已入册。' }}</span>
+              <span class="batch-hint">{{ progress.unresolved ? '任务状态待确认，核对后继续。' : progress.remaining ? '继续时沿用原参数与种子。' : resultHint }}</span>
               <div class="batch-foot-actions">
                 <button v-if="progress.remaining || progress.unresolved" class="btn btn-primary" type="button" :disabled="batchDraw.resetting.value" @click="batchDraw.resume">
                   <ArchiveIcon name="spark" /> {{ batchDraw.remoteUnverified.value ? '重新核对' : batchDraw.engine.value === 'sd' ? '核对任务' : progress.unresolved ? '核对并继续' : `继续剩余 ${progress.remaining} 张` }}
                 </button>
                 <RouterLink v-if="comparisonIds.length >= 2" class="btn btn-primary" :to="`/gallery?compare=${comparisonIds.join(',')}`" @click="emit('close')">{{ progress.succeeded > 4 ? '对比前 4 张' : '对比候选' }}</RouterLink>
                 <button v-if="batchDraw.engine.value !== 'sd' && retryableCount && !progress.unresolved" class="btn btn-ghost" type="button" :disabled="batchDraw.resetting.value" @click="onRetryFailed">
-                  <ArchiveIcon name="spark" /> 重试失败 {{ retryableCount }} 张
+                  <ArchiveIcon name="spark" /> {{ progress.cancelled ? '重试' : '重试失败' }} {{ retryableCount }} 张
                 </button>
                 <StudioTooltip anchor :content="progress.unresolved ? '先核对原任务，再开启新计划' : undefined">
                   <button class="btn btn-ghost" type="button" :disabled="Boolean(progress.unresolved) || batchDraw.resetting.value" @click="resetToConfig">{{ batchDraw.resetting.value ? '清除中…' : '再来一批' }}</button>
@@ -305,8 +310,19 @@ const batchMedia = useBatchArtworkThumbnails({ jobs: previewJobs, active: comput
   selectedId: computed(() => previewJob.value?.id || ''), pendingImage })
 const comparisonIds = computed(() => jobs.value.filter(job => job.historyId != null).slice(0, 4).map(job => encodeURIComponent(String(job.historyId))))
 const progress = computed(() => batchDraw.progress.value)
-const retryableCount = computed(() =>
-  jobs.value.filter(job => job.status === 'failed' || job.status === 'cancelled').length)
+const resultTitle = computed(() => {
+  const { total, succeeded, cancelled } = progress.value
+  if (!total) return '等待批次回执'
+  if (cancelled === total) return '本批已取消'
+  return succeeded === total ? '本批完成' : '本批已结束'
+})
+const resultHint = computed(() => {
+  const { total, succeeded } = progress.value
+  if (!total) return '正在读取原计划。'
+  if (!succeeded) return '本批没有新作品入册。'
+  return succeeded === total ? '成片已入册。' : `已入册 ${succeeded} 张。`
+})
+const retryableCount = computed(() => progress.value.failed + progress.value.cancelled)
 const progressPercent = computed(() => {
   if (!progress.value.total) return 0
   return Math.min(100, Math.round((progress.value.done / progress.value.total) * 100))
