@@ -5,7 +5,7 @@ import {
 import { normalizeChatStorage } from '../../utils/chatStorageCore'
 import { createChatNormalizeOptions } from '../../composables/chat/chatStorageState'
 import { STORAGE_VERSION } from '../../config/characters'
-import { assertChatVersion, CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_RP_SETTINGS_KEY, CHAT_STORY_SUMMARY_KEY, FEATURED_ARTISTS_KEY } from '../../utils/storageKeys.ts'
+import { assertChatVersion, CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_RP_SETTINGS_KEY, CHAT_STORY_SUMMARY_KEY, FEATURED_ARTISTS_KEY, STAGE_FRAMING_KEY } from '../../utils/storageKeys.ts'
 
 type RecordBody = Record<string, unknown>
 const object = (value: unknown): RecordBody => value && typeof value === 'object' && !Array.isArray(value) ? value as RecordBody : {}
@@ -53,8 +53,16 @@ export function mergeProfileSettingConflict(key: string, baseValue: unknown, loc
       }
     }
     if (!local || typeof local !== 'object' || Array.isArray(local)) return localValue
-    const value = changedFields(object(base), object(local), object(remote))
     const before = object(base), own = object(local), other = object(remote)
+    const value = changedFields(before, own, other)
+    if (key === STAGE_FRAMING_KEY) {
+      // Slots are per role and surface, and an edit may own only one axis.
+      // An explicit reset removes its slot; unchanged slots belong to storage.
+      for (const [slot, frame] of Object.entries(own)) {
+        if (frame && typeof frame === 'object' && !Array.isArray(frame) && !equal(before[slot], frame))
+          value[slot] = changedFields(object(before[slot]), object(frame), object(other[slot]))
+      }
+    }
     const fields = key === CHAT_PREFERENCES_KEY ? ['live2dOutfits']
       : key === CHAT_STORY_SUMMARY_KEY ? ['byKey'] : key === CHAT_RP_SETTINGS_KEY ? ['authorNotes', 'sampling', 'contextBudget'] : []
     for (const field of fields) {

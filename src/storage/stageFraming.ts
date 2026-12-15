@@ -1,13 +1,27 @@
-import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { profileLocalStorage, subscribeProfileKey } from '../platform/web/profileStorage.ts'
 import { STAGE_FRAMING_KEY } from '@/utils/storageKeys'
 
 export type Framing = { zoom: number; x: number; y: number }
 
 function savedFrames(): Record<string, Partial<Framing>> {
-  return JSON.parse(localStorage.getItem(STAGE_FRAMING_KEY) || '{}')
+  const value: unknown = JSON.parse(profileLocalStorage.getItem(STAGE_FRAMING_KEY) || '{}')
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('角色取景资料无法读取，原记录已保留')
+  return value as Record<string, Partial<Framing>>
 }
 
 export function readStageFrame(key: string) { return savedFrames()[key] }
-export function saveStageFrame(key: string, frame: Framing) {
-  localStorage.setItem(STAGE_FRAMING_KEY, JSON.stringify({ ...savedFrames(), [key]: frame }))
+export const watchStageFrames = (change: () => void) => subscribeProfileKey(STAGE_FRAMING_KEY, change)
+
+/** Retain just this axis when another window edits the same role or another surface. */
+export function saveStageFrame(key: string, axis: keyof Framing, value: number) {
+  const frames = savedFrames(), record = frames[key]
+  const previous = record && typeof record === 'object' && !Array.isArray(record) ? record : undefined
+  if (previous?.[axis] === value) return
+  profileLocalStorage.setItem(STAGE_FRAMING_KEY, JSON.stringify({ ...frames, [key]: { ...previous, [axis]: value } }))
+}
+export function resetStageFrame(key: string) {
+  const frames = savedFrames()
+  if (!Object.hasOwn(frames, key)) return
+  delete frames[key]
+  profileLocalStorage.setItem(STAGE_FRAMING_KEY, JSON.stringify(frames))
 }
