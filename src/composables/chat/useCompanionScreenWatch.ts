@@ -1,5 +1,12 @@
 import { computed, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import { requestScreenWatchComment, type ScreenWatchConnection } from '@/api/chatApi'
+import {
+  captureNativeScreenFrame,
+  listNativeScreenSources,
+  NativeScreenError,
+  type NativeScreenSource,
+} from '@/api/desktopScreenApi'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { abortableTask } from '@/utils/abortableTask'
@@ -26,17 +33,17 @@ function screenWatchChanged(before: ScreenWatchFrame, after: ScreenWatchFrame): 
       for (let row = y; row < y + TILE_HEIGHT; row++) {
         for (let col = x; col < x + TILE_WIDTH; col++) {
           const pixel = row * GRID_WIDTH + col
-          if (Math.abs(before.luma[pixel]! - after.luma[pixel]!) >= 22) changed++
+          if (Math.abs(before.luma[pixel]! - after.luma[pixel]!) >= 20) changed++
         }
       }
       total += changed
       strongest = Math.max(strongest, changed)
     }
   }
-  return total >= 110 || strongest >= 24
+  return total >= 72 || strongest >= 16
 }
 
-function createScreenWatchCapture(stream: MediaStream, audioContext: AudioContext | null) {
+function createBrowserScreenCapture(stream: MediaStream, audioContext: AudioContext | null) {
   const video = document.createElement('video')
   const thumbnail = document.createElement('canvas')
   thumbnail.width = GRID_WIDTH
@@ -79,7 +86,7 @@ function createScreenWatchCapture(stream: MediaStream, audioContext: AudioContex
   }
 
   function jpeg() {
-    const scale = Math.min(1, 960 / Math.max(video.videoWidth, video.videoHeight))
+    const scale = Math.min(1, 1024 / Math.max(video.videoWidth, video.videoHeight))
     image.width = Math.max(1, Math.round(video.videoWidth * scale))
     image.height = Math.max(1, Math.round(video.videoHeight * scale))
     const context = image.getContext('2d')
@@ -120,9 +127,12 @@ function createScreenWatchCapture(stream: MediaStream, audioContext: AudioContex
   return { track, sample, jpeg, hasAudio, audioActive, pause, close, play: () => video.play() }
 }
 
-const SAMPLE_MS = 750
+const BROWSER_SAMPLE_MS = 750
+const NATIVE_SAMPLE_MS = 1500
 const QUIET_MS = 1500
-const PACE_MS = { quiet: 55_000, balanced: 28_000 }
+const PACE_MS = { live: 12_000, balanced: 24_000, quiet: 45_000 } as const
+
+export type ScreenWatchPace = keyof typeof PACE_MS
 
 interface ScreenWatchOptions {
   connection: () => ScreenWatchConnection | null
@@ -131,14 +141,23 @@ interface ScreenWatchOptions {
   chatting: () => boolean
   drafting: () => boolean
   quiet: () => boolean
+  japaneseVoice?: () => boolean
   onGesture: () => void
-  onComment: (line: string, aloud: boolean) => void
+  onComment: (line: string, aloud: boolean, speech: string) => void
   onInterrupt: () => void
+}
+
+function connectionKey(connection: ScreenWatchConnection | null): string {
+  if (!connection) return ''
+  if (connection.provider === 'chatgpt') return `chatgpt:${connection.chatgptClientId}:${connection.model}`
+  if (connection.provider === 'strata') return `strata:${connection.origin}:${connection.strataProfile}`
+  if (connection.hostConfig) return `api-host:${connection.origin}`
+  return `api:${connection.origin}:${connection.baseUrl}:${connection.model}`
 }
 
 export function useCompanionScreenWatch(options: ScreenWatchOptions) {
   const state = ref<'idle' | 'choosing' | 'watching' | 'paused'>('idle')
-  const pace = ref<keyof typeof PACE_MS>('quiet')
+  const pace = ref<ScreenWatchPace>('live')
   const listenForGaps = ref(false)
   const audioAvailable = ref(false)
   const audioBusy = ref(false)
@@ -146,7 +165,13 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
   const comment = ref('')
   const notice = ref('')
   const inspecting = ref(false)
-  const supported = typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getDisplayMedia === 'function'
+  const nativeMode = computed(() => isLocalStudioHost())
+  const sources = ref<NativeScreenSource[]>([])
+  const loadingSources = ref(false)
+  const selectedSourceId = ref('monitor:0')
+  const activeSourceTitle = ref('')
+  const browserSupported = typeof navigator !== 'undefined' && typeof navigator.mediaDevices?.getDisplayMedia === 'function'
+  const supported = computed(() => nativeMode.value || browserSupported)
   const origin = computed(() => options.connection()?.origin || '')
   const canInspect = computed(() => state.value === 'watching' && !inspecting.value && !options.chatting())
   const status = computed(() => {
@@ -155,18 +180,21 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     if (options.chatting()) return '等待对话空闲'
     if (options.drafting()) return '编辑草稿中'
     if (options.quiet()) return '勿扰中'
-    if (!frameAvailable.value) return '等待共享画面'
+    if (!frameAvailable.value) return nativeMode.value ? '等待目标画面' : '等待共享画面'
     if (audioBusy.value) return '等待声音空档'
-    return '陪看中'
+    return '实时看屏中'
   })
+
   let owner: AbortController | undefined
   let request: AbortController | undefined
+  let sourceListController: AbortController | undefined
   let manualRequest = false
-  let capture: ReturnType<typeof createScreenWatchCapture> | undefined
+  let browserCapture: ReturnType<typeof createBrowserScreenCapture> | undefined
   let audio: AudioContext | undefined
   let timer: ReturnType<typeof setTimeout> | undefined
   let audioTimer: ReturnType<typeof setInterval> | undefined
-  let baseline: ScreenWatchFrame | null = null
+  let browserBaseline: ScreenWatchFrame | null = null
+  let nativeBaselineLuma: string | undefined
   let changedSamples = 0
   let lastAudio = -Infinity
   let lastRequest = -Infinity
@@ -180,11 +208,13 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     request?.abort()
     owner = undefined
     request = undefined
-    capture?.close()
-    capture = undefined
+    browserCapture?.close()
+    browserCapture = undefined
     if (audio) void audio.close().catch(() => {})
     audio = undefined
-    baseline = null
+    browserBaseline = null
+    nativeBaselineLuma = undefined
+    activeSourceTitle.value = ''
     recent.length = 0
     changedSamples = 0
     audioAvailable.value = false
@@ -199,11 +229,13 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
 
   function schedule() {
     clearTimeout(timer)
-    if (state.value === 'watching') timer = setTimeout(() => { void sample(false) }, SAMPLE_MS)
+    if (state.value === 'watching') {
+      timer = setTimeout(() => { void sample(false) }, nativeMode.value ? NATIVE_SAMPLE_MS : BROWSER_SAMPLE_MS)
+    }
   }
 
   function trackAudio() {
-    const source = capture
+    const source = browserCapture
     if (!source) return
     const now = performance.now()
     audioAvailable.value = source.hasAudio()
@@ -218,9 +250,64 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     audioTimer = setInterval(trackAudio, 150)
   }
 
-  async function start() {
-    if (state.value !== 'idle' || !supported || !options.connection() || !options.visible() || maintenanceFrozen()) return
+  async function refreshSources() {
+    if (!nativeMode.value || maintenanceFrozen()) return
+    sourceListController?.abort()
+    const controller = new AbortController()
+    sourceListController = controller
+    loadingSources.value = true
+    try {
+      const list = await listNativeScreenSources(controller.signal)
+      if (sourceListController !== controller || controller.signal.aborted) return
+      sources.value = list
+      if (list.length && !list.some(item => item.id === selectedSourceId.value)) {
+        selectedSourceId.value = list.find(item => item.primary)?.id || list[0]!.id
+      }
+    } catch (error) {
+      if (sourceListController === controller && !controller.signal.aborted && !sources.value.length) {
+        notice.value = error instanceof Error ? error.message : '无法获取屏幕列表，将默认看主屏幕。'
+      }
+    } finally {
+      if (sourceListController === controller) {
+        sourceListController = undefined
+        loadingSources.value = false
+      }
+    }
+  }
+
+  function selectSource(id: string) {
+    if (!id || selectedSourceId.value === id) return
+    selectedSourceId.value = id
+    const matched = sources.value.find(item => item.id === id)
+    if (matched) activeSourceTitle.value = matched.title
+    if (nativeMode.value && state.value === 'watching') {
+      nativeBaselineLuma = undefined
+      changedSamples = 0
+      notice.value = ''
+      clearTimeout(timer)
+      void sample(true)
+    }
+  }
+
+  async function start(sourceId?: string) {
+    if (state.value !== 'idle' || !supported.value || !options.connection() || !options.visible() || maintenanceFrozen()) return
     options.onGesture()
+    if (nativeMode.value) {
+      if (sourceId) selectedSourceId.value = sourceId
+      const current = owner = new AbortController()
+      const matched = sources.value.find(item => item.id === selectedSourceId.value)
+      activeSourceTitle.value = matched?.title || '主屏幕'
+      notice.value = ''
+      comment.value = ''
+      nativeBaselineLuma = undefined
+      changedSamples = 0
+      lastRequest = -Infinity
+      unanswered = 0
+      frameAvailable.value = true
+      state.value = 'watching'
+      if (owner === current) void sample(true)
+      return
+    }
     const current = owner = new AbortController()
     const picking = AbortSignal.any([current.signal, AbortSignal.timeout(60_000)])
     state.value = 'choosing'
@@ -228,10 +315,9 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     const withAudio = listenForGaps.value && typeof AudioContext === 'function'
     let pendingStream: MediaStream | undefined
     try {
-      // Start the browser picker in the original click. A late grant after
-      // cancellation owns no session and its tracks must be stopped immediately.
+      // Pure web browser fallback (never used on desktop Tauri WebView2).
       const selection = navigator.mediaDevices.getDisplayMedia({
-        video: { displaySurface: 'window', width: { max: 1280 }, height: { max: 960 }, frameRate: { ideal: 3, max: 5 } },
+        video: { width: { max: 1280 }, height: { max: 960 }, frameRate: { ideal: 3, max: 5 } },
         audio: withAudio,
       })
       if (withAudio) {
@@ -240,28 +326,26 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
           void audio.resume().catch(() => {})
         } catch { audio = undefined }
       }
-      // A stop can win after the picker resolves but before the await
-      // resumes. Keep ownership local until capture can release the tracks.
       void selection.then(stream => {
         if (!picking.aborted) pendingStream = stream
         else for (const track of stream.getTracks()) track.stop()
       }, () => {})
       const stream = await abortableTask(() => selection, picking)
       picking.throwIfAborted()
-      capture = createScreenWatchCapture(stream, audio ?? null)
+      browserCapture = createBrowserScreenCapture(stream, audio ?? null)
       pendingStream = undefined
-      capture.track.addEventListener('ended', () => {
+      browserCapture.track.addEventListener('ended', () => {
         if (owner === current) release('屏幕共享已结束。')
       }, { once: true, signal: current.signal })
-      if (capture.track.readyState === 'ended') throw new Error('屏幕共享已结束。')
-      await abortableTask(capture.play, picking)
+      if (browserCapture.track.readyState === 'ended') throw new Error('屏幕共享已结束。')
+      await abortableTask(browserCapture.play, picking)
       picking.throwIfAborted()
       lastRequest = -Infinity
       lastAudio = performance.now()
       unanswered = 0
       state.value = 'watching'
       startAudioMeter()
-      schedule()
+      void sample(true)
     } catch (error) {
       for (const track of pendingStream?.getTracks() ?? []) track.stop()
       if (owner !== current) return
@@ -273,16 +357,17 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
   }
 
   function pause(message = '') {
-    if (!capture || state.value !== 'watching') return
+    if (state.value !== 'watching') return
     clearTimeout(timer)
     clearInterval(audioTimer)
     request?.abort()
     request = undefined
     inspecting.value = false
     state.value = 'paused'
-    capture.pause(true)
+    browserCapture?.pause(true)
     void audio?.suspend().catch(() => {})
-    baseline = null
+    browserBaseline = null
+    nativeBaselineLuma = undefined
     changedSamples = 0
     notice.value = message
     options.onInterrupt()
@@ -290,22 +375,119 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
 
   function resume() {
     const current = owner
-    if (!current || !capture || state.value !== 'paused') return
+    if (!current || state.value !== 'paused') return
+    if (!nativeMode.value && !browserCapture) return
     notice.value = ''
     state.value = 'watching'
     lastAudio = performance.now()
     void audio?.resume().catch(() => {})
-    void capture.pause(false)?.catch(() => {
+    void browserCapture?.pause(false)?.catch(() => {
       if (owner === current && state.value === 'watching') pause('共享画面还未恢复，请检查共享窗口。')
     })
     startAudioMeter()
     schedule()
   }
 
-  async function sample(manual: boolean) {
-    const current = owner
-    const source = capture
-    if (!current || !source || state.value !== 'watching' || request) return
+  async function requestComment(
+    connection: ScreenWatchConnection,
+    frameDataUrl: string,
+    manual: boolean,
+    current: AbortController,
+    active: AbortController,
+  ) {
+    const character = options.character()
+    const signal = AbortSignal.any([active.signal, current.signal, AbortSignal.timeout(25_000)])
+    const result = await requestScreenWatchComment({
+      connection,
+      character,
+      frame: frameDataUrl,
+      manual,
+      previous: comment.value,
+      japaneseVoice: Boolean(options.japaneseVoice?.()),
+      signal,
+    })
+    if (signal.aborted || owner !== current || state.value !== 'watching' || options.chatting() || (!manual && (options.quiet() || options.drafting()))) return
+    const line = result.text
+    if (!line) {
+      if (manual) notice.value = '这次没有收到可展示的短评。'
+      return
+    }
+    const normalized = line.toLowerCase().replace(/[\s\p{P}]/gu, '')
+    if (!normalized || !manual && recent.includes(normalized)) return
+    recent.push(normalized)
+    if (recent.length > 4) recent.shift()
+    if (!manual) unanswered++
+    comment.value = line
+    trackAudio()
+    options.onComment(line, !options.quiet() && !audioBusy.value, result.speech)
+  }
+
+  async function sampleNative(manual: boolean, current: AbortController) {
+    let active: AbortController | undefined
+    try {
+      if (options.chatting() || !manual && (options.drafting() || options.quiet())) return
+      const now = performance.now()
+      const cooldown = PACE_MS[pace.value] * (1 + Math.min(2, unanswered) * 0.25)
+      if (!manual && now - lastRequest < cooldown) return
+      const probeSignal = AbortSignal.any([current.signal, AbortSignal.timeout(8_000)])
+      const frame = await captureNativeScreenFrame({
+        sourceId: selectedSourceId.value,
+        baselineLuma: nativeBaselineLuma,
+        forceImage: manual,
+        maxDim: 1024,
+        quality: 78,
+      }, probeSignal)
+      if (owner !== current || state.value !== 'watching' || current.signal.aborted) return
+      frameAvailable.value = true
+      activeSourceTitle.value = frame.sourceTitle
+      if (!nativeBaselineLuma) nativeBaselineLuma = frame.luma
+      if (frame.changed) changedSamples++
+      else changedSamples = 0
+      if (!manual && (!frame.changed || changedSamples < 1)) return
+      const imageDataUrl = frame.imageDataUrl
+      if (!imageDataUrl) return
+      const connection = options.connection()
+      if (!connection) { release('视觉聊天连接已改变，请重新开启看屏。'); return }
+      nativeBaselineLuma = frame.luma
+      changedSamples = 0
+      lastRequest = now
+      if (manual) unanswered = 0
+      manualRequest = manual
+      active = request = new AbortController()
+      inspecting.value = true
+      notice.value = ''
+      await requestComment(connection, imageDataUrl, manual, current, active)
+    } catch (error) {
+      if (owner !== current || current.signal.aborted || active?.signal.aborted) return
+      if (error instanceof NativeScreenError) {
+        if (error.code === 'SCREEN_SOURCE_GONE') {
+          pause('目标窗口已关闭，请切换画面或改看主屏幕。')
+          void refreshSources()
+          return
+        }
+        if (error.code === 'SCREEN_SOURCE_MINIMIZED' || error.code === 'SCREEN_BLANK') {
+          frameAvailable.value = false
+          if (manual) notice.value = error.message
+          return
+        }
+      }
+      if (active) {
+        pause('视觉服务没有完成这次看屏。请确认聊天模型支持图片，或稍后继续。')
+      } else if (manual) {
+        notice.value = error instanceof Error ? error.message : '屏幕画面暂时无法读取，请重试。'
+      }
+    } finally {
+      if (owner === current && (!active || request === active)) {
+        request = undefined
+        inspecting.value = false
+        schedule()
+      }
+    }
+  }
+
+  async function sampleBrowser(manual: boolean, current: AbortController) {
+    const source = browserCapture
+    if (!source) return
     let active: AbortController | undefined
     try {
       if (source.track.readyState !== 'live') { release('屏幕共享已结束。'); return }
@@ -318,17 +500,15 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
         if (manual) notice.value = '画面暂不可用，请恢复共享窗口后重试。'
         return
       }
-      if (!baseline) baseline = frame
-      const changed = screenWatchChanged(baseline, frame)
+      if (!browserBaseline) browserBaseline = frame
+      const changed = screenWatchChanged(browserBaseline, frame)
       changedSamples = changed ? changedSamples + 1 : 0
-      const cooldown = PACE_MS[pace.value] * (1 + Math.min(4, unanswered) * 0.45)
-      if (!manual && (options.quiet() || changedSamples < 2 || now - lastRequest < cooldown
-        || audioBusy.value)) return
+      const cooldown = PACE_MS[pace.value] * (1 + Math.min(2, unanswered) * 0.25)
+      if (!manual && (options.quiet() || changedSamples < 2 || now - lastRequest < cooldown || audioBusy.value)) return
       const connection = options.connection()
       if (!connection) { release('视觉聊天连接已改变，请重新选择共享画面。'); return }
-      const character = options.character()
       const jpeg = source.jpeg()
-      baseline = frame
+      browserBaseline = frame
       changedSamples = 0
       lastRequest = now
       if (manual) unanswered = 0
@@ -336,21 +516,7 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
       active = request = new AbortController()
       inspecting.value = true
       notice.value = ''
-      const signal = AbortSignal.any([active.signal, current.signal, AbortSignal.timeout(25_000)])
-      const line = await requestScreenWatchComment({ connection, character, frame: jpeg, manual, previous: comment.value, signal })
-      if (signal.aborted || owner !== current || state.value !== 'watching' || options.chatting() || (!manual && (options.quiet() || options.drafting()))) return
-      if (!line) {
-        if (manual) notice.value = '这次没有收到可展示的短评。'
-        return
-      }
-      const normalized = line.toLowerCase().replace(/[\s\p{P}]/gu, '')
-      if (!normalized || !manual && recent.includes(normalized)) return
-      recent.push(normalized)
-      if (recent.length > 4) recent.shift()
-      if (!manual) unanswered++
-      comment.value = line
-      trackAudio()
-      options.onComment(line, !options.quiet() && !audioBusy.value)
+      await requestComment(connection, jpeg, manual, current, active)
     } catch {
       if (owner === current && !active?.signal.aborted && !current.signal.aborted) {
         pause('视觉服务没有完成这次看屏。请确认聊天模型支持图片，或稍后继续。')
@@ -364,6 +530,13 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     }
   }
 
+  async function sample(manual: boolean) {
+    const current = owner
+    if (!current || state.value !== 'watching' || request) return
+    if (nativeMode.value) await sampleNative(manual, current)
+    else await sampleBrowser(manual, current)
+  }
+
   function inspectNow() {
     if (!canInspect.value) return
     options.onGesture()
@@ -372,11 +545,11 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
   }
 
   function stopForChange() {
-    if (owner) release('角色或视觉连接已变化，请重新选择共享画面。')
+    if (owner) release('角色或视觉连接已变化，请重新开启看屏。')
   }
-  watch([options.connection, options.character, runtimeResourceIdentity], stopForChange, { flush: 'sync' })
+  watch([() => connectionKey(options.connection()), options.character, runtimeResourceIdentity], stopForChange, { flush: 'sync' })
   watch(options.visible, visible => {
-    if (!visible && owner) release('桌宠已隐藏，屏幕共享已结束。')
+    if (!visible && owner) release('桌宠已隐藏，实时看屏已结束。')
   }, { flush: 'sync' })
   watch([options.chatting, options.drafting], ([busy, drafting]) => {
     if (!owner || !busy && (!drafting || manualRequest)) return
@@ -390,9 +563,33 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     options.onInterrupt()
   }, { flush: 'sync' })
   const unregister = registerMaintenanceParticipant(() => release())
-  onDeactivated(() => release())
-  onScopeDispose(() => { unregister(); release() })
+  onDeactivated(() => { sourceListController?.abort(); release() })
+  onScopeDispose(() => { sourceListController?.abort(); unregister(); release() })
 
-  return { state, pace, listenForGaps, audioAvailable, comment, notice, supported, origin, canInspect, status, inspecting,
-    start, pause, resume, inspectNow, stopForChange, stop: () => release() }
+  return {
+    state,
+    pace,
+    listenForGaps,
+    audioAvailable,
+    comment,
+    notice,
+    supported,
+    nativeMode,
+    sources,
+    loadingSources,
+    selectedSourceId,
+    activeSourceTitle,
+    origin,
+    canInspect,
+    status,
+    inspecting,
+    refreshSources,
+    selectSource,
+    start,
+    pause,
+    resume,
+    inspectNow,
+    stopForChange,
+    stop: () => release(),
+  }
 }

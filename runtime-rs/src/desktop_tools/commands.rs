@@ -289,31 +289,3 @@ async fn execute(
     }
     result
 }
-
-pub(super) async fn screen(
-    pool: &Arc<Processes>,
-    cancel: &CancellationToken,
-    permit: Arc<OwnedSemaphorePermit>,
-) -> Result<Output> {
-    if !cfg!(windows) {
-        return Err(Error::plain("当前系统暂不支持原生屏幕截取"));
-    }
-    let script = include_str!("capture-screen.ps1").to_owned();
-    let args = vec![
-        "-NoProfile".into(),
-        "-NonInteractive".into(),
-        "-Command".into(),
-        script,
-    ];
-    execute(
-        pool,
-        Path::new("powershell"),
-        &args,
-        None,
-        Duration::from_secs(10),
-        20 * 1024 * 1024,
-        cancel,
-        Some(permit),
-    )
-    .await
-}

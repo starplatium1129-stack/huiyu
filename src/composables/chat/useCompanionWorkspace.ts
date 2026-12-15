@@ -336,14 +336,17 @@ export function useCompanionWorkspace() {
             || voiceActive.value && !voice.ownsTurn(screenVoiceMid),
         drafting: () => Boolean(inputText.value.trim()),
         quiet: () => dnd.value || inQuietHours.value,
+        japaneseVoice: () => voice.wantsJapanese(currentCharacter.value.voice),
         onGesture: () => { if (autoVoice.value) voice.ensureAudioContext(); },
-        onComment: (line, aloud) => {
+        onComment: (line, aloud, speech) => {
             const voiceId = currentCharacter.value.voice;
             if (!aloud || !autoVoice.value || voice.isActive() || !voice.readyFor(voiceId)) return;
             releaseScreenVoice();
             screenVoiceMid = `screen-watch-${crypto.randomUUID()}`;
-            voice.startTurn({ mid: screenVoiceMid, character: activeChar.value, voice: voiceId });
-            voice.append(line);
+            const directJa = Boolean(speech) && voice.wantsJapanese(voiceId);
+            voice.startTurn({ mid: screenVoiceMid, character: activeChar.value, voice: voiceId, directJapanese: directJa });
+            if (directJa) voice.appendJapanese(speech);
+            else voice.append(line);
             voice.finishTurn();
         },
         onInterrupt: () => releaseScreenVoice(true),

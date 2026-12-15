@@ -1,4 +1,4 @@
-use super::{Error, Result, commands, files, paths, text};
+use super::{Error, Result, files, paths, text};
 use axum::{
     body::Bytes,
     http::header::CONTENT_TYPE,
@@ -138,7 +138,7 @@ pub(super) enum Image {
         mime: &'static str,
         relative: String,
     },
-    Screen(commands::Output),
+    ScreenJpeg(Vec<u8>),
 }
 impl Image {
     fn encode(self) -> Result<Vec<u8>> {
@@ -156,18 +156,16 @@ impl Image {
                 ),
                 DataUrl::File(mime, &bytes),
             ),
-            Self::Screen(output) => {
-                let (stdout, _) = output.text()?;
-                let base64 = stdout.trim();
-                if base64.is_empty() {
+            Self::ScreenJpeg(bytes) => {
+                if bytes.is_empty() {
                     return Err(Error::plain("未捕获到屏幕数据"));
                 }
                 image_json(
                     &format!(
                         "已成功捕获当前桌面屏幕画面（{} KB JPEG）",
-                        (base64.len() as f64 * 0.75 / 1024.0).round() as u64
+                        (bytes.len() as f64 / 1024.0).round() as u64
                     ),
-                    DataUrl::Screen(base64),
+                    DataUrl::File("image/jpeg", &bytes),
                 )
             }
         }
@@ -175,7 +173,6 @@ impl Image {
 }
 enum DataUrl<'a> {
     File(&'static str, &'a [u8]),
-    Screen(&'a str),
 }
 impl Serialize for DataUrl<'_> {
     fn serialize<S: Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {
@@ -186,9 +183,6 @@ impl Serialize for DataUrl<'_> {
                 "data:{mime};base64,{}",
                 Base64Display::new(bytes, &STANDARD)
             )),
-            Self::Screen(base64) => {
-                serializer.collect_str(&format_args!("data:image/jpeg;base64,{base64}"))
-            }
         }
     }
 }
@@ -206,7 +200,6 @@ fn image_json(output: &str, image_data_url: DataUrl<'_>) -> Result<Vec<u8>> {
         DataUrl::File(mime, bytes) => {
             base64::encoded_len(bytes.len(), true).unwrap() + mime.len() + 13
         }
-        DataUrl::Screen(base64) => base64.len() + 23,
     };
     let mut bytes = Vec::with_capacity(size + output.len() + 64);
     serde_json::to_writer(

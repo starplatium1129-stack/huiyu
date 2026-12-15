@@ -16,7 +16,7 @@ import { useRoomSetup } from '@/composables/chat/useRoomSetup'
 import {
   useChatStoryActions, useCharacterRoomLifecycle, useCharacterStageSync,
 } from '@/composables/chat/useCharacterRoomLifecycle'
-import { screenWatchConnection } from '@/api/chatApi'
+import { screenWatchConnection, type ScreenWatchConnection } from '@/api/chatApi'
 import { readChatPreferences } from '@/storage/chatPreferences'
 import { useCompanionAffection } from '@/composables/useCompanionAffection'
 import type { ChatRpState } from '@/utils/chatRpSettings'
@@ -116,8 +116,42 @@ export function useCharacterRoomSession(
   else void refreshHostConfig()
 
   const isLocalHost = computed(() => isLocalStudioHost())
-  const screenWatchTarget = computed(() => isLocalHost.value && chatProvider.value === 'api' && apiConfigured.value && !useHostConfig.value
-    ? screenWatchConnection(apiBaseUrl.value, apiModel.value, apiKey.value) : null)
+  const screenWatchTarget = computed<ScreenWatchConnection | null>(() => {
+    if (!isLocalHost.value || !chatReady.value) return null
+    if (chatProvider.value === 'chatgpt' && chatGpt.ready.value) {
+      return {
+        provider: 'chatgpt',
+        origin: 'https://api.openai.com',
+        chatgptClientId: chatGpt.activeClientId.value,
+        model: chatGpt.selectedModel.value,
+      }
+    }
+    if (chatProvider.value === 'strata' && strataVision.value) {
+      const running = strataRunningProfile.value
+      if (!running) return null
+      const port = strataProfiles.value.find(profile => profile.id === running)?.port
+      if (!port || !Number.isInteger(port) || port <= 0 || port > 65535) return null
+      return {
+        provider: 'strata',
+        origin: new URL(`http://127.0.0.1:${port}`).origin,
+        strataProfile: running,
+      }
+    }
+    if (chatProvider.value !== 'api') return null
+    if (useHostConfig.value && hostApiConfigured.value) {
+      try {
+        const url = new URL(hostApiBaseUrl.value)
+        if (!url.username && !url.password && ['http:', 'https:'].includes(url.protocol)) {
+          return { provider: 'api', origin: url.origin, hostConfig: true }
+        }
+      } catch { return null }
+      return null
+    }
+    if (apiConfigured.value && !useHostConfig.value) {
+      return screenWatchConnection(apiBaseUrl.value, apiModel.value, apiKey.value)
+    }
+    return null
+  })
 
   async function saveToHost() {
     const message = await saveHostConfig()

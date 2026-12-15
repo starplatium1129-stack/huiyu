@@ -2,6 +2,7 @@ mod commands;
 mod files;
 mod paths;
 mod permissions;
+mod screen;
 mod workers;
 
 use crate::{AppState, config::Config, processes::Processes, security};
@@ -103,9 +104,13 @@ impl DesktopToolsService {
                     input = files::image(&self.root, args) => input?,
                 }
             } else {
-                workers::Image::Screen(
-                    commands::screen(&self.processes, &cancel, permit.clone()).await?,
-                )
+                let jpeg = tokio::select! { biased;
+                    _ = cancel.cancelled() => return Err(Error::cancelled()),
+                    captured = tokio::task::spawn_blocking(|| screen::capture_primary_jpeg(1920, 85)) => {
+                        captured.map_err(|_| Error::plain("屏幕截图任务中断"))??
+                    }
+                };
+                workers::Image::ScreenJpeg(jpeg)
             };
             return self.workers.encode(input, permit, &cancel).await;
         }
@@ -141,8 +146,103 @@ pub fn router(service: Arc<DesktopToolsService>) -> Router<AppState> {
             "/api/desktop-tools/permissions",
             get(permissions::handle).patch(permissions::handle),
         )
+        .route("/api/desktop-tools/screen-sources", get(list_screen_sources))
+        .route("/api/desktop-tools/screen-frame", post(capture_screen_frame))
         .layer(DefaultBodyLimit::max(768 * 1024))
         .layer(Extension(service))
+}
+
+async fn list_screen_sources(
+    State(state): State<AppState>,
+    Extension(service): Extension<Arc<DesktopToolsService>>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+) -> Response {
+    if !security::is_direct_local(&headers, peer.ip()) {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(Error::coded("LOCAL_ONLY", "此操作仅允许在本机执行").value()),
+        )
+            .into_response();
+    }
+    if let Err(error) = state.host.check_available() {
+        return error.into_response();
+    }
+    if service.shutdown.is_cancelled() {
+        return Json(Error::cancelled().value()).into_response();
+    }
+    match tokio::task::spawn_blocking(screen::list_sources).await {
+        Ok(Ok(sources)) => Json(json!({ "ok": true, "sources": sources })).into_response(),
+        Ok(Err(error)) => Json(error.value()).into_response(),
+        Err(_) => Json(Error::plain("枚举屏幕列表失败").value()).into_response(),
+    }
+}
+
+async fn capture_screen_frame(
+    State(state): State<AppState>,
+    Extension(service): Extension<Arc<DesktopToolsService>>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    body: std::result::Result<Bytes, axum::extract::rejection::BytesRejection>,
+) -> Response {
+    if !security::is_direct_local(&headers, peer.ip()) {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(Error::coded("LOCAL_ONLY", "此操作仅允许在本机执行").value()),
+        )
+            .into_response();
+    }
+    if let Err(error) = state.host.check_available() {
+        return error.into_response();
+    }
+    if service.shutdown.is_cancelled() {
+        return Json(Error::cancelled().value()).into_response();
+    }
+    let body = match body {
+        Ok(body) => body,
+        Err(error) => {
+            return (error.status(), Json(Error::plain("请求无法处理").value())).into_response();
+        }
+    };
+    let payload: Value = match serde_json::from_slice(&body) {
+        Ok(payload) => payload,
+        Err(_) => {
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(Error::plain("请求 JSON 格式错误").value()),
+            )
+                .into_response();
+        }
+    };
+    if payload["userInitiated"] != true {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(Error::coded("SCREEN_AUTH_REQUIRED", "需要由本机用户主动开启看屏").value()),
+        )
+            .into_response();
+    }
+    let source_id = payload["sourceId"].as_str().map(str::to_owned);
+    let baseline_luma = payload["baselineLuma"].as_str().map(str::to_owned);
+    let force_image = payload["forceImage"] == true;
+    let max_dim = payload["maxDim"].as_u64().unwrap_or(1024).clamp(320, 1920) as u32;
+    let quality = payload["quality"].as_u64().unwrap_or(78).clamp(55, 92) as u8;
+    let cancel = service.shutdown.child_token();
+    let _cancel = cancel.clone().drop_guard();
+    let _permit = match service.workers.image_permit(&cancel) {
+        Ok(permit) => permit,
+        Err(error) => return Json(error.value()).into_response(),
+    };
+    let result = tokio::select! {
+        biased;
+        _ = cancel.cancelled() => Err(Error::cancelled()),
+        captured = tokio::task::spawn_blocking(move || {
+            screen::capture_frame(source_id.as_deref(), baseline_luma.as_deref(), force_image, max_dim, quality)
+        }) => captured.map_err(|_| Error::plain("屏幕截图任务中断")).and_then(|res| res),
+    };
+    match result {
+        Ok(frame) => Json(frame).into_response(),
+        Err(error) => Json(error.value()).into_response(),
+    }
 }
 async fn execute(
     State(state): State<AppState>,
