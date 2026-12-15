@@ -46,8 +46,9 @@
     <div class="tag-editor-entry">
     <div class="panel-title expert-tags-header">
       <label for="manual-tag-entry">自选词条 <small class="expert-tag-count" v-if="pb.manualTags.size">已选 {{ pb.manualTags.size }} 个</small></label>
-      <div v-if="pb.manualTags.size" class="expert-tags-actions">
-        <button type="button" class="btn btn-quiet btn-sm clear-tags-btn" @click="clearTags">清空词条</button>
+      <div v-if="pb.manualTags.size || pb.randomVariation" class="expert-tags-actions">
+        <button v-if="pb.randomVariation?.generated && pb.inspirationInputs().keepManualTags.length" type="button" class="btn btn-quiet btn-sm" @click="clearInspiration">仅清空灵感</button>
+        <button type="button" class="btn btn-quiet btn-sm clear-tags-btn" @click="clearTags">{{ pb.manualTags.size ? '清空词条' : '清空灵感' }}</button>
       </div>
     </div>
     <div class="tag-suggest-wrap">
@@ -276,24 +277,38 @@ function onTagKeydown(event: KeyboardEvent) {
   }
 }
 
-/**
- * 清空全部手工词条（2026-08-30 UX 审计 P0-4）。
- * 原先是模板里直接 `@click="pb.manualTags = new Set()"` —— 一点即没。手工挑的、
- * 反推得来的词条是本项目最高成本的手工资产，而同一产品的「清空并重来」
- * （PromptBuilderView）却是有确认的，两种策略并存。这里统一走破坏性确认。
- */
+function clearInspiration() {
+  if (!pb.randomVariation?.generated) return
+  pb.clearRandomVariation()
+  focusTagInput()
+  pb.flash('已清空灵感，保留手选内容')
+}
+
+// A confirmed full clear must retire every layer created by the roll, even
+// when none of its additions are visible as chips (e.g. camera-only rolls).
 async function clearTags() {
   const count = pb.manualTags.size
-  if (!count) return
+  const variation = pb.randomVariation
+  if (!count && !variation) return
+  const before = JSON.stringify(pb.snapshotStyleLayers())
   const ok = await confirmAction({
-    title: `清空已激活的 ${count} 个词条？`,
-    message: '将移除当前全部自选词条与反推标签，此操作无法撤销。',
-    confirmLabel: '清空词条',
+    title: count ? `清空已激活的 ${count} 个词条？` : '清空本次灵感？',
+    message: !variation ? '将移除当前全部自选词条与反推标签，此操作无法撤销。'
+      : variation.generated
+        ? '将移除全部自选词条、反推标签和随机灵感。手选画师和场景设置会保留。'
+        : '旧版灵感未区分手选来源。将清空全部词条和画师，重置情绪、镜头、光照、构图和色调。',
+    confirmLabel: count ? '清空词条' : '清空灵感',
     danger: true,
   })
   if (!ok) return
+  if (JSON.stringify(pb.snapshotStyleLayers()) !== before) {
+    pb.flash('提示词已更新，请重新确认清空范围')
+    return
+  }
+  pb.clearRandomVariation(true)
   pb.manualTags = new Set()
-  pb.flash('已清空词条')
+  focusTagInput()
+  pb.flash(variation ? '已清空词条和随机灵感' : '已清空词条')
 }
 
 // The catalog is the only vocabulary authority, including registered LoRA

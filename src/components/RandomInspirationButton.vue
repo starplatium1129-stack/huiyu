@@ -29,6 +29,7 @@
             <button class="btn btn-ghost" type="button" :disabled="disabled" @click="applyCandidate(index)">应用候选 {{ index + 1 }}</button>
           </li>
         </ol>
+        <button v-if="pb.randomVariation?.generated" class="btn btn-quiet" type="button" :disabled="disabled" @click="clearInspiration">仅清空灵感</button>
         <button v-if="lastRecipe" class="btn btn-ghost" type="button" @click="exportRecipe">保存种子与配置快照</button>
       </div>
       <footer class="random-popover-footer">
@@ -75,7 +76,7 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
   const lastRecipe = ref<RandomRecipe | null>(null)
   let snapshotRecipe: RandomRecipe | null = null
   let candidateContext = ''
-  const contextKey = () => JSON.stringify([pb.char, pb.sceneId, pb.subject, pb.projectId, pb.outfitOverride, mossNegative() !== undefined])
+  const contextKey = () => JSON.stringify([pb.char, pb.sceneId, pb.subject, pb.projectId, pb.outfitOverride, pb.cast, mossNegative() !== undefined])
 
   function clearCandidates() {
     candidates.value = []
@@ -85,15 +86,7 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
   /** 撤销快照：仅保留最近一组（掷之前的状态）。 */
   const lastSnapshot = ref<ReturnType<typeof pb.snapshotStyleLayers> | null>(null)
 
-  let generatedArtists = new Set<string>()
-  let snapshotGenerated: string[] = []
   let applying = false
-
-  // Only this composable's additions are eligible for replacement on a reroll.
-  // A manual picker write conservatively makes the current selection user-owned.
-  watch(() => pb.artistStyleIds, () => {
-    if (!applying) generatedArtists.clear()
-  }, { deep: true, flush: 'sync' })
 
   // Previews and exported recipes describe the state they were created for.
   // Manual edits must not be overwritten by a now-stale preview.
@@ -102,6 +95,9 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
     (current, previous) => {
       if (!current || !previous || current === previous || applying) return
       clearCandidates()
+      // Never let Undo resurrect a cleared roll or overwrite later hand edits.
+      lastSnapshot.value = null
+      snapshotRecipe = null
       lastRecipe.value = null
     },
     { flush: 'sync' },
@@ -120,8 +116,6 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
 
   watch(contextKey, () => {
     lastSnapshot.value = null
-    snapshotGenerated = []
-    generatedArtists.clear()
     clearCandidates()
     lastRecipe.value = null
     snapshotRecipe = null
@@ -171,7 +165,8 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
     }
     let scene: RandomSceneContext | undefined
     const negative = [activeNegative() || '']
-    let allowClothing = !pb.outfitOverride
+    const canChangeOutfit = !pb.outfitOverride && !pb.castLead?.outfitExplicit && pb.cast.length < 2
+    let allowClothing = canChangeOutfit
     let outfits = officialOutfitsFor(pb.char)
     if (pb.subject.kind === 'popular') {
       const character = findCharacter(pb.popularCharacters, pb.subject.characterId)!
@@ -182,7 +177,7 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
         const blueprintId = pb.subject.blueprintId
         const blueprint = pb.sceneBlueprints.find(item => item.id === blueprintId && (!item.characterId || item.characterId === character.id))
         if (!blueprint) { pb.flash('当前场景尚未就绪，无法随机', 2500, 'warning'); return false }
-        allowClothing = !pb.outfitOverride && !pb.subject.outfitExplicit && (!selectedOutfit || selectedOutfit.id === defaultOutfit(character)?.id || selectedOutfit.id === blueprint.outfitId)
+        allowClothing = canChangeOutfit && !pb.subject.outfitExplicit && (!selectedOutfit || selectedOutfit.id === defaultOutfit(character)?.id || selectedOutfit.id === blueprint.outfitId)
         const decisions = inferBlueprintDecisions(blueprint)
         negative.push(...blueprint.negativeTokens)
         scene = { source: randomVariationSource(blueprint), prompt: blueprint.promptTokens.join(', '), prose: blueprint.promptProse,
@@ -200,24 +195,15 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
         otherProse: active.promptProse !== active.animaCaption ? active.promptProse : '', rawLighting: active.lighting, camera: active.camera, weather: active.weather,
         shot: sceneShot(active), lighting: sceneLighting(active), composition: sceneComposition(active), colorMood: sceneColorMood(active) }
     }
-    const referenceTags = mossNegative() !== undefined ? pb.referenceInput?.tags : undefined
+    const referenceTags = pb.referenceInput?.tags
     const caption = mossNegative() !== undefined && pb.isUnbound ? supplementalReferenceCaption(pb.referenceInput, pb.visualDescription) : ''
     const shared = { context: randomVariationContext(pb), scene, rich: true, allowClothing, officialOutfits: outfits,
+      ...pb.inspirationInputs(), includeArtists: includeArtists.value, tags: pb.tags,
       ...(referenceTags?.length ? { referenceTags: [...referenceTags] } : {}),
       visualDescription: [pb.visualDescription, caption].filter(Boolean).join('\n'), negative }
-    const options: RandomInspirationOptions = identityExclude
-      ? {
-          ...shared, identityExclude,
-          includeArtists: includeArtists.value,
-          keepArtists: pb.artistStyleIds.filter(id => !generatedArtists.has(id)),
-          tags: pb.tags,
-        }
-      : {
-          ...shared, ...(pb.char === 'none' ? { identityExclude: new Set<string>() } : { char: pb.char }),
-          includeArtists: includeArtists.value,
-          keepArtists: pb.artistStyleIds.filter(id => !generatedArtists.has(id)),
-          tags: pb.tags,
-        }
+    const options: RandomInspirationOptions = identityExclude || pb.char === 'none'
+      ? { ...shared, identityExclude: identityExclude ?? new Set<string>() }
+      : { ...shared, char: pb.char }
     try { candidates.value = randomCandidates(options, seed, count) }
     catch (error) { pb.flash((error as Error).message, 2500, 'warning'); return false }
     candidateContext = contextKey()
@@ -233,20 +219,12 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
 
     lastSnapshot.value = pb.snapshotStyleLayers()
     snapshotRecipe = lastRecipe.value
-    snapshotGenerated = [...generatedArtists]
-    const retainedArtists = new Set(recipe.config.keepArtists)
     applying = true
     try {
-      pb.randomVariation = { ...draw.variation, tags: [...draw.variation.tags], outfit: [...draw.variation.outfit] }
-      pb.selections.emotion = [...draw.emotions]
-      pb.restoreDirectorState(draw, draw.directorSources)
-      if (mossNegative() === undefined) pb.referenceInput = null
-      pb.manualTags = new Set(draw.manualTags)
-      pb.setArtistStyleIds(draw.artistStyleIds)
+      pb.applyInspiration(draw)
     } finally {
       applying = false
     }
-    generatedArtists = new Set(draw.artistStyleIds.filter(id => !retainedArtists.has(id)))
     lastRecipe.value = recipe
 
     onApplied?.()
@@ -269,8 +247,6 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
     } finally {
       applying = false
     }
-    generatedArtists = new Set(snapshotGenerated)
-    snapshotGenerated = []
     lastSnapshot.value = null
     lastRecipe.value = snapshotRecipe
     snapshotRecipe = null
@@ -309,6 +285,12 @@ function previewCandidates() { prepareCandidates(3, seedText.value.trim() ? Numb
 function onRoll() {
   menuOpen.value = false
   roll(seedText.value.trim() ? Number(seedText.value) : undefined)
+}
+function clearInspiration() {
+  if (!pb.randomVariation?.generated) return
+  menuOpen.value = false
+  pb.clearRandomVariation()
+  pb.flash('已清空灵感，保留手选内容')
 }
 function onUndo() {
   menuOpen.value = false

@@ -102,6 +102,13 @@ export interface DraftRandomVariation {
   prose: string
   tags: string[]
   outfit: string[]
+  /** Only additions owned by this roll. Earlier drafts did not record ownership. */
+  generated?: {
+    tags: string[]
+    artists: string[]
+    emotions: string[]
+    controls: DirectorControlValues
+  }
 }
 
 export interface PromptBuilderDraft extends PromptCastSnapshot {

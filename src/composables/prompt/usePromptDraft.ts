@@ -217,7 +217,7 @@ export function usePromptDraft(state: PromptDraftState) {
   }
 
   // Clearing or editing only the reference outfit does not touch manualTags.
-  watch([outfitOverride, referenceInput, state.directorSources, state.storyOrigin,
+  watch([outfitOverride, referenceInput, randomVariation, state.directorSources, state.storyOrigin,
     state.coStars, state.castFormation, state.castInteraction, state.leadCast, state.leadPosition], saveDraft, { deep: true })
 
   onScopeDispose(() => {
