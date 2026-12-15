@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, shallowRef, useId, watch } from 'vue'
+import { computed, nextTick, ref, shallowRef, toRaw, useId, watch } from 'vue'
 import {
   videoVisualSlots, type VideoPromptAudio, type VideoPromptMode,
   type VideoPromptRecipe, type VideoVisualSlot,
@@ -49,8 +49,21 @@ const visiblePresets = computed(() => presetsExpanded.value
   : filteredPresets.value.slice(0, PRESET_COLLAPSED_LIMIT))
 const hasMorePresets = computed(() => filteredPresets.value.length > PRESET_COLLAPSED_LIMIT)
 const summary = computed(() => summarizeVideoRecipe(props.mode, recipe.value, props.supportsAudio, props.supportsDialogueAndMusic))
-const previous = shallowRef<{ recipe: VideoPromptRecipe; button: HTMLElement | null; kind: 'preset' | 'clear' }>()
+const previous = shallowRef<{
+  recipe: VideoPromptRecipe
+  applied: VideoPromptRecipe
+  button: HTMLElement | null
+  kind: 'preset' | 'clear'
+}>()
+const restorable = computed(() => previous.value?.applied === toRaw(recipe.value) ? previous.value : undefined)
 const notice = ref('')
+// A draft recovery can replace the recipe without remounting the same creative mode.
+watch(recipe, () => {
+  if (previous.value && !restorable.value) {
+    previous.value = undefined
+    notice.value = ''
+  }
+})
 const languages = [
   { value: '', label: '自动识别' }, { value: 'zh', label: '中文' }, { value: 'en', label: '英文' }, { value: 'ja', label: '日文' },
 ]
@@ -189,10 +202,11 @@ function withAudio(next: VideoPromptRecipe, audio: VideoPromptAudio) {
 
 function applyPreset(preset: VideoPromptPreset, button: HTMLElement | null) {
   if (isSelected(preset)) return
-  previous.value = { recipe: recipe.value, button, kind: 'preset' }
   const { dialogue, language } = recipe.value.audio ?? {}
   const audio = { ...preset.recipe.audio, ...(dialogue ? { dialogue } : {}), ...(language ? { language } : {}) }
-  recipe.value = withAudio({ ...preset.recipe }, audio)
+  const next = withAudio({ ...preset.recipe }, audio)
+  previous.value = { recipe: recipe.value, applied: next, button, kind: 'preset' }
+  recipe.value = next
   const index = filteredPresets.value.findIndex(item => item.id === preset.id)
   if (index >= PRESET_COLLAPSED_LIMIT) presetsExpanded.value = true
   notice.value = `已载入「${preset.title}」。`
@@ -212,13 +226,14 @@ function pickRandomPreset(event: MouseEvent) {
 
 function clearRecipe(event: MouseEvent) {
   if (!summary.value.items.length) return
-  previous.value = { recipe: recipe.value, button: event.currentTarget as HTMLButtonElement, kind: 'clear' }
-  recipe.value = {}
+  const next: VideoPromptRecipe = {}
+  previous.value = { recipe: recipe.value, applied: next, button: event.currentTarget as HTMLButtonElement, kind: 'clear' }
+  recipe.value = next
   notice.value = '已清空已选积木。'
 }
 
 async function undoPrevious() {
-  const edit = previous.value
+  const edit = restorable.value
   if (!edit) return
   recipe.value = edit.recipe
   previous.value = undefined
@@ -348,12 +363,12 @@ function selectedChoiceText(choices: readonly { value: string; text: string }[],
       </div>
     </fieldset>
 
-    <div v-if="summary.items.length || previous" class="workbench-summary-card" aria-label="当前积木组合">
+    <div v-if="summary.items.length || restorable" class="workbench-summary-card" aria-label="当前积木组合">
       <div class="workbench-summary-head">
         <span class="field-label">当前积木组合</span>
         <div class="workbench-summary-actions">
-          <button v-if="previous" class="btn btn-quiet btn-sm" type="button" :disabled="disabled" @click="undoPrevious">
-            {{ previous.kind === 'clear' ? '恢复已清空积木' : '撤销预设' }}
+          <button v-if="restorable" class="btn btn-quiet btn-sm" type="button" :disabled="disabled" @click="undoPrevious">
+            {{ restorable.kind === 'clear' ? '恢复已清空积木' : '撤销预设' }}
           </button>
           <button v-if="summary.items.length" class="btn btn-quiet btn-sm" type="button" :disabled="disabled" @click="clearRecipe">
             清空积木

@@ -59,9 +59,21 @@ export function useVideoFrames(deps: VideoFramesDeps) {
     contextVersion++; preparation?.abort(); preparation = null
     stopSlot(first); stopSlot(last); uploads.clear(); uploadingImage.value = false
   }
+  function resetFrameSource(slot: Slot, id = '') {
+    slot.preview.release()
+    slot.blob.value = null; slot.pending.value = null; slot.id.value = id
+  }
   function clearFrame(slot: Slot) {
     contextVersion++; preparation?.abort(); stopSlot(slot)
-    slot.preview.release(); slot.id.value = ''; slot.blob.value = null; slot.pending.value = null
+    resetFrameSource(slot)
+  }
+  /** A recovered draft owns both frame IDs. Retire old local files and reads
+   * before publishing them, even when the creative mode hasn't changed. */
+  function restoreFrameSources(firstId: string, lastId: string) {
+    stopOperations()
+    resetFrameSource(first, firstId)
+    resetFrameSource(last, lastId)
+    void restorePreviews()
   }
 
   /** A failed read keeps its ID. Only a current, empty original proves it is lost. */
@@ -258,7 +270,7 @@ export function useVideoFrames(deps: VideoFramesDeps) {
   })
   return {
     videoImageUrl: first.preview.url, lastFrameUrl: last.preview.url, uploadingImage, hasFirstFrame, hasLastFrame,
-    consumeVideoCtx, applyVideoContext, restorePreviews, handleFrameFile, resolveSubmitFrames,
+    consumeVideoCtx, applyVideoContext, restoreFrameSources, restorePreviews, handleFrameFile, resolveSubmitFrames,
     clearFirstFrame: () => clearFrame(first), clearLastFrame: () => clearFrame(last),
   }
 }
