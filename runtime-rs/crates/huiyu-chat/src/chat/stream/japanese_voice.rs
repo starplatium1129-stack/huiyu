@@ -4,7 +4,7 @@ use std::collections::VecDeque;
 
 const OPEN: &str = "[[voice-ja]]";
 const CLOSE: &str = "[[/voice-ja]]";
-const MAX_CHARS: usize = 500;
+const MAX_CHARS: usize = 2000;
 
 pub fn prompt(messages: &mut [Value]) {
     if let Some(system) = messages
@@ -13,11 +13,10 @@ pub fn prompt(messages: &mut [Value]) {
         && let Some(Value::String(content)) = system.get_mut("content")
     {
         content.push_str(concat!(
-            "\n【本轮角色语音】直接用 [[voice-ja]]日语台词[[/voice-ja]] 开头（原有情绪标签放在它前面），关闭标签后再写同一内容的中文。",
-            "第一段日语用一句简短、完整的口语。后续有新消息时，先换一个空行，再按同样的日语、中文顺序继续。",
-            "例如：[[voice-ja]]慌てなくていいよ。[[/voice-ja]]不用着急。\n\n[[voice-ja]]ゆっくり話して。[[/voice-ja]]你慢慢说。",
-            "日语保留中文对白的意思、称呼和语气，只写对白，不读动作描写、情绪标签或说明，全部日语合计最多 500 字。",
-            "代码和列表保留在中文部分，日语只用一句话简短介绍。",
+            "\n【本轮角色语音】每一段中文对白前都要用 [[voice-ja]]完整对应的日语台词[[/voice-ja]] 开头（原有情绪标签放在它前面），关闭标签后再写同一内容的中文。",
+            "不要只写前半句而漏掉后半句：第一句可简短自然以便尽快开播，后续整句与每一段都必须完整配上对应的 [[voice-ja]]日语[[/voice-ja]]，多段之间先换一个空行再按同样的日语、中文顺序继续。",
+            "例如：[[voice-ja]]慌てなくていいよ。[[/voice-ja]]不用着急。\n\n[[voice-ja]]ゆっくり話してね、ちゃんと聞いてるから。[[/voice-ja]]你慢慢说，我会认真听的。",
+            "日语保留中文对白的意思、称呼和语气，只写要念出的对白，不读动作描写、情绪标签或说明；代码和列表保留在中文部分，日语用一句话简短概括即可。",
             "需要调用工具时先调用，拿到工具结果后，再用这个格式回复。"
         ));
     }
@@ -44,7 +43,7 @@ impl JapaneseVoice {
             let marker = if self.reading { CLOSE } else { OPEN };
             if let Some(index) = self.buffer.find(marker) {
                 if self.reading {
-                    let text = self.buffer[..index].trim();
+                    let remainder = self.buffer[self.emitted_prefix..index].trim();
                     if speak {
                         if !display.is_empty() {
                             events.push_back(Event::Token {
@@ -52,16 +51,14 @@ impl JapaneseVoice {
                             });
                         }
                         // An empty block keeps the following text eligible for fallback speech.
-                        let valid = !self.oversized && Self::record_speech(&mut self.speech, text);
-                        let remainder = if valid {
-                            self.buffer[self.emitted_prefix..index].trim()
-                        } else {
-                            ""
-                        };
+                        let valid = !self.oversized
+                            && !remainder.is_empty()
+                            && Self::record_speech(&mut self.speech, remainder, self.emitted_prefix == 0);
+                        let chunk = if valid { remainder } else { "" };
                         // A sentence already sent must not be spoken again or
                         // marked as missing when only the closing tag arrives.
-                        if self.emitted_prefix == 0 || !remainder.is_empty() {
-                            events.push_back(Event::JapaneseSpeechChunk { content: remainder.to_owned() });
+                        if self.emitted_prefix == 0 || !chunk.is_empty() {
+                            events.push_back(Event::JapaneseSpeechChunk { content: chunk.to_owned() });
                         }
                     }
                 } else {
@@ -88,9 +85,9 @@ impl JapaneseVoice {
                         let end = self.emitted_prefix + i + mark.len_utf8();
                         let sentence = self.buffer[self.emitted_prefix..end].trim();
                         let len = sentence.encode_utf16().count();
-                        if (4..=56).contains(&len)
-                            && sentence.chars().any(crate::chat::is_kana)
+                        if len >= 4
                             && !sentence.contains('[')
+                            && Self::record_speech(&mut self.speech, sentence, self.emitted_prefix == 0)
                         {
                             if !display.is_empty() {
                                 events.push_back(Event::Token {
@@ -128,10 +125,10 @@ impl JapaneseVoice {
         }
     }
 
-    fn record_speech(speech: &mut String, text: &str) -> bool {
+    fn record_speech(speech: &mut String, text: &str, require_kana: bool) -> bool {
         let separator = usize::from(!speech.is_empty());
         if speech.chars().count() + separator + text.chars().take(MAX_CHARS + 1).count() > MAX_CHARS
-            || !text.chars().any(crate::chat::is_kana)
+            || (require_kana && !text.chars().any(crate::chat::is_kana))
         {
             return false;
         }
@@ -145,17 +142,17 @@ impl JapaneseVoice {
     pub(super) fn finish(mut self, events: &mut VecDeque<Event>, speak: bool) {
         if self.reading {
             if speak {
-                let full = self.buffer.trim().to_owned();
                 let remainder = self
                     .buffer
                     .get(self.emitted_prefix..)
                     .map(str::trim)
                     .unwrap_or("")
                     .to_owned();
-                if !self.oversized && !full.is_empty() && Self::record_speech(&mut self.speech, &full) {
-                    if !remainder.is_empty() {
-                        events.push_back(Event::JapaneseSpeechChunk { content: remainder });
-                    }
+                if !self.oversized
+                    && !remainder.is_empty()
+                    && Self::record_speech(&mut self.speech, &remainder, self.emitted_prefix == 0)
+                {
+                    events.push_back(Event::JapaneseSpeechChunk { content: remainder });
                 } else if !remainder.is_empty() && !remainder.contains("[[") {
                     // Model forgot to close the block and emitted regular prose instead; avoid dropping it silently.
                     events.push_back(Event::Token { content: remainder });

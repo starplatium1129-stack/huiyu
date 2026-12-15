@@ -518,8 +518,9 @@ export function useChatConversation(options: ChatConversationOptions) {
 
       // 收尾：空回复兜底、屏幕阅读器播报、配音收轨。
       checkCurrent()
-      if (speechState.separateSpeech && !speechState.spokenJapanese) {
-        options.voice.append(turn.assistant.content.slice(speechState.spokenThrough))
+      if (speechState.separateSpeech) {
+        const uncovered = turn.assistant.content.slice(speechState.spokenThrough).trim()
+        if (uncovered) options.voice.append(uncovered)
       }
       turn.assistant.content = turn.assistant.content.trim()
       if (turn.continuePrefix && turn.assistant.content === turn.continuePrefix.trim()) {

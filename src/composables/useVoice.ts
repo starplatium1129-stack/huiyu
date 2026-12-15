@@ -5,6 +5,8 @@ import {
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '../platform/desktop/connection.ts'
 import { cancelSpeculative } from '../api/speculativeApi.ts'
+import { voiceApi } from '../api/voiceApi.ts'
+import { buildChatTranslateRequest } from '../utils/chatTranslateRequest.ts'
 import { recordVoiceFirstAudioMetric } from '../utils/localDiagnostics.ts'
 import { VoicePcmStream } from './voicePcmStream.ts'
 import { createVoicePlaybackEngine, type SynthesizedClip, type VoiceMessageSource } from './voice/voicePlaybackEngine.ts'
@@ -365,6 +367,18 @@ export function useVoice(options: {
     return '/api/tts?' + params.toString()
   }
 
+  async function resolveSpeechRequest(request: PreparedSentence, signal: AbortSignal, delivery: VoiceDelivery): Promise<PreparedSentence> {
+    if (!delivery.needsTranslation || request.language === 'ja') return request
+    if (/[\u3040-\u30ff]/.test(request.text)) return { ...request, language: 'ja' }
+    const translateRequest = await buildChatTranslateRequest(request.text, signal)
+    signal.throwIfAborted()
+    const translated = await voiceApi.translate(translateRequest, { signal })
+    signal.throwIfAborted()
+    const cleaned = extractSpokenDialogue(translated.translation).text.replace(/[「」『』"""']/g, '').trim()
+    if (!cleaned) throw new Error('未能得到日语配音文本，已跳过中文直读')
+    return { ...request, text: cleaned, language: 'ja' }
+  }
+
   async function synthesize(request: PreparedSentence, meta: VoiceTurn, signal: AbortSignal, delivery: VoiceDelivery): Promise<SynthesizedClip> {
     // Playback or next-sentence prefetch starts the request. Each player owns
     // its errors and cancellation; this step only selects the playback route.
@@ -380,8 +394,9 @@ export function useVoice(options: {
         speechLanguage: request.language,
       }
     }
-    const url = await requestTts(request, meta, delivery)
-    const clip = { url, emotion: request.emotion, source }
+    const effective = await resolveSpeechRequest(request, signal, delivery)
+    const url = await requestTts(effective, meta, delivery)
+    const clip = { url, emotion: effective.emotion, source }
     if (!delivery.streamingPcm) return clip
     // A missing streaming chunk can still play the same sentence through the whole-clip route.
     return { ...clip, stream: new VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) }

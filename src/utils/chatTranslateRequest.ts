@@ -52,7 +52,7 @@ export async function buildChatCompletionContext(signal?: AbortSignal): Promise<
 }
 
 /** Reuse the user's active chat AI provider for zh->ja voice script translation. */
-export async function buildChatTranslateRequest(text: string): Promise<TranslateRequest> {
-  const context = await buildChatCompletionContext()
+export async function buildChatTranslateRequest(text: string, signal?: AbortSignal): Promise<TranslateRequest> {
+  const context = await buildChatCompletionContext(signal)
   return { text, ...context }
 }

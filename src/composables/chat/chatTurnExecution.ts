@@ -327,8 +327,18 @@ export async function streamChatAttempt(params: {
     const delta = pendingTokens
     pendingTokens = ''
     if (canPresent()) options.onThinking?.(null)
+    const prevLen = turn.assistant.content.length
     tracker.applyTokenDelta(turn.assistant, delta)
-    if (textHasSpeech) speechState.spokenThrough = turn.assistant.content.length
+    if (textHasSpeech) {
+      const scanStart = Math.max(0, prevLen - 1)
+      const boundary = turn.assistant.content.slice(scanStart).indexOf('\n\n')
+      if (boundary >= 0) {
+        speechState.spokenThrough = scanStart + boundary + 2
+        textHasSpeech = undefined
+      } else {
+        speechState.spokenThrough = turn.assistant.content.length
+      }
+    }
     if (canPresent() && !page?.hidden && options.nearBottom()) options.scrollBottom()
   }
   const flushScheduledTokens = () => {
@@ -401,6 +411,10 @@ export async function streamChatAttempt(params: {
           return
         }
         if (!speechFirst && !turn.assistant.content.slice(roundTextStart).trim()) return
+        if (speechFirst && textHasSpeech === undefined) {
+          const uncovered = turn.assistant.content.slice(speechState.spokenThrough).trim()
+          if (uncovered) options.voice.append(uncovered)
+        }
         textHasSpeech = true
         speechState.spokenJapanese = true
         options.voice.appendJapanese(script)
