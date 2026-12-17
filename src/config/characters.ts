@@ -1,7 +1,7 @@
 import type { CompanionDetectedEvent } from '@/utils/companionBehavior'
 import { CHAT_HISTORY_STORAGE_VERSION } from '@/utils/storageKeys'
-import neneCard from '../../runtime-rs/src/chat/cards/nene.json?chat-presentation' with { type: 'json' }
-import natsumeCard from '../../runtime-rs/src/chat/cards/natsume.json?chat-presentation' with { type: 'json' }
+import neneCard from '#contracts/nene.json?chat-presentation' with { type: 'json' }
+import natsumeCard from '#contracts/natsume.json?chat-presentation' with { type: 'json' }
 
 export interface CharacterConfig {
   id: string

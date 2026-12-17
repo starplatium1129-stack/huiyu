@@ -1,9 +1,8 @@
 import type { DesktopCommands } from '../../../types/runtime.generated'
 
 /** Exact bundled application origins; a hostname substring never grants access. */
-const ELECTRON_UI_ORIGIN = 'https://huiyu.localhost'
 const NATIVE_DESKTOP_ORIGINS: readonly string[] = Object.freeze([
-  'http://tauri.localhost', 'https://tauri.localhost', 'tauri://localhost', ELECTRON_UI_ORIGIN,
+  'http://tauri.localhost', 'https://tauri.localhost', 'tauri://localhost', 'https://huiyu.localhost',
 ])
 export function isNativeDesktopOrigin(origin: unknown): origin is string {
   return NATIVE_DESKTOP_ORIGINS.includes(origin as string)
@@ -117,7 +116,7 @@ const LOCAL_HOSTNAMES = ['localhost', '127.0.0.1', '[::1]', 'tauri.localhost'] a
 export function isLocalStudioHost(hostname?: string): boolean {
   if (hostname === undefined) {
     if (typeof window === 'undefined') return false
-    if (window.location.origin === ELECTRON_UI_ORIGIN) return true
+    if (isNativeDesktopOrigin(window.location.origin)) return true
     if (!['http:', 'https:', 'tauri:'].includes(window.location.protocol)) return false
     hostname = window.location.hostname
   }

@@ -1,5 +1,5 @@
 import { isRecord as object } from '../utils/dataRecords.ts'
-import catalog from '../../runtime-rs/src/control/setup-models.json'
+import catalog from '#contracts/setup-models.json'
 import type {
   InferenceSettings, InferenceProbeResponse, InferenceStatusResponse, InferenceSettingsResponse,
 } from '../types/generation'

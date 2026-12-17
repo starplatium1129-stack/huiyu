@@ -276,7 +276,7 @@ export function useAnime25DStage(
 
   function upload(file: File): Promise<boolean> {
     return installImport(file.name, async () => {
-      const { importIkiOrPsdFile } = await import('@/anime25d/ikiLoader')
+      const { importIkiOrPsdFile } = await import('@/anime25d/ikiFile')
       return importIkiOrPsdFile(file)
     })
   }

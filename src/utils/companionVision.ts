@@ -1,3 +1,4 @@
+import { browserFetch } from '@/api/client'
 import { executeCompanionTool } from '@/composables/chat/executeCompanionTool'
 import { confirmAction } from '@/composables/useConfirm'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
@@ -33,7 +34,7 @@ export async function captureScreenFrame(origin: string, signal: AbortSignal): P
     if (!result.ok) throw new Error(result.output || '没有截取到屏幕，请重试。')
     if (!result.imageDataUrl) throw new Error('没有收到有效的屏幕图片，请重试。')
     try {
-      const frame = await fetch(result.imageDataUrl, { signal }).then(response => response.blob())
+      const frame = await browserFetch(result.imageDataUrl, { signal }).then(response => response.blob())
       return await imageForInspection(frame, signal)
     } catch {
       signal.throwIfAborted()

@@ -150,7 +150,12 @@ export interface ApiClient {
 
 const DEFAULT_TIMEOUT_MS = 30_000
 
-const defaultFetch: FetchImplementation = (input, init) => globalThis.fetch(input, init)
+/** Plain browser transport: preserve the supplied URL, CORS, streaming and abort
+ * behavior, without adding gateway credentials. For application paths use
+ * runtimeFetch (media) or apiClient (JSON) so the desktop authority can route them. */
+export function browserFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  return globalThis.fetch(input, init)
+}
 
 const GET_METHOD = 'GET'
 
@@ -187,7 +192,7 @@ function timeoutError(timeoutMs: number, error?: unknown): ApiClientError {
   return new ApiClientError(`请求超时（${Math.ceil(timeoutMs / 1000)} 秒）`, { kind: 'timeout', detail: errorDetail(error) })
 }
 
-function createApiClient(fetchImplementation: FetchImplementation = defaultFetch): ApiClient {
+function createApiClient(fetchImplementation: FetchImplementation = browserFetch): ApiClient {
   const responseCache = new Map<string, CacheEntry>()
   interface InflightEntry {
     response: Promise<TransportedResponse>

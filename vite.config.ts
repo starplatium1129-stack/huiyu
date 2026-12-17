@@ -13,6 +13,8 @@ import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from
 import { readFile } from 'node:fs/promises'
 import { heavyPackagesInModules, type ChunkHeavyPackages } from './scripts/maintenance/first-screen-deps'
 
+import { studioBrowserCatalogs } from './scripts/lib/studio-browser-catalogs.mts'
+
 const runtimeRequire = createRequire(import.meta.url)
 const startupAssets = ['favicon.svg', 'logo.svg', 'logo-light.svg', 'theme-bootstrap.js']
 const startupAssetPaths = new Set(startupAssets.map(name => `/assets/${name}`))
@@ -422,6 +424,7 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     },
   }
   const plugins = [
+    studioBrowserCatalogs(),
     directModelCatalog,
     componentTailwindPlugin(tailwindCache),
     tailwindcss(),
@@ -537,6 +540,17 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
             { name: 'bootstrap', tags: ['$initial'], priority: 100, entriesAware: true, entriesAwareMergeThreshold: 10 * 1024 },
             { name: 'ui-base', priority: 95, entriesAware: true, entriesAwareMergeThreshold: 14 * 1024,
               test: /[\\/]src[\\/]components[\\/](visual[\\/](ArchiveIcon|FluidTransition|AnimatedSelection|ToggleSwitch|ArchiveStatePanel)|ui[\\/](StudioTooltip|StudioPopover|StudioDisclosureSummary|StudioSearch))\.vue/ },
+            // Vite 8 / Rolldown's native equivalent of manualChunks. Group packages
+            // by actual consumer sets; never move Vue or entry helpers into a lazy group.
+            ...([
+              ['live2d-runtime', /(?:node_modules|vendor)\/(?:wl-live2d|pixi-live2d-display)\//],
+              ['relation-flow', /node_modules\/@vue-flow\/core\//],
+              ['psd-reader', /node_modules\/ag-psd\//],
+              ['photo-viewer', /node_modules\/photoswipe\//],
+            ] as const).map(([name, pattern]) => ({
+              name, test: (id: string) => pattern.test(id.replaceAll('\\', '/')) && !id.includes('.css'),
+              priority: 90, entriesAware: true, includeDependenciesRecursively: false,
+            })),
             ...['vendor', 'shared', 'motion', 'prompt', 'live2d'].map((name, index) => ({
               name, test: (id: string) => featureChunk(id) === name,
               priority: 80 - index * 10, entriesAware: true, entriesAwareMergeThreshold: 10 * 1024,

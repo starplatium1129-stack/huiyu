@@ -177,7 +177,7 @@ const viewerLabel = computed(() => props.alt ? `${props.alt}查看器` : '图片
 
 .zoom-controls {
   transform: translateX(-50%);
-  backdrop-filter: var(--glass-disabled, blur(8px));
+  backdrop-filter: var(--glass-filter-scrim);
 }
 .zoom-control { width:var(--control-height); height:var(--control-height); }
 

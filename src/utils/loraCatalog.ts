@@ -1,4 +1,4 @@
-import endfieldLora from '../../runtime-rs/src/images/endfield-lora.json' with { type: 'json' }
+import endfieldLora from '#contracts/endfield-lora.json' with { type: 'json' }
 
 /** Endfield character bindings, including Si's dedicated Anima Base LoRA. */
 export function endfieldAnimaBinding(characterId: string | null | undefined, family = 'anima', modelId = 'anima-miaomiao-v1.6') {

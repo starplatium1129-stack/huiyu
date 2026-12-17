@@ -247,8 +247,8 @@ onBeforeUnmount(() => { activeView = false; observer?.disconnect(); visible = fa
   overflow: hidden;
   overscroll-behavior: contain;
   background: var(--art-backdrop);
-  -webkit-backdrop-filter: var(--glass-disabled, blur(8px));
-  backdrop-filter: var(--glass-disabled, blur(8px));
+  -webkit-backdrop-filter: var(--glass-filter-scrim);
+  backdrop-filter: var(--glass-filter-scrim);
 }
 .companion-chat-image-dialog::before {
   content: var(--frame-editorial-accent-content);

@@ -53,8 +53,8 @@
   border:1px solid var(--border-soft);
   border-radius:var(--r-lg);
   background:color-mix(in srgb,var(--bg-base) 92%,transparent);
-  -webkit-backdrop-filter:var(--glass-disabled,blur(10px));
-  backdrop-filter:var(--glass-disabled,blur(10px));
+  -webkit-backdrop-filter:var(--glass-filter-scrim);
+  backdrop-filter:var(--glass-filter-scrim);
 }
 .toolbar-primary { grid-column:2; grid-row:1; display:flex; align-items:center; justify-content:flex-end; gap:var(--s-2); min-width:0; }
 .scene-search-wrap { position:relative; flex:1 1 240px; max-width:360px; min-width:0; }

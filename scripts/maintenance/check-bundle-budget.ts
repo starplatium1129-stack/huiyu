@@ -155,9 +155,14 @@ function routeEntries(manifest: Manifest) {
 }
 
 function lazyChunks(manifest: Manifest) {
-  return Object.entries(manifest)
-    .map(([key, entry]) => ({ key, ...entry }))
-    .filter(entry => entry.isDynamicEntry === true && !/^src\/views\/.+\.vue$/.test(entry.src || entry.key));
+  const entries = Object.entries(manifest);
+  const initial = new Set(staticClosureKeys(manifest, entries.filter(([, entry]) => entry.isEntry).map(([key]) => key)));
+  const routes = new Set(routeEntries(manifest).map(entry => entry.key));
+  // A named vendor chunk can sit behind a small dynamic facade. Budget the
+  // emitted JS, not just the facade (whose isDynamicEntry flag Vite retains).
+  return entries.map(([key, entry]) => ({ key, ...entry }))
+    .filter(entry => /\.js$/.test(entry.file) && !routes.has(entry.key)
+      && (entry.isDynamicEntry || !initial.has(entry.key)));
 }
 
 function entryEntry(manifest: Manifest) {

@@ -1,3 +1,4 @@
+import { browserFetch } from '@/api/client'
 import { inject, onMounted, onUnmounted, provide, type InjectionKey } from 'vue'
 import { companionWindow, getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { getDesktopWindowRole } from '@/platform/desktop/runtime'
@@ -213,7 +214,7 @@ function createInput() {
 async function readPortraitAlpha(image: HTMLImageElement, draw: (source: CanvasImageSource) => CompanionAlphaMask, signal: AbortSignal) {
   const url = new URL(image.currentSrc, location.href)
   if (image.crossOrigin || url.origin === location.origin || url.protocol === 'data:') return draw(image)
-  const response = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]) })
+  const response = await browserFetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]) })
   if (!response.ok) throw new Error('桌宠立绘暂不可用')
   const bitmap = await createImageBitmap(await response.blob())
   try { signal.throwIfAborted(); return draw(bitmap) }

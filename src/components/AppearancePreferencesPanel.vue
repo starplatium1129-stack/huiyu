@@ -58,7 +58,7 @@
     </div>
     <p v-if="zoomError" role="status">{{ zoomError }}</p>
     <ToggleSwitch v-if="themeStyle === 'atelier'" class="appearance-check" :model-value="reducedGlass" label="降低玻璃效果" @update:model-value="setReducedGlass">
-      <span>降低玻璃效果</span>
+      <span>降低玻璃效果（关闭背景模糊与折射）</span>
     </ToggleSwitch>
   </div>
   <dl v-else v-content-motion:up="section" class="appearance-shortcuts">

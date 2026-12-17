@@ -158,8 +158,8 @@ html.companion-desktop .companion-toolbar,
 html.companion-desktop .companion-conversation,
 html.companion-desktop .companion-clipboard-card,
 html.companion-desktop .companion-reminder-bubble {
-  -webkit-backdrop-filter: var(--glass-disabled, blur(14px) saturate(1.25));
-  backdrop-filter: var(--glass-disabled, blur(14px) saturate(1.25));
+  -webkit-backdrop-filter: var(--glass-filter-popover);
+  backdrop-filter: var(--glass-filter-popover);
 }
 
 html.companion-desktop .companion-conversation {
@@ -206,8 +206,8 @@ html.companion-desktop .companion-stage::after {
   border: 1px solid var(--border-soft);
   @apply tw:rounded-md;
   background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
-  -webkit-backdrop-filter: var(--glass-disabled, blur(10px));
-  backdrop-filter: var(--glass-disabled, blur(10px));
+  -webkit-backdrop-filter: var(--glass-filter-scrim);
+  backdrop-filter: var(--glass-filter-scrim);
   @apply tw:text-secondary tw:cursor-pointer;
   font: 500 var(--fs-label)/var(--lh-label) var(--font-sans);
   transition: border-color var(--motion-hover), color var(--motion-hover);
@@ -237,8 +237,8 @@ html.companion-desktop .companion-stage::after {
   border: 1px solid var(--border-soft);
   @apply tw:rounded-lg;
   background: var(--bg-surface);
-  -webkit-backdrop-filter: var(--glass-disabled, blur(18px) saturate(1.25));
-  backdrop-filter: var(--glass-disabled, blur(18px) saturate(1.25));
+  -webkit-backdrop-filter: var(--glass-filter-menu);
+  backdrop-filter: var(--glass-filter-menu);
   box-shadow: var(--shadow-lg);
 }
 .companion-page .companion-pop-group {
@@ -346,8 +346,8 @@ html.companion-desktop .companion-stage::after {
   border: 1px solid color-mix(in srgb, var(--danger-text) 45%, var(--border-soft));
   @apply tw:rounded-md;
   background: color-mix(in srgb, var(--bg-deep) 60%, transparent);
-  -webkit-backdrop-filter: var(--glass-disabled, blur(10px));
-  backdrop-filter: var(--glass-disabled, blur(10px));
+  -webkit-backdrop-filter: var(--glass-filter-scrim);
+  backdrop-filter: var(--glass-filter-scrim);
   @apply tw:text-danger-text tw:text-label-xs;
   box-shadow: var(--shadow-md);
   overflow-wrap: anywhere;

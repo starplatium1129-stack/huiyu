@@ -41,9 +41,10 @@ async function fetchStoryImage(path: string, signal: AbortSignal): Promise<Blob 
   const source = checkedUrl(path)
   if (!source) return undefined
   const combined = AbortSignal.any([signal, AbortSignal.timeout(6000)])
-  const response = source.startsWith('data:') || source.startsWith('blob:')
-    ? await fetch(source, { signal: combined, redirect: 'error' })
-    : await runtimeFetch(source, { signal: combined, redirect: 'error', cache: 'force-cache' })
+  const response = await runtimeFetch(source, {
+    signal: combined, redirect: 'error',
+    cache: source.startsWith('data:') || source.startsWith('blob:') ? undefined : 'force-cache',
+  })
   const mime = storyMediaType('image', response.headers.get('content-type') ?? '')
   if (!response.ok || !response.body || !mime || Number(response.headers.get('content-length')) > STORY_MAX_ASSET_BYTES) {
     await response.body?.cancel().catch(() => {})

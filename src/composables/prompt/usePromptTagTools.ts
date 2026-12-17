@@ -1,3 +1,4 @@
+import { suppliedTagMeaning } from '@/utils/tagMeaningLabel'
 import { createPromptTagDictionary, type PromptTagSource } from '@/utils/promptTagDictionary'
 import { computed, ref, watch, type Ref } from 'vue'
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
@@ -86,23 +87,22 @@ type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
  * 与展示辅助。
  */
 export function usePromptTagTools(pb: PromptBuilderStore) {
-  /* ── 词条释义字典（懒加载）───────────────────────────────────────────
-   * tagMeaning.mts 是 ~20KB 纯数据字典，只服务词条 chip 的 tooltip 与中文
-   * 副标题，静态导入会把它钉进路由主块（当时 146KiB 预算只剩 0.6KiB）。
-   * 改为首次调用时动态拉取：字典到位前退回目录中文标签或词条本身，
-   * 到位后 ref 触发重渲染补齐释义。 */
-  type TagMeaningFn = typeof import('@/utils/tagMeaning.mts')['tagMeaning']
+  // Fetch the offline glossary only for a missing/generic label. Keep both
+  // dictionaries behind one async import (also works offline in the desktop bundle).
+  type TagMeaningFn = typeof import('@/utils/tagGlossary.mts')['glossaryMeaning']
   const tagMeaningLookup = ref<TagMeaningFn | null>(null)
   let tagMeaningRequested = false
   function tagMeaning(tag: string, catalogLabel = ''): string {
+    catalogLabel = pb.tagDictionary.lookup(tag)?.zhLabel || catalogLabel
+    const supplied = suppliedTagMeaning(catalogLabel)
+    if (supplied) return supplied
     if (!tagMeaningRequested) {
       tagMeaningRequested = true
-      void import('@/utils/tagMeaning.mts').then(m => { tagMeaningLookup.value = m.tagMeaning }).catch(() => { tagMeaningRequested = false })
+      void import('@/utils/tagGlossary.mts').then(m => { tagMeaningLookup.value = m.glossaryMeaning }).catch(() => { tagMeaningRequested = false })
     }
-    catalogLabel = pb.tagDictionary.lookup(tag)?.zhLabel || catalogLabel
     const lookup = tagMeaningLookup.value
     if (!lookup) return catalogLabel || tag
-    return lookup(tag, catalogLabel)
+    return lookup(tag).meaning
   }
 
   /** chip 里的中文释义；完全未知的词条不占位（字典未就绪时同样不占位） */

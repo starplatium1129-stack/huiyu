@@ -1,0 +1,24 @@
+import { loadIkiModel } from '@ikijs/format'
+import type { IkiBuildResult } from './types'
+
+export function parseIkiText(jsonText: string): IkiBuildResult {
+  const model = loadIkiModel(jsonText)
+  return {
+    serialized: jsonText,
+    sourceKind: 'iki',
+    layerCount: model.parts.length,
+    warnings: [],
+  }
+}
+
+export async function importIkiOrPsdFile(file: File): Promise<IkiBuildResult> {
+  const lower = file.name.toLowerCase()
+  if (lower.endsWith('.iki') || lower.endsWith('.json')) {
+    return parseIkiText(await file.text())
+  }
+  if (lower.endsWith('.psd')) {
+    const [{ buildIkiFromPsd }, buffer] = await Promise.all([import('./ikiLoader'), file.arrayBuffer()])
+    return buildIkiFromPsd(buffer)
+  }
+  throw new Error('仅支持 .iki 模型文件或分层 .psd 文件。')
+}

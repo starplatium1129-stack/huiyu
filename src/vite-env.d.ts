@@ -4,6 +4,11 @@ declare module 'virtual:data-version' {
   export const DATA_VERSION: number
 }
 
+declare module '*.json?slot-modes' {
+  const slots: Record<import('../types/videoPrompt').VideoVisualSlot, Record<string, number>>
+  export default slots
+}
+
 declare module '*.json?chat-presentation' {
   const card: { data: { name: string; first_mes: string } }
   export default card

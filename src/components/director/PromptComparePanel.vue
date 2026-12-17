@@ -140,8 +140,8 @@ useFocusTrap(dialog, () => props.open, {
   place-items: center;
   padding: var(--s-4);
   background: color-mix(in srgb, var(--art-backdrop) 74%, transparent);
-  -webkit-backdrop-filter: var(--glass-disabled, blur(14px));
-  backdrop-filter: var(--glass-disabled, blur(14px));
+  -webkit-backdrop-filter: var(--glass-filter-sheet);
+  backdrop-filter: var(--glass-filter-sheet);
 }
 
 .pb-compare {

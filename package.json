@@ -8,6 +8,15 @@
     "node": ">=22.18"
   },
   "packageManager": "npm@11.21.2",
+  "imports": {
+    "#contracts/setup-models.json": "./runtime-rs/src/control/setup-models.json",
+    "#contracts/video-prompts.json": "./runtime-rs/src/video/prompt-library.json",
+    "#contracts/manga-screen.json": "./tools/inference/manga-screen.json",
+    "#contracts/endfield-lora.json": "./runtime-rs/src/images/endfield-lora.json",
+    "#contracts/moss-quality.json": "./runtime-rs/src/images/moss-quality.json",
+    "#contracts/nene.json": "./runtime-rs/src/chat/cards/nene.json",
+    "#contracts/natsume.json": "./runtime-rs/src/chat/cards/natsume.json"
+  },
   "scripts": {
     "postinstall": "node scripts/build-node.mts && node scripts/maintenance/install-git-hooks.ts",
     "prestart": "npm run build:runtime",

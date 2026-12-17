@@ -175,9 +175,11 @@
             <small v-if="referenceInsertError && selectedMode === 'reference'" class="video-inline-message error" role="alert">{{ referenceInsertError }}</small>
           </div>
 
-          <VideoPromptWorkbench :key="recipeMode" v-model="promptRecipe" :mode="promptMode"
-            :supports-audio="supportsGeneratedAudio" :supports-dialogue-and-music="supportsDialogueAndMusic"
-            :disabled="submitting" />
+          <AsyncPanel :loader="loadPromptWorkbench" cache-key="video:prompt-workbench" label="镜头积木" v-slot="{ component }">
+            <component :is="component" :key="recipeMode" v-model="promptRecipe" :mode="promptMode"
+              :supports-audio="supportsGeneratedAudio" :supports-dialogue-and-music="supportsDialogueAndMusic"
+              :disabled="submitting" />
+          </AsyncPanel>
 
           <VideoPromptPreview :request="promptPreviewRequest" :model-label="activeModel?.label ?? ''" />
 
@@ -354,7 +356,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, onDeactivated, watch } from 'vue'
+import { computed, nextTick, ref, onDeactivated, watch } from 'vue'
 import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -363,23 +365,20 @@ import CornerFrame from '@/components/visual/CornerFrame.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
-import { prefetchAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
+import { prefetchAsyncPanel } from '@/utils/asyncPanelCache'
 const { themeStyle } = useDesktopPreferences()
 const loadShotListEditor = () => import('@/components/video/ShotListEditor.vue')
 function prewarmShots() { prefetchAsyncPanel(loadShotListEditor, 'video:shots') }
-let stopShotsPrewarm = () => {}
-onMounted(() => { stopShotsPrewarm = scheduleIdlePrewarm([prewarmShots], 180, 80) })
-onUnmounted(() => stopShotsPrewarm())
 import VideoDraftNotice from '@/components/video/VideoDraftNotice.vue'
 import VideoEnvironmentDrawer from '@/components/video/VideoEnvironmentDrawer.vue'
 import VideoGenerationBar from '@/components/video/VideoGenerationBar.vue'
-import VideoPromptWorkbench from '@/components/video/VideoPromptWorkbench.vue'
+const loadPromptWorkbench = () => import('@/components/video/VideoPromptWorkbench.vue')
 import VideoPromptPreview from '@/components/video/VideoPromptPreview.vue'
 import VideoReferenceTools from '@/components/video/VideoReferenceTools.vue'
 import VideoReferencePreview from '@/components/video/VideoReferencePreview.vue'
 import { MAX_VIDEO_REFERENCES } from '@/components/video/useVideoReferences'
 import NativeH3RecipeFields from '@/components/video/NativeH3RecipeFields.vue'
-import { videoPromptGuidance } from '@/components/video/videoPromptPresets'
+import { videoPromptGuidance } from '@/components/video/videoPromptReadiness'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'

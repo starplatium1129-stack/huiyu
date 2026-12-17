@@ -1,7 +1,16 @@
 @reference "./tailwind.css";
 /* Atelier Liquid Glass: luminous crystal chrome, 0ms vector Fresnel rims,
    cached BMP displacement refraction, and tactile droplet pills. */
-:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'] {
+:root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid']:where(:not([data-reduced-glass='true'], [data-fluid-effects='low'])) {
+  --liquid-filter-surface:blur(var(--liquid-regular-blur)) saturate(125%) brightness(var(--liquid-brightness));
+  --liquid-filter-nav:blur(10px) saturate(165%) brightness(var(--liquid-brightness));
+  --liquid-filter-menu:blur(var(--liquid-menu-blur)) saturate(185%) brightness(var(--liquid-brightness));
+  --liquid-filter-clear:blur(6px) saturate(155%) brightness(var(--liquid-clear-brightness));
+  --liquid-filter-scroll:blur(6px) saturate(140%);
+  --liquid-filter-toolbar:blur(var(--liquid-regular-blur)) saturate(180%) brightness(var(--liquid-brightness));
+  --liquid-filter-sheet:blur(12px) saturate(155%) brightness(var(--liquid-brightness));
+  --liquid-filter-control:blur(2px) saturate(175%) brightness(var(--liquid-clear-brightness));
+
   --material-fill:color-mix(in oklab,var(--bg-surface) calc(56% + var(--glass-tint,.35) * 26%),transparent);
   --material-menu-fill:color-mix(in oklab,var(--bg-surface) calc(68% + var(--glass-tint,.35) * 20%),transparent);
   --material-nav-fill:color-mix(in oklab,var(--bg-surface) calc(52% + var(--glass-tint,.35) * 28%),transparent);
@@ -75,22 +84,22 @@
     background:linear-gradient(148deg,var(--liquid-sheen-a) 0%,transparent 44%,var(--liquid-sheen-b) 100%),var(--material-fill);
     box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
     --accent-soft:color-mix(in oklab,var(--accent) 14%,var(--bg-surface));
-    -webkit-backdrop-filter:blur(var(--liquid-regular-blur)) saturate(125%) brightness(var(--liquid-brightness));
-    backdrop-filter:blur(var(--liquid-regular-blur)) saturate(125%) brightness(var(--liquid-brightness));
+    -webkit-backdrop-filter:var(--liquid-filter-surface);
+    backdrop-filter:var(--liquid-filter-surface);
   }
   body .nav {
     background:linear-gradient(180deg,var(--liquid-sheen-a) 0%,transparent 55%),var(--material-nav-fill);
     border-bottom-color:var(--liquid-edge);
     box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-nav-shadow);
-    -webkit-backdrop-filter:blur(10px) saturate(165%) brightness(var(--liquid-brightness));
-    backdrop-filter:blur(10px) saturate(165%) brightness(var(--liquid-brightness));
+    -webkit-backdrop-filter:var(--liquid-filter-nav);
+    backdrop-filter:var(--liquid-filter-nav);
   }
   body :is(.nav-more-menu,[data-fluid-glass]:where(:not(.gallery-toolbar *, .browse-toolbar *, .studio-segments)):is(.studio-select-content,.studio-dropdown-menu,.studio-popover,.chat-more-menu,.wardrobe-menu)) {
     --material-fill:var(--material-menu-fill);
     isolation:isolate;
     box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
-    -webkit-backdrop-filter:blur(var(--liquid-menu-blur)) saturate(185%) brightness(var(--liquid-brightness));
-    backdrop-filter:blur(var(--liquid-menu-blur)) saturate(185%) brightness(var(--liquid-brightness));
+    -webkit-backdrop-filter:var(--liquid-filter-menu);
+    backdrop-filter:var(--liquid-filter-menu);
   }
 
   /* Clear optical chrome over artwork/canvas. */
@@ -100,8 +109,8 @@
     background:linear-gradient(148deg,var(--liquid-clear-sheen-a) 0%,transparent 48%,var(--liquid-clear-sheen-b) 100%),var(--liquid-clear-fill);
     box-shadow:inset 0 1px 0 var(--liquid-rim-ring),var(--liquid-shadow);
     text-shadow:var(--liquid-clear-ink-shadow);
-    -webkit-backdrop-filter:blur(6px) saturate(155%) brightness(var(--liquid-clear-brightness));
-    backdrop-filter:blur(6px) saturate(155%) brightness(var(--liquid-clear-brightness));
+    -webkit-backdrop-filter:var(--liquid-filter-clear);
+    backdrop-filter:var(--liquid-filter-clear);
     .archive-icon { filter:var(--liquid-clear-icon-shadow); }
     :is(.zoom-control,.artwork-tool):not(:disabled) { color:var(--text-primary); background:transparent; }
     &:focus-visible { outline:2px solid var(--focus-color); outline-offset:2px; }
@@ -124,10 +133,10 @@
     backdrop-filter:var(--fluid-glass-filter) saturate(140%) brightness(var(--liquid-clear-brightness));
   }
   &:is([data-glass-paused],[data-glass-scrolling]) body .fluid-glass-chrome {
-    -webkit-backdrop-filter:blur(6px) saturate(135%); backdrop-filter:blur(6px) saturate(135%);
+    -webkit-backdrop-filter:var(--liquid-filter-scroll); backdrop-filter:var(--liquid-filter-scroll);
   }
   &[data-glass-scrolling] body :is(.nav,.nav .nav-brand,.nav .nav-links,.nav .nav-utilities,.gallery-toolbar,.browse-toolbar,.pb .gen-bar,.studio-media-bar,.conversation-compose-dock) {
-    -webkit-backdrop-filter:blur(6px) saturate(140%); backdrop-filter:blur(6px) saturate(140%);
+    -webkit-backdrop-filter:var(--liquid-filter-scroll); backdrop-filter:var(--liquid-filter-scroll);
   }
   /* Avoid per-frame Skia backdrop readbacks while two image-grid route views crossfade. */
   body :is([data-route-entering],[data-route-leaving]) :is(.gallery-toolbar,.browse-toolbar,.pb .gen-bar,.studio-media-bar,.conversation-compose-dock,[data-fluid-glass]) {
@@ -163,30 +172,30 @@
       border-color:var(--liquid-edge);
       background:linear-gradient(148deg,var(--liquid-sheen-a) 0%,transparent 48%,var(--liquid-sheen-b) 100%),var(--material-fill);
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
-      -webkit-backdrop-filter:blur(var(--liquid-regular-blur)) saturate(180%) brightness(var(--liquid-brightness));
-      backdrop-filter:blur(var(--liquid-regular-blur)) saturate(180%) brightness(var(--liquid-brightness));
+      -webkit-backdrop-filter:var(--liquid-filter-toolbar);
+      backdrop-filter:var(--liquid-filter-toolbar);
     }
     body :is(.gallery-page .gallery-toolbar,.browse-toolbar) { border:1px solid var(--liquid-edge); border-radius:var(--r-xl); padding:var(--s-2) var(--s-3); margin-block-end:var(--s-3); }
     body :is(.gs-panel,.confirm-panel,.appearance-dialog,.companion-settings-popover,.companion-workspace-settings,.studio-dialog[data-size='sm']) {
       border-color:var(--liquid-edge);
       background:linear-gradient(150deg,var(--liquid-sheen-a) 0%,transparent 40%,var(--liquid-sheen-b) 100%),var(--material-dialog-fill);
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-shadow);
-      -webkit-backdrop-filter:blur(12px) saturate(155%) brightness(var(--liquid-brightness));
-      backdrop-filter:blur(12px) saturate(155%) brightness(var(--liquid-brightness));
+      -webkit-backdrop-filter:var(--liquid-filter-sheet);
+      backdrop-filter:var(--liquid-filter-sheet);
     }
     body :is(.batch-panel,.task-center,.modal-card,.studio-dialog:not([data-size='sm'])) {
       border-color:var(--liquid-edge);
       background:linear-gradient(150deg,var(--liquid-sheen-a) 0%,transparent 32%),var(--material-heavy-dialog-fill);
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-shadow);
-      -webkit-backdrop-filter:blur(12px) saturate(145%) brightness(var(--liquid-brightness));
-      backdrop-filter:blur(12px) saturate(145%) brightness(var(--liquid-brightness));
+      -webkit-backdrop-filter:var(--liquid-filter-sheet);
+      backdrop-filter:var(--liquid-filter-sheet);
     }
     body :is(.studio-tooltip,.toast-item[data-fluid-glass]) {
       border-color:var(--liquid-edge);
       background:linear-gradient(155deg,var(--liquid-sheen-a) 0%,transparent 60%),var(--material-menu-fill);
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-pill-shadow);
-      -webkit-backdrop-filter:blur(var(--liquid-menu-blur)) saturate(185%) brightness(var(--liquid-brightness));
-      backdrop-filter:blur(var(--liquid-menu-blur)) saturate(185%) brightness(var(--liquid-brightness));
+      -webkit-backdrop-filter:var(--liquid-filter-menu);
+      backdrop-filter:var(--liquid-filter-menu);
     }
     body .studio-tooltip .studio-tooltip-arrow { fill:var(--material-menu-fill); }
     body :is(.studio-select-trigger,.studio-search,.blueprint-cat-btn,.filter-pill,.gallery-filter) { border-color:var(--liquid-pill-edge); box-shadow:inset 0 1px 0 var(--liquid-rim-ring); }
@@ -194,8 +203,8 @@
       border-color:var(--liquid-edge);
       background:linear-gradient(150deg,var(--liquid-sheen-a) 0%,transparent 52%,var(--liquid-sheen-b) 100%),var(--material-menu-fill);
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-pill-shadow);
-      -webkit-backdrop-filter:blur(10px) saturate(160%) brightness(var(--liquid-brightness));
-      backdrop-filter:blur(10px) saturate(160%) brightness(var(--liquid-brightness));
+      -webkit-backdrop-filter:var(--liquid-filter-nav);
+      backdrop-filter:var(--liquid-filter-nav);
     }
     body .image-compare-slider .compare-badge[data-fluid-glass='clear'] { border-radius:var(--r-pill); color:var(--text-primary); }
     body .image-compare-slider .compare-handle[data-fluid-glass='clear'] { width:34px; height:34px; border-color:var(--liquid-clear-edge); color:var(--text-primary); }
@@ -246,7 +255,7 @@
       border-color:var(--liquid-rim-top);
       background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 58%,var(--liquid-clear-sheen-b) 100%),var(--liquid-clear-fill);
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-pill-shadow);
-      -webkit-backdrop-filter:blur(2px) saturate(175%) brightness(var(--liquid-clear-brightness)); backdrop-filter:blur(2px) saturate(175%) brightness(var(--liquid-clear-brightness));
+      -webkit-backdrop-filter:var(--liquid-filter-control); backdrop-filter:var(--liquid-filter-control);
       transform:scale(1.26,1.18);
     }
     body .studio-slider-input:not(:disabled)::-moz-range-thumb {
@@ -259,7 +268,7 @@
       border-color:var(--liquid-rim-top);
       background:linear-gradient(155deg,var(--liquid-clear-sheen-a) 0%,transparent 58%,var(--liquid-clear-sheen-b) 100%),var(--liquid-clear-fill);
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-pill-shadow);
-      backdrop-filter:blur(2px) saturate(175%) brightness(var(--liquid-clear-brightness));
+      backdrop-filter:var(--liquid-filter-control);
       transform:scale(1.26,1.18);
     }
     body .toggle-switch { --toggle-press-scale:1.32; }
@@ -269,8 +278,8 @@
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-ring),inset 0 0 0 0.5px var(--liquid-rim-ring),var(--liquid-shadow);
     }
     body .toggle-switch:is(:active,.is-pressing):not([data-disabled]):not(:focus-visible) .toggle-knob-surface:not(.fluid-glass-refractive) {
-      -webkit-backdrop-filter:blur(2px) saturate(170%) brightness(var(--liquid-clear-brightness));
-      backdrop-filter:blur(2px) saturate(170%) brightness(var(--liquid-clear-brightness));
+      -webkit-backdrop-filter:var(--liquid-filter-control);
+      backdrop-filter:var(--liquid-filter-control);
     }
     body .toggle-switch:is(:active,.is-pressing):not([data-disabled]):not(:focus-visible) .toggle-knob .archive-icon { color:var(--text-primary); }
   }
@@ -286,8 +295,8 @@
       position:relative; isolation:isolate; border:1px solid var(--liquid-edge); border-radius:var(--r-pill);
       background:linear-gradient(150deg,var(--liquid-sheen-a) 0%,transparent 52%,var(--liquid-sheen-b) 100%),var(--material-nav-fill);
       box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
-      -webkit-backdrop-filter:blur(var(--liquid-regular-blur)) saturate(185%) brightness(var(--liquid-brightness));
-      backdrop-filter:blur(var(--liquid-regular-blur)) saturate(185%) brightness(var(--liquid-brightness));
+      -webkit-backdrop-filter:var(--liquid-filter-toolbar);
+      backdrop-filter:var(--liquid-filter-toolbar);
     }
     .nav-brand { padding:4px 14px; }
     :is(.nav-links,.nav-utilities) { padding:3px 6px; }

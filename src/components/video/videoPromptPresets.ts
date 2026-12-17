@@ -1,4 +1,4 @@
-import library from '../../../runtime-rs/src/video/prompt-library.json'
+import library from '#contracts/video-prompts.json'
 import { videoVisualSlots, type VideoPromptMode, type VideoPromptRecipe, type VideoVisualSlot } from '../../../types/videoPrompt'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import type { SceneRating } from '@/types/api'
@@ -348,13 +348,7 @@ export const videoMusicChoices: readonly VideoAudioChoice[] = [
 export const videoSoundSections: readonly VideoPromptBlockSection[] = buildSections(soundBlockOptions, SOUND_SECTIONS)
 export const videoMusicSections: readonly VideoPromptBlockSection[] = buildSections(musicBlockOptions, MUSIC_SECTIONS)
 
-export const videoPromptGuidance: Record<VideoPromptMode, string> = {
-  text: '交代谁在什么地方，再写一个清楚的动作和收尾。',
-  image: '从首帧接着写，描述接下来怎么动。',
-  'first-last-frame': '写清姿态、机位或光线怎么从首帧过渡到尾帧。',
-  'motion-driver': '动作由参考视频决定。可以补充光影、画风和神态。',
-  'voice-driver': '口型跟随配音。可以补充说话时的情绪、眼神和光影。',
-}
+export { videoPromptGuidance } from './videoPromptReadiness'
 
 function supportsMode(option: PromptOption, mode: VideoPromptMode) {
   return !option.modes || option.modes.includes(mode)
@@ -449,16 +443,6 @@ export function pickRandomVideoPreset(
 export function videoActionMotion(actionId?: string): VideoActionMotion {
   const option = actionId ? slots.action.options[actionId] : undefined
   return option?.motion ?? 'natural'
-}
-
-export function hasVideoPromptContent(mode: VideoPromptMode, recipe: VideoPromptRecipe, description: string) {
-  const slotsWithContent: readonly VideoVisualSlot[] = mode === 'text' ? ['subject', 'action', 'atmosphere']
-    : ['action', 'camera', 'atmosphere', 'ending']
-  return !!description.trim() || slotsWithContent.some(slot => {
-    const id = recipe[slot]
-    const option = id && slots[slot].options[id]
-    return !!option && supportsMode(slots[slot], mode) && supportsMode(option, mode)
-  })
 }
 
 export function videoPromptBlockText(recipe: VideoPromptRecipe, slot: VideoVisualSlot) {

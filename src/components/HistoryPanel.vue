@@ -264,8 +264,8 @@ function engineSummary(item: ArtworkRecord): string {
   border:1px solid var(--on-art-line); border-radius:var(--r-pill);
   background:color-mix(in oklab,var(--art-scrim) 72%,transparent);
   color:var(--on-art-primary); font:600 var(--fs-mono-xs)/1 var(--font-mono);
-  -webkit-backdrop-filter:var(--glass-disabled, blur(10px) saturate(160%));
-  backdrop-filter:var(--glass-disabled, blur(10px) saturate(160%));
+  -webkit-backdrop-filter:var(--glass-filter-popover);
+  backdrop-filter:var(--glass-filter-popover);
 }
 .history-fav-pill { width:22px; padding:0; color:var(--accent); }
 .history-fav-pill > .archive-icon { width:12px; height:12px; }
@@ -277,8 +277,8 @@ function engineSummary(item: ArtworkRecord): string {
   border-color:color-mix(in oklab,var(--on-art-primary) 78%,transparent);
   background:color-mix(in oklab,var(--art-scrim) 68%,transparent);
   color:var(--on-art-primary); box-shadow:0 1px 4px color-mix(in oklab,var(--ink-base) 38%,transparent);
-  -webkit-backdrop-filter:var(--glass-disabled, blur(8px));
-  backdrop-filter:var(--glass-disabled, blur(8px));
+  -webkit-backdrop-filter:var(--glass-filter-scrim);
+  backdrop-filter:var(--glass-filter-scrim);
 }
 .history-thumb > .history-pick :deep(.studio-checkbox-input:checked + .studio-checkbox-box) { border-color:var(--on-art-primary); background:var(--on-art-primary); color:var(--art-stage); }
 .history-thumb > .history-pick :deep(.studio-checkbox-input:focus-visible + .studio-checkbox-box) { box-shadow:0 0 0 2px var(--art-scrim), 0 0 0 4px var(--on-art-primary); }

@@ -1,5 +1,5 @@
 import { isRecord as object } from '../utils/dataRecords.ts'
-import manifest from '../../tools/inference/manga-screen.json'
+import manifest from '#contracts/manga-screen.json'
 import { apiClient, ApiClientError } from './client'
 import { type ImageTask, fetchImageTaskResult, imageTaskMessage, imageTaskProgress } from './runtimeTasks'
 
