@@ -1,25 +1,24 @@
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { companionWindow, getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { textOnlyChatProvider } from '@/config/chatApi'
-import type { CompanionDesktopBridge, CompanionWindowMove } from '../../types/desktop'
 import { useCompanionInput } from './useCompanionInput'
 import { readLive2dOverride, saveLive2dOverride } from '@/storage/companionPreferences'
-import { publishCompanionLiveState } from '@/storage/companionLiveState'
+import { useCharacterRoomSession } from './useCharacterRoomSession.ts'
+import { useConversationReading, useRoomPresentation } from './chatWindowHelpers'
+import { useCompanionAffection } from '../useCompanionAffection.ts'
+import { useCompanionBehaviorRuntime, useCompanionPerformance } from '../useCompanionBehaviorRuntime.ts'
+import { useCompanionClipboardImport } from '../useCompanionClipboardImport.ts'
+import { useCompanionSpeechInput } from '../useCompanionSpeechInput.ts'
+import { useCompanionScreenWatch } from './useCompanionScreenWatch'
+import { useCompanionScreenTarget } from './useCompanionScreenTarget'
+import { pickCompanionLine } from '../../config/characters.ts'
+import { scrollBehavior } from '../../utils/motionPreference.ts'
+import { savedCompanionCharacter } from '@/router/companionResources'
+import { useWorkspaceDirectorySettings } from './useWorkspaceDirectorySettings'
+import { useCompanionWorkspaceRelay } from './useCompanionWorkspaceRelay'
 
-import { useCharacterRoomSession } from './useCharacterRoomSession.ts';
-import { useConversationReading, useRoomPresentation } from './chatWindowHelpers';
-import {
-  isChatRelayCancelled, publishChatReceipt, screenRelayAuthority,
-} from '../../utils/companionChatRelay.ts'
-import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
-import type { CompanionChatCommand } from '@/types/companion'
-import { assertWorkspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource';
-import { useCompanionAffection } from '../useCompanionAffection.ts';
-import { useCompanionBehaviorRuntime, useCompanionPerformance } from '../useCompanionBehaviorRuntime.ts';
-import { useCompanionClipboardImport } from '../useCompanionClipboardImport.ts';
-import { useCompanionSpeechInput } from '../useCompanionSpeechInput.ts';
-import { useCompanionScreenWatch } from './useCompanionScreenWatch';
-import { useCompanionScreenTarget } from './useCompanionScreenTarget';
-import { pickCompanionLine } from '../../config/characters.ts';
+export { usePetGestures } from './usePetGestures'
+
 type CompanionPresence = 'quiet' | 'available' | 'reaching-out' | 'attentive' | 'listening' | 'thinking' | 'speaking'
 interface CompanionPresenceInput { visible: boolean; dnd: boolean; quietHours: boolean; speaking: boolean; listening: boolean; thinking: boolean; composing: boolean; hasReminder: boolean }
 const PRESENCE_LABELS: Record<CompanionPresence, string> = {
@@ -32,185 +31,7 @@ function resolveCompanionPresence(input: CompanionPresenceInput) {
       : input.composing ? 'attentive' : input.hasReminder ? 'reaching-out' : 'available'
   return { kind, label: PRESENCE_LABELS[kind], live: kind !== 'quiet' && kind !== 'available' }
 }
-import { scrollBehavior } from '../../utils/motionPreference.ts';
-import { computed,onMounted,onUnmounted,ref,watch } from 'vue';
-import { loadActiveCompanion, savedCompanionCharacter } from '@/router/companionResources'
 
-/** Companion keeps a draft locally; the desktop bridge owns the saved directory. */
-function useWorkspaceDirectorySettings(
-  bridge: Pick<CompanionDesktopBridge, 'getWorkspace' | 'setWorkspace'> | undefined,
-  feedback: (message: string, kind: 'info' | 'error') => void,
-) {
-  const workspaceOpen = ref(false), workspaceInput = ref(''), workspaceExists = ref(false)
-  const workspaceSaving = ref(false), workspaceError = ref('')
-  const workspaceSavedRoot = ref(''), workspaceRestartRequired = ref(false)
-  let alive = true, readRevision = 0, draftRevision = 0
-  const workspaceTooltip = computed(() => workspaceRestartRequired.value
-    ? `AI 工作区已保存：${workspaceSavedRoot.value}；完全退出并重启绘遇后生效`
-    : workspaceExists.value ? `AI 工作区：${workspaceSavedRoot.value || '已配置'}`
-      : '未配置 AI 工作区：样张预览与训练不可用，点击设置')
-
-  watch(workspaceInput, () => { draftRevision++ }, { flush: 'sync' })
-  watch(workspaceOpen, open => {
-    readRevision++
-    if (open) {
-      // Do not offer an old directory for saving while another entry point may
-      // have changed it. Manual typing remains possible and owns the new draft.
-      workspaceInput.value = ''; workspaceError.value = ''
-      void refresh()
-    }
-  }, { flush: 'sync' })
-  async function refresh() {
-    if (!bridge) return
-    const revision = ++readRevision, draft = draftRevision
-    try {
-      const workspace = await bridge.getWorkspace()
-      if (!alive || revision !== readRevision) return
-      if (draft === draftRevision) workspaceInput.value = workspace.root
-      workspaceSavedRoot.value = workspace.root
-      workspaceExists.value = workspace.exists
-      workspaceRestartRequired.value = workspace.restartRequired
-    } catch {
-      if (alive && revision === readRevision && workspaceOpen.value)
-        workspaceError.value = '当前工作区状态读取失败，请重新打开设置，或手动指定目录后保存。'
-    }
-  }
-  async function saveWorkspace() {
-    if (!bridge || workspaceSaving.value || !workspaceOpen.value) return
-    const value = workspaceInput.value.trim()
-    if (!value) return
-    readRevision++
-    workspaceSaving.value = true; workspaceError.value = ''
-    try {
-      const result = await bridge.setWorkspace(value)
-      if (!alive) return
-      workspaceInput.value = workspaceSavedRoot.value = result.root
-      workspaceExists.value = result.exists
-      workspaceRestartRequired.value = result.restartRequired
-      workspaceOpen.value = false
-      feedback(result.restartRequired ? 'AI 工作区已保存，完全退出并重启绘遇后生效。' : 'AI 工作区已保存，当前目录已生效。', 'info')
-    } catch (error) {
-      if (!alive) return
-      workspaceError.value = error instanceof Error ? error.message : '工作区设置失败'
-      feedback(workspaceError.value, 'error')
-    } finally { workspaceSaving.value = false }
-  }
-  onMounted(() => { void refresh() })
-  onUnmounted(() => { alive = false; readRevision++ })
-  return { workspaceOpen, workspaceInput, workspaceExists, workspaceSaving, workspaceError,
-    workspaceRestartRequired, workspaceTooltip, saveWorkspace }
-}
-
-interface PetPress {
-  x: number; y: number; width: number; height: number
-  pointerId: number; element: Element; handoff?: Promise<boolean>
-}
-const crossedPetThreshold = (press: PetPress, event: PointerEvent) => Math.hypot(event.clientX - press.x, event.clientY - press.y) >= 4
-const petPoint = (press: PetPress, x: number, y: number) => ({ x: x / press.width, y: y / press.height })
-
-/** Desktop chrome is explicit: context menu/keyboard only, never pointer proximity. */
-export function usePetGestures(bridge: CompanionDesktopBridge | undefined, openChat: () => void) {
-  const controlsOpen = ref(false)
-  const input = useCompanionInput()
-  let origin: PetPress | null = null
-  let gesture = 0
-  let menuMove = false
-  let suppressClick = false
-  let mounted = true
-  const interactive = (target: EventTarget | null) => target instanceof Element && Boolean(target.closest('button, a, input, select, textarea, summary, [data-companion-interactive], .companion-toolbar, .companion-orbit, .character-controls-panel'))
-  const onCharacter = (target: EventTarget | null) => target instanceof Element && target.closest('.portrait-stage, .card-portrait')
-  function contextMenu(event: MouseEvent) {
-    if (!bridge || interactive(event.target) || !onCharacter(event.target)) return
-    event.preventDefault(); controlsOpen.value = !controlsOpen.value
-  }
-  function beginDrag(event: PointerEvent) {
-    if (!bridge?.startDragging || event.button !== 0 || !event.isPrimary || origin || menuMove || interactive(event.target)) return
-    const element = onCharacter(event.target)
-    controlsOpen.value = false
-    if (!element) return
-    suppressClick = false
-    element.setPointerCapture(event.pointerId)
-    gesture++
-    origin = { x: event.clientX, y: event.clientY, width: innerWidth, height: innerHeight, pointerId: event.pointerId, element }
-    void input?.setDragLock(true)
-  }
-  function move(event: PointerEvent) {
-    const press = origin
-    if (!press || press.handoff || event.pointerId !== press.pointerId || !(event.buttons & 1) || !crossedPetThreshold(press, event)) return
-    event.preventDefault()
-    suppressClick = true
-    press.handoff = requestMove({ kind: 'pointer', grab: petPoint(press, press.x, press.y) })
-    void press.handoff.then(handled => { if (handled && origin === press) endDrag() })
-  }
-  async function requestMove(request: CompanionWindowMove) {
-    if (!bridge?.startDragging) return true
-    try { return await bridge.startDragging(request) }
-    catch {
-      if (mounted) controlsOpen.value = true
-      return true // An unavailable window cannot accept a follow-up move.
-    }
-  }
-  async function moveFromMenu() {
-    if (!bridge?.startDragging || origin || menuMove) return
-    gesture++
-    controlsOpen.value = false
-    suppressClick = true
-    menuMove = true
-    try { await requestMove({ kind: 'menu' }) }
-    finally { menuMove = false }
-  }
-  function endDrag(event?: Event) {
-    if (!origin || event instanceof PointerEvent && event.pointerId !== origin.pointerId) return
-    const captured = origin
-    origin = null
-    if (captured.element.hasPointerCapture(captured.pointerId)) captured.element.releasePointerCapture(captured.pointerId)
-    void input?.setDragLock(false)
-    if (!(event instanceof PointerEvent) || event.type !== 'pointerup' || !crossedPetThreshold(captured, event)) return
-    // A complete flick can precede the native command or even the first pointermove.
-    // Only the matching release supplies the endpoint, never a subsequent cursor position.
-    suppressClick = true
-    const turn = gesture
-    const released: CompanionWindowMove = {
-      kind: 'released', grab: petPoint(captured, captured.x, captured.y), end: petPoint(captured, event.clientX, event.clientY),
-    }
-    void Promise.resolve(captured.handoff).then(handled => {
-      if (!handled && mounted && turn === gesture) void requestMove(released)
-    })
-  }
-  function click(event: MouseEvent) {
-    if (suppressClick && !interactive(event.target)) { event.preventDefault(); event.stopPropagation() }
-  }
-  function doubleClick(event: MouseEvent) {
-    if (!bridge || suppressClick || interactive(event.target) || !onCharacter(event.target)) return
-    event.preventDefault(); openChat()
-  }
-  function key(event: KeyboardEvent) {
-    if (!bridge || event.defaultPrevented || document.querySelector('dialog[open]')) return
-    if (event.key === 'Escape') { gesture++; controlsOpen.value = false; endDrag() }
-    if (event.key === 'ContextMenu' || event.shiftKey && event.key === 'F10') {
-      event.preventDefault(); controlsOpen.value = !controlsOpen.value
-    }
-  }
-  const events = ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'] as const
-  const stop: (() => void)[] = []
-  onMounted(() => {
-    if (!bridge) return
-    window.addEventListener('pointermove', move, { passive: false })
-    for (const event of events) window.addEventListener(event, endDrag)
-    window.addEventListener('keydown', key)
-    stop.push(companionWindow.on('dismiss', () => { if (!document.querySelector('dialog[open]')) controlsOpen.value = false }))
-    stop.push(companionWindow.on('menu', () => { controlsOpen.value = true }))
-  })
-  onUnmounted(() => {
-    mounted = false
-    endDrag()
-    stop.forEach(remove => remove())
-    window.removeEventListener('pointermove', move)
-    for (const event of events) window.removeEventListener(event, endDrag)
-    window.removeEventListener('keydown', key)
-  })
-  return { controlsOpen, contextMenu, beginDrag, moveFromMenu, click, doubleClick }
-}
 /** Owns workspace state and lifecycle; the view only binds presentation. */
 export function useCompanionWorkspace() {
     const desktopBridge = getDesktopCapabilities('companion');
@@ -239,7 +60,7 @@ export function useCompanionWorkspace() {
     }
     const room = useCharacterRoomSession(undefined, presentation);
     const screenTarget = useCompanionScreenTarget(room);
-    const { voice, chatListRef, characterStageRef, activeChar, busy, voiceActive, chatError, chatErrorKind, toolActivity, thinkingActivity, voiceStatusText, voiceCapabilityState, isSpeaking, autoVoice, volume, preparingRoom, storage, chatProvider, strataVision, chatStatusText, statusKind, chatReady, currentCharacter, companionMessages, setupTitle, inputText, replyAnnouncement, onVolumeChange, handleSend, onInputChange, prepareRoom, stopEverything, switchCharacter, onAutoVoiceChange, refreshRoomState, branchId, storyBusy, handleStoryAction, screenWatchTarget } = room;
+    const { voice, chatListRef, characterStageRef, activeChar, busy, voiceActive, chatError, chatErrorKind, toolActivity, thinkingActivity, voiceStatusText, voiceCapabilityState, isSpeaking, autoVoice, volume, preparingRoom, storage, chatProvider, strataVision, chatStatusText, statusKind, chatReady, currentCharacter, companionMessages, setupTitle, inputText, replyAnnouncement, onVolumeChange, handleSend, onInputChange, prepareRoom, stopEverything, switchCharacter, onAutoVoiceChange, refreshRoomState, branchId, storyBusy, screenWatchTarget } = room;
     const presentationSuspended = useRoomPresentation('companion');
     const { getScore, getLevelInfo } = useCompanionAffection();
     const affectionScore = computed(() => getScore(activeChar.value));
@@ -372,92 +193,14 @@ export function useCompanionWorkspace() {
         composing: composerFocused.value || Boolean(inputText.value.trim()),
         hasReminder: pendingReminders.value.length > 0,
     }));
-    /* ============================================================
-     * 真双窗口（桌面）：实时状态下行 + 聊天窗指令接入
-     * 角色窗是会话运行时唯一写者；聊天窗经 COMPANION_CHAT_LIVE_KEY
-     * 下行 busy/thinking/speaking/voiceActive/activeChar/chatReady，经
-     * bridge.onChatCommand 接收 send/switch/stop 中继。
-     * ============================================================ */
-    function publishLiveState() {
-        if (!desktopBridge)
-            return;
-        try {
-            publishCompanionLiveState({
-                busy: busy.value || storyBusy.value,
-                thinking: Boolean(thinkingActivity.value || toolActivity.value),
-                toolActivity: toolActivity.value,
-                speaking: isSpeaking.value,
-                voiceActive: voiceActive.value,
-                activeChar: activeChar.value,
-                chatReady: chatReady.value,
-                textOnly: textOnlyChatProvider(chatProvider.value, strataVision.value),
-                screenTarget: screenTarget.value,
-                chatError: chatError.value,
-                ts: Date.now(),
-            });
-        }
-        catch { /* 隐私模式忽略 */ }
-    }
-    watch([busy, storyBusy, thinkingActivity, toolActivity, isSpeaking, voiceActive, activeChar, chatReady, chatProvider, strataVision, screenTarget, chatError], publishLiveState, { flush: 'sync' });
+    let viewAlive = true;
+    const { publishLiveState, onChatCommand } = useCompanionWorkspaceRelay(room, screenTarget, {
+        desktop: Boolean(desktopBridge), isAlive: () => viewAlive,
+        cancelCapture, stopScreenWatch: () => screenWatch.stopForChange(), startConversation,
+    });
     function openChatWindow() {
         startConversation();
         desktopBridge?.openChat?.();
-    }
-    let switchRevision = 0;
-    function onChatCommand(payload: CompanionChatCommand) {
-        if (!viewAlive)
-            return;
-        if (payload.command === 'send' && typeof payload.text === 'string' && payload.text.trim()) {
-            if (payload.character && payload.character !== activeChar.value) { publishChatReceipt(payload.requestId, false); return; }
-            const image = parseCompanionChatImage(payload.image);
-            if (payload.image && !image || payload.action && (payload.action !== 'generate-from-image' || !image)) { publishChatReceipt(payload.requestId, false); return; }
-            // Repository images keep their media authority. A raw screen frame instead
-            // carries the exact recipient revision shown in the dialogue confirmation.
-            const frame = payload.imageUrl && !image;
-            const target = screenTarget.value;
-            if (frame && (!target || payload.imageAuthority !== screenRelayAuthority(target) || isChatRelayCancelled(payload.requestId))) {
-                publishChatReceipt(payload.requestId, false);
-                return;
-            }
-            const screen = frame && target ? {
-                origin: target.origin, native: true, current: () => screenTarget.value === target,
-            } : undefined;
-            // handleSend calls this admission only after acquiring its chat writer.
-            const accept = (accepted: boolean) => {
-                if (accepted && screen && !screen.current()) { publishChatReceipt(payload.requestId, false); return false; }
-                if (accepted && image) {
-                    try { assertWorkspaceMediaAuthority(payload.imageAuthority || ''); }
-                    catch { publishChatReceipt(payload.requestId, false); return false; }
-                }
-                return publishChatReceipt(payload.requestId, accepted);
-            };
-            handleSend(payload.text, payload.imageUrl, accept, { screen, ...(image ? { image, imageAuthority: payload.imageAuthority } : {}), ...(payload.action ? { action: payload.action } : {}) });
-        }
-        else if (payload.command === 'story-action' && payload.storyAction && payload.requestId) {
-            if (payload.character !== activeChar.value || payload.branchId !== branchId.value) { publishChatReceipt(payload.requestId, false); return; }
-            handleStoryAction(payload.storyAction, accepted => publishChatReceipt(payload.requestId, accepted), payload.branchId, () => isChatRelayCancelled(payload.requestId));
-        }
-        else if (payload.command === 'switch-character' && payload.character) {
-            const character = payload.character, revision = ++switchRevision;
-            if (character === activeChar.value) return;
-            cancelCapture();
-            screenWatch.stopForChange();
-            startConversation();
-            // Changing to a built-in character must not depend on the whole
-            // imported-card directory being online. Only the latest pick wins.
-            const current = activeChar.value;
-            void loadActiveCompanion(character).then(() => {
-                if (!viewAlive || revision !== switchRevision || current !== activeChar.value) return;
-                switchCharacter(character);
-                if (character !== activeChar.value) room.setError('没有找到这个角色，请重新选择。', 'warning');
-            }).catch(() => {
-                if (viewAlive && revision === switchRevision && current === activeChar.value) room.setError('角色未能加载，请重新选择。', 'warning');
-            });
-        }
-        else if (payload.command === 'stop') {
-            cancelCapture();
-            stopEverything();
-        }
     }
     let chatCommandSubscription: number | undefined;
     const stopCompanionSignals: (() => void)[] = [];
@@ -467,7 +210,6 @@ export function useCompanionWorkspace() {
     let windowBoundsSubscription: number | undefined;
     let powerModeSubscription: number | undefined;
     let globalMouseSubscription: number | undefined;
-    let viewAlive = true;
     let visibilityRevision = 0;
     let powerRevision = 0;
     let boundsRevision = 0, pinRevision = 0;
