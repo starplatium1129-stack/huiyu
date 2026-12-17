@@ -250,27 +250,30 @@
               </div>
             </div>
             <button v-if="hasEarlier" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadEarlier">更早消息</button>
-            <ChatMessageRow v-for="msg in visibleMessages" tabindex="-1" :key="msg.replyId || msg.mid" :message="msg" :avatar="avatar"
-              role="group" :aria-label="msg.role === 'user' ? '你的消息' : `${currentCharacter.name}的回复`"
-              :chibi="Boolean(companionChatAvatars[activeChar])" :streaming="msg.mid === streamingMid" :playing="msg.mid === playingMid"
-              :arrival="arrivingMessages.has(msg.mid)" :activity="msg.mid === streamingMid ? activityText : undefined"
-              :remembered="Boolean(msg.mid && messageRemembered(msg.mid))" :has-audio="voice.hasAudio"
-              :can-regenerate="chatReady && canRegenerateMessage(msg.mid)"
-              :can-continue="chatReady && msg.role === 'assistant' && Boolean(msg.content.trim()) && msg === lastMessage"
-              :can-edit="Boolean(msg.content)" :can-illustrate="isLocalHost && (!illustrateStatus || illustratingMid === msg.mid)"
-              :illustrating="illustratingMid === msg.mid" :can-delete="true" :can-truncate="true"
-              :disable-bubble-split="rpSettings.activePreset.value.disableBubbleSplit"
-              :regex-rules="rpSettings.rpState.value.regexRules"
-              :story-disabled="busy || storyBusy || chatMutationBusy || storage.writeBlocked.value"
-              @quote="quoteMessage" @copy="copyMessage" @remember="rememberMessage" @play="voice.playMessage($event)"
-              @regenerate="handleStoryAction({ kind: 'regenerate', messageId: msg.mid })"
-              @continue="handleStoryAction({ kind: 'continue', messageId: msg.mid })"
-              @edit="(messageId, content) => handleStoryAction({ kind: 'edit', messageId, content })"
-              @illustrate="illustrateMessage"
-              @delete="handleStoryAction({ kind: 'delete', messageId: msg.mid })"
-              @truncate="handleStoryAction({ kind: 'truncate', messageId: msg.mid })"
-              @fork="handleStoryAction({ kind: 'fork', messageId: msg.mid })"
-              @select-variant="handleStoryAction({ kind: 'select-variant', messageId: msg.mid, variantId: $event })" />
+            <ChatHistoryRows v-if="visibleMessages.length" :key="activeChar + ':' + branchId" :messages="visibleMessages" :anchor="historyAnchor" :following="!showLatest"
+              v-slot="{ row, message: msg, sameSpeaker, sharedAvatar, keepDraft }">
+              <component :is="row" tabindex="-1" :message="msg" :avatar="avatar" :class="{ 'same-speaker': sameSpeaker, 'shared-avatar': sharedAvatar }" @editing="keepDraft"
+                role="group" :aria-label="msg.role === 'user' ? '你的消息' : `${currentCharacter.name}的回复`"
+                :chibi="Boolean(companionChatAvatars[activeChar])" :streaming="msg.mid === streamingMid" :playing="msg.mid === playingMid"
+                :arrival="arrivingMessages.has(msg.mid)" :activity="msg.mid === streamingMid ? activityText : undefined"
+                :remembered="Boolean(msg.mid && messageRemembered(msg.mid))" :has-audio="voice.hasAudio"
+                :can-regenerate="chatReady && canRegenerateMessage(msg.mid)"
+                :can-continue="chatReady && msg.role === 'assistant' && Boolean(msg.content.trim()) && msg === lastMessage"
+                :can-edit="Boolean(msg.content)" :can-illustrate="isLocalHost && (!illustrateStatus || illustratingMid === msg.mid)"
+                :illustrating="illustratingMid === msg.mid" :can-delete="true" :can-truncate="true"
+                :disable-bubble-split="rpSettings.activePreset.value.disableBubbleSplit"
+                :regex-rules="rpSettings.rpState.value.regexRules"
+                :story-disabled="busy || storyBusy || chatMutationBusy || storage.writeBlocked.value"
+                @quote="quoteMessage" @copy="copyMessage" @remember="rememberMessage" @play="voice.playMessage($event)"
+                @regenerate="handleStoryAction({ kind: 'regenerate', messageId: msg.mid })"
+                @continue="handleStoryAction({ kind: 'continue', messageId: msg.mid })"
+                @edit="(messageId, content) => handleStoryAction({ kind: 'edit', messageId, content })"
+                @illustrate="illustrateMessage"
+                @delete="handleStoryAction({ kind: 'delete', messageId: msg.mid })"
+                @truncate="handleStoryAction({ kind: 'truncate', messageId: msg.mid })"
+                @fork="handleStoryAction({ kind: 'fork', messageId: msg.mid })"
+                @select-variant="handleStoryAction({ kind: 'select-variant', messageId: msg.mid, variantId: $event })" />
+            </ChatHistoryRows>
             <button v-if="hasLater" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadLater">后续消息</button>
           </div>
         </div>
@@ -379,7 +382,7 @@ const CompanionCharacterPicker = defineAsyncComponent(() => import('@/components
 const ChatCardPortrait = defineAsyncComponent(() => import('@/components/ChatCardPortrait.vue'))
 const StoryAlbumDialog = defineAsyncComponent(() => import('@/components/story/StoryAlbumDialog.vue'))
 const ChatStoryPicker = defineAsyncComponent(() => import('@/components/ChatStoryPicker.vue'))
-const ChatMessageRow = defineAsyncComponent(() => import('@/components/ChatMessageRow.vue'))
+const ChatHistoryRows = defineAsyncComponent(() => import('@/components/ChatHistoryRows.vue'))
 const ChatCharacterStage = defineAsyncComponent(() => import('@/components/ChatCharacterStage.vue'))
 const ChatActionsMenu = defineAsyncComponent(() => import('@/components/ChatActionsMenu.vue'))
 // App's TaskCenter already loads this boundary before tools can open; keep its
@@ -596,7 +599,7 @@ const conversationCard = ref<HTMLElement>()
 const compactHeader = ref(false)
 useResizeObserver(conversationCard, ([entry]) => { compactHeader.value = entry.contentRect.width < 560 })
 const {
-  visibleMessages, hasEarlier, hasLater, paging, showLatest, latest, loadEarlier, loadLater, historyContent, hasNewReply, jumpToLatest,
+  visibleMessages, hasEarlier, hasLater, paging, showLatest, latest, loadEarlier, loadLater, historyContent, historyAnchor, hasNewReply, jumpToLatest,
 } = useChatHistoryWindow(chatListRef, currentMessages, computed(() => `${activeChar.value}:${branchId.value}`), streamingMid)
 const arrivingMessages = useChatMessageArrival(() => currentMessages.value, () => `${activeChar.value}:${branchId.value}`, () => busy.value)
 const currentLine = computed(() => {

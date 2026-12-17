@@ -135,14 +135,14 @@
               <span><ArchiveIcon name="clap" />从角色场景蓝图填入镜头或生成四镜剧本</span>
             </StudioDisclosureSummary>
             <div class="shot-toolbar shot-toolbar-blueprint" data-disclosure-content>
-              <StudioSelect size="sm" label="蓝图角色" v-model="blueprintCharacter" :options="blueprintCharacters" :disabled="storyboardBusy || batchActive || submitting" />
+              <StudioSelect virtualize size="sm" label="蓝图角色" v-model="blueprintCharacter" :options="blueprintCharacters" :disabled="storyboardBusy || batchActive || submitting" />
               <span v-if="directoryFailed" role="status">角色目录读取失败 <button class="btn btn-ghost btn-sm" type="button" @click="readCharacters">重试</button></span>
               <span v-if="blueprintCharacter && !blueprintReady" role="status">{{ blueprintError || '正在读取角色蓝图…' }}
                 <button v-if="blueprintError" class="btn btn-ghost btn-sm" type="button" @click="retryBlueprints">重试</button>
               </span>
               <span v-else-if="blueprintCharacter && !sceneBlueprints.length" role="status">这个角色暂无蓝图</span>
-              <StudioSelect size="sm" label="从场景蓝图快速填充镜头描述" v-model="sceneFillId" :options="sceneFillOptions" :disabled="!sceneBlueprints.length || batchActive || submitting" />
-              <StudioSelect size="sm" label="选择场景蓝图生成四镜剧本" v-model="storyboardBlueprintId" :options="storyboardOptions" :disabled="!sceneBlueprints.length || storyboardBusy || batchActive || submitting" />
+              <StudioSelect virtualize size="sm" label="从场景蓝图快速填充镜头描述" v-model="sceneFillId" :options="sceneFillOptions" :disabled="!sceneBlueprints.length || batchActive || submitting" />
+              <StudioSelect virtualize size="sm" label="选择场景蓝图生成四镜剧本" v-model="storyboardBlueprintId" :options="storyboardOptions" :disabled="!sceneBlueprints.length || storyboardBusy || batchActive || submitting" />
               <input
                 v-model="storyboardIntent"
                 class="input shot-intent-input"

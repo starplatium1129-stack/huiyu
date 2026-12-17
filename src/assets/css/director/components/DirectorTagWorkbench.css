@@ -40,7 +40,7 @@
 .pb .character-wardrobe .outfit-preset:disabled { color:var(--text-disabled); cursor:not-allowed; }
 .pb .character-wardrobe .outfit-preset:disabled > small { color:var(--text-disabled); }
 .pb .wardrobe-more { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); margin-top:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-xs); }
-.pb .outfit-preset-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:var(--s-2); }
+.pb .outfit-preset-list { --virtual-column-width:200px; --virtual-gap:var(--s-2); }
 .pb .wardrobe-entry { display:flex; flex-direction:column; min-width:0; }
 .pb .wardrobe-entry > .studio-tooltip-anchor[data-anchor] { display:grid; flex:1; width:100%; }
 .pb .wardrobe-entry .outfit-preset { flex:1; width:100%; }

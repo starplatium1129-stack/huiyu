@@ -4,6 +4,7 @@ import { useResizeObserver } from '@vueuse/core'
 import { handleDismissEscape, useModalPortalHost } from '@/composables/useModalPortalHost'
 import { usePageScrollLock } from '@/composables/useFocusTrap'
 import StudioToggleIcon from '@/components/ui/StudioToggleIcon.vue'
+import SelectOptionRows from './SelectOptionRows.vue'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import {
   SelectRoot,
@@ -59,6 +60,8 @@ const props = withDefaults(defineProps<{
   inline?: boolean
   /** 提示文案，使用 StudioTooltip 接管；悬停与键盘聚焦均触发，不再渲染原生 title */
   hint?: string | null
+  /** Render large flat option lists by viewport; opt in where the full catalog can grow. */
+  virtualize?: boolean
   /** 长列表内联筛选 */
   searchable?: boolean
   searchPlaceholder?: string
@@ -95,6 +98,7 @@ const selectedLabel = computed(() => optionByKey.value.get(currentKey.value)?.la
 
 const searchQuery = ref('')
 const searchInput = ref<HTMLInputElement | null>(null)
+const flatRows = ref<InstanceType<typeof SelectOptionRows> | null>(null)
 const viewportHost = ref<{ $el?: HTMLElement } | HTMLElement | null>(null)
 const normalizedQuery = computed(() => props.searchable ? searchQuery.value.trim().toLowerCase() : '')
 
@@ -153,6 +157,7 @@ function onTriggerClick(event: MouseEvent) {
 }
 function onSelectKeydown(event: KeyboardEvent) {
   pointerOpened.value = false
+  if (props.virtualize) flatRows.value?.navigate(event)
   // 激活后焦点会在按钮与选项间切换，长按不能把同一次操作反复执行。
   if (!event.repeat || (event.key !== 'Enter' && event.key !== ' ')) return
   if (event.target instanceof Element && event.target.matches('[role=combobox], [role=option]')) {
@@ -398,10 +403,9 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
                 </SelectItem>
               </SelectGroup>
             </template>
-            <template v-else>
+            <SelectOptionRows v-else ref="flatRows" :options="filteredOptions" :selected="modelValue" :virtualize="Boolean(virtualize)" :searchable="searchable" v-slot="{ option, position, total }">
               <SelectItem
-                v-for="option in filteredOptions"
-                :key="keyOf(option.value)"
+                :aria-posinset="position" :aria-setsize="total"
                 :value="keyOf(option.value)"
                 :disabled="option.disabled"
                 :text-value="option.label"
@@ -414,7 +418,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
                   <ArchiveIcon name="success" />
                 </SelectItemIndicator>
               </SelectItem>
-            </template>
+            </SelectOptionRows>
             <div v-if="!hasVisibleOptions" class="studio-select-empty" role="status">
               <slot name="empty">{{ emptyText }}</slot>
             </div>

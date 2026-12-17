@@ -207,6 +207,7 @@ export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null
   const reading = useConversationReading(element, () => messages.value.length > 0, context, 6, { observeResize: false })
   const showLatest = computed(() => hasLater.value || reading.showLatest.value)
   const historyContent = ref<HTMLElement>()
+  const historyAnchor = ref('')
   useResizeObserver([element, historyContent], () => {
     if (!hasLater.value) reading.scheduleFollow()
   })
@@ -233,12 +234,29 @@ export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null
     if (!following && fixedStart.value === null) fixedStart.value = start.value
     else if (following && !hasLater.value) fixedStart.value = null
   }, { flush: 'sync' })
-  watch(context, () => { generation++; fixedStart.value = null; paging.value = false }, { flush: 'sync' })
+  watch(context, () => { generation++; fixedStart.value = null; paging.value = false; historyAnchor.value = '' }, { flush: 'sync' })
   onScopeDispose(() => { generation++ })
+
+  // Persisting a completed turn can archive the two oldest messages and remove
+  // the earlier-page button. Virtual rows opt out of native scroll anchoring;
+  // keep the reader's bubble stationary when that control changes above it.
+  watch(hasEarlier, async () => {
+    const el = element.value, revision = generation
+    if (!el || paging.value || reading.following.value) return
+    const top = el.getBoundingClientRect().top
+    const anchor = [...el.querySelectorAll<HTMLElement>('[data-mid]')].find(row => row.getBoundingClientRect().bottom > top)
+    if (!anchor) return
+    const offset = anchor.getBoundingClientRect().top - top
+    await nextTick()
+    if (revision !== generation || element.value !== el || !anchor.isConnected || reading.following.value || paging.value) return
+    const delta = anchor.getBoundingClientRect().top - el.getBoundingClientRect().top - offset
+    if (delta) el.scrollTo({ top: el.scrollTop + delta, behavior: 'instant' })
+  })
 
   async function latest() {
     generation++
     paging.value = false
+    historyAnchor.value = ''
     fixedStart.value = null
     await reading.latest()
   }
@@ -258,6 +276,8 @@ export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null
     const rows = [...el.querySelectorAll<HTMLElement>('[data-mid]')].filter(row => retained.has(row.dataset.mid || ''))
     const top = el.getBoundingClientRect().top
     const anchor = rows.find(row => row.getBoundingClientRect().bottom > top) || rows.at(-1)
+    // Keep the overlapping measured row mounted while its logical index moves by a page.
+    historyAnchor.value = anchor?.closest<HTMLElement>('[data-virtual-key]')?.dataset.virtualKey ?? ''
     const offset = anchor?.getBoundingClientRect().top
     const active = document.activeElement
     paging.value = true
@@ -272,10 +292,12 @@ export function useChatHistoryWindow(element: Ref<HTMLElement | undefined | null
     if (active instanceof HTMLElement && (!active.isConnected || document.activeElement === document.body)) {
       (active.isConnected ? active : anchor)?.focus({ preventScroll: true })
     }
+    // Keep this one anchor until the next page/jump. Native scroll events may
+    // reach the virtualizer one frame after this correction.
   }
 
   return { visibleMessages, hasEarlier, hasLater, paging, latest,
-    historyContent, showLatest, hasNewReply, jumpToLatest,
+    historyContent, historyAnchor, showLatest, hasNewReply, jumpToLatest,
     loadEarlier: () => page(-1), loadLater: () => page(1) }
 }
 

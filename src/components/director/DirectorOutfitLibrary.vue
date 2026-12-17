@@ -17,8 +17,9 @@
       </div>
       <p v-if="!canApply" class="wardrobe-description">角色套装需先选择单个角色。</p>
       <p v-if="pb.outfitOverride?.label" class="wardrobe-description" role="status">已换装：{{ pb.outfitOverride.label }}</p>
-      <div v-if="visible.length" class="outfit-preset-list">
-        <div v-for="group in visible" :key="group.id" class="wardrobe-entry">
+      <MeasuredVirtualRows v-if="visible.length" class="outfit-preset-list" :items="visible" :item-key="group => group.id"
+        :keep-keys="openSources ? [openSources] : []" :estimate="66" v-slot="{ item: group }">
+        <div class="wardrobe-entry">
           <StudioTooltip
             :content="group.item.kind === 'tag' ? tagDescription(group.item.tag) : group.item.kind === 'catalog' ? group.item.sourceName + ' · 角色套装' : group.item.description"
             :anchor="group.item.kind === 'catalog' && !canApply">
@@ -50,7 +51,7 @@
             </div>
           </StudioPopover>
         </div>
-      </div>
+      </MeasuredVirtualRows>
       <p v-else-if="!catalogStatus" class="wardrobe-description" role="status">没有找到匹配的服装，请调整关键词或筛选条件。</p>
       <div v-if="matched.length > visible.length" :key="visible.length" ref="loadSentinel" class="workbench-load-sentinel" aria-hidden="true"></div>
       <div v-if="matched.length" class="wardrobe-more">
@@ -78,6 +79,7 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
+import MeasuredVirtualRows from '@/components/ui/MeasuredVirtualRows.vue'
 import type { PromptTagSource } from '@/utils/promptTagDictionary'
 
 const OUTFIT_TYPES = [

@@ -4,22 +4,23 @@
     <div v-if="catalog && !compactCatalog" class="directory-rail tw:flex tw:flex-col tw:gap-s-2 tw:min-w-0 tw:min-h-0 tw:pr-s-3">
       <label :for="seriesInputId" class="directory-rail-title tw:m-0 tw:text-muted tw:text-label-xs tw:font-semibold">按作品筛选</label>
       <StudioSearch :id="seriesInputId" v-model="seriesQuery" class="directory-series-search" label="搜索作品目录" placeholder="搜索作品…" :clear-on-escape="false" @keydown="onSeriesSearchKeydown" />
-      <div ref="rail" class="directory-series tw:flex tw:flex-col tw:gap-s-1 tw:min-h-0 tw:overflow-y-auto" role="group" aria-label="按作品浏览" @keydown="onRailKeys">
-        <button type="button" :aria-pressed="!series" @click="series = ''">全部作品</button>
-        <button v-for="group in filteredGroups" :key="group.key" type="button"
-          :aria-pressed="series === group.key" @click="series = group.key">{{ group.label }} <span>{{ group.count }}</span></button>
+      <div class="directory-series tw:flex tw:flex-col tw:gap-s-1 tw:min-h-0 tw:overflow-y-auto" role="group" aria-label="按作品浏览" @keydown="onRailKeys">
+        <MeasuredVirtualRows ref="railRows" :items="railItems" :item-key="group => group.key" :estimate="36" v-slot="{ item: group }">
+          <button type="button" :data-series="group.key" :aria-pressed="series === group.key" @click="series = group.key">{{ group.label }} <span v-if="group.key">{{ group.count }}</span></button>
+        </MeasuredVirtualRows>
       </div>
     </div>
     <div class="directory-main tw:flex tw:min-h-0">
       <div class="directory-tools">
         <label class="directory-heading" :for="inputId">搜索角色或作品 <span v-if="!catalog">{{ items.length }}</span></label>
         <StudioSearch :id="inputId" v-model="query" class="directory-search" label="搜索角色或作品" placeholder="角色名、作品或别名…" :autofocus="catalog" :clear-on-escape="false" @keydown="onSearchKeydown" />
-        <StudioSelect v-if="!catalog || compactCatalog" v-model="series" label="筛选角色作品" :options="seriesOptions"
+        <StudioSelect v-if="!catalog || compactCatalog" virtualize v-model="series" label="筛选角色作品" :options="seriesOptions"
           :searchable="compactCatalog && groups.length > 6" search-placeholder="搜索作品…" />
         <div class="directory-count"><span role="status">找到 {{ results.length }} 位角色</span><button v-if="query || series" type="button" @click="clearFilters">清除筛选</button></div>
       </div>
       <div ref="list" v-content-motion:up="`${series}:${page}`" class="directory-list tw:min-h-[120px] tw:overflow-y-auto" role="group" aria-label="角色列表" @keydown="onListKeys">
-        <StudioTooltip v-for="item in visibleResults" :key="item.id" :content="franchiseLabel(franchiseKey(item.source))">
+        <MeasuredVirtualRows ref="characterRows" :items="visibleResults" :item-key="item => item.id" :estimate="catalog ? (compactCatalog ? 68 : 230) : 72" :threshold="12" :keep-keys="tabStopId ? [tabStopId] : []" v-slot="{ item }">
+        <StudioTooltip :content="franchiseLabel(franchiseKey(item.source))">
         <button type="button" class="directory-item" :data-character="item.id" :tabindex="tabStopId === item.id ? 0 : -1" @focus="focusedId = item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
           <CharacterPortrait :src="resolveRuntimeUrl(item.image)" :name="item.name" />
           <span class="directory-label">
@@ -29,6 +30,7 @@
           <span v-if="selectedId === item.id" class="directory-selected tw:ml-auto tw:text-primary" aria-hidden="true"><ArchiveIcon name="success" /></span>
         </button>
         </StudioTooltip>
+        </MeasuredVirtualRows>
         <div v-if="!results.length" class="directory-empty tw:text-muted tw:text-label">没有匹配的角色。<br />试试其他名字，或清除筛选。</div>
       </div>
       <nav v-if="pageCount > 1" class="directory-pagination tw:text-secondary tw:text-label tw:shrink-0" aria-label="角色分页">
@@ -51,6 +53,7 @@ import { franchiseKey, franchiseLabel } from '@/utils/franchiseLabel'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import MeasuredVirtualRows from '@/components/ui/MeasuredVirtualRows.vue'
 export interface DirectoryCharacter { id: string; name: string; source: string; image?: string; fullImage?: string; aliases?: string[] }
 const props = withDefaults(defineProps<{ items: DirectoryCharacter[]; selectedId: string; catalog?: boolean; pageSize?: number }>(), { catalog: false, pageSize: 0 })
 const emit = defineEmits<{ select: [id: string]; dismiss: [] }>()
@@ -74,7 +77,8 @@ const query = defineModel<string>('search', { default: '' })
 const series = ref('')
 const page = ref(1)
 const list = ref<HTMLElement | null>(null)
-const rail = ref<HTMLElement | null>(null)
+type RowNavigator = { reveal(index: number): Promise<HTMLElement | null> }
+const railRows = ref<RowNavigator | null>(null), characterRows = ref<RowNavigator | null>(null)
 const focusedId = ref(props.selectedId)
 function clearFilters() {
   const previousFocus = document.activeElement
@@ -118,6 +122,7 @@ const filteredGroups = computed(() => {
   const term = seriesQuery.value.trim().toLocaleLowerCase()
   return groups.value.filter(group => group.text.includes(term))
 })
+const railItems = computed(() => [{ key: '', label: '全部作品', count: 0 }, ...filteredGroups.value])
 const results = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
   const selectedSeries = series.value
@@ -148,34 +153,32 @@ watch(visibleResults, async items => {
 watch([query, series], () => { page.value = 1 })
 watch(pageCount, count => { page.value = Math.min(page.value, count) })
 watch(page, async () => { await nextTick(); if (list.value) list.value.scrollTop = 0 })
-function focusFirst() { list.value?.querySelector<HTMLButtonElement>('button')?.focus() }
-/** 同一组内循环移动焦点；容器既可能是纵向侧栏，也可能是窄屏的单行筛选。 */
-function moveIn(container: HTMLElement | null, step: number) {
-  const buttons = [...(container?.querySelectorAll<HTMLButtonElement>('button') || [])]
-  if (!buttons.length) return
-  const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
-  const next = buttons[(index + step + buttons.length) % buttons.length]
-  next?.focus()
-  next?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+let focusRevision = 0
+async function focusRow(rows: RowNavigator | null, index: number) {
+  const revision = ++focusRevision
+  const previous = document.activeElement
+  const cell = await rows?.reveal(index)
+  if (revision === focusRevision && cell?.isConnected && document.activeElement === previous)
+    cell.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
 }
+function focusFirst() { void focusRow(characterRows.value, 0) }
 function onListKeys(event: KeyboardEvent) {
   if (event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey
     || !(event.target instanceof HTMLButtonElement) || !event.target.matches('.directory-item') || !list.value?.contains(event.target)) return
+  const items = visibleResults.value, current = event.target.dataset.character
   const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
-  if (step) { event.preventDefault(); moveIn(list.value, step) }
-  else if (event.key === 'Home' || event.key === 'End') {
-    event.preventDefault()
-    const buttons = list.value?.querySelectorAll<HTMLButtonElement>('.directory-item')
-    const button = event.key === 'Home' ? buttons?.[0] : buttons?.[buttons.length - 1]
-    button?.focus(); button?.scrollIntoView({ block: 'nearest' })
-  }
+  const index = step ? (items.findIndex(item => item.id === current) + step + items.length) % items.length
+    : event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : -1
+  if (index >= 0) { event.preventDefault(); void focusRow(characterRows.value, index) }
 }
 function onRailKeys(event: KeyboardEvent) {
+  if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || !(event.target instanceof HTMLButtonElement)) return
   const step = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1
     : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 0
   if (!step) return
   event.preventDefault()
-  moveIn(rail.value, step)
+  const current = event.target.dataset.series, items = railItems.value
+  void focusRow(railRows.value, (items.findIndex(group => group.key === current) + step + items.length) % items.length)
 }
 /**
  * 弹窗语境（catalog）下 Esc 关闭弹窗并保留搜索，而不是让 `<input type="search">`
@@ -202,13 +205,12 @@ async function locateSelected() {
   const index = results.value.findIndex(item => item.id === props.selectedId)
   page.value = props.pageSize && index >= 0 ? Math.floor(index / props.pageSize) + 1 : 1
   await nextTick()
-  const button = list.value?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
-  button?.scrollIntoView({ block: 'nearest' }); button?.focus({ preventScroll: true })
+  await focusRow(characterRows.value, visibleResults.value.findIndex(item => item.id === props.selectedId))
 }
 function onSeriesSearchKeydown(event: KeyboardEvent) {
   if (event.isComposing || event.keyCode === 229) return
   if (event.key === 'Escape') { event.preventDefault(); emit('dismiss') }
-  else if (event.key === 'ArrowDown') { event.preventDefault(); rail.value?.querySelector<HTMLButtonElement>('button')?.focus() }
+  else if (event.key === 'ArrowDown') { event.preventDefault(); void focusRow(railRows.value, 0) }
 }
 </script>
 <style scoped>
@@ -240,7 +242,7 @@ function onSeriesSearchKeydown(event: KeyboardEvent) {
 .directory-catalog { @apply tw:static; max-height: none; @apply tw:min-h-0; flex: 1 1 auto; @apply tw:grid; grid-template-columns: minmax(0, 208px) minmax(0, 1fr); @apply tw:gap-s-4; border: 0; background: transparent; }
 .directory-rail { border-right: 1px solid var(--border-soft); }
 .directory-series-search { flex-shrink:0; width:100%; min-width:0; }
-.directory-series { overscroll-behavior: contain; padding: var(--s-1) var(--s-1) var(--s-2); scrollbar-width: thin; scroll-padding-block: var(--s-1); }
+.directory-series { display:block; --virtual-gap:var(--s-1); overscroll-behavior: contain; padding: var(--s-1) var(--s-1) var(--s-2); scrollbar-width: thin; scroll-padding-block: var(--s-1); }
 .directory-series button { border: 1px solid transparent; @apply tw:rounded-md; padding: var(--s-2) var(--s-3); @apply tw:min-h-[36px] tw:text-secondary; background: var(--bg-deep); font: inherit; @apply tw:text-label tw:cursor-pointer; }
 .directory-pagination .studio-select-wrapper { @apply tw:min-h-[36px]; }
 .directory-series button { @apply tw:flex tw:items-center tw:justify-between tw:gap-s-2 tw:w-full tw:min-w-0 tw:shrink-0 tw:text-left tw:leading-body; overflow-wrap: anywhere; }
@@ -260,7 +262,7 @@ function onSeriesSearchKeydown(event: KeyboardEvent) {
 .directory-pagination button:disabled { @apply tw:text-disabled tw:cursor-default; }
 .directory-catalog button:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 .directory-catalog .directory-tools { padding: var(--s-3) 0 0; }
-.directory-catalog .directory-list { @apply tw:min-h-0 tw:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,144px),1fr)); @apply tw:gap-s-2; padding:var(--s-1) var(--s-1) var(--s-3); align-content:start; }
+.directory-catalog .directory-list { @apply tw:min-h-0; --virtual-column-width:144px; --virtual-gap:var(--s-2); padding:var(--s-1) var(--s-1) var(--s-3); align-content:start; }
 .directory-catalog .directory-item { @apply tw:relative tw:flex tw:flex-col tw:items-stretch tw:gap-s-3 tw:m-0 tw:min-w-0 tw:p-s-2; background: var(--bg-surface); @apply tw:rounded-lg; }
 .directory-catalog .directory-item :deep(.character-portrait) { @apply tw:w-full tw:h-[170px]; border: 0; @apply tw:rounded-md; background: var(--bg-elevated); }
 .directory-catalog .directory-item :deep(.character-portrait img) { transform: none; object-position: center 20%; }
@@ -279,7 +281,7 @@ function onSeriesSearchKeydown(event: KeyboardEvent) {
    They only fit from roughly 650px tall; 680px leaves room for focus and paging.
    The studio picker also has a subtitle, so compact rows stay near 82px. */
 @media (max-height:680px) {
-  .directory-catalog .directory-list { grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); }
+  .directory-catalog .directory-list { --virtual-column-width:240px; }
   .directory-catalog .directory-item { display:grid; grid-template-columns:64px minmax(0,1fr) 24px; align-items:center; gap:var(--s-3); min-height:82px; }
   .directory-catalog .directory-item :deep(.character-portrait) { width:64px; height:64px; }
   .directory-catalog .directory-label { padding:0; }
@@ -289,7 +291,7 @@ function onSeriesSearchKeydown(event: KeyboardEvent) {
 }
 .directory-catalog.directory-compact { grid-template-columns:minmax(0,1fr); }
 .directory-compact .directory-tools { padding:0; gap:var(--s-2); }
-.directory-compact .directory-list { grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr)); }
+.directory-compact .directory-list { --virtual-column-width:180px; }
 .directory-compact .directory-item { display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; min-height:56px; gap:var(--s-2); }
 .directory-compact .directory-item :deep(.character-portrait) { width:44px; height:48px; }
 .directory-compact .directory-selected { position:static; grid-column:3; grid-row:1; width:22px; height:22px; }

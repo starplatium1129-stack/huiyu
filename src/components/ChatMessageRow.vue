@@ -59,7 +59,7 @@ const ChatReplyVariants = defineAsyncComponent(() => import('@/components/ChatRe
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import ChatMessageText from '@/components/ChatMessageText.vue'
@@ -95,6 +95,7 @@ const props = defineProps<{
 }>()
 const bubbles = computed(() => chatMessageBubbles(props.message, props.disableBubbleSplit))
 const emit = defineEmits<{
+  editing: [open: boolean]
   quote: [text: string]
   copy: [text: string]
   remember: [message: ChatMessage]
@@ -118,6 +119,8 @@ function quoteVisibleText() {
 }
 
 const editing = ref(false)
+watch(editing, open => emit('editing', open), { flush: 'sync' })
+onBeforeUnmount(() => { if (editing.value) emit('editing', false) })
 const editDraft = ref('')
 const editInputRef = ref<HTMLTextAreaElement>()
 let editOrigin: { trigger: HTMLElement; list: HTMLElement; offset: number } | undefined

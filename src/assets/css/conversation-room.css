@@ -54,13 +54,15 @@
 .room-surface .chat-list:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
 .room-messages { display:flex; flex:1 0 auto; flex-direction:column; gap:var(--s-3); min-inline-size:0; }
 .room-messages > button { align-self:center; }
+.room-history-rows { --virtual-gap:var(--s-3); }
+.room-messages .room-history-rows .measured-cell { display:flex; flex-direction:column; }
 .room-surface .chat-empty { flex-shrink:0; width:100%; max-width:540px; margin:auto; padding:var(--s-4); color:var(--text-primary); font:400 var(--fs-body)/var(--lh-body) var(--font-sans); }
 .room-surface .chat-empty-greeting { text-align:start; }
 /* A run of one speaker shares an avatar and a compact edge, even when a
    single model reply is split across several bubbles. Keep each row's menu. */
 .chat-page.room-surface .message { max-width:min(88%,720px); align-items:flex-end; flex-shrink:0; gap:var(--s-2); animation:none; }
-.room-messages .message:is(.assistant + .assistant,.user + .user) { margin-block-start:calc(var(--s-1) - var(--s-3)); }
-.room-messages .assistant:has(+ .assistant) .message-avatar { visibility:hidden; }
+.room-messages .message.same-speaker { margin-block-start:calc(var(--s-1) - var(--s-3)); }
+.room-messages .assistant.shared-avatar .message-avatar { visibility:hidden; }
 .chat-page.room-surface .message-bubbles { max-width:100%; }
 .chat-page.room-surface .message-bubble {
   padding:var(--s-2) var(--s-3);
@@ -78,9 +80,9 @@
   border-end-end-radius:var(--r-sm);
 }
 .chat-page.room-surface .message.assistant .message-bubble { border-end-start-radius:var(--r-sm); }
-.chat-page.room-surface .assistant + .assistant .message-bubble:first-child,
+.chat-page.room-surface .assistant.same-speaker .message-bubble:first-child,
 .chat-page.room-surface .assistant .message-bubble + .message-bubble { border-start-start-radius:var(--r-sm); }
-.chat-page.room-surface .user + .user .message-bubble:first-child { border-start-end-radius:var(--r-sm); }
+.chat-page.room-surface .user.same-speaker .message-bubble:first-child { border-start-end-radius:var(--r-sm); }
 .chat-page.room-surface .message:not(.user) .message-bubble::before { display:none; }
 .chat-page.room-surface .message.streaming:not([data-has-copy]) .message-bubble::after { display:none; }
 .chat-page.room-surface .message.speaking .message-bubble { border-color:var(--border-soft); box-shadow:none; }
