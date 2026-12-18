@@ -1,6 +1,6 @@
 <template>
   <!-- 桌面常驻侧栏；窄窗口独立吸附于整个编辑区，保留尺寸、生成与停止。 -->
-  <div ref="generationBar" class="gen-bar" data-fluid-glass="regular" data-liquid-only v-glass-optics :data-docked="docked || undefined" role="group" aria-label="出图尺寸与生成">
+  <div ref="generationBar" class="gen-bar" data-fluid-glass="regular" data-liquid-only v-glass-optics :data-docked="docked || undefined" role="group" :aria-label="t('creationAction')">
     <div v-if="showSize" class="gen-bar-size">
       <GenerationSizePicker compact v-bind="{ engine, size, animaSizes, customSize }" :busy="busy && !cancelling" @update:size="$emit('update:size', $event)" />
     </div>
@@ -37,19 +37,20 @@
     <div class="gen-bar-meta">
       <div class="gen-bar-status">
         <span role="status"><ArchiveIcon :name="statusIcon" />{{ statusSummary }}</span>
-        <button v-if="cancelling" class="btn btn-quiet gen-bar-recovery" type="button" @click="openGenerationTasks">查看任务</button>
-        <button v-else-if="presentation.needsReview && !presentation.resultRead" class="btn btn-quiet gen-bar-recovery" type="button" @click="$emit('cancel')">取消原请求</button>
-        <RouterLink v-if="!checkingModel && !online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine, model: setupModel } }">{{ setupModel ? '准备所选模型' : '检查绘图配置' }}</RouterLink>
-        <RouterLink v-else-if="missingCharacter && !busy" class="gen-bar-recovery" :to="{ path: '/control', hash: '#control-image-resources' }">准备角色包</RouterLink>
+        <button v-if="cancelling" class="btn btn-quiet gen-bar-recovery" type="button" @click="openGenerationTasks">{{ t('showTasks') }}</button>
+        <button v-else-if="presentation.needsReview && !presentation.resultRead" class="btn btn-quiet gen-bar-recovery" type="button" @click="$emit('cancel')">{{ t('cancelOriginal') }}</button>
+        <RouterLink v-if="!checkingModel && !online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine, model: setupModel } }">{{ setupModel ? t('prepareModel') : t('checkDrawing') }}</RouterLink>
+        <RouterLink v-else-if="missingCharacter && !busy" class="gen-bar-recovery" :to="{ path: '/control', hash: '#control-image-resources' }">{{ t('prepareCharacter') }}</RouterLink>
       </div>
       <small v-if="!showSize">{{ size.replace('x', ' × ') }}</small>
     </div>
     <span v-if="online && blockedReason && !busy" class="gen-bar-blocked" role="status">{{ blockedReason }}</span>
-    <progress v-if="showProgress" class="sr-only" :value="progressValue ?? undefined" max="100" aria-label="当前绘制进度" />
+    <progress v-if="showProgress" class="sr-only" :value="progressValue ?? undefined" max="100" :aria-label="t('drawingProgress')" />
   </div>
 </template>
 
 <script setup lang="ts">
+import { drawingText as t } from '@/i18n/drawing'
 import { computed, onActivated, onDeactivated, ref, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
 import { suppressAccidentalStop } from '@/utils/drawingFeedback'
@@ -93,17 +94,17 @@ const props = defineProps<{
 }>()
 
 const actions = {
-  idle: { text: '生成图片', icon: 'spark' },
-  preparing: { text: '取消准备', icon: 'stop' },
-  drawing: { text: '停止生成', icon: 'stop' },
-  cancelling: { text: '正在停止…', icon: 'stop' },
-  'retry-stop': { text: '重试停止', icon: 'refresh' },
-  stopped: { text: '生成图片', icon: 'spark' },
-  success: { text: '继续生成', icon: 'success' },
-  error: { text: '重试生成', icon: 'refresh' },
-  review: { text: '重新查询', icon: 'info' },
-  reading: { text: '读取成片…', icon: 'image' },
-  'retry-result': { text: '重新读取成片', icon: 'refresh' },
+  idle: { key: 'generate', icon: 'spark' },
+  preparing: { key: 'cancelPreparation', icon: 'stop' },
+  drawing: { key: 'stopGeneration', icon: 'stop' },
+  cancelling: { key: 'stopping', icon: 'stop' },
+  'retry-stop': { key: 'retryStop', icon: 'refresh' },
+  stopped: { key: 'generate', icon: 'spark' },
+  success: { key: 'continueGeneration', icon: 'success' },
+  error: { key: 'retryGenerate', icon: 'refresh' },
+  review: { key: 'recheckRequest', icon: 'info' },
+  reading: { key: 'readResult', icon: 'image' },
+  'retry-result': { key: 'retryResult', icon: 'refresh' },
 } as const
 const cancelling = computed(() => props.presentation.phase === 'cancelling')
 const cancellationPending = computed(() => cancelling.value && !props.presentation.canRetryCancellation)
@@ -117,17 +118,17 @@ const status = computed<keyof typeof actions>(() => {
   if (props.error) return 'error'
   return props.presentation.completed && props.hasResult ? 'success' : 'idle'
 })
-const action = computed(() => actions[status.value])
-const actionLabel = computed(() => status.value === 'success' ? '继续生成图片' : action.value.text)
+const action = computed(() => ({ icon: actions[status.value].icon, text: t(actions[status.value].key) }))
+const actionLabel = computed(() => status.value === 'success' ? t('continueImage') : action.value.text)
 const actionDisabled = computed(() => status.value === 'reading' || !props.busy && !cancelling.value && !props.presentation.needsReview && (!props.online || !!props.blockedReason))
 const missingCharacter = computed(() => props.blockedReason?.startsWith('缺少角色 LoRA'))
-const statusSummary = computed(() => cancelling.value ? props.presentation.message || '正在等待停止确认…'
-  : (status.value === 'reading' || status.value === 'retry-result' || status.value === 'review') ? props.presentation.message || '任务状态待确认'
-  : props.busy ? props.presentation.message || '正在绘制…' : status.value === 'stopped' ? props.presentation.message || '已停止生成'
-  : props.checkingModel ? '正在检查绘图模型…'
-  : !props.online ? props.provider === 'native' ? '原生配置待检查' : '服务未连接'
-  : props.error ? '绘制未完成' : status.value === 'success' ? '绘制完成'
-  : props.blockedReason ? '待补充设置' : props.connected === false ? '生成时启动服务' : '准备就绪')
+const statusSummary = computed(() => cancelling.value ? props.presentation.message || t('waitStop')
+  : (status.value === 'reading' || status.value === 'retry-result' || status.value === 'review') ? props.presentation.message || t('reviewTask')
+  : props.busy ? props.presentation.message || t('inProgress') : status.value === 'stopped' ? props.presentation.message || t('stopped')
+  : props.checkingModel ? t('checkingModel')
+  : !props.online ? props.provider === 'native' ? t('checkNative') : t('serviceDisconnected')
+  : props.error ? t('failedDraw') : status.value === 'success' ? t('completedDraw')
+  : props.blockedReason ? t('needsSettings') : props.connected === false ? t('startupOnGenerate') : t('ready'))
 const statusIcon = computed(() => {
   if (status.value === 'retry-stop' || status.value === 'retry-result' || status.value === 'review') return 'warning'
   if (cancelling.value || status.value === 'stopped') return 'stop'
@@ -137,10 +138,10 @@ const statusIcon = computed(() => {
 const actionTooltip = computed(() => {
   if (cancelling.value) return props.presentation.message || action.value.text
   if (status.value === 'reading' || status.value === 'retry-result') return props.presentation.message
-  if (status.value === 'review') return '核对现有任务与已保存结果'
+  if (status.value === 'review') return t('inspectExisting')
   if (props.busy) return ''
-  if (!props.online) return props.readinessText || '绘图配置待检查'
-  return props.blockedReason || (props.connected === false ? props.readinessText : '') || '生成当前画面'
+  if (!props.online) return props.readinessText || t('checkSetupPending')
+  return props.blockedReason || (props.connected === false ? props.readinessText : '') || t('generateScene')
 })
 const showProgress = computed(() => status.value === 'preparing' || status.value === 'drawing')
 const progressValue = computed(() => props.presentation.progress === null ? null : Math.round(props.presentation.progress * 100))

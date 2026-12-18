@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { videoText as t } from '@/i18n/video'
 import { ref } from 'vue'
 import type { VideoDefaults } from '@/api/videoApi'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -29,19 +30,19 @@ function generate(event: MouseEvent) {
 </script>
 
 <template>
-  <section ref="region" class="video-generation-bar" data-fluid-glass v-glass-optics aria-label="视频生成设置" tabindex="-1" :data-ready="canGenerate || undefined">
+  <section ref="region" class="video-generation-bar" data-fluid-glass v-glass-optics :aria-label="t('generationOptions')" tabindex="-1" :data-ready="canGenerate || undefined">
     <div class="video-generation-fields" :class="{ 'has-resolution': $slots.resolution }">
-      <label class="video-generation-field video-generation-aspect"><span>画幅</span>
-        <StudioSelect :model-value="aspectRatio" :options="aspectOptions" label="选择视频画幅" :disabled="submitting"
+      <label class="video-generation-field video-generation-aspect"><span>{{ t('aspect') }}</span>
+        <StudioSelect :model-value="aspectRatio" :options="aspectOptions" :label="t('chooseAspect')" :disabled="submitting"
           @update:model-value="aspectRatio = $event as VideoDefaults['aspectRatio']" />
       </label>
       <slot name="resolution" />
-      <label class="video-generation-field"><span>时长</span>
-        <StudioSelect :model-value="duration" :options="durationOptions" label="选择视频时长" :disabled="submitting"
+      <label class="video-generation-field"><span>{{ t('duration') }}</span>
+        <StudioSelect :model-value="duration" :options="durationOptions" :label="t('chooseDuration')" :disabled="submitting"
           @update:model-value="duration = $event as VideoDefaults['duration']" />
       </label>
-      <label class="video-generation-field"><span>画质</span>
-        <StudioSelect :model-value="quality" :options="qualityOptions" label="选择视频画质档位" :disabled="submitting || !qualityOptions.length" placeholder="等待环境检测"
+      <label class="video-generation-field"><span>{{ t('quality') }}</span>
+        <StudioSelect :model-value="quality" :options="qualityOptions" :label="t('chooseQuality')" :disabled="submitting || !qualityOptions.length" :placeholder="t('waitingEnvironment')"
           @update:model-value="quality = $event as VideoDefaults['quality']" />
       </label>
     </div>
@@ -50,7 +51,7 @@ function generate(event: MouseEvent) {
       <slot name="recovery" />
     </div>
     <button class="btn btn-primary btn-lg" type="button" aria-describedby="video-generation-summary" :aria-disabled="!canGenerate" @click="generate">
-      <ArchiveIcon name="play" />{{ submitting ? '正在提交…' : '生成视频' }}
+      <ArchiveIcon name="play" />{{ submitting ? t('submitting') : t('generate') }}
     </button>
     <p class="video-generation-notice" role="status">{{ notice }}</p>
     <p v-if="error" class="video-generation-error" role="alert">{{ error }}</p>

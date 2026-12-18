@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawingText as t } from '@/i18n/drawing'
 import { computed, nextTick, onDeactivated, onScopeDispose, provide, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { drawingNavigationKey, useDeferredToolLauncher, type DrawingEngine } from '../composables/prompt/promptPanelBindings'
@@ -16,7 +17,7 @@ function useDrawingWorkspace() {
   const editor = useDeferredToolLauncher(
     () => import('@/components/director/QwenEditorDialog.vue'),
     () => route.path !== '/prompt-builder',
-    () => { error.value = 'Qwen 编辑窗口未能加载，请重试' },
+    () => { error.value = t('openQwenFailed') },
   )
   let transfer: AbortController | null = null
   let openingRecent = ''
@@ -72,8 +73,8 @@ function useDrawingWorkspace() {
     error.value = ''
     try {
       const failure = await router.push({ path: '/prompt-builder', query: engine === 'moss' || engine === 'qwen' ? { engine } : {} })
-      if (failure) error.value = '引擎尚未切换，请重试'
-    } catch (cause) { error.value = cause instanceof Error ? cause.message : '引擎切换失败，请重试' }
+      if (failure) error.value = t('engineSwitchPending')
+    } catch (cause) { error.value = cause instanceof Error ? cause.message : t('engineSwitchFailed') }
   }
   async function editImage(url: string) {
     if (importing.value || editor.loading.value || editor.open.value) return
@@ -84,11 +85,11 @@ function useDrawingWorkspace() {
     try {
       const blob = await readDrawingSource(url, undefined, controller.signal)
       controller.signal.throwIfAborted()
-      if (imageMediaSession() !== owner || route.fullPath !== location) throw new Error('画布或工作区已变化，请重新选择图片')
+      if (imageMediaSession() !== owner || route.fullPath !== location) throw new Error(t('canvasChanged'))
       sourceImage.value = new File([blob], '画布图片', { type: blob.type })
       await showEditor()
     } catch (cause) {
-      if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : '画布图片未能读取，请重试'
+      if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : t('canvasImageFailed')
     } finally { if (transfer === controller) { transfer = null; importing.value = false } }
   }
   async function closeEditor() {
@@ -113,7 +114,7 @@ const { editorPanel, editorOpen, editorEntry, sourceImage, opener, closeEditor }
 
 <template>
   <div class="drawing-workspace">
-    <AsyncPanel class="drawing-workspace-panel" :loader="loadPromptDrawingWorkspace" cache-key="director:workspace" skeleton="director" label="绘图画室" v-slot="{ component }"><component :is="component" /></AsyncPanel>
+    <AsyncPanel class="drawing-workspace-panel" :loader="loadPromptDrawingWorkspace" cache-key="director:workspace" skeleton="director" :label="t('studio')" v-slot="{ component }"><component :is="component" /></AsyncPanel>
     <component v-if="editorOpen && editorPanel" :is="editorPanel" :key="editorEntry" :source-image="sourceImage" :opener="opener" @closed="closeEditor" @source-consumed="sourceImage = null" />
   </div>
 </template>

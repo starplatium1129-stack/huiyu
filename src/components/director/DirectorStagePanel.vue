@@ -4,8 +4,8 @@
     <div class="canvas-heading">
       <div>
         <ArchiveIcon name="image" />
-        <strong>{{ shownPreview ? '采样预览' : generation.needsReview ? '任务待核对' : activeDrawing ? '铺纸起稿' : displayResultUrl ? '当前成片' : sceneTitle || '画布' }}</strong>
-        <span v-if="sceneTitle && !displayResultUrl && !shownPreview && !stageStatus">场景参考</span>
+        <strong>{{ shownPreview ? t('samplePreview') : generation.needsReview ? t('checkTask') : activeDrawing ? t('sketching') : displayResultUrl ? t('result') : sceneTitle || t('canvasShort') }}</strong>
+        <span v-if="sceneTitle && !displayResultUrl && !shownPreview && !stageStatus">{{ t('sceneReference') }}</span>
         <Transition name="stage-feedback">
           <p v-if="stageStatus" class="stage-generation-feedback" :data-stopping="stopping || undefined"
             :role="generationBusy ? undefined : 'status'" :aria-hidden="generationBusy || undefined">
@@ -14,13 +14,13 @@
           </p>
         </Transition>
       </div>
-      <button v-if="sceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" />更换场景</button>
+      <button v-if="sceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" />{{ t('changeScene') }}</button>
     </div>
     <Transition name="stage-beam">
       <BorderBeam v-if="showActivity && !showDraftingStage && texturesEnabled" class="canvas-generation-beam"
         :duration="8.8" :border-width="1.1" color-variant="dual" :glow="true" border-radius="var(--r-xl)" />
     </Transition>
-    <div ref="canvasViewport" class="stage-viewport" data-route-arrive tabindex="-1" role="group" aria-label="绘制画布">
+    <div ref="canvasViewport" class="stage-viewport" data-route-arrive tabindex="-1" role="group" :aria-label="t('canvas')">
     <!-- 图片显现只由新生成结果驱动，画布与工具保持静止。 -->
     <Transition name="stage-swap">
       <section
@@ -32,7 +32,7 @@
         'is-error': !activeDrawing && !generation.needsReview && (!!generationError || Boolean(displayResultUrl && failedResultUrl === displayResultUrl)),
         'is-paused': generationStopped,
       }"
-      aria-label="成片监看区"
+      :aria-label="t('resultMonitor')"
     >
       <CornerFrame v-if="!holdingDraftingPlaceholder" variant="editorial" />
       <div class="stage-message">
@@ -40,38 +40,38 @@
         <template v-if="!holdingDraftingPlaceholder">
         <DirectorSceneReference :size="canvasSize" />
         <div v-if="displayResultUrl && failedResultUrl === displayResultUrl" class="stage-idle" role="alert">
-          <div class="stage-placeholder-title">成片加载失败</div>
-          <div class="stage-placeholder-copy">生成结果已保留，可重新读取。</div>
-          <div class="stage-quick-actions"><button class="btn btn-primary" type="button" @click="retryResultImage">重新读取</button></div>
+          <div class="stage-placeholder-title">{{ t('resultLoadFailed') }}</div>
+          <div class="stage-placeholder-copy">{{ t('resultStillSaved') }}</div>
+          <div class="stage-quick-actions"><button class="btn btn-primary" type="button" @click="retryResultImage">{{ t('reloadResult') }}</button></div>
         </div>
         <div v-else-if="generation.needsReview" class="stage-idle" role="status">
-          <div class="stage-placeholder-title">{{ generation.resultRead === 'retry' ? '成片暂未显示' : '任务与结果待核对' }}</div>
+          <div class="stage-placeholder-title">{{ generation.resultRead === 'retry' ? t('resultNotShown') : t('verifyTaskAndResult') }}</div>
           <div class="stage-placeholder-copy">{{ generation.message }}</div>
           <div class="stage-quick-actions">
-            <button class="btn btn-primary" type="button" @click="generation.review">{{ generation.resultRead === 'retry' ? '重新读取成片' : '重新查询原请求' }}</button>
-            <button v-if="hasStashedResult" class="btn btn-ghost" type="button" @click="$emit('restoreStashed')">找回上一张成片</button>
+            <button class="btn btn-primary" type="button" @click="generation.review">{{ generation.resultRead === 'retry' ? t('retryResult') : t('recheckOriginal') }}</button>
+            <button v-if="hasStashedResult" class="btn btn-ghost" type="button" @click="$emit('restoreStashed')">{{ t('restorePrevious') }}</button>
           </div>
         </div>
         <div v-else-if="generationError" class="stage-idle" role="alert">
-          <div class="stage-placeholder-title">生成中断</div>
+          <div class="stage-placeholder-title">{{ t('interrupted') }}</div>
           <div class="stage-quick-actions">
-            <button class="btn btn-primary" type="button" @click="$emit('openRecovery')">查看恢复选项</button>
+            <button class="btn btn-primary" type="button" @click="$emit('openRecovery')">{{ t('recoveryOptions') }}</button>
             <!-- F2：本次失败不毁掉上一张未入册成片——它还在暂存里，一键找回 -->
             <button v-if="hasStashedResult" class="btn btn-ghost" type="button" @click="$emit('restoreStashed')">
-              找回上一张成片
+              {{ t('restorePrevious') }}
             </button>
           </div>
           <details class="stage-error-detail">
-            <summary>错误详情</summary>
+            <summary>{{ t('errorDetails') }}</summary>
             <p>{{ generationError }}</p>
           </details>
         </div>
         <div v-else-if="generationStopped" class="stage-idle">
-          <div class="stage-placeholder-title">已停止生成</div>
+          <div class="stage-placeholder-title">{{ t('stopped') }}</div>
           <div class="stage-quick-actions">
-            <button class="btn btn-primary" type="button" @click="$emit('generate')">重新生成</button>
+            <button class="btn btn-primary" type="button" @click="$emit('generate')">{{ t('regenerate') }}</button>
             <button v-if="hasStashedResult" class="btn btn-ghost" type="button" @click="$emit('restoreStashed')">
-              找回上一张成片
+              {{ t('restorePrevious') }}
             </button>
           </div>
         </div>
@@ -80,11 +80,11 @@
           <div class="stage-placeholder-title">{{ emptyStageTitle }}</div>
           <p class="stage-character-quote">「{{ emptyStageQuote }}」</p>
           <div class="stage-placeholder-copy">
-            选择场景或输入画面描述。
+            {{ t('chooseOrDescribe') }}
           </div>
           <div class="stage-quick-actions">
-            <button class="btn btn-primary studio-press-ripple" type="button" @click.capture="pressRipple" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" /><span class="studio-control-label">挑选场景</span></button>
-            <button class="btn btn-quiet" type="button" @click="$emit('editDescription')"><ArchiveIcon name="spark" /><span class="studio-control-label">写画面描述</span></button>
+            <button class="btn btn-primary studio-press-ripple" type="button" @click.capture="pressRipple" @click="$emit('exploreScenes')"><ArchiveIcon name="scene" /><span class="studio-control-label">{{ t('chooseScene') }}</span></button>
+            <button class="btn btn-quiet" type="button" @click="$emit('editDescription')"><ArchiveIcon name="spark" /><span class="studio-control-label">{{ t('writeDescription') }}</span></button>
           </div>
         </div>
         </template>
@@ -120,8 +120,8 @@
           v-if="inpaintCompareActive && inpaintOriginalUrl"
           :before-src="inpaintOriginalUrl"
           :after-src="displayResultUrl"
-          before-label="换装前原图"
-          after-label="换装后成片"
+          :before-label="t('beforeInpaint')"
+          :after-label="t('afterInpaint')"
         />
         <div v-else ref="artPlane" class="result-art-plane">
         <img
@@ -132,7 +132,7 @@
           :src="resolveRuntimeUrl(displayResultUrl)"
           :crossorigin="runtimeResourceCors()"
           decoding="async"
-          alt="当前生成的画面成片"
+          :alt="t('currentGeneratedImage')"
           @load="decodeResult"
           @error="onResultImageError"
           @animationend.self="resultArriving = false"
@@ -174,6 +174,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingText as t } from '@/i18n/drawing'
 import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { discardDesktopFiles, pendingInterrogateFile, takeDesktopFiles } from '@/composables/useDesktopFileDrop'
@@ -237,16 +238,16 @@ const activePopularChar = computed(() => {
     : null
 })
 const emptyStageTitle = computed(() => {
-  if (activePopularChar.value) return `${activePopularChar.value.displayName} · 画室留白`
-  if (pb.char === 'natsume') return '四季夏目 · 午后画桌'
-  if (pb.char === 'triad') return '双人同行 · 画境序章'
-  return '绫地宁宁 · 月下画桌'
+  if (activePopularChar.value) return t('emptyPopular', { name: activePopularChar.value.displayName })
+  if (pb.char === 'natsume') return t('emptyNatsume')
+  if (pb.char === 'triad') return t('emptyPair')
+  return t('emptyNene')
 })
 const emptyStageQuote = computed(() => {
-  if (activePopularChar.value) return `光影与构图都已备好，随时描绘${activePopularChar.value.displayName}的这一幕。`
-  if (pb.char === 'natsume') return '咖啡刚温好，慢慢挑一页想画的故事。'
-  if (pb.char === 'triad') return '两道目光交汇的瞬间，就是这一幕的开场。'
-  return '月影落进窗格前，先为这一幕留白吧。'
+  if (activePopularChar.value) return t('quotePopular', { name: activePopularChar.value.displayName })
+  if (pb.char === 'natsume') return t('quoteNatsume')
+  if (pb.char === 'triad') return t('quotePair')
+  return t('quoteNene')
 })
 
 const canvasViewport = ref<HTMLElement | null>(null)
@@ -398,8 +399,8 @@ watch(activeDrawing, active => {
     draftingSessionActive.value = true
   }
 }, { immediate: true, flush: 'sync' })
-const stageStatus = computed(() => props.generationBusy ? props.generation.message || (stopping.value ? '正在等待停止确认…' : '正在准备绘图…')
-  : showResultWait.value ? retryingResult.value ? '正在重新读取成片…' : '正在读取成片…' : '')
+const stageStatus = computed(() => props.generationBusy ? props.generation.message || (stopping.value ? t('waitStop') : t('preparingDrawing'))
+  : showResultWait.value ? retryingResult.value ? t('retryLoadingImage') : t('loadingImage') : '')
 const activityNeeded = computed(() => !stopping.value && !retryingResult.value && !props.generation.needsReview && (props.generationBusy || waitingForResult.value))
 const showDraftingStage = computed(() => !props.inpaintCompareActive && !stopping.value && !retryingResult.value && !coveringResult.value && !props.generation.needsReview
   && Boolean(shownPreview.value || activeDrawing.value || showResultWait.value || handingOverResult.value || (draftingSessionActive.value && waitingForResult.value)))

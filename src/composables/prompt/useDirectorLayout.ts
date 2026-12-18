@@ -1,3 +1,4 @@
+import { drawingText as t } from '@/i18n/drawing'
 import { isMossLayoutInput } from '@/utils/mossLayout'
 import type { useDrawingCanvas } from './useNativeDrawing'
 import {
@@ -121,11 +122,11 @@ export function useDrawingWorkspaceControls(params: {
   const canFillExample = computed(() => workspace.draftReady.value && engineOnline.value && !generationBusy.value
     && !workspace.preparedModelPending.value && !drawingHasContent.value)
   const firstDrawingHint = computed(() => {
-    if (!workspace.draftReady.value) return '正在恢复画室…'
-    if (workspace.preparedModelPending.value) return '请先确认从控制室选用的绘图模型。'
-    if (!engineOnline.value) return '绘图模型尚未就绪。可从上方状态重新检查，或返回绘图配置。'
+    if (!workspace.draftReady.value) return t('restoreStudio')
+    if (workspace.preparedModelPending.value) return t('confirmDrawingModel')
+    if (!engineOnline.value) return t('firstDrawingNotReady')
     if (drawingHasContent.value && generateBlockReason.value && !generationBusy.value) return generateBlockReason.value
-    return drawingHasContent.value ? '画面已准备好。确认描述后点击「生成图片」。' : '填入示例或写下画面描述，然后点击「生成图片」。'
+    return drawingHasContent.value ? t('firstDrawingReady') : t('firstDrawingExample')
   })
   async function fillExample(event: MouseEvent) {
     if (!canFillExample.value) return

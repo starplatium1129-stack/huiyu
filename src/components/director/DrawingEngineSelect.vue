@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawingText as t } from '@/i18n/drawing'
 import { computed, nextTick, ref } from 'vue'
 import { ToggleGroupItem, ToggleGroupRoot, type AcceptableValue } from 'reka-ui'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -18,11 +19,11 @@ const switching = ref(false)
 const field = ref<HTMLElement | null>(null)
 function focusSelection() { field.value?.querySelector<HTMLButtonElement>('[data-engine][aria-pressed="true"]')?.focus({ preventScroll: true }) }
 const options = computed(() => [
-  ...(props.modelValue === 'sd' ? [{ value: 'sd', label: 'SD', name: 'SD · 历史配方', disabled: true }] : []),
-  { value: 'anima', label: 'Anima', name: 'Anima · 动漫绘图', disabled: props.animaDisabled },
-  { value: 'krea2', label: 'Krea 2', name: 'Krea 2 · 自然语言绘图', disabled: props.kreaDisabled },
-  { value: 'moss', label: 'MOSS', name: 'MiaoMiao MOSS · 绘图' },
-  { value: 'qwen', label: 'Qwen', name: 'Qwen · 文生图' },
+  ...(props.modelValue === 'sd' ? [{ value: 'sd', label: 'SD', name: t('legacySd'), disabled: true }] : []),
+  { value: 'anima', label: 'Anima', name: t('animaLabel'), disabled: props.animaDisabled },
+  { value: 'krea2', label: 'Krea 2', name: t('kreaLabel'), disabled: props.kreaDisabled },
+  { value: 'moss', label: 'MOSS', name: t('mossLabel') },
+  { value: 'qwen', label: 'Qwen', name: t('qwenLabel') },
 ])
 async function select(value: AcceptableValue | AcceptableValue[]) {
   if (props.disabled || switching.value || navigation.importing.value || value === props.modelValue) return
@@ -37,7 +38,7 @@ async function select(value: AcceptableValue | AcceptableValue[]) {
       if (navigation.mode.value) await navigation.selectEngine(value)
     } else await navigation.selectEngine(value)
   } catch (cause) {
-    navigation.error.value = cause instanceof Error ? cause.message : '引擎尚未切换，请重试'
+    navigation.error.value = cause instanceof Error ? cause.message : t('engineSwitchPending')
   } finally {
     switching.value = false
     await nextTick()
@@ -48,7 +49,7 @@ async function select(value: AcceptableValue | AcceptableValue[]) {
 
 <template>
   <div ref="field" class="drawing-engine-field">
-    <span id="drawing-engine-label" class="drawing-engine-label">出图引擎</span>
+    <span id="drawing-engine-label" class="drawing-engine-label">{{ t('engineLabel') }}</span>
     <ToggleGroupRoot id="drawing-engine" type="single" :model-value="modelValue" orientation="horizontal" aria-labelledby="drawing-engine-label"
       class="drawing-engine-switch studio-segments studio-segments--compact" data-fluid-glass data-segment-keyboard="managed"
       :disabled="disabled || switching || navigation.importing.value" @update:model-value="select">

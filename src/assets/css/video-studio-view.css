@@ -201,7 +201,8 @@ html .video-studio .video-mode-card:focus-visible { box-shadow:var(--focus-shado
   .video-studio { width:min(100% - 24px,var(--page-max)); }
   .video-header { grid-template-columns:1fr; align-items:start; }
   .video-studio .video-mode-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .video-side-column,.video-advanced-grid { grid-template-columns:1fr; }
+  .video-side-column,.video-advanced-grid { grid-template-columns:minmax(0,1fr); }
+  .video-queue-empty { max-inline-size:100%; }
   .video-environment-actions { margin-inline-start:0; }
 }
 @media (pointer:coarse) {

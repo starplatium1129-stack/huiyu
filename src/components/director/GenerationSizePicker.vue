@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { drawingText as t } from '@/i18n/drawing'
+import { uiLocale } from '@/i18n/runtime'
 import { createReusableTemplate } from '@vueuse/core'
 import { computed, ref, useId, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -8,42 +10,43 @@ import { validCustomSize } from '@/composables/generation/animaSessionContract'
 import type { AnimaSizeLimits } from '@/types/anima'
 const props = defineProps<{ engine: string; size: string; animaSizes: string[]; busy: boolean; compact?: boolean; customSize?: AnimaSizeLimits }>()
 const emit = defineEmits<{ 'update:size': [value: string] }>()
-const sizeGroups: StudioSelectGroup[] = [
-  { label: '竖图 Portrait', options: [
+const sizeGroups = computed<StudioSelectGroup[]>(() => [
+  { label: t('portraitGroup'), options: [
     { value: '768x1344', label: '768×1344' },
     { value: '832x1216', label: '832×1216' },
     { value: '896x1344', label: '896×1344' },
-    { value: '1024x1344', label: '1024×1344 · WAI 推荐' },
+    { value: '1024x1344', label: t('waiRecommended') },
     { value: '1024x1536', label: '1024×1536' },
     { value: '1152x1536', label: '1152×1536' },
   ] },
-  { label: '方图 Square', options: [
+  { label: t('squareGroup'), options: [
     { value: '896x896', label: '896×896' },
     { value: '1024x1024', label: '1024×1024' },
     { value: '1280x1280', label: '1280×1280' },
   ] },
-  { label: '横图 Landscape', options: [
+  { label: t('landscapeGroup'), options: [
     { value: '1216x832', label: '1216×832' },
     { value: '1344x896', label: '1344×896' },
     { value: '1536x1024', label: '1536×1024' },
   ] },
-  { label: '16:9 官方 CG', options: [
+  { label: t('cgGroup'), options: [
     { value: '1344x768', label: '1344×768' },
   ] },
-]
-const mossSizeLabels: Record<string, string> = {
-  '768x1280': '标准竖幅',
-  '1280x768': '标准横幅',
-  '1280x1280': '标准方形',
-  '960x1536': '大尺寸竖幅',
-  '1536x960': '大尺寸横幅',
-  '1536x1536': '大尺寸方形',
+])
+const mossSizeLabels: Readonly<Partial<Record<string, Parameters<typeof t>[0]>>> = {
+  '768x1280': 'standardPortrait',
+  '1280x768': 'standardLandscape',
+  '1280x1280': 'standardSquare',
+  '960x1536': 'largePortrait',
+  '1536x960': 'largeLandscape',
+  '1536x1536': 'largeSquare',
 }
 const cards = computed(() => props.animaSizes.map(value => {
   const [width, height] = value.split('x').map(Number)
   const wide = props.engine === 'krea2' && width * 9 === height * 16
-  const shape = width === height ? '方形' : width < height ? '竖幅' : wide ? '16:9 宽屏' : '横幅'
-  return { value, label: props.engine === 'moss' ? mossSizeLabels[value] || shape : shape, ratio: width / height, wide }
+  const shape = width === height ? t('square') : width < height ? t('portrait') : wide ? t('widescreen') : t('landscape')
+  const mossLabel = props.engine === 'moss' ? mossSizeLabels[value] : undefined
+  return { value, label: mossLabel ? t(mossLabel) : shape, ratio: width / height, wide }
 }))
 const sizeOptions = computed(() => cards.value.map(({ value, label, wide }) => ({ value,
   label: props.engine === 'moss' || wide ? `${label} · ${value.replace('x', ' × ')}` : value.replace('x', ' × '),
@@ -82,36 +85,36 @@ function applyCustom() {
   <DefineCustomSizeForm>
     <form v-if="customSize" class="size-picker-form" novalidate @submit.prevent="applyCustom">
       <div class="size-picker-fields">
-        <label :for="fieldId + '-width'">宽度（px）
+        <label :for="fieldId + '-width'">{{ t('width') }}
           <input :id="fieldId + '-width'" v-model.number="customWidth" class="input" type="number" inputmode="numeric"
             :min="customSize.min" :max="customSize.max" :step="customSize.step" :aria-invalid="showError || undefined"
             :aria-describedby="fieldId + '-help'">
         </label>
-        <label :for="fieldId + '-height'">高度（px）
+        <label :for="fieldId + '-height'">{{ t('height') }}
           <input :id="fieldId + '-height'" v-model.number="customHeight" class="input" type="number" inputmode="numeric"
             :min="customSize.min" :max="customSize.max" :step="customSize.step" :aria-invalid="showError || undefined"
             :aria-describedby="fieldId + '-help'">
         </label>
       </div>
-      <p :id="fieldId + '-help'">每边 {{ customSize.min }}–{{ customSize.max }} px，为 {{ customSize.step }} 的倍数，总面积最多 {{ customSize.maxPixels.toLocaleString('zh-CN') }} 像素。</p>
-      <p v-if="showError" class="size-picker-error" role="alert">宽度或高度超出画幅范围，请调整后应用。</p>
-      <button type="submit" class="btn btn-primary" :disabled="busy">应用尺寸</button>
+      <p :id="fieldId + '-help'">{{ t('sizeLimits', { min: customSize.min, max: customSize.max, step: customSize.step, pixels: customSize.maxPixels.toLocaleString(uiLocale) }) }}</p>
+      <p v-if="showError" class="size-picker-error" role="alert">{{ t('sizeInvalid') }}</p>
+      <button type="submit" class="btn btn-primary" :disabled="busy">{{ t('applySize') }}</button>
     </form>
   </DefineCustomSizeForm>
-  <div class="generation-size-picker" :class="{ 'is-compact': compact }" role="group" aria-label="画幅比例">
+  <div class="generation-size-picker" :class="{ 'is-compact': compact }" role="group" :aria-label="t('aspectRatio')">
     <div class="size-picker-heading">
-      <strong>画幅</strong>
+      <strong>{{ t('sizeAspect') }}</strong>
       <div class="size-picker-heading-right">
         <span class="size-picker-current">{{ size.replace('x', ' × ') }}</span>
-        <StudioPopover v-if="customSize && !compact" label="自定义画幅" :open="customOpen" side="bottom" @update:open="openCustom">
+        <StudioPopover v-if="customSize && !compact" :label="t('customSize')" :open="customOpen" side="bottom" @update:open="openCustom">
           <template #trigger>
-            <button type="button" class="btn btn-quiet btn-sm size-picker-custom" aria-label="自定义画幅" :disabled="busy">自定义</button>
+            <button type="button" class="btn btn-quiet btn-sm size-picker-custom" :aria-label="t('customSize')" :disabled="busy">{{ t('custom') }}</button>
           </template>
           <CustomSizeForm />
         </StudioPopover>
       </div>
     </div>
-    <StudioSelect v-if="compact || engine === 'sd'" label="画幅比例" :model-value="size" :disabled="busy"
+    <StudioSelect v-if="compact || engine === 'sd'" :label="t('aspectRatio')" :model-value="size" :disabled="busy"
       :groups="engine === 'sd' ? sizeGroups : undefined" :options="engine === 'sd' ? undefined : sizeOptions" @update:model-value="change" />
     <div v-else class="size-picker-grid">
       <button v-for="card in cards" :key="card.value" type="button" class="size-ratio-chip" data-spring-button :aria-pressed="size === card.value" :disabled="busy" @click="change(card.value)">
@@ -123,9 +126,9 @@ function applyCustom() {
         <ArchiveIcon name="success" class="size-chip-check" />
       </button>
     </div>
-    <StudioPopover v-if="customSize && compact" label="自定义画幅" :open="customOpen" side="top" @update:open="openCustom">
+    <StudioPopover v-if="customSize && compact" :label="t('customSize')" :open="customOpen" side="top" @update:open="openCustom">
       <template #trigger>
-        <button type="button" class="btn btn-quiet size-picker-custom" aria-label="自定义画幅" :disabled="busy">自定义</button>
+        <button type="button" class="btn btn-quiet size-picker-custom" :aria-label="t('customSize')" :disabled="busy">{{ t('custom') }}</button>
       </template>
       <CustomSizeForm />
     </StudioPopover>
