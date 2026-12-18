@@ -12,6 +12,7 @@ pub(super) const EMOTIONS: &[&str] = &["neutral", "gentle", "happy", "shy", "ser
 static JAPANESE_REPLACEMENTS: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"绫地宁宁|綾地寧々|綾地寧寧|四季夏目|四季ナツメ|\.\.\.").unwrap());
 pub(super) struct Validated {
+    pub admission: huiyu_core::runtime_ports::VoiceAdmission,
     pub settings: Arc<Settings>,
     pub pinned: bool,
     pub voice: String,
@@ -51,7 +52,7 @@ pub(super) fn check_engine(input: &Value, settings: &Settings) -> Result<bool> {
     Ok(input.get("expectedEngineId").is_some() || input.get("expectedVoiceRevision").is_some())
 }
 
-pub(super) fn validate(input: &Value, settings: &Arc<Settings>) -> Result<Validated> {
+pub(super) fn validate(input: &Value, settings: &Arc<Settings>, admission: huiyu_core::runtime_ports::VoiceAdmission) -> Result<Validated> {
     let pinned = check_engine(input, settings)?;
     let voice = field(input, "voice", "");
     let language = field(input, "language", "ja").to_lowercase();
@@ -107,6 +108,7 @@ pub(super) fn validate(input: &Value, settings: &Arc<Settings>) -> Result<Valida
                 "speed": numeric(speed, 1.0, 0.25, 4.0, false),
             });
             return Ok(Validated {
+                admission,
                 settings: Arc::clone(settings),
                 pinned,
                 voice: voice.into(),
@@ -198,6 +200,7 @@ pub(super) fn validate(input: &Value, settings: &Arc<Settings>) -> Result<Valida
         payload["lora_weights_path"] = profile.lora_weights_path.clone().into();
     }
     Ok(Validated {
+        admission,
         settings: Arc::clone(settings),
         pinned,
         voice: voice.into(),

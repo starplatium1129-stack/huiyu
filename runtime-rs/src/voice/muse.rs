@@ -144,7 +144,7 @@ async fn prepare(State(state): State<AppState>, Json(input): Json<PrepareInput>)
             .unwrap_or_else(|| "nene".into()),
     };
     let deadline = started + service.speech.timeout_for(settings.engine, 200);
-    let value = payload::validate(&json!({"voice": voice, "text": "準備"}), &settings)?;
+    let value = payload::validate(&json!({"voice": voice, "text": "準備"}), &settings, state.voice_admission())?;
     service
         .speech
         .prepare(&value, deadline)
@@ -240,6 +240,7 @@ async fn synthesize(State(state): State<AppState>, Json(input): Json<Input>) -> 
         &json!({"text":input.text, "voice":voice, "language":"ja",
         "emotion":emotion, "referenceEmotion":reference, "consistency":consistency, "speed":input.speed}),
         &settings,
+        state.voice_admission(),
     )?;
     let (bytes, mime, cached) =
         service

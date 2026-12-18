@@ -3,7 +3,7 @@ mod comfy;
 use probe::hardware;
 mod http;
 mod inference;
-pub(crate) use inference::VoiceCoexistKind;
+pub(crate) use huiyu_core::runtime_ports::VoiceCoexistKind;
 mod inference_setup;
 mod llama;
 mod native_setup;
@@ -55,7 +55,7 @@ pub struct ControlService {
     inference_probe: tokio::sync::Mutex<()>,
     drawing_gpu: Option<crate::generation::native::DrawingGpu>,
     remote_drawing: Option<Arc<dyn huiyu_core::runtime_ports::RemoteDrawingHealth>>,
-    speculative: RwLock<Option<Arc<crate::speculative::SpeculativeCoordinator>>>,
+    speculative: Arc<crate::speculative::SpeculativeCoordinator>,
     saved: Arc<RwLock<Value>>,
     state: Mutex<ControlState>,
     operation_journal: Mutex<Result<operation_journal::Journal>>,
@@ -164,6 +164,7 @@ impl ControlService {
         chat: Arc<crate::chat::ChatService>,
         drawing_gpu: Option<crate::generation::native::DrawingGpu>,
         remote_drawing: Option<Arc<dyn huiyu_core::runtime_ports::RemoteDrawingHealth>>,
+        speculative: Arc<crate::speculative::SpeculativeCoordinator>,
     ) -> Arc<Self> {
         let saved: Value = std::fs::read(config.runtime_root.join("config.json"))
             .ok()
@@ -197,7 +198,7 @@ impl ControlService {
             inference_probe: tokio::sync::Mutex::new(()),
             drawing_gpu,
             remote_drawing,
-            speculative: RwLock::new(None),
+            speculative,
             chat,
             config,
             shutdown: shutdown.child_token(),
@@ -233,12 +234,14 @@ impl ControlService {
         // Restore only the explicitly managed Comfy intent. Opening the app does
         // not launch a model: the first generation wakes it, then watchdog owns it.
         service.state.lock().unwrap().managed[ServiceKind::Comfy as usize].desired = service.saved_comfy_intent();
-        let weak = Arc::downgrade(&service);
-        let cancel = service.shutdown.clone();
-        service.tasks.spawn(async move {loop {tokio::select! {_=cancel.cancelled()=>break,_=tokio::time::sleep(Duration::from_secs(5))=>{}}
+        service
+    }
+    pub(crate) fn start_watchdog(self: &Arc<Self>) {
+        let weak = Arc::downgrade(self);
+        let cancel = self.shutdown.clone();
+        self.tasks.spawn(async move {loop {tokio::select! {_=cancel.cancelled()=>break,_=tokio::time::sleep(Duration::from_secs(5))=>{}}
             let Some(service)=weak.upgrade() else {break};service.watchdog().await;
         }});
-        service
     }
     pub async fn close(&self) {
         self.shutdown.cancel();

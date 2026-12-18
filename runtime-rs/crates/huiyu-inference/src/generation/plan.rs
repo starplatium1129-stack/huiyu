@@ -83,6 +83,10 @@ impl Service {
         transport: LocalUpstream,
         shutdown: CancellationToken,
     ) -> Result<Self> {
+        Ok(Self::image_scope(config, transport, shutdown)?.finish(RuntimePorts::default()))
+    }
+
+    pub fn image_scope(config: Config, transport: LocalUpstream, shutdown: CancellationToken) -> Result<ScopeBuilder> {
         Self::with_scope(config, transport, shutdown, Scope::Images, None)
     }
     pub fn for_video(
@@ -91,13 +95,17 @@ impl Service {
         shutdown: CancellationToken,
         native: super::NativeBootstrap,
     ) -> Result<Self> {
-        Self::with_scope(
-            config,
-            transport,
-            shutdown,
-            Scope::Video,
-            Some(native),
-        )
+        Self::video_with_ports(config, transport, shutdown, native, RuntimePorts::default())
+    }
+
+    pub fn video_with_ports(
+        config: Config,
+        transport: LocalUpstream,
+        shutdown: CancellationToken,
+        native: super::NativeBootstrap,
+        ports: RuntimePorts,
+    ) -> Result<Self> {
+        Ok(Self::with_scope(config, transport, shutdown, Scope::Video, Some(native))?.finish(ports))
     }
     pub async fn prepare_comfy(
         &self,

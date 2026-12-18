@@ -154,7 +154,7 @@ impl ControlService {
         Ok(parsed)
     }
     pub(super) async fn service_action(
-        &self,
+        self: &Arc<Self>,
         kind: ServiceKind,
         start: bool,
         op: &Value,
@@ -176,7 +176,7 @@ impl ControlService {
         }
         if kind == ServiceKind::Voice && self.voice.native_selected() {
             if start {
-                self.voice.start_native().await?;
+                self.voice.start_native(Some(self.clone())).await?;
             } else {
                 self.voice.retire_native().await?;
             }
@@ -193,7 +193,7 @@ impl ControlService {
         // acknowledge a missing native worker as a successful start.
         if kind == ServiceKind::Voice && self.voice.voxcpm_selected() {
             if start {
-                self.voice.start_voxcpm().await?;
+                self.voice.start_voxcpm(Some(self.clone())).await?;
             } else {
                 self.voice.retire_native().await?;
             }

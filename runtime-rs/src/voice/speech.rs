@@ -118,7 +118,7 @@ pub(super) struct Speech {
     active: Mutex<Active>,
     cache: Arc<Mutex<AudioCache>>,
     speculative_store: Arc<Mutex<SpeculativeAudioStore>>,
-    speculative: std::sync::RwLock<Option<Arc<crate::speculative::SpeculativeCoordinator>>>,
+    speculative: Option<Arc<crate::speculative::SpeculativeCoordinator>>,
     probes: Arc<HealthProbes>,
     pub(super) native: Arc<super::native::Native>,
     pub(super) voxcpm: Arc<super::voxcpm::VoxCpm>,
@@ -129,6 +129,7 @@ impl Speech {
         transport: LocalUpstream,
         cancel: CancellationToken,
         probes: Arc<HealthProbes>,
+        speculative: Option<Arc<crate::speculative::SpeculativeCoordinator>>,
     ) -> Arc<Self> {
         let queue = Queue::new(settings.engine.id());
         let native = super::native::Native::new(&settings, cancel.child_token());
@@ -146,17 +147,14 @@ impl Speech {
             active: Mutex::new(Active::default()),
             cache: Arc::new(Mutex::new(AudioCache::default())),
             speculative_store: Arc::new(Mutex::new(SpeculativeAudioStore::default())),
-            speculative: std::sync::RwLock::new(None),
+            speculative,
             probes,
             native,
             voxcpm,
         })
     }
-    pub fn bind_speculative(&self, coordinator: &Arc<crate::speculative::SpeculativeCoordinator>) {
-        *self.speculative.write().unwrap() = Some(coordinator.clone());
-    }
     pub(super) fn speculative_coordinator(&self) -> Option<Arc<crate::speculative::SpeculativeCoordinator>> {
-        self.speculative.read().unwrap().clone()
+        self.speculative.clone()
     }
     pub fn cancel_speculative(&self, session_id: Option<&str>) {
         let mut cancelled_flight = false;
@@ -184,6 +182,7 @@ impl Speech {
         self: &Arc<Self>,
         req: SpeculativeVoiceRequest,
         stream_cancel: CancellationToken,
+        admission: huiyu_core::runtime_ports::VoiceAdmission,
     ) {
         let coordinator = self.speculative_coordinator();
         if self.cancel.is_cancelled() || stream_cancel.is_cancelled() {
@@ -210,7 +209,7 @@ impl Speech {
             "consistency": req.consistency,
             "speed": req.speed,
         });
-        let Ok(value) = super::payload::validate(&input, &settings) else {
+        let Ok(value) = super::payload::validate(&input, &settings, admission) else {
             if let Some(coord) = coordinator.as_ref() {
                 coord.record_skip(crate::speculative::SpeculativeLane::Voice, "invalid_payload");
             }

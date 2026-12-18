@@ -122,20 +122,11 @@ pub(super) fn voice_host_headroom(host: Option<HostMemorySnapshot>) -> bool {
     })
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum VoiceCoexistKind {
-    /// Local GPT-SoVITS (~1.5-2.5 GiB FP16 VRAM).
-    GptSoVits,
-    /// Native quantized VoxCPM2 (Q4_A32 + I8_ROW, <= 2.5 GiB VRAM; coexists on 16 GB cards).
-    VoxCpm2Compact,
-    /// Unquantized BF16 / Python VoxCPM2 (~4.8-5.1 GiB VRAM; requires 24 GB+ cards).
-    VoxCpm2,
-}
+use huiyu_core::runtime_ports::VoiceCoexistKind;
 
-impl VoiceCoexistKind {
-    fn budget(self) -> VoiceCoexistBudget {
-        match self {
-            Self::GptSoVits => VoiceCoexistBudget {
+fn budget(kind: VoiceCoexistKind) -> VoiceCoexistBudget {
+        match kind {
+            VoiceCoexistKind::GptSoVits => VoiceCoexistBudget {
                 min_total_vram: GPT_SOVITS_COEXIST_TOTAL_VRAM_BYTES,
                 min_free_vram: GPT_SOVITS_COEXIST_FREE_VRAM_BYTES,
                 min_total_phys: GPT_SOVITS_COEXIST_TOTAL_PHYS_BYTES,
@@ -144,7 +135,7 @@ impl VoiceCoexistKind {
                 min_launch_commit: GPT_SOVITS_COEXIST_LAUNCH_COMMIT_BYTES,
                 min_keep_commit: GPT_SOVITS_COEXIST_KEEP_COMMIT_BYTES,
             },
-            Self::VoxCpm2Compact => VoiceCoexistBudget {
+            VoiceCoexistKind::VoxCpm2Compact => VoiceCoexistBudget {
                 min_total_vram: VOXCPM_COMPACT_COEXIST_TOTAL_VRAM_BYTES,
                 min_free_vram: VOXCPM_COMPACT_COEXIST_FREE_VRAM_BYTES,
                 min_total_phys: VOXCPM_COMPACT_COEXIST_TOTAL_PHYS_BYTES,
@@ -153,7 +144,7 @@ impl VoiceCoexistKind {
                 min_launch_commit: VOXCPM_COMPACT_COEXIST_LAUNCH_COMMIT_BYTES,
                 min_keep_commit: VOXCPM_COMPACT_COEXIST_KEEP_COMMIT_BYTES,
             },
-            Self::VoxCpm2 => VoiceCoexistBudget {
+            VoiceCoexistKind::VoxCpm2 => VoiceCoexistBudget {
                 min_total_vram: VOXCPM_COEXIST_TOTAL_VRAM_BYTES,
                 min_free_vram: VOXCPM_COEXIST_FREE_VRAM_BYTES,
                 min_total_phys: VOXCPM_COEXIST_TOTAL_PHYS_BYTES,
@@ -163,11 +154,10 @@ impl VoiceCoexistKind {
                 min_keep_commit: VOXCPM_COEXIST_KEEP_COMMIT_BYTES,
             },
         }
-    }
 }
 
 fn voice_coexist_total_ok(kind: VoiceCoexistKind, total_vram: Option<u64>) -> bool {
-    total_vram.is_some_and(|total| total >= kind.budget().min_total_vram)
+    total_vram.is_some_and(|total| total >= budget(kind).min_total_vram)
 }
 
 fn voice_coexist_host_ok(
@@ -175,7 +165,7 @@ fn voice_coexist_host_ok(
     host: Option<HostMemorySnapshot>,
     worker_ready: bool,
 ) -> bool {
-    let budget = kind.budget();
+    let budget = budget(kind);
     let min_phys = if worker_ready {
         budget.min_keep_phys
     } else {
@@ -198,7 +188,7 @@ fn voice_coexist_launch_ok(
     snapshot: InferenceMemorySnapshot,
     worker_ready: bool,
 ) -> bool {
-    let budget = kind.budget();
+    let budget = budget(kind);
     if !voice_coexist_total_ok(kind, snapshot.total_vram) {
         return false;
     }
@@ -221,17 +211,8 @@ pub(super) fn routes() -> Router<crate::AppState> {
 }
 
 impl ControlService {
-    pub(crate) fn bind_speculative(
-        &self,
-        coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
-    ) {
-        *self.speculative.write().unwrap() = Some(coordinator.clone());
-    }
-
     fn invalidate_speculative_vram(&self, reason: &'static str) {
-        if let Some(coord) = self.speculative.read().unwrap().as_ref() {
-            coord.invalidate_vram_pressure(reason);
-        }
+        self.speculative.invalidate_vram_pressure(reason);
     }
 
     pub(crate) async fn native_chat_handoff(
@@ -293,7 +274,7 @@ impl ControlService {
     }
 
     pub(crate) async fn native_voice_handoff(
-        self: &Arc<Self>,
+        &self,
         kind: VoiceCoexistKind,
         worker_ready: bool,
     ) -> Result<(
@@ -836,5 +817,19 @@ mod tailscale {
             return None;
         }
         serde_json::from_slice(&output.stdout).ok()
+    }
+}
+
+impl huiyu_core::runtime_ports::VoiceGpuControl for ControlService {
+    fn native_voice_handoff(&self, kind: VoiceCoexistKind, ready: bool)
+        -> futures_util::future::BoxFuture<'_, Result<huiyu_core::runtime_ports::VoiceLease>>
+    {
+        Box::pin(ControlService::native_voice_handoff(self, kind, ready))
+    }
+
+    fn can_prewarm_voice(&self, kind: VoiceCoexistKind, ready: bool)
+        -> futures_util::future::BoxFuture<'_, bool>
+    {
+        Box::pin(ControlService::can_prewarm_voice(self, kind, ready))
     }
 }

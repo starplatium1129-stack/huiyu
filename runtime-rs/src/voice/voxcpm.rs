@@ -5,7 +5,8 @@ use super::{
     queue::Permit,
     voxcpm_native::VoxCpmNative,
 };
-use crate::{control::{ControlService, VoiceCoexistKind}, error::Result};
+use crate::error::Result;
+use huiyu_core::runtime_ports::VoiceCoexistKind;
 use std::sync::Arc;
 use tokio::time::Instant as Deadline;
 use tokio_util::sync::CancellationToken;
@@ -23,10 +24,6 @@ impl VoxCpm {
 
     pub fn update_paths(&self, settings: &Settings) {
         self.native.update_paths(settings);
-    }
-
-    pub fn bind_control(&self, control: &Arc<ControlService>) {
-        self.native.bind_control(control);
     }
 
     pub fn native_available(&self) -> bool {

@@ -14,15 +14,7 @@ pub struct DrawingGpu {
 
 impl Service {
     pub fn drawing_gpu(&self) -> DrawingGpu {
-        DrawingGpu {
-            engine: self.inner.native.clone(),
-            native_selected: self.native_enabled()
-                || self.inner.native_settings.video_engine() == "native",
-            admission: self.inner.admission.clone(),
-            closed: self.inner.closed.clone(),
-            cancel: self.inner.cancel.clone(),
-            tasks: self.inner.tasks.clone(),
-        }
+        DrawingGpu::from_scope(&self.inner)
     }
 
     pub async fn native_chat_handoff(&self) -> Result<Option<OwnedSemaphorePermit>> {
@@ -31,6 +23,18 @@ impl Service {
 }
 
 impl DrawingGpu {
+    pub(in crate::generation) fn from_scope(scope: &Inner) -> Self {
+        Self {
+            engine: scope.native.clone(),
+            native_selected: scope.native_settings.engine == "native"
+                || scope.native_settings.video_engine() == "native",
+            admission: scope.admission.clone(),
+            closed: scope.closed.clone(),
+            cancel: scope.cancel.clone(),
+            tasks: scope.tasks.clone(),
+        }
+    }
+
     pub fn owns_gpu(&self) -> bool {
         self.engine.owns_gpu()
     }

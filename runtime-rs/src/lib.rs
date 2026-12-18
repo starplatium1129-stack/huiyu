@@ -81,6 +81,10 @@ pub(crate) struct AppState {
     pub control: Option<Arc<control::ControlService>>,
 }
 impl AppState {
+    pub(crate) fn voice_admission(&self) -> huiyu_core::runtime_ports::VoiceAdmission {
+        self.control.as_ref().map(|control| control.clone() as Arc<dyn huiyu_core::runtime_ports::VoiceGpuControl>)
+    }
+
     pub fn new(
         config: Arc<config::Config>,
         host: Arc<host::HostAuthority>,
@@ -114,30 +118,6 @@ impl AppState {
 }
 
 pub(crate) fn router(state: AppState) -> Router {
-    if let Some(service) = &state.voice {
-        service.bind_speculative(&state.speculative);
-    }
-    if let Some(service) = &state.generation {
-        service.bind_speculative(&state.speculative);
-    }
-    if let Some(service) = &state.images {
-        service.bind_speculative(&state.speculative);
-    }
-    if let Some(control) = &state.control {
-        control.bind_speculative(&state.speculative);
-        if let Some(service) = &state.voice {
-            service.bind_control(control);
-        }
-        if let Some(service) = &state.generation {
-            service.bind_control(control);
-        }
-        if let Some(service) = &state.images {
-            service.bind_control(control);
-        }
-        if let Some(service) = &state.video {
-            service.bind_control(control);
-        }
-    }
     let mut router = Router::new()
         .route("/api/health", get(health))
         .merge(host::router())

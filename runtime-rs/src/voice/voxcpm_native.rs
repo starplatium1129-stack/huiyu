@@ -8,10 +8,10 @@ use super::{
     queue::{Permit, cancelled, speech_timeout},
 };
 use crate::{
-    control::{ControlService, VoiceCoexistKind},
     error::{ApiError, Result},
     processes::{OwnedProcess, Processes},
 };
+use huiyu_core::runtime_ports::VoiceCoexistKind;
 use axum::body::Bytes;
 use serde_json::{Value, json};
 use std::{
@@ -20,7 +20,7 @@ use std::{
     path::{Path, PathBuf},
     process::Stdio,
     sync::{
-        Arc, Mutex as SyncMutex, RwLock, Weak,
+        Arc, Mutex as SyncMutex, RwLock,
         atomic::{AtomicBool, Ordering},
     },
     time::Duration,
@@ -182,7 +182,6 @@ pub(crate) fn lora_files_present(raw: &str) -> (bool, bool) {
 pub(super) struct VoxCpmNative {
     paths: RwLock<NativeVoxPaths>,
     worker: Arc<tokio::sync::Mutex<Option<Worker>>>,
-    control: RwLock<Weak<ControlService>>,
     processes: Arc<Processes>,
     tasks: TaskTracker,
     cancel: CancellationToken,
@@ -197,7 +196,6 @@ impl VoxCpmNative {
         Arc::new(Self {
             paths: RwLock::new(NativeVoxPaths::from(settings)),
             worker: Arc::new(tokio::sync::Mutex::new(None)),
-            control: RwLock::new(Weak::new()),
             processes: Arc::default(),
             tasks: TaskTracker::new(),
             cancel,
@@ -210,10 +208,6 @@ impl VoxCpmNative {
 
     pub fn update_paths(&self, settings: &Settings) {
         *self.paths.write().unwrap() = NativeVoxPaths::from(settings);
-    }
-
-    pub fn bind_control(&self, control: &Arc<ControlService>) {
-        *self.control.write().unwrap() = Arc::downgrade(control);
     }
 
     pub fn available(&self) -> bool {
@@ -393,7 +387,7 @@ impl VoxCpmNative {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        let control = self.control.read().unwrap().upgrade();
+        let control = value.admission.as_ref();
         let coexist_kind = self.coexist_kind();
         let (drawing, comfy) = match control {
             Some(control) => {
@@ -495,7 +489,7 @@ impl VoxCpmNative {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        let control = self.control.read().unwrap().upgrade();
+        let control = value.admission.as_ref();
         let coexist_kind = self.coexist_kind();
         let (drawing, comfy) = match control {
             Some(control) => {
@@ -695,9 +689,9 @@ impl VoxCpmNative {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        let control = self.control.read().unwrap().upgrade();
+        let control = value.admission.as_ref();
         let coexist_kind = self.coexist_kind();
-        if let Some(control) = control.as_ref() {
+        if let Some(control) = control {
             if !control.can_prewarm_voice(coexist_kind, self.ready()).await {
                 return Ok(None);
             }

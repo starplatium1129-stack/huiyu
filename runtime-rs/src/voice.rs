@@ -19,6 +19,7 @@ use crate::{
     upstream::{HealthProbes, LocalUpstream},
 };
 use config::Settings;
+use huiyu_core::runtime_ports::VoiceAdmission;
 use serde_json::{Value, json};
 use std::{sync::Arc, time::Duration};
 use tokio::time::Instant as Deadline;
@@ -46,10 +47,10 @@ pub(crate) struct ChannelSpeech<'a> {
 pub(crate) use huiyu_chat::chat::is_kana;
 
 impl VoiceService {
-    pub fn new(config: &Config, shutdown: CancellationToken) -> Self {
-        Self::with_settings(Settings::load(config), shutdown)
+    pub fn new(config: &Config, shutdown: CancellationToken, speculative: Arc<huiyu_core::speculative::SpeculativeCoordinator>) -> Self {
+        Self::with_settings(Settings::load(config), shutdown, speculative)
     }
-    fn with_settings(settings: Settings, shutdown: CancellationToken) -> Self {
+    fn with_settings(settings: Settings, shutdown: CancellationToken, speculative: Arc<huiyu_core::speculative::SpeculativeCoordinator>) -> Self {
         let settings = Arc::new(settings);
         let transport = LocalUpstream::new();
         let probes = HealthProbes::new(transport.clone(), shutdown.clone());
@@ -58,6 +59,7 @@ impl VoiceService {
             transport,
             shutdown.clone(),
             probes.clone(),
+            Some(speculative),
         );
         Self {
             speech,
@@ -78,16 +80,6 @@ impl VoiceService {
         self.speech.native.close().await;
         self.speech.voxcpm.close().await;
         self.probes.close().await;
-    }
-    pub(crate) fn bind_control(&self, control: &Arc<crate::control::ControlService>) {
-        self.speech.native.bind_control(control);
-        self.speech.voxcpm.bind_control(control);
-    }
-    pub(crate) fn bind_speculative(
-        &self,
-        coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
-    ) {
-        self.speech.bind_speculative(coordinator);
     }
     pub(crate) fn speculative_native_available(&self) -> bool {
         match self.speech.current_settings().engine {
@@ -175,6 +167,7 @@ impl VoiceService {
         let validated = payload::validate(
             &json!({"voice":"nene","language":"zh","text":text}),
             &settings,
+            None, // This diagnostic only tests the cloud TTS provider.
         )?;
         let deadline = Deadline::now() + Duration::from_secs(25);
         self.speech
@@ -223,7 +216,7 @@ impl VoiceService {
         }
         Ok(())
     }
-    pub(crate) async fn start_voxcpm(&self) -> Result<()> {
+    pub(crate) async fn start_voxcpm(&self, admission: VoiceAdmission) -> Result<()> {
         let settings = self.speech.current_settings();
         let voice = settings
             .voice_ids()
@@ -241,12 +234,12 @@ impl VoiceService {
                     "请先为角色配置 VoxCPM2 LoRA 权重与参考音频",
                 )
             })?;
-        let value = payload::validate(&json!({"voice":voice,"text":"準備"}), &settings)?;
+        let value = payload::validate(&json!({"voice":voice,"text":"準備"}), &settings, admission)?;
         self.speech
             .prepare(&value, Deadline::now() + VOXCPM_COLD_TIMEOUT)
             .await
     }
-    pub(crate) async fn start_native(&self) -> Result<()> {
+    pub(crate) async fn start_native(&self, admission: VoiceAdmission) -> Result<()> {
         let settings = self.speech.current_settings();
         let voice = settings
             .voice_ids()
@@ -259,7 +252,7 @@ impl VoiceService {
                 })
             })
             .ok_or_else(|| ApiError::new(409, "VOICE_UNCONFIGURED", "请先配置角色声线"))?;
-        let value = payload::validate(&json!({"voice":voice,"text":"準備"}), &settings)?;
+        let value = payload::validate(&json!({"voice":voice,"text":"準備"}), &settings, admission)?;
         self.speech
             .prepare(&value, Deadline::now() + Duration::from_secs(200))
             .await
@@ -359,6 +352,7 @@ impl VoiceService {
                     "speed": options.speed,
                 }),
                 &settings,
+                state.voice_admission(),
             )?;
             let speech_started = Deadline::now();
             let (bytes, mime, cached) = self.speech.buffered(value, deadline).await?;
@@ -385,17 +379,26 @@ impl VoiceService {
     }
 }
 
-impl VoiceSink for VoiceService {
+struct RequestVoiceSink {
+    voice: Arc<VoiceService>,
+    admission: VoiceAdmission,
+}
+impl VoiceService {
+    pub(crate) fn request_sink(self: &Arc<Self>, admission: VoiceAdmission) -> Arc<dyn VoiceSink> {
+        Arc::new(RequestVoiceSink { voice: self.clone(), admission })
+    }
+}
+impl VoiceSink for RequestVoiceSink {
     fn try_speculate_first_sentence(
         &self,
         req: SpeculativeVoiceRequest,
         stream_cancel: CancellationToken,
     ) {
-        self.speech
-            .try_speculate_first_sentence(req, stream_cancel);
+        self.voice.speech
+            .try_speculate_first_sentence(req, stream_cancel, self.admission.clone());
     }
 
     fn cancel_speculative(&self, session_id: Option<&str>) {
-        VoiceService::cancel_speculative(self, session_id);
+        self.voice.cancel_speculative(session_id);
     }
 }

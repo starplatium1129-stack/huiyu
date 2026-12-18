@@ -4,17 +4,17 @@ use super::{
     queue::{Permit, cancelled, speech_timeout},
 };
 use crate::{
-    control::{ControlService, VoiceCoexistKind},
     error::{ApiError, Result},
     processes::{OwnedProcess, Processes},
 };
+use huiyu_core::runtime_ports::VoiceCoexistKind;
 use axum::body::Bytes;
 use serde_json::{Value, json};
 use std::{
     path::PathBuf,
     process::Stdio,
     sync::{
-        Arc, Mutex as SyncMutex, RwLock, Weak,
+        Arc, Mutex as SyncMutex, RwLock,
         atomic::{AtomicBool, Ordering},
     },
     time::Duration,
@@ -191,7 +191,6 @@ pub(super) struct NativePcmStream {
 pub(super) struct Native {
     paths: RwLock<NativePaths>,
     worker: Arc<tokio::sync::Mutex<Option<Worker>>>,
-    control: RwLock<Weak<ControlService>>,
     processes: Arc<Processes>,
     tasks: TaskTracker,
     cancel: CancellationToken,
@@ -204,7 +203,6 @@ impl Native {
         Arc::new(Self {
             paths: RwLock::new(NativePaths::from(settings)),
             worker: Arc::new(tokio::sync::Mutex::new(None)),
-            control: RwLock::new(Weak::new()),
             processes: Arc::default(),
             tasks: TaskTracker::new(),
             cancel,
@@ -216,10 +214,6 @@ impl Native {
 
     pub fn update_paths(&self, settings: &Settings) {
         *self.paths.write().unwrap() = NativePaths::from(settings);
-    }
-
-    pub fn bind_control(&self, control: &Arc<ControlService>) {
-        *self.control.write().unwrap() = Arc::downgrade(control);
     }
 
     pub fn zero_python_available(&self) -> bool {
@@ -493,11 +487,7 @@ impl Native {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        let control = self
-            .control
-            .read()
-            .unwrap()
-            .upgrade()
+        let control = value.admission.as_ref()
             .ok_or_else(unavailable)?;
         let (drawing, comfy) = control
             .native_voice_handoff(VoiceCoexistKind::GptSoVits, self.ready())
@@ -615,11 +605,7 @@ impl Native {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        let control = self
-            .control
-            .read()
-            .unwrap()
-            .upgrade()
+        let control = value.admission.as_ref()
             .ok_or_else(unavailable)?;
         let (drawing, comfy) = control
             .native_voice_handoff(VoiceCoexistKind::GptSoVits, self.ready())
@@ -826,8 +812,8 @@ impl Native {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
-        let control = self.control.read().unwrap().upgrade();
-        if let Some(control) = control.as_ref() {
+        let control = value.admission.as_ref();
+        if let Some(control) = control {
             if !control
                 .can_prewarm_voice(VoiceCoexistKind::GptSoVits, self.ready())
                 .await

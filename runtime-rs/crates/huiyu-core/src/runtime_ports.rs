@@ -6,3 +6,48 @@ use futures_util::future::BoxFuture;
 pub trait RemoteDrawingHealth: Send + Sync {
     fn online(&self) -> BoxFuture<'_, crate::error::Result<bool>>;
 }
+
+use crate::error::Result;
+use std::sync::Arc;
+use tokio::sync::{OwnedMutexGuard, OwnedSemaphorePermit};
+use tokio_util::sync::CancellationToken;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum VoiceCoexistKind {
+    /// Local GPT-SoVITS (~1.5-2.5 GiB FP16 VRAM).
+    GptSoVits,
+    /// Native quantized VoxCPM2 (Q4_A32 + I8_ROW, <= 2.5 GiB VRAM; coexists on 16 GB cards).
+    VoxCpm2Compact,
+    /// Unquantized BF16 / Python VoxCPM2 (~4.8-5.1 GiB VRAM; requires 24 GB+ cards).
+    VoxCpm2,
+}
+
+/// An admission authority passed with one trusted synthesis request (never a
+/// field in its wire payload). Workers do not retain their owner's service.
+pub type VoiceAdmission = Option<Arc<dyn VoiceGpuControl>>;
+pub type VoiceLease = (Option<OwnedSemaphorePermit>, OwnedMutexGuard<()>);
+
+pub trait VoiceGpuControl: Send + Sync {
+    fn native_voice_handoff(
+        &self,
+        kind: VoiceCoexistKind,
+        ready: bool,
+    ) -> BoxFuture<'_, Result<VoiceLease>>;
+    fn can_prewarm_voice(&self, kind: VoiceCoexistKind, ready: bool) -> BoxFuture<'_, bool>;
+}
+
+pub trait InferenceControl: Send + Sync {
+    fn comfy_start_available(&self) -> bool;
+    fn ensure_comfy(
+        self: Arc<Self>,
+        cancel: &CancellationToken,
+    ) -> futures_util::future::BoxFuture<'_, Result<()>>;
+    fn retire_voice_for_drawing_oom(&self) -> futures_util::future::BoxFuture<'_, Result<()>>;
+    fn managed_gpu_idle_for_prewarm(&self) -> futures_util::future::BoxFuture<'_, bool>;
+    fn ensure_native_drawing<'a>(
+        &'a self,
+        cancel: &'a CancellationToken,
+        native_only: bool,
+        allow_voice_coexist: bool,
+    ) -> futures_util::future::BoxFuture<'a, Result<bool>>;
+}
