@@ -10,7 +10,7 @@ const IDLE: Duration = Duration::from_secs(300);
 const SD_TENSOR_U8: i32 = 1;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub(super) struct Key {
+pub struct Key {
     pub runtime_dir: PathBuf,
     pub backend: String,
     pub model: PathBuf,
@@ -48,9 +48,9 @@ fn tensor_size(kind: i32, shape: &[i64], bytes: usize, width: u32, height: u32) 
 #[cfg(windows)]
 mod windows {
     use super::*;
-    use super::super::super::protocol_error;
-    use super::super::leases::FileLease;
-    use crate::error::{ApiError, Result};
+    use crate::protocol_error;
+    use huiyu_runtime_distribution::sd_cpp_files::FileLease;
+    use huiyu_core::error::{ApiError, Result};
     use image::RgbImage;
     use libloading::os::windows::{
         LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR, LOAD_LIBRARY_SEARCH_SYSTEM32, Library,
@@ -182,13 +182,13 @@ mod windows {
             .iter()
             .filter(|lease| {
                 lease
-                    .path
+                    .path()
                     .extension()
                     .is_some_and(|ext| ext.eq_ignore_ascii_case("dll"))
             })
             .all(|lease| {
                 let name: Vec<_> = lease
-                    .path
+                    .path()
                     .file_name()
                     .unwrap()
                     .encode_wide()
@@ -209,7 +209,7 @@ mod windows {
                         && PathBuf::from(std::ffi::OsString::from_wide(&filename[..length]))
                             .canonicalize()
                             .ok()
-                            .zip(lease.path.canonicalize().ok())
+                            .zip(lease.path().canonicalize().ok())
                             .is_some_and(|(loaded, expected)| loaded == expected)
                 }
             })
@@ -238,7 +238,7 @@ mod windows {
             let path = dir.join(name);
             if !leases
                 .iter()
-                .any(|lease| lease.path.file_name() == path.file_name())
+                .any(|lease| lease.path().file_name() == path.file_name())
             {
                 return None;
             }
@@ -303,11 +303,11 @@ mod windows {
     static RESIDENT: Mutex<Option<Resident<Model>>> = Mutex::new(None);
     static LIBRARIES: LazyLock<Mutex<HashMap<PathBuf, Arc<Dll>>>> = LazyLock::new(Mutex::default);
 
-    pub(in super::super::super) fn evict_resident() {
+    pub fn evict_resident() {
         *RESIDENT.lock().unwrap_or_else(|error| error.into_inner()) = None;
     }
 
-    pub(in super::super::super) fn active_or_resident() -> bool {
+    pub fn active_or_resident() -> bool {
         RESIDENT.try_lock().map_or(true, |slot| slot.is_some())
     }
 
@@ -332,7 +332,7 @@ mod windows {
         });
     }
 
-    pub(in super::super) enum Run {
+    pub enum Run {
         FfiFallback,
         Completed {
             image: RgbImage,
@@ -491,7 +491,7 @@ mod windows {
     }
 
     /// Call from a blocking worker with leases from the managed sd.cpp runtime.
-    pub(in super::super) fn run(
+    pub fn run(
         mut key: Key,
         input: &RgbImage,
         runtime_leases: &mut Vec<FileLease>,
@@ -499,15 +499,27 @@ mod windows {
         cancel: &CancellationToken,
     ) -> Result<Run> {
         let mut slot = RESIDENT.lock().unwrap_or_else(|error| error.into_inner());
-        crate::onnx_runtime::stopped(cancel)?;
+        huiyu_runtime_distribution::verified_file::stopped(cancel)?;
         let path = key.runtime_dir.join("stable-diffusion.dll");
-        if !runtime_leases.iter().all(FileLease::valid) || !model_lease.valid() {
+        let same_path = |a: &Path, b: &Path| {
+            a == b || a.canonicalize().ok().zip(b.canonicalize().ok()).is_some_and(|(a, b)| a == b)
+        };
+        if !runtime_leases.iter().all(FileLease::valid) || !model_lease.valid()
+            || !same_path(&key.model, model_lease.path())
+            || !runtime_leases.iter().all(|lease| {
+                lease.path().parent().is_some_and(|dir| same_path(dir, &key.runtime_dir))
+            })
+        {
             *slot = None;
             return Err(ApiError::new(
                 503,
                 "MODEL_INVALID",
                 "ESRGAN files changed during verification",
             ));
+        }
+        if !runtime_leases.iter().any(|lease| same_path(lease.path(), &path)) {
+            *slot = None;
+            return Ok(Run::FfiFallback);
         }
         let mut libraries = LIBRARIES.lock().unwrap_or_else(|error| error.into_inner());
         let dll = if let Some(dll) = libraries.get(&path) {
@@ -544,7 +556,7 @@ mod windows {
             }
         }
         loop {
-            crate::onnx_runtime::stopped(cancel)?;
+            huiyu_runtime_distribution::verified_file::stopped(cancel)?;
             evict_if_stale(&mut slot, Some(&key), Instant::now());
             let cache_hit = slot.is_some();
             let value = (|| {
@@ -568,7 +580,7 @@ mod windows {
             })();
             match value {
                 Ok(image) => {
-                    crate::onnx_runtime::stopped(cancel)?;
+                    huiyu_runtime_distribution::verified_file::stopped(cancel)?;
                     return Ok(Run::Completed {
                         image,
                         cache_hit,
@@ -622,8 +634,9 @@ mod windows {
     #[tokio::test]
     #[ignore = "requires pinned CUDA/Vulkan runtime and Remacri under AICS_M5_ESRGAN_MODELS"]
     async fn real_esrgan_reuses_weights_and_releases_the_resident_model() {
-        use super::super::super::{adapters, resources};
-        use super::super::leases::{acquire_hashed_lease, verify_runtime_dir};
+        use huiyu_media::resources;
+        use huiyu_runtime_distribution::sd_cpp_runtime as adapters;
+        use huiyu_runtime_distribution::{sd_cpp_files::acquire_hashed_lease, sd_cpp_runtime::verify_runtime_dir};
         use image::Rgb;
 
         let root = PathBuf::from(std::env::var_os("AICS_M5_ESRGAN_MODELS").unwrap());
@@ -678,9 +691,9 @@ mod windows {
 }
 
 #[cfg(windows)]
-pub(super) use windows::{Run, run};
+pub use windows::{Run, run};
 #[cfg(windows)]
-pub(super) use windows::{active_or_resident, evict_resident};
+pub use windows::{active_or_resident, evict_resident};
 
 #[cfg(test)]
 mod tests {

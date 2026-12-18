@@ -27,6 +27,11 @@
 | 视觉辅助与后处理（PixAI / MangaLine / CLIPSeg / 漫画网点 / RCAS / UltraSharp / Remacri） | Rust + ONNX Runtime / `wgpu` / DirectML / `sd.cpp` ESRGAN | 已去 Python 化 |
 | 兼容保留功能 | `HUIYU-Python-<版本>.zip` 可选扩展 | Krea 2、Qwen 2.1 BF16、Anima `regions` / `sketchControl`、Wan 5B / LongCat / MuseTalk、工作室导出等按需加载 |
 
+### 配置、分发和执行的边界
+
+- `huiyu-runtime-distribution` 负责固定版本清单、安装/升级、校验收据和回滚，不创建推理上下文。`huiyu-sd-cpp` 封装 Windows 的 DLL 调用、独立进程、命名管道和共享内存。任务状态、预览和模型选择保留在 `huiyu-inference`。
+- `native_python::command` 仍启动工作室导出和兼容推理 worker；`python_extension` 验证随包清单并解析已安装扩展；`generation::native::local_python` 为设置页探测用户已有解释器。它们不是原生主路径的依赖条件。保留运行时按需选择，而不是删掉模块或加默认关闭的编译开关，避免已安装扩展在标准桌面包中失效。
+
 ## 2. 去 Python 前后同机实测对照
 
 以下三项拥有同机 Python 基线与原生引擎的直接对比记录。

@@ -1,6 +1,6 @@
 //! Trusted desktop release metadata for optional single-architecture CUDA DLLs.
 
-use crate::{error::{ApiError, Result}, onnx_runtime::{PinnedFile, stopped}};
+use crate::{error::{ApiError, Result}, verified_file::{PinnedFile, stopped}};
 use serde::Deserialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};

@@ -2,7 +2,7 @@
 
 use crate::{
     error::{ApiError, Result},
-    onnx_runtime::{PinnedFile, reparse},
+    verified_file::{PinnedFile, reparse},
 };
 use serde::Deserialize;
 use serde_json::{Value, json};

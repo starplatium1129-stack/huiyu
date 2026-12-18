@@ -1,6 +1,5 @@
 //! DXGI accounts memory per process. Query from the model worker, never the gateway.
-use super::server::{GIB, cuda_driver};
-use serde::{Deserialize, Serialize};
+use crate::{device::cuda_driver, wire::Budget};
 use std::ffi::c_char;
 use windows::Win32::{
     Foundation::LUID,
@@ -9,18 +8,6 @@ use windows::Win32::{
         IDXGIAdapter3, IDXGIFactory4,
     },
 };
-
-#[derive(Clone, Copy, Serialize, Deserialize)]
-pub(super) struct Budget {
-    pub budget: u64,
-    pub usage: u64,
-}
-
-impl Budget {
-    pub fn tight(self) -> bool {
-        self.budget.saturating_sub(self.usage) < 2 * GIB
-    }
-}
 
 pub(super) struct Monitor {
     adapter: IDXGIAdapter3,

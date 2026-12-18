@@ -8,75 +8,11 @@
 use super::*;
 use crate::native_runners::RunnerEngine;
 use axum::{Extension, Json};
-use huiyu_core::zip64::{self, ZipLimits};
-use serde::Deserialize;
-use std::{
-    collections::HashMap,
-    fs::{self, File},
-    io::{Read, Seek, SeekFrom, Write},
-    path::{Component, Path, PathBuf},
-    sync::LazyLock,
+use huiyu_runtime_distribution::voice_pack::{
+    VOICE_ASSETS_JSON, install_base_files, stage_voice_pack, voice_assets_manifest,
 };
-
-const VOICE_ASSETS_JSON: &str =
-    include_str!("../../../../tools/voice/managed-voice-assets.json");
-const MAX_PACK_FILES: usize = 512;
-const MAX_PACK_CD_BYTES: u64 = 4 * 1024 * 1024;
-const MAX_PACK_EXTRACTED_BYTES: u64 = 4 * 1024 * 1024 * 1024;
-const ALLOWED_PACK_EXTENSIONS: &[&str] = &[
-    "onnx",
-    "safetensors",
-    "wav",
-    "mp3",
-    "flac",
-    "json",
-    "txt",
-    "md",
-    "yaml",
-    "yml",
-    "ckpt",
-    "pth",
-];
-
-#[derive(Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct VoiceAssetFile {
-    path: String,
-    #[serde(default)]
-    release_name: String,
-    url: String,
-    bytes: u64,
-    sha256: String,
-}
-
-#[derive(Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct VoicePackSpec {
-    id: String,
-    label: String,
-    file_name: String,
-    url: String,
-    bytes: u64,
-    sha256: String,
-    extract_dir: String,
-    characters: Vec<String>,
-}
-
-#[derive(Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct VoiceEngineAssets {
-    label: String,
-    base_dir: String,
-    base_files: Vec<VoiceAssetFile>,
-    pack: VoicePackSpec,
-}
-
-#[derive(Clone, Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct ManagedVoiceAssets {
-    schema_version: u32,
-    engines: HashMap<String, VoiceEngineAssets>,
-}
+use serde::Deserialize;
+use std::{fs, path::{Path, PathBuf}};
 
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
@@ -86,184 +22,6 @@ pub(super) struct VoicePrepareRequest {
     plan_id: String,
     reviewed: bool,
     engine: String,
-}
-
-fn is_safe_rel_path(rel: &str) -> bool {
-    if rel.is_empty() || rel.contains(['\\', ':']) || rel.starts_with('/') {
-        return false;
-    }
-    let path = Path::new(rel);
-    if path.is_absolute() {
-        return false;
-    }
-    let mut has_normal = false;
-    for comp in path.components() {
-        match comp {
-            Component::Normal(part) => {
-                let Some(s) = part.to_str() else {
-                    return false;
-                };
-                if s.is_empty() || s == "." || s == ".." || s.ends_with('.') {
-                    return false;
-                }
-                has_normal = true;
-            }
-            _ => return false,
-        }
-    }
-    has_normal
-}
-
-fn valid_sha256_hex(s: &str) -> bool {
-    s.len() == 64 && s.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-}
-
-fn parse_voice_assets(raw: &str) -> Result<ManagedVoiceAssets> {
-    let parsed: ManagedVoiceAssets =
-        serde_json::from_str(raw).map_err(|_| ApiError::invalid("随包语音资产清单格式无效"))?;
-    if parsed.schema_version != 1 {
-        return Err(ApiError::invalid("不支持的语音资产清单版本"));
-    }
-    for (key, spec) in &parsed.engines {
-        if !matches!(key.as_str(), "voxcpm2" | "gpt-sovits-native")
-            || !is_safe_rel_path(&spec.base_dir)
-            || spec.base_files.is_empty()
-            || !is_safe_rel_path(&spec.pack.extract_dir)
-            || !is_safe_rel_path(&spec.pack.file_name)
-            || !spec.pack.url.starts_with("https://")
-            || spec.pack.bytes == 0
-            || !valid_sha256_hex(&spec.pack.sha256)
-        {
-            return Err(ApiError::invalid("随包语音资产清单校验未通过"));
-        }
-        for file in &spec.base_files {
-            if !is_safe_rel_path(&file.path)
-                || (!file.release_name.is_empty() && !is_safe_rel_path(&file.release_name))
-                || !file.url.starts_with("https://")
-                || file.bytes == 0
-                || !valid_sha256_hex(&file.sha256)
-            {
-                return Err(ApiError::invalid("随包语音基座文件清单校验未通过"));
-            }
-        }
-    }
-    Ok(parsed)
-}
-
-fn voice_assets_manifest() -> Result<&'static ManagedVoiceAssets> {
-    static MANIFEST: LazyLock<Result<ManagedVoiceAssets>> =
-        LazyLock::new(|| parse_voice_assets(VOICE_ASSETS_JSON));
-    MANIFEST
-        .as_ref()
-        .map_err(|e| ApiError::new(e.status.as_u16(), &e.code, &e.message))
-}
-
-fn is_allowed_pack_entry(name: &str) -> bool {
-    if name.ends_with('/') {
-        let trimmed = name.trim_end_matches('/');
-        return trimmed.is_empty() || is_safe_rel_path(trimmed);
-    }
-    if !is_safe_rel_path(name) {
-        return false;
-    }
-    let Some(ext) = Path::new(name).extension().and_then(|e| e.to_str()) else {
-        return false;
-    };
-    let lower = ext.to_ascii_lowercase();
-    ALLOWED_PACK_EXTENSIONS.contains(&lower.as_str())
-}
-
-fn safe_extract_voice_pack(
-    zip_path: &Path,
-    dest_root: &Path,
-    cancel: &CancellationToken,
-) -> Result<Vec<PathBuf>> {
-    let mut file = File::open(zip_path)?;
-    let (entries, data_limit) = zip64::read_entries(
-        &mut file,
-        ZipLimits {
-            max_files: MAX_PACK_FILES,
-            max_cd_bytes: MAX_PACK_CD_BYTES,
-        },
-    )
-    .map_err(|e| e.into_api_error("语音包解压已取消"))?;
-
-    let mut total_uncompressed = 0u64;
-    for entry in &entries {
-        if entry.is_unix_symlink() {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "语音包包含不安全的符号链接"));
-        }
-        if !is_allowed_pack_entry(&entry.name) {
-            return Err(ApiError::new(
-                502,
-                "ARCHIVE_INVALID",
-                format!("语音包包含不允许的路径或文件类型：{}", entry.name),
-            ));
-        }
-        total_uncompressed = total_uncompressed.saturating_add(entry.uncompressed_size);
-        if total_uncompressed > MAX_PACK_EXTRACTED_BYTES {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "语音包解压体积超出安全上限"));
-        }
-    }
-
-    fs::create_dir_all(dest_root)?;
-    let table = zip64::crc32_table();
-    let mut buf = vec![0u8; 256 * 1024];
-    let mut extracted_profiles = Vec::new();
-
-    for entry in &entries {
-        stopped(cancel)?;
-        if entry.name.ends_with('/') {
-            let trimmed = entry.name.trim_end_matches('/');
-            if !trimmed.is_empty() {
-                fs::create_dir_all(dest_root.join(trimmed))?;
-            }
-            continue;
-        }
-        let target = dest_root.join(&entry.name);
-        if let Some(parent) = target.parent() {
-            fs::create_dir_all(parent)?;
-        }
-        zip64::seek_entry_data(&mut file, entry, data_limit, true)
-            .map_err(|e| e.into_api_error("语音包解压已取消"))?;
-        let parent_dir = target.parent().unwrap_or(dest_root);
-        let mut staging = tempfile::NamedTempFile::new_in(parent_dir)?;
-        let (written, crc) = zip64::stream_entry(
-            &mut file,
-            entry,
-            entry.uncompressed_size,
-            &table,
-            &mut buf,
-            cancel,
-            |chunk| staging.write_all(chunk),
-        )
-        .map_err(|e| e.into_api_error("语音包解压已取消"))?;
-        if written != entry.uncompressed_size || crc != entry.crc32 {
-            return Err(ApiError::new(
-                502,
-                "ARCHIVE_INVALID",
-                format!("语音包文件 CRC 校验失败：{}", entry.name),
-            ));
-        }
-        staging.as_file_mut().sync_all()?;
-        // Never overwrite an existing user file if it is a symlink; replace normal files atomically.
-        if let Ok(meta) = fs::symlink_metadata(&target)
-            && meta.file_type().is_symlink()
-        {
-            return Err(ApiError::new(502, "ARCHIVE_INVALID", "目标路径为符号链接，已拒绝写入"));
-        }
-        staging
-            .persist(&target)
-            .map_err(|e| ApiError::from(e.error))?;
-        if target
-            .file_name()
-            .and_then(|s| s.to_str())
-            .is_some_and(|n| n.eq_ignore_ascii_case("profiles.json"))
-        {
-            extracted_profiles.push(target);
-        }
-    }
-    Ok(extracted_profiles)
 }
 
 fn resolve_entry_path(base: &Path, raw: &str) -> String {
@@ -454,28 +212,6 @@ fn pack_characters_ready(
         ready &= reference_ready && weights_ready;
     }
     Ok(ready)
-}
-
-fn verify_sha256_file(path: &Path, expected_bytes: u64, expected_sha: &str, cancel: &CancellationToken) -> Result<bool> {
-    let Ok(meta) = fs::metadata(path) else {
-        return Ok(false);
-    };
-    if !meta.is_file() || meta.len() != expected_bytes {
-        return Ok(false);
-    }
-    let mut f = File::open(path)?;
-    f.seek(SeekFrom::Start(0))?;
-    let mut hasher = Sha256::new();
-    let mut buf = vec![0u8; 2 * 1024 * 1024];
-    loop {
-        stopped(cancel)?;
-        let n = f.read(&mut buf)?;
-        if n == 0 {
-            break;
-        }
-        hasher.update(&buf[..n]);
-    }
-    Ok(hex::encode(hasher.finalize()).eq_ignore_ascii_case(expected_sha))
 }
 
 pub(super) async fn get_voice_plan(
@@ -861,32 +597,7 @@ impl ControlService {
                 let files_to_install = pending_artifacts.clone();
                 let cancel_move = cancel.clone();
                 tokio::task::spawn_blocking(move || -> Result<()> {
-                    for art in &files_to_install {
-                        stopped(&cancel_move)?;
-                        let src = cache_dir_move.join(&art.path);
-                        let dst = base_dir_move.join(&art.path);
-                        if !verify_sha256_file(&src, art.bytes, &art.sha256, &cancel_move)? {
-                            return Err(ApiError::new(
-                                502,
-                                "VOICE_INTEGRITY_FAILED",
-                                format!("语音基础文件校验失败：{}", art.path),
-                            ));
-                        }
-                        if let Some(parent) = dst.parent() {
-                            fs::create_dir_all(parent)?;
-                        }
-                        if fs::rename(&src, &dst).is_err() {
-                            let mut tmp = tempfile::NamedTempFile::new_in(
-                                dst.parent().unwrap_or(&base_dir_move),
-                            )?;
-                            let mut reader = File::open(&src)?;
-                            std::io::copy(&mut reader, &mut tmp)?;
-                            tmp.as_file_mut().sync_all()?;
-                            tmp.persist(&dst).map_err(|e| ApiError::from(e.error))?;
-                            let _ = fs::remove_file(&src);
-                        }
-                    }
-                    Ok(())
+                    install_base_files(&cache_dir_move, &base_dir_move, &files_to_install, &cancel_move)
                 })
                 .await
                 .map_err(|_| ApiError::new(503, "VOICE_SETUP_FAILED", "语音基础模型安装中断"))??;
@@ -933,20 +644,9 @@ impl ControlService {
             let cancel_ext = cancel.clone();
             let characters = spec.pack.characters.clone();
             let parsed_pack = tokio::task::spawn_blocking(move || -> Result<_> {
-                if !verify_sha256_file(&zip_path, pack_bytes, &pack_sha, &cancel_ext)? {
-                    return Err(ApiError::new(
-                        502,
-                        "VOICE_INTEGRITY_FAILED",
-                        "角色声线压缩包 SHA-256 校验未通过",
-                    ));
-                }
-                plan::safe_directory(&extract_root)?;
-                fs::create_dir_all(&extract_root)?;
-                let staged = tempfile::Builder::new()
-                    .prefix("voice-")
-                    .tempdir_in(&extract_root)?;
+                let (staged, profile_files) =
+                    stage_voice_pack(&zip_path, &extract_root, pack_bytes, &pack_sha, &cancel_ext)?;
                 let extract_dest = staged.path();
-                let profile_files = safe_extract_voice_pack(&zip_path, extract_dest, &cancel_ext)?;
                 let mut combined = serde_json::Map::new();
                 for pf in profile_files {
                     let Ok(bytes) = fs::read(&pf) else {
@@ -1117,20 +817,12 @@ mod tests {
     }
 
     #[test]
-    fn embedded_voice_assets_manifest_validates() {
-        let m = voice_assets_manifest().expect("embedded managed-voice-assets.json must be valid");
-        assert!(m.engines.contains_key("voxcpm2"));
-        assert!(m.engines.contains_key("gpt-sovits-native"));
-
-        // Reject traversal and non-https URLs in manifest
-        let bad = VOICE_ASSETS_JSON.replace("https://", "http://");
-        assert!(parse_voice_assets(&bad).is_err());
-        let bad_path = VOICE_ASSETS_JSON.replace("\"cnhubert.onnx\"", "\"../cnhubert.onnx\"");
-        assert!(parse_voice_assets(&bad_path).is_err());
-    }
-
-    #[test]
     fn safe_extract_rejects_traversal_and_executables_and_accepts_valid_pack() {
+        let stage = |path: &Path, root: &Path, cancel: &CancellationToken| {
+            let bytes = fs::read(path).unwrap();
+            let sha = hex::encode(Sha256::digest(&bytes));
+            stage_voice_pack(path, root, bytes.len() as u64, &sha, cancel)
+        };
         let tmp = tempfile::tempdir().unwrap();
         let cancel = CancellationToken::new();
 
@@ -1138,14 +830,14 @@ mod tests {
         let bad_trav = tmp.path().join("trav.zip");
         fs::write(&bad_trav, build_stored_zip(&[("../escape.json", b"{}")])).unwrap();
         let dest = tmp.path().join("out-trav");
-        assert!(safe_extract_voice_pack(&bad_trav, &dest, &cancel).is_err());
+        assert!(stage(&bad_trav, &dest, &cancel).is_err());
         assert!(!tmp.path().join("escape.json").exists());
 
         // 2. Disallowed executable/DLL extension must fail.
         let bad_exe = tmp.path().join("exe.zip");
         fs::write(&bad_exe, build_stored_zip(&[("evil.dll", b"MZ")])).unwrap();
         let dest_exe = tmp.path().join("out-exe");
-        assert!(safe_extract_voice_pack(&bad_exe, &dest_exe, &cancel).is_err());
+        assert!(stage(&bad_exe, &dest_exe, &cancel).is_err());
         assert!(!dest_exe.join("evil.dll").exists());
 
         // 3. Valid voice pack extracts cleanly and non-destructive merge preserves sibling weights.
@@ -1161,9 +853,9 @@ mod tests {
         )
         .unwrap();
         let dest_ok = tmp.path().join("out-ok");
-        let found = safe_extract_voice_pack(&good, &dest_ok, &cancel).unwrap();
+        let (tree, found) = stage(&good, &dest_ok, &cancel).unwrap();
         assert_eq!(found.len(), 1);
-        assert!(dest_ok.join("references/nene/ref.wav").is_file());
+        assert!(tree.path().join("references/nene/ref.wav").is_file());
 
         let existing = json!({"nene":{"loraWeightsPath":"E:/old/lora.safetensors"},"custom":{"refAudioPath":"E:/c.wav"}});
         let imported = json!({"nene":{"gptWeightsPath":"E:/new/onnx","refAudioPath":"E:/new/ref.wav"}});

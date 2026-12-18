@@ -1678,8 +1678,8 @@ pub fn inspect_status(
         "sources": cuda_manifest.sources,
     });
 
-    let ort_manifest = crate::onnx_runtime::manifest().ok();
-    let ort_installed = crate::onnx_runtime::is_installed(&models_root);
+    let ort_manifest = crate::onnx::manifest().ok();
+    let ort_installed = crate::onnx::is_installed(&models_root);
     let ort_supported = ort_manifest.is_some_and(|ort| {
         cfg!(all(windows, target_arch = "x86_64"))
             && hardware["windowsBuild"]
@@ -1810,7 +1810,7 @@ pub fn inspect_status(
             "supported": ort_supported,
             "downloadBytes": ort_download_bytes,
             "requiredBytes": ort_required_bytes,
-            "directory": crate::onnx_runtime::runtime_dir(&models_root),
+            "directory": crate::onnx::runtime_dir(&models_root),
             "sources": ort.sources,
         })
     });

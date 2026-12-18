@@ -5,19 +5,7 @@ use std::path::{Path, PathBuf};
 pub const REMACRI_FILE: &str = "4x_foolhardy_Remacri.safetensors";
 pub const ULTRASHARP_FILE: &str = "4x-UltraSharp.pth";
 
-pub fn within(root: &Path, path: &Path) -> Option<PathBuf> {
-    let root = root.canonicalize().ok()?;
-    let path = path.canonicalize().ok()?;
-    (path.starts_with(&root) && path != root).then_some(path)
-}
-
-pub fn file(root: &Path, name: &str, nonempty: bool) -> Option<PathBuf> {
-    let path = within(root, &root.join(name))?;
-    std::fs::metadata(&path)
-        .ok()
-        .filter(|meta| meta.is_file() && (!nonempty || meta.len() > 0))
-        .map(|_| path)
-}
+pub use huiyu_core::file_paths::{file, within};
 
 pub fn remacri(root: &Path) -> Option<PathBuf> {
     file(root, &format!("upscale_models/{REMACRI_FILE}"), true)

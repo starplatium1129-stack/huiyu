@@ -37,7 +37,7 @@ async fn pass_shm(
     let worker = server.worker.as_mut().ok_or_else(protocol_error)?;
     let response = worker
         .generate_shm(
-            Some(job),
+            |update| super::observe(job, update),
             payload,
             source,
             refs,
@@ -100,7 +100,7 @@ async fn pass(
     let worker = server.worker.as_mut().ok_or_else(protocol_error)?;
     let response = worker
         .generate(
-            Some(job),
+            |update| super::observe(job, update),
             payload,
             source,
             refs,

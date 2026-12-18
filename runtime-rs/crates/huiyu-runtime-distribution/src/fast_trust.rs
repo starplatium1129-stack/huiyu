@@ -2,7 +2,7 @@
 use crate::{
     error::{ApiError, Result},
     file_identity,
-    onnx_runtime::{FileLease, check_parents, reparse},
+    verified_file::{FileLease, check_parents, reparse},
 };
 use hmac::{Hmac, Mac};
 use serde::{Deserialize, Serialize};
@@ -120,7 +120,7 @@ impl Disk {
     fn persist(&self, receipts: Vec<&Receipt>) -> io::Result<()> {
         check_parents(&self.path)?;
         #[cfg(windows)]
-        let _pins = crate::onnx_runtime::pin_parents(&self.path)?;
+        let _pins = crate::verified_file::pin_parents(&self.path)?;
         match fs::symlink_metadata(&self.path) {
             Ok(meta) if meta.is_file() && !reparse(&meta) => {}
             Err(error) if error.kind() == io::ErrorKind::NotFound => {}
@@ -200,7 +200,7 @@ fn prepare_directory(file: &Path) -> io::Result<()> {
     let directory = file.parent().expect("cache directory");
     check_parents(directory)?;
     #[cfg(windows)]
-    let _pins = crate::onnx_runtime::pin_parents(directory)?;
+    let _pins = crate::verified_file::pin_parents(directory)?;
     match fs::create_dir(directory) {
         Ok(()) => {}
         Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {}
@@ -212,7 +212,7 @@ fn prepare_directory(file: &Path) -> io::Result<()> {
 fn load_key(path: &Path) -> Option<[u8; 32]> {
     check_parents(path).ok()?;
     #[cfg(windows)]
-    let _pins = crate::onnx_runtime::pin_parents(path).ok()?;
+    let _pins = crate::verified_file::pin_parents(path).ok()?;
     if fs::symlink_metadata(path).is_err_and(|error| error.kind() == io::ErrorKind::NotFound) {
         let mut temp = tempfile::NamedTempFile::new_in(path.parent()?).ok()?;
         temp.write_all(uuid::Uuid::new_v4().as_bytes()).ok()?;

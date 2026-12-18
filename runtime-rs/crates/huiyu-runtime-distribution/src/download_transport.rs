@@ -1,5 +1,5 @@
 use super::*;
-use crate::download_transport::{self as transfer, CopyError, CopyEvent, Error};
+use huiyu_core::download_transport::{self as transfer, CopyError, CopyEvent, Error};
 use tokio::io::AsyncSeekExt;
 use tokio::io::AsyncWriteExt;
 
@@ -642,7 +642,7 @@ mod sources {
         }
         static MIRRORS: std::sync::LazyLock<Value> = std::sync::LazyLock::new(|| {
             serde_json::from_str(include_str!(
-                "../../../tools/inference/managed-model-mirrors.json"
+                "../../../../tools/inference/managed-model-mirrors.json"
             ))
             .expect("bundled model mirror identities")
         });

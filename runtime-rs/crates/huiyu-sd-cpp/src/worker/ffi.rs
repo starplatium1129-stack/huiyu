@@ -558,7 +558,7 @@ unsafe extern "C" fn progress(event: *const Progress, data: Ptr) {
 }
 
 fn normalized_allow_key(path: &Path) -> String {
-    crate::file_paths::key(path).unwrap_or_else(|_| {
+    huiyu_core::file_paths::key(path).unwrap_or_else(|_| {
         let raw = path.to_string_lossy();
         if cfg!(windows) {
             raw.replace('/', "\\").to_ascii_lowercase()
