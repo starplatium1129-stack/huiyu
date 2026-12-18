@@ -75,7 +75,7 @@ import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { copyText } from '@/utils/clipboard'
 import { showCopyResult } from '@/composables/useToast'
-import { useControlContext } from '@/composables/useControlContext'
+import { useControlContext } from '@/composables/control/useControlContext'
 const { status, actions } = useControlContext()
 const { tunnelActive, statusLoaded, statusError, tunnelStatus, tunnelManaged, shareLink, shareLinkFailed, localLink, uptime, webBuild, opBusy, canSubmitService } = status
 const { doStart, doStop, buildWeb, buildingWeb, shareAction } = actions

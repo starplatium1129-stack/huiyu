@@ -24,7 +24,7 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import InferenceSettingsPanel from '@/components/InferenceSettingsPanel.vue'
 import AvailableDrawingModels from './AvailableDrawingModels.vue'
 import { isInferenceSetupOperation } from '@/api/inferenceSetupApi'
-import { useControlContext } from '@/composables/useControlContext'
+import { useControlContext } from '@/composables/control/useControlContext'
 const props = defineProps<{ active: boolean; recoverLocal: boolean }>()
 const route = useRoute()
 const { status } = useControlContext()

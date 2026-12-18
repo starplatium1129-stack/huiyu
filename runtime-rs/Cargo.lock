@@ -1462,6 +1462,7 @@ dependencies = [
  "hex",
  "hmac",
  "huiyu-core",
+ "huiyu-desktop-protocol",
  "lru",
  "percent-encoding",
  "rayon",
@@ -1557,8 +1558,23 @@ dependencies = [
 name = "huiyu-contracts"
 version = "0.1.0"
 dependencies = [
+ "serde",
  "serde_derive_internals",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "huiyu-control"
+version = "0.1.0"
+dependencies = [
+ "huiyu-catalog",
+ "huiyu-contracts",
+ "huiyu-core",
+ "regex",
+ "rusqlite",
+ "serde_json",
+ "tokio-util",
+ "uuid",
 ]
 
 [[package]]
@@ -1569,6 +1585,7 @@ dependencies = [
  "flate2",
  "futures-util",
  "hex",
+ "huiyu-desktop-protocol",
  "icu_collator",
  "icu_locale",
  "image",
@@ -1594,6 +1611,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "huiyu-desktop-protocol"
+version = "0.1.0"
+dependencies = [
+ "hex",
+ "hmac",
+ "serde",
+ "sha2 0.10.9",
+]
+
+[[package]]
+name = "huiyu-images"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "hex",
+ "hmac",
+ "huiyu-catalog",
+ "huiyu-core",
+ "huiyu-inference",
+ "huiyu-media",
+ "huiyu-storage",
+ "regex",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "uuid",
+]
+
+[[package]]
 name = "huiyu-inference"
 version = "0.1.0"
 dependencies = [
@@ -1607,11 +1655,12 @@ dependencies = [
  "futures-util",
  "half",
  "hex",
- "hmac",
  "huiyu-catalog",
  "huiyu-core",
  "huiyu-media",
  "huiyu-resources",
+ "huiyu-runtime-distribution",
+ "huiyu-sd-cpp",
  "huiyu-storage",
  "image",
  "libc",
@@ -1636,7 +1685,6 @@ dependencies = [
  "url",
  "uuid",
  "wgpu",
- "windows 0.62.2",
  "windows-sys 0.61.2",
 ]
 
@@ -1702,11 +1750,17 @@ dependencies = [
  "huiyu-channels",
  "huiyu-chat",
  "huiyu-cli",
+ "huiyu-control",
+ "huiyu-contracts",
  "huiyu-core",
+ "huiyu-desktop-protocol",
+ "huiyu-images",
  "huiyu-inference",
  "huiyu-media",
  "huiyu-resources",
+ "huiyu-runtime-distribution",
  "huiyu-storage",
+ "huiyu-voice",
  "image",
  "libc",
  "lru",
@@ -1736,6 +1790,50 @@ dependencies = [
 ]
 
 [[package]]
+name = "huiyu-runtime-distribution"
+version = "0.1.0"
+dependencies = [
+ "aws-lc-rs",
+ "brotli 8.0.4",
+ "chrono",
+ "flate2",
+ "futures-util",
+ "hex",
+ "hmac",
+ "huiyu-core",
+ "libc",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "huiyu-sd-cpp"
+version = "0.1.0"
+dependencies = [
+ "half",
+ "huiyu-core",
+ "huiyu-media",
+ "huiyu-runtime-distribution",
+ "image",
+ "libloading 0.9.1",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "uuid",
+ "windows 0.62.2",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "huiyu-storage"
 version = "0.1.0"
 dependencies = [
@@ -1744,8 +1842,8 @@ dependencies = [
  "chrono",
  "futures-util",
  "hex",
- "hmac",
  "huiyu-core",
+ "huiyu-desktop-protocol",
  "image",
  "lru",
  "rayon",
@@ -1758,6 +1856,24 @@ dependencies = [
  "tempfile",
  "tokio",
  "tokio-util",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "huiyu-voice"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "huiyu-core",
+ "huiyu-inference",
+ "regex",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "unicode-normalization",
  "url",
  "uuid",
 ]

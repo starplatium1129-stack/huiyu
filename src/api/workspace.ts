@@ -70,7 +70,7 @@ function resource(command: Record<string, unknown>): [string, string] {
     case 'migration.record': return ['POST', `${migration}/records/${encode(command.itemId)}`]
     case 'migration.recordChunk': return ['PUT', `${migration}/records/${encode(command.itemId)}/chunks`]
     case 'migration.media': return ['PUT', `${migration}/media/${encode(command.alias)}/chunks`]
-    case 'profile.readLegacy': return ['GET', '/profile/legacy']
+    case 'profile.readLegacy': return ['GET', command.scope === 'preferences-v1' ? '/profile/legacy?scope=preferences-v1' : '/profile/legacy']
     case 'profile.importLegacy': return ['POST', '/profile/legacy']
     case 'profile.readSettings': return ['GET', '/profile/settings' + (command.ifVersion === undefined ? '' : `?ifVersion=${encode(command.ifVersion)}`)]
     case 'profile.saveSetting': return ['PUT', '/profile/settings']

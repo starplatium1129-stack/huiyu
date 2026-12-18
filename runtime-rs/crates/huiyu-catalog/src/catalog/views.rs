@@ -648,27 +648,4 @@ impl Catalog {
         Ok(None)
     }
 }
-pub(super) fn projected_file(name: &str) -> bool {
-    [
-        "popular-directory.json",
-        "character-archive.json",
-        "character-chat.json",
-        "character-chat-directory.json",
-        "character-drawing.json",
-        "scene-titles.json",
-        "characters.json",
-        "popular-characters.json",
-        "scene-blueprints.json",
-        "curation.json",
-        "tags.json",
-        "tags-dictionary.json",
-        "loras.json",
-        "scenes.json",
-        "scenes-nene.json",
-        "scenes-natsume.json",
-        "scenes-shared.json",
-        "scenes-core.json",
-        "scenes-index.json",
-    ]
-    .contains(&name)
-}
+pub(super) use huiyu_desktop_protocol::catalog::projected_file;

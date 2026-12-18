@@ -48,27 +48,12 @@ static MANIFEST: LazyLock<Value> = LazyLock::new(|| {
     ))
     .expect("bundled native adapter manifest")
 });
-static SD_CPP_RUNTIME_MANIFEST: LazyLock<Value> = LazyLock::new(|| {
-    serde_json::from_str(include_str!(
-        "../../../../../../tools/inference/managed-sdcpp-runtime.windows-x64.json"
-    ))
-    .expect("bundled sd-cpp runtime manifest")
-});
-
-#[derive(Clone, Debug)]
-pub struct SdCppInstalledVariant {
-    pub variant: String,
-    pub runtime_id: String,
-    pub backend: String,
-    pub directory: String,
-    pub server_files: serde_json::Map<String, Value>,
-}
+pub use huiyu_runtime_distribution::sd_cpp_runtime::{
+    SdCppInstalledVariant, detect_sd_cpp_runtime, sd_cpp_runtime_manifest, sd_cpp_runtime_ready,
+};
 
 pub fn manifest() -> &'static Value {
     &MANIFEST
-}
-pub fn sd_cpp_runtime_manifest() -> &'static Value {
-    &SD_CPP_RUNTIME_MANIFEST
 }
 pub fn model(id: &str) -> Option<&'static Value> {
     MANIFEST["models"].get(id)
@@ -90,25 +75,7 @@ fn use_sd_cpp(id: &str, installed: bool) -> bool {
     is_sd_cpp_id(id) || prefers_sd_cpp(id) && installed
 }
 
-#[derive(Clone, serde::Deserialize)]
-pub struct PinnedDigest<S> {
-    pub bytes: u64,
-    pub sha256: S,
-}
-
-impl<S: AsRef<str>> PinnedDigest<S> {
-    pub fn expected_sha256<'a>(
-        bytes: u64,
-        sha256: &'a S,
-        alternates: &'a [Self],
-        len: u64,
-    ) -> Option<&'a str> {
-        if len == bytes {
-            return Some(sha256.as_ref());
-        }
-        alternates.iter().find(|pin| pin.bytes == len).map(|pin| pin.sha256.as_ref())
-    }
-}
+pub use huiyu_runtime_distribution::artifact::PinnedDigest;
 
 pub(super) struct SdCppAsset {
     pub(super) flag: &'static str,
@@ -246,82 +213,6 @@ pub(super) fn sd_cpp_assets(id: &str) -> Option<Vec<SdCppAsset>> {
         };
         Some(SdCppAsset { flag, path, sha256: asset["sha256"].as_str()?, bytes: asset["bytes"].as_u64()?, alternates })
     }).collect()
-}
-
-pub fn detect_sd_cpp_runtime(models_root: &Path) -> Option<SdCppInstalledVariant> {
-    let manifest = sd_cpp_runtime_manifest();
-    let dir = manifest["directory"].as_str().unwrap_or("_runners/sd-cpp");
-    let variants = manifest["variants"].as_array()?;
-    let runner_dir = models_root.join(dir);
-    if super::sd_cpp::reject_reparse_chain(models_root, &runner_dir).is_err() || !runner_dir.is_dir() {
-        return None;
-    }
-    // Collect every executable/DLL in the runner directory so mixed backends or
-    // unexpected side-loaded DLLs are always rejected.
-    let mut disk_binaries: std::collections::HashSet<String> = std::collections::HashSet::new();
-    let Ok(read_dir) = std::fs::read_dir(&runner_dir) else {
-        return None;
-    };
-    for entry in read_dir {
-        let Ok(entry) = entry else { return None };
-        let name = entry.file_name().to_string_lossy().into_owned();
-        let lower = name.to_ascii_lowercase();
-        if lower.ends_with(".dll") || lower.ends_with(".exe") {
-            let path = entry.path();
-            if !disk_binaries.insert(lower)
-                || super::sd_cpp::reject_reparse_chain(&runner_dir, &path).is_err()
-                || !path.is_file()
-            {
-                return None;
-            }
-        }
-    }
-    let matches_variant = |entry: &Value| -> Option<SdCppInstalledVariant> {
-        let server_files = entry["serverFiles"].as_object()?;
-        if server_files.is_empty() {
-            return None;
-        }
-        let expected_binaries: std::collections::HashSet<String> = server_files
-            .keys()
-            .map(|name| name.to_ascii_lowercase())
-            .collect();
-        if disk_binaries != expected_binaries {
-            return None;
-        }
-        let present = server_files.keys().all(|name| {
-            let relative = format!("{dir}/{name}");
-            resources::file(models_root, &relative, true).is_some()
-        });
-        present.then(|| SdCppInstalledVariant {
-            variant: entry["variant"].as_str().unwrap_or("cuda12").to_owned(),
-            runtime_id: entry["runtimeId"].as_str().unwrap_or("").to_owned(),
-            backend: entry["backend"].as_str().unwrap_or("cuda0").to_owned(),
-            directory: dir.to_owned(),
-            server_files: server_files.clone(),
-        })
-    };
-    let receipt_rel = format!("{dir}/huiyu-sdcpp-runtime.json");
-    if let Some(receipt_path) = resources::file(models_root, &receipt_rel, true) {
-        if !receipt_path.metadata().is_ok_and(|meta| meta.len() <= 65536) {
-            return None;
-        }
-        let bytes = std::fs::read(&receipt_path).ok()?;
-        let receipt: Value = serde_json::from_slice(&bytes).ok()?;
-        let declared_variant = receipt["variant"].as_str()?;
-        let declared_runtime_id = receipt["runtimeId"].as_str()?;
-        let declared_backend = receipt["backend"].as_str()?;
-        let entry = variants.iter().find(|v| {
-            v["variant"].as_str() == Some(declared_variant)
-                && v["runtimeId"].as_str() == Some(declared_runtime_id)
-                && v["backend"].as_str() == Some(declared_backend)
-        })?;
-        return matches_variant(entry);
-    }
-    variants.iter().find_map(matches_variant)
-}
-
-pub fn sd_cpp_runtime_ready(models_root: &Path) -> bool {
-    detect_sd_cpp_runtime(models_root).is_some()
 }
 
 pub fn anima_hires_dimensions(spec: &Value, width: u32, height: u32, scale: f64) -> (u32, u32) {

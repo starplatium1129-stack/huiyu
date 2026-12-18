@@ -25,6 +25,10 @@ export function hostApi(): DesktopHostApi | undefined {
   // window. Keep the real invocation channel and require the same handshake.
   return host && !host.event ? { core: host.core, window: host.window, event: unavailableEvents } : host
 }
+/** Synchronous host identity is available even before the workspace handshake. */
+export function isDesktopHost(): boolean {
+  return typeof window !== 'undefined' && ('__TAURI_INTERNALS__' in window || Boolean(hostApi()) || isNativeDesktopOrigin(window.location?.origin))
+}
 // Kept private to desktop adapters; application consumers import named capabilities.
 export function invokeHost<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   const host = hostApi()

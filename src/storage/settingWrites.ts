@@ -9,7 +9,7 @@ interface Feedback { label: string; state: ShallowRef<SaveState> }
 type SlotEdit = (stored: string) => string | undefined
 interface Write {
   edits?: Map<string, SlotEdit>
-  key: string; value: string; owner: string; receipt?: ProfileWriteReceipt; error: string; flight?: Promise<boolean>
+  key: string; value: string | null; owner: string; receipt?: ProfileWriteReceipt; error: string; flight?: Promise<boolean>
   feedback?: Feedback; timer?: ReturnType<typeof setTimeout>
 }
 const writes = new Map<string, Write>()
@@ -49,7 +49,7 @@ function attempt(write: Write): Promise<boolean> {
       }
       // A final rejection retired the operation. Only that case permits a new
       // submission; disconnected writes must resume their original identity.
-      if (!write.receipt || feedback && getRejectedSettingDiscard(write.receipt)) write.receipt = writeProfileLocal(write.key, write.value)
+      if (!write.receipt || getRejectedSettingDiscard(write.receipt)) write.receipt = writeProfileLocal(write.key, write.value)
       // A synchronous browser write flushed on beforeunload needs no prompt.
       if (!feedback || write.receipt.state !== 'confirmed') await write.receipt.confirm()
       if (owner() !== write.owner) throw new Error('设置保存期间工作区已变化，请核对原工作区。')
@@ -91,7 +91,7 @@ export function saveSettingSlot(key: string, slot: string, edit: SlotEdit): Prom
 }
 
 /** Preferences update immediately; the returned result confirms durable storage. */
-export function saveSettingValue(key: string, value: string): Promise<boolean> {
+export function saveSettingValue(key: string, value: string | null): Promise<boolean> {
   const write: Write = { key, value, owner: owner(), error: '' }
   writes.set(key, write); publish()
   return attempt(write)

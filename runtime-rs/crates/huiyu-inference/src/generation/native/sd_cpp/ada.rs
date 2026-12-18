@@ -154,16 +154,7 @@ fn stage_overlay(
     verify_runtime_dir(target, candidate, "sd-server.exe", cancel).ok()
 }
 
-fn compressed_driver_supported() -> bool {
-    use libloading::os::windows::{LOAD_LIBRARY_SEARCH_SYSTEM32, Library};
-    static SUPPORTED: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| unsafe {
-        let Ok(driver) = Library::load_with_flags("nvcuda.dll", LOAD_LIBRARY_SEARCH_SYSTEM32) else { return false; };
-        let Ok(version) = driver.get::<unsafe extern "system" fn(*mut i32) -> i32>(b"cuDriverGetVersion") else { return false; };
-        let mut value = 0;
-        version(&mut value) == 0 && value >= 12080
-    });
-    *SUPPORTED
-}
+use huiyu_sd_cpp::device::compressed_driver_supported;
 
 fn downloaded_runner(
     stock_dir: &Path,
@@ -183,7 +174,7 @@ fn downloaded_runner(
     if let Ok(verified) = verify_runtime_dir(&dir, &candidate, "sd-server.exe", cancel) {
         return Some(verified);
     }
-    stage_overlay(&dir, stock_dir, &lease.path, &candidate, cancel)
+    stage_overlay(&dir, stock_dir, lease.path(), &candidate, cancel)
 }
 
 pub(super) fn verified_runner(
@@ -224,5 +215,5 @@ pub(super) fn verified_runner(
         }
     }
     let bundled = bundled_asset(LIBRARY, DIGEST.trim(), cancel)?;
-    stage_from_bundled(cache, stock_dir, &bundled.path, &candidate, cancel)
+    stage_from_bundled(cache, stock_dir, bundled.path(), &candidate, cancel)
 }

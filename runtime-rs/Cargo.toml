@@ -10,10 +10,16 @@ license = "AGPL-3.0-or-later"
 [workspace]
 members = [
     "crates/huiyu-cli",
+    "crates/huiyu-images",
+    "crates/huiyu-voice",
+    "crates/huiyu-control",
     "crates/huiyu-contracts",
+    "crates/huiyu-desktop-protocol",
     "crates/huiyu-channels",
     "crates/huiyu-chat",
     "crates/huiyu-inference",
+    "crates/huiyu-sd-cpp",
+    "crates/huiyu-runtime-distribution",
     "crates/huiyu-media",
     "crates/huiyu-core",
     "crates/huiyu-storage",
@@ -30,6 +36,14 @@ publish = false
 license = "AGPL-3.0-or-later"
 
 [workspace.dependencies]
+huiyu-contracts = { path = "crates/huiyu-contracts", default-features = false }
+huiyu-desktop-protocol = { path = "crates/huiyu-desktop-protocol" }
+huiyu-sd-cpp = { path = "crates/huiyu-sd-cpp" }
+huiyu-runtime-distribution = { path = "crates/huiyu-runtime-distribution" }
+huiyu-images = { path = "crates/huiyu-images" }
+huiyu-voice = { path = "crates/huiyu-voice" }
+bytes = "1"
+huiyu-control = { path = "crates/huiyu-control" }
 huiyu-channels = { path = "crates/huiyu-channels" }
 huiyu-chat = { path = "crates/huiyu-chat" }
 huiyu-inference = { path = "crates/huiyu-inference" }
@@ -90,6 +104,12 @@ sevenz-rust2 = "0.25"
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Networking_WinHttp", "Win32_Security_Cryptography", "Win32_Storage_Xps", "Win32_System_Memory", "Win32_System_Pipes", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 [dependencies]
+huiyu-desktop-protocol.workspace = true
+huiyu-runtime-distribution.workspace = true
+huiyu-images.workspace = true
+huiyu-voice.workspace = true
+huiyu-control.workspace = true
+huiyu-contracts.workspace = true
 huiyu-cli = { path = "crates/huiyu-cli" }
 huiyu-channels.workspace = true
 huiyu-chat.workspace = true

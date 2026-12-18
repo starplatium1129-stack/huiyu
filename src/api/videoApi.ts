@@ -1,3 +1,4 @@
+import { isVideoUploadReply, isVideoPromptPreviewReply, type VideoUploadReply } from '../../types/runtime-http.generated'
 import { apiClient } from './client'
 import type { VideoPromptPreview, VideoPromptPreviewRequest } from '../../types/videoPrompt'
 import { validVideoDriverName } from '@/application/studio/videoInputs'
@@ -77,11 +78,7 @@ interface VideoJobResponse {
   job: VideoJob
 }
 
-export interface VideoImageUploadResponse {
-  ok: true
-  name: string
-  bytes: number
-}
+export type VideoImageUploadResponse = VideoUploadReply
 
 export function fetchVideoStatus(signal?: AbortSignal, modelId?: string): Promise<VideoStatusResponse> {
   const query = modelId ? '?' + new URLSearchParams({ modelId }).toString() : ''
@@ -96,8 +93,7 @@ export function fetchVideoStatus(signal?: AbortSignal, modelId?: string): Promis
 export function previewVideoPrompt(body: VideoPromptPreviewRequest, signal: AbortSignal): Promise<VideoPromptPreview> {
   return apiClient.request<VideoPromptPreview>('/api/video/prompt/preview', {
     method: 'POST', body, signal, timeoutMs: 8_000,
-    validate: value => value.ok === true && typeof value.prompt === 'string' && !!value.prompt.trim()
-      && (value.negative === undefined || typeof value.negative === 'string'),
+    validate: value => isVideoPromptPreviewReply(value) && !!value.prompt.trim(),
   })
 }
 
@@ -110,22 +106,21 @@ export function uploadVideoImage(data: Blob, kind?: 'reference' | 'studio-frame'
     body: data,
     signal,
     timeoutMs: 60_000,
-    validate: (value: Record<string, unknown>) =>
-      value.ok === true && typeof value.name === 'string' && typeof value.bytes === 'number',
+    validate: isVideoUploadReply,
   })
 }
 
 export function uploadVideoDriver(file: File, kind: DrivingInput, signal: AbortSignal) {
   return apiClient.request<VideoImageUploadResponse>(`/api/video/drivers/${kind}`, {
     method: 'POST', body: file, headers: { 'Content-Type': 'application/octet-stream' }, signal, timeoutMs: 60_000,
-    validate: value => value.ok === true && typeof value.name === 'string' && validVideoDriverName(kind, value.name)
+    validate: value => isVideoUploadReply(value) && validVideoDriverName(kind, value.name)
       && value.bytes === file.size,
   })
 }
 export function uploadStudioDialogueAudio(blob: Blob, signal: AbortSignal) {
   return apiClient.request<VideoImageUploadResponse & { audioFrames: number }>('/api/video/drivers/studio-audio', {
     method: 'POST', body: blob, headers: { 'Content-Type': 'application/octet-stream' }, signal, timeoutMs: 60_000,
-    validate: value => value.ok === true && typeof value.name === 'string' && validVideoDriverName('audio', value.name)
+    validate: value => isVideoUploadReply(value) && validVideoDriverName('audio', value.name)
       && value.bytes === blob.size && typeof value.audioFrames === 'number' && Number.isInteger(value.audioFrames)
       && value.audioFrames >= 1 && value.audioFrames <= 375,
   })
@@ -147,8 +142,7 @@ function importVideoMedia(body: { taskId: string; alias: string; index: number }
     body,
     signal,
     timeoutMs: 60_000,
-    validate: (value: Record<string, unknown>) =>
-      value.ok === true && typeof value.name === 'string' && typeof value.bytes === 'number',
+    validate: isVideoUploadReply,
   })
 }
 

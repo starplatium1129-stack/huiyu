@@ -18,7 +18,7 @@ pub(crate) enum Completion {
     Receipt(serde_json::Value),
 }
 
-pub(super) use client::Client;
+pub(super) use client::{Client, health};
 pub(super) use guide::Guide;
 pub(crate) use relay::configured_address as muse_relay_address;
 pub(crate) use server::{listening, start};

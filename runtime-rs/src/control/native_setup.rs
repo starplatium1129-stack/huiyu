@@ -13,7 +13,8 @@ mod sd_cpp_runtime;
 mod voice_setup;
 
 use super::*;
-use crate::generation::native::adapters::PinnedDigest;
+use huiyu_runtime_distribution::artifact::{Artifact, validate_artifacts};
+use huiyu_runtime_distribution::install::stopped;
 use axum::{
     Extension, Json, Router,
     extract::Query,
@@ -26,41 +27,6 @@ use std::{
     sync::LazyLock,
 };
 use tokio::sync::OwnedSemaphorePermit;
-
-#[derive(Clone, Deserialize)]
-struct Artifact {
-    #[serde(default)]
-    kind: String,
-    #[serde(alias = "filename")]
-    path: String,
-    url: String,
-    bytes: u64,
-    sha256: String,
-    #[serde(default)]
-    alternates: Vec<PinnedDigest<String>>,
-    #[serde(default, rename = "gitBlobId")]
-    git_blob_id: String,
-    #[serde(default)]
-    lfs: bool,
-}
-impl Artifact {
-    fn plain(path: String, url: String, bytes: u64, sha256: String) -> Self {
-        Self {
-            kind: String::new(),
-            path,
-            url,
-            bytes,
-            sha256,
-            alternates: vec![],
-            git_blob_id: String::new(),
-            lfs: false,
-        }
-    }
-
-    fn expected_sha256(&self, len: u64) -> Option<&str> {
-        PinnedDigest::expected_sha256(self.bytes, &self.sha256, &self.alternates, len)
-    }
-}
 
 async fn run_bounded_setup<T, F>(
     cancel: &CancellationToken,
@@ -229,38 +195,6 @@ fn runtime_manifest_sha256() -> &'static str {
     });
     HASH.as_str()
 }
-fn validate_artifacts(files: &[Artifact]) -> Result<()> {
-    let valid_sha256 = |sha: &str| sha.len() == 64 && sha.bytes().all(|byte| byte.is_ascii_hexdigit());
-    for file in files {
-        let path = Path::new(&file.path);
-        if path.is_absolute()
-            || path
-                .components()
-                .any(|part| !matches!(part, std::path::Component::Normal(_)))
-            || file.path.contains(['\\', ':'])
-            || file.bytes == 0
-            || !(valid_sha256(&file.sha256)
-                || file.sha256.is_empty()
-                    && file.git_blob_id.len() == 40
-                    && file
-                        .git_blob_id
-                        .bytes()
-                        .all(|byte| byte.is_ascii_hexdigit()))
-            || !file.url.starts_with("https://")
-        {
-            return Err(ApiError::invalid("随包下载清单无效，请修复绘遇安装"));
-        }
-        let mut lengths = std::collections::HashSet::new();
-        for pin in &file.alternates {
-            if !valid_sha256(&file.sha256) || !valid_sha256(&pin.sha256)
-                || pin.bytes == 0 || pin.bytes == file.bytes || !lengths.insert(pin.bytes)
-            {
-                return Err(ApiError::invalid("随包下载清单无效，请修复绘遇安装"));
-            }
-        }
-    }
-    Ok(())
-}
 fn plan_id(workspace: &Path, app: &Path) -> String {
     let mut hash = Sha256::new();
     hash.update(workspace.to_string_lossy().as_bytes());
@@ -313,17 +247,6 @@ fn check_request(service: &ControlService, request: &Request) -> Result<()> {
     }
     image_models::token_header(request.hf_token.as_deref())?;
     Ok(())
-}
-fn stopped(cancel: &CancellationToken) -> Result<()> {
-    if cancel.is_cancelled() {
-        Err(ApiError::new(
-            499,
-            "CANCELLED",
-            "操作已取消；已校验文件与可续传下载保留，可重新确认后继续",
-        ))
-    } else {
-        Ok(())
-    }
 }
 fn receipt_matches(root: &Path, model: &ModelBundle) -> bool {
     installation_source(root, model).is_some()

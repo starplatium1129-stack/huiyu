@@ -205,7 +205,7 @@ async fn chat(
             && let Some(voice_id) = hint["voice"].as_str().map(str::trim).filter(|v| !v.is_empty())
         {
             Some(stream::SpeculativeVoiceHook {
-                voice_service: voice_service.clone(),
+                voice_service: voice_service.request_sink(app.voice_admission()),
                 speculative: app.speculative.clone(),
                 voice: voice_id.to_owned(),
                 character: character.to_owned(),

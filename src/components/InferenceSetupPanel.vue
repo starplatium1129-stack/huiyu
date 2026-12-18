@@ -248,7 +248,7 @@ import {
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import CompanionWorkspaceSettings from './CompanionWorkspaceSettings.vue'
-import type { useInferenceSetup } from '@/composables/useInferenceSetup'
+import type { useInferenceSetup } from '@/composables/control/useInferenceSetup'
 import { inferenceImportModels, type PreparedInferencePaths } from '@/api/inferenceSetupApi'
 import type { InferenceSettings } from '@/types/generation'
 const props = defineProps<{ configured: InferenceSettings; setup: ReturnType<typeof useInferenceSetup>; coreProgressAtTop: boolean }>()

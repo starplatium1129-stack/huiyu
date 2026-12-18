@@ -1,26 +1,16 @@
-mod admission;
-mod catalog;
-mod composition;
+use huiyu_images::{catalog, admission, inputs, workflow, manga, resources, native, native_adapters, validation};
 mod http;
-mod inputs;
 pub(crate) use huiyu_media::krea_styles;
-mod manga;
 pub(crate) mod media_import;
-mod native;
-mod native_adapters;
-mod native_upscale;
 pub(crate) mod remote;
 mod requests;
-mod resources;
 mod resume;
 pub(crate) mod upload_body;
-mod validation;
-mod workflow;
 
 use crate::{
     error::{ApiError, Result},
     execution::{ExecutionHooks, Observation, Output},
-    generation::{self, ComfyPlan},
+    generation,
     image_decode as decode,
     upstream::LocalUpstream,
 };
@@ -73,14 +63,68 @@ pub struct Service {
     in_process_router: std::sync::Mutex<Option<Arc<remote::MuseRoutes>>>,
     backend: Arc<generation::Service>,
     native: bool,
+    capabilities: Arc<huiyu_images::coordination::DrawingCapabilities>,
     native_status: native::StatusCache,
-    remote: Option<remote::Client>,
+    remote: Option<Arc<remote::Client>>,
     config: Config,
     shutdown: CancellationToken,
     uploads: TaskTracker,
     limits: Limits,
     requests: requests::Requests,
 }
+
+// Prepare leaf capabilities before the supervisor. Publishing the service
+// consumes the builder, so an unwired image scope cannot accept requests.
+pub(crate) struct ImageBootstrap {
+    backend: generation::ScopeBuilder,
+    capabilities: Arc<huiyu_images::coordination::DrawingCapabilities>,
+    config: Config,
+    native: bool,
+    remote: Option<Arc<remote::Client>>,
+    shutdown: CancellationToken,
+    limits: Limits,
+}
+impl ImageBootstrap {
+    pub(crate) fn open(config: Config, transport: LocalUpstream, shutdown: CancellationToken) -> Result<Self> {
+        let limits = Limits::from_environment();
+        let shutdown = shutdown.child_token();
+        let backend = generation::Service::image_scope(config.clone(), transport, shutdown.clone())?;
+        let settings = backend.native_settings();
+        let native = matches!(settings.engine.as_str(), "native" | "remote");
+        let remote = if settings.engine == "remote" { Some(Arc::new(remote::Client::new(&settings)?)) } else { None };
+        let capabilities = Arc::new(huiyu_images::coordination::DrawingCapabilities {
+            gpu: backend.drawing_gpu(),
+            remote: remote.as_ref().map(|client| remote::health(client.clone(), shutdown.clone())),
+        });
+        Ok(Self { backend, capabilities, config, native, remote, shutdown, limits })
+    }
+    pub(crate) fn drawing_capabilities(&self) -> &Arc<huiyu_images::coordination::DrawingCapabilities> {
+        &self.capabilities
+    }
+    pub(crate) fn finish(self, ports: generation::RuntimePorts) -> Service {
+        let Self { backend, capabilities, config, native, remote, shutdown, limits } = self;
+        let backend = Arc::new(backend.finish(ports));
+        let requests = requests::Requests::new(
+            config.runtime_root.join("jobs/image-requests"),
+            "IMAGE",
+            "图片",
+        );
+        Service {
+            in_process_router: Default::default(),
+            capabilities,
+            backend,
+            native,
+            native_status: Default::default(),
+            remote,
+            config,
+            shutdown,
+            uploads: TaskTracker::new(),
+            limits,
+            requests,
+        }
+    }
+}
+
 pub type ImageService = Service;
 impl Drop for Service {
     fn drop(&mut self) {
@@ -88,31 +132,14 @@ impl Drop for Service {
     }
 }
 impl Service {
-    pub(crate) fn native_engine(&self) -> Arc<generation::native::Engine> {
-        self.backend.native_engine()
-    }
     pub(crate) fn native_bootstrap(&self) -> generation::NativeBootstrap {
         self.backend.native_bootstrap()
     }
     pub(crate) fn native_gpu_owned(&self) -> bool {
-        self.backend.native_engine().owns_gpu()
-    }
-    pub(crate) fn bind_control(&self, control: &Arc<crate::control::ControlService>) {
-        self.backend.bind_control(control);
-    }
-    pub(crate) fn bind_speculative(
-        &self,
-        coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
-    ) {
-        self.backend.bind_speculative(coordinator);
+        self.capabilities.gpu.owns_gpu()
     }
     pub(crate) fn cancel_speculative_prewarm(&self) -> bool {
         self.backend.cancel_speculative_prewarm()
-    }
-    pub(crate) async fn native_chat_handoff(
-        &self,
-    ) -> Result<Option<tokio::sync::OwnedSemaphorePermit>> {
-        self.backend.native_chat_handoff().await
     }
     pub(crate) fn provider_identity(&self, unbound_epoch: &str) -> Value {
         if let Some(remote) = &self.remote {
@@ -131,43 +158,6 @@ impl Service {
             return Err(ApiError::new(409, "NATIVE_ENGINE_REQUIRED", "关键帧工坊使用本机 GPU，请在控制室选择本机原生绘图并重启"));
         }
         Ok(())
-    }
-    pub fn new(
-        config: Config,
-        transport: LocalUpstream,
-        shutdown: CancellationToken,
-    ) -> Result<Self> {
-        let limits = Limits::from_environment();
-        let shutdown = shutdown.child_token();
-        let backend = Arc::new(generation::Service::for_images(
-            config.clone(),
-            transport,
-            shutdown.clone(),
-        )?);
-        let settings = backend.native_settings()?;
-        let native = backend.native_enabled() || settings.engine == "remote";
-        let remote = if settings.engine == "remote" {
-            Some(remote::Client::new(&settings)?)
-        } else {
-            None
-        };
-        let requests = requests::Requests::new(
-            config.runtime_root.join("jobs/image-requests"),
-            "IMAGE",
-            "图片",
-        );
-        Ok(Self {
-            in_process_router: Default::default(),
-            backend,
-            native,
-            native_status: Default::default(),
-            remote,
-            config,
-            shutdown,
-            uploads: TaskTracker::new(),
-            limits,
-            requests,
-        })
     }
     pub async fn prepare(
         &self,

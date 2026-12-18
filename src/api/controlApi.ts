@@ -1,3 +1,4 @@
+import { isControlOperationView, isControlPreferenceResult, isControlShareLinkResult, type ControlPreferenceRequest } from '../../types/runtime-http.generated.ts'
 import { isRecord as isObject } from '../utils/dataRecords.ts'
 import { ApiClientError, apiClient, isApiSuccess, type ApiResponseObject } from './client.ts'
 import type {
@@ -52,25 +53,6 @@ function isVoiceProfiles(value: ApiResponseObject): boolean {
   })
 }
 
-function isControlOperation(value: unknown): boolean {
-  return isObject(value)
-    && typeof value.id === 'string'
-    && typeof value.kind === 'string'
-    && typeof value.label === 'string'
-    && (value.status === 'running' || value.status === 'completed' || value.status === 'failed')
-    && typeof value.stageIndex === 'number'
-    && Array.isArray(value.stages)
-    && value.stages.every(stage => typeof stage === 'string')
-    && typeof value.message === 'string'
-    && typeof value.startedAt === 'number'
-    && typeof value.finishedAt === 'number'
-    && typeof value.error === 'string'
-    && (value.cancelAllowed === undefined || typeof value.cancelAllowed === 'boolean')
-    && (value.cancelled === undefined || typeof value.cancelled === 'boolean')
-    && (value.workDone === undefined || (Number.isSafeInteger(value.workDone) && Number(value.workDone) >= 0))
-    && (value.workTotal === undefined || (Number.isSafeInteger(value.workTotal) && Number(value.workTotal) >= 0))
-}
-
 function isControlScripts(value: unknown): boolean {
   return isObject(value)
     && typeof value.voiceStart === 'boolean'
@@ -95,7 +77,7 @@ function isControlStatus(value: ApiResponseObject): boolean {
     && typeof value.webuiManaged === 'boolean'
     && typeof value.comfyManaged === 'boolean'
     && typeof value.modeBusy === 'boolean'
-    && (value.operation === null || isControlOperation(value.operation))
+    && (value.operation === null || isControlOperationView(value.operation))
     && typeof value.sdHost === 'string'
     && typeof value.comfyHost === 'string'
     && typeof value.ttsHost === 'string'
@@ -114,15 +96,11 @@ function isDegradedControlStatus(value: ApiResponseObject): boolean {
   return value.ok === false && value.degraded === true && isControlStatus(value)
 }
 
-function isShareLink(value: ApiResponseObject): boolean {
-  return value.ok === true && typeof value.shareLink === 'string'
-}
-
 function isLogs(value: ApiResponseObject): boolean {
   return Array.isArray(value.logs)
     && value.logs.every(line => typeof line === 'string')
     && typeof value.total === 'number'
-    && (value.operation === null || isControlOperation(value.operation))
+    && (value.operation === null || isControlOperationView(value.operation))
 }
 
 function isDiagnostics(value: ApiResponseObject): boolean {
@@ -133,10 +111,11 @@ function isDiagnostics(value: ApiResponseObject): boolean {
     && typeof value.platform === 'string'
 }
 
-function post<T extends object>(path: string, body: unknown, options: ControlCallOptions): Promise<T> {
+function post<T extends object>(path: string, body: unknown, options: ControlCallOptions,
+  validate: (value: ApiResponseObject) => boolean = isApiSuccess): Promise<T> {
   return apiClient.request<T>(path, {
     method: 'POST', cache: 'no-store', body, signal: options.signal,
-    timeoutMs: CONTROL_API_TIMEOUTS.action, validate: isApiSuccess,
+    timeoutMs: CONTROL_API_TIMEOUTS.action, validate,
   })
 }
 
@@ -159,7 +138,7 @@ async function getStatus(options: ControlStatusOptions = {}): Promise<ControlSta
 
 export const controlApi: ControlApi = {
   getStatus,
-  getShareLink: (options = {}) => get('/api/share-link', options, isShareLink),
+  getShareLink: (options = {}) => get('/api/share-link', options, isControlShareLinkResult),
   getLogs: (since, options = {}) => get(`/api/logs?since=${encodeURIComponent(String(since))}`, options, isLogs),
   saveConfig: (payload, options = {}) => post('/api/config', payload, options),
   // A config POST replaces the entire map. Read the latest saved profiles,
@@ -169,7 +148,7 @@ export const controlApi: ControlApi = {
     validate: value => value.ok === true && isObject(value.voices) && Object.values(value.voices).every(isObject),
   }),
   existingVoiceProfiles: (options = {}) => get('/api/voice/existing-profiles', options, isVoiceProfiles),
-  savePreference: (autoStartVoice, options = {}) => post('/api/preference', { autoStartVoice }, options),
+  savePreference: (autoStartVoice, options = {}) => post('/api/preference', { autoStartVoice } satisfies ControlPreferenceRequest, options, isControlPreferenceResult),
   serviceAction: (service, action, options = {}) => post(`/api/service/${service}`, { action }, options),
   dismissOperation: (id, options = {}) => post('/api/control/operation/dismiss', id ? { id } : {}, options),
   switchMode: (mode, options = {}) => post('/api/mode', { mode }, options),

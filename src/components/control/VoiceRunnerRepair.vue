@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, watch } from 'vue'
-import { useVoiceRunnerSetup } from '@/composables/useInferenceSetup'
+import { useVoiceRunnerSetup } from '@/composables/control/useInferenceSetup'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { formatSetupBytes } from '@/utils/localSetupPreparation'
 import type { VoiceSetupStatus } from '@/types/api'

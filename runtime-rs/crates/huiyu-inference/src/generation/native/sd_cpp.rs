@@ -5,12 +5,11 @@ mod ada;
 #[cfg(windows)]
 mod cuda_ext;
 #[cfg(windows)]
-mod dxgi;
-#[cfg(windows)]
 mod anima_convrot;
 mod anima_inpaint;
 mod anima_rcas;
-mod ffi_upscale;
+#[cfg(windows)]
+use huiyu_sd_cpp::upscale as ffi_upscale;
 mod leases;
 mod media;
 mod moss_memory;

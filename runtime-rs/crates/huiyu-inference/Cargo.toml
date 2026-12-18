@@ -7,6 +7,8 @@ publish.workspace = true
 license.workspace = true
 
 [dependencies]
+huiyu-sd-cpp.workspace = true
+huiyu-runtime-distribution.workspace = true
 huiyu-core.workspace = true
 huiyu-storage.workspace = true
 huiyu-resources.workspace = true
@@ -22,7 +24,6 @@ sha2.workspace = true
 brotli.workspace = true
 flate2.workspace = true
 ort.workspace = true
-hmac.workspace = true
 hex.workspace = true
 base64.workspace = true
 uuid.workspace = true
@@ -48,8 +49,10 @@ wgpu = { version = "27", default-features = false, features = ["dx12", "wgsl"] }
 pollster = "0.3"
 bytemuck = "1"
 libloading.workspace = true
-windows = { version = "0.62.2", default-features = false, features = ["Win32_Graphics_Dxgi"] }
 windows-sys.workspace = true
 
+[dev-dependencies]
+huiyu-runtime-distribution = { workspace = true, features = ["test-support"] }
+
 [features]
-test-support = []
+test-support = ["huiyu-runtime-distribution/test-support"]

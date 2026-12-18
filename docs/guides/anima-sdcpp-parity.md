@@ -154,7 +154,7 @@
 - 完成漫画化去 Python 收尾后，对 `tools/inference/*.py` 做全量引用盘点，清理所有已无调用方的历史脚本、打包条目与 venv 环境提示。
 - 对 `ANIMA_UNSUPPORTED` 仅剩的 `regions` / `sketchControl`（及其他零星旧路径）做去留决断：常用项原生化，其余归档或剥离为独立可选扩展，让默认桌面安装包无需打包 Python 解释器、PyTorch 或模型。
 
-**2026-12-08 进展**　默认桌面安装包已切换为 **Zero-Python**：[desktop-stage-resources.ts](../../scripts/maintenance/desktop-stage-resources.ts) 已将全部推理、工具与语音 `.py` 移出默认打包清单，并在生成资源索引时通过 `assertNativeDesktopFiles` 强制拦截任何 `.py` 混入，主包仅保留 JSON 契约清单、许可证与 `python-extension.json`。历史 Python 推理与辅助脚本由 [desktop-python-extension.ts](../../scripts/lib/desktop-python-extension.ts) 打包为独立可选扩展，运行时经 [python_extension.rs](../../runtime-rs/crates/huiyu-inference/src/python_extension.rs) 对 `extensions/python-<digest>/` 执行全树 SHA-256 与重解析点校验，未安装扩展时在界面给出清晰安装引导。
+**2026-12-08 进展**　默认桌面安装包已切换为 **Zero-Python**：[desktop-stage-resources.ts](../../scripts/maintenance/desktop-stage-resources.ts) 已将全部推理、工具与语音 `.py` 移出默认打包清单，并在生成资源索引时通过 `assertNativeDesktopFiles` 强制拦截任何 `.py` 混入，主包仅保留 JSON 契约清单、许可证与 `python-extension.json`。历史 Python 推理与辅助脚本由 [desktop-python-extension.ts](../../scripts/lib/desktop-python-extension.ts) 打包为独立可选扩展，运行时经 [python_extension.rs](../../runtime-rs/crates/huiyu-runtime-distribution/src/python_extension.rs) 对 `extensions/python-<digest>/` 执行全树 SHA-256 与重解析点校验，未安装扩展时在界面给出清晰安装引导。
 
 **2026-12-08 已完成默认包拆分**　桌面打包将仍有调用方的 Python 脚本移入 `HUIYU-Python-<版本>.zip`。区域提示词 `regions`、LLLite 草图 `sketchControl` 和其他兼容功能按需准备。扩展随桌面版本配套，启动时核对完整文件清单和 SHA-256，控制室会显示扩展缺失、就绪或校验失败。 [Python 扩展安装与功能清单](independent-inference.md)
 
@@ -205,9 +205,9 @@
 **2026-12-08 进展**　单架构 Fatbin 压缩与按卡分发链路已落地：
 - **默认主包剥离胖 DLL**：[desktop-stage-resources.ts](../../scripts/maintenance/desktop-stage-resources.ts) 默认不再内嵌多架构 `stable-diffusion.dll`（仅在显式设置 `AICS_REQUIRE_SDCPP_ADA=1` 时内嵌），改写入轻量的 `sdcpp-accelerators.json` 校验清单。
 - **单架构编译与 Brotli-9 打包**：[sdcpp-distribution/build.ps1](../../tools/inference/sdcpp-distribution/build.ps1) 基于 CUDA 12.8 按 `sm80 / sm86 / sm89 / sm120` 分别编译并启用 `--compress-mode=size`；[desktop-sdcpp-distribution.ts](../../scripts/lib/desktop-sdcpp-distribution.ts) 以 Brotli-9 压缩生成 `HUIYU-sdcpp-<arch>-<version>.dll.br` 与双 SHA-256（原 DLL 与压缩包）校验文件并接入发布核验。
-- **运行期硬件匹配**：[sd_cpp_distribution.rs](../../runtime-rs/crates/huiyu-inference/src/sd_cpp_distribution.rs) 按本机 GPU Compute Capability（`8.0 / 8.6 / 8.9 / 12.0`）及驱动版本下限（`>= 572.61`）匹配并校验对应单架构加速包。待正式发版时全量构建 4 架构产物并记录最终安装包与各 `.dll.br` 实测体积。
+- **运行期硬件匹配**：[sd_cpp_distribution.rs](../../runtime-rs/crates/huiyu-runtime-distribution/src/sd_cpp_distribution.rs) 按本机 GPU Compute Capability（`8.0 / 8.6 / 8.9 / 12.0`）及驱动版本下限（`>= 572.61`）匹配并校验对应单架构加速包。待正式发版时全量构建 4 架构产物并记录最终安装包与各 `.dll.br` 实测体积。
 
-**2026-12-08 已完成分发链路与 SM89 实测**　默认打包已移出多架构 CUDA 加速 DLL，打包资源减少约 89.2 MB（压缩前的 DLL 大小）。升级清理会移除哈希与旧版随包 DLL 一致的文件，保留用户改动过的文件。控制室可按 GPU 架构准备匹配的加速包，下载与解压后分别校验 SHA-256。驱动或架构不满足时仍可用兼容运行库。 [单架构构建脚本](../../tools/inference/sdcpp-distribution/build.ps1) · [运行时选包与校验](../../runtime-rs/crates/huiyu-inference/src/sd_cpp_distribution.rs)
+**2026-12-08 已完成分发链路与 SM89 实测**　默认打包已移出多架构 CUDA 加速 DLL，打包资源减少约 89.2 MB（压缩前的 DLL 大小）。升级清理会移除哈希与旧版随包 DLL 一致的文件，保留用户改动过的文件。控制室可按 GPU 架构准备匹配的加速包，下载与解压后分别校验 SHA-256。驱动或架构不满足时仍可用兼容运行库。 [单架构构建脚本](../../tools/inference/sdcpp-distribution/build.ps1) · [运行时选包与校验](../../runtime-rs/crates/huiyu-runtime-distribution/src/sd_cpp_distribution.rs)
 
 RTX 4070 Ti SUPER 的 SM89 独立 DLL 约 40.5 MB，Brotli 分发文件约 13.8 MB。隔离环境用已缓存的压缩包验证了解包、校验和加载流程。兼容运行库与 SM89 加速库均成功生成 `512×640` Anima 图片。SM80、SM86 和 SM120 已接入同一分发流程，各卡实测和正式发布仍待完成。
 

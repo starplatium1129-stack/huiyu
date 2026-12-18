@@ -101,7 +101,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { NativeRunnerId, NativeRunnerStatus } from '@/api/inferenceSetupApi'
-import type { useInferenceSetup } from '@/composables/useInferenceSetup'
+import type { useInferenceSetup } from '@/composables/control/useInferenceSetup'
 import { formatSetupBytes, setupTransferPhase } from '@/utils/localSetupPreparation'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from './SetupTransferProgress.vue'

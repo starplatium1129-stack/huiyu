@@ -1,5 +1,8 @@
 //! Versioned disposable pointer-free cache. SQLite remains the only source of truth.
 use axum::body::Bytes;
+use huiyu_desktop_protocol::catalog::{
+    self as protocol, HEADER_BYTES as HEAD, MAX_ARCHIVE_BYTES as MAX, SnapshotHeader,
+};
 use rkyv::{Archive, Serialize, rancor::Error, util::AlignedVec};
 use std::{
     fs::{self, File},
@@ -7,10 +10,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const MAGIC: &[u8; 8] = b"HYPJ0001";
-pub(super) const HEAD: usize = 80; // aligned start for rkyv data
 const MIN: usize = 64 * 1024;
-const MAX: usize = 16 * 1024 * 1024;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(super) struct SnapshotDescriptor {
@@ -67,7 +67,7 @@ fn location(database: &Path, name: &str) -> Option<PathBuf> {
         return None;
     }
     let database = database.canonicalize().ok()?;
-    let cache = database.parent()?.join("catalog-derived-v1");
+    let cache = database.parent()?.join(protocol::CACHE_DIRECTORY);
     let file = cache.join(format!("{name}.rkyv"));
     (!reparse(&cache) && !reparse(&file)).then_some(file)
 }
@@ -83,14 +83,6 @@ pub(super) fn identity(file: &crate::file_identity::Identity, stamps: &[i64]) ->
     *hash.finalize().as_bytes()
 }
 
-fn header(stamp: &[u8; 32], data: &[u8]) -> [u8; HEAD] {
-    let mut head = [0; HEAD];
-    head[..8].copy_from_slice(MAGIC);
-    head[8..16].copy_from_slice(&(data.len() as u64).to_le_bytes());
-    head[16..48].copy_from_slice(stamp);
-    head[48..].copy_from_slice(digest(data).as_bytes());
-    head
-}
 fn payload_bounds(archive: &AlignedVec) -> Option<(usize, usize)> {
     let snapshot = rkyv::access::<ArchivedProjection, Error>(archive).ok()?;
     let body = snapshot.body.as_slice();
@@ -100,11 +92,8 @@ fn payload_bounds(archive: &AlignedVec) -> Option<(usize, usize)> {
 }
 
 fn decode(head: &[u8; HEAD], archive: AlignedVec, stamp: &[u8; 32]) -> Option<Bytes> {
-    if &head[..8] != MAGIC
-        || &head[16..48] != stamp
-        || u64::from_le_bytes(head[8..16].try_into().ok()?) != archive.len() as u64
-        || &head[48..] != digest(&archive).as_bytes()
-    {
+    let header = SnapshotHeader::for_stamp(head, stamp)?;
+    if header.archive_len != archive.len() as u64 || header.digest != digest(&archive).as_bytes() {
         return None;
     }
     let (start, end) = payload_bounds(&archive)?;
@@ -124,10 +113,8 @@ pub(super) fn read(database: &Path, name: &str, stamp: &[u8; 32]) -> Option<Byte
     }
     file.read_exact(&mut head).ok()?;
     // Avoid allocating a large archive for a stale generation or bogus header.
-    if &head[..8] != MAGIC || &head[16..48] != stamp {
-        return None;
-    }
-    let width = usize::try_from(u64::from_le_bytes(head[8..16].try_into().ok()?)).ok()?;
+    let header = SnapshotHeader::for_stamp(&head, stamp)?;
+    let width = usize::try_from(header.archive_len).ok()?;
     if !(MIN..=MAX).contains(&width) || file.metadata().ok()?.len() != (HEAD + width) as u64 {
         return None;
     }
@@ -145,17 +132,15 @@ pub(super) fn inspect(database: &Path, name: &str, stamp: &[u8; 32]) -> Option<S
         return None;
     }
     file.read_exact(&mut head).ok()?;
-    if &head[..8] != MAGIC || &head[16..48] != stamp {
-        return None;
-    }
-    let width = usize::try_from(u64::from_le_bytes(head[8..16].try_into().ok()?)).ok()?;
+    let header = SnapshotHeader::for_stamp(&head, stamp)?;
+    let width = usize::try_from(header.archive_len).ok()?;
     if !(MIN..=MAX).contains(&width) || file.metadata().ok()?.len() != (HEAD + width) as u64 {
         return None;
     }
     let mut data = AlignedVec::new();
     data.resize(width, 0);
     file.read_exact(&mut data).ok()?;
-    if &head[48..] != digest(&data).as_bytes() {
+    if header.digest != digest(&data).as_bytes() {
         return None;
     }
     let (start, end) = payload_bounds(&data)?;
@@ -188,7 +173,12 @@ pub(super) fn write_described(
     let parent = path.parent()?;
     fs::create_dir_all(parent).ok()?;
     let mut temp = tempfile::NamedTempFile::new_in(parent).ok()?;
-    temp.write_all(&header(stamp, &archive)).ok()?;
+    temp.write_all(&protocol::encode_header(
+        archive.len() as u64,
+        stamp,
+        digest(&archive).as_bytes(),
+    ))
+    .ok()?;
     temp.write_all(&archive).ok()?;
     let path = location(database, name)?;
     temp.persist(path).ok()?;

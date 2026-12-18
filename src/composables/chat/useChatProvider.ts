@@ -1,4 +1,4 @@
-import { loadSavedStrataProfile, saveStrataProfile } from '@/storage/chatWindowState'
+import { loadSavedStrataProfile, observeStrataProfile, saveStrataProfile } from '@/storage/chatWindowState'
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { computed, getCurrentScope, onScopeDispose, ref, watch, type Ref } from 'vue'
 import { useChatStorage, type ChatState } from './useChatStorage.ts'
@@ -17,7 +17,7 @@ function parseChatStatus(value: unknown): ChatStatus {
   return { online: status.online === true, model: typeof status.model === 'string' ? status.model : '', models }
 }
 import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL, chatApiPreset, chatApiVendorFor, chatApiAddressError, type ApiVendor } from '../../config/chatApi.ts'
-import { CHAT_PREFERENCES_KEY, CHAT_STRATA_PROFILE_KEY } from '@/utils/storageKeys'
+import { CHAT_PREFERENCES_KEY } from '@/utils/storageKeys'
 import { STORAGE_KEY } from '../../config/characters.ts'
 import { chatApi, type StrataAction, type StrataProfileInfo, type StrataStatus } from '../../api/chatApi.ts'
 import type { MuseChatStatus } from '../../types/companion.ts'
@@ -315,8 +315,9 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     strataStatus.value = result
     strataProfiles.value = result.profiles
     if (strataProfile.value && result.profiles.length > 0 && !result.profiles.some(p => p.id === strataProfile.value)) {
-      strataProfile.value = ''
-      try { saveStrataProfile('') } catch { /* 隐私模式忽略 */ }
+      try { saveStrataProfile(''); strataProfile.value = '' } catch (cause) {
+        strataError.value = cause instanceof Error ? cause.message : '本机千问档位未保存，请重试。'
+      }
     }
     strataReady.value = result.ready
   }
@@ -325,11 +326,12 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     if (isBusy.value || strataAction.value) return
     const next = profileId.trim()
     if (strataProfile.value === next) return
+    try { saveStrataProfile(next) } catch (cause) {
+      strataError.value = cause instanceof Error ? cause.message : '本机千问档位未保存，请重试。'
+      return
+    }
     strataProfile.value = next
     strataError.value = ''
-    try {
-      saveStrataProfile(next)
-    } catch { /* 隐私模式忽略 */ }
     void refreshStrataStatus()
   }
 
@@ -464,14 +466,6 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   // 只读不写，不会循环。
   async function syncApiSettingsFromStorage(event: StorageEvent) {
     if (event.storageArea !== null && event.storageArea !== globalThis.localStorage) return
-    if (event.key === CHAT_STRATA_PROFILE_KEY) {
-      const next = loadSavedStrataProfile()
-      if (next !== strataProfile.value) {
-        strataProfile.value = next
-        if (chatProvider.value === 'strata') void refreshStrataStatus()
-      }
-      return
-    }
     if (event.key !== null && event.key !== STORAGE_KEY && event.key !== CHAT_PREFERENCES_KEY && event.key !== 'aics_chat_model') return
     try {
       if (!await storage.reloadConnectionSettings() || disposed) return
@@ -481,6 +475,12 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       if (chatProvider.value === 'chatgpt') void chatGpt.refreshStatus(true)
     } catch { if (!disposed && cleanConnection()) apiConfigHint.value = '另一窗口的配置尚未同步，请稍后重试。' }
   }
+  const stopStrata = observeStrataProfile(() => {
+    const next = loadSavedStrataProfile()
+    if (next === strataProfile.value) return
+    strataProfile.value = next
+    if (chatProvider.value === 'strata') void refreshStrataStatus()
+  })
   window.addEventListener('storage', syncApiSettingsFromStorage)
   if (getCurrentScope()) {
     onScopeDispose(() => {
@@ -489,6 +489,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       chatStatusRequest?.abort()
       museStatusRequest?.abort()
       chatStatusRequest = museStatusRequest = null
+      stopStrata()
       window.removeEventListener('storage', syncApiSettingsFromStorage)
     })
   }

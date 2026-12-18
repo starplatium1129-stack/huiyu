@@ -5,7 +5,7 @@ use crate::{
 };
 use axum::http::{HeaderMap, Method};
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
-use hmac::{Hmac, Mac};
+use huiyu_desktop_protocol::gateway::{self as protocol, is_lower_hex_32};
 use serde::Serialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -165,24 +165,18 @@ impl HostAuthority {
         body: &[u8],
         input: &Value,
     ) -> bool {
-        let is_hex = |s: &str| {
-            s.len() == 64
-                && s.bytes()
-                    .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
-        };
         let Some(timestamp) = input["timestamp"].as_u64() else {
             return false;
         };
         let Some(nonce) = input["nonce"].as_str() else {
             return false;
         };
-        let Some(proof) = header(headers, "x-aics-host-proof") else {
+        let Some(proof) = header(headers, protocol::HOST_PROOF_HEADER) else {
             return false;
         };
         let now = now_ms();
-        if !is_hex(secret)
-            || !is_hex(nonce)
-            || !is_hex(proof)
+        if !is_lower_hex_32(secret)
+            || !is_lower_hex_32(nonce)
             || timestamp.abs_diff(now) > 30_000
             || !is_direct_local(headers, peer)
             || !host_allowed(header(headers, "host").unwrap_or(""))
@@ -191,14 +185,7 @@ impl HostAuthority {
         {
             return false;
         }
-        let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes())
-            .expect("HMAC accepts all key lengths");
-        mac.update(b"aics-desktop-host:v1\n");
-        mac.update(body);
-        if mac
-            .verify_slice(&hex::decode(proof).unwrap_or_default())
-            .is_err()
-        {
+        if !protocol::verify_host_body(secret, body, proof) {
             return false;
         }
         let mut state = self.state.lock().unwrap();

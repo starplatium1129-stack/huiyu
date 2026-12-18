@@ -1,19 +1,25 @@
 import { CHAT_STRATA_PROFILE_KEY, CHAT_TURN_KEY, ROOM_PRESENTATION_KEY } from '../utils/storageKeys.ts'
 
-// These keys coordinate windows on the same device and must not sync to a profile.
+import { profileLocalStorage, subscribeProfileKey, writeProfileLocal } from '../platform/web/profileStorage.ts'
+
+// The selected model is a durable preference, not a playback signal.
 export function loadSavedStrataProfile(): string {
   try {
-    return (localStorage.getItem(CHAT_STRATA_PROFILE_KEY) || '').trim()
+    return (profileLocalStorage.getItem(CHAT_STRATA_PROFILE_KEY) || '').trim()
   } catch {
     return ''
   }
 }
 
 export function saveStrataProfile(value: string) {
-  if (value) localStorage.setItem(CHAT_STRATA_PROFILE_KEY, value)
-  else localStorage.removeItem(CHAT_STRATA_PROFILE_KEY)
+  return writeProfileLocal(CHAT_STRATA_PROFILE_KEY, value || null)
 }
 
+export function observeStrataProfile(changed: () => void) {
+  return subscribeProfileKey(CHAT_STRATA_PROFILE_KEY, changed)
+}
+
+// Playback notifications and presentation ownership deliberately stay device-local.
 export function notifyChatPlayback() {
   try { localStorage.setItem(CHAT_TURN_KEY, String(Date.now())) } catch { /* optional playback coordination */ }
 }

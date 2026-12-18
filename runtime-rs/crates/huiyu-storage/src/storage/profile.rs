@@ -46,6 +46,10 @@ const SETTINGS: &[&str] = &[
     "aics_user_personas_v1",
     "aics_chat_strata_profile_v1",
     "aics_native_runner_mode_v1",
+    "aics_setup_image_model",
+    "aics_interrogate_assist_v1",
+    "aics_drawing_style_era_v1",
+    "aics_drawing_atmosphere_boosts_v1",
     "aics_companion_live2d_v1",
     "aics_live2d_quality_v1",
     "aics_stage_framing_v1",
@@ -334,7 +338,7 @@ fn snapshot(
 pub(super) fn read_command(c: &Context, command: &Value) -> Result<Value> {
     let kind = string(command, "kind")?;
     if kind == "profile.readLegacy" {
-        return legacy::missing(c);
+        return legacy::missing(c, command["scope"].as_str());
     }
     if kind == "profile.readChatArchive" {
         let known = command

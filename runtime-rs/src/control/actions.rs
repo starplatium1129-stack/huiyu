@@ -154,7 +154,7 @@ impl ControlService {
         Ok(parsed)
     }
     pub(super) async fn service_action(
-        &self,
+        self: &Arc<Self>,
         kind: ServiceKind,
         start: bool,
         op: &Value,
@@ -176,7 +176,7 @@ impl ControlService {
         }
         if kind == ServiceKind::Voice && self.voice.native_selected() {
             if start {
-                self.voice.start_native().await?;
+                self.voice.start_native(Some(self.clone())).await?;
             } else {
                 self.voice.retire_native().await?;
             }
@@ -193,7 +193,7 @@ impl ControlService {
         // acknowledge a missing native worker as a successful start.
         if kind == ServiceKind::Voice && self.voice.voxcpm_selected() {
             if start {
-                self.voice.start_voxcpm().await?;
+                self.voice.start_voxcpm(Some(self.clone())).await?;
             } else {
                 self.voice.retire_native().await?;
             }
@@ -382,9 +382,8 @@ impl ControlService {
                     "ollama-unload" => service.unload().await,
                     "mode-draw" => {
                         if remote_drawing {
-                            let images = service.images.read().unwrap().upgrade().ok_or_else(|| ApiError::new(503, "REMOTE_UNAVAILABLE", "远程绘图服务未接入"))?;
-                            let status = images.get_status("krea2").await?;
-                            if status["online"] != true {
+                            let remote = service.drawing.upgrade().and_then(|drawing| drawing.remote.clone()).ok_or_else(|| ApiError::new(503, "REMOTE_UNAVAILABLE", "远程绘图服务未接入"))?;
+                            if !remote.online().await? {
                                 return Err(ApiError::new(503, "REMOTE_MODEL_UNAVAILABLE", "远程绘图已连接，但没有可用的原生图像模型"));
                             }
                             service.stage(&op, 3);

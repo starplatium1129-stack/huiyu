@@ -1,4 +1,6 @@
 //! Generate wire types from Rust source without linking Tauri or the inference runtime.
+mod http_codegen;
+
 use serde_derive_internals::{
     Ctxt, Derive,
     ast::{Container, Data, Style},
@@ -75,7 +77,7 @@ const SOURCES: &[(&str, &[&str])] = &[
     ),
 ];
 
-fn ts(ty: &Type) -> String {
+pub(crate) fn ts(ty: &Type) -> String {
     if let Type::Tuple(tuple) = ty
         && tuple.elems.is_empty()
     {
@@ -102,8 +104,9 @@ fn ts(ty: &Type) -> String {
     };
     match (name.as_str(), args.as_slice()) {
         ("bool", []) => "boolean".into(),
-        ("String", []) => "string".into(),
-        ("u8" | "u32" | "i32" | "u64" | "i64" | "f64", []) => "number".into(),
+        ("String" | "PathBuf", []) => "string".into(),
+        ("HttpOk", []) => "true".into(),
+        ("u8" | "u16" | "u32" | "usize" | "i32" | "u64" | "i64" | "f64", []) => "number".into(),
         ("Value", []) => "unknown".into(),
         ("Map", [key, value]) if key == "string" => format!("Record<string, {value}>"),
         ("Vec", [item]) => format!("Array<{item}>"),
@@ -115,6 +118,9 @@ fn ts(ty: &Type) -> String {
                 .any(|(_, names)| names.contains(&name.as_str())) =>
         {
             name
+        }
+        (_, []) if http_codegen::type_name(&name).is_some() => {
+            http_codegen::type_name(&name).unwrap().into()
         }
         _ => panic!("unsupported wire type {name}"),
     }
@@ -254,12 +260,23 @@ fn main() {
     }
     output.push_str(&commands);
     output.push_str("}\n");
-    let target = root.join("types/runtime.generated.ts");
+    let check = env::args().any(|arg| arg == "--check");
+    update(root, "types/runtime.generated.ts", output, check);
+    update(
+        root,
+        "types/runtime-http.generated.ts",
+        http_codegen::generate(root),
+        check,
+    );
+}
+
+fn update(root: &Path, path: &str, output: String, check: bool) {
+    let target = root.join(path);
     if fs::read_to_string(&target).is_ok_and(|s| s.replace("\r\n", "\n") == output) {
         return;
     }
-    if env::args().any(|arg| arg == "--check") {
-        eprintln!("Rust contracts changed. Run npm run contracts:generate.");
+    if check {
+        eprintln!("{path} is stale. Run npm run contracts:generate.");
         std::process::exit(1);
     }
     fs::write(target, output).unwrap();

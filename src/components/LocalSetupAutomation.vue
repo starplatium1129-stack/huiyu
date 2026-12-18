@@ -167,7 +167,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
 import AnimatedSelection from './visual/AnimatedSelection.vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
-import { useLocalSetupAutomation } from '../composables/useLocalSetupAutomation'
+import { useLocalSetupAutomation } from '../composables/control/useLocalSetupAutomation'
 import {
   firstDrawingRoute, formatSetupBytes as formatBytes, modelPreparationState,
 } from '@/utils/localSetupPreparation'

@@ -190,23 +190,9 @@ impl ControlService {
         }
         let _action = self.comfy_action.lock().await;
         self.voice.retire_native().await?;
-        let images = self.images.read().unwrap().upgrade();
-        let _gpu = if self.native_gpu_owned() {
-            Some(
-                images
-                    .ok_or_else(|| {
-                        ApiError::new(
-                            503,
-                            "NATIVE_RUNTIME_UNAVAILABLE",
-                            "独立推理服务未接入，无法确认显存释放",
-                        )
-                    })?
-                    .native_engine()
-                    .comfy_handoff()
-                    .await?,
-            )
-        } else {
-            None
+        let _gpu = match self.drawing.upgrade() {
+            Some(drawing) => drawing.gpu.for_comfy_if_owned().await?,
+            None => None,
         };
         if self.shutdown.is_cancelled() {
             return Err(ApiError::new(503, "SHUTTING_DOWN", "运行时正在退出"));
@@ -374,11 +360,7 @@ impl ControlService {
         Ok(())
     }
     pub(super) fn native_gpu_owned(&self) -> bool {
-        self.images
-            .read()
-            .unwrap()
-            .upgrade()
-            .is_some_and(|images| images.native_gpu_owned())
+        self.drawing.upgrade().is_some_and(|drawing| drawing.gpu.owns_gpu())
     }
     pub(super) async fn stop_comfy_for_native(&self) -> Result<()> {
         // /free acknowledges a queued request; it is not proof of CUDA release.

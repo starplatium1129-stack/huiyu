@@ -48,3 +48,18 @@ pub fn key(path: &Path) -> Result<String> {
         value.into_owned()
     })
 }
+
+/// Canonical paths strictly inside the supplied root. Callers impose their own link policy.
+pub fn within(root: &Path, path: &Path) -> Option<PathBuf> {
+    let root = root.canonicalize().ok()?;
+    let path = path.canonicalize().ok()?;
+    (path.starts_with(&root) && path != root).then_some(path)
+}
+
+pub fn file(root: &Path, name: &str, nonempty: bool) -> Option<PathBuf> {
+    let path = within(root, &root.join(name))?;
+    std::fs::metadata(&path)
+        .ok()
+        .filter(|meta| meta.is_file() && (!nonempty || meta.len() > 0))
+        .map(|_| path)
+}

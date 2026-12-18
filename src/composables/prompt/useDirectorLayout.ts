@@ -104,14 +104,10 @@ export function useDrawingWorkspaceControls(params: {
 
   const interrogateMode = computed(() => drawEngine.value === 'krea2' || drawEngine.value === 'moss' && pb.isUnbound ? 'caption' : 'tag')
   const interrogateSubjectMode = computed<'free' | 'bound'>(() => pb.isUnbound ? 'free' : 'bound')
-  const interrogateAssist = ref(false)
-  try { interrogateAssist.value = directorPreferences.assist() } catch { /* Storage can be unavailable. */ }
+  const interrogateAssist = directorPreferences.assist
   const interrogateLayout = computed(() => interrogateAssist.value
     && (drawEngine.value === 'moss' || drawEngine.value === 'anima' && !pb.isUnbound))
-  function setInterrogateAssist(value: boolean) {
-    interrogateAssist.value = value
-    try { directorPreferences.saveAssist(value) } catch { /* Keep the current session usable. */ }
-  }
+  const setInterrogateAssist = directorPreferences.saveAssist
 
   const drawingHasContent = computed(() => !!(pb.castRequiresNoLora && (drawEngine.value === 'moss' || drawEngine.value === 'anima')
     || pb.visualDescription.trim() || pb.story.trim() || pb.sceneId

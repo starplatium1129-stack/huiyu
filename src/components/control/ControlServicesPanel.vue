@@ -142,7 +142,7 @@ import { videoReturnLocation } from '@/utils/localSetupPreparation'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
-import { useControlContext } from '@/composables/useControlContext'
+import { useControlContext } from '@/composables/control/useControlContext'
 const { status, actions } = useControlContext()
 const route = useRoute()
 const statusUsable = computed(() => status.statusLoaded.value && !status.statusError.value)

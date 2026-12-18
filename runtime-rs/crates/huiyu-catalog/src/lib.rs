@@ -7,3 +7,4 @@ pub mod image_catalog;
 pub mod krea_styles;
 pub mod maintenance;
 pub mod tags;
+pub mod engine_manifest;

@@ -487,6 +487,7 @@ pub(super) mod downloads {
             &send,
             &cancel,
             allow_mirror,
+            setup_download::check_space,
             #[cfg(windows)]
             archive_checks,
         );

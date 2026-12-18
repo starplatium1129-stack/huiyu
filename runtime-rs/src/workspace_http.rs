@@ -94,7 +94,7 @@ async fn perform(
             .into_response());
     }
     let path = segments(uri.path().strip_prefix("/api/workspace").unwrap_or(""))?;
-    let query: Query = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
+    let mut query: Query = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
         .into_owned()
         .collect();
     if path.first().map(String::as_str) == Some("media-content")
@@ -231,6 +231,16 @@ async fn perform(
     } else {
         None
     };
+    // Response compatibility only, never authorization. The old WebView fetch
+    // had no scope and rejects fields absent from its eight-key allowlist.
+    // Preserve the original unscoped RPC/HTTP list for non-browser clients.
+    if path == ["profile", "legacy"]
+        && matches!(*method, Method::GET | Method::HEAD)
+        && !query.contains_key("scope")
+        && headers.get("sec-fetch-dest").is_some_and(|value| value == "empty")
+    {
+        query.insert("scope".into(), "webview-v1".into());
+    }
     let (command, chunk) = match json::prepare(
         body,
         method.clone(),

@@ -30,7 +30,4 @@ export interface VideoPromptPreviewRequest extends VideoPromptSource {
   mode: VideoInputMode
 }
 
-export interface VideoPromptPreview {
-  prompt: string
-  negative?: string
-}
+export type VideoPromptPreview = Pick<import('./runtime-http.generated').VideoPromptPreviewReply, 'prompt' | 'negative'>

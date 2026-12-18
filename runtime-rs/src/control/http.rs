@@ -196,6 +196,7 @@ async fn sd_status() -> Response {
 mod configuration {
     use super::super::{ApiError, ControlService, Result};
     use axum::{Extension, Json};
+    use huiyu_contracts::{HttpOk, control::{ControlPreferenceRequest, ControlPreferenceResult}};
     use serde_json::{Value, json};
     use std::sync::Arc;
 
@@ -331,12 +332,15 @@ mod configuration {
     pub(super) async fn preference(
         Extension(s): Extension<Arc<ControlService>>,
         Json(body): Json<Value>,
-    ) -> Result<Json<Value>> {
-        let enabled = body["autoStartVoice"]
-            .as_bool()
-            .ok_or_else(|| ApiError::invalid("autoStartVoice 必须为布尔值"))?;
-        s.patch(json!({"autoStartVoice":enabled})).await?;
-        Ok(Json(json!({"ok":true,"autoStartVoice":enabled})))
+    ) -> Result<Json<ControlPreferenceResult>> {
+        // Keep this endpoint's INVALID_REQUEST (400), rather than Axum's default 422.
+        if !body.is_object() {
+            return Err(ApiError::invalid("autoStartVoice 必须为布尔值"));
+        }
+        let ControlPreferenceRequest { auto_start_voice } = serde_json::from_value(body)
+            .map_err(|_| ApiError::invalid("autoStartVoice 必须为布尔值"))?;
+        s.patch(json!({"autoStartVoice":auto_start_voice})).await?;
+        Ok(Json(ControlPreferenceResult { ok: HttpOk, auto_start_voice }))
     }
 }
 
@@ -347,6 +351,7 @@ mod status {
         extract::Query,
         response::{IntoResponse, Response},
     };
+    use huiyu_contracts::{HttpOk, control::ControlShareLinkResult};
     use serde::ser::{SerializeMap as _, SerializeSeq as _};
     use serde_json::{Value, json};
     use std::{collections::HashMap, sync::Arc};
@@ -441,8 +446,8 @@ mod status {
         .await
         .unwrap_or_else(|_| (false, json!({"voiceStart":false,"voiceStop":false,"webui":false,"comfy":false})))
     }
-    pub(super) async fn share(Extension(s): Extension<Arc<ControlService>>) -> Json<Value> {
-        Json(json!({"ok":true,"shareLink":s.share_link().await}))
+    pub(super) async fn share(Extension(s): Extension<Arc<ControlService>>) -> Json<ControlShareLinkResult> {
+        Json(ControlShareLinkResult { ok: HttpOk, share_link: s.share_link().await })
     }
     pub(super) async fn logs(
         Extension(s): Extension<Arc<ControlService>>,

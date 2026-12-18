@@ -1,3 +1,4 @@
+import { isGenerationRequestRejection } from '../../types/runtime-http.generated'
 import { apiClient, ApiClientError, type ApiClient } from './client'
 import { AcceptedTaskTerminalError } from '../application/artwork/taskResultIdentity'
 import { resolveRuntimeUrl, runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -244,11 +245,10 @@ function readReceipt<T extends object>(request: DirectRequest<T>, value: Record<
   if (value.ok !== true || value.requestKey !== request.key)
     throw new ApiClientError('接收凭据与原请求不符，请核对原任务。', { kind: 'invalid-response' })
   if (value.rejected && typeof value.rejected === 'object') {
-    const rejected = value.rejected as Record<string, unknown>
-    if (typeof rejected.message !== 'string' || typeof rejected.code !== 'string' || !Number.isInteger(rejected.status)
-      || Number(rejected.status) < 400 || Number(rejected.status) > 599)
+    const rejected = value.rejected
+    if (!isGenerationRequestRejection(rejected) || rejected.status < 400 || rejected.status > 599)
       throw new ApiClientError('接收拒绝凭据无效', { kind: 'invalid-response' })
-    throw new DirectRequestRejected(rejected.message, rejected.code, rejected.status as number)
+    throw new DirectRequestRejected(rejected.message, rejected.code, rejected.status)
   }
   if (value[request.field]) return request.decode(value)
   if (value[request.field] !== null) throw new ApiClientError('接收记录无效', { kind: 'invalid-response' })

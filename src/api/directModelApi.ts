@@ -1,3 +1,4 @@
+import { isImageUploadReply, type ImageUploadReply } from '../../types/runtime-http.generated'
 import { apiClient } from './client'
 import type { DirectImageModelStatus, MossMemoryMode, MossMemoryTierId, MossRuntimeStatus, MossTierSnapshot } from '@/config/directImageModels'
 import { readMossModels } from '../application/engines/mossStatus'
@@ -65,9 +66,9 @@ export async function qwenStatus(signal: AbortSignal): Promise<DirectImageModelS
 }
 
 export async function uploadQwenImage(blob: Blob, signal: AbortSignal): Promise<string> {
-  const value = await apiClient.request<{ ok: true; name: string }>('/api/qwen/images/raw', {
+  const value = await apiClient.request<ImageUploadReply>('/api/qwen/images/raw', {
     method: 'POST', body: blob, signal, headers: { 'Content-Type': 'application/octet-stream' }, timeoutMs: 60_000,
-    validate: v => v.ok === true && typeof v.name === 'string' && !!v.name,
+    validate: v => isImageUploadReply(v) && !!v.name,
   })
   return value.name
 }
@@ -144,9 +145,9 @@ export async function generateKeyframe(request: KeyframeRequest, signal: AbortSi
     for (const blob of request.images) {
       if (!blob.size || blob.size > 16 * 1024 * 1024 || !['image/png', 'image/jpeg', 'image/webp'].includes(blob.type)) throw new Error('参考图支持 16 MiB 以内的 PNG、JPEG 或 WebP')
       onProgress?.(`正在准备参考图 ${names.length + 1} / ${request.images.length}`)
-      const upload = await apiClient.request<{ok: boolean; name: string}>('/api/keyframe/images/raw', {
+      const upload = await apiClient.request<ImageUploadReply>('/api/keyframe/images/raw', {
         method: 'POST', body: blob, headers: { 'Content-Type': 'application/octet-stream' }, signal, timeoutMs: 60_000,
-        validate: value => value.ok === true && typeof value.name === 'string' && !!value.name,
+        validate: value => isImageUploadReply(value) && !!value.name,
       })
       checkSession()
       names.push(upload.name)

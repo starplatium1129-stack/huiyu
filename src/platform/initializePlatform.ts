@@ -5,14 +5,12 @@ import { activateProfileStorage, hasPendingProfileWrites, hasProfileRecoveryData
 import { createProfilePort } from './desktop/profilePort'
 import { workspaceRequest } from '@/api/workspace'
 import { getDesktopRuntime, getDesktopWindowRole, initializeDesktopRuntime, onDesktopRuntime, refreshDesktopRuntime } from './desktop/runtime'
-import { hostApi, isNativeDesktopOrigin } from './desktop/hostApi'
+import { isDesktopHost, isNativeDesktopOrigin } from './desktop/hostApi'
 import { onProfileChange } from './desktop/profileChanges'
 import type { ProfileDomain } from '../../types/profile'
 import { artworkCleanupFrozen, consumeTaskReloadApproval, maintenanceFrozen, windowTasksBusy } from './maintenanceParticipants'
 
-export function isDesktopHost(): boolean {
-  return '__TAURI_INTERNALS__' in window || Boolean(hostApi()) || isNativeDesktopOrigin(location.origin)
-}
+export { isDesktopHost }
 
 // A ready gateway may already belong to B while the profile cache is still A.
 // Consumers showing a snapshot can check the same fence as the desktop sync.

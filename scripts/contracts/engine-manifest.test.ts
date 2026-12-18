@@ -50,7 +50,7 @@ test('engine registry covers every existing image family and video model without
   assert.deepEqual(engines.filter(id => engineSpec(id)?.kind === 'video').sort(), [...videoIds].sort())
   assert.equal(FAMILY_TO_ROUTE.get('creative'), 'creative')
   assert.equal(FAMILY_TO_ROUTE.get('manga-screen'), 'manga')
-  const rust = readFileSync(new URL('../../runtime-rs/src/engine_manifest.rs', import.meta.url), 'utf8')
+  const rust = readFileSync(new URL('../../runtime-rs/crates/huiyu-catalog/src/engine_manifest.rs', import.meta.url), 'utf8')
   const rustIds = [...rust.matchAll(/^ *(?:#\[serde\(rename = "([^"]+)"\)\]\n *)?([A-Z][A-Za-z0-9_]*),$/gm)]
     .map(([, id, variant]) => id ?? variant.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase())
   assert.deepEqual(rustIds.sort(), [...engines].sort())

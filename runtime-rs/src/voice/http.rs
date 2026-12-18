@@ -113,7 +113,7 @@ async fn prepare(
         }
         _ => {}
     }
-    let mut value = payload::validate(&json!({"voice": voice, "text": "準備"}), &settings)?;
+    let mut value = payload::validate(&json!({"voice": voice, "text": "準備"}), &settings, state.voice_admission())?;
     value.pinned = pinned;
     let background = input["background"] == true;
     if background {
@@ -154,7 +154,7 @@ async fn post_audio(
     service.running(&state)?;
     let settings = service.speech.current_settings();
     let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 240);
-    let value = payload::validate(&input, &settings)?;
+    let value = payload::validate(&input, &settings, state.voice_admission())?;
     let mut response = service
         .speech
         .audio(value, deadline)
@@ -186,7 +186,7 @@ async fn get_audio(
     let input = serde_json::to_value(query).expect("String query serializes");
     let settings = service.speech.current_settings();
     let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 240);
-    let value = payload::validate(&input, &settings)?;
+    let value = payload::validate(&input, &settings, state.voice_admission())?;
     let (bytes, content_type, cached, spec) = service
         .speech
         .buffered_observed(value, deadline)
@@ -226,7 +226,7 @@ async fn get_pcm(
     let input = serde_json::to_value(query).expect("String query serializes");
     let settings = service.speech.current_settings();
     let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 180);
-    let value = payload::validate(&input, &settings)?;
+    let value = payload::validate(&input, &settings, state.voice_admission())?;
     let mut response = service
         .speech
         .stream_pcm(value, deadline)

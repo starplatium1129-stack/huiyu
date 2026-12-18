@@ -29,6 +29,7 @@ export interface BackupFile {
     history: BackupRecord[]
     projects: BackupRecord[]
     settings: Record<string, string>
+    drawingPreferences?: true
   }
   images: BackupImage[]
 }
@@ -147,6 +148,7 @@ export function normalizeBackup(raw: unknown): BackupFile {
       history: records(data.history, 'history', version < 2),
       projects: records(data.projects, 'projects', version < 2),
       settings: settings(data.settings),
+      ...(data.drawingPreferences === true ? { drawingPreferences: true as const } : {}),
     },
     images: images as BackupImage[],
   }
@@ -175,6 +177,7 @@ export function createBackup(payload: {
       history: payload.history || [],
       projects: payload.projects || [],
       settings: backupSafeSettings(payload.settings || {}),
+      drawingPreferences: true,
     },
     images: payload.images || [],
   })

@@ -1,4 +1,5 @@
 use super::*;
+pub use huiyu_desktop_protocol::catalog::SnapshotSlice;
 use axum::body::Bytes;
 use sha2::{Digest, Sha256};
 use std::{
@@ -17,16 +18,6 @@ pub struct Projection {
     pub gzip: bool,
     pub vary: bool,
     pub tag: String,
-}
-
-#[derive(Clone, Debug)]
-pub struct SnapshotSlice {
-    pub file_name: String,
-    pub stamp_hex: String,
-    pub etag: String,
-    pub archive_len: u64,
-    pub payload_offset: u64,
-    pub payload_len: u64,
 }
 
 struct Encoded {

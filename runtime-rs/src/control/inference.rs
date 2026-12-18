@@ -1,5 +1,8 @@
 
+pub(super) mod wire;
+
 use super::*;
+use wire::InferenceSettingsSnapshot;
 use crate::generation::native::{
     Settings,
     sd_cpp::{cuda_free_bytes, cuda_vram_bytes},
@@ -10,101 +13,8 @@ use axum::{
 };
 use serde::Deserialize;
 
-const GIB: u64 = 1 << 30;
-// 16 GB cards report ~15.5-15.99 GiB via CUDA; 24 GB cards report ~23.5-24.0 GiB.
-const GPT_SOVITS_COEXIST_TOTAL_VRAM_BYTES: u64 = 15 * GIB;
-const GPT_SOVITS_COEXIST_FREE_VRAM_BYTES: u64 = 3 * GIB;
-// 24 GB RAM hosts report ~23.5-23.9 GiB; 32 GB RAM hosts report ~31.5-31.9 GiB.
-const GPT_SOVITS_COEXIST_TOTAL_PHYS_BYTES: u64 = 23 * GIB;
-const GPT_SOVITS_COEXIST_LAUNCH_PHYS_BYTES: u64 = 4 * GIB;
-const GPT_SOVITS_COEXIST_KEEP_PHYS_BYTES: u64 = 2 * GIB;
-const GPT_SOVITS_COEXIST_LAUNCH_COMMIT_BYTES: u64 = 5 * GIB;
-const GPT_SOVITS_COEXIST_KEEP_COMMIT_BYTES: u64 = 3 * GIB;
-
-const VOXCPM_COMPACT_COEXIST_TOTAL_VRAM_BYTES: u64 = 15 * GIB;
-const VOXCPM_COMPACT_COEXIST_FREE_VRAM_BYTES: u64 = 3 * GIB;
-const VOXCPM_COMPACT_COEXIST_TOTAL_PHYS_BYTES: u64 = 23 * GIB;
-const VOXCPM_COMPACT_COEXIST_LAUNCH_PHYS_BYTES: u64 = 4 * GIB;
-const VOXCPM_COMPACT_COEXIST_KEEP_PHYS_BYTES: u64 = 2 * GIB;
-const VOXCPM_COMPACT_COEXIST_LAUNCH_COMMIT_BYTES: u64 = 5 * GIB;
-const VOXCPM_COMPACT_COEXIST_KEEP_COMMIT_BYTES: u64 = 3 * GIB;
-
-const VOXCPM_COEXIST_TOTAL_VRAM_BYTES: u64 = 22 * GIB;
-const VOXCPM_COEXIST_FREE_VRAM_BYTES: u64 = 6 * GIB;
-const VOXCPM_COEXIST_TOTAL_PHYS_BYTES: u64 = 30 * GIB;
-const VOXCPM_COEXIST_LAUNCH_PHYS_BYTES: u64 = 6 * GIB;
-const VOXCPM_COEXIST_KEEP_PHYS_BYTES: u64 = 3 * GIB;
-const VOXCPM_COEXIST_LAUNCH_COMMIT_BYTES: u64 = 8 * GIB;
-const VOXCPM_COEXIST_KEEP_COMMIT_BYTES: u64 = 4 * GIB;
-
-const VOICE_HEADROOM_MIN_PHYS_BYTES: u64 = 6 * GIB;
-const VOICE_HEADROOM_MIN_COMMIT_BYTES: u64 = 6 * GIB;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) struct HostMemorySnapshot {
-    pub(super) total_phys: u64,
-    pub(super) avail_phys: u64,
-    pub(super) avail_commit: u64,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct InferenceMemorySnapshot {
-    total_vram: Option<u64>,
-    free_vram: Option<u64>,
-    host: Option<HostMemorySnapshot>,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct VoiceCoexistBudget {
-    min_total_vram: u64,
-    min_free_vram: u64,
-    min_total_phys: u64,
-    min_launch_phys: u64,
-    min_keep_phys: u64,
-    min_launch_commit: u64,
-    min_keep_commit: u64,
-}
-
-#[cfg(windows)]
-pub(super) fn host_memory_snapshot() -> Option<HostMemorySnapshot> {
-    #[repr(C)]
-    struct MemoryStatus {
-        length: u32,
-        load: u32,
-        total_phys: u64,
-        avail_phys: u64,
-        total_page: u64,
-        avail_page: u64,
-        total_virtual: u64,
-        avail_virtual: u64,
-        extended: u64,
-    }
-    #[link(name = "kernel32")]
-    unsafe extern "system" {
-        fn GlobalMemoryStatusEx(status: *mut MemoryStatus) -> i32;
-    }
-    let mut status = MemoryStatus {
-        length: std::mem::size_of::<MemoryStatus>() as u32,
-        load: 0,
-        total_phys: 0,
-        avail_phys: 0,
-        total_page: 0,
-        avail_page: 0,
-        total_virtual: 0,
-        avail_virtual: 0,
-        extended: 0,
-    };
-    (unsafe { GlobalMemoryStatusEx(&mut status) } != 0).then_some(HostMemorySnapshot {
-        total_phys: status.total_phys,
-        avail_phys: status.avail_phys,
-        avail_commit: status.avail_page,
-    })
-}
-
-#[cfg(not(windows))]
-pub(super) fn host_memory_snapshot() -> Option<HostMemorySnapshot> {
-    None
-}
+use huiyu_control::voice_budget::{InferenceMemorySnapshot, voice_coexist_launch_ok};
+use huiyu_core::host_memory::host_memory_snapshot;
 
 fn inference_memory_snapshot() -> InferenceMemorySnapshot {
     InferenceMemorySnapshot {
@@ -112,100 +22,6 @@ fn inference_memory_snapshot() -> InferenceMemorySnapshot {
         free_vram: cuda_free_bytes("cuda0"),
         host: host_memory_snapshot(),
     }
-}
-
-pub(super) fn voice_host_headroom(host: Option<HostMemorySnapshot>) -> bool {
-    host.is_some_and(|mem| {
-        mem.total_phys >= GPT_SOVITS_COEXIST_TOTAL_PHYS_BYTES
-            && mem.avail_phys >= VOICE_HEADROOM_MIN_PHYS_BYTES
-            && mem.avail_commit >= VOICE_HEADROOM_MIN_COMMIT_BYTES
-    })
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum VoiceCoexistKind {
-    /// Local GPT-SoVITS (~1.5-2.5 GiB FP16 VRAM).
-    GptSoVits,
-    /// Native quantized VoxCPM2 (Q4_A32 + I8_ROW, <= 2.5 GiB VRAM; coexists on 16 GB cards).
-    VoxCpm2Compact,
-    /// Unquantized BF16 / Python VoxCPM2 (~4.8-5.1 GiB VRAM; requires 24 GB+ cards).
-    VoxCpm2,
-}
-
-impl VoiceCoexistKind {
-    fn budget(self) -> VoiceCoexistBudget {
-        match self {
-            Self::GptSoVits => VoiceCoexistBudget {
-                min_total_vram: GPT_SOVITS_COEXIST_TOTAL_VRAM_BYTES,
-                min_free_vram: GPT_SOVITS_COEXIST_FREE_VRAM_BYTES,
-                min_total_phys: GPT_SOVITS_COEXIST_TOTAL_PHYS_BYTES,
-                min_launch_phys: GPT_SOVITS_COEXIST_LAUNCH_PHYS_BYTES,
-                min_keep_phys: GPT_SOVITS_COEXIST_KEEP_PHYS_BYTES,
-                min_launch_commit: GPT_SOVITS_COEXIST_LAUNCH_COMMIT_BYTES,
-                min_keep_commit: GPT_SOVITS_COEXIST_KEEP_COMMIT_BYTES,
-            },
-            Self::VoxCpm2Compact => VoiceCoexistBudget {
-                min_total_vram: VOXCPM_COMPACT_COEXIST_TOTAL_VRAM_BYTES,
-                min_free_vram: VOXCPM_COMPACT_COEXIST_FREE_VRAM_BYTES,
-                min_total_phys: VOXCPM_COMPACT_COEXIST_TOTAL_PHYS_BYTES,
-                min_launch_phys: VOXCPM_COMPACT_COEXIST_LAUNCH_PHYS_BYTES,
-                min_keep_phys: VOXCPM_COMPACT_COEXIST_KEEP_PHYS_BYTES,
-                min_launch_commit: VOXCPM_COMPACT_COEXIST_LAUNCH_COMMIT_BYTES,
-                min_keep_commit: VOXCPM_COMPACT_COEXIST_KEEP_COMMIT_BYTES,
-            },
-            Self::VoxCpm2 => VoiceCoexistBudget {
-                min_total_vram: VOXCPM_COEXIST_TOTAL_VRAM_BYTES,
-                min_free_vram: VOXCPM_COEXIST_FREE_VRAM_BYTES,
-                min_total_phys: VOXCPM_COEXIST_TOTAL_PHYS_BYTES,
-                min_launch_phys: VOXCPM_COEXIST_LAUNCH_PHYS_BYTES,
-                min_keep_phys: VOXCPM_COEXIST_KEEP_PHYS_BYTES,
-                min_launch_commit: VOXCPM_COEXIST_LAUNCH_COMMIT_BYTES,
-                min_keep_commit: VOXCPM_COEXIST_KEEP_COMMIT_BYTES,
-            },
-        }
-    }
-}
-
-fn voice_coexist_total_ok(kind: VoiceCoexistKind, total_vram: Option<u64>) -> bool {
-    total_vram.is_some_and(|total| total >= kind.budget().min_total_vram)
-}
-
-fn voice_coexist_host_ok(
-    kind: VoiceCoexistKind,
-    host: Option<HostMemorySnapshot>,
-    worker_ready: bool,
-) -> bool {
-    let budget = kind.budget();
-    let min_phys = if worker_ready {
-        budget.min_keep_phys
-    } else {
-        budget.min_launch_phys
-    };
-    let min_commit = if worker_ready {
-        budget.min_keep_commit
-    } else {
-        budget.min_launch_commit
-    };
-    host.is_some_and(|mem| {
-        mem.total_phys >= budget.min_total_phys
-            && mem.avail_phys >= min_phys
-            && mem.avail_commit >= min_commit
-    })
-}
-
-fn voice_coexist_launch_ok(
-    kind: VoiceCoexistKind,
-    snapshot: InferenceMemorySnapshot,
-    worker_ready: bool,
-) -> bool {
-    let budget = kind.budget();
-    if !voice_coexist_total_ok(kind, snapshot.total_vram) {
-        return false;
-    }
-    if !worker_ready && !snapshot.free_vram.is_some_and(|free| free >= budget.min_free_vram) {
-        return false;
-    }
-    voice_coexist_host_ok(kind, snapshot.host, worker_ready)
 }
 
 pub(super) fn routes() -> Router<crate::AppState> {
@@ -221,21 +37,8 @@ pub(super) fn routes() -> Router<crate::AppState> {
 }
 
 impl ControlService {
-    pub(crate) fn bind_images(&self, images: &Arc<crate::images::ImageService>) {
-        *self.images.write().unwrap() = Arc::downgrade(images);
-    }
-
-    pub(crate) fn bind_speculative(
-        &self,
-        coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
-    ) {
-        *self.speculative.write().unwrap() = Some(coordinator.clone());
-    }
-
     fn invalidate_speculative_vram(&self, reason: &'static str) {
-        if let Some(coord) = self.speculative.read().unwrap().as_ref() {
-            coord.invalidate_vram_pressure(reason);
-        }
+        self.speculative.invalidate_vram_pressure(reason);
     }
 
     pub(crate) async fn native_chat_handoff(
@@ -243,9 +46,8 @@ impl ControlService {
     ) -> Result<Option<tokio::sync::OwnedSemaphorePermit>> {
         self.invalidate_speculative_vram("native_chat_handoff");
         self.check_llama_release()?;
-        let images = self.images.read().unwrap().upgrade();
-        if let Some(images) = images {
-            return images.native_chat_handoff().await;
+        if let Some(drawing) = self.drawing.upgrade() {
+            return drawing.gpu.for_chat().await;
         }
         let settings = self.active_inference()?;
         if settings.engine == "native" || settings.video_engine() == "native" {
@@ -298,7 +100,7 @@ impl ControlService {
     }
 
     pub(crate) async fn native_voice_handoff(
-        self: &Arc<Self>,
+        &self,
         kind: VoiceCoexistKind,
         worker_ready: bool,
     ) -> Result<(
@@ -413,27 +215,27 @@ impl ControlService {
     }
 
     pub(super) fn inference_view(&self) -> Result<Value> {
-        self.inference_snapshot(None).map(|(value, _)| value)
+        Ok(serde_json::to_value(self.inference_snapshot(None)?.0)?)
     }
 
     fn inference_snapshot(
         &self,
         extension: Option<&crate::python_extension::Inspection>,
-    ) -> Result<(Value, Settings)> {
+    ) -> Result<(InferenceSettingsSnapshot, Settings)> {
         let active = self.active_inference()?;
         let configured = self.configured_inference_with(extension)?;
-        let mut current = serde_json::to_value(active)?;
-        let mut target = serde_json::to_value(&configured)?;
-        // Older saved configurations derive the video provider from the image provider.
-        current["videoEngine"] = json!(active.video_engine());
-        target["videoEngine"] = json!(configured.video_engine());
-        let value = json!({"ok":true,"restartRequired":!active.equivalent(&configured),"active":current,
-            "configured":target,"environmentOverrides":active.environment_overrides,
-            "remoteListening":crate::images::remote::listening()});
-        Ok((value, configured))
+        let view = InferenceSettingsSnapshot {
+            ok: huiyu_contracts::HttpOk,
+            restart_required: !active.equivalent(&configured),
+            active: wire::resolved(active),
+            configured: wire::resolved(&configured),
+            environment_overrides: active.environment_overrides.clone(),
+            remote_listening: crate::images::remote::listening(),
+        };
+        Ok((view, configured))
     }
 
-    async fn save_inference(&self, configured: Settings) -> Result<Value> {
+    async fn save_inference(&self, configured: Settings) -> Result<InferenceSettingsSnapshot> {
         configured.validate()?;
         let active = self.active_inference()?;
         let target = serde_json::to_value(&configured)?;
@@ -451,18 +253,18 @@ impl ControlService {
             json!({"inference":target,"inferenceWorkspacePath":self.config.ai_workspace_root}),
         )
         .await?;
-        self.inference_view()
+        self.inference_snapshot(None).map(|(view, _)| view)
     }
 }
 
-async fn settings(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<Value>> {
-    Ok(Json(s.inference_view()?))
+async fn settings(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<InferenceSettingsSnapshot>> {
+    Ok(Json(s.inference_snapshot(None)?.0))
 }
 
 async fn save(
     Extension(s): Extension<Arc<ControlService>>,
     Json(mut body): Json<Value>,
-) -> Result<Json<Value>> {
+) -> Result<Json<InferenceSettingsSnapshot>> {
     // Older clients must preserve separately configured adapter settings.
     if let Some(object) = body.as_object_mut() {
         let configured = s.configured_inference()?;
@@ -501,36 +303,20 @@ struct StatusQuery {
 async fn status(
     Extension(s): Extension<Arc<ControlService>>,
     Query(query): Query<StatusQuery>,
-) -> Result<Json<Value>> {
+) -> Result<Json<wire::InferenceStatusWire>> {
     let service = s.clone();
-    let (mut value, configured, extension) = tokio::task::spawn_blocking(move || -> Result<_> {
+    let (view, diagnostics, configured, extension) = tokio::task::spawn_blocking(move || -> Result<_> {
         let extension = Settings::inspect_extension(&service.config.ai_workspace_root);
-        let (mut value, configured) = service.inference_snapshot(Some(&extension))?;
-        let mut files = json!({});
-        for (key, path, directory) in [
-            ("python", &configured.python, false),
-            ("worker", &configured.worker, false),
-            ("modelsRoot", &configured.models_root, true),
-            ("lorasRoot", &configured.loras_root, true),
-        ] {
-            files[key] = json!(std::fs::metadata(path).is_ok_and(|m| if directory {
-                m.is_dir()
-            } else {
-                m.is_file()
-            }));
-        }
-        value["diagnostics"] = json!({"basis":"configured","configuration":"valid","files":null,
-            "dependencies":"unchecked","runtime":"unverified",
-            "message":"文件检查不代表依赖、CUDA 或模型推理可用；依赖检查需手动执行，真实出图尚未验证"});
-        value["diagnostics"]["files"] = files;
-        Ok((value, configured, extension))
+        let (view, configured) = service.inference_snapshot(Some(&extension))?;
+        let diagnostics = wire::file_diagnostics(&configured);
+        Ok((view, diagnostics, configured, extension))
     })
     .await
     .map_err(|_| ApiError::new(503, "INFERENCE_STATUS_FAILED", "推理文件状态读取未完成"))??;
     let listening_port = s
         .active_inference()
         .ok()
-        .filter(|settings| settings.remote_serve && value["remoteListening"] == true)
+        .filter(|settings| settings.remote_serve && view.remote_listening)
         .map(|settings| settings.remote_port);
     let discovery = s.inference_discovery(query.python_path, configured, extension);
     let (discovery, address) = tokio::join!(discovery, async {
@@ -539,14 +325,13 @@ async fn status(
             None => None,
         }
     });
-    value["discovery"] = discovery?;
-    value["remoteAddress"] = json!(address);
-    value["museRelayUrl"] = json!(
-        crate::images::remote::muse_relay_address(&s.config.runtime_root)
-            .await
-            .map(|url| url.origin().ascii_serialization())
-    );
-    Ok(Json(value))
+    let discovery = discovery?;
+    let muse_relay_url = crate::images::remote::muse_relay_address(&s.config.runtime_root)
+        .await
+        .map(|url| url.origin().ascii_serialization());
+    Ok(Json(wire::InferenceStatusWire {
+        snapshot: view, diagnostics, discovery, remote_address: address, muse_relay_url,
+    }))
 }
 
 mod diagnostics {
@@ -629,17 +414,15 @@ mod muse_relay {
     use super::ControlService;
     use crate::error::{ApiError, Result};
     use axum::{Extension, Json};
-    use serde::{Deserialize, Serialize};
-    use serde_json::{Value, json};
+    use serde::Deserialize;
+    use huiyu_contracts::{HttpOk, control::{MuseTokenReply, MuseRelayStatus, MuseRelayCapabilities, MuseRelayStorage}};
     use std::{process::Stdio, sync::Arc, time::Duration};
 
     // The caller key is DPAPI-protected in the user's existing deployment vault.
     // Only the local control router can request it. Never serialize the agent key.
-    pub(super) async fn muse_token(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<Value>> {
+    pub(super) async fn muse_token(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<MuseTokenReply>> {
         let (url, token) = muse_credentials(&s, false).await?;
-        Ok(Json(
-            json!({"ok":true,"url":url.origin().ascii_serialization(),"token":token}),
-        ))
+        Ok(Json(MuseTokenReply { ok: HttpOk, url: url.origin().ascii_serialization(), token }))
     }
 
     async fn muse_credentials(s: &ControlService, require_worker: bool) -> Result<(reqwest::Url, String)> {
@@ -698,26 +481,9 @@ mod muse_relay {
         capabilities: Option<MuseRelayCapabilities>,
     }
 
-    #[derive(Deserialize, Serialize)]
-    #[serde(rename_all = "camelCase")]
-    struct MuseRelayStorage {
-        used_bytes: u64,
-        max_bytes: u64,
-        ready_files: u64,
-        transferring_files: u64,
-        oldest_expires_at: Option<u64>,
-    }
-
-    #[derive(Deserialize, Serialize)]
-    #[serde(rename_all = "camelCase")]
-    struct MuseRelayCapabilities {
-        voice: bool,
-        model_read: bool,
-    }
-
     pub(super) async fn muse_relay_status(
         Extension(s): Extension<Arc<ControlService>>,
-    ) -> Result<Json<Value>> {
+    ) -> Result<Json<MuseRelayStatus>> {
         let operation = async {
             let (url, token) = muse_credentials(&s, true).await?;
             let invalid_response = || {
@@ -758,11 +524,11 @@ mod muse_relay {
             if !status.ok || status.storage.as_ref().is_some_and(|storage| storage.max_bytes == 0) {
                 return Err(invalid_response());
             }
-            Ok(Json(json!({
-                "ok": true, "url": url.origin().ascii_serialization(),
-                "laptopOnline": status.laptop_online, "lastSeenAt": status.last_seen_at,
-                "storage": status.storage, "capabilities": status.capabilities
-            })))
+            Ok(Json(MuseRelayStatus {
+                ok: HttpOk, url: url.origin().ascii_serialization(),
+                laptop_online: status.laptop_online, last_seen_at: status.last_seen_at,
+                storage: status.storage, capabilities: status.capabilities,
+            }))
         };
         tokio::select! {
             biased;
@@ -841,5 +607,19 @@ mod tailscale {
             return None;
         }
         serde_json::from_slice(&output.stdout).ok()
+    }
+}
+
+impl huiyu_core::runtime_ports::VoiceGpuControl for ControlService {
+    fn native_voice_handoff(&self, kind: VoiceCoexistKind, ready: bool)
+        -> futures_util::future::BoxFuture<'_, Result<huiyu_core::runtime_ports::VoiceLease>>
+    {
+        Box::pin(ControlService::native_voice_handoff(self, kind, ready))
+    }
+
+    fn can_prewarm_voice(&self, kind: VoiceCoexistKind, ready: bool)
+        -> futures_util::future::BoxFuture<'_, bool>
+    {
+        Box::pin(ControlService::can_prewarm_voice(self, kind, ready))
     }
 }

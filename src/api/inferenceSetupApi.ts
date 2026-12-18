@@ -1,3 +1,11 @@
+import {
+  isControlOperationView, isMuseTokenReply, isMuseRelayStatus,
+  type InferenceSettingsInput, type MuseRelayStatus, type MuseTokenReply,
+  type PrepareInferenceRuntimeInput, type InspectInferenceModelInput, type ImportInferenceModelInput,
+  type ManagedInferenceRequest, type RunnerActionRequest, type IdentifyCheckpointRequest,
+} from '../../types/runtime-http.generated.ts'
+export type { MuseRelayStatus } from '../../types/runtime-http.generated.ts'
+import { isInferenceSettingsReply, isInferenceStatusReply } from './inferenceStatusRead.ts'
 import { isRecord as object } from '../utils/dataRecords.ts'
 import catalog from '#contracts/setup-models.json'
 import type {
@@ -8,86 +16,25 @@ import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import type { ControlOperationView } from '@/types/api'
 import type { SetupDrawingFamily } from '@/utils/localSetupPreparation'
 
-export interface MuseRelayStatus {
-  ok: true
-  url: string
-  laptopOnline: boolean
-  lastSeenAt: number | null
-  storage: {
-    usedBytes: number
-    maxBytes: number
-    readyFiles: number
-    transferringFiles: number
-    oldestExpiresAt: number | null
-  } | null
-  capabilities: { voice: boolean; modelRead: boolean } | null
-}
 interface InferenceSettingsApi {
   diagnose(signal?: AbortSignal): Promise<InferenceProbeResponse>
   getStatus(signal?: AbortSignal): Promise<InferenceStatusResponse>
   save(settings: InferenceSettings, signal?: AbortSignal): Promise<InferenceSettingsResponse>
 }
 export const inferenceSettingKeys = ['engine', 'videoEngine', 'acceleration', 'memoryPolicy', 'adapterMemoryPolicy', 'modelsRoot', 'lorasRoot', 'python', 'adapterPython', 'worker', 'remoteUrl', 'remoteKey', 'remoteServe', 'remotePort'] as const
-const ACCELERATION_MODES: readonly string[] = ['auto', 'native', 'compiled-fused', 'sage', 'compiled-sage', 'compiled-fused-sage']
-function settings(value: unknown): boolean {
-  return object(value) && (value.engine === 'comfy' || value.engine === 'native' || value.engine === 'remote')
-    && (value.videoEngine === 'comfy' || value.videoEngine === 'native')
-    && typeof value.acceleration === 'string' && ACCELERATION_MODES.includes(value.acceleration)
-    && (value.memoryPolicy === 'auto' || value.memoryPolicy === 'resident' || value.memoryPolicy === 'offload')
-    && (value.adapterMemoryPolicy === 'resident' || value.adapterMemoryPolicy === 'offload')
-    && ['modelsRoot', 'lorasRoot', 'python', 'worker'].every(key => typeof value[key] === 'string')
-    && (value.adapterPython == null || typeof value.adapterPython === 'string')
-    && typeof value.remoteUrl === 'string' && typeof value.remoteKey === 'string'
-    && typeof value.remoteServe === 'boolean' && Number.isInteger(value.remotePort)
-}
-function response(value: ApiResponseObject): boolean {
-  return value.ok === true && settings(value.active) && settings(value.configured)
-    && typeof value.restartRequired === 'boolean' && typeof value.remoteListening === 'boolean' && Array.isArray(value.environmentOverrides)
-    && value.environmentOverrides.every(key => typeof key === 'string')
-}
-function status(value: ApiResponseObject): boolean {
-  const diagnostics = value.diagnostics
-  const discovery = value.discovery
-  return response(value) && object(diagnostics) && diagnostics.basis === 'configured'
-    && (value.remoteAddress == null || typeof value.remoteAddress === 'string')
-    && (value.museRelayUrl == null || typeof value.museRelayUrl === 'string')
-    && ['valid', 'invalid'].includes(String(diagnostics.configuration))
-    && object(diagnostics.files) && ['modelsRoot', 'lorasRoot', 'python', 'worker'].every(key => typeof (diagnostics.files as ApiResponseObject)[key] === 'boolean')
-    && diagnostics.dependencies === 'unchecked' && diagnostics.runtime === 'unverified' && typeof diagnostics.message === 'string'
-    && object(discovery) && settings(discovery.suggested) && typeof discovery.canAdopt === 'boolean'
-    && Number.isSafeInteger(discovery.modelCount) && Number(discovery.modelCount) >= 0
-    && Number.isSafeInteger(discovery.loraCount) && Number(discovery.loraCount) >= 0
-    && Array.isArray(discovery.missing) && discovery.missing.every(item => typeof item === 'string')
-    && (discovery.runtimeReceipt === null || typeof discovery.runtimeReceipt === 'string')
-    && (discovery.pythonCandidates === undefined || Array.isArray(discovery.pythonCandidates)
-      && discovery.pythonCandidates.every(candidate => object(candidate) && typeof candidate.python === 'string'
-        && typeof candidate.anima === 'boolean' && typeof candidate.adapters === 'boolean'))
-    && typeof discovery.preservesSavedSettings === 'boolean' && discovery.scope === 'local-files-only'
-}
 function requireLocalSettings() { if (!isLocalStudioHost()) throw new Error('推理引擎设置仅限本机访问') }
 export async function readMuseToken(signal: AbortSignal) {
   requireLocalSettings()
-  return apiClient.request<{ ok: true; url: string; token: string }>('/api/inference/muse-token', {
+  return apiClient.request<MuseTokenReply>('/api/inference/muse-token', {
     method: 'POST', signal, cache: 'no-store', cachePolicy: 'bypass',
-    validate: value => value.ok === true && typeof value.url === 'string' && typeof value.token === 'string' && /^[a-f0-9]{64}$/i.test(value.token),
+    validate: value => isMuseTokenReply(value) && /^[a-f0-9]{64}$/i.test(value.token),
   })
 }
-const unsignedInteger = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
 export async function readMuseRelayStatus(signal: AbortSignal) {
   requireLocalSettings()
   return apiClient.request<MuseRelayStatus>('/api/control/muse-relay/status', {
     signal, timeoutMs: 12_000, cache: 'no-store', cachePolicy: 'bypass',
-    validate(value) {
-      const { storage, capabilities } = value
-      return value.ok === true && typeof value.url === 'string' && typeof value.laptopOnline === 'boolean'
-        && (value.lastSeenAt === null || unsignedInteger(value.lastSeenAt))
-        && (storage === null || object(storage) && unsignedInteger(storage.usedBytes)
-          && unsignedInteger(storage.maxBytes) && storage.maxBytes > 0
-          && unsignedInteger(storage.readyFiles) && unsignedInteger(storage.transferringFiles)
-          && (storage.oldestExpiresAt === null || unsignedInteger(storage.oldestExpiresAt)))
-        && (capabilities === null || object(capabilities)
-          && typeof capabilities.voice === 'boolean' && typeof capabilities.modelRead === 'boolean')
-    },
+    validate: value => isMuseRelayStatus(value) && (value.storage === null || value.storage.maxBytes > 0),
   })
 }
 
@@ -110,22 +57,25 @@ export const inferenceSettingsApi: InferenceSettingsApi = {
   async getStatus(signal) {
     requireLocalSettings()
     return apiClient.request<InferenceStatusResponse>('/api/inference/status', {
-      signal, timeoutMs: 10_000, cache: 'no-store', cachePolicy: 'bypass', validate: status,
+      signal, timeoutMs: 10_000, cache: 'no-store', cachePolicy: 'bypass', validate: isInferenceStatusReply,
     })
   },
   async save(body, signal) {
     requireLocalSettings()
     return apiClient.request<InferenceSettingsResponse>('/api/inference/settings', {
-      method: 'POST', body: { ...body, ...(body.adapterPython === undefined ? {} : { adapterPython: body.adapterPython?.trim() || null }) }, signal, timeoutMs: 10_000, validate: response,
+      method: 'POST', body: { ...body, ...(body.adapterPython === undefined ? {} : { adapterPython: body.adapterPython?.trim() || null }) } satisfies InferenceSettingsInput, signal, timeoutMs: 10_000, validate: isInferenceSettingsReply,
     })
   },
 }
 
 export type PreparedInferencePaths = Pick<InferenceSettings, 'python' | 'worker' | 'modelsRoot' | 'lorasRoot'>
-export interface RuntimePreparationInput { operationId?: string; basePython: string; wheelhouse: string; workspacePath: string; reviewed: true }
-interface ModelInspectionInput { modelId: string; sourceDir: string }
-export interface ModelImportInput extends ModelInspectionInput { operationId?: string; modelsRoot: string; reviewed: true }
-export interface ManagedInferenceInput { operationId?: string; workspacePath: string; planId: string; reviewed: true; modelId?: string; hfToken?: string; checkpointPath?: string; resourceRoot?: string; localVideoImport?: boolean }
+// The form only submits reviewed plans. Serde also accepts null optionals from older callers.
+type FormFields<T> = { [K in keyof T]: Exclude<T[K], null> }
+type Reviewed<T extends { reviewed: boolean }> = FormFields<T> & { reviewed: true }
+export type RuntimePreparationInput = Reviewed<PrepareInferenceRuntimeInput>
+type ModelInspectionInput = InspectInferenceModelInput
+export type ModelImportInput = Reviewed<ImportInferenceModelInput>
+export type ManagedInferenceInput = Reviewed<ManagedInferenceRequest>
 interface NativeImageResource {
   id: string; label: string; family: string; description: string; directory: 'models' | 'loras'; root: string
   licenseUrl: string; sourceUrl: string; downloadBytes: number; requiredBytes: number; present: boolean; path: string
@@ -143,7 +93,7 @@ type RunnerId = typeof runnerIds[number]
 export type NativeRunnerId = 'cuda-runtime' | 'onnx-runtime' | RunnerId
 const isRunnerId = (id: unknown): id is RunnerId => runnerIds.some(value => value === id)
 const isNativeRunnerId = (id: unknown): id is NativeRunnerId => id === 'cuda-runtime' || id === 'onnx-runtime' || isRunnerId(id)
-export interface RunnerActionInput { operationId?: string; workspacePath: string; planId: string; reviewed: true; runnerId: NativeRunnerId }
+export type RunnerActionInput = Reviewed<RunnerActionRequest> & { runnerId: NativeRunnerId }
 export interface SharedCudaRuntimeStatus {
   id: 'cuda-runtime'; label: string; installed: boolean; legacyAdopted: boolean; outdated: boolean; supported: boolean
   activeVersion: string | null; targetVersion: string; canRollback: boolean; previousVersion: string | null
@@ -238,7 +188,7 @@ interface CheckpointIdentifyResult {
 }
 interface InferenceSetupApi {
   getPlan(signal?: AbortSignal, modelId?: string): Promise<NativeSetupPlan>
-  identifyCheckpoint(input: { checkpointPath: string; preferZeroPython?: boolean }, signal?: AbortSignal): Promise<CheckpointIdentifyResult>
+  identifyCheckpoint(input: FormFields<IdentifyCheckpointRequest>, signal?: AbortSignal): Promise<CheckpointIdentifyResult>
   prepareEngine(input: ManagedInferenceInput): Promise<InferenceSetupResult>
   installRuntime(input: ManagedInferenceInput): Promise<InferenceSetupResult>
   installRunner(input: RunnerActionInput): Promise<InferenceSetupResult>
@@ -538,10 +488,7 @@ function validInterrogatePlan(value: ApiResponseObject): boolean {
       && nonempty(onnxUpgrade.paths.modelDir) && nonempty(onnxUpgrade.paths.cacheRoot))
 }
 function validOperation(value: unknown): value is ControlOperationView {
-  return object(value) && nonempty(value.id) && nonempty(value.kind) && nonempty(value.label)
-    && ['running', 'completed', 'failed'].includes(String(value.status))
-    && typeof value.message === 'string' && typeof value.error === 'string'
-    && bytes(value.startedAt) && bytes(value.finishedAt) && bytes(value.stageIndex) && strings(value.stages)
+  return isControlOperationView(value) && nonempty(value.id) && nonempty(value.kind) && nonempty(value.label)
 }
 export function isInterrogateSetupOperation(value: unknown): value is InterrogateSetupOperation {
   return validOperation(value) && object(value) && value.kind === 'prepare-pixai'

@@ -1,3 +1,6 @@
+import type {
+  InferenceDiscoveryWire, InferenceDiagnostics, InferenceSettingsWire, InferenceSettingsSnapshot, LocalPythonCandidateWire,
+} from '../../types/runtime-http.generated'
 import type { AnimaSketchControl, AnimaPromptRegion, AnimaAcceleration, AccelerationCapabilities } from './anima'
 
 export interface KreaStyleLoraSelection { id: string; strength: number }
@@ -167,65 +170,37 @@ export interface InterrogateResult {
   cachedAt?: number
 }
 
-export interface InferenceSettings {
+// Narrow the runtime's validated model choices. Old runtimes may explicitly
+// return null for a cleared Python override; new ones omit it.
+export type InferenceSettings = Omit<InferenceSettingsWire,
+  'engine' | 'videoEngine' | 'acceleration' | 'memoryPolicy' | 'adapterMemoryPolicy' | 'adapterPython'> & {
   engine: 'comfy' | 'native' | 'remote'
   videoEngine: 'comfy' | 'native'
   acceleration: AnimaAcceleration
   memoryPolicy: 'auto' | 'resident' | 'offload'
   adapterMemoryPolicy: 'resident' | 'offload'
-  modelsRoot: string
-  lorasRoot: string
-  python: string
   adapterPython?: string | null
-  worker: string
-  remoteUrl: string
-  remoteKey: string
-  remoteServe: boolean
-  remotePort: number
 }
 
-export interface InferenceSettingsResponse {
-  ok: true
+export interface InferenceSettingsResponse extends Omit<InferenceSettingsSnapshot, 'active' | 'configured'> {
   active: InferenceSettings
   configured: InferenceSettings
-  restartRequired: boolean
-  environmentOverrides: string[]
-  remoteListening: boolean
   remoteAddress?: string | null
   museRelayUrl?: string | null
 }
 
-export interface InferenceDiagnostics {
-  basis: 'configured'
-  configuration: 'valid' | 'invalid'
-  files: Record<'modelsRoot' | 'lorasRoot' | 'python' | 'worker', boolean>
-  dependencies: 'unchecked'
-  runtime: 'unverified'
-  message: string
-}
+export type { InferenceDiagnostics } from '../../types/runtime-http.generated'
 
 export interface InferenceStatusResponse extends InferenceSettingsResponse {
   diagnostics: InferenceDiagnostics
   discovery: InferenceDiscovery
 }
 
-export interface InferenceDiscovery {
+export interface InferenceDiscovery extends Omit<InferenceDiscoveryWire, 'suggested' | 'pythonCandidates'> {
   suggested: InferenceSettings
-  canAdopt: boolean
-  modelCount: number
-  loraCount: number
-  missing: string[]
-  runtimeReceipt: string | null
-  preservesSavedSettings: boolean
   pythonCandidates?: LocalPythonCandidate[]
-  scope: 'local-files-only'
 }
-
-export interface LocalPythonCandidate {
-  python: string
-  anima: boolean
-  adapters: boolean
-}
+export type LocalPythonCandidate = Pick<LocalPythonCandidateWire, 'python' | 'anima' | 'adapters'>
 
 export interface InferenceProbeResponse {
   ok: true

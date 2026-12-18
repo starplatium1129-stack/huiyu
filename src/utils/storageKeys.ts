@@ -111,6 +111,8 @@ export const VIDEO_DRAFT_KEY = 'aics_video_draft_v1'
 export const VIDEO_TASK_KEY = 'aics_video_task_v1'
 /** 绘图页与控制室共享的原生运行方式（sd.cpp 零 Python / Python 扩展）。 */
 export const NATIVE_RUNNER_MODE_KEY = 'aics_native_runner_mode_v1'
+export const STARTER_MODEL_KEY = 'aics_setup_image_model'
+export const INTERROGATE_ASSIST_KEY = 'aics_interrogate_assist_v1'
 /** 绘图页可选画风年代质感（默认空值不干预；复古档位自动剥离负向词中的 oldest / early）。 */
 export const DRAWING_STYLE_ERA_KEY = 'aics_drawing_style_era_v1'
 /** 绘图页可选画面氛围增强开关（虚化景深 / 实景照片，Anima 与 MOSS 通用）。 */
@@ -146,7 +148,21 @@ export const BATCH_DRAW_PLAN_KEY = 'aics_pb_batch_plan_v1'
 /** Window-owned pending SD inputs; runtime drafts are authoritative on desktop. */
 export const SD_PENDING_QUEUE_KEY = 'aics_sd_pending_queue_v1'
 
+// Older Web backups never included these preferences. Replacement restores
+// may clear omitted values only when the exporting client covered this group.
+export const DRAWING_PROFILE_KEYS = [
+  STARTER_MODEL_KEY, INTERROGATE_ASSIST_KEY, DRAWING_STYLE_ERA_KEY, DRAWING_ATMOSPHERE_BOOSTS_KEY,
+] as const
+export const PROFILE_SELECTION_KEYS = [CHAT_STRATA_PROFILE_KEY, NATIVE_RUNNER_MODE_KEY, ...DRAWING_PROFILE_KEYS] as const
+export function isProfileSelectionKey(key: string): boolean {
+  return (PROFILE_SELECTION_KEYS as readonly string[]).includes(key)
+}
+export function isDrawingProfileKey(key: string): boolean {
+  return (DRAWING_PROFILE_KEYS as readonly string[]).includes(key)
+}
+
 const LIVE_LOCAL_KEYS = [
+  ...DRAWING_PROFILE_KEYS,
   DESKTOP_START_PAGE_KEY,
   DESKTOP_LAST_PAGE_KEY,
   THEME_KEY,

@@ -68,46 +68,8 @@ pub(super) fn safe_workspace(workspace: &Path, app: &Path) -> Result<u64> {
         ApiError::new(409, &e.code, "无法检查磁盘空间，请选择本机可写磁盘")
     })
 }
-pub(super) fn safe_directory(path: &Path) -> Result<()> {
-    let mut current = PathBuf::new();
-    for part in path.components() {
-        current.push(part);
-        // A Windows prefix alone (for example \\?\D:) is not a filesystem
-        // entry. Inspect it only after RootDir forms the complete volume root.
-        if matches!(part, std::path::Component::Prefix(_)) {
-            continue;
-        }
-        let meta = match std::fs::symlink_metadata(&current) {
-            Ok(meta) => meta,
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
-            Err(e) => {
-                eprintln!("native setup directory {}: {e}", current.display());
-                return Err(ApiError::new(
-                    409,
-                    "AI_DIRECTORY_UNAVAILABLE",
-                    format!(
-                        "无法检查 AI 资源目录 {}：{e}；请核对目录和访问权限后重试",
-                        current.display()
-                    ),
-                ));
-            }
-        };
-        let mut linked = meta.file_type().is_symlink();
-        #[cfg(windows)]
-        {
-            use std::os::windows::fs::MetadataExt;
-            linked |= meta.file_attributes() & 0x400 != 0;
-        }
-        if linked || !meta.is_dir() {
-            return Err(ApiError::new(
-                409,
-                "UNSAFE_PATH",
-                "AI 资源目录包含链接或非目录项，请选择本机普通目录",
-            ));
-        }
-    }
-    Ok(())
-}
+pub(super) use huiyu_runtime_distribution::install::safe_directory;
+
 pub(super) fn support(hardware: &Value, runtime: &RuntimeBundle) -> Vec<String> {
     // Managed image setup uses budgeted block/leaf offload. Capacity is a
     // workload recommendation, not proof that a CUDA device cannot run it.

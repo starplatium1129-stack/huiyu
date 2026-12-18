@@ -1,3 +1,4 @@
+import type { VideoRetryRequest } from '../../types/runtime-http.generated'
 import { isModelDuration, REFERENCE_VIDEO_MODEL, isReferenceSteps } from '../application/studio/videoModels'
 export { isVideoDuration } from '../application/studio/videoModels'
 import { isRecord } from '../utils/dataRecords.ts'
@@ -422,7 +423,7 @@ function directRequest(draft: TaskRequestDraft) {
     key: draft.key, field,
     submitPath: source ? `/api/video/batches/${encodeURIComponent(source.batchId)}/retry` : `/api/video/${field === 'job' ? 'jobs' : 'batches'}`,
     receiptPath: `/api/video/${field === 'job' ? 'requests' : 'batch-requests'}/${encodeURIComponent(draft.key)}`,
-    body: source ? { indices: source.indices } : draft.input,
+    body: source ? { indices: source.indices } satisfies Omit<VideoRetryRequest, 'requestKey'> : draft.input,
     decode: (value: Record<string, unknown>) => checkResult(draft, field === 'job' ? videoJobResponse(value).job : videoBatchResponse(value).batch),
   }
 }

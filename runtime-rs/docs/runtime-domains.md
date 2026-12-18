@@ -11,19 +11,28 @@
 | huiyu-chat | 提示词、请求校验、聊天服务商、账号和流式解码 | core、storage、catalog |
 | huiyu-channels | QQ 网关与收发、微信消息与校验、通道配置读写 | core、storage |
 | huiyu-media | 帧编码、音频解析、视频转码、风格资源和输出类型 | core、catalog |
+| huiyu-images | 图像输入校验、原生模型计划、资源就绪与执行适配 | core、catalog、inference、media、storage |
+| huiyu-voice | GPT-SoVITS / VoxCPM 工作进程、合成队列、语音配置与输入校验 | core、inference |
+| huiyu-control | 可恢复操作日志、状态转换、语音共存预算与日志读取 | core、catalog |
 | huiyu-inference | 生成队列、原生执行器、ONNX、ComfyUI 与生成路由 | core、storage、catalog、resources、media |
-| huiyu-contracts | 开发期生成 TypeScript 声明 | 无 |
+| huiyu-contracts | HTTP DTO、开发期生成 TypeScript 声明及响应校验 | 无 |
 
-聊天和通道由主程序的 `chat/channel_turn.rs` 连接。QQ 网关通过 `GatewayHost` 获取启动文件、报告状态和检查配对。推理引擎通过弱引用调用 `InferenceControl`，由主程序决定如何协调语音和绘图服务。语音和绘图共享的预执行协调器位于 huiyu-core，聊天通过 VoiceSink 请求语音预合成。推理不依赖聊天。测试夹具由主程序的开发依赖启用。
+聊天和通道由主程序的 `chat/channel_turn.rs` 连接。QQ 网关通过 `GatewayHost` 获取启动文件、报告状态和检查配对。图像任务、视频任务、语音的 HTTP 入口，以及控制面板的进程编排仍在主程序中。
+
+启动时先从图像作用域取出独立的 GPU 放行句柄，再构造控制服务，最后把控制端口交给各生成作用域。放行句柄只共享引擎、信号量和退出跟踪。控制服务弱持有这份能力凭据，而不是图像服务：作用域被撤销时不会延长引擎寿命，也不会把“图像运行时未接入”误报为“运行时已关闭”。聊天和语音保留原先的显存放行顺序与许可寿命；缺少图像作用域、但配置为本机原生绘图或原生视频时，聊天交接仍返回 503。远程绘图只向控制服务提供可用性探测。
+
+图像和通用生成作用域在构造时接收 `InferenceControl` 与预执行协调器，视频作用域只接收控制端口。语音控制权限按合成请求传入，不写入 HTTP 请求体和语音缓存，也不长期保存在工作进程里。控制服务仅通过 `VramPressureSignal` 取消占用显存的预执行，聊天通过 `VoiceSink` 请求语音预合成。测试夹具由主程序的开发依赖启用。
 
 修改聊天协议后可单独运行 `cargo check -p huiyu-chat`，完整应用检查仍需检查依赖它的主程序。运行 `cargo test --workspace` 覆盖已移入各包的测试。
 
 ## 更新前端类型
 
-1. 在 Rust 中修改 DTO 或 Tauri 命令。首次接入时，在 `crates/huiyu-contracts/src/main.rs` 的 `SOURCES` 登记源文件和声明名称。命令还需在桌面入口注册。
-2. 在仓库根目录运行 `npm run contracts:generate`，一并提交 `types/runtime.generated.ts`。生成器读取 Rust 语法树和 Serde 命名规则，忽略 Tauri 注入的窗口、应用句柄和状态参数。命令结果只描述成功值，原有异常仍由调用方处理。
+1. 在 Rust 中修改 DTO 或 Tauri 命令。任务和 IPC 类型在 `crates/huiyu-contracts/src/main.rs` 登记，HTTP 类型在同目录 `http_codegen.rs` 登记源文件、Rust/TS 名称和读写方向。命令还需在桌面入口注册。
+2. 在仓库根目录运行 `npm run contracts:generate`，一并提交 `types/runtime.generated.ts`（任务/IPC）和 `types/runtime-http.generated.ts`（HTTP）。生成器读取 Rust 语法树和 Serde 命名规则，忽略 Tauri 注入的窗口、应用句柄和状态参数。命令结果只描述成功值，原有异常仍由调用方处理。
 3. 在类型层组合旧版本兼容字段。桌面调用通过 `src/platform/desktop/hostApi.ts` 的 `invokeCommand` 检查参数和返回值。保留运行时校验和旧响应解码。
 4. 运行 `npm run contracts:generate -- --check` 检查生成文件是否同步。全量检查也执行此步骤。
+
+HTTP 服务器只依赖 DTO 库，不启用 `codegen`。HTTP 写入声明尊重 Serde 的别名、默认值及可空字段；读取声明区分「省略」和「明确为 null」，并生成无依赖的结构校验。目录授权、回执身份、状态码、必填非空等业务规则仍在原调用方校验。配置保存先按 JSON 键是否存在合并旧值，不能用默认值替代被旧客户端省略的字段。
 
 目前支持具名结构体、无载荷枚举、常用容器和默认命名的 Tauri 命令。新增自定义序列化、带数据的枚举或其他类型时，先扩展生成器并核对真实 JSON。Rust 整数按现有 JSON 调用方式映射到 TypeScript 的 number，调用方仍需遵守安全整数范围。
 

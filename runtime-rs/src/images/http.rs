@@ -57,29 +57,11 @@ pub(super) fn router(service: Arc<Service>) -> Router<AppState> {
         ))
 }
 
-#[derive(serde::Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct ImagePrewarm {
-    model_id: String,
-    width: u32,
-    height: u32,
-    #[serde(default)]
-    live_preview: bool,
-    #[serde(default)]
-    model_switch: bool,
-    #[serde(default)]
-    recipe_warm: bool,
-    lora_id: Option<String>,
-    lora_strength: Option<f64>,
-    prompt: Option<String>,
-    negative_prompt: Option<String>,
-    cfg: Option<f64>,
-    session_id: Option<String>,
-}
+use huiyu_contracts::media::ImagePrewarmRequest;
 
 async fn prewarm(
     State(state): State<AppState>, Extension(http): Extension<Arc<Http>>, ConnectInfo(peer): ConnectInfo<SocketAddr>,
-    OriginalUri(uri): OriginalUri, headers: HeaderMap, Json(request): Json<ImagePrewarm>,
+    OriginalUri(uri): OriginalUri, headers: HeaderMap, Json(request): Json<ImagePrewarmRequest>,
 ) -> Response {
     let outcome = async {
         state.host.check_running()?;
@@ -146,17 +128,10 @@ pub(super) fn family(uri: &axum::http::Uri) -> &'static str {
     }
 }
 pub(super) fn response(result: Result<Value>, status: StatusCode) -> Response {
-    let mut response = match result {
-        Ok(mut value) => {
-            value["ok"] = json!(true);
-            (status, Json(value)).into_response()
-        }
-        Err(error) => error.into_response(),
-    };
-    response
-        .headers_mut()
-        .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-    response
+    crate::http_reply::no_store(result.map(|mut value| {
+        value["ok"] = json!(true);
+        value
+    }), status)
 }
 
 fn job_response(result: Result<Value>, status: StatusCode, guest: bool) -> Response {

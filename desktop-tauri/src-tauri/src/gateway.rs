@@ -1,4 +1,5 @@
 use crate::mutex::RecoverMutex;
+use huiyu_desktop_protocol::gateway::{self as protocol, CHALLENGE_HEADER, HealthReply};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{SocketAddr, TcpListener, TcpStream};
 use std::process::{Child, Command, Stdio};
@@ -17,21 +18,13 @@ mod lifecycle;
 use crate::process_job as job;
 pub use host::profile_id;
 
-pub const DESKTOP_GATEWAY_PROTOCOL: i64 = 1;
+pub use protocol::VERSION as DESKTOP_GATEWAY_PROTOCOL;
 pub const GATEWAY_HOST: &str = "127.0.0.1";
 const MAX_HEALTH_RESPONSE_BYTES: usize = 16 * 1024;
 const STARTUP_TIMEOUT: Duration = Duration::from_secs(20);
 const HEALTH_TIMEOUT: Duration = Duration::from_millis(1200);
 const STARTUP_PROBE_INTERVAL: Duration = Duration::from_millis(80);
 const STARTUP_FALLBACK_INTERVAL: Duration = Duration::from_millis(400);
-
-#[derive(Debug, Clone)]
-pub struct GatewayHealth {
-    pub ok: bool,
-    pub app: String,
-    pub desktop_protocol: i64,
-    pub desktop_proof: String,
-}
 
 pub struct GatewayHostResponse {
     pub payload: serde_json::Value,
@@ -47,7 +40,7 @@ fn http_get(port: u16, path: &str, connect_timeout: Duration, challenge: &str) -
     stream.set_read_timeout(Some(HEALTH_TIMEOUT)).ok()?;
     stream.set_write_timeout(Some(HEALTH_TIMEOUT)).ok()?;
     let request = format!(
-        "GET {path} HTTP/1.1\r\nHost: {GATEWAY_HOST}:{port}\r\nX-AICS-Desktop-Challenge: {challenge}\r\nConnection: close\r\n\r\n"
+        "GET {path} HTTP/1.1\r\nHost: {GATEWAY_HOST}:{port}\r\n{CHALLENGE_HEADER}: {challenge}\r\nConnection: close\r\n\r\n"
     );
     stream.write_all(request.as_bytes()).ok()?;
     let mut raw = Vec::new();
@@ -74,20 +67,10 @@ fn http_get(port: u16, path: &str, connect_timeout: Duration, challenge: &str) -
     Some(body.to_string())
 }
 
-fn read_health(port: u16, timeout: Duration, challenge: &str) -> Option<GatewayHealth> {
-    let body = http_get(port, "/api/health", timeout, challenge)?;
-    let value: serde_json::Value = serde_json::from_str(&body).ok()?;
-    let obj = value.as_object()?;
-    Some(GatewayHealth {
-        ok: obj.get("ok").and_then(|v| v.as_bool()).unwrap_or(false),
-        app: obj.get("app").and_then(|v| v.as_str()).unwrap_or("").to_string(),
-        desktop_protocol: obj.get("desktopProtocol").and_then(|v| v.as_i64()).unwrap_or(0),
-        desktop_proof: obj.get("desktopProof").and_then(|v| v.as_str()).unwrap_or("").to_string(),
-    })
-}
-
-pub fn is_desktop_gateway_compatible(health: &GatewayHealth) -> bool {
-    health.ok && health.app == "ai-cg-studio" && health.desktop_protocol == DESKTOP_GATEWAY_PROTOCOL
+fn read_health(port: u16, timeout: Duration, challenge: &str) -> Option<HealthReply> {
+    let body = http_get(port, protocol::HEALTH_PATH, timeout, challenge)?;
+    let object: serde_json::Value = serde_json::from_str(&body).ok()?;
+    serde_json::from_value(object).ok()
 }
 
 fn is_port_available(port: u16) -> bool {
@@ -310,7 +293,7 @@ impl GatewaySupervisor {
         for (key, value) in &self.env {
             command.env(key, value);
         }
-        command.env("AICS_DESKTOP_GATEWAY_TOKEN", token);
+        command.env(protocol::TOKEN_ENV, token);
 
         // Windows：GUI 应用（windows_subsystem=windows）派生控制台子进程时，
         // 不带 CREATE_NO_WINDOW 会为 runtime 新建一个可见的控制台窗口（打开应用即弹窗）。
@@ -417,8 +400,7 @@ impl GatewaySupervisor {
 fn authenticated_health(port: u16, token: &str, connect_timeout: Duration) -> bool {
     let Ok(challenge) = identity::random_secret() else { return false; };
     read_health(port, connect_timeout, &challenge)
-        .map(|health| is_desktop_gateway_compatible(&health) && identity::verify_proof(token, &challenge, &health.desktop_proof))
-        .unwrap_or(false)
+        .is_some_and(|health| health.authenticates(token, &challenge))
 }
 
 fn pipe_output<R: Read + Send + 'static>(

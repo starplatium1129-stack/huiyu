@@ -1,3 +1,5 @@
+mod handoff;
+pub use handoff::DrawingGpu;
 mod shared_frames;
 mod aux_onnx;
 pub mod adapters;

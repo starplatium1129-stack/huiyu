@@ -46,7 +46,7 @@ export function boundaryViolation(filename: string, specifier: string, typeOnly 
   if (source.startsWith('src/api/tasks/') && /^src\/api\/runtimeTasks(?:\.|$)/.test(target)) {
     return 'Task internals import sibling modules directly to prevent cycles through the public entry point.'
   }
-  const feature = /^src\/composables\/(?:chat|gallery|video|generation|prompt|live2d)\//.test(source)
+  const feature = /^src\/composables\/(?:chat|control|gallery|video|generation|prompt|live2d)\//.test(source)
     || /^src\/components\/(?:gallery|video)\//.test(source)
     || /^src\/composables\/useCompanion(?:BehaviorRuntime|Affection)\.ts$/.test(source)
     || source === 'src/stores/videoStore.ts' || source === 'src/views/HomeView.vue'

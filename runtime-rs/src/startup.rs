@@ -110,7 +110,6 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         config.workspace_pointer.clone(),
         config.workspace_candidate.clone(),
     ));
-    let voice = Arc::new(crate::voice::VoiceService::new(&config, shutdown.clone()));
     let model_config = crate::generation::Config {
         legacy_sd_host: config.sd_host.clone(),
         comfy_host: config.comfy_host.clone(),
@@ -118,25 +117,41 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         runtime_root: config.runtime_root.clone(),
     };
     let transport = crate::upstream::LocalUpstream::new();
-    let images = Arc::new(crate::images::ImageService::new(
+    let images = crate::images::ImageBootstrap::open(
         model_config.clone(),
         transport.clone(),
         shutdown.clone(),
-    )?);
+    )?;
+    let mut state = AppState::new(Arc::new(config), host, shutdown.clone());
+    let chat = Arc::new(crate::chat::ChatService::new());
+    let voice = Arc::new(crate::voice::VoiceService::new(
+        &state.config, shutdown.clone(), state.speculative.clone(),
+    ));
+    let control = crate::control::ControlService::new(
+        state.config.clone(), shutdown.clone(), voice.clone(), chat.clone(),
+        Some(images.drawing_capabilities()), state.speculative.clone(),
+    );
+    let ports = crate::generation::RuntimePorts {
+        control: Some(control.clone()), speculative: Some(state.speculative.clone()),
+    };
+    let images = Arc::new(images.finish(ports.clone()));
     // All three scopes start from the same verified settings and engine;
     // only the video scope projects its separately selected provider.
     let native = images.native_bootstrap();
-    let generation = Arc::new(crate::generation::GenerationService::new(
+    let generation = Arc::new(crate::generation::GenerationService::with_ports(
         model_config.clone(),
         transport.clone(),
         shutdown.clone(),
         native.clone(),
+        ports.clone(),
     )?);
     let video = Arc::new(crate::video::VideoService::new(
         model_config,
         transport,
         shutdown.clone(),
         native,
+        // Video never speculates: keep only its process-admission port.
+        crate::generation::RuntimePorts { speculative: None, ..ports },
     )?);
     let tasks = Arc::new(crate::task_runtime::TaskRuntime::new(
         generation.clone(),
@@ -144,10 +159,8 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         video.clone(),
         shutdown.clone(),
     )?);
-    let mut state = AppState::new(Arc::new(config), host, shutdown.clone());
     if let Some(storage)=state.host.storage(){tasks.restore_studio(storage);}
-    let chat = Arc::new(crate::chat::ChatService::new());
-    state.chat = Some(chat.clone());
+    state.chat = Some(chat);
     state.voice = Some(voice.clone());
     state.generation = Some(generation);
     state.tasks = Some(tasks.clone());
@@ -180,12 +193,8 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         &state.config,
         shutdown.clone(),
     ));
-    state.control = Some(crate::control::ControlService::new(
-        state.config.clone(),
-        shutdown.clone(),
-        voice.clone(),
-        chat,
-    ));
+    control.start_watchdog();
+    state.control = Some(control);
     let app = crate::router(state.clone());
     if let Some(control) = &state.control {
         control.restore_guest_share(state.clone());

@@ -86,24 +86,45 @@ impl Drop for Life {
     }
 }
 
-/// The application owns the process supervisor. Keep only a weak back-reference.
-pub trait InferenceControl: Send + Sync {
-    fn comfy_start_available(&self) -> bool;
-    fn ensure_comfy(self: Arc<Self>, cancel: &CancellationToken) -> futures_util::future::BoxFuture<'_, Result<()>>;
-    fn retire_voice_for_drawing_oom(&self) -> futures_util::future::BoxFuture<'_, Result<()>>;
-    fn managed_gpu_idle_for_prewarm(&self) -> futures_util::future::BoxFuture<'_, bool>;
-    fn ensure_native_drawing<'a>(&'a self, cancel: &'a CancellationToken, native_only: bool, allow_voice_coexist: bool) -> futures_util::future::BoxFuture<'a, Result<bool>>;
+pub use huiyu_core::runtime_ports::InferenceControl;
+
+/// Immutable dependencies, selected once per scope at startup. A running
+/// generation service never needs a second pass through the HTTP router.
+#[derive(Clone, Default)]
+pub struct RuntimePorts {
+    pub control: Option<Arc<dyn InferenceControl>>,
+    pub speculative: Option<Arc<huiyu_core::speculative::SpeculativeCoordinator>>,
 }
 
 impl Inner {
     fn control(&self) -> Option<Arc<dyn InferenceControl>> {
-        self.control.read().unwrap().as_ref().and_then(std::sync::Weak::upgrade)
+        self.ports.control.clone()
+    }
+}
+
+/// Unpublished image scope. Its independent GPU gate can be used to construct
+/// the supervisor before the scope takes a reference to that supervisor.
+pub struct ScopeBuilder(Inner);
+impl ScopeBuilder {
+    pub fn drawing_gpu(&self) -> native::DrawingGpu {
+        native::DrawingGpu::from_scope(&self.0)
+    }
+
+    pub fn native_settings(&self) -> native::Settings {
+        let mut settings = self.0.native_settings.clone();
+        settings.refresh_missing_worker(&self.0.config.ai_workspace_root);
+        settings
+    }
+
+    pub fn finish(mut self, ports: RuntimePorts) -> Service {
+        self.0.ports = ports;
+        let _life = Arc::new(Life { cancel: self.0.cancel.clone() });
+        Service { inner: Arc::new(self.0), _life }
     }
 }
 
 struct Inner {
-    control: std::sync::RwLock<Option<std::sync::Weak<dyn InferenceControl>>>,
-    speculative: std::sync::RwLock<Option<Arc<crate::speculative::SpeculativeCoordinator>>>,
+    ports: RuntimePorts,
     native: Arc<native::Engine>,
     native_images: bool,
     native_settings: native::Settings,
@@ -113,7 +134,7 @@ struct Inner {
     transport: LocalUpstream,
     decoder: decoder::Decoder,
     cancel: CancellationToken,
-    closed: AtomicBool,
+    closed: Arc<AtomicBool>,
     admission: Arc<Semaphore>,
     state: Mutex<State>,
     tasks: TaskTracker,
@@ -303,20 +324,11 @@ impl Inner {
     pub(super) fn speculative_coordinator(
         &self,
     ) -> Option<Arc<crate::speculative::SpeculativeCoordinator>> {
-        self.speculative.read().unwrap().clone()
+        self.ports.speculative.clone()
     }
 }
 
 impl Service {
-    pub fn bind_control(&self, control: &Arc<impl InferenceControl + 'static>) {
-        *self.inner.control.write().unwrap() = Some(Arc::downgrade(control) as std::sync::Weak<dyn InferenceControl>);
-    }
-    pub fn bind_speculative(
-        &self,
-        coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
-    ) {
-        *self.inner.speculative.write().unwrap() = Some(coordinator.clone());
-    }
     pub fn comfy_start_available(&self) -> bool {
         self.inner.control()
             .is_some_and(|control| control.comfy_start_available())
@@ -344,7 +356,17 @@ impl Service {
         shutdown: CancellationToken,
         native: NativeBootstrap,
     ) -> Result<Self> {
-        Self::with_scope(config, transport, shutdown, Scope::Wai, Some(native))
+        Self::with_ports(config, transport, shutdown, native, RuntimePorts::default())
+    }
+
+    pub fn with_ports(
+        config: Config,
+        transport: LocalUpstream,
+        shutdown: CancellationToken,
+        native: NativeBootstrap,
+        ports: RuntimePorts,
+    ) -> Result<Self> {
+        Ok(Self::with_scope(config, transport, shutdown, Scope::Wai, Some(native))?.finish(ports))
     }
     fn with_scope(
         config: Config,
@@ -352,7 +374,7 @@ impl Service {
         shutdown: CancellationToken,
         scope: Scope,
         native: Option<NativeBootstrap>,
-    ) -> Result<Self> {
+    ) -> Result<ScopeBuilder> {
         crate::upstream::local_url(&config.comfy_host)?;
         let cancel = shutdown.child_token();
         let NativeBootstrap {
@@ -368,9 +390,8 @@ impl Service {
         if matches!(scope, Scope::Video) {
             native_settings.engine = native_settings.video_engine().to_owned();
         }
-        let inner = Arc::new(Inner {
-            control: std::sync::RwLock::new(None),
-            speculative: std::sync::RwLock::new(None),
+        Ok(ScopeBuilder(Inner {
+            ports: RuntimePorts::default(),
             native: engine,
             native_images: matches!(scope, Scope::Images | Scope::Video)
                 && native_settings.engine == "native",
@@ -397,16 +418,12 @@ impl Service {
             transport,
             decoder: decoder::Decoder::default(),
             cancel: cancel.clone(),
-            closed: AtomicBool::new(false),
+            closed: Arc::new(AtomicBool::new(false)),
             admission: Arc::new(Semaphore::new(scope.capacity())),
             state: Mutex::new(State::default()),
             tasks: TaskTracker::new(),
             initialized: OnceCell::new(),
-        });
-        Ok(Self {
-            inner,
-            _life: Arc::new(Life { cancel }),
-        })
+        }))
     }
     pub async fn submit(
         self: Arc<Self>,

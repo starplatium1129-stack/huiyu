@@ -57,9 +57,6 @@ impl Service {
     pub(crate) fn provider_identity(&self, unbound_epoch: &str) -> Value {
         self.backend.provider_identity(unbound_epoch)
     }
-    pub(crate) fn bind_control(&self, control: &Arc<crate::control::ControlService>) {
-        self.backend.bind_control(control);
-    }
     pub(super) fn uses_native_model(&self, id: &Value) -> bool {
         self.backend.native_enabled() || id == crate::studio_workflows::MODEL || id == crate::studio_workflows::DIALOGUE
     }
@@ -112,13 +109,15 @@ impl Service {
         transport: LocalUpstream,
         shutdown: CancellationToken,
         native: generation::NativeBootstrap,
+        ports: generation::RuntimePorts,
     ) -> Result<Self> {
         let shutdown = shutdown.child_token();
-        let backend = Arc::new(generation::Service::for_video(
+        let backend = Arc::new(generation::Service::video_with_ports(
             config.clone(),
             transport.clone(),
             shutdown.clone(),
             native,
+            ports,
         )?);
         let tasks = TaskTracker::new();
         let batches = Arc::new(Mutex::new(std::collections::HashMap::new()));

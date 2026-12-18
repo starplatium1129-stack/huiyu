@@ -175,19 +175,17 @@ impl Config {
             .unwrap_or(Value::Null);
         let sd_host = upstream_host("SD_HOST", &saved["sdHost"], "http://127.0.0.1:7860");
         let comfy_host = upstream_host("COMFY_HOST", &saved["comfyHost"], "http://127.0.0.1:8188");
-        let desktop_secret = env::var("AICS_DESKTOP_GATEWAY_TOKEN").ok();
+        let desktop_secret = env::var(huiyu_desktop_protocol::gateway::TOKEN_ENV).ok();
         let source_profile_id = env::var("AICS_DESKTOP_SOURCE_PROFILE_ID").ok();
         if desktop_secret.is_some() != source_profile_id.is_some() {
             return Err(ApiError::invalid(
                 "Desktop secret and source profile must be provided together",
             ));
         }
-        if desktop_secret.as_ref().is_some_and(|s| {
-            s.len() != 64
-                || !s
-                    .bytes()
-                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-        }) {
+        if desktop_secret
+            .as_ref()
+            .is_some_and(|s| !huiyu_desktop_protocol::gateway::is_lower_hex_32(s))
+        {
             return Err(ApiError::invalid("Invalid desktop host secret"));
         }
         let mut workspace_pointer = None;
