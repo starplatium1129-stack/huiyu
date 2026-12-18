@@ -107,7 +107,9 @@ function hostInput(root: string, source: Snapshot, sdk: string, ui: Snapshot, ar
       || path.startsWith('desktop-tauri/native-live2d/') || path === 'package-lock.json'
       // The shell consumes this runtime workspace member as a Cargo path dependency.
       // Its source and inherited manifest fields can change without touching either desktop lockfile.
-      || path.startsWith('runtime-rs/crates/huiyu-desktop-protocol/') || path === 'runtime-rs/Cargo.toml');
+      || path.startsWith('runtime-rs/crates/huiyu-desktop-protocol/') || path === 'runtime-rs/Cargo.toml'
+      // The updater also compiles this file directly via #[path] rather than a Cargo dependency.
+      || path === 'runtime-rs/crates/huiyu-core/src/http_client/system_proxy.rs');
     return digest({
       sources, sdk, toolchain, args, env: relevantEnv(env, nativeEnvPattern),
       web: projection(ui, [{ kind: 'tree', path: 'desktop-tauri/web' }]),
