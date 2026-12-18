@@ -1,14 +1,15 @@
-import { computed, inject, provide, ref, watch, type InjectionKey } from 'vue'
-import { getDesktopCapabilities } from '../platform/desktop/capabilities.ts'
-import { downloadBlob } from '../utils/artworkDownload.ts'
+import { computed, ref, watch } from 'vue'
+import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
+import { downloadBlob } from '../../utils/artworkDownload.ts'
 import { localSetupApi } from '@/api/localSetupApi'
 import { ApiClientError } from '@/api/client'
-import { controlApi, type ControlService, type ControlServiceAction } from '../api/controlApi.ts'
-import { maintenanceApi } from '../api/maintenanceApi.ts'
+import { controlApi, type ControlService, type ControlServiceAction } from '../../api/controlApi.ts'
+import { maintenanceApi } from '../../api/maintenanceApi.ts'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { ControlConfigPayload, ControlStatus, VoiceProfileView } from '@/types/api'
-import { useControlStatus } from './useControlStatus'
-import { useToast } from './useToast'
+import type { useControlStatus } from './useControlStatus'
+import type { VoiceEdit } from '@/application/control/voiceConfiguration'
+import { mergeVoiceEdits } from '@/application/control/voiceConfiguration'
 
 type StatusApi = ReturnType<typeof useControlStatus>
 
@@ -16,7 +17,7 @@ interface ActionHooks {
   showToast: (msg: string, isError?: boolean) => void
 }
 
-function useControlActions(
+export function useControlActions(
   status: StatusApi,
   { showToast }: ActionHooks,
 ) {
@@ -91,7 +92,7 @@ function useControlActions(
     // Capture exactly what was edited before awaiting the read. Import metadata
     // still belongs to the displayed profile only while its chosen files match.
     const engine = status.ttsEngine.value
-    const changes: { id: string; patch: VoiceProfileView; imported?: VoiceProfileView }[] = []
+    const changes: VoiceEdit[] = []
     for (const id of ['nene', 'natsume'] as const) {
       const nene = id === 'nene'
       const fields = {
@@ -115,18 +116,7 @@ function useControlActions(
     }
     if (!changes.length) return payload
     const { voices } = await controlApi.savedVoiceProfiles()
-    const refs = (value: unknown) => value && typeof value === 'object' && !Array.isArray(value) ? value : {}
-    for (const { id, patch, imported } of changes) {
-      const saved = voices[id]
-      const profile = { ...imported, ...saved, ...patch }
-      if (imported) profile.references = { ...refs(imported.references), ...refs(saved?.references) }
-      if (!saved) {
-        profile.promptLang ??= 'ja'
-        profile.textLang ??= 'ja'
-      }
-      voices[id] = profile
-    }
-    payload.voices = voices
+    payload.voices = mergeVoiceEdits(voices, changes)
     return payload
   }
 
@@ -349,7 +339,7 @@ function useControlActions(
     try {
       const data = await controlApi.getDiagnostics()
       const [{ buildDiagnosticExport }, { version }, { DATA_VERSION }] = await Promise.all([
-        import('../utils/localDiagnostics.ts'), import('../../package.json'), import('../stores/sceneStore'),
+        import('../../utils/localDiagnostics.ts'), import('../../../package.json'), import('../../stores/sceneStore'),
       ])
       const report = buildDiagnosticExport(data, version, DATA_VERSION)
       const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 16)
@@ -389,33 +379,4 @@ function useControlActions(
     serviceAction, switchMode, doStart, doStop, exportDiag, exportingDiag,
     buildWeb, buildingWeb, operationId, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation,
   }
-}
-
-type ControlContext = {
-  status: ReturnType<typeof useControlStatus>
-  actions: ReturnType<typeof useControlActions>
-}
-const key: InjectionKey<ControlContext> = Symbol('control-room')
-
-// The room owns one polling loop and one set of drafts across all sections.
-export function provideControlContext() {
-  const toast = useToast()
-  function showToast(message: string, isError = false) {
-    if (isError) toast.error(message)
-    else toast.info(message)
-  }
-  const status = useControlStatus({ showToast })
-  const context = { status, actions: useControlActions(status, { showToast }) }
-  provide(key, context)
-  return context
-}
-
-export function useOptionalControlContext(): ControlContext | null {
-  return inject(key, null)
-}
-
-export function useControlContext() {
-  const context = inject(key)
-  if (!context) throw new Error('Control panels must be inside the control room')
-  return context
 }

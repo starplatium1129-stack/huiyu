@@ -1,135 +1,24 @@
-import { computed, onMounted, onScopeDispose, onUnmounted, ref, shallowRef, watch, type Ref } from 'vue'
-import type { LocalSetupDownloadProgress, LocalSetupModel, LocalSetupResponse, LocalSetupDownloadResult } from '../../types/local-setup'
-import type { ControlActionResult } from '../types/api'
-import { downloadLocalSetupBatch, localSetupApi } from '@/api/localSetupApi'
-import { controlApi } from '../api/controlApi'
-import { inferenceSettingsApi } from '../api/inferenceSetupApi'
-import { waitLocalSetupOperation } from '../api/localSetupOperation'
-import { LOCAL_SETUP_DRAFT_SETTING, clearSetupOperation, readSetupDraft, setupOperationKind, type SetupDraft } from '../storage/inferenceSetupRecovery'
+import { localChatRecommendation, localSetupSelection, parseDriverMajor } from '@/application/control/localSetupPlan'
+import { useLocalSetupBatchDownload } from './useLocalSetupBatchDownload'
+import { computed, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
+import type { LocalSetupModel, LocalSetupResponse, LocalSetupDownloadResult } from '../../../types/local-setup'
+import type { ControlActionResult } from '../../types/api'
+import { localSetupApi } from '@/api/localSetupApi'
+import { controlApi } from '../../api/controlApi'
+import { inferenceSettingsApi } from '../../api/inferenceSetupApi'
+import { waitLocalSetupOperation } from '../../api/localSetupOperation'
+import { LOCAL_SETUP_DRAFT_SETTING, clearSetupOperation, readSetupDraft, setupOperationKind, type SetupDraft } from '../../storage/inferenceSetupRecovery'
 
-interface DownloadRow {
-  model: LocalSetupModel
-  phase: LocalSetupDownloadProgress['phase'] | 'queued' | 'ready' | 'failed'
-  bytesRead: number
-  expectedBytes: number
-  source?: string
-  bytesPerSecond?: number | null
-  message?: string
-}
-
-function useLocalSetupBatchDownload(workspace: Ref<string>, onResult: (result: LocalSetupDownloadResult) => void) {
-  const rows = shallowRef<DownloadRow[]>([])
-  let controller: AbortController | undefined
-  const cancel = () => { controller?.abort() }
-
-  async function run(models: LocalSetupModel[], confirmedWorkspace: string) {
-    if (!models.length) return
-    if (controller || confirmedWorkspace !== workspace.value) throw new Error('AI 工作区或下载状态已改变，请重新检查')
-    const request = new AbortController()
-    controller = request
-    rows.value = models.map(model => ({
-      model, phase: 'queued', bytesRead: 0, expectedBytes: model.preparation!.expectedBytes,
-    }))
-    const update = (id: string, value: Partial<DownloadRow>) => {
-      request.signal.throwIfAborted()
-      rows.value = rows.value.map(row => row.model.id === id ? { ...row, ...value } : row)
-    }
-    const manifest = new Map(models.map(model => [model.id, model]))
-    try {
-      await downloadLocalSetupBatch(models.map(model => model.id), {
-        workspacePath: confirmedWorkspace,
-        signal: request.signal,
-        onProgress(event) {
-          if (event.expectedBytes !== manifest.get(event.modelId)?.preparation?.expectedBytes) {
-            throw new Error('下载进度与固定清单不一致，请重新检查')
-          }
-          update(event.modelId, {
-            phase: event.phase, bytesRead: event.bytesRead, source: event.source,
-            bytesPerSecond: event.bytesPerSecond, message: event.message,
-          })
-        },
-        onResult(event) {
-          const model = manifest.get(event.modelId)!
-          if (event.path !== model.path || workspace.value !== confirmedWorkspace) {
-            throw new Error('下载结果与当前工作区不一致，请重新检查')
-          }
-          const failed = event.state === 'failed'
-          if (!failed && (event.bytes !== model.preparation?.expectedBytes || event.sha256 !== model.preparation.sha256)) {
-            throw new Error('下载完整性结果与固定清单不一致，请重新检查')
-          }
-          update(model.id, {
-            phase: failed ? 'failed' : 'ready', bytesRead: event.bytes ?? 0,
-            source: undefined, bytesPerSecond: undefined, message: failed ? event.message : undefined,
-          })
-          onResult(event)
-        },
-      })
-      const failures = rows.value.filter(row => row.phase === 'failed')
-      if (failures.length) {
-        throw new Error(failures.map(row => `${row.model.label} · ${row.message}`).join('；'))
-      }
-    } finally {
-      controller = undefined
-      rows.value = []
-    }
-  }
-
-  watch(workspace, cancel, { flush: 'sync' })
-  onScopeDispose(cancel)
-  return { rows, run, cancel }
-}
-function localChatRecommendation(hardware: import('../../types/local-setup').LocalSetupResponse['hardware']) {
-  if (hardware.devices.some(device => /Radeon.*(?:880M|890M)/i.test(device.name)) && (hardware.ramBytes ?? 0) >= 24 * 1024 ** 3) {
-    return { modelId: 'chat-qwen-4b', label: '核显轻量 · Qwen3.5 4B', note: 'Vulkan 候选；核显共享系统内存，先使用较短上下文，绘图时释放聊天模型。' }
-  }
-  const device = hardware.devices.filter(device => device.type === 'cuda').sort((a, b) => (b.vramBytes ?? 0) - (a.vramBytes ?? 0))[0]
-  const gib = (device?.vramBytes ?? 0) / 1024 ** 3
-  if (gib < 6) return { modelId: '', label: '优先使用 API', note: '显存较少或设备尚未确认，填写服务商密钥即可聊天。' }
-  if (gib < 10) return { modelId: 'chat-qwen-4b', label: '轻量 · Qwen3.5 4B', note: '6–8 GB 档候选，优先保留运行余量。' }
-  if (gib < 16) return { modelId: 'chat-qwen-9b', label: '平衡 · Qwen3.5 9B', note: '10–12 GB 档候选；绘图时释放聊天模型。' }
-  if (gib < 24) return { modelId: 'chat-qwen-27b-iq3', label: '性能 · Qwen3.8 27B IQ3', note: '16 GB 档候选；较紧张时可改选 9B。' }
-  return { modelId: 'chat-qwen-27b-q4', label: '高精度 · Qwen3.8 27B Q4', note: '24 GB 及以上候选；实际余量、上下文和速度仍以本机为准。' }
-}
-import { modelPreparationState, drawingSetupReadiness } from '../utils/localSetupPreparation'
-import { useChatStorage } from './chat/useChatStorage'
-import { settingsRepository, DRAW_ENGINE_SETTING, STARTER_MODEL_SETTING } from '../storage/settingsRepository'
-
-function parseDriverMajor(version?: string): number | null {
-  if (!version) return null
-  const match = version.trim().match(/^(\d+)/)
-  return match ? Number(match[1]) : null
-}
-
-function nvidiaNeedsCu126(devices: LocalSetupResponse['hardware']['devices']): boolean {
-  const nvidia = devices.filter(device => /nvidia/i.test(device.name))
-  if (!nvidia.length) return false
-  const legacyCard = nvidia.every(device => /\b(?:GTX|GT)\s+(?:\d{3}|10\d{2})\b/i.test(device.name))
-  const oldDriver = nvidia.some(device => {
-    const major = parseDriverMajor(device.driverVersion)
-    return major !== null && major < 580
-  })
-  return legacyCard || oldDriver
-}
-
-function suggestedComfy(snapshot: LocalSetupResponse): SetupDraft['environment'] {
-  if (snapshot.comfy.installation !== 'missing') return ''
-  const nvidia = snapshot.hardware.devices.filter(device => /nvidia/i.test(device.name))
-  if (nvidia.length) {
-    return nvidiaNeedsCu126(snapshot.hardware.devices) ? 'comfy-cu126' : 'comfy-nvidia'
-  }
-  if (snapshot.hardware.devices.some(device => /Radeon.*(?:880M|890M)/i.test(device.name))) return 'comfy-amd'
-  return ''
-}
-const suggestedChat = (snapshot: LocalSetupResponse): SetupDraft['llamaEnvironment'] =>
-  snapshot.hardware.devices.some(device => /Radeon/i.test(device.name)) ? 'llama-vulkan' : 'llama-cuda'
+import { modelPreparationState, drawingSetupReadiness } from '../../utils/localSetupPreparation'
+import { useChatStorage } from '../chat/useChatStorage'
+import { settingsRepository, DRAW_ENGINE_SETTING, STARTER_MODEL_SETTING } from '../../storage/settingsRepository'
 
 export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, blocked: Ref<boolean>, onResult:(result:LocalSetupDownloadResult)=>void, refresh:()=>void, statusConfirmed:Ref<boolean>, onConfigured:()=>void) {
   const draft=readSetupDraft(snapshot.value.workspace.path)
-  const savedModel=draft&&snapshot.value.models.some(model=>model.id===draft.modelId&&model.id.startsWith('anima-')&&model.preparation)?draft.modelId:undefined
-  const modelId=ref(savedModel??snapshot.value.recommendedModel??snapshot.value.models.find(model=>model.required&&model.id.startsWith('anima-'))?.id??'anima-miaomiao-v1.6'),chatId=ref(draft&&snapshot.value.models.some(model=>model.id===draft.chatId&&model.kind==='chat')?draft.chatId:''), drawing=ref(draft?.drawing??true), loras=ref(draft?.loras??false), reviewed=ref(false)
-  const installed=snapshot.value.comfy.managedEnvironment
-  // Initialize from verified installation evidence once; later refreshes must preserve the user's choice.
-  const environment=ref(installed?.state==='verified'?installed.environment:draft?.environment??suggestedComfy(snapshot.value)),llamaEnvironment=ref(draft?.llamaEnvironment??suggestedChat(snapshot.value))
+  const initial = localSetupSelection(snapshot.value, draft)
+  const modelId = ref(initial.modelId), chatId = ref(initial.chatId)
+  const drawing = ref(initial.drawing), loras = ref(initial.loras), reviewed = ref(false)
+  const environment = ref(initial.environment), llamaEnvironment = ref(initial.llamaEnvironment)
   const recoveryPending=ref(!!draft?.operation)
   const recoveryNotice=ref('')
   const busy=ref(!!draft?.operation),message=ref(''),error=ref(''),completed=ref(false)
@@ -165,12 +54,11 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
     recoveryNotice.value=''
     if(!busy.value)error.value=''
     reviewed.value=false;completed.value=false;restoringDraft=true;rebuildComfy.value=false
-    const saved=readSetupDraft(workspace.value),value=snapshot.value,receipt=value.comfy.managedEnvironment
-    modelId.value=saved&&value.models.some(model=>model.id===saved.modelId&&model.id.startsWith('anima-')&&model.preparation)?saved.modelId:value.recommendedModel??value.models.find(model=>model.required&&model.id.startsWith('anima-'))?.id??'anima-miaomiao-v1.6'
-    chatId.value=saved&&value.models.some(model=>model.id===saved.chatId&&model.kind==='chat')?saved.chatId:''
-    drawing.value=saved?.drawing??true;loras.value=saved?.loras??false
-    environment.value=receipt?.state==='verified'?receipt.environment:saved?.environment??suggestedComfy(value)
-    llamaEnvironment.value=saved?.llamaEnvironment??suggestedChat(value);restoringDraft=false
+    const saved = readSetupDraft(workspace.value), next = localSetupSelection(snapshot.value, saved)
+    modelId.value = next.modelId; chatId.value = next.chatId
+    drawing.value = next.drawing; loras.value = next.loras
+    environment.value = next.environment; llamaEnvironment.value = next.llamaEnvironment
+    restoringDraft = false
     if(recoveryRequest==='retry'||(!busy.value&&saved?.operation))void recoverOperation()
   },{flush:'sync'})
   const needsComfyPreparation=computed(()=>!externalEnvironment.value&&(rebuildComfy.value||!hasComfy.value))

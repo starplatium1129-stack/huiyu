@@ -6,22 +6,18 @@
  */
 
 import { ref, computed, nextTick, watch, getCurrentScope, onScopeDispose, type Ref } from 'vue'
-import { usePolling } from './usePolling.ts'
+import { formatControlUptime, formatControlVram, logSeverityClass, operationProgress, sameOperation, serviceOverview } from '@/application/control/serviceStatus'
+import { usePolling } from '../usePolling.ts'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { ApiClientError } from '../api/client.ts'
-import { controlApi } from '../api/controlApi.ts'
+import { ApiClientError } from '../../api/client.ts'
+import { controlApi } from '../../api/controlApi.ts'
 import type {
   ControlStatus, ControlLogs, ControlOperationView, TtsApiPublicConfig, TtsEngine,
 } from '@/types/api'
 
 interface StatusHooks {
   showToast: (msg: string, isError?: boolean) => void
-}
-
-function sameOperation(op: ControlOperationView, other: ControlOperationView | null) {
-  return !!op.id && other?.id === op.id && other.kind === op.kind
-    && other.startedAt === op.startedAt && other.workspacePath === op.workspacePath
 }
 
 export function useControlStatus({ showToast }: StatusHooks) {
@@ -190,23 +186,13 @@ export function useControlStatus({ showToast }: StatusHooks) {
     if (s === 'failed' && operation.value?.cancelled) return '已取消'
     return s === 'running' ? '进行中' : s === 'completed' ? '完成' : s === 'failed' ? '失败' : ''
   })
-  const opCompletedStages = computed(() => {
-    const op = operation.value
-    const count = op?.stages?.length || 0
-    if (!op || !count) return 0
-    // stageIndex names the current/last attempted stage, not a finished one.
-    return op.status === 'completed' ? count : Math.max(0, Math.min(count, op.stageIndex))
-  })
-  const opProgress = computed(() => {
-    const op = operation.value, count = op?.stages?.length || 0
-    const fraction = op?.status === 'running' && (op.workTotal ?? 0) > 0
-      ? Math.min(1, (op.workDone ?? 0) / op.workTotal!) : 0
-    return count ? (opCompletedStages.value + fraction) / count * 100 : 0
-  })
+  const progress = computed(() => operationProgress(operation.value))
+  const opCompletedStages = computed(() => progress.value.completed)
+  const opProgress = computed(() => progress.value.percent)
   const ollamaMeta = computed(() => {
     if (!ollamaOnline.value) return '未连接'
     if (!ollamaModels.value.length) return '在线 · 无加载模型'
-    const v = fmtVram(ollamaVram.value)
+    const v = formatControlVram(ollamaVram.value)
     return '占用 ' + (v || (ollamaModels.value.length + ' 模型'))
   })
   const voiceConfiguredCount = computed(() => {
@@ -226,25 +212,6 @@ export function useControlStatus({ showToast }: StatusHooks) {
     }
     return n
   })
-
-  function fmt(seconds: number) {
-    const v = Math.max(0, Number(seconds) || 0)
-    if (v < 60) return v + ' 秒'
-    const m = Math.floor(v / 60)
-    return m < 60 ? m + ' 分钟' : Math.floor(m / 60) + ' 小时 ' + (m % 60) + ' 分钟'
-  }
-  function fmtVram(bytes: number) {
-    const n = Number(bytes) || 0
-    if (n <= 0) return ''
-    if (n < 1024 ** 3) return (n / 1024 ** 2).toFixed(0) + ' MB'
-    return (n / 1024 ** 3).toFixed(1) + ' GB'
-  }
-  function lineClass(line: string) {
-    const low = line.toLowerCase()
-    if (low.includes('error') || low.includes('failed') || low.includes('失败')) return 'err'
-    if (low.includes('started') || low.includes('ready') || low.includes('已启') || low.includes('就绪')) return 'info'
-    return ''
-  }
 
   function renderStatus(data: ControlStatus, engineAtProbe: number) {
     if (disposed) return
@@ -283,7 +250,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     // The invitation is only returned by the local-only share endpoint.
     syncShareLink()
     if (data.localLink) localLink.value = data.localLink
-    if (data.uptime != null) uptime.value = '网站已运行 ' + fmt(data.uptime)
+    if (data.uptime != null) uptime.value = '网站已运行 ' + formatControlUptime(data.uptime)
     if (data.scripts) scripts.value = { ...scripts.value, ...data.scripts }
     if (data.webBuild) webBuild.value = {
       distReady:!!data.webBuild.distReady,
@@ -319,39 +286,10 @@ export function useControlStatus({ showToast }: StatusHooks) {
     }
 
     actionBusy.value = data.operation?.status === 'running'
-    const imageOnline = data.comfyOnline
-    imageProvider.value = data.imageProvider === undefined ? 'comfy' : data.imageProvider
-    if (imageProvider.value === 'remote') {
-      feedbackText.value = data.nativeRuntimeFilesReady ? '远程原生绘图已连接' : '远程原生绘图待连接'
-      actionNote.value = data.nativeRuntimeFilesReady ? '模型与 LoRA 使用远程资源' : '请检查远程地址、密钥和远端模型'
-    } else if (imageProvider.value === 'native') {
-      feedbackText.value = data.nativeRuntimeFilesReady ? '原生运行库已就绪' : '原生运行库待准备'
-      actionNote.value = data.nativeRuntimeFilesReady
-        ? '生成时按需加载模型'
-        : '前往绘图与模型完成配置'
-    } else if (imageProvider.value === null) {
-      feedbackText.value = '绘图引擎配置待确认'
-      actionNote.value = '请在原生首次配置中检查引擎设置。'
-    } else if (imageOnline && data.ttsOnline && (data.llama?.online || data.ollamaOnline)) {
-      feedbackText.value = '画面、语音与聊天均已就绪'
-      actionNote.value = '可以完整使用绘制台、角色房间与配音。'
-    } else if (imageOnline && data.ttsOnline) {
-      feedbackText.value = '画面与语音就绪'
-      actionNote.value = '出图与 AI 声线可用；本地聊天可在首次配置中准备 llama.cpp，也可使用 API。'
-    } else if (imageOnline) {
-      feedbackText.value = '画面创作就绪'
-      actionNote.value = '可正常出图。需要角色声线时启动语音服务。'
-    } else if (data.ttsOnline) {
-      feedbackText.value = '语音已连接 · 等待绘图引擎'
-      actionNote.value = '按需启动 ComfyUI，即可开始绘图。'
-    } else {
-      feedbackText.value = '浏览可用 · 等待生成服务'
-      actionNote.value = '网站本身正常。按需启动绘图或语音服务，也可以先浏览角色与场景。'
-    }
-    if (data.restartRequired) {
-      feedbackText.value = '配置已保存，重新启动应用后生效'
-      actionNote.value = '当前连接仍使用原设置；重新启动后会使用下方已保存的配置。'
-    }
+    const overview = serviceOverview(data)
+    imageProvider.value = overview.provider
+    feedbackText.value = overview.title
+    actionNote.value = overview.note
     serviceChecking.value = false
   }
 
@@ -602,6 +540,6 @@ export function useControlStatus({ showToast }: StatusHooks) {
     configRevision, hasConfigEdit, captureConfigEdits, acknowledgeConfigEdits,
     canRecheckStatus, canSubmitService, recheckStatus, pollStatus, pollLogs, clearLogs, startPolling, stopPolling, setShareVisible,
     setViewActive,
-    lineClass,
+    lineClass: logSeverityClass,
   }
 }

@@ -59,7 +59,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
-import { useControlContext } from '@/composables/useControlContext'
+import { useControlContext } from '@/composables/control/useControlContext'
 import modelOriginal from '@/assets/illustrations/atelier-model-spot.webp'
 import { useThemeIllustration } from '@/composables/useThemeIllustration'
 

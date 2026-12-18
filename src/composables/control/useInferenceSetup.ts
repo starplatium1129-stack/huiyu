@@ -12,15 +12,13 @@ import { waitLocalSetupOperation } from '@/api/localSetupOperation'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { setNativeRunnerMode, syncNativeRunnerModeFromModel } from '@/storage/nativeRunnerMode'
-import { readSetupRecovery, saveSetupRecovery, savedSetupModel, saveSetupModel, type SetupRecovery } from '@/storage/inferenceSetupRecovery'
-import { flushProfileWrites } from '@/platform/web/profileStorage'
+import { readSetupRecovery, saveSetupRecovery, savedSetupModel, flushSetupBeforeRestart, type SetupRecovery } from '@/storage/inferenceSetupRecovery'
+import { initialInferenceModel, recommendedNativeModel } from '@/application/control/inferenceModels'
 
 type Submission = { kind: 'prepare-inference-runtime'; input: RuntimePreparationInput }
   | { kind: 'import-inference-model'; input: ModelImportInput }
   | { kind: 'install-native-runner'; input: RunnerActionInput }
   | { kind: 'install-native-runtime' | 'download-native-model' | 'download-native-resource' | 'prepare-native-engine'; input: ManagedInferenceInput }
-
-const recommendedNativeModel = 'anima-base-v1.0-sdcpp'
 
 // The voice panel uses the same plan, operation journal, cancellation and
 // workspace guards as the inference page, without selecting a drawing model.
@@ -225,12 +223,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       if (binding && binding.activeRoot !== result.workspacePath) throw new Error('当前 AI 工作区与运行时目录不一致，请重启绘遇后重新检查')
       if (!configured) modelId.value = result.selectedModelId
       else if (!modelId.value) {
-        const choices = videoRequested.value ? result.models.filter(model => model.family === 'video') : result.models
-        const available = videoRequested.value ? choices.find(model => model.installed) ?? choices.find(model => model.localVideoImport) : undefined
-        const defaultModel = videoRequested.value ? choices[0]?.id
-          : choices.find(model => model.id === recommendedNativeModel)?.id ?? choices.find(model => model.zeroPython)?.id ?? choices[0]?.id
-        const preferred = [requestedModel.value, savedSetupModel(result.workspacePath), available?.id, defaultModel]
-          .find(id => choices.some(model => model.id === id))
+        const preferred = initialInferenceModel(result.models, videoRequested.value, requestedModel.value, savedSetupModel(result.workspacePath))
         if (preferred && preferred !== result.selectedModelId) {
           result = await inferenceSetupApi.getPlan(signal, preferred)
           if (disposed || revision !== planVersion) return
@@ -607,11 +600,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
     if (!desktop?.restartForSetup || locked.value || disposed) return
     restarting.value = true; error.value = ''
     try {
-      if (modelId.value) {
-        const workspace = workspacePending.value ? workspaceDraft.value : workspacePath.value
-        if (workspace) await saveSetupModel(workspace, modelId.value)
-      }
-      await flushProfileWrites()
+      await flushSetupBeforeRestart(workspacePending.value ? workspaceDraft.value : workspacePath.value, modelId.value)
       if (disposed) return
       await desktop.restartForSetup()
     }

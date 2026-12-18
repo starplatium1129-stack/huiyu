@@ -81,7 +81,7 @@ import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import ControlWelcome from '@/components/control/ControlWelcome.vue'
 import ControlOperation from '@/components/control/ControlOperation.vue'
-import { provideControlContext } from '@/composables/useControlContext'
+import { provideControlContext } from '@/composables/control/useControlContext'
 import { useNavigationFeedback } from '@/composables/useNavigationFeedback'
 
 function useLocalSetupPanelLoading() {

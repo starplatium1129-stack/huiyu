@@ -25,7 +25,7 @@
 import { watch, onUnmounted } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
-import { useControlContext } from '@/composables/useControlContext'
+import { useControlContext } from '@/composables/control/useControlContext'
 const props = defineProps<{ active: boolean }>()
 const { status, actions } = useControlContext()
 const { logs, logBoxEl, logsOpen, logsLoading, logsLoaded, logsError, logsSummary, pollLogs, clearLogs, lineClass } = status

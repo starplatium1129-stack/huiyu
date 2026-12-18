@@ -1,20 +1,12 @@
 import type { VoiceSetupEngineId } from '@/api/inferenceSetupApi'
 import { settingsRepository, type SettingDefinition } from './settingsRepository'
 import { LOCAL_SETUP_DRAFT_KEY } from '../utils/storageKeys'
-import { profileLocalStorage, writeProfileLocal } from '@/platform/web/profileStorage'
+import { flushProfileWrites, profileLocalStorage, writeProfileLocal } from '@/platform/web/profileStorage'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 
-type SetupOperationKind = 'prepare-environment' | 'comfy-start' | 'llama-start'
-export interface SetupDraft {
-  workspace: string
-  modelId: string
-  chatId: string
-  drawing: boolean
-  loras: boolean
-  environment: '' | 'comfy-nvidia' | 'comfy-cu126' | 'comfy-amd'
-  llamaEnvironment: 'llama-cuda' | 'llama-vulkan'
-  operation?: { id: string; kind: SetupOperationKind }
-}
+import type { SetupDraft, SetupOperationKind } from '../types/setupDraft'
+export type { SetupDraft } from '../types/setupDraft'
+
 export const setupOperationKind = (kind: unknown): kind is SetupOperationKind =>
   kind === 'prepare-environment' || kind === 'comfy-start' || kind === 'llama-start'
 export const LOCAL_SETUP_DRAFT_SETTING: SettingDefinition<SetupDraft> = {
@@ -110,4 +102,10 @@ export function savedSetupModel(workspace: string) {
 
 export async function saveSetupModel(workspace: string, modelId: string) {
   await writeProfileLocal(modelKey(workspace), modelId).confirm()
+}
+
+/** Finish the selected model and all already-admitted edits before a desktop restart. */
+export async function flushSetupBeforeRestart(workspace: string, modelId: string) {
+  if (workspace && modelId) await saveSetupModel(workspace, modelId)
+  await flushProfileWrites()
 }

@@ -84,7 +84,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import SetupTransferProgress from './SetupTransferProgress.vue'
 import { isInferenceSetupOperation, isInterrogateSetupOperation, isVoiceSetupOperation } from '@/api/inferenceSetupApi'
 import { setupOperationLabels, setupTransferPhase } from '@/utils/localSetupPreparation'
-import { useControlContext } from '@/composables/useControlContext'
+import { useControlContext } from '@/composables/control/useControlContext'
 const props = defineProps<{ activeSection: string }>()
 const route = useRoute()
 const { status, actions } = useControlContext()
