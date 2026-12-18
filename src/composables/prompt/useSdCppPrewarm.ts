@@ -1,3 +1,4 @@
+import type { ImagePrewarmRequest } from '../../../types/runtime-http.generated'
 import { onScopeDispose, ref, watch } from 'vue'
 import { apiClient } from '@/api/client'
 import { cancelSpeculative } from '@/api/speculativeApi'
@@ -70,7 +71,7 @@ export function useSdCppPrewarm(
       const reveal = setTimeout(() => {
         if (!controller.signal.aborted) warming.value = true
       }, 150)
-      const body = modelSwitch
+      const body: ImagePrewarmRequest = modelSwitch
         ? { ...selection, modelSwitch: true }
         : recipeWarm
           ? { ...selection, recipeWarm: true }

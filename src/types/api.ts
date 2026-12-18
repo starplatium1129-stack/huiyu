@@ -9,6 +9,9 @@
  * 共享请求 wire DTO 位于仓库根 types/，前端展示契约留在此文件。
  */
 
+import type { ControlOperationView } from '../../types/runtime-http.generated'
+export type { ControlOperationView, ControlPreferenceResult, ControlShareLinkResult } from '../../types/runtime-http.generated'
+
 // ── 统一错误信封（server/http-envelope.js）────────────────────────────────
 interface ApiFailure {
   ok: false
@@ -156,24 +159,6 @@ export interface SDStatusResponse { online: boolean; checkpoint: string; models:
 // ── 控制面板 ───────────────────────────────────────────────────────────────
 type TunnelStatus = 'active' | 'connecting' | 'waiting' | 'disabled'
 
-export interface ControlOperationView {
-  workspacePath?: string
-  cancelAllowed?: boolean
-  cancelled?: boolean
-  id: string
-  kind: string
-  label: string
-  status: 'running' | 'completed' | 'failed'
-  stageIndex: number
-  stages: string[]
-  message: string
-  startedAt: number
-  finishedAt: number
-  error: string
-  workDone?: number
-  workTotal?: number
-}
-
 export interface VoiceProfileView {
   displayName?: string
   catalogId?: string
@@ -263,11 +248,6 @@ export interface ControlActionResult {
   message?: string
 }
 
-export interface ControlShareLinkResult {
-  ok: true
-  shareLink: string
-}
-
 export interface ControlConfigPayload {
   sdHost?: string
   comfyHost?: string
@@ -286,11 +266,6 @@ export interface ControlConfigResult {
   ollamaHost: string
   restartRequired?: boolean
   message?: string
-}
-
-export interface ControlPreferenceResult {
-  ok: true
-  autoStartVoice: boolean
 }
 
 export interface ControlDiagnostics {

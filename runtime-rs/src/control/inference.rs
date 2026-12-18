@@ -1,5 +1,8 @@
 
+pub(super) mod wire;
+
 use super::*;
+use wire::InferenceSettingsSnapshot;
 use crate::generation::native::{
     Settings,
     sd_cpp::{cuda_free_bytes, cuda_vram_bytes},
@@ -413,27 +416,27 @@ impl ControlService {
     }
 
     pub(super) fn inference_view(&self) -> Result<Value> {
-        self.inference_snapshot(None).map(|(value, _)| value)
+        Ok(serde_json::to_value(self.inference_snapshot(None)?.0)?)
     }
 
     fn inference_snapshot(
         &self,
         extension: Option<&crate::python_extension::Inspection>,
-    ) -> Result<(Value, Settings)> {
+    ) -> Result<(InferenceSettingsSnapshot, Settings)> {
         let active = self.active_inference()?;
         let configured = self.configured_inference_with(extension)?;
-        let mut current = serde_json::to_value(active)?;
-        let mut target = serde_json::to_value(&configured)?;
-        // Older saved configurations derive the video provider from the image provider.
-        current["videoEngine"] = json!(active.video_engine());
-        target["videoEngine"] = json!(configured.video_engine());
-        let value = json!({"ok":true,"restartRequired":!active.equivalent(&configured),"active":current,
-            "configured":target,"environmentOverrides":active.environment_overrides,
-            "remoteListening":crate::images::remote::listening()});
-        Ok((value, configured))
+        let view = InferenceSettingsSnapshot {
+            ok: huiyu_contracts::HttpOk,
+            restart_required: !active.equivalent(&configured),
+            active: wire::resolved(active),
+            configured: wire::resolved(&configured),
+            environment_overrides: active.environment_overrides.clone(),
+            remote_listening: crate::images::remote::listening(),
+        };
+        Ok((view, configured))
     }
 
-    async fn save_inference(&self, configured: Settings) -> Result<Value> {
+    async fn save_inference(&self, configured: Settings) -> Result<InferenceSettingsSnapshot> {
         configured.validate()?;
         let active = self.active_inference()?;
         let target = serde_json::to_value(&configured)?;
@@ -451,18 +454,18 @@ impl ControlService {
             json!({"inference":target,"inferenceWorkspacePath":self.config.ai_workspace_root}),
         )
         .await?;
-        self.inference_view()
+        self.inference_snapshot(None).map(|(view, _)| view)
     }
 }
 
-async fn settings(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<Value>> {
-    Ok(Json(s.inference_view()?))
+async fn settings(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<InferenceSettingsSnapshot>> {
+    Ok(Json(s.inference_snapshot(None)?.0))
 }
 
 async fn save(
     Extension(s): Extension<Arc<ControlService>>,
     Json(mut body): Json<Value>,
-) -> Result<Json<Value>> {
+) -> Result<Json<InferenceSettingsSnapshot>> {
     // Older clients must preserve separately configured adapter settings.
     if let Some(object) = body.as_object_mut() {
         let configured = s.configured_inference()?;
@@ -501,36 +504,20 @@ struct StatusQuery {
 async fn status(
     Extension(s): Extension<Arc<ControlService>>,
     Query(query): Query<StatusQuery>,
-) -> Result<Json<Value>> {
+) -> Result<Json<wire::InferenceStatusWire>> {
     let service = s.clone();
-    let (mut value, configured, extension) = tokio::task::spawn_blocking(move || -> Result<_> {
+    let (view, diagnostics, configured, extension) = tokio::task::spawn_blocking(move || -> Result<_> {
         let extension = Settings::inspect_extension(&service.config.ai_workspace_root);
-        let (mut value, configured) = service.inference_snapshot(Some(&extension))?;
-        let mut files = json!({});
-        for (key, path, directory) in [
-            ("python", &configured.python, false),
-            ("worker", &configured.worker, false),
-            ("modelsRoot", &configured.models_root, true),
-            ("lorasRoot", &configured.loras_root, true),
-        ] {
-            files[key] = json!(std::fs::metadata(path).is_ok_and(|m| if directory {
-                m.is_dir()
-            } else {
-                m.is_file()
-            }));
-        }
-        value["diagnostics"] = json!({"basis":"configured","configuration":"valid","files":null,
-            "dependencies":"unchecked","runtime":"unverified",
-            "message":"文件检查不代表依赖、CUDA 或模型推理可用；依赖检查需手动执行，真实出图尚未验证"});
-        value["diagnostics"]["files"] = files;
-        Ok((value, configured, extension))
+        let (view, configured) = service.inference_snapshot(Some(&extension))?;
+        let diagnostics = wire::file_diagnostics(&configured);
+        Ok((view, diagnostics, configured, extension))
     })
     .await
     .map_err(|_| ApiError::new(503, "INFERENCE_STATUS_FAILED", "推理文件状态读取未完成"))??;
     let listening_port = s
         .active_inference()
         .ok()
-        .filter(|settings| settings.remote_serve && value["remoteListening"] == true)
+        .filter(|settings| settings.remote_serve && view.remote_listening)
         .map(|settings| settings.remote_port);
     let discovery = s.inference_discovery(query.python_path, configured, extension);
     let (discovery, address) = tokio::join!(discovery, async {
@@ -539,14 +526,13 @@ async fn status(
             None => None,
         }
     });
-    value["discovery"] = discovery?;
-    value["remoteAddress"] = json!(address);
-    value["museRelayUrl"] = json!(
-        crate::images::remote::muse_relay_address(&s.config.runtime_root)
-            .await
-            .map(|url| url.origin().ascii_serialization())
-    );
-    Ok(Json(value))
+    let discovery = discovery?;
+    let muse_relay_url = crate::images::remote::muse_relay_address(&s.config.runtime_root)
+        .await
+        .map(|url| url.origin().ascii_serialization());
+    Ok(Json(wire::InferenceStatusWire {
+        snapshot: view, diagnostics, discovery, remote_address: address, muse_relay_url,
+    }))
 }
 
 mod diagnostics {
@@ -629,17 +615,15 @@ mod muse_relay {
     use super::ControlService;
     use crate::error::{ApiError, Result};
     use axum::{Extension, Json};
-    use serde::{Deserialize, Serialize};
-    use serde_json::{Value, json};
+    use serde::Deserialize;
+    use huiyu_contracts::{HttpOk, control::{MuseTokenReply, MuseRelayStatus, MuseRelayCapabilities, MuseRelayStorage}};
     use std::{process::Stdio, sync::Arc, time::Duration};
 
     // The caller key is DPAPI-protected in the user's existing deployment vault.
     // Only the local control router can request it. Never serialize the agent key.
-    pub(super) async fn muse_token(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<Value>> {
+    pub(super) async fn muse_token(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<MuseTokenReply>> {
         let (url, token) = muse_credentials(&s, false).await?;
-        Ok(Json(
-            json!({"ok":true,"url":url.origin().ascii_serialization(),"token":token}),
-        ))
+        Ok(Json(MuseTokenReply { ok: HttpOk, url: url.origin().ascii_serialization(), token }))
     }
 
     async fn muse_credentials(s: &ControlService, require_worker: bool) -> Result<(reqwest::Url, String)> {
@@ -698,26 +682,9 @@ mod muse_relay {
         capabilities: Option<MuseRelayCapabilities>,
     }
 
-    #[derive(Deserialize, Serialize)]
-    #[serde(rename_all = "camelCase")]
-    struct MuseRelayStorage {
-        used_bytes: u64,
-        max_bytes: u64,
-        ready_files: u64,
-        transferring_files: u64,
-        oldest_expires_at: Option<u64>,
-    }
-
-    #[derive(Deserialize, Serialize)]
-    #[serde(rename_all = "camelCase")]
-    struct MuseRelayCapabilities {
-        voice: bool,
-        model_read: bool,
-    }
-
     pub(super) async fn muse_relay_status(
         Extension(s): Extension<Arc<ControlService>>,
-    ) -> Result<Json<Value>> {
+    ) -> Result<Json<MuseRelayStatus>> {
         let operation = async {
             let (url, token) = muse_credentials(&s, true).await?;
             let invalid_response = || {
@@ -758,11 +725,11 @@ mod muse_relay {
             if !status.ok || status.storage.as_ref().is_some_and(|storage| storage.max_bytes == 0) {
                 return Err(invalid_response());
             }
-            Ok(Json(json!({
-                "ok": true, "url": url.origin().ascii_serialization(),
-                "laptopOnline": status.laptop_online, "lastSeenAt": status.last_seen_at,
-                "storage": status.storage, "capabilities": status.capabilities
-            })))
+            Ok(Json(MuseRelayStatus {
+                ok: HttpOk, url: url.origin().ascii_serialization(),
+                laptop_online: status.laptop_online, last_seen_at: status.last_seen_at,
+                storage: status.storage, capabilities: status.capabilities,
+            }))
         };
         tokio::select! {
             biased;

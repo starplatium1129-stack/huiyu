@@ -1,19 +1,8 @@
 use super::*;
 use crate::{host::OwnedWriteGuard, storage::Storage, task_contract::ResultRef};
 
-#[derive(serde::Deserialize)]
-#[serde(deny_unknown_fields)]
-pub(crate) struct WorkspaceImage {
-    source: WorkspaceSource,
-    alias: String,
-    sha256: String,
-    bytes: u64,
-}
-#[derive(serde::Deserialize)]
-enum WorkspaceSource {
-    #[serde(rename = "workspace")]
-    Workspace,
-}
+pub(crate) use huiyu_contracts::media::WorkspaceImage;
+use huiyu_contracts::media::WorkspaceSource;
 
 pub(crate) struct Destination {
     pub root: PathBuf,

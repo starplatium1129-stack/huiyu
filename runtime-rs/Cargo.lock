@@ -1557,6 +1557,7 @@ dependencies = [
 name = "huiyu-contracts"
 version = "0.1.0"
 dependencies = [
+ "serde",
  "serde_derive_internals",
  "syn 3.0.10",
 ]
@@ -1702,6 +1703,7 @@ dependencies = [
  "huiyu-channels",
  "huiyu-chat",
  "huiyu-cli",
+ "huiyu-contracts",
  "huiyu-core",
  "huiyu-inference",
  "huiyu-media",

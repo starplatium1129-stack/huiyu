@@ -362,7 +362,15 @@ impl ControlService {
                 .to_string(),
             None => uuid::Uuid::new_v4().to_string(),
         };
-        let op = json!({"id":id,"kind":kind,"label":kind,"workspacePath":self.config.ai_workspace_root,"status":"running","stageIndex":0,"stages":stages,"message":stages.first().copied().unwrap_or(kind),"startedAt":now(),"finishedAt":0,"error":""});
+        use huiyu_contracts::control::{ControlOperationView, OperationStatus};
+        let op = serde_json::to_value(ControlOperationView {
+            id, kind: kind.into(), label: kind.into(),
+            workspace_path: Some(self.config.ai_workspace_root.clone()), status: OperationStatus::Running,
+            stage_index: 0, stages: stages.iter().copied().map(String::from).collect(),
+            message: stages.first().copied().unwrap_or(kind).into(),
+            started_at: now(), finished_at: 0, error: String::new(),
+            cancel_allowed: None, cancelled: None, work_done: None, work_total: None,
+        })?;
         self.persist_operation(&op, true)?;
         state.seq += 1;
         state.operation_checkpoint = None;

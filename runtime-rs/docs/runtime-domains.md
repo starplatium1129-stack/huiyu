@@ -12,7 +12,7 @@
 | huiyu-channels | QQ 网关与收发、微信消息与校验、通道配置读写 | core、storage |
 | huiyu-media | 帧编码、音频解析、视频转码、风格资源和输出类型 | core、catalog |
 | huiyu-inference | 生成队列、原生执行器、ONNX、ComfyUI 与生成路由 | core、storage、catalog、resources、media |
-| huiyu-contracts | 开发期生成 TypeScript 声明 | 无 |
+| huiyu-contracts | HTTP DTO、开发期生成 TypeScript 声明及响应校验 | 无 |
 
 聊天和通道由主程序的 `chat/channel_turn.rs` 连接。QQ 网关通过 `GatewayHost` 获取启动文件、报告状态和检查配对。推理引擎通过弱引用调用 `InferenceControl`，由主程序决定如何协调语音和绘图服务。语音和绘图共享的预执行协调器位于 huiyu-core，聊天通过 VoiceSink 请求语音预合成。推理不依赖聊天。测试夹具由主程序的开发依赖启用。
 
@@ -20,10 +20,12 @@
 
 ## 更新前端类型
 
-1. 在 Rust 中修改 DTO 或 Tauri 命令。首次接入时，在 `crates/huiyu-contracts/src/main.rs` 的 `SOURCES` 登记源文件和声明名称。命令还需在桌面入口注册。
-2. 在仓库根目录运行 `npm run contracts:generate`，一并提交 `types/runtime.generated.ts`。生成器读取 Rust 语法树和 Serde 命名规则，忽略 Tauri 注入的窗口、应用句柄和状态参数。命令结果只描述成功值，原有异常仍由调用方处理。
+1. 在 Rust 中修改 DTO 或 Tauri 命令。任务和 IPC 类型在 `crates/huiyu-contracts/src/main.rs` 登记，HTTP 类型在同目录 `http_codegen.rs` 登记源文件、Rust/TS 名称和读写方向。命令还需在桌面入口注册。
+2. 在仓库根目录运行 `npm run contracts:generate`，一并提交 `types/runtime.generated.ts`（任务/IPC）和 `types/runtime-http.generated.ts`（HTTP）。生成器读取 Rust 语法树和 Serde 命名规则，忽略 Tauri 注入的窗口、应用句柄和状态参数。命令结果只描述成功值，原有异常仍由调用方处理。
 3. 在类型层组合旧版本兼容字段。桌面调用通过 `src/platform/desktop/hostApi.ts` 的 `invokeCommand` 检查参数和返回值。保留运行时校验和旧响应解码。
 4. 运行 `npm run contracts:generate -- --check` 检查生成文件是否同步。全量检查也执行此步骤。
+
+HTTP 服务器只依赖 DTO 库，不启用 `codegen`。HTTP 写入声明尊重 Serde 的别名、默认值及可空字段；读取声明区分「省略」和「明确为 null」，并生成无依赖的结构校验。目录授权、回执身份、状态码、必填非空等业务规则仍在原调用方校验。配置保存先按 JSON 键是否存在合并旧值，不能用默认值替代被旧客户端省略的字段。
 
 目前支持具名结构体、无载荷枚举、常用容器和默认命名的 Tauri 命令。新增自定义序列化、带数据的枚举或其他类型时，先扩展生成器并核对真实 JSON。Rust 整数按现有 JSON 调用方式映射到 TypeScript 的 number，调用方仍需遵守安全整数范围。
 

@@ -12,6 +12,7 @@ mod engine_manifest;
 mod fixture;
 mod guest_share;
 mod host;
+mod http_reply;
 mod images;
 mod interrogate;
 mod maintenance;

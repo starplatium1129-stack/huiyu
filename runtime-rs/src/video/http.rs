@@ -1,4 +1,5 @@
 use super::*;
+use huiyu_contracts::{HttpOk, media::{VideoPromptPreviewReply, VideoRetryRequest, VideoUploadReply}};
 use crate::images::upload_body::RawUploadBody;
 use crate::{AppState, security};
 use axum::{
@@ -62,17 +63,10 @@ pub(super) fn router(service: Arc<Service>) -> Router<AppState> {
         ))
 }
 fn response(result: Result<Value>, status: StatusCode) -> Response {
-    let mut response = match result {
-        Ok(mut value) => {
-            value["ok"] = json!(true);
-            (status, Json(value)).into_response()
-        }
-        Err(e) => e.into_response(),
-    };
-    response
-        .headers_mut()
-        .insert("cache-control", "no-store".parse().unwrap());
-    response
+    crate::http_reply::no_store(result.map(|mut value| {
+        value["ok"] = json!(true);
+        value
+    }), status)
 }
 async fn status(State(state): State<AppState>, Extension(http): Extension<Arc<Http>>, Query(query): Query<HashMap<String,String>>) -> Response {
     response(
@@ -111,13 +105,9 @@ async fn preview_prompt(
         let duration = validation::duration_for(&body, native.then_some(duration_spec), model["family"] == "minimax-h3")?;
         validation::validate_motion(&body)?;
         let compiled = prompt_compiler::compile(&body, model, mode, duration)?;
-        let mut value = json!({"prompt":compiled.prompt});
-        if let Some(negative) = compiled.negative {
-            value["negative"] = json!(negative);
-        }
-        Ok(value)
+        Ok(VideoPromptPreviewReply { ok: HttpOk, prompt: compiled.prompt, negative: compiled.negative })
     })();
-    response(result, StatusCode::OK)
+    crate::http_reply::no_store(result, StatusCode::OK)
 }
 async fn upload_raw(
     State(state): State<AppState>,
@@ -136,7 +126,7 @@ async fn upload_raw(
         Some("reference") => crate::images::ImageKind::VideoReference,
         _ => crate::images::ImageKind::VideoInput,
     };
-    response(
+    crate::http_reply::no_store(
         store_input(&http, data, owner, kind, admission).await,
         StatusCode::OK,
     )
@@ -160,7 +150,7 @@ async fn upload_driver(
         _ => return ApiError::invalid("未知驱动素材类型").into_response(),
     };
     let owner = generation::request_owner(&headers, peer, &query);
-    response(store_input(&http, data, owner, kind, admission).await, StatusCode::OK)
+    crate::http_reply::no_store(store_input(&http, data, owner, kind, admission).await, StatusCode::OK)
 }
 async fn store_input(
     http: &Http,
@@ -168,7 +158,7 @@ async fn store_input(
     owner: String,
     kind: crate::images::ImageKind,
     admission: tokio::sync::OwnedSemaphorePermit,
-) -> Result<Value> {
+) -> Result<VideoUploadReply> {
     let audio_frames = if matches!(kind, crate::images::ImageKind::StudioAudio) {
         Some(inputs::dialogue_frames(&data)?)
     } else {
@@ -187,11 +177,7 @@ async fn store_input(
     let bytes = tokio::fs::metadata(inputs::path(&http.service.config, &name)?)
         .await?
         .len();
-    let mut receipt = json!({"name":name,"bytes":bytes});
-    if let Some(frames) = audio_frames {
-        receipt["audioFrames"] = frames.into();
-    }
-    Ok(receipt)
+    Ok(VideoUploadReply { ok: HttpOk, name, bytes, audio_frames })
 }
 async fn create(
     State(state): State<AppState>,
@@ -335,12 +321,6 @@ async fn concat(
         StatusCode::OK,
     )
 }
-#[derive(serde::Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-struct RetrySelection {
-    indices: Vec<usize>,
-    request_key: String,
-}
 async fn retry_many(
     State(state): State<AppState>,
     Extension(http): Extension<Arc<Http>>,
@@ -348,7 +328,7 @@ async fn retry_many(
     Path(id): Path<String>,
     Query(query): Query<HashMap<String, String>>,
     headers: HeaderMap,
-    Json(selection): Json<RetrySelection>,
+    Json(selection): Json<VideoRetryRequest>,
 ) -> Response {
     response(
         async {

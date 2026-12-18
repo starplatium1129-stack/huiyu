@@ -6,6 +6,16 @@ rust-version.workspace = true
 publish.workspace = true
 license.workspace = true
 
+[features]
+default = ["codegen"]
+codegen = ["dep:syn", "dep:serde_derive_internals"]
+
+[[bin]]
+name = "huiyu-contracts"
+path = "src/main.rs"
+required-features = ["codegen"]
+
 [dependencies]
-syn = { version = "3", features = ["full"] }
-serde_derive_internals = "=0.30.0"
+serde.workspace = true
+syn = { version = "3", features = ["full"], optional = true }
+serde_derive_internals = { version = "=0.30.0", optional = true }

@@ -1,4 +1,5 @@
 use super::{Http, family, job_response, response};
+use huiyu_contracts::{HttpOk, media::ImageUploadReply};
 use crate::{
     AppState,
     images::{
@@ -49,14 +50,8 @@ pub(super) async fn upload_raw(
             reuse.map(|Extension(index)| index),
         )
         .await
-        .map(|name| {
-            if indexed {
-                json!({"name":name,"inputReuse":true})
-            } else {
-                json!({"name":name})
-            }
-        });
-    response(result, StatusCode::OK)
+        .map(|name| ImageUploadReply { ok: HttpOk, name, input_reuse: indexed.then_some(true) });
+    crate::http_reply::no_store(result, StatusCode::OK)
 }
 struct SubmissionGuard {
     service: Arc<Service>,

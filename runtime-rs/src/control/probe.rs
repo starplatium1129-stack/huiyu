@@ -433,6 +433,8 @@ pub(super) mod hardware {
 pub(super) mod inference_discovery {
     use super::super::*;
     use crate::generation::native::Settings;
+    use super::super::inference::wire::InferenceDiscoveryWire;
+    use huiyu_contracts::control::DiscoveryScope;
     use serde::Deserialize;
 
     const SAVED_FIELDS: [&str; 8] = [
@@ -452,7 +454,7 @@ pub(super) mod inference_discovery {
             python_path: Option<std::path::PathBuf>,
             configured: Settings,
             extension: crate::python_extension::Inspection,
-        ) -> Result<Value> {
+        ) -> Result<InferenceDiscoveryWire> {
             let service = self.clone();
             // Use the same configured settings and extension as the status diagnostics.
             tokio::task::spawn_blocking(move || {
@@ -535,13 +537,16 @@ pub(super) mod inference_discovery {
                 {
                     candidates.insert(0, candidate);
                 }
-                let mut value = json!({"suggested":null,"canAdopt":missing.is_empty(),
-                    "modelCount":model_count,"loraCount":lora_count,"missing":missing,
-                    "runtimeReceipt":receipt,"preservesSavedSettings":explicit.is_some(),
-                    "pythonCandidates":candidates,
-                    "scope":"local-files-only"});
-                value["suggested"] = target;
-                Ok(value)
+                Ok(InferenceDiscoveryWire {
+                    suggested: target,
+                    can_adopt: missing.is_empty(),
+                    model_count, lora_count,
+                    missing: missing.into_iter().map(String::from).collect(),
+                    runtime_receipt: receipt,
+                    preserves_saved_settings: explicit.is_some(),
+                    python_candidates: candidates,
+                    scope: DiscoveryScope::LocalFilesOnly,
+                })
             })
             .await
             .map_err(|_| ApiError::new(503, "INFERENCE_DISCOVERY_FAILED", "本机推理资源读取未完成"))?
