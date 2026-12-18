@@ -54,7 +54,9 @@ namespace Huiyu.Upgrade {
       if (!File.Exists(executable)) throw new IOException("原程序不完整。" + FullPackage);
       Ordinary(executable);
       Version installed, target;
-      if (!Version.TryParse(registeredVersion, out installed) || !Version.TryParse(requirements.version, out target) || installed > target)
+      // Schema 2 is the local, installation-specific manifest. Match InstallEngine.NewerInstalled.
+      bool localReset = requirements.schemaVersion == 2 && registeredVersion == "1.4.0" && requirements.version == "0.1.0";
+      if (!Version.TryParse(registeredVersion, out installed) || !Version.TryParse(requirements.version, out target) || (installed > target && !localReset))
         throw new IOException("已有安装版本不支持本次升级。" + FullPackage);
       if (FileVersionInfo.GetVersionInfo(executable).ProductVersion != registeredVersion)
         throw new IOException("已有程序与安装登记不一致。" + FullPackage);

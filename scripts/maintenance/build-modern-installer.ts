@@ -18,7 +18,7 @@ function run(command: string, args: readonly string[], options: any = {}) {
   if (result.error || result.status !== 0) throw new Error(`Modern installer command failed: ${result.error?.message || result.status}`);
 }
 
-function buildModernInstaller({ payload, output, upgradeVerifier, nsisFile = path.join(ROOT, 'desktop-tauri/src-tauri/target/release/nsis/x64/installer.nsi'), upgrade = Boolean(upgradeVerifier), uninstall = false, preview = false, capture = false, theme = 'dark', state = 'ready', dpi = 96, checkpoint }: any = {}) {
+function buildModernInstaller({ payload, output, upgradeVerifier, localUpgrade = false, nsisFile = path.join(ROOT, 'desktop-tauri/src-tauri/target/release/nsis/x64/installer.nsi'), upgrade = Boolean(upgradeVerifier), uninstall = false, preview = false, capture = false, theme = 'dark', state = 'ready', dpi = 96, checkpoint }: any = {}) {
   if (uninstall && (payload || upgrade || upgradeVerifier)) throw new Error('Uninstaller UI cannot embed an installation payload');
   if (!preview && !uninstall && (!payload || !fs.existsSync(payload))) throw new Error('A verified NSIS payload is required');
   if (!preview && upgrade && !upgradeVerifier) throw Error('An upgrade requires its bound resource verifier');
@@ -45,6 +45,7 @@ namespace Ayaki.Installer { internal static class PayloadInfo {
   public const long Length = ${payloadLength}L;
   public const long RequiredBytes = ${required}L;
   public static readonly bool UpgradeOnly = ${upgrade ? 'true' : 'false'};
+  public static readonly bool LocalUpgrade = ${localUpgrade && upgrade ? 'true' : 'false'};
   public const string UpgradeVerifierSha256 = "${verifierHash}";
   public static readonly bool PreviewBuild = ${preview ? 'true' : 'false'};
   public static readonly bool UninstallBuild = ${uninstall ? 'true' : 'false'};

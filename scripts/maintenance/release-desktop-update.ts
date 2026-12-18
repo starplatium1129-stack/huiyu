@@ -281,7 +281,8 @@ async function main() {
   if (INSTALL_DIR_INDEX >= 0 && !UPGRADE_ONLY) fail('--install-dir 仅用于 --upgrade-only 本机升级封装');
   if (UPGRADE_ONLY) return safe.withLocalFileHashes(async () => {
     if (!SKIP_BUILD) {
-      const status = await (require('./run-tauri.ts') as typeof import('./run-tauri.ts')).runTauri(['build', '--local', '--no-bundle', '--ci', '--no-sign']);
+      const { runTauri } = await import('./run-tauri.ts');
+      const status = await runTauri(['build', '--local', '--no-bundle', '--ci', '--no-sign']);
       if (status !== 0) throw Error('Local desktop build failed');
     }
     const upgrade = await (require('../lib/desktop-upgrade-installer.ts') as typeof import('../lib/desktop-upgrade-installer.ts'))
@@ -289,7 +290,7 @@ async function main() {
     const version = readPackage().version;
     const executable = path.join(OUT_DIR, `AI-CG-Studio_${version}_x64-local-upgrade-setup.exe`);
     const modern = require('./build-modern-installer.ts') as typeof import('./build-modern-installer.ts');
-    const wrapper = await timeDesktopBuild('local upgrade wrapper', () => modern.buildModernInstaller({ payload: upgrade.payload, output: executable,
+    const wrapper = await timeDesktopBuild('local upgrade wrapper', () => modern.buildModernInstaller({ localUpgrade: true, payload: upgrade.payload, output: executable,
       upgradeVerifier: upgrade.verifier, nsisFile: upgrade.nsisFile, checkpoint: upgrade.checkpoint }));
     fs.writeFileSync(`${executable}.sha256`, `${hashInstallerFile(executable, 'sha256').toString('hex').toUpperCase()}  ${path.basename(executable)}\n`);
     binding.verifyDistribution(ROOT, executable, undefined, wrapper.checkpoint);

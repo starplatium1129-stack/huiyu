@@ -87,7 +87,10 @@ namespace Ayaki.Installer {
     }
     public static bool NewerInstalled() {
       Version current, target;
-      return Version.TryParse(Existing().Version, out current) && Version.TryParse(PayloadInfo.Version, out target) && current > target;
+      string installed = Existing().Version;
+      // The first public release reset the internal version. Only local builds may migrate it.
+      if (PayloadInfo.LocalUpgrade && installed == "1.4.0" && PayloadInfo.Version == "0.1.0") return false;
+      return Version.TryParse(installed, out current) && Version.TryParse(PayloadInfo.Version, out target) && current > target;
     }
     public static string Hash(Stream stream) {
       using (SHA256 sha = SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
