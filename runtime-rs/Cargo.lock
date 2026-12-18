@@ -1569,6 +1569,7 @@ dependencies = [
  "flate2",
  "futures-util",
  "hex",
+ "huiyu-desktop-protocol",
  "icu_collator",
  "icu_locale",
  "image",
@@ -1591,6 +1592,16 @@ dependencies = [
  "uuid",
  "windows-sys 0.61.2",
  "zip",
+]
+
+[[package]]
+name = "huiyu-desktop-protocol"
+version = "0.1.0"
+dependencies = [
+ "hex",
+ "hmac",
+ "serde",
+ "sha2 0.10.9",
 ]
 
 [[package]]
@@ -1703,6 +1714,7 @@ dependencies = [
  "huiyu-chat",
  "huiyu-cli",
  "huiyu-core",
+ "huiyu-desktop-protocol",
  "huiyu-inference",
  "huiyu-media",
  "huiyu-resources",
@@ -1744,8 +1756,8 @@ dependencies = [
  "chrono",
  "futures-util",
  "hex",
- "hmac",
  "huiyu-core",
+ "huiyu-desktop-protocol",
  "image",
  "lru",
  "rayon",

@@ -17,12 +17,13 @@ use axum::{
     response::{IntoResponse, Response},
     routing::post,
 };
+use huiyu_desktop_protocol::gateway::{self as protocol, DrainReceipt};
 use serde_json::{Value, json};
 use std::net::SocketAddr;
 
 pub fn router() -> Router<AppState> {
     Router::new()
-        .route("/api/desktop-host", post(request))
+        .route(protocol::HOST_PATH, post(request))
         .layer(DefaultBodyLimit::max(16 * 1024))
 }
 
@@ -73,7 +74,7 @@ async fn perform(
     }
     let action = input["action"].as_str().unwrap_or("");
     if [
-        "shutdown",
+        protocol::SHUTDOWN,
         "prepare-candidate",
         "activate",
         "enable-bundled",
@@ -94,7 +95,7 @@ async fn perform(
             "Desktop operation requires atelier",
         ));
     }
-    if action == "shutdown" {
+    if action == protocol::SHUTDOWN {
         state.host.jobs.cancel_all();
         if let Some(storage) = state.host.storage() {
             storage.jobs.cancel_all();
@@ -110,7 +111,7 @@ async fn perform(
         if let Some(storage) = state.host.storage() {
             storage.close().await?;
         }
-        return Ok(Json(json!({"closed": true})));
+        return Ok(Json(json!(DrainReceipt { closed: true })));
     }
     state.host.check_running()?;
     let principal = format!(

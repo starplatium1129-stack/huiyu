@@ -8,6 +8,7 @@ description = "AI-CG-Studio desktop shell (Tauri 2)"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+huiyu-desktop-protocol = { path = "../../runtime-rs/crates/huiyu-desktop-protocol" }
 ring = "0.17.14"
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-global-shortcut = "2"

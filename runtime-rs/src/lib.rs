@@ -49,9 +49,8 @@ use axum::{
     http::HeaderMap,
     routing::get,
 };
-use hmac::{Hmac, Mac};
+use huiyu_desktop_protocol::gateway::{self as desktop_protocol, HealthReply};
 use serde_json::json;
-use sha2::Sha256;
 use std::{net::SocketAddr, sync::Arc};
 use tokio_util::sync::CancellationToken;
 
@@ -140,7 +139,7 @@ pub(crate) fn router(state: AppState) -> Router {
         }
     }
     let mut router = Router::new()
-        .route("/api/health", get(health))
+        .route(desktop_protocol::HEALTH_PATH, get(health))
         .merge(host::router())
         .merge(speculative::router())
         .merge(workspace_http::router())
@@ -224,36 +223,29 @@ async fn health(
     State(state): State<AppState>,
     ConnectInfo(peer): ConnectInfo<SocketAddr>,
     headers: HeaderMap,
-) -> Json<serde_json::Value> {
+) -> Json<HealthReply<serde_json::Value>> {
     let live2d_health = state
         .live2d
         .as_ref()
         .map(|service| service.health_status())
         .unwrap_or(json!({"available":false,"checkedAt":null,"stale":false,"refreshing":false}));
     let live2d = live2d_health["available"] == true;
-    let mut result = json!({"ok":true,"app":"ai-cg-studio","gateway":true,"desktopProtocol":1,
+    let details = json!({
         "port":state.config.bind.port(),"capabilities":{"chat":state.chat.is_some(),"tts":state.voice.is_some(),"translation":state.chat.is_some(),"live2d":live2d},
         "queues":{"chat":state.chat.as_ref().map(|service|service.queue_status()).unwrap_or(json!({"running":false,"pending":0})),
           "voice":state.voice.as_ref().map(|service|service.queue_status()).unwrap_or(json!({"running":false,"pending":0})),
           "resources":state.resources.as_ref().map(|service|service.queue_status()).unwrap_or(json!({"active":0,"queued":0,"max":1}))},
         "capabilityStatus":{"live2d":live2d_health},
         "runtime":"rust","migrationCandidate":true});
-    if security::is_direct_local(&headers, peer.ip())
+    let proof = if security::is_direct_local(&headers, peer.ip())
         && let (Some(secret), Some(challenge)) = (
             &state.config.desktop_secret,
-            headers
-                .get("x-aics-desktop-challenge")
-                .and_then(|h| h.to_str().ok()),
+            headers.get(desktop_protocol::CHALLENGE_HEADER).and_then(|h| h.to_str().ok()),
         )
-        && challenge.len() == 64
-        && challenge
-            .bytes()
-            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
     {
-        let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes())
-            .expect("HMAC accepts arbitrary key lengths");
-        mac.update(challenge.as_bytes());
-        result["desktopProof"] = hex::encode(mac.finalize().into_bytes()).into();
-    }
-    Json(result)
+        desktop_protocol::health_proof(secret, challenge)
+    } else {
+        None
+    };
+    Json(HealthReply::new(details, proof))
 }

@@ -1,3 +1,4 @@
+use huiyu_desktop_protocol::gateway::{DrainReceipt, DrainRequest};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
 #[cfg(windows)]
@@ -19,10 +20,13 @@ struct ShutdownRequest {
 
 impl ShutdownRequest {
     fn drain(self) -> Result<(), String> {
-        let drained = host::request(&self.origin, &self.secret, serde_json::json!({
-            "action": "shutdown", "windowId": "atelier", "origin": self.origin, "sourceProfileId": self.profile,
-        }))?;
-        if drained["closed"] == true { Ok(()) } else { Err("MAINTENANCE_DRAIN_UNCONFIRMED".into()) }
+        let payload = serde_json::json!(DrainRequest::new(&self.origin, &self.profile));
+        let drained = host::request(&self.origin, &self.secret, payload)?;
+        if serde_json::from_value::<DrainReceipt>(drained).is_ok_and(|reply| reply.closed) {
+            Ok(())
+        } else {
+            Err("MAINTENANCE_DRAIN_UNCONFIRMED".into())
+        }
     }
 }
 

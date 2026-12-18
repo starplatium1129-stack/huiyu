@@ -1,7 +1,8 @@
 use std::io::{Read, Write};
 use std::net::{TcpStream, ToSocketAddrs};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-use ring::{digest, hmac};
+use huiyu_desktop_protocol::gateway::{self as protocol, HOST_PATH, HOST_PROOF_HEADER};
+use ring::digest;
 
 fn read_profile(file: &std::path::Path) -> Result<String, String> {
     let metadata = std::fs::symlink_metadata(file).map_err(|_| "PROFILE_IDENTITY")?;
@@ -163,14 +164,12 @@ fn request_once(
     payload["timestamp"] = serde_json::json!(SystemTime::now().duration_since(UNIX_EPOCH).map_err(|_| "HOST_CLOCK")?.as_millis() as u64);
     payload["nonce"] = serde_json::json!(super::identity::random_secret()?);
     let body = serde_json::to_string(&payload).map_err(|_| "HOST_REQUEST")?;
-    let signed = format!("aics-desktop-host:v1\n{body}");
-    let signature = hmac::sign(&hmac::Key::new(hmac::HMAC_SHA256, secret.as_bytes()), signed.as_bytes());
-    let proof: String = signature.as_ref().iter().map(|b| format!("{b:02x}")).collect();
+    let proof = protocol::sign_host_body(secret, body.as_bytes());
     let host = base.strip_prefix("http://127.0.0.1:").ok_or("HOST_ORIGIN")?;
     let address = format!("127.0.0.1:{host}").to_socket_addrs().map_err(|_| "HOST_ADDRESS")?.next().ok_or("HOST_ADDRESS")?;
     let timeout = match payload["action"].as_str() {
         Some("prepare-candidate" | "portable-activate") => Duration::from_secs(225),
-        Some("shutdown") => Duration::from_secs(30),
+        Some(protocol::SHUTDOWN) => Duration::from_secs(30),
         _ => Duration::from_secs(3),
     };
     let cap_timeout = |timeout| match operation_deadline {
@@ -179,7 +178,7 @@ fn request_once(
     };
     let mut stream = TcpStream::connect_timeout(&address, cap_timeout(Duration::from_secs(2))?)
         .map_err(|_| "HOST_UNAVAILABLE")?;
-    let request = format!("POST /api/desktop-host HTTP/1.1\r\nHost: 127.0.0.1:{host}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nX-AICS-Host-Proof: {proof}\r\nConnection: close\r\n\r\n{body}", body.len());
+    let request = format!("POST {HOST_PATH} HTTP/1.1\r\nHost: 127.0.0.1:{host}\r\nContent-Type: application/json\r\nContent-Length: {}\r\n{HOST_PROOF_HEADER}: {proof}\r\nConnection: close\r\n\r\n{body}", body.len());
     let mut pending = request.as_bytes();
     while !pending.is_empty() {
         stream.set_write_timeout(Some(cap_timeout(Duration::from_secs(3))?))
