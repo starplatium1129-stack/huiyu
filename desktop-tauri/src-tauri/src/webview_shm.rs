@@ -6,6 +6,10 @@
 //! runtimes or non-Windows platforms fall back cleanly to HTTP.
 
 use crate::mutex::RecoverMutex;
+use huiyu_desktop_protocol::catalog::{self as protocol, HEADER_BYTES as RKYV_HEAD_BYTES};
+#[cfg(test)]
+use protocol::SNAPSHOT_MAGIC as RKYV_MAGIC;
+pub use protocol::projected_file as is_valid_catalog_name;
 use serde::Serialize;
 use std::collections::HashMap;
 use std::io::{Read, Seek, SeekFrom};
@@ -23,7 +27,7 @@ pub const SLOT_COUNT: usize = 2;
 /// 2 MiB fixed preview slot (4 MiB double buffer): fits 512 KiB JPEG and up to ~720p RGBA8.
 pub const PREVIEW_SLOT_CAPACITY: usize = 2 * 1024 * 1024;
 /// 16 MiB + 4 KiB page-aligned catalog slot (fits MAX 16 MiB rkyv projection payload + 64 B header).
-pub const CATALOG_SLOT_CAPACITY: usize = 16 * 1024 * 1024 + 4096;
+pub const CATALOG_SLOT_CAPACITY: usize = protocol::MAX_ARCHIVE_BYTES + 4096;
 pub const MAX_PREVIEW_BYTES: usize = 512 * 1024;
 pub const MAX_PREVIEW_RGBA_BYTES: usize = PREVIEW_SLOT_CAPACITY - SHM_HEADER_BYTES;
 
@@ -36,32 +40,6 @@ pub const FORMAT_RKYV_RAW: u32 = 4;
 pub const FLAG_READ_ONLY_SNAPSHOT: u32 = 1 << 0;
 pub const FLAG_HAS_TAG: u32 = 1 << 1;
 pub const FLAG_FINAL_FRAME: u32 = 1 << 2;
-
-const RKYV_MAGIC: &[u8; 8] = b"HYPJ0001";
-const RKYV_HEAD_BYTES: usize = 80;
-const MAX_RKYV_ARCHIVE_BYTES: u64 = 16 * 1024 * 1024;
-
-const PROJECTED_CATALOG_FILES: &[&str] = &[
-    "popular-directory.json",
-    "character-archive.json",
-    "character-chat.json",
-    "character-chat-directory.json",
-    "character-drawing.json",
-    "scene-titles.json",
-    "characters.json",
-    "popular-characters.json",
-    "scene-blueprints.json",
-    "curation.json",
-    "tags.json",
-    "tags-dictionary.json",
-    "loras.json",
-    "scenes.json",
-    "scenes-nene.json",
-    "scenes-natsume.json",
-    "scenes-shared.json",
-    "scenes-core.json",
-    "scenes-index.json",
-];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ShmChannelKind {
@@ -706,10 +684,6 @@ pub fn release_all(app: &AppHandle) {
     }
 }
 
-pub fn is_valid_catalog_name(name: &str) -> bool {
-    PROJECTED_CATALOG_FILES.contains(&name)
-}
-
 pub fn is_valid_preview_version(version: &str) -> bool {
     version.len() == 32 && version.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
@@ -753,28 +727,6 @@ fn has_reparse_or_symlink(path: &Path) -> bool {
     false
 }
 
-fn decode_hex_32(hex_str: &str) -> Option<[u8; 32]> {
-    if hex_str.len() != 64 {
-        return None;
-    }
-    let mut out = [0u8; 32];
-    let bytes = hex_str.as_bytes();
-    let nibble = |b: u8| -> Option<u8> {
-        match b {
-            b'0'..=b'9' => Some(b - b'0'),
-            b'a'..=b'f' => Some(b - b'a' + 10),
-            b'A'..=b'F' => Some(b - b'A' + 10),
-            _ => None,
-        }
-    };
-    for i in 0..32 {
-        let hi = nibble(bytes[i * 2])?;
-        let lo = nibble(bytes[i * 2 + 1])?;
-        out[i] = (hi << 4) | lo;
-    }
-    Some(out)
-}
-
 fn hex_prefix_u64(hex_str: &str) -> u64 {
     let mut bytes = [0u8; 8];
     let raw = hex_str.as_bytes();
@@ -811,7 +763,7 @@ fn open_verified_rkyv_slice(
     payload_len: u64,
 ) -> Option<VerifiedRkyvSlice> {
     if expected_archive_len == 0
-        || expected_archive_len > MAX_RKYV_ARCHIVE_BYTES
+        || expected_archive_len > protocol::MAX_ARCHIVE_BYTES as u64
         || payload_len == 0
         || payload_offset.checked_add(payload_len)? > expected_archive_len
     {
@@ -835,11 +787,7 @@ fn open_verified_rkyv_slice(
     }
     let mut head = [0u8; RKYV_HEAD_BYTES];
     file.read_exact(&mut head).ok()?;
-    if &head[..8] != RKYV_MAGIC || &head[16..48] != expected_stamp {
-        return None;
-    }
-    let header_archive_len = u64::from_le_bytes(head[8..16].try_into().ok()?);
-    if header_archive_len != expected_archive_len {
+    if protocol::SnapshotHeader::for_stamp(&head, expected_stamp)?.archive_len != expected_archive_len {
         return None;
     }
     let payload_file_offset = (RKYV_HEAD_BYTES as u64).checked_add(payload_offset)?;
@@ -877,7 +825,7 @@ pub async fn read_catalog_slice(
         let state = app.state::<crate::state::AppState>();
         let gateway = app.state::<crate::gateway::GatewaySupervisor>();
         let Ok(Some(host_reply)) = gateway.host_request(serde_json::json!({
-            "action": "catalog-projection-slice",
+            "action": protocol::SLICE_ACTION,
             "name": name,
             "windowId": label,
             "origin": source_origin,
@@ -885,41 +833,25 @@ pub async fn read_catalog_slice(
         })) else {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
         };
-        if host_reply.payload["eligible"] != true {
-            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
-        }
-        let expected_file = format!("{name}.rkyv");
-        let Some(file_name) = host_reply.payload["fileName"]
-            .as_str()
-            .filter(|v| *v == expected_file)
+        let Some(slice) = serde_json::from_value::<protocol::SliceReply<serde_json::Value>>(host_reply.payload)
+            .ok().and_then(protocol::SliceReply::into_slice)
         else {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
         };
-        let Some(stamp_hex) = host_reply.payload["stampHex"].as_str() else {
+        if slice.file_name != format!("{name}.rkyv") {
+            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
+        }
+        let Some(expected_stamp) = slice.stamp() else {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
         };
-        let Some(expected_stamp) = decode_hex_32(stamp_hex) else {
-            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
-        };
-        let Some(archive_len) = host_reply.payload["archiveLen"].as_u64() else {
-            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
-        };
-        let Some(payload_offset) = host_reply.payload["payloadOffset"].as_u64() else {
-            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
-        };
-        let Some(payload_len) = host_reply.payload["payloadLen"].as_u64() else {
-            return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
-        };
-        let etag = host_reply.payload["etag"].as_str().map(str::to_owned);
-
-        let cache_dir = state.paths.runtime_root.join("content").join("catalog-derived-v1");
+        let cache_dir = state.paths.runtime_root.join("content").join(protocol::CACHE_DIRECTORY);
         let Some(mut verified) = open_verified_rkyv_slice(
             &cache_dir,
-            file_name,
+            &slice.file_name,
             &expected_stamp,
-            archive_len,
-            payload_offset,
-            payload_len,
+            slice.archive_len,
+            slice.payload_offset,
+            slice.payload_len,
         ) else {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
         };
@@ -963,8 +895,8 @@ pub async fn read_catalog_slice(
                 width: 0,
                 height: 0,
                 stride: 0,
-                etag,
-                version: Some(stamp_hex.to_owned()),
+                etag: slice.etag.as_str().map(str::to_owned),
+                version: Some(slice.stamp_hex),
             }),
             Err(_) => Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog)),
         }
