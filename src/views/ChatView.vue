@@ -1,6 +1,6 @@
 <template>
   <article class="chat-page room-surface" :class="{ 'room-immersive': immersive }" :data-character="activeChar" @dragover="cardImport.dragOver" @drop="dropRoomFiles">
-    <h1 class="sr-only">角色聊天</h1>
+    <h1 class="sr-only">{{ c('title') }}</h1>
     <StoryAlbumDialog v-if="storyReplayMounted" v-model:open="storyReplayOpen" :messages="currentMessages"
       :character-id="activeChar" :character-name="currentCharacter.name" :branch-id="branchId"
       :user-name="userProfile.callName || '你'" :portrait="currentCharacter.image || avatar"
@@ -8,11 +8,11 @@
       :background-url="roomBackground.imageUrl.value" :cached-audio="voice.cachedAudio" />
     <input v-if="isLocalHost" ref="cardFile" type="file" accept=".json,.png" multiple hidden @change="cardImport.choose" />
     <Teleport to="body">
-      <dialog ref="roomPanelDialog" class="room-tools-dialog" :aria-label="roomPanel ? roomPanelLabels[roomPanel] : undefined"
+      <dialog ref="roomPanelDialog" class="room-tools-dialog" :aria-label="roomPanel ? cs(roomPanelLabels[roomPanel]) : undefined"
         @cancel.prevent="closeRoomPanel" @close="onRoomPanelClosed" @click="closeRoomPanelFromBackdrop">
         <!-- Keep conditional content separate from Reka's sibling portal anchors. -->
         <div class="room-panel-content">
-        <AsyncPanel v-if="roomPanel && roomPanel !== 'settings'" :key="roomPanelGeneration" :loader="roomToolLoaders[roomPanel]" :label="roomPanelLabels[roomPanel]">
+        <AsyncPanel v-if="roomPanel && roomPanel !== 'settings'" :key="roomPanelGeneration" :loader="roomToolLoaders[roomPanel]" :label="cs(roomPanelLabels[roomPanel])">
           <template #default="{ component }">
             <component :is="component" v-if="roomPanel === 'archive'" :storage="storage" :active-char="activeChar"
               @vue:mounted="focusRoomPanel" @close="closeRoomPanel" @notice="(message: string, kind?: 'info' | 'warning' | 'error') => setError(message, kind || 'info', 4500)" />
@@ -44,21 +44,21 @@
           </template>
           <template #feedback="{ failed, retried, retry, reload }">
             <section class="room-tool-panel room-panel-loading" aria-labelledby="roomPanelLoadingTitle">
-              <header class="room-tool-heading"><h2 id="roomPanelLoadingTitle">{{ roomPanel ? roomPanelLabels[roomPanel] : '' }}</h2><button class="btn btn-quiet btn-icon" type="button" aria-label="关闭聊天工具" @click="closeRoomPanel"><ArchiveIcon name="close" /></button></header>
+              <header class="room-tool-heading"><h2 id="roomPanelLoadingTitle">{{ roomPanel ? cs(roomPanelLabels[roomPanel]) : '' }}</h2><button class="btn btn-quiet btn-icon" type="button" :aria-label="c('closeTools')" @click="closeRoomPanel"><ArchiveIcon name="close" /></button></header>
               <div class="room-tool-body">
-                <p class="room-panel-loading-status" :role="failed ? 'alert' : 'status'"><ArchiveIcon name="chat" /><span>{{ failed ? (retried ? '加载失败，请重试。' : '加载失败。') : '加载中…' }}</span></p>
-                <button v-if="failed" class="btn btn-ghost btn-sm tw:justify-self-center" type="button" @click="retried ? reload() : retry()">{{ retried ? '刷新页面' : '重试' }}</button>
+                <p class="room-panel-loading-status" :role="failed ? 'alert' : 'status'"><ArchiveIcon name="chat" /><span>{{ failed ? (retried ? c('loadFailedRetry') : c('loadFailed')) : c('loading') }}</span></p>
+                <button v-if="failed" class="btn btn-ghost btn-sm tw:justify-self-center" type="button" @click="retried ? reload() : retry()">{{ retried ? c('reload') : c('retry') }}</button>
               </div>
             </section>
           </template>
         </AsyncPanel>
         <section v-else-if="roomPanel === 'settings'" class="room-chat-settings chat-page room-tool-panel" aria-labelledby="roomChatSettingsTitle">
-          <header class="room-tool-heading"><h2 id="roomChatSettingsTitle">聊天设置</h2><button class="btn btn-quiet btn-icon" type="button" aria-label="关闭聊天设置" @click="closeRoomPanel"><ArchiveIcon name="close" /></button></header>
+          <header class="room-tool-heading"><h2 id="roomChatSettingsTitle">{{ c('settings') }}</h2><button class="btn btn-quiet btn-icon" type="button" :aria-label="c('closeSettings')" @click="closeRoomPanel"><ArchiveIcon name="close" /></button></header>
           <div class="room-tool-body">
             <button v-if="isLocalHost" class="btn btn-ghost" type="button" :disabled="cardImportLocked" @click="cardFile?.click()" @dragover="cardImport.dragOver" @drop="cardImport.drop">
-              <ArchiveIcon name="character" />选择或拖入角色卡（PNG / JSON）
+              <ArchiveIcon name="character" />{{ c('importCard') }}
             </button>
-            <AsyncPanel :loader="loadChatModelControls" label="聊天模型设置" v-slot="{ component }"><component :is="component" :chat-provider="chatProvider" :busy="busy"
+            <AsyncPanel :loader="loadChatModelControls" :label="c('modelSettings')" v-slot="{ component }"><component :is="component" :chat-provider="chatProvider" :busy="busy"
               :is-local-host="isLocalHost" :muse-status="museStatus" :muse-status-text="museStatusText"
               :strata-ready="strataReady" :strata-action="strataAction" :strata-status-text="strataStatusText" :strata-error="strataError"
               :strata-profile="strataProfile" :strata-profiles="strataProfiles" :strata-status="strataStatus" :strata-running-label="strataRunningLabel" :strata-switching="strataSwitching"
@@ -70,43 +70,43 @@
               :api-configured="apiConfigured" :api-model="apiModel" :api-base-url="apiBaseUrl"
               @set-provider="setChatProvider" @refresh-local="refreshChatStatus"
               @update:current-model="currentModel = $event" @reasoning-change="onReasoningChange" @update:companion-tools="companionTools = $event" @toggle-api-settings="apiSettingsOpen = !apiSettingsOpen" /></AsyncPanel>
-            <AsyncPanel v-if="chatProvider === 'api' && apiSettingsOpen" :loader="loadChatApiSettings" label="API 模型配置" v-slot="{ component }"><component :is="component"
+            <AsyncPanel v-if="chatProvider === 'api' && apiSettingsOpen" :loader="loadChatApiSettings" :label="c('apiModelSettings')" v-slot="{ component }"><component :is="component"
               :vendor="apiVendor" :base-url="apiBaseUrl" :model="apiModel" :api-key="apiKey"
               :credentials-loading="storage.credentialsLoading.value" :busy="busy" :hint="apiConfigHint"
               :is-local-host="isLocalHost" :host-configured="hostApiConfigured" :host-model="hostApiModel"
               @update:vendor="apiVendor = $event" @update:base-url="apiBaseUrl = $event" @update:model="apiModel = $event" @update:api-key="apiKey = $event"
               @save="saveApiSettings" @clear-key="clearApiCredential" @save-host="saveToHost" @clear-host="clearHostConfigAndRefresh" /></AsyncPanel>
             <div class="room-settings-options">
-              <ToggleSwitch v-if="supportsRoomTools(chatProvider) && isLocalHost" v-model="webSearchEnabled" label="联网检索">联网检索</ToggleSwitch>
-              <ToggleSwitch :model-value="autoVoice" :disabled="!currentCharacter.voice" label="自动播放角色语音" @update:model-value="autoVoice = $event; onAutoVoiceChange()">
-                自动播放角色语音{{ currentCharacter.voice ? '' : '（当前角色尚未绑定声线）' }}
+              <ToggleSwitch v-if="supportsRoomTools(chatProvider) && isLocalHost" v-model="webSearchEnabled" :label="c('webSearch')">{{ c('webSearch') }}</ToggleSwitch>
+              <ToggleSwitch :model-value="autoVoice" :disabled="!currentCharacter.voice" :label="c('autoVoice')" @update:model-value="autoVoice = $event; onAutoVoiceChange()">
+                {{ c(currentCharacter.voice ? 'autoVoice' : 'autoVoiceUnavailable') }}
               </ToggleSwitch>
-              <div class="room-volume"><span>角色语音音量 <small>{{ volume }}%</small></span><StudioSlider class="room-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" aria-label="角色语音音量" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" /></div>
+              <div class="room-volume"><span>{{ c('voiceVolume') }} <small>{{ volume }}%</small></span><StudioSlider class="room-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" :aria-label="c('voiceVolume')" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" /></div>
             </div>
             <div v-if="roomBackground.entry.value" class="room-settings-bg-card">
               <div class="room-settings-bg-head">
-                <strong>当前角色聊天室背景</strong>
+                <strong>{{ c('background') }}</strong>
                 <span class="room-settings-bg-name">{{ roomBackground.entry.value.image.name }}</span>
               </div>
               <p v-if="roomBackground.imageMissing.value" class="room-settings-bg-warn" role="status">
-                原背景图文件不可用，可点击「恢复默认背景」清除记录。
+                {{ c('backgroundMissing') }}
               </p>
               <div class="room-settings-bg-actions">
-                <ToggleSwitch :model-value="roomBackground.entry.value.enabled" label="临时显示背景" @update:model-value="toggleCurrentRoomBackground($event)">
-                  显示背景图（关闭仅临时隐藏）
+                <ToggleSwitch :model-value="roomBackground.entry.value.enabled" :label="c('showBackground')" @update:model-value="toggleCurrentRoomBackground($event)">
+                  {{ c('backgroundToggle') }}
                 </ToggleSwitch>
-                <button class="btn btn-quiet btn-sm" type="button" @click="clearCurrentRoomBackground">恢复默认背景</button>
+                <button class="btn btn-quiet btn-sm" type="button" @click="clearCurrentRoomBackground">{{ c('resetBackground') }}</button>
               </div>
             </div>
-            <p v-if="supportsRoomTools(chatProvider) && isLocalHost">联网检索由 RustXNG 提供，搜索词会发送给第三方搜索源。<a href="https://github.com/starplatium1129-stack/huiyu" target="_blank" rel="noopener noreferrer" aria-label="查看绘遇源码与许可，在新窗口打开">源码与许可</a></p>
+            <p v-if="supportsRoomTools(chatProvider) && isLocalHost">{{ c('thirdPartySearch') }}<a href="https://github.com/starplatium1129-stack/huiyu" target="_blank" rel="noopener noreferrer" :aria-label="c('sourceAndLicenseLink')">{{ c('sourceAndLicense') }}</a></p>
             <div class="room-settings-voice">
-              <span>角色语音输出：{{ voiceEngineSummary }} · {{ voiceCapabilityText }}</span>
-              <button v-if="isLocalHost" class="btn btn-ghost btn-sm" type="button" @click="openRoomPanel('voice')">配置引擎与声线</button>
-              <RouterLink v-if="isLocalHost" class="btn btn-quiet btn-sm" to="/control?section=control-voice" @click="closeRoomPanel">控制室高级语音</RouterLink>
-              <AsyncPanel class="room-speech-popover-loader" :loader="loadSpeechPopover" label="语音输入设置" v-slot="{ component: popoverComponent }">
-              <component :is="popoverComponent" v-model:open="speechSettingsOpen" label="语音输入设置" side="top" prioritize-position content-class="chat-speech-settings speech-settings-popover" @open-auto-focus="focusSpeechPopover" @close-auto-focus="returnSpeechFocus">
-                <template #trigger><button class="btn btn-ghost btn-sm" type="button">语音输入（麦克风）</button></template>
-                <AsyncPanel v-if="speechSettingsOpen" :loader="loadSpeechInputSettings" label="语音输入设置" v-slot="{ component }"><component :is="component" :data-character="activeChar" @vue:mounted="focusSpeechSettings" @save="onSpeechSettingsSaved" @close="speechSettingsOpen = false" /></AsyncPanel>
+              <span>{{ c('voiceSummary', { engine: voiceEngineSummary, status: cs(voiceCapabilityText) }) }}</span>
+              <button v-if="isLocalHost" class="btn btn-ghost btn-sm" type="button" @click="openRoomPanel('voice')">{{ c('setupVoice') }}</button>
+              <RouterLink v-if="isLocalHost" class="btn btn-quiet btn-sm" to="/control?section=control-voice" @click="closeRoomPanel">{{ c('advancedVoiceControl') }}</RouterLink>
+              <AsyncPanel class="room-speech-popover-loader" :loader="loadSpeechPopover" :label="c('micSettings')" v-slot="{ component: popoverComponent }">
+              <component :is="popoverComponent" v-model:open="speechSettingsOpen" :label="c('micSettings')" side="top" prioritize-position content-class="chat-speech-settings speech-settings-popover" @open-auto-focus="focusSpeechPopover" @close-auto-focus="returnSpeechFocus">
+                <template #trigger><button class="btn btn-ghost btn-sm" type="button">{{ c('microphone') }}</button></template>
+                <AsyncPanel v-if="speechSettingsOpen" :loader="loadSpeechInputSettings" :label="c('micSettings')" v-slot="{ component }"><component :is="component" :data-character="activeChar" @vue:mounted="focusSpeechSettings" @save="onSpeechSettingsSaved" @close="speechSettingsOpen = false" /></AsyncPanel>
               </component>
               </AsyncPanel>
             </div>
@@ -115,23 +115,23 @@
         </div>
       </dialog>
     </Teleport>
-    <section class="chat-layout" aria-label="角色聊天">
+    <section class="chat-layout" :aria-label="c('title')">
       <Suspense>
         <ChatCardPortrait v-if="activeChar.startsWith('card-')" ref="characterStageRef" :character="currentCharacter"
           :can-manage-sprites="isLocalHost" @open-sprites="openRoomPanel('sprites')" />
         <ChatCharacterStage v-else ref="characterStageRef" :active-id="activeChar" :suspended="presentationSuspended"
           :surface="immersive ? 'immersive' : 'room'" :character="currentCharacter" :speaking="isSpeaking"
-          :volume="volume" :chat-status-text="chatStatusText" :status-kind="statusKind"
+          :volume="volume" :chat-status-text="cs(chatStatusText)" :status-kind="statusKind"
           :auto-load="storage.state.settings.live2dEnabled" :outfit="storage.live2dOutfit(activeChar)"
           @select="switchCharacter" @live2d-enabled="storage.setLive2dEnabled" @outfit-changed="storage.setLive2dOutfit(activeChar, $event)" />
         <template #fallback>
-          <aside class="character-card room-character-stage-loading" :data-character="activeChar" :aria-label="`正在准备${currentCharacter.name}的角色舞台`" aria-busy="true">
+          <aside class="character-card room-character-stage-loading" :data-character="activeChar" :aria-label="c('preparingCharacter', { name: currentCharacter.name })" aria-busy="true">
             <RuntimeImage class="room-character-stage-loading-art" :src="avatar" alt="" />
-            <p role="status"><ArchiveIcon name="character" /><span>角色载入中…</span></p>
+            <p role="status"><ArchiveIcon name="character" /><span>{{ c('loadingCharacter') }}</span></p>
           </aside>
         </template>
       </Suspense>
-      <section ref="conversationCard" class="conversation-card" :class="{ 'has-room-bg': Boolean(roomBackground.imageUrl.value) }" data-route-arrive v-content-motion:up="activeChar" :aria-label="immersive ? '当前对话' : '完整对话'">
+      <section ref="conversationCard" class="conversation-card" :class="{ 'has-room-bg': Boolean(roomBackground.imageUrl.value) }" data-route-arrive v-content-motion:up="activeChar" :aria-label="immersive ? c('activeConversation') : c('fullConversation')">
         <div
           v-if="roomBackground.imageUrl.value"
           class="room-bg-layer"
@@ -144,7 +144,7 @@
             <div class="room-chat-channel">
               <CompanionCharacterPicker :model-value="activeChar" @update:model-value="switchCharacter" />
               <div class="room-chat-meta-row">
-                <span v-if="chatReady" class="room-chat-caption"><i aria-hidden="true" />{{ voiceActive ? '语音播放中' : '可对话' }}</span>
+                <span v-if="chatReady" class="room-chat-caption"><i aria-hidden="true" />{{ voiceActive ? c('playingVoice') : c('readyToChat') }}</span>
                 <button type="button" class="room-affection-pill" :title="affectionLevel.description" @click="openRoomPanel('rp')">
                   <ArchiveIcon name="star" />
                   <span>Lv.{{ affectionLevel.level }} {{ affectionLevel.title }} · {{ affectionScore }}</span>
@@ -154,106 +154,106 @@
             </div>
           </div>
           <div class="room-chat-actions">
-            <AsyncPanel class="room-voice-popover-loader" :loader="loadSpeechPopover" label="角色语音输出" v-slot="{ component: popoverComponent }">
-              <component :is="popoverComponent" v-model:open="voicePopoverOpen" label="角色语音输出" side="bottom" align="end" content-class="room-voice-popover">
+            <AsyncPanel class="room-voice-popover-loader" :loader="loadSpeechPopover" :label="c('voiceOutput')" v-slot="{ component: popoverComponent }">
+              <component :is="popoverComponent" v-model:open="voicePopoverOpen" :label="c('voiceOutput')" side="bottom" align="end" content-class="room-voice-popover">
                 <template #trigger>
                   <button
                     class="btn btn-ghost room-voice-trigger"
                     :class="{ 'is-speaking': voiceActive || isSpeaking, 'is-muted': !autoVoice || voice.availability.value.engineId === 'off' }"
                     type="button"
-                    aria-label="角色语音输出"
-                    :title="`角色语音输出 · ${voiceEngineSummary}（${voiceCapabilityText}）`"
+                    :aria-label="c('voiceOutput')"
+                    :title="c('voiceOutputTitle', { engine: voiceEngineSummary, status: cs(voiceCapabilityText) })"
                   >
                     <ArchiveIcon :name="autoVoice && voice.availability.value.engineId !== 'off' ? 'sound' : 'mute'" />
                   </button>
                 </template>
                 <div class="room-voice-quick">
                   <header class="room-voice-quick-head">
-                    <strong>角色语音输出</strong>
-                    <span class="room-voice-status-badge" :data-state="voiceCapabilityState">{{ voiceCapabilityText }}</span>
+                    <strong>{{ c('voiceOutput') }}</strong>
+                    <span class="room-voice-status-badge" :data-state="voiceCapabilityState">{{ cs(voiceCapabilityText) }}</span>
                   </header>
                   <p class="room-voice-quick-meta">
-                    <span>引擎：{{ voiceEngineSummary }}</span>
-                    <span>声线：{{ currentVoiceLabel }}</span>
+                    <span>{{ c('engineLabel', { engine: voiceEngineSummary }) }}</span>
+                    <span>{{ c('voiceLabel', { voice: currentVoiceLabel }) }}</span>
                   </p>
-                  <ToggleSwitch :model-value="autoVoice" :disabled="!currentCharacter.voice" label="自动播放角色语音" @update:model-value="autoVoice = $event; onAutoVoiceChange()">
-                    自动播放角色语音
+                  <ToggleSwitch :model-value="autoVoice" :disabled="!currentCharacter.voice" :label="c('autoVoice')" @update:model-value="autoVoice = $event; onAutoVoiceChange()">
+                    {{ c('autoVoice') }}
                   </ToggleSwitch>
                   <div class="room-voice-quick-volume">
-                    <span>音量 <small>{{ volume }}%</small></span>
-                    <StudioSlider compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" aria-label="角色语音音量" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" />
+                    <span>{{ c('volume') }} <small>{{ volume }}%</small></span>
+                    <StudioSlider compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" :aria-label="c('voiceVolume')" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" />
                   </div>
                   <div class="room-voice-quick-actions">
-                    <button v-if="voiceActive || isSpeaking" class="btn btn-ghost btn-sm" type="button" @click="voice.stop({ preserveMessageAudio: true })">停止播放</button>
-                    <button v-else class="btn btn-quiet btn-sm" type="button" @click="refreshVoiceStatus()">刷新状态</button>
-                    <button v-if="isLocalHost" class="btn btn-primary btn-sm" type="button" @click="voicePopoverOpen = false; openRoomPanel('voice')">引擎与声线</button>
-                    <RouterLink v-if="isLocalHost" class="btn btn-quiet btn-sm" to="/control?section=control-voice" @click="voicePopoverOpen = false">高级配置</RouterLink>
+                    <button v-if="voiceActive || isSpeaking" class="btn btn-ghost btn-sm" type="button" @click="voice.stop({ preserveMessageAudio: true })">{{ c('stopPlayback') }}</button>
+                    <button v-else class="btn btn-quiet btn-sm" type="button" @click="refreshVoiceStatus()">{{ c('refreshStatus') }}</button>
+                    <button v-if="isLocalHost" class="btn btn-primary btn-sm" type="button" @click="voicePopoverOpen = false; openRoomPanel('voice')">{{ c('engineAndVoice') }}</button>
+                    <RouterLink v-if="isLocalHost" class="btn btn-quiet btn-sm" to="/control?section=control-voice" @click="voicePopoverOpen = false">{{ c('advanced') }}</RouterLink>
                   </div>
                 </div>
               </component>
             </AsyncPanel>
-            <StudioTooltip v-if="!compactHeader" content="RP 预设与参数"><button class="btn btn-ghost room-rp-trigger" type="button" aria-label="RP 预设与参数" :aria-pressed="roomPanel === 'rp'" :data-rp-active="rpActive || undefined" @click="openRoomPanel('rp')"><ArchiveIcon name="wand" /></button></StudioTooltip>
-            <StudioTooltip :content="immersive ? '展开对话' : '专注陪伴'"><button class="btn btn-ghost" type="button" :aria-label="immersive ? '展开对话' : '专注陪伴'" :aria-pressed="immersive" @click="toggleImmersive"><ArchiveIcon :name="immersive ? 'chat' : 'moon'" /></button></StudioTooltip>
-            <StudioTooltip v-if="!compactHeader" :content="clearLabel"><button class="btn btn-ghost" type="button" :aria-label="clearLabel" :aria-busy="clearBusy" :disabled="busy || storyBusy || chatMutationBusy" @click="clearCharacterConversation"><ArchiveIcon name="broom" /></button></StudioTooltip>
-            <StudioTooltip v-if="isLocalHost && !compactHeader" content="回放 / 成册">
-              <button type="button" class="btn btn-ghost" aria-label="回放 / 成册" aria-haspopup="dialog"
+            <StudioTooltip v-if="!compactHeader" :content="c('rp')"><button class="btn btn-ghost room-rp-trigger" type="button" :aria-label="c('rp')" :aria-pressed="roomPanel === 'rp'" :data-rp-active="rpActive || undefined" @click="openRoomPanel('rp')"><ArchiveIcon name="wand" /></button></StudioTooltip>
+            <StudioTooltip :content="immersive ? c('expand') : c('focus')"><button class="btn btn-ghost" type="button" :aria-label="immersive ? c('expand') : c('focus')" :aria-pressed="immersive" @click="toggleImmersive"><ArchiveIcon :name="immersive ? 'chat' : 'moon'" /></button></StudioTooltip>
+            <StudioTooltip v-if="!compactHeader" :content="cs(clearLabel)"><button class="btn btn-ghost" type="button" :aria-label="cs(clearLabel)" :aria-busy="clearBusy" :disabled="busy || storyBusy || chatMutationBusy" @click="clearCharacterConversation"><ArchiveIcon name="broom" /></button></StudioTooltip>
+            <StudioTooltip v-if="isLocalHost && !compactHeader" :content="c('replay')">
+              <button type="button" class="btn btn-ghost" :aria-label="c('replay')" aria-haspopup="dialog"
                 :disabled="busy || storyBusy || chatMutationBusy" @click="openStoryReplay"><ArchiveIcon name="book" /></button>
             </StudioTooltip>
-            <StudioTooltip content="聊天设置"><button class="btn btn-ghost chat-settings-trigger" type="button" aria-label="聊天设置" @click="openRoomPanel('settings')"><ArchiveIcon name="gear" /></button></StudioTooltip>
+            <StudioTooltip :content="c('settings')"><button class="btn btn-ghost chat-settings-trigger" type="button" :aria-label="c('settings')" @click="openRoomPanel('settings')"><ArchiveIcon name="gear" /></button></StudioTooltip>
             <Suspense>
-              <ChatActionsMenu :compact="compactHeader" :clear-label="clearLabel" :mutation-disabled="busy || storyBusy || chatMutationBusy"
+              <ChatActionsMenu :compact="compactHeader" :clear-label="cs(clearLabel)" :mutation-disabled="busy || storyBusy || chatMutationBusy"
                 @clear-room="clearCharacterConversation" @replay="openStoryReplay" :can-import="isLocalHost" :import-disabled="cardImportLocked" @import-card="cardFile?.click()" @clear-all="clearAllMemory" @toggle-archive="openRoomPanel('archive')" @toggle-memory="openRoomPanel('memory')" @toggle-profile="openRoomPanel('profile')" @toggle-rp="openRoomPanel('rp')" @toggle-cards="openRoomPanel('cards')" @toggle-lorebooks="openRoomPanel('lorebooks')" />
-              <template #fallback><button class="btn btn-ghost" type="button" aria-label="正在准备更多聊天操作" aria-busy="true" disabled><ArchiveIcon name="menu" /></button></template>
+              <template #fallback><button class="btn btn-ghost" type="button" :aria-label="c('loadingActions')" aria-busy="true" disabled><ArchiveIcon name="menu" /></button></template>
             </Suspense>
           </div>
         </header>
         <div v-if="cardImport.pending.value" class="room-setup">
-          <span role="status">{{ cardImport.progress.value || '正在准备导入…' }}</span>
-          <button class="btn btn-quiet btn-sm" type="button" @click="cardImport.cancel">停止导入</button>
+          <span role="status">{{ cardImport.progress.value || c('preparingImport') }}</span>
+          <button class="btn btn-quiet btn-sm" type="button" @click="cardImport.cancel">{{ c('stopImport') }}</button>
         </div>
         <details v-if="cardImport.failures.value.length" class="room-card-errors">
-          <summary>查看导入失败的文件（{{ cardImport.failures.value.length }}）</summary>
+          <summary>{{ c('importFailures', { count: cardImport.failures.value.length }) }}</summary>
           <ul><li v-for="(reason, index) in cardImport.failures.value" :key="index">{{ reason }}</li></ul>
         </details>
-        <ChatStoryPicker v-if="storyBranches.length > 1" :branch-id="branchId" :branches="storyBranches" :disabled="busy || storyBusy || chatMutationBusy || storage.writeBlocked.value"
+        <ChatStoryPicker v-if="storyBranches.length > 1" :label="c('story')" :back-label="c('backToStory')" :branch-id="branchId" :branches="storyBranches" :disabled="busy || storyBusy || chatMutationBusy || storage.writeBlocked.value"
           @select="handleStoryAction({ kind: 'switch-branch', branchId: $event })" />
         <div v-if="(!chatReady && !chatGptUsagePaused) || preparingRoom" class="room-setup">
-          <strong><span class="room-setup-icon" aria-hidden="true"><ArchiveIcon name="model" /></span>{{ chatProvider === 'strata' ? strataStatusText : chatProvider === 'chatgpt' && !preparingRoom ? chatGpt.statusText.value : setupTitle }}</strong>
-          <button v-if="chatProvider === 'local'" class="btn btn-primary btn-sm" type="button" :disabled="preparingRoom" @click="prepareRoom">{{ preparingRoom ? '准备中…' : '连接模型' }}</button>
-          <button v-else-if="chatProvider === 'chatgpt'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">ChatGPT 设置</button>
-          <button v-else-if="chatProvider === 'muse'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">查看 Muse 连接</button>
-          <button v-else-if="chatProvider === 'strata'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">管理本地千问</button>
-          <button v-else class="btn btn-primary btn-sm" type="button" @click="apiSettingsOpen = true; openRoomPanel('settings')">选择模型</button>
+          <strong><span class="room-setup-icon" aria-hidden="true"><ArchiveIcon name="model" /></span>{{ cs(chatProvider === 'strata' ? strataStatusText : chatProvider === 'chatgpt' && !preparingRoom ? chatGpt.statusText.value : setupTitle) }}</strong>
+          <button v-if="chatProvider === 'local'" class="btn btn-primary btn-sm" type="button" :disabled="preparingRoom" @click="prepareRoom">{{ preparingRoom ? c('preparing') : c('connectModel') }}</button>
+          <button v-else-if="chatProvider === 'chatgpt'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('chatGptSettings') }}</button>
+          <button v-else-if="chatProvider === 'muse'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('viewMuse') }}</button>
+          <button v-else-if="chatProvider === 'strata'" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('manageQwen') }}</button>
+          <button v-else class="btn btn-primary btn-sm" type="button" @click="apiSettingsOpen = true; openRoomPanel('settings')">{{ c('chooseModel') }}</button>
         </div>
         <div v-if="!immersive" class="chat-list" :class="{ 'is-following': !showLatest }" ref="chatListRef" role="log"
-          tabindex="0" :aria-keyshortcuts="currentMessages.length ? 'End' : undefined" @keydown.end.exact.self="onHistoryEnd" aria-live="off" :aria-busy="busy" aria-label="对话记录">
+          tabindex="0" :aria-keyshortcuts="currentMessages.length ? 'End' : undefined" @keydown.end.exact.self="onHistoryEnd" aria-live="off" :aria-busy="busy" :aria-label="c('chatHistory')">
           <div ref="historyContent" class="room-messages">
             <div v-if="!currentMessages.length" class="chat-empty">
               <div class="room-welcome-art" aria-hidden="true"><RuntimeImage class="room-empty-avatar" :src="avatar" alt="" /></div>
-              <h2 class="room-empty-title">和{{ currentCharacter.name }}聊一会儿</h2>
+              <h2 class="room-empty-title">{{ c('chatWith', { name: currentCharacter.name }) }}</h2>
               <div class="chat-empty-greeting">
                 <ChatMessageText :text="selectedGreeting" :regex-rules="rpSettings.rpState.value.regexRules" />
               </div>
-              <div v-if="currentGreetings.length > 1" class="room-greeting-switcher" role="group" aria-label="切换开场白">
-                <button type="button" class="btn btn-ghost btn-sm" aria-label="上一条开场白" @click="cycleGreeting(-1)">
-                  <ArchiveIcon class="room-greeting-prev" name="chevron-down" /><span>上一条</span>
+              <div v-if="currentGreetings.length > 1" class="room-greeting-switcher" role="group" :aria-label="c('greetingSwitcher')">
+                <button type="button" class="btn btn-ghost btn-sm" :aria-label="c('previousGreeting')" @click="cycleGreeting(-1)">
+                  <ArchiveIcon class="room-greeting-prev" name="chevron-down" /><span>{{ c('previous') }}</span>
                 </button>
                 <span class="room-greeting-count">{{ greetingIndex + 1 }} / {{ currentGreetings.length }}</span>
-                <button type="button" class="btn btn-ghost btn-sm" aria-label="下一条开场白" @click="cycleGreeting(1)">
-                  <span>下一条</span><ArchiveIcon class="room-greeting-next" name="chevron-down" />
+                <button type="button" class="btn btn-ghost btn-sm" :aria-label="c('nextGreeting')" @click="cycleGreeting(1)">
+                  <span>{{ c('next') }}</span><ArchiveIcon class="room-greeting-next" name="chevron-down" />
                 </button>
               </div>
-              <div class="chat-starters" role="group" aria-label="对话开场建议">
+              <div class="chat-starters" role="group" :aria-label="c('conversationStarters')">
                 <button v-for="starter in currentCharacter.starters" :key="starter" class="room-starter" type="button" @click="chooseStarter(starter)">
                   <span class="room-starter-copy">{{ starter }}</span><ArchiveIcon class="room-starter-arrow" name="chevron-down" />
                 </button>
               </div>
             </div>
-            <button v-if="hasEarlier" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadEarlier">更早消息</button>
+            <button v-if="hasEarlier" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadEarlier">{{ c('earlierMessages') }}</button>
             <ChatHistoryRows v-if="visibleMessages.length" :key="activeChar + ':' + branchId" :messages="visibleMessages" :anchor="historyAnchor" :following="!showLatest"
               v-slot="{ row, message: msg, sameSpeaker, sharedAvatar, keepDraft }">
               <component :is="row" tabindex="-1" :message="msg" :avatar="avatar" :class="{ 'same-speaker': sameSpeaker, 'shared-avatar': sharedAvatar }" @editing="keepDraft"
-                role="group" :aria-label="msg.role === 'user' ? '你的消息' : `${currentCharacter.name}的回复`"
+                role="group" :aria-label="msg.role === 'user' ? c('yourMessage') : c('characterReply', { name: currentCharacter.name })"
                 :chibi="Boolean(companionChatAvatars[activeChar])" :streaming="msg.mid === streamingMid" :playing="msg.mid === playingMid"
                 :arrival="arrivingMessages.has(msg.mid)" :activity="msg.mid === streamingMid ? activityText : undefined"
                 :remembered="Boolean(msg.mid && messageRemembered(msg.mid))" :has-audio="voice.hasAudio"
@@ -274,58 +274,58 @@
                 @fork="handleStoryAction({ kind: 'fork', messageId: msg.mid })"
                 @select-variant="handleStoryAction({ kind: 'select-variant', messageId: msg.mid, variantId: $event })" />
             </ChatHistoryRows>
-            <button v-if="hasLater" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadLater">后续消息</button>
+            <button v-if="hasLater" class="btn btn-ghost btn-sm" type="button" :disabled="paging" @click="loadLater">{{ c('laterMessages') }}</button>
           </div>
         </div>
         <div v-if="!immersive && currentMessages.length && showLatest" class="room-jump">
-          <button class="room-latest" type="button" :aria-label="hasNewReply ? '有新回复，回到最新消息' : '回到最新消息'" @click="jumpToLatest">
-            <span v-if="hasNewReply">有新回复</span><ArchiveIcon name="chevron-down" />
+          <button class="room-latest" type="button" :aria-label="hasNewReply ? c('jumpToNew') : c('jumpToLatest')" @click="jumpToLatest">
+            <span v-if="hasNewReply">{{ c('newReply') }}</span><ArchiveIcon name="chevron-down" />
           </button>
         </div>
-        <div v-if="immersive" class="room-current-line" role="log" aria-live="off" :aria-busy="busy" aria-label="最近一句回复"><p>{{ currentLine }}</p></div>
+        <div v-if="immersive" class="room-current-line" role="log" aria-live="off" :aria-busy="busy" :aria-label="c('latestReply')"><p>{{ currentLine }}</p></div>
         <div v-if="activityText && (immersive || speechSessionActive || !busy || lastAssistantMessage?.content || lastAssistantMessage?.drawingBatchId || !lastAssistantMessage)" class="room-chat-activity">
           <ChatTurnIndicator :label="activityText" :animated="busy" />
-          <button v-if="illustrateStatus" class="btn btn-ghost btn-sm" type="button" @click="cancelIllustration">取消插画</button>
-          <button v-if="speechSessionActive" class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="结束连续对话" @click="onSpeechSessionEnd"><ArchiveIcon name="close" /></button>
+          <button v-if="illustrateStatus" class="btn btn-ghost btn-sm" type="button" @click="cancelIllustration">{{ c('cancelIllustration') }}</button>
+          <button v-if="speechSessionActive" class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="c('endContinuousChat')" @click="onSpeechSessionEnd"><ArchiveIcon name="close" /></button>
         </div>
         <div class="chat-composer">
           <div v-if="studioHandoff" class="room-studio-handoff" role="status">
             <img v-if="studioHandoffThumb" :src="studioHandoffThumb" :alt="studioHandoff.image.name" class="room-studio-handoff-thumb" />
             <div class="room-studio-handoff-copy">
-              <strong>来自画室的新作</strong>
+              <strong>{{ c('newStudioWork') }}</strong>
               <span>{{ studioHandoff.sceneTitle || studioHandoff.image.name }}</span>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" @click="applyStudioHandoffBackground">设为背景</button>
-            <button type="button" class="btn btn-quiet btn-icon btn-sm" aria-label="收起画室新作提示" @click="clearStudioHandoff"><ArchiveIcon name="close" /></button>
+            <button type="button" class="btn btn-ghost btn-sm" @click="applyStudioHandoffBackground">{{ c('setBackground') }}</button>
+            <button type="button" class="btn btn-quiet btn-icon btn-sm" :aria-label="c('dismissStudioWork')" @click="clearStudioHandoff"><ArchiveIcon name="close" /></button>
           </div>
           <ConversationComposer density="room" :has-tools="speechReady">
             <template #tools>
-            <StudioTooltip v-if="speechReady" anchor :content="speechError || (busy || voiceActive ? '请等待当前回复或语音结束' : speechButtonText)">
-              <button class="hold-talk-btn" type="button" :aria-label="speechButtonText" :data-state="speechState" :disabled="speechButtonDisabled"
+            <StudioTooltip v-if="speechReady" anchor :content="speechError || (busy || voiceActive ? c('waitForReply') : cs(speechButtonText))">
+              <button class="hold-talk-btn" type="button" :aria-label="cs(speechButtonText)" :data-state="speechState" :disabled="speechButtonDisabled"
                 @keydown.space.prevent="speechHold.keyDown" @keydown.enter.prevent="speechHold.keyDown" @keyup="speechHold.keyUp"
                 @blur="speechHold.cancelHeld" @pointerdown.prevent="speechHold.pointerDown" @pointerup="speechHold.pointerUp" @pointercancel="speechHold.pointerCancel" @lostpointercapture="speechHold.pointerCancel"><ArchiveIcon name="sound" /></button>
             </StudioTooltip>
             </template>
-            <label class="sr-only" for="room-chat-input">聊天输入</label>
-            <textarea id="room-chat-input" ref="inputRef" class="chat-input" v-model="inputText" rows="1" maxlength="16000" :placeholder="`对${currentCharacter.name}说…`"
+            <label class="sr-only" for="room-chat-input">{{ c('chatInput') }}</label>
+            <textarea id="room-chat-input" ref="inputRef" class="chat-input" v-model="inputText" rows="1" maxlength="16000" :placeholder="c('talkTo', { name: currentCharacter.name })"
               @keydown.enter.exact="submitChatOnEnter($event, handleSend)" @input="onInputChange"></textarea>
-            <template #commit><StudioTooltip anchor :content="busy || voiceActive ? '停止回复或语音' : chatReady ? '发送 · Enter（Shift+Enter 换行）' : chatGptUsagePaused ? '请查看 ChatGPT 用量' : '请先连接聊天模型'">
-              <StudioSendButton id="room-chat-submit" :busy="busy || voiceActive" :disabled="chatMutationBusy || storyBusy || !chatReady || !inputText.trim() || storage.writeBlocked.value"
+            <template #commit><StudioTooltip anchor :content="busy || voiceActive ? c('stopReply') : chatReady ? c('sendShortcut') : chatGptUsagePaused ? c('checkUsage') : c('firstConnect')">
+              <StudioSendButton id="room-chat-submit" :send-label="c('sendMessage')" :stop-label="c('stopReply')" :busy="busy || voiceActive" :disabled="chatMutationBusy || storyBusy || !chatReady || !inputText.trim() || storage.writeBlocked.value"
                 :turn-id="lastUserMessage?.mid || ''" :completed="Boolean(replyAnnouncement) && !chatError && !lastAssistantMessage?.stopped"
                 :context="activeChar" :message-host="chatListRef" @send="handleSend" @stop="stopEverything" />
             </StudioTooltip></template>
           </ConversationComposer>
           <div v-if="chatProvider === 'chatgpt' && chatGpt.ready.value" class="room-chatgpt-plan-bar">
-            <span class="room-chatgpt-plan-label">使用 ChatGPT 订阅额度 · {{ chatGpt.selectedModelName.value }}</span>
-            <a class="room-chatgpt-usage-link" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer" aria-label="前往 ChatGPT 用量设置管理额度，在新窗口打开">管理用量</a>
+            <span class="room-chatgpt-plan-label">{{ c('subscriptionUsage', { model: chatGpt.selectedModelName.value }) }}</span>
+            <a class="room-chatgpt-usage-link" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer" :aria-label="c('manageUsageNewWindow')">{{ c('manageUsage') }}</a>
           </div>
           <div v-if="storage.writeBlocked.value || chatError || chatGptUsagePaused" class="chat-error" :data-kind="storage.writeBlocked.value || chatGptUsagePaused ? 'warning' : chatErrorKind">
-            <span role="status">{{ storage.writeBlocked.value ? '聊天数据暂时不可写入，请升级或恢复兼容数据。' : chatError || chatGpt.statusText.value }}</span>
+            <span role="status">{{ storage.writeBlocked.value ? c('writeBlocked') : chatError || chatGpt.statusText.value }}</span>
             <div v-if="showChatGptUsageActions" class="chat-error-actions">
-              <a class="btn btn-primary btn-sm" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer">管理用量</a>
-              <button v-if="chatGptUsagePaused" class="btn btn-ghost btn-sm" type="button" :disabled="chatGpt.acting.value" @click="resumeChatGptUsage">恢复发送</button>
+              <a class="btn btn-primary btn-sm" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer">{{ c('manageUsage') }}</a>
+              <button v-if="chatGptUsagePaused" class="btn btn-ghost btn-sm" type="button" :disabled="chatGpt.acting.value" @click="resumeChatGptUsage">{{ c('resumeSending') }}</button>
             </div>
-            <button v-else-if="!storage.writeBlocked.value && chatProvider === 'chatgpt' && ['CHATGPT_REAUTH_REQUIRED', 'CHATGPT_PLAN_NOT_ENABLED', 'CHATGPT_SCOPE_DENIED'].includes(chatErrorCode)" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">前往 ChatGPT 设置</button>
+            <button v-else-if="!storage.writeBlocked.value && chatProvider === 'chatgpt' && ['CHATGPT_REAUTH_REQUIRED', 'CHATGPT_PLAN_NOT_ENABLED', 'CHATGPT_SCOPE_DENIED'].includes(chatErrorCode)" class="btn btn-primary btn-sm" type="button" @click="openRoomPanel('settings')">{{ c('openChatGptSettings') }}</button>
           </div>
           <p class="sr-only" role="status" aria-live="polite">{{ !busy ? replyAnnouncement : '' }}</p>
         </div>
@@ -335,6 +335,7 @@
 </template>
 
 <script setup lang="ts">
+import { chatRoomText as c, chatRoomStatus as cs } from '@/i18n/chatRoom'
 import { supportsRoomTools } from '@/config/chatApi'
 import { StudioSlider, ToggleSwitch } from '@/components/chatSettingsControls'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -490,17 +491,17 @@ watch([activeChar, branchId], () => { storyReplayOpen.value = false })
 const voicePopoverOpen = ref(false)
 const voiceEngineSummary = computed(() => {
   const id = voice.availability.value.engineId
-  if (id === 'off') return '已关闭'
-  if (id === 'system') return '系统朗读'
-  if (id === 'openai-tts') return '云端语音接口'
-  if (id === 'gpt-sovits-native') return 'GPT-SoVITS 本机'
+  if (id === 'off') return c('voiceOff')
+  if (id === 'system') return c('systemVoice')
+  if (id === 'openai-tts') return c('cloudVoice')
+  if (id === 'gpt-sovits-native') return c('localGptSovits')
   if (id === 'gpt-sovits') return 'GPT-SoVITS'
   if (id === 'voxcpm2') return 'VoxCPM2'
-  return voice.availability.value.engine || '未检测'
+  return voice.availability.value.engine || c('notDetected')
 })
 const currentVoiceLabel = computed(() => {
   const voiceId = currentCharacter.value.voice
-  if (!voiceId) return '未绑定声线'
+  if (!voiceId) return c('noVoice')
   return voice.availability.value.voiceLabels?.[voiceId] || `${currentCharacter.value.name}（${voiceId}）`
 })
 function onVoiceConfigChanged() {
@@ -648,11 +649,11 @@ const {
 })
 bindSpeechSettingsOpen(speechSettingsOpen)
 const avatar = computed(() => companionChatAvatars[activeChar.value] || characterArtEntry(activeChar.value)?.thumbnailUrl || resolveCompanionAvatar(activeChar.value)?.avatar.thumbnailUrl || currentCharacter.value.image)
-const activityText = computed(() => illustrateStatus.value || toolActivity.value || (thinkingActivity.value ? '思考中…' : '')
+const activityText = computed(() => illustrateStatus.value || toolActivity.value || (thinkingActivity.value ? c('thinking') : '')
   || (speechState.value === 'error' ? speechError.value : '')
-  || (voiceActive.value ? voiceStatusText.value : '') || (isSpeaking.value ? '正在说话' : '') || (busy.value ? '正在回复…' : '')
+  || (voiceActive.value ? voiceStatusText.value : '') || (isSpeaking.value ? c('speaking') : '') || (busy.value ? c('responding') : '')
   || (['acquiring', 'capturing', 'recognizing'].includes(speechState.value) ? speechButtonText.value : '')
-  || speechNotice.value || (speechSessionActive.value ? '连续对话中' : speechAutoListening.value ? '听候唤醒' : ''))
+  || speechNotice.value || (speechSessionActive.value ? c('continuousChat') : speechAutoListening.value ? c('waitingWake') : ''))
 const inputRef = ref<HTMLTextAreaElement>()
 watch(branchId, () => { void nextTick(() => inputRef.value?.focus({ preventScroll: true })) })
 useTextareaAutosize({ element: inputRef, input: inputText, maxHeight: 120 })

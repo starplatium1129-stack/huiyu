@@ -1,3 +1,4 @@
+import { galleryText as g } from '@/i18n/gallery'
 import { computed, nextTick, onDeactivated, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { GalleryCatalog } from '@/application/artwork/galleryQuery'
@@ -199,6 +200,9 @@ export function useGalleryCollections(options: Options) {
   const selectedProject = computed(() => options.projects.value.find(project => project.id === options.projectFilter.value))
   const collectionTitle = computed(() => selectedProject.value?.title || (options.characterFilter.value === UNASSIGNED_CHARACTER_ID
     ? '未标注角色' : options.characterFilter.value ? options.characterName(options.characterFilter.value) : '作品展墙'))
+  // Display-only: the original collectionTitle also seeds new album names.
+  const displayCollectionTitle = computed(() => selectedProject.value?.title || (options.characterFilter.value === UNASSIGNED_CHARACTER_ID
+    ? g('unassignedCharacter') : options.characterFilter.value ? options.characterName(options.characterFilter.value) : g('galleryWall')))
   const manualProjects = computed(() => options.projects.value.filter(project => !project.smartRule))
   const characterOptions = computed(() => characterAlbums.value.map(album => ({ value: album.characterId!, label: `${album.title} · ${album.countPending ? '数量待确认' : album.count}` })))
   const currentSmartRule = computed(() => selectedProject.value?.smartRule)
@@ -346,7 +350,7 @@ export function useGalleryCollections(options: Options) {
   })
   onDeactivated(() => { viewRevision++; editorOpen.value = false })
   onScopeDispose(() => { disposed = true; releaseEditorSource(); releaseMaintenance() })
-  return { ...navigation, selection, albums, characterAlbums, albumSection, visibleAlbumIds, collectionTitle, manualProjects, characterOptions,
+  return { ...navigation, selection, albums, characterAlbums, albumSection, visibleAlbumIds, collectionTitle: displayCollectionTitle, manualProjects, characterOptions,
     currentSmartRule, previewCount, previewLoading, previewError, editorOpen, editorTitle, editorRule, editing, saving, error, previewItems, previewCovers, syncPreviews,
     newSmartAlbum, editSmartAlbum, removeSmartAlbum, save, openCollection, showOverview, showAllWorks }
 }

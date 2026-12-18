@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { createTranslator } from '@/i18n/runtime'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from 'reka-ui'
@@ -8,6 +9,27 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useBackup, type BackupSummary } from '@/composables/useBackup'
 import { useWorkspaceMigration } from '@/composables/useWorkspaceTransfer'
 import { useToast } from '@/composables/useToast'
+
+const g = createTranslator({
+  backup: ['数据与备份', 'Data and backups', 'データとバックアップ'],
+  backupReminder: ['数据与备份（{reminder}）', 'Data and backups ({reminder})', 'データとバックアップ（{reminder}）'],
+  saveFullBackup: ['保存完整备份包…', 'Save full backup…', '完全バックアップを保存…'],
+  restoreFullBackup: ['从完整备份包恢复…', 'Restore from full backup…', '完全バックアップから復元…'],
+  switchRestoredWorkspace: ['切换到恢复的工作区', 'Switch to restored workspace', '復元したワークスペースに切り替え'],
+  createWorkspaceBackup: ['创建工作区备份', 'Back up workspace', 'ワークスペースをバックアップ'],
+  exportJson: ['导出备份 JSON', 'Export backup JSON', 'バックアップ JSON を書き出す'],
+  exportArtwork: ['导出作品图片', 'Export artwork images', '作品画像を書き出す'],
+  restoreBackup: ['从备份恢复…', 'Restore from backup…', 'バックアップから復元…'],
+  storageMaintenance: ['存储维护', 'Storage maintenance', 'ストレージ管理'],
+  verifyActivation: ['只读核对激活结果', 'Verify activation (read-only)', '有効化の結果を確認（読み取り専用）'],
+  migrateWorkspace: ['迁移至本机工作区', 'Migrate to local workspace', 'ローカルのワークスペースに移行'],
+  continueMigration: ['继续已备份的迁移', 'Resume backed-up migration', 'バックアップ済みの移行を再開'],
+  enableStandalone: ['启用独立启动界面', 'Enable standalone startup screen', '独立起動画面を有効にする'],
+  storageCheck: ['存储体检', 'Check storage health', 'ストレージを診断'],
+  cleanUnreferenced: ['清理未引用图片', 'Clean up unreferenced images', '参照されていない画像を整理'],
+  contentMaintenance: ['内容维护（角色与场景导出）', 'Content tools (export characters and scenes)', 'コンテンツ管理（キャラクターとシーンの書き出し）'],
+  backupDetails: ['数据与备份详情…', 'Data and backup details…', 'データとバックアップの詳細…'],
+})
 
 const route = useRoute(), router = useRouter()
 const { show } = useToast()
@@ -84,12 +106,12 @@ function discard() {
       <span>{{ activeProgressText }}</span>
     </button>
 
-    <StudioDropdownMenu label="数据与备份" :side-offset="8" align="end">
+    <StudioDropdownMenu :label="g('backup')" :side-offset="8" align="end">
       <template #trigger>
         <button
           class="btn btn-ghost btn-icon gallery-backup-trigger"
           type="button"
-          :aria-label="backupStale ? `数据与备份（${backupReminder}）` : '数据与备份'"
+          :aria-label="backupStale ? g('backupReminder', { reminder: backupReminder }) : g('backup')"
         >
           <ArchiveIcon name="download" />
           <span v-if="backupStale" class="gallery-backup-dot" aria-hidden="true" />
@@ -97,56 +119,56 @@ function discard() {
       </template>
       <template #default="{ run }">
         <DropdownMenuLabel class="studio-dropdown-label">
-          数据与备份<template v-if="backupStale"> · {{ backupReminder }}</template>
+          {{ g('backup') }}<template v-if="backupStale"> · {{ backupReminder }}</template>
         </DropdownMenuLabel>
         <template v-if="backup.desktopActive.value && backup.portable.available">
           <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.portable.run('export'))">
-            <ArchiveIcon name="download" /><span>保存完整备份包…</span>
+            <ArchiveIcon name="download" /><span>{{ g('saveFullBackup') }}</span>
           </DropdownMenuItem>
           <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.portable.run('import'))">
-            <ArchiveIcon name="upload" /><span>从完整备份包恢复…</span>
+            <ArchiveIcon name="upload" /><span>{{ g('restoreFullBackup') }}</span>
           </DropdownMenuItem>
           <DropdownMenuItem v-if="backup.portable.candidate.value" class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.portable.activate())">
-            <ArchiveIcon name="spark" /><span>切换到恢复的工作区</span>
+            <ArchiveIcon name="spark" /><span>{{ g('switchRestoredWorkspace') }}</span>
           </DropdownMenuItem>
         </template>
         <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.exportBackup())">
-          <ArchiveIcon name="download" /><span>{{ backup.desktopActive.value ? '创建工作区备份' : '导出备份 JSON' }}</span>
+          <ArchiveIcon name="download" /><span>{{ backup.desktopActive.value ? g('createWorkspaceBackup') : g('exportJson') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.exportImages())">
-          <ArchiveIcon name="image" /><span>导出作品图片</span>
+          <ArchiveIcon name="image" /><span>{{ g('exportArtwork') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(pickBackupFile)">
-          <ArchiveIcon name="upload" /><span>从备份恢复…</span>
+          <ArchiveIcon name="upload" /><span>{{ g('restoreBackup') }}</span>
         </DropdownMenuItem>
 
         <DropdownMenuSeparator class="studio-dropdown-separator" />
-        <DropdownMenuLabel class="studio-dropdown-label">存储维护</DropdownMenuLabel>
+        <DropdownMenuLabel class="studio-dropdown-label">{{ g('storageMaintenance') }}</DropdownMenuLabel>
         <DropdownMenuItem v-if="migration.recoveryPending.value" class="studio-dropdown-item" :disabled="migration.busy.value" @select="run(() => migration.reconcile())">
-          <ArchiveIcon name="refresh" /><span>只读核对激活结果</span>
+          <ArchiveIcon name="refresh" /><span>{{ g('verifyActivation') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem v-if="migration.available.value" class="studio-dropdown-item" :disabled="backup.busy.value || migration.busy.value" @select="run(() => migration.migrate())">
-          <ArchiveIcon name="upload" /><span>迁移至本机工作区</span>
+          <ArchiveIcon name="upload" /><span>{{ g('migrateWorkspace') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem v-if="migration.available.value" class="studio-dropdown-item" :disabled="backup.busy.value || migration.busy.value" @select="run(() => migration.migrate(true))">
-          <ArchiveIcon name="refresh" /><span>继续已备份的迁移</span>
+          <ArchiveIcon name="refresh" /><span>{{ g('continueMigration') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem v-if="migration.bundledAvailable.value" class="studio-dropdown-item" :disabled="backup.busy.value || migration.busy.value || !migration.bundledVerified.value" @select="run(() => migration.enableBundled())">
-          <ArchiveIcon name="spark" /><span>启用独立启动界面</span>
+          <ArchiveIcon name="spark" /><span>{{ g('enableStandalone') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.healthCheck())">
-          <ArchiveIcon name="health" /><span>存储体检</span>
+          <ArchiveIcon name="health" /><span>{{ g('storageCheck') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.cleanOrphanImages())">
-          <ArchiveIcon name="broom" /><span>清理未引用图片</span>
+          <ArchiveIcon name="broom" /><span>{{ g('cleanUnreferenced') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem class="studio-dropdown-item" @select="run(() => router.push('/scene-manager'))">
-          <ArchiveIcon name="manager" /><span>内容维护（角色与场景导出）</span>
+          <ArchiveIcon name="manager" /><span>{{ g('contentMaintenance') }}</span>
         </DropdownMenuItem>
 
         <DropdownMenuSeparator class="studio-dropdown-separator" />
         <DropdownMenuItem class="studio-dropdown-item" @select="run(() => { panelOpen = true })">
-          <ArchiveIcon name="info" /><span>数据与备份详情…</span>
+          <ArchiveIcon name="info" /><span>{{ g('backupDetails') }}</span>
         </DropdownMenuItem>
       </template>
     </StudioDropdownMenu>

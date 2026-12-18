@@ -1,3 +1,4 @@
+import { galleryText as g, galleryWorkCount } from '@/i18n/gallery'
 import { computed, nextTick, onActivated, onDeactivated, onMounted, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue';
 import type { LocationQueryRaw, RouteLocationNormalizedLoaded, Router } from 'vue-router';
 import { artworkTimestamp } from '@/application/artwork/artworkRepository'
@@ -301,8 +302,8 @@ export function useGalleryFilters(options: UseGalleryFiltersOptions) {
 
   const favoriteCount = computed(() => query.enabled.value ? query.catalog.value?.favoriteCount || 0 : history.value.filter(i => i.favorite).length);
   const visibleTotal = computed(() => query.enabled.value ? query.total.value : visible.value.length);
-  const countLabel = computed(() => options.indexLoading.value ? `已载入 ${visible.value.length} 幅 · 正在读取…`
-    : options.loadError.value ? `已载入 ${visible.value.length} 幅 · 数量待确认` : `${visibleTotal.value} 幅作品`);
+  const countLabel = computed(() => options.indexLoading.value ? g('loadingCount', { count: visible.value.length })
+    : options.loadError.value ? g('uncertainCount', { count: visible.value.length }) : galleryWorkCount(visibleTotal.value));
 
   /* Rendering and storage pages grow only when the wall or viewer requests more. */
   // Each card owns several interactive controls; bound synchronous mount work.

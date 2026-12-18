@@ -7,6 +7,8 @@ const props = defineProps<{
   branchId: string
   branches: readonly { id: string; name: string; parentId?: string }[]
   disabled?: boolean
+  label?: string
+  backLabel?: string
 }>()
 const emit = defineEmits<{ select: [id: string] }>()
 const options = computed(() => props.branches.map(branch => ({ value: branch.id, label: branch.name })))
@@ -15,10 +17,10 @@ const parent = computed(() => props.branches.find(branch => branch.id === props.
 
 <template>
   <div class="chat-story-picker">
-    <span class="chat-story-label"><ArchiveIcon name="chat" />当前剧情</span>
-    <StudioSelect class="chat-story-select" size="sm" label="当前剧情" :model-value="branchId" :options="options" :disabled="disabled"
+    <span class="chat-story-label"><ArchiveIcon name="chat" />{{ label ?? '当前剧情' }}</span>
+    <StudioSelect class="chat-story-select" size="sm" :label="label ?? '当前剧情'" :model-value="branchId" :options="options" :disabled="disabled"
       @update:model-value="emit('select', String($event))" />
-    <button v-if="parent" class="btn btn-ghost btn-sm" type="button" :disabled="disabled" @click="emit('select', parent!)">返回原剧情</button>
+    <button v-if="parent" class="btn btn-ghost btn-sm" type="button" :disabled="disabled" @click="emit('select', parent!)">{{ backLabel ?? '返回原剧情' }}</button>
   </div>
 </template>
 
