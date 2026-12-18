@@ -185,6 +185,8 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         shutdown.clone(),
         voice.clone(),
         chat,
+        state.images.as_ref().map(|images| images.drawing_gpu()),
+        state.images.as_ref().and_then(|images| images.remote_drawing_health()),
     ));
     let app = crate::router(state.clone());
     if let Some(control) = &state.control {

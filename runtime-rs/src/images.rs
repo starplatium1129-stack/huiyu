@@ -74,7 +74,7 @@ pub struct Service {
     backend: Arc<generation::Service>,
     native: bool,
     native_status: native::StatusCache,
-    remote: Option<remote::Client>,
+    remote: Option<Arc<remote::Client>>,
     config: Config,
     shutdown: CancellationToken,
     uploads: TaskTracker,
@@ -88,8 +88,11 @@ impl Drop for Service {
     }
 }
 impl Service {
-    pub(crate) fn native_engine(&self) -> Arc<generation::native::Engine> {
-        self.backend.native_engine()
+    pub(crate) fn drawing_gpu(&self) -> generation::native::DrawingGpu {
+        self.backend.drawing_gpu()
+    }
+    pub(crate) fn remote_drawing_health(&self) -> Option<Arc<dyn huiyu_core::runtime_ports::RemoteDrawingHealth>> {
+        self.remote.as_ref().map(|client| remote::health(client.clone(), self.shutdown.clone()))
     }
     pub(crate) fn native_bootstrap(&self) -> generation::NativeBootstrap {
         self.backend.native_bootstrap()
@@ -108,11 +111,6 @@ impl Service {
     }
     pub(crate) fn cancel_speculative_prewarm(&self) -> bool {
         self.backend.cancel_speculative_prewarm()
-    }
-    pub(crate) async fn native_chat_handoff(
-        &self,
-    ) -> Result<Option<tokio::sync::OwnedSemaphorePermit>> {
-        self.backend.native_chat_handoff().await
     }
     pub(crate) fn provider_identity(&self, unbound_epoch: &str) -> Value {
         if let Some(remote) = &self.remote {
@@ -147,7 +145,7 @@ impl Service {
         let settings = backend.native_settings()?;
         let native = backend.native_enabled() || settings.engine == "remote";
         let remote = if settings.engine == "remote" {
-            Some(remote::Client::new(&settings)?)
+            Some(Arc::new(remote::Client::new(&settings)?))
         } else {
             None
         };

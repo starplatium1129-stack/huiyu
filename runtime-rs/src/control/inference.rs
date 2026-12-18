@@ -221,10 +221,6 @@ pub(super) fn routes() -> Router<crate::AppState> {
 }
 
 impl ControlService {
-    pub(crate) fn bind_images(&self, images: &Arc<crate::images::ImageService>) {
-        *self.images.write().unwrap() = Arc::downgrade(images);
-    }
-
     pub(crate) fn bind_speculative(
         &self,
         coordinator: &Arc<crate::speculative::SpeculativeCoordinator>,
@@ -243,9 +239,8 @@ impl ControlService {
     ) -> Result<Option<tokio::sync::OwnedSemaphorePermit>> {
         self.invalidate_speculative_vram("native_chat_handoff");
         self.check_llama_release()?;
-        let images = self.images.read().unwrap().upgrade();
-        if let Some(images) = images {
-            return images.native_chat_handoff().await;
+        if let Some(gpu) = &self.drawing_gpu {
+            return gpu.for_chat().await;
         }
         let settings = self.active_inference()?;
         if settings.engine == "native" || settings.video_engine() == "native" {

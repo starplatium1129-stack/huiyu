@@ -19,6 +19,20 @@ pub(in crate::images) struct Client {
     reuse_supported: AtomicBool,
 }
 
+pub(in crate::images) fn health(client: Arc<Client>, cancel: CancellationToken)
+    -> Arc<dyn huiyu_core::runtime_ports::RemoteDrawingHealth>
+{
+    struct RemoteProbe(Arc<Client>, CancellationToken);
+    impl huiyu_core::runtime_ports::RemoteDrawingHealth for RemoteProbe {
+        fn online(&self) -> futures_util::future::BoxFuture<'_, Result<bool>> {
+            Box::pin(async {
+                Ok(self.0.status("krea2", &self.1).await?["online"] == true)
+            })
+        }
+    }
+    Arc::new(RemoteProbe(client, cancel))
+}
+
 impl Client {
     pub fn check_family(family: &str) -> Result<()> {
         route(family).map(|_| ())

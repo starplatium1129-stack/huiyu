@@ -53,7 +53,8 @@ pub struct ControlService {
     config_write: Arc<tokio::sync::Mutex<()>>,
     inference: Result<crate::generation::native::Settings>,
     inference_probe: tokio::sync::Mutex<()>,
-    images: RwLock<std::sync::Weak<crate::images::ImageService>>,
+    drawing_gpu: Option<crate::generation::native::DrawingGpu>,
+    remote_drawing: Option<Arc<dyn huiyu_core::runtime_ports::RemoteDrawingHealth>>,
     speculative: RwLock<Option<Arc<crate::speculative::SpeculativeCoordinator>>>,
     saved: Arc<RwLock<Value>>,
     state: Mutex<ControlState>,
@@ -161,6 +162,8 @@ impl ControlService {
         shutdown: CancellationToken,
         voice: Arc<crate::voice::VoiceService>,
         chat: Arc<crate::chat::ChatService>,
+        drawing_gpu: Option<crate::generation::native::DrawingGpu>,
+        remote_drawing: Option<Arc<dyn huiyu_core::runtime_ports::RemoteDrawingHealth>>,
     ) -> Arc<Self> {
         let saved: Value = std::fs::read(config.runtime_root.join("config.json"))
             .ok()
@@ -192,7 +195,8 @@ impl ControlService {
             voice,
             inference,
             inference_probe: tokio::sync::Mutex::new(()),
-            images: RwLock::default(),
+            drawing_gpu,
+            remote_drawing,
             speculative: RwLock::new(None),
             chat,
             config,

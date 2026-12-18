@@ -314,7 +314,7 @@ impl Drop for ComfyLease {
     }
 }
 impl Engine {
-    async fn acquire_exclusive_gpu(
+    pub(super) async fn acquire_exclusive_gpu(
         &self,
         admission_busy: &'static str,
         slot_busy: &'static str,
@@ -587,41 +587,6 @@ impl Engine {
                 owner.native.gpu_owned.store(false, Ordering::SeqCst);
             }
         });
-    }
-}
-
-impl Service {
-    pub async fn native_chat_handoff(&self) -> Result<Option<OwnedSemaphorePermit>> {
-        // Images and videos can select different providers but share this worker.
-        if !self.native_enabled()
-            && self.inner.native_settings.video_engine() != "native"
-            && !self.inner.native.owns_gpu()
-        {
-            return Ok(None);
-        }
-        let owner = self.inner.clone();
-        // Retain admission and the GPU slot until the child exits, even if the
-        // request that initiated the handoff is cancelled or disconnected.
-        self.inner
-            .tasks
-            .spawn(async move {
-                if owner.closed.load(Ordering::Relaxed) || owner.cancel.is_cancelled() {
-                    return Err(closed());
-                }
-                // Admission includes prepared, queued and running jobs; settlement and
-                // idle retirement may still hold the GPU slot.
-                let (admission, _slot) = owner
-                    .native
-                    .acquire_exclusive_gpu(
-                        "绘图任务尚未结束，请稍后开启本地聊天或改用 API",
-                        "独立绘图仍在结束或释放显存，请稍后重试",
-                        || owner.admission.close(),
-                    )
-                    .await?;
-                Ok(Some(admission))
-            })
-            .await
-            .map_err(|_| release_error())?
     }
 }
 
