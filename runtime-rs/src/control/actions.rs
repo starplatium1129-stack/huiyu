@@ -382,7 +382,7 @@ impl ControlService {
                     "ollama-unload" => service.unload().await,
                     "mode-draw" => {
                         if remote_drawing {
-                            let remote = service.remote_drawing.as_ref().ok_or_else(|| ApiError::new(503, "REMOTE_UNAVAILABLE", "远程绘图服务未接入"))?;
+                            let remote = service.drawing.upgrade().and_then(|drawing| drawing.remote.clone()).ok_or_else(|| ApiError::new(503, "REMOTE_UNAVAILABLE", "远程绘图服务未接入"))?;
                             if !remote.online().await? {
                                 return Err(ApiError::new(503, "REMOTE_MODEL_UNAVAILABLE", "远程绘图已连接，但没有可用的原生图像模型"));
                             }

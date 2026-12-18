@@ -43,8 +43,8 @@ impl ControlService {
     ) -> Result<Option<tokio::sync::OwnedSemaphorePermit>> {
         self.invalidate_speculative_vram("native_chat_handoff");
         self.check_llama_release()?;
-        if let Some(gpu) = &self.drawing_gpu {
-            return gpu.for_chat().await;
+        if let Some(drawing) = self.drawing.upgrade() {
+            return drawing.gpu.for_chat().await;
         }
         let settings = self.active_inference()?;
         if settings.engine == "native" || settings.video_engine() == "native" {

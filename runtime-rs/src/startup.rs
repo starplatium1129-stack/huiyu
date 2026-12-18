@@ -129,7 +129,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     ));
     let control = crate::control::ControlService::new(
         state.config.clone(), shutdown.clone(), voice.clone(), chat.clone(),
-        Some(images.drawing_gpu()), images.remote_drawing_health(), state.speculative.clone(),
+        Some(images.drawing_capabilities()), state.speculative.clone(),
     );
     let ports = crate::generation::RuntimePorts {
         control: Some(control.clone()), speculative: Some(state.speculative.clone()),

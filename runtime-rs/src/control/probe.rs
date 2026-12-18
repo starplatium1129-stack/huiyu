@@ -142,7 +142,7 @@ impl ControlService {
         result["nativeRuntimeFilesReady"] = json!(match inference {
             Some(settings) if settings.engine == "native" =>
                 settings.validate_image_files().await.is_ok(),
-            Some(settings) if settings.engine == "remote" => match &self.remote_drawing {
+            Some(settings) if settings.engine == "remote" => match self.drawing.upgrade().and_then(|drawing| drawing.remote.clone()) {
                 Some(remote) => remote.online().await.unwrap_or(false),
                 None => false,
             },

@@ -190,8 +190,8 @@ impl ControlService {
         }
         let _action = self.comfy_action.lock().await;
         self.voice.retire_native().await?;
-        let _gpu = match &self.drawing_gpu {
-            Some(gpu) => gpu.for_comfy_if_owned().await?,
+        let _gpu = match self.drawing.upgrade() {
+            Some(drawing) => drawing.gpu.for_comfy_if_owned().await?,
             None => None,
         };
         if self.shutdown.is_cancelled() {
@@ -360,7 +360,7 @@ impl ControlService {
         Ok(())
     }
     pub(super) fn native_gpu_owned(&self) -> bool {
-        self.drawing_gpu.as_ref().is_some_and(|gpu| gpu.owns_gpu())
+        self.drawing.upgrade().is_some_and(|drawing| drawing.gpu.owns_gpu())
     }
     pub(super) async fn stop_comfy_for_native(&self) -> Result<()> {
         // /free acknowledges a queued request; it is not proof of CUDA release.

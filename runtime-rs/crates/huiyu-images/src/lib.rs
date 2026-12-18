@@ -12,6 +12,7 @@ use tokio_util::sync::CancellationToken;
 fn error(code: &str, message: impl Into<String>) -> ApiError { ApiError::new(400, code, message) }
 pub mod catalog;
 pub mod admission;
+pub mod coordination;
 pub mod inputs;
 pub mod workflow;
 pub mod composition;

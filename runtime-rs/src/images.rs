@@ -63,6 +63,7 @@ pub struct Service {
     in_process_router: std::sync::Mutex<Option<Arc<remote::MuseRoutes>>>,
     backend: Arc<generation::Service>,
     native: bool,
+    capabilities: Arc<huiyu_images::coordination::DrawingCapabilities>,
     native_status: native::StatusCache,
     remote: Option<Arc<remote::Client>>,
     config: Config,
@@ -76,6 +77,7 @@ pub struct Service {
 // consumes the builder, so an unwired image scope cannot accept requests.
 pub(crate) struct ImageBootstrap {
     backend: generation::ScopeBuilder,
+    capabilities: Arc<huiyu_images::coordination::DrawingCapabilities>,
     config: Config,
     native: bool,
     remote: Option<Arc<remote::Client>>,
@@ -90,16 +92,17 @@ impl ImageBootstrap {
         let settings = backend.native_settings();
         let native = matches!(settings.engine.as_str(), "native" | "remote");
         let remote = if settings.engine == "remote" { Some(Arc::new(remote::Client::new(&settings)?)) } else { None };
-        Ok(Self { backend, config, native, remote, shutdown, limits })
+        let capabilities = Arc::new(huiyu_images::coordination::DrawingCapabilities {
+            gpu: backend.drawing_gpu(),
+            remote: remote.as_ref().map(|client| remote::health(client.clone(), shutdown.clone())),
+        });
+        Ok(Self { backend, capabilities, config, native, remote, shutdown, limits })
     }
-    pub(crate) fn drawing_gpu(&self) -> generation::native::DrawingGpu {
-        self.backend.drawing_gpu()
-    }
-    pub(crate) fn remote_drawing_health(&self) -> Option<Arc<dyn huiyu_core::runtime_ports::RemoteDrawingHealth>> {
-        self.remote.as_ref().map(|client| remote::health(client.clone(), self.shutdown.clone()))
+    pub(crate) fn drawing_capabilities(&self) -> &Arc<huiyu_images::coordination::DrawingCapabilities> {
+        &self.capabilities
     }
     pub(crate) fn finish(self, ports: generation::RuntimePorts) -> Service {
-        let Self { backend, config, native, remote, shutdown, limits } = self;
+        let Self { backend, capabilities, config, native, remote, shutdown, limits } = self;
         let backend = Arc::new(backend.finish(ports));
         let requests = requests::Requests::new(
             config.runtime_root.join("jobs/image-requests"),
@@ -108,6 +111,7 @@ impl ImageBootstrap {
         );
         Service {
             in_process_router: Default::default(),
+            capabilities,
             backend,
             native,
             native_status: Default::default(),
@@ -132,7 +136,7 @@ impl Service {
         self.backend.native_bootstrap()
     }
     pub(crate) fn native_gpu_owned(&self) -> bool {
-        self.backend.native_engine().owns_gpu()
+        self.capabilities.gpu.owns_gpu()
     }
     pub(crate) fn cancel_speculative_prewarm(&self) -> bool {
         self.backend.cancel_speculative_prewarm()
