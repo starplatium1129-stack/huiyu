@@ -8,7 +8,7 @@ mod chat;
 mod companion_channels;
 mod control;
 mod desktop_tools;
-mod engine_manifest;
+use huiyu_catalog::engine_manifest;
 mod fixture;
 mod guest_share;
 mod host;

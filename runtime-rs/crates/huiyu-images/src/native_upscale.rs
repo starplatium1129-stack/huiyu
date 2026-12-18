@@ -1,7 +1,7 @@
 //! Pixel-only MOSS result copies; no diffusion or text-encoder parameters.
 use super::*;
 
-pub(super) fn validate(raw: &Value, spec: &Value) -> Result<Value> {
+pub fn validate(raw: &Value, spec: &Value) -> Result<Value> {
     if spec["family"] != "moss-image" {
         return Err(error("INVALID_PARAMETER", "此放大入口仅用于 MOSS 结果"));
     }

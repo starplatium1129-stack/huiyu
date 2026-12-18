@@ -10,6 +10,7 @@ pub mod extension_install;
 pub mod file_identity;
 pub mod file_lock;
 pub mod file_paths;
+pub mod host_memory;
 pub mod http_body;
 pub mod http_client;
 pub mod http_media;

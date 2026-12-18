@@ -5,11 +5,11 @@ fn dimensions() -> &'static Value {
     &crate::engine_manifest::parameters("anima")["dimensions"]
 }
 
-pub(super) fn anima_size_limits() -> Value {
+pub fn anima_size_limits() -> Value {
     dimensions().clone()
 }
 
-pub(super) fn number(
+pub fn number(
     value: &Value,
     name: &str,
     min: f64,
@@ -22,7 +22,7 @@ pub(super) fn number(
         .ok_or_else(|| error("INVALID_PARAMETER", format!("{name} 超出允许范围")))?;
     Ok(num(value))
 }
-pub(super) fn num(value: f64) -> Value {
+pub fn num(value: f64) -> Value {
     if value.fract() == 0. && value.abs() < 9_223_372_036_854_775_000. {
         json!(value as i64)
     } else {

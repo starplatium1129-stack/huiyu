@@ -3,7 +3,7 @@ mod local;
 mod providers;
 mod streaming;
 use huiyu_media::wave;
-pub(crate) use wave::{is_pcm_wave, pcm_video_frames};
+pub(crate) use wave::pcm_video_frames;
 
 use super::{
     config::{Engine, Settings},

@@ -1,4 +1,5 @@
-use crate::{config::Config, upstream::local_url};
+use huiyu_core::config::Config;
+use huiyu_inference::upstream::local_url;
 use serde::Deserialize;
 use serde_json::Value;
 use std::{
@@ -8,7 +9,7 @@ use std::{
     sync::Arc,
 };
 
-pub(crate) fn is_valid_voice_id(id: &str) -> bool {
+pub fn is_valid_voice_id(id: &str) -> bool {
     !id.is_empty()
         && id.len() <= 64
         && id.bytes().enumerate().all(|(index, byte)| {
@@ -20,7 +21,7 @@ pub(crate) fn is_valid_voice_id(id: &str) -> bool {
 
 #[derive(Clone, Default, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub(super) struct Reference {
+pub struct Reference {
     #[serde(default)]
     pub ref_audio_path: String,
     #[serde(default)]
@@ -30,7 +31,7 @@ pub(super) struct Reference {
 }
 #[derive(Clone, Default, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub(super) struct Profile {
+pub struct Profile {
     #[serde(flatten)]
     pub reference: Reference,
     #[serde(default)]
@@ -51,7 +52,7 @@ pub(super) struct Profile {
     pub references: HashMap<String, Reference>,
 }
 /// Match the parser used by Settings::load, including nested emotion samples.
-pub(crate) fn profile_configured(value: &Value) -> Option<bool> {
+pub fn profile_configured(value: &Value) -> Option<bool> {
     Profile::deserialize(value)
         .ok()
         .map(|profile| profile.configured())
@@ -85,7 +86,7 @@ impl Profile {
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
-pub(super) struct OpenAiTtsConfig {
+pub struct OpenAiTtsConfig {
     pub base_url: String,
     pub api_key: String,
     pub model: String,
@@ -149,7 +150,7 @@ fn parse_openai_tts(value: &Value) -> OpenAiTtsConfig {
 }
 
 #[derive(Clone)]
-pub(super) struct Settings {
+pub struct Settings {
     // Opaque identity, not an endpoint or a digest of credentials.
     pub voice_revision: String,
     pub engine: Engine,
@@ -275,7 +276,7 @@ impl Settings {
     }
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum Engine {
+pub enum Engine {
     Off,
     System,
     OpenAiTts,
@@ -313,7 +314,7 @@ impl Engine {
     }
 }
 /// Entry points are shipped with the app, independently from optional inference.
-pub(crate) fn tools_root(app: &Path) -> PathBuf {
+pub fn tools_root(app: &Path) -> PathBuf {
     env::var_os("AICS_TOOLS_ROOT").map_or_else(|| app.join("tools"), PathBuf::from)
 }
 

@@ -5,7 +5,7 @@ use std::path::Path;
 use std::sync::{LazyLock, Mutex};
 
 static MANIFEST: LazyLock<Value> = LazyLock::new(|| {
-    serde_json::from_str(include_str!("../../../tools/inference/manga-screen.json"))
+    serde_json::from_str(include_str!("../../../../tools/inference/manga-screen.json"))
         .expect("bundled MangaScreen contract")
 });
 const KEYS: &[&str] = &[
@@ -22,7 +22,7 @@ const KEYS: &[&str] = &[
 ];
 const LINE_SETUP: &str = "请在控制室的「辅助模型与 LoRA」准备 MangaLine 漫画线稿（manga-line-extraction-onnx），同时安装 ONNX Runtime。";
 
-pub(super) fn validate(raw: &Value) -> Result<Value> {
+pub fn validate(raw: &Value) -> Result<Value> {
     let object = raw
         .as_object()
         .ok_or_else(|| error("INVALID_BODY", "请求体必须为对象"))?;
@@ -146,7 +146,7 @@ pub(super) fn validate(raw: &Value) -> Result<Value> {
     models::parameters(raw, &mut result)?;
     Ok(result)
 }
-pub(super) fn normalize(input: &Value) -> Result<Value> {
+pub fn normalize(input: &Value) -> Result<Value> {
     if input["inferenceEngine"] != "native"
         || input["processorVersion"] != MANIFEST["schemaVersion"]
         || input["processorRevision"] != MANIFEST["revision"]
@@ -193,7 +193,7 @@ fn prepared_model_dir(settings: &Settings, input: &Value) -> Result<PathBuf> {
         .unwrap_or_else(|| Ok(PathBuf::new()))
 }
 
-pub(super) async fn plan(
+pub async fn plan(
     runtime: &Settings,
     input: Value,
     originals: &[inputs::Original],
@@ -238,7 +238,7 @@ pub(super) async fn plan(
         loras: vec![],
     })
 }
-pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
+pub async fn status(backend: &generation::Service) -> Result<Value> {
     let runtime = backend.native_settings()?;
     let capabilities = tokio::task::spawn_blocking(move || models::status(&runtime))
         .await
@@ -258,7 +258,7 @@ fn status_view(capabilities: Value, pending: usize) -> Value {
 mod models {
     use super::*;
 
-    pub(super) fn parameters(raw: &Value, result: &mut Value) -> Result<()> {
+    pub fn parameters(raw: &Value, result: &mut Value) -> Result<()> {
         let line_only = result["operation"] == "lineart";
         let auto = match raw.get("autoLines") {
             None => line_only,
@@ -331,7 +331,7 @@ mod models {
         Ok(())
     }
 
-    pub(super) fn status(settings: &Settings) -> Value {
+    pub fn status(settings: &Settings) -> Value {
         let onnx = manga_line_onnx::available(&settings.models_root);
         json!({"rewrite":MANIFEST["rewrite"]["models"].as_array().unwrap().iter()
             .map(|id| {

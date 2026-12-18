@@ -28,18 +28,13 @@ use crate::{
 pub use http::router;
 use serde_json::{Value, json};
 use std::{
-    borrow::Cow,
     collections::VecDeque,
     sync::{Arc, Mutex, RwLock},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
-/// Only keep the CPU translator alongside the CUDA speech worker with ample
-/// physical memory and Windows commit headroom. Unknown capacity keeps the old handoff.
-pub(crate) fn voice_memory_headroom() -> bool {
-    inference::voice_host_headroom(inference::host_memory_snapshot())
-}
+use huiyu_core::host_memory::voice_memory_headroom;
 
 pub struct ControlService {
     voice: Arc<crate::voice::VoiceService>,
@@ -55,7 +50,7 @@ pub struct ControlService {
     inference_probe: tokio::sync::Mutex<()>,
     drawing_gpu: Option<crate::generation::native::DrawingGpu>,
     remote_drawing: Option<Arc<dyn huiyu_core::runtime_ports::RemoteDrawingHealth>>,
-    speculative: Arc<crate::speculative::SpeculativeCoordinator>,
+    speculative: Arc<dyn huiyu_core::runtime_ports::VramPressureSignal>,
     saved: Arc<RwLock<Value>>,
     state: Mutex<ControlState>,
     operation_journal: Mutex<Result<operation_journal::Journal>>,
@@ -75,7 +70,7 @@ pub struct ControlService {
     tunnel: tokio::sync::Mutex<Option<tunnel::TunnelRun>>,
     tunnel_action: tokio::sync::Mutex<()>,
     build_cache: Mutex<http::WebBuildCache>,
-    log_tails: Mutex<logs::Cache>,
+    log_tails: huiyu_control::logs::LogTails,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum ServiceKind {
@@ -164,7 +159,7 @@ impl ControlService {
         chat: Arc<crate::chat::ChatService>,
         drawing_gpu: Option<crate::generation::native::DrawingGpu>,
         remote_drawing: Option<Arc<dyn huiyu_core::runtime_ports::RemoteDrawingHealth>>,
-        speculative: Arc<crate::speculative::SpeculativeCoordinator>,
+        speculative: Arc<dyn huiyu_core::runtime_ports::VramPressureSignal>,
     ) -> Arc<Self> {
         let saved: Value = std::fs::read(config.runtime_root.join("config.json"))
             .ok()
@@ -229,7 +224,7 @@ impl ControlService {
             tunnel: tokio::sync::Mutex::new(None),
             tunnel_action: tokio::sync::Mutex::new(()),
             build_cache: Mutex::default(),
-            log_tails: Mutex::default(),
+            log_tails: Default::default(),
         });
         // Restore only the explicitly managed Comfy intent. Opening the app does
         // not launch a model: the first generation wakes it, then watchdog owns it.
@@ -318,26 +313,9 @@ impl ControlService {
         }
     }
     fn redact(&self, message: &str) -> String {
-        let mut value = Cow::Borrowed(message);
-        for secret in [
-            &self.config.token,
-            &self.llama_secret,
-            self.config.desktop_secret.as_deref().unwrap_or(""),
-        ] {
-            if !secret.is_empty() && value.contains(secret) {
-                value = Cow::Owned(value.replace(secret, "[redacted]"));
-            }
-        }
-        static SENSITIVE: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
-            regex::Regex::new(
-                r#"(?i)https://[^\s]+trycloudflare\.com[^\s]*|https?://[^\s/@]+:[^\s/@]+@|bearer\s+[^\s,;"']+|\b(?:token|aics_token|api[-_]?key|password|secret|authorization)["']?\s*[:=]\s*(?:"[^"]*"|'[^']*'|[^\s,;&]+)|\b[a-f0-9]{32,}\b"#,
-            )
-            .unwrap()
-        });
-        match SENSITIVE.replace_all(&value, "[redacted]") {
-            Cow::Owned(redacted) => redacted,
-            Cow::Borrowed(_) => value.into_owned(),
-        }
+        huiyu_control::logs::redact(message, [
+            self.config.token.as_str(), self.llama_secret.as_str(), self.config.desktop_secret.as_deref().unwrap_or(""),
+        ])
     }
     fn begin(&self, kind: &str, stages: &[&str]) -> Result<Value> {
         self.begin_with_id(kind, stages, None)
@@ -363,13 +341,7 @@ impl ControlService {
                 "已有操作正在进行，请等待完成",
             ));
         }
-        let id = match requested_id {
-            Some(id) => uuid::Uuid::parse_str(id)
-                .map_err(|_| ApiError::invalid("操作编号无效"))?
-                .to_string(),
-            None => uuid::Uuid::new_v4().to_string(),
-        };
-        let op = json!({"id":id,"kind":kind,"label":kind,"workspacePath":self.config.ai_workspace_root,"status":"running","stageIndex":0,"stages":stages,"message":stages.first().copied().unwrap_or(kind),"startedAt":now(),"finishedAt":0,"error":""});
+        let op = huiyu_control::operations::begin(&self.config.ai_workspace_root, kind, stages, requested_id)?;
         self.persist_operation(&op, true)?;
         state.seq += 1;
         state.operation_checkpoint = None;
@@ -378,25 +350,12 @@ impl ControlService {
     }
     fn stage(&self, id: &Value, index: usize) {
         let mut state = self.state.lock().unwrap();
-        if let Some(op) = state.operation.as_mut().filter(|op| op["id"] == id["id"]) {
-            op["stageIndex"] = json!(index);
-            op["message"] = op["stages"][index].clone();
-            op["workDone"] = json!(0);
-            op["workTotal"] = json!(0);
-        }
+        huiyu_control::operations::stage(state.operation.as_mut(), id, index);
         self.checkpoint_operation(&mut state, true);
     }
     fn work_progress(&self, id: &Value, done: u64, total: u64, message: &str) {
         let mut state = self.state.lock().unwrap();
-        if let Some(op) = state
-            .operation
-            .as_mut()
-            .filter(|op| op["id"] == id["id"] && op["status"] == "running")
-        {
-            op["workDone"] = json!(done.min(total));
-            op["workTotal"] = json!(total);
-            op["message"] = json!(self.redact(message));
-        }
+        huiyu_control::operations::progress(state.operation.as_mut(), id, done, total, || self.redact(message));
         self.checkpoint_operation(&mut state, false);
     }
     fn finish(&self, id: &Value, result: Result<()>) {
@@ -409,116 +368,19 @@ impl ControlService {
             self.log(error);
         }
         let mut state = self.state.lock().unwrap();
-        if let Some(op) = state.operation.as_mut().filter(|op| op["id"] == id["id"]) {
-            op["status"] = json!(if error.is_some() {
-                "failed"
-            } else {
-                "completed"
-            });
-            op["finishedAt"] = json!(now());
-            op["cancelled"] = json!(cancelled);
-            op["error"] = json!(error.clone().unwrap_or_default());
-            op["message"] = json!(error.unwrap_or("操作完成".into()));
-        }
+        huiyu_control::operations::finish(state.operation.as_mut(), id, cancelled, error);
         self.checkpoint_operation(&mut state, true);
     }
 }
 
-mod logs {
-    use super::*;
-    use crate::file_identity::{self, Identity, Version};
-    use std::{
-        fs::File,
-        io::{Read, Seek, SeekFrom},
-        path::Path,
-    };
-
-    type Stamp = (Identity, Version);
-    struct Tail {
-        stamp: Stamp,
-        lines: Vec<Arc<String>>,
-    }
-    #[derive(Default)]
-    pub(super) struct Cache {
-        // Fixed runtime paths only; no handles or unredacted log contents survive a read.
-        tails: [Option<Tail>; 3],
-    }
-    fn stamp(file: &File) -> std::io::Result<Stamp> {
-        Ok((file_identity::opened(file)?, Version::of(file)?))
-    }
-    fn current(file: &File, path: &Path, expected: &Stamp) -> bool {
-        stamp(file).ok().as_ref() == Some(expected)
-            && File::open(path).and_then(|file| stamp(&file)).ok().as_ref() == Some(expected)
-    }
-    fn read_tail(
-        service: &ControlService,
-        path: &Path,
-        previous: Option<Tail>,
-    ) -> std::io::Result<(Vec<Arc<String>>, Option<Tail>)> {
-        // Reopen on every poll, including hits: deletion, replacement and denied
-        // read access must never be hidden by a remembered tail.
-        let mut file = File::open(path)?;
-        let before = stamp(&file).ok();
-        if let Some(previous) = previous
-            && before.as_ref() == Some(&previous.stamp)
-            && current(&file, path, &previous.stamp)
-        {
-            return Ok((previous.lines.clone(), Some(previous)));
-        }
-        let length = file.metadata()?.len();
-        file.seek(SeekFrom::Start(length.saturating_sub(64 * 1024)))?;
-        let mut bytes = Vec::new();
-        (&mut file).take(64 * 1024).read_to_end(&mut bytes)?;
-        let text = String::from_utf8_lossy(&bytes);
-        let mut lines: Vec<_> = text
-            .lines()
-            .rev()
-            .filter(|line| !line.is_empty())
-            .take(30)
-            .map(|line| Arc::new(service.redact(line)))
-            .collect();
-        lines.reverse();
-        // Reuse the existing identity/version authority, including change time.
-        // Unstable reads or unsupported identity APIs keep the ordinary fresh-read path.
-        let next = before
-            .filter(|before| current(&file, path, before))
-            .map(|stamp| Tail {
-                stamp,
-                lines: lines.clone(),
-            });
-        Ok((lines, next))
-    }
-    impl ControlService {
-        pub(super) async fn file_logs(self: &Arc<Self>) -> Vec<Arc<String>> {
-            let cancel = self.shutdown.child_token();
-            let _guard = cancel.clone().drop_guard();
-            let service = self.clone();
-            tokio::task::spawn_blocking(move || {
-                let mut lines = Vec::new();
-                for (index, name) in ["gateway.log", "tunnel.log", "control.log"]
-                    .iter()
-                    .enumerate()
-                {
-                    // A blocking read cannot be interrupted, but dropped requests and
-                    // shutdown must not continue on to the remaining log files.
-                    if cancel.is_cancelled() {
-                        break;
-                    }
-                    let path = service.config.runtime_root.join("logs").join(name);
-                    // Taking first also clears the slot on any open/metadata/read failure.
-                    let previous = service.log_tails.lock().unwrap().tails[index].take();
-                    if let Ok((tail, next)) = read_tail(&service, &path, previous) {
-                        lines.extend(tail);
-                        // Concurrent readers may publish out of order; every later
-                        // reuse still reopens the path and validates the full stamp.
-                        service.log_tails.lock().unwrap().tails[index] = next;
-                    }
-                }
-                lines
-            })
-            .await
-            .unwrap_or_default()
-        }
+impl ControlService {
+    async fn file_logs(self: &Arc<Self>) -> Vec<Arc<String>> {
+        let cancel = self.shutdown.child_token();
+        let _guard = cancel.clone().drop_guard();
+        let service = self.clone();
+        tokio::task::spawn_blocking(move || {
+            service.log_tails.read(&service.config.runtime_root, &cancel, |s| service.redact(s))
+        }).await.unwrap_or_default()
     }
 }
 

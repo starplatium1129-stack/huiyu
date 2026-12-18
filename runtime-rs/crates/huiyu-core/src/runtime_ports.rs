@@ -51,3 +51,13 @@ pub trait InferenceControl: Send + Sync {
         allow_voice_coexist: bool,
     ) -> futures_util::future::BoxFuture<'a, Result<bool>>;
 }
+
+/// A resource owner can invalidate speculative GPU work, but cannot start it.
+pub trait VramPressureSignal: Send + Sync {
+    fn invalidate_vram_pressure(&self, reason: &'static str);
+}
+impl VramPressureSignal for crate::speculative::SpeculativeCoordinator {
+    fn invalidate_vram_pressure(&self, reason: &'static str) {
+        crate::speculative::SpeculativeCoordinator::invalidate_vram_pressure(self, reason)
+    }
+}

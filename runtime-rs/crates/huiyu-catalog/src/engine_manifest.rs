@@ -49,7 +49,7 @@ struct Manifest {
 
 static MANIFEST: LazyLock<Manifest> = LazyLock::new(|| {
     let manifest: Manifest = serde_json::from_str(include_str!(
-        "../../tools/cli-anything-huiyu/engine-manifest.json"
+        "../../../../tools/cli-anything-huiyu/engine-manifest.json"
     ))
     .expect("checked-in engine manifest");
     assert_eq!(
@@ -60,6 +60,6 @@ static MANIFEST: LazyLock<Manifest> = LazyLock::new(|| {
     manifest
 });
 
-pub(crate) fn parameters(profile: &str) -> &'static Value {
+pub fn parameters(profile: &str) -> &'static Value {
     &MANIFEST.parameters[profile]
 }

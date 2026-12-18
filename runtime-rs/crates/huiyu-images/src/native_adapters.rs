@@ -1,7 +1,7 @@
 //! Native image parameters are distinct from Anima and Comfy sampling recipes.
 use super::*;
 use generation::native::{adapters, sd_cpp};
-pub(super) const KEYS: &[&str] = &[
+pub const KEYS: &[&str] = &[
     "mossSampler",
     "mossAcceleration",
     "mossMemoryMode",
@@ -25,7 +25,7 @@ pub(super) const KEYS: &[&str] = &[
     "styleLoraStrength",
     "styleLoras",
 ];
-pub(super) const ANIMA_KEYS: &[&str] = &[
+pub const ANIMA_KEYS: &[&str] = &[
     "loraId", "loraStrength", "character", "sampler", "scheduler", "denoisingStrength",
     "teaCache", "teaCacheThresh",
     "hiresFix", "hiresOnly", "hiresScale", "hiresDenoise", "hiresUpscaler", "hiresSteps", "hiresCfg", "ultraSharpClassic",
@@ -74,11 +74,11 @@ fn supported_options(raw: &Value, anima: bool) -> Result<()> {
     }
     Ok(())
 }
-pub(super) fn validate(raw: &Value, family: &str) -> Result<Value> {
+pub fn validate(raw: &Value, family: &str) -> Result<Value> {
     validate_image(raw, family)
 }
 
-pub(super) fn validate_manga_rewrite(raw: &Value) -> Result<Value> {
+pub fn validate_manga_rewrite(raw: &Value) -> Result<Value> {
     validate_image(raw, "qwen-image")
 }
 
@@ -509,7 +509,7 @@ fn validate_hires(raw: &Value, spec: &Value, input: &mut Value) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn normalize(raw: &Value, mut input: Value) -> Result<Value> {
+pub fn normalize(raw: &Value, mut input: Value) -> Result<Value> {
     let anima = input["family"] == "anima";
     supported_options(raw, anima)?;
     let mut request = serde_json::Map::new();
@@ -528,7 +528,7 @@ pub(super) fn normalize(raw: &Value, mut input: Value) -> Result<Value> {
         input["family"].as_str().unwrap_or(""),
     )
 }
-pub(super) async fn plan(
+pub async fn plan(
     settings: &generation::native::Settings,
     mut input: Value,
     image: Option<generation::native::InputFile>,
@@ -575,6 +575,6 @@ pub(super) async fn plan(
     Ok(plan)
 }
 
-pub(super) fn styles(settings: &generation::native::Settings) -> Vec<Value> {
+pub fn styles(settings: &generation::native::Settings) -> Vec<Value> {
     krea_styles::list(&settings.loras_root)
 }

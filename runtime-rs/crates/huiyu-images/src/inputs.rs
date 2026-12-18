@@ -8,16 +8,16 @@ static NAME: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^aics_anima_input_[a-f0-9]{16,40}\.(?:png|jpg|jpeg|webp)$").unwrap()
 });
 #[derive(Clone)]
-pub(super) struct Original {
+pub struct Original {
     pub name: String,
     native: bool,
     pub input: InputFile,
     pub mime: String,
 }
-pub(super) fn cancelled() -> ApiError {
+pub fn cancelled() -> ApiError {
     ApiError::new(499, "CANCELLED", "图像操作已取消")
 }
-pub(crate) fn input_names(input: &Value) -> Vec<&str> {
+pub fn input_names(input: &Value) -> Vec<&str> {
     let mut names: Vec<&str> = ["initImage", "maskImage", "penLines"]
         .iter()
         .filter_map(|key| input[*key].as_str())
@@ -32,23 +32,23 @@ pub(crate) fn input_names(input: &Value) -> Vec<&str> {
     names.dedup();
     names
 }
-pub(super) fn root(config: &Config, native: bool) -> PathBuf {
+pub fn root(config: &Config, native: bool) -> PathBuf {
     config.ai_workspace_root.join(if native {
         "inference/input"
     } else {
         "ComfyUI/input"
     })
 }
-pub(super) fn path(config: &Config, name: &str) -> Result<PathBuf> {
+pub fn path(config: &Config, name: &str) -> Result<PathBuf> {
     path_for(config, name, false)
 }
-pub(super) fn path_for(config: &Config, name: &str, native: bool) -> Result<PathBuf> {
+pub fn path_for(config: &Config, name: &str, native: bool) -> Result<PathBuf> {
     if !valid_name(name) {
         return Err(error("TASK_INPUT_INVALID", "输入图像文件名无效"));
     }
     Ok(root(config, native).join(name))
 }
-pub(super) fn valid_name(name: &str) -> bool {
+pub fn valid_name(name: &str) -> bool {
     NAME.is_match(name)
 }
 async fn open(config: &Config, name: &str, native: bool) -> Result<(tokio::fs::File, u64)> {
@@ -92,7 +92,7 @@ async fn matches_original(
         .matches(file.into_std().await, MAX_BYTES as u64, cancel)
         .await
 }
-pub(super) async fn capture(
+pub async fn capture(
     config: &Config,
     input: &Value,
     local: bool,
@@ -145,7 +145,7 @@ pub(super) async fn capture(
     }
     Ok(originals)
 }
-pub(super) async fn protect_and_restore(
+pub async fn protect_and_restore(
     config: &Config,
     originals: &[Original],
     hooks: Option<&dyn ExecutionHooks>,

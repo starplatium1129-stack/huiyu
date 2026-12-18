@@ -1,26 +1,16 @@
-mod admission;
-mod catalog;
-mod composition;
+use huiyu_images::{catalog, admission, inputs, workflow, manga, resources, native, native_adapters, validation};
 mod http;
-mod inputs;
 pub(crate) use huiyu_media::krea_styles;
-mod manga;
 pub(crate) mod media_import;
-mod native;
-mod native_adapters;
-mod native_upscale;
 pub(crate) mod remote;
 mod requests;
-mod resources;
 mod resume;
 pub(crate) mod upload_body;
-mod validation;
-mod workflow;
 
 use crate::{
     error::{ApiError, Result},
     execution::{ExecutionHooks, Observation, Output},
-    generation::{self, ComfyPlan},
+    generation,
     image_decode as decode,
     upstream::LocalUpstream,
 };

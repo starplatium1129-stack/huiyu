@@ -84,10 +84,10 @@ async fn required(config: &Config, input: &Value) -> Result<Vec<PathBuf>> {
     }
     Ok(paths)
 }
-pub(super) async fn plan(config: &Config, input: Value) -> Result<ComfyPlan> {
+pub async fn plan(config: &Config, input: Value) -> Result<ComfyPlan> {
     plan_inner(config, input, false).await
 }
-pub(super) async fn frozen_plan(config: &Config, input: Value) -> Result<ComfyPlan> {
+pub async fn frozen_plan(config: &Config, input: Value) -> Result<ComfyPlan> {
     plan_inner(config, input, true).await
 }
 async fn plan_inner(config: &Config, mut input: Value, frozen: bool) -> Result<ComfyPlan> {
@@ -215,7 +215,7 @@ async fn plan_inner(config: &Config, mut input: Value, frozen: bool) -> Result<C
         retention: std::time::Duration::from_secs(30 * 60),
     })
 }
-pub(super) async fn status(
+pub async fn status(
     config: &Config,
     backend: &generation::Service,
     family: &str,

@@ -1,5 +1,5 @@
 use super::*;
-use axum::body::Bytes;
+use bytes::Bytes;
 use hmac::{Hmac, Mac};
 use regex::Regex;
 use sha2::{Digest, Sha256};
@@ -47,7 +47,7 @@ impl Limits {
     }
 }
 #[derive(Clone, Copy)]
-pub(crate) enum Kind {
+pub enum Kind {
     Anima,
     VideoInput,
     StudioVideoInput,
@@ -70,15 +70,15 @@ impl Kind {
             Self::StudioAudio => "huiyu_video_audio",
         }
     }
-    pub(crate) fn format(self, bytes: &[u8]) -> Option<(&'static str, &'static str)> {
+    pub fn format(self, bytes: &[u8]) -> Option<(&'static str, &'static str)> {
         match self {
             Self::MotionVideo => (crate::storage::detected_mime(bytes) == Some("video/mp4"))
                 .then_some(("video/mp4", "mp4")),
-            Self::DrivingAudio | Self::StudioAudio => crate::voice::is_pcm_wave(bytes).then_some(("audio/wav", "wav")),
+            Self::DrivingAudio | Self::StudioAudio => huiyu_media::wave::is_pcm_wave(bytes).then_some(("audio/wav", "wav")),
             _ => decode::sniff(bytes),
         }
     }
-    pub(super) fn maximum(self) -> usize {
+    pub fn maximum(self) -> usize {
         match self {
             Self::Anima => 16 * 1024 * 1024,
             _ => 20 * 1024 * 1024,
@@ -127,7 +127,7 @@ async fn name<B: AsRef<[u8]> + Send + Sync + 'static>(
     .await
     .map_err(|_| ApiError::new(503, "IMAGE_OWNER_UNAVAILABLE", "素材身份校验未完成"))?
 }
-pub(super) async fn owner_matches(
+pub async fn owner_matches(
     root: &Path,
     filename: &str,
     bytes: Arc<Vec<u8>>,
@@ -136,7 +136,7 @@ pub(super) async fn owner_matches(
 ) -> Result<bool> {
     owner_matches_for(root, filename, bytes, owner, Kind::Anima, cancel).await
 }
-pub(crate) async fn owner_matches_for(
+pub async fn owner_matches_for(
     root: &Path,
     filename: &str,
     bytes: Arc<Vec<u8>>,
@@ -193,7 +193,7 @@ async fn owner_salt(root: &Path, cancel: &CancellationToken) -> Result<Vec<u8>> 
     }
 }
 
-pub(super) async fn store(
+pub async fn store(
     root: PathBuf,
     image: Bytes,
     owner: String,
@@ -202,7 +202,7 @@ pub(super) async fn store(
 ) -> Result<String> {
     store_for(root, image, owner, limits, cancel, Kind::Anima).await
 }
-pub(crate) async fn store_for(
+pub async fn store_for(
     root: PathBuf,
     image: Bytes,
     owner: String,
@@ -213,7 +213,7 @@ pub(crate) async fn store_for(
     store_source_for(root, Source::Raw(image), owner, limits, cancel, kind).await
 }
 
-pub(crate) async fn store_media_for(
+pub async fn store_media_for(
     root: PathBuf,
     media: crate::storage::Media,
     owner: String,
@@ -346,7 +346,7 @@ async fn stored_matches(path: &Path, bytes: &[u8], cancel: &CancellationToken) -
     Ok(equal && offset == bytes.len())
 }
 
-pub(crate) async fn read_media(
+pub async fn read_media(
     media: crate::storage::Media,
     maximum: usize,
     cancel: &CancellationToken,

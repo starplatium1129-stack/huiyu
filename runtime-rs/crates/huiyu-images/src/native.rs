@@ -11,7 +11,7 @@ fn supported_sampling(input: &Value) -> bool {
         )
 }
 
-pub(super) fn normalize(raw: &Value, mut input: Value) -> Result<Value> {
+pub fn normalize(raw: &Value, mut input: Value) -> Result<Value> {
     if input["family"] == "manga-screen" {
         return manga::normalize(&input);
     }
@@ -131,7 +131,7 @@ pub(super) fn normalize(raw: &Value, mut input: Value) -> Result<Value> {
     composition::normalize_native(raw, &mut input)?;
     Ok(input)
 }
-pub(super) async fn plan(
+pub async fn plan(
     settings: &Settings,
     input: Value,
     originals: &[inputs::Original],
@@ -184,7 +184,7 @@ pub(super) async fn plan(
 type Snapshot = tokio::sync::Mutex<Option<(Instant, Settings, Value)>>;
 
 #[derive(Default)]
-pub(in crate::images) struct StatusCache {
+pub struct StatusCache {
     combined: Snapshot,
     anima: Snapshot,
     qwen: Snapshot,
@@ -205,7 +205,7 @@ impl StatusCache {
     }
 }
 
-pub(in crate::images) async fn status(
+pub async fn status(
     backend: &generation::Service,
     cache: &StatusCache,
     family: &str,

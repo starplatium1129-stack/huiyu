@@ -8,10 +8,10 @@ use std::{
 };
 use unicode_normalization::UnicodeNormalization;
 
-pub(super) const EMOTIONS: &[&str] = &["neutral", "gentle", "happy", "shy", "serious", "sad"];
+pub const EMOTIONS: &[&str] = &["neutral", "gentle", "happy", "shy", "serious", "sad"];
 static JAPANESE_REPLACEMENTS: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"绫地宁宁|綾地寧々|綾地寧寧|四季夏目|四季ナツメ|\.\.\.").unwrap());
-pub(super) struct Validated {
+pub struct Validated {
     pub admission: huiyu_core::runtime_ports::VoiceAdmission,
     pub settings: Arc<Settings>,
     pub pinned: bool,
@@ -29,7 +29,7 @@ fn numeric(value: Option<f64>, default: f64, min: f64, max: f64, round: bool) ->
     let value = value.filter(|v| v.is_finite()).unwrap_or(default);
     (if round { value.round() } else { value }).clamp(min, max)
 }
-pub(super) fn engine_changed() -> ApiError {
+pub fn engine_changed() -> ApiError {
     ApiError::new(
         409,
         "VOICE_ENGINE_CHANGED",
@@ -39,7 +39,7 @@ pub(super) fn engine_changed() -> ApiError {
 
 /// A queued chat sentence can outlive a settings change in another window.
 /// Check the same settings snapshot used by the provider, before dispatch.
-pub(super) fn check_engine(input: &Value, settings: &Settings) -> Result<bool> {
+pub fn check_engine(input: &Value, settings: &Settings) -> Result<bool> {
     if input
         .get("expectedEngineId")
         .is_some_and(|engine| engine.as_str() != Some(settings.engine.id()))
@@ -52,7 +52,7 @@ pub(super) fn check_engine(input: &Value, settings: &Settings) -> Result<bool> {
     Ok(input.get("expectedEngineId").is_some() || input.get("expectedVoiceRevision").is_some())
 }
 
-pub(super) fn validate(input: &Value, settings: &Arc<Settings>, admission: huiyu_core::runtime_ports::VoiceAdmission) -> Result<Validated> {
+pub fn validate(input: &Value, settings: &Arc<Settings>, admission: huiyu_core::runtime_ports::VoiceAdmission) -> Result<Validated> {
     let pinned = check_engine(input, settings)?;
     let voice = field(input, "voice", "");
     let language = field(input, "language", "ja").to_lowercase();
@@ -209,7 +209,7 @@ pub(super) fn validate(input: &Value, settings: &Arc<Settings>, admission: huiyu
     })
 }
 
-pub(super) fn normalize(raw: &str, language: &str) -> String {
+pub fn normalize(raw: &str, language: &str) -> String {
     let mut text = String::new();
     let mut space = false;
     // U+30FB is a silent emphasis separator that the Windows Japanese tokenizer
@@ -287,7 +287,7 @@ pub(super) fn normalize(raw: &str, language: &str) -> String {
     text
 }
 
-pub(super) fn pcm_wave_header(rate: u32) -> Vec<u8> {
+pub fn pcm_wave_header(rate: u32) -> Vec<u8> {
     let mut wave = Vec::with_capacity(44);
     wave.extend_from_slice(b"RIFF");
     wave.extend_from_slice(&36u32.to_le_bytes());

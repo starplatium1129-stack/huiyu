@@ -8,7 +8,7 @@ use crate::{
     processes::{OwnedProcess, Processes},
 };
 use huiyu_core::runtime_ports::VoiceCoexistKind;
-use axum::body::Bytes;
+use bytes::Bytes;
 use serde_json::{Value, json};
 use std::{
     path::PathBuf,
@@ -91,11 +91,11 @@ impl From<&Settings> for NativePaths {
     }
 }
 
-pub(crate) fn gsv_native_disabled() -> bool {
+pub fn gsv_native_disabled() -> bool {
     std::env::var("AICS_GSV_NATIVE").as_deref() == Ok("0")
 }
 
-pub(crate) fn resolve_ort_dll(ai_root: &std::path::Path) -> Option<PathBuf> {
+pub fn resolve_ort_dll(ai_root: &std::path::Path) -> Option<PathBuf> {
     let models_root = ai_root.join("inference/models");
     if !huiyu_inference::onnx_runtime::is_installed(&models_root) {
         return None;
@@ -104,14 +104,14 @@ pub(crate) fn resolve_ort_dll(ai_root: &std::path::Path) -> Option<PathBuf> {
     dll.is_file().then_some(dll)
 }
 
-pub(crate) fn gsv_base_models_present(ai_root: &std::path::Path) -> bool {
+pub fn gsv_base_models_present(ai_root: &std::path::Path) -> bool {
     let base = ai_root.join("Voice/models/pretrained/gsv-native");
     ["base.manifest.json", "cnhubert.onnx", "sv_eres2net.onnx"]
         .iter()
         .all(|name| base.join(name).is_file())
 }
 
-pub(crate) fn resolve_voice_onnx_dir(sovits_path: &str, gpt_path: &str) -> Option<PathBuf> {
+pub fn resolve_voice_onnx_dir(sovits_path: &str, gpt_path: &str) -> Option<PathBuf> {
     // The synthesis payload needs both paths even when they refer to the
     // same ONNX directory. Do not advertise a half-configured voice as ready.
     if sovits_path.trim().is_empty() || gpt_path.trim().is_empty() {
@@ -176,11 +176,11 @@ fn resolve_gsv_runner(
     None
 }
 
-pub(crate) fn discover_gsv_native_binary(app_root: &std::path::Path, ai_root: &std::path::Path) -> Option<PathBuf> {
+pub fn discover_gsv_native_binary(app_root: &std::path::Path, ai_root: &std::path::Path) -> Option<PathBuf> {
     resolve_gsv_runner(app_root, ai_root, &CancellationToken::new()).map(|(exe, _)| exe)
 }
 
-pub(super) struct NativePcmStream {
+pub struct NativePcmStream {
     pub sample_rate: u32,
     pub first_chunk: Bytes,
     pub rest: tokio::sync::mpsc::Receiver<std::io::Result<Bytes>>,
@@ -188,7 +188,7 @@ pub(super) struct NativePcmStream {
     pub cancel: CancellationToken,
 }
 
-pub(super) struct Native {
+pub struct Native {
     paths: RwLock<NativePaths>,
     worker: Arc<tokio::sync::Mutex<Option<Worker>>>,
     processes: Arc<Processes>,
@@ -444,7 +444,7 @@ impl Native {
                         _ = owner.cancel.cancelled() => return,
                         _ = tokio::time::sleep(Duration::from_secs(60)) => {}
                     }
-                    if minute >= 5 && !crate::control::voice_memory_headroom() {
+                    if minute >= 5 && !huiyu_core::host_memory::voice_memory_headroom() {
                         break;
                     }
                 }
@@ -460,7 +460,7 @@ impl Native {
                     _ = owner.cancel.cancelled() => return,
                     _ = tokio::time::sleep(Duration::from_secs(60)) => {}
                 }
-                if minute >= 10 && !crate::control::voice_memory_headroom() {
+                if minute >= 10 && !huiyu_core::host_memory::voice_memory_headroom() {
                     break;
                 }
             }

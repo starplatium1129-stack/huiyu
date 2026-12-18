@@ -1562,6 +1562,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "huiyu-control"
+version = "0.1.0"
+dependencies = [
+ "huiyu-catalog",
+ "huiyu-core",
+ "regex",
+ "rusqlite",
+ "serde_json",
+ "tokio-util",
+ "uuid",
+]
+
+[[package]]
 name = "huiyu-core"
 version = "0.1.0"
 dependencies = [
@@ -1591,6 +1604,27 @@ dependencies = [
  "uuid",
  "windows-sys 0.61.2",
  "zip",
+]
+
+[[package]]
+name = "huiyu-images"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "hex",
+ "hmac",
+ "huiyu-catalog",
+ "huiyu-core",
+ "huiyu-inference",
+ "huiyu-media",
+ "huiyu-storage",
+ "regex",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "uuid",
 ]
 
 [[package]]
@@ -1702,11 +1736,14 @@ dependencies = [
  "huiyu-channels",
  "huiyu-chat",
  "huiyu-cli",
+ "huiyu-control",
  "huiyu-core",
+ "huiyu-images",
  "huiyu-inference",
  "huiyu-media",
  "huiyu-resources",
  "huiyu-storage",
+ "huiyu-voice",
  "image",
  "libc",
  "lru",
@@ -1758,6 +1795,24 @@ dependencies = [
  "tempfile",
  "tokio",
  "tokio-util",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "huiyu-voice"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "huiyu-core",
+ "huiyu-inference",
+ "regex",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "unicode-normalization",
  "url",
  "uuid",
 ]

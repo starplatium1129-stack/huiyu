@@ -3,14 +3,14 @@ use super::*;
 use generation::native::{Settings, resources};
 use std::path::Path;
 
-pub(super) const SKETCH_FILE: &str = "anima-lllite-any-test-like-v2.safetensors";
-pub(super) const SKETCH_SHA256: &str =
+pub const SKETCH_FILE: &str = "anima-lllite-any-test-like-v2.safetensors";
+pub const SKETCH_SHA256: &str =
     "8863424f04a2445815a827b22cbda557a085d2752e05fab54a2b303821a9e3b2";
 const SKETCH_BYTES: u64 = 16_403_008;
 const SKETCH_SOURCE: &str =
     "https://huggingface.co/kohya-ss/Anima-LLLite/tree/36ba7f2f498a1ca63cc77fc7a1298652f72d4524";
 
-pub(super) fn requested(input: &Value) -> bool {
+pub fn requested(input: &Value) -> bool {
     input.get("sketchControl").is_some_and(|v| !v.is_null())
         || input
             .get("regions")
@@ -27,7 +27,7 @@ fn fields(value: &Value, allowed: &[&str]) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn copy_input(raw: &Value, input: &mut Value) -> Result<()> {
+pub fn copy_input(raw: &Value, input: &mut Value) -> Result<()> {
     if !requested(raw) {
         return Ok(());
     }
@@ -102,7 +102,7 @@ pub(super) fn copy_input(raw: &Value, input: &mut Value) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn normalize_native(raw: &Value, input: &mut Value) -> Result<()> {
+pub fn normalize_native(raw: &Value, input: &mut Value) -> Result<()> {
     copy_input(raw, input)?;
     if !requested(input) {
         return Ok(());
@@ -132,7 +132,7 @@ fn layers(model_dir: &Path) -> Option<u64> {
     serde_json::from_slice::<Value>(&data).ok()?["num_layers"].as_u64()
 }
 
-pub(super) fn sketch_path(settings: &Settings) -> Option<PathBuf> {
+pub fn sketch_path(settings: &Settings) -> Option<PathBuf> {
     let path = resources::file(
         &settings.models_root,
         &format!("controlnet/{SKETCH_FILE}"),
@@ -144,7 +144,7 @@ pub(super) fn sketch_path(settings: &Settings) -> Option<PathBuf> {
         .map(|_| path)
 }
 
-pub(super) fn status(settings: &Settings, model_dir: Option<&Path>, available: bool) -> Value {
+pub fn status(settings: &Settings, model_dir: Option<&Path>, available: bool) -> Value {
     let reason = if !available {
         Some("当前 Anima 模型或运行库尚未就绪")
     } else if settings.acceleration != "native" {

@@ -11,7 +11,7 @@ use std::sync::Arc;
 use tokio::time::Instant as Deadline;
 use tokio_util::sync::CancellationToken;
 
-pub(super) struct VoxCpm {
+pub struct VoxCpm {
     native: Arc<VoxCpmNative>,
 }
 

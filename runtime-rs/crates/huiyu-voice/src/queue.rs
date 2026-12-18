@@ -8,23 +8,23 @@ use tokio::sync::{OwnedSemaphorePermit, Semaphore};
 use tokio::time::Instant as Deadline;
 use tokio_util::sync::CancellationToken;
 
-pub(super) struct Queue {
+pub struct Queue {
     name: &'static str,
     serial: Arc<Semaphore>,
     cloud: Arc<Semaphore>,
     slots: Arc<Semaphore>,
     active_speculative: Arc<SyncMutex<Option<CancellationToken>>>,
 }
-pub(super) struct Reservation {
+pub struct Reservation {
     _slot: OwnedSemaphorePermit,
     entered: Instant,
 }
-pub(super) struct Permit {
+pub struct Permit {
     _reservation: Reservation,
     pub serial: Arc<OwnedSemaphorePermit>,
     pub wait_ms: u128,
 }
-pub(super) struct SpeculativePermit {
+pub struct SpeculativePermit {
     pub permit: Permit,
     active: Arc<SyncMutex<Option<CancellationToken>>>,
     token: CancellationToken,
@@ -177,10 +177,10 @@ impl Queue {
             })
     }
 }
-pub(super) fn cancelled() -> ApiError {
+pub fn cancelled() -> ApiError {
     ApiError::new(503, "ABORTED", "语音服务已关闭")
 }
-pub(super) fn remaining(
+pub fn remaining(
     deadline: Deadline,
     limit: Duration,
     timeout: fn() -> ApiError,
@@ -191,6 +191,6 @@ pub(super) fn remaining(
         .map(|duration| duration.min(limit))
         .ok_or_else(timeout)
 }
-pub(super) fn speech_timeout() -> ApiError {
+pub fn speech_timeout() -> ApiError {
     ApiError::new(504, "TTS_TIMEOUT", "语音请求超时")
 }

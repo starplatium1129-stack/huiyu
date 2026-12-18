@@ -12,7 +12,7 @@ use crate::{
     processes::{OwnedProcess, Processes},
 };
 use huiyu_core::runtime_ports::VoiceCoexistKind;
-use axum::body::Bytes;
+use bytes::Bytes;
 use serde_json::{Value, json};
 use std::{
     env,
@@ -115,7 +115,7 @@ fn resolve_managed_runner(
     Some(local)
 }
 
-pub(crate) fn discover_native_binary(app_root: &Path, ai_root: &Path) -> Option<PathBuf> {
+pub fn discover_native_binary(app_root: &Path, ai_root: &Path) -> Option<PathBuf> {
     if disabled_by_env() {
         return None;
     }
@@ -157,20 +157,20 @@ fn missing_model_files(model_dir: &Path, preference: &str) -> Vec<&'static str> 
     missing
 }
 
-pub(crate) fn native_missing_model_files(model_dir: &Path) -> Vec<&'static str> {
+pub fn native_missing_model_files(model_dir: &Path) -> Vec<&'static str> {
     missing_model_files(model_dir, &env::var("AICS_VOXCPM_QUANT").unwrap_or_default())
 }
 
-pub(crate) fn native_model_files_present(model_dir: &Path) -> bool {
+pub fn native_model_files_present(model_dir: &Path) -> bool {
     native_missing_model_files(model_dir).is_empty()
 }
 
-pub(crate) fn native_quant_files_present(model_dir: &Path) -> bool {
+pub fn native_quant_files_present(model_dir: &Path) -> bool {
     env::var_os("AICS_VOXCPM_QUANT").as_deref() != Some(OsStr::new("bf16"))
         && QUANT_FILES.iter().all(|name| model_dir.join(name).is_file())
 }
 
-pub(crate) fn lora_files_present(raw: &str) -> (bool, bool) {
+pub fn lora_files_present(raw: &str) -> (bool, bool) {
     let path = Path::new(raw.trim());
     if raw.trim().is_empty() {
         return (false, false);
@@ -179,7 +179,7 @@ pub(crate) fn lora_files_present(raw: &str) -> (bool, bool) {
     (weights.is_file(), weights.with_file_name("lora_config.json").is_file())
 }
 
-pub(super) struct VoxCpmNative {
+pub struct VoxCpmNative {
     paths: RwLock<NativeVoxPaths>,
     worker: Arc<tokio::sync::Mutex<Option<Worker>>>,
     processes: Arc<Processes>,
@@ -364,7 +364,7 @@ impl VoxCpmNative {
                     _ = owner.cancel.cancelled() => return,
                     _ = tokio::time::sleep(Duration::from_secs(60)) => {}
                 }
-                if minute >= 5 && !crate::control::voice_memory_headroom() {
+                if minute >= 5 && !huiyu_core::host_memory::voice_memory_headroom() {
                     break;
                 }
             }
