@@ -362,13 +362,12 @@ pub(super) fn command(
         ("POST", ["backups", id, "restore"]) => {
             json!({"kind": "restoreBackup", "operationId": operation()?, "backupId": route_op(id)?})
         }
-        ("GET", ["profile", "legacy"]) => {
-            if query.get("scope").is_some_and(|scope| scope == "preferences-v1") {
-                json!({"kind": "profile.readLegacy", "scope": "preferences-v1"})
-            } else {
-                json!({"kind": "profile.readLegacy"})
+        ("GET", ["profile", "legacy"]) => match query.get("scope").map(String::as_str) {
+            Some(scope @ ("preferences-v1" | "webview-v1")) => {
+                json!({"kind": "profile.readLegacy", "scope": scope})
             }
-        }
+            _ => json!({"kind": "profile.readLegacy"}),
+        },
         ("POST", ["profile", "legacy"]) => {
             let mut command = json!({"kind":"profile.importLegacy", "operationId":operation()?,
                 "key":text(&input["key"])?});

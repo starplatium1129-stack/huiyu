@@ -51,10 +51,17 @@ fn unavailable(c: &Context, key: &str, chat_reset: bool) -> Result<bool> {
     )?)
 }
 
-pub(super) fn missing(c: &Context, extended: bool) -> Result<Value> {
+pub(super) fn missing(c: &Context, scope: Option<&str>) -> Result<Value> {
+    let extended = scope == Some("preferences-v1");
     let chat_reset = !reset(c)?.is_empty();
     let mut keys = Vec::new();
     for &key in KEYS.iter().chain(if extended { PREFERENCES } else { &[] }) {
+        // An unversioned HTTP WebView rejects the entire list on seeing this
+        // later key. Keep its eight-key projection separate from the internal
+        // nine-key RPC and the versioned fifteen-key projection.
+        if scope == Some("webview-v1") && key == "aics_chat_room_bg_v1" {
+            continue;
+        }
         if !unavailable(c, key, chat_reset)? {
             keys.push(key);
         }

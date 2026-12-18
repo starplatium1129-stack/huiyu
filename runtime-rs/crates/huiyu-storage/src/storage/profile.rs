@@ -338,7 +338,7 @@ fn snapshot(
 pub(super) fn read_command(c: &Context, command: &Value) -> Result<Value> {
     let kind = string(command, "kind")?;
     if kind == "profile.readLegacy" {
-        return legacy::missing(c, command["scope"] == "preferences-v1");
+        return legacy::missing(c, command["scope"].as_str());
     }
     if kind == "profile.readChatArchive" {
         let known = command
