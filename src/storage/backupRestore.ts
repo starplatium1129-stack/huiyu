@@ -1,7 +1,7 @@
 import {
   CHAT_DRAFT_PREFIX, CHAT_MEMORY_KEY, CHAT_VOLUME_KEY, CHAT_PREFERENCES_KEY, isLiveLocalKey,
   CHAT_ARCHIVE_CHANGED_KEY, ARTWORK_HISTORY_KV_KEY, ARTWORK_PROJECTS_KV_KEY,
-  collectLiveLocalSettings, assertChatVersion,
+  collectLiveLocalSettings, isDrawingProfileKey, assertChatVersion,
 } from '../utils/storageKeys'
 import { chatPreferencesFromState, parseChatPreferences, cloneChatMessages } from '../utils/chatStorageSchema'
 import {
@@ -101,21 +101,22 @@ function remap(value: unknown, aliases: Map<string, string>, field = ''): unknow
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, remap(item, aliases, key)]))
   return value
 }
-function writeSettings(settings: Record<string, string>, replace: boolean, check: () => void) {
+function writeSettings(settings: Record<string, string>, replace: boolean, canClear: (key: string) => boolean, check: () => void) {
   check()
   if (replace) {
     const keys = Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index)).filter((key): key is string => Boolean(key && isLiveLocalKey(key)))
-    for (const key of keys) if (!(key in settings)) { check(); localStorage.removeItem(key) }
+    for (const key of keys) if (!(key in settings) && canClear(key)) { check(); localStorage.removeItem(key) }
   }
   for (const [key, value] of Object.entries(settings)) { check(); localStorage.setItem(key, value) }
 }
 
-function rollbackSettings(previous: Record<string, string>, published: Record<string, string>, replace: boolean, check: () => void) {
+function rollbackSettings(previous: Record<string, string>, published: Record<string, string>, replace: boolean, canClear: (key: string) => boolean, check: () => void) {
   const keys = replace
     ? new Set([...Object.keys(previous), ...Object.keys(published)])
     : new Set(Object.keys(published))
   for (const key of keys) {
     check()
+    if (!(key in published) && !canClear(key)) continue
     const expected = key in published ? published[key] : null
     if (localStorage.getItem(key) !== expected) continue
     if (key in previous) localStorage.setItem(key, previous[key])
@@ -134,6 +135,7 @@ export async function restoreBackupData(imported: BackupFile, replace: boolean, 
 }
 
 async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owner: { check(): void; signal: AbortSignal }): Promise<void> {
+  const canClear = (key: string) => imported.data.drawingPreferences === true || !isDrawingProfileKey(key)
   const check = owner.check
   check()
   const stagedIds: string[] = []
@@ -216,7 +218,7 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
     }
     publishedSettings = { ...nextSettings }
     settingsTouched = true
-    writeSettings(nextSettings, replace, check)
+    writeSettings(nextSettings, replace, canClear, check)
     pendingEntries = [
       { key: ARTWORK_HISTORY_KV_KEY, value: replace ? importedHistory : mergeBackupRecords(history || [], importedHistory) },
       { key: ARTWORK_PROJECTS_KV_KEY, value: replace ? importedProjects : mergeBackupRecords(projects || [], importedProjects) },
@@ -252,7 +254,7 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
     }
     const cleanupErrors: string[] = []
     if (settingsTouched) {
-      try { rollbackSettings(rollbackBaseline, publishedSettings, replace, check) } catch { cleanupErrors.push('设置回滚失败') }
+      try { rollbackSettings(rollbackBaseline, publishedSettings, replace, canClear, check) } catch { cleanupErrors.push('设置回滚失败') }
     }
     checkRecovery()
     try { check(); await imgDeleteMany(stagedIds) } catch { cleanupErrors.push('临时图片清理失败') }

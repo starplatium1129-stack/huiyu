@@ -1,11 +1,14 @@
 import {
   CHAT_HISTORY_STORAGE_VERSION, CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_RP_SETTINGS_KEY,
-  CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, assertChatVersion,
+  CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, CHAT_ROOM_BG_KEY, CHAT_STRATA_PROFILE_KEY, NATIVE_RUNNER_MODE_KEY,
+  DRAWING_PROFILE_KEYS, DRAWING_ATMOSPHERE_BOOSTS_KEY, DRAWING_STYLE_ERA_KEY, STARTER_MODEL_KEY, INTERROGATE_ASSIST_KEY, assertChatVersion,
 } from '../../utils/storageKeys.ts'
 
 const HISTORY = 'aics_chat_v1', THEME = 'aics_theme'
-const KEYS = [HISTORY, CHAT_STORY_SUMMARY_KEY, CHAT_LOREBOOKS_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY,
-  CHAT_PREFERENCES_KEY, THEME, 'atelier-desktop-appearance-v1'] as const
+const BASE_KEYS = [HISTORY, CHAT_STORY_SUMMARY_KEY, CHAT_LOREBOOKS_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY,
+  CHAT_PREFERENCES_KEY, CHAT_ROOM_BG_KEY, THEME, 'atelier-desktop-appearance-v1'] as const
+const PREFERENCE_KEYS = [CHAT_STRATA_PROFILE_KEY, NATIVE_RUNNER_MODE_KEY, ...DRAWING_PROFILE_KEYS] as const
+const KEYS = [...BASE_KEYS, ...PREFERENCE_KEYS] as const
 type LegacyKey = typeof KEYS[number]
 const secretName = /^(?:apikey|authorization|password|secret|accesstoken|refreshtoken|token|cookie)$/i
 const object = (value: unknown): value is Record<string, unknown> =>
@@ -16,7 +19,23 @@ function stripCredentials(_key: string, value: unknown): unknown {
 }
 
 function serialize(key: LegacyKey, raw: string): string {
-  if (key === THEME) return raw
+  // These records are selection IDs, never arbitrary text or credentials.
+  let valid: boolean | undefined
+  switch (key) {
+    case THEME: valid = ['light', 'dark', 'system'].includes(raw); break
+    case NATIVE_RUNNER_MODE_KEY: valid = raw === 'sdcpp' || raw === 'python'; break
+    case INTERROGATE_ASSIST_KEY: valid = raw === '1' || raw === '0'; break
+    case CHAT_STRATA_PROFILE_KEY: valid = /^[a-z][a-z0-9_-]{0,63}$/.test(raw); break
+    case STARTER_MODEL_KEY: valid = /^anima-[a-z0-9][a-z0-9._-]{0,95}$/.test(raw); break
+    case DRAWING_STYLE_ERA_KEY: valid = ['modern', '2010s', '2000s', '1990s'].includes(raw); break
+    case DRAWING_ATMOSPHERE_BOOSTS_KEY: {
+      const ids: unknown = JSON.parse(raw)
+      valid = Array.isArray(ids) && ids.length <= 2 && ids.every(id => id === 'blurred_bg' || id === 'photo_bg')
+      break
+    }
+  }
+  if (valid === false) throw new Error('旧选项格式无效')
+  if (valid) return raw
   const value: unknown = JSON.parse(raw)
   if (!object(value)) throw new Error('旧资料格式无效')
   if (key === HISTORY) {
@@ -54,11 +73,16 @@ export async function bootstrapLegacyProfile(
   check()
   const present = KEYS.map(key => [key, source.getItem(key)] as const).filter(pair => pair[1] !== null)
   if (!present.length) return []
-  const missing = await request<unknown>({ kind: 'profile.readLegacy' })
+  const reply = await request<unknown>({ kind: 'profile.readLegacy', scope: 'preferences-v1' })
   check()
-  if (!Array.isArray(missing) || missing.some(key => !KEYS.includes(key as LegacyKey))) throw new Error('旧资料迁移回执无效')
+  // An older sidecar returns its original key array. A newer sidecar can add
+  // fields; intersect with our own allowlist, never copy a server-supplied key.
+  const extended = object(reply) && reply.version === 2
+  const missing = extended ? reply.missing : reply
+  if (!Array.isArray(missing) || missing.some(key => typeof key !== 'string')) throw new Error('旧资料迁移回执无效')
   const failed: LegacyKey[] = []
   for (const [key, raw] of present) {
+    if (!extended && (PREFERENCE_KEYS as readonly string[]).includes(key)) { failed.push(key); continue }
     if (!missing.includes(key) || raw === null) continue
     check()
     try {

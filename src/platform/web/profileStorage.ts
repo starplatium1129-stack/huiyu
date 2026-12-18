@@ -2,7 +2,7 @@ import type { ProfileDomain, ProfilePort, ProfileRecord, ProfileSnapshot } from 
 import { createProfileWriteReceipt, type ProfileWriteReceipt } from './profileWriteReceipt.ts'
 export type { ProfileWriteReceipt } from './profileWriteReceipt.ts'
 import { createProfileQueryCache, isDefinitiveProfileWriteRejection, sameProfileRevision } from '../desktop/profileQueryCache.ts'
-import { CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_ROOM_BG_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, FEATURED_ARTISTS_KEY, STAGE_FRAMING_KEY, assertChatVersion } from '../../utils/storageKeys.ts'
+import { CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_ROOM_BG_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, DRAWING_ATMOSPHERE_BOOSTS_KEY, FEATURED_ARTISTS_KEY, STAGE_FRAMING_KEY, assertChatVersion } from '../../utils/storageKeys.ts'
 import { classifyMigrationKey } from './migrationClassification.ts'
 const profileDomainForKey = (key: string): ProfileDomain | null => {
   const domain = classifyMigrationKey('local', key)
@@ -146,7 +146,7 @@ function queueWrite(domain: ProfileDomain, key: string, value: unknown, session:
   const previous = values.get(identity)
   const queuedPredecessor = previous && optimisticRecords.has(previous)
   const mergedSetting = domain === 'settings' && (key === 'aics_scene_favorites' || key === 'aics_hidden_scenes'
-    || key === FEATURED_ARTISTS_KEY || key === CHAT_PREFERENCES_KEY
+    || key === FEATURED_ARTISTS_KEY || key === DRAWING_ATMOSPHERE_BOOSTS_KEY || key === CHAT_PREFERENCES_KEY
     || key === CHAT_STORY_SUMMARY_KEY || key === CHAT_LOREBOOKS_KEY || key === CHAT_RP_SETTINGS_KEY
     || key === CHAT_SCENE_STATE_KEY || key === CHAT_ROOM_BG_KEY || key === STAGE_FRAMING_KEY || key === 'atelier-desktop-appearance-v1')
   const optimistic = { key, value, revision: previous?.revision ?? 0 }
@@ -276,7 +276,8 @@ export async function activateProfileStorage(next: ProfilePort, id: string): Pro
   connectionBlocked = false
   revisions.clear()
   for (const [key, record] of values) revisions.set(key, record.revision)
-  query.notify(values.keys())
+  // An absent key must also retire a projection from a previous browser or workspace.
+  query.notifySubscribers()
 }
 export function refreshProfileStorage(domains: readonly ProfileDomain[] = ['settings', 'chat', 'draft']): Promise<void> {
   const current = refreshTail.catch(() => {}).then(() => readProfileStorage(domains))
@@ -363,6 +364,16 @@ export async function ensureProfileChatHistory(): Promise<void> {
   historyFlight = loading
   return loading
 }
+// Native storage events reach other web tabs, never the document that made the
+// change. Notify its subscribed projections too (including backup restore/undo).
+function writeBrowserProfile(key: string, value: string | null, session: boolean) {
+  assertProfileWritable()
+  const storage = session ? globalThis.sessionStorage : globalThis.localStorage
+  if (value === null) storage.removeItem(key)
+  else storage.setItem(key, value)
+  query.notify([cacheKey(key, session)])
+}
+
 function createStorage(session: boolean): Storage {
   const native = () => session ? globalThis.sessionStorage : globalThis.localStorage
   const currentKeys = () => [...new Set([...Array.from({ length: native().length }, (_, index) => native().key(index)!).filter(key => key && !profileDomainForKey(key)),
@@ -377,15 +388,15 @@ function createStorage(session: boolean): Storage {
     },
     setItem(key, value) {
       const domain = profileDomainForKey(key)
-      if (!port || !domain) { assertProfileWritable(); native().setItem(key, value); return }
+      if (!port || !domain) { writeBrowserProfile(key, String(value), session); return }
       queueWrite(domain, key, String(value), session)
     },
     removeItem(key) {
       const domain = profileDomainForKey(key)
-      if (!port || !domain) { assertProfileWritable(); native().removeItem(key); return }
+      if (!port || !domain) { writeBrowserProfile(key, null, session); return }
       queueWrite(domain, key, null, session)
     },
-    clear() { assertProfileWritable(); if (port) throw new Error('请使用对应资料领域的清除功能。'); native().clear() },
+    clear() { assertProfileWritable(); if (port) throw new Error('请使用对应资料领域的清除功能。'); native().clear(); query.notifySubscribers() },
   }
 }
 export const profileLocalStorage = createStorage(false)
@@ -421,10 +432,7 @@ export function readProfileJson(key: string): unknown {
 function writeProfileValue(key: string, value: string | null, session = false): ProfileWriteReceipt {
   const domain = profileDomainForKey(key)
   if (port && domain) return queueWrite(domain, key, value, session)
-  assertProfileWritable()
-  const storage = session ? globalThis.sessionStorage : globalThis.localStorage
-  if (value === null) storage.removeItem(key)
-  else storage.setItem(key, value)
+  writeBrowserProfile(key, value, session)
   const delivery = createProfileWriteReceipt(key, () => {})
   delivery.confirmed()
   return delivery.receipt

@@ -1,4 +1,5 @@
-import { ref } from 'vue'
+import { computed } from 'vue'
+import { profileSelection } from './profileSelection'
 import { NATIVE_RUNNER_MODE_KEY } from '@/utils/storageKeys'
 
 export type NativeRunnerMode = 'sdcpp' | 'python'
@@ -11,29 +12,15 @@ function isDualRunnerModelId(id: string | null | undefined): boolean {
   return typeof id === 'string' && (id.startsWith('anima-') || id.startsWith('moss-'))
 }
 
-function readStoredRunnerMode(): NativeRunnerMode | null {
-  try {
-    const value = localStorage.getItem(NATIVE_RUNNER_MODE_KEY)
-    return value === 'sdcpp' || value === 'python' ? value : null
-  } catch {
-    return null
-  }
-}
+const selection = profileSelection<NativeRunnerMode | null>(NATIVE_RUNNER_MODE_KEY, raw => raw === 'sdcpp' || raw === 'python' ? raw : null)
+export const nativeRunnerMode = computed<NativeRunnerMode>(() => selection.value.value ?? 'sdcpp')
 
-const initialStored = readStoredRunnerMode()
-export const nativeRunnerMode = ref<NativeRunnerMode>(initialStored ?? 'sdcpp')
-let explicitRunnerMode = initialStored !== null
-
-export function setNativeRunnerMode(mode: NativeRunnerMode) {
-  nativeRunnerMode.value = mode
-  explicitRunnerMode = true
-  try { localStorage.setItem(NATIVE_RUNNER_MODE_KEY, mode) } catch { /* ignore storage restrictions */ }
-}
+export function setNativeRunnerMode(mode: NativeRunnerMode) { selection.select(mode) }
 
 export function syncNativeRunnerModeFromModel(modelId: string | null | undefined, force = false) {
   if (!isDualRunnerModelId(modelId)) return
   const inferred: NativeRunnerMode = isSdCppModelId(modelId) ? 'sdcpp' : 'python'
-  if (force || !explicitRunnerMode) setNativeRunnerMode(inferred)
+  if (force || selection.value.value === null) setNativeRunnerMode(inferred)
 }
 
 export function stripSdCppLabelSuffix(label: string): string {

@@ -5,7 +5,7 @@ import {
 import { normalizeChatStorage } from '../../utils/chatStorageCore'
 import { createChatNormalizeOptions } from '../../composables/chat/chatStorageState'
 import { STORAGE_VERSION } from '../../config/characters'
-import { assertChatVersion, CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_RP_SETTINGS_KEY, CHAT_STORY_SUMMARY_KEY, FEATURED_ARTISTS_KEY, STAGE_FRAMING_KEY } from '../../utils/storageKeys.ts'
+import { assertChatVersion, CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_RP_SETTINGS_KEY, CHAT_STORY_SUMMARY_KEY, FEATURED_ARTISTS_KEY, DRAWING_ATMOSPHERE_BOOSTS_KEY, STAGE_FRAMING_KEY } from '../../utils/storageKeys.ts'
 
 type RecordBody = Record<string, unknown>
 const object = (value: unknown): RecordBody => value && typeof value === 'object' && !Array.isArray(value) ? value as RecordBody : {}
@@ -42,7 +42,7 @@ export function mergeProfileSettingConflict(key: string, baseValue: unknown, loc
     const local = typeof localValue === 'string' ? JSON.parse(localValue) : localValue
     const remote = typeof remoteValue === 'string' ? JSON.parse(remoteValue) : remoteValue
     // These settings are unordered ID sets, unlike recent/history arrays.
-    if (key === 'aics_scene_favorites' || key === 'aics_hidden_scenes' || key === FEATURED_ARTISTS_KEY) {
+    if (key === 'aics_scene_favorites' || key === 'aics_hidden_scenes' || key === FEATURED_ARTISTS_KEY || key === DRAWING_ATMOSPHERE_BOOSTS_KEY) {
       const ids = (value: unknown): value is string[] => Array.isArray(value) && value.every(id => typeof id === 'string')
       if (ids(local) && (base === null || ids(base)) && (remote === null || ids(remote))) {
         const before = new Set<string>(base ?? []), own = new Set(local), merged = new Set<string>(remote ?? [])

@@ -54,7 +54,7 @@ export function createProfileQueryCache() {
       if (!group.size) listeners.delete(key)
     }
   }
-  return { records, confirmed, setConfirmed, rollback, text, json, notify, subscribe }
+  return { records, confirmed, setConfirmed, rollback, text, json, notify, notifySubscribers: () => notify(listeners.keys()), subscribe }
 }
 
 export function sameProfileRevision(previous: ProfileRecord | undefined, next: ProfileRecord | undefined) {

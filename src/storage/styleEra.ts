@@ -1,51 +1,27 @@
-import { ref } from 'vue'
+import { profileSelection } from './profileSelection'
 import { ATMOSPHERE_BOOSTS, STYLE_ERAS, type AtmosphereBoostDef, type StyleEraDef } from '@/config/promptConstants'
 import { DRAWING_ATMOSPHERE_BOOSTS_KEY, DRAWING_STYLE_ERA_KEY } from '@/utils/storageKeys'
 
 const validEraIds = new Set(STYLE_ERAS.map(item => item.id))
 const validBoostIds = new Set<string>(ATMOSPHERE_BOOSTS.map(item => item.id))
 
-function readStoredStyleEra(): string {
+const era = profileSelection(DRAWING_STYLE_ERA_KEY, raw => raw && validEraIds.has(raw) ? raw : '')
+const atmosphere = profileSelection<AtmosphereBoostDef['id'][]>(DRAWING_ATMOSPHERE_BOOSTS_KEY, raw => {
+  if (!raw) return []
   try {
-    const value = localStorage.getItem(DRAWING_STYLE_ERA_KEY)
-    return value && validEraIds.has(value) ? value : ''
-  } catch {
-    return ''
-  }
-}
+    const ids: unknown = JSON.parse(raw)
+    return Array.isArray(ids) ? ids.filter((id): id is AtmosphereBoostDef['id'] => typeof id === 'string' && validBoostIds.has(id)) : []
+  } catch { return [] }
+})
+export const drawingStyleEra = era.value, drawingAtmosphereBoosts = atmosphere.value
 
-function readStoredAtmosphereBoosts(): AtmosphereBoostDef['id'][] {
-  try {
-    const raw = localStorage.getItem(DRAWING_ATMOSPHERE_BOOSTS_KEY)
-    if (!raw) return []
-    const parsed: unknown = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return []
-    return parsed.filter((item): item is AtmosphereBoostDef['id'] => typeof item === 'string' && validBoostIds.has(item))
-  } catch {
-    return []
-  }
-}
-
-export const drawingStyleEra = ref<string>(readStoredStyleEra())
-export const drawingAtmosphereBoosts = ref<AtmosphereBoostDef['id'][]>(readStoredAtmosphereBoosts())
-
-export function setDrawingStyleEra(id: string) {
-  const next = validEraIds.has(id) ? id : ''
-  drawingStyleEra.value = next
-  try {
-    if (next) localStorage.setItem(DRAWING_STYLE_ERA_KEY, next)
-    else localStorage.removeItem(DRAWING_STYLE_ERA_KEY)
-  } catch { /* ignore storage restrictions */ }
-}
+export function setDrawingStyleEra(id: string) { era.select(id && validEraIds.has(id) ? id : null) }
 
 export function toggleAtmosphereBoost(id: AtmosphereBoostDef['id']) {
+  if (!validBoostIds.has(id)) return
   const current = drawingAtmosphereBoosts.value
-  const next = current.includes(id) ? current.filter(item => item !== id) : [...current, id]
-  drawingAtmosphereBoosts.value = next
-  try {
-    if (next.length) localStorage.setItem(DRAWING_ATMOSPHERE_BOOSTS_KEY, JSON.stringify(next))
-    else localStorage.removeItem(DRAWING_ATMOSPHERE_BOOSTS_KEY)
-  } catch { /* ignore storage restrictions */ }
+  // An empty set still carries the delta against the old selection during a cross-window rebase.
+  atmosphere.select(JSON.stringify(current.includes(id) ? current.filter(item => item !== id) : [...current, id]))
 }
 
 export function findStyleEra(id = drawingStyleEra.value): StyleEraDef {
