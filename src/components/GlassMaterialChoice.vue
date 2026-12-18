@@ -1,11 +1,11 @@
 <template>
   <fieldset class="glass-choice tw:min-w-0 tw:m-0 tw:p-0">
-    <legend>玻璃材质</legend>
-    <RadioGroupRoot v-model="selectedGlass" class="glass-choice-grid tw:grid tw:gap-s-3 tw:mb-s-3" aria-label="玻璃材质">
+    <legend>{{ t('glass') }}</legend>
+    <RadioGroupRoot v-model="selectedGlass" class="glass-choice-grid tw:grid tw:gap-s-3 tw:mb-s-3" :aria-label="t('glass')">
       <RadioGroupItem v-for="choice in choices" :key="choice.value" :value="choice.value" class="glass-choice-option tw:relative tw:min-w-0 tw:p-0 tw:rounded-lg tw:cursor-pointer tw:text-left"
         :data-value="choice.value">
         <span class="glass-choice-body tw:flex tw:items-center tw:justify-between tw:gap-s-2 tw:p-s-3 tw:rounded-lg">
-          <strong>{{ choice.title }}</strong>
+          <strong>{{ t(choice.titleKey) }}</strong>
           <span class="glass-choice-indicator" aria-hidden="true"><ArchiveIcon name="success" /></span>
         </span>
       </RadioGroupItem>
@@ -19,32 +19,33 @@
       :min="0"
       :max="100"
       :step="1"
-      label="玻璃色调"
+      :label="t('tint')"
       unit="%"
-      min-label="清透"
-      max-label="加色"
+      :min-label="t('clearGlass')"
+      :max-label="t('tintedGlass')"
       :disabled="effectiveGlassMode !== 'liquid'"
-      :value-text="`玻璃色调 ${glassTint}%，越低越通透`"
+      :value-text="t('glassTintValue', { value: glassTint })"
       @update:model-value="setGlassTint"
     />
-    <p v-if="glassMode === 'liquid' && effectiveGlassMode !== 'liquid'" class="glass-choice-note tw:m-0 tw:text-muted tw:text-label tw:leading-loose" role="status">辅助显示已启用</p>
+    <p v-if="glassMode === 'liquid' && effectiveGlassMode !== 'liquid'" class="glass-choice-note tw:m-0 tw:text-muted tw:text-label tw:leading-loose" role="status">{{ t('assistedDisplay') }}</p>
   </fieldset>
 </template>
 
 <script setup lang="ts">
+import { appearanceText as t } from '@/i18n/appearance'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import GlassLensPreview from './GlassLensPreview.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'
 import { computed, useId } from 'vue'
 import { RadioGroupRoot, RadioGroupItem } from 'reka-ui'
-import { useDesktopPreferences, type GlassMode } from '@/composables/useDesktopInteraction'
+import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 const { glassMode, effectiveGlassMode, glassTint, setGlassMode, setGlassTint } = useDesktopPreferences()
 const tintId = useId()
 const selectedGlass = computed({ get: () => glassMode.value, set: setGlassMode })
-const choices: Array<{ value: GlassMode; title: string }> = [
-  { value: 'light', title: '轻盈玻璃' },
-  { value: 'liquid', title: '液态玻璃' },
-]
+const choices = [
+  { value: 'light', titleKey: 'lightGlass' },
+  { value: 'liquid', titleKey: 'liquidGlass' },
+] as const
 </script>
 
 <style scoped>

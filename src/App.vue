@@ -5,7 +5,7 @@
     <RouteRecoveryBanner />
     <DesktopUpdateBanner v-if="atelierWindow" />
     <div class="route-stage tw:relative tw:grid tw:[align-items:start] tw:min-w-0">
-      <StudioPageSkeleton v-if="atelierWindow && !route.matched.length && !routeRecovery" class="startup-route-skeleton" variant="home" label="正在打开画室…" />
+      <StudioPageSkeleton v-if="atelierWindow && !route.matched.length && !routeRecovery" class="startup-route-skeleton" variant="home" :label="t('openingStudio')" />
       <RouterView v-slot="{ Component }">
         <Transition appear :css="false" @before-enter="layoutMotion.onBeforeEnter" @enter="layoutMotion.onEnter" @leave="layoutMotion.onLeave" @enter-cancelled="layoutMotion.onEnterCancelled" @leave-cancelled="layoutMotion.onLeaveCancelled">
           <KeepAlive :include="['AppLayout', 'ControlView']"><component :is="Component" v-if="!startupProfilePending || route.matched[0]?.path === '/'" :key="route.matched[0]?.path" :data-route-path="route.fullPath" /></KeepAlive>
@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import { shellText as t } from '@/i18n/shell'
 import { characterArtApi, CHARACTER_ART_CHANNEL, CHARACTER_ART_SENDER } from '@/api/characterArtApi'
 import { clearCharacterArtManifest } from '@/platform/characterArtState'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'

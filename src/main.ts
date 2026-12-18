@@ -9,6 +9,8 @@ import { initializeDesktopPreferences, installDesktopInteraction, useDesktopPref
 import { installFluidGlass, glassOptics } from './utils/fluidGlass'
 import { installDesktopZoom } from './composables/useDesktopZoom'
 import { contentMotion, installContentMotion } from './directives/contentMotion'
+import { shellText } from './i18n/shell'
+
 
 // 入口只加载主题、utilities 和跨页面材质。场景卡片、色彩卡和查看器
 // 样式由实际使用它们的组件/页面导入，与 director/chat 一起按路由加载。
@@ -152,12 +154,12 @@ void (async () => {
   const card = document.createElement('div')
   card.className = 'startup-recovery-card'
   const title = document.createElement('h1')
-  title.textContent = '画室暂时没能打开'
+  title.textContent = shellText('startupTitle')
   const message = document.createElement('p')
-  message.textContent = '请检查连接后重新载入。'
+  message.textContent = shellText('startupMessage')
   const reload = document.createElement('button')
   reload.type = 'button'
-  reload.textContent = '重新载入'
+  reload.textContent = shellText('reload')
   reload.addEventListener('click', () => window.location.reload())
   card.append(title, message, reload)
   recovery.append(card)

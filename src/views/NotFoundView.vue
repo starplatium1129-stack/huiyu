@@ -2,28 +2,30 @@
   <article class="page notfound-page tw:flex tw:min-h-[60vh] tw:flex-col tw:items-center tw:justify-center tw:gap-s-3 tw:text-center">
     <div class="notfound-art-frame" data-route-arrive>
       <RuntimeImage :src="lostNatsume" v-slot="{ image, loaded, failed }">
-        <img v-if="image.src && !failed" v-bind="image" class="notfound-chibi" alt="寻找方向的地图插画" width="1408" height="704" fetchpriority="high" decoding="async" />
+        <img v-if="image.src && !failed" v-bind="image" class="notfound-chibi" :alt="t('artAlt')" width="1408" height="704" fetchpriority="high" decoding="async" />
         <div v-if="!loaded" class="notfound-chibi-fallback" role="status">
           <ArchiveIcon name="image" />
-          <span class="notfound-fallback-text tw:text-label-sm tw:tracking-[.1em]">{{ failed ? '插图暂未加载' : '正在展开地图…' }}</span>
+          <span class="notfound-fallback-text tw:text-label-sm tw:tracking-[.1em]">{{ t(failed ? 'artUnavailable' : 'loadingMap') }}</span>
         </div>
       </RuntimeImage>
     </div>
-    <h1 class="title">页面走丢了</h1>
-    <p class="subtitle">页面不存在或已移动</p>
-    <p class="notfound-address tw:text-label-sm tw:text-secondary">地址 <code class="notfound-path tw:break-all">{{ path }}</code></p>
+    <h1 class="title">{{ t('heading') }}</h1>
+    <p class="subtitle">{{ t('description') }}</p>
+    <p class="notfound-address tw:text-label-sm tw:text-secondary">{{ t('address') }} <code class="notfound-path tw:break-all">{{ path }}</code></p>
 
     <div class="notfound-actions tw:mt-s-4 tw:flex tw:flex-wrap tw:justify-center tw:gap-s-3">
-      <RouterLink class="btn btn-primary" to="/"><ArchiveIcon name="spark" />回到画室首页</RouterLink>
-      <RouterLink class="btn btn-ghost" to="/scene-explorer">灵感场景</RouterLink>
-      <RouterLink class="btn btn-ghost" to="/prompt-builder">绘制工作台</RouterLink>
-      <RouterLink class="btn btn-ghost" to="/chat">角色房间</RouterLink>
-      <RouterLink class="btn btn-ghost" to="/gallery">我的作品</RouterLink>
+      <RouterLink class="btn btn-primary" to="/"><ArchiveIcon name="spark" />{{ t('goHome') }}</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/scene-explorer">{{ shellText('inspiration') }}</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/prompt-builder">{{ shellText('drawing') }}</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/chat">{{ shellText('room') }}</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/gallery">{{ shellText('navWorks') }}</RouterLink>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
+import { shellText } from '@/i18n/shell'
+import { notFoundText as t } from '@/i18n/notFound'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'

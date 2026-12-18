@@ -1,12 +1,12 @@
 <template>
-  <StudioTooltip :content="soundEnabled ? '界面音效已开启' : '界面音效已关闭'">
+  <StudioTooltip :content="t(soundEnabled ? 'soundOn' : 'soundOff')">
     <button
       type="button"
       class="sound-toggle tw:grid tw:place-items-center tw:w-[32px] tw:h-[32px] tw:p-0 tw:rounded-[50%] tw:text-muted tw:cursor-pointer"
       data-interface-sound-toggle
       :class="{ active: soundEnabled }"
       :aria-pressed="soundEnabled"
-      :aria-label="soundEnabled ? '关闭界面音效' : '开启界面音效'"
+      :aria-label="t(soundEnabled ? 'turnSoundOff' : 'turnSoundOn')"
       @click="toggleSound"
     >
       <ArchiveIcon :name="soundEnabled ? 'sound' : 'mute'" />
@@ -15,6 +15,7 @@
 </template>
 
 <script setup lang="ts">
+import { shellText as t } from '@/i18n/shell'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import { useInterfaceFeedback } from '@/composables/useInterfaceFeedback'

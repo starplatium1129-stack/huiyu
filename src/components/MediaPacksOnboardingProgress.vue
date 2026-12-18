@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onboardingText as t } from '@/i18n/onboarding'
 import { ref } from 'vue'
 import type { MediaPacksTask } from '@/api/resourceApi'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -6,7 +7,7 @@ import { formatPackBytes, formatPackSpeed } from '@/composables/useMediaPacks'
 
 defineProps<{
   task: MediaPacksTask | null
-  pauseAction: { disabled: boolean; label: string }
+  pauseAction: { disabled: boolean; phase: 'pausing' | 'requestingPause' | 'checkingTask' | 'pause' }
   activePackLabel: string
   progressValue: number | undefined
   progressId: string
@@ -30,7 +31,7 @@ defineExpose({
   <div class="media-onboarding-progress">
     <div class="media-progress-head">
       <div role="status" aria-live="polite" aria-atomic="true">
-        <strong>{{ `${activePackLabel} · ${task?.message || '处理中…'}` }}</strong>
+        <strong>{{ activePackLabel }} · <span v-if="task?.message" lang="zh-CN">{{ task.message }}</span><template v-else>{{ t('processing') }}</template></strong>
         <span v-if="task?.mirrorLabel">{{ task.mirrorLabel }}</span>
       </div>
       <span v-if="progressValue !== undefined" class="media-progress-pct">{{ progressValue }}%</span>
@@ -41,24 +42,24 @@ defineExpose({
       class="media-native-progress"
       max="100"
       :value="progressValue"
-      :aria-label="`${activePackLabel}下载与安装进度`"
+      :aria-label="t('progress', { pack: activePackLabel })"
     />
 
     <div v-if="task" class="media-progress-meta">
       <span v-if="task.phase === 'extracting' && task.filesTotal > 0">
-        正在解压：{{ task.filesDone }} / {{ task.filesTotal }} 个文件
+        {{ t('extracting', { done: task.filesDone, total: task.filesTotal }) }}
       </span>
       <span v-else-if="task.total > 0">
         {{ formatPackBytes(task.bytes) }} / {{ formatPackBytes(task.total) }}
       </span>
-      <span v-else>正在准备资源信息…</span>
+      <span v-else>{{ t('preparing') }}</span>
       <span v-if="task.speedBps > 0" class="media-progress-speed">{{ formatPackSpeed(task.speedBps) }}</span>
     </div>
 
     <div class="media-progress-actions">
-      <button ref="backgroundButton" class="btn btn-primary" type="button" @click="$emit('background')">后台下载，先进入绘遇</button>
+      <button ref="backgroundButton" class="btn btn-primary" type="button" @click="$emit('background')">{{ t('background') }}</button>
       <button :key="task?.id" class="btn btn-ghost" type="button" :disabled="pauseAction.disabled" @click="$emit('cancel')">
-        <ArchiveIcon name="stop" />{{ pauseAction.disabled ? pauseAction.label : '暂停下载（保留进度）' }}
+        <ArchiveIcon name="stop" />{{ t(pauseAction.phase) }}
       </button>
     </div>
   </div>

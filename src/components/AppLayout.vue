@@ -1,6 +1,6 @@
 <template>
   <div class="page-root tw:relative tw:isolate tw:min-h-screen tw:flex tw:flex-col">
-    <RouterLink class="skip-link" :to="{ query: currentRoute.query, hash: '#main' }" @click="focusMain">跳到主要内容</RouterLink>
+    <RouterLink class="skip-link" :to="{ query: currentRoute.query, hash: '#main' }" @click="focusMain">{{ t('skipMain') }}</RouterLink>
     <AppNav />
     <RouteAtmosphere />
     <ThemeClickFeedback />
@@ -8,7 +8,7 @@
     <!-- 必须是真的 <main>：skip-link 指向这里，之前是 div，跳转链接落在一个普通容器上 -->
     <main id="main" class="page-main tw:relative tw:z-(--z-raised) tw:flex-1 tw:min-w-0 tw:grid" tabindex="-1"
       :aria-busy="startupProfilePending || !!pendingPath || undefined">
-      <StudioPageSkeleton v-if="startupProfilePending" class="startup-profile-skeleton" variant="home" label="正在连接本机资料…" />
+      <StudioPageSkeleton v-if="startupProfilePending" class="startup-profile-skeleton" variant="home" :label="t('localProfile')" />
       <RouterView v-else v-slot="{ Component, route }">
         <Transition appear :css="false" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave" @enter-cancelled="onEnterCancelled" @leave-cancelled="onLeaveCancelled">
           <!-- 缓存页面的筛选、滚动与编辑状态；作品册停用时释放有缩略图的原图，
@@ -39,15 +39,16 @@
       <p>
         © {{ currentYear }} 绘遇 HUIYU
         <span class="site-footer-sep tw:text-disabled" aria-hidden="true">·</span>
-        <RouterLink class="site-footer-link tw:text-secondary tw:underline-offset-[3px]" to="/guide">使用指南</RouterLink>
+        <RouterLink class="site-footer-link tw:text-secondary tw:underline-offset-[3px]" to="/guide">{{ t('guide') }}</RouterLink>
         <span class="site-footer-sep tw:text-disabled" aria-hidden="true">·</span>
-        <a class="site-footer-link tw:text-secondary tw:underline-offset-[3px]" :href="documentationUrl || undefined" :aria-disabled="!documentationUrl || undefined" target="_blank" rel="noopener">文档索引</a>
+        <a class="site-footer-link tw:text-secondary tw:underline-offset-[3px]" :href="documentationUrl || undefined" :aria-disabled="!documentationUrl || undefined" target="_blank" rel="noopener">{{ t('docs') }}</a>
       </p>
     </footer>
   </div>
 </template>
 
 <script setup lang="ts">
+import { shellText as t } from '@/i18n/shell'
 import '@/assets/css/workspace-layout.css'
 import '@/assets/css/fluid-workspaces.css'
 import { useRouteTransition } from '@/composables/useRouteTransition'

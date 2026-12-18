@@ -1,3 +1,4 @@
+import { controlText as t } from '@/i18n/control'
 /**
  * 控制面板 · 状态轮询与渲染（从 ControlView.vue 拆出）。
  *
@@ -122,15 +123,18 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const uptime = ref('')
   /** 前端构建信息：公网分享伺服 dist/，源码过期时提示重建 */
   const webBuild = ref<{ distReady: boolean; builtAt: string | null; stale: boolean } | null>(null)
-  const feedbackText = ref('正在检测本地服务…')
-  const actionNote = ref('')
+  type StatusMessageKey = Parameters<typeof t>[0]
+  const feedbackKey = ref<StatusMessageKey>('checkingServices')
+  const feedbackText = computed(() => t(feedbackKey.value))
+  const actionNoteKey = ref<StatusMessageKey>()
+  const actionNote = computed(() => actionNoteKey.value ? t(actionNoteKey.value) : '')
   const overviewFeedback = computed(() => {
     if (serviceChecking.value || (!statusLoaded.value && !statusError.value)) return {
-      title: statusLoaded.value ? '正在刷新本机服务状态…' : '正在检测本地服务…',
-      note: '请稍候，正在确认本机连接状态。',
+      title: statusLoaded.value ? t('refreshingServices') : t('checkingServices'),
+      note: t('confirmConnection'),
     }
-    if (statusError.value) return { title: '本机服务状态待确认', note: '本次检测未能完成，请检查控制服务后重试。' }
-    return { title: feedbackText.value, note: actionNote.value || '正在读取本机服务状态。' }
+    if (statusError.value) return { title: t('unconfirmedServices'), note: t('serviceRetry') }
+    return { title: feedbackText.value, note: actionNote.value || t('readingServices') }
   })
   const logs = ref<string[]>([])
   const logsOpen = ref(false), logsLoading = ref(false)
@@ -322,35 +326,35 @@ export function useControlStatus({ showToast }: StatusHooks) {
     const imageOnline = data.comfyOnline
     imageProvider.value = data.imageProvider === undefined ? 'comfy' : data.imageProvider
     if (imageProvider.value === 'remote') {
-      feedbackText.value = data.nativeRuntimeFilesReady ? '远程原生绘图已连接' : '远程原生绘图待连接'
-      actionNote.value = data.nativeRuntimeFilesReady ? '模型与 LoRA 使用远程资源' : '请检查远程地址、密钥和远端模型'
+      feedbackKey.value = data.nativeRuntimeFilesReady ? 'remoteReady' : 'remoteUnready'
+      actionNoteKey.value = data.nativeRuntimeFilesReady ? 'remoteModels' : 'checkRemote'
     } else if (imageProvider.value === 'native') {
-      feedbackText.value = data.nativeRuntimeFilesReady ? '原生运行库已就绪' : '原生运行库待准备'
-      actionNote.value = data.nativeRuntimeFilesReady
-        ? '生成时按需加载模型'
-        : '前往绘图与模型完成配置'
+      feedbackKey.value = data.nativeRuntimeFilesReady ? 'nativeReady' : 'nativeUnready'
+      actionNoteKey.value = data.nativeRuntimeFilesReady
+        ? 'nativeReadyNote'
+        : 'nativeUnreadyNote'
     } else if (imageProvider.value === null) {
-      feedbackText.value = '绘图引擎配置待确认'
-      actionNote.value = '请在原生首次配置中检查引擎设置。'
+      feedbackKey.value = 'engineUnconfirmed'
+      actionNoteKey.value = 'engineCheck'
     } else if (imageOnline && data.ttsOnline && (data.llama?.online || data.ollamaOnline)) {
-      feedbackText.value = '画面、语音与聊天均已就绪'
-      actionNote.value = '可以完整使用绘制台、角色房间与配音。'
+      feedbackKey.value = 'studioReady'
+      actionNoteKey.value = 'studioReadyNote'
     } else if (imageOnline && data.ttsOnline) {
-      feedbackText.value = '画面与语音就绪'
-      actionNote.value = '出图与 AI 声线可用；本地聊天可在首次配置中准备 llama.cpp，也可使用 API。'
+      feedbackKey.value = 'drawVoiceReady'
+      actionNoteKey.value = 'drawVoiceNote'
     } else if (imageOnline) {
-      feedbackText.value = '画面创作就绪'
-      actionNote.value = '可正常出图。需要角色声线时启动语音服务。'
+      feedbackKey.value = 'drawReady'
+      actionNoteKey.value = 'drawReadyNote'
     } else if (data.ttsOnline) {
-      feedbackText.value = '语音已连接 · 等待绘图引擎'
-      actionNote.value = '按需启动 ComfyUI，即可开始绘图。'
+      feedbackKey.value = 'voiceReady'
+      actionNoteKey.value = 'voiceReadyNote'
     } else {
-      feedbackText.value = '浏览可用 · 等待生成服务'
-      actionNote.value = '网站本身正常。按需启动绘图或语音服务，也可以先浏览角色与场景。'
+      feedbackKey.value = 'browseReady'
+      actionNoteKey.value = 'browseReadyNote'
     }
     if (data.restartRequired) {
-      feedbackText.value = '配置已保存，重新启动应用后生效'
-      actionNote.value = '当前连接仍使用原设置；重新启动后会使用下方已保存的配置。'
+      feedbackKey.value = 'savedRestart'
+      actionNoteKey.value = 'savedRestartNote'
     }
     serviceChecking.value = false
   }

@@ -1,3 +1,6 @@
+import { watchEffect } from 'vue'
+import { shellText } from '@/i18n/shell'
+import { routeTitle } from './routeTitle'
 import { useTaskCenter, approveTaskReload } from '@/composables/useTaskCenter'
 import { closeGlobalSearch } from '@/router/navigationRequests'
 import { hasPendingArtworkSource } from '@/platform/web/migrationBarrier'
@@ -66,30 +69,30 @@ const router = createRouter({
       path: '/',
       component: () => import('@/components/AppLayout.vue'),
       children: [
-        { path: '',                name: 'home',          meta: { title: '绘遇' }, component: () => import('@/views/HomeView.vue') },
-        { path: 'guide',           name: 'guide',         meta: { title: '使用指南' }, component: () => import('@/views/GuideView.vue') },
-        { path: 'scene-explorer', name: 'scene',         meta: { title: '灵感场景' }, component: () => import('@/views/SceneExplorerView.vue') },
-        { path: 'popular-scenes', name: 'popular-scenes', meta: { title: '角色场景' }, component: () => import('@/views/PopularSceneExplorerView.vue') },
-        { path: 'prompt-builder', name: 'director',      meta: { title: '绘制工作台' }, component: () => import('@/views/PromptBuilderView.vue') },
+        { path: '',                name: 'home',          meta: { titleKey: 'brand' }, component: () => import('@/views/HomeView.vue') },
+        { path: 'guide',           name: 'guide',         meta: { titleKey: 'guide' }, component: () => import('@/views/GuideView.vue') },
+        { path: 'scene-explorer', name: 'scene',         meta: { titleKey: 'inspiration' }, component: () => import('@/views/SceneExplorerView.vue') },
+        { path: 'popular-scenes', name: 'popular-scenes', meta: { titleKey: 'characterScenes' }, component: () => import('@/views/PopularSceneExplorerView.vue') },
+        { path: 'prompt-builder', name: 'director',      meta: { titleKey: 'drawing' }, component: () => import('@/views/PromptBuilderView.vue') },
         { path: 'qwen-studio', redirect: to => ({ path: '/prompt-builder', query: { ...to.query, ...(to.query.artwork || to.query.job ? { editor: 'qwen' } : { engine: 'qwen' }) }, hash: to.hash }) },
         { path: 'moss-studio', redirect: to => ({ path: '/prompt-builder', query: { ...to.query, engine: 'moss' }, hash: to.hash }) },
-        { path: 'video-studio',  name: 'video',         meta: { title: '故事短片' }, component: () => import('@/views/VideoStudioView.vue') },
-        { path: 'studio-projects', name: 'studio-projects', meta: { title: '创作项目' }, component: () => import('@/views/StudioProjectsView.vue') },
-        { path: 'chat',           name: 'chat',          meta: { title: '角色房间' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'chat', label: '角色房间' } },
-        { path: 'showcase',       name: 'showcase',      meta: { title: '参考画册' }, component: () => import('@/views/ShowcaseView.vue') },
-        { path: 'gallery',        name: 'gallery',       meta: { title: '我的作品' }, component: () => import('@/views/GalleryView.vue') },
-        { path: 'character',      name: 'character',     meta: { title: '角色档案' }, component: () => import('@/views/CharacterView.vue') },
-        { path: 'lora',           name: 'lora',          meta: { title: '模型资料' }, component: () => import('@/views/LoraView.vue') },
-        { path: 'scene-manager',  name: 'manager',       meta: { title: '内容维护' }, component: () => import('@/views/SceneManagerView.vue') },
+        { path: 'video-studio',  name: 'video',         meta: { titleKey: 'video' }, component: () => import('@/views/VideoStudioView.vue') },
+        { path: 'studio-projects', name: 'studio-projects', meta: { titleKey: 'projects' }, component: () => import('@/views/StudioProjectsView.vue') },
+        { path: 'chat',           name: 'chat',          meta: { titleKey: 'room' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'chat', label: '角色房间' } },
+        { path: 'showcase',       name: 'showcase',      meta: { titleKey: 'navLookbook' }, component: () => import('@/views/ShowcaseView.vue') },
+        { path: 'gallery',        name: 'gallery',       meta: { titleKey: 'navWorks' }, component: () => import('@/views/GalleryView.vue') },
+        { path: 'character',      name: 'character',     meta: { titleKey: 'characters' }, component: () => import('@/views/CharacterView.vue') },
+        { path: 'lora',           name: 'lora',          meta: { titleKey: 'models' }, component: () => import('@/views/LoraView.vue') },
+        { path: 'scene-manager',  name: 'manager',       meta: { titleKey: 'manager' }, component: () => import('@/views/SceneManagerView.vue') },
         // 兜底路由：没有它，任何拼错的地址都只渲染一个空白外壳
-        { path: ':pathMatch(.*)*', name: 'not-found',    meta: { title: '页面未找到' }, component: () => import('@/views/NotFoundView.vue') },
+        { path: ':pathMatch(.*)*', name: 'not-found',    meta: { titleKey: 'notFound' }, component: () => import('@/views/NotFoundView.vue') },
       ]
     },
     // 桌宠与控制面板都有独立完整布局，不套 AppLayout。
-    { path: '/companion', name: 'companion', meta: { title: '桌面陪伴' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'companion', label: '桌面陪伴' } },
+    { path: '/companion', name: 'companion', meta: { titleKey: 'companion' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'companion', label: '桌面陪伴' } },
     // 真双窗口：独立聊天窗（无 Live2D，严格 CSP，不进 LIVE2D_PATHS）
-    { path: '/companion-chat', name: 'companion-chat', meta: { title: '陪伴聊天' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'companion-chat', label: '陪伴聊天' } },
-    { path: '/control', name: 'control', meta: { title: '控制面板' }, component: () => import('@/views/ControlView.vue') }
+    { path: '/companion-chat', name: 'companion-chat', meta: { titleKey: 'companionChat' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'companion-chat', label: '陪伴聊天' } },
+    { path: '/control', name: 'control', meta: { titleKey: 'control' }, component: () => import('@/views/ControlView.vue') }
   ],
   // 路由切换回到顶部；带 hash 时定位到锚点，浏览器前进/后退时还原原位置
   scrollBehavior(to, from, savedPosition) {
@@ -158,23 +161,27 @@ router.beforeEach(async (to, from) => {
   // 进 Live2D 页面换到带 unsafe-eval 的文档；离开时换回严格文档，
   // 顺带彻底释放 WebGL 上下文与 Pixi ticker
   const pendingArtwork = hasPendingArtworkSource()
-  if ((useTaskCenter().activeCount.value || pendingArtwork) && !(await confirmAction({ title: '这个页面需要重新载入应用',
-    message: pendingArtwork ? '生成或原图保存尚未完成。重载会中断页面请求，未落稳的成片可能丢失；请先入册、下载原图或显式清除，再打开房间。'
-      : '为保持页面安全隔离，打开房间会重载应用。页面内批量与反推将中断，已保存的图片不受影响。可取消并等任务完成。',
-    confirmLabel: '仍要打开' }))) return false
+  if ((useTaskCenter().activeCount.value || pendingArtwork) && !(await confirmAction({ title: shellText('reloadNeeded'),
+    message: pendingArtwork ? shellText('reloadArtwork')
+      : shellText('reloadTasks'),
+    confirmLabel: shellText('openAnyway'), cancelLabel: shellText('cancel') }))) return false
   approveTaskReload()
   window.location.assign(to.fullPath)
   return false
 })
 
-const BRAND_TITLE = '绘遇'
 router.afterEach((to, from) => {
   if (from.matched.length && from.path !== to.path) {
     releaseShmOnRouteLeave()
   }
-  if (typeof document === 'undefined') return
-  const pageTitle = typeof to.meta.title === 'string' ? to.meta.title : BRAND_TITLE
-  document.title = pageTitle === BRAND_TITLE ? BRAND_TITLE : `${pageTitle} · ${BRAND_TITLE}`
 })
+const stopTitle = watchEffect(() => {
+  const route = router.currentRoute.value
+  if (typeof document === 'undefined' || !route.matched.length) return
+  const brand = shellText('brand')
+  const title = routeTitle(route, 'brand')
+  document.title = title === brand ? brand : `${title} · ${brand}`
+})
+if (import.meta.hot) import.meta.hot.dispose(stopTitle)
 
 export default router

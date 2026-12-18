@@ -1,9 +1,10 @@
 <template>
-  <button class="appearance-entry" type="button" @click="launch('appearance')"><ArchiveIcon name="palette" />外观与动态效果</button>
-  <button class="appearance-entry" type="button" @click="launch('keyboard')"><ArchiveIcon name="gear" />键盘快捷键 <kbd>F1</kbd></button>
+  <button class="appearance-entry" type="button" @click="launch('appearance')"><ArchiveIcon name="palette" />{{ t('appearance') }}</button>
+  <button class="appearance-entry" type="button" @click="launch('keyboard')"><ArchiveIcon name="gear" />{{ t('shortcuts') }} <kbd>F1</kbd></button>
 </template>
 
 <script setup lang="ts">
+import { shellText as t } from '@/i18n/shell'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 
 const emit = defineEmits<{ open: [] }>()

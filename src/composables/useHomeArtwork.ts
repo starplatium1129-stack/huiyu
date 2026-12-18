@@ -197,7 +197,7 @@ export interface HomeJournalEntry {
   id: string; title: string; story: string; category: string
   thumb?: string; thumbWidth?: number; thumbHeight?: number; rating?: string; mature?: boolean
   image?: string; width?: number; height?: number
-  fallbackTo: string; fallbackLabel: string
+  fallbackTo: string; fallbackLabelKey: 'viewCharacterScenes' | 'viewSceneSettings'
 }
 interface HomeMetadata { curation: CurationData; index: SceneIndex }
 type HomeSample = Pick<ShowcaseEntry, 'id' | 'title' | 'story' | 'category' | 'rating' | 'char' | 'thumbWidth' | 'thumbHeight' | 'image' | 'width' | 'height'>
@@ -292,7 +292,7 @@ export function useHomeSceneHighlights(enabled: () => boolean) {
     function publish(selection: ReturnType<typeof selectScenes>, records: ReadonlyMap<string, HomeScene>, details: ReadonlyMap<string, ShowcaseEntry>) {
       if (!current()) return
       const rows = (ids: string[]) => ids.map(id => structuredClone(toRaw(records.get(id)!)))
-      const entries = selection.featured.map(id => {
+      const entries = selection.featured.map((id): HomeJournalEntry => {
         const sample = snapshot.samples?.get(id), popular = sample?.type === 'popular'
         const source = popular ? details.get(id) ?? sample : records.get(id)!
         const text = (key: 'title' | 'story' | 'category') => typeof source[key] === 'string' ? source[key] : sample?.[key] || ''
@@ -305,7 +305,7 @@ export function useHomeSceneHighlights(enabled: () => boolean) {
           image: sample?.image, width: sample?.width, height: sample?.height,
           rating, mature,
           fallbackTo: popular ? '/popular-scenes?character=' + encodeURIComponent(sample.char) : '/scene-explorer?scene=' + encodeURIComponent(id),
-          fallbackLabel: popular ? '查看角色场景' : '查看场景设定',
+          fallbackLabelKey: popular ? 'viewCharacterScenes' : 'viewSceneSettings',
         }
       })
       // Lead card uses a 4:3 frame; promote the first landscape sample when present.

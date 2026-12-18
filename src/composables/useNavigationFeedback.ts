@@ -1,3 +1,4 @@
+import { routeTitle } from '@/router/routeTitle'
 import { computed, readonly, ref, shallowRef } from 'vue'
 import { isNavigationFailure, NavigationFailureType, type Router, type RouteLocationNormalized } from 'vue-router'
 import { beginUiFluidityNavigation, markUiFluidityNavigation } from '@/utils/uiFluidityMeasurement'
@@ -5,7 +6,7 @@ import { beginUiFluidityNavigation, markUiFluidityNavigation } from '@/utils/uiF
 const target = shallowRef<RouteLocationNormalized | null>(null)
 const loading = ref(false)
 const pendingPath = computed(() => target.value?.path ?? '')
-const pendingTitle = computed(() => typeof target.value?.meta.title === 'string' ? target.value.meta.title : '页面')
+const pendingTitle = computed(() => routeTitle(target.value))
 const intentPath = shallowRef('')
 const intentRoutePath = computed(() => intentPath.value.split(/[?#]/, 1)[0] || '')
 let navigationId: number | null = null

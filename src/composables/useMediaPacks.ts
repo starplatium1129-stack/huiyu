@@ -208,12 +208,12 @@ export function useMediaPacks() {
   const canInstall = computed(() => !busy.value && !loading.value && statusOwner.value === runtimeResourceIdentity())
 
   const pauseAction = computed(() => {
-    if (task.value?.state === 'cancelling') return { disabled: true, label: '正在暂停…' }
-    if (submitting.value) return { disabled: true, label: '正在请求暂停…' }
+    if (task.value?.state === 'cancelling') return { disabled: true, label: '正在暂停…', phase: 'pausing' as const }
+    if (submitting.value) return { disabled: true, label: '正在请求暂停…', phase: 'requestingPause' as const }
     if (statusOwner.value !== runtimeResourceIdentity() || !task.value?.id || task.value.state !== 'running') {
-      return { disabled: true, label: '等待确认当前任务…' }
+      return { disabled: true, label: '等待确认当前任务…', phase: 'checkingTask' as const }
     }
-    return { disabled: false, label: '暂停下载' }
+    return { disabled: false, label: '暂停下载', phase: 'pause' as const }
   })
 
   function retain({ onboarding = false } = {}) {

@@ -1,45 +1,46 @@
 <template>
   <div v-if="section === 'appearance'" v-content-motion:up="section" class="appearance-fields" @keydown="onChoiceKeydown">
+    <UiLanguageSelector />
     <fieldset class="appearance-choice-field">
-      <legend>界面风格</legend>
-      <RadioGroupRoot v-model="selectedStyle" class="appearance-style-choices" aria-label="界面风格">
+      <legend>{{ t('style') }}</legend>
+      <RadioGroupRoot v-model="selectedStyle" class="appearance-style-choices" :aria-label="t('style')">
         <RadioGroupItem v-for="choice in styleChoices" :key="choice.value" :value="choice.value" :data-value="choice.value"
           @click.capture="captureOrigin">
           <span class="appearance-style-preview" :class="choice.value" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="appearance-style-label"><strong>{{ choice.label }}</strong><ArchiveIcon v-if="selectedStyle === choice.value" name="success" /></span>
+          <span class="appearance-style-label"><strong>{{ t(choice.labelKey) }}</strong><ArchiveIcon v-if="selectedStyle === choice.value" name="success" /></span>
         </RadioGroupItem>
       </RadioGroupRoot>
     </fieldset>
     <fieldset class="appearance-choice-field">
-      <legend>画室主题</legend>
+      <legend>{{ t('theme') }}</legend>
       <RadioGroupRoot v-model="selectedTheme" class="appearance-segments studio-segments"
         :class="{ 'appearance-segments--grid': themeChoices.length > 3 }"
-        data-segment-keyboard="managed" aria-label="画室主题">
+        data-segment-keyboard="managed" :aria-label="t('theme')">
         <AnimatedSelection />
         <RadioGroupItem v-for="choice in themeChoices" :key="choice.value" :value="choice.value"
-          :data-value="choice.value">{{ choice.label }}</RadioGroupItem>
+          :data-value="choice.value">{{ t(choice.labelKey) }}</RadioGroupItem>
       </RadioGroupRoot>
       <p v-if="themeStyle === 'terraria' && selectedTheme === 'daylight'" class="tw:m-0 tw:text-muted">
-        按本机时间：06:00–18:30 日光羊皮纸，其余时间篝火深夜。
+        {{ t('daylightHint') }}
       </p>
     </fieldset>
     <fieldset v-if="themeStyle === 'atelier'" class="appearance-choice-field">
-      <legend>画室配色</legend>
-      <RadioGroupRoot v-model="selectedPalette" class="appearance-segments studio-segments" data-segment-keyboard="managed" aria-label="画室配色">
+      <legend>{{ t('palette') }}</legend>
+      <RadioGroupRoot v-model="selectedPalette" class="appearance-segments studio-segments" data-segment-keyboard="managed" :aria-label="t('palette')">
         <AnimatedSelection />
         <RadioGroupItem v-for="choice in paletteChoices" :key="choice.value" :value="choice.value"
-          :data-value="choice.value" @click.capture="captureOrigin">{{ choice.label }}</RadioGroupItem>
+          :data-value="choice.value" @click.capture="captureOrigin">{{ t(choice.labelKey) }}</RadioGroupItem>
       </RadioGroupRoot>
     </fieldset>
     <fieldset class="appearance-choice-field">
-      <legend>动态效果</legend>
-      <RadioGroupRoot v-model="selectedMotion" class="appearance-segments studio-segments" data-segment-keyboard="managed" aria-label="动态效果">
+      <legend>{{ t('motion') }}</legend>
+      <RadioGroupRoot v-model="selectedMotion" class="appearance-segments studio-segments" data-segment-keyboard="managed" :aria-label="t('motion')">
         <AnimatedSelection />
         <RadioGroupItem v-for="choice in motionChoices" :key="choice.value" :value="choice.value"
-          :data-value="choice.value">{{ choice.label }}</RadioGroupItem>
+          :data-value="choice.value">{{ t(choice.labelKey) }}</RadioGroupItem>
       </RadioGroupRoot>
     </fieldset>
-    <AsyncPanel v-if="themeStyle === 'atelier'" :loader="loadGlassMaterial" label="玻璃材质设置" v-slot="{ component }"><component :is="component" /></AsyncPanel>
+    <AsyncPanel v-if="themeStyle === 'atelier'" :loader="loadGlassMaterial" :label="t('glassSettings')" v-slot="{ component }"><component :is="component" /></AsyncPanel>
     <div v-if="zoomAvailable" class="appearance-range-wrap">
       <StudioSlider
         :id="zoomId"
@@ -47,38 +48,41 @@
         :min="75"
         :max="200"
         :step="5"
-        label="界面缩放"
+        :label="t('zoom')"
         unit="%"
         @update:model-value="setZoom($event / 100)"
       >
         <template #actions>
-          <button class="btn btn-ghost btn-sm" type="button" @click="setZoom(1)">恢复 100%</button>
+          <button class="btn btn-ghost btn-sm" type="button" @click="setZoom(1)">{{ t('resetZoom') }}</button>
         </template>
       </StudioSlider>
     </div>
     <p v-if="zoomError" role="status">{{ zoomError }}</p>
-    <ToggleSwitch v-if="themeStyle === 'atelier'" class="appearance-check" :model-value="reducedGlass" label="降低玻璃效果" @update:model-value="setReducedGlass">
-      <span>降低玻璃效果（关闭背景模糊与折射）</span>
+    <ToggleSwitch v-if="themeStyle === 'atelier'" class="appearance-check" :model-value="reducedGlass" :label="t('reduceGlass')" @update:model-value="setReducedGlass">
+      <span>{{ t('reduceGlassHint') }}</span>
     </ToggleSwitch>
   </div>
   <dl v-else v-content-motion:up="section" class="appearance-shortcuts">
-    <div><dt><kbd>F6</kbd> / <kbd>Shift F6</kbd></dt><dd>在导航与内容之间切换</dd></div>
-    <div><dt><kbd>←</kbd> <kbd>→</kbd> / <kbd>Home</kbd> <kbd>End</kbd></dt><dd>主导航内移动焦点</dd></div>
-    <div><dt><kbd>Enter</kbd></dt><dd>打开聚焦的导航页面</dd></div>
-    <div><dt><kbd>Ctrl / ⌘ K</kbd></dt><dd>导演指令</dd></div>
-    <div><dt><kbd>Ctrl / ⌘ + Shift + K</kbd> / <kbd>/</kbd></dt><dd>搜索页面、角色、场景与作品</dd></div>
-    <div><dt><kbd>Tab</kbd> / <kbd>Shift Tab</kbd></dt><dd>依次访问操作与表单</dd></div>
-    <div><dt><kbd>Esc</kbd></dt><dd>关闭当前弹窗</dd></div>
-    <div><dt><kbd>Ctrl + / − / 0</kbd></dt><dd>{{ zoomAvailable ? '界面缩放 / 恢复 100%（自动保存）' : '浏览器缩放 / 恢复 100%' }}</dd></div>
+    <div><dt><kbd>F6</kbd> / <kbd>Shift F6</kbd></dt><dd>{{ t('navigateRegions') }}</dd></div>
+    <div><dt><kbd>←</kbd> <kbd>→</kbd> / <kbd>Home</kbd> <kbd>End</kbd></dt><dd>{{ t('moveFocus') }}</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>{{ t('activateNav') }}</dd></div>
+    <div><dt><kbd>Ctrl / ⌘ K</kbd></dt><dd>{{ t('director') }}</dd></div>
+    <div><dt><kbd>Ctrl / ⌘ + Shift + K</kbd> / <kbd>/</kbd></dt><dd>{{ shellText('searchLabel') }}</dd></div>
+    <div><dt><kbd>Tab</kbd> / <kbd>Shift Tab</kbd></dt><dd>{{ t('tabOrder') }}</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>{{ t('closeDialog') }}</dd></div>
+    <div><dt><kbd>Ctrl + / − / 0</kbd></dt><dd>{{ t(zoomAvailable ? 'zoomKeys' : 'browserZoom') }}</dd></div>
   </dl>
 </template>
 
 <script setup lang="ts">
+import { appearanceText as t } from '@/i18n/appearance'
 // Load the optional theme tokens and surfaces before a user can select their style.
 import '@/assets/css/terraria-theme.css'
 import '@/assets/css/terraria-surfaces.css'
 import { computed, nextTick, useId } from 'vue'
 import { RadioGroupRoot, RadioGroupItem } from 'reka-ui'
+import UiLanguageSelector from './UiLanguageSelector.vue'
+import { shellText } from '@/i18n/shell'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import AnimatedSelection from './visual/AnimatedSelection.vue'
 import ToggleSwitch from './visual/ToggleSwitch.vue'
@@ -128,29 +132,29 @@ const selectedMotion = computed({ get: () => motionMode.value, set: setMotionMod
 const { available: zoomAvailable, zoom, error: zoomError, setZoom } = useDesktopZoom()
 const zoomId = useId()
 const studioThemeChoices = [
-  { value: 'system', label: '跟随系统' },
-  { value: 'light', label: '浅色' },
-  { value: 'dark', label: '深色' },
+  { value: 'system', labelKey: 'system' },
+  { value: 'light', labelKey: 'light' },
+  { value: 'dark', labelKey: 'dark' },
 ] as const
 const pixelThemeChoices = [
-  { value: 'daylight', label: '跟随真实昼夜（自动）' },
-  { value: 'light', label: '日光羊皮纸' },
-  { value: 'dark', label: '篝火深夜' },
-  { value: 'system', label: '跟随系统' },
+  { value: 'daylight', labelKey: 'daylight' },
+  { value: 'light', labelKey: 'parchment' },
+  { value: 'dark', labelKey: 'campfire' },
+  { value: 'system', labelKey: 'system' },
 ] as const
 const themeChoices = computed(() => themeStyle.value === 'terraria' ? pixelThemeChoices : studioThemeChoices)
 const paletteChoices = [
-  { value: 'default', label: '暖墨和纸' },
-  { value: 'yozakura', label: '夜樱晴空' },
+  { value: 'default', labelKey: 'warmInk' },
+  { value: 'yozakura', labelKey: 'yozakura' },
 ] as const
 const styleChoices = [
-  { value: 'atelier', label: '绘遇画室' },
-  { value: 'terraria', label: '泰拉瑞亚' },
-  { value: 'manga', label: '漫绘' },
+  { value: 'atelier', labelKey: 'atelier' },
+  { value: 'terraria', labelKey: 'terraria' },
+  { value: 'manga', labelKey: 'manga' },
 ] as const
 const motionChoices = [
-  { value: 'system', label: '跟随系统' },
-  { value: 'full', label: '完整动效' },
-  { value: 'reduce', label: '减少动态' },
+  { value: 'system', labelKey: 'system' },
+  { value: 'full', labelKey: 'fullMotion' },
+  { value: 'reduce', labelKey: 'reducedMotion' },
 ] as const
 </script>

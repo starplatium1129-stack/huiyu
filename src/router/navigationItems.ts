@@ -1,42 +1,45 @@
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 
-interface NavItem {
+import type { ShellMessageKey } from '@/i18n/shell'
+
+export interface NavItem {
   id: string
-  label: string
+  labelKey: ShellMessageKey
   to: string
   icon: ArchiveIconName
 }
 
 export const primaryNav: NavItem[] = [
-  { id: 'home', label: '首页', to: '/', icon: 'gallery' },
-  { id: 'director', label: '绘制', to: '/prompt-builder', icon: 'spark' },
-  { id: 'character', label: '角色', to: '/character', icon: 'character' },
-  { id: 'scene',    label: '灵感',   to: '/scene-explorer', icon: 'scene' },
-  { id: 'showcase', label: '参考画册', to: '/showcase', icon: 'image' },
-  { id: 'gallery', label: '我的作品', to: '/gallery', icon: 'gallery' },
-  { id: 'chat', label: '房间', to: '/chat', icon: 'chat' },
+  { id: 'home', labelKey: 'navHome', to: '/', icon: 'gallery' },
+  { id: 'director', labelKey: 'navDraw', to: '/prompt-builder', icon: 'spark' },
+  { id: 'character', labelKey: 'navCharacters', to: '/character', icon: 'character' },
+  { id: 'scene',    labelKey: 'navScenes',   to: '/scene-explorer', icon: 'scene' },
+  { id: 'showcase', labelKey: 'navLookbook', to: '/showcase', icon: 'image' },
+  { id: 'gallery', labelKey: 'navWorks', to: '/gallery', icon: 'gallery' },
+  { id: 'chat', labelKey: 'navRoom', to: '/chat', icon: 'chat' },
 ]
-export const archiveGroups: Array<{ heading: string; items: NavItem[] }> = [
+export interface ArchiveGroup { headingKey: ShellMessageKey; items: readonly NavItem[] }
+export const archiveGroups: ArchiveGroup[] = [
   {
-    heading: '创作工具',
+    headingKey: 'creationTools',
     items: [
-      { id: 'studio-projects', label: '创作项目', to: '/studio-projects', icon: 'folder' },
-      { id: 'video', label: '故事短片', to: '/video-studio', icon: 'play' },
+      { id: 'studio-projects', labelKey: 'projects', to: '/studio-projects', icon: 'folder' },
+      { id: 'video', labelKey: 'video', to: '/video-studio', icon: 'play' },
     ],
   },
   {
-    heading: '素材资料',
+    headingKey: 'resources',
     items: [
-      { id: 'popular-scenes', label: '角色场景', to: '/popular-scenes', icon: 'character' },
-      { id: 'lora', label: '模型资料', to: '/lora', icon: 'model' },
+      { id: 'popular-scenes', labelKey: 'characterScenes', to: '/popular-scenes', icon: 'character' },
+      { id: 'lora', labelKey: 'models', to: '/lora', icon: 'model' },
     ],
   },
   {
-    heading: '工作室',
+    headingKey: 'studio',
     items: [
-      { id: 'manager',   label: '内容维护', to: '/scene-manager', icon: 'manager' },
-      { id: 'control',   label: '控制面板', to: '/control',       icon: 'gear' },
-      { id: 'guide', label: '使用指南', to: '/guide', icon: 'book' },
+      { id: 'manager',   labelKey: 'manager', to: '/scene-manager', icon: 'manager' },
+      { id: 'control',   labelKey: 'control', to: '/control',       icon: 'gear' },
+      { id: 'guide', labelKey: 'guide', to: '/guide', icon: 'book' },
     ],
   },
 ]
