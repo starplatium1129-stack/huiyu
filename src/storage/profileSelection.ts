@@ -9,7 +9,7 @@ export function profileSelection<T>(key: string, decode: (raw: string | null) =>
   let last: string | null | undefined
   function sync() {
     try {
-      const raw = !profileRuntimeActive() && profileWriteStatus().blocked ? null : profileLocalStorage.getItem(key)
+      const raw = profileLocalStorage.getItem(key)
       if (raw === last) return
       value.value = decode(raw)
       last = raw
@@ -18,9 +18,7 @@ export function profileSelection<T>(key: string, decode: (raw: string | null) =>
   sync()
   if (typeof window !== 'undefined') {
     const stop = subscribeProfileKey(key, sync)
-    // A legacy Web host can finish startup without selecting a runtime port.
-    window.addEventListener('huiyu:profile-sync-complete', sync)
-    import.meta.hot?.dispose(() => { stop(); window.removeEventListener('huiyu:profile-sync-complete', sync) })
+    import.meta.hot?.dispose(stop)
   }
   function select(raw: string | null) {
     if (last === raw || !profileRuntimeActive() && profileWriteStatus().blocked) return

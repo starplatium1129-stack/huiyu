@@ -1,8 +1,9 @@
+import { isDesktopHost } from '../desktop/hostApi.ts'
 import type { ProfileDomain, ProfilePort, ProfileRecord, ProfileSnapshot } from '../../../types/profile'
 import { createProfileWriteReceipt, type ProfileWriteReceipt } from './profileWriteReceipt.ts'
 export type { ProfileWriteReceipt } from './profileWriteReceipt.ts'
 import { createProfileQueryCache, isDefinitiveProfileWriteRejection, sameProfileRevision } from '../desktop/profileQueryCache.ts'
-import { CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_ROOM_BG_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, DRAWING_ATMOSPHERE_BOOSTS_KEY, FEATURED_ARTISTS_KEY, STAGE_FRAMING_KEY, assertChatVersion } from '../../utils/storageKeys.ts'
+import { CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_ROOM_BG_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, DRAWING_ATMOSPHERE_BOOSTS_KEY, FEATURED_ARTISTS_KEY, STAGE_FRAMING_KEY, assertChatVersion, isProfileSelectionKey } from '../../utils/storageKeys.ts'
 import { classifyMigrationKey } from './migrationClassification.ts'
 const profileDomainForKey = (key: string): ProfileDomain | null => {
   const domain = classifyMigrationKey('local', key)
@@ -40,7 +41,8 @@ const outbox: Array<{
 }> = []
 const latestWrites = new Map<string, ProfileWriteReceipt>()
 let draining = false
-let connectionBlocked = false
+// A native renderer must never briefly admit browser writes during module startup.
+let connectionBlocked = isDesktopHost()
 let legacyImportIncomplete = false
 const recovery = new Map<string, { key: string; value: unknown; reason: 'chat-reset' | 'queue-conflict' | 'write-rejected' }>()
 // Only the exact rejected settings receipt may release its own recovery copy.
@@ -87,7 +89,11 @@ export function assertProfileChatVersion(key: string, current: number): boolean 
   if (!optimisticRecords.has(record) || typeof record.value === 'string') checkedChatVersions.set(record, current)
   return true
 }
-export function setProfileConnectionBlocked(blocked: boolean): void { connectionBlocked = blocked }
+export function setProfileConnectionBlocked(blocked: boolean): void {
+  if (connectionBlocked === blocked) return
+  connectionBlocked = blocked
+  if (!port) query.notifySubscribers()
+}
 export function setProfileLegacyImportIncomplete(incomplete: boolean): void { legacyImportIncomplete = incomplete }
 export function profileLegacyImportNotice(): string {
   return legacyImportIncomplete ? '部分旧资料暂未迁入本机工作区，原件已保留。可重启后重试，或使用原有备份迁移。' : ''
@@ -382,6 +388,9 @@ function createStorage(session: boolean): Storage {
     get length() { return port ? currentKeys().length : native().length },
     key(index) { return port ? currentKeys()[index] ?? null : native().key(index) },
     getItem(key) {
+      // During a cold desktop outage the old web source belongs only to the importer,
+      // not to model routing or an on-screen preference. A confirmed legacy web host may read it.
+      if (!port && connectionBlocked && !session && isProfileSelectionKey(key)) return null
       if (!port || !profileDomainForKey(key)) return native().getItem(key)
       if (key === 'aics_chat_v1' && !historyLoaded) throw new Error('聊天记录尚未加载，请稍后重试。')
       return query.text(cacheKey(key, session))

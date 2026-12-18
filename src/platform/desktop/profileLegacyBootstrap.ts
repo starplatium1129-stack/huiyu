@@ -1,14 +1,13 @@
 import {
   CHAT_HISTORY_STORAGE_VERSION, CHAT_LOREBOOKS_KEY, CHAT_PREFERENCES_KEY, CHAT_RP_SETTINGS_KEY,
   CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, CHAT_ROOM_BG_KEY, CHAT_STRATA_PROFILE_KEY, NATIVE_RUNNER_MODE_KEY,
-  DRAWING_PROFILE_KEYS, DRAWING_ATMOSPHERE_BOOSTS_KEY, DRAWING_STYLE_ERA_KEY, STARTER_MODEL_KEY, INTERROGATE_ASSIST_KEY, assertChatVersion,
+  PROFILE_SELECTION_KEYS, DRAWING_ATMOSPHERE_BOOSTS_KEY, DRAWING_STYLE_ERA_KEY, STARTER_MODEL_KEY, INTERROGATE_ASSIST_KEY, assertChatVersion,
 } from '../../utils/storageKeys.ts'
 
 const HISTORY = 'aics_chat_v1', THEME = 'aics_theme'
 const BASE_KEYS = [HISTORY, CHAT_STORY_SUMMARY_KEY, CHAT_LOREBOOKS_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY,
   CHAT_PREFERENCES_KEY, CHAT_ROOM_BG_KEY, THEME, 'atelier-desktop-appearance-v1'] as const
-const PREFERENCE_KEYS = [CHAT_STRATA_PROFILE_KEY, NATIVE_RUNNER_MODE_KEY, ...DRAWING_PROFILE_KEYS] as const
-const KEYS = [...BASE_KEYS, ...PREFERENCE_KEYS] as const
+const KEYS = [...BASE_KEYS, ...PROFILE_SELECTION_KEYS] as const
 type LegacyKey = typeof KEYS[number]
 const secretName = /^(?:apikey|authorization|password|secret|accesstoken|refreshtoken|token|cookie)$/i
 const object = (value: unknown): value is Record<string, unknown> =>
@@ -82,7 +81,7 @@ export async function bootstrapLegacyProfile(
   if (!Array.isArray(missing) || missing.some(key => typeof key !== 'string')) throw new Error('旧资料迁移回执无效')
   const failed: LegacyKey[] = []
   for (const [key, raw] of present) {
-    if (!extended && (PREFERENCE_KEYS as readonly string[]).includes(key)) { failed.push(key); continue }
+    if (!extended && (PROFILE_SELECTION_KEYS as readonly string[]).includes(key)) { failed.push(key); continue }
     if (!missing.includes(key) || raw === null) continue
     check()
     try {

@@ -1,11 +1,10 @@
 import { CHAT_STRATA_PROFILE_KEY, CHAT_TURN_KEY, ROOM_PRESENTATION_KEY } from '../utils/storageKeys.ts'
 
-import { profileLocalStorage, profileRuntimeActive, profileWriteStatus, subscribeProfileKey, writeProfileLocal } from '../platform/web/profileStorage.ts'
+import { profileLocalStorage, subscribeProfileKey, writeProfileLocal } from '../platform/web/profileStorage.ts'
 
 // The selected model is a durable preference, not a playback signal.
 export function loadSavedStrataProfile(): string {
   try {
-    if (!profileRuntimeActive() && profileWriteStatus().blocked) return ''
     return (profileLocalStorage.getItem(CHAT_STRATA_PROFILE_KEY) || '').trim()
   } catch {
     return ''

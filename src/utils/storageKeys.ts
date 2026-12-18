@@ -153,6 +153,10 @@ export const SD_PENDING_QUEUE_KEY = 'aics_sd_pending_queue_v1'
 export const DRAWING_PROFILE_KEYS = [
   STARTER_MODEL_KEY, INTERROGATE_ASSIST_KEY, DRAWING_STYLE_ERA_KEY, DRAWING_ATMOSPHERE_BOOSTS_KEY,
 ] as const
+export const PROFILE_SELECTION_KEYS = [CHAT_STRATA_PROFILE_KEY, NATIVE_RUNNER_MODE_KEY, ...DRAWING_PROFILE_KEYS] as const
+export function isProfileSelectionKey(key: string): boolean {
+  return (PROFILE_SELECTION_KEYS as readonly string[]).includes(key)
+}
 export function isDrawingProfileKey(key: string): boolean {
   return (DRAWING_PROFILE_KEYS as readonly string[]).includes(key)
 }
