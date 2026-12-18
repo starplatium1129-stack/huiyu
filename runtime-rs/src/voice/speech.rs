@@ -111,7 +111,7 @@ struct CachedAudio {
 }
 pub(super) struct Speech {
     settings: std::sync::RwLock<Arc<Settings>>,
-    pub queue: Queue,
+    pub(super) queue: Queue,
     transport: LocalUpstream,
     http_client: crate::http_client::DynamicClient,
     cancel: CancellationToken,

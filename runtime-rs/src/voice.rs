@@ -1,8 +1,9 @@
-pub(crate) use huiyu_voice::{config, native, payload, queue, voxcpm, voxcpm_native};
+pub(crate) use huiyu_voice::{config, native, payload, voxcpm, voxcpm_native};
 pub(crate) use config::{is_valid_voice_id, profile_configured, tools_root};
 mod http;
 pub use http::router;
 pub(crate) mod muse;
+mod queue;
 mod speech;
 use huiyu_chat::chat::stream::speculative_voice::{SpeculativeVoiceRequest, VoiceSink};
 pub(crate) use speech::pcm_video_frames;

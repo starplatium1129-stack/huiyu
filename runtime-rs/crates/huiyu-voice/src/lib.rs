@@ -1,4 +1,4 @@
-//! Local speech workers, synthesis inputs and foreground/speculative queueing.
+//! Local speech workers, synthesis inputs and transferable request leases.
 //! Worker admission belongs to the individual request, never to a control singleton.
 use huiyu_core::{error, processes};
 #[cfg(windows)]

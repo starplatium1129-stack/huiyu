@@ -12,12 +12,12 @@
 | huiyu-channels | QQ 网关与收发、微信消息与校验、通道配置读写 | core、storage |
 | huiyu-media | 帧编码、音频解析、视频转码、风格资源和输出类型 | core、catalog |
 | huiyu-images | 图像输入校验、原生模型计划、资源就绪与执行适配 | core、catalog、inference、media、storage |
-| huiyu-voice | GPT-SoVITS / VoxCPM 工作进程、合成队列、语音配置与输入校验 | core、inference |
+| huiyu-voice | GPT-SoVITS / VoxCPM 工作进程、请求许可、语音配置与输入校验 | core、inference |
 | huiyu-control | 可恢复操作日志、状态转换、语音共存预算与日志读取 | core、catalog、contracts |
 | huiyu-inference | 生成队列、原生执行器、ONNX、ComfyUI 与生成路由 | core、storage、catalog、resources、media |
 | huiyu-contracts | HTTP DTO、开发期生成 TypeScript 声明及响应校验 | 无 |
 
-聊天和通道由主程序的 `chat/channel_turn.rs` 连接。QQ 网关通过 `GatewayHost` 获取启动文件、报告状态和检查配对。图像任务、视频任务、语音的 HTTP 入口，以及控制面板的进程编排仍在主程序中。
+聊天和通道由主程序的 `chat/channel_turn.rs` 连接。QQ 网关通过 `GatewayHost` 获取启动文件、报告状态和检查配对。图像任务、视频任务、语音的 HTTP 入口，以及控制面板的进程编排仍在主程序中。语音请求的排队、云端并发和预执行抢占属于网关的语音调度器；工作进程只接收已经取得的许可，直至合成任务结束。
 
 启动时先从图像作用域取出独立的 GPU 放行句柄，再构造控制服务，最后把控制端口交给各生成作用域。放行句柄只共享引擎、信号量和退出跟踪。控制服务弱持有这份能力凭据，而不是图像服务：作用域被撤销时不会延长引擎寿命，也不会把“图像运行时未接入”误报为“运行时已关闭”。聊天和语音保留原先的显存放行顺序与许可寿命；缺少图像作用域、但配置为本机原生绘图或原生视频时，聊天交接仍返回 503。远程绘图只向控制服务提供可用性探测。
 
