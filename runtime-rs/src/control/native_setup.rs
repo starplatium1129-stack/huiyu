@@ -2,6 +2,7 @@ mod anima_models;
 use anima_models::checkpoint_models;
 mod flow;
 mod image_models;
+mod irodori_setup;
 use image_models::image_resources;
 mod jobs;
 mod local_adapters;
@@ -108,6 +109,8 @@ pub(super) fn routes() -> Router<crate::AppState> {
         .route("/api/inference/runners/rollback", post(runners::rollback_runner))
         .route("/api/voice/setup/plan", get(voice_setup::get_voice_plan))
         .route("/api/voice/setup/prepare", post(voice_setup::prepare_voice))
+        .route("/api/voice/setup/irodori/plan", get(irodori_setup::get_plan))
+        .route("/api/voice/setup/irodori/prepare", post(irodori_setup::prepare))
         .route("/api/inference/models/download", post(download))
         .route(
             "/api/inference/resources/download",

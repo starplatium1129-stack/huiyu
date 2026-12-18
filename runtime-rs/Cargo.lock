@@ -1864,9 +1864,11 @@ dependencies = [
 name = "huiyu-voice"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "bytes",
  "huiyu-core",
  "huiyu-inference",
+ "libc",
  "regex",
  "serde",
  "serde_json",

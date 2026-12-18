@@ -1,4 +1,5 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { IRODORI_ENGINE, isTtsEngine, irodoriRuntimeReady, readIrodoriVoiceSetup, voiceEngineLabels as ENGINE_LABELS } from '@/application/voice/enginePolicy'
 import { ApiClientError } from '@/api/client'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { controlApi } from '@/api/controlApi'
@@ -7,18 +8,10 @@ import type { InferenceSetupOperation, VoiceSetupOperation } from '@/api/inferen
 import { useOptionalControlContext } from '@/composables/control/useControlContext'
 import { isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { loadChatCharacterProfiles } from '@/utils/chatCardApi'
 import type { StudioSelectGroup } from '@/components/ui/StudioSelect.vue'
 import type { TtsApiPatch, TtsEngine, VoicePackImportResult, VoiceSetupStatus } from '@/types/api'
-
-const ENGINE_LABELS: Record<TtsEngine, string> = {
-  off: '已关闭',
-  system: '系统朗读',
-  'openai-tts': '云端语音接口',
-  'gpt-sovits-native': 'GPT-SoVITS 本机',
-  'gpt-sovits': 'GPT-SoVITS',
-  voxcpm2: 'VoxCPM2',
-}
 
 function base64ToBlobUrl(base64: string, contentType: string): string {
   const binary = atob(base64)
@@ -51,7 +44,7 @@ export function useVoiceConfigPanel(options?: {
   const engineUnconfirmed = computed(() => receiptMissing.value || (!engineKnown.value && !(status?.statusLoaded.value && !status.statusError.value)))
   const standaloneEngine = ref<TtsEngine>('system')
 
-  const localEngine = ref<'gpt-sovits-native' | 'gpt-sovits' | 'voxcpm2'>('gpt-sovits-native')
+  const localEngine = ref<'gpt-sovits-native' | 'gpt-sovits' | 'voxcpm2' | typeof IRODORI_ENGINE>('gpt-sovits-native')
   const apiBaseUrl = ref('')
   const apiKey = ref('')
   const showApiKey = ref(false)
@@ -95,7 +88,7 @@ export function useVoiceConfigPanel(options?: {
 
   watch(currentEngine, value => {
     notice.value = ''
-    if (value === 'gpt-sovits-native' || value === 'gpt-sovits' || value === 'voxcpm2') {
+    if (value === 'gpt-sovits-native' || value === 'gpt-sovits' || value === 'voxcpm2' || value === IRODORI_ENGINE) {
       localEngine.value = value
     }
   }, { immediate: true, flush: 'sync' })
@@ -176,7 +169,7 @@ export function useVoiceConfigPanel(options?: {
         }
         return
       }
-      if (!Object.hasOwn(ENGINE_LABELS, data.engineId)) throw new Error('未能确认当前语音方式，请刷新。')
+      if (!isTtsEngine(data.engineId)) throw new Error('未能确认当前语音方式，请刷新。')
       engineKnown.value = true
       if (status) status.ttsEngine.value = data.engineId
       standaloneEngine.value = data.engineId
@@ -275,6 +268,12 @@ export function useVoiceConfigPanel(options?: {
     options?.onChanged?.()
   }
 
+  async function reloadIrodoriStatus() {
+    const owner = runtimeResourceIdentity()
+    await refreshSetup()
+    return owner === runtimeResourceIdentity() && !setupError.value && !setupLoading.value ? setupStatus.value ?? undefined : undefined
+  }
+
   async function applyEngine(engine: TtsEngine, extraApi?: TtsApiPatch, imported?: { voices?: VoicePackImportResult['voices'] }) {
     if (saving.value || (packBusy.value && !imported) || removingProfileId.value) return
     const owner = runtimeResourceIdentity()
@@ -283,6 +282,18 @@ export function useVoiceConfigPanel(options?: {
     notice.value = ''
     localError.value = ''
     try {
+      if (engine === IRODORI_ENGINE) {
+        if (!isLocalStudioHost() || extraApi || imported) throw new Error('Irodori 声线只能在本机独立设置。')
+        const previous = currentEngine.value
+        const fresh = await reloadIrodoriStatus()
+        if (owner !== runtimeResourceIdentity()) return
+        const check = readIrodoriVoiceSetup(fresh?.irodori)
+        if (!fresh || fresh.engineId !== previous || !irodoriRuntimeReady(check)
+          || !Object.values(check?.profileCandidates ?? {}).some(profile => profile.enabled && profile.eligible)) {
+          localError.value = '尚未核对本机执行器及已启用的日语声线，未切换语音方式。'
+          return
+        }
+      }
       // /api/config replaces the entire voices map. A quick switch must not
       // submit service defaults, unconfirmed drafts or stale voice profiles.
       const result = await controlApi.saveConfig({
@@ -291,8 +302,8 @@ export function useVoiceConfigPanel(options?: {
         ...(imported?.voices ? { voices: imported.voices } : {}),
       })
       if (owner !== runtimeResourceIdentity()) return
-      const confirmed = result.ttsEngine ?? engine
-      if (!Object.hasOwn(ENGINE_LABELS, confirmed)) throw new Error('无效的语音方式回执')
+      const confirmed = result.ttsEngine ?? (engine === IRODORI_ENGINE ? undefined : engine)
+      if (!isTtsEngine(confirmed)) throw new Error('无效的语音方式回执')
       receiptMissing.value = false
       engineKnown.value = true
       if (status) status.ttsEngine.value = confirmed
@@ -306,6 +317,10 @@ export function useVoiceConfigPanel(options?: {
       if (owner !== runtimeResourceIdentity()) return
       if (confirmed !== engine || currentEngine.value !== engine) {
         localError.value = '当前语音方式与请求不一致，请刷新核对。'
+        return
+      }
+      if (engine === IRODORI_ENGINE && (setupError.value || !irodoriRuntimeReady(setupStatus.value?.irodori))) {
+        notice.value = '已选择 Irodori，但本机运行状态尚未确认。请重新检查；不会自动换用其他引擎。'
         return
       }
       notice.value = imported
@@ -502,7 +517,7 @@ export function useVoiceConfigPanel(options?: {
   }
 
   async function scanOrApplyPack(apply: boolean) {
-    if (packBusy.value || saving.value || removingProfileId.value) return
+    if (packBusy.value || saving.value || removingProfileId.value || localEngine.value === IRODORI_ENGINE) return
     const owner = runtimeResourceIdentity()
     const engine = localEngine.value
     const revision = packRevision
@@ -590,7 +605,7 @@ export function useVoiceConfigPanel(options?: {
   }
 
   async function removeVoiceProfile(id: string) {
-    if (removingProfileId.value || saving.value || packBusy.value) return
+    if (removingProfileId.value || saving.value || packBusy.value || localEngine.value === IRODORI_ENGINE) return
     removingProfileId.value = id
     localError.value = ''
     notice.value = ''
@@ -638,7 +653,7 @@ export function useVoiceConfigPanel(options?: {
     apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearPreviews,
     packFolderPath, packTargetChar, packTargetGroups, packPrompts, packBusy, packPreview,
     profileEntries, removingProfileId,
-    refreshSetup, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,
+    refreshSetup, reloadIrodoriStatus, syncAfterVoiceMutation, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,
     pickPackFolder, scanOrApplyPack, removeVoiceProfile,
   }
 }

@@ -1,7 +1,9 @@
 import { watch } from 'vue'
+import { IRODORI_ENGINE, IRODORI_JAPANESE_ONLY, IRODORI_LOCAL_ONLY, irodoriSynthesisIssue } from '../application/voice/enginePolicy.ts'
 import {
   SentenceBuffer, extractSpokenDialogue, inferEmotion, isAbortError,
 } from '../utils/stream.ts'
+import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '../platform/desktop/connection.ts'
 import { cancelSpeculative } from '../api/speculativeApi.ts'
@@ -23,6 +25,7 @@ interface VoiceTurn {
   referenceEmotion: string
   delivery: VoiceDelivery | null
   bufferedLanguage?: 'zh' | 'ja'
+  irodoriSpeech?: 'ignored-chinese' | 'received-japanese' | 'reported'
   /** Explicit mood from [mood=...] protocol tag or companion performance cue. */
   explicitEmotion: string
   /** Heuristic emotion inferred from the companion Chinese stream for Japanese voice fallback. */
@@ -143,7 +146,8 @@ export function useVoice(options: {
   function notifyActivity() { onActivity(isActive()) }
 
   function wantsJapanese(voice: string) {
-    return enabled() && preparation.confirmedDelivery(voice)?.needsTranslation === true
+    const delivery = enabled() ? preparation.confirmedDelivery(voice) : null
+    return delivery?.engineId === IRODORI_ENGINE || delivery?.needsTranslation === true
   }
 
   function speculativeVoiceHint(voice: string): SpeculativeVoiceHint | undefined {
@@ -224,6 +228,9 @@ export function useVoice(options: {
     if (!meta.deferPreparation) void prepare(meta.voice, translate, false)
     if (enabled() && !readyFor(meta.voice)) {
       if (availability.value.engineId === 'off') onStatus('语音朗读已关闭')
+      else if (availability.value.engineId === IRODORI_ENGINE) {
+        onStatus(!isLocalStudioHost() ? IRODORI_LOCAL_ONLY : irodoriSynthesisIssue(availability.value, meta.voice, 'ja'))
+      }
       else onStatus(availability.value.online || availability.value.available ? '当前角色声线未配置' : '语音服务未启动')
     }
   }
@@ -249,7 +256,16 @@ export function useVoice(options: {
     if (!text) return
     const activeTurn = turn
     const delivery = activeTurn && deliveryFor(activeTurn)
-    if (!activeTurn || !delivery || language === 'ja' && !delivery.needsTranslation) return
+    if (!activeTurn || !delivery) return
+    if (delivery.engineId === IRODORI_ENGINE) {
+      // The Chinese captions often arrive before the separate Japanese speech
+      // lane. Never send captions to this Japanese-only engine or a translator.
+      if (language !== 'ja') {
+        if (!activeTurn.irodoriSpeech) activeTurn.irodoriSpeech = 'ignored-chinese'
+        return
+      }
+      activeTurn.irodoriSpeech = 'received-japanese'
+    } else if (language === 'ja' && !delivery.needsTranslation) return
     // Merge short sentences only within their source language. A held Japanese
     // tail can be all kanji; kana detection cannot recover its original route.
     if (activeTurn.bufferedLanguage && activeTurn.bufferedLanguage !== language) finishTurn()
@@ -261,6 +277,10 @@ export function useVoice(options: {
     const activeTurn = turn
     const delivery = activeTurn && deliveryFor(activeTurn)
     if (!activeTurn || !delivery) return
+    if (delivery.engineId === IRODORI_ENGINE && activeTurn.irodoriSpeech === 'ignored-chinese') {
+      activeTurn.irodoriSpeech = 'reported'
+      onError('本次没有日文配音稿，未朗读；中文回复已保留。')
+    }
     sentenceBuffer.push('', true).forEach(s => enqueue(s, activeTurn, delivery, activeTurn.bufferedLanguage === 'ja'))
     activeTurn.bufferedLanguage = undefined
   }
@@ -368,6 +388,10 @@ export function useVoice(options: {
   }
 
   async function resolveSpeechRequest(request: PreparedSentence, signal: AbortSignal, delivery: VoiceDelivery): Promise<PreparedSentence> {
+    if (delivery.engineId === IRODORI_ENGINE) {
+      if (request.language !== 'ja') throw new Error(IRODORI_JAPANESE_ONLY)
+      return request
+    }
     if (!delivery.needsTranslation || request.language === 'ja') return request
     if (/[\u3040-\u30ff]/.test(request.text)) return { ...request, language: 'ja' }
     const translateRequest = await buildChatTranslateRequest(request.text, signal)

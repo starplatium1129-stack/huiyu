@@ -78,6 +78,15 @@ impl Profile {
         onnx_ready || ckpt_ready
     }
 
+    pub fn irodori_configured(&self) -> bool {
+        self.reference.prompt_lang.eq_ignore_ascii_case("ja")
+            && !self.reference.ref_audio_path.trim().is_empty()
+    }
+    pub fn irodori_reference_present(&self, workspace: &Path) -> bool {
+        self.irodori_configured()
+            && super::irodori_reference::checked_reference(workspace, self.reference.ref_audio_path.trim()).is_ok()
+    }
+
     pub fn voxcpm_files_present(&self) -> bool {
         self.configured()
             && std::path::Path::new(self.reference.ref_audio_path.trim()).is_file()
@@ -157,6 +166,7 @@ pub struct Settings {
     pub tts_host: String,
     pub openai: OpenAiTtsConfig,
     pub profiles: HashMap<String, Arc<Profile>>,
+    pub irodori_profiles: HashMap<String, Arc<Profile>>,
     pub native_python: PathBuf,
     pub native_source: PathBuf,
     pub native_config: PathBuf,
@@ -182,13 +192,16 @@ impl Settings {
     pub fn needs_translation(&self) -> bool {
         matches!(
             self.engine,
-            Engine::GptSoVits | Engine::GptSoVitsNative | Engine::VoxCpm2
+            Engine::GptSoVits | Engine::GptSoVitsNative | Engine::VoxCpm2 | Engine::IrodoriTts
         )
     }
 
+    pub fn profiles_for_engine(&self) -> &HashMap<String, Arc<Profile>> {
+        if self.engine == Engine::IrodoriTts { &self.irodori_profiles } else { &self.profiles }
+    }
+
     pub fn voice_ids(&self) -> Vec<String> {
-        let mut extra: Vec<String> = self
-            .profiles
+        let mut extra: Vec<String> = self.profiles_for_engine()
             .keys()
             .filter(|id| !matches!(id.as_str(), "nene" | "natsume") && is_valid_voice_id(id))
             .cloned()
@@ -202,8 +215,7 @@ impl Settings {
     pub fn voice_labels(&self) -> HashMap<String, String> {
         let mut labels = HashMap::new();
         for id in self.voice_ids() {
-            let custom = self
-                .profiles
+            let custom = self.profiles_for_engine()
                 .get(&id)
                 .map(|profile| profile.display_name.trim())
                 .filter(|name| !name.is_empty());
@@ -225,13 +237,14 @@ impl Settings {
         match self.engine {
             Engine::GptSoVitsNative => profile.native_files_present(),
             Engine::VoxCpm2 => profile.voxcpm_files_present(),
+            Engine::IrodoriTts => profile.irodori_reference_present(&self.voxcpm_ai_root),
             _ => profile.configured(),
         }
     }
 
     pub fn voice_catalog_map(&self) -> HashMap<String, String> {
         let mut map = HashMap::new();
-        for (id, profile) in &self.profiles {
+        for (id, profile) in self.profiles_for_engine() {
             if !is_valid_voice_id(id) || !self.profile_available(profile) {
                 continue;
             }
@@ -251,12 +264,12 @@ impl Settings {
         if catalog_id.is_empty() {
             return None;
         }
-        if let Some(profile) = self.profiles.get(catalog_id)
+        if let Some(profile) = self.profiles_for_engine().get(catalog_id)
             && self.profile_available(profile)
         {
             return Some(catalog_id.to_owned());
         }
-        if let Some((id, _)) = self.profiles.iter().find(|(id, profile)| {
+        if let Some((id, _)) = self.profiles_for_engine().iter().find(|(id, profile)| {
             is_valid_voice_id(id)
                 && self.profile_available(profile)
                 && (profile.catalog_id.trim() == catalog_id
@@ -264,7 +277,7 @@ impl Settings {
         }) {
             return Some(id.clone());
         }
-        let mut prefix_matches = self.profiles.iter().filter(|(id, profile)| {
+        let mut prefix_matches = self.profiles_for_engine().iter().filter(|(id, profile)| {
             is_valid_voice_id(id)
                 && self.profile_available(profile)
                 && catalog_id
@@ -283,12 +296,13 @@ pub enum Engine {
     GptSoVits,
     GptSoVitsNative,
     VoxCpm2,
+    IrodoriTts,
 }
 impl Engine {
     pub fn supports_pcm_streaming(self) -> bool {
         // Only the app-owned worker reports a sample rate on every frame.
         // An external GPT service has no such contract.
-        self == Self::VoxCpm2
+        matches!(self, Self::VoxCpm2 | Self::IrodoriTts)
             || (self == Self::GptSoVitsNative
                 && env::var("AICS_GPT_SOVITS_STREAMING").as_deref() != Ok("0"))
     }
@@ -300,6 +314,7 @@ impl Engine {
             Self::GptSoVits => "gpt-sovits",
             Self::GptSoVitsNative => "gpt-sovits-native",
             Self::VoxCpm2 => "voxcpm2",
+            Self::IrodoriTts => "irodori-tts",
         }
     }
     pub fn label(self) -> &'static str {
@@ -310,6 +325,7 @@ impl Engine {
             Self::GptSoVits => "GPT-SoVITS",
             Self::GptSoVitsNative => "GPT-SoVITS（本机）",
             Self::VoxCpm2 => "VoxCPM2",
+            Self::IrodoriTts => "Irodori-TTS（本机）",
         }
     }
 }
@@ -334,7 +350,7 @@ impl Settings {
             .find_map(|value| local_url(value).ok())
             .map(|url| url.origin().ascii_serialization())
             .unwrap_or_else(|| "http://127.0.0.1:9880".into());
-        let profiles: HashMap<String, Arc<Profile>> = saved["voices"]
+        let read_profiles = |value: &Value| -> HashMap<String, Arc<Profile>> { value
             .as_object()
             .map(|voices| {
                 voices
@@ -347,7 +363,9 @@ impl Settings {
                     })
                     .collect()
             })
-            .unwrap_or_default();
+            .unwrap_or_default() };
+        let profiles = read_profiles(&saved["voices"]);
+        let irodori_profiles = read_profiles(&saved["irodoriVoices"]);
         let ai_root = &config.ai_workspace_root;
         let tools = tools_root(root);
         let has_local_profiles = profiles.values().any(|profile| profile.configured());
@@ -356,6 +374,7 @@ impl Settings {
             Some("system") => Engine::System,
             Some("openai-tts") => Engine::OpenAiTts,
             Some("voxcpm2") => Engine::VoxCpm2,
+            Some("irodori-tts") => Engine::IrodoriTts,
             Some("gpt-sovits-native") => Engine::GptSoVitsNative,
             Some("gpt-sovits") => Engine::GptSoVits,
             _ if has_local_profiles => Engine::GptSoVits,
@@ -367,6 +386,7 @@ impl Settings {
             tts_host,
             openai: parse_openai_tts(&saved["ttsApi"]),
             profiles,
+            irodori_profiles,
             native_python: ai_root.join("GPT-SoVITS-env/python.exe"),
             native_source: ai_root.join("GPT-SoVITS"),
             native_config: ai_root.join("Voice/config/tts_infer.yaml"),

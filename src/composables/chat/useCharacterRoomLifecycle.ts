@@ -1,3 +1,4 @@
+import { IRODORI_ENGINE } from '@/application/voice/enginePolicy'
 import { chatProfile } from '@/storage/chatProfile'
 import { textOnlyChatProvider } from '@/config/chatApi'
 import { canRegenerateChatMessage } from '@/utils/chatStorageSchema'
@@ -206,7 +207,7 @@ export function useCharacterStageSync(options: {
       } else if (availability.voices) {
         if (Object.hasOwn(availability.voices, catalogId)) {
           resolvedVoice = catalogId
-        } else {
+        } else if (availability.engineId !== IRODORI_ENGINE) {
           const prefixMatches = Object.keys(availability.voices).filter(id => catalogId.startsWith(`${id}_`))
           if (prefixMatches.length === 1) resolvedVoice = prefixMatches[0]
         }

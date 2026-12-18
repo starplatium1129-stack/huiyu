@@ -335,6 +335,7 @@
 </template>
 
 <script setup lang="ts">
+import { voiceEngineLabels } from '@/application/voice/enginePolicy'
 import { supportsRoomTools } from '@/config/chatApi'
 import { StudioSlider, ToggleSwitch } from '@/components/chatSettingsControls'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -490,13 +491,7 @@ watch([activeChar, branchId], () => { storyReplayOpen.value = false })
 const voicePopoverOpen = ref(false)
 const voiceEngineSummary = computed(() => {
   const id = voice.availability.value.engineId
-  if (id === 'off') return '已关闭'
-  if (id === 'system') return '系统朗读'
-  if (id === 'openai-tts') return '云端语音接口'
-  if (id === 'gpt-sovits-native') return 'GPT-SoVITS 本机'
-  if (id === 'gpt-sovits') return 'GPT-SoVITS'
-  if (id === 'voxcpm2') return 'VoxCPM2'
-  return voice.availability.value.engine || '未检测'
+  return id ? voiceEngineLabels[id] : voice.availability.value.engine || '未检测'
 })
 const currentVoiceLabel = computed(() => {
   const voiceId = currentCharacter.value.voice

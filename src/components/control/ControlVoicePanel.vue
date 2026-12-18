@@ -34,7 +34,7 @@
               <ArchiveIcon :name="mode.icon" />
               <strong>{{ mode.title }}</strong>
               <span class="voice-badge" :data-live="!engineUnconfirmed && activeModeGroup === mode.id">
-                {{ !engineUnconfirmed && activeModeGroup === mode.id ? '使用中' : mode.tag }}
+                {{ !engineUnconfirmed && activeModeGroup === mode.id ? (currentEngine === IRODORI_ENGINE ? '已选择' : '使用中') : mode.tag }}
               </span>
             </div>
             <span class="voice-mode-meta">{{ mode.meta }}</span>
@@ -146,7 +146,7 @@
     <section v-else-if="shownSection === 'local'" class="panel-card voice-detail-card" aria-label="本机角色语音设置">
       <div class="voice-card-head">
         <h3 class="panel-heading">本机角色语音</h3>
-        <button v-if="currentEngine !== localEngine" class="btn btn-quiet btn-sm" type="button" :disabled="voiceSetupLocked || saving || packBusy || !!removingProfileId" @click="applyEngine(localEngine)">
+        <button v-if="currentEngine !== localEngine && localEngine !== IRODORI_ENGINE" class="btn btn-quiet btn-sm" type="button" :disabled="voiceSetupLocked || saving || packBusy || !!removingProfileId" @click="applyEngine(localEngine)">
           直接切到{{ localEngineLabel }}
         </button>
       </div>
@@ -168,6 +168,22 @@
           </div>
         </fieldset>
 
+        <IrodoriVoiceCard
+          v-if="localEngine === IRODORI_ENGINE && setupStatus && irodoriSupported"
+          :key="setupStatus.workspacePath"
+          ref="irodoriCard"
+          class="voice-field-span"
+          :status="setupStatus"
+          :blocked="setupLoading || saving || packBusy || !!removingProfileId"
+          :unconfirmed="!!setupError"
+          :active="!engineUnconfirmed && currentEngine === IRODORI_ENGINE"
+          :reload-status="reloadIrodoriStatus"
+          @activate="applyEngine(IRODORI_ENGINE)"
+          @change="syncAfterVoiceMutation"
+        />
+        <p v-else-if="localEngine === IRODORI_ENGINE" class="voice-field-span" role="status">尚未确认本机 Irodori 能力，原语音方式及声线保留。</p>
+
+        <template v-else>
         <VoiceAutoSetupCard
           ref="autoSetupCard"
           v-if="setupStatus && (localEngine === 'voxcpm2' || localEngine === 'gpt-sovits-native')"
@@ -218,8 +234,10 @@
             </button>
           </div>
         </div>
+        </template>
       </div>
 
+      <template v-if="localEngine !== IRODORI_ENGINE">
       <div class="voice-action-row">
         <button class="btn btn-primary btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(true)">
           {{ packBusy || saving ? '处理中…' : '导入并启用' }}
@@ -301,6 +319,7 @@
           </div>
         </div>
       </details>
+      </template>
     </section>
   </div>
 </template>
@@ -308,6 +327,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onDeactivated, ref, useId, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { IRODORI_ENGINE, readIrodoriVoiceSetup } from '@/application/voice/enginePolicy'
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
@@ -319,6 +340,7 @@ import { useVoiceConfigPanel } from '@/composables/useVoiceConfigPanel'
 
 const VoiceAutoSetupCard = defineAsyncComponent(() => import('./VoiceAutoSetupCard.vue'))
 const VoiceRunnerRepair = defineAsyncComponent(() => import('./VoiceRunnerRepair.vue'))
+const IrodoriVoiceCard = defineAsyncComponent(() => import('./IrodoriVoiceCard.vue'))
 
 const props = defineProps<{
   defaultTargetChar?: string
@@ -334,7 +356,7 @@ const {
   apiFormat, hasSavedApiKey, apiTesting, apiTestAudio, apiTestError, clearPreviews, desktop,
   packFolderPath, packTargetChar, packTargetGroups, packPrompts, packBusy, packPreview,
   profileEntries, removingProfileId,
-  refreshSetup, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,
+  refreshSetup, reloadIrodoriStatus, syncAfterVoiceMutation, applyEngine, previewSystemCharacter, applyApiPreset, saveOpenAiTts, testOpenAiTts,
   pickPackFolder, scanOrApplyPack, removeVoiceProfile,
 } = useVoiceConfigPanel({
   defaultTargetChar: props.defaultTargetChar,
@@ -343,7 +365,9 @@ const {
 
 const autoSetupCard = ref<InstanceType<typeof VoiceAutoSetupCard> | null>(null)
 const repairPanel = ref<InstanceType<typeof VoiceRunnerRepair> | null>(null)
-const voiceSetupLocked = computed(() => !!autoSetupCard.value?.locked || !!repairPanel.value?.locked)
+const irodoriCard = ref<InstanceType<typeof IrodoriVoiceCard> | null>(null)
+const irodoriSupported = computed(() => isLocalStudioHost() && !!readIrodoriVoiceSetup(setupStatus.value?.irodori))
+const voiceSetupLocked = computed(() => !!autoSetupCard.value?.locked || !!repairPanel.value?.locked || !!irodoriCard.value?.locked)
 const refreshBlocked = computed(() => setupLoading.value || saving.value || !!repairPanel.value?.retryBlocked || !!autoSetupCard.value?.retryBlocked)
 async function verifyRunner(receipt: InferenceSetupOperation) {
   await refreshSetup(receipt)
@@ -375,14 +399,15 @@ const audioFormatOptions = [
   { value: 'aac', label: 'AAC' },
 ] as const
 
-const localEngineOptions = [
+const localEngineOptions = computed<readonly { value: typeof localEngine.value; label: string }[]>(() => [
   { value: 'gpt-sovits-native', label: 'GPT-SoVITS 本机' },
   { value: 'gpt-sovits', label: 'GPT-SoVITS 外部' },
   { value: 'voxcpm2', label: 'VoxCPM2' },
-] as const
+  ...(irodoriSupported.value || currentEngine.value === IRODORI_ENGINE ? [{ value: IRODORI_ENGINE, label: 'Irodori-TTS（日语）' }] as const : []),
+])
 
 const localEngineLabel = computed(() =>
-  localEngineOptions.find(opt => opt.value === localEngine.value)?.label ?? localEngine.value,
+  localEngineOptions.value.find(opt => opt.value === localEngine.value)?.label ?? localEngine.value,
 )
 
 const selectedView = ref<VoiceModeId>(activeModeGroup.value)

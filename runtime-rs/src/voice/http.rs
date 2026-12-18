@@ -31,6 +31,11 @@ async fn translate(
     Json(input): Json<Value>,
 ) -> Result<Response> {
     service.running(&state)?;
+    // A stale client must not route an Irodori line to an external chat
+    // provider as an implicit translation fallback.
+    if service.irodori_selected() {
+        return Err(irodori::unsupported_language());
+    }
     let text = input["text"].as_str().unwrap_or("").trim();
     if text.is_empty() || text.encode_utf16().count() > 2000 {
         return Err(ApiError::new(
@@ -73,24 +78,34 @@ async fn status(
     State(state): State<AppState>,
     Extension(service): Extension<Arc<VoiceService>>,
     Query(query): Query<HashMap<String, String>>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
 ) -> Result<Json<Value>> {
     service.running(&state)?;
+    irodori_local(service.irodori_selected(), &headers, peer)?;
     let fresh = query.get("fresh").is_some_and(|value| value == "1");
     if query.get("scope").is_some_and(|value| value == "room") {
         return Ok(Json(service.speech.status_observed(fresh).await));
     }
     let mut result = service.speech.status_observed(fresh).await;
-    result["translation"] = json!({"ready": state.chat.is_some(), "mode": "chat-ai"});
+    result["translation"] = if service.irodori_selected() {
+        json!({"ready":false,"mode":"disabled-for-engine"})
+    } else {
+        json!({"ready": state.chat.is_some(), "mode": "chat-ai"})
+    };
     Ok(Json(result))
 }
 async fn prepare(
     State(state): State<AppState>,
     Extension(service): Extension<Arc<VoiceService>>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
     Json(input): Json<Value>,
 ) -> Result<Json<Value>> {
     service.running(&state)?;
     let voice = input["voice"].as_str().unwrap_or("");
     let settings = service.speech.current_settings();
+    irodori_local(settings.engine == config::Engine::IrodoriTts, &headers, peer)?;
     let pinned = payload::check_engine(&input, &settings)?;
     let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 200);
     match settings.engine {
@@ -130,6 +145,7 @@ async fn prepare(
                         .can_prewarm_voice(service.voxcpm_coexist_kind(), service.voxcpm_ready())
                         .await
             }
+            (Engine::IrodoriTts, _) => service.irodori_ready(),
             (Engine::GptSoVits, _) => true,
             _ => false,
         };
@@ -153,6 +169,7 @@ async fn post_audio(
 ) -> Result<Response> {
     service.running(&state)?;
     let settings = service.speech.current_settings();
+    irodori_local(settings.engine == config::Engine::IrodoriTts, &headers, peer)?;
     let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 240);
     let value = payload::validate(&input, &settings, state.voice_admission())?;
     let mut response = service
@@ -185,6 +202,7 @@ async fn get_audio(
     }
     let input = serde_json::to_value(query).expect("String query serializes");
     let settings = service.speech.current_settings();
+    irodori_local(settings.engine == config::Engine::IrodoriTts, &headers, peer)?;
     let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 240);
     let value = payload::validate(&input, &settings, state.voice_admission())?;
     let (bytes, content_type, cached, spec) = service
@@ -225,6 +243,7 @@ async fn get_pcm(
     service.running(&state)?;
     let input = serde_json::to_value(query).expect("String query serializes");
     let settings = service.speech.current_settings();
+    irodori_local(settings.engine == config::Engine::IrodoriTts, &headers, peer)?;
     let deadline = Deadline::now() + service.speech.timeout_for(settings.engine, 180);
     let value = payload::validate(&input, &settings, state.voice_admission())?;
     let mut response = service
@@ -242,6 +261,13 @@ async fn get_pcm(
         ),
     );
     Ok(response)
+}
+
+fn irodori_local(selected: bool, headers: &HeaderMap, peer: SocketAddr) -> Result<()> {
+    if selected && !security::is_direct_local(headers, peer.ip()) {
+        return Err(ApiError::new(403, "IRODORI_LOCAL_ONLY", "Irodori 声线仅限本机"));
+    }
+    Ok(())
 }
 
 // Provider diagnostics can contain local filenames. Keep them inside the local

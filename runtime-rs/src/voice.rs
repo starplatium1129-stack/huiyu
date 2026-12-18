@@ -1,4 +1,5 @@
-pub(crate) use huiyu_voice::{config, native, payload, voxcpm, voxcpm_native};
+pub(crate) use huiyu_voice::{config, irodori, native, payload, voxcpm, voxcpm_native};
+mod irodori_assets;
 pub(crate) use config::{is_valid_voice_id, profile_configured, tools_root};
 mod http;
 pub use http::router;
@@ -75,6 +76,7 @@ impl VoiceService {
         self.speech.close();
         self.speech.native.close().await;
         self.speech.voxcpm.close().await;
+        self.speech.irodori.close().await;
         self.probes.close().await;
     }
     pub(crate) fn speculative_native_available(&self) -> bool {
@@ -95,6 +97,7 @@ impl VoiceService {
             && previous.tts_host == next.tts_host
             && previous.openai == next.openai
             && previous.profiles == next.profiles
+            && previous.irodori_profiles == next.irodori_profiles
         {
             next.voice_revision = previous.voice_revision.clone();
         }
@@ -142,6 +145,7 @@ impl VoiceService {
                 response_format: response_format.to_owned(),
             },
             profiles: Default::default(),
+            irodori_profiles: Default::default(),
             native_python: Default::default(),
             native_source: Default::default(),
             native_config: Default::default(),
@@ -172,6 +176,27 @@ impl VoiceService {
     }
     pub(crate) fn native_selected(&self) -> bool {
         self.speech.current_settings().engine == config::Engine::GptSoVitsNative
+    }
+    pub(crate) fn irodori_selected(&self) -> bool {
+        self.speech.current_settings().engine == config::Engine::IrodoriTts
+    }
+    pub(crate) fn irodori_ready(&self) -> bool { self.speech.irodori.ready() }
+    pub(crate) fn irodori_status(&self) -> Value { self.speech.irodori.status() }
+    pub(crate) async fn probe_irodori(&self) -> Result<()> {
+        self.speech.irodori.probe(Deadline::now() + irodori::COLD_BUDGET).await
+    }
+    pub(crate) async fn release_voxcpm_after_irodori_switch(&self) -> Result<()> {
+        if self.irodori_selected() && self.voxcpm_ready() {
+            let _idle = self.speech.queue.acquire_idle_preempting(Duration::from_millis(900)).await?;
+            if self.irodori_selected() {
+                self.speech.voxcpm.retire().await?;
+            }
+        }
+        Ok(())
+    }
+    pub(crate) async fn retire_irodori(&self) -> Result<()> {
+        self.speech.irodori.invalidate_requests();
+        self.speech.irodori.retire().await
     }
     pub(crate) fn voxcpm_selected(&self) -> bool {
         self.speech.current_settings().engine == config::Engine::VoxCpm2
@@ -270,11 +295,15 @@ impl VoiceService {
         cancel: &CancellationToken,
     ) -> Result<axum::body::Bytes> {
         self.running(state)?;
-        let raw: String = text.trim().chars().take(500).collect();
+        let settings = self.speech.current_settings();
+        let raw: String = if settings.engine == config::Engine::IrodoriTts {
+            text.trim().to_owned()
+        } else {
+            text.trim().chars().take(500).collect()
+        };
         if raw.is_empty() {
             return Err(ApiError::invalid("语音台词不能为空"));
         }
-        let settings = self.speech.current_settings();
         match settings.engine {
             config::Engine::Off => {
                 return Err(ApiError::new(
@@ -323,9 +352,14 @@ impl VoiceService {
                     .map(str::trim)
                     .filter(|text| text.chars().any(is_kana));
                 if let Some(japanese) = japanese {
-                    (japanese.chars().take(500).collect(), "ja", "chat")
+                    let japanese = if settings.engine == config::Engine::IrodoriTts {
+                        japanese.to_owned()
+                    } else { japanese.chars().take(500).collect() };
+                    (japanese, "ja", "chat")
                 } else if kana_count >= 3 || all_kana {
                     (raw, "ja", "input")
+                } else if settings.engine == config::Engine::IrodoriTts {
+                    return Err(irodori::unsupported_language());
                 } else if let Some(chat) = state.chat.as_ref() {
                     let translated = chat
                         .translate_zh_ja(state, &raw, None, true, cancel.child_token())

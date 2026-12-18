@@ -379,7 +379,7 @@ pub fn trusted_graph(path: &Path, file: &File, model_sha256: &str) -> bool {
         && lookup(&CACHE, &path, &fingerprint, None, Some(model_sha256)).is_some()
 }
 
-#[cfg(any(test, feature = "test-support"))]
+/// Metadata-bound receipt lookup for passive status; never reads file contents.
 pub fn has_file_receipt(path: &Path, sha256: &str) -> bool {
     let Ok(lease) = FileLease::open(path) else {
         return false;

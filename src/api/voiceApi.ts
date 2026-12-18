@@ -1,3 +1,4 @@
+import { IRODORI_ENGINE, IRODORI_REQUEST_TIMEOUT_MS } from '../application/voice/enginePolicy.ts'
 import { isRecord as isObject } from '../utils/dataRecords.ts'
 import type { TranslateRequest, TtsRequest, VoiceBinding, VoicePrepareRequest } from '../../types/voice.ts'
 import { ApiClientError, apiClient, type ApiResponseObject } from './client.ts'
@@ -32,7 +33,8 @@ async function synthesizeVoice(payload: VoiceSynthesisPayload, options: VoiceCal
   if (options.signal?.aborted) throw new ApiClientError('请求已取消', { kind: 'aborted' })
   options.signal?.addEventListener('abort', abort, { once: true })
   let timedOut = false
-  const timer = setTimeout(() => { timedOut = true; controller.abort() }, VOICE_API_TIMEOUTS.synthesize)
+  const timeout = payload.expectedEngineId === IRODORI_ENGINE ? IRODORI_REQUEST_TIMEOUT_MS : VOICE_API_TIMEOUTS.synthesize
+  const timer = setTimeout(() => { timedOut = true; controller.abort() }, timeout)
   try {
     const response = await runtimeFetch('/api/tts', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -109,7 +111,7 @@ export const voiceApi: VoiceApi = {
   prepare(payload, options = {}) {
     return apiClient.request<VoicePrepareResult>('/api/voice/prepare', {
       method: 'POST', cache: 'no-store', body: payload, signal: options.signal,
-      timeoutMs: VOICE_API_TIMEOUTS.prepare, validate: isPrepare,
+      timeoutMs: payload.expectedEngineId === IRODORI_ENGINE ? IRODORI_REQUEST_TIMEOUT_MS : VOICE_API_TIMEOUTS.prepare, validate: isPrepare,
     })
   },
   translate(payload, options = {}) {
@@ -124,8 +126,8 @@ export const voiceApi: VoiceApi = {
   },
   getSetupStatus(options = {}) {
     return apiClient.request<VoiceSetupStatus>('/api/voice/setup-status', {
-      cache: 'no-store', signal: options.signal, timeoutMs: VOICE_API_TIMEOUTS.status,
-      validate: value => value.ok === true && isObject(value.checks),
+      cache: 'no-store', cachePolicy: 'bypass', signal: options.signal, timeoutMs: VOICE_API_TIMEOUTS.status,
+      validate: value => value.ok === true && typeof value.workspacePath === 'string' && isObject(value.checks),
     })
   },
   importPack(payload, options = {}) {

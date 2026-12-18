@@ -174,6 +174,18 @@ impl ControlService {
                 return Ok(());
             }
         }
+        if kind == ServiceKind::Voice && self.voice.irodori_selected() {
+            if start {
+                self.voice.probe_irodori().await?;
+            } else {
+                self.voice.retire_irodori().await?;
+            }
+            self.state.lock().unwrap().health_at = None;
+            if !op["kind"].as_str().is_some_and(|kind| kind.starts_with("mode-")) {
+                self.stage(op, 1);
+            }
+            return Ok(());
+        }
         if kind == ServiceKind::Voice && self.voice.native_selected() {
             if start {
                 self.voice.start_native(Some(self.clone())).await?;
@@ -426,6 +438,17 @@ impl ControlService {
                             service.release_comfy_models().await?;
                             service.stage(&op, 1);
                             service.log("当前语音模式无需启动本地语音服务");
+                        } else if service.voice.irodori_selected() {
+                            // CPU Irodori never takes GPU handoff permits. Preserve
+                            // this mode's existing drawing cleanup independently.
+                            {
+                                let _handoff = service.native_chat_handoff().await?;
+                                service.release_comfy_models().await?;
+                            }
+                            service.stage(&op, 1);
+                            if let Err(error) = service.service_action(ServiceKind::Voice, true, &op).await {
+                                service.log(&format!("本机语音未启动（{}），仍可进入聊天", error.message));
+                            }
                         } else if service.voice.native_selected()
                             || (engine == "voxcpm2" && service.voice.voxcpm_files_present())
                         {

@@ -23,6 +23,7 @@ pub fn router(service: Arc<ControlService>) -> Router<crate::AppState> {
         .merge(inference_setup::routes())
         .merge(native_setup::routes())
         .merge(voice_profiles::routes())
+        .route("/api/voice/irodori/probe", post(probe_irodori))
         .merge(setup_http::routes())
         .route("/api/share-link", get(share))
         .route("/api/logs", get(logs))
@@ -56,6 +57,11 @@ async fn local(
         .headers_mut()
         .insert("cache-control", HeaderValue::from_static("no-store"));
     response
+}
+async fn probe_irodori(Extension(service): Extension<Arc<ControlService>>) -> Result<Json<Value>> {
+    service.voice.probe_irodori().await?;
+    service.state.lock().unwrap().health_at = None;
+    Ok(Json(json!({"ok":true,"irodori":service.voice.irodori_status()})))
 }
 async fn action(
     Extension(s): Extension<Arc<ControlService>>,
@@ -288,6 +294,7 @@ mod configuration {
                                 | "system"
                                 | "openai-tts"
                                 | "voxcpm2"
+                                | "irodori-tts"
                                 | "gpt-sovits"
                                 | "gpt-sovits-native"
                         )
@@ -321,7 +328,27 @@ mod configuration {
             || patch.get("ttsApi").is_some()
             || patch.get("ttsHost").is_some();
         if voice_changed {
-            s.patch_voice(patch, |_, _| Ok(true), || {}).await?;
+            let voice = s.voice.clone();
+            let workspace = s.config.ai_workspace_root.clone();
+            s.patch_voice(patch, move |saved, patch| {
+                if patch["ttsEngine"] == "irodori-tts" && saved["ttsEngine"] != "irodori-tts" {
+                    if !voice.irodori_ready() {
+                        return Err(ApiError::new(409, "IRODORI_NOT_READY", "请先在「语音与朗读」验证本机 Irodori，再启用"));
+                    }
+                    let profiles = saved["irodoriVoices"].as_object();
+                    let has_profile = profiles.is_some_and(|profiles| profiles.iter().any(|(id, p)| {
+                        crate::voice::is_valid_voice_id(id)
+                            && p["promptLang"] == "ja"
+                            && p["refAudioPath"].as_str().is_some_and(|path| {
+                                huiyu_voice::irodori_reference::checked_reference(&workspace, path).is_ok()
+                            })
+                    }));
+                    if !has_profile {
+                        return Err(ApiError::new(409, "VOICE_UNCONFIGURED", "请先为至少一个角色采用经过校验的日语参考 WAV"));
+                    }
+                }
+                Ok(true)
+            }, || {}).await?;
         } else {
             s.patch(patch).await?;
         }

@@ -12,7 +12,7 @@
 | huiyu-channels | QQ 网关与收发、微信消息与校验、通道配置读写 | core、storage |
 | huiyu-media | 帧编码、音频解析、视频转码、风格资源和输出类型 | core、catalog |
 | huiyu-images | 图像输入校验、原生模型计划、资源就绪与执行适配 | core、catalog、inference、media、storage |
-| huiyu-voice | GPT-SoVITS / VoxCPM 工作进程、请求许可、语音配置与输入校验 | core、inference |
+| huiyu-voice | GPT-SoVITS / VoxCPM / Irodori 工作进程、请求许可、语音配置与输入校验 | core、inference |
 | huiyu-control | 可恢复操作日志、状态转换、语音共存预算与日志读取 | core、catalog、contracts |
 | huiyu-inference | 生成队列、原生执行器、ONNX、ComfyUI 与生成路由 | core、storage、catalog、resources、media |
 | huiyu-contracts | HTTP DTO、开发期生成 TypeScript 声明及响应校验 | 无 |
@@ -22,6 +22,8 @@
 启动时先从图像作用域取出独立的 GPU 放行句柄，再构造控制服务，最后把控制端口交给各生成作用域。放行句柄只共享引擎、信号量和退出跟踪。控制服务弱持有这份能力凭据，而不是图像服务：作用域被撤销时不会延长引擎寿命，也不会把“图像运行时未接入”误报为“运行时已关闭”。聊天和语音保留原先的显存放行顺序与许可寿命；缺少图像作用域、但配置为本机原生绘图或原生视频时，聊天交接仍返回 503。远程绘图只向控制服务提供可用性探测。
 
 图像和通用生成作用域在构造时接收 `InferenceControl` 与预执行协调器，视频作用域只接收控制端口。语音控制权限按合成请求传入，不写入 HTTP 请求体和语音缓存，也不长期保存在工作进程里。控制服务仅通过 `VramPressureSignal` 取消占用显存的预执行，聊天通过 `VoiceSink` 请求语音预合成。测试夹具由主程序的开发依赖启用。
+
+Irodori-TTS 是可选的本机日语路线。运行器和 v5 Small MF Q8_0 权重由安装清单固定；只有固定的 CPU 子进程完成协议握手和预热才显示就绪。启用前需明确为角色采用工作区内的日语参考 WAV，不移植 Vox LoRA、不改旧配置或默认引擎。默认以完整 WAV 播放，显式 PCM 接口检测断流且不缓存截断音频，不自动联网翻译或回退到其他引擎。
 
 修改聊天协议后可单独运行 `cargo check -p huiyu-chat`，完整应用检查仍需检查依赖它的主程序。运行 `cargo test --workspace` 覆盖已移入各包的测试。
 

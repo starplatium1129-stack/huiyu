@@ -118,6 +118,11 @@ impl Speech {
                 self.execute_native(value, &permit, deadline, false).await?;
                 return Ok(());
             }
+            if settings.engine == Engine::IrodoriTts {
+                self.irodori.prepare(value, permit.serial.clone(), deadline).await?;
+                self.record_active(value);
+                return Ok(());
+            }
             if settings.engine == Engine::VoxCpm2 {
                 if !self.voxcpm.native_available() {
                     return Err(ApiError::new(

@@ -43,7 +43,12 @@ const INFERENCE_TOOLS = new Set([
 function includeTools(parts:string[],file:string):boolean {
   if(parts[0]==='inference') return parts.length===1 ? fs.statSync(file).isDirectory() : parts.length===2&&INFERENCE_TOOLS.has(parts[1]);
   if(parts[0]==='interrogate') return parts.length===1 ? fs.statSync(file).isDirectory() : parts.length===2&&INTERROGATE_TOOLS.has(parts[1]);
-  if(parts[0]==='voice') return parts.length===1 ? fs.statSync(file).isDirectory() : parts.length===2&&parts[1]==='managed-voice-packs.json';
+  if (parts[0] === 'voice') {
+    if (parts.length === 1) return fs.statSync(file).isDirectory();
+    if (parts.length === 2) return ['managed-voice-packs.json', 'managed-irodori.json', 'irodori-licenses'].includes(parts[1]);
+    return parts.length === 3 && parts[1] === 'irodori-licenses' && ['NOTICE.txt', 'speech-cpp-MIT.txt',
+      'ggml-MIT.txt', 'irodori-model-MIT.txt', 'dacvae-APACHE-2.0.txt'].includes(parts[2]);
+  }
   return parts.length===1&&TOOLS.has(parts[0].replace(/\.(?:br|gz)$/i,''));
 }
 function includeData(parts: string[], file: string, catalogSnapshot = false, entry?: fs.Dirent): boolean {

@@ -96,6 +96,29 @@ export async function saveVoiceSetupRecovery(workspace: string, value: VoiceSetu
   await storeRecovery(voiceKey(workspace), value)
 }
 
+// The separately installed Irodori assets never select an engine. Keep its
+// operation identity out of the old Vox/GPT preparation journal.
+const irodoriKey = (workspace: string) => 'aics-model-draft-irodori-setup-' + encodeURIComponent(workspace)
+export interface IrodoriSetupRecovery extends SetupRecovery { planId: string; startedAt?: number }
+
+export function readIrodoriSetupRecovery(workspace: string): IrodoriSetupRecovery | null {
+  const record = readRecovery(irodoriKey(workspace))
+  if (!record) return null
+  const { id, runtimeId, raw } = record
+  if (record.workspace !== workspace || !('planId' in raw) || typeof raw.planId !== 'string' || !raw.planId
+    || ('startedAt' in raw && (!Number.isSafeInteger(raw.startedAt) || Number(raw.startedAt) < 0))) {
+    throw new Error('Irodori 原安装编号无法读取，已保留原记录。')
+  }
+  return { id, workspace, runtimeId, planId: raw.planId, startedAt: 'startedAt' in raw ? Number(raw.startedAt) : undefined }
+}
+
+export async function saveIrodoriSetupRecovery(workspace: string, value: IrodoriSetupRecovery | null, previousId?: string) {
+  if (readIrodoriSetupRecovery(workspace)?.id !== previousId || (value && value.workspace !== workspace)) {
+    throw new Error('Irodori 安装记录已变化，请刷新核对。')
+  }
+  await storeRecovery(irodoriKey(workspace), value)
+}
+
 export function savedSetupModel(workspace: string) {
   return profileLocalStorage.getItem(modelKey(workspace))
 }

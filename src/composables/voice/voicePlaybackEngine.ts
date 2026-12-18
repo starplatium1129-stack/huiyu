@@ -1,3 +1,4 @@
+import { IRODORI_ENGINE, IRODORI_REQUEST_TIMEOUT_MS } from '../../application/voice/enginePolicy.ts'
 import { reactive, shallowReactive } from 'vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '../../platform/runtimeUrl.ts'
 import { isAbortError } from '../../utils/stream.ts'
@@ -368,6 +369,7 @@ export function createVoicePlaybackEngine(options: {
     currentAudio = audio; attachAnalyser(audio)
     onStatus('语音合成中…'); notifyActivity()
     const playback = playVoiceAudio(audio, {
+      loadTimeoutMs: item.source?.delivery.engineId === IRODORI_ENGINE ? IRODORI_REQUEST_TIMEOUT_MS : undefined,
       onStarted: () => { if (sess === getSession() && currentAudio === audio) { onExpression(item.emotion); onSpeaking(true, item.mid); onStatus('播放中…'); startLipSync() } },
       onSlow: extension => { if (sess === getSession() && currentAudio === audio) onStatus(extension === 1 ? '语音生成较慢，继续等待…' : '语音生成很慢，还在排队…') },
     })
@@ -474,6 +476,7 @@ export function createVoicePlaybackEngine(options: {
       replayAudio = audio; attachAnalyser(audio)
       onSpeaking(false); onExpression('neutral'); stopLipSync(); onStatus('正在加载重播语音…'); notifyActivity()
       const playback = playVoiceAudio(audio, {
+        loadTimeoutMs: clip.source?.delivery.engineId === IRODORI_ENGINE ? IRODORI_REQUEST_TIMEOUT_MS : undefined,
         onStarted: () => { if (ownsReplay() && replayAudio === audio) { onExpression(clip.emotion || 'neutral'); onSpeaking(true, mid); onStatus('重播中…'); startLipSync() } },
         onSlow: () => { if (ownsReplay() && replayAudio === audio) onStatus('重播语音加载较慢，继续等待…') },
         onCleanup: release,

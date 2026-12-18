@@ -10,10 +10,13 @@ use base64::Engine as _;
 use serde::Deserialize;
 use std::path::Path;
 
+mod irodori;
+
 pub(super) fn routes() -> Router<crate::AppState> {
     Router::new()
         .route("/api/voice/existing-profiles", get(existing))
         .route("/api/voice/setup-status", get(setup_status))
+        .route("/api/voice/irodori/profiles/{id}", post(irodori::set_profile))
         .route("/api/voice/import-pack", post(import::import_pack))
         .route("/api/voice/profiles/{id}", delete(remove_profile))
         .route("/api/voice/test-api", post(test_api))
@@ -157,7 +160,9 @@ async fn existing(Extension(service): Extension<Arc<ControlService>>) -> Result<
 async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Result<Json<Value>> {
     let ai_root = service.config.ai_workspace_root.clone();
     let app_root = service.config.app_root.clone();
-    let checks = tokio::task::spawn_blocking(move || {
+    let runtime_root = service.config.runtime_root.clone();
+    let voice = service.voice.clone();
+    let (checks, mut irodori) = tokio::task::spawn_blocking(move || {
         let tools = crate::voice::tools_root(&app_root);
         let packs_path = tools.join("voice").join("managed-voice-packs.json");
         let packs = std::fs::read(&packs_path)
@@ -171,7 +176,8 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
         let gsv_ort_runtime = crate::voice::native::resolve_ort_dll(&ai_root).is_some();
         let gsv_base_models = crate::voice::native::gsv_base_models_present(&ai_root);
         let gsv_native_ready = gsv_native_bin && gsv_ort_runtime && gsv_base_models;
-        json!({
+        let irodori = voice.irodori_status();
+        let checks = json!({
             "checks": {
                 "gptSovitsDir": ai_root.join("GPT-SoVITS/GPT_SoVITS/TTS_infer_pack/TTS.py").is_file(),
                 "gptSovitsEnv": ai_root.join("GPT-SoVITS-env").join("python.exe").is_file(),
@@ -193,10 +199,19 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
                 "voiceScript": app_root.join("scripts/lib/managed-voice.ps1").is_file(),
             },
             "packs": packs,
-        })
+            "irodoriCandidates": match irodori::candidates(&runtime_root, &ai_root) {
+                Ok(candidates) => json!({"profiles": candidates}),
+                Err(error) => json!({"profiles": {}, "error": error.code}),
+            },
+        });
+        (checks, irodori)
     })
     .await
     .map_err(|_| ApiError::new(503, "VOICE_STATUS_FAILED", "语音环境检查失败"))?;
+    irodori["profileCandidates"] = checks["irodoriCandidates"]["profiles"].clone();
+    if let Some(error) = checks["irodoriCandidates"]["error"].as_str() {
+        irodori["profileCandidatesError"] = json!(error);
+    }
     let saved = service.saved.read().unwrap().clone();
     let mut profiles = serde_json::Map::new();
     for id in ["nene", "natsume"] {
@@ -221,6 +236,7 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
         "profiles": Value::Object(profiles),
         "checks": checks["checks"],
         "packs": checks["packs"],
+        "irodori": irodori,
     })))
 }
 

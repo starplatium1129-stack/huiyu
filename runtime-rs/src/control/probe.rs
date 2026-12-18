@@ -30,6 +30,7 @@ impl ControlService {
                 Some("openai-tts") => return self.voice.openai_configured(),
                 Some("gpt-sovits-native") => return self.voice.native_ready(),
                 Some("voxcpm2") => return self.voice.voxcpm_native_ready(),
+                Some("irodori-tts") => return self.voice.irodori_ready(),
                 _ => {}
             }
         }

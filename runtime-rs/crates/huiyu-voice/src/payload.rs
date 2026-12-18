@@ -116,6 +116,30 @@ pub fn validate(input: &Value, settings: &Arc<Settings>, admission: huiyu_core::
                 payload,
             });
         }
+        Engine::IrodoriTts => {
+            if language != "ja" {
+                return Err(super::irodori::unsupported_language());
+            }
+            let profile = settings.irodori_profiles.get(voice).filter(|p| p.irodori_configured())
+                .ok_or_else(|| ApiError::new(409, "VOICE_UNCONFIGURED", "请在语音配置中为该角色明确采用本机日语参考 WAV"))?
+                .clone();
+            let text = normalize(raw, &language);
+            if text.is_empty() {
+                return Err(ApiError::new(400, "VOICE_INVALID", "台词规范化后为空"));
+            }
+            let speed = input["speed"].as_f64()
+                .or_else(|| input["speed"].as_str().and_then(|s| s.parse().ok()));
+            let emotion = field(input, "emotion", "neutral").to_lowercase();
+            let payload = json!({
+                "text": text, "text_lang": "ja",
+                "ref_audio_path": profile.reference.ref_audio_path.trim(),
+                "emotion": if EMOTIONS.contains(&emotion.as_str()) { emotion.as_str() } else { "neutral" },
+                "speed_factor": numeric(speed, 1.0, 0.75, 1.35, false),
+                "seed": numeric(profile.seed, 1234.0, 0.0, 2147483647.0, true) as i64,
+            });
+            return Ok(Validated { admission, settings: Arc::clone(settings), pinned,
+                voice: voice.into(), profile, payload });
+        }
         Engine::GptSoVits | Engine::GptSoVitsNative | Engine::VoxCpm2 => {}
     }
     let profile = settings

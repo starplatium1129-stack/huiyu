@@ -15,7 +15,7 @@
                 <RouterLink :to="{ query: route.query, hash: '#setup-chat-options' }" class="btn btn-ghost btn-sm">准备模型</RouterLink>
                 <button v-if="llamaManaged" class="btn btn-danger btn-sm" type="button" :disabled="!canReleaseLlama" @click="releaseLlama">释放显存</button>
               </template>
-              <template v-else-if="service.key === 'voice' && (virtualVoiceMode || (!['gpt-sovits-native', 'voxcpm2'].includes(ttsEngine) && !scripts.voiceStart))">
+              <template v-else-if="service.key === 'voice' && (irodoriMode || virtualVoiceMode || (!['gpt-sovits-native', 'voxcpm2'].includes(ttsEngine) && !scripts.voiceStart))">
                 <RouterLink to="/control?section=control-voice" class="btn btn-ghost btn-sm">语音配置</RouterLink>
               </template>
               <template v-else-if="service.key !== 'ollama' && startingService !== service.key">
@@ -74,7 +74,7 @@
       <details id="control-connection-settings" class="panel-card service-config-panel">
         <StudioDisclosureSummary>
           <span>服务地址与声线</span>
-          <span class="voice-count">{{ activeVoiceEngine }} · {{ voiceConfiguredCount }} 套声线</span>
+          <span class="voice-count">{{ activeVoiceEngine }}<template v-if="!irodoriMode"> · {{ voiceConfiguredCount }} 套声线</template></span>
         </StudioDisclosureSummary>
         <div data-disclosure-content>
         <div class="tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-s-2 tw:mb-s-3">
@@ -97,7 +97,7 @@
         </div>
         </template>
 
-        <details class="voice-config">
+        <details v-if="!irodoriMode" class="voice-config">
           <StudioDisclosureSummary><ArchiveIcon name="sound" /> 角色声线配置 <span class="voice-count">{{ voiceConfiguredCount }} 套已配置</span></StudioDisclosureSummary>
           <div data-disclosure-content>
           <button v-if="ttsEngine === 'gpt-sovits-native' || ttsEngine === 'voxcpm2'" class="btn btn-quiet btn-sm voice-import" type="button" :disabled="readingVoices || opBusy" @click="readExistingVoices">{{ readingVoices ? '读取中…' : '读取已有声线' }}</button>
@@ -118,7 +118,7 @@
         <div class="config-save-row" :aria-busy="savingConfig">
           <p v-if="configIssue" class="field-help" role="alert">{{ configIssue }}</p>
           <p v-else-if="configNotice" class="field-help" role="status">{{ configNotice }}</p>
-          <StudioLiquidButton label="保存连接与声线" :busy="savingConfig" :complete="configSaved" :disabled="opBusy || !statusLoaded" @click="saveConfig" />
+          <StudioLiquidButton :label="irodoriMode ? '保存连接设置' : '保存连接与声线'" :busy="savingConfig" :complete="configSaved" :disabled="opBusy || !statusLoaded" @click="saveConfig" />
         </div>
         </div>
       </details>
@@ -127,6 +127,7 @@
 
 <script setup lang="ts">
 import { computed, type Ref } from 'vue'
+import { IRODORI_ENGINE } from '@/application/voice/enginePolicy'
 import SchemaFormRenderer from '@/components/schema-ui/SchemaFormRenderer.vue'
 import { voiceProfileFieldSchema } from './voiceProfileFields'
 import type { UiFormValues } from '../../../types/uiSchema'
@@ -176,6 +177,7 @@ const voiceNeneFields = voiceFields({ reference: voiceNeneRef, prompt: voiceNene
   lora: voiceNeneLora, gpt: voiceNeneGpt, sovits: voiceNeneSovits })
 const voiceNatsumeFields = voiceFields({ reference: voiceNatsumeRef, prompt: voiceNatsumePrompt,
   lora: voiceNatsumeLora, gpt: voiceNatsumeGpt, sovits: voiceNatsumeSovits })
+const irodoriMode = computed(() => ttsEngine.value === IRODORI_ENGINE)
 const virtualVoiceMode = computed(() => ['system', 'openai-tts', 'off'].includes(ttsEngine.value))
 const localScriptVoiceMode = computed(() => ttsEngine.value === 'gpt-sovits')
 const { serviceAction, switchMode, saveAutoStartVoice, saveConfig, savingConfig, configSaved, configIssue, configNotice, canCancelOperation, operationCancelling, cancelOperation, readExistingVoices, readingVoices } = actions
@@ -255,7 +257,8 @@ const serviceCards = computed<Array<{ key: ControlService; name: string; icon: A
         ? (ttsOnline.value ? '云端接口已配置' : '待填写接口地址与模型')
         : ttsEngine.value === 'off'
           ? '已关闭语音朗读'
-          : `${voiceConfiguredCount.value} / 2 声线已配置`,
+          : irodoriMode.value ? (ttsOnline.value ? 'Irodori 日语本机已连接' : '请在语音配置核对 Irodori 本机状态')
+            : `${voiceConfiguredCount.value} / 2 声线已配置`,
   },
   { key: 'ollama', name: 'Ollama 本地对话', icon: 'chat', online: ollamaOnline.value, detail: ollamaOnline.value ? ollamaMeta.value : '按需加载' },
 ])

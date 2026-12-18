@@ -98,6 +98,14 @@ impl Speech {
                 self.stream_inner(value, key, true, deadline).await?
             }
             Engine::GptSoVitsNative => self.stream_native_pcm(value, key, deadline).await?,
+            Engine::IrodoriTts => {
+                let permit = self.queue.enter(self.queue.reserve()?, &self.cancel, deadline, speech_timeout).await?;
+                self.check_dispatch(&value)?;
+                let wait = permit.wait_ms;
+                let stream = self.irodori.start_stream(&value, permit, deadline).await?;
+                self.record_active(&value);
+                self.wrap_native_pcm_stream(stream, wait, key, deadline)
+            }
             _ => {
                 return Err(ApiError::new(
                     409,

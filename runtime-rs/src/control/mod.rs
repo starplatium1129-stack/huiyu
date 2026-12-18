@@ -107,6 +107,7 @@ pub(super) fn default_tts_engine(saved: &Value) -> &'static str {
         Some("system") => "system",
         Some("openai-tts") => "openai-tts",
         Some("voxcpm2") => "voxcpm2",
+        Some("irodori-tts") => "irodori-tts",
         Some("gpt-sovits-native") => "gpt-sovits-native",
         Some("gpt-sovits") => "gpt-sovits",
         _ => {
@@ -406,14 +407,23 @@ mod settings {
                 .patch_checked(patch, prepare, move || {
                     committed();
                     let was_native = service.voice.native_selected();
+                    let was_irodori = service.voice.irodori_selected();
+                    let was_voxcpm = service.voice.voxcpm_selected();
                     service.sync_voice_settings();
-                    if !was_native || service.voice.native_selected() {
-                        return None;
-                    }
+                    let stop_native = was_native && !service.voice.native_selected();
+                    let stop_irodori = was_irodori && !service.voice.irodori_selected();
+                    let retire_voxcpm = was_voxcpm && service.voice.irodori_selected();
+                    if !stop_native && !stop_irodori && !retire_voxcpm { return None; }
                     let voice = service.voice.clone();
                     Some(service.tasks.spawn(async move {
-                        if !voice.native_selected() {
+                        if stop_native && !voice.native_selected() {
                             let _ = voice.retire_native().await;
+                        }
+                        if retire_voxcpm {
+                            let _ = voice.release_voxcpm_after_irodori_switch().await;
+                        }
+                        if stop_irodori && !voice.irodori_selected() {
+                            let _ = voice.retire_irodori().await;
                         }
                     }))
                 })

@@ -1,4 +1,5 @@
 import { computed, ref, type ComputedRef, type Ref } from 'vue'
+import { IRODORI_ENGINE, irodoriRuntimeReady } from '@/application/voice/enginePolicy'
 import { controlApi } from '@/api/controlApi'
 import { usePolling } from '@/composables/usePolling'
 import type { useVoice } from '@/composables/useVoice'
@@ -55,6 +56,14 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
       const ok = voice.readyFor(voiceId)
       voiceCapabilityText.value = ok ? '云端语音就绪' : '云端语音未配置'
       voiceCapabilityState.value = ok ? 'ready' : 'warning'
+      showVoiceRecovery.value = !ok
+    } else if (engineId === IRODORI_ENGINE) {
+      const ok = voice.readyFor(voiceId)
+      const verified = voice.availability.value.online && irodoriRuntimeReady(voice.availability.value.irodori)
+      voiceCapabilityText.value = ok
+        ? (verified ? 'Irodori 日语就绪' : 'Irodori 日语按需加载')
+        : verified ? 'Irodori 声线尚未启用' : 'Irodori 本机待核对'
+      voiceCapabilityState.value = ok && verified ? 'ready' : ok || verified ? 'warning' : 'offline'
       showVoiceRecovery.value = !ok
     } else if (voice.readyFor(voiceId)) {
       voiceCapabilityText.value = voice.availability.value.online ? 'AI 声线就绪' : 'AI 声线按需加载'

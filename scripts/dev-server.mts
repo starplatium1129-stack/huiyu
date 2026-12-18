@@ -6,8 +6,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { developmentNativeEnvironment } from './maintenance/desktop-rust-inputs.ts';
 import { developmentCargo, buildDevelopmentRuntime } from './lib/rust-development.ts';
 const defaultRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const ROOT_INPUTS=new Set(['runtime-rs/Cargo.toml','runtime-rs/Cargo.lock','runtime-rs/build.rs','runtime-rs/native-dependencies.windows-x64.json']);
-const SOURCE_DIRECTORIES=['runtime-rs/src','runtime-rs/crates','runtime-rs/native-data','data','native'];
+const ROOT_INPUTS=new Set(['runtime-rs/Cargo.toml','runtime-rs/Cargo.lock','runtime-rs/build.rs','runtime-rs/native-dependencies.windows-x64.json','tools/voice/managed-irodori.json']);
+const SOURCE_DIRECTORIES=['runtime-rs/src','runtime-rs/crates','runtime-rs/native-data','data','native','tools/voice/irodori-licenses'];
 interface Running {secret:string;profile:string;origin:string}
 function waitExit(child:ChildProcess,timeout:number):Promise<void>{
   if(child.exitCode!==null||child.signalCode!==null)return Promise.resolve();
@@ -106,7 +106,8 @@ async function startDevelopment(){
     const watcher=fs.watch(path.dirname(absolute),(_event,filename)=>{if(filename&&String(filename)===path.basename(absolute)){clearTimeout(timer);timer=setTimeout(()=>{void rebuild();},180);}});
     watcher.on('error',reportError);watchers.push(watcher);watched.add(absolute);
   }
-  watch('runtime-rs',false);for(const directory of SOURCE_DIRECTORIES)watch(directory,true);
+  watch('runtime-rs', false); watch('tools/voice', false);
+  for (const directory of SOURCE_DIRECTORIES) watch(directory, true);
   await rebuild();return {async close(){closed=true;clearTimeout(timer);for(const watcher of watchers)watcher.close();await running;await stopChild();discardCandidate();}};
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){

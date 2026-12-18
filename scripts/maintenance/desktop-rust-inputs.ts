@@ -20,7 +20,9 @@ const SOURCES = [{ kind: 'tree', path: 'runtime-rs/src' }, { kind: 'tree', path:
   { kind: 'file', path: 'tools/inference/managed-ort-runtime.windows-x64.json' },
   { kind: 'file', path: 'tools/inference/managed-image-resources.json' },
   { kind: 'file', path: 'tools/inference/managed-auxiliary-models.json' },
-  { kind: 'file', path: 'tools/interrogate/pixai-manifest.json' }];
+  { kind: 'file', path: 'tools/interrogate/pixai-manifest.json' },
+  { kind: 'file', path: 'tools/voice/managed-irodori.json' },
+  { kind: 'tree', path: 'tools/voice/irodori-licenses' }];
 const NATIVE_MANIFEST = 'runtime-rs/native-dependencies.windows-x64.json';
 function digest(bytes: Buffer) { return crypto.createHash('sha256').update(bytes).digest('hex'); }
 function nativeManifest(bytes: Buffer) {

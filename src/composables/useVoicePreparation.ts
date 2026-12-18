@@ -1,7 +1,9 @@
-import type { TtsEngine } from '../types/api.ts'
+import type { IrodoriRuntimeStatus, TtsEngine } from '../types/api.ts'
+import { IRODORI_ENGINE, irodoriRuntimeReady, irodoriSynthesisIssue, isTtsEngine, readIrodoriRuntime } from '../application/voice/enginePolicy.ts'
 import { ref } from 'vue'
 import { voiceApi } from '../api/voiceApi.ts'
 import { ApiClientError } from '../api/client.ts'
+import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { isSystemSpeechSupported } from './voiceSpeechSynthesis.ts'
 import { isAbortError } from '../utils/stream.ts'
@@ -18,11 +20,10 @@ export interface VoiceAvailability {
   voiceCatalogMap?: Record<string, string>
   translation?: { ready: boolean }
   activeVoice?: string
+  irodori?: IrodoriRuntimeStatus
   streamingPcm?: boolean
   error?: string
 }
-
-const KNOWN_ENGINES = new Set<string>(['off', 'system', 'openai-tts', 'gpt-sovits', 'gpt-sovits-native', 'voxcpm2'])
 
 export interface VoiceDelivery {
   runtime: string
@@ -66,7 +67,8 @@ function readVoiceAvailability(value: unknown): VoiceAvailability {
     online: Boolean(value.online), available: value.available === true,
     engine: typeof value.engine === 'string' ? value.engine : undefined,
     voiceRevision: typeof value.voiceRevision === 'string' ? value.voiceRevision : undefined,
-    engineId: typeof value.engineId === 'string' && KNOWN_ENGINES.has(value.engineId) ? value.engineId as TtsEngine : undefined,
+    engineId: isTtsEngine(value.engineId) ? value.engineId : undefined,
+    irodori: readIrodoriRuntime(value.irodori),
     needsTranslation: typeof value.needsTranslation === 'boolean' ? value.needsTranslation : undefined,
     clientSide: value.clientSide === true,
     voices,
@@ -120,6 +122,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     if (engineId === 'system') {
       return Boolean(voice && (online || available)) && voices?.[voice] !== false && isSystemSpeechSupported()
     }
+    if (engineId === IRODORI_ENGINE) return isLocalStudioHost() && !irodoriSynthesisIssue(availability.value, voice, 'ja')
     return Boolean((online || available) && voices?.[voice] === true)
   }
 
@@ -147,6 +150,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     }
     const delivery = confirmedDelivery(voice)
     if (!delivery) return Promise.resolve(false)
+    if (background && delivery.engineId === IRODORI_ENGINE && !irodoriRuntimeReady(availability.value.irodori)) return Promise.resolve(false)
     const key = preparationKey(voice, delivery)
     if (preparing && prepareKey === key) return preparing
     if (!background && !preparing && availability.value.activeVoice === voice) { prepareKey = key; return Promise.resolve(true) }
@@ -172,7 +176,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
       expectedEngineId: delivery.engineId, expectedVoiceRevision: delivery.voiceRevision,
     }, { signal: prepareController.signal }).then(result => {
       if (!current()) return false
-      if (result.engineId !== undefined && result.engineId !== delivery.engineId) return engineChanged()
+      if (result.engineId !== delivery.engineId && (result.engineId !== undefined || delivery.engineId === IRODORI_ENGINE)) return engineChanged()
       const active = confirmedDelivery(voice)
       if (!active || preparationKey(voice, active) !== key || result.prepared === false || result.voice !== voice) return false
       availability.value.activeVoice = voice

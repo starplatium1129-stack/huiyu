@@ -1,3 +1,4 @@
+import { IRODORI_ENGINE } from '@/application/voice/enginePolicy'
 import { computed, ref, watch } from 'vue'
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { downloadBlob } from '../../utils/artworkDownload.ts'
@@ -87,11 +88,13 @@ export function useControlActions(
     const payload: ControlConfigPayload = {}
     const edited = status.hasConfigEdit
     if (edited(status.comfyHost)) payload.comfyHost = status.comfyHost.value.trim()
+    // Keep hidden legacy edits as drafts. They are not Irodori settings.
+    const engine = status.ttsEngine.value
+    if (engine === IRODORI_ENGINE) return payload
     if (edited(status.ttsHost)) payload.ttsHost = status.ttsHost.value.trim()
 
     // Capture exactly what was edited before awaiting the read. Import metadata
     // still belongs to the displayed profile only while its chosen files match.
-    const engine = status.ttsEngine.value
     const changes: VoiceEdit[] = []
     for (const id of ['nene', 'natsume'] as const) {
       const nene = id === 'nene'
@@ -162,9 +165,13 @@ export function useControlActions(
 
   async function saveConfigDraft() {
     const identity = runtimeResourceIdentity()
+    const irodori = status.ttsEngine.value === IRODORI_ENGINE
     const snapshot = status.captureConfigEdits()
+    if (irodori) for (const field of snapshot.keys()) { if (field !== status.comfyHost) snapshot.delete(field) }
     const payload = await buildConfigPayload(identity)
-    if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请重新读取配置')
+    if (identity !== runtimeResourceIdentity() || irodori !== (status.ttsEngine.value === IRODORI_ENGINE)) {
+      throw new Error('工作区或语音方式已切换，请重新核对后保存')
+    }
     if (!Object.keys(payload).length) return null
     const result = await controlApi.saveConfig(payload).catch(cause => {
       if (actionRejected(cause)) throw cause

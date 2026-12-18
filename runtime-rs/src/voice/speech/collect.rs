@@ -42,6 +42,12 @@ impl Speech {
                     .await?;
                 (audio, "audio/wav".to_owned())
             }
+            Engine::IrodoriTts => {
+                let serial = permit.as_ref().expect("reserved voice").serial.clone();
+                let audio = self.irodori.synthesize(&value, serial, deadline).await?;
+                self.record_active(&value);
+                (audio, "audio/wav".to_owned())
+            }
             Engine::VoxCpm2 => {
                 if !self.voxcpm.native_available() {
                     return Err(ApiError::new(

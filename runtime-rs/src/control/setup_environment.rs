@@ -84,6 +84,12 @@ impl ControlService {
             ));
         }
         if state.operation.as_ref().is_some_and(|operation| {
+            operation["kind"] == "prepare-irodori" && operation["status"] == "running"
+                && operation["cancelAllowed"] == false && operation["phase"] == "publishing"
+        }) {
+            return Err(ApiError::new(409, "SETUP_COMMIT_BUSY", "正在发布 Irodori 安装记录，请稍后"));
+        }
+        if state.operation.as_ref().is_some_and(|operation| {
             operation["status"] == "running"
                 && operation["cancelAllowed"] == false
                 && operation["phase"] == "activating"

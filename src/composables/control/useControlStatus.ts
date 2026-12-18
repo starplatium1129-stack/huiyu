@@ -1,3 +1,4 @@
+import { voiceEngineLabels } from '@/application/voice/enginePolicy'
 /**
  * 控制面板 · 状态轮询与渲染（从 ControlView.vue 拆出）。
  *
@@ -55,15 +56,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     set(engine: TtsEngine) { engineConfirmation++; currentEngine.value = engine },
   })
   const ttsApi = ref<TtsApiPublicConfig | null>(null)
-  const engineLabels: Record<TtsEngine, string> = {
-    off: '已关闭',
-    system: '系统朗读',
-    'openai-tts': '云端语音接口',
-    'gpt-sovits-native': 'GPT-SoVITS 本机',
-    'gpt-sovits': 'GPT-SoVITS',
-    voxcpm2: 'VoxCPM2',
-  }
-  const activeVoiceEngine = computed(() => engineLabels[ttsEngine.value] ?? ttsEngine.value)
+  const activeVoiceEngine = computed(() => voiceEngineLabels[ttsEngine.value] ?? ttsEngine.value)
   const voiceNeneLora = ref('')
   const voiceNatsumeLora = ref('')
   const voiceNeneGpt = ref(''), voiceNeneSovits = ref(''), voiceNatsumeGpt = ref(''), voiceNatsumeSovits = ref('')
@@ -90,7 +83,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     let hasNewerEdits = false
     for (const [field, edit] of configEdits) {
       if (edit.revision === snapshot.get(field)) edit.acknowledged = edit.revision
-      else hasNewerEdits = true
+      else if (edit.revision !== edit.acknowledged) hasNewerEdits = true
     }
     return hasNewerEdits
   }

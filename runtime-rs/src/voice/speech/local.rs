@@ -21,10 +21,26 @@ impl Speech {
             "activeVoice":if ready { self.active_voice(settings) } else { String::new() },"queue":self.queue.status()})
     }
 
+    pub(super) fn irodori_status(&self, settings: &Settings) -> Value {
+        let irodori = self.irodori.status();
+        let ready = irodori["phase"] == "ready";
+        let voices: serde_json::Map<String, Value> = settings.voice_ids().into_iter().map(|id| {
+            let available = settings.irodori_profiles.get(&id).is_some_and(|profile| profile.irodori_reference_present(&settings.voxcpm_ai_root));
+            (id, Value::Bool(available))
+        }).collect();
+        // CPU synthesis can be slower than playback. Default to fully
+        // validated WAV; direct PCM remains available to explicit clients.
+        json!({"online":ready,"available":irodori["runnerPresent"] == true && irodori["modelPresent"] == true,
+            "engine":settings.engine.label(),"engineId":settings.engine.id(),
+            "needsTranslation":true,"streamingPcm":false,"irodori":irodori,
+            "voices":voices,"voiceLabels":settings.voice_labels(),"voiceCatalogMap":settings.voice_catalog_map(),
+            "activeVoice":if ready { self.active_voice(settings) } else { String::new() },"queue":self.queue.status()})
+    }
+
     pub async fn audio(self: &Arc<Self>, value: Validated, deadline: Deadline) -> Result<Response> {
         let use_buffered = matches!(
             value.settings.engine,
-            Engine::GptSoVits | Engine::GptSoVitsNative | Engine::OpenAiTts | Engine::VoxCpm2
+            Engine::GptSoVits | Engine::GptSoVitsNative | Engine::OpenAiTts | Engine::VoxCpm2 | Engine::IrodoriTts
         );
         if !use_buffered {
             return self.stream(value, deadline).await;

@@ -29,7 +29,28 @@ export type HostConfig =
   | { ok?: true; configured: true; model: string; baseUrl: string }
 export type ConfiguredHostConfig = Extract<HostConfig, { configured: true }>
 export interface ProviderTestResult { ok: true; models: string[] }
-export type TtsEngine = 'off' | 'system' | 'openai-tts' | 'gpt-sovits' | 'gpt-sovits-native' | 'voxcpm2'
+export type TtsEngine = 'off' | 'system' | 'openai-tts' | 'gpt-sovits' | 'gpt-sovits-native' | 'voxcpm2' | 'irodori-tts'
+
+export interface IrodoriRuntimeStatus {
+  phase: 'missing-runtime' | 'missing-model' | 'cold' | 'starting' | 'ready' | 'failed'
+  runnerPresent: boolean
+  modelPresent: boolean
+  protocol: 4
+  version: '0.19.0'
+  errorCode?: string
+}
+
+export interface IrodoriProfileCandidate {
+  eligible: boolean
+  enabled: boolean
+  revision: string
+  reason?: string
+}
+
+export interface IrodoriVoiceSetupStatus extends IrodoriRuntimeStatus {
+  profileCandidates: Record<string, IrodoriProfileCandidate>
+  profileCandidatesError?: string
+}
 
 export interface TtsApiPublicConfig {
   baseUrl: string
@@ -66,6 +87,7 @@ export interface TtsStatus {
   streamingPcm?: boolean
   translation?: { ready: boolean }
   activeVoice?: string
+  irodori?: IrodoriRuntimeStatus
   error?: string
 }
 
@@ -103,6 +125,7 @@ export interface VoiceSetupStatus {
   workspacePath: string
   ttsApi: TtsApiPublicConfig
   profiles: Record<string, VoiceProfileCheck>
+  irodori?: IrodoriVoiceSetupStatus
   checks: {
     gptSovitsDir: boolean
     gptSovitsEnv: boolean

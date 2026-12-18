@@ -15,6 +15,7 @@ export function playVoiceAudio(audio: AudioWithSource, options: {
   onStarted?: () => void
   onSlow?: (extension: number) => void
   onCleanup?: () => void
+  loadTimeoutMs?: number
 } = {}) {
   let finished = false, started = false, waitExtensions = 0
   let timer: ReturnType<typeof setTimeout> | null = null
@@ -31,16 +32,19 @@ export function playVoiceAudio(audio: AudioWithSource, options: {
     options.onCleanup?.()
     resolveResult(reason)
   }
+  const loadDeadline = options.loadTimeoutMs === undefined ? undefined : performance.now() + options.loadTimeoutMs
   const scheduleLoadTimeout = () => {
     timer = setTimeout(() => {
       if (finished || started) return
-      // A live remote generation may need up to three 90-second loading windows.
-      if (audio.readyState < 2 && audio.networkState === 2 && waitExtensions < 2) {
+      // Preserve the existing three loading windows unless the selected
+      // engine reports a different bounded cold-start budget.
+      const canWait = loadDeadline === undefined ? waitExtensions < 2 : performance.now() < loadDeadline
+      if (audio.readyState < 2 && audio.networkState === 2 && canWait) {
         waitExtensions++
         options.onSlow?.(waitExtensions)
         scheduleLoadTimeout()
       } else finish('load-timeout')
-    }, 90_000)
+    }, loadDeadline === undefined ? 90_000 : Math.max(1, Math.min(90_000, loadDeadline - performance.now())))
   }
   function onPlaying() {
     if (finished || started) return

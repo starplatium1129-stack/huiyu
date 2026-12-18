@@ -16,6 +16,7 @@ pub mod artifact;
 pub mod artifact_verify;
 pub mod download;
 pub mod install;
+pub mod irodori;
 pub mod sd_cpp_files;
 pub mod sd_cpp_install;
 pub mod sd_cpp_runtime;

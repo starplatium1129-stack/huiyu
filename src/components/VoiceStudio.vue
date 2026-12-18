@@ -53,16 +53,16 @@
           </div>
         </details>
         <div class="voice-actions">
-          <button ref="translateButton" class="btn btn-ghost" type="button" :disabled="voiceBusy || !voiceCaption.trim() || voiceLang !== 'ja'" @click="translateVoice">{{ operationKind === 'translate' ? '翻译中…' : '翻译日文' }}</button>
+          <button v-if="voiceEngineId !== IRODORI_ENGINE" ref="translateButton" class="btn btn-ghost" type="button" :disabled="voiceBusy || !voiceCaption.trim() || voiceLang !== 'ja'" @click="translateVoice">{{ operationKind === 'translate' ? '翻译中…' : '翻译日文' }}</button>
           <button class="btn btn-ghost" type="button" :disabled="voiceBusy || !voicePlayText" @click="previewVoice">系统试听</button>
-          <button ref="generateButton" class="btn btn-primary" type="button" :disabled="voiceBusy || !voicePlayText" @click="generateVoice">
+          <button ref="generateButton" class="btn btn-primary" type="button" :disabled="voiceBusy || !voicePlayText || !!irodoriBlock" @click="generateVoice">
             {{ operationKind === 'generate' ? '生成中…' : '生成配音' }}
           </button>
           <button v-if="voiceBusy" class="btn btn-ghost" type="button" @click="cancelVoice">取消</button>
           <button class="btn btn-ghost" type="button" :disabled="voiceBusy" @click="refreshVoiceStatus">刷新状态</button>
         </div>
-        <div class="voice-status" role="status">{{ voiceStatus || voiceAvailability }}</div>
-        <RouterLink v-if="!voiceOnline || voiceEngineId === 'system' || voiceEngineId === 'off'" class="btn btn-quiet btn-sm voice-recovery" to="/control?section=control-voice"><ArchiveIcon name="gear" />{{ voiceOnline && voiceEngineId === 'system' ? '切换 AI 语音配置' : '前往语音配置' }}</RouterLink>
+        <div class="voice-status" role="status">{{ irodoriBlock || voiceStatus || voiceAvailability }}</div>
+        <RouterLink v-if="!!irodoriBlock || !voiceOnline || voiceEngineId === 'system' || voiceEngineId === 'off'" class="btn btn-quiet btn-sm voice-recovery" to="/control?section=control-voice"><ArchiveIcon name="gear" />{{ voiceOnline && voiceEngineId === 'system' ? '切换 AI 语音配置' : '前往语音配置' }}</RouterLink>
         <StudioMediaPlayer v-if="voiceAudioUrl" ref="voicePlayer" @play="stopOwnedSpeech" class="voice-audio" kind="audio" :src="resolveRuntimeUrl(voiceAudioUrl)" label="AI 声线试听" :transcript="voiceAudioTranscript" />
         <a v-if="voiceAudioUrl" class="btn btn-ghost voice-download" :href="voiceAudioUrl" :download="voiceDownload.name">{{ voiceDownload.label }}</a>
       </DeferredPanel>
@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
@@ -83,6 +84,7 @@ import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import DeferredPanel from '@/components/director/DeferredPanel.vue'
 import type { TtsStatus } from '@/types/api'
+import { IRODORI_ENGINE, IRODORI_LOCAL_ONLY, irodoriSynthesisIssue } from '@/application/voice/enginePolicy'
 import { useToast } from '@/composables/useToast'
 import { isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { ApiClientError } from '@/api/client'
@@ -122,7 +124,7 @@ const voiceChar = computed(() => {
   const { voices, voiceCatalogMap } = voiceCatalog.value
   const mapped = voiceCatalogMap?.[key]
   if (mapped && Object.hasOwn(voices, mapped)) return mapped
-  if (Object.hasOwn(voices, key)) return key
+  if (Object.hasOwn(voices, key) || voiceCatalog.value.engineId === IRODORI_ENGINE) return key
   const prefixMatches = Object.keys(voices).filter(id => key.startsWith(`${id}_`))
   if (prefixMatches.length === 1) return prefixMatches[0]
   return key === 'natsume' ? 'natsume' : 'nene'
@@ -154,6 +156,12 @@ const voiceOnline = computed(() => voiceService.value?.online || voiceService.va
 const voiceLoaded = computed(() => voiceService.value?.online)
 const voiceConfigured = computed(() => voiceService.value?.voices[voiceChar.value])
 const voiceEngineId = computed(() => voiceService.value?.engineId)
+const irodoriBlock = computed(() => {
+  const status = voiceCatalog.value
+  if (status?.engineId !== IRODORI_ENGINE) return ''
+  if (!isLocalStudioHost()) return IRODORI_LOCAL_ONLY
+  return statusFailed.value ? 'Irodori-TTS 状态尚未确认，请刷新。' : irodoriSynthesisIssue(status, voiceChar.value, voiceLang.value)
+})
 const voiceAudioUrl = ref('')
 const voiceAudioTranscript = ref('')
 let voiceObjectUrl = ''
@@ -207,7 +215,7 @@ const VOICE_EMOTIONS = [
 
 const voicePlayText = computed(() => (voiceLang.value === 'ja' ? voiceScript.value : voiceCaption.value).trim())
 const voiceStateKind = computed(() => {
-  if (voiceBusy.value || voiceEngineId.value === 'off') return 'warn'
+  if (irodoriBlock.value || voiceBusy.value || voiceEngineId.value === 'off') return 'warn'
   if (voiceEngineId.value === 'system') return systemAvailable.value ? 'ready' : 'warn'
   return voiceOnline.value && voiceConfigured.value && voiceLoaded.value ? 'ready' : 'warn'
 })
@@ -216,6 +224,9 @@ const voiceStateLabel = computed(() => {
   if (statusFailed.value) return '语音状态未知'
   if (!voiceCatalog.value) return '声线待确认'
   if (voiceEngineId.value === 'off') return '语音已关闭'
+  if (voiceEngineId.value === IRODORI_ENGINE) {
+    return irodoriBlock.value ? '日语配音暂不可用' : voiceLoaded.value ? 'Irodori 日语就绪' : 'Irodori 日语按需加载'
+  }
   if (voiceEngineId.value === 'system') return systemAvailable.value ? '系统朗读就绪' : '系统朗读不可用'
   if (voiceEngineId.value === 'openai-tts') return voiceOnline.value ? '云端语音就绪' : '云端语音未配置'
   if (voiceOnline.value && voiceConfigured.value) return voiceLoaded.value ? 'AI 声线就绪' : 'AI 声线待加载'
@@ -239,6 +250,7 @@ const voiceAvailability = computed(() => {
   if (data.engineId === 'openai-tts') {
     return data.online ? '云端语音接口已配置；可直接输入台词点击生成配音。' : '尚未填写云端语音接口，请先到「语音配置」设置。'
   }
+  if (data.engineId === IRODORI_ENGINE) return 'Irodori 仅朗读日文配音稿。请填写或粘贴日文，中文字幕会保留。'
   if (!voiceOnline.value) return '本地语音未启动；可在「语音配置」切换系统朗读或导入本地语音包。'
   if (!voiceConfigured.value) return '当前角色声线尚未配置，请到「语音配置」导入声线。'
   return data.online ? `${data.engine || '语音服务'} 已连接；可翻译或生成角色声线。` : '角色声线将在使用时加载。'
@@ -268,7 +280,7 @@ function clearVoiceAudio() {
 }
 
 async function translateVoice() {
-  if (!viewActive || voiceBusy.value) return
+  if (!viewActive || voiceBusy.value || voiceEngineId.value === IRODORI_ENGINE) return
   const text = voiceCaption.value.trim()
   if (!text) { toast.warning('请先写下中文字幕'); return }
   const { callOptions, current, finish } = beginOperation('translate')
@@ -322,7 +334,7 @@ function previewVoice() {
 }
 
 async function generateVoice() {
-  if (!viewActive || voiceBusy.value) return
+  if (!viewActive || voiceBusy.value || irodoriBlock.value) return
   const text = voicePlayText.value
   if (!text) { toast.warning('请先准备配音文本'); return }
   const { callOptions, current, finish } = beginOperation('generate')
@@ -349,6 +361,9 @@ async function generateVoice() {
       return
     }
     if (expectedVoice && expectedVoice !== voiceChar.value) throw new Error('角色声线配置已变化，请核对声线后重新生成。')
+    const blocked = status.engineId === IRODORI_ENGINE && !isLocalStudioHost()
+      ? IRODORI_LOCAL_ONLY : irodoriSynthesisIssue(status, voiceChar.value, voiceLang.value)
+    if (blocked) throw new Error(blocked)
     const payload: VoiceSynthesisPayload = {
       expectedEngineId: status.engineId, expectedVoiceRevision: status.voiceRevision,
       voice: voiceChar.value, text, language: voiceLang.value, emotion: voiceEmotion.value,

@@ -122,6 +122,7 @@ pub(super) struct Speech {
     probes: Arc<HealthProbes>,
     pub(super) native: Arc<super::native::Native>,
     pub(super) voxcpm: Arc<super::voxcpm::VoxCpm>,
+    pub(super) irodori: Arc<super::irodori::Irodori>,
 }
 impl Speech {
     pub fn new(
@@ -134,6 +135,12 @@ impl Speech {
         let queue = Queue::new(settings.engine.id());
         let native = super::native::Native::new(&settings, cancel.child_token());
         let voxcpm = super::voxcpm::VoxCpm::new(&settings, cancel.child_token());
+        let irodori = super::irodori::Irodori::new(
+            settings.voxcpm_ai_root.clone(),
+            super::irodori_assets::IrodoriAssets::new(&settings.voxcpm_ai_root),
+            cancel.child_token(),
+            settings.voice_revision.clone(),
+        );
         let http_client = crate::http_client::DynamicClient::try_new(|b| {
             b.connect_timeout(Duration::from_secs(15)).build()
         })
@@ -151,6 +158,7 @@ impl Speech {
             probes,
             native,
             voxcpm,
+            irodori,
         })
     }
     pub(super) fn speculative_coordinator(&self) -> Option<Arc<crate::speculative::SpeculativeCoordinator>> {
@@ -447,7 +455,9 @@ impl Speech {
     // A request that waited for a permit must still refer to the active
     // profile. The provider then uses the original immutable snapshot.
     fn check_dispatch(&self, value: &Validated) -> Result<()> {
-        if value.pinned && self.current_settings().voice_revision != value.settings.voice_revision {
+        if (value.pinned || value.settings.engine == Engine::IrodoriTts)
+            && self.current_settings().voice_revision != value.settings.voice_revision
+        {
             return Err(super::payload::engine_changed());
         }
         Ok(())
@@ -474,6 +484,7 @@ impl Speech {
     pub fn update_settings(&self, next: Arc<Settings>) {
         self.native.update_paths(&next);
         self.voxcpm.update_paths(&next);
+        self.irodori.apply_revision(&next.voice_revision);
         *self.settings.write().unwrap() = next;
         self.close();
         *self.active.lock().unwrap() = Active::default();
@@ -487,6 +498,9 @@ impl Speech {
         status
     }
     pub(super) async fn status_for(&self, settings: &Settings, fresh: bool) -> Value {
+        if settings.engine == Engine::IrodoriTts {
+            return self.irodori_status(settings);
+        }
         let voice_ids = settings.voice_ids();
         let voice_labels = settings.voice_labels();
         let voice_catalog_map = settings.voice_catalog_map();
@@ -542,6 +556,7 @@ impl Speech {
                 });
             }
             Engine::GptSoVitsNative => return self.native_status(settings),
+            Engine::IrodoriTts => return self.irodori_status(settings),
             Engine::GptSoVits | Engine::VoxCpm2 => {}
         }
         let vox = settings.engine == Engine::VoxCpm2;
@@ -684,7 +699,9 @@ impl Speech {
         }
     }
     pub(super) fn timeout_for(&self, engine: Engine, warm_seconds: u64) -> Duration {
-        if engine == Engine::VoxCpm2 && !self.voxcpm.ready() {
+        if engine == Engine::IrodoriTts && !self.irodori.ready() {
+            super::irodori::COLD_BUDGET
+        } else if engine == Engine::VoxCpm2 && !self.voxcpm.ready() {
             Duration::from_secs(warm_seconds.max(90))
         } else {
             Duration::from_secs(warm_seconds)
@@ -710,6 +727,14 @@ impl Speech {
             ),
         )
         .unwrap();
+        if settings.engine == Engine::IrodoriTts {
+            // A reference updated in place should not return audio cached for
+            // the preceding WAV. Registration itself uses the pinned file version.
+            if let Ok(metadata) = std::fs::symlink_metadata(value.profile.reference.ref_audio_path.trim()) {
+                serde_json::to_writer(&mut hash, &(metadata.len(), metadata.modified().ok()))
+                    .expect("Hash writer is infallible");
+            }
+        }
         hash.flush().expect("Hash writer is infallible");
         hex::encode(hash.into_inner().unwrap().finalize())
     }

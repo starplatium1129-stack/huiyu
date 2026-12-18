@@ -48,6 +48,9 @@ fn inactive_status(engine: Engine) -> Value {
 }
 
 async fn engine_status(speech: &Speech, settings: &Settings) -> Value {
+    if settings.engine == Engine::IrodoriTts {
+        return inactive_status(Engine::Off);
+    }
     if matches!(settings.engine, Engine::Off | Engine::System) {
         return inactive_status(settings.engine);
     }
@@ -114,6 +117,9 @@ async fn prepare(State(state): State<AppState>, Json(input): Json<PrepareInput>)
     };
     let started = Instant::now();
     let mut settings = service.speech.current_settings();
+    if settings.engine == Engine::IrodoriTts && input.engine.is_none() {
+        return Err(ApiError::new(403, "IRODORI_LOCAL_ONLY", "Irodori 声线仅限本机"));
+    }
     if let Some(id) = input.engine.as_deref() {
         let engine = LOCAL_ENGINES
             .into_iter()
@@ -220,6 +226,9 @@ async fn synthesize(State(state): State<AppState>, Json(input): Json<Input>) -> 
     };
     let started = Instant::now();
     let mut settings = service.speech.current_settings();
+    if settings.engine == Engine::IrodoriTts && input.engine.is_none() {
+        return Err(ApiError::new(403, "IRODORI_LOCAL_ONLY", "Irodori 声线仅限本机"));
+    }
     if let Some(id) = input.engine.as_deref() {
         let engine = LOCAL_ENGINES
             .into_iter()
