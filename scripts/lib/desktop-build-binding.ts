@@ -104,7 +104,10 @@ function hostInput(root: string, source: Snapshot, sdk: string, ui: Snapshot, ar
     const noBundle = args.includes('--no-bundle');
     const sources = source.entries.filter(({ path }) =>
       (path.startsWith('desktop-tauri/src-tauri/') && !(noBundle && path.startsWith('desktop-tauri/src-tauri/installer/')))
-      || path.startsWith('desktop-tauri/native-live2d/') || path === 'package-lock.json');
+      || path.startsWith('desktop-tauri/native-live2d/') || path === 'package-lock.json'
+      // The shell consumes this runtime workspace member as a Cargo path dependency.
+      // Its source and inherited manifest fields can change without touching either desktop lockfile.
+      || path.startsWith('runtime-rs/crates/huiyu-desktop-protocol/') || path === 'runtime-rs/Cargo.toml');
     return digest({
       sources, sdk, toolchain, args, env: relevantEnv(env, nativeEnvPattern),
       web: projection(ui, [{ kind: 'tree', path: 'desktop-tauri/web' }]),
