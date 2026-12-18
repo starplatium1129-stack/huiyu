@@ -13,7 +13,7 @@
 | huiyu-media | 帧编码、音频解析、视频转码、风格资源和输出类型 | core、catalog |
 | huiyu-images | 图像输入校验、原生模型计划、资源就绪与执行适配 | core、catalog、inference、media、storage |
 | huiyu-voice | GPT-SoVITS / VoxCPM 工作进程、合成队列、语音配置与输入校验 | core、inference |
-| huiyu-control | 可恢复操作日志、状态转换、语音共存预算与日志读取 | core、catalog |
+| huiyu-control | 可恢复操作日志、状态转换、语音共存预算与日志读取 | core、catalog、contracts |
 | huiyu-inference | 生成队列、原生执行器、ONNX、ComfyUI 与生成路由 | core、storage、catalog、resources、media |
 | huiyu-contracts | HTTP DTO、开发期生成 TypeScript 声明及响应校验 | 无 |
 
