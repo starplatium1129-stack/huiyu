@@ -51,6 +51,7 @@ impl Queue {
         });
         let dispatchable = !state.paused && state.active.is_none();
         drop(state);
+        mark(id, Phase::Enqueued);
         if dispatchable {
             self.changed.notify_waiters();
         }
@@ -161,6 +162,7 @@ impl Ticket {
                 _ = notified => {}
             }
         }
+        mark(&self.id, Phase::Selected);
         // Only the selected job can supersede a warm-up. Later arrivals,
         // paused tickets and unmet dependencies must not cancel its handoff.
         if !token.is_cancelled() && let Execution::Native(plan) = execution {

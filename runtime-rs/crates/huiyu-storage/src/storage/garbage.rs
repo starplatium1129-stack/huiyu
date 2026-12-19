@@ -250,10 +250,7 @@ fn protected(c: &Context, hash: &str) -> Result<bool> {
     {
         return Ok(true);
     }
-    if c.result_commit
-        .as_ref()
-        .is_some_and(|job| job.hash() == hash)
-    {
+    if c.result_commits.protects_hash(hash) {
         return Ok(true);
     }
     if c.restore_commit
@@ -574,9 +571,7 @@ impl Staging {
             .query_row([&self.key], |row| row.get(0))?)
     }
     pub fn protected(&self, c: &Context) -> Result<bool> {
-        Ok(c.result_commit
-            .as_ref()
-            .is_some_and(|job| job.key() == self.key)
+        Ok(c.result_commits.protects_key(&self.key)
             || c.upload.as_ref().is_some_and(|job| job.key() == self.key)
             || self.leased(&c.db)?)
     }

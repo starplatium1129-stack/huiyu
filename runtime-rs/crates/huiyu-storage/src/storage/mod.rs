@@ -29,6 +29,8 @@ mod saves;
 mod schema;
 mod studio;
 mod tasks;
+mod task_events;
+pub use task_events::TaskListEvents;
 mod thumbnail;
 mod upload;
 mod verification;
@@ -68,6 +70,7 @@ pub enum TaskMediaSource {
 #[derive(Clone)]
 pub struct Storage {
     sender: mpsc::Sender<Work>,
+    task_events: Arc<task_events::Hub>,
     workspace_id: Arc<str>,
     runtime_epoch: Arc<str>,
     root: Arc<PathBuf>,
@@ -78,7 +81,7 @@ pub struct Storage {
     derivatives: Arc<thumbnail::Cache>,
     gallery_catalog: Arc<std::sync::Mutex<Option<gallery::CatalogCache>>>,
     gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
-    result_writes: Arc<tokio::sync::Semaphore>,
+    result_writes: result_commit::Admission,
     search_warming: Arc<AtomicBool>,
     pub jobs: Arc<crate::workspace_jobs::Jobs>,
 }
@@ -146,6 +149,7 @@ impl Drop for CancelOnDrop {
 
 pub(super) struct Context {
     db: Connection,
+    task_journal: task_events::Journal,
     derivatives: Arc<thumbnail::Cache>,
     gallery_catalog: Arc<std::sync::Mutex<Option<gallery::CatalogCache>>>,
     gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
@@ -157,7 +161,7 @@ pub(super) struct Context {
     epoch: String,
     owner: Option<schema::Owner>,
     cancel: Arc<AtomicBool>,
-    result_commit: Option<result_commit::Pending>,
+    result_commits: result_commit::Queue,
     restore_commit: Option<restore::Pending>,
     upload: Option<upload::Pending>,
     migration_records: Option<migration::RecordIndex>,
@@ -392,6 +396,7 @@ impl Context {
         if result.is_err() {
             let _ = self.db.execute_batch("ROLLBACK");
         }
+        self.task_journal.finish(result.is_ok());
         result
     }
     fn revision(&self) -> Result<i64> {

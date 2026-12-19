@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { Worker, parentPort, workerData } from 'node:worker_threads';
 import type { CompiledRecipe, Row } from './remote-scene-recipes.ts';
 import * as safe from './delivery-paths.ts';
+import type { DesktopStageTrace } from './desktop-stage-trace.ts';
 import type { FileIdentity, Snapshot } from './delivery-core.ts';
 
 type BytesIdentity = Pick<FileIdentity, 'bytes' | 'sha256'>;
@@ -18,16 +19,17 @@ type StageChange = { name: string; prior?: string; installed?: boolean };
 const rel = (root: string, file: string) => safe.relative(path.relative(root, file));
 const same = (a: BytesIdentity, b: BytesIdentity) => a.bytes === b.bytes && a.sha256 === b.sha256;
 
-function verifyFile(root: string, name: string, scan: Scan, checked = scan(name)): VerifiedFile {
-  const info = safe.fileEntry(root, name, scan, checked);
+function verifyFile(root: string, name: string, scan: Scan, trace?: DesktopStageTrace, checked = scan(name)): VerifiedFile {
+  const read = () => safe.fileEntry(root, name, scan, checked, trace?.localDigestRead);
+  const info = trace ? trace.time('incrementalFileIdentity', read) : read();
   if (info.status !== 'file') throw Error('Cannot stage resource ' + name + ': ' + info.message);
   return { identity: info, checked };
 }
 
-function verifyBinding(root: string, scan: Scan, item: VerifiedFile, checked = scan(item.identity.path)) {
+function verifyBinding(root: string, scan: Scan, item: VerifiedFile, trace?: DesktopStageTrace, checked = scan(item.identity.path)) {
   if (checked.file === item.checked.file && safe.cacheableFile(checked.stat)
     && safe.sameFile(checked.stat, item.checked.stat)) return;
-  const current = verifyFile(root, item.identity.path, scan, checked);
+  const current = verifyFile(root, item.identity.path, scan, trace, checked);
   if (!same(current.identity, item.identity)) throw Error('Staged resource changed: ' + item.identity.path);
   item.checked = checked;
 }
@@ -59,8 +61,10 @@ export class LocalResourceStage {
 
   private readonly root: string;
   private readonly stage: string;
+  private readonly trace?: DesktopStageTrace;
 
-  constructor(root: string, stage: string, scratch: string, source?: Snapshot) {
+  constructor(root: string, stage: string, scratch: string, source?: Snapshot, trace?: DesktopStageTrace) {
+    this.trace = trace;
     this.root = root;
     this.stage = stage;
     for (const entry of source?.entries ?? []) if (entry.status === 'file') this.inputs.set(entry.path, entry);
@@ -106,7 +110,7 @@ export class LocalResourceStage {
     if (!checked.stat.isFile() || checked.stat.nlink !== 1n) throw Error('Staging refuses non-regular or linked files: ' + file);
     const expected = this.inputs.get(name);
     if (expected && checked.stat.size !== BigInt(expected.bytes)) throw Error('Source changed during desktop staging: ' + name);
-    const current = verifyFile(this.root, name, this.sourceScan, checked).identity;
+    const current = verifyFile(this.root, name, this.sourceScan, this.trace, checked).identity;
     if (expected && current.sha256 !== expected.sha256) throw Error('Source changed during desktop staging: ' + name);
     return current;
   }
@@ -117,6 +121,7 @@ export class LocalResourceStage {
     if (!same(expected, { bytes: data.length, sha256: safe.sha256(data) }) || !same(expected, this.source(file))) {
       throw Error('Source changed during desktop staging: ' + file);
     }
+    this.trace?.volume('profileSourceReads', 1, data.length);
     return data;
   }
 
@@ -124,7 +129,9 @@ export class LocalResourceStage {
     const identity = this.source(source);
     if (include && !include(identity.bytes)) return;
     this.plan(destination, identity, candidate => {
-      fs.copyFileSync(safe.resolveSafe(this.root, rel(this.root, source)), candidate, fs.constants.COPYFILE_EXCL);
+      const copy = () => fs.copyFileSync(safe.resolveSafe(this.root, rel(this.root, source)), candidate, fs.constants.COPYFILE_EXCL);
+      if (this.trace) this.trace.time('candidateCopy', copy); else copy();
+      this.trace?.volume('candidateCopies', 1, identity.bytes);
       if (!same(identity, this.source(source))) throw Error('Source changed during desktop staging: ' + source);
     });
   }
@@ -140,7 +147,7 @@ export class LocalResourceStage {
     if (this.files.has(name)) throw Error('Duplicate bundled resource: ' + name);
     this.includeDirectory(path.posix.dirname(name));
     if (this.priorFiles.has(name)) {
-      const current = this.priorFiles.get(name) ?? verifyFile(this.stage, name, this.priorScan);
+      const current = this.priorFiles.get(name) ?? verifyFile(this.stage, name, this.priorScan, this.trace);
       if (same(current.identity, expected)) {
         this.files.set(name, { ...current, changed: false });
         return;
@@ -149,7 +156,7 @@ export class LocalResourceStage {
     const candidate = safe.resolveSafe(this.candidates, name, true);
     fs.mkdirSync(path.dirname(candidate), { recursive: true });
     produce(candidate);
-    const candidateFile = verifyFile(this.candidates, name, this.candidateScan);
+    const candidateFile = verifyFile(this.candidates, name, this.candidateScan, this.trace);
     if (!same(candidateFile.identity, expected)) throw Error('Copied resource differs from source: ' + name);
     this.files.set(name, { ...candidateFile, changed: true });
   }
@@ -160,13 +167,14 @@ export class LocalResourceStage {
     const tree = item.changed ? this.candidates : this.stage;
     const data = fs.readFileSync(safe.resolveSafe(tree, name));
     if (!same(item.identity, { bytes: data.length, sha256: safe.sha256(data) })) throw Error('Staged resource changed: ' + name);
+    this.trace?.volume('profileThumbnailReads', 1, data.length);
     return data;
   }
 
   inventory() {
     return Array.from(this.files, ([path, item]) => {
-      if (item.changed) verifyBinding(this.candidates, this.candidateScan, item);
-      else verifyBinding(this.stage, this.priorScan, item);
+      if (item.changed) verifyBinding(this.candidates, this.candidateScan, item, this.trace);
+      else verifyBinding(this.stage, this.priorScan, item, this.trace);
       return { path, bytes: item.identity.bytes, sha256: item.identity.sha256 };
     }).sort((a, b) => a.path.localeCompare(b.path, 'en'));
   }
@@ -184,7 +192,7 @@ export class LocalResourceStage {
   }
 
   publish() {
-    let written = 0;
+    let written = 0, writtenBytes = 0, keptBytes = 0;
     try {
       for (const name of this.priorFiles.keys()) {
         if (!this.files.has(name) || this.files.get(name)?.changed) this.retire(name);
@@ -203,7 +211,7 @@ export class LocalResourceStage {
       }
       const changes = new Map(this.changes.map(change => [change.name, change]));
       for (const [name, item] of this.files) {
-        if (!item.changed) continue;
+        if (!item.changed) { keptBytes += item.identity.bytes; continue; }
         const destination = safe.resolveSafe(this.stage, name, true);
         if (fs.lstatSync(destination, { throwIfNoEntry: false })) throw Error('Unexpected staged resource: ' + name);
         const change: StageChange = changes.get(name) ?? { name };
@@ -211,12 +219,13 @@ export class LocalResourceStage {
         fs.renameSync(safe.resolveSafe(this.candidates, name), destination);
         change.installed = true;
         written++;
+        writtenBytes += item.identity.bytes;
       }
       const pending = new Map(this.files), dirs = new Set<string>();
       this.walk(this.stage, dirs, (name, checked) => {
         const planned = pending.get(name);
         if (!planned) throw Error('Unexpected staged resource: ' + name);
-        verifyBinding(this.stage, this.priorScan, planned, checked);
+        verifyBinding(this.stage, this.priorScan, planned, this.trace, checked);
         pending.delete(name);
       });
       if (pending.size || dirs.size !== this.dirs.size || [...dirs].some(name => !this.dirs.has(name))) {
@@ -242,6 +251,8 @@ export class LocalResourceStage {
       }
       throw error;
     }
+    this.trace?.volume('publishedWrites', written, writtenBytes);
+    this.trace?.volume('publishedUnchanged', this.files.size - written, keptBytes);
     return { written, removed: this.changes.filter(change => change.prior && !change.installed).length };
   }
 }

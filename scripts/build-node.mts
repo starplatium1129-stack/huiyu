@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type tsTypes from 'typescript';
 
@@ -22,7 +23,18 @@ const PROJECTS = {
   browser: 'tsconfig.browser-tools.json',
 } as const;
 type ProjectName = keyof typeof PROJECTS;
-interface BuildOptions { check?: boolean; force?: boolean; projects?: ProjectName[]; quiet?: boolean }
+type Timings = Record<string, { calls: number; ms: number }>;
+interface BuildOptions { check?: boolean; force?: boolean; projects?: ProjectName[]; quiet?: boolean; timings?: Timings }
+const nodeEntryMs = performance.now();
+function time<T>(samples: Timings | undefined, phase: string, run: () => T): T {
+  if (!samples) return run();
+  const start = performance.now();
+  try { return run(); } finally {
+    const sample = samples[phase] ??= { calls: 0, ms: 0 };
+    sample.calls++;
+    sample.ms += performance.now() - start;
+  }
+}
 const filesystemMethods = ['readFile', 'fileExists', 'directoryExists', 'getDirectories', 'realpath'] as const;
 type FilesystemMethod = typeof filesystemMethods[number];
 interface FilesystemQuery { method: FilesystemMethod; args: unknown[]; value: string }
@@ -43,6 +55,7 @@ const RETAINED_SCRIPT_JS = new Set([
 ]);
 
 const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const shareBrowserLibraries = process.env.AICS_BUILD_SHARE_STANDARD_LIBS !== '0';
 const digest = (data: string | Buffer) => crypto.createHash('sha256').update(data).digest('hex');
 const posix = (value: string) => value.replaceAll('\\', '/');
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -169,13 +182,13 @@ function probeFilesystem(method: FilesystemMethod, rawArgs: unknown[]): unknown 
 }
 
 /** Replay the compiler's reads and probes using node:fs directly (no TypeScript import on warm hit). */
-function inputsCurrent(queries: FilesystemQuery[]): boolean {
+function inputsCurrent(queries: FilesystemQuery[], timings?: Timings): boolean {
   try {
-    return queries.every(query => filesystemValue(query.method, probeFilesystem(query.method, query.args)) === query.value);
+    return queries.every(query => filesystemValue(query.method, time(timings, query.method, () => probeFilesystem(query.method, query.args))) === query.value);
   } catch { return false; }
 }
 
-function recordingHost(ts: typeof tsTypes, options: tsTypes.CompilerOptions, queries: Map<string, FilesystemQuery>): tsTypes.CompilerHost {
+function recordingHost(ts: typeof tsTypes, options: tsTypes.CompilerOptions, queries: Map<string, FilesystemQuery>, timings?: Timings): tsTypes.CompilerHost {
   const host = ts.createCompilerHost(options);
   const values = new Map<string, unknown>();
   for (const method of filesystemMethods) {
@@ -184,13 +197,38 @@ function recordingHost(ts: typeof tsTypes, options: tsTypes.CompilerOptions, que
     Object.assign(host, { [method]: (...args: unknown[]) => {
       const key = JSON.stringify([method, args]);
       if (values.has(key)) return values.get(key);
-      const value: unknown = Reflect.apply(operation, host, args);
+      const value: unknown = timings ? time(timings, method, () => Reflect.apply(operation, host, args)) : Reflect.apply(operation, host, args);
       values.set(key, value);
       queries.set(key, { method, args, value: filesystemValue(method, value) });
       return value;
     } });
   }
   return host;
+}
+
+/** Keep each classic script in its own Program/global scope. Only the compiler's
+ * bundled declarations are shared, via its own registry, for this invocation.
+ * Files still pass through recordingHost so warm-hit input replay stays exact. */
+function shareStandardLibraries(ts: typeof tsTypes, options: tsTypes.CompilerOptions, host: tsTypes.CompilerHost) {
+  const directory = path.resolve(path.dirname(ts.getDefaultLibFilePath(options)));
+  const registry = ts.createDocumentRegistry(host.useCaseSensitiveFileNames(), host.getCurrentDirectory());
+  const snapshots = new Map<string, tsTypes.IScriptSnapshot>();
+  const original = host.getSourceFile.bind(host);
+  host.getSourceFile = (file, language, onError, fresh) => {
+    if (fresh || !/^lib(?:\.[a-z0-9-]+)*\.d\.ts$/i.test(path.basename(file)) || path.resolve(path.dirname(file)) !== directory) {
+      return original(file, language, onError, fresh);
+    }
+    let snapshot = snapshots.get(file);
+    if (!snapshot) {
+      let content: string | undefined;
+      try { content = host.readFile(file); }
+      catch (error) { onError?.(error instanceof Error ? error.message : String(error)); content = ''; }
+      if (content === undefined) return undefined;
+      snapshot = ts.ScriptSnapshot.fromString(content);
+      snapshots.set(file, snapshot);
+    }
+    return registry.acquireDocument(file, options, snapshot, '1', ts.ScriptKind.TS, language);
+  };
 }
 
 /** Fast browser-project fingerprint check that avoids importing TypeScript on a warm cache hit. */
@@ -209,7 +247,7 @@ function browserQuickFingerprint(root: string, builderHash: string, dependencyHa
   if (fs.existsSync(path.join(root, 'assets/theme-bootstrap.ts'))) roots.push(posix(path.join(root, 'assets/theme-bootstrap.ts')));
   walk(path.join(root, 'docs/guides/prompts'), false);
   roots.sort();
-  return digest(JSON.stringify({ builder: builderHash, config: configText, dependencies: dependencyHash, roots }));
+  return digest(JSON.stringify({ builder: builderHash, config: configText, dependencies: dependencyHash, roots, shareBrowserLibraries }));
 }
 
 function cleanupLegacyShadowFiles(root: string): void {
@@ -238,7 +276,7 @@ function cleanupLegacyShadowFiles(root: string): void {
   walk('scripts');
 }
 
-async function ensureCompatOutputs(root: string, force: boolean): Promise<BuildResult> {
+async function ensureCompatOutputs(root: string, force: boolean, buildKey: string): Promise<BuildResult> {
   let built = 0;
   const total = Object.keys(COMPAT_FORWARDERS).length + STANDALONE_WORKERS.length;
   for (const [relative, content] of Object.entries(COMPAT_FORWARDERS)) {
@@ -249,7 +287,7 @@ async function ensureCompatOutputs(root: string, force: boolean): Promise<BuildR
     built++;
   }
   const cacheFile = buildPath(root, '.cache/typescript-build/compat.json');
-  let cache: Record<string, { sourceSha: string; outputSha: string }> = {};
+  let cache: Record<string, { inputSha: string; outputSha: string }> = {};
   try {
     const raw = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
     if (isRecord(raw)) cache = raw as typeof cache;
@@ -259,9 +297,9 @@ async function ensureCompatOutputs(root: string, force: boolean): Promise<BuildR
     const srcFile = path.join(root, worker.source);
     const outFile = buildPath(root, worker.output);
     const srcText = fs.readFileSync(srcFile, 'utf8');
-    const sourceSha = digest(srcText);
+    const inputSha = digest(JSON.stringify([buildKey, digest(srcText)]));
     const entry = cache[worker.output];
-    if (!force && entry?.sourceSha === sourceSha && fs.existsSync(outFile)
+    if (!force && entry?.inputSha === inputSha && fs.existsSync(outFile)
       && digest(fs.readFileSync(outFile)) === entry.outputSha) {
       continue;
     }
@@ -280,7 +318,7 @@ async function ensureCompatOutputs(root: string, force: boolean): Promise<BuildR
     if (!fs.existsSync(outFile) || fs.readFileSync(outFile, 'utf8') !== result.outputText) {
       fs.writeFileSync(outFile, result.outputText, 'utf8');
     }
-    cache[worker.output] = { sourceSha, outputSha: digest(result.outputText) };
+    cache[worker.output] = { inputSha, outputSha: digest(result.outputText) };
     cacheDirty = true;
     built++;
   }
@@ -299,7 +337,9 @@ async function buildProjects(root: string, options: BuildOptions = {}): Promise<
     record: BuildRecord; contents: Map<string, string> }> = [];
   const results: BuildResult[] = [];
   const lock = path.join(root, 'package-lock.json');
-  const builderHash = digest(fs.readFileSync(fileURLToPath(import.meta.url)));
+  const compilerPackage = createRequire(import.meta.url).resolve('typescript/package.json');
+  const builderHash = digest(JSON.stringify([process.versions.node, digest(fs.readFileSync(compilerPackage)),
+    digest(fs.readFileSync(fileURLToPath(import.meta.url)))]));
   const dependencyHash = fs.existsSync(lock) ? digest(fs.readFileSync(lock)) : null;
 
   for (const project of selected) {
@@ -308,9 +348,9 @@ async function buildProjects(root: string, options: BuildOptions = {}): Promise<
     const cachedRecord = previous?.cache;
     // Fast warm-hit path for browser project without loading the 9MB TypeScript compiler.
     if (project === 'browser' && !options.check && !options.force && cachedRecord) {
-      const quickFingerprint = browserQuickFingerprint(root, builderHash, dependencyHash);
+      const quickFingerprint = time(options.timings, 'rootFingerprint', () => browserQuickFingerprint(root, builderHash, dependencyHash));
       if (cachedRecord.fingerprint === quickFingerprint
-        && inputsCurrent(cachedRecord.queries)
+        && inputsCurrent(cachedRecord.queries, options.timings)
         && Object.entries(cachedRecord.outputs).every(([relative, hash]) => {
           if (!ownedOutput(project, relative)) return false;
           const file = buildPath(root, relative);
@@ -339,20 +379,21 @@ async function buildProjects(root: string, options: BuildOptions = {}): Promise<
     const queries = new Map<string, FilesystemQuery>();
     const compilerOptions = { ...parsed.options, noEmit: options.check || project === 'node',
       noEmitOnError: true, sourceMap: false, declarationMap: false, incremental: false };
-    const host = recordingHost(ts, compilerOptions, queries);
-    const programs = groups.map(files => ts.createProgram(files, compilerOptions, host));
+    const host = recordingHost(ts, compilerOptions, queries, options.timings);
+    if (shareBrowserLibraries && project === 'browser' && groups.length > 1) shareStandardLibraries(ts, compilerOptions, host);
+    const programs = groups.map(files => time(options.timings, 'createProgram', () => ts.createProgram(files, compilerOptions, host)));
     const contents = new Map<string, string>();
     const ownedSources = new Set(parsed.fileNames.map(file => path.resolve(file)));
     for (const program of programs) {
-      const diagnostics = ts.getPreEmitDiagnostics(program);
+      const diagnostics = time(options.timings, 'checkProgram', () => ts.getPreEmitDiagnostics(program));
       if (diagnostics.length) throw new Error(formatDiagnostics(ts, diagnostics, root));
       if (options.check || project === 'node') continue;
-      const emitted = program.emit(undefined, (file, text, _bom, _error, sourceFiles) => {
+      const emitted = time(options.timings, 'emitProgram', () => program.emit(undefined, (file, text, _bom, _error, sourceFiles) => {
         if (!sourceFiles?.some(source => ownedSources.has(path.resolve(source.fileName)))) return;
         const relative = relativeInside(root, file);
         if (!ownedOutput(project, relative)) throw new Error(`Unexpected ${project} output: ${relative}`);
         contents.set(relative, text);
-      });
+      }));
       if (emitted.emitSkipped || emitted.diagnostics.length) {
         throw new Error(formatDiagnostics(ts, emitted.diagnostics, root) || `Emit failed: ${project}`);
       }
@@ -392,7 +433,7 @@ async function buildProjects(root: string, options: BuildOptions = {}): Promise<
 
   if (!options.check && !options.projects) {
     cleanupLegacyShadowFiles(root);
-    results.push(await ensureCompatOutputs(root, Boolean(options.force)));
+    results.push(await ensureCompatOutputs(root, Boolean(options.force), digest(JSON.stringify([builderHash, dependencyHash]))));
   }
 
   if (!options.quiet) for (const result of results) {
@@ -406,18 +447,24 @@ if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === imp
     const options: BuildOptions = {};
     for (let index = 2; index < process.argv.length; index++) {
       const argument = process.argv[index];
-      if (argument === '--check') options.check = true;
+      if (argument === '--timings') options.timings = {};
+      else if (argument === '--check') options.check = true;
       else if (argument === '--force') options.force = true;
       else if (argument === '--project') {
         const project = process.argv[++index];
         if (!project || !(project in PROJECTS)) throw new Error('Project must be node or browser');
         (options.projects ||= []).push(project as ProjectName);
       } else if (argument === '--help' || argument === '--plan') {
-        console.log('build-node.mts [--check] [--force] [--project node|browser]\nCompiles browser-target scripts and runtime compat shims; Node scripts run natively on Node 24+. --check strictly checks both projects without writing.\nProjects: ' + Object.values(PROJECTS).join(', '));
+        console.log('build-node.mts [--check] [--force] [--timings] [--project node|browser]\nCompiles browser-target scripts and runtime compat shims; Node scripts run natively on Node 24+. --check strictly checks both projects without writing.\nProjects: ' + Object.values(PROJECTS).join(', '));
         process.exit(0);
       } else throw new Error(`Unknown argument: ${argument}`);
     }
-    await buildProjects(defaultRoot, options);
+    try { await buildProjects(defaultRoot, options); }
+    finally {
+      if (options.timings) console.log('[typescript:timings] ' + JSON.stringify({ version: 1,
+        nodeEntryMs: +nodeEntryMs.toFixed(2), nodeElapsedMs: +performance.now().toFixed(2),
+        inclusiveTimings: Object.fromEntries(Object.entries(options.timings).map(([key, t]) => [key, { calls: t.calls, ms: +t.ms.toFixed(2) }])) }));
+    }
   })().catch(error => {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

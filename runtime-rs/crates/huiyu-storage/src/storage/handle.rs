@@ -45,6 +45,8 @@ impl Storage {
         let worker_page_count = gallery_page_count.clone();
         let verification = Arc::new(verification::Verifier::new());
         let worker_verification = verification.clone();
+        let task_events = Arc::new(task_events::Hub::default());
+        let worker_events = task_events.clone();
         std::thread::Builder::new()
             .name("workspace-sqlite".into())
             .spawn(move || {
@@ -60,11 +62,13 @@ impl Storage {
                     worker_catalog,
                     worker_page_count,
                     worker_verification,
+                    worker_events,
                 )
             })?;
         ready.await.map_err(|_| unavailable())??;
         Ok(Self {
             sender,
+            task_events,
             workspace_id: workspace_id.into(),
             runtime_epoch: epoch.into(),
             root: storage_root,
@@ -75,10 +79,16 @@ impl Storage {
             derivatives,
             gallery_catalog,
             gallery_page_count,
-            result_writes: Arc::new(tokio::sync::Semaphore::new(1)),
+            result_writes: result_commit::Admission::new(),
             search_warming: Arc::new(AtomicBool::new(false)),
             jobs: Arc::default(),
         })
+    }
+    pub fn subscribe_task_list(&self, principal: &str) -> TaskListEvents {
+        self.task_events.subscribe(principal)
+    }
+    pub fn notify_task_progress(&self, principal: &str, id: &str) {
+        self.task_events.progress(principal, id);
     }
     pub fn workspace_id(&self) -> &str {
         &self.workspace_id
@@ -181,7 +191,7 @@ impl Storage {
         let _cancel_on_drop = job.is_none().then(|| CancelOnDrop(cancellation.clone()));
         let (reply, result) = oneshot::channel();
         let permit = if result_commit::is_write(&command) {
-            Some(self.result_permit().await?)
+            Some(self.result_writes.acquire(result_commit::is_commit(&command)).await?)
         } else {
             None
         };
@@ -360,7 +370,7 @@ impl Storage {
     ) -> Result<Value> {
         let cancel = CancelOnDrop(Arc::new(AtomicBool::new(false)));
         let (reply, result) = oneshot::channel();
-        let permit = self.result_permit().await?;
+        let permit = self.result_writes.acquire(true).await?;
         self.sender
             .send(Work::TaskMediaCopy(
                 command,
@@ -425,12 +435,5 @@ impl Storage {
             return Ok(());
         }
         result.await.unwrap_or(Ok(()))
-    }
-    async fn result_permit(&self) -> Result<OwnedSemaphorePermit> {
-        self.result_writes
-            .clone()
-            .acquire_owned()
-            .await
-            .map_err(|_| unavailable())
     }
 }

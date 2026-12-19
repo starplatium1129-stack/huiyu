@@ -9,6 +9,7 @@ import { copyRustPayload, runtimeBuild } from './desktop-rust-inputs.ts';
 import * as catalog from '../lib/catalog-snapshot.ts';
 import { desktopBuildEnvironment, timeDesktopBuild, type DesktopBuildProfile } from '../lib/desktop-build-environment.ts';
 import type { Snapshot } from '../lib/delivery-core.ts';
+import { DesktopStageTrace } from '../lib/desktop-stage-trace.ts';
 import { LocalResourceStage, stageRemoteSceneRecipes } from '../lib/desktop-local-resource-stage.ts';
 import { applyResourceProfile, includeAsset, profileTransformsAsset } from './desktop-resource-profile.ts';
 import * as safe from '../lib/delivery-paths.ts';
@@ -77,12 +78,13 @@ function copyDir(src: string, dest: string, include: (file: string, entry: fs.Di
     else throw Error(`Staging input is not a regular file: ${from}`);
   }
 }
-function stageDesktopCli(root: string, destination: string, io = directIO) {
+function stageDesktopCli(root: string, destination: string, io = directIO, trace?: DesktopStageTrace) {
   const cwd = path.join(root, 'runtime-rs');
   const env = desktopBuildEnvironment(root);
   env.CARGO_TARGET_DIR = path.join(cwd, 'target');
-  execFileSync('cargo', ['build', '--locked', '--release', '-p', 'huiyu-cli', '--bin', 'huiyu-cli'],
+  const build = () => execFileSync('cargo', ['build', '--locked', '--release', '-p', 'huiyu-cli', '--bin', 'huiyu-cli'],
     { cwd, env, windowsHide: true, stdio: 'inherit' });
+  if (trace) trace.time('cliCargoBuild', build); else build();
   const binary = safe.resolveSafe(root, 'runtime-rs/target/release/huiyu-cli.exe');
   const bin = path.join(destination, 'Bin');
   io.directory(bin);
@@ -218,7 +220,7 @@ function publishStage(tempStage: string, stage: string, logger: Logger) {
 }
 // This inventory describes the actual packaged bytes, not the source tree.
 // It lets a later installer distinguish retired application files from extras.
-async function writeResourceInventory(stage: string) {
+async function writeResourceInventory(stage: string, trace: DesktopStageTrace) {
   const names: string[] = [];
   function visit(directory: string) {
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -228,14 +230,20 @@ async function writeResourceInventory(stage: string) {
       else throw Error(`Bundled resource is not a regular file: ${file}`);
     }
   }
-  visit(stage);
-  names.sort((a, b) => a.localeCompare(b, 'en'));
-  const entries = await safe.fileEntriesParallel(stage, names);
+  trace.time('inventoryScan', () => {
+    visit(stage);
+    names.sort((a, b) => a.localeCompare(b, 'en'));
+  });
+  const entries = await trace.timeAsync('inventoryIdentity', () => safe.fileEntriesParallel(stage, names));
   const files = entries.map(identity => {
     if (identity.status !== 'file') throw Error(`Cannot inventory bundled resource: ${identity.path}`);
     return { path: identity.path, bytes: identity.bytes, sha256: identity.sha256 };
   });
-  fs.writeFileSync(path.join(stage, 'System/Manifests/bundled-resource-inventory.json'), resourceInventory(files));
+  const bytes = resourceInventory(files);
+  fs.writeFileSync(path.join(stage, 'System/Manifests/bundled-resource-inventory.json'), bytes);
+  const resourceBytes = files.reduce((sum, file) => sum + file.bytes, 0);
+  trace.volume('inventoryIdentities', files.length, resourceBytes);
+  return { files: files.length + 1, bytes: resourceBytes + bytes.length };
 }
 function resourceInventory(files: { path: string; bytes: number; sha256: string }[]) {
   assertNativeDesktopFiles(files.map(file => file.path));
@@ -244,20 +252,28 @@ function resourceInventory(files: { path: string; bytes: number; sha256: string 
 async function stageResources(options: StageOptions = {}) {
   const root = fs.realpathSync(options.root || ROOT);
   const buildProfile = options.buildProfile || 'release';
-  return safe.withLocalFileHashes(() => stageResourcesBound(root, buildProfile, options),
-    buildProfile === 'desktop-local'
-      ? { buildProfile, cacheFile: path.join(root, 'runtime/desktop-build-cache/local-file-hashes.json') }
-      : { buildProfile });
+  const trace = new DesktopStageTrace();
+  let status: 'ok' | 'failed' = 'failed';
+  try {
+    const result = await safe.withLocalFileHashes(() => stageResourcesBound(root, buildProfile, options, trace),
+      buildProfile === 'desktop-local'
+        ? { buildProfile, cacheFile: path.join(root, 'runtime/desktop-build-cache/local-file-hashes.json') }
+        : { buildProfile });
+    status = 'ok';
+    return result;
+  } finally {
+    (options.logger || console.log)(`[stage:metrics] ${JSON.stringify(trace.report(status, buildProfile))}`);
+  }
 }
-async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfile, options: StageOptions) {
+async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfile, options: StageOptions, trace: DesktopStageTrace) {
   const stage = path.resolve(options.stage || path.join(root, 'desktop-tauri/src-tauri/resources'));
   const rel = path.relative(root, stage).replaceAll('\\', '/');
   if (!rel || rel.startsWith('../') || path.isAbsolute(rel) || ['data', 'assets', 'dist', 'tools', 'docs', 'runtime-rs'].some(dir => rel === dir || rel.startsWith(dir + '/'))) throw Error('Staging destination must be an isolated child of workspace');
   safe.resolveSafe(root, rel, true);
   const logger = options.logger || console.log, profile = options.resourceProfile || process.env.AICS_DESKTOP_RESOURCE_PROFILE || 'full';
   if (!['full', 'base', 'slim'].includes(profile)) throw Error('Resource profile must be full, base or slim');
-  const runtime = runtimeBuild(root, buildProfile); // Fail before replacing or copying anything if source/executable binding is stale.
-  const catalogRows = catalog.read(root);
+  const runtime = trace.time('initialRuntimeBinding', () => runtimeBuild(root, buildProfile)); // Fail before replacing or copying anything if source/executable binding is stale.
+  const catalogRows = trace.time('catalogValidatedRead', () => catalog.read(root));
   const catalogSnapshot = catalogRows !== null;
   for (const name of OFFLINE_TOOLS) {
     const file = safe.resolveSafe(root, `tools/${name}`);
@@ -273,13 +289,14 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
   const local = buildProfile === 'desktop-local';
   let incremental: LocalResourceStage | undefined;
   try {
-    if (local && fs.existsSync(stage)) incremental = new LocalResourceStage(root, stage, temporary, options.source);
+    if (local && fs.existsSync(stage)) incremental = trace.time('previousStageSnapshot', () => new LocalResourceStage(root, stage, temporary, options.source, trace));
     const destination = incremental ? stage : temporary;
     const gateway = path.join(destination, 'Resources');
     const io: StagingIO = incremental
-      ? { copy: incremental.copy.bind(incremental), directory: incremental.directory.bind(incremental) } : directIO;
+      ? { copy: incremental.copy.bind(incremental), directory: incremental.directory.bind(incremental) }
+      : { ...directIO, copy: (from, to) => trace.time('freshCopy', () => directIO.copy(from, to)) };
     const assets: Array<{ rel: string; sourceBytes: number }> = [];
-    const report = copyRustPayload(root, engine, buildProfile, runtime);
+    const report = trace.time('runtimePayload', () => copyRustPayload(root, engine, buildProfile, runtime));
     fs.writeFileSync(path.join(extensions, 'python-extension.json'), pythonExtensionManifest(root));
     fs.writeFileSync(path.join(extensions, 'qq-extension.json'), qqExtensionManifest(root));
     fs.writeFileSync(path.join(extensions, 'live2d-extension.json'), live2dExtensionManifest(root));
@@ -294,7 +311,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     }
     if (!runners.voiceFiles.length) logger('[stage] 未提供 VoxCPM2 执行器或分发包；此构建仅可使用工作区已有的兼容执行器。');
     if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqSdk(root, destination, io);
-    stageDesktopCli(root, destination, io);
+    trace.time('cliStaging', () => stageDesktopCli(root, destination, io, trace));
     if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, destination, io, logger);
     stageSdCppPngServer(root, destination, io);
     io.directory(path.join(destination, 'System/Installer'));
@@ -303,7 +320,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
       const from = safe.resolveSafe(root, source);
       const assetStage = source === 'assets' ? incremental : undefined;
       const to = source === 'tools' ? path.join(destination, 'Tools') : path.join(gateway, source);
-      copyDir(from, to, (file, entry) => {
+      trace.time('resourceTree/' + source, () => copyDir(from, to, (file, entry) => {
         const rel = path.relative(from, file).split(path.sep);
         if (source === 'data' && !includeData(rel, file, catalogSnapshot, incremental ? entry : undefined)) return false;
         if(source==='tools'&&!includeTools(rel,file))return false;
@@ -325,7 +342,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
             return !profileTransformsAsset(entry, profile);
           });
         },
-      } : io);
+      } : io));
       logger(`[stage] ${source} -> ${path.relative(destination, to)}`);
     }
     const scripts = path.join(gateway, 'scripts/lib'); io.directory(scripts);
@@ -334,33 +351,39 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     if (incremental) {
       const staged = incremental;
       assets.sort((a, b) => a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0);
-      await applyResourceProfile({ root, gatewayRoot: gateway, profile, local: {
+      await trace.timeAsync('assetProfile', () => applyResourceProfile({ root, gatewayRoot: gateway, profile, local: {
         assets,
         readOriginal: name => staged.readSource(path.join(root, 'assets', name)),
         readThumbnail: name => staged.stagedBytes('Resources/assets/' + name),
         stageAsset: (name, bytes) => staged.write(path.join(gateway, 'assets', name), bytes),
         stageReport: bytes => staged.write(path.join(gateway, 'resource-layers.json'), bytes),
-      } });
+      } }));
     } else {
-      execFileSync(process.execPath, [path.join(import.meta.dirname, 'desktop-resource-profile.ts'), root, gateway, profile], { windowsHide: true, stdio: 'pipe' });
+      trace.time('assetProfile', () => execFileSync(process.execPath, [path.join(import.meta.dirname, 'desktop-resource-profile.ts'), root, gateway, profile], { windowsHide: true, stdio: 'pipe' }));
     }
     if (catalogRows) {
-      await timeDesktopBuild('compact catalog seed', () => catalog.writeCatalogPack(root, path.join(generated, catalog.CATALOG_PACK), catalogRows));
+      await timeDesktopBuild('compact catalog seed', () => trace.time('compactCatalogSeed', () => catalog.writeCatalogPack(root, path.join(generated, catalog.CATALOG_PACK), catalogRows)));
       const count = await timeDesktopBuild('remote scene recipes', () =>
-        stageRemoteSceneRecipes(root, generated, catalogRows, local, logger));
+        trace.timeAsync('sceneRecipes', () => stageRemoteSceneRecipes(root, generated, catalogRows, local, logger)));
       logger(`[stage] 远程场景配方 ${count} 条`);
     }
+    let fresh: { files: number; bytes: number } | undefined;
     if (incremental) {
       for (const dir of ['Engine', 'Resources', 'Extensions', 'System']) copyDir(path.join(temporary, dir), path.join(stage, dir), undefined, io);
-      incremental.write(path.join(stage, 'System/Manifests/bundled-resource-inventory.json'), resourceInventory(incremental.inventory()));
-    } else await writeResourceInventory(temporary);
-    const after = runtimeBuild(root, buildProfile);
+      const staged = incremental;
+      trace.time('inventory', () => staged.write(path.join(stage, 'System/Manifests/bundled-resource-inventory.json'), resourceInventory(staged.inventory())));
+    } else fresh = await trace.timeAsync('inventory', () => writeResourceInventory(temporary, trace));
+    const after = trace.time('finalRuntimeBinding', () => runtimeBuild(root, buildProfile));
     if (after.receipt.source.sha256 !== report.source || after.receipt.binary.sha256 !== report.runtime.sha256) throw Error('Rust build changed during staging');
     if (incremental) {
-      const result = incremental.publish();
+      const staged = incremental;
+      const result = trace.time('publish', () => staged.publish());
       logger(`[stage] 增量暂存替换 ${result.written} 个文件，清理 ${result.removed} 个旧文件`);
-    } else publishStage(temporary, stage, logger);
-    verifyDesktopCli(stage);
+    } else {
+      trace.time('publish', () => publishStage(temporary, stage, logger));
+      if (fresh) trace.volume('publishedWrites', fresh.files, fresh.bytes);
+    }
+    trace.time('cliSelfCheck', () => verifyDesktopCli(stage));
     logger('[stage] CLI help, MCP configuration, handshake and local tool call verified');
     logger(`[stage] Rust payload staged; releaseReady=${report.releaseReady}`);
     return { stage, runtimeExecutable: path.join(stage, 'Engine/huiyu-runtime.exe'), releaseReady: report.releaseReady, pending: report.pending };

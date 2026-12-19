@@ -12,6 +12,7 @@ pub(super) fn run(
     gallery_catalog: Arc<std::sync::Mutex<Option<gallery::CatalogCache>>>,
     gallery_page_count: Arc<std::sync::Mutex<lru::LruCache<(i64, String, String), i64>>>,
     verification: Arc<verification::Verifier>,
+    task_events: Arc<task_events::Hub>,
 ) {
     let mut context = match schema::open(
         root,
@@ -34,6 +35,7 @@ pub(super) fn run(
         }
     };
     context.read_verification = Some(verification);
+    context.task_journal.hub = Some(task_events);
     let mut copying: Option<Arc<AtomicBool>> = None;
     let mut collecting: Option<Arc<AtomicBool>> = None;
     let mut closing = Vec::new();
@@ -66,14 +68,8 @@ pub(super) fn run(
                 }
                 context.cancel = cancel;
                 if !reply.is_closed() {
-                    result_commit::start_copy(
-                        &mut context,
-                        command,
-                        source,
-                        &principal,
-                        reply,
-                        permit,
-                        &sender,
+                    result_commit::start(
+                        &mut context, command, principal, reply, Some(permit), &sender, Some(source),
                     );
                 }
             }
@@ -185,7 +181,7 @@ pub(super) fn run(
                     continue;
                 }
                 if result_commit::is_commit(&command) {
-                    result_commit::start(&mut context, command, &principal, reply, permit, &sender);
+                    result_commit::start(&mut context, command, principal, reply, permit, &sender, None);
                     continue;
                 }
                 if command["kind"] == "collectGarbage" {
@@ -318,9 +314,7 @@ pub(super) fn run(
                 for cancel in copying.iter().chain(&collecting) {
                     cancel.store(true, Ordering::Relaxed);
                 }
-                if let Some(pending) = &context.result_commit {
-                    pending.cancel();
-                }
+                context.result_commits.close();
                 if let Some(pending) = &context.restore_commit {
                     pending.cancel();
                 }
@@ -335,7 +329,7 @@ pub(super) fn run(
         if !closing.is_empty()
             && copying.is_none()
             && collecting.is_none()
-            && context.result_commit.is_none()
+            && context.result_commits.is_empty()
             && context.restore_commit.is_none()
             && context.upload.is_none()
             && context.migration_verification.is_none()

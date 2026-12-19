@@ -432,7 +432,7 @@ impl TaskRuntime {
         } else if watch && mode == ReconcileMode::Explicit {
             self.monitor(storage.clone(), principal.into(), id.into());
         }
-        self.notify_task_event(storage, id);
+        self.notify_task_event(storage, principal, id);
         Ok(task)
     }
 }

@@ -1,4 +1,5 @@
 mod actions;
+mod list_events;
 mod queries;
 mod qwen_inputs;
 mod results;
@@ -166,6 +167,15 @@ async fn perform(
     }
     if uri.path().starts_with("/api/tasks/v1/") {
         match path.first().map(String::as_str) {
+            Some("events") if path.len() == 1 => {
+                if *method != Method::GET {
+                    return Err(ApiError::new(405, "METHOD_NOT_ALLOWED", "Method not allowed"));
+                }
+                if std::env::var_os("HUIYU_TASK_LIST_EVENTS").is_some_and(|v| v == "0") {
+                    return Err(ApiError::new(501, "TASK_LIST_EVENTS_DISABLED", "Task list events are disabled"));
+                }
+                return Ok(list_events::stream(state, &storage, &session));
+            }
             Some("studio-video") => {
                 return studio_video::route(state, &storage, &session, method, &path, body).await;
             }

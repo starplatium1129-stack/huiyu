@@ -3,7 +3,9 @@ use super::*;
 use tasks::outputs::commit::{self, Output};
 use tokio::sync::OwnedSemaphorePermit;
 mod file;
+mod queue;
 pub(super) use super::verified_media::Verified;
+pub(super) use queue::{Admission, Queue};
 
 pub(super) fn is_write(command: &Value) -> bool {
     matches!(
@@ -81,79 +83,56 @@ impl Publication {
     }
 }
 
-// One admitted media writer per workspace. Its permit and GC protection live
-// on the actor until verification exits, even if the HTTP waiter disappears.
-pub(super) struct Pending {
+struct Pending {
     id: String,
     output: Publication,
     identity: Identity,
     reply: oneshot::Sender<Result<Value>>,
-    _permit: Option<OwnedSemaphorePermit>,
+    // No SQL receipt can overtake an earlier admitted publication, even if the
+    // later final-object proof (or cache hit) is ready first.
+    ready: Option<Result<Verified>>,
+    _permit: OwnedSemaphorePermit,
 }
 impl Pending {
-    pub fn key(&self) -> &str {
+    fn key(&self) -> &str {
         self.output.key()
     }
-    pub fn hash(&self) -> &str {
+    fn hash(&self) -> &str {
         self.output.media()["sha256"].as_str().unwrap()
-    }
-    pub fn cancel(&self) {
-        self.identity.cancel.store(true, Ordering::Relaxed);
     }
 }
 
 pub(super) fn start(
     c: &mut Context,
     command: Value,
-    principal: &str,
-    reply: oneshot::Sender<Result<Value>>,
-    permit: Option<OwnedSemaphorePermit>,
-    sender: &mpsc::WeakSender<Work>,
-) {
-    start_inner(c, command, principal, reply, permit, sender, None);
-}
-
-pub(super) fn start_copy(
-    c: &mut Context,
-    command: Value,
-    source: TaskMediaSource,
-    principal: &str,
-    reply: oneshot::Sender<Result<Value>>,
-    permit: OwnedSemaphorePermit,
-    sender: &mpsc::WeakSender<Work>,
-) {
-    if !matches!(
-        command["kind"].as_str(),
-        Some("task.result.commit" | "task.input.commit")
-    ) {
-        let _ = reply.send(Err(invalid("Invalid internal task media command")));
-        return;
-    }
-    start_inner(
-        c,
-        command,
-        principal,
-        reply,
-        Some(permit),
-        sender,
-        Some(source),
-    );
-}
-
-fn start_inner(
-    c: &mut Context,
-    command: Value,
-    principal: &str,
+    principal: String,
     reply: oneshot::Sender<Result<Value>>,
     permit: Option<OwnedSemaphorePermit>,
     sender: &mpsc::WeakSender<Work>,
     source: Option<TaskMediaSource>,
 ) {
-    let prepared = if matches!(
+    let Some(permit) = permit else {
+        let _ = reply.send(Err(unavailable()));
+        return;
+    };
+    if source.is_some()
+        && !matches!(
+            command["kind"].as_str(),
+            Some("task.result.commit" | "task.input.commit")
+        )
+    {
+        let _ = reply.send(Err(invalid("Invalid internal task media command")));
+        return;
+    }
+    queue::enqueue(c, command, principal, reply, permit, sender, source);
+}
+
+fn prepare(c: &mut Context, principal: &str, command: &Arc<Value>) -> Result<Prepared> {
+    if matches!(
         command["kind"].as_str(),
         Some("task.result.commit" | "task.input.commit")
     ) {
-        commit::prepare(c, principal, &command).map(|prepared| match prepared {
+        commit::prepare(c, principal, command).map(|prepared| match prepared {
             commit::Prepared::Complete(value) => Prepared::Complete(value),
             commit::Prepared::Verify(output) => Prepared::Verify(Publication::Task(output)),
         })
@@ -164,57 +143,28 @@ fn start_inner(
                 Prepared::Verify(Publication::Artwork(output))
             }
         })
-    };
-    let output = match prepared {
-        Ok(Prepared::Complete(value)) => {
-            let _ = reply.send(Ok(value));
-            return;
-        }
-        Ok(Prepared::Verify(output)) => output,
-        Err(error) => {
-            let _ = reply.send(Err(error));
-            return;
-        }
-    };
-    let identity = match Identity::new(c) {
-        Ok(identity) => identity,
-        Err(error) => {
-            let _ = reply.send(Err(error));
-            return;
-        }
-    };
-    let pending = Pending {
-        id: uuid::Uuid::new_v4().to_string(),
-        output,
-        identity,
-        reply,
-        _permit: permit,
-    };
-    let path = match file::source(&pending) {
-        Ok(path) => path,
-        Err(error) => {
-            let _ = pending.reply.send(Err(error));
-            return;
-        }
-    };
-    // Keep only the latest committed proof (one file handle). The common
-    // upload -> append sequence rechecks native identity/ChangeTime instead
-    // of hashing the same unchanged object again on either thread.
-    if let Some(verified) = c.media_verified.take()
-        && verified.matches(&path, pending.output.media())
+    }
+}
+
+fn verify_or_copy(
+    c: &mut Context,
+    pending: &Pending,
+    sender: &mpsc::WeakSender<Work>,
+    source: Option<TaskMediaSource>,
+) -> Result<Option<Verified>> {
+    let path = file::source(pending)?;
+    // Only the last committed object may lend a proof, never an in-flight
+    // copy or a receipt belonging to another operation.
+    if c.media_verified
+        .as_ref()
+        .is_some_and(|v| v.matches(&path, pending.output.media()))
+        && let Some(verified) = c.media_verified.take()
         && verified.check(&c.root).is_ok()
     {
-        let id = pending.id.clone();
-        c.result_commit = Some(pending);
-        finish(c, id, Ok(verified), sender);
-        return;
+        return Ok(Some(verified));
     }
-    let result = spawn(&pending, path, sender, source);
-    if let Err(error) = result {
-        let _ = pending.reply.send(Err(error));
-    } else {
-        c.result_commit = Some(pending);
-    }
+    spawn(pending, path, sender, source)?;
+    Ok(None)
 }
 
 fn spawn(
@@ -256,69 +206,84 @@ pub(super) fn finish(
     verified: Result<Verified>,
     sender: &mpsc::WeakSender<Work>,
 ) {
-    if c.result_commit.as_ref().is_none_or(|job| job.id != id) {
+    let Some(at) = c.result_commits.active.iter().position(|job| job.id == id) else {
         return;
+    };
+    // Only this actor mutates the queue, publishes links or commits SQLite.
+    // Reinsert at the original FIFO position before the next actor message.
+    let mut pending = c.result_commits.active.remove(at).unwrap();
+    c.cancel = pending.identity.cancel.clone();
+    pending.ready = publish_staged(c, &pending, verified, sender).transpose();
+    c.result_commits.active.insert(at, pending);
+    queue::pump(c, sender);
+}
+
+fn publish_staged(
+    c: &mut Context,
+    pending: &Pending,
+    verified: Result<Verified>,
+    sender: &mpsc::WeakSender<Work>,
+) -> Result<Option<Verified>> {
+    let verified = verified?;
+    let destination = media::object_path(&c.root, pending.hash())?;
+    if verified.path == destination {
+        // Check the final proof and operation at the FIFO head, immediately
+        // before commit, rather than during the possible wait behind another job.
+        return Ok(Some(verified));
     }
-    let pending = c.result_commit.take().unwrap();
+    pending.identity.check(c)?;
+    pending.output.check(c)?;
+    verified.check(&c.root)?;
+    std::fs::create_dir_all(destination.parent().unwrap())?;
+    pending.identity.check(c)?;
+    verified.check(&c.root)?;
+    let created = match std::fs::hard_link(&verified.path, &destination) {
+        Ok(()) => true,
+        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => false,
+        Err(error) => return Err(error.into()),
+    };
+    schema::sync_dir(destination.parent().unwrap())?;
+    if created {
+        // Persist the new entry before removing its staging link. The durable
+        // preparation/lease survives a crash between this point and SQL commit.
+        media::cleanup(c, pending.key(), pending.output.media());
+    }
+    // A hard link changes link count and ChangeTime; rehash the final file
+    // off-actor even after an AlreadyExists race, exactly as on the serial path.
+    spawn(pending, destination, sender, None)?;
+    Ok(None)
+}
+
+fn give_receipt(c: &mut Context, mut pending: Pending) {
     c.cancel = pending.identity.cancel.clone();
     let result = (|| {
         pending.identity.check(c)?;
         pending.output.check(c)?;
-        let verified = verified?;
+        let verified = pending.ready.take().unwrap()?;
         verified.check(&c.root)?;
-        let destination = media::object_path(&c.root, pending.hash())?;
-        if verified.path != destination {
-            std::fs::create_dir_all(destination.parent().unwrap())?;
-            pending.identity.check(c)?;
-            verified.check(&c.root)?;
-            let created = match std::fs::hard_link(&verified.path, &destination) {
-                Ok(()) => true,
-                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => false,
-                Err(error) => return Err(error.into()),
-            };
-            schema::sync_dir(destination.parent().unwrap())?;
-            if created {
-                // Persist the new object entry before removing its staging link.
-                // Final hashing then captures the stable links/ChangeTime; an
-                // existing unverified object never discards good staging bytes.
-                media::cleanup(c, pending.key(), pending.output.media());
-            }
-            // hard_link changes native links and ChangeTime. Neither may be
-            // ignored: a concurrent writer can also restore mtime. Hash the
-            // final object again off-actor, including an AlreadyExists race.
-            spawn(&pending, destination, sender, None)?;
-            return Ok(None);
-        }
         let value = pending.output.commit(c, |c| {
             pending.identity.check(c)?;
             verified.check(&c.root)
         })?;
-        Ok(Some((value, verified)))
-    })();
-    match result {
-        Ok(None) => c.result_commit = Some(pending),
-        Ok(Some((value, verified))) => {
-            // Existing-object retries may still remove a staging hard link at
-            // commit. Keep the successful receipt, but never cache stale proof.
-            if verified.check(&c.root).is_ok() {
-                if let Some(reader) = &c.read_verification {
-                    verified.remember_for_reads(reader);
-                }
-                // The receipt is already durable; prewarm is bounded and never
-                // awaits file decoding or persistence on the storage actor.
-                if value.get("artwork").is_some() {
-                    let mime = pending.output.media()["mime"].as_str().unwrap_or("");
-                    thumbnail::ladder::prewarm(
-                        c.derivatives.clone(), c.root.clone(), verified.hash().to_owned(),
-                        verified.stamp(), mime,
-                    );
-                }
-                c.media_verified = Some(verified);
+        // Existing-object retries may remove a staging hard link at commit.
+        // Keep the durable receipt, never cache a stale proof.
+        if verified.check(&c.root).is_ok() {
+            if let Some(reader) = &c.read_verification {
+                verified.remember_for_reads(reader);
             }
-            let _ = pending.reply.send(Ok(value));
+            if value.get("artwork").is_some() {
+                let mime = pending.output.media()["mime"].as_str().unwrap_or("");
+                thumbnail::ladder::prewarm(
+                    c.derivatives.clone(),
+                    c.root.clone(),
+                    verified.hash().to_owned(),
+                    verified.stamp(),
+                    mime,
+                );
+            }
+            c.media_verified = Some(verified);
         }
-        Err(error) => {
-            let _ = pending.reply.send(Err(error));
-        }
-    }
+        Ok(value)
+    })();
+    let _ = pending.reply.send(result);
 }

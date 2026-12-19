@@ -16,7 +16,7 @@ function waitExit(child:ChildProcess,timeout:number):Promise<void>{
     child.once('close',close);
   });
 }
-async function drainDevelopmentRuntime(previous:ChildProcess,owned:{secret:string;profile:string;origin:string}){
+export async function drainDevelopmentRuntime(previous:ChildProcess,owned:{secret:string;profile:string;origin:string}){
     // Startup may still be opening storage. Challenge authentication prevents a
     // same-port stranger from authorizing shutdown or replacement of our child.
     const deadline=Date.now()+20000;let ready=false;

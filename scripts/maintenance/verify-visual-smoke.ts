@@ -3,6 +3,7 @@ import { spawn, type ChildProcess } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises'
 import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -74,7 +75,7 @@ async function atomicFile(target: string, body: Buffer) {
   }
 }
 
-class Cdp {
+export class Cdp {
   readonly socket: WebSocket
   readonly errors: string[] = []
   readonly network = new Set<string>()
@@ -161,7 +162,7 @@ function launch(exe: string, args: string[], logs: string[]): ChildProcess {
   return child
 }
 
-async function stop(child: ChildProcess | undefined, signal: NodeJS.Signals = 'SIGTERM') {
+export async function stop(child: ChildProcess | undefined, signal: NodeJS.Signals = 'SIGTERM') {
   if (!child?.pid || child.exitCode !== null || child.signalCode) return
   const exited = new Promise<void>(done => child.once('exit', () => done()))
   child.kill(signal)
@@ -172,7 +173,7 @@ async function stop(child: ChildProcess | undefined, signal: NodeJS.Signals = 'S
   }
 }
 
-async function poll<T>(title: string, action: () => Promise<T | undefined>, timeout = 15000): Promise<T> {
+export async function poll<T>(title: string, action: () => Promise<T | undefined>, timeout = 15000): Promise<T> {
   const end = Date.now() + timeout
   do {
     const value = await action()
@@ -420,4 +421,6 @@ async function main() {
   }
 }
 
-main().catch(error => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1 })
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  main().catch(error => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1 })
+}

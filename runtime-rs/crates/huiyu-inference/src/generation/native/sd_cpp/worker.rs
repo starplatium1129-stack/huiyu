@@ -98,8 +98,12 @@ pub(super) fn launch(
 }
 
 async fn observe(job: &Arc<Job>, update: Update) {
+    use crate::generation::native::timeline::{Phase, mark};
     match update {
         Update::Progress { step, total, width, height, bytes } => {
+            if step == 1 {
+                mark(&job.id, Phase::StepOne);
+            }
             let frame = (!bytes.is_empty()).then(|| {
                 let version = uuid::Uuid::new_v4().simple().to_string();
                 let rgba_len = (width as usize).checked_mul(height as usize).and_then(|px| px.checked_mul(4));
@@ -113,6 +117,7 @@ async fn observe(job: &Arc<Job>, update: Update) {
         }
         Update::Decoding => set_stage(job, "decoding").await,
         Update::Timing { sampling_ms, first_step_ms, vae_decode_ms, preview_frames_sent } => {
+            mark(&job.id, Phase::WorkerPassComplete);
             let mut state = job.state.lock().await;
             let meta = Arc::make_mut(&mut state.metadata);
             meta["postStepTiming"]["samplingMs"] = json!(sampling_ms);

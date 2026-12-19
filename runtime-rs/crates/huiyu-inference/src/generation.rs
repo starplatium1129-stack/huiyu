@@ -224,6 +224,8 @@ enum SamplerPreview {
 pub enum PreviewMode<'a> {
     Inline,
     Version,
+    /// Workspace lists never copy legacy inline pictures; only binary versions.
+    ListVersion,
     Frame {
         version: &'a str,
         prefer_rgba: bool,

@@ -154,7 +154,8 @@ impl TaskRuntime {
         TaskEvents { runtime: self.clone(), key, rx: Some(rx) }
     }
 
-    fn notify_task_event(&self, storage: &Storage, id: &str) {
+    fn notify_task_event(&self, storage: &Storage, principal: &str, id: &str) {
+        storage.notify_task_progress(principal, id);
         let tx = {
             let events = self.events.lock().unwrap();
             if events.is_empty() {

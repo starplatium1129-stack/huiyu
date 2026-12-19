@@ -1,9 +1,11 @@
+mod timing;
 use crate::{AppState, config::Config, host::HostAuthority, storage::Storage};
 use axum::serve::ListenerExt;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
 
 pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
+    let mut timing = timing::Timeline::start();
     let args = std::env::args().skip(1).collect::<Vec<_>>();
     if args.first().is_some_and(|arg| arg == "--fixture-mode") {
         return crate::fixture::run(&args).await;
@@ -55,7 +57,9 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut config = Config::from_env()?;
     let _offline_session = crate::resources::offline::gateway_guard(&config)?;
     crate::fast_trust::init(&config.runtime_root);
+    timing.mark("optionsAndGuards");
     config.prepare_content()?;
+    timing.mark("contentSeed");
     let shutdown = CancellationToken::new();
     let signal = shutdown.clone();
     let signal_task = tokio::spawn(async move {
@@ -65,11 +69,13 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     });
     let prepare_config = config.clone();
     let prepare_cancel = shutdown.clone();
-    if let Err(error) = tokio::task::spawn_blocking(move || {
+    let prepared = tokio::task::spawn_blocking(move || {
         crate::bootstrap::ensure(&prepare_config, &prepare_cancel)
     })
-    .await?
-    {
+    .await?;
+    let aggregate_ok = prepared.is_ok();
+    timing.mark("aggregate");
+    if let Err(error) = prepared {
         // Source-mode startup retains the Node warning/degraded behavior. An
         // unresolved maintenance journal still blocks data reads in the router.
         eprintln!(
@@ -84,9 +90,11 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let catalog_options = crate::catalog::Options::from_config(&config);
     tokio::task::spawn_blocking(move || crate::catalog::Catalog::open(catalog_options).map(|_| ()))
         .await??;
+    timing.mark("catalogOpen");
     let listener = tokio::net::TcpListener::bind(config.bind).await?;
     config.bind = listener.local_addr()?;
     config.gateway_origin = format!("http://{}", config.bind);
+    timing.mark("bind");
     let storage = match (&config.workspace_root, &config.workspace_id) {
         (Some(root), Some(id)) => {
             Some(Storage::open(root.clone(), id.clone(), config.create_workspace).await?)
@@ -105,6 +113,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
             None => None,
         },
     };
+    timing.mark("workspaceOpen");
     let host = Arc::new(HostAuthority::new(
         storage.map(|storage| storage.with_native_images(crate::native_images::library_path(&config))),
         config.workspace_pointer.clone(),
@@ -122,6 +131,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         transport.clone(),
         shutdown.clone(),
     )?;
+    timing.mark("hostAndImageBootstrap");
     let mut state = AppState::new(Arc::new(config), host, shutdown.clone());
     let chat = Arc::new(crate::chat::ChatService::new());
     let voice = Arc::new(crate::voice::VoiceService::new(
@@ -153,6 +163,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         // Video never speculates: keep only its process-admission port.
         crate::generation::RuntimePorts { speculative: None, ..ports },
     )?);
+    timing.mark("modelServices");
     let tasks = Arc::new(crate::task_runtime::TaskRuntime::new(
         generation.clone(),
         images.clone(),
@@ -160,6 +171,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         shutdown.clone(),
     )?);
     if let Some(storage)=state.host.storage(){tasks.restore_studio(storage);}
+    timing.mark("taskRuntimeAndRestoreScheduled");
     state.chat = Some(chat);
     state.voice = Some(voice.clone());
     state.generation = Some(generation);
@@ -195,13 +207,16 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     ));
     control.start_watchdog();
     state.control = Some(control);
+    timing.mark("auxServices");
     let app = crate::router(state.clone());
+    timing.mark("router");
     if let Some(control) = &state.control {
         control.restore_guest_share(state.clone());
     }
     let channels = tokio::spawn(crate::companion_channels::run(state.clone()));
     let muse_tailnet = tokio::spawn(crate::chat::muse::tailnet::run(state.clone()));
     let remote_server = crate::images::remote::start(state.clone()).await;
+    timing.mark("backgroundLaunch");
     println!(
         "{}",
         serde_json::json!({"event":"ready","origin":state.config.gateway_origin,"runtime":"rust","candidate":true})
@@ -211,6 +226,8 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         // pipe. Leave the periodic probe available if stdout has already closed.
         let _ = std::io::Write::flush(&mut std::io::stdout());
     }
+    timing.mark("candidateWritten");
+    timing.finish(state.config.is_packaged(), aggregate_ok);
     let signal = shutdown.clone();
     let host = state.host.clone();
     // Interactive JSON and token streams must not wait for Nagle's batch timer.

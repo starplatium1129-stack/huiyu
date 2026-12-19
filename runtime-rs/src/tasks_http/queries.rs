@@ -50,7 +50,9 @@ pub(super) async fn read(
     let mut result = match path {
         [] => {
             let mut command = json!({"kind":"task.list"});
+            let mut live = false;
             for (key, value) in url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes()) {
+                if key == "live" && value == "versions" { live = true; continue; }
                 if key == "scope"
                     && matches!(
                         value.as_ref(),
@@ -79,6 +81,9 @@ pub(super) async fn read(
             let items = list["items"].as_array_mut().ok_or_else(invalid_record)?;
             for task in items {
                 project_task(task, session, state, storage)?;
+                if live && let Some(progress) = list_events::live(state, storage, session, task).await {
+                    task["liveProgress"] = progress;
+                }
             }
             list
         }

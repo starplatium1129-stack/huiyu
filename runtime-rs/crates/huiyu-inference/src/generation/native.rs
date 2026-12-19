@@ -1,4 +1,6 @@
 mod handoff;
+pub(super) mod timeline;
+use timeline::{Phase, mark};
 pub use handoff::DrawingGpu;
 mod shared_frames;
 mod aux_onnx;
@@ -241,32 +243,49 @@ pub(super) async fn submit(
     let ticket = inner.native.queue.enqueue(&job.id, &job.input, priority);
     inner.tasks.spawn(async move {
         let slot = ticket.acquire(&worker.native, &job.execution, &token).await;
-        match slot {
+        let slot_end = match slot {
             Ok(slot) => {
+                let mut disposition = Phase::SlotReleased;
+                mark(&job.id, Phase::SlotAcquired);
                 job.started_at.store(now(), Ordering::Relaxed);
                 worker.native.gpu_owned.store(true, Ordering::SeqCst);
                 let outcome = worker_job::run(&worker, &job, &token).await;
+                let phase = if outcome.is_ok() { Phase::WorkerOk } else { Phase::WorkerFailed };
+                mark(&job.id, phase);
                 // Hold the GPU slot through the cancellation acknowledgement
                 // and publication. No next job may run before worker cleanup.
-                if settle(&worker, &job, outcome, token.is_cancelled()).await {
+                let unconfirmed = settle(&worker, &job, outcome, token.is_cancelled()).await;
+                mark(&job.id, Phase::SettleEnd);
+                if unconfirmed {
                     worker.native.block_on_unconfirmed_release();
                     worker.admission.close();
                     slot.forget();
+                    disposition = Phase::SlotBlocked;
                 } else if worker.native.worker.lock().await.is_none() {
                     if worker.native.retire_standby().await.is_err() {
                         worker.native.block_on_unconfirmed_release();
                         worker.admission.close();
                         slot.forget();
+                        disposition = Phase::SlotBlocked;
                     } else {
                         worker.native.gpu_owned.store(false, Ordering::SeqCst);
                     }
                 }
+                Some(disposition)
             }
             Err(error) => {
+                mark(&job.id, Phase::AcquireFailed);
                 settle(&worker, &job, Err(error), token.is_cancelled()).await;
+                mark(&job.id, Phase::SettleEnd);
+                None
             }
+        };
+        // The semaphore permit has now actually dropped or been forgotten.
+        if let Some(phase) = slot_end {
+            mark(&job.id, phase);
         }
         drop(ticket);
+        mark(&job.id, Phase::TicketRetired);
         worker.native.tokens.lock().await.remove(&job.id);
     });
 }
@@ -534,6 +553,7 @@ mod results {
     pub(in crate::generation) async fn publish_buffered(
         inner: &Inner, job: &Job, bytes: Arc<Vec<u8>>, mime: String,
     ) -> Result<Output> {
+        mark(&job.id, Phase::RecoveryFileBegin);
         let length = bytes.len() as u64;
         let path = stage_buffered_recovery(inner, job, length).await?;
         let destination = path.clone();
@@ -549,6 +569,7 @@ mod results {
             recovery::forget(&path).await;
         }
         published?;
+        mark(&job.id, Phase::RecoveryFileReady);
         Ok(Output::File { path, mime, bytes: length })
     }
 
@@ -559,6 +580,7 @@ mod results {
         bytes: u64,
         cancel: &CancellationToken,
     ) -> Result<Output> {
+        mark(&job.id, Phase::GenerationFileBegin);
         let video = job.input["mediaKind"] == "video";
         let directory = inner.config.runtime_root.join(if video {
             "outputs/video"
@@ -591,6 +613,7 @@ mod results {
             recovery::forget(&path).await;
         }
         published?;
+        mark(&job.id, Phase::GenerationFileReady);
         Ok(Output::File {
             path,
             mime: if video { "video/mp4" } else { "image/png" }.into(),

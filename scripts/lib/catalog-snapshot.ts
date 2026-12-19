@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
+import { isDeepStrictEqual } from 'node:util';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { resolveSafe } from './delivery-paths.ts';
 
@@ -102,7 +103,7 @@ function readDirectory(directory: string, packed?: { manifest: Buffer; raw: Map<
   const manifest = JSON.parse(packed ? packed.manifest.toString('utf8') : fs.readFileSync(manifestFile, 'utf8'));
   if (manifest.version !== 1 || !Array.isArray(manifest.files) || manifest.files.length > MAX_RECORDS) throw Error('Catalog snapshot manifest is invalid');
   const seen = new Set<string>();
-  const records = manifest.files.map((file: unknown) => {
+  const records: RecordRow[] = manifest.files.map((file: unknown) => {
     if (typeof file !== 'string' || !file.endsWith('.json') || file.includes('\\') || file.includes(':') || file.split('/').some(p => !p || p.startsWith('.'))) throw Error('Catalog snapshot path is invalid');
     const resolved = path.resolve(directory, file);
     if (!resolved.startsWith(path.resolve(directory) + path.sep)) throw Error('Catalog snapshot path escapes its directory');
@@ -167,8 +168,15 @@ export function writeCatalogPack(root: string, destination: string, expected: Re
   const manifest = fs.readFileSync(resolveSafe(root, LEGACY_CATALOG_MANIFEST));
   if (manifest.length > MAX_MANIFEST_BYTES) throw Error('Catalog seed manifest is too large');
   const source = readDirectory(path.join(root, 'data/catalog'), { raw, manifest });
-  if (!source?.records.length || canonical(source.records) !== canonical(expected)
-    || !Array.isArray(source.retired) || source.records.length + source.retired.length > MAX_RECORDS) throw Error('Catalog snapshot changed while staging');
+  // The common case is two independently parsed, identical JSON trees. Compare
+  // those directly instead of allocating two full, recursively sorted strings.
+  // Fall back per row for JSON-equivalent representations (e.g. -0 and 0).
+  if (!source?.records.length || !Array.isArray(source.retired) || source.records.length + source.retired.length > MAX_RECORDS) throw Error('Catalog snapshot changed while staging');
+  const matches = process.env.AICS_DESKTOP_CATALOG_FAST_COMPARE === '0'
+    ? canonical(source.records) === canonical(expected)
+    : source.records.length === expected.length && source.records.every((row, index) =>
+      isDeepStrictEqual(row, expected[index]) || canonical(row) === canonical(expected[index]));
+  if (!matches) throw Error('Catalog snapshot changed while staging');
   let total = 0;
   for (const value of raw.values()) {
     total += value.length;

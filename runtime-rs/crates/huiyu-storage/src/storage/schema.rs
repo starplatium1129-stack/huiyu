@@ -431,6 +431,7 @@ fn database_context(
 ) -> Context {
     Context {
         db,
+        task_journal: Default::default(),
         derivatives,
         gallery_catalog,
         gallery_page_count,
@@ -442,7 +443,7 @@ fn database_context(
         epoch,
         owner,
         cancel: Arc::new(AtomicBool::new(false)),
-        result_commit: None,
+        result_commits: Default::default(),
         upload: None,
         migration_records: None,
         migration_verification: None,

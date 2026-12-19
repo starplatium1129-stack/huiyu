@@ -1,4 +1,5 @@
 use super::*;
+use native::timeline::{Phase, mark};
 
 // One cursor per SSE connection. Never retain the image in a slow subscriber
 // or share a cursor between jobs. Polls and the first snapshot stay complete.
@@ -51,6 +52,9 @@ pub(super) fn create(
     let id = uuid::Uuid::new_v4().simple().to_string();
     let created = now();
     let provider = prepared.provider();
+    if provider == "native" {
+        mark(&id, Phase::Created);
+    }
     // Release the caller's ledger copy before rebuilding from private execution.
     drop(prepared.input);
     let input = prepared.execution.input();
@@ -280,7 +284,7 @@ fn project_preview(state: &JobState, value: &mut Value, mode: PreviewMode<'_>) {
                 });
             }
         }
-        (Some(SamplerPreview::Jpeg(version, _)), PreviewMode::Version) => {
+        (Some(SamplerPreview::Jpeg(version, _)), PreviewMode::Version | PreviewMode::ListVersion) => {
             value["previewVersion"] = json!(version);
         }
         (
@@ -289,7 +293,7 @@ fn project_preview(state: &JobState, value: &mut Value, mode: PreviewMode<'_>) {
                 final_frame,
                 ..
             }),
-            PreviewMode::Version,
+            PreviewMode::Version | PreviewMode::ListVersion,
         ) => {
             value["previewVersion"] = json!(version);
             if *final_frame {
@@ -519,7 +523,15 @@ async fn publish_remote_archive(inner: &Inner, job: &Job, output: &Output) -> Op
     if job.state.lock().await.status != "running" {
         return None;
     }
-    match archive.publish(job, output).await {
+    if job.provider == "native" {
+        mark(&job.id, Phase::ArchiveBegin);
+    }
+    let published = archive.publish(job, output).await;
+    if job.provider == "native" {
+        let phase = if published.is_ok() { Phase::ArchiveOk } else { Phase::ArchiveFailed };
+        mark(&job.id, phase);
+    }
+    match published {
         Ok(digest) => Some(digest),
         Err(error) => {
             // Preserve the live result if the archive drive is full.
@@ -561,9 +573,12 @@ pub(super) async fn succeed(inner: &Arc<Inner>, job: &Arc<Job>, mut output: Outp
             // has committed the image before the live provider settles.
             Arc::make_mut(&mut job.state.lock().await.metadata)["imageDelivery"] = json!("workspace-bytes");
             if native::stage_buffered_recovery(inner, job, output.len()).await.is_ok() {
+                mark(&job.id, Phase::InlineCollectBegin);
                 collected = tokio::time::timeout(
                     Duration::from_secs(3), hooks.collect(vec![output.clone()]),
                 ).await.is_ok_and(|result| result.is_ok());
+                let phase = if collected { Phase::InlineCollectOk } else { Phase::InlineCollectUnconfirmed };
+                mark(&job.id, phase);
             }
         }
         if !collected && let Output::Bytes { bytes, mime } = output {
@@ -681,11 +696,19 @@ async fn try_collect(inner: &Inner, job: &Job) -> bool {
     let result = if let Some(hooks) = &job.hooks {
         // Applies to the first attempt, retries and query reconciliation. Drop
         // the hook future/claim on shutdown before tracked workers can finish.
-        tokio::select! {
+        if job.provider == "native" {
+            mark(&job.id, Phase::DeferredCollectBegin);
+        }
+        let collected = tokio::select! {
             biased;
             _ = inner.cancel.cancelled() => return true,
             result = native::manga::collect(job, hooks.as_ref(), output.clone()) => result,
+        };
+        if job.provider == "native" {
+            let phase = if collected.is_ok() { Phase::DeferredCollectOk } else { Phase::DeferredCollectFailed };
+            mark(&job.id, phase);
         }
+        collected
     } else {
         Ok(())
     };

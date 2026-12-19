@@ -1,4 +1,4 @@
-import type { TaskRecord, TaskSummary } from '../../types/tasks'
+import type { TaskLiveProgress, TaskRecord, TaskSummary } from '../../types/tasks'
 import { computed, ref, shallowRef, toRaw } from 'vue'
 
 export function summarizeTask(task: TaskRecord | TaskSummary): TaskSummary {
@@ -57,7 +57,7 @@ function needsUpdate(current: TaskSummary | undefined, task: TaskSummary): boole
   return !current || current.runtimeEpoch !== task.runtimeEpoch || current.revision < task.revision
 }
 
-export function mergeTasks(incoming: readonly (TaskRecord | TaskSummary)[], expected: string, replace = false): void {
+export function mergeTasks(incoming: readonly (TaskRecord | TaskSummary)[], expected: string, replace = false, through?: number): void {
   if (incoming.length === 0 && !replace) return
   // Validate the whole response before publishing any partial state. Revisions
   // identify immutable runtime snapshots; unchanged polling must not clone and
@@ -74,7 +74,10 @@ export function mergeTasks(incoming: readonly (TaskRecord | TaskSummary)[], expe
       next[index < 0 ? next.length : index] = structuredClone(summarizeTask(task))
     }
   } else {
-    const records = new Map(replace ? [] : taskRecords.value.map(task => [task.taskId, task] as const))
+    // A detail/action can publish a *newer* revision while the overview's fixed
+    // pages are in flight. Do not roll it back when replacing older membership.
+    const base = replace ? (through === undefined ? [] : taskRecords.value.filter(task => task.runtimeEpoch === expected && task.revision > through)) : taskRecords.value
+    const records = new Map(base.map(task => [task.taskId, task] as const))
     let changed = replace
     for (const task of incoming) {
       if (needsUpdate(records.get(task.taskId), task)) {
@@ -94,6 +97,23 @@ export function mergeTasks(incoming: readonly (TaskRecord | TaskSummary)[], expe
   let resolved = false
   for (const [input, pending] of unresolvedTaskRequests) if (received.has(pending.key)) { unresolvedTaskRequests.delete(input); resolved = true }
   if (resolved) publishPendingRequests()
+}
+// Transient provider feedback is intentionally not used as a SQLite cursor.
+// Keep unrelated row references and ordering; do not copy recipes or pixels.
+export function mergeTaskProgress(incoming: readonly { taskId: string; revision: number; liveProgress: TaskLiveProgress | null }[], expected: string): void {
+  if (!incoming.length) return
+  const hints = new Map(incoming.map(hint => [hint.taskId, hint]))
+  let next: TaskSummary[] | undefined
+  taskRecords.value.forEach((task, index) => {
+    const hint = hints.get(task.taskId)
+    if (!hint || task.runtimeEpoch !== expected || task.revision !== hint.revision || task.status !== 'running' || task.upstreamSettled) return
+    const live = hint.liveProgress, old = task.liveProgress
+    if (!old && !live || old && live && old.value === live.value && old.message === live.message && old.currentNode === live.currentNode
+      && old.previewVersion === live.previewVersion && old.elapsedSeconds === live.elapsedSeconds) return
+    next ??= taskRecords.value.slice()
+    next[index] = { ...task, liveProgress: live && { ...live } }
+  })
+  if (next) taskRecords.value = next
 }
 export function rememberTask(task: TaskRecord, expected: string): TaskRecord {
   mergeTasks([task], expected)

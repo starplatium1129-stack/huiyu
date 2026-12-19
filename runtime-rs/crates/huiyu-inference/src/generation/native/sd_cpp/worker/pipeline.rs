@@ -9,7 +9,10 @@ use super::super::{
     set_stage, upscale,
 };
 use super::{Output, ShmOutput, closed, protocol_error};
-use crate::error::{ApiError, Result};
+use crate::{
+    error::{ApiError, Result},
+    generation::native::timeline::{Phase, mark},
+};
 use image::RgbImage;
 use serde_json::Value;
 use std::{path::Path, sync::Arc, time::Instant};
@@ -327,6 +330,9 @@ fn finish_and_encode(
     } else {
         0
     };
+    if let Some(job) = job {
+        mark(&job.id, Phase::EncodeBegin);
+    }
     let encode_started = Instant::now();
     let bytes = encode_parallel_png(
         encode_slice,
@@ -336,6 +342,9 @@ fn finish_and_encode(
         Some(frame.recipe()),
     )?;
     let png_encode_ms = encode_started.elapsed().as_millis() as u64;
+    if let Some(job) = job {
+        mark(&job.id, Phase::Encoded);
+    }
     Ok((bytes, postprocess_ms, final_preview_ms, png_encode_ms))
 }
 

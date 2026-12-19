@@ -18,7 +18,9 @@ enum Target {
         library: bool,
         lease_created: i64,
     },
-    Append(Value),
+    // May include a large recipe. Share with the bounded admission queue rather
+    // than clone the JSON whenever an equal digest must wait and re-prepare.
+    Append(Arc<Value>),
 }
 
 fn check_append_replay(c: &Context, command: &Value) -> Result<()> {
@@ -96,7 +98,7 @@ fn insert_artwork(c: &Context, key: &str, body: &Value, revision: i64) -> Result
 pub(in crate::storage) fn prepare(
     c: &mut Context,
     principal: &str,
-    command: Value,
+    command: &Arc<Value>,
 ) -> Result<Prepared> {
     c.check_cancel()?;
     if principal.is_empty() {
@@ -108,14 +110,14 @@ pub(in crate::storage) fn prepare(
     }
     c.writer()?;
     c.owner()?.check()?;
-    let id = string(&command, "operationId")?;
+    let id = string(command, "operationId")?;
     if id.is_empty() || id.len() > 200 {
         return Err(invalid("A stable operation ID is required"));
     }
     if command["kind"] == "appendArtwork" {
-        if let Some((_, receipt)) = c.operation_receipt(principal, &command)? {
+        if let Some((_, receipt)) = c.operation_receipt(principal, command)? {
             if let Some(receipt) = receipt {
-                check_append_replay(c, &command)?;
+                check_append_replay(c, command)?;
                 return Ok(Prepared::Complete(receipt));
             }
         }
@@ -128,7 +130,7 @@ pub(in crate::storage) fn prepare(
             key,
             media,
             principal: principal.into(),
-            target: Target::Append(command),
+            target: Target::Append(command.clone()),
         }));
     }
     let library = command["kind"] == "commitMedia";

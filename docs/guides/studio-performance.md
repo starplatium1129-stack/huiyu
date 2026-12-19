@@ -172,3 +172,20 @@ Chrome 无界面模式使用生产构建的 Vue 状态模块，准备 60 条已�
 | 作品页「数据与备份」详情弹窗 | 600 → 383 | 600 → 383 |
 
 另测中断、重开、键盘焦点、减少动效与退场清理。桌宠右键环形菜单改为首次使用后保留过渡组件，关闭时先归还焦点，退场结束后移除菜单。独立浏览器页面使用新版菜单组件和右键手势，测得入场 233 ms、退场 167 ms。未连接原生桌宠窗口，未测 WebView2 硬件渲染。
+
+## 桌面部署：分清扫描和实际替换
+
+运行原有的 `deploy-desktop.bat -NoRestart` 或正常部署后，在 `runtime/desktop-deploy-build.log` 搜索 `[stage:metrics]`。每次暂存记录一行 JSON，失败也保留已完成的阶段；不会跳过 CLI 自检、构建绑定或文件校验。
+
+- `elapsedMs` 是本次资源暂存墙钟时间，不是部署总耗时。`inclusiveTimings` 区分 CLI 编译和自检、各资源树、素材处理、目录种子和场景配方、两次网关绑定、清单及发布。阶段包含子阶段，例如 `resourceTree/assets` 包含复制和文件身份检查，勿相加。
+- `logicalVolumes` 同时记录文件次数及字节。`incrementalDigestReads` 指增量暂存为内容摘要实际读入的字节，命中缓存不计；`candidateCopies` 只算准备替换的文件复制；`publishedWrites` 是实际发布的整个文件，`publishedUnchanged` 是原地保留的文件。首次或完整替换目录时，满目录计入发布量。这些不是物理磁盘流量，缺少计数表示该项没有观测。
+- 设置 `AICS_DESKTOP_CATALOG_FAST_COMPARE=0` 可独立恢复目录种子原有的全量规范化比较。两种路径都重新读取目录、校验内容，并按原始记录字节生成种子。
+- 无改动、只改界面、只改 Rust、只改素材和全新发布分别记录；正常重启与 `-NoRestart` 单独比较。Linux 对目录种子或脚本的测量不能换算 Windows 安装/重启耗时。
+
+### Node 构建入口
+
+`npm --timing run build:runtime -- --timings` 同时给出 npm 进程自己的计时和一行 `[typescript:timings]`。加 `--force` 观察完整重编译；不加参数的普通构建不输出诊断。比较时保持工作树、Node、TypeScript、依赖和缓存状态相同：
+
+- `nodeEntryMs` 为 Node 启动至脚本入口，`nodeElapsedMs` 包含它但不包含外层 npm。文件读取与目录探测次数/耗时是编译器实际读取或重放其缓存输入的那一段，不是整个进程磁盘 I/O。
+- `createProgram`、`checkProgram`、`emitProgram` 分别为建立编译程序、严格诊断、产生输出；这些包含子阶段，不与文件读取相加。热命中时没有建立编译程序，但仍检查依赖、工具版本和完整输出。
+- 经典浏览器脚本各自保有独立的全局作用域，只在一次构建内共享 TypeScript 自带标准库的语法树。未启用跨次 AST 缓存，`--check` 和 `--force` 保持原意。设置 `AICS_BUILD_SHARE_STANDARD_LIBS=0` 恢复每个程序各自解析标准库；切换时重新检查浏览器构建缓存。

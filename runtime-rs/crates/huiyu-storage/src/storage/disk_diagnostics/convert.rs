@@ -305,12 +305,7 @@ impl Storage {
         {
             let id = row.public.id.clone();
             let root = self.root.clone();
-            let permit = self
-                .result_writes
-                .clone()
-                .acquire_owned()
-                .await
-                .map_err(|_| crate::storage::unavailable())?;
+            let permit = self.result_writes.acquire(false).await?;
             let (reply, outcome) = oneshot::channel();
             let prepared = blocking(move || {
                 if !pinned(&root, &row)? {

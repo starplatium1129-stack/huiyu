@@ -202,7 +202,7 @@ function forgetLocalFileHash(file: string) {
     cache.disk.dirty.delete(key);
   }
 }
-function fileEntry(root: string, name: string, scan = pathScan(root), checked?: CheckedPath): FileIdentity | FileFailure {
+function fileEntry(root: string, name: string, scan = pathScan(root), checked?: CheckedPath, measuredRead?: (bytes: number) => void): FileIdentity | FileFailure {
   let fd;
   try {
     checked ??= scan(name);
@@ -219,6 +219,7 @@ function fileEntry(root: string, name: string, scan = pathScan(root), checked?: 
     const after = fs.fstatSync(fd, { bigint: true });
     if (BigInt(bytes) !== before.size || !sameFile(before, after) || !sameFile(after, scan(name).stat)) throw Error('读取期间文件发生变化');
     const sha256 = hash.digest('hex');
+    measuredRead?.(bytes);
     const cache = cacheableFile(after) ? localHashes.getStore() : undefined;
     if (cache?.files) {
       const key = path.resolve(file);

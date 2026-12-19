@@ -320,6 +320,21 @@ impl HostAuthority {
         Ok(session)
     }
 
+    /// Recheck the already authenticated read after each await; a cloned
+    /// Storage handle by itself cannot detect an expired or retired session.
+    pub fn task_stream_current(&self, session: &Session) -> bool {
+        let state = self.state.lock().unwrap();
+        !state.draining && !state.maintenance
+            && state.sessions.get(&session.token).is_some_and(|current| {
+                current.expires_at > now_ms() && current.origin == session.origin
+                    && current.principal_id == session.principal_id
+                    && current.workspace_id == session.workspace_id && current.runtime_epoch == session.runtime_epoch
+                    && current.scopes.iter().any(|s| s == "workspace:read")
+            })
+            && state.storage.as_ref().is_some_and(|s| s.workspace_id() == session.workspace_id
+                && s.runtime_epoch() == session.runtime_epoch)
+    }
+
     pub fn grant_media(&self, alias: String, session: Session) -> Result<(String, u64)> {
         let now = now_ms();
         let mut state = self.state.lock().unwrap();

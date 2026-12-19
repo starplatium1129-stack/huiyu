@@ -110,6 +110,7 @@ fn write_record(c: &Context, mut task: TaskRecord) -> Result<TaskRecord> {
         "UPDATE tasks SET provider=?,upstream_settled=?,record_json=? WHERE task_id=?",
     )?
     .execute(params![provider, settled, payload::hot(&mut task)?, id])?;
+    c.task_journal.record(&task.principal_id, task.revision);
     Ok(task)
 }
 

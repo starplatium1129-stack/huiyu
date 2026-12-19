@@ -54,6 +54,7 @@ pub(super) fn accept(
             task.task_id.clone(), task.request_key.clone(), task.provider.clone(), task.upstream_settled,
         );
         c.db.execute("INSERT INTO tasks VALUES(?,?,?,?,?,?)", params![id, principal, request_key, provider, settled, payload::hot(&mut task)?])?;
+        c.task_journal.record(principal, task.revision);
         payload::persist(c,&task)?;
         let mut value = task.into_value()?;
         // INSERT still precedes alias lookup so identity conflicts keep their
