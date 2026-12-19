@@ -78,14 +78,18 @@ function copyDir(src: string, dest: string, include: (file: string, entry: fs.Di
     else throw Error(`Staging input is not a regular file: ${from}`);
   }
 }
-function stageDesktopCli(root: string, destination: string, io = directIO, trace?: DesktopStageTrace) {
+function stageDesktopCli(root: string, destination: string, io = directIO, trace?: DesktopStageTrace,
+  buildProfile: DesktopBuildProfile = 'release') {
   const cwd = path.join(root, 'runtime-rs');
   const env = desktopBuildEnvironment(root);
   env.CARGO_TARGET_DIR = path.join(cwd, 'target');
-  const build = () => execFileSync('cargo', ['build', '--locked', '--release', '-p', 'huiyu-cli', '--bin', 'huiyu-cli'],
+  // Use the gateway's incremental profile only for local deployments. Cargo
+  // still checks the package graph, and every staged alias is self-tested.
+  const profile = buildProfile === 'desktop-local' && env.AICS_DESKTOP_CLI_RELEASE !== '1' ? 'desktop-local' : 'release';
+  const build = () => execFileSync('cargo', ['build', '--locked', '--profile', profile, '-p', 'huiyu-cli', '--bin', 'huiyu-cli'],
     { cwd, env, windowsHide: true, stdio: 'inherit' });
   if (trace) trace.time('cliCargoBuild', build); else build();
-  const binary = safe.resolveSafe(root, 'runtime-rs/target/release/huiyu-cli.exe');
+  const binary = safe.resolveSafe(root, `runtime-rs/target/${profile}/huiyu-cli.exe`);
   const bin = path.join(destination, 'Bin');
   io.directory(bin);
   for (const name of ['huiyu-cli.exe', 'huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(binary, path.join(bin, name));
@@ -311,7 +315,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     }
     if (!runners.voiceFiles.length) logger('[stage] 未提供 VoxCPM2 执行器或分发包；此构建仅可使用工作区已有的兼容执行器。');
     if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqSdk(root, destination, io);
-    trace.time('cliStaging', () => stageDesktopCli(root, destination, io, trace));
+    trace.time('cliStaging', () => stageDesktopCli(root, destination, io, trace, buildProfile));
     if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, destination, io, logger);
     stageSdCppPngServer(root, destination, io);
     io.directory(path.join(destination, 'System/Installer'));

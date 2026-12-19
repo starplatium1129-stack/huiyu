@@ -208,6 +208,18 @@ impl Client {
         }
     }
 
+    /// Private control message, never part of the user-provided generation payload.
+    pub async fn register_loras(&mut self, paths: Vec<std::path::PathBuf>) -> io::Result<()> {
+        let cmd = encode(&Command::RegisterLorasV1(paths))?;
+        tokio::time::timeout(Duration::from_secs(5), async {
+            self.pipe.write_all(&cmd).await?;
+            match event(&mut self.pipe).await? {
+                Event::LorasRegisteredV1 => Ok(()),
+                _ => Err(invalid()),
+            }
+        }).await.map_err(|_| io::Error::new(io::ErrorKind::TimedOut, "LoRA registration timed out"))?
+    }
+
     /// Release GPU weights inside the resident worker while keeping the child
     /// process, loaded DLLs, CUDA context, and host weight mappings warm.
     pub async fn unload_weights(&mut self) -> io::Result<()> {
@@ -554,6 +566,11 @@ pub fn child(id: &str) -> io::Result<()> {
                 Err(e) => break Err(e),
             };
             match command {
+                Command::RegisterLorasV1(paths) => {
+                    let _guard = ctx_lock.lock().unwrap_or_else(|e| e.into_inner());
+                    model.register_loras(paths)?;
+                    pipe.write_all(&encode(&Event::LorasRegisteredV1)?)?;
+                }
                 Command::Unload => {
                     {
                         let mut g = idle_state.0.lock().unwrap_or_else(|e| e.into_inner());

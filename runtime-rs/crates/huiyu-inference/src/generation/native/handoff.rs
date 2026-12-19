@@ -39,6 +39,17 @@ impl DrawingGpu {
         self.engine.owns_gpu()
     }
 
+    pub fn try_voice_prewarm(&self) -> Option<OwnedSemaphorePermit> {
+        let slot = self.engine.slot.clone().try_acquire_owned().ok()?;
+        if self.closed.load(Ordering::Relaxed) || self.cancel.is_cancelled()
+            || self.engine.admission.available_permits() != MAX_PENDING
+            || !self.engine.queue.is_idle()
+        {
+            return None;
+        }
+        Some(slot)
+    }
+
     pub async fn for_comfy_if_owned(&self) -> Result<Option<ComfyLease>> {
         if self.owns_gpu() {
             return self.engine.comfy_handoff().await.map(Some);

@@ -413,7 +413,11 @@ pub(in super::super) async fn prewarm_sd_cpp(
             WarmBudget::Anima { .. } => ReusePolicy::Anima(reserve),
             WarmBudget::Moss { total, .. } => ReusePolicy::Moss { reserve, total },
         };
-        if let Some(mut server) = inner.native.take_sd_cpp(&identity, reuse).await? {
+        if let Some(mut server) = inner.native.take_sd_cpp(&identity, reuse, cancel).await? {
+            #[cfg(windows)]
+            if server.has_registered_loras() && payload.get("lora").is_none() {
+                payload["lora"] = json!([]);
+            }
             let ttl = if server.completed > 0 { 600 } else { idle_seconds };
             if let Some(lookup) = recipe_lookup.as_ref() {
                 if server.probe_conditioning(lookup).exact_hit {
@@ -431,7 +435,7 @@ pub(in super::super) async fn prewarm_sd_cpp(
                 let warm_ms = started.elapsed().as_millis() as u64;
                 if !primed || cancel.is_cancelled() {
                     #[cfg(windows)]
-                    let keep_resident = server.worker.as_ref().is_some_and(|w| w.clean_cancel);
+                    let keep_resident = !server.has_registered_loras() && server.worker.as_ref().is_some_and(|w| w.clean_cancel);
                     #[cfg(not(windows))]
                     let keep_resident = false;
                     if keep_resident {

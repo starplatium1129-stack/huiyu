@@ -132,6 +132,9 @@ async fn prepare(
     value.pinned = pinned;
     let background = input["background"] == true;
     if background {
+        if settings.engine == config::Engine::IrodoriTts {
+            value.payload["background"] = json!(true);
+        }
         use crate::control::VoiceCoexistKind;
         use config::Engine;
         let allowed = match (settings.engine, &state.control) {
@@ -158,7 +161,13 @@ async fn prepare(
         }
     }
     let started = Instant::now();
-    service.speech.prepare(&value, deadline).await?;
+    if let Err(error) = service.speech.prepare(&value, deadline).await {
+        if background && error.code == "VOICE_PREWARM_BUSY" {
+            return Ok(Json(json!({"ok":true,"prepared":false,"voice":voice,
+                "engineId":settings.engine.id(),"translation":false,"prepareMs":0})));
+        }
+        return Err(error);
+    }
     Ok(Json(
         json!({"ok": true, "voice": voice, "engineId": settings.engine.id(), "translation": false, "prepareMs": started.elapsed().as_millis()}),
     ))

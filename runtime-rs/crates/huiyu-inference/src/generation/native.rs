@@ -61,6 +61,7 @@ pub struct Engine {
     tokens: Mutex<HashMap<String, CancellationToken>>,
     queue: Arc<queue::Queue>,
     slot: Arc<Semaphore>,
+    publication: Mutex<()>,
     gpu_owned: AtomicBool,
     comfy_leased: AtomicBool,
     admission: Arc<Semaphore>,
@@ -78,6 +79,7 @@ impl Engine {
             tokens: Mutex::default(),
             queue: queue::Queue::open(runtime)?,
             slot: Arc::new(Semaphore::new(1)),
+            publication: Mutex::new(()),
             gpu_owned: AtomicBool::new(false),
             comfy_leased: AtomicBool::new(false),
             admission: Arc::new(Semaphore::new(MAX_PENDING)),
@@ -223,6 +225,12 @@ impl Service {
         })
     }
 }
+enum Completion {
+    Ready(Output),
+    #[cfg(windows)]
+    Saving(std::pin::Pin<Box<dyn Future<Output = Result<Output>> + Send>>),
+}
+
 pub(super) async fn submit(
     inner: Arc<Inner>,
     job: Arc<Job>,
@@ -243,35 +251,50 @@ pub(super) async fn submit(
     let ticket = inner.native.queue.enqueue(&job.id, &job.input, priority);
     inner.tasks.spawn(async move {
         let slot = ticket.acquire(&worker.native, &job.execution, &token).await;
+        let mut ticket = Some(ticket);
         let slot_end = match slot {
             Ok(slot) => {
-                let mut disposition = Phase::SlotReleased;
                 mark(&job.id, Phase::SlotAcquired);
                 job.started_at.store(now(), Ordering::Relaxed);
                 worker.native.gpu_owned.store(true, Ordering::SeqCst);
-                let outcome = worker_job::run(&worker, &job, &token).await;
+                let result = worker_job::run(&worker, &job, &token).await;
+                // Acquire in GPU order. At most one save may outlive its GPU
+                // turn. A second result waits here with its slot still held.
+                let _publication = worker.native.publication.lock().await;
+                let mut slot = Some(slot);
+                let outcome = match result {
+                    Ok(Completion::Ready(output)) => Ok(output),
+                    #[cfg(windows)]
+                    Ok(Completion::Saving(save)) => {
+                        drop(slot.take());
+                        mark(&job.id, Phase::SlotReleased);
+                        drop(ticket.take());
+                        mark(&job.id, Phase::TicketRetired);
+                        save.await
+                    }
+                    Err(error) => Err(error),
+                };
                 let phase = if outcome.is_ok() { Phase::WorkerOk } else { Phase::WorkerFailed };
                 mark(&job.id, phase);
-                // Hold the GPU slot through the cancellation acknowledgement
-                // and publication. No next job may run before worker cleanup.
                 let unconfirmed = settle(&worker, &job, outcome, token.is_cancelled()).await;
                 mark(&job.id, Phase::SettleEnd);
-                if unconfirmed {
-                    worker.native.block_on_unconfirmed_release();
-                    worker.admission.close();
-                    slot.forget();
-                    disposition = Phase::SlotBlocked;
-                } else if worker.native.worker.lock().await.is_none() {
-                    if worker.native.retire_standby().await.is_err() {
+                // A detached save has no worker or GPU cleanup rights.
+                if let Some(slot) = slot {
+                    let idle = !unconfirmed && worker.native.worker.lock().await.is_none();
+                    if unconfirmed || (idle && worker.native.retire_standby().await.is_err()) {
                         worker.native.block_on_unconfirmed_release();
                         worker.admission.close();
                         slot.forget();
-                        disposition = Phase::SlotBlocked;
+                        Some(Phase::SlotBlocked)
                     } else {
-                        worker.native.gpu_owned.store(false, Ordering::SeqCst);
+                        if idle {
+                            worker.native.gpu_owned.store(false, Ordering::SeqCst);
+                        }
+                        Some(Phase::SlotReleased)
                     }
+                } else {
+                    None
                 }
-                Some(disposition)
             }
             Err(error) => {
                 mark(&job.id, Phase::AcquireFailed);
@@ -284,8 +307,10 @@ pub(super) async fn submit(
         if let Some(phase) = slot_end {
             mark(&job.id, phase);
         }
-        drop(ticket);
-        mark(&job.id, Phase::TicketRetired);
+        if let Some(ticket) = ticket {
+            drop(ticket);
+            mark(&job.id, Phase::TicketRetired);
+        }
         worker.native.tokens.lock().await.remove(&job.id);
     });
 }
@@ -580,6 +605,9 @@ mod results {
         bytes: u64,
         cancel: &CancellationToken,
     ) -> Result<Output> {
+        // A file-producing job can follow a buffered image whose save is
+        // still in flight. Keep recovery and final renames in dispatch order.
+        let _publication = inner.native.publication.lock().await;
         mark(&job.id, Phase::GenerationFileBegin);
         let video = job.input["mediaKind"] == "video";
         let directory = inner.config.runtime_root.join(if video {

@@ -217,6 +217,7 @@ impl Irodori {
         &self,
         state: &mut State,
         warmup: bool,
+        background: &huiyu_core::runtime_ports::VoiceAdmission,
         cancel: &CancellationToken,
         deadline: Instant,
     ) -> Result<()> {
@@ -248,6 +249,13 @@ impl Irodori {
                         .map_err(|_| missing_runtime())?
                 })
                 .await?;
+                // Resolve assets before admission. Never wait on drawing while
+                // holding the voice state; a foreground job may need to retire it.
+                let _reservation = if cfg!(windows) && let Some(control) = background {
+                    control.try_reserve_voice_start(huiyu_core::runtime_ports::VoiceCoexistKind::Irodori)?
+                } else {
+                    None
+                };
                 // Only the pinned Windows distribution ships Vulkan. Retry on CPU
                 // only before admission of any text and after confirmed teardown.
                 if cfg!(windows) {
@@ -271,7 +279,7 @@ impl Irodori {
                     if error.code == "TERMINATION_UNCONFIRMED" {
                         self.termination_unconfirmed.store(true, Ordering::Release);
                     }
-                    if !cancel.is_cancelled() {
+                    if !cancel.is_cancelled() && error.code != "VOICE_PREWARM_BUSY" {
                         *self.last_error.lock().unwrap() = Some(error.code.clone());
                     }
                     return Err(error);
@@ -334,7 +342,8 @@ impl Irodori {
                 }
             }
         }
-        self.acquire_worker(&mut state, !matches!(call, Call::Render(_)), cancel, deadline).await?;
+        let background = call.line().and_then(|line| line.background.clone());
+        self.acquire_worker(&mut state, !matches!(call, Call::Render(_)), &background, cancel, deadline).await?;
         let worker = state.worker.as_mut().expect("acquired Irodori worker");
         let result = until(cancel, deadline, async {
             let Some(path) = reference else { return Ok(()) };
@@ -456,7 +465,8 @@ impl Irodori {
         if self.state.try_lock().is_err() {
             return Ok(None);
         }
-        let line = Line::read(value)?;
+        let mut line = Line::read(value)?;
+        line.background.clone_from(&value.admission);
         let req_cancel = self.request_token(Some(&value.settings.voice_revision))?;
         let combined = req_cancel.child_token();
         let _guard = combined.clone().drop_guard();
@@ -492,7 +502,7 @@ impl Irodori {
                 Ok(Some((pcm, RATE)))
             }
             Ok(_) => Ok(None),
-            Err(error) if error.code == "ABORTED" || cancel.is_cancelled() => Ok(None),
+            Err(error) if matches!(error.code.as_str(), "ABORTED" | "VOICE_PREWARM_BUSY") || cancel.is_cancelled() => Ok(None),
             Err(error) => Err(error),
         }
     }
@@ -565,6 +575,7 @@ impl Call {
 }
 
 struct Line {
+    background: huiyu_core::runtime_ports::VoiceAdmission,
     reference: String,
     text: String,
     seed: i64,
@@ -593,6 +604,7 @@ impl Line {
             .as_str()
             .ok_or_else(|| ApiError::invalid("缺少 Irodori 参考 WAV"))?;
         Ok(Self {
+            background: if p["background"] == true { value.admission.clone() } else { None },
             reference: reference.to_owned(),
             text: text.to_owned(),
             instructions,

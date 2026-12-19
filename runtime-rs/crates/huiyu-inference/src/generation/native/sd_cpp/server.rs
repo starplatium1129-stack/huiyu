@@ -1,5 +1,8 @@
 //! Resident worker lifecycle, memory policy, and sd-server HTTP protocol.
 
+#[cfg(windows)]
+mod lora;
+
 use super::super::{Engine, Job, RunFiles, adapters, output, protocol_error};
 #[cfg(windows)]
 use super::{ada, anima_convrot};
@@ -78,6 +81,8 @@ pub(in super::super) struct SdCppServer {
     tree: crate::processes::windows_tree::WorkerTree,
     pub(in super::super) current_temp: Arc<std::sync::Mutex<Option<Arc<RunFiles>>>>,
     leases: Vec<FileLease>,
+    #[cfg(windows)]
+    registered_loras: Vec<LoraIdentity>,
     directory: tempfile::TempDir,
     pub(super) identity: ServerIdentity,
     pub(super) context_id: String,
@@ -106,6 +111,11 @@ struct HttpClient {
 }
 
 impl SdCppServer {
+    #[cfg(windows)]
+    pub(super) fn has_registered_loras(&self) -> bool {
+        !self.registered_loras.is_empty()
+    }
+
     pub(in super::super) fn uses_worker(&self) -> bool {
         #[cfg(windows)]
         return self.worker.is_some();
@@ -1121,6 +1131,8 @@ pub(super) async fn spawn_server(
         current_temp,
         directory,
         leases,
+        #[cfg(windows)]
+        registered_loras: identity.anima_loras.clone(),
         identity: identity.clone(),
         context_id: uuid::Uuid::new_v4().simple().to_string(),
         http,

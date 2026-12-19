@@ -13,7 +13,7 @@ use std::{
     path::Path,
     ptr,
     sync::{
-        Condvar, Mutex,
+        Condvar, Mutex, RwLock,
         atomic::Ordering,
     },
 };
@@ -575,7 +575,8 @@ unsafe extern "C" fn allow(path: Str, action: i32, data: Ptr) -> bool {
     std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         // SAFETY: the boxed Launch lives until the context is freed. Only
         // the exact pinned model and staged LoRA paths are allowed.
-        let launch = unsafe { &*data.cast::<Launch>() };
+        let policy = unsafe { &*data.cast::<RwLock<Launch>>() };
+        let Ok(launch) = policy.read() else { return false };
         let Ok(path) = unsafe { CStr::from_ptr(path) }.to_str() else {
             return false;
         };
@@ -617,11 +618,50 @@ impl UnloadHandle {
     }
 }
 
+// The parent pins and hashes the files before sending this command. Keep every
+// binding immutable for the context lifetime, including cached DGL graphs.
+fn extend_loras(
+    current: &mut std::collections::BTreeMap<String, std::path::PathBuf>,
+    paths: Vec<std::path::PathBuf>,
+) -> io::Result<()> {
+    if paths.is_empty() || paths.len() > 2usize.saturating_sub(current.len()) {
+        return Err(invalid());
+    }
+    let mut next = current.clone();
+    for path in paths {
+        let name = path.file_name().and_then(|s| s.to_str()).ok_or_else(invalid)?;
+        let stem = name.strip_suffix(".safetensors").ok_or_else(invalid)?;
+        if !path.is_absolute() || path.components().any(|part| part == std::path::Component::ParentDir)
+            || !(1..=100).contains(&stem.len())
+            || !stem.bytes().all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-'))
+            || next.keys().any(|key| key.eq_ignore_ascii_case(name))
+        {
+            return Err(invalid());
+        }
+        next.insert(name.to_owned(), path);
+    }
+    *current = next;
+    Ok(())
+}
+
+#[test]
+fn registration_is_atomic_bounded_and_cannot_rebind_a_filename() {
+    let mut entries = std::collections::BTreeMap::new();
+    let root = Path::new(r"C:\loras");
+    extend_loras(&mut entries, vec![root.join("a.safetensors")]).unwrap();
+    for bad in [r"C:\other\A.safetensors", r"C:\loras\..\b.safetensors", "b.safetensors", r"C:\loras\b.dll"] {
+        assert!(extend_loras(&mut entries, vec![bad.into()]).is_err());
+    }
+    assert!(extend_loras(&mut entries, vec![root.join("b.safetensors"), root.join("c.safetensors")]).is_err());
+    assert_eq!(entries.len(), 1);
+    assert_eq!(entries["a.safetensors"], root.join("a.safetensors"));
+}
+
 pub(super) struct Model {
     ctx: Owned,
     dgl_ctx: Ptr,
     api: Api,
-    launch: Box<Launch>,
+    launch: Box<RwLock<Launch>>,
     shm: Option<Mapping>,
     _modules: Vec<Library>,
 }
@@ -632,7 +672,6 @@ unsafe impl Send for Model {}
 
 impl Model {
     pub fn open(launch: Launch) -> io::Result<Self> {
-        let mut launch = Box::new(launch);
         let dir = &launch.dir;
         let accelerator = match launch.backend.as_str() {
             "cuda0" => "ggml-cuda.dll",
@@ -672,6 +711,7 @@ impl Model {
             for (name, value) in launch.context.as_object().ok_or_else(invalid)? {
                 api.set(&opt, name, value)?;
             }
+            let launch = Box::new(RwLock::new(launch));
             let mut ctx = ptr::null_mut();
             api.check((api.sd_ctx_create)(opt.0, &mut ctx))?;
             let ctx = api.owned(ctx, api.sd_ctx_free)?;
@@ -679,7 +719,7 @@ impl Model {
             api.check((api.sd_ctx_set_file_access_callback)(
                 ctx.0,
                 allow,
-                ptr::from_mut(launch.as_mut()).cast(),
+                ptr::from_ref(launch.as_ref()).cast_mut().cast(),
             ))?;
             let mut modules = vec![dll, ggml];
             modules.extend(backends);
@@ -692,6 +732,11 @@ impl Model {
                 _modules: modules,
             })
         }
+    }
+
+    pub(super) fn register_loras(&self, paths: Vec<std::path::PathBuf>) -> io::Result<()> {
+        let mut launch = self.launch.write().map_err(|_| invalid())?;
+        extend_loras(&mut launch.loras, paths)
     }
 
     fn options(&self, req: &Request, map: &Mapping) -> io::Result<Owned> {
@@ -788,12 +833,13 @@ impl Model {
             }
         }
         if let Some(entries) = data["lora"].as_array() {
+            let launch = self.launch.read().map_err(|_| invalid())?;
             let paths = entries
                 .iter()
                 .map(|entry| {
                     let name = entry["path"].as_str().ok_or_else(invalid)?;
                     string(
-                        self.launch
+                        launch
                             .loras
                             .get(name)
                             .and_then(|p| p.to_str())
@@ -801,6 +847,7 @@ impl Model {
                     )
                 })
                 .collect::<io::Result<Vec<_>>>()?;
+            drop(launch);
             let loras = entries
                 .iter()
                 .zip(&paths)

@@ -1,6 +1,6 @@
 //! Best-effort DX12 passes. Keep only the device and pipelines between jobs.
 use std::sync::{
-    Arc, LazyLock, Mutex,
+    Arc, Mutex, OnceLock,
     atomic::{AtomicBool, Ordering},
     mpsc,
 };
@@ -14,8 +14,25 @@ struct Compute {
     failed: Arc<AtomicBool>,
 }
 
-static GPU: LazyLock<Mutex<Option<Compute>>> =
-    LazyLock::new(|| Mutex::new(std::panic::catch_unwind(Compute::new).ok().flatten()));
+static GPU: OnceLock<Mutex<Option<Compute>>> = OnceLock::new();
+
+fn device() -> &'static Mutex<Option<Compute>> {
+    GPU.get_or_init(|| Mutex::new(std::panic::catch_unwind(Compute::new).ok().flatten()))
+}
+
+pub(super) async fn prepare_sharpening() {
+    if GPU.get().is_some()
+        || std::env::var_os("HUIYU_ANIMA_DX12_PREPARE").as_deref() == Some(std::ffi::OsStr::new("0"))
+        || super::sd_cpp::cuda_free_bytes("cuda0").is_none_or(|bytes| bytes < 10 << 30)
+        || huiyu_core::host_memory::host_memory_snapshot()
+            .is_none_or(|m| m.avail_phys.min(m.avail_commit) < 4 << 30)
+    {
+        return;
+    }
+    if let Err(error) = tokio::task::spawn_blocking(|| { device(); }).await {
+        eprintln!("DX12 sharpening preparation failed: {error}");
+    }
+}
 
 impl Compute {
     fn new() -> Option<Self> {
@@ -154,7 +171,7 @@ pub(super) fn eligible(w: usize, h: usize) -> bool {
 
 fn run(f: impl FnOnce(&Compute) -> Option<Vec<u8>>) -> Option<Vec<u8>> {
     // Serialize temporary allocations. On device failure discard the context.
-    let mut slot = GPU.lock().ok()?;
+    let mut slot = device().lock().ok()?;
     let gpu = slot.as_ref()?;
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| f(gpu)))
         .ok()

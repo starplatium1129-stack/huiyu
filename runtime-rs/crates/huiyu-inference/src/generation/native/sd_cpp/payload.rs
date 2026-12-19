@@ -264,6 +264,12 @@ pub(super) fn image_payload(
     Ok(payload)
 }
 
+pub(super) enum Png {
+    Ready(Arc<Vec<u8>>),
+    #[cfg(windows)]
+    Saving(std::pin::Pin<Box<dyn Future<Output = Result<Vec<u8>>> + Send>>),
+}
+
 pub(super) async fn execute_image(
     inner: &Inner,
     server: &mut SdCppServer,
@@ -275,7 +281,7 @@ pub(super) async fn execute_image(
     reused: bool,
     standalone_upscale: Option<(Value, image::RgbImage)>,
     cancel: &CancellationToken,
-) -> Result<(Value, Option<Arc<Vec<u8>>>)> {
+) -> Result<(Value, Option<Png>)> {
     let prewarm_handoff = server.pending_handoff.take().is_some();
     let weights_reused = reused && !prewarm_handoff && !server.staged_weights_expired();
     let data = &request["input"];
@@ -455,7 +461,7 @@ pub(super) async fn execute_image(
             execute_image_pass(server, job, &mut payload, (!buffer_png).then_some(output), output_style, cancel).await?
         };
 
-        (hires_observation, sharpening, png)
+        (hires_observation, sharpening, png.map(|(bytes, transport)| (Png::Ready(Arc::new(bytes)), transport)))
     };
 
     let diff_sha = components.get("diffusion-model").map(|(_, sha)| sha.as_str()).unwrap_or("");
@@ -539,7 +545,7 @@ pub(super) async fn execute_image(
     if let Some((_, transport)) = &png {
         observation["imageTransport"] = json!(transport);
     }
-    Ok((observation, png.map(|(bytes, _)| Arc::new(bytes))))
+    Ok((observation, png.map(|(bytes, _)| bytes)))
 }
 
 pub(super) fn anima_hires(spec: &Value, data: &Value) -> Result<((u32, u32), Value)> {

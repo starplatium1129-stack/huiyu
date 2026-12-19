@@ -96,6 +96,12 @@ impl Queue {
             "residentModel":state.resident,"activeModel":state.active.as_ref().map(|entry| &entry.model)})
     }
 
+    #[cfg(windows)]
+    pub(in crate::generation::native) fn has_waiting(&self) -> bool {
+        let state = self.state.lock().unwrap_or_else(|error| error.into_inner());
+        !state.paused && !state.waiting.is_empty()
+    }
+
     pub(super) fn is_idle(&self) -> bool {
         let state = self.state.lock().unwrap_or_else(|error| error.into_inner());
         !state.paused && state.active.is_none() && state.waiting.is_empty()

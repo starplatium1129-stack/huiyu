@@ -36,6 +36,8 @@ pub trait VoiceGpuControl: Send + Sync {
         ready: bool,
     ) -> BoxFuture<'_, Result<VoiceLease>>;
     fn can_prewarm_voice(&self, kind: VoiceCoexistKind, ready: bool) -> BoxFuture<'_, bool>;
+    /// Non-blocking reservation, held by the worker through a speculative cold start.
+    fn try_reserve_voice_start(&self, kind: VoiceCoexistKind) -> Result<Option<OwnedSemaphorePermit>>;
 }
 
 pub trait InferenceControl: Send + Sync {

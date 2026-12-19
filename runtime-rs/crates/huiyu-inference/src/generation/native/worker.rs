@@ -454,6 +454,7 @@ impl Engine {
         &self,
         identity: &super::sd_cpp::ServerIdentity,
         reuse: super::sd_cpp::ReusePolicy,
+        _cancel: &CancellationToken,
     ) -> Result<Option<super::sd_cpp::SdCppServer>> {
         let mut parked_active: Option<super::sd_cpp::SdCppServer> = None;
         if let Some(resident) = self.worker.lock().await.take() {
@@ -470,6 +471,18 @@ impl Engine {
                     };
                     if !crate::fast_trust::strict() && exited.is_none() && server.can_reuse(identity, reuse) {
                         return Ok(Some(server));
+                    }
+                    #[cfg(windows)]
+                    if !crate::fast_trust::strict() && exited.is_none() {
+                        match server.switch_loras(identity, reuse, _cancel).await {
+                            Ok(true) => return Ok(Some(server)),
+                            Ok(false) => {}
+                            Err(error) => {
+                                server.stop().await?;
+                                self.queue.resident(None);
+                                return Err(error);
+                            }
+                        }
                     }
                     // Keep one warm standby worker (with GPU VRAM unloaded) so switching
                     // between two lightweight models (e.g. Anima 1.6 <-> 8-Step / 2.9B) skips

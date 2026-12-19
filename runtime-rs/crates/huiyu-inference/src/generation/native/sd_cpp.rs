@@ -23,7 +23,7 @@ mod tests;
 pub mod upscale;
 
 use super::{
-    Engine, Execution, Inner, Job, Output, Plan, RunFiles, adapters, closed, observations, output,
+    Completion, Engine, Execution, Inner, Job, Output, Plan, RunFiles, adapters, closed, observations, output,
     manga_screen_rs::RewriteImage, protocol_error, results, stage_text,
 };
 use crate::error::{ApiError, Result};
@@ -43,7 +43,7 @@ use leases::{file_mtime_ns, identify_loras, resolve_resources};
 pub(super) use media::{open_still_image, resolve_ffmpeg};
 use media::encode_fast_png;
 use payload::{
-    ImagePassOutput, MOSS_CORRUPTED_OUTPUT_CODE, execute_image, execute_image_pass, execute_video,
+    ImagePassOutput, MOSS_CORRUPTED_OUTPUT_CODE, Png, execute_image, execute_image_pass, execute_video,
     graph_budget, h3_turbo_prompt, image_payload, run_moss_upscale, upscale_anima_result,
     wan_tile_pixels,
 };
@@ -171,7 +171,7 @@ pub(super) async fn manga_rewrite(
         anima_loras: Vec::new(),
         text_encoder_cpu: false,
     };
-    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, ReusePolicy::Exact).await? {
+    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, ReusePolicy::Exact, cancel).await? {
         Some(server) => {
             *server.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
             (true, server)
@@ -225,6 +225,17 @@ pub(super) async fn manga_rewrite(
     result.map(|image| (image, observation))
 }
 
+async fn validate_generated_png(
+    bytes: &Arc<Vec<u8>>, from_rgb: bool, cancel: &CancellationToken,
+) -> Result<()> {
+    // Only the in-process encoder consumed validated RGB. Every other
+    // transport (or unexpected signature) still requires a full decode.
+    if from_rgb && crate::image_decode::sniff(bytes).is_some_and(|(mime, _)| mime == "image/png") {
+        return Ok(());
+    }
+    crate::image_decode::validate_png_bytes(bytes.clone(), None, cancel).await
+}
+
 pub(super) async fn run_attempt(
     inner: &Arc<Inner>,
     job: &Arc<Job>,
@@ -233,7 +244,7 @@ pub(super) async fn run_attempt(
     files: &Arc<RunFiles>,
     output: &Path,
     first_attempt: bool,
-) -> Result<Output> {
+) -> Result<Completion> {
     let Execution::Native(plan) = &job.execution else {
         unreachable!()
     };
@@ -294,7 +305,7 @@ pub(super) async fn run_attempt(
         return match result {
             Err(err) if timed_out.load(Ordering::SeqCst) && err.code == "ABORT_ERR" =>
                 Err(ApiError::new(504, "NATIVE_TIMEOUT", "独立推理超时")),
-            result => result,
+            result => result.map(Completion::Ready),
         };
     }
 
@@ -327,7 +338,7 @@ pub(super) async fn run_attempt(
             return match result {
                 Err(err) if timed_out.load(Ordering::SeqCst) && err.code == "ABORT_ERR" =>
                     Err(ApiError::new(504, "NATIVE_TIMEOUT", "独立推理超时")),
-                result => result,
+                result => result.map(Completion::Ready),
             };
         }
         let (observation, pixels) = prepared?;
@@ -354,7 +365,9 @@ pub(super) async fn run_attempt(
     let loras_root = plan.settings.loras_root.clone();
     let resolve_cancel = attempt_cancel.clone();
     let resolve_task = tokio::task::spawn_blocking(move || -> Result<_> {
+        let lora_started = Instant::now();
         let anima_loras = identify_loras(&loras_root, &anima_loras, &resolve_cancel)?;
+        let lora_verify_us = lora_started.elapsed().as_micros() as u64;
         let (runner, installed_variant, components) = resolve_resources(&models_root, &model_dir, &resolved_id, h3_steps)?;
         let mut weights = Vec::with_capacity(components.len());
         for (path, sha) in components.values() {
@@ -381,9 +394,9 @@ pub(super) async fn run_attempt(
         } else {
             WeightPlacement::Disk
         };
-        Ok((runner, installed_variant, components, weights, placement, int8_fused, vram_bytes, anima_loras))
+        Ok((runner, installed_variant, components, weights, placement, int8_fused, vram_bytes, anima_loras, lora_verify_us))
     });
-    let (runner, installed_variant, components, weights, placement, int8_fused, vram_bytes, anima_loras) = tokio::select! {
+    let (runner, installed_variant, components, weights, placement, int8_fused, vram_bytes, anima_loras, lora_verify_us) = tokio::select! {
         biased;
         _ = attempt_cancel.cancelled() => {
             timeout_task.abort();
@@ -459,7 +472,7 @@ pub(super) async fn run_attempt(
     } else {
         adaptive_anima.map_or(ReusePolicy::Exact, ReusePolicy::Anima)
     };
-    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, reuse).await {
+    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, reuse, &attempt_cancel).await {
         Ok(Some(server)) => {
             *server.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
             (true, server)
@@ -647,6 +660,10 @@ pub(super) async fn run_attempt(
             let mut state = job.state.lock().await;
             let meta = Arc::make_mut(&mut state.metadata);
             meta["postStepTiming"]["prepareMs"] = json!(prepare_ms);
+            if !server.identity.anima_loras.is_empty() {
+                meta["postStepTiming"]["loraIdentifyUs"] = json!(lora_verify_us);
+            }
+            meta["postStepTiming"]["workerLoadCount"] = json!(server.loads);
             meta["postStepTiming"]["recipeWarmHit"] = json!(recipe_warm_hit);
             meta["postStepTiming"]["positiveCacheHit"] = json!(cache_probe.positive_hit);
             meta["postStepTiming"]["negativeCacheHit"] = json!(cache_probe.negative_hit);
@@ -676,18 +693,12 @@ pub(super) async fn run_attempt(
         } else {
             0
         };
-        let validation = if let Some(bytes) = &png {
-            if raw_runtime["imageTransport"] == "sd-cpp-shm-v1"
-                && crate::image_decode::sniff(bytes).is_some_and(|(mime, _)| mime == "image/png")
-            {
-                // In-process worker pipeline just encoded this PNG from a validated RgbImage.
-                // Skip redundant full PNG re-decoding on the hot return path.
-                Ok(())
-            } else {
-                crate::image_decode::validate_png_bytes(bytes.clone(), None, &attempt_cancel).await
-            }
-        } else {
-            output::validate(output, video, &attempt_cancel).await
+        let from_rgb = raw_runtime["imageTransport"] == "sd-cpp-shm-v1";
+        let validation = match &png {
+            Some(Png::Ready(bytes)) => validate_generated_png(bytes, from_rgb, &attempt_cancel).await,
+            None => output::validate(output, video, &attempt_cancel).await,
+            #[cfg(windows)]
+            Some(Png::Saving(_)) => Ok(()), // validated when the encoder returns below
         };
         if let Err(error) = validation {
             host_failure = error.code == "IMAGE_STORAGE_BUSY";
@@ -721,18 +732,43 @@ pub(super) async fn run_attempt(
                 }))
                 .await?;
         }
-        if let Some(bytes) = png {
-            return Ok(Output::Bytes { bytes, mime: "image/png".into() });
+        if let Some(png) = png {
+            return Ok(match png {
+                Png::Ready(bytes) => Completion::Ready(Output::Bytes { bytes, mime: "image/png".into() }),
+                #[cfg(windows)]
+                Png::Saving(save) => {
+                    let cancel = attempt_cancel.clone();
+                    Completion::Saving(Box::pin(async move {
+                        let bytes = Arc::new(save.await?);
+                        validate_generated_png(&bytes, from_rgb, &cancel).await?;
+                        Ok(Output::Bytes { bytes, mime: "image/png".into() })
+                    }))
+                }
+            });
         }
         let publication = results::publish(inner, job, output, disk_length, &attempt_cancel).await;
         host_failure = publication
             .as_ref()
             .err()
             .is_some_and(|error| error.code == "STORAGE_UNAVAILABLE");
-        publication
+        publication.map(Completion::Ready)
     }
     .await;
 
+    #[cfg(windows)]
+    if let Ok(Completion::Saving(save)) = value {
+        server.current_temp.lock().unwrap_or_else(|error| error.into_inner()).take();
+        Engine::retain_sd_cpp(inner.clone(), server, Duration::from_secs(600)).await;
+        return Ok(Completion::Saving(Box::pin(async move {
+            let result = save.await;
+            timeout_task.abort();
+            match result {
+                Err(err) if timed_out.load(Ordering::SeqCst) && err.code == "ABORT_ERR" =>
+                    Err(ApiError::new(504, "NATIVE_TIMEOUT", "独立推理超时")),
+                other => other,
+            }
+        })));
+    }
     timeout_task.abort();
     let value = match value {
         Err(err) if timed_out.load(Ordering::SeqCst) && err.code == "ABORT_ERR" => {
@@ -741,9 +777,9 @@ pub(super) async fn run_attempt(
         other => other,
     };
 
-    // Keep Anima's loaded weights only for the same ordered LoRA files and strengths.
+    // A cancelled LoRA change is not evidence that the graph finished merging.
     #[cfg(windows)]
-    let confirmed_stop = server.worker.as_ref().is_some_and(|w| w.clean_cancel)
+    let confirmed_stop = !server.has_registered_loras() && server.worker.as_ref().is_some_and(|w| w.clean_cancel)
         && value.as_ref().is_err_and(|error| error.code == "ABORT_ERR") && !timed_out.load(Ordering::SeqCst);
     #[cfg(not(windows))]
     let confirmed_stop = false;

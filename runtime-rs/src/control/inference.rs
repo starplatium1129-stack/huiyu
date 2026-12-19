@@ -14,7 +14,7 @@ use axum::{
 use serde::Deserialize;
 
 use huiyu_control::voice_budget::{InferenceMemorySnapshot, voice_coexist_launch_ok};
-use huiyu_core::host_memory::host_memory_snapshot;
+use huiyu_core::host_memory::{host_memory_snapshot, voice_host_headroom};
 
 fn inference_memory_snapshot() -> InferenceMemorySnapshot {
     InferenceMemorySnapshot {
@@ -77,9 +77,13 @@ impl ControlService {
 
     pub(crate) async fn can_prewarm_voice(&self, kind: VoiceCoexistKind, ready: bool) -> bool {
         // A speculative warmup must never displace drawing or local chat.
-        (ready || voice_memory_headroom())
-            && self.can_coexist_voice_with_sd_cpp(kind, ready)
-            && self.managed_gpu_idle_for_prewarm().await
+        if !self.active_inference().is_ok_and(|s| s.engine == "native") {
+            return false;
+        }
+        let snapshot = inference_memory_snapshot();
+        (ready || voice_host_headroom(snapshot.host))
+            && voice_coexist_launch_ok(kind, snapshot, ready)
+            && self.idle_for_prewarm(snapshot).await
     }
 
     pub(super) fn can_keep_voice_for_sd_cpp_image(&self) -> bool {
@@ -154,7 +158,10 @@ impl ControlService {
     }
 
     pub(crate) async fn managed_gpu_idle_for_prewarm(&self) -> bool {
-        let snapshot = inference_memory_snapshot();
+        self.idle_for_prewarm(inference_memory_snapshot()).await
+    }
+
+    async fn idle_for_prewarm(&self, snapshot: InferenceMemorySnapshot) -> bool {
         let voice_blocks = (self.voice.native_ready()
             && !voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, snapshot, true))
             || (self.voice.voxcpm_ready()
@@ -619,6 +626,22 @@ mod tailscale {
 }
 
 impl huiyu_core::runtime_ports::VoiceGpuControl for ControlService {
+    fn try_reserve_voice_start(&self, kind: VoiceCoexistKind) -> Result<Option<tokio::sync::OwnedSemaphorePermit>> {
+        if std::env::var_os("HUIYU_VOICE_WARMUP_GATE").as_deref() == Some(std::ffi::OsStr::new("0")) {
+            return Ok(None);
+        }
+        let busy = || ApiError::new(409, "VOICE_PREWARM_BUSY", "绘图或显存紧张，已跳过后台语音预热");
+        let slot = self.drawing.upgrade().and_then(|drawing| drawing.gpu.try_voice_prewarm())
+            .ok_or_else(busy)?;
+        let snapshot = inference_memory_snapshot();
+        if self.shutdown.is_cancelled() || !voice_host_headroom(snapshot.host)
+            || !voice_coexist_launch_ok(kind, snapshot, false)
+        {
+            return Err(busy());
+        }
+        Ok(Some(slot))
+    }
+
     fn native_voice_handoff(&self, kind: VoiceCoexistKind, ready: bool)
         -> futures_util::future::BoxFuture<'_, Result<huiyu_core::runtime_ports::VoiceLease>>
     {

@@ -1,6 +1,6 @@
 use super::*;
 
-pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &CancellationToken) -> Result<Output> {
+pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &CancellationToken) -> Result<Completion> {
     let Execution::Native(plan) = &job.execution else {
         unreachable!()
     };
@@ -160,13 +160,13 @@ async fn attempt(
     files: &Arc<RunFiles>,
     output: &std::path::Path,
     first_attempt: bool,
-) -> Result<Output> {
+) -> Result<Completion> {
     let Execution::Native(plan) = &job.execution else { unreachable!() };
     if token.is_cancelled() {
         return Err(closed());
     }
     if plan.input["family"] == "manga-screen" {
-        return run_rust_manga(inner, job, token, plan, request, files, output).await;
+        return run_rust_manga(inner, job, token, plan, request, files, output).await.map(Completion::Ready);
     }
     if plan.sd_cpp {
         return super::sd_cpp::run_attempt(inner, job, token, request, files, output, first_attempt)
@@ -384,13 +384,13 @@ async fn attempt(
             _ => 600,
         });
         Engine::retain_worker(inner.clone(), worker, idle).await;
-        return value;
+        return value.map(Completion::Ready);
     }
     // Unacknowledged cancellation, faults and timeouts still retire the process
     // while its process entry retains the temporary inputs through reap.
     worker.stop().await?;
     inner.native.queue.resident(None);
-    value
+    value.map(Completion::Ready)
 }
 
 async fn run_rust_manga(

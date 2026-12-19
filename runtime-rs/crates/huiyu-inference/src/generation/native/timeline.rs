@@ -27,6 +27,8 @@ pub(in crate::generation) enum Phase {
     SlotBlocked,
     TicketRetired,
     #[cfg(windows)]
+    PassSubmitted,
+    #[cfg(windows)]
     StepOne,
     #[cfg(windows)]
     WorkerPassComplete,

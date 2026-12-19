@@ -4,7 +4,7 @@
 
 **交接基线**　2026-12-19，按本地 `main` 的 `510e7209b` 核对。接手时先确认该提交是否已同步，记录实际起点。首轮云端以远端 `f04c627`（已包含 `510e7209b`）实施。已有实现、历史测量和建议目标分开列出。本计划没有完成新一轮绘图性能测试。
 
-**进度标记（2026-12-19）**　`[x]` 表示对应实现或云端验收已完成；未勾选但加粗标为「部分完成」的项仍有缺口。其余未勾选项未做。已推送独立性能分支，实测数字、开关和待本机验证的顺序见[首轮云端实测与本机交接](performance-optimization-cloud-handoff.md)。本计划中所有 Windows/GPU 提速目标仍待实机。
+**进度标记（2026-12-19）**　`[x]` 表示对应范围已完成，未勾选项还有缺口。先看[首轮云端实测与本机交接](performance-optimization-cloud-handoff.md)，再看 [Windows 原生推理与部署实测](performance-optimization-windows.md)。下文的现状和云端记录保留为改造前的对照，Windows 启用范围以实测报告为准。
 
 **范围**　主力生图链路为 Rust + `sd.cpp` 原生 worker，优先覆盖 Windows、Anima 和实际使用的 GPU 后端，全程可在未安装 Python 的机器上运行。Python 适配器只在现有扩展内独立优化。通信、存储、启动、构建及语音共存属于同一交付计划，可分开实施和回退。
 
@@ -44,12 +44,14 @@
 
 **现状。** [ServerIdentity](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/server.rs) 包含 `has_loras` 和 `anima_loras`。[LoraIdentity](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/leases.rs) 还包含 `strength_bits`。常驻复用、预热和文件租约都依赖这些信息。[FFI](../../runtime-rs/crates/huiyu-sd-cpp/src/worker/ffi.rs) 已按请求传入 `multiplier`，文件路径仍从 [启动映射](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/worker.rs) 获取。
 
-- [ ] **先验证同文件调强度。** 用固定版本 DLL 比较独立冷加载和复用同一上下文的结果。确认强度归零、负值、重复切换不会累积合并误差，量化底模可恢复。通过后只把已验证可变的强度从复用条件中拆出。
+- [x] **先验证同文件调强度。** 已用固定 CUDA 分离版和预打包 Anima 8-Step 核对 0.5、1、0、负值及重复切换，逐张对照冷加载 RGB 和配方。[复用条件](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/server/lora.rs)限制在验证过的组合。
 - [ ] **再支持不同文件。** 将底模及组件身份、运行器、设备、精度、权重放置策略与请求的适配器列表分开。保留与初始化选项绑定的兼容条件。同步更新普通加载、预热、待机复用和回收逻辑。若后端需要重建才能还原权重，保留该组合原有重载行为。
 - [ ] **按需登记和释放。** Rust 验证路径与文件身份，worker 只接受受控登记的适配器标识。使用中的文件和权重由租约保护。按字节限制显存与主存 LRU，磁盘保留已核验源文件。文件替换、版本变化或租约丢失时停止复用。
 - [ ] **防止风格残留。** 每次请求明确给出完整、有序的适配器和强度，空列表必须恢复无 LoRA 状态。提示词条件缓存同步区分会影响编码的 LoRA、顺序及强度。取消、部分应用失败或设备异常后，只有确认上下文干净才允许复用。
 
 **验收。** 同种子依次跑 `无 → A → 无`、`A → B → A`、`A 0.5 → 1.0 → 0`、`A+B → B+A`，每一步对照同配方独立冷加载。另测文件同名替换、切换中取消、重启和显存不足。支持范围内同底模切换重载次数为 0，输出与配方一致。分开报告强度切换、文件切换、整张图耗时。
+
+**Windows 部分完成。** 已有按需登记、租约保护、空列表重置和两份文件的切换实测。显存不足时仍重新加载。暂不在同一进程内驱逐并重新绑定同名文件。
 
 ### 2.2 拆分 GPU 占用与 CPU 编码、落盘
 
@@ -68,6 +70,8 @@
 
 **验收。** 用时间线证明第 N+1 张采样与第 N 张 CPU 编码确实重叠。压测慢盘、磁盘满、保存中取消、关闭应用、重启恢复。检查结果顺序、图像归属、内存上限以及单张延迟。未确认 GPU 清理时绝不放行。
 
+**Windows 部分完成。** DX12 锐化初始化可与首张推理同时进行。普通 Anima 常驻文生图可选择在锐化完成后让下一张准备。100 张测试确认任务顺序，尚未观察到采样和编码本身重叠。
+
 ### 2.3 原生微批量推理
 
 **现状。** [payload.rs](../../runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/payload.rs) 写死 `batch_count = 1`。[ffi.rs](../../runtime-rs/crates/huiyu-sd-cpp/src/worker/ffi.rs) 要求恰好返回一张图并写入偏移 0。[通信协议](../../runtime-rs/crates/huiyu-sd-cpp/src/wire.rs) 只描述单张输出与单份 recipe。
@@ -78,6 +82,8 @@
 - [ ] 复用[调度规则](../../runtime-rs/crates/huiyu-inference/src/generation/native/queue/schedule.rs)，保留暂停、优先级、同模型连续执行上限和防饥饿规则。每张图保留独立回执。无法保证独立取消的任务不合批。已执行状态不明时先查回执，禁止整批重发。
 
 **验收。** 逐张对照 Batch 1 的种子、像素、配方、顺序和任务归属。覆盖部分取消、返回数量异常、显存不足、worker 退出、重连和队列公平性。只对已证明收益且满足画质和取消要求的组合启用批量执行。
+
+**Windows 实验结论。** Batch 2 和 4 均逐张采样和解码，单张种子序列与批量结果的 PNG 图像数据块一致。保留单张协议，不启动合批开发。
 
 ### 2.4 统一显存调度与模型驻留
 
@@ -182,14 +188,14 @@
 | 静态资源暂存 | 62.18 秒，约占总耗时 59% |
 | 生成构建绑定回执 | 1.88 秒 |
 
-- [x] [暂存入口](../../scripts/maintenance/desktop-stage-resources.ts) 的 `stageDesktopCli` 还调用 `cargo build --release`。分别计时 CLI 构建与自检、资源遍历、摘要、复制、缩略图转换、目录快照、清单生成和发布。报告读取与实际替换的文件数及字节数。 **云端已完成：**资源暂存分段日志和文件/字节统计已接入；真目录种子 A/B 已测，Windows 全量日志待采。
+- [x] [暂存入口](../../scripts/maintenance/desktop-stage-resources.ts) 已记录 CLI 构建与自检、资源遍历、摘要、复制、目录快照、清单生成和发布。Windows 本机 CLI 跟随 desktop-local 档位，发行保留 release。分段耗时和文件数见实测报告。
 - [ ] [本地暂存](../../scripts/lib/desktop-local-resource-stage.ts) 已有增量逻辑。排查未命中原因，复用已经验证的 CLI、宿主、网关和未改变的资源。仅在源码、构建参数、工具链、目标平台和产物摘要均匹配时复用。 **部分完成：**已实测热暂存零写入、单文件变化和拒绝过期快照；未扩大到跨平台复用 CLI、宿主及网关。
 - [ ] 比较 Web 和桌面前端的重复工作，保留不同模式的入口、路径、授权和打包配置。按“无改动、只改 Vue/CSS、只改 Rust、只改素材、完整发布”分别测试。
 - [ ] 使用真实部署入口验证安装登记、版本、构建绑定、文件完整性、用户内容保留以及启动就绪。单独报告不重启与正常重启两种部署时间。
 
 ### 6.2 Rust 工具链和 Node 构建入口
 
-- [ ] [Rust 网关](../../runtime-rs/Cargo.toml) 和 [Tauri 宿主](../../desktop-tauri/src-tauri/Cargo.toml) 均已有 `desktop-local`，使用增量编译并关闭 LTO。项目已有 [网关链接器选择](../../scripts/maintenance/run-rust-runtime.ts) 和 [桌面链接器选择](../../scripts/maintenance/run-tauri.ts)。先从实际构建日志确认 `rust-lld` 生效。
+- [x] [Rust 网关](../../runtime-rs/Cargo.toml) 和 [Tauri 宿主](../../desktop-tauri/src-tauri/Cargo.toml) 已有 `desktop-local`，使用增量编译并关闭 LTO。本机两端构建日志均确认选用 `rust-lld`。
 - [ ] 分开测试本地增量构建和 CI 干净构建。对照 `sccache` 开关，记录可缓存任务比例、命中率及总耗时。单独比较 release 的 fat/thin LTO 与 codegen-units，核对包体、启动时间、推理吞吐和 CPU 后处理性能，实测后再决定发行配置。
 - [x] [build-node.mts](../../scripts/build-node.mts) 已有浏览器脚本指纹、输出摘要和兼容脚本缓存。拆分 npm 启动、Node 启动、文件读取与编译耗时，排查重复调用。缓存必须覆盖配置、依赖、工具版本和产物缺失，保留强制重建和完整类型检查。 **云端已完成：**已对照强制构建与热命中，核对产物一致及失效重建；强制构建提速，热缓存不宣称提速。
 - [ ] 如修改少量路由仍导致大范围重编译，用 Cargo 构建计时定位具体依赖，再决定拆哪些模块。遵守 [模块边界](../../scripts/lib/module-boundaries.mts)，避免只按文件大小拆分。

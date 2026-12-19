@@ -34,7 +34,6 @@ use std::{
 };
 use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
-use huiyu_core::host_memory::voice_memory_headroom;
 
 pub struct ControlService {
     voice: Arc<crate::voice::VoiceService>,

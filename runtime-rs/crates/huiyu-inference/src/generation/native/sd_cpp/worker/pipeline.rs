@@ -4,7 +4,7 @@ use super::super::{
     anima_inpaint::Composite,
     anima_rcas,
     media::encode_parallel_png,
-    payload::{anima_hires, configure_anima_refinement, moss_rgb_corrupted_slice},
+    payload::{Png, anima_hires, configure_anima_refinement, moss_rgb_corrupted_slice},
     server::{CommitTracker, FailureContext, SdCppServer, WeightPlacement, build_failure},
     set_stage, upscale,
 };
@@ -38,6 +38,7 @@ async fn pass_shm(
     let mut commit = CommitTracker::new();
     commit.observe();
     let worker = server.worker.as_mut().ok_or_else(protocol_error)?;
+    mark(&job.id, Phase::PassSubmitted);
     let response = worker
         .generate_shm(
             |update| super::observe(job, update),
@@ -289,14 +290,13 @@ fn publish_final_preview_sync(job: &Arc<Job>, rgb: &[u8], w: u32, h: u32) -> u64
     started.elapsed().as_millis() as u64
 }
 
-fn finish_and_encode(
-    job: Option<&Arc<Job>>,
+fn finish_frame(
     frame: FinalFrame,
     composite: Option<&Composite>,
     sharpening: f32,
     check_moss: bool,
     cancel: &CancellationToken,
-) -> Result<(Vec<u8>, u64, u64, u64)> {
+) -> Result<(FinalFrame, u64)> {
     let post_started = Instant::now();
     let (w, h) = frame.dimensions();
     let pixels = frame.pixels()?;
@@ -322,17 +322,28 @@ fn finish_and_encode(
         None
     };
     let postprocess_ms = post_started.elapsed().as_millis() as u64;
-    let encode_slice = processed.as_deref().unwrap_or(pixels);
+    let frame = if let Some(bytes) = processed {
+        FinalFrame::Owned(Output {
+            image: RgbImage::from_raw(w, h, bytes).ok_or_else(protocol_error)?,
+            recipe: frame.recipe().to_owned(),
+        })
+    } else {
+        frame
+    };
+    Ok((frame, postprocess_ms))
+}
+
+fn encode_frame(
+    job: &Arc<Job>, frame: FinalFrame, cancel: &CancellationToken,
+) -> Result<(Vec<u8>, u64, u64)> {
+    if cancel.is_cancelled() { return Err(closed()); }
+    let (w, h) = frame.dimensions();
+    let encode_slice = frame.pixels()?;
     // Push the sharp post-VAE RGBA frame into the live preview channel BEFORE
     // lossless PNG encoding begins so the desktop canvas settles immediately.
-    let final_preview_ms = if !cancel.is_cancelled() {
-        job.map_or(0, |target| publish_final_preview_sync(target, encode_slice, w, h))
-    } else {
-        0
-    };
-    if let Some(job) = job {
-        mark(&job.id, Phase::EncodeBegin);
-    }
+    let final_preview_ms = publish_final_preview_sync(job, encode_slice, w, h);
+    if cancel.is_cancelled() { return Err(closed()); }
+    mark(&job.id, Phase::EncodeBegin);
     let encode_started = Instant::now();
     let bytes = encode_parallel_png(
         encode_slice,
@@ -342,13 +353,11 @@ fn finish_and_encode(
         Some(frame.recipe()),
     )?;
     let png_encode_ms = encode_started.elapsed().as_millis() as u64;
-    if let Some(job) = job {
-        mark(&job.id, Phase::Encoded);
-    }
-    Ok((bytes, postprocess_ms, final_preview_ms, png_encode_ms))
+    mark(&job.id, Phase::Encoded);
+    Ok((bytes, final_preview_ms, png_encode_ms))
 }
 
-type PassResult = (Option<Value>, f32, Option<(Vec<u8>, &'static str)>);
+type PassResult = (Option<Value>, f32, Option<(Png, &'static str)>);
 
 pub(in super::super) async fn execute_single_ref(
     server: &mut SdCppServer,
@@ -382,6 +391,9 @@ pub(in super::super) async fn execute(
     cancel: &CancellationToken,
 ) -> Result<PassResult> {
     let data = &request["input"];
+    if server.has_registered_loras() && payload.get("lora").is_none() {
+        payload["lora"] = serde_json::json!([]);
+    }
     let hires = spec["family"] == "anima" && data["hiresFix"] == true;
     let mut observation = None;
     let mut pixels_only = false;
@@ -467,21 +479,56 @@ pub(in super::super) async fn execute(
         let input = source
             .as_ref()
             .or_else(|| composite.as_ref().map(|c| &c.reference));
-        FinalFrame::Shm(
-            pass_shm(server, job, payload, input, &refs, composite.as_deref(), cancel).await?,
-        )
+        let prepare = sharpen && !hires && server.identity.backend == "cuda0"
+            && server.identity.placement == WeightPlacement::AnimaResident
+            && server.split_kernels && server.identity.model_id == "anima-miaomiao-8step-v1.0-sdcpp"
+            && !cancel.is_cancelled();
+        let pass = pass_shm(server, job, payload, input, &refs, composite.as_deref(), cancel);
+        // Both branches must finish before the slot can be handed off, even on cancel.
+        let (result, ()) = tokio::join!(pass, async {
+            if prepare {
+                crate::generation::native::postprocess::prepare_sharpening().await;
+            }
+        });
+        FinalFrame::Shm(result?)
     };
     set_stage(job, "saving").await;
+    // DX12 sharpening is still GPU work. Wait for its readback and drop
+    // the SHM view before the client can touch its reusable mapping again.
+    let token = cancel.clone();
+    let (frame, postprocess_ms) = tokio::task::spawn_blocking(move || {
+        if token.is_cancelled() { return Err(closed()); }
+        finish_frame(result, composite.as_deref(), sharpening, check_moss, &token)
+    }).await.map_err(|_| protocol_error())??;
+    let overlap = sharpen && !hires && spec["family"] == "anima"
+        && !server.identity.text_encoder_cpu
+        && server.identity.placement == WeightPlacement::AnimaResident
+        && server.identity.backend == "cuda0"
+        && inner.native.queue.has_waiting()
+        && std::env::var_os("HUIYU_ANIMA_SAVE_OVERLAP").as_deref() == Some(std::ffi::OsStr::new("1"))
+        && huiyu_core::host_memory::host_memory_snapshot()
+            .is_some_and(|m| m.avail_phys.min(m.avail_commit) >= 2 << 30);
+    let png = match frame {
+        FinalFrame::Owned(output) if overlap && output.image.len() <= 12 << 20 => {
+            let job = job.clone();
+            let token = cancel.clone();
+            Png::Saving(Box::pin(async move {
+                save_png(&job, FinalFrame::Owned(output), postprocess_ms, &token).await
+            }))
+        }
+        frame => Png::Ready(Arc::new(save_png(job, frame, postprocess_ms, cancel).await?)),
+    };
+    Ok((observation, sharpening, Some((png, "sd-cpp-shm-v1"))))
+}
+
+async fn save_png(
+    job: &Arc<Job>, frame: FinalFrame, postprocess_ms: u64, cancel: &CancellationToken,
+) -> Result<Vec<u8>> {
     let token = cancel.clone();
     let preview_job = Arc::clone(job);
-    let (bytes, postprocess_ms, final_preview_ms, png_encode_ms) = tokio::task::spawn_blocking(move || {
-        if token.is_cancelled() {
-            return Err(closed());
-        }
-        finish_and_encode(Some(&preview_job), result, composite.as_deref(), sharpening, check_moss, &token)
-    })
-    .await
-    .map_err(|_| protocol_error())??;
+    let (bytes, final_preview_ms, png_encode_ms) = tokio::task::spawn_blocking(move || {
+        encode_frame(&preview_job, frame, &token)
+    }).await.map_err(|_| protocol_error())??;
     if cancel.is_cancelled() {
         return Err(closed());
     }
@@ -493,5 +540,5 @@ pub(in super::super) async fn execute(
         meta["postStepTiming"]["pngEncodeMs"] = serde_json::json!(png_encode_ms);
         meta["postStepTiming"]["pngBytes"] = serde_json::json!(bytes.len());
     }
-    Ok((observation, sharpening, Some((bytes, "sd-cpp-shm-v1"))))
+    Ok(bytes)
 }

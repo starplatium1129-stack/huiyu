@@ -87,6 +87,7 @@ pub(crate) struct WireRequest<P> {
 #[derive(Serialize, Deserialize)]
 pub(crate) enum WireCommand<P> {
     Generate(WireRequest<P>),
+    RegisterLorasV1(Vec<PathBuf>),
     Unload,
 }
 
@@ -111,6 +112,7 @@ pub(crate) enum Event {
         recipe: String,
     },
     Unloaded,
+    LorasRegisteredV1,
     Cancelled,
     Failure(String),
 }
