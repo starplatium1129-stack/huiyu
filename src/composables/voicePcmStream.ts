@@ -1,4 +1,6 @@
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
+import { IRODORI_REQUEST_TIMEOUT_MS } from '../application/voice/enginePolicy.ts'
+import { SpeechEdges, type IrodoriTiming } from './voice/irodoriPauses.ts'
 
 /** Mono PCM16 WAV encoding shared by microphone input and synthesized speech. */
 function createPcm16MonoWavHeader(dataSize: number, sampleRate: number): ArrayBuffer {
@@ -85,7 +87,12 @@ export class VoicePcmStream {
     }
   }
 
-  constructor(private url: string) {}
+  private edges?: SpeechEdges
+  private speechAt = 0
+
+  constructor(private url: string, private timing?: IrodoriTiming, private wholeWave = false) {
+    if (timing) this.edges = new SpeechEdges(timing)
+  }
 
   get playing() { return this.sources.size > 0 }
   get speculativeHit() { return this.speculativeStatus }
@@ -100,7 +107,8 @@ export class VoicePcmStream {
   }
 
   private async read(): Promise<Blob> {
-    const timer = setTimeout(() => this.fail(new Error('语音生成超时，请点击重播再试。')), 180_000)
+    const timer = setTimeout(() => this.fail(new Error('语音生成超时，请点击重播再试。')),
+      this.wholeWave ? IRODORI_REQUEST_TIMEOUT_MS : 180_000)
     try {
       const response = await runtimeFetch(this.url, { signal: this.abort.signal })
       if (!response.ok) {
@@ -111,40 +119,57 @@ export class VoicePcmStream {
       if (spec === 'hit' || spec === 'inflight-hit' || spec === 'miss') {
         this.speculativeStatus = spec
       }
-      this.rate = Number(response.headers.get('X-Audio-Sample-Rate'))
-      if (response.headers.get('X-Audio-Format') !== 'pcm_s16le'
+      this.rate = this.wholeWave ? 48000 : Number(response.headers.get('X-Audio-Sample-Rate'))
+      const invalidPcm = response.headers.get('X-Audio-Format') !== 'pcm_s16le'
         || response.headers.get('X-Audio-Channels') !== '1'
-        || !Number.isInteger(this.rate) || this.rate < 8000 || this.rate > 96000 || !response.body) {
+        || !Number.isInteger(this.rate) || this.rate < 8000 || this.rate > 96000
+      if (!response.body || (!this.wholeWave && invalidPcm)) {
         throw new Error('语音分片格式无效')
       }
       const reader = response.body.getReader()
+      // Cold Irodori uses /api/tts and the runtime's fixed 44-byte PCM WAV header.
+      const header = this.wholeWave ? new Uint8Array(44) : null
       let tail: number | null = null, bytes = 0
       try {
         while (!this.cancelled) {
           const { value, done } = await reader.read()
           if (done) break
           if (!value?.length) continue
+          let data = value
+          if (header && bytes < header.length) {
+            const prefix = data.subarray(0, header.length - bytes)
+            header.set(prefix, bytes)
+            data = data.subarray(prefix.length)
+          }
           bytes += value.length
           if (bytes > 128 * 1024 * 1024) throw new Error('语音分片超过播放上限')
+          if (!data.length) continue
           // One owned PCM chunk serves both replay and pending playback. Decode
           // into the actual AudioBuffer only when the graph can schedule it.
-          const pcm = Uint8Array.from(value)
+          const pcm = Uint8Array.from(data)
           this.parts.push(pcm.buffer)
           const length: number = pcm.length + Number(tail !== null)
           const samples = Math.floor(length / 2)
+          this.edges?.read(pcm, tail, this.rate)
           if (samples) this.packets.push({ bytes: pcm, previousLow: tail, samples })
           tail = length % 2 ? pcm[pcm.length - 1]! : null
-          if (samples) this.schedule()
+          if (samples && !header) this.schedule()
         }
       } finally {
         await reader.cancel().catch(() => {})
         reader.releaseLock()
       }
       if (this.stopReason) throw this.stopReason
+      if (header) {
+        bytes -= header.length
+        const expected = new Uint8Array(createPcm16MonoWavHeader(bytes, this.rate))
+        if (bytes <= 0 || !header.every((v, i) => v === expected[i])) throw new Error('Irodori WAV 格式无效')
+      }
       if (!bytes || tail !== null) throw new Error('语音分片不完整')
       const wave = this.wave(bytes)
       this.parts = []
       this.complete = true
+      if (this.packets.length) this.schedule()
       this.finishIfIdle()
       return wave
     } catch (error) {
@@ -153,16 +178,18 @@ export class VoicePcmStream {
     } finally { clearTimeout(timer) }
   }
 
-  play(context: AudioContext, destination: AudioNode, onStarted: () => void): Promise<void> {
+  play(context: AudioContext, destination: AudioNode, onStarted: () => void, speechAt = 0): Promise<void> {
     if (this.cancelled) return this.stopReason?.name === 'AbortError' ? Promise.resolve() : Promise.reject(this.stopReason)
     this.context = context; this.destination = destination; this.onStarted = onStarted
+    this.speechAt = speechAt
     context.addEventListener('statechange', this.onContextStateChange)
     const result = new Promise<void>((resolve, reject) => {
       this.resolvePlayback = resolve; this.rejectPlayback = reject
     })
     // resume() may remain pending under autoplay restrictions. The playback
     // deadline also bounds a suspended/interrupted context after download ends.
-    this.playbackTimer = setTimeout(() => this.fail(new Error('语音播放超时，请点击重播再试。')), 270_000)
+    this.playbackTimer = setTimeout(() => this.fail(new Error('语音播放超时，请点击重播再试。')),
+      this.wholeWave ? IRODORI_REQUEST_TIMEOUT_MS + 270_000 : 270_000)
     const begin = () => {
       if (this.cancelled) return
       if (context.state !== 'running') { this.fail(new Error('浏览器尚未启用声音，请点击重播。')); return }
@@ -176,6 +203,11 @@ export class VoicePcmStream {
 
   private schedule() {
     if (!this.context || !this.destination || this.context.state !== 'running' || this.cancelled) return
+    if (this.wholeWave && !this.complete) return
+    // Never buffer the first sentence. On later cuts wait only for the leading
+    // silence measurement, and let any real network/synthesis delay count too.
+    const remaining = this.speechAt - performance.now() - (this.timing?.leadingMs ?? 0)
+    if (!this.started && remaining > 20 && this.edges && !this.edges.heard && !this.complete) return
     while (this.packets.length) {
       const { bytes, previousLow, samples } = this.packets.shift()!
       const buffer = this.context.createBuffer(1, samples, this.rate)
@@ -200,7 +232,8 @@ export class VoicePcmStream {
       const now = this.context.currentTime
       // Add scheduling lead only at startup or after a real underrun. Adding
       // it to a still-queued seam inserts silence between valid PCM samples.
-      if (!this.started || this.nextTime < now) this.nextTime = now + .02
+      if (!this.started) this.nextTime = now + Math.max(.02, remaining / 1000)
+      else if (this.nextTime < now) this.nextTime = now + .02
       source.start(this.nextTime)
       this.nextTime += buffer.duration
       if (!this.started) { this.started = true; this.onStarted?.() }

@@ -83,6 +83,7 @@ impl VoiceService {
         match self.speech.current_settings().engine {
             config::Engine::VoxCpm2 => self.speech.voxcpm.native_available(),
             config::Engine::GptSoVitsNative => self.speech.native.zero_python_available(),
+            config::Engine::IrodoriTts => self.speech.irodori.available(),
             _ => false,
         }
     }
@@ -234,6 +235,14 @@ impl VoiceService {
                 .acquire_idle_preempting(Duration::from_millis(900))
                 .await?;
             self.speech.voxcpm.retire().await?;
+        }
+        if self.irodori_selected() || self.irodori_ready() {
+            let _idle = self
+                .speech
+                .queue
+                .acquire_idle_preempting(Duration::from_millis(900))
+                .await?;
+            self.retire_irodori().await?;
         }
         Ok(())
     }

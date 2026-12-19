@@ -145,7 +145,10 @@ async fn prepare(
                         .can_prewarm_voice(service.voxcpm_coexist_kind(), service.voxcpm_ready())
                         .await
             }
-            (Engine::IrodoriTts, _) => service.irodori_ready(),
+            (Engine::IrodoriTts, Some(control)) => {
+                pinned && !service.native_ready() && !service.voxcpm_ready()
+                    && control.can_prewarm_voice(VoiceCoexistKind::Irodori, service.irodori_ready()).await
+            }
             (Engine::GptSoVits, _) => true,
             _ => false,
         };

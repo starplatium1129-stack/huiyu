@@ -32,6 +32,7 @@ export function readIrodoriRuntime(value: unknown): IrodoriRuntimeStatus | undef
   return {
     phase, runnerPresent: value.runnerPresent, modelPresent: value.modelPresent,
     protocol: 4, version: '0.19.0',
+    ...(typeof value.device === 'string' && /^(cpu|Vulkan\d{1,3})$/i.test(value.device) ? { device: value.device } : {}),
     ...(typeof value.errorCode === 'string' ? { errorCode: value.errorCode } : {}),
   }
 }

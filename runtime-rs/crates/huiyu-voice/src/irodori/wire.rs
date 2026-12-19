@@ -29,6 +29,7 @@ const PCM_LIMIT: usize = RATE as usize * 2 * 360;
 const MAX_REGISTERED_VOICES: usize = 32;
 
 pub(super) struct Worker {
+    pub(super) device: String,
     process: OwnedProcess,
     input: Option<ChildStdin>,
     output: BufReader<ChildStdout>,
@@ -49,7 +50,9 @@ struct Lifetime {
 impl Worker {
     pub(super) async fn start(
         processes: &Arc<Processes>,
-        launch: super::Launch,
+        launch: &super::Launch,
+        prefer_gpu: bool,
+        warmup: bool,
         cancel: &CancellationToken,
         deadline: Instant,
     ) -> Result<Self> {
@@ -60,7 +63,7 @@ impl Worker {
             .arg(&launch.model)
             .args([
                 "--device",
-                "cpu",
+                if prefer_gpu { "auto" } else { "cpu" },
                 "--threads",
                 &threads.to_string(),
                 "--steps",
@@ -74,6 +77,11 @@ impl Worker {
             // The child can report text or local reference paths on stderr;
             // never put that stream in a shared log or expose it to clients.
             .stderr(Stdio::null());
+        // With a real line already waiting, compile kernels on that line.
+        // Explicit probes and advance preparation still exercise the model.
+        if prefer_gpu && !warmup {
+            command.arg("--no-warmup");
+        }
         #[cfg(windows)]
         for name in ["SystemRoot", "WINDIR"] {
             if let Some(value) = std::env::var_os(name) {
@@ -81,7 +89,7 @@ impl Worker {
             }
         }
         let lifetime = Arc::new(Lifetime {
-            _assets: launch.keep_alive,
+            _assets: Arc::clone(&launch.keep_alive),
             reference: Mutex::new(None),
         });
         let process = processes
@@ -99,6 +107,7 @@ impl Worker {
             return Err(protocol());
         };
         let mut worker = Self {
+            device: String::new(),
             process,
             input,
             output: BufReader::new(output),
@@ -118,6 +127,9 @@ impl Worker {
                     ));
                 }
                 let model = &message["model"];
+                let device = model["device"].as_str().ok_or_else(protocol)?;
+                let vulkan = prefer_gpu && device.strip_prefix("Vulkan")
+                    .is_some_and(|id| !id.is_empty() && id.len() <= 3 && id.bytes().all(|b| b.is_ascii_digit()));
                 if message["type"] != "ready"
                     || message["protocol"].as_u64() != Some(PROTOCOL)
                     || message["version"] != VERSION
@@ -132,18 +144,19 @@ impl Worker {
                         .is_none_or(|v| !v.iter().any(|x| x == "ja"))
                     || model["sample_rate"].as_u64() != Some(u64::from(RATE))
                     || model["voice_recordings"] != true
-                    || model["device"]
-                        .as_str()
-                        .is_none_or(|s| !s.eq_ignore_ascii_case("cpu"))
+                    || !(device.eq_ignore_ascii_case("cpu") || vulkan)
                 {
                     return Err(protocol());
                 }
-                Ok(())
+                Ok(device.to_owned())
             });
-        if let Err(error) = started {
-            worker.stop(false).await?;
-            return Err(error);
-        }
+        worker.device = match started {
+            Ok(device) => device,
+            Err(error) => {
+                worker.stop(false).await?;
+                return Err(error);
+            }
+        };
         worker.reusable = true;
         Ok(worker)
     }

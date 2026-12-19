@@ -32,6 +32,7 @@ export interface ProviderTestResult { ok: true; models: string[] }
 export type TtsEngine = 'off' | 'system' | 'openai-tts' | 'gpt-sovits' | 'gpt-sovits-native' | 'voxcpm2' | 'irodori-tts'
 
 export interface IrodoriRuntimeStatus {
+  device?: string
   phase: 'missing-runtime' | 'missing-model' | 'cold' | 'starting' | 'ready' | 'failed'
   runnerPresent: boolean
   modelPresent: boolean

@@ -87,11 +87,17 @@ impl ControlService {
         if self.voice.voxcpm_ready() {
             return voice_coexist_launch_ok(self.voice.voxcpm_coexist_kind(), snapshot, true);
         }
+        if self.voice.irodori_ready() {
+            return voice_coexist_launch_ok(VoiceCoexistKind::Irodori, snapshot, true);
+        }
         if self.voice.native_ready() {
             return voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, snapshot, true);
         }
         if self.voice.voxcpm_selected() {
             return voice_coexist_launch_ok(self.voice.voxcpm_coexist_kind(), snapshot, false);
+        }
+        if self.voice.irodori_selected() {
+            return voice_coexist_launch_ok(VoiceCoexistKind::Irodori, snapshot, false);
         }
         if self.voice.native_selected() {
             return voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, snapshot, false);
@@ -127,7 +133,7 @@ impl ControlService {
             return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
         }
         self.invalidate_speculative_vram("ensure_native_drawing");
-        let voice_active = self.voice.native_ready() || self.voice.voxcpm_ready();
+        let voice_active = self.voice.native_ready() || self.voice.voxcpm_ready() || self.voice.irodori_ready();
         let keep_voice = allow_voice_coexist && self.can_keep_voice_for_sd_cpp_image();
         if !keep_voice {
             self.voice.retire_native().await?;
@@ -152,7 +158,9 @@ impl ControlService {
         let voice_blocks = (self.voice.native_ready()
             && !voice_coexist_launch_ok(VoiceCoexistKind::GptSoVits, snapshot, true))
             || (self.voice.voxcpm_ready()
-                && !voice_coexist_launch_ok(self.voice.voxcpm_coexist_kind(), snapshot, true));
+                && !voice_coexist_launch_ok(self.voice.voxcpm_coexist_kind(), snapshot, true))
+            || (self.voice.irodori_ready()
+                && !voice_coexist_launch_ok(VoiceCoexistKind::Irodori, snapshot, true));
         !self.shutdown.is_cancelled()
             && !voice_blocks
             && !self.comfy_owned().await

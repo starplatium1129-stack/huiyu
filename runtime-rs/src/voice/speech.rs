@@ -198,11 +198,12 @@ impl Speech {
         }
         let settings = self.current_settings();
         // Strictly restrict speculative synthesis to local zero-Python native engines
-        // (VoxCPM2 or zero-Python GPT-SoVITS). Never trigger cloud/paid TTS providers.
+        // (Irodori-TTS, VoxCPM2, or zero-Python GPT-SoVITS). Never trigger cloud/paid TTS providers.
         let use_voxcpm = settings.engine == Engine::VoxCpm2 && self.voxcpm.native_available();
         let use_gsv_native =
             settings.engine == Engine::GptSoVitsNative && self.native.zero_python_available();
-        if !use_voxcpm && !use_gsv_native {
+        let use_irodori = settings.engine == Engine::IrodoriTts && self.irodori.available();
+        if !use_voxcpm && !use_gsv_native && !use_irodori {
             if let Some(coord) = coordinator.as_ref() {
                 coord.record_skip(crate::speculative::SpeculativeLane::Voice, "non_local_native");
             }
@@ -298,11 +299,16 @@ impl Speech {
         let session_id = req.session_id;
         tokio::spawn(async move {
             let _permit = spec_permit;
-            let deadline = Deadline::now() + Duration::from_secs(20);
+            let deadline = Deadline::now() + Duration::from_secs(if use_irodori { 35 } else { 20 });
             let synth = if use_voxcpm {
                 speech
                     .voxcpm
                     .synthesize_speculative_native(&value, &_permit.permit, &token, deadline)
+                    .await
+            } else if use_irodori {
+                speech
+                    .irodori
+                    .synthesize_speculative(&value, &_permit.permit, &token, deadline)
                     .await
             } else {
                 speech

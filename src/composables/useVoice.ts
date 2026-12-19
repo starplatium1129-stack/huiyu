@@ -10,11 +10,13 @@ import { cancelSpeculative } from '../api/speculativeApi.ts'
 import { voiceApi } from '../api/voiceApi.ts'
 import { buildChatTranslateRequest } from '../utils/chatTranslateRequest.ts'
 import { recordVoiceFirstAudioMetric } from '../utils/localDiagnostics.ts'
-import { VoicePcmStream } from './voicePcmStream.ts'
+import { irodoriPauseMs } from './voice/irodoriPauses.ts'
 import { createVoicePlaybackEngine, type SynthesizedClip, type VoiceMessageSource } from './voice/voicePlaybackEngine.ts'
 
 export type { VoiceAvailability } from './useVoicePreparation.ts'
 import { useVoicePreparation, voiceErrorMessage, type VoiceDelivery } from './useVoicePreparation.ts'
+
+const loadVoicePcm = () => import('./voicePcmStream.ts')
 
 interface VoiceTurn {
   mid: string
@@ -75,6 +77,10 @@ export function useVoice(options: {
 
   const preparation = useVoicePreparation(enabled, onStatus, onError, checkActiveDelivery)
   const { availability, refreshAvailability, readyFor, prepare } = preparation
+  // Fetch the decoder alongside voice preparation, before a first sentence arrives.
+  // A failed preload is reported by the awaited import during synthesis.
+  const unwatchPcm = watch(() => enabled() && (availability.value.streamingPcm || availability.value.engineId === IRODORI_ENGINE),
+    needed => { if (needed) void loadVoicePcm().catch(() => {}) })
 
   // 内部不需要响应式的可变状态
   // GPT-SoVITS is much more stable with a little sentence context. Holding a
@@ -153,10 +159,10 @@ export function useVoice(options: {
   function speculativeVoiceHint(voice: string): SpeculativeVoiceHint | undefined {
     if (!enabled() || !voice) return undefined
     const delivery = preparation.confirmedDelivery(voice)
-    if (!delivery || (delivery.engineId !== 'voxcpm2' && delivery.engineId !== 'gpt-sovits-native')) return undefined
+    if (!delivery || (delivery.engineId !== 'voxcpm2' && delivery.engineId !== 'gpt-sovits-native' && delivery.engineId !== IRODORI_ENGINE)) return undefined
     return {
       voice,
-      language: delivery.needsTranslation ? 'ja' : 'zh',
+      language: delivery.engineId === IRODORI_ENGINE || delivery.needsTranslation ? 'ja' : 'zh',
       emotion: 'neutral',
       referenceEmotion: 'neutral',
       consistency: 'locked',
@@ -270,7 +276,8 @@ export function useVoice(options: {
     // tail can be all kanji; kana detection cannot recover its original route.
     if (activeTurn.bufferedLanguage && activeTurn.bufferedLanguage !== language) finishTurn()
     activeTurn.bufferedLanguage = language
-    sentenceBuffer.push(text, false).forEach(s => enqueue(s, activeTurn, delivery, language === 'ja'))
+    sentenceBuffer.push(text, false, delivery.engineId === IRODORI_ENGINE)
+      .forEach(s => enqueue(s, activeTurn, delivery, language === 'ja'))
   }
 
   function finishTurn() {
@@ -281,7 +288,8 @@ export function useVoice(options: {
       activeTurn.irodoriSpeech = 'reported'
       onError('本次没有日文配音稿，未朗读；中文回复已保留。')
     }
-    sentenceBuffer.push('', true).forEach(s => enqueue(s, activeTurn, delivery, activeTurn.bufferedLanguage === 'ja'))
+    sentenceBuffer.push('', true, delivery.engineId === IRODORI_ENGINE)
+      .forEach(s => enqueue(s, activeTurn, delivery, activeTurn.bufferedLanguage === 'ja'))
     activeTurn.bufferedLanguage = undefined
   }
 
@@ -300,7 +308,7 @@ export function useVoice(options: {
     const prepared = prepareResolvedSentence(resolved, directJapanese)
     synthChain = synthChain.then(async () => {
       if (signal.aborted || !deliveryFor(meta)) return null
-      return synthesize(prepared, meta, signal, delivery)
+      return synthesize(prepared, meta, signal, delivery, sentence.startsWith('\n'))
     }).then(item => {
       if (!item) return
       if (!deliveryFor(meta)) { item.stream?.cancel(); return }
@@ -403,7 +411,7 @@ export function useVoice(options: {
     return { ...request, text: cleaned, language: 'ja' }
   }
 
-  async function synthesize(request: PreparedSentence, meta: VoiceTurn, signal: AbortSignal, delivery: VoiceDelivery): Promise<SynthesizedClip> {
+  async function synthesize(request: PreparedSentence, meta: VoiceTurn, signal: AbortSignal, delivery: VoiceDelivery, paragraph: boolean): Promise<SynthesizedClip> {
     // Playback or next-sentence prefetch starts the request. Each player owns
     // its errors and cancellation; this step only selects the playback route.
     if (signal.aborted) throw new DOMException('aborted', 'AbortError')
@@ -421,9 +429,13 @@ export function useVoice(options: {
     const effective = await resolveSpeechRequest(request, signal, delivery)
     const url = await requestTts(effective, meta, delivery)
     const clip = { url, emotion: effective.emotion, source }
-    if (!delivery.streamingPcm) return clip
-    // A missing streaming chunk can still play the same sentence through the whole-clip route.
-    return { ...clip, stream: new VoicePcmStream(url.replace('/api/tts?', '/api/tts-stream?')) }
+    if (!delivery.streamingPcm && delivery.engineId !== IRODORI_ENGINE) return clip
+    const { VoicePcmStream } = await loadVoicePcm()
+    signal.throwIfAborted()
+    const timing = delivery.engineId === IRODORI_ENGINE
+      ? { paragraph, afterMs: irodoriPauseMs(effective.text), leadingMs: 0, trailingMs: 0 } : undefined
+    const endpoint = delivery.streamingPcm ? url.replace('/api/tts?', '/api/tts-stream?') : url
+    return { ...clip, timing, stream: new VoicePcmStream(endpoint, timing, !delivery.streamingPcm) }
   }
 
   function stop(opts: { preserveMessageAudio?: boolean; silent?: boolean; preservePreparation?: boolean; cancelSpeculativeReason?: 'client-cancel' | 'regenerate' | 'session-switch' | 'tool-call' } = {}) {
@@ -440,7 +452,7 @@ export function useVoice(options: {
   }
 
   function destroy() {
-    destroyed = true; unwatchDelivery(); unwatchOwner(); preparation.dispose()
+    destroyed = true; unwatchPcm(); unwatchDelivery(); unwatchOwner(); preparation.dispose()
     stop({ preserveMessageAudio: false, silent: true, preservePreparation: true })
     engine.destroy()
   }

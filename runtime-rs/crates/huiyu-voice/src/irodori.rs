@@ -1,4 +1,4 @@
-//! Local, resident speech.cpp/Irodori worker. No shell, port, Python or fallback.
+//! Local, resident speech.cpp/Irodori worker. Never switch engines or replay synthesis.
 mod wire;
 
 use crate::{
@@ -84,6 +84,7 @@ pub struct Irodori {
     revision: SyncMutex<(String, CancellationToken)>,
     starting: AtomicBool,
     resident: AtomicBool,
+    device: SyncMutex<String>,
     termination_unconfirmed: AtomicBool,
     last_error: SyncMutex<Option<String>>,
 }
@@ -105,6 +106,7 @@ impl Irodori {
             shutdown,
             starting: AtomicBool::new(false),
             resident: AtomicBool::new(false),
+            device: SyncMutex::new(String::new()),
             termination_unconfirmed: AtomicBool::new(false),
             last_error: SyncMutex::new(None),
         })
@@ -151,8 +153,11 @@ impl Irodori {
         };
         let mut view = json!({
             "phase":phase, "runnerPresent":runner, "modelPresent":model,
-            "protocol":PROTOCOL, "version":VERSION, "device":"cpu",
+            "protocol":PROTOCOL, "version":VERSION,
         });
+        if phase == "ready" {
+            view["device"] = json!(self.device.lock().unwrap().clone());
+        }
         if phase == "failed" {
             view["errorCode"] = json!(error);
         }
@@ -211,6 +216,7 @@ impl Irodori {
     async fn acquire_worker(
         &self,
         state: &mut State,
+        warmup: bool,
         cancel: &CancellationToken,
         deadline: Instant,
     ) -> Result<()> {
@@ -242,12 +248,22 @@ impl Irodori {
                         .map_err(|_| missing_runtime())?
                 })
                 .await?;
-                Worker::start(&self.processes, launch, cancel, deadline).await
+                // Only the pinned Windows distribution ships Vulkan. Retry on CPU
+                // only before admission of any text and after confirmed teardown.
+                if cfg!(windows) {
+                    match Worker::start(&self.processes, &launch, true, warmup, cancel, deadline).await {
+                        Err(e) if (e.code == "IRODORI_START_FAILED" || e.code == "IRODORI_WORKER_EXITED")
+                            && !cancel.is_cancelled() && Instant::now() < deadline => {}
+                        result => return result,
+                    }
+                }
+                Worker::start(&self.processes, &launch, false, true, cancel, deadline).await
             }
             .await;
             self.starting.store(false, Ordering::Release);
             match result {
                 Ok(worker) => {
+                    self.device.lock().unwrap().clone_from(&worker.device);
                     state.worker = Some(worker);
                     self.resident.store(true, Ordering::Release);
                 }
@@ -318,7 +334,7 @@ impl Irodori {
                 }
             }
         }
-        self.acquire_worker(&mut state, cancel, deadline).await?;
+        self.acquire_worker(&mut state, !matches!(call, Call::Render(_)), cancel, deadline).await?;
         let worker = state.worker.as_mut().expect("acquired Irodori worker");
         let result = until(cancel, deadline, async {
             let Some(path) = reference else { return Ok(()) };
@@ -414,6 +430,71 @@ impl Irodori {
             Some(&value.settings.voice_revision),
         )
         .await
+    }
+
+    /// Low-priority speculative synthesis for the first chat sentence.
+    /// Respects VRAM coexistence checks and aborts cleanly via `cancel_pending`
+    /// so the warm GPU/CPU worker stays reusable for foreground speech.
+    pub async fn synthesize_speculative(
+        self: &Arc<Self>,
+        value: &Validated,
+        permit: &crate::queue::Permit,
+        cancel: &CancellationToken,
+        deadline: Instant,
+    ) -> Result<Option<(Vec<u8>, u32)>> {
+        if cancel.is_cancelled() || self.shutdown.is_cancelled() {
+            return Ok(None);
+        }
+        if let Some(control) = value.admission.as_ref() {
+            if !control
+                .can_prewarm_voice(huiyu_core::runtime_ports::VoiceCoexistKind::Irodori, self.ready())
+                .await
+            {
+                return Ok(None);
+            }
+        }
+        if self.state.try_lock().is_err() {
+            return Ok(None);
+        }
+        let line = Line::read(value)?;
+        let req_cancel = self.request_token(Some(&value.settings.voice_revision))?;
+        let combined = req_cancel.child_token();
+        let _guard = combined.clone().drop_guard();
+        let forward_cancel = combined.clone();
+        let external_cancel = cancel.clone();
+        let watcher = tokio::spawn(async move {
+            tokio::select! {
+                biased;
+                _ = external_cancel.cancelled() => forward_cancel.cancel(),
+                _ = forward_cancel.cancelled() => {}
+            }
+        });
+        let serial = permit.serial.clone();
+        let owner = self.clone();
+        let result = self
+            .tasks
+            .spawn(async move {
+                let _admitted = serial;
+                let mut output = Output::Wav(Vec::new());
+                owner
+                    .run(Call::Render(line), &mut output, &combined, deadline)
+                    .await?;
+                let Output::Wav(pcm) = output else {
+                    unreachable!()
+                };
+                Ok::<_, ApiError>(pcm)
+            })
+            .await
+            .map_err(|_| protocol())?;
+        watcher.abort();
+        match result {
+            Ok(pcm) if !pcm.is_empty() && !cancel.is_cancelled() && !self.shutdown.is_cancelled() => {
+                Ok(Some((pcm, RATE)))
+            }
+            Ok(_) => Ok(None),
+            Err(error) if error.code == "ABORTED" || cancel.is_cancelled() => Ok(None),
+            Err(error) => Err(error),
+        }
     }
 
     pub async fn start_stream(
@@ -554,7 +635,7 @@ pub async fn probe_install(
     let launch = Launch::pinned(executable.into(), model.into(), Arc::new(()))?;
     let processes = Arc::new(Processes::default());
     let deadline = Instant::now() + COLD_BUDGET;
-    let result = match Worker::start(&processes, launch, cancel, deadline).await {
+    let result = match Worker::start(&processes, &launch, false, true, cancel, deadline).await {
         Ok(worker) => worker.stop(true).await,
         Err(error) => Err(error),
     };

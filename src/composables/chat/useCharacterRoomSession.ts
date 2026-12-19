@@ -11,6 +11,7 @@ import { useChatStorage } from '@/composables/chat/useChatStorage'
 import { useChatProvider } from '@/composables/chat/useChatProvider'
 import { settingsRepository, CHAT_THINKING_SETTING, type ReasoningLevel } from '@/storage/settingsRepository'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
+import { IRODORI_ENGINE } from '@/application/voice/enginePolicy'
 import { useRoomMemory } from '@/composables/chat/useRoomMemory'
 import { useRoomSetup } from '@/composables/chat/useRoomSetup'
 import {
@@ -285,7 +286,7 @@ export function useCharacterRoomSession(
     regenerateMessage,
     continueMessage,
     useStarter,
-    onInputChange,
+    onInputChange: saveDraftInput,
     clearDraftInput,
     destroy: destroyConversation,
     stopEverything: stopConversation,
@@ -363,6 +364,20 @@ export function useCharacterRoomSession(
     updateVoiceCapability, refreshVoiceStatus, refreshChatStatus, onChatAuxStorage,
     destroyRoomSetup, destroyConversation,
   })
+
+  // Overlap preparation with typing, never with passive status polling.
+  let lastPrepVoice = '', nextPrepAt = 0
+  function onInputChange() {
+    saveDraftInput()
+    if (!autoVoice.value || busy.value || !inputText.value.trim()
+      || voice.availability.value.engineId !== IRODORI_ENGINE) return
+    const id = currentCharacter.value.voice
+    const now = performance.now()
+    if ((lastPrepVoice === id && now < nextPrepAt) || !voice.readyFor(id)) return
+    lastPrepVoice = id
+    nextPrepAt = now + 60_000
+    void voice.prepare(id, false, true)
+  }
 
   function onAutoVoiceChange() {
     storage.setAutoVoice(autoVoice.value)

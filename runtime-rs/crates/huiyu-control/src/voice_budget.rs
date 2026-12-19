@@ -59,7 +59,7 @@ fn budget(kind: VoiceCoexistKind) -> VoiceCoexistBudget {
             min_launch_commit: GPT_SOVITS_COEXIST_LAUNCH_COMMIT_BYTES,
             min_keep_commit: GPT_SOVITS_COEXIST_KEEP_COMMIT_BYTES,
         },
-        VoiceCoexistKind::VoxCpm2Compact => VoiceCoexistBudget {
+        VoiceCoexistKind::VoxCpm2Compact | VoiceCoexistKind::Irodori => VoiceCoexistBudget {
             min_total_vram: VOXCPM_COMPACT_COEXIST_TOTAL_VRAM_BYTES,
             min_free_vram: VOXCPM_COMPACT_COEXIST_FREE_VRAM_BYTES,
             min_total_phys: VOXCPM_COMPACT_COEXIST_TOTAL_PHYS_BYTES,

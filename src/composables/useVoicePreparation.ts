@@ -1,5 +1,5 @@
 import type { IrodoriRuntimeStatus, TtsEngine } from '../types/api.ts'
-import { IRODORI_ENGINE, irodoriRuntimeReady, irodoriSynthesisIssue, isTtsEngine, readIrodoriRuntime } from '../application/voice/enginePolicy.ts'
+import { IRODORI_ENGINE, irodoriSynthesisIssue, isTtsEngine, readIrodoriRuntime } from '../application/voice/enginePolicy.ts'
 import { ref } from 'vue'
 import { voiceApi } from '../api/voiceApi.ts'
 import { ApiClientError } from '../api/client.ts'
@@ -150,7 +150,6 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     }
     const delivery = confirmedDelivery(voice)
     if (!delivery) return Promise.resolve(false)
-    if (background && delivery.engineId === IRODORI_ENGINE && !irodoriRuntimeReady(availability.value.irodori)) return Promise.resolve(false)
     const key = preparationKey(voice, delivery)
     if (preparing && prepareKey === key) return preparing
     if (!background && !preparing && availability.value.activeVoice === voice) { prepareKey = key; return Promise.resolve(true) }

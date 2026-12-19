@@ -24,15 +24,19 @@ impl Speech {
     pub(super) fn irodori_status(&self, settings: &Settings) -> Value {
         let irodori = self.irodori.status();
         let ready = irodori["phase"] == "ready";
+        let gpu_ready = ready
+            && irodori["device"]
+                .as_str()
+                .is_some_and(|d| !d.is_empty() && !d.eq_ignore_ascii_case("cpu"));
         let voices: serde_json::Map<String, Value> = settings.voice_ids().into_iter().map(|id| {
             let available = settings.irodori_profiles.get(&id).is_some_and(|profile| profile.irodori_reference_present(&settings.voxcpm_ai_root));
             (id, Value::Bool(available))
         }).collect();
-        // CPU synthesis can be slower than playback. Default to fully
-        // validated WAV; direct PCM remains available to explicit clients.
+        // CPU synthesis can be slower than playback, so default to fully validated WAV
+        // on CPU and enable incremental PCM streaming once the Vulkan GPU worker is ready.
         json!({"online":ready,"available":irodori["runnerPresent"] == true && irodori["modelPresent"] == true,
             "engine":settings.engine.label(),"engineId":settings.engine.id(),
-            "needsTranslation":true,"streamingPcm":false,"irodori":irodori,
+            "needsTranslation":true,"streamingPcm":gpu_ready,"irodori":irodori,
             "voices":voices,"voiceLabels":settings.voice_labels(),"voiceCatalogMap":settings.voice_catalog_map(),
             "activeVoice":if ready { self.active_voice(settings) } else { String::new() },"queue":self.queue.status()})
     }

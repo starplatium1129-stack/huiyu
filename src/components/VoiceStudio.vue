@@ -49,7 +49,7 @@
         <details class="voice-script-details" :open="voiceLang === 'ja'">
           <StudioDisclosureSummary>日文配音稿</StudioDisclosureSummary>
           <div data-disclosure-content class="voice-script-body">
-            <textarea class="textarea voice-text" v-model="voiceScript" aria-label="日文配音稿" rows="3" placeholder="日文配音稿…" @focus="revealVoiceField"></textarea>
+            <textarea class="textarea voice-text" v-model="voiceScript" aria-label="日文配音稿" rows="3" placeholder="日文配音稿…" @focus="focusVoiceScript"></textarea>
           </div>
         </details>
         <div class="voice-actions">
@@ -255,6 +255,25 @@ const voiceAvailability = computed(() => {
   if (!voiceConfigured.value) return '当前角色声线尚未配置，请到「语音配置」导入声线。'
   return data.online ? `${data.engine || '语音服务'} 已连接；可翻译或生成角色声线。` : '角色声线将在使用时加载。'
 })
+
+let preparingScript = false
+async function focusVoiceScript(event: FocusEvent) {
+  revealVoiceField(event)
+  const status = voiceService.value
+  if (!viewActive || preparingScript || voiceBusy.value || status?.engineId !== IRODORI_ENGINE
+    || irodoriBlock.value || !status.voiceRevision) return
+  const signal = lifecycle.signal
+  preparingScript = true
+  try {
+    const result = await voiceApi.prepare({
+      voice: voiceChar.value, translation: false, background: true,
+      expectedEngineId: status.engineId, expectedVoiceRevision: status.voiceRevision,
+    }, { signal })
+    if (!signal.aborted && !voiceBusy.value && result.prepared !== false) await refreshVoiceStatus()
+  } catch (error) {
+    if (!signal.aborted && !voiceBusy.value) voiceStatus.value = errorMessage(error, '声线预加载未完成，生成时将重新核对。')
+  } finally { preparingScript = false }
+}
 
 async function refreshVoiceStatus() {
   if (!viewActive) return

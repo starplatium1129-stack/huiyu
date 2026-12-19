@@ -3,6 +3,7 @@ import { reactive, shallowReactive } from 'vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '../../platform/runtimeUrl.ts'
 import { isAbortError } from '../../utils/stream.ts'
 import type { VoicePcmStream } from '../voicePcmStream.ts'
+import type { IrodoriTiming } from './irodoriPauses.ts'
 import { playSystemSpeech, playVoiceAudio, removeAudioSource, type AudioWithSource, type AudioEndReason } from '../voiceSpeechSynthesis.ts'
 import { voiceErrorMessage, type VoiceDelivery } from '../useVoicePreparation.ts'
 
@@ -70,6 +71,7 @@ export interface VoiceMessageSource {
 interface ReplayClip {
   url: string
   emotion: string
+  timing?: IrodoriTiming
   source?: { voice: string; delivery: VoiceDelivery; message?: VoiceMessageSource }
   speechText?: string
   speechVoice?: string
@@ -183,13 +185,24 @@ export function createVoicePlaybackEngine(options: {
   }
 
   let lastSpokenMid = ''
+  let previous: { mid: string; ended: number; timing: IrodoriTiming } | undefined
+
+  function rememberEnd(mid: string, timing?: IrodoriTiming) {
+    previous = timing ? { mid, ended: performance.now(), timing } : undefined
+  }
+
+  function speechDeadline(mid: string, timing?: IrodoriTiming) {
+    if (!timing || !previous || previous.mid !== mid) return 0
+    const target = timing.paragraph ? 820 : previous.timing.afterMs
+    return previous.ended + target - previous.timing.trailingMs
+  }
 
   function prefetch() {
     if (!current || !queue.length) return
     const lookahead = current.source?.delivery.engineId === 'openai-tts' ? 2 : 1
     for (const next of queue.slice(0, lookahead)) {
       if (!next || next.speechText) continue
-      if (next.stream) { observeStream(next); continue }
+      if (next.stream && (!next.timing || (audioContext && analyser))) { observeStream(next); continue }
       if (!next.audio) { next.audio = createAudio(next.url); next.audio.load() }
     }
   }
@@ -262,6 +275,7 @@ export function createVoicePlaybackEngine(options: {
       // Only a complete WAV may replace it, and storing a URL starts no request.
       url: item.url,
       source: item.source,
+      timing: item.timing,
       emotion: item.emotion || 'neutral',
       ...(item.speechText ? { speechText: item.speechText, speechVoice: item.speechVoice, speechLanguage: item.speechLanguage } : {}),
     })
@@ -338,7 +352,7 @@ export function createVoicePlaybackEngine(options: {
         if (sess !== getSession() || currentPcm !== stream) return
         streamStarted = true
         onExpression(item.emotion); onSpeaking(true, item.mid, stream.speculativeHit); onStatus('播放中…'); startLipSync()
-      }).catch(async e => {
+      }, speechDeadline(item.mid, item.timing)).catch(async e => {
         if (sess !== getSession() || currentPcm !== stream || isAbortError(e)) return
         // Graceful degradation: if PCM streaming fails before any audio has played,
         // fall back transparently to whole-clip WAV playback once.
@@ -355,6 +369,7 @@ export function createVoicePlaybackEngine(options: {
         .finally(() => {
           if (sess !== getSession() || currentPcm !== stream) return
           currentPcm = null; current = null; cancelPlayback = null
+          if (streamStarted && !streamFailed) rememberEnd(item.mid, item.timing)
           if (!degradedToFull) settleReplayTail(!streamFailed, item)
           if (!queue.length && !degradedToFull) {
             lastSpokenMid = ''
@@ -365,6 +380,22 @@ export function createVoicePlaybackEngine(options: {
       prefetch(); return
     }
     item.stream?.cancel()
+    const wait = speechDeadline(item.mid, item.timing) - performance.now() - (item.timing?.leadingMs ?? 0)
+    if (wait > 0) {
+      const timer = setTimeout(() => {
+        if (sess === getSession() && current === item) playWhole(item, sess)
+      }, wait)
+      cancelPlayback = () => {
+        clearTimeout(timer)
+        item.audio?.removeAttribute('src')
+        item.audio?.load()
+      }
+      return
+    }
+    playWhole(item, sess)
+  }
+
+  function playWhole(item: QueuedClip, sess: number) {
     const audio = item.audio || createAudio(item.url)
     currentAudio = audio; attachAnalyser(audio)
     onStatus('语音合成中…'); notifyActivity()
@@ -392,6 +423,7 @@ export function createVoicePlaybackEngine(options: {
         onStatus('语音加载失败，重试…')
         queue.unshift({ ...item, audio: undefined, retryLeft: (item.retryLeft ?? 1) - 1 })
       } else {
+        if (reason === 'ended') rememberEnd(item.mid, item.timing)
         settleReplayTail(reason === 'ended', item)
         const message = playbackError(reason)
         if (message) onError(message)
@@ -469,6 +501,15 @@ export function createVoicePlaybackEngine(options: {
         if (reason !== 'ended') { succeeded = false; if (reason === 'play-error') onError('系统朗读失败。'); break }
         continue
       }
+      const wait = speechDeadline(mid, clip.timing) - performance.now() - (clip.timing?.leadingMs ?? 0)
+      if (wait > 0) {
+        await new Promise<void>(resolve => {
+          const timer = setTimeout(resolve, wait)
+          cancelReplay = () => { clearTimeout(timer); resolve() }
+        })
+        if (!ownsReplay()) return false
+        cancelReplay = null
+      }
       const audio = new Audio() as AudioWithSource
       audio.crossOrigin = runtimeResourceCors() ?? null
       audio.src = resolveRuntimeUrl(clip.url)
@@ -493,6 +534,7 @@ export function createVoicePlaybackEngine(options: {
       }
       if (replayAudio === audio) { replayAudio = null; cancelReplay = null }
       if (reason !== 'ended') { succeeded = false; const message = playbackError(reason); if (message) onError(message); break }
+      rememberEnd(mid, clip.timing)
     }
     if (!ownsReplay()) return false
     replayClips = null; replayAudio = null; onSpeaking(false, mid); onExpression('neutral')
@@ -522,6 +564,7 @@ export function createVoicePlaybackEngine(options: {
 
   function interruptPlayback() {
     lastSpokenMid = ''
+    previous = undefined
     replayClips = null; settleReplayTail(false)
     cancelPlayback?.(); cancelPlayback = null
     cancelReplay?.(); cancelReplay = null

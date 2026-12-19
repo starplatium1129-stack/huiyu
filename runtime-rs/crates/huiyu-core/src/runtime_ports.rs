@@ -18,6 +18,8 @@ pub enum VoiceCoexistKind {
     GptSoVits,
     /// Native quantized VoxCPM2 (Q4_A32 + I8_ROW, <= 2.5 GiB VRAM; coexists on 16 GB cards).
     VoxCpm2Compact,
+    /// Irodori Q8 Vulkan uses the same conservative compact voice budget.
+    Irodori,
     /// Unquantized BF16 / Python VoxCPM2 (~4.8-5.1 GiB VRAM; requires 24 GB+ cards).
     VoxCpm2,
 }

@@ -144,7 +144,12 @@ defineExpose({ locked })
         <strong>Irodori-TTS · 日语试用</strong>
         <p>本机原生运行，不需要 Python。{{ IRODORI_JAPANESE_ONLY }} 需要中文发声时，请手动切回原引擎。</p>
       </div>
-      <span class="irodori-status" role="status">{{ probing ? '正在检查本机执行器' : setup ? phaseLabels[setup.phase] : '运行状态尚未核对' }}</span>
+      <span class="irodori-status" role="status">
+        {{ probing ? '正在检查本机执行器' : setup ? phaseLabels[setup.phase] : '运行状态尚未核对' }}
+        <template v-if="!probing && positiveRuntime && setup?.device">
+          · {{ setup.device.toLowerCase() === 'cpu' ? 'CPU' : 'GPU · ' + setup.device }}
+        </template>
+      </span>
     </div>
 
     <div class="irodori-actions">

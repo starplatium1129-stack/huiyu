@@ -286,6 +286,7 @@ export class SentenceBuffer {
   buffer = ''
   short = ''
   emitted = 0
+  private paragraph = false
   private readonly blocks = new SpeechBlockFilter()
 
   constructor(options: { minimumLength?: number; maximumLength?: number; immediateFirst?: boolean; firstThreshold?: number } = {}) {
@@ -298,14 +299,22 @@ export class SentenceBuffer {
     this.firstThreshold = options.firstThreshold ?? options.minimumLength ?? 4
   }
 
-  reset() { this.buffer = ''; this.short = ''; this.emitted = 0; this.blocks.reset() }
+  reset() { this.buffer = ''; this.short = ''; this.emitted = 0; this.paragraph = false; this.blocks.reset() }
 
-  push(fragment: string, flush = false): string[] {
+  push(fragment: string, flush = false, japanesePauses = false): string[] {
     this.buffer += this.blocks.push(String(fragment || ''), flush)
     const maximumLength = Math.max(1, Math.trunc(this.maximumLength) || 1)
     const output: string[] = []
-    const emit = (text: string) => { output.push(text.trim()); this.emitted++ }
+    const emit = (text: string) => {
+      if (japanesePauses && !/[\p{L}\p{N}]/u.test(text)) return
+      output.push((this.paragraph ? '\n' : '') + text.trim())
+      this.paragraph = false
+      this.emitted++
+    }
     const accept = (part: string) => {
+      // Repeated punctuation can arrive in a later token, after we already
+      // dispatched the sentence. Do not attach it to the next utterance.
+      if (japanesePauses && this.emitted && !this.short && /^[。！？!?…]+$/u.test(part.trim())) return
       if (!part.trim()) {
         if (this.short && part) this.short = this.short.trimEnd() + ' '
         return
@@ -317,7 +326,7 @@ export class SentenceBuffer {
       const length = text.trim().length
       const first = this.emitted === 0
       const allowShort = first && (this.immediateFirst || length >= this.firstThreshold)
-      if (!allowShort && length < this.minimumLength) this.short = text
+      if (!allowShort && length < (japanesePauses ? this.firstThreshold : this.minimumLength)) this.short = text
       else { emit(text); this.short = '' }
     }
 
@@ -335,6 +344,11 @@ export class SentenceBuffer {
         if ((ch === '）' || ch === ')') && parenDepth > 0) { parenDepth--; continue }
         if (parenDepth > 0) continue
         if (/[。！？!?；;\n]/.test(ch)) { hard = i + 1; break }
+        if (japanesePauses && (ch === '…' || (ch === '.' && i >= start + 2 && this.buffer.slice(i - 2, i) === '..')
+          || (i - start >= 6 && /[、，,]/.test(ch) && !/[0-9０-９]/.test(this.buffer[i - 1])))) {
+          hard = i + 1
+          break
+        }
         if (i - start + 1 >= maximumLength * 0.75 && /[，、,\s]/.test(ch)) soft = i + 1
       }
       if (!hard && limit - start < maximumLength) break
@@ -349,7 +363,12 @@ export class SentenceBuffer {
           if (next >= 0xdc00 && next <= 0xdfff) end++
         }
       }
-      accept(this.buffer.slice(start, end)); start = end
+      accept(this.buffer.slice(start, end))
+      if (japanesePauses && this.buffer[end - 1] === '\n') {
+        if (this.short) { emit(this.short); this.short = '' }
+        this.paragraph = true
+      }
+      start = end
     }
     this.buffer = this.buffer.slice(start)
     if (flush) {
