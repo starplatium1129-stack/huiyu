@@ -3,8 +3,9 @@ const SETTINGS: &str = "/api/inference/settings";
 const OP: &str = "/api/local-setup/operation";
 const PIXAI: &str = "/api/interrogate/setup/plan";
 const VOICE_PLAN: &str = "/api/voice/setup/plan";
-const VOICE_ENGINES: &[&str] = &["off", "system", "openai-tts", "voxcpm2", "gpt-sovits-native", "gpt-sovits"];
-const LOCAL_VOICE_ENGINES: &[&str] = &["gpt-sovits-native", "voxcpm2", "gpt-sovits"];
+const IRODORI_PLAN: &str = "/api/voice/setup/irodori/plan";
+const VOICE_ENGINES: &[&str] = &["off", "system", "openai-tts", "irodori-tts", "voxcpm2", "gpt-sovits-native", "gpt-sovits"];
+const LOCAL_VOICE_ENGINES: &[&str] = &["irodori-tts", "gpt-sovits-native", "voxcpm2", "gpt-sovits"];
 async fn probe(port: u64) -> Option<(Http, Value)> {
     let h = Http { mode: "setup", endpoint: format!("http://127.0.0.1:{port}") };
     let v = tokio::time::timeout(Duration::from_millis(900), Client(&h).get("/api/health")).await.ok()?.ok()?;
@@ -161,7 +162,12 @@ async fn wait_operation(c: &Client<'_>, id: &str, timeout: u64, interval: u64, o
 pub async fn voice_local_status(v: &Value) -> Result<Value> {
     let (h, _) = discover(v).await?;
     let c = Client(&h);
-    let (tts, cfg, plan) = tokio::join!(c.get("/api/tts-status?fresh=1"), c.get("/api/control/config"), c.get(VOICE_PLAN));
+    let (tts, cfg, plan, irodori_plan) = tokio::join!(
+        c.get("/api/tts-status?fresh=1"),
+        c.get("/api/control/config"),
+        c.get(VOICE_PLAN),
+        c.get(IRODORI_PLAN),
+    );
     let tts = tts?;
     let cfg = cfg.unwrap_or_default();
     let mut out = tts;
@@ -173,16 +179,26 @@ pub async fn voice_local_status(v: &Value) -> Result<Value> {
     out["configuredEngine"] = cfg["ttsEngine"].clone();
     out["running"] = running.into();
     out["coldStartReady"] = (available && !running).into();
+    let mut summary = serde_json::Map::new();
     if let Ok(p) = plan
         && let Some(engines) = p["engines"].as_object()
     {
-        let mut summary = serde_json::Map::new();
         for (k, info) in engines {
             summary.insert(
                 k.clone(),
                 json!({"label":info["label"],"ready":info["ready"],"supported":info["supported"],"missingSteps":info["missingSteps"]}),
             );
         }
+    }
+    if let Ok(ip) = irodori_plan {
+        let ready = ip["installed"] == true
+            || (ip["downloadBytes"].as_u64() == Some(0) && ip["supported"] == true);
+        summary.insert(
+            "irodori-tts".into(),
+            json!({"label":"Irodori-TTS（本机）","ready":ready,"supported":ip["supported"],"downloadBytes":ip["downloadBytes"]}),
+        );
+    }
+    if !summary.is_empty() {
         out["localEngines"] = Value::Object(summary);
     }
     Ok(out)
@@ -239,6 +255,9 @@ async fn voice_control(h: &Http, a: &str, v: &Value, timeout: u64, interval: u64
         if !LOCAL_VOICE_ENGINES.contains(&req_engine) {
             return Err(format!("voice start 的 engine 须为 {}", LOCAL_VOICE_ENGINES.join(" / ")).into());
         }
+        if req_engine == "irodori-tts" {
+            c.post("/api/voice/irodori/probe", Params::new()).await?;
+        }
         let mut body = Params::new();
         body.insert("ttsEngine".into(), req_engine.into());
         c.post("/api/config", body).await?;
@@ -246,7 +265,7 @@ async fn voice_control(h: &Http, a: &str, v: &Value, timeout: u64, interval: u64
     let cfg = c.get("/api/control/config").await?;
     let active_engine = text(&cfg["ttsEngine"]).to_owned();
     if !LOCAL_VOICE_ENGINES.contains(&active_engine.as_str()) {
-        let ready: Vec<String> = c
+        let mut ready: Vec<String> = c
             .get(VOICE_PLAN)
             .await
             .ok()
@@ -258,9 +277,14 @@ async fn voice_control(h: &Http, a: &str, v: &Value, timeout: u64, interval: u64
                     .collect()
             })
             .unwrap_or_default();
+        if let Ok(ip) = c.get(IRODORI_PLAN).await
+            && (ip["installed"] == true || (ip["downloadBytes"].as_u64() == Some(0) && ip["supported"] == true))
+        {
+            ready.insert(0, "irodori-tts".into());
+        }
         let mut f = Failure::new(
             if active_engine == "off" { "VOICE_DISABLED" } else { "VOICE_CLIENT_SIDE" },
-            format!("当前桌面端语音引擎为 {active_engine}，请指定 --engine gpt-sovits-native 或 --engine voxcpm2 切换并启动"),
+            format!("当前桌面端语音引擎为 {active_engine}，请指定 --engine irodori-tts、gpt-sovits-native 或 voxcpm2 切换并启动"),
         );
         f.fields.insert("configuredEngine".into(), active_engine.into());
         f.fields.insert("readyEngines".into(), json!(ready));
@@ -307,11 +331,46 @@ async fn voice_control(h: &Http, a: &str, v: &Value, timeout: u64, interval: u64
 
 async fn voice_setup(h: &Http, a: &str, v: &Value, timeout: u64, interval: u64) -> Result<Value> {
     let c = Client(h);
-    let plan = c.get(VOICE_PLAN).await?;
     let engine = text(&v["engine"]).trim();
-    if !engine.is_empty() && !matches!(engine, "gpt-sovits-native" | "voxcpm2") {
-        return Err("setup voice 的 engine 须为 gpt-sovits-native 或 voxcpm2".into());
+    if !engine.is_empty() && !matches!(engine, "irodori-tts" | "gpt-sovits-native" | "voxcpm2") {
+        return Err("setup voice 的 engine 须为 irodori-tts、gpt-sovits-native 或 voxcpm2".into());
     }
+    if engine == "irodori-tts" {
+        let plan = c.get(IRODORI_PLAN).await?;
+        let mut out = json!({
+            "ok": true,
+            "action": a,
+            "endpoint": h.endpoint,
+            "workspacePath": plan["workspacePath"],
+            "planId": plan["planId"],
+            "freeBytes": plan["freeBytes"],
+            "engine": "irodori-tts",
+            "spec": plan,
+        });
+        if a == "voice_plan" || v["yes"] != true {
+            out["dryRun"] = true.into();
+            return Ok(out);
+        }
+        let mut body = Params::new();
+        body.insert("workspacePath".into(), out["workspacePath"].clone());
+        body.insert("planId".into(), out["planId"].clone());
+        body.insert("reviewed".into(), true.into());
+        let started = c.post("/api/voice/setup/irodori/prepare", body).await?;
+        if v["wait"] != true {
+            out.as_object_mut().unwrap().extend(started.as_object().ok_or("缺少语音准备回执")?.clone());
+            return Ok(out);
+        }
+        let op_id = started["operation"]["id"].as_str().or_else(|| started["operationId"].as_str()).ok_or("缺少 operationId")?;
+        wait_operation(&c, op_id, timeout, interval, &mut out).await?;
+        out["started"] = started;
+        return Ok(out);
+    }
+    let (plan, irodori_plan) = if engine.is_empty() {
+        let (p, ip) = tokio::join!(c.get(VOICE_PLAN), c.get(IRODORI_PLAN));
+        (p?, ip.ok())
+    } else {
+        (c.get(VOICE_PLAN).await?, None)
+    };
     let mut out = json!({
         "ok": true,
         "action": a,
@@ -321,7 +380,11 @@ async fn voice_setup(h: &Http, a: &str, v: &Value, timeout: u64, interval: u64) 
         "freeBytes": plan["freeBytes"],
     });
     if engine.is_empty() {
-        out["engines"] = plan["engines"].clone();
+        let mut engines = plan["engines"].as_object().cloned().unwrap_or_default();
+        if let Some(ip) = irodori_plan {
+            engines.insert("irodori-tts".into(), ip);
+        }
+        out["engines"] = Value::Object(engines);
     } else {
         out["engine"] = engine.into();
         out["spec"] = plan["engines"][engine].clone();
@@ -331,7 +394,7 @@ async fn voice_setup(h: &Http, a: &str, v: &Value, timeout: u64, interval: u64) 
         return Ok(out);
     }
     if engine.is_empty() {
-        return Err("执行语音一键准备需要指定 --engine gpt-sovits-native 或 --engine voxcpm2".into());
+        return Err("执行语音一键准备需要指定 --engine irodori-tts、gpt-sovits-native 或 voxcpm2".into());
     }
     let mut body = Params::new();
     body.insert("workspacePath".into(), plan["workspacePath"].clone());

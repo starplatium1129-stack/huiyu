@@ -65,10 +65,16 @@ impl Failure {
                 Some("请确认主力机图像反推模型已就绪，可运行 interrogate status 或 health 检查。")
             }
             "VOICE_DISABLED" => {
-                Some("当前语音引擎已关闭；本机可运行 voice start --engine gpt-sovits-native 或 voice engine gpt-sovits-native 启用。")
+                Some("当前语音引擎已关闭；本机可运行 voice start --engine irodori-tts（或 gpt-sovits-native）启用。")
             }
             "VOICE_CLIENT_SIDE" => {
-                Some("当前为系统朗读模式；本机可运行 voice start --engine gpt-sovits-native 切换为本机神经网络语音。")
+                Some("当前为系统朗读模式；本机可运行 voice start --engine irodori-tts（或 gpt-sovits-native）切换为本机神经网络语音。")
+            }
+            "IRODORI_NOT_READY" => {
+                Some("本机 Irodori-TTS 尚未通过验收探测；可运行 voice start --engine irodori-tts 自动探测并切换。")
+            }
+            "IRODORI_UNAVAILABLE" | "IRODORI_REFERENCE_INVALID" => {
+                Some("Irodori-TTS 缺少运行组件或角色日语参考 WAV；可运行 setup voice --engine irodori-tts 预览并准备组件，并在桌面端「语音配置」启用角色声线。")
             }
             "TTS_UNAVAILABLE" | "VOICE_UNCONFIGURED" => {
                 Some("语音引擎尚未启动或缺少声线组件；本机可运行 voice start 拉起引擎，或运行 setup voice 预览并一键准备组件。")

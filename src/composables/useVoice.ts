@@ -28,6 +28,7 @@ interface VoiceTurn {
   delivery: VoiceDelivery | null
   bufferedLanguage?: 'zh' | 'ja'
   irodoriSpeech?: 'ignored-chinese' | 'received-japanese' | 'reported'
+  needsIrodoriClip?: boolean
   /** Explicit mood from [mood=...] protocol tag or companion performance cue. */
   explicitEmotion: string
   /** Heuristic emotion inferred from the companion Chinese stream for Japanese voice fallback. */
@@ -86,8 +87,7 @@ export function useVoice(options: {
   // GPT-SoVITS is much more stable with a little sentence context. Holding a
   // short interjection for the following sentence avoids clipped, repeated
   // "诶…那个…" style fragments.
-  // 单次合成最多 56 个 UTF-16 单元；接近上限时优先在逗号或空格处分段，
-  // 使整段到达和逐字流入时的台词边界一致。
+  // 首句及其他引擎保留 56 个 UTF-16 单元上限。Irodori 后文按段合成。
   // 首句在句末累计 4 字即可放行，让短自然开场尽快开播。
   const sentenceBuffer = new SentenceBuffer({ minimumLength: 12, maximumLength: 56, firstThreshold: 4 })
   let session = 0, controller: AbortController | null = null
@@ -103,6 +103,13 @@ export function useVoice(options: {
     refreshAvailability,
     canRequest: (voice, delivery, retain = false) => matchesDelivery(voice, delivery, retain),
     hasPending: () => pending > 0,
+    onNeedIrodoriClip: () => {
+      if (!turn || turn.bufferedLanguage !== 'ja' || pending) return
+      const delivery = deliveryFor(turn)
+      if (delivery?.engineId !== IRODORI_ENGINE) return
+      turn.needsIrodoriClip = true
+      collectIrodori(turn, delivery, '')
+    },
     isDestroyed: () => destroyed,
     stopForReplay: () => stop({ preserveMessageAudio: true, silent: true }),
     notifyActivity,
@@ -252,6 +259,12 @@ export function useVoice(options: {
       }
       return
     }
+    // Commit the preceding lines under their original direction before the
+    // next explicit mood takes effect. Keep the streaming markup filter alive.
+    if (turn.bufferedLanguage === 'ja' && next !== turn.explicitEmotion) {
+      const delivery = deliveryFor(turn)
+      if (delivery?.engineId === IRODORI_ENGINE) collectIrodori(turn, delivery, '', true)
+    }
     turn.explicitEmotion = next
     turn.referenceEmotion = next
     _lastEmotion = next
@@ -276,8 +289,17 @@ export function useVoice(options: {
     // tail can be all kanji; kana detection cannot recover its original route.
     if (activeTurn.bufferedLanguage && activeTurn.bufferedLanguage !== language) finishTurn()
     activeTurn.bufferedLanguage = language
-    sentenceBuffer.push(text, false, delivery.engineId === IRODORI_ENGINE)
+    if (delivery.engineId === IRODORI_ENGINE) return collectIrodori(activeTurn, delivery, text)
+    sentenceBuffer.push(text)
       .forEach(s => enqueue(s, activeTurn, delivery, language === 'ja'))
+  }
+
+  function collectIrodori(meta: VoiceTurn, delivery: VoiceDelivery, text: string, emotionChange = false) {
+    const mode = emotionChange ? 'emotion' : meta.needsIrodoriClip ? 'prefetch' : 'collect'
+    for (const line of sentenceBuffer.push(text, false, mode)) {
+      meta.needsIrodoriClip = false
+      enqueue(line, meta, delivery, true)
+    }
   }
 
   function finishTurn() {
@@ -288,7 +310,7 @@ export function useVoice(options: {
       activeTurn.irodoriSpeech = 'reported'
       onError('本次没有日文配音稿，未朗读；中文回复已保留。')
     }
-    sentenceBuffer.push('', true, delivery.engineId === IRODORI_ENGINE)
+    sentenceBuffer.push('', true, delivery.engineId === IRODORI_ENGINE ? 'collect' : undefined)
       .forEach(s => enqueue(s, activeTurn, delivery, activeTurn.bufferedLanguage === 'ja'))
     activeTurn.bufferedLanguage = undefined
   }

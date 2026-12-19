@@ -30,7 +30,7 @@ use tokio::{
 
 // Leaves room in both 2 MiB relay envelopes for Base64 and JSON metadata.
 const MAX_AUDIO: usize = 1_400_000;
-const LOCAL_ENGINES: [Engine; 2] = [Engine::GptSoVitsNative, Engine::VoxCpm2];
+const LOCAL_ENGINES: [Engine; 3] = [Engine::IrodoriTts, Engine::GptSoVitsNative, Engine::VoxCpm2];
 static SLOTS: Semaphore = Semaphore::const_new(2);
 
 pub(crate) fn router() -> Router<AppState> {
@@ -48,9 +48,6 @@ fn inactive_status(engine: Engine) -> Value {
 }
 
 async fn engine_status(speech: &Speech, settings: &Settings) -> Value {
-    if settings.engine == Engine::IrodoriTts {
-        return inactive_status(Engine::Off);
-    }
     if matches!(settings.engine, Engine::Off | Engine::System) {
         return inactive_status(settings.engine);
     }
@@ -63,10 +60,14 @@ async fn engine_status(speech: &Speech, settings: &Settings) -> Value {
     let has_voice = voices
         .as_object()
         .is_some_and(|voices| voices.values().any(|v| v.as_bool() == Some(true)));
-    json!({"engineId":settings.engine.id(), "engine":settings.engine.label(), "voices":voices,
+    let mut out = json!({"engineId":settings.engine.id(), "engine":settings.engine.label(), "voices":voices,
         "online":reachable, "running":running, "coldStartReady":cold_ready,
         "activeVoice":observed["activeVoice"].as_str().unwrap_or(""),
-        "available":reachable && has_voice})
+        "available":reachable && has_voice});
+    if let Some(irodori) = observed.get("irodori").filter(|v| !v.is_null()) {
+        out["irodori"] = irodori.clone();
+    }
+    out
 }
 
 async fn status(State(state): State<AppState>) -> Result<Json<Value>> {
@@ -117,9 +118,6 @@ async fn prepare(State(state): State<AppState>, Json(input): Json<PrepareInput>)
     };
     let started = Instant::now();
     let mut settings = service.speech.current_settings();
-    if settings.engine == Engine::IrodoriTts && input.engine.is_none() {
-        return Err(ApiError::new(403, "IRODORI_LOCAL_ONLY", "Irodori 声线仅限本机"));
-    }
     if let Some(id) = input.engine.as_deref() {
         let engine = LOCAL_ENGINES
             .into_iter()
@@ -128,22 +126,24 @@ async fn prepare(State(state): State<AppState>, Json(input): Json<PrepareInput>)
                 ApiError::new(
                     400,
                     "VOICE_INVALID",
-                    "engine 须为 voxcpm2 或 gpt-sovits-native",
+                    "engine 须为 irodori-tts、voxcpm2 或 gpt-sovits-native",
                 )
             })?;
         if settings.engine != Engine::Off {
             settings = settings.for_engine(engine);
         }
     }
+    let profiles = settings.profiles_for_engine();
     let voice = match input.voice.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
         Some(v) => v.to_owned(),
         None => settings
             .voice_ids()
             .into_iter()
             .find(|id| {
-                settings.profiles.get(id).is_some_and(|p| match settings.engine {
+                profiles.get(id).is_some_and(|p| match settings.engine {
                     Engine::VoxCpm2 => p.voxcpm_files_present(),
                     Engine::GptSoVitsNative => p.native_files_present(),
+                    Engine::IrodoriTts => p.irodori_reference_present(&settings.voxcpm_ai_root),
                     _ => p.configured(),
                 })
             })
@@ -226,9 +226,6 @@ async fn synthesize(State(state): State<AppState>, Json(input): Json<Input>) -> 
     };
     let started = Instant::now();
     let mut settings = service.speech.current_settings();
-    if settings.engine == Engine::IrodoriTts && input.engine.is_none() {
-        return Err(ApiError::new(403, "IRODORI_LOCAL_ONLY", "Irodori 声线仅限本机"));
-    }
     if let Some(id) = input.engine.as_deref() {
         let engine = LOCAL_ENGINES
             .into_iter()
@@ -237,7 +234,7 @@ async fn synthesize(State(state): State<AppState>, Json(input): Json<Input>) -> 
                 ApiError::new(
                     400,
                     "VOICE_INVALID",
-                    "engine 须为 voxcpm2 或 gpt-sovits-native",
+                    "engine 须为 irodori-tts、voxcpm2 或 gpt-sovits-native",
                 )
             })?;
         if settings.engine != Engine::Off {

@@ -108,6 +108,7 @@ export function createVoicePlaybackEngine(options: {
   refreshAvailability: () => Promise<unknown>
   canRequest: (voice: string, delivery: VoiceDelivery, retain?: boolean) => boolean
   hasPending: () => boolean
+  onNeedIrodoriClip: () => void
   isDestroyed: () => boolean
   stopForReplay: () => void
   notifyActivity: () => void
@@ -345,6 +346,7 @@ export function createVoicePlaybackEngine(options: {
       const stream = item.stream
       let streamStarted = false
       let degradedToFull = false, streamFailed = false
+      let prepareNext: ReturnType<typeof setTimeout> | undefined
       currentPcm = stream; observeStream(item)
       cancelPlayback = () => stream.cancel()
       onStatus('语音合成中…'); notifyActivity()
@@ -352,6 +354,14 @@ export function createVoicePlaybackEngine(options: {
         if (sess !== getSession() || currentPcm !== stream) return
         streamStarted = true
         onExpression(item.emotion); onSpeaking(true, item.mid, stream.speculativeHit); onStatus('播放中…'); startLipSync()
+        // Collect as much context as possible while this clip is playing.
+        // Only request the next complete sentences if the queue would run dry.
+        if (item.timing) void stream.start().then(() => {
+          if (currentPcm !== stream || sess !== getSession() || queue.length) return
+          prepareNext = setTimeout(() => {
+            if (currentPcm === stream && sess === getSession() && !queue.length) options.onNeedIrodoriClip()
+          }, Math.max(0, stream.remainingMs - 500))
+        }, () => { /* stream.play reports failures */ })
       }, speechDeadline(item.mid, item.timing)).catch(async e => {
         if (sess !== getSession() || currentPcm !== stream || isAbortError(e)) return
         // Graceful degradation: if PCM streaming fails before any audio has played,
@@ -367,6 +377,7 @@ export function createVoicePlaybackEngine(options: {
         onError('一句配音失败：' + voiceErrorMessage(e))
       })
         .finally(() => {
+          clearTimeout(prepareNext)
           if (sess !== getSession() || currentPcm !== stream) return
           currentPcm = null; current = null; cancelPlayback = null
           if (streamStarted && !streamFailed) rememberEnd(item.mid, item.timing)

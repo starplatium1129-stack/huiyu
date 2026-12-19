@@ -349,7 +349,7 @@ impl VoiceService {
             .consistency
             .filter(|value| *value == "adaptive")
             .unwrap_or("locked");
-        let deadline = Deadline::now() + Duration::from_secs(120);
+        let deadline = Deadline::now() + self.speech.timeout_for(settings.engine, 120);
         let work = async {
             let started = Deadline::now();
             let (spoken, language, source) = if settings.needs_translation() {

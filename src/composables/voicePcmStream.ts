@@ -95,6 +95,7 @@ export class VoicePcmStream {
   }
 
   get playing() { return this.sources.size > 0 }
+  get remainingMs() { return this.context ? Math.max(0, (this.nextTime - this.context.currentTime) * 1000) : 0 }
   get speculativeHit() { return this.speculativeStatus }
 
   start(): Promise<Blob> {

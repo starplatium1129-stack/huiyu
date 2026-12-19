@@ -20,7 +20,7 @@
           ]
         },
         "id": { "type": "string", "description": "setup_resource 的受管资源 ID，或 setup_operation 的操作 ID。" },
-        "engine": { "type": "string", "enum": ["gpt-sovits-native", "voxcpm2", "gpt-sovits"], "description": "setup_voice_plan/prepare/start 的语音引擎 ID。" },
+        "engine": { "type": "string", "enum": ["irodori-tts", "gpt-sovits-native", "voxcpm2", "gpt-sovits"], "description": "setup_voice_plan/prepare/start 的语音引擎 ID。" },
         "voice": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$", "description": "setup_voice_start 可选预热的声线 ID（如 nene、natsume）。" },
         "service": { "type": "string", "enum": ["voice", "comfy", "ollama", "llama"], "description": "setup_service 目标服务。" },
         "serviceAction": { "type": "string", "enum": ["start", "stop", "unload"], "description": "setup_service 操作：voice/comfy 支持 start/stop，ollama 支持 unload，llama 支持 stop。" },
@@ -198,7 +198,7 @@
         "batch": { "type": "boolean", "description": "目标是否为分镜批次。" },
         "byRequest": { "type": "boolean", "description": "按 requestKey 查询。" },
         "text": { "type": "string", "description": "voice_say 日语台词（1-500字）。" },
-        "engine": { "type": "string", "enum": ["voxcpm2", "gpt-sovits-native"], "description": "voice_say 本次使用的本机引擎。省略时跟随桌面设置。" },
+        "engine": { "type": "string", "enum": ["irodori-tts", "voxcpm2", "gpt-sovits-native"], "description": "voice_say 本次使用的本机引擎。省略时跟随桌面设置。" },
         "voice": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$", "description": "voice_status 中所选引擎可用的声线 ID，默认 nene。" },
         "emotion": { "type": "string", "enum": ["neutral", "gentle", "happy", "shy", "serious", "sad"] },
         "referenceEmotion": { "type": "string", "enum": ["neutral", "gentle", "happy", "shy", "serious", "sad"] },

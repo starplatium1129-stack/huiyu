@@ -301,12 +301,12 @@ export class SentenceBuffer {
 
   reset() { this.buffer = ''; this.short = ''; this.emitted = 0; this.paragraph = false; this.blocks.reset() }
 
-  push(fragment: string, flush = false, japanesePauses = false): string[] {
+  push(fragment: string, flush = false, irodori?: 'collect' | 'prefetch' | 'emotion'): string[] {
     this.buffer += this.blocks.push(String(fragment || ''), flush)
     const maximumLength = Math.max(1, Math.trunc(this.maximumLength) || 1)
     const output: string[] = []
     const emit = (text: string) => {
-      if (japanesePauses && !/[\p{L}\p{N}]/u.test(text)) return
+      if (irodori && !/[\p{L}\p{N}]/u.test(text)) return
       output.push((this.paragraph ? '\n' : '') + text.trim())
       this.paragraph = false
       this.emitted++
@@ -314,7 +314,7 @@ export class SentenceBuffer {
     const accept = (part: string) => {
       // Repeated punctuation can arrive in a later token, after we already
       // dispatched the sentence. Do not attach it to the next utterance.
-      if (japanesePauses && this.emitted && !this.short && /^[。！？!?…]+$/u.test(part.trim())) return
+      if (irodori && this.emitted && !this.short && /^[。！？!?…]+$/u.test(part.trim())) return
       if (!part.trim()) {
         if (this.short && part) this.short = this.short.trimEnd() + ' '
         return
@@ -326,7 +326,7 @@ export class SentenceBuffer {
       const length = text.trim().length
       const first = this.emitted === 0
       const allowShort = first && (this.immediateFirst || length >= this.firstThreshold)
-      if (!allowShort && length < (japanesePauses ? this.firstThreshold : this.minimumLength)) this.short = text
+      if (!allowShort && length < (irodori ? this.firstThreshold : this.minimumLength)) this.short = text
       else { emit(text); this.short = '' }
     }
 
@@ -334,8 +334,12 @@ export class SentenceBuffer {
     while (start < this.buffer.length) {
       // Decide from the same prefix whether the gateway sent a full answer or
       // token-sized deltas. Prefer a nearby comma/space over cutting mid-word.
-      const limit = Math.min(start + maximumLength, this.buffer.length)
-      let hard = 0, soft = 0
+      // Keep the opening sentence aligned with speculative TTS. Once it is
+      // playing, let Irodori read a paragraph with its original punctuation.
+      const collect = irodori && this.emitted > 0
+      const cap = collect ? 96 : maximumLength
+      const limit = Math.min(start + cap, this.buffer.length)
+      let hard = 0, soft = 0, sentenceEnd = 0
       // Do not split mid-direction when an action parenthesis contains internal punctuation.
       let parenDepth = 0
       for (let i = start; i < limit; i++) {
@@ -343,16 +347,17 @@ export class SentenceBuffer {
         if (ch === '（' || ch === '(') { parenDepth++; continue }
         if ((ch === '）' || ch === ')') && parenDepth > 0) { parenDepth--; continue }
         if (parenDepth > 0) continue
-        if (/[。！？!?；;\n]/.test(ch)) { hard = i + 1; break }
-        if (japanesePauses && (ch === '…' || (ch === '.' && i >= start + 2 && this.buffer.slice(i - 2, i) === '..')
-          || (i - start >= 6 && /[、，,]/.test(ch) && !/[0-9０-９]/.test(this.buffer[i - 1])))) {
-          hard = i + 1
-          break
+        if (/[。！？!?；;\n]/.test(ch)) {
+          if (!collect || ch === '\n') { hard = i + 1; break }
+          sentenceEnd = i + 1
         }
-        if (i - start + 1 >= maximumLength * 0.75 && /[，、,\s]/.test(ch)) soft = i + 1
+        if (i - start + 1 >= cap * 0.75 && /[，、,\s]/.test(ch)) soft = i + 1
       }
-      if (!hard && limit - start < maximumLength) break
-      let end = hard || soft || limit
+      if (!hard && limit - start < cap) {
+        if (!collect || irodori !== 'prefetch' || !sentenceEnd) break
+        hard = sentenceEnd
+      }
+      let end = hard || sentenceEnd || soft || limit
       // A UTF-16 boundary can fall between a Unicode character's surrogates.
       const last = this.buffer.charCodeAt(end - 1)
       if (last >= 0xd800 && last <= 0xdbff) {
@@ -364,14 +369,14 @@ export class SentenceBuffer {
         }
       }
       accept(this.buffer.slice(start, end))
-      if (japanesePauses && this.buffer[end - 1] === '\n') {
+      if (irodori && this.buffer[end - 1] === '\n') {
         if (this.short) { emit(this.short); this.short = '' }
         this.paragraph = true
       }
       start = end
     }
     this.buffer = this.buffer.slice(start)
-    if (flush) {
+    if (flush || irodori === 'emotion') {
       accept(this.buffer); this.buffer = ''
       if (this.short) { emit(this.short); this.short = '' }
     }
