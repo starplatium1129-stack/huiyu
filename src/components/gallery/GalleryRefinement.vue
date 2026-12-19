@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { galleryText as g } from '@/i18n/gallery'
 import { computed, nextTick, onDeactivated, onScopeDispose, ref, shallowRef, useId } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
@@ -40,20 +41,20 @@ const panelId = `gallery-refinement-${useId()}`
 const expanded = ref(false)
 const trigger = ref<HTMLButtonElement | null>(null)
 const activeFilters = ref<HTMLElement | null>(null)
-const generationLabels: Record<GenerationFilterField, string> = {
-  engine: '引擎', model: '模型', outfit: '服装', seed: 'Seed', size: '尺寸', reviewState: '候选状态',
+const generationLabels: Record<GenerationFilterField, Parameters<typeof g>[0]> = {
+  engine: 'engine', model: 'model', outfit: 'outfit', seed: 'seed', size: 'dimensions', reviewState: 'review',
 }
 type FilterKey = Exclude<keyof GalleryFilterSnapshot, 'generation'> | GenerationFilterField
 const chips = computed(() => {
   const filters = props.filters
   const items: { key: FilterKey; label: string }[] = []
-  if (filters.favoriteOnly) items.push({ key: 'favoriteOnly', label: '仅收藏' })
-  if (filters.projectFilter) items.push({ key: 'projectFilter', label: `画册：${props.projects.find(item => item.value === filters.projectFilter)?.label || '画册未找到'}` })
-  if (filters.characterFilter) items.push({ key: 'characterFilter', label: `角色：${filters.characterFilter === UNASSIGNED_CHARACTER_ID ? '未标注角色' : props.characterName(filters.characterFilter)}` })
-  if (filters.tagFilter) items.push({ key: 'tagFilter', label: `标签：${filters.tagFilter}` })
-  if (filters.searchQuery) items.push({ key: 'searchQuery', label: `搜索：${filters.searchQuery}` })
+  if (filters.favoriteOnly) items.push({ key: 'favoriteOnly', label: g('favoritesOnly') })
+  if (filters.projectFilter) items.push({ key: 'projectFilter', label: g('albumFilter', { value: props.projects.find(item => item.value === filters.projectFilter)?.label || g('albumNotFound') }) })
+  if (filters.characterFilter) items.push({ key: 'characterFilter', label: g('characterFilter', { value: filters.characterFilter === UNASSIGNED_CHARACTER_ID ? g('unassignedCharacter') : props.characterName(filters.characterFilter) }) })
+  if (filters.tagFilter) items.push({ key: 'tagFilter', label: g('tagFilter', { value: filters.tagFilter }) })
+  if (filters.searchQuery) items.push({ key: 'searchQuery', label: g('searchFilter', { value: filters.searchQuery }) })
   for (const key of GENERATION_FILTER_FIELDS) {
-    if (filters.generation[key]) items.push({ key, label: `${generationLabels[key]}：${generationConditionLabel(key, filters.generation[key])}` })
+    if (filters.generation[key]) items.push({ key, label: g('conditionFilter', { label: g(generationLabels[key]), value: generationConditionLabel(key, filters.generation[key]) }) })
   }
   return items
 })
@@ -96,32 +97,32 @@ defineExpose({ focusTag })
   <!-- The controls share the toolbar's layout, without adding a second surface. -->
   <div class="gallery-refinement">
     <button ref="trigger" class="gallery-refine-toggle" type="button" :aria-expanded="expanded" :aria-controls="panelId" @click="toggle">
-      <ArchiveIcon name="pin" /><span class="studio-control-label">筛选作品</span><span v-if="chips.length" class="gallery-refine-count">{{ chips.length }}</span><StudioToggleIcon :active="expanded" />
+      <ArchiveIcon name="pin" /><span class="studio-control-label">{{ g('filterArtwork') }}</span><span v-if="chips.length" class="gallery-refine-count">{{ chips.length }}</span><StudioToggleIcon :active="expanded" />
     </button>
-    <div v-if="chips.length" ref="activeFilters" class="gallery-active-filters" role="group" aria-label="已选筛选条件">
-      <span class="gallery-active-label">已选</span>
-      <button v-for="chip in chips" :key="chip.key" type="button" class="gallery-filter-chip" :data-filter-key="chip.key" :aria-label="`移除筛选：${chip.label}`" @click="remove(chip.key)">
+    <div v-if="chips.length" ref="activeFilters" class="gallery-active-filters" role="group" :aria-label="g('activeFilters')">
+      <span class="gallery-active-label">{{ g('selected') }}</span>
+      <button v-for="chip in chips" :key="chip.key" type="button" class="gallery-filter-chip" :data-filter-key="chip.key" :aria-label="g('removeFilter', { label: chip.label })" @click="remove(chip.key)">
         <span class="studio-control-label">{{ chip.label }}</span><ArchiveIcon name="close" />
       </button>
-      <button class="btn btn-quiet btn-sm gallery-filter-reset" type="button" @click="reset">清除全部</button>
+      <button class="btn btn-quiet btn-sm gallery-filter-reset" type="button" @click="reset">{{ g('clearFilters') }}</button>
     </div>
-    <section v-show="expanded" v-content-motion:down.defer="expanded && (panels && !directoryLoading ? 'ready' : 'loading')" :id="panelId" class="gallery-refine-panel" aria-label="作品筛选条件" :aria-busy="loading || directoryLoading" @keydown.esc="close">
+    <section v-show="expanded" v-content-motion:down.defer="expanded && (panels && !directoryLoading ? 'ready' : 'loading')" :id="panelId" class="gallery-refine-panel" :aria-label="g('filterConditions')" :aria-busy="loading || directoryLoading" @keydown.esc="close">
       <div v-if="directoryLoading" class="gallery-refine-feedback">
-        <ArchiveIcon name="pin" /><p role="status">正在读取画册和筛选项…</p>
+        <ArchiveIcon name="pin" /><p role="status">{{ g('loadingFilters') }}</p>
       </div>
       <template v-else-if="panels">
       <div class="gallery-library-fields">
-        <label class="gallery-project-field"><span>画册</span><StudioSelect :model-value="filters.projectFilter" label="按画册筛选" :options="projects" @update:model-value="update('projectFilter', String($event))" /></label>
+        <label class="gallery-project-field"><span>{{ g('album') }}</span><StudioSelect :model-value="filters.projectFilter" :label="g('filterByAlbum')" :options="projects" @update:model-value="update('projectFilter', String($event))" /></label>
         <component :is="panels.collection" :character="filters.characterFilter" :tag="filters.tagFilter" :characters="characters" :tags="tags"
           :smart-rule="smartRule" :character-name="characterName" :disabled="disabled"
           @update:character="update('characterFilter', $event)" @update:tag="update('tagFilter', $event)" @save="emit('save')" @edit="emit('edit')" />
       </div>
-      <p v-if="projectUnavailable" class="gallery-filter-warning" role="status">当前画册已不存在，可移除上方的画册条件或选择其他画册。</p>
+      <p v-if="projectUnavailable" class="gallery-filter-warning" role="status">{{ g('missingAlbum') }}</p>
       <component :is="panels.generation" :conditions="filters.generation" :options="generationOptions" :filter-count="generationCount"
         :snapshot="filters" :has-active="!!chips.length" @update:conditions="update('generation', $event)"
         @apply="emit('apply', $event)" @clear="update('generation', emptyGenerationConditions())" />
       </template>
-      <div v-else class="gallery-refine-feedback"><ArchiveIcon name="pin" /><p :role="loadError ? 'alert' : 'status'">{{ loadError ? '筛选工具暂未加载，请重新读取。' : '正在准备作品筛选…' }}</p><button v-if="loadError" class="btn btn-ghost btn-sm" type="button" @click="loadPanels">重新读取</button></div>
+      <div v-else class="gallery-refine-feedback"><ArchiveIcon name="pin" /><p :role="loadError ? 'alert' : 'status'">{{ loadError ? g('filtersUnavailable') : g('preparingFilters') }}</p><button v-if="loadError" class="btn btn-ghost btn-sm" type="button" @click="loadPanels">{{ g('retry') }}</button></div>
     </section>
   </div>
 </template>

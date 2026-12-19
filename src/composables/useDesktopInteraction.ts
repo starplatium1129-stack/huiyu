@@ -6,6 +6,8 @@ import { installActionPressFeedback } from './usePressRipple'
 import { THEME_SETTING } from '@/storage/settingsRepository'
 import { createSettingWriter } from '@/storage/settingWrites'
 import { terrariaDaylightRefreshMs, terrariaDaylightTheme } from '@/utils/terrariaDaylight'
+import { applyUiLocale } from '@/i18n/runtime'
+import { isUiLocale, type UiLocale } from '@/i18n/locales'
 import { applyThemeTokenPack, parseThemeTokenPack, type ThemeTokenPack } from './themeTokenPack'
 
 type ThemeMode = 'system' | 'dark' | 'light' | 'daylight'
@@ -29,10 +31,11 @@ let customTokenPack: ThemeTokenPack | null = null
 let displayedTokenPack: ThemeTokenPack | null = null
 let initialized = false
 let lastAppearance: string | null | undefined
+let storedUiLocale: UiLocale | undefined
 
 export const appearanceWriter = createSettingWriter(KEY, '外观设置')
 function save(delay = 0) {
-  lastAppearance = JSON.stringify({ theme: themeMode.value, style: themeStyle.value, palette: themePalette.value, motion: motionMode.value, reducedGlass: reducedGlass.value, glass: glassMode.value, glassTint: glassTint.value })
+  lastAppearance = JSON.stringify({ theme: themeMode.value, style: themeStyle.value, palette: themePalette.value, motion: motionMode.value, reducedGlass: reducedGlass.value, glass: glassMode.value, glassTint: glassTint.value, uiLocale: storedUiLocale })
   appearanceWriter.save(lastAppearance, delay)
 }
 function normalizedGlassTint(value: unknown) { return typeof value === 'number' && Number.isFinite(value) ? Math.round(Math.max(0, Math.min(100, value))) : 35 }
@@ -70,6 +73,7 @@ export function initializeDesktopPreferences() {
   let tintFrame = 0
   let daylightTimer: ReturnType<typeof setTimeout> | undefined
   function read() {
+    let locale: unknown
     reading = true
     try {
       const raw = localStorage.getItem(KEY)
@@ -78,6 +82,7 @@ export function initializeDesktopPreferences() {
       lastAppearance = raw
       lastLegacy = legacy
       const saved = JSON.parse(raw || 'null')
+      locale = saved?.uiLocale
       themeMode.value = ['system', 'dark', 'light', 'daylight'].includes(saved?.theme) ? saved.theme : legacy === 'dark' || legacy === 'light' ? legacy : 'system'
       themeStyle.value = readThemeStyle(saved?.style)
       themePalette.value = saved?.palette === 'yozakura' ? 'yozakura' : 'default'
@@ -87,6 +92,8 @@ export function initializeDesktopPreferences() {
       glassTint.value = normalizedGlassTint(saved?.glassTint)
     } catch { themeMode.value = theme.value; themeStyle.value = 'atelier'; themePalette.value = 'default'; motionMode.value = 'system'; reducedGlass.value = false; glassMode.value = 'light'; glassTint.value = 35 }
     finally { reading = false }
+    storedUiLocale = isUiLocale(locale) ? locale : undefined
+    applyUiLocale(storedUiLocale)
     return true
   }
   function apply() {
@@ -163,6 +170,13 @@ export function initializeDesktopPreferences() {
   return appearanceReady
 }
 
+export function setUiLocale(value: unknown): void {
+  if (!isUiLocale(value) || value === storedUiLocale) return
+  storedUiLocale = value
+  applyUiLocale(value)
+  save()
+}
+
 export function useDesktopPreferences() {
   return {
     themeMode: readonly(themeMode), themeStyle: readonly(themeStyle), themePalette: readonly(themePalette), motionMode: readonly(motionMode), reducedGlass: readonly(reducedGlass),
@@ -223,7 +237,7 @@ export function installDesktopInteraction(router: Router, actionFeedback = false
     focusFrame = undefined
   }
   const main = () => document.getElementById('main') ?? document.querySelector<HTMLElement>('.companion-chat-body,.companion-conversation') ?? document.querySelector<HTMLElement>('main')
-  const nav = () => document.querySelector<HTMLElement>('.companion-orbit') || [...document.querySelectorAll<HTMLElement>('nav[aria-label="主导航"], .control-rail, .control-mobile-nav, .companion-toolbar, .companion-chat-titlebar, .companion-desktop-float')].find(usableFocus)
+  const nav = () => document.querySelector<HTMLElement>('.companion-orbit') || [...document.querySelectorAll<HTMLElement>('nav[data-main-navigation], .control-rail, .control-mobile-nav, .companion-toolbar, .companion-chat-titlebar, .companion-desktop-float')].find(usableFocus)
   const modalOpen = () => [...document.querySelectorAll<HTMLElement>('dialog[open], [aria-modal="true"]')].some(usableFocus)
   function remember(event: FocusEvent) {
     const element = event.target

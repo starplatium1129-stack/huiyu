@@ -1,13 +1,13 @@
 <template>
   <TabsRoot v-model="active" as="aside" :unmount-on-hide="false" id="drawing-inspector"
-    class="director-inspector inspector-workbench" aria-label="创作参数">
-    <div class="inspector-heading"><strong><i class="workbench-heading-icon" aria-hidden="true"><ArchiveIcon name="gear" /></i>绘制工具</strong><span v-if="busy" role="status">正在绘制</span></div>
-    <TabsList class="workbench-tabs inspector-tabs" aria-label="参数分类">
+    class="director-inspector inspector-workbench" :aria-label="t('creationSettings')">
+    <div class="inspector-heading"><strong><i class="workbench-heading-icon" aria-hidden="true"><ArchiveIcon name="gear" /></i>{{ t('drawingTools') }}</strong><span v-if="busy" role="status">{{ t('drawingBusy') }}</span></div>
+    <TabsList class="workbench-tabs inspector-tabs" :aria-label="t('settingsTabs')">
       <AnimatedSelection variant="underline" />
       <TabsTrigger v-for="tab in tabs" :key="tab.id" :value="tab.id" as-child>
         <button :id="`inspector-tab-${tab.id}`" type="button" data-spring-button :aria-controls="`inspector-${tab.id}`"
           @pointerenter="warmTab(tab.id)" @focus="warmTab(tab.id)">
-          <span class="studio-control-label">{{ tab.label }}</span><span v-if="tab.id === 'delivery' && queueCount" class="inspector-count">{{ queueCount }}</span>
+          <span class="studio-control-label">{{ t(tab.key) }}</span><span v-if="tab.id === 'delivery' && queueCount" class="inspector-count">{{ queueCount }}</span>
         </button>
       </TabsTrigger>
     </TabsList>
@@ -25,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingText as t } from '@/i18n/drawing'
 import { nextTick, reactive, ref, watch } from 'vue'
 import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import DeferredPanel from './DeferredPanel.vue'
@@ -34,9 +35,9 @@ import ArchiveIcon from '../visual/ArchiveIcon.vue'
 const props = defineProps<{ queueCount: number; busy: boolean; visible: boolean }>()
 const emit = defineEmits<{ prefetch: [section: string] }>()
 const tabs = [
-  { id: 'render', label: '绘制' }, { id: 'image', label: '图像' },
-  { id: 'prompt', label: '提示词' }, { id: 'delivery', label: '任务' },
-]
+  { id: 'render', key: 'renderTab' }, { id: 'image', key: 'imageTab' },
+  { id: 'prompt', key: 'promptTab' }, { id: 'delivery', key: 'tasksTab' },
+] as const
 const active = ref('render')
 const visited = reactive(new Set<string>([active.value]))
 const warmed = reactive(new Set<string>())

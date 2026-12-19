@@ -46,6 +46,8 @@
   transform: translate3d(calc(var(--stage-px, 0) * 5px), calc(var(--stage-py, 0) * 3px), 0);
 }
 .hero-title { margin: 0; max-inline-size: 10.5em; font: 500 clamp(2.4rem, 4.1cqw, 4.6rem)/1.18 var(--font-serif); text-wrap: balance; @apply tw:text-primary; }
+/* Latin headings need room for whole words without increasing the stage height. */
+.home-page:lang(en) .hero-title { max-inline-size:14em; font-size:clamp(1.85rem, 4cqw, 4.4rem); }
 .hero-title-accent { @apply tw:text-accent; }
 .ctas { margin-top: var(--s-5); }
 .ctas .btn { @apply tw:text-body-sm; }

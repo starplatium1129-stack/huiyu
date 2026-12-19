@@ -1,24 +1,26 @@
 <template>
-  <section v-if="routeRecovery" class="route-recovery tw:sticky tw:top-0 tw:flex tw:gap-s-3 tw:m-s-4 tw:p-s-4 tw:rounded-lg tw:text-primary" role="alert" :aria-label="panelFailure ? '面板加载恢复' : '页面加载恢复'">
+  <section v-if="routeRecovery" class="route-recovery tw:sticky tw:top-0 tw:flex tw:gap-s-3 tw:m-s-4 tw:p-s-4 tw:rounded-lg tw:text-primary" role="alert" :aria-label="t(panelFailure ? 'panelRecovery' : 'pageRecovery')">
     <ArchiveIcon name="warning" />
-    <div><h2>{{ panelFailure ? '部分面板暂未打开' : `暂时无法打开${targetTitle}` }}</h2><p>已打开的内容和草稿仍然保留。</p>
+    <div><h2>{{ panelFailure ? t('panelsUnavailable') : t('cantOpen', { page: targetTitle }) }}</h2><p>{{ t('draftRetained') }}</p>
       <div class="route-recovery-actions tw:flex tw:flex-wrap tw:gap-s-2">
-        <button v-if="recoverInAtelier && !panelFailure" class="btn btn-primary" type="button" :aria-disabled="retrying || undefined" :aria-busy="retrying || undefined" @click="retryRoute">{{ retrying ? `正在打开${targetTitle}…` : `重新打开${targetTitle}` }}</button>
-        <button v-else-if="panelFailure" class="btn btn-primary" type="button" @click="reloadCurrent">重新载入当前页面</button>
-        <a v-else class="btn btn-primary" :href="targetHref">重新打开{{ targetTitle }}</a>
-        <button v-if="hasCurrentPage" class="btn btn-ghost" type="button" @click="continueCurrent">继续当前页面</button>
-        <RouterLink v-if="recoverInAtelier" class="btn btn-ghost" to="/">返回首页</RouterLink>
-        <a v-else class="btn btn-ghost" :href="homeHref">返回首页</a>
+        <button v-if="recoverInAtelier && !panelFailure" class="btn btn-primary" type="button" :aria-disabled="retrying || undefined" :aria-busy="retrying || undefined" @click="retryRoute">{{ t(retrying ? 'openingPage' : 'reopenPage', { page: targetTitle }) }}</button>
+        <button v-else-if="panelFailure" class="btn btn-primary" type="button" @click="reloadCurrent">{{ t('reloadCurrent') }}</button>
+        <a v-else class="btn btn-primary" :href="targetHref">{{ t('reopenPage', { page: targetTitle }) }}</a>
+        <button v-if="hasCurrentPage" class="btn btn-ghost" type="button" @click="continueCurrent">{{ t('stayCurrent') }}</button>
+        <RouterLink v-if="recoverInAtelier" class="btn btn-ghost" to="/">{{ t('backHome') }}</RouterLink>
+        <a v-else class="btn btn-ghost" :href="homeHref">{{ t('backHome') }}</a>
       </div>
       <details v-if="retryFailed" class="route-recovery-details">
-        <summary>页面仍未打开</summary>
-        <p>页面文件可能需要重新读取。可以重新载入后再试。</p>
-        <a class="btn btn-ghost" :href="targetHref">重新载入{{ targetTitle }}</a>
+        <summary>{{ t('notOpened') }}</summary>
+        <p>{{ t('reloadAssets') }}</p>
+        <a class="btn btn-ghost" :href="targetHref">{{ t('reloadPage', { page: targetTitle }) }}</a>
       </details>
     </div>
   </section>
 </template>
 <script setup lang="ts">
+import { shellText as t } from '@/i18n/shell'
+import { routeTitle } from '@/router/routeTitle'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { routeRecovery } from '@/router/navigationRequests'
@@ -30,7 +32,7 @@ const hasCurrentPage = computed(() => router.currentRoute.value.matched.length >
 const panelFailure = computed(() => routeRecovery.value?.kind === 'panel')
 const target = computed(() => router.resolve(routeRecovery.value?.target || '/'))
 const targetHref = computed(() => target.value.href)
-const targetTitle = computed(() => typeof target.value.meta.title === 'string' ? target.value.meta.title : '页面')
+const targetTitle = computed(() => routeTitle(target.value))
 const homeHref = router.resolve('/').href
 const retrying = ref(false), retryFailed = ref(false)
 let retryTarget: string | undefined

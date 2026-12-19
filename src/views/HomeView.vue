@@ -1,6 +1,6 @@
 <template>
   <article class="home-page" :style="museThemeStyle">
-    <section class="container home-opening tw:pt-s-4" aria-label="画室序章">
+    <section class="container home-opening tw:pt-s-4" :aria-label="t('opening')">
       <div
         ref="heroStage"
         class="home-hero"
@@ -17,24 +17,24 @@
         <span class="hero-stage-glow" aria-hidden="true" />
         <div class="hero-copy" data-route-arrive>
           <div v-if="manga" class="manga-imprint" aria-hidden="true">
-            <span>绘遇</span> STORY BOOK <b>／ 0{{ homeMuse === 'nene' ? 1 : 2 }}</b>
+            <span>{{ t('brandMark') }}</span> STORY BOOK <b>／ 0{{ homeMuse === 'nene' ? 1 : 2 }}</b>
           </div>
           <p v-if="themeStyle === 'atelier'" class="atelier-signature" aria-hidden="true">
-            <ArchiveIcon name="spark" /> 绘遇 <span></span> 创作手帖
+            <ArchiveIcon name="spark" /> {{ t('brandMark') }} <span></span> {{ t('atelierNotes') }}
           </p>
-          <h1 class="hero-title">把喜欢的角色，<span class="hero-title-accent">画进你的故事。<svg v-if="manga" aria-hidden="true" viewBox="0 0 360 20" preserveAspectRatio="none"><path d="M4 15 Q142 -2 353 7 Q204 6 87 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
+          <h1 class="hero-title">{{ t('heroLead') }}<span class="hero-title-accent">{{ t('heroAccent') }}<svg v-if="manga" aria-hidden="true" viewBox="0 0 360 20" preserveAspectRatio="none"><path d="M4 15 Q142 -2 353 7 Q204 6 87 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
           <div class="ctas tw:flex tw:flex-wrap tw:gap-s-3">
             <StudioActionLink id="continueCta" :to="continueLink.to" class="btn-primary"
               :inert="!draftHint && recentWorksLoading && !!recentWorks.length" :icon="draftHint ? 'refresh' : 'spark'" :label="continueLink.label" />
           </div>
           <p class="continue-hint" v-if="continueHint">{{ continueHint }}</p>
-          <div class="hero-muses studio-segments" data-fluid-glass role="group" aria-label="首页角色视觉">
+          <div class="hero-muses studio-segments" data-fluid-glass role="group" :aria-label="t('muses')">
             <AnimatedSelection />
-            <button type="button" :aria-pressed="homeMuse === 'nene'" @click="selectMuse('nene', $event)"><img v-if="themeStyle !== 'terraria'" src="@/assets/illustrations/nene-avatar-256.webp" alt="" width="34" height="34" /><span v-else class="muse-marker muse-marker-nene" aria-hidden="true"></span> 绫地宁宁</button>
-            <button type="button" :aria-pressed="homeMuse === 'natsume'" @click="selectMuse('natsume', $event)"><img v-if="themeStyle !== 'terraria'" src="@/assets/illustrations/natsume-avatar-256.webp" alt="" width="34" height="34" /><span v-else class="muse-marker muse-marker-natsume" aria-hidden="true"></span> 四季夏目</button>
+            <button type="button" :aria-pressed="homeMuse === 'nene'" @click="selectMuse('nene', $event)"><img v-if="themeStyle !== 'terraria'" src="@/assets/illustrations/nene-avatar-256.webp" alt="" width="34" height="34" /><span v-else class="muse-marker muse-marker-nene" aria-hidden="true"></span> {{ t('nene') }}</button>
+            <button type="button" :aria-pressed="homeMuse === 'natsume'" @click="selectMuse('natsume', $event)"><img v-if="themeStyle !== 'terraria'" src="@/assets/illustrations/natsume-avatar-256.webp" alt="" width="34" height="34" /><span v-else class="muse-marker muse-marker-natsume" aria-hidden="true"></span> {{ t('natsume') }}</button>
           </div>
         </div>
-        <aside class="hero-orbit" data-route-arrive :class="{ 'has-fallback': heroFailed && !displayedMuse }" :data-portrait-dir="museDirection" :aria-label="`${portraitName}的角色视觉`" :aria-busy="!heroFailed && !heroLoaded">
+        <aside class="hero-orbit" data-route-arrive :class="{ 'has-fallback': heroFailed && !displayedMuse }" :data-portrait-dir="museDirection" :aria-label="t('portrait', { name: portraitName })" :aria-busy="!heroFailed && !heroLoaded">
           <img v-if="visibleHero !== heroImage && heroImage.src && !heroFailed" v-bind="heroImage" class="hero-preload"
             alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async" />
           <div class="hero-portrait-stage">
@@ -65,10 +65,10 @@
           />
           <div v-if="heroFailed" class="hero-fallback is-current" :class="[homeMuse, { 'over-art': displayedMuse }]">
             <ArchiveIcon name="image" />
-            <div role="status" class="hero-fallback-copy"><strong class="hero-fallback-text">主视觉暂未加载</strong><p>{{ heroName }}的主视觉暂时无法加载。</p></div>
-            <button type="button" class="btn btn-ghost btn-sm" @click="retryHero"><ArchiveIcon name="refresh" />重新加载</button>
+            <div role="status" class="hero-fallback-copy"><strong class="hero-fallback-text">{{ t('portraitFailed') }}</strong><p>{{ t('portraitFailedDetails', { name: heroName }) }}</p></div>
+            <button type="button" class="btn btn-ghost btn-sm" @click="retryHero"><ArchiveIcon name="refresh" />{{ t('reload') }}</button>
           </div>
-          <p v-else-if="!heroLoaded" class="hero-loading" :class="{ 'over-art': displayedMuse }" role="status">正在加载{{ heroName }}的主视觉…</p>
+          <p v-else-if="!heroLoaded" class="hero-loading" :class="{ 'over-art': displayedMuse }" role="status">{{ t('portraitLoading', { name: heroName }) }}</p>
         </aside>
         <div class="hero-stage-motes" aria-hidden="true">
           <span v-for="mote in HERO_MOTES" :key="mote.id" class="hero-mote" :style="mote.style" />
@@ -76,7 +76,7 @@
       </div>
     </section>
 
-    <nav v-if="manga" class="container manga-chapters" aria-label="画室章节">
+    <nav v-if="manga" class="container manga-chapters" :aria-label="t('chapters')">
       <RouterLink v-for="(entry,index) in creationEntries" :key="entry.id" :to="entry.to"
         :style="{ '--panel': index }" :title="entry.action">
         <img :src="entryPreviews.get(entry.art) || entry.art" alt="" decoding="async" draggable="false" />
@@ -97,28 +97,28 @@
     <!-- 最近创作 -->
     <section class="container home-section home-resume" data-route-arrive v-if="recentWorks.length || recentWorksLoading || recentWorksError">
       <div class="home-section-head">
-        <h2 data-screentone-furniture>最近创作</h2>
-        <RouterLink to="/gallery" class="link">查看全部 →</RouterLink>
+        <h2 data-screentone-furniture>{{ t('recentWorks') }}</h2>
+        <RouterLink to="/gallery" class="link">{{ t('viewAll') }}</RouterLink>
       </div>
       <div ref="recentGrid" class="recent-grid stagger-container" :aria-busy="recentWorksLoading" @focusin="loadCovers">
         <template v-if="recentWorksLoading && !recentWorks.length">
-          <StudioSkeleton v-for="n in 3" :key="n" variant="card" :label="n === 1 ? '正在更新最近创作…' : undefined" />
+          <StudioSkeleton v-for="n in 3" :key="n" variant="card" :label="n === 1 ? t('updatingWorks') : undefined" />
         </template>
-        <ArchiveStatePanel v-else-if="recentWorksError" class="recent-empty-state" compact kind="error" title="最近创作暂未更新" :message="recentWorksError">
-          <button type="button" class="btn btn-ghost" @click="retryRecentWorks"><ArchiveIcon name="refresh" />重新加载</button>
+        <ArchiveStatePanel v-else-if="recentWorksError" class="recent-empty-state" compact kind="error" :title="t('worksFailure')" :message="recentWorksError">
+          <button type="button" class="btn btn-ghost" @click="retryRecentWorks"><ArchiveIcon name="refresh" />{{ t('reload') }}</button>
         </ArchiveStatePanel>
         <button
           v-for="h in recentWorks"
           :key="h.id"
           class="recent-card card-glint"
           :disabled="recentWorksLoading"
-          type="button" :aria-label="'查看完整作品：' + (h.sceneTitle || h.scene || '未命名')" @click="openRecentPreview(h, $event)"
+          type="button" :aria-label="t('viewWork', { title: h.sceneTitle || h.scene || t('untitled') })" @click="openRecentPreview(h, $event)"
         >
           <div ref="recentCovers" class="recent-cover" :data-artwork-id="h.id" :data-image-id="h.image_id">
             <HomeArtworkCover :key="h.image_id" :src="coverUrl(h)" @painted="markPainted(h, $event)" @retired="releaseUnusedCovers" />
           </div>
           <div class="recent-body">
-            <div class="recent-title">{{ h.sceneTitle || h.scene || '未命名' }}</div>
+            <div class="recent-title">{{ h.sceneTitle || h.scene || t('untitled') }}</div>
             <div class="recent-meta">{{ charName(h.character) }} · {{ fmtDate(h.timestamp) }}</div>
           </div>
           <CardEdgeLight />
@@ -130,8 +130,8 @@
     <!-- 最近用过的场景 -->
     <section class="container home-section" v-if="recentScenes.length" data-reveal>
       <div class="home-section-head">
-        <h2 data-screentone-furniture>最近用过的场景</h2>
-        <RouterLink to="/scene-explorer" class="link">查看全部 →</RouterLink>
+        <h2 data-screentone-furniture>{{ t('recentScenes') }}</h2>
+        <RouterLink to="/scene-explorer" class="link">{{ t('viewAll') }}</RouterLink>
       </div>
       <div class="recent-scenes-row">
         <!-- 同上：进场景，不自动开跑 -->
@@ -148,29 +148,29 @@
 
     <HomeArtJournal :scenes="featuredScenes" :loading="!journalReady || journalLoading" :error="journalError" :can-refresh="canRefreshJournal" @approach="journalReady = true" @refresh="refreshJournal" />
 
-    <section ref="inspirationSection" class="container home-inspiration" aria-label="场景与角色灵感">
+    <section ref="inspirationSection" class="container home-inspiration" :aria-label="t('inspirationSection')">
         <!-- 热门角色：样张立绘横条，点击进入该角色的场景库 -->
-        <ArchiveStatePanel v-if="artworkReady.characters && sceneStore.metaFailedFiles.has('popular-directory.json')" compact kind="error" title="角色目录暂时无法读取">
-          <button type="button" class="btn btn-ghost btn-sm" @click="loadPopularCharacters"><ArchiveIcon name="refresh" />重新读取</button>
+        <ArchiveStatePanel v-if="artworkReady.characters && sceneStore.metaFailedFiles.has('popular-directory.json')" compact kind="error" :title="t('characterListFailed')">
+          <button type="button" class="btn btn-ghost btn-sm" @click="loadPopularCharacters"><ArchiveIcon name="refresh" />{{ t('tryAgain') }}</button>
         </ArchiveStatePanel>
         <div v-if="popularCharacters.length" class="pop-strip" aria-labelledby="popStripLabel">
           <div class="home-section-head pop-strip-head">
             <div class="pop-strip-title-row">
-              <h2 id="popStripLabel" data-screentone-furniture>角色发现</h2>
-              <span class="pop-strip-count">{{ popularCharacters.length }} 位角色</span>
+              <h2 id="popStripLabel" data-screentone-furniture>{{ t('discover') }}</h2>
+              <span class="pop-strip-count">{{ t('characterCount', { count: popularCharacters.length }) }}</span>
             </div>
             <div class="pop-strip-actions">
               <button
                 v-if="canPopMarquee && !motionReduced"
                 type="button"
                 class="pop-cruise-toggle"
-                :aria-label="popCruisePaused ? '继续自动巡游角色列表' : '暂停自动巡游角色列表'"
+                :aria-label="t(popCruisePaused ? 'resumeScroll' : 'pauseScroll')"
                 @click="popCruisePaused = !popCruisePaused"
               >
                 <ArchiveIcon :name="popCruisePaused ? 'play' : 'pause'" />
-                <span>{{ popCruisePaused ? '继续巡游' : '暂停巡游' }}</span>
+                <span>{{ t(popCruisePaused ? 'resumeCruise' : 'pauseCruise') }}</span>
               </button>
-              <RouterLink to="/popular-scenes" class="link">查看全部 →</RouterLink>
+              <RouterLink to="/popular-scenes" class="link">{{ t('viewAll') }}</RouterLink>
             </div>
           </div>
           <div
@@ -226,19 +226,19 @@
     <!-- 画室章节入口（主创作章节 + 资料与收藏附页） -->
     <section ref="atelierSection" class="container home-section home-atelier" aria-labelledby="home-atelier-title" data-reveal>
       <div class="home-section-head">
-        <h2 id="home-atelier-title" data-screentone-furniture>{{ manga ? '资料与作品' : '画室章节' }}</h2>
-        <RouterLink to="/guide" class="link">使用指南 →</RouterLink>
+        <h2 id="home-atelier-title" data-screentone-furniture>{{ t(manga ? 'resourcesAndWorks' : 'chapters') }}</h2>
+        <RouterLink to="/guide" class="link">{{ t('guideLink') }}</RouterLink>
       </div>
       <div v-if="!manga" class="atelier-entries">
         <StudioIllustratedCard v-for="entry in creationEntries" :key="entry.id" :to="entry.to" :title="entry.title" :action="entry.action" :lead="entry.id === 'make'">
           <template #art><img v-if="artworkReady.entries" :srcset="entrySrcset(entry.art)" sizes="(max-width: 1000px) 46vw, min(33vw, 520px)" :src="entry.art" width="1536" height="1024" alt="" loading="lazy" decoding="async" draggable="false" /></template>
         </StudioIllustratedCard>
       </div>
-      <div ref="toolsSection" class="atelier-archive-band" aria-label="资料与作品">
+      <div ref="toolsSection" class="atelier-archive-band" :aria-label="t('resourcesAndWorks')">
         <div class="tools-grid">
-          <StudioIllustratedCard to="/character" title="角色档案" icon="character" compact><template #art><img v-if="artworkReady.tools" :src="characterSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
-          <StudioIllustratedCard to="/lora" title="模型" icon="model" compact><template #art><img v-if="artworkReady.tools" :src="modelSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
-          <StudioIllustratedCard to="/gallery" title="我的作品" icon="gallery" compact><template #art><img v-if="artworkReady.tools" :src="collectionSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
+          <StudioIllustratedCard to="/character" :title="shellText('characters')" icon="character" compact><template #art><img v-if="artworkReady.tools" :src="characterSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
+          <StudioIllustratedCard to="/lora" :title="t('models')" icon="model" compact><template #art><img v-if="artworkReady.tools" :src="modelSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
+          <StudioIllustratedCard to="/gallery" :title="shellText('navWorks')" icon="gallery" compact><template #art><img v-if="artworkReady.tools" :src="collectionSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
         </div>
       </div>
     </section>
@@ -247,6 +247,9 @@
 </template>
 
 <script setup lang="ts">
+import { homeText as t } from '@/i18n/home'
+import { shellText } from '@/i18n/shell'
+import { uiLocale } from '@/i18n/runtime'
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { profileSnapshotIsCurrent } from '@/platform/initializePlatform'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
@@ -380,12 +383,13 @@ const modelSpot = useThemeIllustration(modelOriginal, 'model')
 const collectionSpot = useThemeIllustration(collectionOriginal, 'collection')
 
 let awaitingProfile = false
-const draftHint = ref('')
+const draftTitle = ref<string | null>(null)
+const draftHint = computed(() => draftTitle.value === null ? '' : t('lastDraft', { title: draftTitle.value || t('unfinished') }))
 const { recentWorks, loading: recentWorksLoading, error: recentWorksError, sourceRevision: recentSourceRevision,
   recentCovers, loadCovers, coverUrl, previewUrl, load: loadRecentWorks, markPainted, releaseUnusedCovers } = useHomeRecentWorks(recentGrid, foreground)
 watch(recentSourceRevision, () => {
   awaitingProfile = true
-  draftHint.value = ''
+  draftTitle.value = null
   // Also retire the click while the async preview component is still loading.
   recentPreview.value = null; recentPreviewSource.value = null; recentPreviewRequest.value++
 }, { flush: 'sync' })
@@ -414,14 +418,14 @@ function entrySrcset(source: string) {
   return preview ? `${preview} 768w, ${source} 1536w` : undefined
 }
 const creationEntries = computed(() => [
-  { id: 'make', title: '开始绘制', action: '走进绘制台', to: '/prompt-builder', art: studioArt.value },
-  { id: 'scene', title: '灵感场景', action: '寻找灵感', to: '/scene-explorer', art: sceneArt.value },
-  { id: 'motion', title: '故事短片', action: '开始创作', to: '/studio-projects?tool=video', art: motionArt.value },
-  { id: 'room', title: '角色房间', action: '进入房间', to: `/chat?character=${homeMuse.value}`, art: roomArt.value },
-  { id: 'archive', title: '参考画册', action: '翻开画册', to: '/showcase', art: archiveArt.value },
+  { id: 'make', title: t('startDrawing'), action: t('openDrawing'), to: '/prompt-builder', art: studioArt.value },
+  { id: 'scene', title: shellText('inspiration'), action: t('findInspiration'), to: '/scene-explorer', art: sceneArt.value },
+  { id: 'motion', title: shellText('video'), action: t('startCreating'), to: '/studio-projects?tool=video', art: motionArt.value },
+  { id: 'room', title: shellText('room'), action: t('enterRoom'), to: `/chat?character=${homeMuse.value}`, art: roomArt.value },
+  { id: 'archive', title: shellText('navLookbook'), action: t('openLookbook'), to: '/showcase', art: archiveArt.value },
 ])
 const heroImmediate = ref(false)
-const heroName = computed(() => homeMuse.value === 'nene' ? '绫地宁宁' : '四季夏目')
+const heroName = computed(() => homeMuse.value === 'nene' ? t('nene') : t('natsume'))
 const { displayTheme } = useTheme()
 const { heroes } = useHomeHeroes(() => opened.value, () => displayTheme.value)
 const { image: heroImage, loaded: heroLoaded, failed: heroFailed, retry: reloadHero } = useRuntimeImage(() => opened.value ? heroes.value[homeMuse.value].image : '')
@@ -435,7 +439,7 @@ const visibleHero = computed(() => {
     ? previous : heroImage.value
 })
 const preloadedHeroUrls = new Set<string>()
-const portraitName = computed(() => (displayedMuse.value || homeMuse.value) === 'nene' ? '绫地宁宁' : '四季夏目')
+const portraitName = computed(() => (displayedMuse.value || homeMuse.value) === 'nene' ? t('nene') : t('natsume'))
 function warmAlternateHero(url: string) {
   if (typeof Image === 'undefined' || !url) return
   const resolved = resolveRuntimeUrl(url)
@@ -496,11 +500,11 @@ function portraitSrc(id: string): string {
 }
 
 function charName(id: string | undefined) {
-  return id === 'nene' ? '宁宁' : id === 'natsume' ? '夏目' : id || '·'
+  return id === 'nene' ? t('neneShort') : id === 'natsume' ? t('natsumeShort') : id || '·'
 }
 function fmtDate(ts: string | number | undefined) {
   const value = typeof ts === 'number' || typeof ts === 'string' ? ts : 0
-  return new Date(value).toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' })
+  return new Date(value).toLocaleDateString(uiLocale.value, { month: 'short', day: 'numeric' })
 }
 
 function readDraft(): { updatedAt: number; sceneId?: string; sceneTitle?: string; story?: string } | null {
@@ -519,23 +523,23 @@ function readDraft(): { updatedAt: number; sceneId?: string; sceneTitle?: string
 }
 
 const continueLink = computed(() => {
-  if (draftHint.value) return { to: '/prompt-builder?resume=1', label: '继续上次创作' }
+  if (draftHint.value) return { to: '/prompt-builder?resume=1', label: t('continueDraft') }
   const latest = recentWorks.value[0]
-  return latest ? artworkContinueTarget(latest) : { to: '/scene-explorer', label: '选场景，开始创作' }
+  return latest ? artworkContinueTarget(latest, 'regen', t) : { to: '/scene-explorer', label: t('chooseScene') }
 })
 const continueHint = computed(() => {
   const latest = recentWorks.value[0]
-  return draftHint.value || (latest ? '最近保存「' + (latest.sceneTitle || latest.scene || '未命名') + '」' : '')
+  return draftHint.value || (latest ? t('lastSaved', { title: latest.sceneTitle || latest.scene || t('untitled') }) : '')
 })
 
 function refreshDraft() {
   if (!foreground.value) return
   awaitingProfile = !profileSnapshotIsCurrent()
-  if (awaitingProfile) { draftHint.value = ''; return }
+  if (awaitingProfile) { draftTitle.value = null; return }
   const draft = readDraft()
-  if (!draft || (!draft.sceneId && !draft.story)) { draftHint.value = ''; return }
-  const characters = Array.from(draft.sceneTitle || draft.story || '未完成创作')
-  draftHint.value = '上次停在「' + characters.slice(0, 24).join('') + (characters.length > 24 ? '…' : '') + '」'
+  if (!draft || (!draft.sceneId && !draft.story)) { draftTitle.value = null; return }
+  const characters = Array.from(draft.sceneTitle || draft.story || '')
+  draftTitle.value = characters.slice(0, 24).join('') + (characters.length > 24 ? '…' : '')
 }
 
 watch(foreground, (shown, _, onCleanup) => {

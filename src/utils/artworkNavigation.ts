@@ -5,18 +5,28 @@ export function quickCreateUrl(sceneId: unknown): string {
   return `/prompt-builder?scene=${encodeURIComponent(String(sceneId || ''))}&quick=1`
 }
 
-export function artworkContinueTarget(item: ArtworkRecord, mode: 'regen' | 'remix' = 'regen') {
+const continueLabels = {
+  mossJob: '查看 MOSS 原任务',
+  qwenJob: '查看 Qwen 原任务',
+  qwenEdit: '用 Qwen 编辑',
+  remix: '沿用配方',
+  continueArtwork: '继续创作',
+  galleryItem: '在作品册查看',
+} as const
+
+export function artworkContinueTarget(item: ArtworkRecord, mode: 'regen' | 'remix' = 'regen',
+  translate: (key: keyof typeof continueLabels) => string = key => continueLabels[key]) {
   if (item.engine === 'moss-image' && typeof item.taskId === 'string' && item.taskId.trim())
-    return { to: `/prompt-builder?engine=moss&job=${encodeURIComponent(item.taskId)}`, label: '查看 MOSS 原任务' }
+    return { to: `/prompt-builder?engine=moss&job=${encodeURIComponent(item.taskId)}`, label: translate('mossJob') }
   if (item.engine === 'qwen-image') {
     if (typeof item.taskId === 'string' && item.taskId.trim())
-      return { to: `/prompt-builder?editor=qwen&job=${encodeURIComponent(item.taskId)}`, label: '查看 Qwen 原任务' }
-    if (item.image_id) return { to: `/prompt-builder?editor=qwen&artwork=${encodeURIComponent(item.id)}`, label: '用 Qwen 编辑' }
+      return { to: `/prompt-builder?editor=qwen&job=${encodeURIComponent(item.taskId)}`, label: translate('qwenJob') }
+    if (item.image_id) return { to: `/prompt-builder?editor=qwen&artwork=${encodeURIComponent(item.id)}`, label: translate('qwenEdit') }
   } else if (!item.engine || ['sd', 'anima', 'krea2'].includes(item.engine)) {
-    return { to: `/prompt-builder?${mode}=${encodeURIComponent(item.id)}`, label: mode === 'remix' ? '沿用配方' : '继续创作' }
+    return { to: `/prompt-builder?${mode}=${encodeURIComponent(item.id)}`, label: mode === 'remix' ? translate('remix') : translate('continueArtwork') }
   }
   const title = String(item.sceneTitle || item.title || item.scene || '')
-  return { to: `/gallery?q=${encodeURIComponent(title)}&fromArtwork=${encodeURIComponent(item.id)}`, label: '在作品册查看' }
+  return { to: `/gallery?q=${encodeURIComponent(title)}&fromArtwork=${encodeURIComponent(item.id)}`, label: translate('galleryItem') }
 }
 
 export function readStoryOrigin(value: unknown): StoryOrigin | undefined {

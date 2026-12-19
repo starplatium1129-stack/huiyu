@@ -2,18 +2,18 @@
   <section ref="strip" @focusin="reveal" class="container home-section home-chibi-section" aria-labelledby="home-chibi-title" data-reveal>
     <div class="chibi-spread">
       <header class="chibi-intro">
-        <h2 id="home-chibi-title" data-screentone-furniture>画室拍立得</h2>
-        <p class="chibi-lead">点击拍立得翻看角色留在画桌旁的深夜手帖。</p>
+        <h2 id="home-chibi-title" data-screentone-furniture>{{ t('polaroids') }}</h2>
+        <p class="chibi-lead">{{ t('polaroidLead') }}</p>
       </header>
 
-      <div class="chibi-strip" role="list" aria-label="角色 Q 版拍立得手帖">
+      <div class="chibi-strip" role="list" :aria-label="t('polaroidList')">
         <div v-for="entry in entries" :key="entry.id" class="chibi-strip-slot" role="listitem">
           <button
             type="button"
             class="chibi-polaroid"
             :data-character="entry.id"
             :style="{ '--polaroid-tilt': entry.tilt }"
-            :aria-label="`翻看${entry.name}的拍立得手帖：${entry.caption}`"
+            :aria-label="t('openPolaroid', { name: t(entry.id), caption: entry.caption })"
             @click="openLightbox(entry, $event)"
           >
             <span class="chibi-photo-frame">
@@ -32,15 +32,15 @@
             </span>
             <span class="chibi-polaroid-foot">
               <span class="chibi-meta-row">
-                <strong class="chibi-char-name">{{ entry.name }}</strong>
+                <strong class="chibi-char-name">{{ t(entry.id) }}</strong>
                 <span class="chibi-index">{{ entry.noteCode }}</span>
               </span>
-              <span class="chibi-caption">{{ entry.caption }}</span>
+              <span class="chibi-caption" lang="zh-CN">{{ entry.caption }}</span>
             </span>
           </button>
           <button v-if="campFeatured === entry.id" class="camp-chibi-bubble" type="button"
-            :aria-label="`听${entry.name}的营地台词`" @click="cycleNote(entry.id)">
-            <span aria-live="polite">{{ campNotes[entry.id][alternateNote ? 1 : 0] }}</span>
+            :aria-label="t('campNote', { name: t(entry.id) })" @click="cycleNote(entry.id)">
+            <span lang="zh-CN" aria-live="polite">{{ campNotes[entry.id][alternateNote ? 1 : 0] }}</span>
           </button>
         </div>
       </div>
@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import { homeText as t } from '@/i18n/home'
 import { ref, watch } from 'vue'
 import { useIntersectionObserver } from '@vueuse/core'
 import type { CampCharacter } from '@/utils/terrariaCamp'

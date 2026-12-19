@@ -1,6 +1,5 @@
 import { computed, ref, type ComputedRef, type Ref } from 'vue'
 import { IRODORI_ENGINE, irodoriRuntimeReady } from '@/application/voice/enginePolicy'
-import { controlApi } from '@/api/controlApi'
 import { usePolling } from '@/composables/usePolling'
 import type { useVoice } from '@/composables/useVoice'
 import type { CharacterConfig } from '@/config/characters'
@@ -141,6 +140,8 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
       roomPollRequest = controller
       const current = () => roomPollRequest === controller && !controller.signal.aborted && !isDisposed()
       try {
+        const { controlApi } = await import('@/api/controlApi')
+        if (!current()) return false
         const data = await controlApi.getStatus({ signal: controller.signal })
         if (!current()) return false
         const operation = data.operation
@@ -196,6 +197,8 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
     const controller = new AbortController()
     roomActionRequest = controller
     try {
+      const { controlApi } = await import('@/api/controlApi')
+      if (roomActionRequest !== controller || controller.signal.aborted || isDisposed()) return
       const data = await controlApi.switchMode('chat', { signal: controller.signal })
       if (roomActionRequest !== controller || controller.signal.aborted || isDisposed()) return
       const operationId = String(data.operation?.id || '')

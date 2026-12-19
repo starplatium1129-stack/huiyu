@@ -10,7 +10,7 @@
   @focusin="toolsFocused = true" @focusout="toolsFocused = false"
 >
   <StudioCheckbox v-if="selectionMode" ref="artworkCheckbox" class="artwork-check"
-    :checked="selected" :label="`选择作品：${title}`" @click.capture="selectShift = $event.shiftKey"
+    :checked="selected" :label="g('selectCard', { title })" @click.capture="selectShift = $event.shiftKey"
     @keydown.capture="selectShift = $event.shiftKey" @update:checked="emit('select', selectShift)" />
   <!--
     快捷工具条：选择模式下让位给右上角的勾选标记。此时点卡片是勾选而非
@@ -21,33 +21,33 @@
     v-glass-optics="toolsHovered || toolsFocused || confirmingDelete">
     <template v-if="confirmingDelete">
       <button class="artwork-tool danger" type="button" :disabled="deleting"
-        @click="emit('delete')">{{ deleting ? '移入中…' : '确认删除' }}</button>
+        @click="emit('delete')">{{ g(deleting ? 'movingCard' : 'confirmDelete') }}</button>
       <button class="artwork-tool" type="button" :disabled="deleting"
-        @click="emit('cancelDelete')">取消</button>
+        @click="emit('cancelDelete')">{{ g('cancel') }}</button>
     </template>
     <template v-else>
-      <StudioTooltip content="收藏后可在顶部按「收藏」筛选">
-        <StudioFavoriteButton class="artwork-tool" data-card-action="favorite" @keydown.enter="$event.repeat && $event.preventDefault()" :active="!!item.favorite" :label="`${item.favorite ? '取消收藏' : '收藏'}：${title}`"
+      <StudioTooltip :content="g('cardFavoriteHint')">
+        <StudioFavoriteButton class="artwork-tool" data-card-action="favorite" @keydown.enter="$event.repeat && $event.preventDefault()" :active="!!item.favorite" :label="g(item.favorite ? 'unfavoriteCard' : 'favoriteCard', { title })"
           :class="{ 'artwork-tool-on': item.favorite }"
           :aria-pressed="!!item.favorite"
-          :aria-label="`${item.favorite ? '取消收藏' : '收藏'}：${title}`"
+          :aria-label="g(item.favorite ? 'unfavoriteCard' : 'favoriteCard', { title })"
           @click="emit('favorite')">
         </StudioFavoriteButton>
       </StudioTooltip>
       <StudioTooltip v-if="item.engine !== 'manga-screen'" :content="continueTarget.label">
-        <RouterLink class="artwork-tool" data-card-action="continue" :aria-label="`${continueTarget.label}：${title}`" :to="continueTarget.to">
+        <RouterLink class="artwork-tool" data-card-action="continue" :aria-label="g('continueCard', { label: continueTarget.label, title })" :to="continueTarget.to">
           <ArchiveIcon name="spark" />
         </RouterLink>
       </StudioTooltip>
-      <StudioTooltip content="删除作品">
+      <StudioTooltip :content="g('deleteCard')">
         <button class="artwork-tool danger" type="button" data-card-action="delete"
-          :aria-label="`删除作品：${title}`"
+          :aria-label="g('deleteCardTitle', { title })"
           @click="emit('requestDelete')">
           <ArchiveIcon name="trash" />
         </button>
       </StudioTooltip>
-      <StudioTooltip v-if="storyOrigin" :content="`返回 ${storyOrigin.title}`">
-        <RouterLink class="artwork-tool" data-card-action="story" :aria-label="`返回 ${storyOrigin.title}`" :to="storyOriginRoute(storyOrigin)"><ArchiveIcon name="book" /></RouterLink>
+      <StudioTooltip v-if="storyOrigin" :content="g('backToStory', { title: storyOrigin.title })">
+        <RouterLink class="artwork-tool" data-card-action="story" :aria-label="g('backToStory', { title: storyOrigin.title })" :to="storyOriginRoute(storyOrigin)"><ArchiveIcon name="book" /></RouterLink>
       </StudioTooltip>
     </template>
   </div>
@@ -56,7 +56,7 @@
     ref="artworkButton"
     class="artwork-button" data-card-action="view"
     :type="selectionMode ? undefined : 'button'"
-    :aria-label="selectionMode ? undefined : `欣赏作品：${title}`"
+    :aria-label="selectionMode ? undefined : g('openCard', { title })"
     @click="openArtwork"
   >
     <div class="artwork-media" @pointerenter="tilt.enter" @pointermove="tilt.move" @pointerleave="tilt.reset" @pointercancel="tilt.reset">
@@ -106,15 +106,16 @@
   </component>
   <div v-if="previewFailed || (!imageUrl && !thumbUrl && missing)" class="artwork-recovery" role="status">
     <ArchiveIcon name="image" />
-    <span>作品图片暂时无法读取</span>
-    <button class="artwork-retry" type="button" :aria-label="`重新读取图片：${title}`" @click="retryPreview">重新读取</button>
+    <span>{{ g('cardImageFailed') }}</span>
+    <button class="artwork-retry" type="button" :aria-label="g('retryCardImage', { title })" @click="retryPreview">{{ g('retry') }}</button>
   </div>
-  <p v-if="deleting" class="artwork-delete-status" role="status">移入回收站中…</p>
+  <p v-if="deleting" class="artwork-delete-status" role="status">{{ g('movingToTrash') }}</p>
   <CardEdgeLight v-if="!selectionMode && !confirmingDelete && !deleting" />
 </article>
 </template>
 
 <script setup lang="ts">
+import { galleryText as g } from '@/i18n/gallery'
 import type { ArtworkRecord } from '@/types/artwork'
 import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, shallowRef, watch } from 'vue'
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -133,7 +134,7 @@ const props = defineProps<{
   thumbUrls: ReadonlyMap<string, string>; cardUrls: ReadonlyMap<string, string>; cors?: 'anonymous'; missing: boolean;
   selectionMode: boolean; selected: boolean; confirmingDelete: boolean; deleting: boolean;
 }>()
-const continueTarget = computed(() => artworkContinueTarget(props.item, 'remix'))
+const continueTarget = computed(() => artworkContinueTarget(props.item, 'remix', g))
 const skeleton = useOpacityLeave()
 const storyOrigin = computed(() => readStoryOrigin(props.item.storyOrigin))
 const artworkButton = ref<HTMLElement | null>(null)

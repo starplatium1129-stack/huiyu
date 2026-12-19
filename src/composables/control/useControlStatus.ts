@@ -1,4 +1,5 @@
 import { voiceEngineLabels } from '@/application/voice/enginePolicy'
+import { controlText as t } from '@/i18n/control'
 /**
  * 控制面板 · 状态轮询与渲染（从 ControlView.vue 拆出）。
  *
@@ -111,15 +112,18 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const uptime = ref('')
   /** 前端构建信息：公网分享伺服 dist/，源码过期时提示重建 */
   const webBuild = ref<{ distReady: boolean; builtAt: string | null; stale: boolean } | null>(null)
-  const feedbackText = ref('正在检测本地服务…')
-  const actionNote = ref('')
+  type StatusMessageKey = Parameters<typeof t>[0]
+  const feedbackKey = ref<StatusMessageKey>('checkingServices')
+  const feedbackText = computed(() => t(feedbackKey.value))
+  const actionNoteKey = ref<StatusMessageKey>()
+  const actionNote = computed(() => actionNoteKey.value ? t(actionNoteKey.value) : '')
   const overviewFeedback = computed(() => {
     if (serviceChecking.value || (!statusLoaded.value && !statusError.value)) return {
-      title: statusLoaded.value ? '正在刷新本机服务状态…' : '正在检测本地服务…',
-      note: '请稍候，正在确认本机连接状态。',
+      title: statusLoaded.value ? t('refreshingServices') : t('checkingServices'),
+      note: t('confirmConnection'),
     }
-    if (statusError.value) return { title: '本机服务状态待确认', note: '本次检测未能完成，请检查控制服务后重试。' }
-    return { title: feedbackText.value, note: actionNote.value || '正在读取本机服务状态。' }
+    if (statusError.value) return { title: t('unconfirmedServices'), note: t('serviceRetry') }
+    return { title: feedbackText.value, note: actionNote.value || t('readingServices') }
   })
   const logs = ref<string[]>([])
   const logsOpen = ref(false), logsLoading = ref(false)
@@ -281,8 +285,8 @@ export function useControlStatus({ showToast }: StatusHooks) {
     actionBusy.value = data.operation?.status === 'running'
     const overview = serviceOverview(data)
     imageProvider.value = overview.provider
-    feedbackText.value = overview.title
-    actionNote.value = overview.note
+    feedbackKey.value = overview.title
+    actionNoteKey.value = overview.note
     serviceChecking.value = false
   }
 

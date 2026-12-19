@@ -27,36 +27,17 @@ export function logSeverityClass(line: string) {
 export function serviceOverview(data: ControlStatus) {
   const imageOnline = data.comfyOnline
   const provider = data.imageProvider === undefined ? 'comfy' : data.imageProvider
-  if (data.restartRequired) return { provider, title: '配置已保存，重新启动应用后生效', note: '当前连接仍使用原设置；重新启动后会使用下方已保存的配置。' }
-  let title: string, note: string
-  if (provider === 'remote') {
-    title = data.nativeRuntimeFilesReady ? '远程原生绘图已连接' : '远程原生绘图待连接'
-    note = data.nativeRuntimeFilesReady ? '模型与 LoRA 使用远程资源' : '请检查远程地址、密钥和远端模型'
-  } else if (provider === 'native') {
-    title = data.nativeRuntimeFilesReady ? '原生运行库已就绪' : '原生运行库待准备'
-    note = data.nativeRuntimeFilesReady
-      ? '生成时按需加载模型'
-      : '前往绘图与模型完成配置'
-  } else if (provider === null) {
-    title = '绘图引擎配置待确认'
-    note = '请在原生首次配置中检查引擎设置。'
-  } else if (imageOnline && data.ttsOnline && (data.llama?.online || data.ollamaOnline)) {
-    title = '画面、语音与聊天均已就绪'
-    note = '可以完整使用绘制台、角色房间与配音。'
-  } else if (imageOnline && data.ttsOnline) {
-    title = '画面与语音就绪'
-    note = '出图与 AI 声线可用；本地聊天可在首次配置中准备 llama.cpp，也可使用 API。'
-  } else if (imageOnline) {
-    title = '画面创作就绪'
-    note = '可正常出图。需要角色声线时启动语音服务。'
-  } else if (data.ttsOnline) {
-    title = '语音已连接 · 等待绘图引擎'
-    note = '按需启动 ComfyUI，即可开始绘图。'
-  } else {
-    title = '浏览可用 · 等待生成服务'
-    note = '网站本身正常。按需启动绘图或语音服务，也可以先浏览角色与场景。'
-  }
-  return { provider, title, note }
+  if (data.restartRequired) return { provider, title: 'savedRestart', note: 'savedRestartNote' } as const
+  if (provider === 'remote' && data.nativeRuntimeFilesReady) return { provider, title: 'remoteReady', note: 'remoteModels' } as const
+  if (provider === 'remote') return { provider, title: 'remoteUnready', note: 'checkRemote' } as const
+  if (provider === 'native' && data.nativeRuntimeFilesReady) return { provider, title: 'nativeReady', note: 'nativeReadyNote' } as const
+  if (provider === 'native') return { provider, title: 'nativeUnready', note: 'nativeUnreadyNote' } as const
+  if (provider === null) return { provider, title: 'engineUnconfirmed', note: 'engineCheck' } as const
+  if (imageOnline && data.ttsOnline && (data.llama?.online || data.ollamaOnline)) return { provider, title: 'studioReady', note: 'studioReadyNote' } as const
+  if (imageOnline && data.ttsOnline) return { provider, title: 'drawVoiceReady', note: 'drawVoiceNote' } as const
+  if (imageOnline) return { provider, title: 'drawReady', note: 'drawReadyNote' } as const
+  if (data.ttsOnline) return { provider, title: 'voiceReady', note: 'voiceReadyNote' } as const
+  return { provider, title: 'browseReady', note: 'browseReadyNote' } as const
 }
 
 export function operationProgress(op: ControlOperationView | null) {

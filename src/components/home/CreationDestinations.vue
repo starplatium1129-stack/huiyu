@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { welcomeText as t } from '@/i18n/welcome'
+import { shellText } from '@/i18n/shell'
 import StudioIllustratedCard from '@/components/ui/StudioIllustratedCard.vue'
 import { useThemeIllustration } from '@/composables/useThemeIllustration'
 import inspiration from '@/assets/illustrations/atelier-inspiration-spot-256.webp'
@@ -7,16 +9,16 @@ import collection from '@/assets/illustrations/atelier-collection-spot-256.webp'
 
 defineEmits<{ navigate: [] }>()
 const steps = [
-  { to: '/scene-explorer', title: '挑选场景', art: useThemeIllustration(inspiration, 'scene') },
-  { to: '/prompt-builder', title: '进入绘制台', art: useThemeIllustration(drawing, 'draw') },
-  { to: '/gallery', title: '我的作品', art: useThemeIllustration(collection, 'collection') },
+  { to: '/scene-explorer', label: () => t('chooseScene'), art: useThemeIllustration(inspiration, 'scene') },
+  { to: '/prompt-builder', label: () => t('openStudio'), art: useThemeIllustration(drawing, 'draw') },
+  { to: '/gallery', label: () => shellText('navWorks'), art: useThemeIllustration(collection, 'collection') },
 ]
 </script>
 
 <template>
   <ol class="guide-steps" role="list">
     <li v-for="step in steps" :key="step.to">
-      <StudioIllustratedCard :to="step.to" :title="step.title" compact @click="$emit('navigate')">
+      <StudioIllustratedCard :to="step.to" :title="step.label()" compact @click="$emit('navigate')">
         <template #art>
           <img :src="step.art.value" class="step-art" width="256" height="256" alt="" loading="lazy" decoding="async" draggable="false" />
         </template>

@@ -1,18 +1,18 @@
 <template>
   <section ref="section" class="art-journal container" aria-labelledby="journal-title" data-reveal @focusin="activateImages">
     <header class="journal-heading tw:flex tw:justify-between tw:gap-s-5 tw:mb-s-4">
-      <div><h2 id="journal-title" data-screentone-furniture>画中日常</h2></div>
+      <div><h2 id="journal-title" data-screentone-furniture>{{ t('journal') }}</h2></div>
       <div class="journal-actions">
-        <button v-if="canRefresh || loading || error" ref="refreshButton" type="button" class="journal-more journal-refresh" :aria-disabled="loading" :aria-busy="loading" aria-controls="journal-spread" @click="!loading && emit('refresh')"><ArchiveIcon name="refresh" />{{ loading ? (scenes.length ? '切换中…' : '读取中…') : error ? '重试' : '换一组' }}</button>
-        <RouterLink to="/showcase" class="journal-more">参考画册 <ArchiveIcon name="image" /></RouterLink>
+        <button v-if="canRefresh || loading || error" ref="refreshButton" type="button" class="journal-more journal-refresh" :aria-disabled="loading" :aria-busy="loading" aria-controls="journal-spread" @click="!loading && emit('refresh')"><ArchiveIcon name="refresh" />{{ t(loading ? (scenes.length ? 'switchingPages' : 'readingJournal') : error ? 'retryJournal' : 'anotherSet') }}</button>
+        <RouterLink to="/showcase" class="journal-more">{{ shellText('navLookbook') }} <ArchiveIcon name="image" /></RouterLink>
       </div>
     </header>
     <p v-if="error" class="journal-error" role="status">{{ error }}</p>
     <div id="journal-spread" ref="listRoot" class="journal-spread tw:grid" :aria-busy="loading">
       <RuntimeImage v-for="({ scene, src, width, height }, index) in cards" :key="scene.id" :src="imagesReady ? src : undefined" v-slot="{ image, loaded, failed }">
       <RouterLink class="journal-entry" :class="{ lead: index === 0 }" :data-list-key="scene.id" :data-sensitive="scene.rating === 'R18' || scene.mature" :to="failed ? scene.fallbackTo : '/showcase?scene=' + encodeURIComponent(scene.id)">
-        <div class="journal-art tw:relative tw:overflow-hidden tw:rounded-xl"><img v-if="image.src && !failed" v-bind="image" :class="{ ready: loaded }" :alt="scene.title" :width="width" :height="height" loading="lazy" decoding="async" /><SensitivePreviewVeil v-if="loaded && (scene.rating === 'R18' || scene.mature)" :src="image.src" :crossorigin="image.crossorigin" /><span v-if="!loaded" class="journal-missing tw:flex tw:h-full tw:flex-col tw:items-center tw:justify-center tw:gap-s-2 tw:p-s-4 tw:text-secondary tw:text-body-sm tw:text-center">{{ failed ? '样张未找到' : '样张加载中…' }}</span><CardEdgeLight /></div>
-        <div class="journal-caption tw:min-w-0"><span class="journal-category tw:text-accent tw:text-label-xs">{{ scene.category || '角色片刻' }}</span><h3>{{ scene.title }}</h3><p>{{ excerpt(scene.story) }}</p><span class="journal-read tw:inline-flex tw:items-center tw:gap-s-3 tw:text-label-sm tw:text-secondary">{{ failed ? scene.fallbackLabel : '查看场景' }} <span aria-hidden="true">↗</span></span></div>
+        <div class="journal-art tw:relative tw:overflow-hidden tw:rounded-xl"><img v-if="image.src && !failed" v-bind="image" :class="{ ready: loaded }" :alt="scene.title" :width="width" :height="height" loading="lazy" decoding="async" /><SensitivePreviewVeil v-if="loaded && (scene.rating === 'R18' || scene.mature)" :src="image.src" :crossorigin="image.crossorigin" /><span v-if="!loaded" class="journal-missing tw:flex tw:h-full tw:flex-col tw:items-center tw:justify-center tw:gap-s-2 tw:p-s-4 tw:text-secondary tw:text-body-sm tw:text-center">{{ t(failed ? 'sampleMissing' : 'sampleLoading') }}</span><CardEdgeLight /></div>
+        <div class="journal-caption tw:min-w-0"><span class="journal-category tw:text-accent tw:text-label-xs">{{ scene.category || t('characterMoment') }}</span><h3>{{ scene.title }}</h3><p>{{ excerpt(scene.story) }}</p><span class="journal-read tw:inline-flex tw:items-center tw:gap-s-3 tw:text-label-sm tw:text-secondary">{{ t(failed ? scene.fallbackLabelKey : 'viewScene') }} <span aria-hidden="true">↗</span></span></div>
       </RouterLink>
       </RuntimeImage>
       <template v-if="!scenes.length">
@@ -27,10 +27,12 @@
         </div>
       </template>
     </div>
-    <p v-if="!scenes.length" class="journal-state" role="status">{{ loading ? '加载中…' : error ? '加载失败，请重试。' : '暂无画页。' }}</p>
+    <p v-if="!scenes.length" class="journal-state" role="status">{{ t(loading ? 'journalLoading' : error ? 'journalUnavailable' : 'noPages') }}</p>
   </section>
 </template>
 <script setup lang="ts">
+import { homeText as t } from '@/i18n/home'
+import { shellText } from '@/i18n/shell'
 import { computed, nextTick, onMounted, onScopeDispose, ref, watch } from 'vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -77,7 +79,7 @@ watch(section, (next, previous) => {
   if (next && !imagesReady.value) observer?.observe(next)
 })
 onScopeDispose(() => observer?.disconnect())
-function excerpt(story?: string) { return (story || '一些想留下的光影，一段只属于角色的时光。').replace(/^【[^】]+】/, '').slice(0, 84) }
+function excerpt(story?: string) { return (story || t('journalStoryFallback')).replace(/^【[^】]+】/, '').slice(0, 84) }
 </script>
 <style scoped>
 @reference "../../assets/css/tailwind.css";

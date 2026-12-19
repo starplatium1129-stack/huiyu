@@ -3,24 +3,24 @@
     <dialog ref="dialog" class="appearance-dialog" data-fluid-glass="regular" data-liquid-only v-glass-optics aria-labelledby="appearance-title" @close="onClosed" @cancel.prevent="close()" @click="backdropClose">
       <header class="appearance-heading">
         <div>
-          <h2 id="appearance-title">{{ section === 'keyboard' ? '键盘快捷键' : '外观与动态效果' }}</h2>
+          <h2 id="appearance-title">{{ shellText(section === 'keyboard' ? 'shortcuts' : 'appearance') }}</h2>
           <template v-if="section === 'appearance'">
-            <p class="appearance-save-note" role="status">{{ saveNotes[saveState] }}</p>
+            <p class="appearance-save-note" role="status">{{ t(saveNotes[saveState]) }}</p>
             <div v-if="saveState === 'failed' || saveState === 'unconfirmed'" class="tw:flex tw:flex-wrap tw:gap-s-2 tw:mt-s-2">
-              <button type="button" class="btn btn-ghost btn-sm" @click="resolveSave('retry')">重试保存</button>
-              <button v-if="saveState === 'failed'" type="button" class="btn btn-ghost btn-sm" @click="resolveSave('discard')">放弃外观更改</button>
+              <button type="button" class="btn btn-ghost btn-sm" @click="resolveSave('retry')">{{ t('retrySave') }}</button>
+              <button v-if="saveState === 'failed'" type="button" class="btn btn-ghost btn-sm" @click="resolveSave('discard')">{{ t('discard') }}</button>
             </div>
           </template>
         </div>
-        <button class="btn btn-quiet btn-icon appearance-close" type="button" aria-label="关闭" autofocus @click="close()"><ArchiveIcon name="close" /></button>
+        <button class="btn btn-quiet btn-icon appearance-close" type="button" :aria-label="shellText('close')" autofocus @click="close()"><ArchiveIcon name="close" /></button>
       </header>
-      <div ref="content" class="appearance-content" :tabindex="section === 'keyboard' ? 0 : -1" role="region" :aria-label="section === 'keyboard' ? '快捷键列表' : '外观设置'" :aria-busy="!!request && !panel && !failed">
+      <div ref="content" class="appearance-content" :tabindex="section === 'keyboard' ? 0 : -1" role="region" :aria-label="t(section === 'keyboard' ? 'shortcutList' : 'settings')" :aria-busy="!!request && !panel && !failed">
         <component :is="panel" v-if="request && panel" :section="section" />
         <div v-else class="appearance-feedback">
           <span class="appearance-feedback-mark" aria-hidden="true"><ArchiveIcon :name="section === 'keyboard' ? 'gear' : 'palette'" /></span>
-          <p v-if="failed" role="alert">设置面板{{ retried ? '仍未加载，请检查连接后重新载入应用' : '暂未加载' }}，当前外观设置已保留。</p>
-          <p v-else role="status">正在打开{{ section === 'keyboard' ? '键盘快捷键' : '外观设置' }}…</p>
-          <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retry">{{ retried ? '重新载入应用' : '重新读取' }}</button>
+          <p v-if="failed" role="alert">{{ t(retried ? 'panelFailedAgain' : 'panelFailed') }}</p>
+          <p v-else role="status">{{ t(section === 'keyboard' ? 'openingShortcuts' : 'openingSettings') }}</p>
+          <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retry">{{ t(retried ? 'reloadApp' : 'readAgain') }}</button>
         </div>
       </div>
     </dialog>
@@ -28,6 +28,8 @@
 </template>
 
 <script setup lang="ts">
+import { appearanceText as t } from '@/i18n/appearance'
+import { shellText } from '@/i18n/shell'
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch, type Component, type ShallowRef } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
@@ -44,7 +46,7 @@ const request = shallowRef<AppearanceRequest>()
 const section = computed(() => request.value?.section ?? 'appearance')
 const failed = ref(false), retried = ref(false)
 const saveState = appearanceWriter.state
-const saveNotes = { idle: '自动保存', saving: '正在保存外观…', saved: '外观已保存', failed: '外观未保存，可重试或放弃更改。', unconfirmed: '外观保存尚未确认，请保持窗口打开并重试。' }
+const saveNotes = { idle: 'saveIdle', saving: 'saving', saved: 'saved', failed: 'saveFailed', unconfirmed: 'saveUnconfirmed' } as const
 const dialog = ref<HTMLDialogElement | null>(null), content = ref<HTMLElement | null>(null)
 const route = useRoute()
 let opening = 0

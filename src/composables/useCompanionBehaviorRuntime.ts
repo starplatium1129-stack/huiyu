@@ -5,7 +5,6 @@ import { computed, onMounted, onUnmounted, ref, watch, type Ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { usePolling } from './usePolling'
 import type { CompanionDesktopBridge } from '@/types/desktop'
-import { controlApi } from '@/api/controlApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { hasRuntimeTasks, getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
@@ -296,7 +295,7 @@ export function useCompanionBehaviorRuntime(deps: CompanionBehaviorRuntimeDeps) 
     eventPollController = controller
     try {
       const [status, tasks] = await Promise.all([
-        controlApi.getStatus({ signal }).catch(() => null),
+        import('@/api/controlApi').then(({ controlApi }) => signal.aborted ? null : controlApi.getStatus({ signal })).catch(() => null),
         taskReader.read(signal).catch(() => null),
       ])
       if (!alive || signal.aborted || revision !== eventRevision || source !== imageMediaSession() || character !== activeChar.value || !desktopWindowVisible()

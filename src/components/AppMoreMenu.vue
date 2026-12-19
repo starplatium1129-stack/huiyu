@@ -1,13 +1,15 @@
 <script setup lang="ts">
+import { shellText as t } from '@/i18n/shell'
 import { nextTick, onDeactivated, ref, useId, watch } from 'vue'
 import { createReusableTemplate, useResizeObserver } from '@vueuse/core'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
 import AppearanceLaunchers from './AppearanceLaunchers.vue'
-import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
+import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import type { ArchiveGroup } from '@/router/navigationItems'
 
 defineProps<{
   compact: boolean
-  groups: readonly { heading: string; items: readonly { id: string; label: string; to: string; icon: ArchiveIconName }[] }[]
+  groups: readonly ArchiveGroup[]
   activeId: string
   pendingPath: string
   intentPath: string
@@ -56,39 +58,39 @@ function focusFirstPage(event: Event) {
 
 <template>
   <DefineLinks>
-    <section v-for="group in groups" :key="group.heading" class="nav-more-group" :aria-label="group.heading">
-      <h3 class="nav-more-group-label">{{ group.heading }}</h3>
+    <section v-for="group in groups" :key="group.headingKey" class="nav-more-group" :aria-label="t(group.headingKey)">
+      <h3 class="nav-more-group-label">{{ t(group.headingKey) }}</h3>
       <RouterLink v-for="item in group.items" :key="item.id" :to="item.to"
         :target="openBesideTask(item.to) ? '_blank' : undefined"
         :rel="openBesideTask(item.to) ? 'noopener' : undefined"
         :class="{ active:activeId === item.id }" :aria-current="activeId === item.id ? 'page' : undefined"
         :data-pending="pendingPath === item.to || undefined" :data-intent="intentPath === item.to || undefined"
         @click="emit('navigate', $event)">
-        <ArchiveIcon :name="item.icon" /><span>{{ item.label }}</span>
-        <small v-if="activeId === item.id" class="nav-current-label">当前</small>
-        <small v-if="openBesideTask(item.to)" class="nav-current-label">新窗口<span class="sr-only">，当前创作任务继续运行</span></small>
+        <ArchiveIcon :name="item.icon" /><span>{{ t(item.labelKey) }}</span>
+        <small v-if="activeId === item.id" class="nav-current-label">{{ t('current') }}</small>
+        <small v-if="openBesideTask(item.to)" class="nav-current-label">{{ t('newWindow') }}<span class="sr-only">{{ t('taskStays') }}</span></small>
       </RouterLink>
     </section>
     <div class="nav-more-utilities">
-      <button class="nav-help" type="button" @click="emit('guide')"><ArchiveIcon name="book" />新手引导</button>
+      <button class="nav-help" type="button" @click="emit('guide')"><ArchiveIcon name="book" /> {{ t('quickGuide') }}</button>
       <AppearanceLaunchers @open="emit('appearance')" />
     </div>
   </DefineLinks>
   <template v-if="compact">
     <button v-show="!open" ref="inlineTrigger" type="button" class="nav-more-trigger" :aria-expanded="open" :aria-controls="open ? inlineId : undefined" @click="open = true">
-      <span class="nav-more-label">更多</span><ArchiveIcon name="chevron-down" class="nav-more-chevron" />
+      <span class="nav-more-label">{{ t('more') }}</span><ArchiveIcon name="chevron-down" class="nav-more-chevron" />
     </button>
-    <section v-if="open" :id="inlineId" ref="inlineContent" class="nav-more-menu nav-more-inline" aria-label="更多页面">
+    <section v-if="open" :id="inlineId" ref="inlineContent" class="nav-more-menu nav-more-inline" :aria-label="t('morePages')">
       <header class="nav-more-heading">
-        <strong>更多页面</strong>
-        <button class="btn btn-quiet btn-sm nav-back-button" type="button" @click="back">返回主菜单</button>
+        <strong>{{ t('morePages') }}</strong>
+        <button class="btn btn-quiet btn-sm nav-back-button" type="button" @click="back">{{ t('backMenu') }}</button>
       </header>
       <MenuLinks />
     </section>
   </template>
-  <StudioPopover v-else v-model:open="open" instant label="更多页面" content-class="nav-more-menu" @open-auto-focus="focusFirstPage" @close-auto-focus="onCloseAutoFocus">
-    <template #trigger><button type="button" class="nav-more-trigger"><span class="nav-more-label">更多</span><ArchiveIcon name="chevron-down" class="nav-more-chevron" /></button></template>
-    <header class="nav-more-heading"><strong>更多页面</strong><button class="btn btn-quiet btn-icon" type="button" aria-label="关闭更多页面" @click="open = false"><ArchiveIcon name="close" /></button></header>
+  <StudioPopover v-else v-model:open="open" instant :label="t('morePages')" content-class="nav-more-menu" @open-auto-focus="focusFirstPage" @close-auto-focus="onCloseAutoFocus">
+    <template #trigger><button type="button" class="nav-more-trigger"><span class="nav-more-label">{{ t('more') }}</span><ArchiveIcon name="chevron-down" class="nav-more-chevron" /></button></template>
+    <header class="nav-more-heading"><strong>{{ t('morePages') }}</strong><button class="btn btn-quiet btn-icon" type="button" :aria-label="t('closeMore')" @click="open = false"><ArchiveIcon name="close" /></button></header>
     <MenuLinks />
   </StudioPopover>
 </template>

@@ -1,8 +1,9 @@
 <template>
   <div class="route-loader" :class="{ active: loading }" aria-hidden="true"><i></i></div>
-  <span class="sr-only" role="status" aria-label="页面加载状态" aria-live="polite" aria-atomic="true">{{ loading ? `正在打开${pendingTitle}…` : '' }}</span>
+  <span class="sr-only" role="status" :aria-label="t('pageStatus')" aria-live="polite" aria-atomic="true">{{ loading ? t('openingPage', { page: pendingTitle }) : '' }}</span>
 </template>
 <script setup lang="ts">
+import { shellText as t } from '@/i18n/shell'
 import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { hasUnifiedDocumentPolicy, needsDocumentReload } from '@/router/documentPolicy'

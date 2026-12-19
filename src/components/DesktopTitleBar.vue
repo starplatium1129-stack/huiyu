@@ -41,6 +41,7 @@
 <script setup lang="ts">
 import { getRuntimeTaskSummary } from '@/api/runtimeTasks'
 import { pendingTaskRequests, runtimeTasks } from '@/stores/runtimeTaskState'
+import { routeTitle } from '@/router/routeTitle'
 import { computed, onMounted, onUnmounted, ref, onScopeDispose, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -123,7 +124,7 @@ let companionRevision = 0
 
 useDesktopTaskFeedback()
 
-const pageTitle = computed(() => typeof route.meta.title === 'string' ? route.meta.title.trim() : '')
+const pageTitle = computed(() => route.meta.titleKey ? routeTitle(route) : '')
 const canBack = computed(() => Boolean(route.fullPath && router.options.history.state.back))
 const canForward = computed(() => Boolean(route.fullPath && router.options.history.state.forward))
 const connectionLabel = computed(() => connection.value === 'ready' ? '网关已连接' : connection.value === 'starting' ? '正在连接网关' : '网关未连接')

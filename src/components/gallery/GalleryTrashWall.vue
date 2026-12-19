@@ -1,18 +1,18 @@
 <template>
   <div class="trash-wall" :style="{ '--wall-cols': columnCount }" :aria-busy="trashClearing || trashLoading">
     <div v-if="trashItems.length || trashClearing" class="trash-toolbar">
-      <span class="trash-hint">删除内容保留 30 天</span>
+      <span class="trash-hint">{{ g('deletedRetained') }}</span>
       <div class="trash-actions">
-        <span class="trash-count" aria-live="polite">{{ trashLoading ? '读取中…' : trashError ? '数量待确认' : `${trashItems.length} 幅` }}</span>
+        <span class="trash-count" aria-live="polite">{{ trashLoading ? g('reading') : trashError ? g('countUnknown') : g('shortWorkCount', { count: trashItems.length }) }}</span>
         <button class="btn btn-ghost btn-danger btn-sm" type="button"
           :disabled="!trashItems.length || trashBusy !== null || trashClearing" @click="emit('clear')">
-          <ArchiveIcon name="broom" />{{ trashClearing ? '清理中…' : '清空回收站' }}
+          <ArchiveIcon name="broom" />{{ trashClearing ? g('clearingTrash') : g('emptyTrash') }}
         </button>
       </div>
     </div>
-    <ArchiveStatePanel v-if="trashLoading" kind="loading" heading-level="h2" title="正在读取回收站" :compact="!!trashItems.length" />
-    <ArchiveStatePanel v-else-if="trashError" kind="error" heading-level="h2" title="回收站读取失败" :message="trashError" :compact="!!trashItems.length">
-      <button class="btn btn-primary" type="button" :disabled="trashClearing" @click="emit('reload')">重新读取</button>
+    <ArchiveStatePanel v-if="trashLoading" kind="loading" heading-level="h2" :title="g('loadingTrash')" :compact="!!trashItems.length" />
+    <ArchiveStatePanel v-else-if="trashError" kind="error" heading-level="h2" :title="g('trashFailed')" :message="trashError" :compact="!!trashItems.length">
+      <button class="btn btn-primary" type="button" :disabled="trashClearing" @click="emit('reload')">{{ g('retry') }}</button>
     </ArchiveStatePanel>
     <ArtworkHistoryThumbnails v-if="trashItems.length" v-slot="{ thumbs }" :items="thumbnailItems" active>
       <article
@@ -34,14 +34,14 @@
         </div>
         <div class="artwork-caption">
           <span class="artwork-name truncate">{{ trashPrompt(entry) }}</span>
-          <span class="artwork-date">删除于 {{ formatTrashTime(entry.deletedAt) }}</span>
+          <span class="artwork-date">{{ g('deletedOn', { date: formatTrashTime(entry.deletedAt) }) }}</span>
         </div>
         <div class="artwork-tools">
-          <StudioTooltip anchor content="恢复作品">
+          <StudioTooltip anchor :content="g('restoreWork')">
             <button class="btn btn-ghost btn-sm trash-restore" type="button" :disabled="trashBusy !== null || trashClearing"
-              :aria-label="`恢复作品：${trashPrompt(entry)}`"
+              :aria-label="g('restoreWorkTitle', { title: trashPrompt(entry) })"
               @click="emit('restore', entry.id)">
-              <ArchiveIcon name="spark" /><span>{{ trashBusy === entry.id ? '恢复中…' : '恢复' }}</span>
+              <ArchiveIcon name="spark" /><span>{{ trashBusy === entry.id ? g('restoring') : g('restore') }}</span>
             </button>
           </StudioTooltip>
         </div>
@@ -53,15 +53,16 @@
       :pages="pageCount"
       :disabled="trashClearing || trashLoading"
       class="trash-pagination"
-      label="回收站分页"
+      :label="g('trashPagination')"
     />
-    <ArchiveStatePanel v-if="!trashItems.length && !trashLoading && !trashError" kind="empty" heading-level="h2" title="回收站为空">
-      <button class="btn btn-primary" type="button" @click="emit('back-to-gallery')">返回作品</button>
+    <ArchiveStatePanel v-if="!trashItems.length && !trashLoading && !trashError" kind="empty" heading-level="h2" :title="g('trashEmpty')">
+      <button class="btn btn-primary" type="button" @click="emit('back-to-gallery')">{{ g('backToArtwork') }}</button>
     </ArchiveStatePanel>
   </div>
 </template>
 
 <script setup lang="ts">
+import { createTranslator } from '@/i18n/runtime'
 import { computed, ref, watch } from 'vue'
 import ArtworkHistoryThumbnails from './ArtworkHistoryThumbnails.vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
@@ -72,6 +73,26 @@ import StudioPagination from '@/components/ui/StudioPagination.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import type { TrashEntry } from '@/storage/artworkRepository'
 import { formatTrashTime, trashPrompt } from '@/composables/gallery/galleryHelpers'
+
+const g = createTranslator({
+  deletedRetained: ['删除内容保留 30 天', 'Deleted items are kept for 30 days', '削除した作品は 30 日間保持されます'],
+  shortWorkCount: ['{count} 幅', '{count}', '{count} 点'],
+  clearingTrash: ['清理中…', 'Emptying…', '削除中…'],
+  emptyTrash: ['清空回收站', 'Empty trash', 'ごみ箱を空にする'],
+  loadingTrash: ['正在读取回收站', 'Loading trash', 'ごみ箱を読み込み中'],
+  trashFailed: ['回收站读取失败', 'Could not load trash', 'ごみ箱を読み込めませんでした'],
+  deletedOn: ['删除于 {date}', 'Deleted {date}', '削除日：{date}'],
+  restoreWork: ['恢复作品', 'Restore artwork', '作品を元に戻す'],
+  restoreWorkTitle: ['恢复作品：{title}', 'Restore artwork: {title}', '作品を元に戻す：{title}'],
+  restoring: ['恢复中…', 'Restoring…', '復元中…'],
+  restore: ['恢复', 'Restore', '元に戻す'],
+  trashPagination: ['回收站分页', 'Trash pagination', 'ごみ箱のページ切り替え'],
+  trashEmpty: ['回收站为空', 'Trash is empty', 'ごみ箱は空です'],
+  backToArtwork: ['返回作品', 'Back to artwork', '作品一覧に戻る'],
+  reading: ['读取中…', 'Loading…', '読み込み中…'],
+  countUnknown: ['数量待确认', 'Count unconfirmed', '件数確認中'],
+  retry: ['重新读取', 'Try again', '再読み込み'],
+})
 
 const props = defineProps<{
   columnCount: number

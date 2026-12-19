@@ -32,6 +32,13 @@ document.documentElement.dataset.themeStyle = 'atelier';
 let startupThemeMode: unknown;
 try {
   const appearance = JSON.parse(localStorage.getItem('atelier-desktop-appearance-v1') || 'null');
+  // The allowlist matches src/i18n/locales.ts. ProfilePort takes over when ready.
+  if (appearance?.uiLocale === 'en' || appearance?.uiLocale === 'ja') {
+    document.documentElement.lang = appearance.uiLocale;
+    if (document.querySelector('title')) document.title = appearance.uiLocale === 'en'
+      ? 'HUIYU · Give imagination a place to meet'
+      : 'HUIYU · 想像をかたちに、物語をひとつに';
+  }
   startupThemeMode = appearance?.theme;
   const pixelTheme = appearance?.style === 'terraria';
   document.documentElement.dataset.themeStyle = pixelTheme ? 'terraria' : 'atelier';

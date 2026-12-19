@@ -1,6 +1,6 @@
 <!-- Lucian UX/UI Prompt #212 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#212 -->
 <template>
-  <nav ref="navEl" class="nav u212" aria-label="主导航" :data-scroll-hidden="headerHidden" :data-scrolled="headerScrolled" :data-reduced-motion="headerReduced" @focusin="revealHeader">
+  <nav ref="navEl" class="nav u212" data-main-navigation :aria-label="t('mainNav')" :data-scroll-hidden="headerHidden" :data-scrolled="headerScrolled" :data-reduced-motion="headerReduced" @focusin="revealHeader">
     <div class="nav-inner">
       <!-- 用真 RouterLink:role="link" 的 div 没有 href,没有右键菜单、
            中键新标签页,而 Space 激活链接也不是标准行为 -->
@@ -15,7 +15,7 @@
           v-for="item in primaryNav"
           :key="item.id"
           :to="item.id === 'director' ? drawingDestination : item.to"
-          :aria-label="item.id === 'chat' ? '房间 · 角色聊天' : undefined"
+          :aria-label="item.id === 'chat' ? t('navRoomLabel') : undefined"
           :target="openBesideTask(item.to) ? '_blank' : undefined"
           :rel="openBesideTask(item.to) ? 'noopener' : undefined"
           :class="{ active: activeId === item.id }"
@@ -25,7 +25,7 @@
           @click="selectPage"
         >
           <ArchiveIcon :name="item.icon" />
-          <span class="nav-item-label">{{ item.label }}</span>
+          <span class="nav-item-label">{{ t(item.labelKey) }}</span>
         </RouterLink>
 
         <div ref="moreEl" class="nav-more" :data-open="moreOpen || undefined" :data-active="secondaryActive || undefined"
@@ -39,14 +39,14 @@
       </div>
 
       <!-- 高频工具在紧凑窗口中也保持可达。 -->
-      <div class="nav-utilities" data-fluid-glass="regular" data-liquid-only v-glass-optics="!compactLayout" role="group" aria-label="工作台工具">
+      <div class="nav-utilities" data-fluid-glass="regular" data-liquid-only v-glass-optics="!compactLayout" role="group" :aria-label="t('tools')">
         <button
           type="button"
           class="nav-search tw:cursor-pointer" data-spring-button
-          aria-label="搜索页面、角色、场景与作品"
+          :aria-label="t('searchLabel')"
           aria-haspopup="dialog" aria-keyshortcuts="Control+Shift+k Meta+Shift+k"
           @click="openSearch"
-        ><span class="nav-search-content" data-press-content><ArchiveIcon name="search" /><span class="nav-search-label">搜索</span><kbd aria-hidden="true">{{ searchShortcut }}</kbd></span></button>
+        ><span class="nav-search-content" data-press-content><ArchiveIcon name="search" /><span class="nav-search-label">{{ t('search') }}</span><kbd aria-hidden="true">{{ searchShortcut }}</kbd></span></button>
         <TaskCenterButton />
         <span class="nav-utility-divider" aria-hidden="true"></span>
         <AppThemeToggle />
@@ -59,7 +59,7 @@
         class="nav-menu-toggle"
         aria-controls="primary-navigation"
         :aria-expanded="menuOpen ? 'true' : 'false'"
-        :aria-label="menuOpen ? '关闭导航菜单' : '打开导航菜单'"
+        :aria-label="t(menuOpen ? 'closeNav' : 'openNav')"
         @click="toggleMenu"
       ><ArchiveIcon :name="menuOpen ? 'close' : 'menu'" /></button>
     </div>
@@ -68,6 +68,7 @@
 </template>
 
 <script setup lang="ts">
+import { shellText as t } from '@/i18n/shell'
 import { useMotionPreference } from '../composables/useMotionPreference'
 import BrandLogo from '@/components/BrandLogo.vue'
 import {

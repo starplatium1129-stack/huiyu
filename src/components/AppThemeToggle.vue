@@ -10,6 +10,7 @@
   </StudioTooltip>
 </template>
 <script setup lang="ts">
+import { shellText as t } from '@/i18n/shell'
 import { computed, onBeforeUnmount, onDeactivated, ref } from 'vue'
 import { useTheme } from '@/composables/useTheme'
 import { useMotionPreference, useToggleMotion } from '@/composables/useMotionPreference'
@@ -26,7 +27,7 @@ useToggleMotion(() => theme.value === 'dark', progress => {
   if (sun) { sun.style.transform = `rotate(${-90 * progress}deg) scale(${1 - .6 * progress})`; sun.style.opacity = String(1 - opacity) }
   if (moon) { moon.style.transform = `rotate(${45 * (1 - progress)}deg) scale(${.4 + .6 * progress})`; moon.style.opacity = String(opacity) }
 })
-const label = computed(() => theme.value === 'light' ? '切换为深色模式' : '切换为亮色模式')
+const label = computed(() => t(theme.value === 'light' ? 'darkMode' : 'lightMode'))
 function toggle(event: MouseEvent) { toggleTheme(event.currentTarget as HTMLButtonElement) }
 const releaseReveal = () => cancelThemeReveal(button.value)
 onBeforeUnmount(releaseReveal)

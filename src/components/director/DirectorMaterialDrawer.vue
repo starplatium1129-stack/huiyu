@@ -1,10 +1,10 @@
 <template>
-  <TabsRoot v-model="active" as-child :unmount-on-hide="false"><section class="material-drawer" aria-label="创作素材">
+  <TabsRoot v-model="active" as-child :unmount-on-hide="false"><section class="material-drawer" :aria-label="t('creationMaterials')">
     <div class="material-heading">
-      <span><i class="workbench-heading-icon" aria-hidden="true"><ArchiveIcon name="scene" /></i>创作素材</span>
-      <button v-if="compact" class="btn btn-quiet btn-sm" type="button" aria-controls="drawing-canvas" @click="$emit('back', $event)"><ArchiveIcon name="image" />返回画布</button>
+      <span><i class="workbench-heading-icon" aria-hidden="true"><ArchiveIcon name="scene" /></i>{{ t('creationMaterials') }}</span>
+      <button v-if="compact" class="btn btn-quiet btn-sm" type="button" aria-controls="drawing-canvas" @click="$emit('back', $event)"><ArchiveIcon name="image" />{{ t('backToCanvas') }}</button>
     </div>
-    <TabsList class="workbench-tabs material-switch" aria-label="素材分类">
+    <TabsList class="workbench-tabs material-switch" :aria-label="t('materialTabs')">
       <AnimatedSelection variant="underline" />
       <TabsTrigger v-for="item in sections" :key="item.id" :value="item.id" as-child><button type="button" data-spring-button
         :id="`material-tab-${item.id}`" :aria-controls="`material-${item.id}`"
@@ -25,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingText as t } from '@/i18n/drawing'
 import { computed, reactive, ref, watch, nextTick } from 'vue'
 import DeferredPanel from './DeferredPanel.vue'
 import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
@@ -58,11 +59,11 @@ watch(() => props.sceneContext, value => { if (value) active.value = 'scenes' })
 defineExpose({ selectSection, activeSection: computed(() => active.value) })
 const sections = computed(() => {
   const items: Array<{ id: string; label: string; icon: ArchiveIconName }> = [
-    { id: 'character', label: '角色', icon: 'character' },
-    { id: 'scenes', label: '场景', icon: 'scene' },
-    { id: 'story', label: '描述', icon: 'spark' },
+    { id: 'character', label: t('charactersTab'), icon: 'character' },
+    { id: 'scenes', label: t('scenesTab'), icon: 'scene' },
+    { id: 'story', label: t('descriptionTab'), icon: 'spark' },
   ]
-  if (props.expert) items.push({ id: 'history', label: '历史', icon: 'gallery' })
+  if (props.expert) items.push({ id: 'history', label: t('historyTab'), icon: 'gallery' })
   return items
 })
 watch(() => props.expert, value => {

@@ -1,38 +1,38 @@
 <template>
   <div class="control-page">
-    <a class="skip-link" href="#control-main" @click.prevent="focusMain">跳到主要内容</a>
+    <a class="skip-link" href="#control-main" @click.prevent="focusMain">{{ shellText('skipMain') }}</a>
     <header class="control-compact-nav">
-      <RouterLink to="/" aria-label="返回绘遇"><BrandLogo class="nav-logo" /></RouterLink>
-      <StudioSelect :model-value="activeSection" label="控制面板分区" :groups="compactOptions" @update:model-value="selectSection" @trigger-hidden="focusNavigation" />
+      <RouterLink to="/" :aria-label="t('backToHuiyu')"><BrandLogo class="nav-logo" /></RouterLink>
+      <StudioSelect :model-value="activeSection" :label="t('sectionPicker')" :groups="compactOptions" @update:model-value="selectSection" @trigger-hidden="focusNavigation" />
       <div class="control-utility-row"><TaskCenterButton /><AppThemeToggle /><AppSoundToggle /></div>
     </header>
     <div class="control-layout">
-      <aside class="control-rail" aria-label="控制面板导航">
-        <RouterLink to="/" class="control-rail-brand"><BrandLogo class="nav-logo" /><span>控制面板</span></RouterLink>
-        <nav class="control-rail-nav" aria-label="设置分区">
+      <aside class="control-rail" :aria-label="t('navigation')">
+        <RouterLink to="/" class="control-rail-brand"><BrandLogo class="nav-logo" /><span>{{ shellText('control') }}</span></RouterLink>
+        <nav class="control-rail-nav" :aria-label="t('settingsSections')">
           <AnimatedSelection target=".control-rail-link[aria-current='page']" />
-          <div v-for="group in groups" :key="group.label" class="control-nav-group">
-            <p class="control-nav-label">{{ group.label }}</p>
+          <div v-for="group in groups" :key="group.key" class="control-nav-group">
+            <p class="control-nav-label">{{ t(group.key) }}</p>
             <RouterLink v-for="item in group.sections" :key="item.id" class="control-rail-link"
               :to="{ path: '/control', hash: '#' + item.id }" :aria-current="activeSection === item.id ? 'page' : undefined"
               @pointerenter="prewarmSection(item.id)" @focus="prewarmSection(item.id)">
-              <ArchiveIcon :name="item.icon" /><span>{{ item.label }}</span><span v-if="activeSection === item.id" class="control-nav-dot" aria-hidden="true" />
+              <ArchiveIcon :name="item.icon" /><span>{{ t(item.labelKey) }}</span><span v-if="activeSection === item.id" class="control-nav-dot" aria-hidden="true" />
             </RouterLink>
           </div>
         </nav>
         <div class="control-rail-foot">
-          <RouterLink class="control-home-link nav-local-home" to="/"><ArchiveIcon name="chevron-down" class="control-back-icon" />返回画室</RouterLink>
+          <RouterLink class="control-home-link nav-local-home" to="/"><ArchiveIcon name="chevron-down" class="control-back-icon" />{{ t('backToStudio') }}</RouterLink>
           <div class="control-utility-row"><TaskCenterButton /><AppThemeToggle /><AppSoundToggle /></div>
         </div>
       </aside>
       <div class="control-content">
         <main id="control-main" class="control-shell" tabindex="-1">
-          <ControlIntro :title="currentSection.label" :description="currentSection.description" :group="currentSection.group">
-            <template #actions><RouterLink class="btn btn-ghost btn-sm" to="/guide"><ArchiveIcon name="book" />使用指南</RouterLink></template>
+          <ControlIntro :title="t(currentSection.labelKey)" :description="currentSection.descriptionKey ? t(currentSection.descriptionKey) : undefined" :group="t(currentSection.groupKey)">
+            <template #actions><RouterLink class="btn btn-ghost btn-sm" to="/guide"><ArchiveIcon name="book" />{{ shellText('guide') }}</RouterLink></template>
           </ControlIntro>
           <div v-if="statusError" class="control-alert" role="alert">
             <ArchiveIcon name="warning" /><span>{{ statusError }}</span>
-            <button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" @click="recheckStatus">{{ serviceChecking ? '检测中…' : '重新连接' }}</button>
+            <button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" @click="recheckStatus">{{ t(serviceChecking ? 'checkingEllipsis' : 'reconnect') }}</button>
           </div>
           <ControlOperation :active-section="activeSection" />
           <!-- Retain opened panels so switching never discards downloads, recovery or unsaved drafts. -->
@@ -40,18 +40,18 @@
             class="control-section" :data-control-section="item.id" v-content-motion:[sectionMotionDir]="activeSection === item.id" :data-route-arrive="activeSection === item.id ? '' : undefined">
             <template v-if="visited.has(item.id) || item.id === 'control-setup' && localSetupRequested">
               <ControlWelcome v-if="item.id === 'control-overview'" />
-              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" cache-key="control:setup" skeleton="form" label="绘图与模型" v-slot="{ component }"><component :is="component" :active="$route.name === 'control' && activeSection === item.id" :recover-local="localSetupRequested" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-voice'" :loader="loadVoice" skeleton="form" label="语音与朗读" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-interrogate'" :loader="loadInterrogateSetup" skeleton="form" label="图片反推" v-slot="{ component }"><component :is="component" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-library'" :loader="loadLibrary" skeleton="cards" label="资源与素材" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" cache-key="control:setup" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" :active="$route.name === 'control' && activeSection === item.id" :recover-local="localSetupRequested" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-voice'" :loader="loadVoice" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-interrogate'" :loader="loadInterrogateSetup" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-library'" :loader="loadLibrary" skeleton="cards" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <div v-else-if="item.id === 'control-personalization'" class="control-panel-stack">
-                <section class="panel-card"><h2 class="panel-heading">外观与交互</h2><AppearanceLaunchers /></section>
+                <section class="panel-card"><h2 class="panel-heading">{{ t('appearanceInteraction') }}</h2><UiLanguageSelector show-save-status /><AppearanceLaunchers /></section>
                 <DesktopPreferences />
               </div>
-              <AsyncPanel v-else-if="item.id === 'control-services'" :loader="loadServices" skeleton="form" label="服务与连接" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-share'" :loader="loadShare" skeleton="form" label="分享与访问" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-storage'" :loader="loadStorage" skeleton="cards" label="存储与体检" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
-              <AsyncPanel v-else-if="item.id === 'control-logs'" :loader="loadLogs" skeleton="list" label="日志与排查" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-services'" :loader="loadServices" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-share'" :loader="loadShare" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-storage'" :loader="loadStorage" skeleton="cards" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-logs'" :loader="loadLogs" skeleton="list" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
             </template>
           </div>
         </main>
@@ -60,6 +60,9 @@
   </div>
 </template>
 <script setup lang="ts">
+import { controlText as t } from '@/i18n/control'
+import UiLanguageSelector from '@/components/UiLanguageSelector.vue'
+import { shellText } from '@/i18n/shell'
 import { useMediaQuery } from '@vueuse/core'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { settingsRepository } from '@/storage/settingsRepository'
@@ -108,17 +111,18 @@ function useLocalSetupPanelLoading() {
   return { localSetupRequested }
 }
 
-const controlSections: Array<{ id: string; group: string; label: string; icon: ArchiveIconName; description?: string }> = [
-  { id: 'control-overview', group: '开始使用', label: '总览与入门', icon: 'eye' },
-  { id: 'control-setup', group: '开始使用', label: '绘图与模型', icon: 'download' },
-  { id: 'control-voice', group: '开始使用', label: '语音与朗读', icon: 'sound' },
-  { id: 'control-interrogate', group: '按需扩展', label: '图片反推', icon: 'search' },
-  { id: 'control-library', group: '开始使用', label: '资源与素材', icon: 'image' },
-  { id: 'control-personalization', group: '偏好与管理', label: '外观与桌面', icon: 'palette' },
-  { id: 'control-services', group: '偏好与管理', label: '服务与连接', icon: 'gear' },
-  { id: 'control-share', group: '偏好与管理', label: '分享与访问', icon: 'upload' },
-  { id: 'control-storage', group: '偏好与管理', label: '存储与体检', icon: 'download' },
-  { id: 'control-logs', group: '偏好与管理', label: '日志与排查', icon: 'book' },
+type ControlKey = Parameters<typeof t>[0]
+const controlSections: Array<{ id: string; groupKey: ControlKey; labelKey: ControlKey; icon: ArchiveIconName; descriptionKey?: ControlKey }> = [
+  { id: 'control-overview', groupKey: 'gettingStarted', labelKey: 'overview', icon: 'eye' },
+  { id: 'control-setup', groupKey: 'gettingStarted', labelKey: 'drawingModels', icon: 'download' },
+  { id: 'control-voice', groupKey: 'gettingStarted', labelKey: 'voiceReading', icon: 'sound' },
+  { id: 'control-interrogate', groupKey: 'extensions', labelKey: 'imageAnalysis', icon: 'search' },
+  { id: 'control-library', groupKey: 'gettingStarted', labelKey: 'assets', icon: 'image' },
+  { id: 'control-personalization', groupKey: 'preferences', labelKey: 'appearanceDesktop', icon: 'palette' },
+  { id: 'control-services', groupKey: 'preferences', labelKey: 'services', icon: 'gear' },
+  { id: 'control-share', groupKey: 'preferences', labelKey: 'share', icon: 'upload' },
+  { id: 'control-storage', groupKey: 'preferences', labelKey: 'storage', icon: 'download' },
+  { id: 'control-logs', groupKey: 'preferences', labelKey: 'logs', icon: 'book' },
 ]
 const aliases: Record<string, string> = {
   'control-inference': 'control-setup', 'control-image-resources': 'control-setup', 'control-remote': 'control-setup',
@@ -148,10 +152,10 @@ function useControlNavigation({ imageProvider, statusLoaded, statusError }: Retu
     return 'control-overview'
   })
   const visited = reactive(new Set<string>([activeSection.value]))
-  const currentSection = computed(() => controlSections.find(section => section.id === activeSection.value)
-    ?? { label: '绘图服务', group: '开始使用', description: '正在确认当前绘图引擎…' })
-  const groups = [...new Set(controlSections.map(section => section.group))].map(label => ({
-    label, sections: controlSections.filter(section => section.group === label),
+  const currentSection = computed<{ groupKey: ControlKey; labelKey: ControlKey; descriptionKey?: ControlKey }>(() => controlSections.find(section => section.id === activeSection.value)
+    ?? { labelKey: 'drawingService', groupKey: 'gettingStarted', descriptionKey: 'checkingEngine' })
+  const groups = [...new Set(controlSections.map(section => section.groupKey))].map(key => ({
+    key, sections: controlSections.filter(section => section.groupKey === key),
   }))
   let navigation = 0
   async function reveal(focus: boolean) {
@@ -214,7 +218,7 @@ watch(activeSection, (next, prev) => {
 }, { flush: 'sync' })
 watch(() => activeSection.value === 'control-share', status.setShareVisible, { immediate: true })
 const { localSetupRequested } = useLocalSetupPanelLoading()
-const compactOptions = groups.map(group => ({ label: group.label, options: group.sections.map(section => ({ value: section.id, label: section.label })) }))
+const compactOptions = computed(() => groups.map(group => ({ label: t(group.key), options: group.sections.map(section => ({ value: section.id, label: t(section.labelKey) })) })))
 const loadInterrogateSetup = () => import('@/components/InterrogateSetupPanel.vue')
 const loadSetup = () => import('@/components/control/ControlSetupPanel.vue')
 const loadVoice = () => import('@/components/control/ControlVoicePanel.vue')

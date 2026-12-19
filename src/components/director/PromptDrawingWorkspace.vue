@@ -18,20 +18,20 @@
     <div class="pb-topline">
       <div class="pb-header">
         <div class="pb-heading-row">
-          <h1 class="pb-title">绘图画室</h1>
+          <h1 class="pb-title">{{ t('studio') }}</h1>
           <span class="pb-character-cue">
             <i class="pb-character-dot" aria-hidden="true" />
-            <span class="pb-character-subtitle">{{ currentCharacterLabel }}<template v-if="currentSceneTitle"> · {{ currentSceneTitle }}</template></span>
+            <span class="pb-character-subtitle">{{ pb.isUnbound ? t('noCharacter') : currentCharacterLabel }}<template v-if="currentSceneTitle"> · {{ currentSceneTitle }}</template></span>
           </span>
           <div class="api-status">
-            <StudioTooltip :content="`${engineStatusText}；${workspace.engineNeedsPreparation.value ? '点击检查并修复本机扩展' : '点击重新检测'}`">
+            <StudioTooltip :content="`${engineStatusText}；${workspace.engineNeedsPreparation.value ? t('engineCheckAndRepair') : t('engineRecheck')}`">
               <button class="badge" :class="engineOnline && engineConnected ? 'badge-online' : 'badge-offline'" type="button"
                 @click="recheckEngineConnection">
                 <ArchiveIcon :name="engineOnline && engineConnected ? 'success' : 'warning'" />
-                <span>{{ drawEngineLabel }} {{ workspace.engineChecking.value ? '正在检查' : native.prewarming.value ? '预热中' : engineOnline ? engineConnected ? '已连接' : '待启动' : workspace.engineNeedsPreparation.value ? localModelIssue(engineStatusText) : '未连接' }}</span>
+                <span>{{ drawEngineLabel }} {{ workspace.engineChecking.value ? t('engineChecking') : native.prewarming.value ? t('engineWarming') : engineOnline ? engineConnected ? t('engineConnected') : t('engineStandby') : workspace.engineNeedsPreparation.value ? localModelIssue(engineStatusText) : t('engineDisconnected') }}</span>
               </button>
             </StudioTooltip>
-            <RouterLink v-if="!workspace.engineChecking.value && (!engineOnline || workspace.preparedModelPending.value)" class="api-recovery-link" :to="drawingSetupRoute">绘图配置</RouterLink>
+            <RouterLink v-if="!workspace.engineChecking.value && (!engineOnline || workspace.preparedModelPending.value)" class="api-recovery-link" :to="drawingSetupRoute">{{ t('setup') }}</RouterLink>
           </div>
         </div>
         <div class="pb-header-meta"><PromptDraftNotice :get-blueprint="getBlueprint" :link-error="deepLinkError" :link-retrying="retryingDeepLink" :generation-busy="generationBusy" @retry-link="retryDeepLink" /></div>
@@ -40,23 +40,23 @@
         <div class="pb-mode-actions">
           <button v-if="descriptionInHeader"
             class="btn btn-ghost btn-sm" type="button" @click="editDescription">
-            <ArchiveIcon name="spark" />编辑描述
+            <ArchiveIcon name="spark" />{{ t('editDescriptionShort') }}
           </button>
           <ToggleGroupRoot type="single" :model-value="pb.directorMode" orientation="horizontal"
-            class="studio-segments studio-segments--compact" data-fluid-glass data-segment-keyboard="managed" aria-label="切换绘图工作模式" @update:model-value="onSelectDirectorMode">
+            class="studio-segments studio-segments--compact" data-fluid-glass data-segment-keyboard="managed" :aria-label="t('workspaceMode')" @update:model-value="onSelectDirectorMode">
             <AnimatedSelection />
-            <ToggleGroupItem value="basic" data-spring-button><span class="studio-control-label">场景模式</span></ToggleGroupItem>
-            <ToggleGroupItem value="pro" data-spring-button><span class="studio-control-label">专家模式</span></ToggleGroupItem>
+            <ToggleGroupItem value="basic" data-spring-button><span class="studio-control-label">{{ t('sceneMode') }}</span></ToggleGroupItem>
+            <ToggleGroupItem value="pro" data-spring-button><span class="studio-control-label">{{ t('expertMode') }}</span></ToggleGroupItem>
           </ToggleGroupRoot>
           <DirectorLayoutControls v-if="!pb.focusMode" :collapsed="directorLayout.collapsed.value" @toggle="toggleLayout" />
           <button class="focus-mode-btn" type="button" data-spring-button
-            :aria-label="pb.focusMode ? '退出专注模式' : '进入专注模式'"
+            :aria-label="pb.focusMode ? t('exitFocusAria') : t('enterFocusAria')"
             :aria-pressed="pb.focusMode"
             @click="pb.focusMode = !pb.focusMode">
             <span class="focus-mode-icon" data-press-content aria-hidden="true">
               <ArchiveIcon name="expand" /><ArchiveIcon name="compress" />
             </span>
-            <span class="focus-mode-label studio-control-label">{{ pb.focusMode ? '退出专注' : '专注模式' }}</span>
+            <span class="focus-mode-label studio-control-label">{{ pb.focusMode ? t('exitFocus') : t('focusMode') }}</span>
           </button>
         </div>
         <div class="pb-utility-actions">
@@ -64,7 +64,7 @@
           <RandomInspirationButton :moss-negative="drawEngine === 'moss' ? native.session.value?.form.negative ?? '' : undefined"
             :blocked="generationBusy || !workspace.draftReady.value"
             @applied="handleInspirationApplied" />
-          <StudioDropdownMenu label="画室辅助工具">
+          <StudioDropdownMenu :label="t('utilityHeading')">
             <template #trigger>
               <button
                 id="director-utility-menu-trigger"
@@ -72,10 +72,10 @@
                 type="button"
                 data-migration-control
                 data-control-motion
-                aria-label="画室工具菜单"
+                :aria-label="t('utilityMenu')"
               >
                 <ArchiveIcon name="gear" />
-                <span class="studio-control-label">工具</span>
+                <span class="studio-control-label">{{ t('tools') }}</span>
               </button>
             </template>
             <template #default="{ run }">
@@ -86,23 +86,23 @@
                 @select.prevent="run(openDataTools)"
               >
                 <ArchiveIcon name="download" />
-                <span>数据与备份</span>
+                <span>{{ t('dataBackup') }}</span>
               </DropdownMenuItem>
               <div class="studio-dropdown-separator" role="separator" />
-              <div class="studio-dropdown-label">画桌维护</div>
+              <div class="studio-dropdown-label">{{ t('maintenance') }}</div>
               <DropdownMenuItem
                 class="studio-dropdown-item"
                 @select.prevent="run(resetLayout)"
               >
                 <ArchiveIcon name="refresh" />
-                <span>恢复默认布局</span>
+                <span>{{ t('resetLayout') }}</span>
               </DropdownMenuItem>
               <DropdownMenuItem
                 class="studio-dropdown-item"
                 @select.prevent="run(recheckEngineConnection)"
               >
                 <ArchiveIcon name="health" />
-                <span>重新检测绘图连接</span>
+                <span>{{ t('recheckDrawing') }}</span>
               </DropdownMenuItem>
             </template>
           </StudioDropdownMenu>
@@ -111,7 +111,7 @@
             :is="dataToolsComp"
             v-model:open="dataToolsOpen"
             dialog-mode
-            launcher-label="数据工具"
+            :launcher-label="t('dataTools')"
             :get-blueprint="getBlueprint"
             @flash="pb.flash"
             @load-blueprint="handleLoadBlueprint"
@@ -122,20 +122,20 @@
 
     <section v-if="route.query.firstDraw === '1' && !displayResultUrl && !pb.focusMode" class="first-drawing" aria-labelledby="first-drawing-title">
       <div>
-        <h2 id="first-drawing-title">生成第一张图</h2>
+        <h2 id="first-drawing-title">{{ t('firstDrawing') }}</h2>
         <p role="status">{{ firstDrawingHint }}</p>
       </div>
       <div class="first-drawing-actions">
         <template v-if="!generationBusy && workspace.draftReady.value">
-          <button v-if="workspace.preparedModelPending.value && !native.mode.value" class="btn btn-ghost btn-sm" type="button" @click="materialBindings.retryInitialization()">重新选用模型</button>
-          <button v-if="canFillExample" class="btn btn-primary btn-sm" type="button" @click="fillExample">填入示例画面</button>
-          <button v-if="engineOnline && !workspace.preparedModelPending.value" ref="exampleEditButton" class="btn btn-ghost btn-sm" type="button" @click="editDescription">编辑画面描述</button>
+          <button v-if="workspace.preparedModelPending.value && !native.mode.value" class="btn btn-ghost btn-sm" type="button" @click="materialBindings.retryInitialization()">{{ t('reselectModel') }}</button>
+          <button v-if="canFillExample" class="btn btn-primary btn-sm" type="button" @click="fillExample">{{ t('fillExample') }}</button>
+          <button v-if="engineOnline && !workspace.preparedModelPending.value" ref="exampleEditButton" class="btn btn-ghost btn-sm" type="button" @click="editDescription">{{ t('editDescription') }}</button>
         </template>
       </div>
     </section>
 
-    <nav v-if="pb.directorMode !== 'pro'" class="drawing-jump-links tw:w-fit tw:rounded-pill tw:p-s-1" data-fluid-glass="clear" v-glass-optics aria-label="绘制区快捷导航">
-      <RouterLink :to="{ query: route.query, hash: '#drawing-materials' }">素材</RouterLink><RouterLink :to="{ query: route.query, hash: '#drawing-canvas' }">画布</RouterLink><RouterLink :to="{ query: route.query, hash: '#stepResult' }" @click="inspector?.selectSection('render')">参数</RouterLink>
+    <nav v-if="pb.directorMode !== 'pro'" class="drawing-jump-links tw:w-fit tw:rounded-pill tw:p-s-1" data-fluid-glass="clear" v-glass-optics :aria-label="t('jumpNav')">
+      <RouterLink :to="{ query: route.query, hash: '#drawing-materials' }">{{ t('materialsShort') }}</RouterLink><RouterLink :to="{ query: route.query, hash: '#drawing-canvas' }">{{ t('canvasShort') }}</RouterLink><RouterLink :to="{ query: route.query, hash: '#stepResult' }" @click="inspector?.selectSection('render')">{{ t('settingsShort') }}</RouterLink>
     </nav>
     <div ref="layoutRoot" class="director-workspace">
       <!-- One action bar: inspector on wide screens, workspace-wide sticky row on narrow screens. -->
@@ -205,9 +205,9 @@
           :interrogate-layout="interrogateLayout"
           @interrogateError="handleInterrogateError"
         /><template #fallback>
-          <section class="stage-slot" aria-label="绘制画布" aria-busy="true">
-            <div class="canvas-heading"><div><ArchiveIcon name="image" /><strong>{{ displayResultUrl ? '当前成片' : currentSceneTitle || '画布' }}</strong><span v-if="currentSceneTitle && !displayResultUrl">场景参考 · 非本次生成</span></div><button v-if="currentSceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" disabled><ArchiveIcon name="scene" />更换场景</button></div>
-            <div class="stage-viewport director-canvas-loading"><AtelierEmptyArt :character="activeCharacterId" /><p role="status">正在准备画布…</p></div>
+          <section class="stage-slot" :aria-label="t('canvas')" aria-busy="true">
+            <div class="canvas-heading"><div><ArchiveIcon name="image" /><strong>{{ displayResultUrl ? t('result') : currentSceneTitle || t('canvasShort') }}</strong><span v-if="currentSceneTitle && !displayResultUrl">{{ t('sceneReferenceOnly') }}</span></div><button v-if="currentSceneTitle || displayResultUrl" class="btn btn-quiet btn-sm" type="button" disabled><ArchiveIcon name="scene" />{{ t('changeScene') }}</button></div>
+            <div class="stage-viewport director-canvas-loading"><AtelierEmptyArt :character="activeCharacterId" /><p role="status">{{ t('canvasLoading') }}</p></div>
           </section>
         </template></Suspense>
 
@@ -217,29 +217,29 @@
         <DirectorMaterialDrawer ref="materialDrawer" :expert="pb.directorMode === 'pro'" :visible="materialsVisible" :compact="directorLayout.compact.value" :scene-context="String(route.query.scene || route.query.blueprint || '')" @back="closeCompactMaterials" @prefetch="prewarmMaterialTab">
         <template #story>
 
-        <AsyncPanel :loader="loadStoryPanel" skeleton="form" label="故事与画面描述" v-slot="{ component }"><component :is="component" @ready="focusDescription" /></AsyncPanel>
+        <AsyncPanel :loader="loadStoryPanel" skeleton="form" :label="t('storyDescription')" v-slot="{ component }"><component :is="component" @ready="focusDescription" /></AsyncPanel>
 
         </template>
         <template #character>
-        <AsyncPanel :loader="loadCharacterPanel" cache-key="director:character" skeleton="cards" label="角色素材" v-slot="{ component }">
+        <AsyncPanel :loader="loadCharacterPanel" cache-key="director:character" skeleton="cards" :label="t('characterMaterials')" v-slot="{ component }">
           <component :is="component" :current-traits="currentTraits" :engine="drawEngine" :canvas-size="genBarSize"
             :size-manually-set="canvasSizeManuallySet" :custom-moss-layout="customMossLayout"
             :popular-source-state="popularSourceState"
             @selectSource="selectCharacterSource" @selectCharacter="selectPopularCharacter" @selectOutfit="selectPopularOutfit" />
         </AsyncPanel>
         <section class="material-current-scene">
-          <div><h3>这一幕</h3><button class="btn btn-quiet btn-sm" type="button" @click="openMaterials('scenes')">更换场景<ArchiveIcon name="chevron-down" /></button></div>
-          <strong>{{ currentSceneTitle || '当前构想' }}</strong>
-          <p>{{ pb.story || '选择场景，或写下这一幕的故事。' }}</p>
-          <button class="btn btn-ghost btn-sm" type="button" @click="editDescription"><ArchiveIcon name="spark" />编辑画面描述</button>
+          <div><h3>{{ t('thisScene') }}</h3><button class="btn btn-quiet btn-sm" type="button" @click="openMaterials('scenes')">{{ t('changeScene') }}<ArchiveIcon name="chevron-down" /></button></div>
+          <strong>{{ currentSceneTitle || t('currentIdea') }}</strong>
+          <p>{{ pb.story || t('chooseOrWrite') }}</p>
+          <button class="btn btn-ghost btn-sm" type="button" @click="editDescription"><ArchiveIcon name="spark" />{{ t('editDescription') }}</button>
         </section>
 
         </template>
         <template #scenes>
-          <AsyncPanel :loader="loadMaterialScenes" skeleton="cards" label="场景素材" v-slot="{ component }"><component :is="component" :bindings="materialBindings" /></AsyncPanel>
+          <AsyncPanel :loader="loadMaterialScenes" skeleton="cards" :label="t('scenesMaterials')" v-slot="{ component }"><component :is="component" :bindings="materialBindings" /></AsyncPanel>
         </template>
         <template #history="{ active }">
-        <AsyncPanel :loader="loadHistoryPanel" skeleton="list" label="作品历史" v-slot="{ component }"><component :is="component" class="advanced-decision"
+        <AsyncPanel :loader="loadHistoryPanel" skeleton="list" :label="t('historyPanel')" v-slot="{ component }"><component :is="component" class="advanced-decision"
           :open-qwen="drawingNavigation.openRecentQwen"
           :can-open-editor="canvasReady() && !reuseRequest && !reuseBusy && !reuseLoading && !drawingNavigation.importing.value && !drawingNavigation.openingEditor.value"
           :history="pb.history" :active="active" :transfer-busy="transferBusy" :loading="pb.historyLoading" :error="pb.historyError" @retry="pb.loadHistory()"
@@ -250,7 +250,7 @@
           @to-shots-batch="handleHistoryToShotsBatch"
         /></AsyncPanel>
         </template>
-        <template #footer><button class="btn btn-quiet btn-sm" type="button" @click="resetLayout"><ArchiveIcon name="refresh" />恢复默认布局</button></template>
+        <template #footer><button class="btn btn-quiet btn-sm" type="button" @click="resetLayout"><ArchiveIcon name="refresh" />{{ t('resetLayout') }}</button></template>
         </DirectorMaterialDrawer>
       </div>
 
@@ -261,10 +261,10 @@
             :anima-disabled="!pb.isPopular && pb.char === 'triad' && !renderBindings.supportsDualCharacter('anima')"
             :krea-disabled="!pb.isPopular && pb.char === 'triad' && !renderBindings.supportsDualCharacter('krea2')"
             :before-switch="native.mode.value ? native.saveBeforeSwitch : undefined" @select-native="renderBindings.setDrawEngine" />
-          <AsyncPanel v-if="native.mode.value" :loader="loadNativeControls" skeleton="inspector" label="绘制参数" v-slot="{ component }"><component :is="component" :drawing="native" :busy="generationBusy" @size-touched="canvasSizeManuallySet = true">
+          <AsyncPanel v-if="native.mode.value" :loader="loadNativeControls" skeleton="inspector" :label="t('renderSettings')" v-slot="{ component }"><component :is="component" :drawing="native" :busy="generationBusy" @size-touched="canvasSizeManuallySet = true">
             <template #style><PromptInspectorStyle :bindings="styleBindings" engine="moss" /></template>
           </component></AsyncPanel>
-          <AsyncPanel v-else :loader="loadInspectorRender" cache-key="director:render" skeleton="inspector" label="绘制参数" v-slot="{ component }"><component :is="component" :bindings="renderBindings">
+          <AsyncPanel v-else :loader="loadInspectorRender" cache-key="director:render" skeleton="inspector" :label="t('renderSettings')" v-slot="{ component }"><component :is="component" :bindings="renderBindings">
             <template #size><GenerationSizePicker :engine="drawEngine" :size="genBarSize" :anima-sizes="animaBarSizes" :custom-size="animaSizeLimits" :busy="generationBusy && generationPresentation.phase !== 'cancelling'" @update:size="setCanvasSize" /></template>
             <template #style><PromptInspectorStyle :bindings="styleBindings" /></template>
           </component></AsyncPanel>
@@ -272,7 +272,7 @@
           </div>
         </template>
         <template #image>
-              <AsyncPanel v-if="stagePanel" :loader="loadImageTools" skeleton="form" label="图像工具" v-slot="{ component }"><component :is="component"
+              <AsyncPanel v-if="stagePanel" :loader="loadImageTools" skeleton="form" :label="t('imageTools')" v-slot="{ component }"><component :is="component"
                 :composition="workspace.compositionBindings"
                 :generation-busy="generationBusy"
                 :interrogate-busy="stagePanel.interrogateBusy"
@@ -304,14 +304,14 @@
                 @setRoomBackground="transferToRoom('background')"
                 @goChatWithResult="transferToRoom('chat')"
               /></AsyncPanel>
-              <p v-else role="status">画布准备完成后，可继续使用图像工具。</p>
+              <p v-else role="status">{{ t('imageToolsPending') }}</p>
         </template>
         <template #prompt>
-          <AsyncPanel v-if="native.mode.value" :loader="loadNativePrompt" skeleton="form" label="提示词预览" v-slot="{ component }"><component :is="component" :drawing="native" /></AsyncPanel>
-          <AsyncPanel v-else :loader="loadInspectorPrompt" skeleton="form" label="提示词工具" v-slot="{ component }"><component :is="component" :bindings="healthBindings" /></AsyncPanel>
+          <AsyncPanel v-if="native.mode.value" :loader="loadNativePrompt" skeleton="form" :label="t('promptPreview')" v-slot="{ component }"><component :is="component" :drawing="native" /></AsyncPanel>
+          <AsyncPanel v-else :loader="loadInspectorPrompt" skeleton="form" :label="t('promptTools')" v-slot="{ component }"><component :is="component" :bindings="healthBindings" /></AsyncPanel>
         </template>
         <template #delivery>
-          <AsyncPanel :loader="loadInspectorDelivery" skeleton="list" label="任务与配音工具" v-slot="{ component }"><component :is="component" :bindings="deliveryBindings" /></AsyncPanel>
+          <AsyncPanel :loader="loadInspectorDelivery" skeleton="list" :label="t('taskAndVoice')" v-slot="{ component }"><component :is="component" :bindings="deliveryBindings" /></AsyncPanel>
         </template>
         <template #actions><div id="drawing-inspector-actions" class="inspector-actions" /></template>
       </DirectorInspector>
@@ -319,10 +319,10 @@
 
     <!-- Toast 已于 2026-08-29 UX 收编退役，统一走全局 useToast（AppToast）；空壳 Transition 一并清除 -->
 
-    <DeferredDialogHost v-if="reuseRequest" :key="String(reuseRequest.record.id)" :loader="loadHistoryReuseDialog" title="沿用作品配方" icon="gallery" @close="cancelReuse" v-slot="{ component }">
+    <DeferredDialogHost v-if="reuseRequest" :key="String(reuseRequest.record.id)" :loader="loadHistoryReuseDialog" :title="t('reuseRecipe')" icon="gallery" @close="cancelReuse" v-slot="{ component }">
       <component v-if="reuseRequest" :is="component" :record="reuseRequest.record" :busy="reuseBusy" :loading="reuseLoading" :error="reuseError" @apply="applyReuse" @cancel="cancelReuse" @retry="retryReuse" />
     </DeferredDialogHost>
-    <DeferredDialogHost v-if="capturedScene" :loader="loadGeneratedSceneDialog" title="保存为场景" icon="image" @close="closeSceneCapture" v-slot="{ component }">
+    <DeferredDialogHost v-if="capturedScene" :loader="loadGeneratedSceneDialog" :title="t('saveAsScene')" icon="image" @close="closeSceneCapture" v-slot="{ component }">
       <component :is="component" :source="capturedScene" @close="closeSceneCapture" />
     </DeferredDialogHost>
     <DeferredPanel :active="compareOpen || inpaintOpen">
@@ -332,6 +332,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingText as t } from '@/i18n/drawing'
 import { localModelIssue } from '@/application/engines/localModelIssue'
 import '@/assets/css/director.css'
 import '@/assets/css/director/components/DirectorStagePanel.css'

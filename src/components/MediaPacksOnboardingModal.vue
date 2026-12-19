@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { onboardingText as t } from '@/i18n/onboarding'
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import MediaPacksOnboardingProgress from '@/components/MediaPacksOnboardingProgress.vue'
+import UiLanguageSelector from './UiLanguageSelector.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useFluidDialog, isBackdropClick } from '@/composables/useFluidDialog'
 import { formatPackBytes, useMediaPacks } from '@/composables/useMediaPacks'
@@ -38,27 +40,29 @@ const litePlan = computed(() => presetPlan('lite'))
 const selectedPlan = computed(() => selectedMode.value === 'full' ? fullPlan.value : litePlan.value)
 const actionLabel = computed(() => {
   const plan = selectedPlan.value
-  if (loading.value) return '正在确认资源…'
-  if (!plan) return '重新读取资源状态'
-  if (!plan.length) return '所选资源已就绪'
-  if (plan.every(pack => pack.installed)) return '更新所选资源'
-  return plan.some(pack => pack.installed) ? '下载并更新所选资源' : '下载所选资源'
+  if (loading.value) return t('checking')
+  if (!plan) return t('checkAgain')
+  if (!plan.length) return t('ready')
+  if (plan.every(pack => pack.installed)) return t('update')
+  return plan.some(pack => pack.installed) ? t('installAndUpdate') : t('install')
 })
 
 function downloadSize(plan: ReturnType<typeof presetPlan>) {
-  if (!plan) return '资源状态待确认'
-  if (!plan.length) return '已就绪，无需下载'
+  if (!plan) return t('unknownStatus')
+  if (!plan.length) return t('noDownload')
   let total = 0
   for (const pack of plan) {
     const size = pack.remote.downloadBytes || pack.remote.bytes
-    if (!Number.isFinite(size) || size <= 0) return '下载大小待确认'
+    if (!Number.isFinite(size) || size <= 0) return t('unknownSize')
     total += size
   }
-  return `预计下载 ${formatPackBytes(total)}`
+  return t('estimatedSize', { size: formatPackBytes(total) })
 }
 
 function planDetails(plan: ReturnType<typeof presetPlan>) {
-  return plan?.map(pack => (pack.installed ? '更新' : '下载') + (pack.id === 'portraits' ? '立绘' : '样张')).join(' + ')
+  return plan?.map(pack => t(pack.id === 'portraits'
+    ? pack.installed ? 'updatePortrait' : 'downloadPortrait'
+    : pack.installed ? 'updateSamples' : 'downloadSamples')).join(' + ')
 }
 
 const progressValue = computed<number | undefined>(() => {
@@ -74,9 +78,9 @@ const progressValue = computed<number | undefined>(() => {
 })
 
 const activePackLabel = computed(() => {
-  if (task.value?.packId === 'portraits') return '人物高清立绘包'
-  if (task.value?.packId === 'showcase') return '场景样张资源库'
-  return '资源包'
+  if (task.value?.packId === 'portraits') return t('portraitPack')
+  if (task.value?.packId === 'showcase') return t('samplePack')
+  return t('pack')
 })
 
 const isRunning = computed(() => task.value?.state === 'running' || task.value?.state === 'cancelling')
@@ -153,25 +157,27 @@ onUnmounted(() => release())
     <div class="media-onboarding-shell">
       <header class="media-onboarding-head">
         <div>
-          <span class="media-onboarding-kicker">首次资源配置</span>
-          <h1 :id="titleId">下载绘遇高清图片资源</h1>
+          <span class="media-onboarding-kicker">{{ t('firstSetup') }}</span>
+          <h1 :id="titleId">{{ t('heading') }}</h1>
           <p class="media-onboarding-sub">
-            安装包已精简体积并内置角色缩略图。按需选择要下载的高清资源包，安装完成后也可随时在「控制室 → 资源与素材」补充或清理。
+            {{ t('description') }}
           </p>
         </div>
         <button
           class="media-onboarding-close"
           type="button"
-          aria-label="关闭窗口"
+          :aria-label="t('closeWindow')"
           @click="dismissOrBackground"
         >
           <ArchiveIcon name="close" />
         </button>
       </header>
 
+      <UiLanguageSelector show-save-status />
+
       <p v-if="error || task?.error" class="media-onboarding-error" role="alert">
         <ArchiveIcon name="warning" />
-        <span>{{ error || task?.error }}</span>
+        <span lang="zh-CN">{{ error || task?.error }}</span>
       </p>
 
       <MediaPacksOnboardingProgress
@@ -188,14 +194,14 @@ onUnmounted(() => release())
 
       <template v-else>
         <fieldset class="media-preset-grid">
-          <legend class="media-visually-hidden">资源下载模式</legend>
+          <legend class="media-visually-hidden">{{ t('preset') }}</legend>
           <label class="media-preset-card" :class="{ selected: selectedMode === 'full' }" :for="`${titleId}-full`">
             <input :id="`${titleId}-full`" v-model="selectedMode" class="media-visually-hidden" :name="titleId" type="radio" value="full" :aria-labelledby="`${titleId}-full-label`">
             <span class="media-preset-top">
-              <strong :id="`${titleId}-full-label`">全量资源包</strong>
-              <span class="media-preset-badge">推荐</span>
+              <strong :id="`${titleId}-full-label`">{{ t('full') }}</strong>
+              <span class="media-preset-badge">{{ t('recommended') }}</span>
             </span>
-            <span class="media-preset-description">补齐人物高清立绘和场景样张，并更新已下载的旧版资源。已有本地和离线资源会保留。</span>
+            <span class="media-preset-description">{{ t('fullDesc') }}</span>
             <span class="media-preset-meta">
               <span>{{ downloadSize(fullPlan) }}</span>
               <span>{{ planDetails(fullPlan) }}</span>
@@ -205,10 +211,10 @@ onUnmounted(() => release())
           <label class="media-preset-card" :class="{ selected: selectedMode === 'lite' }" :for="`${titleId}-lite`">
             <input :id="`${titleId}-lite`" v-model="selectedMode" class="media-visually-hidden" :name="titleId" type="radio" value="lite" :aria-labelledby="`${titleId}-lite-label`">
             <span class="media-preset-top">
-              <strong :id="`${titleId}-lite-label`">精简模式（仅立绘）</strong>
-              <span class="media-preset-badge subtle">省空间</span>
+              <strong :id="`${titleId}-lite-label`">{{ t('lite') }}</strong>
+              <span class="media-preset-badge subtle">{{ t('savesSpace') }}</span>
             </span>
-            <span class="media-preset-description">仅下载或更新人物高清立绘，不改动场景样张。需要时可在控制室补齐样张。</span>
+            <span class="media-preset-description">{{ t('liteDesc') }}</span>
             <span class="media-preset-meta">
               <span>{{ downloadSize(litePlan) }}</span>
               <span>{{ planDetails(litePlan) }}</span>
@@ -218,9 +224,9 @@ onUnmounted(() => release())
 
         <footer class="media-onboarding-foot">
           <div class="media-onboarding-secondary">
-            <button class="btn btn-ghost" type="button" @click="dismissOnboarding">稍后下载，先逛画室</button>
+            <button class="btn btn-ghost" type="button" @click="dismissOnboarding">{{ t('later') }}</button>
             <button v-if="desktopAssistant" class="btn btn-ghost" type="button" @click="openOfflineAssistant">
-              <ArchiveIcon name="folder" />导入本地离线包
+              <ArchiveIcon name="folder" />{{ t('offlineImport') }}
             </button>
           </div>
           <button class="btn btn-primary" type="button" autofocus :disabled="busy || loading || selectedPlan?.length === 0" @click="beginSelected">
@@ -231,7 +237,7 @@ onUnmounted(() => release())
       </template>
 
       <p v-if="status?.remoteError && !isRunning" class="media-onboarding-hint">
-        自动支持 GitHub 与国内镜像加速；如直连较慢，可在「控制室 → 资源与素材」自定义镜像地址。
+        {{ t('mirrors') }}
       </p>
     </div>
   </dialog>
@@ -427,6 +433,8 @@ onUnmounted(() => release())
 }
 @media (max-width: 640px) {
   .media-preset-grid { grid-template-columns: 1fr; }
+  .media-onboarding-secondary, .media-onboarding-foot > button { max-inline-size:100%; }
+  .media-onboarding-foot button { white-space:normal; }
   .media-onboarding-shell { padding: var(--s-4); }
 }
 </style>

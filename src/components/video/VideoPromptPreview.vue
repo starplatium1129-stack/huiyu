@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { videoText as t } from '@/i18n/video'
 import { onActivated, onDeactivated, ref, useId, watch } from 'vue'
 import type { VideoPromptPreview, VideoPromptPreviewRequest } from '../../../types/videoPrompt'
 import { previewVideoPrompt } from '@/api/videoApi'
@@ -34,7 +35,7 @@ watch([isOpen, active, () => props.request, retry], ([open, visible, request], _
       const result = await previewVideoPrompt(request, controller.signal)
       if (!controller.signal.aborted) preview.value = result
     } catch (cause) {
-      if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : '提示词预览暂时无法生成'
+      if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : t('previewFailed')
     } finally {
       if (!controller.signal.aborted) waiting.value = false
     }
@@ -46,24 +47,24 @@ watch([isOpen, active, () => props.request, retry], ([open, visible, request], _
 <template>
   <details class="video-compiled-preview" @toggle="isOpen = ($event.currentTarget as HTMLDetailsElement).open">
     <StudioDisclosureSummary class="compiled-summary">
-      模型提示词预览
+      {{ t('modelPromptPreview') }}
       <small v-if="modelLabel">{{ modelLabel }}</small>
     </StudioDisclosureSummary>
     <div class="compiled-content" :aria-busy="waiting" data-disclosure-content>
-      <p v-if="!request" class="field-hint">选择积木或填写镜头描述后可预览。</p>
-      <p v-else-if="waiting" class="field-hint">正在编译提示词…</p>
+      <p v-if="!request" class="field-hint">{{ t('previewHint') }}</p>
+      <p v-else-if="waiting" class="field-hint">{{ t('compiling') }}</p>
       <template v-else-if="preview">
         <div class="field">
-          <label class="field-label" :for="`${id}-prompt`">正向提示词</label>
+          <label class="field-label" :for="`${id}-prompt`">{{ t('positivePrompt') }}</label>
           <textarea :id="`${id}-prompt`" class="textarea input-mono" rows="6" readonly spellcheck="false" :value="preview.prompt" />
         </div>
         <div v-if="preview.negative" class="field">
-          <label class="field-label" :for="`${id}-negative`">负向提示词</label>
+          <label class="field-label" :for="`${id}-negative`">{{ t('negativePrompt') }}</label>
           <textarea :id="`${id}-negative`" class="textarea input-mono" rows="2" readonly spellcheck="false" :value="preview.negative" />
         </div>
       </template>
       <p class="compiled-error" role="status">{{ error }}</p>
-      <button v-if="error" class="btn btn-quiet btn-sm compiled-retry" type="button" @click="retryPreview">重试预览</button>
+      <button v-if="error" class="btn btn-quiet btn-sm compiled-retry" type="button" @click="retryPreview">{{ t('retryPreview') }}</button>
     </div>
   </details>
 </template>
