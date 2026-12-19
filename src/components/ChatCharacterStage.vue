@@ -165,8 +165,7 @@
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
 import { computed, defineAsyncComponent, ref } from 'vue'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
-import neneWallpaper from '@/assets/illustrations/nene-webchat-wallpaper.webp'
-import natsumeWallpaper from '@/assets/illustrations/natsume-webchat-wallpaper.webp'
+import { characterArtEntry } from '@/platform/characterArtState'
 import neneCutout from '@/assets/illustrations/nene-companion-512.webp'
 import natsumeCutout from '@/assets/illustrations/natsume-companion-512.webp'
 import Anime25DSettings from '@/components/Anime25DSettings.vue'
@@ -207,7 +206,10 @@ const staticPortraitSource = computed(() => {
     }
     return props.character.image
   }
-  return props.activeId === 'nene' ? neneWallpaper : props.activeId === 'natsume' ? natsumeWallpaper : props.character.image
+  if (props.activeId === 'nene' || props.activeId === 'natsume') {
+    return characterArtEntry(props.activeId)?.portraitUrl || props.character.image
+  }
+  return props.character.image
 })
 const { image: portraitImage, loaded: portraitLoaded, failed: portraitFailed, retry: reloadPortrait } = useRuntimeImage(staticPortraitSource)
 function retryPortrait() { stageRef.value?.focus({ preventScroll: true }); reloadPortrait() }

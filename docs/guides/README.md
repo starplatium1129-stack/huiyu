@@ -2,6 +2,7 @@
 
 - [模型配置](setup-and-models.md)
 - [独立推理](independent-inference.md)
+- [全链路性能优化计划与交接清单](performance-optimization-plan.md)
 - [Anima 免 Python 画质与速度对齐记录](anima-sdcpp-parity.md)
 - [去 Python 化演进与实测汇总](de-pythonization-summary.md)
 - [Anima 显卡计算与无损 PNG 实测](anima-ada-performance.md)
