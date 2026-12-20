@@ -40,43 +40,50 @@ public:
 
         for (;;) {
             Json req;
-            if (!readLineJson(req)) return 0; // clean EOF
-
-            string id = req.value("id", string());
-            string op = req.value("op", string());
-
-            if (op == "cancel") {
-                // Late cancel after previous request finished
-                continue;
-            }
-            if (op == "ping") {
-                sendJson({
-                    {"id", id},
-                    {"event", "ready"},
-                    {"engine", "voxcpm2-native"},
-                    {"cudaGraph", engine_.cudaGraphEnabled()},
-                    {"vramLoaded", engine_.isLoaded()},
-                    {"quant", engine_.activeQuantMode()},
-                    {"vramAllocatedMib", double(engine_.vramAllocatedBytes()) / (1024.0 * 1024.0)},
-                    {"activeLora", engine_.activeLora()},
-                });
-                continue;
-            }
-            if (op == "reclaim" || op == "unload") {
-                try {
-                    engine_.reclaim();
-                    sendJson({
-                        {"id", id},
-                        {"event", "reclaimed"},
-                        {"vramLoaded", false},
-                    });
-                } catch (const std::exception &e) {
-                    sendError(id, e.what());
-                }
+            try {
+                if (!readLineJson(req)) return 0; // clean EOF
+            } catch (const std::exception &e) {
+                fprintf(stderr, "[voxcpm-native] invalid stdin JSON: %s\n", e.what());
+                fflush(stderr);
+                sendError("", e.what());
                 continue;
             }
 
             try {
+                string id = req.value("id", string());
+                string op = req.value("op", string());
+
+                if (op == "cancel") {
+                    // Late cancel after previous request finished
+                    continue;
+                }
+                if (op == "ping") {
+                    sendJson({
+                        {"id", id},
+                        {"event", "ready"},
+                        {"engine", "voxcpm2-native"},
+                        {"cudaGraph", engine_.cudaGraphEnabled()},
+                        {"vramLoaded", engine_.isLoaded()},
+                        {"quant", engine_.activeQuantMode()},
+                        {"vramAllocatedMib", double(engine_.vramAllocatedBytes()) / (1024.0 * 1024.0)},
+                        {"activeLora", engine_.activeLora()},
+                    });
+                    continue;
+                }
+                if (op == "reclaim" || op == "unload") {
+                    try {
+                        engine_.reclaim();
+                        sendJson({
+                            {"id", id},
+                            {"event", "reclaimed"},
+                            {"vramLoaded", false},
+                        });
+                    } catch (const std::exception &e) {
+                        sendError(id, e.what());
+                    }
+                    continue;
+                }
+
                 if (op == "prepare") {
                     string lora = req.at("lora_weights_path").get<string>();
                     string refAudio = req.at("ref_audio_path").get<string>();
@@ -98,7 +105,7 @@ public:
                     SynthesisRequest sreq = parseSynthRequest(req, true);
                     bool cancelled = false;
                     auto cancelCheck = [&]() -> bool {
-                        if (hasPendingPipeInput()) {
+                        if (pollCancelRequest()) {
                             cancelled = true;
                             return true;
                         }
@@ -146,7 +153,7 @@ public:
                     std::vector<int16_t> allPcm;
                     bool cancelled = false;
                     auto cancelCheck = [&]() -> bool {
-                        if (hasPendingPipeInput()) {
+                        if (pollCancelRequest()) {
                             cancelled = true;
                             return true;
                         }
@@ -193,7 +200,12 @@ public:
                     });
                 }
             } catch (const std::exception &e) {
-                fprintf(stderr, "[voxcpm-native] error on op=%s: %s\n", op.c_str(), e.what());
+                string id;
+                try {
+                    if (req.is_object()) id = req.value("id", string());
+                } catch (...) {
+                }
+                fprintf(stderr, "[voxcpm-native] error: %s\n", e.what());
                 fflush(stderr);
                 sendError(id, e.what());
             }
@@ -201,6 +213,9 @@ public:
     }
 
 private:
+    static constexpr size_t kMaxLineBytes = 1u << 20;
+    static constexpr DWORD kReadChunkBytes = 4096;
+
     static SynthesisRequest parseSynthRequest(const Json &req, bool streaming) {
         SynthesisRequest s;
         const Json &p = req.contains("payload") && req["payload"].is_object() ? req["payload"] : req;
@@ -220,40 +235,155 @@ private:
         return s;
     }
 
-    bool hasPendingPipeInput() const {
-        if (!isPipe_) return false;
-        DWORD avail = 0;
-        if (!PeekNamedPipe(stdinHandle_, nullptr, 0, nullptr, &avail, nullptr)) {
-            return true; // broken pipe -> abort
+    static bool isCancelRequest(const Json &msg) {
+        return msg.is_object() && msg.contains("op") && msg["op"].is_string()
+            && msg["op"].get<string>() == "cancel";
+    }
+
+    void compactStdinBuffer() {
+        if (stdinPos_ == 0) return;
+        if (stdinPos_ >= stdinBuf_.size()) {
+            stdinBuf_.clear();
+            stdinPos_ = 0;
+            return;
         }
-        return avail > 0;
+        if (stdinPos_ >= kReadChunkBytes) {
+            stdinBuf_.erase(0, stdinPos_);
+            stdinPos_ = 0;
+        }
+    }
+
+    bool fillStdin(bool blocking) {
+        if (stdinEof_) return false;
+        compactStdinBuffer();
+
+        DWORD toRead = kReadChunkBytes;
+        if (!blocking) {
+            if (!isPipe_) return false;
+            DWORD avail = 0;
+            if (!PeekNamedPipe(stdinHandle_, nullptr, 0, nullptr, &avail, nullptr)) {
+                stdinEof_ = true;
+                stdinBroken_ = true;
+                return false;
+            }
+            if (avail == 0) return false;
+            if (avail < toRead) toRead = avail;
+        }
+
+        char chunk[kReadChunkBytes];
+        DWORD got = 0;
+        if (!ReadFile(stdinHandle_, chunk, toRead, &got, nullptr) || got == 0) {
+            stdinEof_ = true;
+            return false;
+        }
+        stdinBuf_.append(chunk, chunk + got);
+        return true;
+    }
+
+    bool peekCompleteLine(size_t from, string &line, size_t &nextPos) const {
+        const size_t nl = stdinBuf_.find('\n', from);
+        if (nl == string::npos) return false;
+        line.assign(stdinBuf_, from, nl - from);
+        if (!line.empty() && line.back() == '\r') line.pop_back();
+        nextPos = nl + 1;
+        return true;
+    }
+
+    bool takeCompleteLine(string &line) {
+        size_t nextPos = 0;
+        if (!peekCompleteLine(stdinPos_, line, nextPos)) return false;
+        stdinPos_ = nextPos;
+        return true;
+    }
+
+    void discardUntilNewlineOrEof() {
+        for (;;) {
+            const size_t nl = stdinBuf_.find('\n', stdinPos_);
+            if (nl != string::npos) {
+                stdinPos_ = nl + 1;
+                return;
+            }
+            stdinBuf_.clear();
+            stdinPos_ = 0;
+            if (!fillStdin(true)) return;
+        }
+    }
+
+    bool pollCancelRequest() {
+        if (!isPipe_) return false;
+        if (stdinBroken_) return true;
+
+        while (fillStdin(false)) {
+        }
+        if (stdinBroken_) return true;
+
+        size_t scan = stdinPos_;
+        for (;;) {
+            string line;
+            size_t nextPos = 0;
+            if (!peekCompleteLine(scan, line, nextPos)) return false;
+            scan = nextPos;
+            if (line.empty()) continue;
+            try {
+                Json msg = Json::parse(line);
+                if (isCancelRequest(msg)) return true;
+            } catch (const std::exception &) {
+                // Leave malformed input for the main loop; it is not a cancel.
+            }
+        }
     }
 
     void drainCancelMessage() {
-        Json msg;
-        if (hasPendingPipeInput()) {
-            readLineJson(msg);
+        if (!isPipe_ || stdinBroken_) return;
+        while (fillStdin(false)) {
+        }
+
+        for (;;) {
+            string line;
+            size_t nextPos = 0;
+            if (!peekCompleteLine(stdinPos_, line, nextPos)) return; // incomplete: do not block
+            if (line.empty()) {
+                stdinPos_ = nextPos;
+                continue;
+            }
+            Json msg;
+            try {
+                msg = Json::parse(line);
+            } catch (const std::exception &) {
+                return; // keep malformed line for the main loop
+            }
+            stdinPos_ = nextPos;
+            if (isCancelRequest(msg)) return;
+            queuedRequests_.push_back(std::move(msg));
         }
     }
 
     bool readLineJson(Json &out) {
-        string line;
-        line.reserve(1024);
-        while (line.size() < (1u << 20)) {
-            char ch = 0;
-            DWORD got = 0;
-            if (!ReadFile(stdinHandle_, &ch, 1, &got, nullptr) || got == 0) {
-                return false;
+        if (queuedPos_ < queuedRequests_.size()) {
+            out = std::move(queuedRequests_[queuedPos_++]);
+            if (queuedPos_ >= queuedRequests_.size()) {
+                queuedRequests_.clear();
+                queuedPos_ = 0;
             }
-            if (ch == '\n') {
-                if (line.empty()) continue;
-                if (!line.empty() && line.back() == '\r') line.pop_back();
-                out = Json::parse(line);
-                return true;
-            }
-            line.push_back(ch);
+            return true;
         }
-        throw std::runtime_error("Oversized stdin JSON line");
+
+        for (;;) {
+            string line;
+            while (!takeCompleteLine(line)) {
+                if (stdinBuf_.size() - stdinPos_ >= kMaxLineBytes) {
+                    discardUntilNewlineOrEof();
+                    throw std::runtime_error("Oversized stdin JSON line");
+                }
+                if (!fillStdin(true)) return false;
+            }
+            if (line.size() >= kMaxLineBytes) {
+                throw std::runtime_error("Oversized stdin JSON line");
+            }
+            if (line.empty()) continue;
+            out = Json::parse(line);
+            return true;
+        }
     }
 
     void writeExact(const void *data, size_t bytes) {
@@ -288,6 +418,12 @@ private:
     HANDLE stdinHandle_ = nullptr;
     HANDLE stdoutHandle_ = nullptr;
     bool isPipe_ = false;
+    bool stdinEof_ = false;
+    bool stdinBroken_ = false;
+    string stdinBuf_;
+    size_t stdinPos_ = 0;
+    std::vector<Json> queuedRequests_;
+    size_t queuedPos_ = 0;
 };
 
 } // namespace voxcpm
