@@ -27,7 +27,7 @@
       </aside>
       <div class="control-content">
         <main id="control-main" class="control-shell" tabindex="-1">
-          <ControlIntro :title="t(currentSection.labelKey)" :description="currentSection.descriptionKey ? t(currentSection.descriptionKey) : undefined" :group="t(currentSection.groupKey)">
+          <ControlIntro :title="t(currentSection.labelKey)" :description="currentSection.descriptionKey ? t(currentSection.descriptionKey) : undefined" :group="t(currentSection.groupKey)" :icon="currentSection.icon">
             <template #actions><RouterLink class="btn btn-ghost btn-sm" to="/guide"><ArchiveIcon name="book" />{{ shellText('guide') }}</RouterLink></template>
           </ControlIntro>
           <div v-if="statusError" class="control-alert" role="alert">
@@ -152,8 +152,8 @@ function useControlNavigation({ imageProvider, statusLoaded, statusError }: Retu
     return 'control-overview'
   })
   const visited = reactive(new Set<string>([activeSection.value]))
-  const currentSection = computed<{ groupKey: ControlKey; labelKey: ControlKey; descriptionKey?: ControlKey }>(() => controlSections.find(section => section.id === activeSection.value)
-    ?? { labelKey: 'drawingService', groupKey: 'gettingStarted', descriptionKey: 'checkingEngine' })
+  const currentSection = computed<{ groupKey: ControlKey; labelKey: ControlKey; icon: ArchiveIconName; descriptionKey?: ControlKey }>(() => controlSections.find(section => section.id === activeSection.value)
+    ?? { labelKey: 'drawingService', groupKey: 'gettingStarted', icon: 'gear', descriptionKey: 'checkingEngine' })
   const groups = [...new Set(controlSections.map(section => section.groupKey))].map(key => ({
     key, sections: controlSections.filter(section => section.groupKey === key),
   }))

@@ -2,7 +2,15 @@
   <section ref="panel" class="inference-setup" aria-labelledby="native-setup-title">
     <div class="setup-intro">
       <span class="setup-mark"><ArchiveIcon name="spark" /></span>
-      <div><h3 id="native-setup-title" ref="title" tabindex="-1">{{ videoRequested || isVideo ? inferenceSetupPanelText('prepareVideo') : inferenceSetupPanelText('prepareLocal') }}</h3></div>
+      <div class="setup-intro-copy">
+        <div class="setup-title-row">
+          <h3 id="native-setup-title" ref="title" tabindex="-1">{{ videoRequested || isVideo ? inferenceSetupPanelText('prepareVideo') : inferenceSetupPanelText('prepareLocal') }}</h3>
+          <span class="setup-state-badge" role="status" aria-live="polite"
+            :data-state="nativeEnabled ? 'ready' : plan?.supported ? 'available' : 'pending'">
+            {{ nativeEnabled ? inferenceSetupPanelText('ready') : plan?.supported ? inferenceSetupPanelText('prepareNow') : inferenceSetupPanelText('needsSetup') }}
+          </span>
+        </div>
+      </div>
     </div>
     <ol class="setup-route" :aria-label="inferenceSetupPanelText('setupSteps')">
       <li :aria-current="!workspacePending && !pendingRestart && !nativeEnabled ? 'step' : undefined"><span>1</span>{{ inferenceSetupPanelText('prepareModels') }}</li>
@@ -399,6 +407,12 @@ onUpdated(() => {
 .inference-setup { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-4); margin-top:var(--s-5); }
 .inference-setup > * { grid-column:1 / -1; }
 .setup-intro { display:flex; align-items:center; gap:var(--s-3); }
+.setup-intro-copy { min-width:0; flex:1; }
+.setup-title-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2) var(--s-3); min-width:0; }
+.setup-state-badge { display:inline-flex; align-items:center; min-height:24px; padding:var(--s-1) var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-elevated); color:var(--text-secondary); font-size:var(--fs-label-xs); font-weight:600; white-space:nowrap; }
+.setup-state-badge[data-state='ready'] { border-color:var(--success-text); color:var(--success-text); }
+.setup-state-badge[data-state='available'] { border-color:var(--accent); color:var(--accent); }
+.setup-state-badge[data-state='pending'] { border-color:var(--warning-text); color:var(--warning-text); }
 .setup-mark { display:grid; place-items:center; width:48px; height:48px; flex-shrink:0; border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-elevated); color:var(--accent); }
 .setup-mark .archive-icon { width:24px; height:24px; }
 .inference-setup h3, .inference-setup h4, .inference-setup p { margin:0; }

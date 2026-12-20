@@ -213,6 +213,9 @@ onScopeDispose(() => request?.abort())
 
 <style scoped>
 .disk-panel,.disk-details,.disk-duplicates { display:grid; gap:var(--s-3); }
+.disk-panel > header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2) var(--s-4); }
+.disk-panel > header h2 { margin:0; }
+.disk-panel > header p { max-inline-size:48rem; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 .disk-panel p { color:var(--text-secondary); margin:0; }
 .disk-actions { display:flex; flex-wrap:wrap; gap:var(--s-2); }
 .disk-meter { display:flex; block-size:1.25rem; overflow:hidden; border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-elevated); }

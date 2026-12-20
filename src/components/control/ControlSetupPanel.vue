@@ -76,7 +76,8 @@ watch(status.operation, operation => {
 </script>
 
 <style scoped>
-.setup-engine-switch { align-self:start; max-inline-size:100%; flex-wrap:wrap; }
+.setup-engine-switch { align-self:start; max-inline-size:100%; flex-wrap:wrap; padding:var(--s-1); }
+.setup-engine-switch button { min-height:var(--control-height); }
 .control-native-options { scroll-margin-top:var(--s-6); }
 .control-native-options :deep(.inference-settings) { padding:0; border:0; box-shadow:none; }
 @media(max-width:1000px) { .control-native-options { scroll-margin-top:100px; } }
