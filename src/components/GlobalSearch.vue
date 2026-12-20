@@ -3,15 +3,15 @@
     <Transition :css="false" @enter="searchMotion.enter" @leave="searchMotion.leave" @after-leave="searchMotion.dispose">
     <div v-show="open" class="global-search" :inert="!open" @pointerdown.self="close()">
       <ListboxRoot ref="listbox" as-child highlight-on-hover :model-value="''" @highlight="activeKey = typeof $event?.value === 'string' ? $event.value : undefined" @update:model-value="run">
-      <div ref="panelEl" class="gs-panel" :data-trigger="triggerSource" data-fluid-glass="regular" data-liquid-only v-glass-optics role="dialog" aria-modal="true" aria-label="全局搜索" @keydown.capture="recordSelectionKey">
+      <div ref="panelEl" class="gs-panel" :data-trigger="triggerSource" data-fluid-glass="regular" data-liquid-only v-glass-optics role="dialog" aria-modal="true" :aria-label="t('title')" @keydown.capture="recordSelectionKey">
         <header class="gs-heading">
-          <h2>全局搜索</h2>
-          <StudioTooltip content="关闭搜索（Esc）">
-            <button type="button" class="btn btn-quiet btn-icon" aria-label="关闭搜索" @click="close()"><ArchiveIcon name="close" /></button>
+          <h2>{{ t('title') }}</h2>
+          <StudioTooltip :content="t('closeHint')">
+            <button type="button" class="btn btn-quiet btn-icon" :aria-label="t('closeSearch')" @click="close()"><ArchiveIcon name="close" /></button>
           </StudioTooltip>
         </header>
         <div class="gs-input-row">
-          <StudioSearch v-model="query" class="gs-search" label="搜索角色、服装、场景、蓝图、作品或页面" placeholder="搜索角色、场景、作品或页面…" :clear-on-escape="false">
+          <StudioSearch v-model="query" class="gs-search" :label="t('inputLabel')" :placeholder="t('placeholder')" :clear-on-escape="false">
             <template #input="{ inputProps }">
               <ListboxFilter v-model="query" as-child>
                 <input ref="inputEl" v-bind="inputProps" role="combobox" aria-haspopup="listbox" :aria-expanded="open"
@@ -21,11 +21,11 @@
           </StudioSearch>
         </div>
         <div v-if="scenesLoading || scenesError" class="gs-catalog-state">
-          <p :role="scenesError ? 'alert' : 'status'">{{ scenesError || '正在读取内容目录…' }}</p>
-          <button v-if="scenesError" type="button" class="btn btn-ghost btn-sm" @click="retrySearch(retryScenes, $event)">重新读取目录</button>
+          <p :role="scenesError ? 'alert' : 'status'">{{ scenesError || t('loadingCatalog') }}</p>
+          <button v-if="scenesError" type="button" class="btn btn-ghost btn-sm" @click="retrySearch(retryScenes, $event)">{{ t('retryCatalog') }}</button>
         </div>
         <div ref="resultsEl" class="gs-results tw:overflow-y-auto tw:p-s-3">
-          <ListboxContent :id="listboxId" aria-label="搜索结果">
+          <ListboxContent :id="listboxId" :aria-label="t('results')">
             <ListboxGroup v-for="group in resultGroups" :key="group.id" class="gs-group tw:mb-s-2">
               <ListboxGroupLabel as="h3" class="gs-group-title tw:text-muted tw:text-label-sm tw:font-semibold">{{ group.label }}</ListboxGroupLabel>
               <ListboxItem v-for="item in group.items" :key="item.key" :value="item.key" as="button" type="button"
@@ -38,29 +38,29 @@
           <template v-if="query.trim()">
             <div v-if="worksError" class="gs-catalog-state">
               <p role="alert">{{ worksError }}</p>
-              <button type="button" class="btn btn-ghost btn-sm" @click="retrySearch(retryWorks, $event)">重新读取作品</button>
+              <button type="button" class="btn btn-ghost btn-sm" @click="retrySearch(retryWorks, $event)">{{ t('retryWorks') }}</button>
             </div>
-            <p v-else-if="worksLoading" class="gs-empty tw:text-muted tw:text-center tw:text-body-sm" role="status">正在读取作品…</p>
+            <p v-else-if="worksLoading" class="gs-empty tw:text-muted tw:text-center tw:text-body-sm" role="status">{{ t('loadingWorks') }}</p>
             <div v-if="!scenesLoading && !scenesError && !worksError && !worksLoading && !flat.length" class="gs-empty tw:text-center tw:py-s-3">
-              <p class="tw:text-muted tw:text-body-sm tw:mb-s-3">未找到匹配结果</p>
+              <p class="tw:text-muted tw:text-body-sm tw:mb-s-3">{{ t('noMatches') }}</p>
               <div class="tw:flex tw:justify-center tw:gap-s-2">
-                <button type="button" class="btn btn-ghost btn-sm" @click="clearQuery">清空</button>
-                <RouterLink to="/scene-explorer" class="btn btn-primary btn-sm" @click="close">浏览场景</RouterLink>
+                <button type="button" class="btn btn-ghost btn-sm" @click="clearQuery">{{ t('clear') }}</button>
+                <RouterLink to="/scene-explorer" class="btn btn-primary btn-sm" @click="close">{{ t('browseScenes') }}</RouterLink>
               </div>
             </div>
           </template>
         </div>
-        <div v-if="moreCatalogGroups.length" class="gs-more" aria-label="更多目录结果">
+        <div v-if="moreCatalogGroups.length" class="gs-more" :aria-label="t('moreResults')">
           <button v-for="group in moreCatalogGroups" :key="group.id" v-return-search-focus type="button" class="btn btn-quiet btn-sm"
             :aria-disabled="group.loadingMore" @click="showMore(group.id)">
-            {{ group.loadingMore ? '正在读取…' : `更多${group.name} (+${group.total - group.items.length})` }}
+            {{ group.loadingMore ? t('loading') : t('more', { name: group.name, count: uiNumber(group.total - group.items.length) }) }}
           </button>
         </div>
         <p :id="searchAnnouncementId" class="gs-sr-status tw:absolute tw:w-[1px] tw:h-[1px] tw:p-0 tw:m-[-1px] tw:overflow-hidden tw:whitespace-nowrap" role="status" aria-live="polite" aria-atomic="true">{{ resultsAnnouncement }}</p>
         <div class="gs-footer" aria-hidden="true">
-          <span><kbd>↑</kbd><kbd>↓</kbd>选择</span>
-          <span><kbd>Enter</kbd>打开</span>
-          <span><kbd>Esc</kbd>关闭</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd>{{ t('selectHint') }}</span>
+          <span><kbd>Enter</kbd>{{ t('openHint') }}</span>
+          <span><kbd>Esc</kbd>{{ t('closeHintKey') }}</span>
         </div>
       </div>
       </ListboxRoot>
@@ -70,6 +70,8 @@
 </template>
 
 <script setup lang="ts">
+import { uiNumber } from '@/i18n/uiNumbers'
+import { searchText as t } from '@/i18n/search'
 import { ref, computed, nextTick, useId, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { ListboxRoot, ListboxFilter, ListboxContent, ListboxGroup, ListboxGroupLabel, ListboxItem } from 'reka-ui'
@@ -104,12 +106,12 @@ const activeResult = computed(() => flat.value[activeIndex.value])
 const resultsAnnouncement = computed(() => {
   const total = flat.value.length
   const result = activeResult.value
-  const status = [scenesLoading.value ? '内容目录读取中' : scenesError.value,
-    queryTerms.value.length ? worksLoading.value ? '作品读取中' : worksError.value : ''].filter(Boolean).join('；')
-  const message = !total ? status ? '当前暂无结果' : query.value.trim() ? '没有匹配的结果' : '暂无可用结果' : result
-    ? `已显示 ${total} 个结果，当前第 ${activeIndex.value + 1} 项：${result.label}`
-    : `已显示 ${total} 个结果`
-  return [message, status].filter(Boolean).join('；')
+  const status = [scenesLoading.value ? t('catalogBusy') : scenesError.value,
+    queryTerms.value.length ? worksLoading.value ? t('worksBusy') : worksError.value : ''].filter(Boolean).join(t('statusSeparator'))
+  const message = !total ? status ? t('noResultsYet') : query.value.trim() ? t('noMatchingResults') : t('noResultsAvailable') : result
+    ? t('selection', { total: uiNumber(total), index: uiNumber(activeIndex.value + 1), name: result.label })
+    : t('shown', { total: uiNumber(total) })
+  return [message, status].filter(Boolean).join(t('statusSeparator'))
 })
 
 function run(key: unknown) {

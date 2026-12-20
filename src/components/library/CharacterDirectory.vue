@@ -1,10 +1,10 @@
 <template>
-  <aside class="character-directory" :class="{ 'directory-catalog': catalog, 'directory-compact': compactCatalog }" :data-fluid-glass="catalog ? undefined : 'sidebar'" aria-label="角色目录">
+  <aside class="character-directory" :class="{ 'directory-catalog': catalog, 'directory-compact': compactCatalog }" :data-fluid-glass="catalog ? undefined : 'sidebar'" :aria-label="t('directory')">
     <!-- Catalog searches stay fixed while the series and result lists scroll independently. -->
     <div v-if="catalog && !compactCatalog" class="directory-rail tw:flex tw:flex-col tw:gap-s-2 tw:min-w-0 tw:min-h-0 tw:pr-s-3">
-      <label :for="seriesInputId" class="directory-rail-title tw:m-0 tw:text-muted tw:text-label-xs tw:font-semibold">按作品筛选</label>
-      <StudioSearch :id="seriesInputId" v-model="seriesQuery" class="directory-series-search" label="搜索作品目录" placeholder="搜索作品…" :clear-on-escape="false" @keydown="onSeriesSearchKeydown" />
-      <div class="directory-series tw:flex tw:flex-col tw:gap-s-1 tw:min-h-0 tw:overflow-y-auto" role="group" aria-label="按作品浏览" @keydown="onRailKeys">
+      <label :for="seriesInputId" class="directory-rail-title tw:m-0 tw:text-muted tw:text-label-xs tw:font-semibold">{{ t('filterByWork') }}</label>
+      <StudioSearch :id="seriesInputId" v-model="seriesQuery" class="directory-series-search" :label="t('searchSeries')" :placeholder="t('searchSeriesHint')" :clear-on-escape="false" @keydown="onSeriesSearchKeydown" />
+      <div class="directory-series tw:flex tw:flex-col tw:gap-s-1 tw:min-h-0 tw:overflow-y-auto" role="group" :aria-label="t('browseSeries')" @keydown="onRailKeys">
         <MeasuredVirtualRows ref="railRows" :items="railItems" :item-key="group => group.key" :estimate="36" v-slot="{ item: group }">
           <button type="button" :data-series="group.key" :aria-pressed="series === group.key" @click="series = group.key">{{ group.label }} <span v-if="group.key">{{ group.count }}</span></button>
         </MeasuredVirtualRows>
@@ -12,13 +12,13 @@
     </div>
     <div class="directory-main tw:flex tw:min-h-0">
       <div class="directory-tools">
-        <label class="directory-heading" :for="inputId">搜索角色或作品 <span v-if="!catalog">{{ items.length }}</span></label>
-        <StudioSearch :id="inputId" v-model="query" class="directory-search" label="搜索角色或作品" placeholder="角色名、作品或别名…" :autofocus="catalog" :clear-on-escape="false" @keydown="onSearchKeydown" />
-        <StudioSelect v-if="!catalog || compactCatalog" virtualize v-model="series" label="筛选角色作品" :options="seriesOptions"
-          :searchable="compactCatalog && groups.length > 6" search-placeholder="搜索作品…" />
-        <div class="directory-count"><span role="status">找到 {{ results.length }} 位角色</span><button v-if="query || series" type="button" @click="clearFilters">清除筛选</button></div>
+        <label class="directory-heading" :for="inputId">{{ t('searchPeopleOrSeries') }} <span v-if="!catalog">{{ items.length }}</span></label>
+        <StudioSearch :id="inputId" v-model="query" class="directory-search" :label="t('searchPeopleOrSeries')" :placeholder="t('searchPeopleHint')" :autofocus="catalog" :clear-on-escape="false" @keydown="onSearchKeydown" />
+        <StudioSelect v-if="!catalog || compactCatalog" virtualize v-model="series" :label="t('workFilter')" :options="seriesOptions"
+          :searchable="compactCatalog && groups.length > 6" :search-placeholder="t('searchSeriesHint')" />
+        <div class="directory-count"><span role="status">{{ t('foundCharacters', { count: results.length }) }}</span><button v-if="query || series" type="button" @click="clearFilters">{{ t('clearFilters') }}</button></div>
       </div>
-      <div ref="list" v-content-motion:up="`${series}:${page}`" class="directory-list tw:min-h-[120px] tw:overflow-y-auto" role="group" aria-label="角色列表" @keydown="onListKeys">
+      <div ref="list" v-content-motion:up="`${series}:${page}`" class="directory-list tw:min-h-[120px] tw:overflow-y-auto" role="group" :aria-label="t('characterList')" @keydown="onListKeys">
         <MeasuredVirtualRows ref="characterRows" :items="visibleResults" :item-key="item => item.id" :estimate="catalog ? (compactCatalog ? 68 : 230) : 72" :threshold="12" :keep-keys="tabStopId ? [tabStopId] : []" v-slot="{ item }">
         <StudioTooltip :content="franchiseLabel(franchiseKey(item.source))">
         <button type="button" class="directory-item" :data-character="item.id" :tabindex="tabStopId === item.id ? 0 : -1" @focus="focusedId = item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
@@ -31,18 +31,19 @@
         </button>
         </StudioTooltip>
         </MeasuredVirtualRows>
-        <div v-if="!results.length" class="directory-empty tw:text-muted tw:text-label">没有匹配的角色。<br />试试其他名字，或清除筛选。</div>
+        <div v-if="!results.length" class="directory-empty tw:text-muted tw:text-label">{{ t('noMatch') }}<br />{{ t('noMatchHint') }}</div>
       </div>
-      <nav v-if="pageCount > 1" class="directory-pagination tw:text-secondary tw:text-label tw:shrink-0" aria-label="角色分页">
-        <button class="directory-page-turn directory-page-prev" type="button" aria-label="上一页" :disabled="page === 1" @click="page--"><ArchiveIcon name="chevron-down" /></button>
-        <label class="directory-page-jump"><StudioSelect v-model.number="page" label="跳转角色页" inline size="sm" :options="pageOptions" /><span>/ {{ pageCount }}</span></label>
-        <button class="directory-page-turn directory-page-next" type="button" aria-label="下一页" :disabled="page === pageCount" @click="page++"><ArchiveIcon name="chevron-down" /></button>
+      <nav v-if="pageCount > 1" class="directory-pagination tw:text-secondary tw:text-label tw:shrink-0" :aria-label="t('characterPages')">
+        <button class="directory-page-turn directory-page-prev" type="button" :aria-label="t('previous')" :disabled="page === 1" @click="page--"><ArchiveIcon name="chevron-down" /></button>
+        <label class="directory-page-jump"><StudioSelect v-model.number="page" :label="t('jump')" inline size="sm" :options="pageOptions" /><span>/ {{ pageCount }}</span></label>
+        <button class="directory-page-turn directory-page-next" type="button" :aria-label="t('next')" :disabled="page === pageCount" @click="page++"><ArchiveIcon name="chevron-down" /></button>
       </nav>
-      <div class="directory-current tw:text-label-xs tw:text-secondary tw:shrink-0"><span>当前：{{ selected?.name || '未选择' }}</span><button v-if="selected" type="button" @click="locateSelected">定位</button></div>
+      <div class="directory-current tw:text-label-xs tw:text-secondary tw:shrink-0"><span>{{ t('currentSelection', { name: selected?.name || t('none') }) }}</span><button v-if="selected" type="button" @click="locateSelected">{{ t('locate') }}</button></div>
     </div>
   </aside>
 </template>
 <script setup lang="ts">
+import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 
 import { computed, nextTick, onUnmounted, ref, useId, watch } from 'vue'
@@ -116,13 +117,13 @@ const indexed = computed(() => props.items.map(item => {
   const key = franchiseKey(item.source)
   return { item, key, name: item.name.toLocaleLowerCase(), text: [item.id, item.name, item.source, franchiseLabel(key), ...(item.aliases || [])].join(' ').toLocaleLowerCase() }
 }))
-const seriesOptions = computed(() => [{ value: '', label: '全部作品' },
+const seriesOptions = computed(() => [{ value: '', label: t('allSeries') },
   ...groups.value.map(group => ({ value: group.key, label: `${group.label} · ${group.count}` }))])
 const filteredGroups = computed(() => {
   const term = seriesQuery.value.trim().toLocaleLowerCase()
   return groups.value.filter(group => group.text.includes(term))
 })
-const railItems = computed(() => [{ key: '', label: '全部作品', count: 0 }, ...filteredGroups.value])
+const railItems = computed(() => [{ key: '', label: t('allSeries'), count: 0 }, ...filteredGroups.value])
 const results = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
   const selectedSeries = series.value

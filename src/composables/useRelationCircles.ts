@@ -1,3 +1,4 @@
+import { characterRelationsText as t, groupDisplay } from '@/i18n/characterRelations'
 import { computed, nextTick, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
 import { Position, type Edge, type Node, type NodeChange, type ViewportTransform } from '@vue-flow/core'
 import type { CharacterProfile, CharacterRelation, RelationPerson } from '@/types/character'
@@ -88,7 +89,7 @@ export function useRelationAtlasViewport(input: {
 
 type CircleDimension = 'region' | 'race' | 'school'
 const dimensions: Array<{ value: CircleDimension; label: string }> = [
-  { value: 'school', label: '学院' }, { value: 'region', label: '地区' }, { value: 'race', label: '种族' },
+  { value: 'school', get label() { return t('academy') } }, { value: 'region', get label() { return t('region') } }, { value: 'race', get label() { return t('species') } },
 ]
 
 /** Classifications arrange people; only authored relations create connecting lines. */
@@ -214,7 +215,7 @@ export function useRelationCircles(input: {
       // Vue Flow disables pointer events for nodes that are neither selectable nor draggable.
       // Region buttons own activation; only their expanded decorative ground stays inert.
       style: { pointerEvents: expanded ? 'none' : 'all' },
-      data: { label: group.id, count: group.people.length, dimension: options.value.length ? dimensionLabel.value : '作品', active: hoveredGroup.value === group.id,
+      data: { label: group.id, count: group.people.length, dimension: options.value.length ? dimensionLabel.value : t('work'), active: hoveredGroup.value === group.id,
         expanded, portal, shape, origin: { ...position }, ...atlasIdentity(group.id) },
     }
   }
@@ -276,7 +277,7 @@ export function useRelationCircles(input: {
   const hasClass = (edge: Edge, name: string) => typeof edge.class === 'object' && !Array.isArray(edge.class) && edge.class?.[name]
   function bundleEdges(list: Edge[]): Edge[] {
     const names = new Map(canvasNodes.value.map(node => [node.id,
-      node.type === 'portrait' ? node.data.person.name : `${node.data.label}分组`]))
+      node.type === 'portrait' ? node.data.person.name : t('groupName', { group: groupDisplay(node.data.label) })]))
     const pairs = new Map<string, Edge[]>()
     for (const edge of list) {
       const key = [edge.source, edge.target].sort().join('\0')
@@ -293,9 +294,9 @@ export function useRelationCircles(input: {
           'relation-edge-person-selected': relations.some(relation => hasClass(relation, 'relation-edge-person-selected')),
           'relation-edge-dimmed': everyNonEmpty(relations, relation => hasClass(relation, 'relation-edge-dimmed')) },
         markerStart: count > 1 ? undefined : edge.markerStart, markerEnd: count > 1 ? undefined : edge.markerEnd,
-        ariaLabel: count > 1 ? `${names.get(edge.source)}与${names.get(edge.target)}：${count} 条关系` : edge.ariaLabel,
+        ariaLabel: count > 1 ? t('bundleAria', { source: names.get(edge.source) || '', target: names.get(edge.target) || '', count }) : edge.ariaLabel,
         data: { ...edge.data, relationIds: relations.map(relation => relation.id) },
-        label: count > 1 ? `${count} 条关系` : showLabel ? edge.label : undefined, zIndex: 1 }
+        label: count > 1 ? t('bundleCount', { count }) : showLabel ? edge.label : undefined, zIndex: 1 }
     })
   }
   function portraitEdges(list: Edge[]): Edge[] {

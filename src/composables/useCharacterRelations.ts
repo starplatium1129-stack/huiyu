@@ -1,3 +1,4 @@
+import { characterRelationsText as t } from '@/i18n/characterRelations'
 import { computed, ref, watch, type Ref } from 'vue'
 import { MarkerType, type Edge, type Node } from '@vue-flow/core'
 import type { CharacterProfile, CharacterRelation, CharacterRelationGraph, RelationPerson } from '@/types/character'
@@ -229,7 +230,7 @@ export function useCharacterRelations(profiles: Ref<CharacterProfile[]>, charact
         focusable: true,
         deletable: false,
         updatable: false,
-        ariaLabel: `${source.data.person.name}${relation.directed ? '对' : '与'}${target.data.person.name}：${relation.label}`,
+        ariaLabel: t(relation.directed ? 'directedEdge' : 'undirectedEdge', { source: source.data.person.name, target: target.data.person.name, label: relation.label }),
         markerEnd: relation.directed ? {
           type: MarkerType.ArrowClosed,
           color: isHighlighted ? 'var(--accent)' : 'var(--text-secondary)',

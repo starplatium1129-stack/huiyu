@@ -1,5 +1,5 @@
 import { startArtworkSession, stopArtworkSession } from './storage/artworkSession'
-import { createApp, h, watch, type Component } from 'vue'
+import { createApp, h, watch, watchEffect, type Component } from 'vue'
 import { createPinia } from 'pinia'
 import { initializePlatform, isDesktopHost, readPlatformPresentation } from './platform/initializePlatform'
 import { setStartupProfile } from './platform/startupProfile'
@@ -146,12 +146,15 @@ void (async () => {
   const card = document.createElement('div')
   card.className = 'startup-recovery-card'
   const title = document.createElement('h1')
-  title.textContent = shellText('startupTitle')
   const message = document.createElement('p')
-  message.textContent = shellText('startupMessage')
   const reload = document.createElement('button')
   reload.type = 'button'
-  reload.textContent = shellText('reload')
+  // This recovery UI has no Vue component to refresh it when the selected shell book arrives.
+  stopUi = watchEffect(() => {
+    title.textContent = shellText('startupTitle')
+    message.textContent = shellText('startupMessage')
+    reload.textContent = shellText('reload')
+  })
   reload.addEventListener('click', () => window.location.reload())
   card.append(title, message, reload)
   recovery.append(card)

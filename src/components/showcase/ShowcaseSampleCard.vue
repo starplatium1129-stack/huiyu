@@ -4,33 +4,34 @@
     <ShowcasePreviewSource :src="src" :full-src="fullSrc" responsive-landscape v-slot="{ image, loaded, failed: broken, preview, previewReady }" @load="measureImage">
     <button class="sample-visual tw:block tw:w-full tw:p-0 tw:text-left tw:relative tw:overflow-hidden" type="button"
       :style="imageStyle"
-      :aria-label="`${broken || !image.src ? '预览暂未连接，' : ''}查看 ${entry.title} 大图`" @click="emit('open', entry.id)">
+      :aria-label="t(broken || !image.src ? 'sampleOfflineAria' : 'sampleAria', { title: entry.title })" @click="emit('open', entry.id)">
       <Transition :css="false" @leave="skeleton.leave" @leave-cancelled="skeleton.cancel"><span v-if="image.src && !loaded && !broken" class="sample-loading" aria-hidden="true"></span></Transition>
       <img v-if="image.src && !broken" v-bind="image" class="sample-image tw:w-full tw:h-auto tw:block" :class="{ 'sample-image-ready': loaded }"
         :alt="entry.title" :width="dimensions.width" :height="dimensions.height" :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? undefined : 'low'" decoding="async" />
       <img v-if="preview.src && !broken" v-bind="preview" class="sample-image sample-image-hd tw:w-full tw:block" :class="{ 'sample-image-ready': previewReady }"
         alt="" aria-hidden="true" decoding="async" draggable="false" />
-      <span v-if="!image.src || broken" class="sample-image-fallback" aria-hidden="true"><ArchiveIcon name="image" /><span>预览暂未连接 · 可查看大图</span></span>
+      <span v-if="!image.src || broken" class="sample-image-fallback" aria-hidden="true"><ArchiveIcon name="image" /><span>{{ t('previewOffline') }}</span></span>
       <SensitivePreviewVeil v-if="entry.rating === 'R18' && image.src && !broken" :src="image.src" :crossorigin="image.crossorigin" />
-      <span v-if="entry.rating === 'R18' && loaded && !broken" class="sample-sensitive tw:absolute tw:grid tw:gap-[2px] tw:min-w-[112px] tw:rounded-pill tw:pointer-events-none"><strong>R18</strong><span>悬停或聚焦预览</span></span>
+      <span v-if="entry.rating === 'R18' && loaded && !broken" class="sample-sensitive tw:absolute tw:grid tw:gap-[2px] tw:min-w-[112px] tw:rounded-pill tw:pointer-events-none"><strong>R18</strong><span>{{ t('previewFocus') }}</span></span>
     </button>
     </ShowcasePreviewSource>
     <div class="sample-caption" :class="{ 'sample-caption-artist': artistFeatured !== undefined }">
-      <div class="sample-kicker tw:flex tw:justify-between tw:items-center tw:gap-s-2 tw:text-secondary tw:text-label-xs tw:leading-body"><span>{{ characterLabel }}</span><span v-if="featured && artistFeatured === undefined" class="sample-featured"><ArchiveIcon name="star" /><span class="sr-only">精选</span></span><span class="sample-rating tw:shrink-0 tw:text-muted">{{ ratingLabel }}</span></div>
+      <div class="sample-kicker tw:flex tw:justify-between tw:items-center tw:gap-s-2 tw:text-secondary tw:text-label-xs tw:leading-body"><span>{{ characterLabel }}</span><span v-if="featured && artistFeatured === undefined" class="sample-featured"><ArchiveIcon name="star" /><span class="sr-only">{{ t('featured') }}</span></span><span class="sample-rating tw:shrink-0 tw:text-muted">{{ ratingLabel }}</span></div>
       <h3 class="sample-title tw:text-primary tw:text-body tw:font-semibold tw:leading-body">{{ displayTitle }}</h3>
       <StudioFavoriteButton
         v-if="artistFeatured !== undefined && entry.artistId"
         class="btn btn-quiet btn-sm sample-artist-feature"
         :active="artistFeatured"
-        :label="`精选画师 · ${entry.title}`"
+        :label="t('featureArtist', { title: entry.title })"
         @click="emit('featureArtist', entry.artistId)"
-      >精选</StudioFavoriteButton>
+      >{{ t('featured') }}</StudioFavoriteButton>
     </div>
     <CardEdgeLight />
   </article>
 </template>
 
 <script setup lang="ts">
+import { showcaseText as t } from '@/i18n/showcase'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import SensitivePreviewVeil from '@/components/visual/SensitivePreviewVeil.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'

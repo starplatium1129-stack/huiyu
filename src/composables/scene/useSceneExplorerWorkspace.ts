@@ -1,9 +1,10 @@
+import { sceneExplorerText as t } from '@/i18n/sceneExplorer'
 import { profileLocalStorage as localStorage } from '../../platform/web/profileStorage.ts'
 import { useToast } from '@/composables/useToast';
 import {
   useSceneExplorerFilters, DEFAULT_RAILS, THEME_DEFS, matchesSeries, matchesTheme, matchesTime,
   primaryCategory, sceneCharacterName as charName, sceneSeasonLabel as seasonLabel,
-  sceneTimeLabel as timeLabel, sceneVisualLabels, type ExplorerScene,
+  sceneTimeLabel as timeLabel, sceneTimeIndexLabel, sceneVisualLabels, type ExplorerScene,
 } from './useSceneExplorerFilters';
 import { artworkRepository } from '@/storage/artworkRepository';
 import { useSceneStore,type CurationData,type SceneBrowseTarget } from '@/stores/sceneStore';
@@ -192,10 +193,10 @@ export function useSceneExplorerWorkspace() {
         ? scenes.value.filter(s => !hiddenIds.value.has(s.id)).length : null);
     const tierLabel = computed(() => {
         if (showHidden.value)
-            return '已隐藏';
+            return t('hidden');
         if (debouncedQuery.value.trim())
-            return '搜索结果';
-        return ({ personal: '我的常用', core: '人设核心', featured: '精选', signature: '招牌', curated: '精选', all: '全库' } as Record<string, string>)[fTier.value] || '场景';
+            return t('results');
+        return ({ personal: t('myFrequent'), core: t('core'), featured: t('featured'), signature: t('signature'), curated: t('featured'), all: t('entireLibrary') } as Record<string, string>)[fTier.value] || t('scene');
     });
     const classification = computed(() => {
         const config = curation.value;
@@ -213,7 +214,7 @@ export function useSceneExplorerWorkspace() {
     function personalReason(s: ExplorerScene) {
         const usage = usageFor(s);
         const localReason = usage
-            ? `你选用过 ${usage.uses} 次${usage.lastUsed ? ` · 最近 ${relativeUsedAt(usage.lastUsed)}` : ''}`
+            ? t('usedCount', { count: usage.uses }) + (usage.lastUsed ? ' · ' + t('lastUsed', { when: relativeUsedAt(usage.lastUsed) }) : '')
             : '';
         const r = localReason || uxPersonalReason(s, profile.value) || (curation.value.recommendationReasons || {})[s.id] || '';
         return /实机生成与直接视觉复核/.test(r) ? '' : r;
@@ -224,12 +225,12 @@ export function useSceneExplorerWorkspace() {
     }
     function relativeUsedAt(timestamp: number) {
         const days = Math.max(0, Math.floor((Date.now() - timestamp) / 86400000));
-        return days === 0 ? '今天' : days === 1 ? '昨天' : days < 30 ? `${days} 天前` : '较早';
+        return days === 0 ? t('today') : days === 1 ? t('yesterday') : days < 30 ? t('daysAgo', { days }) : t('older');
     }
     const searching = computed(() => !!debouncedQuery.value.trim());
     const queryAnalysis = computed(() => uxAnalyze(debouncedQuery.value, curation.value));
     const searchDocuments = computed(() => searching.value
-        ? new Map(scenes.value.map(scene => [scene, prepareSceneSearch(scene, [primaryCategory(scene), timeLabel(scene.timeOfDay)])])) : null);
+        ? new Map(scenes.value.map(scene => [scene, prepareSceneSearch(scene, [primaryCategory(scene), sceneTimeIndexLabel(scene.timeOfDay)])])) : null);
     // Release normalized strings when clearing a search, including a cached page.
     watch(searching, active => { if (!active) void searchDocuments.value; }, { flush: 'sync' });
     const themeCandidates = computed(() => {
@@ -315,10 +316,10 @@ export function useSceneExplorerWorkspace() {
         const q = debouncedQuery.value.trim();
         const analysis = queryAnalysis.value;
         return {
-            expansion: q && ['personal', 'core', 'featured'].includes(fTier.value) ? '已自动扩展至完整场景库。' : '',
+            expansion: q && ['personal', 'core', 'featured'].includes(fTier.value) ? t('expandedSearch') : '',
             intents: analysis.intents || [],
-            description: q ? '正在搜索标题、故事、情绪、地点和视觉标签。' : '可以直接描述想画的完整句子。',
-            personal: profile.value.entries ? ` 已结合本机${profile.value.entries}条创作记录排序。` : ' 还没有创作记录，先画几张，推荐会更懂你。',
+            description: q ? t('searchFields') : t('queryHint'),
+            personal: profile.value.entries ? t('sortedHistory', { count: profile.value.entries }) : t('noHistory'),
         };
     });
     // Browser rows belong to an immutable snapshot; derive labels only when shown.
@@ -336,7 +337,7 @@ export function useSceneExplorerWorkspace() {
             localStorage.setItem(FAV_KEY, JSON.stringify([...next]));
             favs.value = next;
             restoreRemovedFocus(previousFocus);
-        } catch { toast.error('收藏未保存，原有状态已保留，请稍后重试'); }
+        } catch { toast.error(t('favoriteNotSaved')); }
     }
     function toggleHidden(id: string) {
         const previousFocus = document.activeElement;
@@ -346,7 +347,7 @@ export function useSceneExplorerWorkspace() {
             writeHiddenScenes(next);
             hiddenIds.value = next;
             restoreRemovedFocus(previousFocus);
-        } catch { toast.error('隐藏设置未保存，原有状态已保留，请稍后重试'); }
+        } catch { toast.error(t('hiddenNotSaved')); }
     }
     function restoreRemovedFocus(previousFocus: Element | null) {
         void nextTick(() => { if (previousFocus && !previousFocus.isConnected && document.activeElement === document.body) document.getElementById('sceneSearch')?.focus(); });
@@ -421,7 +422,7 @@ export function useSceneExplorerWorkspace() {
         handledScene = id;
         const scene = scenes.value.find(item => item.id === id);
         if (scene) { drawerScene.value = scene; linkedViewer = true; }
-        else { if (linkedViewer) drawerScene.value = null; toast.error('这个场景暂不可用，可继续浏览其他灵感'); }
+        else { if (linkedViewer) drawerScene.value = null; toast.error(t('linkedMissing')); }
     }, { flush: 'post' });
     onMounted(() => { init(); });
     let activatedOnce = false;

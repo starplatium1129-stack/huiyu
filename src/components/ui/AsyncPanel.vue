@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { asyncPanelText as t } from '@/i18n/asyncPanel'
 import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, watch, type Component, type ShallowRef } from 'vue'
 import { loadAsyncPanel, peekAsyncPanel, type AsyncPanelLoader } from '@/utils/asyncPanelCache'
 import StudioOrbitSpinner from './StudioOrbitSpinner.vue'
@@ -62,11 +63,11 @@ onBeforeUnmount(() => { disposed = true })
   <div ref="host" class="async-panel" role="region" :aria-label="label" :aria-busy="loading" tabindex="-1">
     <div v-if="panel" class="async-panel-content"><slot :component="panel" /></div>
     <slot v-else name="feedback" :failed="failed" :retried="retried" :retry="retry" :reload="reload">
-      <StudioPageSkeleton v-if="!failed && skeleton" :variant="skeleton" :label="`正在打开${label}…`" />
+      <StudioPageSkeleton v-if="!failed && skeleton" :variant="skeleton" :label="t('panelOpening', { name: label })" />
       <div v-else class="async-panel-feedback">
-        <p v-if="failed" role="alert">{{ label }}{{ retried ? '仍未加载，请检查连接后重新载入应用。' : '暂未加载，请重新读取。' }}</p>
-        <p v-else class="async-panel-loading" role="status"><span class="async-panel-spinner-slot" aria-hidden="true"><StudioOrbitSpinner v-if="showSpinner" /></span>正在打开{{ label }}…</p>
-        <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retried ? reload() : retry()">{{ retried ? '重新载入应用' : '重新读取' }}</button>
+        <p v-if="failed" role="alert">{{ t(retried ? 'panelReload' : 'panelLoadFailed', { name: label }) }}</p>
+        <p v-else class="async-panel-loading" role="status"><span class="async-panel-spinner-slot" aria-hidden="true"><StudioOrbitSpinner v-if="showSpinner" /></span>{{ t('panelOpening', { name: label }) }}</p>
+        <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retried ? reload() : retry()">{{ retried ? t('reloadApp') : t('retry') }}</button>
       </div>
     </slot>
   </div>

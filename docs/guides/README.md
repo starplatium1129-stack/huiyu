@@ -9,6 +9,9 @@
 - [MOSS 显存调度和实测](moss-memory-performance.md)
 - [整片导出、MOSS 间歇出图与页面性能实测](studio-performance.md)
 - [界面渲染与模块拆分计划](render-and-dependency-plan.md)
+- [界面三语术语表与词典写法](i18n-glossary.md)
 - [离线素材](offline-resources.md)
 - [远程与试玩](remote-and-muse.md)
 - [深度酒馆工作台](tavern-workbench.md)
+
+- [界面文案提取与国际化门禁](i18n-audit.md)

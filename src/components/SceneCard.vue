@@ -25,20 +25,20 @@
         :class="{ 'sc-thumb-r18': sampleRating === 'R18', 'sc-thumb-ready': previewReady }" alt="" aria-hidden="true" decoding="async" draggable="false" />
       <SensitivePreviewVeil v-if="sampleRating === 'R18' && thumbImage.src && !thumbFailed"
         :src="thumbImage.src" :crossorigin="thumbImage.crossorigin" />
-      <span v-if="sampleRating === 'R18' && thumbImage.src && !thumbFailed" class="sc-sensitive-cue" aria-hidden="true"><strong>R18</strong><span>悬停预览</span></span>
-      <span v-if="thumbFailed || !thumbId || !thumbImage.src" class="sc-preview-unavailable">{{ previewPending ? '正在读取样张…' : !thumbImage.src && thumbId ? '样张暂不可用' : '样张待补充' }}</span>
+      <span v-if="sampleRating === 'R18' && thumbImage.src && !thumbFailed" class="sc-sensitive-cue" aria-hidden="true"><strong>R18</strong><span>{{ t('hoverPreview') }}</span></span>
+      <span v-if="thumbFailed || !thumbId || !thumbImage.src" class="sc-preview-unavailable">{{ previewPending ? t('loadingSample') : !thumbImage.src && thumbId ? t('sampleUnavailable') : t('samplePending') }}</span>
       <span v-if="contentRating === 'R18' && (sampleRating !== 'R18' || !thumbImage.src || thumbFailed)" class="sc-badge sc-rating r18">R18</span>
       <span v-else-if="contentRating === 'R15'" class="sc-badge sc-rating r15">R15</span>
       </ShowcasePreviewSource>
       <span v-if="thumbId" class="sc-id">{{ archiveCode }}</span>
       <slot name="band" :scene="scene" />
       <button v-if="clickable" class="sc-pick" type="button"
-        :aria-label="ariaLabel || '查看场景：' + (scene.title || '未命名')" :aria-expanded="ariaExpanded"
+        :aria-label="ariaLabel || t('viewScene', { title: scene.title || t('untitled') })" :aria-expanded="ariaExpanded"
         @click.stop="emit('pick', scene)" />
     </div>
 
     <div class="sc-body">
-      <div class="sc-title">{{ scene.title || '未命名' }}</div>
+      <div class="sc-title">{{ scene.title || t('untitled') }}</div>
       <div v-if="mode !== 'strip'" class="sc-story">{{ scene.story || '' }}</div>
       <div v-if="!suppressTags" class="sc-tags">
         <span v-for="t in tags" :key="t" class="sc-tag">{{ t }}</span>
@@ -53,6 +53,7 @@
 </template>
 
 <script setup lang="ts">
+import { sceneExplorerText as t } from '@/i18n/sceneExplorer'
 import SensitivePreviewVeil from '@/components/visual/SensitivePreviewVeil.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.vue'

@@ -2,16 +2,17 @@
   <SceneArtworkViewer ref="viewer" v-model="selectedId" :items="scene ? previews : []" :source-image="sourceImage" @after-close="releaseStory">
     <template v-if="displayedScene" #info>
       <div class="viewer-meta">{{ sceneCharacterName(displayedScene) }} · {{ sceneSeasonLabel(displayedScene.season) }} · {{ sceneTimeLabel(displayedScene.timeOfDay) }} · {{ displayedScene.emotion }}</div>
-      <section class="viewer-section"><h3>场景故事</h3><p class="viewer-story scene-story">{{ displayedScene.story || '' }}</p></section>
+      <section class="viewer-section"><h3>{{ t('sceneStory') }}</h3><p class="viewer-story scene-story">{{ displayedScene.story || '' }}</p></section>
       <div class="viewer-actions">
-        <RouterLink class="btn btn-primary" :to="'/prompt-builder?scene=' + encodeURIComponent(displayedScene.id)"><ArchiveIcon name="spark" />开始绘制这一幕</RouterLink>
-        <RouterLink class="btn btn-ghost" :to="quickCreateUrl(displayedScene.id)"><ArchiveIcon name="lightning" />快速出图</RouterLink>
+        <RouterLink class="btn btn-primary" :to="'/prompt-builder?scene=' + encodeURIComponent(displayedScene.id)"><ArchiveIcon name="spark" />{{ t('drawThisScene') }}</RouterLink>
+        <RouterLink class="btn btn-ghost" :to="quickCreateUrl(displayedScene.id)"><ArchiveIcon name="lightning" />{{ t('quickDraw') }}</RouterLink>
       </div>
     </template>
   </SceneArtworkViewer>
 </template>
 
 <script setup lang="ts">
+import { sceneExplorerText as t } from '@/i18n/sceneExplorer'
 import { computed, ref, watch } from 'vue'
 import SceneArtworkViewer from './SceneArtworkViewer.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -43,7 +44,7 @@ const selectedId = computed({
 })
 const previews = computed(() => available.value.map(item => {
   const id = item.id.toLowerCase().replace(/[^a-z0-9_-]/g, '')
-  return { id: item.id, title: item.title || '未命名场景', src: `/scene-showcase/images/${id}.jpg`,
+  return { id: item.id, title: item.title || t('untitledScene'), src: `/scene-showcase/images/${id}.jpg`,
     previewSrc: `/scene-showcase/thumbs/${id}.jpg` }
 }))
 function releaseStory() {

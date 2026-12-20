@@ -1,18 +1,18 @@
 <template>
-  <section v-if="rails.length" class="inspiration-deck" aria-label="翻阅灵感推荐">
+  <section v-if="rails.length" class="inspiration-deck" :aria-label="t('browseDeck')">
     <div class="inspiration-deck-intro">
-      <span class="inspiration-deck-kicker"><ArchiveIcon name="spark" /> 灵感手帖</span>
-      <p :id="hintId" class="sr-only">左右方向键切换主推，也可拖动画面旁的文字区域。按 Tab 预览或探索任一场景。</p>
+      <span class="inspiration-deck-kicker"><ArchiveIcon name="spark" /> {{ t('ideaNotebook') }}</span>
+      <p :id="hintId" class="sr-only">{{ t('deckHint') }}</p>
       <div class="inspiration-deck-controls">
-        <button class="btn btn-quiet btn-sm btn-icon" type="button" aria-label="上一张灵感" :disabled="rails.length < 2" @click="step(-1, $event.detail === 0)"><ArchiveIcon name="chevron-down" class="previous-icon" /></button>
+        <button class="btn btn-quiet btn-sm btn-icon" type="button" :aria-label="t('previousIdea')" :disabled="rails.length < 2" @click="step(-1, $event.detail === 0)"><ArchiveIcon name="chevron-down" class="previous-icon" /></button>
         <span class="inspiration-deck-count" role="status" aria-live="polite" aria-atomic="true">
           <span aria-hidden="true">{{ String(index + 1).padStart(2, '0') }} / {{ String(rails.length).padStart(2, '0') }}</span>
-          <span class="sr-only">第 {{ index + 1 }} 张，共 {{ rails.length }} 张：{{ entries[index]?.title }}</span>
+          <span class="sr-only">{{ t('deckPosition', { index: index + 1, count: rails.length, title: entries[index]?.title || '' }) }}</span>
         </span>
-        <button class="btn btn-quiet btn-sm btn-icon" type="button" aria-label="下一张灵感" :disabled="rails.length < 2" @click="step(1, $event.detail === 0)"><ArchiveIcon name="chevron-down" class="next-icon" /></button>
+        <button class="btn btn-quiet btn-sm btn-icon" type="button" :aria-label="t('nextIdea')" :disabled="rails.length < 2" @click="step(1, $event.detail === 0)"><ArchiveIcon name="chevron-down" class="next-icon" /></button>
       </div>
     </div>
-    <div ref="host" class="inspiration-deck-stage" tabindex="0" role="group" aria-label="灵感卡片，左右方向键翻页"
+    <div ref="host" class="inspiration-deck-stage" tabindex="0" role="group" :aria-label="t('deckControls')"
       :aria-describedby="hintId" :class="{ dragging, still: !canAnimate }" :style="{ '--inspiration-side-count': Math.max(1, cards.length - 1) }"
       @pointerdown="pointerDown" @pointermove="pointerMove" @pointerup="pointerUp"
       @pointercancel="cancel" @lostpointercapture="cancel" @keydown="keydown" @click.capture="clickCapture"
@@ -20,34 +20,34 @@
       <article v-for="(item, depth) in cards" :key="item.key" class="inspiration-deck-card"
         :class="{ front: depth === 0, 'inspiration-feature': depth === 0, 'only-card': cards.length === 1 }" :data-character="item.rail.character">
         <div v-if="depth === 0" class="inspiration-feature-copy">
-          <span class="inspiration-feature-label">{{ item.artwork ? sceneCharacter(item.rail.character) : item.scene ? sceneCharacter(item.scene.char) : '灵感手帖' }}</span>
+          <span class="inspiration-feature-label">{{ item.artwork ? sceneCharacter(item.rail.character) : item.scene ? sceneCharacter(item.scene.char) : t('ideaNotebook') }}</span>
           <h2>{{ item.title }}</h2>
           <p>{{ item.rail.subtitle }}</p>
           <div class="inspiration-feature-actions">
-            <RouterLink v-if="item.scene" class="btn btn-primary btn-sm" :to="'/prompt-builder?scene=' + encodeURIComponent(item.scene.id)"><ArchiveIcon name="spark" />{{ item.artwork ? '绘制推荐场景' : '用这一幕绘制' }}</RouterLink>
-            <button class="btn btn-quiet btn-sm inspiration-deck-open" type="button" :aria-label="'探索：' + item.rail.title" @click="emit('select', item.rail)">探索场景 <ArchiveIcon name="chevron-down" class="next-icon" /></button>
+            <RouterLink v-if="item.scene" class="btn btn-primary btn-sm" :to="'/prompt-builder?scene=' + encodeURIComponent(item.scene.id)"><ArchiveIcon name="spark" />{{ item.artwork ? t('drawRecommended') : t('drawMoment') }}</RouterLink>
+            <button class="btn btn-quiet btn-sm inspiration-deck-open" type="button" :aria-label="t('exploreNamed', { title: item.rail.title })" @click="emit('select', item.rail)">{{ t('exploreScene') }} <ArchiveIcon name="chevron-down" class="next-icon" /></button>
           </div>
         </div>
         <button class="inspiration-deck-image" :class="{ 'inspiration-feature-image': depth === 0, 'inspiration-header-image': item.artwork }" type="button" :disabled="!item.artwork && !item.scene" :data-scene-id="item.scene?.id"
-          :aria-label="item.artwork ? '探索题图灵感：' + item.rail.title : item.scene ? '查看完整场景：' + item.scene.title : '此灵感暂未提供场景图片'"
+          :aria-label="item.artwork ? t('exploreArt', { title: item.rail.title }) : item.scene ? t('viewFullScene', { title: item.scene.title || t('untitled') }) : t('noSceneImages')"
           @click="item.artwork ? emit('select', item.rail) : item.scene && emit('open', item.scene)">
           <InspirationArtwork :scene="item.scene" :artwork="item.artwork" :icon="railIconName(item.rail.icon)" :full="depth === 0" />
         </button>
         <div v-if="depth !== 0" class="inspiration-deck-copy">
           <h2>{{ item.title }}</h2>
           <span class="inspiration-deck-subtitle">{{ item.rail.subtitle }}</span>
-          <button class="btn btn-quiet btn-sm inspiration-deck-open" type="button" :aria-label="'探索：' + item.rail.title" @click="emit('select', item.rail)">探索场景 <ArchiveIcon name="chevron-down" class="next-icon" /></button>
+          <button class="btn btn-quiet btn-sm inspiration-deck-open" type="button" :aria-label="t('exploreNamed', { title: item.rail.title })" @click="emit('select', item.rail)">{{ t('exploreScene') }} <ArchiveIcon name="chevron-down" class="next-icon" /></button>
         </div>
       </article>
     </div>
   </section>
-  <section v-else class="inspiration-deck inspiration-deck--empty" aria-label="灵感手帖">
+  <section v-else class="inspiration-deck inspiration-deck--empty" :aria-label="t('ideaNotebook')">
     <div class="card card-info tw:p-s-4 tw:flex tw:items-center tw:justify-between tw:gap-s-3">
       <div class="tw:flex tw:items-center tw:gap-s-2">
         <ArchiveIcon name="spark" class="tw:text-accent" />
-        <span class="tw:text-secondary tw:text-body-sm">暂无当前条件的推荐灵感</span>
+        <span class="tw:text-secondary tw:text-body-sm">{{ t('noIdeas') }}</span>
       </div>
-      <button class="btn btn-ghost btn-sm" type="button" @click="$emit('reset')">重置筛选</button>
+      <button class="btn btn-ghost btn-sm" type="button" @click="$emit('reset')">{{ t('reset') }}</button>
     </div>
   </section>
 </template>
@@ -190,9 +190,11 @@ function useInspirationDeck(host: Ref<HTMLElement | null>, keys: () => string[])
 </script>
 
 <script setup lang="ts">
+import { sceneExplorerText as t } from '@/i18n/sceneExplorer'
 import { RouterLink } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import InspirationArtwork from './InspirationArtwork.vue'
+import { CHARACTERS } from '@/config/characters'
 import { DEFAULT_RAILS, railIconName, type ExplorerScene } from '@/composables/scene/useSceneExplorerFilters'
 import { analyzeQuery, matchesSearch, prepareSceneSearch, searchScore } from '@/utils/sceneUX'
 
@@ -227,7 +229,7 @@ const entries = computed(() => {
 const keys = computed(() => entries.value.map(item => item.key))
 const { index, dragging, canAnimate, step, pointerDown, pointerMove,
   pointerUp, cancel, clickCapture, keydown } = useInspirationDeck(host, () => keys.value)
-function sceneCharacter(character?: string) { return character === 'natsume' ? '四季夏目' : character === 'nene' ? '绫地宁宁' : '双人灵感' }
+function sceneCharacter(character?: string) { return character === 'natsume' || character === 'nene' ? CHARACTERS[character].name : t('duoIdea') }
 const cards = computed(() => Array.from({ length: Math.min(3, entries.value.length) }, (_, depth) =>
   entries.value[(index.value + depth) % entries.value.length]))
 </script>

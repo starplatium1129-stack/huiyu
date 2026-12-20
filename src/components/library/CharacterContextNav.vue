@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 
@@ -10,13 +11,13 @@ defineProps<{
 </script>
 
 <template>
-  <nav class="character-context-nav studio-segments" role="navigation" data-fluid-glass aria-label="角色内容导航">
+  <nav class="character-context-nav studio-segments" role="navigation" data-fluid-glass :aria-label="t('characterNav')">
     <AnimatedSelection target="[aria-current='page']" />
     <RouterLink :to="{ path: '/character', query: { character: characterId } }" :aria-current="active === 'profile' ? 'page' : undefined">
-      <ArchiveIcon name="character" />角色档案
+      <ArchiveIcon name="character" />{{ t('profiles') }}
     </RouterLink>
     <RouterLink :to="{ path: scenePath || '/popular-scenes', query: { character: characterId } }" :aria-current="active === 'scenes' ? 'page' : undefined">
-      <ArchiveIcon name="scene" />角色场景
+      <ArchiveIcon name="scene" />{{ t('characterScenes') }}
     </RouterLink>
   </nav>
 </template>

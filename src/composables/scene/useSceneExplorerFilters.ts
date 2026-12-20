@@ -1,3 +1,4 @@
+import { sceneExplorerText as t, sceneExplorerSource, type SceneExplorerMessageKey } from '@/i18n/sceneExplorer'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import type { Scene } from '@/stores/sceneStore'
 import neneHeader from '@/assets/illustrations/nene-moonlit-study-header-1024.webp'
@@ -30,15 +31,15 @@ export const THEME_DEFS: Array<{
   iconName: ArchiveIconName
   categories: string[]
 }> = [
-  { id: 'all', label: '全部', iconName: 'spark', categories: [] },
-  { id: 'romance', label: '恋爱', iconName: 'love', categories: ['恋爱'] },
-  { id: 'daily', label: '日常', iconName: 'coffee', categories: ['日常'] },
-  { id: 'intimate', label: '亲密', iconName: 'moonlight', categories: ['亲密', 'R15'] },
-  { id: 'school', label: '校园', iconName: 'cap', categories: ['校园'] },
-  { id: 'travel', label: '旅行', iconName: 'plane', categories: ['旅行'] },
-  { id: 'festival', label: '节日', iconName: 'flower', categories: ['祭典・节日'] },
-  { id: 'story', label: '剧情', iconName: 'clap', categories: ['战斗', 'Active Sync'] },
-  { id: 'fanwork', label: '同人', iconName: 'spark', categories: ['同人'] },
+  { id: 'all', get label() { return t('all') }, iconName: 'spark', categories: [] },
+  { id: 'romance', get label() { return t('romance') }, iconName: 'love', categories: ['恋爱'] },
+  { id: 'daily', get label() { return t('daily') }, iconName: 'coffee', categories: ['日常'] },
+  { id: 'intimate', get label() { return t('intimate') }, iconName: 'moonlight', categories: ['亲密', 'R15'] },
+  { id: 'school', get label() { return t('school') }, iconName: 'cap', categories: ['校园'] },
+  { id: 'travel', get label() { return t('travel') }, iconName: 'plane', categories: ['旅行'] },
+  { id: 'festival', get label() { return t('festival') }, iconName: 'flower', categories: ['祭典・节日'] },
+  { id: 'story', get label() { return t('plot') }, iconName: 'clap', categories: ['战斗', 'Active Sync'] },
+  { id: 'fanwork', get label() { return t('fanwork') }, iconName: 'spark', categories: ['同人'] },
 ]
 
 export const DEFAULT_RAILS = [
@@ -100,45 +101,62 @@ export function matchesTime(scene: ExplorerScene, value: string): boolean {
 
 export function sceneCharacterName(scene: ExplorerScene) {
   const character = scene.char || ''
-  return character === 'nene' || character === 'ayachi_nene' ? '宁宁' : character === 'natsume' || character === 'shiki_natsume' ? '夏目' : character === 'triad' ? '双人' : character
+  return character === 'nene' || character === 'ayachi_nene' ? '宁宁' : character === 'natsume' || character === 'shiki_natsume' ? '夏目' : character === 'triad' ? t('duo') : character
 }
 
-export function sceneSeasonLabel(value?: string) {
-  return ({ 春: '春', 夏: '夏', 秋: '秋', 冬: '冬' } as Record<string, string>)[value || ''] || value || ''
+const seasonMessages: Readonly<Record<string, SceneExplorerMessageKey | undefined>> = {
+  春: 'spring', 夏: 'summer', 秋: 'autumn', 冬: 'winter',
+}
+const timeMessages: Readonly<Record<string, SceneExplorerMessageKey | undefined>> = {
+  morning: 'morning', afternoon: 'afternoon', sunset: 'sunset', night: 'night',
+  late_night: 'lateNight', dawn: 'dawn', evening: 'night', all_day: 'allDay',
 }
 
-export function sceneTimeLabel(value?: string) {
-  return ({ morning: '清晨', afternoon: '午后', sunset: '黄昏', night: '夜晚', late_night: '深夜', dawn: '黎明', evening: '夜晚', all_day: '全天' } as Record<string, string>)[value || ''] || value || ''
+export function sceneSeasonLabel(value = '') {
+  const key = seasonMessages[value]
+  return key ? t(key) : value
 }
 
-export function sceneVisualLabels(scene: ExplorerScene) {
-  const shotLabels: Record<string, string> = { 半身中景: '半身', 全身远景: '远景', 全身中景: '全身', 特写: '特写', 特写镜头: '特写', 面部特写: '特写', 远景: '远景', 中景: '半身', 全身: '全身', 半身: '半身' }
-  const lightLabels: Record<string, string> = { 窗光: '窗光', 黄金时刻: '黄昏光', 逆光: '逆光', 月光: '月光', 夜灯: '夜灯', 霓虹: '霓虹', 烛光: '烛光', 阴天: '阴天光', 夕阳光: '黄昏光', 晨光: '晨光' }
+export function sceneTimeLabel(value = '') {
+  const key = timeMessages[value]
+  return key ? t(key) : value
+}
+
+// Search aliases are source data: an existing query must still find the same scenes after a language switch.
+export function sceneTimeIndexLabel(value = '') {
+  const key = timeMessages[value]
+  return key ? sceneExplorerSource[key] : value
+}
+
+/** Cache only semantic keys: reading the labels at render time keeps cached cards in the chosen language. */
+export function sceneVisualLabels(scene: ExplorerScene): { shot: SceneExplorerMessageKey; lighting: SceneExplorerMessageKey; color: SceneExplorerMessageKey } {
+  const shotLabels: Readonly<Record<string, SceneExplorerMessageKey | undefined>> = { 半身中景: 'halfShot', 全身远景: 'wideShot', 全身中景: 'fullShot', 特写: 'closeUp', 特写镜头: 'closeUp', 面部特写: 'closeUp', 远景: 'wideShot', 中景: 'halfShot', 全身: 'fullShot', 半身: 'halfShot' }
+  const lightLabels: Readonly<Record<string, SceneExplorerMessageKey | undefined>> = { 窗光: 'windowLight', 黄金时刻: 'sunsetLight', 逆光: 'backlight', 月光: 'moonlight', 夜灯: 'nightLight', 霓虹: 'neon', 烛光: 'candlelight', 阴天: 'overcast', 夕阳光: 'sunsetLight', 晨光: 'morningLight' }
   const camera = String(scene.camera || '')
-  const shot = shotLabels[scene.camera || ''] || (/第一人称|主观/i.test(camera) ? '第一人称' : /俯视|俯瞰/.test(camera) ? '俯视' : /仰视|微仰/.test(camera) ? '仰视' : /侧面|侧方/.test(camera) ? '侧面' : /近景|特写/.test(camera) ? '特写' : /全身|远景/.test(camera) ? '远景' : '半身')
+  const shot = shotLabels[scene.camera || ''] || (/第一人称|主观/i.test(camera) ? 'firstPerson' : /俯视|俯瞰/.test(camera) ? 'highAngle' : /仰视|微仰/.test(camera) ? 'lowAngle' : /侧面|侧方/.test(camera) ? 'sideView' : /近景|特写/.test(camera) ? 'closeUp' : /全身|远景/.test(camera) ? 'wideShot' : 'halfShot')
   const lightingKey = String(scene.lighting || '')
-  const lighting = lightLabels[scene.lighting || ''] || (/夕阳|黄昏|黄金|落日/.test(lightingKey) ? '黄昏光' : /逆光|背光/.test(lightingKey) ? '逆光' : /月光|星光/.test(lightingKey) ? '月光' : /窗光|晨光|朝阳/.test(lightingKey) ? '窗光' : /阴天|雨天|漫射/.test(lightingKey) ? '柔光' : /灯|烛|暖光|霓虹/.test(lightingKey) ? '夜灯' : '自然光')
+  const lighting = lightLabels[scene.lighting || ''] || (/夕阳|黄昏|黄金|落日/.test(lightingKey) ? 'sunsetLight' : /逆光|背光/.test(lightingKey) ? 'backlight' : /月光|星光/.test(lightingKey) ? 'moonlight' : /窗光|晨光|朝阳/.test(lightingKey) ? 'windowLight' : /阴天|雨天|漫射/.test(lightingKey) ? 'softLight' : /灯|烛|暖光|霓虹/.test(lightingKey) ? 'nightLight' : 'naturalLight')
   const tags = (scene.tags || []).join(',').toLowerCase()
   const emotion = (scene.emotion || '').toLowerCase()
-  let color = '自然'
-  if (/sunset|dusk|golden|黄昏|夕阳|浪漫/.test(tags) || /love|shy|恋爱|害羞/.test(emotion)) color = '暖橙'
-  else if (/night|月|夜|星空|moon/.test(tags)) color = '冷蓝'
-  else if (/spring|cherry|花|樱花|春/.test(tags)) color = '粉嫩'
-  else if (/autumn|red_leaves|秋/.test(tags)) color = '琥珀'
-  else if (/rain|雨|cloudy/.test(tags)) color = '灰蓝'
-  else if (/winter|snow|雪|冬/.test(tags)) color = '冷白'
+  let color: SceneExplorerMessageKey = 'naturalTone'
+  if (/sunset|dusk|golden|黄昏|夕阳|浪漫/.test(tags) || /love|shy|恋爱|害羞/.test(emotion)) color = 'orange'
+  else if (/night|月|夜|星空|moon/.test(tags)) color = 'blue'
+  else if (/spring|cherry|花|樱花|春/.test(tags)) color = 'pink'
+  else if (/autumn|red_leaves|秋/.test(tags)) color = 'amber'
+  else if (/rain|雨|cloudy/.test(tags)) color = 'blueGray'
+  else if (/winter|snow|雪|冬/.test(tags)) color = 'coolWhite'
   return { shot, lighting, color }
 }
 
 // The controls, URL validation and removable chips share one option vocabulary.
 export const SCENE_FILTER_OPTIONS = {
-  character: [{ value: 'all', label: '全部角色' }, { value: 'nene', label: '宁宁' }, { value: 'natsume', label: '夏目' }, { value: 'triad', label: '双人' }],
-  season: [{ value: 'all', label: '全部季节' }, { value: '春', label: '春' }, { value: '夏', label: '夏' }, { value: '秋', label: '秋' }, { value: '冬', label: '冬' }],
-  time: [{ value: 'all', label: '全部时段' }, { value: 'morning', label: '清晨' }, { value: 'afternoon', label: '午后' }, { value: 'sunset', label: '黄昏' }, { value: 'night', label: '夜晚与深夜' }, { value: 'dawn', label: '黎明' }],
-  series: [{ value: 'all', label: '全部系列' }, { value: 'after', label: 'After Story' }, { value: 'fanwork', label: '同人' }, { value: 'active', label: 'Active Sync' }],
-  rating: [{ value: 'all', label: '全部分级' }, { value: 'All', label: '全年龄' }, { value: 'R15', label: 'R15' }, { value: 'R18', label: 'R18' }],
-  tier: [{ value: 'personal', label: '我的常用' }, { value: 'core', label: '人设核心' }, { value: 'featured', label: '招牌与精选' }, { value: 'signature', label: '只看招牌' }, { value: 'curated', label: '只看精选' }, { value: 'all', label: '完整库' }],
-  sort: [{ value: 'smart', label: '智能推荐' }, { value: 'used', label: '最近常用' }, { value: 'curated', label: '主理人精选' }, { value: 'favorite', label: '我的收藏' }, { value: 'newest', label: '最新加入' }, { value: 'title', label: '名称A-Z' }],
+  character: [{ value: 'all', get label() { return t('allCharacters') } }, { value: 'nene', label: '宁宁' }, { value: 'natsume', label: '夏目' }, { value: 'triad', get label() { return t('duo') } }],
+  season: [{ value: 'all', get label() { return t('allSeasons') } }, { value: '春', get label() { return t('spring') } }, { value: '夏', get label() { return t('summer') } }, { value: '秋', get label() { return t('autumn') } }, { value: '冬', get label() { return t('winter') } }],
+  time: [{ value: 'all', get label() { return t('allTimes') } }, { value: 'morning', get label() { return t('morning') } }, { value: 'afternoon', get label() { return t('afternoon') } }, { value: 'sunset', get label() { return t('sunset') } }, { value: 'night', get label() { return t('nightTimes') } }, { value: 'dawn', get label() { return t('dawn') } }],
+  series: [{ value: 'all', get label() { return t('allSeries') } }, { value: 'after', label: 'After Story' }, { value: 'fanwork', get label() { return t('fanwork') } }, { value: 'active', label: 'Active Sync' }],
+  rating: [{ value: 'all', get label() { return t('allRatings') } }, { value: 'All', get label() { return t('allAges') } }, { value: 'R15', label: 'R15' }, { value: 'R18', label: 'R18' }],
+  tier: [{ value: 'personal', get label() { return t('myFrequent') } }, { value: 'core', get label() { return t('core') } }, { value: 'featured', get label() { return t('signatureAndFeatured') } }, { value: 'signature', get label() { return t('onlySignature') } }, { value: 'curated', get label() { return t('onlyFeatured') } }, { value: 'all', get label() { return t('fullLibrary') } }],
+  sort: [{ value: 'smart', get label() { return t('smart') } }, { value: 'used', get label() { return t('recentlyUsed') } }, { value: 'curated', get label() { return t('curatorsPicks') } }, { value: 'favorite', get label() { return t('myFavorites') } }, { value: 'newest', get label() { return t('newest') } }, { value: 'title', get label() { return t('alphabetical') } }],
 }
 
 /** Owns browsing intent and its URL; catalog reads and personal storage stay in the workspace. */
@@ -206,7 +224,7 @@ export function useSceneExplorerFilters(defaultTier: string) {
   })
   const facets = [
     { key: 'character', value: fChar, label: (value: string) => SCENE_FILTER_OPTIONS.character.find(option => option.value === value)?.label || value },
-    { key: 'season', value: fSeason, label: (value: string) => `${value}季` },
+    { key: 'season', value: fSeason, label: (value: string) => t('seasonChip', { season: sceneSeasonLabel(value) }) },
     { key: 'time', value: fTime, label: sceneTimeLabel },
     { key: 'series', value: fSeries, label: (value: string) => SCENE_FILTER_OPTIONS.series.find(option => option.value === value)?.label || value },
     { key: 'rating', value: fRating, label: (value: string) => SCENE_FILTER_OPTIONS.rating.find(option => option.value === value)?.label || value },

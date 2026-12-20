@@ -9,11 +9,11 @@
       :class="{ 'toast-stack-on-left': placement === 'bottom-left' }"
       :data-expanded="expanded" :data-reduced-motion="reduced"
       :data-has-notices="toasts.length > 0"
-      role="region" aria-label="提示"
+      role="region" :aria-label="toasts.length ? ui('region') : undefined"
       @pointerenter="enter" @pointerleave="leave"
       @focusin="expanded = true" @focusout="onStackFocusOut"
     >
-      <button v-if="toasts.length > 1" class="toast-expand" type="button" :aria-expanded="expanded" @click="expanded = true">查看 {{ toasts.length }} 条提示<ArchiveIcon name="chevron-down" /></button>
+      <button v-if="toasts.length > 1" class="toast-expand" type="button" :aria-expanded="expanded" @click="expanded = true">{{ ui('showCount', { count: uiNumber(toasts.length) }) }}<ArchiveIcon name="chevron-down" /></button>
       <TransitionGroup tag="div" class="toast-list" move-class="toast-move-disabled" :style="{ height: stackHeight + 'px' }" :css="false" @enter="onToastEnter" @leave="onToastLeave">
         <div
           v-for="t in toasts"
@@ -47,7 +47,7 @@
           <button
             class="toast-close"
             type="button"
-            :aria-label="`关闭提示：${t.msg}`"
+            :aria-label="ui('dismiss', { message: t.msg })"
             @click.stop="dismissNotice(t.id, $event)"
           ><ArchiveIcon name="close" /></button>
         </div>
@@ -58,6 +58,8 @@
 </template>
 
 <script setup lang="ts">
+import { noticesText as ui } from '@/i18n/notices'
+import { uiNumber } from '@/i18n/uiNumbers'
 import { useMotionPreference } from '@/composables/useMotionPreference'
 import { animateMini } from 'motion'
 import { onMounted, onUnmounted, ref, watch, computed, nextTick, onScopeDispose, type Ref } from 'vue'
@@ -113,7 +115,7 @@ function useToastStack(host: Ref<HTMLElement | null>) {
     if (expanded.value) pauseAll('toast-stack')
     else resumeAll('toast-stack')
     const latest = toasts.value.at(-1)
-    if (latest && latest.id > announcement.value.id) announcement.value = { id: latest.id, msg: latest.msg }
+    if (latest && latest.id > announcement.value.id) announcement.value = { id: latest.id, get msg() { return latest.msg } }
     // A removed focused button may not emit focusout; release that expansion too.
     void nextTick(() => { if (!toasts.value.length || !hovered && !host.value?.contains(document.activeElement)) expanded.value = false })
   }, { immediate: true })
@@ -152,9 +154,9 @@ watch(
   latest => {
     if (!latest) return
     if (latest.type === 'error') {
-      if (latest.id > assertiveAnnouncement.value.id) assertiveAnnouncement.value = { id: latest.id, msg: latest.msg }
+      if (latest.id > assertiveAnnouncement.value.id) assertiveAnnouncement.value = { id: latest.id, get msg() { return latest.msg } }
     } else if (latest.id > politeAnnouncement.value.id) {
-      politeAnnouncement.value = { id: latest.id, msg: latest.msg }
+      politeAnnouncement.value = { id: latest.id, get msg() { return latest.msg } }
     }
   },
   { immediate: true },

@@ -1,0 +1,48 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  resultDetails: "任务结果详情",
+  readFailed: "任务详情读取失败",
+  retryRead: "重试读取",
+  readDetails: "正在读取任务详情…",
+  result: "任务结果",
+  selectResult: "选择任务结果",
+  added: "已入册",
+  saving: "保存中…",
+  add: "保存到作品册",
+  download: "下载结果",
+  lineArt: "线稿 · 黑线白底",
+  manga: "漫画成片",
+  pendingVerification: "{type} · 待主力机验证。",
+  mangaVerification: "{type} · 待主力机验证。漫画与线稿分别入册；全部保存后移出收件箱。",
+  preview: "结果预览",
+  previousImage: "上次读取的生成结果",
+  generated: "生成结果",
+  imageUnavailable: "所选画面暂未读取",
+  preparingImage: "正在准备画面…",
+  loadingNext: "正在展开所选结果，上次预览已保留…",
+  loadingSaved: "正在读取已保存的结果…",
+  generatedVideo: "生成的视频结果",
+  keptImage: "保留了上次读取的画面。",
+  retryDescription: "可以重新读取这个结果。",
+  reloadResult: "重新读取结果",
+  expandFailed: "结果图片暂时无法展开，请重新读取。",
+  video: "视频",
+  image: "图片",
+  numbered: "{index} · {type}",
+  privateOnly: "私人生成结果只能在本机工作区查看。",
+  filename: "绘遇-{id}-{index}",
+  resultFailed: "结果读取失败",
+  saved: "已保存到作品册。",
+  saveUnconfirmed: "保存尚未确认，请重试同一结果。",
+  downloadFailed: "下载未完成，请重试。",
+  downloading: " · 下载中…",
+  downloadRetry: "下载未完成，可重新读取",
+  videoFilename: "绘遇作品.mp4",
+} as const
+
+export type TaskResultsMessageKey = keyof typeof messages
+export const taskResultsText = createLocaleBook('taskResults', messages, {
+  en: () => import('./en/taskResults'),
+  ja: () => import('./ja/taskResults'),
+})

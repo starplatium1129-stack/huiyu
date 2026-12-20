@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { mediaPlayerText as t, type MediaPlayerMessageKey } from '@/i18n/mediaPlayer'
 import { desktopRuntimeFetch, getDesktopRuntime, onDesktopRuntime } from '@/platform/desktop/runtime'
 import { useMediaPreviewDemand } from '@/composables/useMediaPreviewDemand'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { resolveRuntimeResult } from '@/api/runtimeTasks'
 import { assertWorkspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource'
-import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, watch, onUnmounted } from 'vue'
+import { computed, nextTick, toValue, onActivated, onBeforeUnmount, onDeactivated, ref, watch, onUnmounted } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
@@ -12,8 +13,12 @@ import StudioSlider from '@/components/ui/StudioSlider.vue'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 /** Native media elements receive a short-lived, one-object capability, never the session token. */
+class PlaybackNotice extends Error {
+  readonly key: MediaPlayerMessageKey
+  constructor(key: MediaPlayerMessageKey) { super(key); this.key = key }
+}
 function useTaskMediaSource(source: () => string, needed: () => boolean, failed: () => boolean) {
-  const url = ref(''), error = ref('')
+  const url = ref(''), error = ref<string | (() => string)>('')
   let controller: AbortController | undefined, timer: ReturnType<typeof setTimeout> | undefined
   let revision = 0, disposed = false, active = true, renewAt = 0
   // A new workspace cannot take over the same logical task path. Reconnecting
@@ -28,7 +33,7 @@ function useTaskMediaSource(source: () => string, needed: () => boolean, failed:
     sourceOwner ??= owner()
     if (sourceOwner && sourceOwner === owner()) return true
     stopRenewal(); url.value = ''
-    error.value = sourceOwner ? '结果所属工作区已变化，请回到原工作区读取' : '结果工作区尚未连接，请恢复原连接'
+    error.value = sourceOwner ? () => t('workspaceChanged') : () => t('disconnected')
     return false
   }
   function scheduleRenewal() {
@@ -51,7 +56,7 @@ function useTaskMediaSource(source: () => string, needed: () => boolean, failed:
       assertWorkspaceMediaAuthority(result.authority)
       const response = await desktopRuntimeFetch('/api/workspace/media-capabilities', { method: 'POST', signal,
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ alias: media.alias }) })
-      if (!response.ok) throw new Error('播放授权暂时无法续期')
+      if (!response.ok) throw new PlaybackNotice('renewFailed')
       const capability: unknown = await response.json()
       if (disposed || current !== revision || request.signal.aborted) return
       if (!checkOwner()) return
@@ -59,14 +64,14 @@ function useTaskMediaSource(source: () => string, needed: () => boolean, failed:
       if (!capability || typeof capability !== 'object' || !('url' in capability)
         || typeof capability.url !== 'string' || !('expiresAt' in capability)
         || typeof capability.expiresAt !== 'number' || !Number.isSafeInteger(capability.expiresAt)
-        || capability.expiresAt <= Date.now()) throw new Error('播放授权响应无效，请重新读取')
+        || capability.expiresAt <= Date.now()) throw new PlaybackNotice('invalid')
       const resolved = resolveRuntimeUrl(capability.url)
       if (!resolved || new URL(resolved, window.location.href).pathname !== `/api/workspace/media-content/${encodeURIComponent(media.alias)}`)
-        throw new Error('播放授权响应无效，请重新读取')
+        throw new PlaybackNotice('invalid')
       url.value = resolved; error.value = ''
       renewAt = capability.expiresAt - 15000
       scheduleRenewal()
-    } catch (cause) { if (!disposed && current === revision && !request.signal.aborted) error.value = deadline.aborted ? '播放授权续期超时，请重试' : cause instanceof Error ? cause.message : '媒体暂时无法读取' }
+    } catch (cause) { if (!disposed && current === revision && !request.signal.aborted) error.value = deadline.aborted ? () => t('timeout') : cause instanceof PlaybackNotice ? () => t(cause.key) : cause instanceof Error ? cause.message : () => t('unavailable') }
   }
   watch(source, path => {
     // Pin ownership when the result arrives, never when a later scroll reveals it.
@@ -102,7 +107,7 @@ function useTaskMediaSource(source: () => string, needed: () => boolean, failed:
   onDeactivated(() => { active = false; stopRenewal() })
   onActivated(() => { if (!active) { active = true; void refresh() } })
   onUnmounted(() => { disposed = true; stopRenewal(); unsubscribe() })
-  return { url, error, refresh, stopRenewal }
+  return { url, error: computed(() => toValue(error.value)), refresh, stopRenewal }
 }
 
 /**
@@ -331,7 +336,7 @@ onBeforeUnmount(() => {
       @volumechange="muted = ($event.target as HTMLMediaElement).muted"
       @error="onMediaError"
     >
-      <track v-if="captionsSrc" kind="captions" :src="captionsSrc" srclang="zh-CN" label="中文字幕" default />
+      <track v-if="captionsSrc" kind="captions" :src="captionsSrc" srclang="zh-CN" :label="t('captions')" default />
     </video>
     <audio
       v-else
@@ -350,7 +355,7 @@ onBeforeUnmount(() => {
     ></audio>
 
     <div class="studio-media-bar" data-fluid-glass="regular" data-liquid-only v-glass-optics>
-      <button type="button" class="studio-media-btn" :data-active="playActive" :aria-busy="pendingPlay || undefined" :aria-label="pendingPlay ? `取消播放${label}` : playing ? `暂停${label}` : `播放${label}`" @click="togglePlay">
+      <button type="button" class="studio-media-btn" :data-active="playActive" :aria-busy="pendingPlay || undefined" :aria-label="pendingPlay ? t('cancelPlay', { name: label }) : playing ? t('pause', { name: label }) : t('play', { name: label })" @click="togglePlay">
         <ArchiveIcon name="play" />
         <ArchiveIcon name="pause" />
       </button>
@@ -363,12 +368,12 @@ onBeforeUnmount(() => {
         :step="0.01"
         :model-value="currentTime"
         :disabled="!duration"
-        :aria-label="`${label}播放进度`"
+        :aria-label="t('position', { name: label })"
         :value-text="`${formatTime(currentTime)} / ${formatTime(duration)}`"
         @update:model-value="onSeek"
       />
       <span class="studio-media-time">{{ formatTime(currentTime) }} / {{ formatTime(duration) }}</span>
-      <button type="button" class="studio-media-btn" :data-active="muted" :aria-label="muted ? `取消静音${label}` : `静音${label}`" @click="toggleMute">
+      <button type="button" class="studio-media-btn" :data-active="muted" :aria-label="muted ? t('unmute', { name: label }) : t('mute', { name: label })" @click="toggleMute">
         <ArchiveIcon name="sound" />
         <ArchiveIcon name="mute" />
       </button>
@@ -377,7 +382,7 @@ onBeforeUnmount(() => {
         type="button"
         class="studio-media-btn"
         :data-active="fullscreen"
-        :aria-label="fullscreen ? `退出全屏${label}` : `全屏播放${label}`"
+        :aria-label="fullscreen ? t('exitFullscreen', { name: label }) : t('fullscreen', { name: label })"
         @click="toggleFullscreen"
       >
         <ArchiveIcon name="expand" />
@@ -386,11 +391,11 @@ onBeforeUnmount(() => {
     </div>
 
     <details v-if="transcript" class="studio-media-transcript">
-      <StudioDisclosureSummary class="tw:min-h-[32px] tw:text-primary tw:cursor-pointer">查看文字稿</StudioDisclosureSummary>
+      <StudioDisclosureSummary class="tw:min-h-[32px] tw:text-primary tw:cursor-pointer">{{ t('transcript') }}</StudioDisclosureSummary>
       <p class="tw:mt-s-2 tw:mx-0 tw:mb-0 tw:leading-body tw:whitespace-pre-wrap">{{ transcript }}</p>
     </details>
 
-    <p v-if="failed || mediaError" class="studio-media-error" role="status">{{ mediaError || '这段媒体暂时无法播放，可重新读取已保存的结果，或下载后查看。' }}<button class="btn btn-ghost btn-sm" type="button" :disabled="reloading" :aria-busy="reloading" @click="reloadMedia">{{ reloading ? '读取中…' : '重新读取' }}</button></p>
+    <p v-if="failed || mediaError" class="studio-media-error" role="status">{{ mediaError || t('playbackFailed') }}<button class="btn btn-ghost btn-sm" type="button" :disabled="reloading" :aria-busy="reloading" @click="reloadMedia">{{ reloading ? t('loading') : t('reload') }}</button></p>
   </figure>
 </template>
 

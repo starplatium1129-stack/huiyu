@@ -1,31 +1,31 @@
 <template>
-  <section class="character-particle-stage tw:min-w-0 tw:overflow-hidden tw:rounded-lg" :style="{ '--archive-blue': theme.accent, '--character-aura': theme.aura }" :aria-label="`${name}的形象展台`">
+  <section class="character-particle-stage tw:min-w-0 tw:overflow-hidden tw:rounded-lg" :style="{ '--archive-blue': theme.accent, '--character-aura': theme.aura }" :aria-label="t('portraitStage', { name })">
     <header class="portrait-stage-heading tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-s-4">
-      <div><span class="portrait-stage-kicker tw:text-secondary">角色画页</span><h2>{{ name }}</h2></div>
-      <div class="portrait-stage-modes studio-segments tw:flex tw:gap-s-1 tw:p-s-1 tw:rounded-pill" role="group" aria-label="形象展示方式">
+      <div><span class="portrait-stage-kicker tw:text-secondary">{{ t('portraitPage') }}</span><h2>{{ name }}</h2></div>
+      <div class="portrait-stage-modes studio-segments tw:flex tw:gap-s-1 tw:p-s-1 tw:rounded-pill" role="group" :aria-label="t('portraitModes')">
         <AnimatedSelection />
-        <button type="button" :aria-pressed="!showOriginal" :disabled="!loading && !available" @click="mode = 'particles'"><ArchiveIcon name="spark" />粒子形象</button>
-        <button type="button" :aria-pressed="showOriginal" @click="mode = 'original'"><ArchiveIcon name="image" />人物原画</button>
+        <button type="button" :aria-pressed="!showOriginal" :disabled="!loading && !available" @click="mode = 'particles'"><ArchiveIcon name="spark" />{{ t('particles') }}</button>
+        <button type="button" :aria-pressed="showOriginal" @click="mode = 'original'"><ArchiveIcon name="image" />{{ t('original') }}</button>
       </div>
     </header>
     <div class="portrait-stage-canvas tw:relative">
     <CornerFrame variant="editorial" />
     <div v-show="!showOriginal" v-content-motion:fade="!showOriginal" class="particle-theatre tw:relative" :aria-busy="loading">
-      <AsyncPanel v-if="available" :key="owner" class="particle-module-panel" :loader="loadParticleField" label="粒子展台" v-slot="{ component }">
-        <component :is="component" ref="particleField" :key="`${owner}:${retryVersion}`" :shape="theme.shape" :portrait-id="characterId" :label="`${name}的人物粒子形象`" :caption="name" density="ambient" :portrait-reference-size="referenceSize" />
+      <AsyncPanel v-if="available" :key="owner" class="particle-module-panel" :loader="loadParticleField" :label="t('particleStage')" v-slot="{ component }">
+        <component :is="component" ref="particleField" :key="`${owner}:${retryVersion}`" :shape="theme.shape" :portrait-id="characterId" :label="t('namedParticles', { name })" :caption="name" density="ambient" :portrait-reference-size="referenceSize" />
       </AsyncPanel>
-      <div v-if="loading" class="particle-loading tw:absolute tw:flex tw:items-center tw:justify-center tw:gap-s-3 tw:text-secondary tw:text-body-sm" role="status"><ArchiveIcon name="spark" /><span>正在聚拢{{ name }}的光点…</span></div>
+      <div v-if="loading" class="particle-loading tw:absolute tw:flex tw:items-center tw:justify-center tw:gap-s-3 tw:text-secondary tw:text-body-sm" role="status"><ArchiveIcon name="spark" /><span>{{ t('gatheringParticles', { name }) }}</span></div>
     </div>
     <div v-show="showOriginal" v-content-motion:fade="showOriginal" class="stage-original"><slot /></div>
     </div>
-    <footer ref="feedback" class="portrait-stage-footer tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-s-3" role="group" aria-label="画页标尺与读取状态" tabindex="-1">
+    <footer ref="feedback" class="portrait-stage-footer tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-s-3" role="group" :aria-label="t('portraitScale')" tabindex="-1">
       <div class="stage-ruler-status tw:flex tw:items-center tw:flex-wrap tw:gap-s-2 tw:min-w-0">
-        <p v-if="failed" role="status">{{ loading ? '正在重新读取粒子形象…' : '粒子形象暂时读取失败，可重新读取。' }}</p>
-        <p v-else-if="loading && settled && !available" role="status">正在读取粒子形象，先保留原画画页。</p>
-        <p v-else-if="!loading && !available" role="status">这位角色尚无可用的粒子形象，先欣赏人物原画。</p>
-        <p v-else-if="!showOriginal && !particleField" role="status">粒子展台尚未就绪，也可以先欣赏人物原画。</p>
-        <p v-else>{{ showOriginal ? '从原画里的色彩与轮廓，走进她的故事。' : '移动指针，让光点散开、再聚成她的模样。' }}</p>
-        <button v-if="failed" ref="retryButton" class="btn btn-ghost btn-sm" type="button" :aria-disabled="loading || undefined" :aria-busy="loading" @click="!loading && retryVersion++"><ArchiveIcon name="refresh" />{{ loading ? '正在重新读取…' : '重新读取粒子形象' }}</button>
+        <p v-if="failed" role="status">{{ loading ? t('retryingParticles') : t('particleFailure') }}</p>
+        <p v-else-if="loading && settled && !available" role="status">{{ t('particleHolding') }}</p>
+        <p v-else-if="!loading && !available" role="status">{{ t('noParticles') }}</p>
+        <p v-else-if="!showOriginal && !particleField" role="status">{{ t('particleNotReady') }}</p>
+        <p v-else>{{ showOriginal ? t('portraitCaption') : t('particleCaption') }}</p>
+        <button v-if="failed" ref="retryButton" class="btn btn-ghost btn-sm" type="button" :aria-disabled="loading || undefined" :aria-busy="loading" @click="!loading && retryVersion++"><ArchiveIcon name="refresh" />{{ loading ? t('reloading') : t('reloadParticles') }}</button>
       </div>
       <div v-if="$slots['plate-meta']" class="stage-ruler-meta tw:flex tw:items-center tw:flex-wrap tw:gap-s-2">
         <slot name="plate-meta" :show-original="showOriginal" />
@@ -40,6 +40,7 @@ let preferredMode: 'particles' | 'original' = 'particles'
 </script>
 
 <script setup lang="ts">
+import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import { computed, nextTick, ref, shallowRef, watch, type ComponentPublicInstance } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'

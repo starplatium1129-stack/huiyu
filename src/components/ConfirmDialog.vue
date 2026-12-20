@@ -3,8 +3,8 @@
     :open="state.visible"
     size="sm"
     :tone="state.danger ? 'danger' : 'default'"
-    close-label="关闭确认框"
-    :described-by="state.message ? messageId : undefined"
+    :close-label="t('closeConfirm')"
+    :described-by="message ? messageId : undefined"
     borderless-header
     dialog-class="confirm-dialog"
     @update:open="onOpenChange"
@@ -15,11 +15,11 @@
         <span class="confirm-icon" aria-hidden="true">
           <ArchiveIcon :name="state.danger ? 'warning' : 'info'" />
         </span>
-        <h2 :id="titleId" class="studio-dialog-title confirm-title">{{ state.title }}</h2>
+        <h2 :id="titleId" class="studio-dialog-title confirm-title">{{ toValue(state.title) }}</h2>
       </div>
     </template>
 
-    <p v-if="state.message" :id="messageId" class="confirm-message">{{ state.message }}</p>
+    <p v-if="message" :id="messageId" class="confirm-message">{{ message }}</p>
 
     <template #footer>
       <div class="confirm-actions">
@@ -31,7 +31,7 @@
           type="button"
           :autofocus="state.danger || undefined"
           @click="cancel"
-        >{{ state.cancelLabel }}</button>
+        >{{ toValue(state.cancelLabel) ?? t('cancel') }}</button>
         <button
           :key="`confirm:${state.requestId}`"
           ref="confirmBtn"
@@ -44,20 +44,22 @@
           @keydown="onConfirmKeyDown"
           @keyup="onConfirmKeyUp"
           @blur="clearConfirmationKey"
-        >{{ state.confirmLabel }}</button>
+        >{{ toValue(state.confirmLabel) ?? t('confirm') }}</button>
       </div>
     </template>
   </StudioDialog>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onUnmounted, ref, useId, watch } from 'vue'
+import { confirmDialogText as t } from '@/i18n/confirmDialog'
+import { computed, nextTick, toValue, onUnmounted, ref, useId, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import { resolveConfirm, useConfirmState } from '@/composables/useConfirm'
 
 const state = useConfirmState()
+const message = computed(() => toValue(state.value.message))
 const route = useRoute()
 const cancelBtn = ref<HTMLButtonElement | null>(null)
 const confirmBtn = ref<HTMLButtonElement | null>(null)

@@ -1,3 +1,4 @@
+import { taskRecoveryText, type TaskRecoveryMessageKey } from '@/i18n/taskRecovery'
 import { computed, getCurrentInstance, onUnmounted, ref, shallowReactive, watch } from 'vue'
 import { kvGet, kvUpdate } from '@/platform/web/kvStore'
 import { TASK_CENTER_KV_KEY } from '@/utils/storageKeys'
@@ -29,7 +30,8 @@ interface TaskControls { cancel?: () => unknown; retry?: () => unknown }
 const tasks = ref<TaskRecord[]>([])
 const opened = ref(false)
 export const runtimeTaskOpenRequest = ref(0)
-const storageError = ref('')
+const storageErrorKey = ref<TaskRecoveryMessageKey | null>(null)
+const storageError = computed(() => storageErrorKey.value ? taskRecoveryText(storageErrorKey.value) : '')
 const actions = shallowReactive(new Map<string, TaskControls>())
 const pageActiveCount = computed(() => tasks.value.filter(task => task.status === 'running' && !task.backend && actions.has(task.id)).length)
 const activeCount = computed(() => runtimeTaskActiveCount.value + (runtimeTasksEnabled.value || hasRuntimeTasks() ? 0
@@ -119,7 +121,7 @@ function persist() {
     tasks.value = merged.records
     deletedTasks.clear()
     for (const [id, timestamp] of merged.deleted) deletedTasks.set(id, timestamp)
-  }).then(() => { storageError.value = '' }).catch(() => { storageError.value = '任务摘要暂未保存；当前任务继续运行。' })
+  }).then(() => { storageErrorKey.value = null }).catch(() => { storageErrorKey.value = 'storeFailed' })
 }
 function createTask(summary: TaskSummary, controls: TaskControls = {}): string {
   const id = `task-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
@@ -157,8 +159,8 @@ export function hydrateTasks(): Promise<void> {
         message: item.status === 'running' ? '这是其他页面会话留下的记录，请回工作台检查进度或已保存结果。' : item.message })
     }
     tasks.value = mergeSnapshot({ records: tasks.value, deleted: snapshot.deleted }).records
-    storageError.value = ''
-  }).catch(error => { loading = undefined; storageError.value = '暂时无法读取之前的任务摘要，可重新尝试。'; throw error })
+    storageErrorKey.value = null
+  }).catch(error => { loading = undefined; storageErrorKey.value = 'readFailed'; throw error })
 }
 
 /** Detached, validated browser receipts; reading them never alters another view's tasks. */

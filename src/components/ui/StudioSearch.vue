@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { browseControlsText as t } from '@/i18n/browseControls'
 import { ref, nextTick } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 const props = withDefaults(defineProps<{ label: string; placeholder?: string; id?: string; clearOnEscape?: boolean; autofocus?: boolean; autocomplete?: string; size?: 'sm' | 'md' }>(), { clearOnEscape: true, autofocus: false, size: 'md' })
@@ -21,7 +22,7 @@ defineExpose({ focus })
     <slot name="input" :input-props="{ id, autofocus, autocomplete, class: 'studio-search-input', type: 'search', 'aria-label': label, placeholder }">
       <input :id="id" ref="input" v-model="value" :autofocus="autofocus" :autocomplete="autocomplete" class="studio-search-input" type="search" :aria-label="label" :placeholder="placeholder" />
     </slot>
-    <button v-if="value" type="button" class="studio-search-clear" aria-label="清空搜索" @click="clear"><ArchiveIcon name="close" /></button>
+    <button v-if="value" type="button" class="studio-search-clear" :aria-label="t('clearSearch')" @click="clear"><ArchiveIcon name="close" /></button>
   </div>
 </template>
 <!-- Slot-provided inputs share the same field geometry and states. -->

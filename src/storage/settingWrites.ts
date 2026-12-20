@@ -5,15 +5,17 @@ import { isDefinitiveProfileWriteRejection } from '@/platform/desktop/profileQue
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'failed' | 'unconfirmed'
-interface Feedback { label: string; state: ShallowRef<SaveState> }
+type SettingErrorCode = 'settingsWorkspace' | 'settingsWorkspaceChanged' | 'settingsQuota' | 'settingsSaveFailed'
+type SettingNotice = SettingErrorCode | { key: 'namedSaveFailed' | 'namedSaveUnconfirmed'; label: string; appearance: boolean }
+interface Feedback { label: string; appearance: boolean; state: ShallowRef<SaveState> }
 type SlotEdit = (stored: string) => string | undefined
 interface Write {
   edits?: Map<string, SlotEdit>
   key: string; value: string | null; owner: string; receipt?: ProfileWriteReceipt; error: string; flight?: Promise<boolean>
-  feedback?: Feedback; timer?: ReturnType<typeof setTimeout>
+  feedback?: Feedback; notice?: SettingNotice; timer?: ReturnType<typeof setTimeout>
 }
 const writes = new Map<string, Write>()
-export const settingWriteState = shallowRef({ pending: false, error: '', profileUnconfirmed: false })
+export const settingWriteState = shallowRef({ pending: false, error: '', notice: undefined as SettingNotice | undefined, profileUnconfirmed: false })
 function owner() {
   const bootstrap = getDesktopRuntime().bootstrap, workspace = bootstrap?.runtime?.workspace
   return JSON.stringify([location.origin, bootstrap?.sourceProfileId, workspace?.workspaceId, workspace?.principalId])
@@ -21,7 +23,7 @@ function owner() {
 function publish() {
   const failed = [...writes.values()].find(write => write.error)
   settingWriteState.value = {
-    pending: writes.size > 0, error: failed?.error || '',
+    pending: writes.size > 0, error: failed?.error || '', notice: failed?.notice,
     profileUnconfirmed: failed?.feedback?.state.value === 'unconfirmed',
   }
 }
@@ -31,10 +33,11 @@ function attempt(write: Write): Promise<boolean> {
   clearTimeout(write.timer)
   write.timer = undefined
   const feedback = write.feedback
+  write.notice = undefined
   if (feedback) feedback.state.value = 'saving'
   write.flight = (async () => {
     try {
-      if (owner() !== write.owner) throw new Error('设置属于原工作区，请恢复原连接后重试保存。')
+      if (owner() !== write.owner) { write.notice = 'settingsWorkspace'; throw new Error('设置属于原工作区，请恢复原连接后重试保存。') }
       if (!write.receipt && write.edits) {
         // Rebase only edits that never reached storage. Another window may
         // have saved other models since a synchronous failure.
@@ -52,20 +55,26 @@ function attempt(write: Write): Promise<boolean> {
       if (!write.receipt || getRejectedSettingDiscard(write.receipt)) write.receipt = writeProfileLocal(write.key, write.value)
       // A synchronous browser write flushed on beforeunload needs no prompt.
       if (!feedback || write.receipt.state !== 'confirmed') await write.receipt.confirm()
-      if (owner() !== write.owner) throw new Error('设置保存期间工作区已变化，请核对原工作区。')
+      if (owner() !== write.owner) { write.notice = 'settingsWorkspaceChanged'; throw new Error('设置保存期间工作区已变化，请核对原工作区。') }
       if (writes.get(write.key) === write) {
         writes.delete(write.key)
         if (feedback) feedback.state.value = 'saved'
       }
       return true
     } catch (error) {
-      write.error = write.edits && error instanceof DOMException && error.name === 'QuotaExceededError'
+      const quota = Boolean(write.edits && error instanceof DOMException && error.name === 'QuotaExceededError')
+      if (quota) write.notice = 'settingsQuota'
+      else if (!(error instanceof Error)) write.notice = 'settingsSaveFailed'
+      write.error = quota
         ? '本机存储空间不足，绘图参数尚未保存。请释放空间后重试。'
         : error instanceof Error ? error.message : '设置尚未保存，请重试。'
       if (feedback && writes.get(write.key) === write) {
         const failed = !write.receipt || getRejectedSettingDiscard(write.receipt)
         feedback.state.value = failed ? 'failed' : 'unconfirmed'
-        if (owner() === write.owner) write.error = feedback.label + (failed ? '未保存，可重试或在设置面板放弃更改。' : '保存尚未确认，请重试。')
+        if (owner() === write.owner) {
+          write.error = feedback.label + (failed ? '未保存，可重试或在设置面板放弃更改。' : '保存尚未确认，请重试。')
+          write.notice = { key: failed ? 'namedSaveFailed' : 'namedSaveUnconfirmed', label: feedback.label, appearance: feedback.appearance }
+        }
       }
       return false
     } finally { publish() }
@@ -98,8 +107,8 @@ export function saveSettingValue(key: string, value: string | null): Promise<boo
 }
 // Opt-in per-setting feedback shares the same retry, maintenance and unload
 // guards as other preferences, including edits staged during slider input.
-export function createSettingWriter(key: string, label: string) {
-  const feedback: Feedback = { label, state: shallowRef<SaveState>('idle') }
+export function createSettingWriter(key: string, label: string, labelKind?: 'appearance') {
+  const feedback: Feedback = { label, appearance: labelKind === 'appearance', state: shallowRef<SaveState>('idle') }
   return {
     state: readonly(feedback.state),
     holdsPreview: () => writes.get(key)?.owner === owner(),

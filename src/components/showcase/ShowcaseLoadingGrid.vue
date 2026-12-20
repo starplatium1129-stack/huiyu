@@ -1,6 +1,6 @@
 <template>
-  <section :class="albums ? 'artwork-albums-track showcase-loading-albums' : 'showcase-grid'" role="status" aria-busy="true" aria-label="正在读取参考画册">
-    <span class="sr-only">正在读取参考画册…</span>
+  <section :class="albums ? 'artwork-albums-track showcase-loading-albums' : 'showcase-grid'" role="status" aria-busy="true" :aria-label="t('loadingLookbook')">
+    <span class="sr-only">{{ t('loadingLookbookStatus') }}</span>
     <StudioSkeleton
       v-for="(ratio, index) in ratios"
       :key="index"
@@ -18,6 +18,7 @@
 </template>
 
 <script setup lang="ts">
+import { showcaseText as t } from '@/i18n/showcase'
 import StudioSkeleton from '@/components/ui/StudioSkeleton.vue'
 
 defineProps<{ albums?: boolean }>()

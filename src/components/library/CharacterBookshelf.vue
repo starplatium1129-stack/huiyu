@@ -1,61 +1,61 @@
 <template>
-  <section class="character-bookshelf tw:min-w-0 tw:rounded-xl tw:text-primary" :class="{ 'is-keyboard-input': keyboardInput }" aria-label="角色作品书架" @keydown.capture="keyboardInput = true" @pointerdown.capture="keyboardInput = false">
+  <section class="character-bookshelf tw:min-w-0 tw:rounded-xl tw:text-primary" :class="{ 'is-keyboard-input': keyboardInput }" :aria-label="t('shelf')" @keydown.capture="keyboardInput = true" @pointerdown.capture="keyboardInput = false">
     <header class="bookshelf-header tw:flex tw:items-center tw:justify-between tw:gap-s-5">
-      <p class="bookshelf-total tw:m-0 tw:text-secondary tw:text-body-sm"><span class="bookshelf-stat"><ArchiveIcon name="character" /><strong>{{ items.length }}</strong> 位角色</span><span class="bookshelf-stat"><ArchiveIcon name="book" /><strong>{{ groups.length }}</strong> 部作品</span></p>
-      <div class="bookshelf-modes studio-segments tw:relative tw:isolate tw:flex tw:gap-s-1 tw:shrink-0 tw:p-s-1 tw:rounded-pill" data-fluid-glass role="group" aria-label="角色浏览方式">
+      <p class="bookshelf-total tw:m-0 tw:text-secondary tw:text-body-sm"><span class="bookshelf-stat"><ArchiveIcon name="character" /><strong>{{ items.length }}</strong> {{ t('charactersUnit') }}</span><span class="bookshelf-stat"><ArchiveIcon name="book" /><strong>{{ groups.length }}</strong> {{ t('seriesUnit') }}</span></p>
+      <div class="bookshelf-modes studio-segments tw:relative tw:isolate tw:flex tw:gap-s-1 tw:shrink-0 tw:p-s-1 tw:rounded-pill" data-fluid-glass role="group" :aria-label="t('browseMode')">
         <AnimatedSelection stretch />
-        <button type="button" :aria-pressed="showingShelf" @click="switchMode('shelf')"><ArchiveIcon name="gallery" />作品书架</button>
-        <button type="button" :aria-pressed="!showingShelf" @click="switchMode('characters')"><ArchiveIcon name="character" />全部角色</button>
+        <button type="button" :aria-pressed="showingShelf" @click="switchMode('shelf')"><ArchiveIcon name="gallery" />{{ t('seriesShelf') }}</button>
+        <button type="button" :aria-pressed="!showingShelf" @click="switchMode('characters')"><ArchiveIcon name="character" />{{ t('allCharacters') }}</button>
       </div>
     </header>
 
     <div class="bookshelf-search-row tw:flex tw:items-center tw:gap-s-4 tw:mt-s-4 tw:pb-s-4">
-      <StudioSearch :id="searchId" ref="searchInput" v-model="query" class="bookshelf-search" label="搜索角色、别名或作品" placeholder="搜索角色、别名或作品…" @keydown="onSearchKeydown" />
+      <StudioSearch :id="searchId" ref="searchInput" v-model="query" class="bookshelf-search" :label="t('searchShelf')" :placeholder="t('searchShelfHint')" @keydown="onSearchKeydown" />
     </div>
 
     <div v-content-motion:up="`${showingShelf}:${series}:${page}`">
     <template v-if="showingShelf">
-      <div v-if="groups.length" ref="shelfGrid" class="bookshelf-grid tw:grid" role="group" aria-label="作品书架">
+      <div v-if="groups.length" ref="shelfGrid" class="bookshelf-grid tw:grid" role="group" :aria-label="t('seriesShelf')">
         <article v-for="group in visibleGroups" :key="group.key" class="bookshelf-work tw:min-w-0 tw:flex tw:flex-col tw:items-center tw:rounded-lg tw:cursor-pointer">
-        <button type="button" class="bookshelf-open tw:w-full tw:flex tw:flex-col tw:items-center tw:p-0 tw:rounded-lg tw:cursor-pointer" :data-franchise="group.key" :aria-label="`${group.label}，${group.count} 位角色`" @click="enterGroup(group.key)">
+        <button type="button" class="bookshelf-open tw:w-full tw:flex tw:flex-col tw:items-center tw:p-0 tw:rounded-lg tw:cursor-pointer" :data-franchise="group.key" :aria-label="t('seriesCount', { series: group.label, count: group.count })" @click="enterGroup(group.key)">
           <span class="bookshelf-cover-stage tw:relative tw:block tw:w-full tw:mb-s-4 tw:isolate" :class="{ 'is-empty': !group.covers.length }" aria-hidden="true">
             <span v-for="(cover, index) in group.covers" :key="cover.id" class="bookshelf-cover tw:absolute tw:left-[21%] tw:top-[5%] tw:w-[58%] tw:h-[86%] tw:rounded-lg tw:overflow-hidden" :data-slot="coverSlot(group.key, index, group.covers.length)">
               <CharacterPortrait :preview="shelfPortrait(cover.image)" :src="cover.image" :fallback="cover.fullImage" :name="cover.name" />
             </span>
-            <span v-if="!group.covers.length" class="bookshelf-cover-placeholder tw:absolute tw:flex tw:flex-col tw:items-center tw:justify-center tw:gap-s-3 tw:rounded-lg tw:text-muted tw:text-label-xs"><ArchiveIcon name="gallery" /><span>封面待补充</span></span>
+            <span v-if="!group.covers.length" class="bookshelf-cover-placeholder tw:absolute tw:flex tw:flex-col tw:items-center tw:justify-center tw:gap-s-3 tw:rounded-lg tw:text-muted tw:text-label-xs"><ArchiveIcon name="gallery" /><span>{{ t('coverPending') }}</span></span>
           </span>
-          <span class="bookshelf-work-caption"><span class="bookshelf-work-title tw:max-w-full tw:text-body tw:font-semibold tw:leading-body">{{ group.label }}</span><span class="bookshelf-work-count tw:flex tw:items-center tw:gap-s-2 tw:mt-s-2 tw:text-secondary tw:text-label">{{ group.count }} 位角色<ArchiveIcon name="chevron-down" /></span></span>
+          <span class="bookshelf-work-caption"><span class="bookshelf-work-title tw:max-w-full tw:text-body tw:font-semibold tw:leading-body">{{ group.label }}</span><span class="bookshelf-work-count tw:flex tw:items-center tw:gap-s-2 tw:mt-s-2 tw:text-secondary tw:text-label">{{ t('characterCount', { count: group.count }) }}<ArchiveIcon name="chevron-down" /></span></span>
           <CardEdgeLight />
         </button>
         <div v-if="group.covers.length > 1" class="bookshelf-flip-row tw:flex tw:items-center tw:justify-center tw:gap-s-2 tw:w-full tw:mt-s-2 tw:text-secondary tw:text-label-xs">
           <span aria-live="polite">{{ activeCover(group.key, group.covers)?.name }}</span>
-          <button type="button" :aria-label="`下一张封面：${group.label}`" @click="advanceCover(group.key, group.covers.length)"><ArchiveIcon name="refresh" /><span>{{ coverOffset(group.key, group.covers.length) + 1 }} / {{ group.covers.length }}</span></button>
+          <button type="button" :aria-label="t('nextCover', { series: group.label })" @click="advanceCover(group.key, group.covers.length)"><ArchiveIcon name="refresh" /><span>{{ coverOffset(group.key, group.covers.length) + 1 }} / {{ group.covers.length }}</span></button>
         </div>
         </article>
       </div>
-      <p v-else class="bookshelf-empty tw:text-center tw:text-secondary" role="status">角色目录暂时为空。</p>
+      <p v-else class="bookshelf-empty tw:text-center tw:text-secondary" role="status">{{ t('emptyDirectory') }}</p>
     </template>
 
     <template v-else>
       <div class="bookshelf-results-heading tw:flex tw:items-center tw:gap-s-4 tw:flex-wrap">
-        <button type="button" class="bookshelf-text-button bookshelf-back" @click="backToShelf"><ArchiveIcon name="chevron-down" />返回书架</button>
-        <h2 ref="resultsHeading" tabindex="-1">{{ term ? '搜索结果' : activeGroup?.label || '全部角色' }}</h2>
-        <span role="status">{{ results.length }} 位角色</span>
+        <button type="button" class="bookshelf-text-button bookshelf-back" @click="backToShelf"><ArchiveIcon name="chevron-down" />{{ t('backToShelf') }}</button>
+        <h2 ref="resultsHeading" tabindex="-1">{{ term ? t('searchResults') : activeGroup?.label || t('allCharacters') }}</h2>
+        <span role="status">{{ t('characterCount', { count: results.length }) }}</span>
       </div>
-      <div ref="characterGrid" class="bookshelf-characters tw:grid" role="group" aria-label="角色列表">
+      <div ref="characterGrid" class="bookshelf-characters tw:grid" role="group" :aria-label="t('characterList')">
         <button v-for="item in visibleResults" :key="item.id" type="button" class="bookshelf-character tw:relative tw:flex tw:flex-col tw:items-stretch tw:min-w-0 tw:p-s-2 tw:rounded-lg tw:text-primary tw:text-left tw:cursor-pointer" :data-character="item.id" :data-list-key="item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
           <CharacterPortrait :preview="shelfPortrait(item.image)" :src="item.image" :fallback="item.fullImage" :name="item.name" />
-          <span class="bookshelf-character-copy tw:grid tw:gap-s-1"><strong>{{ item.name }}</strong><small>{{ franchiseLabel(franchiseKey(item.source)) || '未标注作品' }}</small></span>
-          <span v-if="selectedId === item.id" class="bookshelf-selected tw:absolute tw:right-s-3 tw:top-s-3 tw:grid tw:w-[28px] tw:h-[28px] tw:rounded-pill tw:text-primary"><ArchiveIcon name="success" /><span class="sr-only">当前角色</span></span>
+          <span class="bookshelf-character-copy tw:grid tw:gap-s-1"><strong>{{ item.name }}</strong><small>{{ franchiseLabel(franchiseKey(item.source)) || t('unknownSeries') }}</small></span>
+          <span v-if="selectedId === item.id" class="bookshelf-selected tw:absolute tw:right-s-3 tw:top-s-3 tw:grid tw:w-[28px] tw:h-[28px] tw:rounded-pill tw:text-primary"><ArchiveIcon name="success" /><span class="sr-only">{{ t('selectedCharacter') }}</span></span>
           <CardEdgeLight />
         </button>
       </div>
       <div v-if="!results.length" class="bookshelf-empty tw:text-center tw:text-secondary" role="status">
-        <ArchiveIcon name="search" /><p>没有找到匹配的角色</p>
-        <button type="button" class="bookshelf-text-button" @click="clearQuery">清除搜索</button>
+        <ArchiveIcon name="search" /><p>{{ t('emptySearch') }}</p>
+        <button type="button" class="bookshelf-text-button" @click="clearQuery">{{ t('clearSearch') }}</button>
       </div>
     </template>
-    <StudioPagination v-if="pageCount > 1" class="tw:mt-s-6" :model-value="page" :pages="pageCount" :label="showingShelf ? '作品书架分页' : '角色分页'" @update:model-value="changePage" />
+    <StudioPagination v-if="pageCount > 1" class="tw:mt-s-6" :model-value="page" :pages="pageCount" :label="showingShelf ? t('shelfPages') : t('characterPages')" @update:model-value="changePage" />
     </div>
   </section>
 </template>
@@ -95,7 +95,7 @@ export function useCharacterBookshelf(items: MaybeRefOrGetter<readonly Directory
       grouped.set(key, members)
     }
     return [...grouped].map(([key, members]) => ({
-      key, label: franchiseLabel(key) || '未标注作品', count: members.length,
+      key, label: franchiseLabel(key) || t('unknownSeries'), count: members.length,
       // 只用目录已有画像；待生成占位不作为封面，也不复制少量画像来凑叠卡。
       covers: members.filter(item => item.image?.trim() && !item.image.includes('portrait-pending')).slice(0, 5),
     })).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'zh-CN'))
@@ -129,6 +129,7 @@ export function useCharacterBookshelf(items: MaybeRefOrGetter<readonly Directory
 </script>
 
 <script setup lang="ts">
+import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import { captureScrollAnchor, restoreScrollAnchor, type ScrollAnchor } from '@/utils/scrollAnchor'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CharacterPortrait from './CharacterPortrait.vue'

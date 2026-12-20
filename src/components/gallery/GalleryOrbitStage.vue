@@ -1,5 +1,5 @@
 <template>
-  <div ref="host" class="gallery-orbit" :class="{ 'is-reduced': reduced, 'is-dragging': dragging }" :style="{ '--orbit-perspective': `${1400 * depthScale}px` }" role="group" aria-label="立体观画" tabindex="0">
+  <div ref="host" class="gallery-orbit" :class="{ 'is-reduced': reduced, 'is-dragging': dragging }" :style="{ '--orbit-perspective': `${1400 * depthScale}px` }" role="group" :aria-label="t('orbitView')" tabindex="0">
     <div class="gallery-orbit-surface">
     <div v-for="entry in cards" :key="entry.item.id" class="gallery-orbit-card" :data-orbit-index="entry.index"
       :class="{ 'is-current': entry.index === index }" :aria-hidden="entry.index !== index">
@@ -11,7 +11,7 @@
       </ZoomableImageViewer>
       <button v-if="entry.index !== index || preview(entry.item)" :class="{ 'is-covered': entry.index === index && currentReady }"
         class="gallery-orbit-neighbor" type="button" tabindex="-1" :inert="entry.index === index" :aria-hidden="entry.index === index"
-        :aria-label="`查看${title(entry.item)}`" @pointerdown.prevent @click="select(entry.index)">
+        :aria-label="t('openNamed', { title: title(entry.item) })" @pointerdown.prevent @click="select(entry.index)">
         <span v-if="preview(entry.item) && !failed.has(preview(entry.item))" class="gallery-orbit-picture" :style="{ '--orbit-image-ratio': imageRatio(entry.item) }">
         <img :src="resolveRuntimeUrl(preview(entry.item))"
           :crossorigin="runtimeResourceCors()" class="gallery-orbit-preview" alt="" decoding="async" draggable="false"
@@ -31,22 +31,22 @@
           class="gallery-orbit-slider"
           compact
           :show-value="false"
-          aria-label="选择作品"
+          :aria-label="t('chooseArtwork')"
           :min="0"
           :max="Math.max(0, items.length - 1)"
           :step="1"
           :model-value="index"
           :disabled="items.length < 2"
-          :value-text="`第 ${index + 1} 幅，共 ${total ?? items.length} 幅：${currentTitle}`"
+          :value-text="t('position', { index: index + 1, count: total ?? items.length, title: currentTitle })"
           @update:model-value="select($event)"
         />
       </div>
-      <div class="gallery-orbit-hints" :aria-label="dragging ? '松开选定作品' : '图上滚轮缩放，图外滚轮切换，方向键逐幅浏览'">
-        <span v-if="dragging" class="gallery-orbit-hint is-active"><ArchiveIcon name="spark" /><span>松开选定</span></span>
+      <div class="gallery-orbit-hints" :aria-label="dragging ? t('releaseAria') : t('orbitHelp')">
+        <span v-if="dragging" class="gallery-orbit-hint is-active"><ArchiveIcon name="spark" /><span>{{ t('releaseHint') }}</span></span>
         <template v-else>
-          <span class="gallery-orbit-hint"><ArchiveIcon name="search" /><span>图上缩放</span></span>
-          <span class="gallery-orbit-hint"><ArchiveIcon name="gallery" /><span>图外翻页</span></span>
-          <span class="gallery-orbit-hint"><ArchiveIcon name="chevron-down" class="hint-arrow" /><span>方向键</span></span>
+          <span class="gallery-orbit-hint"><ArchiveIcon name="search" /><span>{{ t('zoomHint') }}</span></span>
+          <span class="gallery-orbit-hint"><ArchiveIcon name="gallery" /><span>{{ t('browseHint') }}</span></span>
+          <span class="gallery-orbit-hint"><ArchiveIcon name="chevron-down" class="hint-arrow" /><span>{{ t('arrows') }}</span></span>
         </template>
       </div>
     </div>
@@ -322,6 +322,7 @@ function useGalleryCoverFlow(host: Ref<HTMLElement | null>, options: {
 </script>
 
 <script setup lang="ts" generic="T extends Pick<ArtworkRecord, 'id' | 'width' | 'height' | 'image_width' | 'image_height' | 'actual'>">
+import { galleryViewerText as t } from '@/i18n/galleryViewer'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ZoomableImageViewer from '@/components/visual/ZoomableImageViewer.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'

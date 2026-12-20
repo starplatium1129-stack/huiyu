@@ -1,10 +1,10 @@
 <template>
   <div ref="root" class="browsing-directory tw:sticky tw:min-w-0">
     <button v-if="narrow" ref="trigger" type="button" class="directory-pocket" data-fluid-glass="clear" v-glass-optics aria-haspopup="dialog"
-      :aria-label="'选择角色，当前' + (selected?.name || '未选择')" @click="openDirectory">
-      <CharacterPortrait :src="resolveRuntimeUrl(selected?.image)" :name="selected?.name || '角色'" />
-      <span class="pocket-copy tw:grid tw:gap-s-1 tw:min-w-0"><small>这一页的主角</small><strong>{{ selected?.name || '选择角色' }}</strong></span>
-      <span class="pocket-action tw:ml-auto tw:flex tw:gap-s-2 tw:items-center tw:shrink-0 tw:text-accent">换一位<ArchiveIcon name="search" /></span>
+      :aria-label="t('chooseAria', { name: selected?.name || t('none') })" @click="openDirectory">
+      <CharacterPortrait :src="resolveRuntimeUrl(selected?.image)" :name="selected?.name || t('character')" />
+      <span class="pocket-copy tw:grid tw:gap-s-1 tw:min-w-0"><small>{{ t('currentLead') }}</small><strong>{{ selected?.name || t('chooseCharacter') }}</strong></span>
+      <span class="pocket-action tw:ml-auto tw:flex tw:gap-s-2 tw:items-center tw:shrink-0 tw:text-accent">{{ t('switchCharacter') }}<ArchiveIcon name="search" /></span>
     </button>
     <!-- One directory keeps search, franchise and selection when the window changes size. -->
     <Teleport v-if="dialogHost && directoryNeeded" :to="dialogHost" :disabled="!narrow">
@@ -14,7 +14,7 @@
     <Teleport to="body">
       <dialog ref="dialog" class="directory-sheet tw:m-auto tw:p-s-5 tw:rounded-xl tw:text-primary tw:overflow-hidden" :aria-labelledby="headingId" @cancel.prevent="motion.close()"
         @click="isBackdropClick($event, dialog) && motion.close()">
-        <header class="directory-sheet-heading tw:flex tw:justify-between tw:gap-s-3 tw:shrink-0"><h2 :id="headingId">角色画集</h2><button class="btn btn-ghost btn-icon" type="button" aria-label="关闭角色画集" @click="motion.close()"><ArchiveIcon name="close" /></button></header>
+        <header class="directory-sheet-heading tw:flex tw:justify-between tw:gap-s-3 tw:shrink-0"><h2 :id="headingId">{{ t('artbook') }}</h2><button class="btn btn-ghost btn-icon" type="button" :aria-label="t('closeArtbook')" @click="motion.close()"><ArchiveIcon name="close" /></button></header>
         <div ref="dialogHost" class="directory-sheet-content tw:flex tw:min-h-0 tw:overflow-hidden"></div>
       </dialog>
     </Teleport>
@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, onUnmounted, ref, useId } from 'vue'

@@ -1,5 +1,6 @@
 <!-- Lucian UX/UI Prompt #043 · MIT (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#043 -->
 <script setup lang="ts">
+import { browseControlsText as t } from '@/i18n/browseControls'
 import { computed, nextTick, ref } from 'vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -13,10 +14,7 @@ const props = withDefaults(defineProps<{
   prevLabel?: string
   nextLabel?: string
 }>(), {
-  label: '分页',
   disabled: false,
-  prevLabel: '上一页',
-  nextLabel: '下一页',
 })
 
 const emit = defineEmits<{ 'update:modelValue': [value: number] }>()
@@ -52,18 +50,18 @@ async function keyboard(event: KeyboardEvent) {
 }
 </script>
 <template>
-  <nav class="studio-pagination" :aria-label="label" @keydown="keyboard">
-    <button class="page-arrow" type="button" :aria-label="prevLabel" :aria-disabled="disabled || modelValue <= 1" @click="select(modelValue - 1)"><ArchiveIcon name="chevron-down" /></button>
-    <span v-if="compact" role="status">第 {{ modelValue }} / {{ pages }} 页</span>
-    <div v-else ref="numbers" class="page-numbers studio-segments studio-segments--compact" role="group" :aria-label="label + '页码'" data-segment-keyboard="managed">
+  <nav class="studio-pagination" :aria-label="label ?? t('pages')" @keydown="keyboard">
+    <button class="page-arrow" type="button" :aria-label="prevLabel ?? t('previous')" :aria-disabled="disabled || modelValue <= 1" @click="select(modelValue - 1)"><ArchiveIcon name="chevron-down" /></button>
+    <span v-if="compact" role="status">{{ t('position', { page: modelValue, pages }) }}</span>
+    <div v-else ref="numbers" class="page-numbers studio-segments studio-segments--compact" role="group" :aria-label="t('pageNumbers', { label: label ?? t('pages') })" data-segment-keyboard="managed">
       <AnimatedSelection stretch target=":scope > [aria-current='page']" />
       <template v-for="item in pageItems" :key="item">
-        <button v-if="typeof item === 'number'" type="button" :data-page="item" :aria-label="`第 ${item} 页`" :aria-current="item === modelValue ? 'page' : undefined" :aria-disabled="disabled || undefined" @click="select(item)">{{ item }}</button>
+        <button v-if="typeof item === 'number'" type="button" :data-page="item" :aria-label="t('goToPage', { page: item })" :aria-current="item === modelValue ? 'page' : undefined" :aria-disabled="disabled || undefined" @click="select(item)">{{ item }}</button>
         <span v-else class="page-gap" aria-hidden="true">…</span>
       </template>
     </div>
-    <button class="page-arrow page-next" type="button" :aria-label="nextLabel" :aria-disabled="disabled || modelValue >= pages" @click="select(modelValue + 1)"><ArchiveIcon name="chevron-down" /></button>
-    <span v-if="!compact" class="page-status sr-only" role="status">第 {{ modelValue }} / {{ pages }} 页</span>
+    <button class="page-arrow page-next" type="button" :aria-label="nextLabel ?? t('next')" :aria-disabled="disabled || modelValue >= pages" @click="select(modelValue + 1)"><ArchiveIcon name="chevron-down" /></button>
+    <span v-if="!compact" class="page-status sr-only" role="status">{{ t('position', { page: modelValue, pages }) }}</span>
   </nav>
 </template>
 <style scoped>

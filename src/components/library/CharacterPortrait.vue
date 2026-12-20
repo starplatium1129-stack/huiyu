@@ -1,5 +1,6 @@
-<template><span class="character-portrait tw:grid tw:place-items-center tw:w-[48px] tw:h-[60px] tw:flex-none tw:overflow-hidden tw:rounded-md" :data-state="failed || pending || !image.src ? 'placeholder' : 'image'" aria-hidden="true"><img v-if="image.src && !failed && !pending" v-bind="image" class="tw:block tw:w-full tw:h-full tw:object-cover" alt="" loading="lazy" decoding="async" /><span v-else class="portrait-initial tw:text-secondary tw:text-body-lg tw:font-semibold">{{ name.slice(0, 1) || '人' }}</span></span></template>
+<template><span class="character-portrait tw:grid tw:place-items-center tw:w-[48px] tw:h-[60px] tw:flex-none tw:overflow-hidden tw:rounded-md" :data-state="failed || pending || !image.src ? 'placeholder' : 'image'" aria-hidden="true"><img v-if="image.src && !failed && !pending" v-bind="image" class="tw:block tw:w-full tw:h-full tw:object-cover" alt="" loading="lazy" decoding="async" /><span v-else class="portrait-initial tw:text-secondary tw:text-body-lg tw:font-semibold">{{ name.slice(0, 1) || t('unknownInitial') }}</span></span></template>
 <script setup lang="ts">
+import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
 
 import { computed, ref, watch } from 'vue'

@@ -1,3 +1,4 @@
+import { showcaseSource, showcaseText as t } from '@/i18n/showcase'
 import { readShowcaseDetails, readShowcaseStories, useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import { useCharacterBlueprints } from '@/composables/scene/useCharacterBlueprints'
 import { useFluidDialog } from '@/composables/useFluidDialog'
@@ -19,12 +20,12 @@ import { canFeatureArtist, useFeaturedArtists } from '@/composables/useFeaturedA
 import { useToast } from '@/composables/useToast'
 
 const PAGE_SIZE = 24
-export const SCOPE_OPTS = [{ v: 'all', l: '全部' }, { v: 'featured', l: '精选' }] as const
-const TYPE_OPTS = [{ v: 'all', l: '全部类型' }, { v: 'scene', l: '场景' }, { v: 'popular', l: '热门角色' }, { v: 'artist', l: '画师' }, { v: 'lora', l: 'LoRA' }] as const
-const CHAR_OPTS = [{ v: 'all', l: '全部角色' }, { v: 'nene', l: '宁宁' }, { v: 'natsume', l: '夏目' }, { v: 'triad', l: '双人' }] as const
-export const RATING_OPTS = [{ v: 'all', l: '全部分级' }, { v: 'All', l: '全年龄' }, { v: 'R15', l: 'R15' }, { v: 'R18', l: 'R18' }] as const
-const LABELS: Record<string, string> = { nene: '绫地宁宁', natsume: '四季夏目', triad: '宁宁×夏目', All: '全年龄', R15: 'R15', R18: 'R18' }
-const TYPE_LABELS: Record<string, string> = { scene: '场景样张', artist: '画师风格', popular: '热门角色', lora: 'LoRA 样张' }
+export const SCOPE_OPTS = [{ v: 'all', get l() { return t('all') } }, { v: 'featured', get l() { return t('featured') } }] as const
+const TYPE_OPTS = [{ v: 'all', get l() { return t('allTypes') } }, { v: 'scene', get l() { return t('scene') } }, { v: 'popular', get l() { return t('popular') } }, { v: 'artist', get l() { return t('artist') } }, { v: 'lora', l: 'LoRA' }] as const
+const CHAR_OPTS = [{ v: 'all', get l() { return t('allCharacters') } }, { v: 'nene', l: '宁宁' }, { v: 'natsume', l: '夏目' }, { v: 'triad', get l() { return t('duo') } }] as const
+export const RATING_OPTS = [{ v: 'all', get l() { return t('allRatings') } }, { v: 'All', get l() { return t('allAges') } }, { v: 'R15', l: 'R15' }, { v: 'R18', l: 'R18' }] as const
+const LABELS: Record<string, string> = { nene: '绫地宁宁', natsume: '四季夏目', triad: '宁宁×夏目', R15: 'R15', R18: 'R18' }
+const TYPE_LABELS = { scene: 'sceneSample', artist: 'artistStyle', popular: 'popular', lora: 'loraSample' } as const
 
 export function useShowcaseView() {
   const sceneStore = useSceneStore()
@@ -33,9 +34,9 @@ export function useShowcaseView() {
   const toast = useToast()
   useScrollReveal()
 
-  const assets = useShowcaseAssets(() => '暂时无法读取样张目录，请确认媒体磁盘已连接后重试。')
+  const assets = useShowcaseAssets(() => t('catalogError'), undefined, () => t('catalogTimeout'))
   const { entries, loading: manifestLoading, error: reloadError } = assets
-  const orderedEntries = computed(() => orderShowcaseEntries(entries.value, charLabel))
+  const orderedEntries = computed(() => orderShowcaseEntries(entries.value, sourceCharacterName))
   const albums = useShowcaseAlbums(orderedEntries, () => sceneStore.directoryCharacters)
   const albumSelection = ref('all')
   const selectedAlbum = computed(() => albumSelection.value === 'all' ? undefined : albums.value.find(album => album.id === albumSelection.value))
@@ -57,7 +58,7 @@ export function useShowcaseView() {
     const focused = document.activeElement
     try { toggleFeaturedArtist(id) }
     catch (error) {
-      toast.error(error instanceof Error ? error.message : '暂时无法保存精选画师。')
+      toast.error(error instanceof Error ? error.message : t('saveFeaturedError'))
       return
     }
     if (scope.value === 'featured' && focused) void nextTick(() => {
@@ -122,19 +123,20 @@ export function useShowcaseView() {
   // Chinese uses the default Unicode case mapping; avoid resolving a locale
   // for every field on the first search and when stories arrive.
   function norm(s: string) { return s.trim().toLowerCase() }
-  function ratingLabel(v: string) { return LABELS[v] || v || '未分级' }
-  function typeLabel(v: string) { return TYPE_LABELS[v] || '场景' }
+  function ratingLabel(v: string) { return v === 'All' ? t('allAges') : (LABELS[v] || v || t('unrated')) }
+  function typeLabel(v: ShowcaseEntryType) { return t(TYPE_LABELS[v] || 'scene') }
   const characterLabels = computed(() => {
     const labels = new Map(sceneStore.directoryCharacters.map(character => [character.id, character.displayName]))
     for (const entry of entries.value) if (entry.displayName && !labels.has(entry.char)) labels.set(entry.char, entry.displayName)
     return labels
   })
-  function charLabel(value: string) { return LABELS[value] || characterLabels.value.get(value) || value || '角色' }
+  function sourceCharacterName(value: string) { return LABELS[value] || characterLabels.value.get(value) || value }
+  function charLabel(value: string) { return sourceCharacterName(value) || t('character') }
   const filterSummary = computed(() => [
     typeFilter.value === 'all' ? '' : typeLabel(typeFilter.value),
     charFilter.value === 'all' ? '' : charLabel(charFilter.value),
     ratingFilter.value === 'all' ? '' : ratingLabel(ratingFilter.value),
-  ].filter(Boolean).join(' · ') || '类型、角色与分级')
+  ].filter(Boolean).join(' · ') || t('filterSummary'))
   const searchTerm = computed(() => norm(settledQuery.value))
   const searching = computed(() => route.path === '/showcase' && !!searchTerm.value)
   const storyIndex = shallowRef<ReadonlyMap<string, string> | null>(null)
@@ -159,7 +161,9 @@ export function useShowcaseView() {
     const stories = storyIndex.value
     return orderedEntries.value.map(entry => ({
       title: norm(entry.title), id: norm(entry.id),
-      text: norm([entry.id, entry.title, stories?.get(entry.id) ?? entry.story, entry.category, entry.displayName || '', charLabel(entry.char), ratingLabel(entry.rating), typeLabel(entry.type)].join(' ')),
+      text: norm([entry.id, entry.title, stories?.get(entry.id) ?? entry.story, entry.category, entry.displayName || '',
+        sourceCharacterName(entry.char) || showcaseSource.character, entry.rating === 'All' ? showcaseSource.allAges : entry.rating,
+        showcaseSource[TYPE_LABELS[entry.type]], entry.rating, entry.type].join(' ')),
     }))
   })
   const hasFilters = computed(() => Boolean(selectedAlbum.value || searchQuery.value.trim() || scope.value !== 'all' || typeFilter.value !== 'all' || charFilter.value !== 'all' || ratingFilter.value !== 'all'))
@@ -186,7 +190,7 @@ export function useShowcaseView() {
 
   const allCharOptions = computed<{ v: string; l: string }[]>(() => {
     if (typeFilter.value === 'popular') {
-      return [{ v: 'all', l: '全部热门角色' }, ...popularCharOpts.value]
+      return [{ v: 'all', l: t('allPopular') }, ...popularCharOpts.value]
     }
     if (typeFilter.value === 'scene' || typeFilter.value === 'lora') {
       return [...charOpts.value]
@@ -198,7 +202,7 @@ export function useShowcaseView() {
     }
     return base
   })
-  const typeOptions = TYPE_OPTS.map(option => ({ value: option.v, label: option.l }))
+  const typeOptions = computed(() => TYPE_OPTS.map(option => ({ value: option.v, label: option.l })))
   const characterOptions = computed(() => allCharOptions.value.map(option => ({ value: option.v, label: option.l })))
 
   const filtered = computed(() => {
@@ -253,15 +257,15 @@ export function useShowcaseView() {
   }, { flush: 'post' })
   watch(currentId, () => { viewerInfoEl.value?.querySelector('.viewer-info-body')?.scrollTo(0, 0) }, { flush: 'post' })
   const directoryReady = ref(false)
-  const directoryError = ref('')
+  const directoryError = ref(false)
   async function readDirectory() {
     const version = sceneStore.version
-    directoryError.value = ''
+    directoryError.value = false
     directoryReady.value = false
     try {
       await sceneStore.loadCharacterDirectory()
       if (version === sceneStore.version) directoryReady.value = true
-    } catch { if (version === sceneStore.version) directoryError.value = '角色目录读取失败' }
+    } catch { if (version === sceneStore.version) directoryError.value = true }
   }
   const selectedCharacter = computed(() => {
     const entry = currentEntry.value
@@ -269,7 +273,7 @@ export function useShowcaseView() {
       && sceneStore.directoryCharacters.some(character => character.id === entry.char) ? entry.char : ''
   })
   const blueprints = useCharacterBlueprints(() => selectedCharacter.value)
-  const destinationError = computed(() => currentEntry.value?.type === 'popular' && (directoryError.value || blueprints.error.value))
+  const destinationError = computed(() => currentEntry.value?.type === 'popular' && (directoryError.value ? t('directoryError') : blueprints.error.value ? t('blueprintReadError') : ''))
   function retryDestination() { if (directoryError.value) void readDirectory(); else blueprints.retry() }
   const workspaceTarget = computed(() => {
     const entry = currentEntry.value

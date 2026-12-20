@@ -330,6 +330,7 @@ const loadCharacterPicker = () => import('@/components/CompanionCharacterPicker.
 const CompanionDesktopFloat = defineAsyncComponent(() => import('@/components/CompanionDesktopFloat.vue'))
 const CompanionWorkspaceSettings = defineAsyncComponent(() => import('@/components/CompanionWorkspaceSettings.vue'))
 const StudioPopover = defineAsyncComponent(() => import('@/components/ui/StudioPopover.vue'))
+const AsyncPanel = defineAsyncComponent(() => import('@/components/ui/AsyncPanel.vue'))
 import { StudioSlider, ToggleSwitch } from '@/components/chatSettingsControls'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import { useCompanionInput } from '@/composables/chat/useCompanionInput'
@@ -342,7 +343,6 @@ const ChatCardPortrait = defineAsyncComponent(() => import('@/components/ChatCar
 const ChatMessageAttachments = defineAsyncComponent(() => import('@/components/ChatMessageAttachments.vue'))
 // Quality settings are rendered only after the preferences slot is revealed.
 const Live2DQualityControl = defineAsyncComponent(() => import('@/components/Live2DQualityControl.vue'))
-import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 const loadSpeechInputSettings = () => import('@/components/SpeechInputSettings.vue')
 import { useCompanionWorkspace, usePetGestures } from "@/composables/chat/useCompanionWorkspace"
 const {

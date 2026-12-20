@@ -102,14 +102,16 @@ export function hasPendingProfileWrites(): boolean { return outbox.length > 0 ||
 export function profileWriteStatus(): { blocked: boolean; pending: boolean; error: string } {
   return { blocked: connectionBlocked, pending: hasPendingProfileWrites(), error: failure instanceof Error ? failure.message : failure ? '本机资料尚未保存。' : '' }
 }
+export function profileRecoveryReason(): 'writeRejected' | 'queueConflict' | 'chatCleared' | null {
+  if ([...recovery.values()].some(entry => entry.reason === 'write-rejected')) return 'writeRejected'
+  if ([...recovery.values()].some(entry => entry.reason === 'queue-conflict')) return 'queueConflict'
+  return recovery.size ? 'chatCleared' : null
+}
 export function profileRecoveryMessage(): string {
-  if ([...recovery.values()].some(entry => entry.reason === 'write-rejected')) {
-    return '本机拒绝了一项资料保存，已恢复上次确认的版本。未保存内容可以导出，其他资料仍可保存。'
-  }
-  if ([...recovery.values()].some(entry => entry.reason === 'queue-conflict')) {
-    return '待处理队列已被其他窗口更新，其他资料仍可保存。请先导出未保存的内容，再刷新页面读取最新队列。'
-  }
-  return recovery.size ? '另一窗口已清空聊天，旧内容未重新写入。本页未保存的草稿可以单独导出。' : ''
+  const reason = profileRecoveryReason()
+  if (reason === 'writeRejected') return '本机拒绝了一项资料保存，已恢复上次确认的版本。未保存内容可以导出，其他资料仍可保存。'
+  if (reason === 'queueConflict') return '待处理队列已被其他窗口更新，其他资料仍可保存。请先导出未保存的内容，再刷新页面读取最新队列。'
+  return reason ? '另一窗口已清空聊天，旧内容未重新写入。本页未保存的草稿可以单独导出。' : ''
 }
 export function hasProfileRecoveryData(): boolean { return recovery.size > 0 }
 export function exportProfileRecovery(): Blob { return new Blob([JSON.stringify({ format: 'huiyu-unsaved-profile', version: 1, records: [...recovery.values()] }, null, 2)], { type: 'application/json' }) }

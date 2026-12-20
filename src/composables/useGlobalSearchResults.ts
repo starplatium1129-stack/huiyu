@@ -1,5 +1,9 @@
+import { uiNumber } from '@/i18n/uiNumbers'
+import { searchText as t, searchAliases, type SearchAliasKey } from '@/i18n/search'
+import { shellText } from '@/i18n/shell'
+import { uiLocale } from '@/i18n/runtime'
 import { catalogApi, type CatalogKind, type CatalogSummary } from '@/api/catalogApi'
-import { computed, nextTick, onMounted, onScopeDispose, onUnmounted, ref, shallowRef, watch, type Ref } from 'vue'
+import { computed, toValue, nextTick, onMounted, onScopeDispose, onUnmounted, ref, shallowRef, watch, type Ref } from 'vue'
 import { isNavigationFailure, NavigationFailureType, useRoute, useRouter } from 'vue-router'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { useSceneStore } from '@/stores/sceneStore'
@@ -17,12 +21,9 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
 const kinds = ['character', 'outfit', 'scene', 'blueprint'] as const satisfies readonly CatalogKind[]
 export type SearchCatalogKind = typeof kinds[number]
-const labels = { character: '角色', outfit: '服装', scene: '场景', blueprint: '蓝图' }
 const pageSize = 8
 interface CatalogSearchGroup {
   id: SearchCatalogKind
-  name: string
-  label: string
   items: GlobalSearchResult[]
   total: number
   page: number
@@ -46,11 +47,12 @@ function result(item: CatalogSummary): GlobalSearchResult {
     meta: [item.characterId, item.category].filter(Boolean).join(' · ') }
 }
 function label(kind: SearchCatalogKind, shown: number, total: number) {
-  return `${labels[kind]} · ${shown < total ? `${shown} / ${total}` : total}`
+  const name = t(kind)
+  return shown < total ? t('groupRange', { name, shown: uiNumber(shown), total: uiNumber(total) }) : t('groupCount', { name, count: uiNumber(total) })
 }
 function useCatalogSearch(open: Readonly<Ref<boolean>>, query: Readonly<Ref<string>>, version: () => number) {
   const groups = shallowRef<CatalogSearchGroup[]>([])
-  const loading = ref(false), error = ref(''), moreError = ref('')
+  const loading = ref(false), error = shallowRef<string | (() => string)>(''), moreError = shallowRef<string | (() => string)>('')
   let request: AbortController | undefined, timer: ReturnType<typeof setTimeout> | undefined
   const moreRequests = new Map<SearchCatalogKind, AbortController>()
   function reset() {
@@ -72,20 +74,20 @@ function useCatalogSearch(open: Readonly<Ref<boolean>>, query: Readonly<Ref<stri
           if (revision !== undefined && page.version !== revision) {
             // Never leave old and new catalogue revisions selectable together.
             reset()
-            error.value = '目录在搜索期间更新，请重新读取。'
+            error.value = () => t('catalogChanged')
             return
           }
           revision = page.version
           if (!page.items.length) return
           const items = page.items.map(result)
-          const group: CatalogSearchGroup = { id, name: labels[id], items, label: label(id, items.length, page.total),
+          const group: CatalogSearchGroup = { id, items,
             total: page.total, page: page.page, version: page.version, loadingMore: false }
           // Preserve an already published group's pagination and stable order.
           groups.value = [...groups.value, group].sort((a, b) => kinds.indexOf(a.id) - kinds.indexOf(b.id))
         }))
         if (request !== controller || controller.signal.aborted) return
-        error.value = pages.some(page => page.status === 'rejected') ? '部分内容目录暂不可读，已显示其余结果。' : ''
-      } catch (cause) { if (request === controller && !controller.signal.aborted) error.value = cause instanceof Error ? cause.message : '内容目录暂不可读。' }
+        error.value = pages.some(page => page.status === 'rejected') ? () => t('catalogPartial') : ''
+      } catch (cause) { if (request === controller && !controller.signal.aborted) error.value = cause instanceof Error ? cause.message : () => t('catalogUnavailable') }
       finally { if (request === controller) { request = undefined; loading.value = false } }
     }, 150)
   }
@@ -102,16 +104,16 @@ function useCatalogSearch(open: Readonly<Ref<boolean>>, query: Readonly<Ref<stri
       if (page.version !== group.version) {
         // Other first pages and pagination requests may still carry the old revision.
         reset()
-        error.value = '内容目录已更新，请重新读取。'
+        error.value = () => t('catalogUpdated')
         return
       }
       groups.value = groups.value.map(item => {
         if (item.id !== kind) return item
         const items = [...item.items, ...page.items.map(result)]
-        return { ...item, items, label: label(kind, items.length, page.total), total: page.total, page: page.page }
+        return { ...item, items, total: page.total, page: page.page }
       })
     } catch {
-      if (moreRequests.get(kind) === controller && !controller.signal.aborted) moreError.value = `${labels[kind]}的更多结果暂未读取，请重试。`
+      if (moreRequests.get(kind) === controller && !controller.signal.aborted) moreError.value = () => t('moreFailed', { name: t(kind) })
     } finally {
       if (moreRequests.get(kind) === controller) {
         moreRequests.delete(kind)
@@ -121,13 +123,14 @@ function useCatalogSearch(open: Readonly<Ref<boolean>>, query: Readonly<Ref<stri
   }
   watch([open, query, version, runtimeResourceIdentity], search, { flush: 'sync' })
   onScopeDispose(reset)
-  return { groups, loading, error: computed(() => [error.value, moreError.value].filter(Boolean).join(' ')), search, loadMore }
+  const localizedGroups = computed(() => groups.value.map(group => ({ ...group, name: t(group.id), label: label(group.id, group.items.length, group.total) })))
+  return { groups: localizedGroups, loading, error: computed(() => [toValue(error.value), toValue(moreError.value)].filter(Boolean).join(' ')), search, loadMore }
 }
 
 function indexArtworkSearch(records: readonly ArtworkSearchSummary[]) {
   return records.map(item => ({
     id: String(item.id),
-    title: String(item.sceneTitle || item.title || item.scene || '未命名作品'),
+    title: String(item.sceneTitle || item.title || item.scene || ''),
     size: item.size,
     timestamp: artworkTimestamp(item),
   })).sort((a, b) => b.timestamp - a.timestamp)
@@ -136,7 +139,8 @@ function indexArtworkSearch(records: readonly ArtworkSearchSummary[]) {
 function useGlobalSearchWorks(open: Readonly<Ref<boolean>>, query: Readonly<Ref<string>>) {
   const works = shallowRef<ReturnType<typeof indexArtworkSearch> | null>(null)
   const controller = shallowRef<AbortController | null>(null)
-  const worksError = shallowRef('')
+  const readFailed = ref(false)
+  const worksError = computed(() => readFailed.value ? t('worksUnavailable') : '')
   const worksLoading = computed(() => controller.value !== null)
   let timer: ReturnType<typeof setTimeout> | undefined
 
@@ -145,7 +149,7 @@ function useGlobalSearchWorks(open: Readonly<Ref<boolean>>, query: Readonly<Ref<
     controller.value?.abort()
     controller.value = null
     works.value = null
-    worksError.value = ''
+    readFailed.value = false
   }
 
   function loadWorks() {
@@ -160,7 +164,7 @@ function useGlobalSearchWorks(open: Readonly<Ref<boolean>>, query: Readonly<Ref<
         if (request.signal.aborted) return
         works.value = indexArtworkSearch(raw)
       } catch {
-        if (!request.signal.aborted) worksError.value = '作品暂时无法读取。'
+        if (!request.signal.aborted) readFailed.value = true
       } finally {
         if (controller.value === request) controller.value = null
       }
@@ -215,10 +219,10 @@ export function useGlobalSearchPanel(options: SearchPanelOptions) {
       try {
         const artwork = await artworkRepository.readArtwork(item.artworkId, AbortSignal.timeout(35_000))
         if (!current()) return
-        if (!artwork) { toast.error('作品已移除或暂时无法读取。'); await restoreFocus(); return }
+        if (!artwork) { toast.error(() => t('workRemoved')); await restoreFocus(); return }
         target = artworkContinueTarget(artwork).to
       } catch {
-        if (current()) { toast.error('作品读取失败，请重试。'); await restoreFocus() }
+        if (current()) { toast.error(() => t('workFailed')); await restoreFocus() }
         return
       }
     } else target = item.path
@@ -305,11 +309,11 @@ export function useGlobalSearchPanel(options: SearchPanelOptions) {
 
 interface SearchItem {
   id: string
-  label: string
+  label: () => string
   icon: ArchiveIconName
   path: string
   hint?: string
-  keywords: string
+  aliases: SearchAliasKey
 }
 interface SceneItem { path: string; id: string; title: string; meta: string; keywords: string }
 type GlobalSearchResult = {
@@ -320,33 +324,35 @@ type GlobalSearchResult = {
 } & ({ path: string } | { artworkId: string })
 
 const PAGES: SearchItem[] = [
-  { id: 'home', label: '首页', icon: 'spark', path: '/', keywords: '首页 home 绘遇' },
-  { id: 'director', label: '开始绘制', icon: 'spark', path: '/prompt-builder', keywords: '绘制 导演台 prompt 出图' },
-  { id: 'studio-projects', label: '创作项目 · 素材与关键帧', icon: 'folder', path: '/studio-projects', keywords: '资产 素材 角色 差分 首尾帧 分镜 时间线 项目 关键帧' },
-  { id: 'video', label: '故事短片', icon: 'play', path: '/video-studio', keywords: 'AI 视频创作 视频工作台 视频 动画 本地模型 wan comfyui' },
-  { id: 'scene', label: '灵感场景', icon: 'scene', path: '/scene-explorer', keywords: '场景 灵感 库' },
-  { id: 'popular-scenes', label: '角色场景', icon: 'scene', path: '/popular-scenes', keywords: '热门角色场景 热门 角色 蓝图 雷电将军 芙莉莲' },
-  { id: 'chat', label: '角色房间', icon: 'chat', path: '/chat', keywords: '聊天 角色 宁宁 夏目' },
-  { id: 'showcase', label: '参考画册', icon: 'image', path: '/showcase', keywords: '参考画册 CG 画册 样张 展示 定稿 gallery showcase' },
-  { id: 'gallery', label: '我的作品', icon: 'gallery', path: '/gallery', keywords: '我的作品 作品册 作品 图库 收藏' },
-  { id: 'backup', label: '数据与备份 · 备份、恢复和导出作品', icon: 'download', path: '/gallery?panel=backup', keywords: '备份 恢复 导出 数据 工作区 原图 backup restore export' },
-  { id: 'character', label: '角色档案', icon: 'character', path: '/character', keywords: '角色 档案 人设' },
-  { id: 'lora', label: '模型资料', icon: 'model', path: '/lora', keywords: '角色 LoRA 模型 lora 权重' },
-  { id: 'manager', label: '内容维护', icon: 'manager', path: '/scene-manager', keywords: '管理 编辑 维护' },
-  { id: 'control', label: '控制面板', icon: 'gear', path: '/control', keywords: '控制 服务 设置' },
-  { id: 'guide', label: '使用指南', icon: 'book', path: '/guide', keywords: '入门 帮助 使用说明 guide help' },
+  { id: 'home', label: () => shellText('navHome'), icon: 'spark', path: '/', aliases: 'aliasHome' },
+  { id: 'director', label: () => t('pageDraw'), icon: 'spark', path: '/prompt-builder', aliases: 'aliasDraw' },
+  { id: 'studio-projects', label: () => t('pageProjects'), icon: 'folder', path: '/studio-projects', aliases: 'aliasProjects' },
+  { id: 'video', label: () => shellText('video'), icon: 'play', path: '/video-studio', aliases: 'aliasVideo' },
+  { id: 'scene', label: () => shellText('inspiration'), icon: 'scene', path: '/scene-explorer', aliases: 'aliasScenes' },
+  { id: 'popular-scenes', label: () => shellText('characterScenes'), icon: 'scene', path: '/popular-scenes', aliases: 'aliasPopular' },
+  { id: 'chat', label: () => shellText('room'), icon: 'chat', path: '/chat', aliases: 'aliasRoom' },
+  { id: 'showcase', label: () => shellText('navLookbook'), icon: 'image', path: '/showcase', aliases: 'aliasLookbook' },
+  { id: 'gallery', label: () => shellText('navWorks'), icon: 'gallery', path: '/gallery', aliases: 'aliasGallery' },
+  { id: 'backup', label: () => t('pageBackup'), icon: 'download', path: '/gallery?panel=backup', aliases: 'aliasBackup' },
+  { id: 'character', label: () => shellText('characters'), icon: 'character', path: '/character', aliases: 'aliasProfiles' },
+  { id: 'lora', label: () => shellText('models'), icon: 'model', path: '/lora', aliases: 'aliasModels' },
+  { id: 'manager', label: () => shellText('manager'), icon: 'manager', path: '/scene-manager', aliases: 'aliasManage' },
+  { id: 'control', label: () => shellText('control'), icon: 'gear', path: '/control', aliases: 'aliasControl' },
+  { id: 'guide', label: () => shellText('guide'), icon: 'book', path: '/guide', aliases: 'aliasGuide' },
 ]
 
 const ACTIONS: SearchItem[] = [
-  { id: 'draw', label: '开始一幅新的绘制', icon: 'spark', path: '/prompt-builder', keywords: '绘制 开始' },
-  { id: 'video-create', label: '开始一段分镜视频', icon: 'play', path: '/studio-projects?tool=video', keywords: '视频 动画 开始 首尾帧 分镜 Wan' },
-  { id: 'browse', label: '逛一逛灵感场景', icon: 'scene', path: '/scene-explorer', keywords: '场景 逛' },
-  { id: 'popular', label: '浏览热门角色蓝图', icon: 'scene', path: '/popular-scenes', keywords: '热门 角色 蓝图' },
-  { id: 'works', label: '打开我的作品', icon: 'gallery', path: '/gallery', keywords: '作品' },
+  { id: 'draw', label: () => t('actionDraw'), icon: 'spark', path: '/prompt-builder', aliases: 'aliasActionDraw' },
+  { id: 'video-create', label: () => t('actionVideo'), icon: 'play', path: '/studio-projects?tool=video', aliases: 'aliasActionVideo' },
+  { id: 'browse', label: () => t('actionBrowse'), icon: 'scene', path: '/scene-explorer', aliases: 'aliasActionBrowse' },
+  { id: 'popular', label: () => t('actionPopular'), icon: 'scene', path: '/popular-scenes', aliases: 'aliasActionPopular' },
+  { id: 'works', label: () => t('actionWorks'), icon: 'gallery', path: '/gallery', aliases: 'aliasActionWorks' },
 ]
 
-for (const page of PAGES) page.keywords = (page.label + ' ' + page.keywords).toLowerCase()
-for (const action of ACTIONS) action.keywords = action.keywords.toLowerCase()
+function describe(item: SearchItem) {
+  const label = item.label()
+  return { ...item, label, keywords: searchAliases(item.aliases).toLowerCase() }
+}
 
 /** Search data and request ownership are independent of listbox focus and navigation. */
 export function useGlobalSearchResults(open: Readonly<Ref<boolean>>, query: Readonly<Ref<string>>) {
@@ -354,7 +360,8 @@ export function useGlobalSearchResults(open: Readonly<Ref<boolean>>, query: Read
   const local = isLocalStudioHost()
   const catalog = useCatalogSearch(computed(() => local && open.value), query, () => sceneStore.version)
   const scenes = shallowRef<SceneItem[]>([])
-  const scenesLoading = ref(false), scenesError = ref('')
+  const scenesLoading = ref(false), sceneReadFailed = ref(false)
+  const scenesError = computed(() => sceneReadFailed.value ? t('sceneUnavailable') : '')
   let scenesReady = false, scenesRequest = 0
   const { works, worksError, worksLoading, retryWorks } = useGlobalSearchWorks(open, query)
 
@@ -376,38 +383,40 @@ export function useGlobalSearchResults(open: Readonly<Ref<boolean>>, query: Read
     return result
   }
 
-  const filteredPages = computed(() => PAGES.filter(p => match(p.keywords)))
+  const pages = computed(() => PAGES.map(describe))
+  const actions = computed(() => ACTIONS.map(describe))
+  const filteredPages = computed(() => pages.value.filter(p => match(p.label.toLowerCase() + ' ' + p.keywords)))
   const filteredActions = computed(() => {
     const terms = queryTerms.value
-    if (!terms.length) return ACTIONS
-    return ACTIONS.filter(action => {
+    if (!terms.length) return actions.value
+    return actions.value.filter(action => {
       // Prefer an existing page result for the same destination. A tool query
       // (e.g. ?tool=video) is a different destination from its parent page.
       if (filteredPages.value.some(page => page.path === action.path)) return false
       const aliases = action.keywords.split(' ')
       // Only explicit aliases like “逛” match a single character, not “一” or “的”.
-      return terms.every(term => aliases.includes(term) || (term.length > 1 && action.label.includes(term)))
+      return terms.every(term => aliases.includes(term) || (term.length > 1 && action.label.toLowerCase().includes(term)))
     })
   })
   const filteredScenes = computed(() => takeMatches(scenes.value, 8))
   const filteredWorks = computed(() => (works.value ?? []).map(item => ({
-    ...item,
-    meta: [item.timestamp ? new Date(item.timestamp).toLocaleDateString() : '', item.size].filter(Boolean).join(' · '),
+    ...item, title: item.title || t('untitledWork'),
+    meta: [item.timestamp ? new Date(item.timestamp).toLocaleDateString(uiLocale.value) : '', item.size].filter(Boolean).join(' · '),
   })))
 
   const resultGroups = computed<{ id: string; label: string; items: GlobalSearchResult[] }[]>(() => {
-    const pages = { id: 'pages', label: '页面', items: filteredPages.value.map(item => ({
+    const pages = { id: 'pages', label: t('pages'), items: filteredPages.value.map(item => ({
       key: `page:${item.id}`, path: item.path, label: item.label, icon: item.icon,
     })) }
-    const actions = { id: 'actions', label: '快捷操作', items: filteredActions.value.map(item => ({
+    const actions = { id: 'actions', label: t('actions'), items: filteredActions.value.map(item => ({
       key: `action:${item.id}`, path: item.path, label: item.label, icon: item.icon, meta: item.hint,
     })) }
     if (!queryTerms.value.length) return [actions, pages]
     const groups = [pages, actions, ...(local ? catalog.groups.value : [
-      { id: 'scenes', label: `灵感场景 · ${filteredScenes.value.length}`, items: filteredScenes.value.map(item => ({
+      { id: 'scenes', label: t('groupCount', { name: shellText('inspiration'), count: uiNumber(filteredScenes.value.length) }), items: filteredScenes.value.map(item => ({
         key: `scene:${item.id}`, path: item.path, label: item.title, icon: 'scene' as const, meta: item.meta,
       })) }]),
-      { id: 'works', label: `作品 · ${filteredWorks.value.length}`, items: filteredWorks.value.map(item => ({
+      { id: 'works', label: t('groupCount', { name: t('works'), count: uiNumber(filteredWorks.value.length) }), items: filteredWorks.value.map(item => ({
         key: `work:${item.id}`, artworkId: item.id, label: item.title, icon: 'gallery' as const, meta: item.meta,
       })) },
     ].filter(group => group.items.length)
@@ -419,13 +428,13 @@ export function useGlobalSearchResults(open: Readonly<Ref<boolean>>, query: Read
   const moreCatalogGroups = computed(() => local ? catalog.groups.value.filter(group => group.items.length < group.total) : [])
 
   function resetSceneRead() {
-    scenesRequest++; scenesLoading.value = false; scenesError.value = ''
+    scenesRequest++; scenesLoading.value = false; sceneReadFailed.value = false
   }
   async function loadScenes() {
     if (local) return
     if (scenesReady || scenesLoading.value || scenesError.value || !open.value || !queryTerms.value.length) return
     const request = ++scenesRequest
-    scenesLoading.value = true; scenesError.value = ''
+    scenesLoading.value = true; sceneReadFailed.value = false
     try {
       // Reuse shard caches without taking ownership of another page's scene list/error.
       const catalogue = await sceneStore.loadBrowserScenes('all')
@@ -446,11 +455,11 @@ export function useGlobalSearchResults(open: Readonly<Ref<boolean>>, query: Read
       })
       scenesReady = true
     } catch {
-      if (request === scenesRequest && open.value) scenesError.value = '场景目录暂未读取，页面与作品仍可搜索。'
+      if (request === scenesRequest && open.value) sceneReadFailed.value = true
     } finally { if (request === scenesRequest) scenesLoading.value = false }
   }
 
-  function retryScenes() { if (local) catalog.search(); else { scenesError.value = ''; void loadScenes() } }
+  function retryScenes() { if (local) catalog.search(); else { sceneReadFailed.value = false; void loadScenes() } }
   watch([() => sceneStore.version, runtimeResourceIdentity], () => { resetSceneRead(); scenesReady = false; scenes.value = []; void loadScenes() }, { flush: 'sync' })
   watch(open, visible => { if (!visible) resetSceneRead() }, { flush: 'sync' })
   watch([query, open], () => {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import { nextTick, ref, useId } from 'vue'
 import { useFluidDialog } from '@/composables/useFluidDialog'
 import CharacterDirectory, { type DirectoryCharacter } from '@/components/library/CharacterDirectory.vue'
@@ -35,7 +36,7 @@ defineExpose({ open })
           <p>{{ description }}</p>
           <slot name="notice" />
         </div>
-        <button type="button" aria-label="关闭角色选择" @click="motion.close()"><ArchiveIcon name="close" /></button>
+        <button type="button" :aria-label="t('closePicker')" @click="motion.close()"><ArchiveIcon name="close" /></button>
       </header>
       <CharacterDirectory v-if="directoryLoaded" v-model:search="search" :items="items" :selected-id="selectedId"
         catalog :page-size="18" @select="select" @dismiss="motion.close()" />

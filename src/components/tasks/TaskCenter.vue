@@ -1,5 +1,7 @@
 <script lang="ts">
-import { onUnmounted, ref, watch, shallowRef, onMounted, type Component } from 'vue'
+import { taskRecoveryText as t, sourceTaskRecoveryText, type TaskRecoveryMessageKey } from '@/i18n/taskRecovery'
+import { uiNumber } from '@/i18n/uiNumbers'
+import { computed, onUnmounted, ref, watch, shallowRef, onMounted, type Component } from 'vue'
 import {
   hydrateTasks, updateTask, useTaskCenter, type TaskRecord, type TaskSummary,
   consumeTaskReloadApproval,
@@ -8,7 +10,14 @@ import { generationTask } from '@/utils/generationTask'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import { runtimeTasksEnabled } from '@/stores/runtimeTaskState'
 
-async function queryTask(task: TaskRecord, signal?: AbortSignal): Promise<Partial<TaskSummary>> {
+type Copy = { key: TaskRecoveryMessageKey; counts?: Readonly<Record<string, number>> }
+// Keep canonical text in legacy persisted records. The display-only descriptor is
+// scoped to a verified update; a provider's error is never treated as a message key.
+type RecoveryPatch = Partial<TaskSummary> & { copy?: Copy }
+function recoveryCopy(key: TaskRecoveryMessageKey, counts?: Copy['counts']) {
+  return { copy: { key, counts }, message: sourceTaskRecoveryText(key, counts) }
+}
+async function queryTask(task: TaskRecord, signal?: AbortSignal): Promise<RecoveryPatch> {
   const backend = task.backend
   if (!backend) return {}
   const { fetchVideoBatch, fetchVideoJob } = await import('@/api/videoApi')
@@ -19,8 +28,7 @@ async function queryTask(task: TaskRecord, signal?: AbortSignal): Promise<Partia
     return {
       status: taskState.taskStatus, stage: taskState.stage,
       progress: taskState.progress,
-      message: job.needsReview ? job.error || '原视频接收或结果状态尚未确认，请返回工作台核对；不会重新生成。'
-        : job.error || (job.status === 'succeeded' ? '视频已完成，可返回工作台查看。' : '已同步视频任务状态。'),
+      ...(job.error ? { message: job.error } : recoveryCopy(job.needsReview ? 'videoReview' : job.status === 'succeeded' ? 'videoFinished' : 'videoSynced')),
       resultRoute: job.resultAvailable ? task.route : undefined,
     }
   }
@@ -29,8 +37,7 @@ async function queryTask(task: TaskRecord, signal?: AbortSignal): Promise<Partia
     status: batch.needsReview ? 'interrupted' : batch.status === 'running' ? 'running' : batch.status === 'cancelled' ? 'cancelled' : batch.status === 'paused' || batch.progress.failed ? 'failed' : batch.status === 'done' ? 'succeeded' : 'interrupted',
     stage: batch.needsReview ? 'unknown' : undefined,
     progress: Math.round((batch.progress.succeeded + batch.progress.failed) / Math.max(1, batch.progress.total) * 100),
-    message: batch.needsReview ? '原分镜接收或结果状态尚未确认，请返回工作台核对；不会重新生成。'
-      : `${batch.progress.succeeded} / ${batch.progress.total} 镜完成，${batch.progress.failed} 镜失败`,
+    ...(batch.needsReview ? recoveryCopy('batchReview') : recoveryCopy('batchProgress', { done: batch.progress.succeeded, total: batch.progress.total, failed: batch.progress.failed })),
     resultRoute: task.route,
   }
 }
@@ -46,7 +53,21 @@ async function cancelRecoveredTask(task: TaskRecord, signal?: AbortSignal): Prom
 export function useTaskRecovery() {
   const center = useTaskCenter()
   const refreshing = ref(false)
-  const error = ref('')
+  const errorKey = ref<TaskRecoveryMessageKey | null>(null)
+  const error = computed(() => errorKey.value ? t(errorKey.value) : '')
+  const displayed = new Map<string, Copy & { revision: number }>()
+  function updateRecovered(id: string, { copy, ...patch }: RecoveryPatch) {
+    updateTask(id, patch)
+    const live = current(id)
+    if (copy && live) displayed.set(id, { ...copy, revision: live.updatedAt })
+    else displayed.delete(id)
+  }
+  function messageFor(task: TaskRecord) {
+    const copy = displayed.get(task.id)
+    if (!copy || copy.revision !== task.updatedAt) return task.message
+    const values = Object.fromEntries(Object.entries(copy.counts ?? {}).map(([key, n]) => [key, uiNumber(n)]))
+    return t(copy.key, values)
+  }
   let disposed = false, refreshAgain = false, tail = Promise.resolve()
   let sweep: Promise<void> | undefined, timer: ReturnType<typeof setTimeout> | undefined
   let reading: { id: string; controller: AbortController } | undefined
@@ -81,7 +102,7 @@ export function useTaskRecovery() {
     if (disposed || !enabled()) return Promise.resolve()
     if (sweep) return sweep
     clearTimeout(timer); timer = undefined
-    refreshing.value = true; error.value = ''
+    refreshing.value = true; errorKey.value = null
     const controller = new AbortController(), { signal } = controller
     let hydrated = false
     const operation = enqueue(async () => {
@@ -97,15 +118,15 @@ export function useTaskRecovery() {
           reading.id = task.id
           try {
             const patch = await queryTask(task, signal)
-            if (unchanged(task, signal)) updateTask(task.id, patch)
+            if (unchanged(task, signal)) updateRecovered(task.id, patch)
           } catch {
             if (unchanged(task, signal)) {
-              error.value = '部分任务状态暂时无法查询，请重试；不会自动重新提交任务。'
-              updateTask(task.id, { status: 'interrupted', stage: 'unknown', progress: null, message: error.value })
+              errorKey.value = 'partial'
+              updateRecovered(task.id, { status: 'interrupted', stage: 'unknown', progress: null, ...recoveryCopy('partial') })
             }
           }
         }
-      } catch { if (!disposed && !signal.aborted) error.value = '任务记录读取失败，请重试。' }
+      } catch { if (!disposed && !signal.aborted) errorKey.value = 'historyFailed' }
       finally { if (reading?.controller === controller) reading = undefined }
     }).finally(() => {
       sweep = undefined; refreshing.value = false
@@ -134,7 +155,7 @@ export function useTaskRecovery() {
           await cancelRecoveredTask(task, signal)
           signal.throwIfAborted()
           const patch = await queryTask(task, signal)
-          if (unchanged(task, signal)) updateTask(id, patch)
+          if (unchanged(task, signal)) updateRecovered(id, patch)
         } finally { if (reading?.controller === controller) reading = undefined }
       })
     } finally {
@@ -145,6 +166,7 @@ export function useTaskRecovery() {
   }
   let knownTargets = new Set<string>()
   watch(() => `${enabled()}:${center.tasks.value.map(task => `${task.id}:${task.status}:${task.backend?.kind || ''}:${task.backend?.id || ''}:${Boolean(center.controls(task.id))}`).join('|')}`, () => {
+    for (const id of displayed.keys()) if (!current(id)) displayed.delete(id)
     const reclaiming = !enabled() || Boolean(reading?.id && (center.controls(reading.id) || !current(reading.id)?.backend))
     if (reclaiming) reading?.controller.abort()
     for (const [id, controller] of cancellations) if (!enabled() || center.controls(id) || !current(id)?.backend) controller.abort()
@@ -157,7 +179,7 @@ export function useTaskRecovery() {
     disposed = true; clearTimeout(timer); reading?.controller.abort()
     cancellations.forEach(controller => controller.abort())
   })
-  return { refreshing, error, refresh, cancel }
+  return { refreshing, error, refresh, cancel, messageFor }
 }
 </script>
 
@@ -186,7 +208,7 @@ watch(opened, async (active, _previous, onCleanup) => {
   } catch {
     if (request.signal.aborted) return
     opened.value = false
-    toast.warning('任务中心暂时无法打开，请重试。')
+    toast.warning(() => t('openFailed'))
   } finally { request.finish() }
 }, { immediate: true, flush: 'sync' })
 

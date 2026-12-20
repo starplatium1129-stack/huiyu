@@ -165,8 +165,12 @@ export async function readShowcaseStories(signal: AbortSignal): Promise<Map<stri
 export function useShowcaseAssets(
   errorMessage = (error: unknown, fallback: string) => error instanceof Error ? error.message : fallback,
   enabled: () => boolean = () => true,
+  timeoutMessage = () => '读取样张清单超时，请检查连接后重试',
 ) {
-  const loading = ref(false), error = ref('')
+  const loading = ref(false)
+  const failure = shallowRef<{ kind: 'timeout' } | { kind: 'read'; cause: unknown }>()
+  const error = computed(() => !failure.value ? '' : failure.value.kind === 'timeout' ? timeoutMessage()
+    : errorMessage(failure.value.cause, '样张清单暂时无法读取'))
   let alive = true, request: AbortController | undefined
   let activated = false, active = true
   onScopeDispose(() => { alive = false; request?.abort() })
@@ -175,14 +179,14 @@ export function useShowcaseAssets(
     request?.abort()
     const controller = new AbortController()
     request = controller
-    loading.value = true; error.value = ''
+    loading.value = true; failure.value = undefined
     let timedOut = false
     const timeout = setTimeout(() => { timedOut = true; controller.abort() }, 10_000)
     try {
       await readShowcaseEntries(controller.signal, fresh, refreshImages)
     } catch (cause) {
       if (alive && request === controller && (timedOut || !controller.signal.aborted))
-        error.value = timedOut ? '读取样张清单超时，请检查连接后重试' : errorMessage(cause, '样张清单暂时无法读取')
+        failure.value = timedOut ? { kind: 'timeout' } : { kind: 'read', cause }
       throw cause
     } finally {
       clearTimeout(timeout)
@@ -192,7 +196,7 @@ export function useShowcaseAssets(
   watch([runtimeResourceIdentity, enabled], ([, needed]) => {
     syncIdentity()
     if (active && needed) void reload().catch(() => {})
-    else { request?.abort(); error.value = '' }
+    else { request?.abort(); failure.value = undefined }
   }, { immediate: true })
   onActivated(() => {
     active = true

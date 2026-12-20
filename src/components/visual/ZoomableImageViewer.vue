@@ -46,37 +46,38 @@
       <!-- 失败占位 -->
       <div v-if="imageFailed || (loadFailed && !displayedSrc)" class="image-fallback tw:absolute tw:inset-0 tw:flex tw:items-center tw:justify-center tw:[color:var(--on-art-secondary)] tw:text-label-sm">
         <slot name="fallback">
-          <span>图片暂时无法读取</span>
+          <span>{{ t('viewerImageFailed') }}</span>
         </slot>
       </div>
       <div v-if="loadFailed || fullImageFailed || imageFailed || retrying" class="zoom-recovery" role="status" @pointerdown.stop @dblclick.stop @wheel.stop>
-        <span>{{ retrying ? '正在重新读取图片…' : imageReady && !imageFailed ? '高清图暂时无法读取，当前保留预览' : '图片暂时无法读取' }}</span>
-        <button type="button" :disabled="retrying" @click.stop="retryImage">{{ retrying ? '读取中…' : imageReady && !imageFailed ? '重试高清' : '重新读取' }}</button>
+        <span>{{ retrying ? t('retryingImage') : imageReady && !imageFailed ? t('keepingPreview') : t('viewerImageFailed') }}</span>
+        <button type="button" :disabled="retrying" @click.stop="retryImage">{{ retrying ? t('imageLoading') : imageReady && !imageFailed ? t('retryHd') : t('retry') }}</button>
       </div>
     </div>
 
     <!-- 缩放控制始终可见，键盘和触摸用户不必先猜测手势。 -->
     <div class="zoom-toolbar" @keydown="onKeydown" @pointerdown.stop @dblclick.stop @wheel.stop>
-    <div data-fluid-glass="clear" v-glass-optics class="zoom-controls tw:absolute tw:bottom-s-3 tw:left-1/2 tw:flex tw:items-center tw:gap-s-2 tw:p-s-1 tw:rounded-md tw:[background:color-mix(in_srgb,_var(--bg-deep)_84%,_transparent)] tw:border tw:border-solid tw:border-soft tw:[z-index:var(--z-raised)] tw:text-label-sm tw:text-primary" role="group" aria-label="图片缩放控制" @pointerdown.stop @dblclick.stop>
+    <div data-fluid-glass="clear" v-glass-optics class="zoom-controls tw:absolute tw:bottom-s-3 tw:left-1/2 tw:flex tw:items-center tw:gap-s-2 tw:p-s-1 tw:rounded-md tw:[background:color-mix(in_srgb,_var(--bg-deep)_84%,_transparent)] tw:border tw:border-solid tw:border-soft tw:[z-index:var(--z-raised)] tw:text-label-sm tw:text-primary" role="group" :aria-label="t('zoomControls')" @pointerdown.stop @dblclick.stop>
       <span class="zoom-level tw:mx-s-1 tw:[font-family:var(--font-mono,_monospace)] tw:font-semibold tw:[color:var(--archive-blue)]" aria-live="polite">{{ Math.round(scale * 100) }}%</span>
-      <button type="button" class="zoom-control tw:grid tw:place-items-center tw:p-0 tw:border tw:border-solid tw:border-transparent tw:rounded-sm tw:[background:color-mix(in_srgb,_var(--bg-elevated)_78%,_transparent)] tw:text-primary tw:cursor-pointer" aria-label="放大图片" @pointerdown.stop @click.stop="zoomIn">
+      <button type="button" class="zoom-control tw:grid tw:place-items-center tw:p-0 tw:border tw:border-solid tw:border-transparent tw:rounded-sm tw:[background:color-mix(in_srgb,_var(--bg-elevated)_78%,_transparent)] tw:text-primary tw:cursor-pointer" :aria-label="t('zoomIn')" @pointerdown.stop @click.stop="zoomIn">
         <ArchiveIcon name="expand" />
       </button>
-      <button type="button" class="zoom-control tw:grid tw:place-items-center tw:p-0 tw:border tw:border-solid tw:border-transparent tw:rounded-sm tw:[background:color-mix(in_srgb,_var(--bg-elevated)_78%,_transparent)] tw:text-primary tw:cursor-pointer" aria-label="缩小图片" @pointerdown.stop @click.stop="zoomOut">
+      <button type="button" class="zoom-control tw:grid tw:place-items-center tw:p-0 tw:border tw:border-solid tw:border-transparent tw:rounded-sm tw:[background:color-mix(in_srgb,_var(--bg-elevated)_78%,_transparent)] tw:text-primary tw:cursor-pointer" :aria-label="t('zoomOut')" @pointerdown.stop @click.stop="zoomOut">
         <ArchiveIcon name="compress" />
       </button>
-      <button type="button" class="zoom-control btn-reset-zoom tw:grid tw:place-items-center tw:p-0 tw:border tw:border-solid tw:border-transparent tw:rounded-sm tw:[background:color-mix(in_srgb,_var(--bg-elevated)_78%,_transparent)] tw:text-primary tw:cursor-pointer" aria-label="还原图片缩放" @pointerdown.stop @click.stop="resetZoom">
+      <button type="button" class="zoom-control btn-reset-zoom tw:grid tw:place-items-center tw:p-0 tw:border tw:border-solid tw:border-transparent tw:rounded-sm tw:[background:color-mix(in_srgb,_var(--bg-elevated)_78%,_transparent)] tw:text-primary tw:cursor-pointer" :aria-label="t('resetZoom')" @pointerdown.stop @click.stop="resetZoom">
         <ArchiveIcon name="refresh" />
       </button>
     </div>
     <div v-if="scale <= 1.01" class="zoom-hint tw:absolute tw:bottom-s-2 tw:right-s-3 tw:text-mono-sm tw:pointer-events-none">
-      双击或滚轮放大查看细节
+      {{ t('zoomHelp') }}
     </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { galleryViewerText as t } from '@/i18n/galleryViewer'
 import { runtimeResourceCors } from '@/platform/runtimeUrl'
 
 import { computed, ref } from 'vue'
@@ -119,7 +120,7 @@ function onWheel(event: WheelEvent) {
   event.stopPropagation()
   handleWheel(event)
 }
-const viewerLabel = computed(() => props.alt ? `${props.alt}查看器` : '图片查看器')
+const viewerLabel = computed(() => props.alt ? t('namedViewer', { alt: props.alt }) : t('imageViewer'))
 </script>
 
 <style scoped>

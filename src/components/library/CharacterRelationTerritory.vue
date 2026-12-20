@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { characterRelationsText as t, groupDisplay } from '@/i18n/characterRelations'
 import { useId } from 'vue'
 import { Handle, Position } from '@vue-flow/core'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -16,7 +17,7 @@ const patternId = useId().replaceAll(':', '')
   <component :is="data.expanded ? 'div' : 'button'" :type="data.expanded ? undefined : 'button'"
     class="relation-territory nodrag nopan" :class="{ 'is-active': data.active, 'is-expanded': data.expanded, 'is-portal': data.portal }"
     :style="{ width: data.shape.width + 'px', height: data.shape.height + 'px', '--territory-color': data.color }"
-    :aria-label="data.expanded ? undefined : `${data.portal ? '前往' : '展开'}${data.label}，${data.count} 位人物`" :aria-hidden="data.expanded || undefined"
+    :aria-label="data.expanded ? undefined : t(data.portal ? 'goToArea' : 'expandArea', { group: groupDisplay(data.label), count: data.count })" :aria-hidden="data.expanded || undefined"
     @click.stop="!data.expanded && emit('open', data.label)"
     @mouseenter="!data.expanded && emit('hover', data.label)" @mouseleave="emit('hover', '')"
     @focus="emit('hover', data.label); emit('focus')" @blur="emit('hover', '')">
@@ -28,9 +29,9 @@ const patternId = useId().replaceAll(':', '')
     </svg>
     <ArchiveIcon class="territory-emblem" name="character" :definition="atlasDefs[data.emblem]" />
     <span class="territory-nameplate">
-      <span class="territory-overline">{{ data.portal ? '前往' : data.dimension }}</span>
-      <strong>{{ data.label }}</strong>
-      <span class="territory-count"><span class="territory-count-line" />{{ data.count }} 位人物<ArchiveIcon v-if="data.portal" class="territory-go" name="chevron-down" /></span>
+      <span class="territory-overline">{{ data.portal ? t('goTo') : data.dimension }}</span>
+      <strong>{{ groupDisplay(data.label) }}</strong>
+      <span class="territory-count"><span class="territory-count-line" />{{ t('members', { count: data.count }) }}<ArchiveIcon v-if="data.portal" class="territory-go" name="chevron-down" /></span>
     </span>
   </component>
   <Handle v-if="!data.expanded" type="source" :position="Position.Right" :connectable="false" />

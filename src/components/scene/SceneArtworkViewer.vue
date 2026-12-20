@@ -3,7 +3,7 @@
     <FluidTransition :surface="surface" @after-leave="finishClose">
       <div v-if="selectedId" ref="viewerEl" class="art-viewer scene-artwork-viewer"
         :class="{ 'info-open': infoOpen }" data-image-transition
-        role="dialog" aria-modal="true" aria-label="场景观赏模式"
+        role="dialog" aria-modal="true" :aria-label="t('sceneViewer')"
         @keydown="navigate">
         <template v-if="current">
           <ArtworkViewerStage :items="displayedItems" :index="displayedIndex" :active="!!selectedId" :original="original"
@@ -12,15 +12,15 @@
             @close-button="closeButton = $event" @toggle-original="original = !original"
             @dismiss-info="closeInfo">
             <template #tools>
-              <button ref="infoToggle" class="viewer-info-toggle" data-fluid-glass="clear" v-glass-optics type="button" aria-label="场景信息"
+              <button ref="infoToggle" class="viewer-info-toggle" data-fluid-glass="clear" v-glass-optics type="button" :aria-label="t('sceneInfo')"
                 :aria-controls="infoId" :aria-expanded="infoOpen" @click="toggleInfo"><ArchiveIcon name="info" /></button>
             </template>
           </ArtworkViewerStage>
           <aside :id="infoId" ref="infoEl" class="viewer-info" :inert="compact && !infoOpen"
             :aria-hidden="compact && !infoOpen ? 'true' : undefined" :aria-labelledby="titleId">
             <header class="viewer-info-header">
-              <div class="viewer-kicker">SCENE / 场景</div>
-              <button ref="infoClose" class="viewer-info-close" type="button" @click="closeInfo"><ArchiveIcon name="close" /><span>关闭信息</span></button>
+              <div class="viewer-kicker">{{ t('sceneKicker') }}</div>
+              <button ref="infoClose" class="viewer-info-close" type="button" @click="closeInfo"><ArchiveIcon name="close" /><span>{{ t('closeInfo') }}</span></button>
             </header>
             <div class="viewer-info-body">
               <h2 :id="titleId" class="viewer-title">{{ current.title }}</h2>
@@ -45,6 +45,7 @@ export interface SceneArtworkPreview {
 </script>
 
 <script setup lang="ts">
+import { sceneExplorerText as t } from '@/i18n/sceneExplorer'
 import { computed, onDeactivated, ref, shallowRef, useId, watch } from 'vue'
 import ArtworkViewerStage from '@/components/gallery/ArtworkViewerStage.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'

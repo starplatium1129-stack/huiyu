@@ -2,17 +2,18 @@
   <component :is="panel" v-if="panel" :initial-source="source" :initial-trigger="trigger" :initial-path="initialPath" :initial-close-request="initialCloseRequest" />
   <Teleport to="body">
     <FluidTransition panel=".search-entry-status">
-    <section v-if="pending" ref="feedback" class="search-entry-status" role="region" aria-label="搜索准备">
+    <section v-if="pending" ref="feedback" class="search-entry-status" role="region" :aria-label="t('preparation')">
       <ArchiveIcon :name="failed ? 'warning' : 'search'" />
-      <div><strong>画室搜索</strong><p :role="failed ? 'alert' : 'status'">{{ failed ? (retried ? '搜索仍未加载，请检查连接后重新载入应用。' : '搜索暂时无法加载，请重新读取。') : '正在准备搜索…' }}</p></div>
-      <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retry">{{ retried ? '重新载入应用' : '重新读取' }}</button>
-      <button ref="cancelButton" class="btn btn-quiet btn-icon" type="button" aria-label="取消打开搜索" @click="cancelPending(true)"><ArchiveIcon name="close" /></button>
+      <div><strong>{{ t('title') }}</strong><p :role="failed ? 'alert' : 'status'">{{ failed ? (retried ? t('retryFailed') : t('loadFailed')) : t('loading') }}</p></div>
+      <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retry">{{ retried ? t('reloadApp') : t('retry') }}</button>
+      <button ref="cancelButton" class="btn btn-quiet btn-icon" type="button" :aria-label="t('cancel')" @click="cancelPending(true)"><ArchiveIcon name="close" /></button>
     </section>
     </FluidTransition>
   </Teleport>
 </template>
 
 <script setup lang="ts">
+import { searchEntryText as t } from '@/i18n/searchEntry'
 import { nextTick, onMounted, onUnmounted, shallowRef, watch } from 'vue'
 import type { Component, ShallowRef } from 'vue'
 import { useRoute } from 'vue-router'

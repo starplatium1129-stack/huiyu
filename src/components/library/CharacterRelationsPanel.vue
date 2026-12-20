@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { characterRelationsText as t, groupDisplay } from '@/i18n/characterRelations'
 import { computed, nextTick, onDeactivated, ref, toRef, useId, watch } from 'vue'
 import { VueFlow, useVueFlow, type Edge, type EdgeChange } from '@vue-flow/core'
 import { useElementSize } from '@vueuse/core'
@@ -80,7 +81,7 @@ const fullscreenDialog = ref<HTMLDialogElement | null>(null)
 const fullscreenButton = ref<HTMLButtonElement | null>(null)
 const { open: openFullscreen, close: closeFullscreen } = useFluidDialog(fullscreenDialog)
 
-const name = (id: string) => id.startsWith('territory:') ? id.slice('territory:'.length) + '分组'
+const name = (id: string) => id.startsWith('territory:') ? t('groupName', { group: groupDisplay(id.slice('territory:'.length)) })
   : graph.value?.people.find(person => person.id === id)?.name || ''
 const viewKey = computed(() => `${graph.value?.work}:${props.characterId}:${mode.value}:${dimension.value}:${groupId.value}:${page.value}:${scope.value}:${centerPerson.value?.id}:${pendingOnly.value}:${showSpoilers.value}:${canvasNodes.value.filter(node => !node.data.portal).map(node => node.id).join(',')}`)
 const duration = () => prefersReducedMotion() ? 0 : cssTimeToMilliseconds(getComputedStyle(document.documentElement).getPropertyValue('--motion-control'))
@@ -200,45 +201,45 @@ function keyboardPan(event: KeyboardEvent) {
 </script>
 
 <template>
-  <dialog ref="fullscreenDialog" class="relations-fullscreen-dialog" aria-label="人物关系沉浸画板" @cancel.prevent="toggleFullscreen" />
+  <dialog ref="fullscreenDialog" class="relations-fullscreen-dialog" :aria-label="t('fullscreenMap')" @cancel.prevent="toggleFullscreen" />
   <Teleport :to="fullscreenDialog || 'body'" :disabled="!isFullscreen">
-  <section class="character-relations is-atlas" :class="{ 'is-fullscreen': isFullscreen }" aria-label="原作人物关系">
+  <section class="character-relations is-atlas" :class="{ 'is-fullscreen': isFullscreen }" :aria-label="t('canonMap')">
     <ArchiveStatePanel
       v-if="!graph"
       :kind="invalid ? 'error' : 'empty'"
-      :title="invalid ? '人物关系资料格式有误' : '这部作品的关系待整理'"
-      :message="invalid ? '请在内容目录中修正关系资料后重新打开。' : '尚未收录可核实的原作关系，整理后会在这里展示人物与待补档案。'"
+      :title="invalid ? t('invalid') : t('awaitingData')"
+      :message="invalid ? t('fixData') : t('noVerified')"
     />
     <template v-else>
       <header class="relations-heading">
         <div>
-          <span class="page-kicker">人物图谱</span>
+          <span class="page-kicker">{{ t('atlas') }}</span>
           <h2>{{ graph.work }}</h2>
         </div>
         <div class="relations-heading-actions">
-          <span class="relations-summary">{{ pendingPeople.length }} 位原作人物</span>
+          <span class="relations-summary">{{ t('canonCount', { count: pendingPeople.length }) }}</span>
           <button ref="fullscreenButton" class="btn btn-ghost btn-sm" type="button" :aria-expanded="isFullscreen" @click="toggleFullscreen">
             <ArchiveIcon :name="isFullscreen ? 'compress' : 'expand'" />
-            <span>{{ isFullscreen ? '退出沉浸' : '沉浸全屏' }}</span>
+            <span>{{ isFullscreen ? t('exitFullscreen') : t('enterFullscreen') }}</span>
           </button>
         </div>
       </header>
 
       <div class="relations-browsebar">
       <div class="relations-toolbar">
-        <div v-if="circleOptions.length" class="studio-segments studio-segments--compact" role="group" aria-label="关系浏览方式">
+        <div v-if="circleOptions.length" class="studio-segments studio-segments--compact" role="group" :aria-label="t('browseMode')">
           <AnimatedSelection />
-          <button type="button" :aria-pressed="mode === 'circles'" @click="mode = 'circles'">地图总览</button>
-          <button type="button" :aria-pressed="mode === 'person'" @click="mode = 'person'">人物关系</button>
+          <button type="button" :aria-pressed="mode === 'circles'" @click="mode = 'circles'">{{ t('overview') }}</button>
+          <button type="button" :aria-pressed="mode === 'person'" @click="mode = 'person'">{{ t('relations') }}</button>
         </div>
-        <StudioSelect v-if="circlesEnabled" v-model="dimension" :options="circleOptions" label="圈子划分方式" :hint="dimension === 'region' ? '按角色档案记载的出身地划分' : undefined" size="sm" inline />
-        <div v-else class="studio-segments studio-segments--compact" role="group" aria-label="关系展示范围">
+        <StudioSelect v-if="circlesEnabled" v-model="dimension" :options="circleOptions" :label="t('grouping')" :hint="dimension === 'region' ? t('regionHint') : undefined" size="sm" inline />
+        <div v-else class="studio-segments studio-segments--compact" role="group" :aria-label="t('scope')">
           <AnimatedSelection />
-          <button type="button" :aria-pressed="scope === 'nearby'" @click="scope = 'nearby'">当前人物</button>
-          <button type="button" :aria-pressed="scope === 'work'" @click="scope = 'work'">作品全貌</button>
+          <button type="button" :aria-pressed="scope === 'nearby'" @click="scope = 'nearby'">{{ t('currentPerson') }}</button>
+          <button type="button" :aria-pressed="scope === 'work'" @click="scope = 'work'">{{ t('entireWork') }}</button>
         </div>
-        <StudioCheckbox v-model:checked="pendingOnly" label="只看原作人物">只看原作人物</StudioCheckbox>
-        <StudioCheckbox v-model:checked="showSpoilers" label="显示剧透关系">显示剧透关系</StudioCheckbox>
+        <StudioCheckbox v-model:checked="pendingOnly" :label="t('canonOnly')">{{ t('canonOnly') }}</StudioCheckbox>
+        <StudioCheckbox v-model:checked="showSpoilers" :label="t('spoilers')">{{ t('spoilers') }}</StudioCheckbox>
         <div class="relations-toolbar-spacer"></div>
         <button
           v-if="!circlesEnabled || (activeGroup && (selectedPerson || selectedRelation))"
@@ -249,14 +250,14 @@ function keyboardPan(event: KeyboardEvent) {
           @click="setInspectorCollapsed(!inspectorCollapsed)"
         >
           <ArchiveIcon :name="inspectorCollapsed ? 'expand' : 'minus'" />
-          <span>{{ inspectorCollapsed ? '展开说明栏' : '收起说明栏' }}</span>
+          <span>{{ inspectorCollapsed ? t('expandInfo') : t('collapseInfo') }}</span>
         </button>
       </div>
 
       <div class="relations-finder">
-        <StudioSearch v-model="personQuery" label="查找关系网中的人物" placeholder="输入人物姓名或别名" size="sm" @keydown="event => { if (event.key === 'Enter' && !event.isComposing && matchingPeople.length === 1) locate(matchingPeople[0].id) }" />
-        <div v-if="personQuery.trim()" class="relations-finder-results" aria-label="人物查找结果">
-          <span v-if="!matchingPeople.length" role="status">未找到人物，请换个姓名或别名。</span>
+        <StudioSearch v-model="personQuery" :label="t('find')" :placeholder="t('findHint')" size="sm" @keydown="event => { if (event.key === 'Enter' && !event.isComposing && matchingPeople.length === 1) locate(matchingPeople[0].id) }" />
+        <div v-if="personQuery.trim()" class="relations-finder-results" :aria-label="t('results')">
+          <span v-if="!matchingPeople.length" role="status">{{ t('noMatch') }}</span>
           <button v-for="person in matchingPeople" :key="person.id" class="btn btn-ghost btn-sm" type="button" @click="locate(person.id)">
             {{ person.name }}<ArchiveIcon name="search" />
           </button>
@@ -269,15 +270,15 @@ function keyboardPan(event: KeyboardEvent) {
           <div class="relations-map-head">
             <template v-if="circlesEnabled">
               <div class="relations-circle-breadcrumb">
-                <button v-if="trail.length" class="btn btn-ghost btn-sm" type="button" @click="returnGroup"><ArchiveIcon class="atlas-back" name="chevron-down" />返回{{ trail[trail.length - 1]?.id }}</button>
-                <button v-if="activeGroup" class="btn btn-ghost btn-sm" type="button" @click="showOverview">{{ dimensionLabel }}总览</button>
-                <strong>{{ activeGroup?.id || dimensionLabel + '总览' }}</strong>
+                <button v-if="trail.length" class="btn btn-ghost btn-sm" type="button" @click="returnGroup"><ArchiveIcon class="atlas-back" name="chevron-down" />{{ t('backToGroup', { group: groupDisplay(trail[trail.length - 1]?.id) }) }}</button>
+                <button v-if="activeGroup" class="btn btn-ghost btn-sm" type="button" @click="showOverview">{{ t('dimensionOverview', { dimension: dimensionLabel }) }}</button>
+                <strong>{{ activeGroup ? groupDisplay(activeGroup.id) : t('dimensionOverview', { dimension: dimensionLabel }) }}</strong>
               </div>
-              <span>{{ activeGroup ? members.length + ' 位人物' : groups.length + ' 个' + dimensionLabel + ' · ' + circlePeople.length + ' 位人物' }}</span>
+              <span>{{ activeGroup ? t('members', { count: members.length }) : t('groupSummary', { groups: groups.length, dimension: dimensionLabel, people: circlePeople.length }) }}</span>
             </template>
             <template v-else>
-              <strong>{{ scope === 'nearby' ? centerPerson?.name + '的关系' : selectedRelation ? '作品全貌 · 所选关系' : selectedPair ? '作品全貌 · 两人的关系' : '作品全貌 · ' + (selectedPerson?.name || centerPerson?.name) + '的连线' }}</strong>
-              <span>{{ visiblePeople.length }} 人 · {{ visibleRelations.length }} 条已收录关系</span>
+              <strong>{{ scope === 'nearby' ? t('personRelations', { name: centerPerson?.name || '' }) : selectedRelation ? t('selectedRelation') : selectedPair ? t('selectedPair') : t('personEdges', { name: selectedPerson?.name || centerPerson?.name || '' }) }}</strong>
+              <span>{{ t('mapSummary', { people: visiblePeople.length, relations: visibleRelations.length }) }}</span>
             </template>
           </div>
           <div v-if="circlesEnabled && activeGroup" v-content-motion:fade="groupId" class="atlas-group-strip">
@@ -290,7 +291,7 @@ function keyboardPan(event: KeyboardEvent) {
             class="relations-canvas"
             :class="{ 'has-focus-context': isAnyActive }"
             role="group"
-            aria-label="人物地图画布，可用方向键移动、滚轮缩放"
+            :aria-label="t('canvas')"
             :aria-describedby="helpId"
             tabindex="0"
             @keydown="keyboardPan"
@@ -329,47 +330,47 @@ function keyboardPan(event: KeyboardEvent) {
               <template #node-portrait="node"><CharacterRelationPortrait :data="node.data" @select="inspectPerson" @move="movePerson" @hover="(id, enter) => setHoveredPerson(enter ? id : '')" @focus="focusAtlasNode(node.id)" /></template>
             </VueFlow>
 
-            <div class="relations-map-controls nopan" role="group" aria-label="关系图缩放与布局控制">
-              <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="放大关系图" :aria-controls="canvasId" @click="zoomIn({ duration: duration() })">
+            <div class="relations-map-controls nopan" role="group" :aria-label="t('mapControls')">
+              <button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('zoomIn')" :aria-controls="canvasId" @click="zoomIn({ duration: duration() })">
                 <ArchiveIcon name="plus" />
               </button>
-              <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="缩小关系图" :aria-controls="canvasId" @click="zoomOut({ duration: duration() })">
+              <button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('zoomOut')" :aria-controls="canvasId" @click="zoomOut({ duration: duration() })">
                 <ArchiveIcon name="minus" />
               </button>
               <button class="btn btn-ghost btn-sm" type="button" @click="fit">
-                <ArchiveIcon name="expand" />{{ circlesEnabled && !activeGroup ? '查看全图' : '适合阅读' }}
+                <ArchiveIcon name="expand" />{{ circlesEnabled && !activeGroup ? t('fitMap') : t('fitReading') }}
               </button>
               <button class="btn btn-ghost btn-sm" type="button" @click="resetView">
-                {{ circlesEnabled ? '返回总览' : '回到主角' }}
+                {{ circlesEnabled ? t('backOverview') : t('backCenter') }}
               </button>
-              <button v-if="hasManualPositions" class="btn btn-ghost btn-sm" type="button" @click="restoreLayout">恢复排布</button>
+              <button v-if="hasManualPositions" class="btn btn-ghost btn-sm" type="button" @click="restoreLayout">{{ t('resetLayout') }}</button>
             </div>
           </div>
 
           <p :id="helpId" class="relations-map-help">
-            {{ circlesEnabled && !activeGroup ? '单击区域进入 · 空白处拖动 · 滚轮缩放' : '点击人物查看相关连线 · 点击连线查看各条关系 · 拖动人物调整位置' }}
+            {{ circlesEnabled && !activeGroup ? t('regionHelp') : t('characterHelp') }}
           </p>
-          <p v-if="circlesEnabled && !circlePeople.length" class="relations-map-empty" role="status">当前没有符合筛选的人物，请取消“只看原作人物”。</p>
+          <p v-if="circlesEnabled && !circlePeople.length" class="relations-map-empty" role="status">{{ t('noMatchingPeople') }}</p>
           <p v-else-if="!circlesEnabled && !visibleRelations.length" class="relations-map-empty" role="status">
-            {{ pendingOnly ? '当前范围内没有原作人物的关系，可切换作品全貌。' : '当前人物在此范围内暂无公开关系。' }}
+            {{ pendingOnly ? t('noCanonRelations') : t('noPublicRelations') }}
           </p>
-          <p v-else-if="!circlesEnabled && !usesTerritories && !canvasEdges.length" class="relations-map-empty" role="status">当前人物没有符合筛选的关系，请选择其他人物。</p>
+          <p v-else-if="!circlesEnabled && !usesTerritories && !canvasEdges.length" class="relations-map-empty" role="status">{{ t('noFilteredRelations') }}</p>
         </div>
 
-        <aside v-if="showInspector" v-content-motion:fade="selectedRelation?.id || selectedPair?.source || selectedPerson?.id" class="relations-inspector" aria-label="人物与关系说明">
+        <aside v-if="showInspector" v-content-motion:fade="selectedRelation?.id || selectedPair?.source || selectedPerson?.id" class="relations-inspector" :aria-label="t('inspector')">
           <section v-if="selectedRelation" :key="selectedRelation.id" v-content-motion:fade="selectedRelation.id" class="relation-description">
             <div class="relation-description-head">
-              <span class="page-kicker">{{ selectedRelation.spoiler ? '剧透关系' : '原作关系' }}</span>
-              <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="收起说明栏" @click="setInspectorCollapsed(true)">
+              <span class="page-kicker">{{ selectedRelation.spoiler ? t('spoilerRelation') : t('canonRelation') }}</span>
+              <button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('collapseInfo')" @click="setInspectorCollapsed(true)">
                 <ArchiveIcon name="minus" />
               </button>
             </div>
-            <h3>{{ name(selectedRelation.source) }} {{ selectedRelation.directed ? '→' : '与' }} {{ name(selectedRelation.target) }}</h3>
+            <h3>{{ selectedRelation.directed ? name(selectedRelation.source) + ' → ' + name(selectedRelation.target) : t('pair', { source: name(selectedRelation.source), target: name(selectedRelation.target) }) }}</h3>
             <strong>{{ selectedRelation.label }}</strong>
             <p>{{ selectedRelation.description }}</p>
             <div class="relation-person-actions">
-              <button class="btn btn-ghost btn-sm" type="button" @click="locate(selectedRelation.source)">定位{{ name(selectedRelation.source) }}</button>
-              <button class="btn btn-ghost btn-sm" type="button" @click="locate(selectedRelation.target)">定位{{ name(selectedRelation.target) }}</button>
+              <button class="btn btn-ghost btn-sm" type="button" @click="locate(selectedRelation.source)">{{ t('locatePerson', { name: name(selectedRelation.source) }) }}</button>
+              <button class="btn btn-ghost btn-sm" type="button" @click="locate(selectedRelation.target)">{{ t('locatePerson', { name: name(selectedRelation.target) }) }}</button>
             </div>
             <span class="relation-stage">{{ selectedRelation.stage }}</span>
             <a class="relation-evidence" :href="selectedRelation.evidence.url" target="_blank" rel="noopener noreferrer">{{ selectedRelation.evidence.title }} ↗</a>
@@ -377,50 +378,50 @@ function keyboardPan(event: KeyboardEvent) {
 
           <section v-else-if="selectedPair" :key="selectedPair.source + selectedPair.target" v-content-motion:fade="selectedPair.source + selectedPair.target" class="relation-description">
             <div class="relation-description-head">
-              <span class="page-kicker">人物关系</span>
-              <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="收起说明栏" @click="setInspectorCollapsed(true)">
+              <span class="page-kicker">{{ t('relations') }}</span>
+              <button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('collapseInfo')" @click="setInspectorCollapsed(true)">
                 <ArchiveIcon name="minus" />
               </button>
             </div>
-            <h3>{{ name(selectedPair.source) }} 与 {{ name(selectedPair.target) }}</h3>
-            <p>{{ pairIncludesGroup ? '这里' : '两人' }}有 {{ inspectorRelations.length }} 条关系，选择下方条目查看详情。</p>
+            <h3>{{ t('pair', { source: name(selectedPair.source), target: name(selectedPair.target) }) }}</h3>
+            <p>{{ t(pairIncludesGroup ? 'groupDetails' : 'pairDetails', { count: inspectorRelations.length }) }}</p>
           </section>
 
           <section v-else-if="selectedPerson" :key="selectedPerson.id" v-content-motion:fade="selectedPerson.id" class="relation-description">
             <div class="relation-description-head">
-              <span class="page-kicker">{{ selectedProfile ? '已收录图鉴' : '原作背景人物' }}</span>
-              <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="收起说明栏" @click="setInspectorCollapsed(true)">
+              <span class="page-kicker">{{ selectedProfile ? t('hasProfile') : t('backgroundCharacter') }}</span>
+              <button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('collapseInfo')" @click="setInspectorCollapsed(true)">
                 <ArchiveIcon name="minus" />
               </button>
             </div>
             <h3>{{ selectedPerson.name }}</h3>
             <span v-if="selectedPerson.role" class="relation-person-role">{{ selectedPerson.role }}</span>
             <p v-if="!selectedProfile" class="relation-person-summary">
-              {{ selectedPerson.summary || `${graph.work}原作登场人物，承托女主角们的剧情渊源与羁绊关系。` }}
+              {{ selectedPerson.summary || t('unknownBio', { work: graph.work }) }}
             </p>
-            <p v-else>查看与{{ selectedPerson.name }}相关的原作羁绊关系，或进入人物档案。</p>
+            <p v-else>{{ t('characterHint', { name: selectedPerson.name }) }}</p>
             <div class="relation-person-actions">
-              <button class="btn btn-ghost btn-sm" type="button" @click="explorePerson(selectedPerson.id)">以此人为中心</button>
-              <button v-if="selectedProfile" class="btn btn-primary btn-sm" type="button" @click="emit('openProfile', selectedProfile.id)">进入档案</button>
+              <button class="btn btn-ghost btn-sm" type="button" @click="explorePerson(selectedPerson.id)">{{ t('centerPerson') }}</button>
+              <button v-if="selectedProfile" class="btn btn-primary btn-sm" type="button" @click="emit('openProfile', selectedProfile.id)">{{ t('openProfile') }}</button>
             </div>
             <a v-if="selectedConnections[0]" class="relation-evidence" :href="selectedConnections[0].evidence.url" target="_blank" rel="noopener noreferrer">{{ selectedConnections[0].evidence.title }} ↗</a>
           </section>
 
           <section v-else class="relation-description relation-description--idle">
             <div class="relation-description-head">
-              <span class="page-kicker">全貌探索</span>
-              <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="收起说明栏" @click="setInspectorCollapsed(true)">
+              <span class="page-kicker">{{ t('explore') }}</span>
+              <button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('collapseInfo')" @click="setInspectorCollapsed(true)">
                 <ArchiveIcon name="minus" />
               </button>
             </div>
-            <h3>点击人物或连线</h3>
-            <p>在画布中点击任意人物卡片或连线，在此查看详细人设背景、剧情阶段与官方证据。</p>
+            <h3>{{ t('selectNode') }}</h3>
+            <p>{{ t('selectNodeHint') }}</p>
           </section>
 
-          <section class="relation-list" aria-label="可见关系列表">
-            <div class="relation-list-heading"><h3>{{ selectedPair ? pairIncludesGroup ? '相关关系' : '两人的关系' : selectedPerson && !selectedRelation ? selectedPerson.name + '的关系' : circlesEnabled ? '本区关系' : '关系一览' }}</h3><span>{{ inspectorRelations.length }}</span></div>
-            <button v-if="!circlesEnabled && (selectedPair || selectedPerson || selectedRelation)" class="btn btn-ghost btn-sm" type="button" @click="clearSelection">查看全部可见关系</button>
-            <p v-if="!inspectorRelations.length">{{ circlesEnabled ? '当前人物在本区暂无已收录的直接关系。' : '当前范围暂无关系。' }}</p>
+          <section class="relation-list" :aria-label="t('visibleRelationships')">
+            <div class="relation-list-heading"><h3>{{ selectedPair ? pairIncludesGroup ? t('related') : t('pairRelationships') : selectedPerson && !selectedRelation ? t('personRelations', { name: selectedPerson.name }) : circlesEnabled ? t('localRelationships') : t('allRelationships') }}</h3><span>{{ inspectorRelations.length }}</span></div>
+            <button v-if="!circlesEnabled && (selectedPair || selectedPerson || selectedRelation)" class="btn btn-ghost btn-sm" type="button" @click="clearSelection">{{ t('showAll') }}</button>
+            <p v-if="!inspectorRelations.length">{{ circlesEnabled ? t('noLocalRelationships') : t('noRelationships') }}</p>
             <button
               v-for="relation in inspectorRelations"
               :key="relation.id"
@@ -431,12 +432,12 @@ function keyboardPan(event: KeyboardEvent) {
               @mouseenter="setHoveredRelation(relation.id)"
               @mouseleave="setHoveredRelation('')"
             >
-              <span>{{ name(relation.source) }} {{ relation.directed ? '→' : '与' }} {{ name(relation.target) }}</span>
+              <span>{{ relation.directed ? name(relation.source) + ' → ' + name(relation.target) : t('pair', { source: name(relation.source), target: name(relation.target) }) }}</span>
               <strong>{{ relation.label }}</strong>
               <small>{{ relation.stage }}</small>
             </button>
-            <template v-if="circlesEnabled && !selectedPair && inspectorOutside.length"><h3 class="relations-outside-title">跨{{ dimensionLabel }}联系</h3>
-              <button v-for="connection in inspectorOutside" :key="connection.relation.id" class="relation-list-item" type="button" @click="locate(connection.person.id)"><span>{{ connection.group }} · {{ connection.person.name }}<ArchiveIcon name="search" /></span><strong>{{ connection.relation.label }}</strong></button>
+            <template v-if="circlesEnabled && !selectedPair && inspectorOutside.length"><h3 class="relations-outside-title">{{ t('external', { dimension: dimensionLabel }) }}</h3>
+              <button v-for="connection in inspectorOutside" :key="connection.relation.id" class="relation-list-item" type="button" @click="locate(connection.person.id)"><span>{{ groupDisplay(connection.group) }} · {{ connection.person.name }}<ArchiveIcon name="search" /></span><strong>{{ connection.relation.label }}</strong></button>
             </template>
           </section>
         </aside>

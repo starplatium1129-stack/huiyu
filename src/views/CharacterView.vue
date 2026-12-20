@@ -1,60 +1,60 @@
 <template>
   <article ref="archiveRoot" class="page character-page library-page character-editorial" tabindex="-1" :aria-busy="loading" :style="[characterAtmosphereStyle, { '--character-ornament': portraitPalette.accent }]">
-    <header class="library-header" data-route-arrive><div><h1 data-screentone-furniture>角色档案</h1></div><div class="archive-header-actions"><button v-if="!showShelf" type="button" class="btn btn-ghost" @click="showBookshelf"><ArchiveIcon name="gallery" />返回作品书架</button><CharacterContextNav v-if="current" :character-id="current.id" active="profile" :scene-path="isPopular ? '/popular-scenes' : '/scene-explorer'" /><RouterLink v-else to="/popular-scenes" class="btn btn-ghost"><ArchiveIcon name="image" />浏览角色场景</RouterLink></div></header>
+    <header class="library-header" data-route-arrive><div><h1 data-screentone-furniture>{{ t('profiles') }}</h1></div><div class="archive-header-actions"><button v-if="!showShelf" type="button" class="btn btn-ghost" @click="showBookshelf"><ArchiveIcon name="gallery" />{{ t('backToBookshelf') }}</button><CharacterContextNav v-if="current" :character-id="current.id" active="profile" :scene-path="isPopular ? '/popular-scenes' : '/scene-explorer'" /><RouterLink v-else to="/popular-scenes" class="btn btn-ghost"><ArchiveIcon name="image" />{{ t('browseCharacterScenes') }}</RouterLink></div></header>
 
     <ArchiveStatePanel
       v-if="loading"
       kind="loading"
-      title="加载中…"
+      :title="t('loading')"
     />
     <ArchiveStatePanel
       v-else-if="loadError"
       kind="error"
-      title="角色档案加载失败"
-      message="请检查服务或重试。"
+      :title="t('loadFailed')"
+      :message="t('loadFailedHint')"
     >
-      <button class="btn btn-primary" type="button" @click="retryProfiles">重新加载</button>
+      <button class="btn btn-primary" type="button" @click="retryProfiles">{{ t('reload') }}</button>
     </ArchiveStatePanel>
     <ArchiveStatePanel
       v-else-if="!characters.length"
       kind="empty"
-      title="暂无角色"
+      :title="t('noCharacters')"
     />
     <template v-else>
         <CharacterBookshelf v-if="showShelf || shelfVisited" v-show="showShelf" v-content-motion:up="showShelf" ref="bookshelf" :items="directoryItems" :selected-id="lastViewedId" :initial-state="initialShelf" @vue:mounted="shelfVisited = true" @select="selectCharacter" />
       <div v-if="!showShelf" class="library-layout" v-content-motion:up="!showShelf">
         <BrowsingCharacterDirectory v-model:search="directorySearch" :items="directoryItems" :selected-id="current?.id || ''" @select="selectCharacter" />
         <div ref="profileAnchor" tabindex="-1" class="library-detail" data-route-arrive>
-          <div class="archive-view-switch studio-segments" role="group" aria-label="角色档案内容"><AnimatedSelection />
-            <button type="button" :aria-pressed="archiveSection === 'profile'" @click="archiveSection = 'profile'">人物档案</button>
-            <button type="button" :aria-pressed="archiveSection === 'relations'" @pointerenter="prewarmRelations" @focus="prewarmRelations" @click="archiveSection = 'relations'">人物关系</button>
+          <div class="archive-view-switch studio-segments" role="group" :aria-label="t('profileSections')"><AnimatedSelection />
+            <button type="button" :aria-pressed="archiveSection === 'profile'" @click="archiveSection = 'profile'">{{ t('profileTab') }}</button>
+            <button type="button" :aria-pressed="archiveSection === 'relations'" @pointerenter="prewarmRelations" @focus="prewarmRelations" @click="archiveSection = 'relations'">{{ t('relationsTab') }}</button>
           </div>
-          <AsyncPanel v-if="archiveSection === 'relations' && current" :key="sceneStore.version" :loader="loadRelationsPanel" label="人物关系图" v-slot="{ component }">
+          <AsyncPanel v-if="archiveSection === 'relations' && current" :key="sceneStore.version" :loader="loadRelationsPanel" :label="t('relationMap')" v-slot="{ component }">
             <component :is="component" :profiles="relationProfiles" :character-id="current.id" @open-profile="openRelatedProfile" />
           </AsyncPanel>
           <div v-else v-content-motion:up="current?.id">
-      <section v-if="current" :aria-label="current.name + '的角色档案'" class="character-hero">
+      <section v-if="current" :aria-label="t('namedProfile', { name: current.name })" class="character-hero">
         <CharacterParticleStage :character-id="current.id" :name="current.name" :initial-original="preferOriginal">
           <div class="portrait" :class="{ natsume: current.id === 'natsume' }" :data-portrait-state="paintedPortrait?.state || portraitView.state" :aria-busy="portraitPending">
             <img v-for="frame in portraitFrames" :key="frame.token" :crossorigin="frame.crossorigin" class="portrait-image"
               :src="frame.src" :data-attempt-token="frame.token" :class="{ 'is-loaded': frame.token === paintedPortrait?.token, 'is-candidate': frame.token !== paintedPortrait?.token, 'is-continuous': frame.continued }"
-              :alt="frame.token === paintedPortrait?.token ? (portraitPending || portraitError ? current.name + '的原画（上次已读取）' : current.portrait?.alt || current.name) : ''" :aria-hidden="frame.token !== paintedPortrait?.token ? 'true' : undefined"
+              :alt="frame.token === paintedPortrait?.token ? (portraitPending || portraitError ? t('lastPortraitAlt', { name: current.name }) : current.portrait?.alt || current.name) : ''" :aria-hidden="frame.token !== paintedPortrait?.token ? 'true' : undefined"
               loading="eager" decoding="async" @load="measurePortrait"
               @error="onPortraitError" />
-            <span v-if="!paintedPortrait && portraitPending" class="portrait-loading" role="status"><ArchiveIcon name="image" />立绘加载中…</span>
+            <span v-if="!paintedPortrait && portraitPending" class="portrait-loading" role="status"><ArchiveIcon name="image" />{{ t('portraitLoading') }}</span>
             <div v-if="!paintedPortrait && portraitView.state === 'missing'" class="portrait-missing" role="status">
               <ArchiveIcon name="image" class="portrait-missing-icon" />
-              <strong class="portrait-missing-title">{{ portraitView.reason === 'empty' ? '立绘未登记' : '立绘缺失' }}</strong>
+              <strong class="portrait-missing-title">{{ portraitView.reason === 'empty' ? t('portraitUnregistered') : t('portraitMissing') }}</strong>
               <span class="portrait-missing-text">{{ portraitMissingText }}</span>
             </div>
             <div v-if="portraitFeedback || portraitError" class="portrait-feedback">
               <p v-if="portraitFeedback" role="status">{{ portraitFeedback }}</p>
-              <button v-if="portraitError" class="btn btn-ghost btn-sm" type="button" @click="retryPortrait"><ArchiveIcon name="refresh" />重试</button>
+              <button v-if="portraitError" class="btn btn-ghost btn-sm" type="button" @click="retryPortrait"><ArchiveIcon name="refresh" />{{ t('retry') }}</button>
             </div>
           </div>
           <template #plate-meta>
-            <RouterLink v-if="isLocalStudioHost()" class="btn btn-ghost btn-sm" :to="{ path: '/scene-manager', query: { tab: 'portraits', character: current.id } }"><ArchiveIcon name="image" />更换立绘</RouterLink>
-            <span class="portrait-badge"><ArchiveIcon name="image" /> {{ paintedPortrait && (portraitPending || portraitError) ? '上次已读取原画' : characterArtEntry(current.id) ? '自定义立绘' : isPopularPortraitPending(current.id) ? '立绘待补' : isPopular ? '角色场景样张' : '角色立绘' }}</span>
+            <RouterLink v-if="isLocalStudioHost()" class="btn btn-ghost btn-sm" :to="{ path: '/scene-manager', query: { tab: 'portraits', character: current.id } }"><ArchiveIcon name="image" />{{ t('changePortrait') }}</RouterLink>
+            <span class="portrait-badge"><ArchiveIcon name="image" /> {{ paintedPortrait && (portraitPending || portraitError) ? t('lastPortrait') : characterArtEntry(current.id) ? t('customPortrait') : isPopularPortraitPending(current.id) ? t('pendingPortrait') : isPopular ? t('sceneSample') : t('portrait') }}</span>
             <StudioTooltip :content="current.source">
               <span class="portrait-source" tabindex="0">{{ franchiseLabel(franchiseKey(current.source)) }}</span>
             </StudioTooltip>
@@ -70,31 +70,31 @@
             <span v-if="current.identity?.faction" class="item">{{ current.identity.faction }}</span>
           </div>
           <div v-if="current.alias?.length" class="character-alias">{{ current.alias.join(' / ') }}</div>
-          <dl v-if="dossierSpecs.length" class="character-specs" aria-label="人物轻设定">
+          <dl v-if="dossierSpecs.length" class="character-specs" :aria-label="t('profileFacts')">
             <div v-for="spec in dossierSpecs" :key="spec.label" class="character-spec-item">
               <dt>{{ spec.label }}</dt>
               <dd>{{ spec.value }}</dd>
             </div>
           </dl>
-          <div class="character-actions" aria-label="角色快捷操作">
+          <div class="character-actions" :aria-label="t('quickActions')">
             <RouterLink class="btn btn-primary" :to="isPopular
               ? `/prompt-builder?popular=${encodeURIComponent(current.id)}`
-              : `/prompt-builder?char=${encodeURIComponent(current.id)}`"><ArchiveIcon name="spark" />开始绘制</RouterLink>
-            <RouterLink v-if="!isPopular" class="btn btn-ghost" :to="`/chat?character=${encodeURIComponent(current.id)}`">角色房间</RouterLink>
+              : `/prompt-builder?char=${encodeURIComponent(current.id)}`"><ArchiveIcon name="spark" />{{ t('startDrawing') }}</RouterLink>
+            <RouterLink v-if="!isPopular" class="btn btn-ghost" :to="`/chat?character=${encodeURIComponent(current.id)}`">{{ t('characterRoom') }}</RouterLink>
             <RouterLink class="btn btn-ghost" :to="isPopular
               ? `/popular-scenes?character=${encodeURIComponent(current.id)}`
-              : `/scene-explorer?character=${encodeURIComponent(current.id)}`">{{ isPopular ? '相关场景' : '核心场景' }}</RouterLink>
-            <RouterLink v-if="portraitSources.main && !isPopularPortraitPending(current.id)" class="btn btn-quiet btn-sm" :to="{ path: '/studio-projects', query: { character: current.id } }"><ArchiveIcon name="folder" />创作项目</RouterLink>
-            <StudioTooltip v-if="animeResourceUrl" content="在 Anime Garden 搜索该作品">
+              : `/scene-explorer?character=${encodeURIComponent(current.id)}`">{{ isPopular ? t('relatedScenes') : t('coreScenes') }}</RouterLink>
+            <RouterLink v-if="portraitSources.main && !isPopularPortraitPending(current.id)" class="btn btn-quiet btn-sm" :to="{ path: '/studio-projects', query: { character: current.id } }"><ArchiveIcon name="folder" />{{ t('projects') }}</RouterLink>
+            <StudioTooltip v-if="animeResourceUrl" :content="t('searchAnimeGarden')">
               <a class="btn btn-quiet btn-sm" :href="animeResourceUrl" target="_blank" rel="noopener noreferrer"
-                :aria-label="`在 Anime Garden 搜索${animeResourceWork}的动画资源，新窗口打开`"><ArchiveIcon name="search" /><span class="anime-resource-title">{{ animeResourceWork }}</span></a>
+                :aria-label="t('searchAnimeGardenAria', { work: animeResourceWork })"><ArchiveIcon name="search" /><span class="anime-resource-title">{{ animeResourceWork }}</span></a>
             </StudioTooltip>
           </div>
           <figure v-if="characterConfig?.officialQuote || characterConfig?.officialQuoteCn || current.voice" class="voice-block">
             <div class="voice-block-inner">
               <figcaption class="voice-label">
                 <ArchiveIcon name="chat" />
-                <span>{{ characterConfig?.officialQuote ? '名台词' : '语气示例' }}</span>
+                <span>{{ characterConfig?.officialQuote ? t('signatureQuote') : t('speechExample') }}</span>
               </figcaption>
               <p class="voice-line">{{ characterConfig?.officialQuoteCn || current.voice }}</p>
               <blockquote v-if="characterConfig?.officialQuote" class="voice-jp" lang="ja">{{ characterConfig.officialQuote }}</blockquote>
@@ -104,42 +104,42 @@
           <div v-if="current.tags.length" class="tags-grid">
             <span v-for="t in current.tags" :key="t" class="tag-chip">{{ t }}</span>
           </div>
-          <section v-if="current.bg_story" class="character-story" aria-label="角色故事">
-            <h3 class="lab">角色故事</h3>
+          <section v-if="current.bg_story" class="character-story" :aria-label="t('story')">
+            <h3 class="lab">{{ t('story') }}</h3>
             <p id="character-background" class="profile-story" :class="{ expanded: bgExpanded }">{{ current.bg_story }}</p>
-            <button class="profile-story-toggle" type="button" :aria-expanded="bgExpanded" aria-controls="character-background" @click="bgExpanded = !bgExpanded">{{ bgExpanded ? '收起' : '展开' }}<StudioToggleIcon :active="bgExpanded" /></button>
+            <button class="profile-story-toggle" type="button" :aria-expanded="bgExpanded" aria-controls="character-background" @click="bgExpanded = !bgExpanded">{{ bgExpanded ? t('collapse') : t('expand') }}<StudioToggleIcon :active="bgExpanded" /></button>
           </section>
           <div v-if="current.personality.length || current.likes.length" class="detail-grid">
-            <section v-if="current.personality.length" class="detail-section profile-detail-card"><div class="lab"><ArchiveIcon name="star" />性格特点</div><div class="chips"><span v-for="p in current.personality" :key="p" class="chip trait">{{ p }}</span></div></section>
-            <section v-if="current.likes.length" class="detail-section profile-detail-card"><div class="lab"><ArchiveIcon name="love" />喜欢的事</div><div class="chips"><span v-for="l in current.likes" :key="l" class="chip">{{ l }}</span></div></section>
+            <section v-if="current.personality.length" class="detail-section profile-detail-card"><div class="lab"><ArchiveIcon name="star" />{{ t('personality') }}</div><div class="chips"><span v-for="p in current.personality" :key="p" class="chip trait">{{ p }}</span></div></section>
+            <section v-if="current.likes.length" class="detail-section profile-detail-card"><div class="lab"><ArchiveIcon name="love" />{{ t('likes') }}</div><div class="chips"><span v-for="l in current.likes" :key="l" class="chip">{{ l }}</span></div></section>
           </div>
         </div>
 
       <details v-if="current?.lora" :key="current.id" class="character-production">
-        <StudioDisclosureSummary><span><ArchiveIcon name="image" />模型信息</span><span class="production-hint">LoRA 与触发词</span></StudioDisclosureSummary>
+        <StudioDisclosureSummary><span><ArchiveIcon name="image" />{{ t('modelInfo') }}</span><span class="production-hint">{{ t('loraAndTriggers') }}</span></StudioDisclosureSummary>
         <div class="production-content" data-disclosure-content>
           <section v-if="current.lora" class="detail-section">
-            <h3 class="lab">绑定 LoRA</h3>
-            <div v-if="current.lora.name" class="char-lora">档案登记：<code>{{ current.lora.name }}</code></div>
-            <div v-if="current.lora.trigger_words?.length" class="char-lora">触发词：<code>{{ current.lora.trigger_words.join(', ') }}</code></div>
-            <RouterLink v-else to="/prompt-builder" class="char-lora link">绘图工作台<ArchiveIcon name="chevron-down" /></RouterLink>
+            <h3 class="lab">{{ t('linkedLora') }}</h3>
+            <div v-if="current.lora.name" class="char-lora">{{ t('registered') }}<code>{{ current.lora.name }}</code></div>
+            <div v-if="current.lora.trigger_words?.length" class="char-lora">{{ t('triggers') }}<code>{{ current.lora.trigger_words.join(', ') }}</code></div>
+            <RouterLink v-else to="/prompt-builder" class="char-lora link">{{ t('drawingStudio') }}<ArchiveIcon name="chevron-down" /></RouterLink>
           </section>
         </div>
       </details>
 
       <section v-if="current" :key="current.id" ref="recommendationRoot" class="recommend-section" :tabindex="recommendationsRequested ? -1 : 0"
-        :aria-busy="recommendationsLoading" aria-label="人设核心场景" data-reveal data-reveal-delay="2" @focusin="requestRecommendations">
+        :aria-busy="recommendationsLoading" :aria-label="t('characterDefiningScenes')" data-reveal data-reveal-delay="2" @focusin="requestRecommendations">
         <div class="recommend-head">
           <div>
-            <h2 class="recommend-title" data-screentone-furniture>人设核心场景</h2>
+            <h2 class="recommend-title" data-screentone-furniture>{{ t('characterDefiningScenes') }}</h2>
           </div>
-          <a v-if="officialProfileUrl" class="official-link" :href="officialProfileUrl" target="_blank" rel="noreferrer">官方依据 ↗</a>
+          <a v-if="officialProfileUrl" class="official-link" :href="officialProfileUrl" target="_blank" rel="noreferrer">{{ t('officialSource') }}</a>
         </div>
-        <ArchiveStatePanel v-if="recommendationsLoading" kind="loading" title="读取中…" compact />
-        <ArchiveStatePanel v-else-if="recommendationsError" kind="error" title="读取失败" message="请重试。" compact>
-          <button class="btn btn-ghost btn-sm" type="button" @click="retryRecommendations">重试</button>
+        <ArchiveStatePanel v-if="recommendationsLoading" kind="loading" :title="t('reading')" compact />
+        <ArchiveStatePanel v-else-if="recommendationsError" kind="error" :title="t('readFailed')" :message="t('retryHint')" compact>
+          <button class="btn btn-ghost btn-sm" type="button" @click="retryRecommendations">{{ t('retry') }}</button>
         </ArchiveStatePanel>
-        <ArchiveStatePanel v-else-if="recommendationsRequested && !recommendations.length" kind="empty" title="暂无场景" compact />
+        <ArchiveStatePanel v-else-if="recommendationsRequested && !recommendations.length" kind="empty" :title="t('noScenes')" compact />
         <div v-else-if="recommendationsRequested" class="recommend-grid">
           <article v-for="s in recommendations" :key="s.id" class="recommend-card card-info" :data-sensitive="isRecommendSensitive(s) || undefined">
             <div class="cg-cover">
@@ -155,8 +155,8 @@
               <div v-if="recommendationReason(s.id)" class="cg-reason">{{ recommendationReason(s.id) }}</div>
               <p class="cg-story">{{ s.story }}</p>
               <footer class="cg-actions">
-                <button v-if="s.story" class="btn btn-quiet btn-sm" type="button" :aria-label="`阅读「${s.title}」完整故事`" @click="openRecommendationStory(s, $event)">阅读故事</button>
-                <RouterLink class="btn btn-ghost btn-sm" :to="recommendationDrawUrl(s)">绘制这一幕</RouterLink>
+                <button v-if="s.story" class="btn btn-quiet btn-sm" type="button" :aria-label="t('fullStory', { title: s.title })" @click="openRecommendationStory(s, $event)">{{ t('readStory') }}</button>
+                <RouterLink class="btn btn-ghost btn-sm" :to="recommendationDrawUrl(s)">{{ t('drawScene') }}</RouterLink>
               </footer>
             </div>
           </article>
@@ -173,11 +173,11 @@
         @cancel.prevent.stop="recommendationStoryDialog.close()" @keydown.esc.stop @click="closeRecommendationBackdrop">
         <header class="recommendation-story-head">
           <div><h2 id="recommendation-story-title">{{ activeStory?.title }}</h2></div>
-          <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="关闭故事" autofocus @click="recommendationStoryDialog.close()"><ArchiveIcon name="close" /></button>
+          <button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('closeStory')" autofocus @click="recommendationStoryDialog.close()"><ArchiveIcon name="close" /></button>
         </header>
         <p ref="recommendationStoryBody" class="recommendation-story-body" tabindex="0">{{ activeStory?.story }}</p>
         <footer class="recommendation-story-actions">
-          <RouterLink v-if="activeStory" class="btn btn-primary" :to="recommendationDrawUrl(activeStory)"><ArchiveIcon name="spark" />绘制这一幕</RouterLink>
+          <RouterLink v-if="activeStory" class="btn btn-primary" :to="recommendationDrawUrl(activeStory)"><ArchiveIcon name="spark" />{{ t('drawScene') }}</RouterLink>
         </footer>
       </dialog>
     </Teleport>
@@ -192,6 +192,7 @@ let archiveBrowse: { search: string; shelf?: CharacterBookshelfState } = { searc
 </script>
 
 <script setup lang="ts">
+import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { popularPortraitFullSrc } from '@/utils/popularPortraitSource'
@@ -279,13 +280,13 @@ const dossierSpecs = computed(() => {
   const cfg = characterConfig.value
   const identity = current.value?.identity
   const rows: Array<{ label: string; value: string }> = []
-  if (cfg?.birthday) rows.push({ label: '生日', value: cfg.birthday })
-  if (cfg?.height) rows.push({ label: '身高', value: cfg.height })
-  if (cfg?.bloodType) rows.push({ label: '血型', value: cfg.bloodType })
-  if (cfg?.threeSizes) rows.push({ label: '三围', value: cfg.threeSizes })
-  if (identity?.school) rows.push({ label: '学校', value: identity.school })
-  if (identity?.region) rows.push({ label: '地域', value: identity.region })
-  if (identity?.race) rows.push({ label: '种族', value: identity.race })
+  if (cfg?.birthday) rows.push({ label: t('birthday'), value: cfg.birthday })
+  if (cfg?.height) rows.push({ label: t('height'), value: cfg.height })
+  if (cfg?.bloodType) rows.push({ label: t('bloodType'), value: cfg.bloodType })
+  if (cfg?.threeSizes) rows.push({ label: t('measurements'), value: cfg.threeSizes })
+  if (identity?.school) rows.push({ label: t('school'), value: identity.school })
+  if (identity?.region) rows.push({ label: t('region'), value: identity.region })
+  if (identity?.race) rows.push({ label: t('species'), value: identity.race })
   return rows
 })
 function selectCharacter(id: string) {
@@ -341,16 +342,16 @@ function retryPortrait(event: MouseEvent) {
   reloadPortrait()
 }
 const portraitMissingText = computed(() => ({
-  empty: '该角色档案暂未登记立绘图源。',
-  broken: '原图与缩略图均无法读取，本机暂无可显示的立绘。',
-  nothumb: '原图无法读取，该角色也没有已登记的缩略图。',
+  empty: t('noPortraitSource'),
+  broken: t('portraitFilesFailed'),
+  nothumb: t('portraitNoThumbnail'),
 })[portraitView.value.reason])
 const portraitFeedback = computed(() => {
   if (!paintedPortrait.value) return ''
-  if (portraitPending.value) return '正在读取新原画，当前画面保留。'
-  if (portraitError.value) return '新原画暂时无法读取，已保留上次画面。'
+  if (portraitPending.value) return t('holdingPortrait')
+  if (portraitError.value) return t('retainedPortrait')
   return paintedPortrait.value.state === 'fallback' && current.value && !isPopularPortraitPending(current.value.id)
-    ? '高清立绘包尚未下载，当前显示缩略图预览（可在控制室「资源与素材」一键补齐）' : ''
+    ? t('thumbnailHint') : ''
 })
 
 const hasIdentity = computed(() => {

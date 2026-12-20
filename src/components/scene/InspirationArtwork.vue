@@ -1,15 +1,16 @@
 <template>
   <figure class="inspiration-artwork" :class="{ ready: loaded, 'inspiration-artwork-full': full }" :aria-busy="Boolean(src && !loaded && !failed)">
-    <img v-if="src && !failed" v-bind="image" :alt="artwork?.alt || scene?.title + '，完整场景构图'" decoding="async" draggable="false" />
+    <img v-if="src && !failed" v-bind="image" :alt="artwork?.alt || t('fullComposition', { title: scene?.title || t('untitled') })" decoding="async" draggable="false" />
     <SensitivePreviewVeil v-if="loaded && !artwork && scene?.rating === 'R18'" :src="src" :crossorigin="image.crossorigin" />
     <div class="inspiration-artwork-fallback" :aria-hidden="loaded" :role="!loaded && failed ? 'status' : undefined">
       <ArchiveIcon :name="icon" />
-      <span>{{ failed ? '预览未能加载' : !scene && !artwork ? '场景预览待收录' : !src ? '图片服务未连接' : '加载画面…' }}</span>
+      <span>{{ failed ? t('previewFailed') : !scene && !artwork ? t('previewPending') : !src ? t('imagesOffline') : t('loadingArt') }}</span>
     </div>
   </figure>
 </template>
 
 <script setup lang="ts">
+import { sceneExplorerText as t } from '@/i18n/sceneExplorer'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import SensitivePreviewVeil from '@/components/visual/SensitivePreviewVeil.vue'
 import { useRuntimeImage } from '@/composables/useRuntimeImage'

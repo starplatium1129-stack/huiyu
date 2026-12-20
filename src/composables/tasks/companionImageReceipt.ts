@@ -1,4 +1,5 @@
-import { computed, onScopeDispose, ref, watch } from 'vue'
+import { taskReceiptText as t, sourceTaskReceiptText, type TaskReceiptMessageKey } from '@/i18n/taskReceipt'
+import { computed, onScopeDispose, ref, toValue, watch } from 'vue'
 import { cancelRuntimeTaskKey, getRuntimeTaskByKey, type TaskSummary } from '@/api/runtimeTasks'
 import { assertRuntimeTaskSession, desktopRuntimeIdentity, hasRuntimeTaskSession, onDesktopRuntime, runtimeTaskDraftSlot } from '@/platform/desktop/runtime'
 import { readImageRequestDraft, type ImageRequestDraft } from '@/storage/imageRequestDraft'
@@ -6,6 +7,10 @@ import { assertRequestOwner, clearRequestDraft } from '@/storage/requestDraft'
 import { companionImageReceipt, runtimeTasks } from '@/stores/runtimeTaskState'
 import { COMPANION_IMAGE_REQUEST_KEY } from '@/utils/storageKeys'
 
+class ReceiptError extends Error {
+  readonly key: TaskReceiptMessageKey
+  constructor(key: TaskReceiptMessageKey) { super(sourceTaskReceiptText(key)); this.key = key }
+}
 export const companionImageBusy = ref(false)
 const kindFor = (draft: ImageRequestDraft): 'anima' | 'creative' => draft.submission.family === 'krea2' ? 'creative' : 'anima'
 
@@ -32,7 +37,7 @@ export function syncCompanionImageReceipt() {
 export function checkCompanionImageTask(draft: ImageRequestDraft, task: TaskSummary) {
   assertRuntimeTaskSession(task)
   if (task.requestKey !== draft.key || task.kind !== kindFor(draft) || draft.resultId && draft.resultId !== task.taskId)
-    throw new Error('图片回执与原任务不符，请回到原连接核对。')
+    throw new ReceiptError('mismatch')
 }
 
 export const companionImageStopped = (task: TaskSummary) => task.upstreamSettled && task.recoveryState === 'normal'
@@ -41,13 +46,13 @@ type Receipt = NonNullable<typeof companionImageReceipt.value>
 function requireCurrent(receipt: Receipt) {
   const owned = current()
   if (!owned || owned.identity !== receipt.identity || owned.key !== receipt.key || owned.kind !== receipt.kind)
-    throw new Error('原图片请求或工作区已变化，请重新核对。')
+    throw new ReceiptError('changed')
   return owned
 }
 
 /** Only a durable cancellation fence or a confirmed terminal failure can release the draft.
  * A successful image still belongs to the chat writer until its own save is acknowledged. */
-export async function resolveCompanionImageReceipt(receipt: Receipt, action: 'query' | 'cancel' | TaskSummary) {
+async function reconcileReceipt(receipt: Receipt, action: 'query' | 'cancel' | TaskSummary): Promise<TaskReceiptMessageKey> {
   requireCurrent(receipt)
   const task = action === 'cancel' ? await cancelRuntimeTaskKey(receipt.key)
     : action === 'query' ? await getRuntimeTaskByKey(receipt.key) : action
@@ -56,15 +61,20 @@ export async function resolveCompanionImageReceipt(receipt: Receipt, action: 'qu
   if (task ? companionImageStopped(task) : action === 'cancel') {
     await clearRequestDraft(owned.slot, owned.draft)
     syncCompanionImageReceipt()
-    return '原图片请求已结束，可以开始新的绘图。'
+    return 'ended'
   }
-  if (!task) return '暂未查到接收记录。可稍后再查，或取消这次提交；不会重复生成。'
-  if (task.status === 'succeeded' && task.resultState === 'available') return '已找到原图，请回到原角色对话继续取图。'
-  return task.cancelRequestedAt ? '停止尚未确认，已保留原请求。' : '已找到原任务，请回到原角色对话继续查看。'
+  if (!task) return 'notFound'
+  if (task.status === 'succeeded' && task.resultState === 'available') return 'originalImage'
+  return task.cancelRequestedAt ? 'stopUnconfirmed' : 'originalTask'
+}
+
+// Keep the plain-text receipt used by existing callers in its original language.
+export async function resolveCompanionImageReceipt(receipt: Receipt, action: 'query' | 'cancel' | TaskSummary) {
+  return sourceTaskReceiptText(await reconcileReceipt(receipt, action))
 }
 
 export function useCompanionImageReceipt() {
-  const feedback = ref(''), action = ref<'query' | 'cancel' | ''>('')
+  const info = ref<string | (() => string)>(''), feedback = computed(() => toValue(info.value)), action = ref<'query' | 'cancel' | ''>('')
   const known = computed(() => {
     const receipt = companionImageReceipt.value
     return receipt && runtimeTasks.value.find(task => task.requestKey === receipt.key && task.kind === receipt.kind)
@@ -76,15 +86,15 @@ export function useCompanionImageReceipt() {
     const receipt = companionImageReceipt.value
     if (!receipt || action.value) return
     action.value = command === 'cancel' ? 'cancel' : 'query'
-    feedback.value = ''
+    info.value = ''
     try {
-      const message = await resolveCompanionImageReceipt(receipt, command)
-      if (receipt.identity === desktopRuntimeIdentity()) feedback.value = message
+      const key = await reconcileReceipt(receipt, command)
+      if (receipt.identity === desktopRuntimeIdentity()) info.value = () => t(key)
     } catch (error) {
-      if (receipt.identity === desktopRuntimeIdentity()) feedback.value = error instanceof Error ? error.message : '核对尚未完成，请稍后重试。'
+      if (receipt.identity === desktopRuntimeIdentity()) info.value = error instanceof ReceiptError ? () => t(error.key) : error instanceof Error ? error.message : () => t('checkFailed')
     } finally { action.value = '' }
   }
-  watch(() => companionImageReceipt.value?.identity, () => { feedback.value = '' })
+  watch(() => companionImageReceipt.value?.identity, () => { info.value = '' })
   watch(known, task => { if (task && companionImageStopped(task)) void run(task) }, { immediate: true })
   return { receipt: companionImageReceipt, known, feedback, action, run }
 }

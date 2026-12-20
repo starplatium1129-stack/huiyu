@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { browseControlsText as t } from '@/i18n/browseControls'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, useAttrs, watch } from 'vue'
 import { useResizeObserver } from '@vueuse/core'
 import { handleDismissEscape, useModalPortalHost } from '@/composables/useModalPortalHost'
@@ -68,14 +69,11 @@ const props = withDefaults(defineProps<{
   emptyText?: string
 }>(), {
   label: '',
-  placeholder: '请选择',
   disabled: false,
   size: 'md',
   inline: false,
   hint: null,
   searchable: false,
-  searchPlaceholder: '搜索选项…',
-  emptyText: '没有匹配的选项',
 })
 
 const modelValue = defineModel<string | number>({ default: '' })
@@ -327,7 +325,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
           @keydown="onSelectKeydown"
           @keydown.esc="onEscape"
         >
-          <SelectValue class="studio-select-value" :placeholder="placeholder"><slot name="value" :label="selectedLabel" :option="optionByKey.get(currentKey)">{{ selectedLabel || placeholder }}</slot></SelectValue>
+          <SelectValue class="studio-select-value" :placeholder="placeholder ?? t('choose')"><slot name="value" :label="selectedLabel" :option="optionByKey.get(currentKey)">{{ selectedLabel || (placeholder ?? t('choose')) }}</slot></SelectValue>
           <StudioToggleIcon :active="open" class="studio-select-icon" />
         </SelectTrigger>
       </StudioTooltip>
@@ -362,8 +360,8 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
               v-model="searchQuery"
               type="search"
               class="studio-select-search-input"
-              :placeholder="searchPlaceholder"
-              :aria-label="searchPlaceholder"
+              :placeholder="searchPlaceholder ?? t('searchOptions')"
+              :aria-label="searchPlaceholder ?? t('searchOptions')"
               autocomplete="off"
               @input="onSearchInput"
               @keydown="onSearchKeydown"
@@ -372,7 +370,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
               v-if="searchQuery"
               type="button"
               class="studio-select-search-clear"
-              aria-label="清除搜索"
+              :aria-label="t('clearSearch')"
               @click="clearSearch"
             >
               <ArchiveIcon name="close" />
@@ -420,7 +418,7 @@ watch(() => props.disabled, value => { if (value) open.value = false }, { flush:
               </SelectItem>
             </SelectOptionRows>
             <div v-if="!hasVisibleOptions" class="studio-select-empty" role="status">
-              <slot name="empty">{{ emptyText }}</slot>
+              <slot name="empty">{{ emptyText ?? t('noOptions') }}</slot>
             </div>
           </SelectViewport>
         </SelectContent>

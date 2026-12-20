@@ -34,7 +34,7 @@ let initialized = false
 let lastAppearance: string | null | undefined
 let storedUiLocale: UiLocale | undefined
 
-export const appearanceWriter = createSettingWriter(KEY, '外观设置')
+export const appearanceWriter = createSettingWriter(KEY, '外观设置', 'appearance')
 function save(delay = 0) {
   lastAppearance = JSON.stringify({ theme: themeMode.value, style: themeStyle.value, palette: themePalette.value, motion: motionMode.value, reducedGlass: reducedGlass.value, glass: glassMode.value, glassTint: glassTint.value, uiLocale: storedUiLocale })
   appearanceWriter.save(lastAppearance, delay)

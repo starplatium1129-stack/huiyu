@@ -1,4 +1,4 @@
-import { ref, readonly } from 'vue'
+import { ref, readonly, toValue } from 'vue'
 import { playInterfaceTone, type InterfaceTone } from '@/composables/useInterfaceFeedback'
 
 export async function showCopyResult(operation: Promise<boolean>, success = '已复制到剪贴板'): Promise<boolean> {
@@ -7,6 +7,7 @@ export async function showCopyResult(operation: Promise<boolean>, success = '已
   return copied
 }
 
+type ToastMessage = string | (() => string)
 export type ToastType = 'info' | 'success' | 'error' | 'warning'
 
 /** 可选内联动作（如删除后的「撤销」）。点击即关 toast 并执行回调。 */
@@ -105,11 +106,11 @@ function dismiss(id: number) {
 export function useToast() {
   ensureListeners()
 
-  function show(msg: string, type: ToastType = 'info', duration = 2800, action?: ToastAction) {
+  function show(msg: ToastMessage, type: ToastType = 'info', duration = 2800, action?: ToastAction) {
     const id = ++nextId
     const item: ToastItem = {
       id,
-      msg,
+      get msg() { return toValue(msg) },
       type,
       duration,
       remaining: duration,
@@ -127,10 +128,10 @@ export function useToast() {
     playInterfaceTone(tones[type])
   }
 
-  const success = (msg: string, d?: number) => show(msg, 'success', d)
-  const error   = (msg: string, d?: number) => show(msg, 'error',   d ?? 4000)
-  const warning = (msg: string, d?: number) => show(msg, 'warning', d)
-  const info    = (msg: string, d?: number) => show(msg, 'info',    d)
+  const success = (msg: ToastMessage, d?: number) => show(msg, 'success', d)
+  const error   = (msg: ToastMessage, d?: number) => show(msg, 'error',   d ?? 4000)
+  const warning = (msg: ToastMessage, d?: number) => show(msg, 'warning', d)
+  const info    = (msg: ToastMessage, d?: number) => show(msg, 'info',    d)
 
   return {
     toasts: readonly(toasts),

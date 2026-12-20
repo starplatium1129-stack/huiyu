@@ -2,11 +2,12 @@ import { ref } from 'vue'
 
 /** One confirmation dialog per app shell, shared by all views. */
 
+type ConfirmText = string | (() => string)
 interface ConfirmOptions {
-  title: string
-  message?: string
-  confirmLabel?: string
-  cancelLabel?: string
+  title: ConfirmText
+  message?: ConfirmText
+  confirmLabel?: ConfirmText
+  cancelLabel?: ConfirmText
   /** 破坏性操作红样式；调用点迁移时默认 true，明确无害的恢复/重置类传 false */
   danger?: boolean
   signal?: AbortSignal
@@ -19,10 +20,10 @@ interface ConfirmOptions {
 interface ConfirmDialogState {
   requestId: number
   visible: boolean
-  title: string
-  message: string
-  confirmLabel: string
-  cancelLabel: string
+  title: ConfirmText
+  message: ConfirmText
+  confirmLabel?: ConfirmText
+  cancelLabel?: ConfirmText
   danger: boolean
 }
 
@@ -31,8 +32,6 @@ const state = ref<ConfirmDialogState>({
   visible: false,
   title: '',
   message: '',
-  confirmLabel: '确认',
-  cancelLabel: '取消',
   danger: true,
 })
 
@@ -59,8 +58,8 @@ export function confirmAction(options: ConfirmOptions | string): Promise<boolean
     visible: true,
     title: opts.title,
     message: opts.message ?? '',
-    confirmLabel: opts.confirmLabel ?? '确认',
-    cancelLabel: opts.cancelLabel ?? '取消',
+    confirmLabel: opts.confirmLabel,
+    cancelLabel: opts.cancelLabel,
     danger: isDanger,
   }
   return new Promise<boolean>((resolve) => {
