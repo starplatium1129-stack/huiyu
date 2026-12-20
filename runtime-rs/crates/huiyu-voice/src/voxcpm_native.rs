@@ -11,6 +11,7 @@ use crate::{
     error::{ApiError, Result},
     processes::{OwnedProcess, Processes},
 };
+use huiyu_core::mutex::{RecoverMutex, RecoverRwLock};
 use huiyu_core::runtime_ports::VoiceCoexistKind;
 use bytes::Bytes;
 use serde_json::{Value, json};
@@ -207,14 +208,14 @@ impl VoxCpmNative {
     }
 
     pub fn update_paths(&self, settings: &Settings) {
-        *self.paths.write().unwrap() = NativeVoxPaths::from(settings);
+        *self.paths.recover_write() = NativeVoxPaths::from(settings);
     }
 
     pub fn available(&self) -> bool {
         if self.failed_release.load(Ordering::Acquire) || disabled_by_env() {
             return false;
         }
-        let paths = self.paths.read().unwrap().clone();
+        let paths = self.paths.recover_read().clone();
         discover_native_binary(&paths.app_root, &paths.ai_root).is_some()
             && native_model_files_present(&paths.model_dir)
     }
@@ -223,7 +224,7 @@ impl VoxCpmNative {
         if !self.available() {
             return false;
         }
-        let paths = self.paths.read().unwrap().clone();
+        let paths = self.paths.recover_read().clone();
         native_quant_files_present(&paths.model_dir)
     }
 
@@ -260,7 +261,7 @@ impl VoxCpmNative {
     }
 
     fn spawn(&self) -> Result<Worker> {
-        let paths = self.paths.read().unwrap().clone();
+        let paths = self.paths.recover_read().clone();
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
@@ -345,7 +346,7 @@ impl VoxCpmNative {
     }
 
     fn park(self: &Arc<Self>, mut worker: Worker, slot: &mut Option<Worker>, vram_loaded: bool) {
-        worker.lifetime.operation.lock().unwrap().take();
+        worker.lifetime.operation.recover_lock().take();
         worker.ready.store(true, Ordering::Release);
         worker.vram_loaded.store(vram_loaded, Ordering::Release);
         worker.idle = CancellationToken::new();
@@ -408,7 +409,7 @@ impl VoxCpmNative {
         let mut worker = self.take_or_spawn(&mut slot).await?;
         worker.idle.cancel();
         if let Some(comfy_guard) = comfy {
-            *worker.lifetime.operation.lock().unwrap() = Some(InFlight {
+            *worker.lifetime.operation.recover_lock() = Some(InFlight {
                 _voice: permit.serial.clone(),
                 _drawing: drawing,
                 _comfy: comfy_guard,
@@ -513,7 +514,7 @@ impl VoxCpmNative {
             worker.compact_loaded.store(true, Ordering::Release);
         }
         if let Some(comfy_guard) = comfy {
-            *worker.lifetime.operation.lock().unwrap() = Some(InFlight {
+            *worker.lifetime.operation.recover_lock() = Some(InFlight {
                 _voice: permit.serial.clone(),
                 _drawing: drawing,
                 _comfy: comfy_guard,

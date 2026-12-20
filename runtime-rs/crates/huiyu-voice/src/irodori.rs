@@ -8,6 +8,7 @@ use crate::{
     queue::{cancelled, speech_timeout},
 };
 use bytes::Bytes;
+use huiyu_core::mutex::RecoverMutex;
 use huiyu_core::processes::Processes;
 use serde_json::{Value, json};
 use std::{
@@ -136,7 +137,7 @@ impl Irodori {
         let error = if self.termination_unconfirmed.load(Ordering::Acquire) {
             Some("TERMINATION_UNCONFIRMED".to_owned())
         } else {
-            self.last_error.lock().unwrap().clone()
+            self.last_error.recover_lock().clone()
         };
         let phase = if !runner {
             "missing-runtime"
@@ -156,7 +157,7 @@ impl Irodori {
             "protocol":PROTOCOL, "version":VERSION,
         });
         if phase == "ready" {
-            view["device"] = json!(self.device.lock().unwrap().clone());
+            view["device"] = json!(self.device.recover_lock().clone());
         }
         if phase == "failed" {
             view["errorCode"] = json!(error);
@@ -165,7 +166,7 @@ impl Irodori {
     }
 
     fn request_token(&self, expected: Option<&str>) -> Result<CancellationToken> {
-        let revision = self.revision.lock().unwrap();
+        let revision = self.revision.recover_lock();
         if expected.is_some_and(|expected| expected != revision.0) {
             return Err(crate::payload::engine_changed());
         }
@@ -173,7 +174,7 @@ impl Irodori {
     }
 
     pub fn apply_revision(&self, next: &str) {
-        let mut revision = self.revision.lock().unwrap();
+        let mut revision = self.revision.recover_lock();
         if revision.0 != next {
             revision.1.cancel();
             *revision = (next.into(), self.shutdown.child_token());
@@ -181,7 +182,7 @@ impl Irodori {
     }
 
     pub fn invalidate_requests(&self) {
-        let mut revision = self.revision.lock().unwrap();
+        let mut revision = self.revision.recover_lock();
         revision.1.cancel();
         revision.1 = self.shutdown.child_token();
     }
@@ -238,7 +239,7 @@ impl Irodori {
         }
         if state.worker.is_none() {
             self.starting.store(true, Ordering::Release);
-            *self.last_error.lock().unwrap() = None;
+            *self.last_error.recover_lock() = None;
             let assets = self.assets.clone();
             let resolution = cancel.child_token();
             let _guard = resolution.clone().drop_guard();
@@ -271,7 +272,7 @@ impl Irodori {
             self.starting.store(false, Ordering::Release);
             match result {
                 Ok(worker) => {
-                    self.device.lock().unwrap().clone_from(&worker.device);
+                    self.device.recover_lock().clone_from(&worker.device);
                     state.worker = Some(worker);
                     self.resident.store(true, Ordering::Release);
                 }
@@ -280,7 +281,7 @@ impl Irodori {
                         self.termination_unconfirmed.store(true, Ordering::Release);
                     }
                     if !cancel.is_cancelled() && error.code != "VOICE_PREWARM_BUSY" {
-                        *self.last_error.lock().unwrap() = Some(error.code.clone());
+                        *self.last_error.recover_lock() = Some(error.code.clone());
                     }
                     return Err(error);
                 }
@@ -369,10 +370,19 @@ impl Irodori {
         } else {
             if let Err(error) = &result {
                 if !cancel.is_cancelled() {
-                    *self.last_error.lock().unwrap() = Some(error.code.clone());
+                    *self.last_error.recover_lock() = Some(error.code.clone());
                 }
             }
-            self.stop_worker(&mut state, false).await?;
+            match self.stop_worker(&mut state, false).await {
+                Ok(()) => {}
+                Err(stop_error) if result.is_ok() => return Err(stop_error),
+                Err(stop_error) => {
+                    eprintln!(
+                        "Irodori worker stop failed after synthesis error: {}",
+                        stop_error.code
+                    );
+                }
+            }
         }
         result
     }
