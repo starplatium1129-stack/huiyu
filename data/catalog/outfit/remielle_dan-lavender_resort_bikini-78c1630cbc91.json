@@ -1,0 +1,32 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/lavender_resort_bikini",
+  "revision": 1,
+  "sortOrder": 4261,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "lavender_resort_bikini",
+      "name": "紫白羽饰系带比基尼（夏日泳装）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "夏日泳装",
+      "prose": "A refined pearl-white and violet string halter bikini accented with dainty silver feather charms and sheer lavender ruffle trim, paired with a translucent lilac chiffon pareo wrap tied low at her hips and barefoot.",
+      "tokens": [
+        "bikini",
+        "white and purple bikini",
+        "halterneck",
+        "side-tie bikini bottom",
+        "sheer sarong",
+        "purple pareo",
+        "silver jewelry",
+        "bare shoulders",
+        "bare midriff",
+        "barefoot"
+      ]
+    }
+  }
+}

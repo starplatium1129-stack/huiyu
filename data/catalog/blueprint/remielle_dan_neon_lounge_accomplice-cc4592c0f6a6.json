@@ -1,0 +1,64 @@
+{
+  "kind": "blueprint",
+  "id": "remielle_dan_neon_lounge_accomplice",
+  "revision": 1,
+  "sortOrder": 19145,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan_neon_lounge_accomplice",
+    "characterId": "remielle_dan",
+    "title": "蕾米埃尔·丹 · 霓虹暗廊里的共犯邀约",
+    "category": "暗黑魅惑",
+    "action": "在紫红霓虹交错的私密酒廊丝绒沙发上交叠修长双腿前倾，轻勾指尖朝你递出危险信号",
+    "location": "新艾利都暗街霓虹光影流转的私人丝绒卡座酒廊",
+    "timeOfDay": "深夜",
+    "lighting": "霓虹紫红与电光青沿漆皮抹胸与网袜高光流动，暗调丝绒背景烘托强烈私密张力",
+    "camera": "medium shot, low angle across lounge sofa, dramatic neon rim light",
+    "mood": "坏女人气场全开、危险撩人又充满掌控感的午夜私语",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "moody_night_scene",
+    "animaStyleHint": "moody_night_scene",
+    "description": "私人酒廊的紫红霓虹透过百叶窗切出迷离光带，半透明全息短外套从蕾米埃尔·丹雪白的肩头滑落。她慵懒地靠在深色丝绒沙发中，交叠着套有精致网袜的修长双腿微微倾身靠近，纤细指尖朝你轻勾示意。粉紫双眸在暗光下宛如锁定猎物的宝石，唇畔弧度既危险又令人沉溺——「外面的眼睛太多了……坐近一点，我的共犯先生，让我听听你的秘密。」",
+    "outfitId": "cyber_neon_clubwear",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "neon_lounge",
+      "velvet_sofa",
+      "cyberpunk",
+      "crossed_legs",
+      "beckoning",
+      "teasing",
+      "r15"
+    ],
+    "promptTokens": [
+      "dim cyberpunk private velvet lounge",
+      "magenta and violet neon venetian blind light",
+      "plush dark velvet sofa",
+      "sitting with legs crossed",
+      "leaning forward teasingly",
+      "beckoning with one finger",
+      "alluring mischievous smirk",
+      "intense pink-violet gaze",
+      "looking at viewer",
+      "glossy neon rim highlights",
+      "medium shot",
+      "slight low angle",
+      "moody shallow depth of field"
+    ],
+    "negativeTokens": [
+      "swords",
+      "crowd",
+      "daylight"
+    ],
+    "promptProse": "Shot from a seductive slight low angle inside a dim private cyberpunk lounge streaked with magenta and violet neon light, Remielle Dan sits on a plush velvet sofa with legs crossed, leaning forward as she beckons playfully with one finger and locks onto the viewer with an alluring, mischievous smirk.",
+    "animaCaption": "From a moody low-angle medium shot on a dark velvet lounge sofa lit by magenta and violet neon strips, she sits with crossed legs leaning forward and beckoning playfully toward the viewer with an alluring smirk.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

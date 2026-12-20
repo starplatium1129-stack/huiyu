@@ -1,0 +1,67 @@
+{
+  "kind": "blueprint",
+  "id": "mita_miside_sleepy_morning_bed",
+  "revision": 1,
+  "sortOrder": 19136,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside_sleepy_morning_bed",
+    "characterId": "mita_miside",
+    "title": "米塔 · 清晨阳光被窝里的迷糊撒娇",
+    "category": "私密时光",
+    "action": "陷在柔软凌乱的晨光被窝里揉着睡眼，宽大睡衣领口微滑露出香肩，轻扯被角朝你软糯撒娇",
+    "location": "晨光轻透薄纱窗帘的私密卧室大床",
+    "timeOfDay": "清晨",
+    "lighting": "清透温柔的清晨金色阳光漫过白色棉质床单，在微乱深蓝长发与白皙肩颈间洒下柔润高光",
+    "camera": "medium close-up, high angle bedside perspective, airy morning depth of field",
+    "mood": "慵懒软糯、毫无防备的贴身依恋与微撩晨间氛围",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "soft_daily_illustration",
+    "animaStyleHint": "soft_daily_illustration",
+    "description": "清晨第一缕阳光穿过白纱窗帘，把松软的白色棉被晒得暖洋洋的。披散着微乱深蓝长发的米塔半坐起身，宽大的浅蓝条纹睡衣领口不经意滑落一侧圆润肩头，露出纤细锁骨与修长白皙的大腿。她睡眼惺忪地轻轻揉着眼角，带着刚醒来时微哑软糯的嗓音拉住你的衣袖——「唔……外面还早嘛，再陪我多赖五分钟，好不好？」",
+    "outfitId": "sleepy_oversized_pajamas",
+    "recommendedSize": "896x1152",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "bedroom",
+      "morning_sunlight",
+      "bed_sheets",
+      "sleepy",
+      "off_shoulder",
+      "cozy_intimate",
+      "r15"
+    ],
+    "promptTokens": [
+      "sunlit cozy bedroom",
+      "rumpled white bed sheets",
+      "soft pillows",
+      "sitting on bed",
+      "rubbing eye sleepily",
+      "collar slipped off shoulder",
+      "half-closed sleepy eyes",
+      "soft dreamy blush",
+      "looking at viewer",
+      "warm morning sunbeams",
+      "sheer window curtains",
+      "medium close-up",
+      "slight high angle",
+      "airy shallow depth of field"
+    ],
+    "negativeTokens": [
+      "knife",
+      "blood",
+      "horror",
+      "twintails",
+      "hairband"
+    ],
+    "promptProse": "Captured from a gentle bedside high angle inside a sunlit bedroom in the early morning, Mita sits amid rumpled white sheets and plush pillows with her oversized striped pajama shirt slipping off one bare shoulder, rubbing one sleepy eye as she gazes up at the viewer with a soft, lingering blush.",
+    "animaCaption": "From a gentle bedside high angle on sunlit rumpled white sheets, she sits rubbing one eye sleepily with her oversized pajama shirt slipping off one shoulder and gives the viewer a dreamy, flushed morning gaze.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

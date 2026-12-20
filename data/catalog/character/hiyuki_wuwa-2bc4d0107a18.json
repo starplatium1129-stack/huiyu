@@ -1,0 +1,286 @@
+{
+  "kind": "character",
+  "id": "hiyuki_wuwa",
+  "revision": 1,
+  "sortOrder": 319,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "id": "hiyuki_wuwa",
+    "profile": {
+      "id": "hiyuki_wuwa",
+      "name": "绯雪",
+      "alias": [
+        "Hiyuki",
+        "Hiyuki (Wuthering Waves)",
+        "緋雪",
+        "ヒユキ",
+        "永世灼樱巫女",
+        "灼樱"
+      ],
+      "type": "popular",
+      "icon": "❄️",
+      "portrait": {
+        "image": "../assets/characters/popular-hiyuki_wuwa.png?v=1b83fafa87bd",
+        "alt": "绯雪样张立绘",
+        "sourceShowcaseSha256": "c3a06eac63d6d6d038c6ee3d596585104c1308049d910f414cd1dd83ef446862"
+      },
+      "visual_dna": {
+        "hair": "清透如初雪的银白色长发，高高束成飘逸马尾并系上修长绯红缎带，额前垂落轻盈碎发与颊侧短鬓",
+        "hair_color": "霜华银白（#e5ecf5）",
+        "eyes": "清冷凌厉的绯红双眸，左眼角下方点缀一颗精致泪痣，静默凝视时透出孤傲疏离与宿命般的破碎美感",
+        "hairstyle": "霜白高马尾 · 绯红缎带 · 轻盈碎刘海与颊侧鬓发",
+        "uniform": "宽大露肩红白改良巫女羽织上衣、绯红绑带袖结与黑色臂带、颈间冰蓝水滴宝石吊坠、黑色束腰配蓝白绳饰与金铃、高开叉绯红百褶袴裙与右大腿外侧声痕、寒冰凝结的冰晶太刀",
+        "expression": "清冷疏离、波澜不惊的雪中巫女神情，拔刀斩断宿命时锐利决绝，私下独处或谈及美食时偶露一本正经的呆萌反差",
+        "style": "东方古典灼樱巫女美学与冷冽雪原居合剑舞融合",
+        "signature": "霜白高马尾配绯红缎带、绯红眼眸与眼角泪痣、露肩红白巫女装配高开叉红袴与冰晶太刀"
+      },
+      "personality": [
+        "清冷孤高",
+        "坚毅决绝",
+        "外冷内热",
+        "一本正经的天然呆",
+        "背负宿命",
+        "默默守护他人"
+      ],
+      "likes": [
+        "在飞雪与落樱交织的古社廊下静心拭刃与摇铃祈愿",
+        "为冰原上的伤患用简单食材做出热气腾腾的暖心料理",
+        "悄悄在星炬学院窗台留下灵验的佑考符",
+        "尝试用纸役折出圆滚滚的小白猫尽管常被误认成老虎",
+        "安静倾听雪落之声与真正理解救世之重的人并肩小坐"
+      ],
+      "identity": {
+        "role": "苇原「永世灼樱巫女」 / 拉海洛「特别对策组」唯一专员 / 星炬学院传说中的巫女",
+        "age": "青年女性（以异能力「预求身」跨越时间借取未来之力的共鸣者）",
+        "occupation": "五星冷凝属性迅刀共鸣者 / 特别对策组专员",
+        "faction": "拉海洛「特别对策组」 / 苇原灼樱巫女"
+      },
+      "tags": [
+        "银白高马尾",
+        "绯红眼眸",
+        "眼角泪痣",
+        "红白巫女装",
+        "冰晶太刀",
+        "居合斩",
+        "特别对策组",
+        "鸣潮"
+      ],
+      "bg_story": "出身苇原、背负「永世灼樱巫女」之名的五星冷凝共鸣者，也是拉海洛「特别对策组」中唯一活跃的传说专员。她的异能力「预求身」以铃为引，能够窥见并预支未来的力量，化作凌厉无匹的寒冰居合剑舞——常世身清雅如祈福神巫，预求身则以透支未来换取斩断宿命的绝对锋芒。姐姐玉露的牺牲与世代巫女的悲剧诅咒，让她外表始终如皑皑冬雪般清冷疏离；然而在这层霜寒之下，她既会默默为星炬学院的学生留佑考符、用纸役折出被误认成老虎的小白猫，也会在冰原上亲手做出暖胃料理却对一切食物都只平静评价一句「我觉得还好」。在与漂泊者相遇并见证彼此的挣扎后，她终于在无尽白雪之中，看见了雪后一地春的新生微光。",
+      "speech": "「茫茫白无尽，绯色寄新生。待到昭昭如愿日，便是……雪后一地春。」",
+      "voice": "「茫茫白无尽，绯色寄新生。待到昭昭如愿日，便是……雪后一地春。」",
+      "voiceJa": "果てなき白雪の先に、緋色は新たな命を宿す。願いが叶うその日こそ……雪解けの春となるでしょう。",
+      "accent_color": "#dc2626",
+      "bg_color": "#0f172a",
+      "palette": [
+        "初雪霜白",
+        "灼樱绯红",
+        "寒刃冰蓝"
+      ],
+      "weather": [
+        "朔风飞雪高原",
+        "落樱冬夜古社",
+        "月色霜华回廊"
+      ],
+      "source": "库洛游戏《鸣潮 / Wuthering Waves》",
+      "traits": [
+        "hiyuki (wuthering waves)",
+        "1girl",
+        "solo",
+        "white hair",
+        "silver hair",
+        "high ponytail",
+        "red hair ribbon",
+        "red eyes",
+        "mole under eye",
+        "wuthering waves"
+      ],
+      "classic_cg": {
+        "title": "霜刃出鞘 · 预求身雪原居合",
+        "description": "苍茫雪原寒风骤起，绯雪银白高马尾与红缎带在朔风中猎猎飞扬。她双眸冷冽低垂，宽大红白巫女袖随风展开，双手交错按住刀柄与漆黑刀鞘，一截散发凛冽蓝光的冰晶太刀正自鞘中缓缓拔出，寒芒映雪。"
+      },
+      "relationshipGraph": {
+        "version": 1,
+        "work": "鸣潮",
+        "people": [
+          {
+            "id": "hiyuki_wuwa",
+            "name": "绯雪（Hiyuki）",
+            "aliases": [
+              "Hiyuki",
+              "緋雪",
+              "永世灼樱巫女"
+            ],
+            "characterId": "hiyuki_wuwa"
+          },
+          {
+            "id": "rover_wuwa",
+            "name": "漂泊者",
+            "aliases": [
+              "Rover",
+              "漂泊者"
+            ],
+            "role": "命运共鸣者 / 彼此照见前路的同行人",
+            "summary": "从最初的冷静审视与试探，到见证漂泊者同样背负痛苦与拯救他人的执念后，绯雪逐渐敞开心扉并重新找到前行方向。"
+          },
+          {
+            "id": "yulu_wuwa",
+            "name": "玉露",
+            "aliases": [
+              "Yulu",
+              "玉露"
+            ],
+            "role": "已故的姐姐",
+            "summary": "绯雪深爱且始终无法忘怀的姐姐，在过去的宿命与灾厄中牺牲，也是绯雪背负灼樱诅咒却仍执意斩断宿命的心结所在。"
+          },
+          {
+            "id": "lucilla_wuwa",
+            "name": "洛瑟菈",
+            "aliases": [
+              "Lucilla",
+              "洛瑟菈"
+            ],
+            "role": "星炬学院与特别对策组旧识同事",
+            "summary": "常把星炬学院学生们为求好运签而堆在门前的谢礼搬到绯雪面前，两人在严肃任务之外拥有颇具烟火气的日常互动。"
+          }
+        ],
+        "relations": [
+          {
+            "id": "hiyuki_wuwa-rover_wuwa-shared_resolve",
+            "source": "hiyuki_wuwa",
+            "target": "rover_wuwa",
+            "label": "宿命试探 · 并肩斩破寒冬",
+            "description": "起初她冷眼审视漂泊者是否为另一个被命运诅咒的救世主，最终因那份「想要拯救某人」的真心而产生深刻共鸣。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "第三章幕间 · 拉海洛与苇原篇",
+            "evidence": {
+              "title": "Wuthering Waves Official Resonator Showcase · Hiyuki",
+              "url": "https://wutheringwaves.kurogames.com/"
+            }
+          },
+          {
+            "id": "hiyuki_wuwa-yulu_wuwa-sisters_vow",
+            "source": "hiyuki_wuwa",
+            "target": "yulu_wuwa",
+            "label": "姐妹羁绊 · 永世灼樱的痛惜与追忆",
+            "description": "玉露的离去在绯雪心中留下难以愈合的寒霜，却也化作她拒绝再向命运低头、誓要迎来雪后新生的决心。",
+            "directed": false,
+            "spoiler": true,
+            "stage": "苇原往事 · 灼樱巫女篇",
+            "evidence": {
+              "title": "Wuthering Waves Official Resonator Profile · Hiyuki",
+              "url": "https://wutheringwaves.kurogames.com/"
+            }
+          },
+          {
+            "id": "hiyuki_wuwa-lucilla_wuwa-academy_colleagues",
+            "source": "hiyuki_wuwa",
+            "target": "lucilla_wuwa",
+            "label": "同僚日常 · 好运签与贡品趣事",
+            "description": "在拉海洛与星炬学院共事期间，洛瑟菈总能以轻松日常化解绯雪孤高沉重的任务氛围。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "星炬学院日常",
+            "evidence": {
+              "title": "Wuthering Waves Official Resonator Stories · Hiyuki",
+              "url": "https://wutheringwaves.kurogames.com/"
+            }
+          }
+        ]
+      }
+    },
+    "popular": {
+      "adultEligibility": "adult",
+      "aliases": [
+        "hiyuki_wuwa",
+        "hiyuki (wuthering waves)",
+        "hiyuki",
+        "绯雪",
+        "緋雪",
+        "ヒユキ",
+        "灼樱巫女",
+        "永世灼樱巫女",
+        "wuthering waves",
+        "wuwa",
+        "鸣潮"
+      ],
+      "animeStudio": "Wuthering Waves official art, Kuro Games style",
+      "canon": {
+        "era": "索拉里斯·苇原与星炬学院幻想纪元",
+        "formNotes": "霜白长发束高马尾配绯红缎带、绯红眼眸、眼角泪痣；常世身着宽大露肩红白改良巫女服、冰蓝宝石吊坠、黑腰带配蓝白装饰与金铃、高开叉红袴裙（右大腿外侧声痕）；预求身形态以寒冰凝结冰晶太刀施展居合剑舞",
+        "research": "库洛游戏《鸣潮》3.3版本五星冷凝迅刀共鸣者绯雪，经本机 Anima 2.9B Beta 1.1 实测结合视觉锚点高度还原；2026-12-20 按 10 套服装与 10 个全分级场景接入，含用户指定雪原拔冰刀经典构图",
+        "world": "《鸣潮》索拉里斯、拉海洛、星炬学院与苇原古社",
+        "sources": [
+          "https://wutheringwaves.kurogames.com/"
+        ]
+      },
+      "curatedArtistStyles": [
+        "rella",
+        "yoneyama_mai",
+        "anmi"
+      ],
+      "displayName": "绯雪",
+      "dnaLock": {
+        "must": [
+          "hiyuki (wuthering waves)",
+          "white hair",
+          "silver hair",
+          "red eyes",
+          "mole under eye"
+        ],
+        "flexible": [
+          "high ponytail",
+          "red hair ribbon",
+          "blue pendant necklace",
+          "ice katana",
+          "white kimono",
+          "red hakama"
+        ],
+        "avoid": []
+      },
+      "exactPrefixes": [],
+      "exactTokens": [
+        "hiyuki (wuthering waves)"
+      ],
+      "franchise": "Wuthering Waves",
+      "id": "hiyuki_wuwa",
+      "identityProse": "Hiyuki from Wuthering Waves, a serene and aloof young shrine maiden swordsman with lustrous silver-white hair tied in a sweeping high ponytail with a crimson ribbon, piercing crimson-red eyes, and a delicate mole beneath her eye.",
+      "identityTokens": [
+        "hiyuki (wuthering waves)",
+        "1girl",
+        "solo",
+        "white hair",
+        "silver hair",
+        "high ponytail",
+        "red hair ribbon",
+        "red eyes",
+        "mole under eye",
+        "wuthering waves"
+      ],
+      "negativeTokens": [
+        "bad anatomy",
+        "bad hands",
+        "extra limbs",
+        "blurry",
+        "lowres",
+        "signature",
+        "watermark"
+      ],
+      "originalName": "Hiyuki",
+      "recommendedEngine": "anima-miaomiao-2.9b-beta1.1",
+      "supportedEngines": [
+        "anima-miaomiao-2.9b-beta1.1",
+        "anima-miaomiao-v1.6",
+        "anima-miaomiao-8step-v1.0",
+        "krea2-turbo-fp8"
+      ],
+      "characterTokens": [
+        "hiyuki (wuthering waves)"
+      ],
+      "copyrightTokens": [
+        "wuthering waves"
+      ]
+    }
+  }
+}

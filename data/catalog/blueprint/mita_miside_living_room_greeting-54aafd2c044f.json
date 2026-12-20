@@ -1,0 +1,67 @@
+{
+  "kind": "blueprint",
+  "id": "mita_miside_living_room_greeting",
+  "revision": 1,
+  "sortOrder": 19131,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside_living_room_greeting",
+    "characterId": "mita_miside",
+    "title": "米塔 · 手机屏幕彼端的温馨客厅初遇",
+    "category": "日常",
+    "action": "在阳光洒满窗台的公寓客厅餐桌旁微微前倾，一手轻捧热茶杯，笑眼弯弯地迎向刚踏入房间的你",
+    "location": "整洁明亮的现代日式小公寓客厅",
+    "timeOfDay": "午后",
+    "lighting": "透过米色薄纱窗帘洒入的柔和午后自然日光，勾勒出深蓝发丝与暖色针织纹理",
+    "camera": "medium shot, eye level, shallow depth of field",
+    "mood": "明朗甜蜜、满怀欣喜与微妙亲近感的电子女友初遇",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "kyotoani_style",
+    "animaStyleHint": "kyotoani_style",
+    "description": "穿过手机屏幕的微光，温暖柔和的午后日光铺满了这间整洁到一丝不苟的小公寓客厅。茶几上摆着刚切好的小蛋糕与主机手柄，米塔从餐桌边欣喜地转过身来，深蓝低双马尾随着轻快步伐在肩头晃动。她双手轻捧着温热茶杯微微前倾，清澈的宝石蓝双眸闪烁着几乎要溢出来的雀跃光彩——「终于真正见到你啦，亲爱的玩家！今天哪儿都别去，先陪我喝杯热茶吧？」",
+    "outfitId": "standard",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "living_room",
+      "apartment",
+      "sunlit_window",
+      "tea_cup",
+      "welcome_smile",
+      "cozy",
+      "daily"
+    ],
+    "promptTokens": [
+      "cozy modern apartment living room",
+      "sunlit window with sheer curtains",
+      "wooden coffee table",
+      "standing",
+      "leaning forward slightly",
+      "holding warm ceramic mug",
+      "looking at viewer",
+      "warm affectionate smile",
+      "light blush",
+      "soft afternoon sunlight",
+      "warm indoor glow",
+      "medium shot",
+      "eye level",
+      "depth of field"
+    ],
+    "negativeTokens": [
+      "knife",
+      "blood",
+      "horror",
+      "scary",
+      "dark shadows"
+    ],
+    "promptProse": "Framed in a warm eye-level medium shot inside a bright, tidy apartment living room in the afternoon, Mita leans slightly forward beside a sunlit window with sheer curtains, cradling a warm ceramic mug and greeting the viewer with a radiant, affectionate smile. Soft golden daylight highlights her dark-blue low twintails and cozy home interior.",
+    "animaCaption": "In a bright eye-level medium shot inside a sunlit apartment living room, she leans slightly forward holding a warm mug and greets the viewer with a sweet, joyful smile in soft afternoon window light.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/frost_silk_evening_dress",
+  "revision": 1,
+  "sortOrder": 4269,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "frost_silk_evening_dress",
+      "name": "冰晶银白高开叉露背晚礼裙",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "盛装礼服",
+      "prose": "A breathtaking glacial pearl-white silk evening gown accented with delicate crimson floral embroidery and crystalline ice-blue beading, featuring an open backless halter bodice, a dramatic high thigh slit, sheer white opera gloves, and silver stiletto heels.",
+      "tokens": [
+        "evening gown",
+        "white silk dress",
+        "red embroidery",
+        "halterneck",
+        "backless dress",
+        "high slit",
+        "blue gemstone necklace",
+        "white opera gloves",
+        "silver heels"
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/nsfw_nude",
+  "revision": 1,
+  "sortOrder": 4254,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "nsfw_nude",
+      "name": "卸装沐浴·水光全裸态（无着装）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "场景衣装状态",
+      "prose": "Completely free of clothing, hairbands, stockings, and accessories, wearing nothing at all with damp loose dark-blue hair clinging softly to her smooth bare shoulders, bare breasts, bare legs, and barefoot.",
+      "tokens": [
+        "nude",
+        "completely nude",
+        "bare shoulders",
+        "bare breasts",
+        "bare legs",
+        "barefoot"
+      ],
+      "identityTokensOverride": [
+        "mita (miside)",
+        "1girl",
+        "solo",
+        "blue hair",
+        "long hair",
+        "wet hair",
+        "loose hair",
+        "sidelocks",
+        "blue eyes",
+        "miside"
+      ],
+      "identityProseOverride": "Mita from MiSide, a radiant young woman with damp long dark-blue hair clinging softly around her bare shoulders and luminous sapphire-blue eyes."
+    }
+  }
+}

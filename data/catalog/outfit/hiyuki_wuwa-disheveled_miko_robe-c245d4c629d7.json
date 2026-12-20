@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/disheveled_miko_robe",
+  "revision": 1,
+  "sortOrder": 4273,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "disheveled_miko_robe",
+      "name": "半褪红白巫女装与绯红袴裙（私密态）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "私密衣装",
+      "prose": "Her crimson-and-white miko kimono loosened at the black obi and slipped gracefully off both bare shoulders down to her elbows, revealing her bare chest and delicate blue gem pendant above her pleated crimson hakama skirt, barefoot.",
+      "tokens": [
+        "disheveled miko",
+        "open white kimono",
+        "kimono slipped off shoulders",
+        "loose black obi",
+        "red hakama",
+        "blue gemstone necklace",
+        "bare shoulders",
+        "bare breasts",
+        "barefoot"
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/cyber_neon_clubwear",
+  "revision": 1,
+  "sortOrder": 4259,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "cyber_neon_clubwear",
+      "name": "霓虹黑紫漆皮抹胸与网袜",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "时尚夜装",
+      "prose": "Edgy cyberpunk lounge attire featuring a fitted glossy black-and-violet faux-leather strapless bustier with metallic violet buckle straps, a cropped translucent holographic jacket slipping down her arms, a belted asymmetrical micro skirt, delicate fishnet thigh-high stockings, and strapped stiletto heels.",
+      "tokens": [
+        "strapless bustier",
+        "black leather top",
+        "purple accents",
+        "cropped translucent jacket",
+        "off shoulder",
+        "choker",
+        "asymmetrical miniskirt",
+        "fishnet thighhighs",
+        "stiletto heels"
+      ]
+    }
+  }
+}

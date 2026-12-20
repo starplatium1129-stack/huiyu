@@ -1,0 +1,66 @@
+{
+  "kind": "blueprint",
+  "id": "remielle_dan_mirror_wing_preen",
+  "revision": 1,
+  "sortOrder": 19146,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan_mirror_wing_preen",
+    "characterId": "remielle_dan",
+    "title": "蕾米埃尔·丹 · 暖灯梳妆镜前的理羽低笑",
+    "category": "私密内衣",
+    "action": "身着半透星紫真丝睡裙立于雕花暖灯镜前轻拂羽梢，撞见镜中你的视线时微红着耳尖狡黠一笑",
+    "location": "铺着厚绒地毯与柔暖壁灯的私密卧房梳妆镜前",
+    "timeOfDay": "夜晚",
+    "lighting": "梳妆镜一圈暖金微光穿透半透真丝睡裙轮廓，勾勒洁白羽翼纹理与柔润肩背曲线",
+    "camera": "medium shot, mirror reflection composition, intimate vanity glow",
+    "mood": "慵懒亲密、褪去防备后罕见流露柔软与微撩戏谑的夜晚独处",
+    "adult": false,
+    "sampleRating": "R15",
+    "allowRepeatedSubject": true,
+    "kreaStyleHint": "vn_event_cg",
+    "animaStyleHint": "vn_event_cg",
+    "description": "卧房梳妆镜四周亮起温暖的琥珀小灯，半透星紫真丝睡裙的细肩带顺着白皙肩头轻轻滑落。正抬手细心梳理洁白羽翼边缘的蕾米埃尔·丹，在镜面中倏然撞见推门而入的你。她精灵尖耳微微染上一抹淡粉，却丝毫不慌，反而借着镜中倒影冲你挑起眉梢低笑——「偷看一位淑女整理羽毛，可是要付出代价的哦……比如，过来帮我系好肩带？」",
+    "outfitId": "silk_angel_negligee",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "dressing_room",
+      "mirror_reflection",
+      "wing_grooming",
+      "silk_negligee",
+      "warm_vanity",
+      "teasing",
+      "r15"
+    ],
+    "promptTokens": [
+      "intimate bedroom vanity area",
+      "ornate warm bulb-lit mirror",
+      "mirror reflection",
+      "standing before mirror",
+      "gently touching own white wing feathers",
+      "straps slipping off shoulder",
+      "looking at viewer in mirror",
+      "sly teasing smile",
+      "soft rosy blush on pointy ears",
+      "warm golden vanity glow",
+      "delicate backlit sheer silk",
+      "medium shot",
+      "three-quarter view",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "swords",
+      "armor",
+      "daylight"
+    ],
+    "promptProse": "Composed as an intimate medium mirror-reflection shot inside a warm bedroom vanity at night, Remielle Dan stands in her gossamer lavender silk slip gently smoothing her white wing feathers, catching the viewer's gaze through the bulb-lit mirror with a sly, teasing smile and faintly flushed pointed ears.",
+    "animaCaption": "In an intimate mirror-reflection medium shot before a warm bulb-lit vanity mirror, she stands in a sheer lavender silk slip gently preening her white wing feathers and smiles teasingly at the viewer through the glass.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "blueprint",
+  "id": "hiyuki_wuwa_cabin_warm_soup_deadpan",
+  "revision": 1,
+  "sortOrder": 19154,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "id": "hiyuki_wuwa_cabin_warm_soup_deadpan",
+    "characterId": "hiyuki_wuwa",
+    "title": "绯雪 · 寒夜暖屋热汤与一本正经的「还好」",
+    "category": "现代日常",
+    "action": "在壁炉跳跃的木屋餐桌对面双手捧着刚煮好的热腾腾汤碗递来，神情认真地轻声评价味道",
+    "location": "窗外大雪纷飞、室内炉火温暖的拉海洛避寒木屋客厅",
+    "timeOfDay": "夜晚",
+    "lighting": "跳跃壁炉橘红暖光与台灯柔和照亮米白针织衣纹与袅袅汤气，褪去雪原孤寒满是居家温情",
+    "camera": "close-up, across warm wooden table, rising steam foreground",
+    "mood": "融冰化雪般的暖心烟火气与清冷美人呆萌反差",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "soft_daily_illustration",
+    "animaStyleHint": "soft_daily_illustration",
+    "description": "窗外暴风雪呼啸拍打木窗，避寒小屋里的壁炉却烧得噼啪作响。换上柔软米白高领针织衫的绯雪亲手用简单食材熬出了一锅香气四溢的暖身浓汤，双手端着冒着白气的瓷碗放到你面前。明明手艺绝佳、连你都赞不绝口，她却只是安静垂睫尝了一小口，依旧用那副清冷平静的语气认真点评道：「……我觉得还好。趁热喝完，别着凉了。」",
+    "outfitId": "cozy_snow_cabin_knit",
+    "recommendedSize": "896x1152",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "snow_cabin",
+      "fireplace",
+      "warm_soup",
+      "steam",
+      "cozy_night",
+      "domestic",
+      "gap_moe"
+    ],
+    "promptTokens": [
+      "cozy wooden winter cabin interior",
+      "warm crackling fireplace glow in background",
+      "snowy cabin window at night",
+      "wooden dining table",
+      "sitting across table",
+      "holding steaming ceramic soup bowl with both hands",
+      "gentle rising warm steam",
+      "soft serene small smile",
+      "faint warm blush",
+      "looking at viewer",
+      "warm amber hearth lighting",
+      "close-up",
+      "upper body",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "katana",
+      "sword",
+      "battle",
+      "cold blue shadows"
+    ],
+    "promptProse": "Captured in an intimate, heartwarming close-up across a wooden table inside a snowbound cabin glowing with fireplace light, Hiyuki wears her soft oversized ivory sweater and gently holds a steaming bowl of homemade soup with both hands, looking at the viewer with a subtle, serene warmth softened by rising steam.",
+    "animaCaption": "In a cozy fireplace-lit winter cabin close-up across a wooden table, she wears an oversized cream knit sweater holding a steaming bowl of warm soup with both hands, looking at the viewer with a gentle serene blush.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/school_uniform",
+  "revision": 1,
+  "sortOrder": 4246,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "school_uniform",
+      "name": "校园蓝白水手服（游戏解锁）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "官方衣装",
+      "prose": "Her unlockable Japanese school uniform featuring red satin ribbon ties on her low twintails, a crisp white long-sleeve sailor blouse with a navy-blue collar trimmed in white stripes and a tied crimson neckerchief bow, a matching navy pleated miniskirt, white knee-high socks, and classic brown leather school loafers.",
+      "tokens": [
+        "serafuku",
+        "white sailor blouse",
+        "navy sailor collar",
+        "red neckerchief",
+        "long sleeves",
+        "navy pleated skirt",
+        "miniskirt",
+        "white kneehighs",
+        "brown loafers",
+        "red hair ribbon"
+      ]
+    }
+  }
+}

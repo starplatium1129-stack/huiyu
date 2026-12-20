@@ -1,0 +1,45 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/sheer_shrine_yukata",
+  "revision": 1,
+  "sortOrder": 4271,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "sheer_shrine_yukata",
+      "name": "微敞红白薄纱寝衣浴衣",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "居家私服",
+      "prose": "A gossamer sheer pearl-white silk lounge yukata printed with faint crimson cherry blossoms, tied loosely at the waist with a soft red sash so the collar parts gently across her bare shoulders and collarbone, worn with bare legs and barefoot.",
+      "tokens": [
+        "yukata",
+        "sheer white yukata",
+        "cherry blossom print",
+        "loose obi",
+        "red sash",
+        "off shoulder",
+        "bare shoulders",
+        "blue gemstone necklace",
+        "bare legs",
+        "barefoot"
+      ],
+      "identityTokensOverride": [
+        "hiyuki (wuthering waves)",
+        "1girl",
+        "solo",
+        "white hair",
+        "silver hair",
+        "very long hair",
+        "loose hair",
+        "red eyes",
+        "mole under eye",
+        "wuthering waves"
+      ],
+      "identityProseOverride": "Hiyuki from Wuthering Waves, a serene young woman with lustrous long silver-white hair unbound and cascading down her back, piercing crimson eyes, and a delicate mole beneath her eye."
+    }
+  }
+}

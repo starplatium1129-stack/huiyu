@@ -1,0 +1,70 @@
+{
+  "kind": "blueprint",
+  "id": "hiyuki_wuwa_snowfield_ice_iaido",
+  "revision": 1,
+  "sortOrder": 19151,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "id": "hiyuki_wuwa_snowfield_ice_iaido",
+    "characterId": "hiyuki_wuwa",
+    "title": "绯雪 · 雪原朔风冰晶太刀居合拔剑",
+    "category": "战斗名场面",
+    "action": "在漫天飞雪与劲风中微俯身压低重心，双手交错紧握刀柄与黑鞘，斜向拔出闪烁寒蓝晶芒的冰晶太刀",
+    "location": "苍茫积雪覆野、远方松林微朦的苇原寒冬雪原",
+    "timeOfDay": "白昼",
+    "lighting": "清冽冷白冬日天光与冰晶刀刃绽放的幽蓝冷辉交映，细致勾勒飞扬银发、露肩白衣褶皱与绯红袴摆",
+    "camera": "wide cinematic action medium shot, slight high angle, dynamic diagonal blade foreground, windswept motion",
+    "mood": "凛冽孤高、一触即发的预求身居合斩杀气与极寒美学张力",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "anime_promo_art",
+    "animaStyleHint": "anime_promo_art",
+    "description": "苍茫雪原朔风骤起，细雪横斜掠过天地。绯雪霜白高马尾与绯红发带向右侧长长扬起，宽大露肩红白巫女袖在寒风中鼓荡展开，颈间冰蓝水滴吊坠映着清冷天光。她绯红眼眸冷冽低垂、凝视左下方虚空，右手紧握黑柄、左手稳持深色刀鞘，斜贯画面的冰晶太刀正自鞘中缓缓拔出，凛冽蓝芒与寒雾顺着刀锋流淌，高开叉绯红袴裙随风翻涌，一记足以斩断宿命的雪原居合蓄势待发。",
+    "outfitId": "standard",
+    "recommendedSize": "1216x832",
+    "coverageTags": [
+      "combat"
+    ],
+    "sceneTags": [
+      "snowfield",
+      "unsheathing_katana",
+      "ice_blade",
+      "iaido",
+      "windswept_hair",
+      "diagonal_composition",
+      "action",
+      "landscape"
+    ],
+    "promptTokens": [
+      "vast windswept snowfield",
+      "distant snowy pine trees",
+      "blowing snow particles",
+      "crouching combat stance",
+      "unsheathing glowing translucent ice-blue katana from dark scabbard",
+      "both hands gripping katana hilt and scabbard diagonally across foreground",
+      "glowing crystalline ice blade",
+      "long silver-white high ponytail streaming fiercely to the right in wind",
+      "red hair ribbon fluttering",
+      "wide white kimono sleeves billowing wide",
+      "red hakama billowing with high hip slit showing dark tacet mark",
+      "looking down-left with icy focused crimson eyes",
+      "crisp winter daylight and luminous blue ice blade glow",
+      "wide cinematic medium shot",
+      "slight high angle",
+      "dynamic diagonal composition",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "modern city",
+      "indoors",
+      "smile",
+      "blood"
+    ],
+    "promptProse": "Captured in a breathtaking widescreen diagonal action medium shot across a vast windswept snowfield, Hiyuki leans low into an iaido draw stance as her sweeping silver-white high ponytail, red ribbon, and wide off-shoulder white miko sleeves stream dramatically to the right in the freezing gale. Both hands grip her dark katana hilt and scabbard diagonally across the foreground, unsheathing a luminous crystalline ice-blue blade while her cold crimson eyes look intently down-left above billowing red hakama.",
+    "animaCaption": "In a dynamic widescreen diagonal action shot across a snowy wind-swept field, she leans forward with silver-white high ponytail and white off-shoulder miko sleeves streaming in the gale, both hands unsheathing a glowing crystalline ice-blue katana diagonally across the foreground while looking intently down-left.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

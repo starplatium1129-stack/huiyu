@@ -1,0 +1,75 @@
+{
+  "kind": "blueprint",
+  "id": "remielle_dan_r18_study_desk_surrender",
+  "revision": 1,
+  "sortOrder": 19149,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan_r18_study_desk_surrender",
+    "characterId": "remielle_dan",
+    "title": "蕾米埃尔·丹 · 秘阁长桌畔半褪礼装的共犯时刻",
+    "category": "成人",
+    "action": "半坐于微暗秘阁橡木书桌边缘，白紫礼装束腰系带完全松解滑落胸前，双腿交叠含情凝望镜头",
+    "location": "烛光与淡紫微光映照的达识结社私密书房",
+    "timeOfDay": "深夜",
+    "lighting": "案头暖烛与窗外冷月蓝辉交融，勾勒散落衣襟、雪白肌肤与白色过膝袜细腻光感",
+    "camera": "medium shot, intimate desk-edge framing, rich chiaroscuro glow",
+    "mood": "禁忌浪漫、褪去从容伪装后展露炽热渴望的深夜独处",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "r18_sensual_cg",
+    "description": "深夜的秘阁书房早已被关上门扉，案头烛火在旧卷宗边缘投下摇曳暖光。蕾米埃尔·丹轻盈坐上橡木长桌边缘，那件象征初代虚狩威严的白紫挂脖礼装已被解开胸前系带半褪至腰间，仅余分体袖套与白色过膝长袜轻裹肌肤。洁白羽翼微微轻颤，她微仰脖颈、双颊泛起难得一见的浓烈绯红，粉紫双眸水光潋滟地锁住你——「既然都闯进我的秘密里了……今晚的答案，就由你亲手来揭晓吧。」",
+    "outfitId": "disheveled_ribbon_corset",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "private_study",
+      "oak_desk",
+      "disheveled_dress",
+      "candlelight",
+      "thighhighs",
+      "blush",
+      "r18"
+    ],
+    "promptTokens": [
+      "dim private archive study at midnight",
+      "antique oak desk edge",
+      "warm flickering desk candles",
+      "sitting on desk edge",
+      "leaning slightly back on hands",
+      "disheveled unlaced white and purple bodice",
+      "white wings trembling slightly behind",
+      "deep rosy blush",
+      "parted lips",
+      "passionate alluring gaze",
+      "looking at viewer",
+      "warm candlelight and cool moonlight contrast",
+      "medium shot",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "swords",
+      "crowd",
+      "daylight"
+    ],
+    "promptProse": "Composed as an evocative midnight medium shot inside a candlelit private study, Remielle Dan perches gracefully on the edge of the oak desk leaning back slightly on her hands, her flushed cheeks and glistening pink-violet eyes holding the viewer in a passionate, intimate gaze as warm candlelight plays across her wings and disheveled attire.",
+    "animaCaption": "In a candlelit midnight study medium shot sitting on an oak desk edge, she leans back slightly with her white-and-violet halter dress unlaced and slipped below her bare breasts while still wearing her detached sleeves and white thigh-high stockings.",
+    "nsfwTokens": [
+      "disheveled clothes",
+      "dress pulled down",
+      "unlaced corset",
+      "bare breasts",
+      "nipples",
+      "detached sleeves",
+      "white thighhighs",
+      "no underwear",
+      "nsfw"
+    ],
+    "nsfwProse": "Her white-and-violet Void Hunter halter bodice is completely unlaced and slipped down around her waist, fully baring her breasts and smooth midriff in warm candlelight while she wears only her detached sleeves and white thigh-high stockings.",
+    "compositionIntent": "single"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/disheveled_ribbon_corset",
+  "revision": 1,
+  "sortOrder": 4263,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "disheveled_ribbon_corset",
+      "name": "松解白紫礼装束腰与过膝袜（私密态）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "私密衣装",
+      "prose": "Her signature white-and-violet Void Hunter halter dress unlaced down the front and slipped loosely below her chest, leaving her detached sleeves hanging gently around her forearms while she wears her sheer white thigh-high stockings and delicate violet neck ribbon.",
+      "tokens": [
+        "disheveled clothes",
+        "white dress",
+        "purple ribbon",
+        "unlaced corset",
+        "detached sleeves",
+        "white thighhighs",
+        "bare shoulders",
+        "bare breasts",
+        "barefoot"
+      ]
+    }
+  }
+}

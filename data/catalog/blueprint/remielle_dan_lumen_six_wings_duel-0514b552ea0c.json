@@ -1,0 +1,64 @@
+{
+  "kind": "blueprint",
+  "id": "remielle_dan_lumen_six_wings_duel",
+  "revision": 1,
+  "sortOrder": 19141,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan_lumen_six_wings_duel",
+    "characterId": "remielle_dan",
+    "title": "蕾米埃尔·丹 · 时隙流明六翼斩光降临",
+    "category": "剧情任务",
+    "action": "凌空展开流明光流六翼幻影，优雅交错双剑斩裂空洞裂隙，居高临下含笑俯视战局",
+    "location": "悬浮结晶碎片与流明光环交错的星隙空洞遗迹",
+    "timeOfDay": "黄昏",
+    "lighting": "绚烂星紫与圣白流明能量光环在羽翼间折射出剧场级逆光轮廓，悬浮光尘照亮锋利双剑",
+    "camera": "dynamic low angle, wide action framing, dramatic foreshortening, crisp motion trails",
+    "mood": "华丽凌厉、优雅从容又深不可测的初代虚狩压倒性气场",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "anime_promo_art",
+    "animaStyleHint": "anime_promo_art",
+    "description": "空洞裂隙中的时间流速骤然凝固，紫白交错的流明光环在半空层层绽放。初代虚狩蕾米埃尔·丹优雅悬停于碎裂浮石之上，身后洁白羽翼之外更折射出璀璨的六翼光影。樱粉短发随能量气流翻飞，她轻巧反握双剑交错划出凛冽光弧，粉紫双眸微垂，噙着漫不经心的优雅笑意——「我们能斩断罪恶，也能劈开天空……至于你，可别眨眼哦？」",
+    "outfitId": "standard",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "combat"
+    ],
+    "sceneTags": [
+      "hollow_ruins",
+      "dual_swords",
+      "luminous_wings",
+      "combat",
+      "floating_crystals",
+      "void_hunter",
+      "dynamic"
+    ],
+    "promptTokens": [
+      "shattered hollow dimensional ruins",
+      "floating luminous crystal shards",
+      "glowing violet and white energy rings",
+      "midair dynamic hover pose",
+      "wielding dual slender swords",
+      "glowing light wing projections",
+      "feathers drifting in wind",
+      "confident enigmatic smirk",
+      "looking down at viewer",
+      "radiant violet-white rim lighting",
+      "dynamic low angle",
+      "wide action shot",
+      "motion sparks"
+    ],
+    "negativeTokens": [
+      "blood",
+      "gore",
+      "modern cafe"
+    ],
+    "promptProse": "Captured from a breathtaking dynamic low angle amid floating crystal shards in a luminous Hollow rift, Remielle Dan hovers effortlessly with radiant violet-and-white energy wing projections fanning behind her feathered wings, crossing her sleek dual blades with an enigmatic, confident smirk aimed down at the viewer.",
+    "animaCaption": "From a dramatic low action angle inside a shattered Hollow rift with glowing violet energy rings, she hovers midair crossing dual swords with luminous light-wing projections and drifting feathers, flashing a confident enigmatic smirk down at the viewer.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

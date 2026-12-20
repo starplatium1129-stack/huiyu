@@ -1,0 +1,32 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/scepter_officer_coat",
+  "revision": 1,
+  "sortOrder": 4256,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "scepter_officer_coat",
+      "name": "节杖军旧日中校礼服披风",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "剧情礼装",
+      "prose": "A regal tailored Scepter Corps lieutenant colonel ceremonial uniform featuring an ivory-and-midnight-violet double-breasted officer coat draped gracefully over her shoulders with gold epaulets and braid aiguillettes, a crisp collared blouse with a violet cravat, fitted dark pleated culottes, white dress gloves, and polished tall boots.",
+      "tokens": [
+        "military uniform",
+        "white coat",
+        "coat on shoulders",
+        "epaulets",
+        "gold trim",
+        "purple ascot",
+        "white gloves",
+        "black shorts",
+        "white thighhighs",
+        "tall boots"
+      ]
+    }
+  }
+}

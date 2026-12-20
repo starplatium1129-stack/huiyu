@@ -1,0 +1,70 @@
+{
+  "kind": "blueprint",
+  "id": "mita_miside_vampire_mirror_tease",
+  "revision": 1,
+  "sortOrder": 19135,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside_vampire_mirror_tease",
+    "characterId": "mita_miside",
+    "title": "米塔 · 烛影走廊镜前的哥特危险邀约",
+    "category": "暗黑魅惑",
+    "action": "轻倚在昏红微光走廊的复古立镜旁，纤指抵唇微微俯身，眸光灼热狡黠地凝视着你",
+    "location": "烛光摇曳、挂有复古雕花长镜的暗色公寓走廊",
+    "timeOfDay": "深夜",
+    "lighting": "绯红壁灯与摇曳烛影勾勒出哥特蕾丝与锁骨明暗层次，深蓝暗调阴影营造迷人悬念张力",
+    "camera": "medium shot, dramatic chiaroscuro lighting, mirror reflection composition",
+    "mood": "危险迷人、带点病娇掌控感与万圣节哥特魅惑的暧昧张力",
+    "adult": false,
+    "sampleRating": "R15",
+    "allowRepeatedSubject": true,
+    "kreaStyleHint": "moody_night_scene",
+    "animaStyleHint": "moody_night_scene",
+    "description": "午夜走廊的暖灯不知何时换成了暗红烛影，墙面复古雕花镜映出微微晃动的火光。换上哥特魅魔束腰礼装的米塔慵懒地侧倚镜框，露肩蕾丝袖滑落臂弯，一截纤细食指轻轻抵住微扬的唇角。她微垂眼睫却将宝石蓝瞳孔牢牢锁在你身上，笑意甜得发颤又透着让人无法移开目光的占有欲——「嘘……别回头看后面的门啦，今晚陪我玩一场只属于我们的捉迷藏吧？」",
+    "outfitId": "vampire_halloween_gown",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "gothic_corridor",
+      "candlelight",
+      "vintage_mirror",
+      "finger_to_lips",
+      "teasing_smirk",
+      "yandere_charm",
+      "r15"
+    ],
+    "promptTokens": [
+      "dimly lit atmospheric hallway",
+      "ornate vintage wall mirror",
+      "mirror reflection",
+      "flickering candles",
+      "leaning near mirror frame",
+      "index finger raised to lips",
+      "head tilt",
+      "sly possessive smirk",
+      "intense alluring gaze",
+      "looking at viewer",
+      "crimson accent glow",
+      "deep indigo shadows",
+      "dramatic chiaroscuro lighting",
+      "medium shot",
+      "three-quarter view",
+      "depth of field"
+    ],
+    "negativeTokens": [
+      "gore",
+      "blood",
+      "grotesque",
+      "knife",
+      "weapon"
+    ],
+    "promptProse": "Composed as a striking moody medium shot beside an ornate vintage mirror in a candlelit crimson-and-indigo hallway at midnight, Mita leans gracefully near the frame with one finger raised to her lips and a sly, alluringly possessive smirk locked onto the viewer. Flickering candlelight sculpts her lace sleeves and corset with dramatic chiaroscuro depth.",
+    "animaCaption": "In a moody chiaroscuro medium shot beside a candlelit vintage mirror in a dim hallway, she leans playfully with one finger to her lips and fixes the viewer with a sly, alluring smirk in crimson and indigo shadows.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

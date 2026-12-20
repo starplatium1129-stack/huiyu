@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/amethyst_lace_lingerie",
+  "revision": 1,
+  "sortOrder": 4262,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "amethyst_lace_lingerie",
+      "name": "星紫与雪白蕾丝吊带寝衣（私密内衣）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "私密衣装",
+      "prose": "Exquisite sheer amethyst-violet and pearl-white floral lace lingerie featuring a delicate ribbon-tied bralette and matching lacy panties, paired with a white silk garter belt, sheer white lace-top thigh-high stockings, and a translucent lavender silk kimono robe slipping off her shoulders.",
+      "tokens": [
+        "lingerie",
+        "purple lace bra",
+        "purple panties",
+        "see-through lace",
+        "garter belt",
+        "white lace thighhighs",
+        "silk robe",
+        "off shoulder",
+        "bare shoulders"
+      ]
+    }
+  }
+}

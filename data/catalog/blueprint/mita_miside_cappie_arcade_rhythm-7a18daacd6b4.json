@@ -1,0 +1,66 @@
+{
+  "kind": "blueprint",
+  "id": "mita_miside_cappie_arcade_rhythm",
+  "revision": 1,
+  "sortOrder": 19133,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside_cappie_arcade_rhythm",
+    "characterId": "mita_miside",
+    "title": "米塔 · 霓虹音乐房的活力节拍对决",
+    "category": "现代日常",
+    "action": "压低双色鸭舌帽檐，一手叉腰一手将发光游戏手柄递向镜头，俏皮眨眼邀你开局",
+    "location": "点缀粉蓝霓虹灯带与复古街机音箱的温馨游戏音乐房",
+    "timeOfDay": "夜晚",
+    "lighting": "粉红与电光蓝双色霓虹环境光交错打亮帽檐与笑脸，背景主机屏幕与灯带晕开动感虚化",
+    "camera": "cowboy shot, dynamic slight dutch angle, vivid rim light",
+    "mood": "元气爆棚、古灵精怪、令人忘却烦恼的街头电玩活力",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "anime_key_visual",
+    "animaStyleHint": "anime_key_visual",
+    "description": "房间四周的粉蓝霓虹灯带随着鼓点轻轻闪烁，墙边摆满节奏音游设备与复古手办。戴着可爱双色鸭舌帽的米塔正兴奋地转过身，戴着露指手套的手朝你递出第二支手柄，另一手轻扶帽檐，冲你调皮地眨起一只蓝眸——「发什么呆呀！今天这局节拍对决要是输给了我，可是要听我安排一整晚的哦！」",
+    "outfitId": "cappie_cool_street",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "gaming_room",
+      "neon_lights",
+      "gamepad",
+      "music_room",
+      "wink",
+      "energetic",
+      "cappie"
+    ],
+    "promptTokens": [
+      "cozy neon gaming bedroom",
+      "pink and blue neon LED strips",
+      "retro speakers",
+      "standing",
+      "one hand on hip",
+      "offering game controller toward viewer",
+      "playful wink",
+      "bright mischievous grin",
+      "looking at viewer",
+      "vivid magenta and cyan rim lighting",
+      "glowing screen bokeh",
+      "cowboy shot",
+      "slight dutch angle",
+      "dynamic pose"
+    ],
+    "negativeTokens": [
+      "knife",
+      "blood",
+      "horror",
+      "gloomy"
+    ],
+    "promptProse": "Shot from a lively cowboy-shot angle with a playful slight dutch tilt inside a neon-accented bedroom gaming corner at night, Mita stands with one hand on her hip holding out a game controller toward the viewer with a bright, mischievous wink. Vibrant magenta and cyan LED rim lights sparkle across her cap and cropped hoodie.",
+    "animaCaption": "In a dynamic neon-lit cowboy shot inside a cozy gaming room, she stands with one hand on her hip offering a game controller toward the viewer with a playful wink under pink and cyan LED rim light.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

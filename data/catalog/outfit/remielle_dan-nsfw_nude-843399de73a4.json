@@ -1,0 +1,29 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/nsfw_nude",
+  "revision": 1,
+  "sortOrder": 4264,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "nsfw_nude",
+      "name": "展翼沐浴·流明水光全裸态（无着装）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "场景衣装状态",
+      "prose": "Completely free of garments, sleeves, and stockings, wearing nothing at all except her luminous white feathered wings unfolding behind her smooth bare back and shoulders, bare breasts, bare legs, and barefoot.",
+      "tokens": [
+        "nude",
+        "completely nude",
+        "bare shoulders",
+        "bare back",
+        "bare breasts",
+        "bare legs",
+        "barefoot"
+      ]
+    }
+  }
+}

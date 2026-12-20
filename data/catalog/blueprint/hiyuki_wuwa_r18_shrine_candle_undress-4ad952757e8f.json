@@ -1,0 +1,74 @@
+{
+  "kind": "blueprint",
+  "id": "hiyuki_wuwa_r18_shrine_candle_undress",
+  "revision": 1,
+  "sortOrder": 19159,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "id": "hiyuki_wuwa_r18_shrine_candle_undress",
+    "characterId": "hiyuki_wuwa",
+    "title": "绯雪 · 烛火内殿半褪巫女襟的微颤吐息",
+    "category": "成人",
+    "action": "在摇曳烛火的私密神社内殿榻上解开黑色腰带，雪白巫女上衣顺双肩滑落肘弯，羞红仰眸望向你",
+    "location": "朱柱微映、摇曳暖烛光影交织的寂静古社私密内殿",
+    "timeOfDay": "深夜",
+    "lighting": "成排暖金烛光温柔映亮半褪红白巫女装、白皙胸口弧度与冰蓝宝石吊坠的柔润光泽",
+    "camera": "medium shot, kneeling tatami perspective, rich warm candlelight chiaroscuro",
+    "mood": "神圣巫女礼服半解时的禁忌反差与温柔交付的动人悸动",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "r18_sensual_cg",
+    "description": "深夜的苇原古社内殿静谧无声，数十盏暖金烛火在木质榻榻米上铺出如梦似幻的微光。绯雪跪坐于深红垫褥之上，纤指缓缓抽松腰间黑带，那件素日威严洁净的雪白巫女上衣随之顺着圆润肩头滑落至臂弯，唯余颈间冰蓝水滴吊坠贴着泛红起伏的雪白胸口轻晃，下方绯红百褶袴裙仍半掩腰际。清冷巫女微微屏息、眸光水润羞红地望向你——「此处再无旁人……连同这份宿命与体温，全都交给你了。」",
+    "outfitId": "disheveled_miko_robe",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "shrine_sanctuary",
+      "candlelight",
+      "disheveled_miko",
+      "kneeling",
+      "blush",
+      "sacred_contrast",
+      "r18"
+    ],
+    "promptTokens": [
+      "quiet private wooden japanese shrine sanctuary at midnight",
+      "warm glowing tall wax candles",
+      "vermilion lacquered pillars in soft bokeh",
+      "kneeling on tatami mat",
+      "untying loose black obi sash",
+      "white miko kimono slipped off both shoulders to elbows",
+      "flushed cheeks",
+      "parted lips",
+      "shy devoted crimson eyes",
+      "looking up at viewer",
+      "warm golden candlelight glow on fair skin",
+      "medium shot",
+      "intimate shallow depth of field"
+    ],
+    "negativeTokens": [
+      "katana",
+      "sword",
+      "daylight",
+      "crowd"
+    ],
+    "promptProse": "Composed as an evocative candlelit medium shot inside a secluded midnight shrine sanctuary, Hiyuki kneels gracefully on the tatami mat loosening her black obi sash so her white miko kimono slips softly down to her elbows, gazing up at the viewer with deeply flushed cheeks and shyly devoted crimson eyes.",
+    "animaCaption": "In a warm candlelit shrine sanctuary medium shot kneeling on tatami, she loosens her black obi as her white miko kimono slips off her shoulders down to her elbows, exposing her bare breasts above her red pleated hakama with a shy flushed gaze.",
+    "nsfwTokens": [
+      "disheveled miko",
+      "kimono slipped off shoulders",
+      "open kimono",
+      "bare breasts",
+      "nipples",
+      "red hakama",
+      "no bra",
+      "nsfw"
+    ],
+    "nsfwProse": "With her black obi loosened and her wide-sleeved white miko kimono slipped completely off both shoulders down to her elbows, her bare breasts and slender blue gem pendant are fully exposed above her crimson pleated hakama in warm golden candlelight.",
+    "compositionIntent": "single"
+  }
+}

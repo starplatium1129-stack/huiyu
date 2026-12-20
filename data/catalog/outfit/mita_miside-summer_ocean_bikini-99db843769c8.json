@@ -1,0 +1,33 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/summer_ocean_bikini",
+  "revision": 1,
+  "sortOrder": 4251,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "summer_ocean_bikini",
+      "name": "红蓝系带荷叶边比基尼（夏日泳装）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "夏日泳装",
+      "prose": "An alluring crimson-red and sapphire-blue ruffled halter triangle bikini echoing her signature color palette with delicate white ribbon ties, paired with a translucent white chiffon pareo wrap knotted loosely around her hips, a dainty silver anklet, and barefoot.",
+      "tokens": [
+        "bikini",
+        "red and blue bikini",
+        "frilled bikini",
+        "halterneck",
+        "side-tie bikini bottom",
+        "white sarong",
+        "see-through",
+        "red hairclip",
+        "bare shoulders",
+        "bare midriff",
+        "barefoot"
+      ]
+    }
+  }
+}

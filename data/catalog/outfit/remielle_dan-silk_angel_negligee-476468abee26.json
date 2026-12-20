@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/silk_angel_negligee",
+  "revision": 1,
+  "sortOrder": 4260,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "silk_angel_negligee",
+      "name": "半透星紫真丝露背睡裙",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "居家私服",
+      "prose": "A gossamer pearl-white and soft-lavender translucent silk slip nightgown trimmed with delicate scalloped floral lace along the plunging neckline and hem, gossamer spaghetti straps draped loosely off one bare shoulder, and barefoot.",
+      "tokens": [
+        "silk nightgown",
+        "lavender slip dress",
+        "see-through",
+        "lace trim",
+        "spaghetti straps",
+        "off shoulder",
+        "bare shoulders",
+        "bare legs",
+        "barefoot"
+      ]
+    }
+  }
+}

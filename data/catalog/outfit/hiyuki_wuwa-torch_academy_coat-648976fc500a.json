@@ -1,0 +1,30 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/torch_academy_coat",
+  "revision": 1,
+  "sortOrder": 4266,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "torch_academy_coat",
+      "name": "星炬学院雪白长风衣制服",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "学院制服",
+      "prose": "Refined Torchlight Academy Special Countermeasures attire featuring a tailored snow-white wool trench coat accented with crimson lapels and gold emblem buttons draped neatly over a black turtleneck sweater, a pleated charcoal-and-crimson academic skirt, sheer black tights, and sleek heeled ankle boots.",
+      "tokens": [
+        "white trench coat",
+        "red trim",
+        "gold buttons",
+        "black turtleneck",
+        "pleated skirt",
+        "black pantyhose",
+        "ankle boots",
+        "blue gemstone necklace"
+      ]
+    }
+  }
+}

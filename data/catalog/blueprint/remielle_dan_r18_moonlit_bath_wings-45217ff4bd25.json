@@ -1,0 +1,80 @@
+{
+  "kind": "blueprint",
+  "id": "remielle_dan_r18_moonlit_bath_wings",
+  "revision": 1,
+  "sortOrder": 19150,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan_r18_moonlit_bath_wings",
+    "characterId": "remielle_dan",
+    "title": "蕾米埃尔·丹 · 月夜蒸汽浴池的展翼回眸",
+    "category": "水光湿身",
+    "action": "在月光与暖烛交映的大理石蒸汽浴池边赤身静坐，半展微湿洁白羽翼回眸柔声望向你",
+    "location": "落地拱窗映入月色、白雾氤氲的私密大理石云端浴室",
+    "timeOfDay": "夜晚",
+    "lighting": "清冷月光与池畔暖烛穿透柔和白雾，在湿润肌肤与白色羽毛间洒下珍珠般柔润湿光",
+    "camera": "medium shot, over-shoulder back view turning toward camera, dreamy steam depth of field",
+    "mood": "卸下百年重担与神秘面具后的极尽柔美与纯粹私密依恋",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "r18_elegant_boudoir",
+    "description": "云端套房的私密大理石浴池腾起细腻白雾，银白月光透过落地拱窗与池畔暖烛轻轻交织。褪去所有礼装与伪装的蕾米埃尔·丹赤足坐在温热池沿，洁白羽翼在水汽中柔顺微展，樱粉短发贴着泛红的颈侧滴落细碎水珠。听到你走近的脚步声，她缓缓转过头来，粉紫双眸褪去了惯常的锋芒与戏谑，只余温润如水的柔情——「难得连时间都慢下来了……过来陪我一起泡泡吧？」",
+    "outfitId": "nsfw_nude",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "marble_bath",
+      "steamy_bath",
+      "moonlight",
+      "wet_wings",
+      "water_droplets",
+      "looking_back",
+      "bare_skin",
+      "r18"
+    ],
+    "promptTokens": [
+      "luxury marble arched-window bathroom",
+      "steaming warm bath pool",
+      "soft glowing rising steam",
+      "moonlight through tall window",
+      "warm poolside candles",
+      "sitting on marble bath edge",
+      "looking back over bare shoulder",
+      "looking at viewer",
+      "damp pink short hair",
+      "glistening water droplets on skin and white wings",
+      "soft rosy blush",
+      "tender intimate smile",
+      "pearlescent wet skin highlights",
+      "medium shot",
+      "dreamy shallow depth of field"
+    ],
+    "negativeTokens": [
+      "clothes",
+      "towel",
+      "swords",
+      "armor"
+    ],
+    "promptProse": "Composed as an ethereal, luminous medium shot inside a moonlit marble bath suite filled with drifting steam, Remielle Dan sits gracefully on the warm pool edge looking back over her bare shoulder toward the viewer, her damp pink hair, glistening bare skin, and softly unfurled white wings catching both silver moonlight and warm candle glow.",
+    "animaCaption": "In a dreamy moonlit marble bath medium shot filled with soft steam, she sits completely nude along the warm bath edge with her white wings softly unfurled, looking back over her bare shoulder with glistening water droplets and a tender flushed smile.",
+    "nsfwTokens": [
+      "completely nude",
+      "nude",
+      "bare back",
+      "sideboob",
+      "bare breasts",
+      "bare hips",
+      "bare legs",
+      "wet skin",
+      "water droplets",
+      "soft bath steam",
+      "nsfw"
+    ],
+    "nsfwProse": "Completely unclothed along the edge of the steaming marble bath, her bare back, bare shoulders, side breast curve, and bare hips glisten with pearlescent water droplets beneath her softly spread white wings in the warm candlelit steam.",
+    "compositionIntent": "single"
+  }
+}

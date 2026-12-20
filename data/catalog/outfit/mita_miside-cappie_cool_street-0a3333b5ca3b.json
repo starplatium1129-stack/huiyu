@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/cappie_cool_street",
+  "revision": 1,
+  "sortOrder": 4247,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "cappie_cool_street",
+      "name": "帽子米塔·活力卫衣与双色鸭舌帽",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "人气变体",
+      "prose": "Playful Cool Mita street-casual attire featuring a cute blue-and-pink animal-eared baseball cap tilted jauntily on her head, a cropped cherry-red zip hoodie layered over a fitted white rib-knit top, black fingerless gaming gloves, a pleated navy miniskirt with a delicate chain accent, striped knee-high socks, and chunky white-and-blue sneakers.",
+      "tokens": [
+        "baseball cap",
+        "blue headwear",
+        "cropped hoodie",
+        "red hoodie",
+        "white tank top",
+        "fingerless gloves",
+        "navy pleated skirt",
+        "striped kneehighs",
+        "sneakers"
+      ]
+    }
+  }
+}

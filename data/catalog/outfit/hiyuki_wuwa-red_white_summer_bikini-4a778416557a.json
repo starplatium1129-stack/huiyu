@@ -1,0 +1,33 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/red_white_summer_bikini",
+  "revision": 1,
+  "sortOrder": 4270,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "red_white_summer_bikini",
+      "name": "绯红雪白水引结比基尼（夏日泳装）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "夏日泳装",
+      "prose": "An elegant snow-white and crimson triangle halter bikini decorated with traditional Japanese mizuhiki red knot tassels and tiny gold beads, paired with a sheer white translucent beach pareo tied loosely around her hips, her signature blue teardrop pendant, and barefoot.",
+      "tokens": [
+        "bikini",
+        "white and red bikini",
+        "halterneck",
+        "red tassel",
+        "side-tie bikini bottom",
+        "white sarong",
+        "see-through",
+        "blue gemstone necklace",
+        "bare shoulders",
+        "bare midriff",
+        "barefoot"
+      ]
+    }
+  }
+}

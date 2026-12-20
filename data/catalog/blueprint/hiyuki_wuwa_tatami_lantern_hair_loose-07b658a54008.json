@@ -1,0 +1,65 @@
+{
+  "kind": "blueprint",
+  "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
+  "revision": 1,
+  "sortOrder": 19157,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
+    "characterId": "hiyuki_wuwa",
+    "title": "绯雪 · 和室纸灯下散落银发的解带时刻",
+    "category": "私密时光",
+    "action": "在暖黄纸灯映照的静谧和室榻榻米上解开高马尾任霜白长发披落，轻扶微敞薄纱浴衣衣襟望向你",
+    "location": "窗外雪夜静谧、室内纸灯摇曳的苇原传统私密和室",
+    "timeOfDay": "夜晚",
+    "lighting": "和纸落地灯柔暖微光穿透薄纱寝衣，映照出披散如瀑的霜白长发与白皙锁骨阴影",
+    "camera": "medium shot, seated tatami eye-level intimate framing, soft lantern depth of field",
+    "mood": "卸下巫女礼冠与战刃后独属于你的柔软温存与心跳暧昧",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "vn_event_cg",
+    "animaStyleHint": "vn_event_cg",
+    "description": "和室障子门外细雪无声飘落，室内一盏暖黄和纸落地灯将榻榻米映得静谧柔和。绯雪轻轻解下系了一整日的绯红发带，如瀑霜白长发瞬间柔顺散落双肩。她穿着微透的绯樱白纱寝衣浴衣端坐榻上，松开的衣领滑出一侧圆润肩头与精致锁骨，胸前冰蓝宝石在暖光下微微闪动。见你走近，她眼尾微红、声音比平时轻软许多——「发带有些紧……今夜，就不必再做那个端庄的巫女了。」",
+    "outfitId": "sheer_shrine_yukata",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "japanese_room",
+      "tatami",
+      "paper_lantern",
+      "hair_loose",
+      "sheer_yukata",
+      "intimate",
+      "r15"
+    ],
+    "promptTokens": [
+      "quiet traditional japanese tatami room at night",
+      "shoji paper sliding screens",
+      "warm glowing floor andon paper lantern",
+      "sitting gracefully on tatami cushion",
+      "holding untied red hair ribbon loosely in hand",
+      "long unbound silver-white hair cascading over bare shoulder",
+      "yukata collar parted slightly revealing collarbone",
+      "soft intimate blush",
+      "tender vulnerable crimson eyes",
+      "looking at viewer",
+      "warm golden lantern glow",
+      "medium shot",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "katana",
+      "high ponytail",
+      "daylight",
+      "armor"
+    ],
+    "promptProse": "Captured in an intimate warm medium shot inside a quiet lantern-lit tatami room on a snowy night, Hiyuki sits softly on a floor cushion with her long silver-white hair newly unbound and cascading over one bare shoulder, holding her untied crimson ribbon as her sheer cherry-blossom yukata parts gently at the collarbone under golden paper-lantern light.",
+    "animaCaption": "In an intimate lantern-lit tatami room medium shot, she sits with her long silver-white hair unbound over her bare shoulder holding her untied red hair ribbon, wearing a loosely parted sheer white yukata with a tender flushed gaze.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

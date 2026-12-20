@@ -1,0 +1,45 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/sleepy_oversized_pajamas",
+  "revision": 1,
+  "sortOrder": 4250,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "sleepy_oversized_pajamas",
+      "name": "慵懒宽大睡衣与微露香肩（瞌睡米塔风）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "居家私服",
+      "prose": "Cozy Sleepy Mita loungewear consisting of an oversized pastel sky-blue and cream striped cotton button-up pajama shirt loosely unbuttoned at the collar and slipping gently off one bare shoulder, soft cream sleep shorts barely peeking beneath the hem, and bare legs with barefoot toes.",
+      "tokens": [
+        "pajamas",
+        "oversized shirt",
+        "striped shirt",
+        "light blue shirt",
+        "off shoulder",
+        "bare shoulders",
+        "partially unbuttoned",
+        "short shorts",
+        "bare legs",
+        "barefoot"
+      ],
+      "identityTokensOverride": [
+        "mita (miside)",
+        "1girl",
+        "solo",
+        "blue hair",
+        "long hair",
+        "messy hair",
+        "loose hair",
+        "sidelocks",
+        "blue eyes",
+        "miside"
+      ],
+      "identityProseOverride": "Mita from MiSide, a drowsy, endearing young woman with tousled long dark-blue hair worn loose over her shoulders and half-lidded sapphire-blue eyes."
+    }
+  }
+}

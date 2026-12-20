@@ -1,0 +1,64 @@
+{
+  "kind": "blueprint",
+  "id": "mita_miside_christmas_candle_cake",
+  "revision": 1,
+  "sortOrder": 19134,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside_christmas_candle_cake",
+    "characterId": "mita_miside",
+    "title": "米塔 · 平安夜暖炉旁的草莓蛋糕惊喜",
+    "category": "节日庆典",
+    "action": "在飘雪窗畔与圣诞树暖灯前双手捧起插着烛光的草莓蛋糕，柔声微笑望向你",
+    "location": "挂满串灯与圣诞树装饰的温暖冬夜公寓客厅",
+    "timeOfDay": "夜晚",
+    "lighting": "摇曳烛火与圣诞树琥珀金串灯照亮脸庞与白绒滚边，窗外飘落清冷冬雪形成冷暖映衬",
+    "camera": "medium close-up, warm foreground candlelight, bokeh fairy lights",
+    "mood": "浪漫温馨、满载节日仪式感与纯粹温柔的冬夜依恋",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "soft_daily_illustration",
+    "animaStyleHint": "soft_daily_illustration",
+    "description": "公寓窗外静静飘落着细碎冬雪，室内圣诞树上的暖金串灯将夜色晕染得柔软而梦幻。换上红白绒边圣诞礼裙的米塔轻轻晃动颈间的小金铃，双手小心捧着一块缀满鲜红草莓与跃动烛火的奶油蛋糕凑到你眼前。跳动的暖光映进她澄澈的蓝眸里，她的笑容比平时更加温柔——「圣诞快乐，亲爱的！许个愿吧……比如，以后每一年都和我一起过？」",
+    "outfitId": "christmas_santa_dress",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "christmas",
+      "snowy_window",
+      "strawberry_cake",
+      "candlelight",
+      "fairy_lights",
+      "winter_night",
+      "warm"
+    ],
+    "promptTokens": [
+      "cozy decorated living room",
+      "christmas tree with warm fairy lights",
+      "snowy window at night",
+      "holding strawberry shortcake with lit candles",
+      "looking at viewer",
+      "gentle tender smile",
+      "soft blush",
+      "warm golden candlelight on face",
+      "festive bokeh lights",
+      "medium close-up",
+      "upper body",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "knife",
+      "blood",
+      "horror",
+      "scary"
+    ],
+    "promptProse": "Framed in a tender medium close-up inside a warm, festively lit apartment living room on a snowy winter night, Mita holds a fresh strawberry shortcake topped with glowing candles toward the viewer with a soft, loving smile. Warm candlelight illuminates her plush fur-trimmed Santa dress against dreamy golden Christmas tree bokeh.",
+    "animaCaption": "In a cozy medium close-up before glowing Christmas tree fairy lights and a snowy window, she holds a candlelit strawberry shortcake toward the viewer with a tender smile bathed in warm golden candlelight.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

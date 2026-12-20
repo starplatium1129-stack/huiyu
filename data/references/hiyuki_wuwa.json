@@ -1,0 +1,1326 @@
+{
+  "standard": {
+    "id": "hiyuki_wuwa",
+    "displayName": "绯雪",
+    "originalName": "Hiyuki",
+    "source": "Wuthering Waves",
+    "identityProse": "Hiyuki from Wuthering Waves, a serene and aloof young shrine maiden swordsman with lustrous silver-white hair tied in a sweeping high ponytail with a crimson ribbon, piercing crimson-red eyes, and a delicate mole beneath her eye.",
+    "identityTokens": [
+      "hiyuki (wuthering waves)",
+      "1girl",
+      "solo",
+      "white hair",
+      "silver hair",
+      "high ponytail",
+      "red hair ribbon",
+      "red eyes",
+      "mole under eye",
+      "wuthering waves"
+    ],
+    "outfits": [
+      {
+        "id": "standard",
+        "name": "永世灼樱·红白露肩巫女礼装（默认）",
+        "isDefault": true,
+        "isNsfw": false,
+        "prose": "Her signature modernized crimson-and-white miko shrine maiden attire featuring a wide off-shoulder white kimono top slipping gracefully over bare shoulders and deep cleavage with crimson sleeve ribbon ties and dark leather arm straps, a delicate blue teardrop gem pendant on a slender cord around her neck, a structured black obi sash accented with crimson cords and a golden shrine bell, a flowing high-slit crimson pleated hakama skirt revealing a dark tacet mark on her hip, and heeled sandals.",
+        "tokens": [
+          "japanese clothes",
+          "miko",
+          "white kimono",
+          "off shoulder",
+          "bare shoulders",
+          "wide sleeves",
+          "red ribbon",
+          "black arm straps",
+          "blue gemstone necklace",
+          "black obi",
+          "red hakama",
+          "high side slit",
+          "cleavage"
+        ]
+      },
+      {
+        "id": "torch_academy_coat",
+        "name": "星炬学院雪白长风衣制服",
+        "isDefault": false,
+        "isNsfw": false,
+        "prose": "Refined Torchlight Academy Special Countermeasures attire featuring a tailored snow-white wool trench coat accented with crimson lapels and gold emblem buttons draped neatly over a black turtleneck sweater, a pleated charcoal-and-crimson academic skirt, sheer black tights, and sleek heeled ankle boots.",
+        "tokens": [
+          "white trench coat",
+          "red trim",
+          "gold buttons",
+          "black turtleneck",
+          "pleated skirt",
+          "black pantyhose",
+          "ankle boots",
+          "blue gemstone necklace"
+        ]
+      },
+      {
+        "id": "crimson_sakura_furisode",
+        "name": "苇原灼樱绯白绘羽振袖和服",
+        "isDefault": false,
+        "isNsfw": false,
+        "prose": "An heirloom ceremonial Ashihara furisode kimono crafted from lustrous pearl-white and deep-crimson silk embroidered with gilded drifting cherry blossoms and frost motifs, cinched with a richly brocaded black-and-gold obi, crimson braided obijime cord with a golden shrine bell, white tabi socks, and lacquered zori sandals.",
+        "tokens": [
+          "furisode",
+          "white and red kimono",
+          "cherry blossom print",
+          "gold embroidery",
+          "wide sleeves",
+          "black and gold obi",
+          "red obijime",
+          "shrine bell",
+          "white tabi",
+          "zori"
+        ]
+      },
+      {
+        "id": "cozy_snow_cabin_knit",
+        "name": "雪屋米白高领针织居家服",
+        "isDefault": false,
+        "isNsfw": false,
+        "prose": "Soft off-duty lounge attire consisting of an oversized ivory ribbed knit sweater slipping slightly at the collarbone with long cozy sleeves covering the backs of her hands, a soft burgundy knitted home skirt, warm cream knee-high socks, and barefoot over woven wool rugs.",
+        "tokens": [
+          "oversized sweater",
+          "white ribbed sweater",
+          "sleeves past wrists",
+          "burgundy skirt",
+          "blue gemstone necklace",
+          "cream kneehighs",
+          "barefoot"
+        ]
+      },
+      {
+        "id": "frost_silk_evening_dress",
+        "name": "冰晶银白高开叉露背晚礼裙",
+        "isDefault": false,
+        "isNsfw": false,
+        "prose": "A breathtaking glacial pearl-white silk evening gown accented with delicate crimson floral embroidery and crystalline ice-blue beading, featuring an open backless halter bodice, a dramatic high thigh slit, sheer white opera gloves, and silver stiletto heels.",
+        "tokens": [
+          "evening gown",
+          "white silk dress",
+          "red embroidery",
+          "halterneck",
+          "backless dress",
+          "high slit",
+          "blue gemstone necklace",
+          "white opera gloves",
+          "silver heels"
+        ]
+      },
+      {
+        "id": "red_white_summer_bikini",
+        "name": "绯红雪白水引结比基尼（夏日泳装）",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "An elegant snow-white and crimson triangle halter bikini decorated with traditional Japanese mizuhiki red knot tassels and tiny gold beads, paired with a sheer white translucent beach pareo tied loosely around her hips, her signature blue teardrop pendant, and barefoot.",
+        "tokens": [
+          "bikini",
+          "white and red bikini",
+          "halterneck",
+          "red tassel",
+          "side-tie bikini bottom",
+          "white sarong",
+          "see-through",
+          "blue gemstone necklace",
+          "bare shoulders",
+          "bare midriff",
+          "barefoot"
+        ]
+      },
+      {
+        "id": "sheer_shrine_yukata",
+        "name": "微敞红白薄纱寝衣浴衣",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "A gossamer sheer pearl-white silk lounge yukata printed with faint crimson cherry blossoms, tied loosely at the waist with a soft red sash so the collar parts gently across her bare shoulders and collarbone, worn with bare legs and barefoot.",
+        "tokens": [
+          "yukata",
+          "sheer white yukata",
+          "cherry blossom print",
+          "loose obi",
+          "red sash",
+          "off shoulder",
+          "bare shoulders",
+          "blue gemstone necklace",
+          "bare legs",
+          "barefoot"
+        ]
+      },
+      {
+        "id": "crimson_lace_lingerie",
+        "name": "绯红与雪白蕾丝吊带寝衣（私密内衣）",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "Alluring crimson-and-ivory sheer floral lace lingerie with dainty red satin ribbon bows, matching lacy panties, a white silk garter belt, sheer pearl-white lace-top thigh-high stockings, her blue teardrop gem necklace, and a translucent white silk haori slipping loosely off her shoulders.",
+        "tokens": [
+          "lingerie",
+          "red and white lace bra",
+          "red panties",
+          "see-through lace",
+          "garter belt",
+          "white thighhighs",
+          "blue gemstone necklace",
+          "sheer silk robe",
+          "off shoulder",
+          "bare shoulders"
+        ]
+      },
+      {
+        "id": "disheveled_miko_robe",
+        "name": "半褪红白巫女装与绯红袴裙（私密态）",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "Her crimson-and-white miko kimono loosened at the black obi and slipped gracefully off both bare shoulders down to her elbows, revealing her bare chest and delicate blue gem pendant above her pleated crimson hakama skirt, barefoot.",
+        "tokens": [
+          "disheveled miko",
+          "open white kimono",
+          "kimono slipped off shoulders",
+          "loose black obi",
+          "red hakama",
+          "blue gemstone necklace",
+          "bare shoulders",
+          "bare breasts",
+          "barefoot"
+        ]
+      },
+      {
+        "id": "nsfw_nude",
+        "name": "雪泉沐浴·凝脂全裸态（无着装）",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "Completely free of shrine garments and ribbons except her slender blue teardrop gem necklace resting between her collarbones, with damp unbound silver-white hair trailing across her smooth bare shoulders, bare breasts, bare legs, and barefoot.",
+        "tokens": [
+          "nude",
+          "completely nude",
+          "blue gemstone necklace",
+          "bare shoulders",
+          "bare back",
+          "bare breasts",
+          "bare legs",
+          "barefoot"
+        ]
+      }
+    ]
+  },
+  "view": {
+    "characterId": "hiyuki_wuwa",
+    "displayName": "绯雪",
+    "source": "Wuthering Waves",
+    "identityProse": "Hiyuki from Wuthering Waves, a serene and aloof young shrine maiden swordsman with lustrous silver-white hair tied in a sweeping high ponytail with a crimson ribbon, piercing crimson-red eyes, and a delicate mole beneath her eye.",
+    "outfits": [
+      {
+        "outfitId": "standard",
+        "outfitName": "永世灼樱·红白露肩巫女礼装（默认）",
+        "isDefault": true,
+        "isNsfw": false,
+        "prose": "Her signature modernized crimson-and-white miko shrine maiden attire featuring a wide off-shoulder white kimono top slipping gracefully over bare shoulders and deep cleavage with crimson sleeve ribbon ties and dark leather arm straps, a delicate blue teardrop gem pendant on a slender cord around her neck, a structured black obi sash accented with crimson cords and a golden shrine bell, a flowing high-slit crimson pleated hakama skirt revealing a dark tacet mark on her hip, and heeled sandals.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      },
+      {
+        "outfitId": "torch_academy_coat",
+        "outfitName": "星炬学院雪白长风衣制服",
+        "isDefault": false,
+        "isNsfw": false,
+        "prose": "Refined Torchlight Academy Special Countermeasures attire featuring a tailored snow-white wool trench coat accented with crimson lapels and gold emblem buttons draped neatly over a black turtleneck sweater, a pleated charcoal-and-crimson academic skirt, sheer black tights, and sleek heeled ankle boots.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      },
+      {
+        "outfitId": "crimson_sakura_furisode",
+        "outfitName": "苇原灼樱绯白绘羽振袖和服",
+        "isDefault": false,
+        "isNsfw": false,
+        "prose": "An heirloom ceremonial Ashihara furisode kimono crafted from lustrous pearl-white and deep-crimson silk embroidered with gilded drifting cherry blossoms and frost motifs, cinched with a richly brocaded black-and-gold obi, crimson braided obijime cord with a golden shrine bell, white tabi socks, and lacquered zori sandals.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      },
+      {
+        "outfitId": "cozy_snow_cabin_knit",
+        "outfitName": "雪屋米白高领针织居家服",
+        "isDefault": false,
+        "isNsfw": false,
+        "prose": "Soft off-duty lounge attire consisting of an oversized ivory ribbed knit sweater slipping slightly at the collarbone with long cozy sleeves covering the backs of her hands, a soft burgundy knitted home skirt, warm cream knee-high socks, and barefoot over woven wool rugs.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      },
+      {
+        "outfitId": "frost_silk_evening_dress",
+        "outfitName": "冰晶银白高开叉露背晚礼裙",
+        "isDefault": false,
+        "isNsfw": false,
+        "prose": "A breathtaking glacial pearl-white silk evening gown accented with delicate crimson floral embroidery and crystalline ice-blue beading, featuring an open backless halter bodice, a dramatic high thigh slit, sheer white opera gloves, and silver stiletto heels.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      },
+      {
+        "outfitId": "red_white_summer_bikini",
+        "outfitName": "绯红雪白水引结比基尼（夏日泳装）",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "An elegant snow-white and crimson triangle halter bikini decorated with traditional Japanese mizuhiki red knot tassels and tiny gold beads, paired with a sheer white translucent beach pareo tied loosely around her hips, her signature blue teardrop pendant, and barefoot.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      },
+      {
+        "outfitId": "sheer_shrine_yukata",
+        "outfitName": "微敞红白薄纱寝衣浴衣",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "A gossamer sheer pearl-white silk lounge yukata printed with faint crimson cherry blossoms, tied loosely at the waist with a soft red sash so the collar parts gently across her bare shoulders and collarbone, worn with bare legs and barefoot.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      },
+      {
+        "outfitId": "crimson_lace_lingerie",
+        "outfitName": "绯红与雪白蕾丝吊带寝衣（私密内衣）",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "Alluring crimson-and-ivory sheer floral lace lingerie with dainty red satin ribbon bows, matching lacy panties, a white silk garter belt, sheer pearl-white lace-top thigh-high stockings, her blue teardrop gem necklace, and a translucent white silk haori slipping loosely off her shoulders.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      },
+      {
+        "outfitId": "disheveled_miko_robe",
+        "outfitName": "半褪红白巫女装与绯红袴裙（私密态）",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "Her crimson-and-white miko kimono loosened at the black obi and slipped gracefully off both bare shoulders down to her elbows, revealing her bare chest and delicate blue gem pendant above her pleated crimson hakama skirt, barefoot.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      },
+      {
+        "outfitId": "nsfw_nude",
+        "outfitName": "雪泉沐浴·凝脂全裸态（无着装）",
+        "isDefault": false,
+        "isNsfw": true,
+        "prose": "Completely free of shrine garments and ribbons except her slender blue teardrop gem necklace resting between her collarbones, with damp unbound silver-white hair trailing across her smooth bare shoulders, bare breasts, bare legs, and barefoot.",
+        "references": [
+          {
+            "id": "ref_01_face_closeup",
+            "name": "面部特写",
+            "shotType": "特写 · 85mm 浅景深",
+            "lens": "85mm f/1.4 Portrait Lens",
+            "targetUsage": [
+              "对白特写",
+              "微表情",
+              "情绪反应镜头",
+              "台词对峙"
+            ],
+            "fileName": "ref_01_face_closeup.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_02_half_medium",
+            "name": "3/4半身定妆",
+            "shotType": "半身 · 中景",
+            "lens": "50mm Medium Lens",
+            "targetUsage": [
+              "对话交互",
+              "过肩推拉",
+              "室内中景",
+              "双人互动"
+            ],
+            "fileName": "ref_02_half_medium.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_03_full_dynamic",
+            "name": "正面全身立姿",
+            "shotType": "全身 · 广角 50mm",
+            "lens": "50mm Wide Frame",
+            "targetUsage": [
+              "登场走入",
+              "全景走位",
+              "全身动作",
+              "空间交代"
+            ],
+            "fileName": "ref_03_full_dynamic.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_04_back_rear",
+            "name": "45°侧后背影",
+            "shotType": "侧后 · 轮廓光",
+            "lens": "85mm Cinematic Edge",
+            "targetUsage": [
+              "过肩反打",
+              "转身离去",
+              "背影叙事",
+              "神秘氛围"
+            ],
+            "fileName": "ref_04_back_rear.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_front",
+            "name": "设计图·正面",
+            "shotType": "正面 · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡正面",
+              "身份锁定",
+              "服装正面结构"
+            ],
+            "fileName": "ref_design_front.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_side",
+            "name": "设计图·侧面",
+            "shotType": "侧面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡侧面",
+              "发型厚度",
+              "服装层次"
+            ],
+            "fileName": "ref_design_side.png",
+            "url": "",
+            "pending": true
+          },
+          {
+            "id": "ref_design_back",
+            "name": "设计图·背面",
+            "shotType": "背面 90° · 对称站姿",
+            "lens": "Standard Design Sheet",
+            "targetUsage": [
+              "3渲2 角色卡背面",
+              "背后服装结构",
+              "发型背面轮廓"
+            ],
+            "fileName": "ref_design_back.png",
+            "url": "",
+            "pending": true
+          }
+        ]
+      }
+    ]
+  }
+}

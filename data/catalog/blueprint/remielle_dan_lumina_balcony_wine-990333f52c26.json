@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "remielle_dan_lumina_balcony_wine",
+  "revision": 1,
+  "sortOrder": 19143,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan_lumina_balcony_wine",
+    "characterId": "remielle_dan",
+    "title": "蕾米埃尔·丹 · 罗斯凯利法星夜露台举杯",
+    "category": "盛装礼宴",
+    "action": "手执晶莹香槟杯轻倚高空雕花石栏，夜风轻拂樱粉短发与洁白羽梢，回眸邀你共饮",
+    "location": "俯瞰霓虹海湾与璀璨都市灯海的高空晚宴石栏露台",
+    "timeOfDay": "夜晚",
+    "lighting": "宴会厅暖金门光与都市紫蓝霓虹星海形成华丽冷暖对比，流光漫过丝绒礼裙与羽翼边缘",
+    "camera": "cowboy shot, over-shoulder elegant turn, city lights bokeh",
+    "mood": "华贵浪漫、微醺撩人、邀你步入共犯舞步的星夜邂逅",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "light_novel_cover",
+    "animaStyleHint": "light_novel_cover",
+    "description": "晚宴大厅的爵士乐在身后化作柔和背景，夜风拂过俯瞰整座霓虹都市的高空露台。换上紫金丝绒露背长裙的蕾米埃尔·丹轻倚石栏，洁白羽翼在星光下微微舒展。她手持泛着金色气泡的细脚香槟杯，回头朝你轻扬下颌，粉紫眸光比整片都市夜景更让人移不开眼——「宴会里的寒暄太无聊了。比起舞伴，不如陪我做一回逃席的共犯吧？」",
+    "outfitId": "new_eridu_velvet_gown",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "formal"
+    ],
+    "sceneTags": [
+      "balcony",
+      "night_city",
+      "champagne_glass",
+      "evening_gown",
+      "looking_back",
+      "romantic",
+      "bokeh"
+    ],
+    "promptTokens": [
+      "high-altitude stone terrace balcony",
+      "panoramic neon night city skyline bokeh",
+      "starry night sky",
+      "standing by railing",
+      "holding champagne flute",
+      "turning head gracefully over shoulder",
+      "alluring playful smile",
+      "looking at viewer",
+      "warm ballroom backlight and cool violet city glow",
+      "wind softly lifting pink short hair",
+      "cowboy shot",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "swords",
+      "weapons",
+      "crowd"
+    ],
+    "promptProse": "Composed as an elegant cowboy shot on a high-altitude terrace overlooking a shimmering neon city skyline at night, Remielle Dan leans lightly against the balustrade holding a sparkling champagne flute and turns gracefully over her shoulder with an alluring, playful smile as warm ballroom light rims her pink hair and white wings.",
+    "animaCaption": "In an elegant cowboy shot on a starry terrace overlooking neon city lights, she stands by the railing holding a champagne glass and turns over her shoulder toward the viewer with an alluring, playful smile.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

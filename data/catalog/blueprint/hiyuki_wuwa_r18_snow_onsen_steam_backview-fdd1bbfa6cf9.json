@@ -1,0 +1,79 @@
+{
+  "kind": "blueprint",
+  "id": "hiyuki_wuwa_r18_snow_onsen_steam_backview",
+  "revision": 1,
+  "sortOrder": 19160,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "id": "hiyuki_wuwa_r18_snow_onsen_steam_backview",
+    "characterId": "hiyuki_wuwa",
+    "title": "绯雪 · 飞雪露天温泉雾气中的赤裸回眸",
+    "category": "水光湿身",
+    "action": "在飘雪与暖雾交织的露天岩泉池边赤身坐于温石之上，湿润霜白长发披贴裸背回眸温柔凝望",
+    "location": "白雪覆石、竹影灯笼暖光穿透热雾的私密露天雪见温泉",
+    "timeOfDay": "夜晚",
+    "lighting": "木格灯笼琥珀暖光与冷蓝夜雪穿透温润白雾，在湿滑雪肌与细密水珠间勾勒珍珠般通透高光",
+    "camera": "medium shot, over-shoulder back view turning toward camera, steamy dreamy snow depth of field",
+    "mood": "冰霜消融于热泉之中的极境唯美、毫无防备的温柔凝视",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "r18_elegant_boudoir",
+    "description": "冬夜细雪静静落入氤氲着浓密白雾的露天岩泉，池畔竹灯笼透出融融暖光。卸下全部礼装的绯雪赤身坐在温热平滑的泉边青石上，未束起的湿润霜白长发柔顺贴在泛红雪白的裸背与香肩间，颈间唯余那枚冰蓝宝石吊坠映着水光。细密水珠沿背脊与腰线缓缓滑落，察觉你走近的她回过眸来，清冷眉眼彻底化作一池温柔春水——「泉水很暖……别站在风雪里了，下来吧。」",
+    "outfitId": "nsfw_nude",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "snow_onsen",
+      "steamy_bath",
+      "falling_snow",
+      "wet_hair",
+      "water_droplets",
+      "looking_back",
+      "bare_skin",
+      "r18"
+    ],
+    "promptTokens": [
+      "secluded open-air snowy japanese rock onsen at night",
+      "gentle falling snowflakes",
+      "warm glowing wooden bamboo lantern",
+      "soft rising hot spring steam",
+      "sitting on smooth wet hot spring rock edge",
+      "looking back over bare shoulder",
+      "looking at viewer",
+      "wet long silver-white hair clinging softly to bare back",
+      "glistening water droplets on warm flushed skin",
+      "soft tender blush",
+      "gentle melting crimson eyes",
+      "warm lantern glow and cool snowy night contrast",
+      "medium shot",
+      "dreamy shallow depth of field"
+    ],
+    "negativeTokens": [
+      "clothes",
+      "towel",
+      "katana",
+      "high ponytail"
+    ],
+    "promptProse": "Composed as an ethereal, luminous medium shot beside a secluded snowy open-air rock onsen at night, Hiyuki sits gracefully on the smooth steaming pool edge looking back over her bare shoulder toward the viewer, her wet unbound silver-white hair clinging softly against her warm flushed back as gentle steam and falling snowflakes catch amber lantern light.",
+    "animaCaption": "In a dreamy snowy open-air onsen medium shot filled with glowing steam, she sits completely nude on the wet rock edge looking back over her bare shoulder with wet long silver-white hair, glistening water droplets, and a tender flushed gaze.",
+    "nsfwTokens": [
+      "completely nude",
+      "nude",
+      "bare back",
+      "sideboob",
+      "bare breasts",
+      "bare hips",
+      "bare legs",
+      "wet skin",
+      "water droplets",
+      "soft hot spring steam",
+      "nsfw"
+    ],
+    "nsfwProse": "Completely unclothed along the steaming rock edge of the snowy open-air hot spring, wearing only her slender blue teardrop gem necklace, her bare back, bare shoulders, side breast curve, and bare hips glisten with fine water droplets amid translucent rising steam.",
+    "compositionIntent": "single"
+  }
+}

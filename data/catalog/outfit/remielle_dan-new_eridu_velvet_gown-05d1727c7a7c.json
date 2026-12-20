@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/new_eridu_velvet_gown",
+  "revision": 1,
+  "sortOrder": 4257,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "new_eridu_velvet_gown",
+      "name": "新艾利都紫金露背晚礼裙",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "盛装礼服",
+      "prose": "An opulent royal-amethyst velvet and sheer pearl-white silk evening gown with a plunging halter backless neckline designed around her white wings, delicate silver filigree embroidery along her waist, a daring high thigh slit, sheer opera gloves, and diamond drop earrings.",
+      "tokens": [
+        "evening gown",
+        "purple velvet dress",
+        "backless dress",
+        "halterneck",
+        "high slit",
+        "silver embroidery",
+        "sheer opera gloves",
+        "drop earrings",
+        "high heels"
+      ]
+    }
+  }
+}

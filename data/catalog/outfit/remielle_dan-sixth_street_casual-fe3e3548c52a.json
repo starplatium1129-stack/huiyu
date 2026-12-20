@@ -1,0 +1,30 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/sixth_street_casual",
+  "revision": 1,
+  "sortOrder": 4258,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "sixth_street_casual",
+      "name": "六分街午后露肩针织私服",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "现代日常",
+      "prose": "Chic New Eridu off-duty street fashion featuring a soft cream off-shoulder cropped cable-knit sweater over a delicate lavender camisole, a sleek high-waisted charcoal pleated miniskirt with silver chain hardware, a slender silver choker, sheer white knee socks, and stylish platform loafers.",
+      "tokens": [
+        "off-shoulder sweater",
+        "white sweater",
+        "purple camisole",
+        "silver choker",
+        "black pleated skirt",
+        "miniskirt",
+        "white kneehighs",
+        "platform loafers"
+      ]
+    }
+  }
+}

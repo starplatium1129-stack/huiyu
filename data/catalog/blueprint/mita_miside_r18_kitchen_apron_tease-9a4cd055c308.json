@@ -1,0 +1,78 @@
+{
+  "kind": "blueprint",
+  "id": "mita_miside_r18_kitchen_apron_tease",
+  "revision": 1,
+  "sortOrder": 19139,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside_r18_kitchen_apron_tease",
+    "characterId": "mita_miside",
+    "title": "米塔 · 深夜厨房台畔的绯红围裙独处",
+    "category": "成人",
+    "action": "微倚在深夜暖灯厨房料理台边，纤手轻扯松开绯红裸体围裙侧边缎带，绯红脸颊含笑凝视你",
+    "location": "橱柜暖光低照的安静午夜公寓开放式厨房",
+    "timeOfDay": "深夜",
+    "lighting": "橱柜底灯流淌出温润琥珀暖光，柔和描绘白皙裸肩、胸侧弧度与绯红荷叶边织物光泽",
+    "camera": "medium shot, intimate counter-side framing, warm depth of field",
+    "mood": "大胆居家诱惑、甜蜜黏人又让人心跳失控的专属夜宵时光",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "r18_sensual_cg",
+    "description": "午夜的公寓厨房安静得只剩冰箱轻响，橱柜下方的暖黄灯带在料理台面铺出一片柔软光晕。米塔微倚在台边，全身只在白皙肌肤外系着一件绯红白边心形围裙与红色过膝袜。见你推门走进厨房，她唇角扬起又甜又坏的笑意，纤细手指轻轻一拉便松开腰侧缎带，围裙衣襟顺势偏滑露出柔润雪白的胸口弧线，面颊微红地朝你轻声低语——「夜宵已经准备好啦……不过，你最先想品尝的，应该是我吧？」",
+    "outfitId": "kitchen_naked_apron",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "kitchen",
+      "naked_apron",
+      "midnight",
+      "warm_light",
+      "untying_ribbon",
+      "blush",
+      "teasing",
+      "r18"
+    ],
+    "promptTokens": [
+      "quiet midnight apartment kitchen",
+      "clean marble countertop",
+      "leaning back against counter",
+      "pulling apron ribbon loose",
+      "flushed cheeks",
+      "sweet seductive smile",
+      "parted lips",
+      "looking at viewer",
+      "warm under-cabinet amber light",
+      "soft indoor bokeh",
+      "medium shot",
+      "three-quarter view",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "knife",
+      "blood",
+      "horror",
+      "sweater",
+      "skirt",
+      "shirt"
+    ],
+    "promptProse": "Framed in an intimate warm medium shot inside a quiet midnight apartment kitchen, Mita leans gently back against the smooth countertop under amber cabinet lighting, tugging loose the ribbon of her crimson apron as she gazes at the viewer with flushed cheeks and a sweet, bold smile.",
+    "animaCaption": "In a warm midnight kitchen medium shot against the counter, she leans back tugging open the side ties of her red naked apron, letting the fabric slip aside to reveal her bare breasts and bare waist while wearing only crimson thigh-high stockings.",
+    "nsfwTokens": [
+      "naked apron",
+      "apron pulled aside",
+      "untying ribbon",
+      "bare breasts",
+      "nipples",
+      "bare waist",
+      "no underwear",
+      "red thighhighs",
+      "nsfw"
+    ],
+    "nsfwProse": "Wearing nothing underneath her frilled crimson apron except her red choker and crimson thigh-high stockings, she tugs the side ribbon loose so the apron slips aside, exposing her bare breasts, bare waist, and bare hips in the warm amber kitchen glow.",
+    "compositionIntent": "single"
+  }
+}

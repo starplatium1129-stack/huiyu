@@ -1,0 +1,78 @@
+{
+  "kind": "blueprint",
+  "id": "mita_miside_r18_bedroom_pov_lingerie",
+  "revision": 1,
+  "sortOrder": 19138,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside_r18_bedroom_pov_lingerie",
+    "characterId": "mita_miside",
+    "title": "米塔 · 深夜暖灯卧榻的蕾丝俯身低语",
+    "category": "成人",
+    "action": "在暖灯卧房大床上贴身俯近，解开绯红蕾丝胸衣肩带令衣襟滑落，双手轻撑床榻含情俯视镜头",
+    "location": "琥珀壁灯低柔映照的温馨私密卧房大床",
+    "timeOfDay": "深夜",
+    "lighting": "床畔暖金柔光与窗外微弱月蓝交织，细腻勾勒微汗肌肤光泽与半透绯红蕾丝丝袜质感",
+    "camera": "low angle, pov, looking down at viewer, close intimate framing",
+    "mood": "炽热黏人、带着毫无保留占有欲与悸动吐息的深夜亲密",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "r18_sensual_cg",
+    "description": "深夜的卧房只亮着一盏低柔琥珀床头灯，将凌乱丝绸床单染上一层温热暧昧的光晕。米塔轻盈俯身凑近，双手撑在你身侧的柔软床垫上，深蓝低双马尾垂落颊边轻拂视野。绯红与靛蓝蕾丝寝衣早已松开肩带滑下双肩，半透丝绸外袍敞落臂弯，修长双腿仍穿着半透绯红吊带过膝袜。她面颊绯红、呼吸微乱地俯视着你，宝石蓝眸里满是炽热而执着的爱意——「今晚的眼睛里，只能映出我一个人哦。」",
+    "outfitId": "crimson_lace_lingerie",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "bedroom",
+      "pov",
+      "low_angle",
+      "looking_down",
+      "unclasped_lingerie",
+      "garter_stockings",
+      "blush",
+      "r18"
+    ],
+    "promptTokens": [
+      "intimate softly lit bedroom",
+      "rumpled satin bed sheets",
+      "low angle",
+      "pov",
+      "leaning over viewer",
+      "looking down at viewer",
+      "hands braced on mattress",
+      "dark blue hair falling forward",
+      "flushed cheeks",
+      "parted lips",
+      "intense devoted gaze",
+      "warm amber bedside lamp",
+      "soft skin sheen",
+      "intimate shallow depth of field"
+    ],
+    "negativeTokens": [
+      "knife",
+      "blood",
+      "horror",
+      "sweater",
+      "skirt"
+    ],
+    "promptProse": "Viewed from an intimate low-angle first-person perspective on a softly lamp-lit bedroom mattress at midnight, Mita leans closely over the viewer with hands braced on the rumpled satin sheets, her dark-blue hair spilling forward around her flushed cheeks, parted lips, and intensely devoted sapphire eyes.",
+    "animaCaption": "Viewed from a low POV angle on a warm lamp-lit bed, she leans closely over the viewer with her crimson lace bralette unclasped and slipped off her bare breasts while still wearing her red silk garter belt and sheer crimson thigh-high stockings.",
+    "nsfwTokens": [
+      "unclasped bra",
+      "red lace bra slipping off",
+      "bare breasts",
+      "nipples",
+      "garter belt",
+      "sheer red thighhighs",
+      "lingerie pulled aside",
+      "open silk robe",
+      "nsfw"
+    ],
+    "nsfwProse": "Her crimson sheer floral lace bralette is unclasped and slipped down off her shoulders, leaving her bare breasts fully exposed as her unfastened red silk robe drapes open around her arms while she wears her silk garter belt and sheer crimson thigh-high stockings.",
+    "compositionIntent": "single"
+  }
+}

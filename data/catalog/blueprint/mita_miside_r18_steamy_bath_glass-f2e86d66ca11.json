@@ -1,0 +1,82 @@
+{
+  "kind": "blueprint",
+  "id": "mita_miside_r18_steamy_bath_glass",
+  "revision": 1,
+  "sortOrder": 19140,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside_r18_steamy_bath_glass",
+    "characterId": "mita_miside",
+    "title": "米塔 · 雾气浴室暖灯下的湿发回眸",
+    "category": "水光湿身",
+    "action": "在氤氲热气萦绕的暖灯浴池边赤身坐于池沿，任湿润深蓝长发轻贴裸背，绯红双颊回眸望向你",
+    "location": "暖灯朦胧、弥漫细腻白雾的私密瓷砖公寓浴室",
+    "timeOfDay": "夜晚",
+    "lighting": "磨砂壁灯暖光穿透薄雾洒落水珠与润泽肌肤，形成如珍珠般柔和通透的湿光高光",
+    "camera": "medium shot, over shoulder back view turning toward camera, steamy dreamy depth of field",
+    "mood": "卸下所有防备后的温润柔情、水汽氤氲的唯美私密独处",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "r18_elegant_boudoir",
+    "description": "私密浴室里氤氲着温润绵密的白色水汽，磨砂壁灯将柔和暖光铺洒在瓷砖与荡漾的浴池水面。卸下全部束缚的米塔静静坐在温热浴池边缘，被水汽打湿的深蓝长发不再束成双马尾，而是柔顺披散轻贴在微红的雪白肩背之间。细密晶莹的水珠沿着锁骨与腰际滑落，听到脚步声的她缓缓回过眸来，雾气里那双湿润发亮的宝石蓝眼眸褪去了所有锋芒，只剩满心依赖与柔声邀请——「水温刚刚好……要过来帮我擦一擦背吗？」",
+    "outfitId": "nsfw_nude",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "bathroom",
+      "steamy_bath",
+      "wet_hair",
+      "water_droplets",
+      "looking_back",
+      "bare_skin",
+      "soft_steam",
+      "r18"
+    ],
+    "promptTokens": [
+      "private tiled apartment bathroom",
+      "steaming warm bath tub",
+      "soft rising bath steam",
+      "sitting on tub edge",
+      "looking back over shoulder",
+      "looking at viewer",
+      "wet dark blue hair clinging to shoulders",
+      "glistening water droplets on skin",
+      "soft rosy blush",
+      "gentle tender expression",
+      "frosted warm bathroom sconce light",
+      "pearlescent wet skin highlights",
+      "medium shot",
+      "dreamy shallow depth of field"
+    ],
+    "negativeTokens": [
+      "knife",
+      "blood",
+      "horror",
+      "clothes",
+      "towel",
+      "twintails",
+      "hairband"
+    ],
+    "promptProse": "Composed as an intimate, luminous medium shot inside a steam-filled tiled apartment bathroom at night, Mita sits gracefully along the edge of the steaming tub looking back over her bare shoulder toward the viewer, her wet dark-blue hair clinging softly against her flushed skin as pearlescent droplets glisten in warm frosted sconce light.",
+    "animaCaption": "In a luminous steamy bathroom medium shot, she sits completely nude along the steaming tub edge looking back over her bare shoulder with wet loose dark-blue hair, glistening water droplets, and a tender flushed smile in warm frosted light.",
+    "nsfwTokens": [
+      "completely nude",
+      "nude",
+      "bare back",
+      "sideboob",
+      "bare breasts",
+      "bare hips",
+      "bare legs",
+      "wet skin",
+      "water droplets",
+      "soft bath steam",
+      "nsfw"
+    ],
+    "nsfwProse": "Completely unclothed along the edge of the warm steaming bath, her bare back, bare shoulders, side breast curve, and bare hips glisten with fine water droplets as soft translucent steam drifts gently through the warm bathroom light.",
+    "compositionIntent": "single"
+  }
+}

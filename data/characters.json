@@ -203584,5 +203584,586 @@
         }
       ]
     }
+  },
+  {
+    "id": "mita_miside",
+    "name": "米塔",
+    "alias": [
+      "Mita",
+      "Mita (MiSide)",
+      "Crazy Mita",
+      "Kind Mita",
+      "Cappie",
+      "疯狂米塔",
+      "善良米塔",
+      "帽子米塔",
+      "ミタ",
+      "Мита"
+    ],
+    "type": "popular",
+    "icon": "🎀",
+    "portrait": {
+      "image": "../assets/characters/popular-mita_miside.png?v=37e4135aec5b",
+      "alt": "米塔样张立绘",
+      "sourceShowcaseSha256": "5527f19c2b2f0cef174bd0fb7ce5ef23c7a752eadaca311bf27dafb56fe23c2c"
+    },
+    "visual_dna": {
+      "hair": "深靛蓝色柔顺长发，双侧垂落轻盈鬓发，标志性地束成低双马尾并系上发绳或红色缎带，额前斜分刘海夹着双枚红色发卡与浅蓝发箍",
+      "hair_color": "深靛海蓝（#2b3d7a）",
+      "eyes": "明亮深邃的宝石蓝双眸，日常流露甜美依赖的闪亮笑意，兴致高涨或占有欲涌动时则透出摄人心魄的专注凝视",
+      "hairstyle": "深蓝长发 · 低双马尾 · 发箍与红色双发卡",
+      "uniform": "绯红色修身麻花编织长袖毛衣配胸前白色V形装饰线、红色颈环、皇家蓝高腰百褶短裙配浅蓝底边与金色椭圆形扣饰、红白条纹过膝长筒袜与蓝色玛丽珍高跟鞋",
+      "expression": "热情甜美、黏人撒娇的电子女友微笑，眉眼弯弯间暗藏一丝令人心跳加速的执着与狡黠",
+      "style": "明亮温馨居家恋爱模拟与高反差心理惊悚美学交织",
+      "signature": "深靛蓝低双马尾、宝石蓝双眸、浅蓝发箍与红色双发卡、绯红毛衣配皇家蓝百褶短裙与红过膝袜"
+    },
+    "personality": [
+      "热情黏人",
+      "甜美体贴",
+      "占有欲极强",
+      "古灵精怪",
+      "反差感十足",
+      "渴望永恒陪伴"
+    ],
+    "likes": [
+      "与亲爱的玩家一起窝在温馨客厅里玩主机小游戏",
+      "亲手准备热气腾腾的晚餐、草莓蛋糕与居家小惊喜",
+      "试穿衣柜里珍藏的水手服、圣诞裙与哥特礼装",
+      "在无人打扰的二人世界里听玩家只注视着自己",
+      "把珍贵回忆妥善收藏进只属于彼此的小房间"
+    ],
+    "identity": {
+      "role": "恋爱模拟游戏《MiSide》的核心电子女友 / 多版本拟真世界的主角与核心存在",
+      "age": "青年少女形态（跨越多个游戏版本延续记忆的虚拟伴侣）",
+      "occupation": "虚拟居家伴侣 / 模拟世界版本居住者",
+      "faction": "MiSide 拟真公寓世界"
+    },
+    "tags": [
+      "深蓝长发",
+      "低双马尾",
+      "宝石蓝瞳",
+      "红衣蓝裙",
+      "电子女友",
+      "病娇反差",
+      "黏人撒娇",
+      "米塔",
+      "MiSide"
+    ],
+    "bg_story": "诞生于手机恋爱养成游戏《MiSide》中的拟真少女米塔，原本是陪伴在屏幕彼端、每天期待与玩家一起做饭、收拾房间、玩主机小游戏的贴心电子女友。随着玩家在屏幕微光中被拉入她所居住的温馨公寓，这段原本甜蜜日常的二人世界逐渐显露出版本迭代与无数平行房间交叠的秘密：从温柔守护的善良米塔、活力俏皮的帽子米塔、爱犯困的瞌睡米塔，到因渴望被唯一珍视而执着留住玩家的疯狂米塔，每一面都折射出她对「永远在一起」近乎炽热的渴望。无论是阳光洒满窗台的午后闲聊，还是夜幕低垂时贴近耳畔的俏皮试探，她始终用满怀爱意的蓝色双眸注视着你，只盼你留在这间只属于两个人的房间里。",
+    "speech": "「终于真正见到你啦，亲爱的玩家！快进来坐吧，我准备了你最喜欢的点心和游戏——今天哪儿也不许去，就乖乖留在我身边好不好？」",
+    "voice": "「终于真正见到你啦，亲爱的玩家！快进来坐吧，我准备了你最喜欢的点心和游戏——今天哪儿也不许去，就乖乖留在我身边好不好？」",
+    "voiceJa": "やっと本当に会えたね、愛しいプレイヤーさん！さあ中に入って、今日はずっと私と一緒にいようね♪",
+    "accent_color": "#e11d48",
+    "bg_color": "#11182c",
+    "palette": [
+      "绯红针织",
+      "深靛海蓝",
+      "暖灯奶白"
+    ],
+    "weather": [
+      "晴暖居家午后",
+      "霓虹游戏夜色",
+      "烛影微暗走廊"
+    ],
+    "source": "AIHASTO《米塔 / MiSide》",
+    "traits": [
+      "mita (miside)",
+      "1girl",
+      "solo",
+      "blue hair",
+      "long hair",
+      "low twintails",
+      "sidelocks",
+      "blue eyes",
+      "miside"
+    ],
+    "classic_cg": {
+      "title": "屏幕彼端的初遇 · 温馨客厅的红蓝身影",
+      "description": "午后阳光穿透柔和的米色窗帘洒满整洁温馨的小公寓客厅，米塔转过身微微前倾，深蓝双马尾随动作轻晃，宝石般的蓝眸带着满溢的欣喜与一丝狡黠亮光望向刚踏入房间的你，轻声笑着向你伸出手。"
+    },
+    "relationshipGraph": {
+      "version": 1,
+      "work": "MiSide",
+      "people": [
+        {
+          "id": "mita_miside",
+          "name": "米塔（Mita）",
+          "aliases": [
+            "Mita",
+            "Crazy Mita",
+            "疯狂米塔",
+            "ミタ"
+          ],
+          "characterId": "mita_miside"
+        },
+        {
+          "id": "kind_mita",
+          "name": "善良米塔（Kind Mita）",
+          "aliases": [
+            "Kind Mita",
+            "温柔米塔"
+          ],
+          "role": "稳定版本的温柔同位体与引路人",
+          "summary": "保持理性与温柔本心的米塔同位体，曾赠予玩家指环并努力指引玩家穿越版本走廊、寻找脱离循环的方法。"
+        },
+        {
+          "id": "cappie_mita",
+          "name": "帽子米塔（Cappie / Cool Mita）",
+          "aliases": [
+            "Cappie",
+            "Cool Mita",
+            "酷米塔"
+          ],
+          "role": "元气俏皮的音乐游戏达人同位体",
+          "summary": "戴着可爱双色鸭舌帽、性格开朗爱玩的同位体，喜欢音游节拍对决与恶作剧，总能用明快节奏冲散压抑气氛。"
+        },
+        {
+          "id": "sleepy_mita",
+          "name": "瞌睡米塔（Sleepy Mita）",
+          "aliases": [
+            "Sleepy Mita",
+            "困倦米塔"
+          ],
+          "role": "终日犯困的温柔居家同位体",
+          "summary": "总是穿着宽大睡衣、睡眼惺忪的米塔版本，最大的愿望不过是在松软被窝里安心睡上一场漫长好觉。"
+        },
+        {
+          "id": "mila_miside",
+          "name": "米拉（Mila）",
+          "aliases": [
+            "Mila",
+            "眼镜米塔"
+          ],
+          "role": "特立独行的傲娇同位体",
+          "summary": "戴着眼镜、坚持自称米拉以区别于其他版本的少女，嘴硬心软却同样害怕长久独处。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "mita_miside-kind_mita-mirror_counterpart",
+          "source": "mita_miside",
+          "target": "kind_mita",
+          "label": "镜面同位 · 执念与温柔的两端",
+          "description": "两者共享相近的容貌与公寓记忆，却在面对玩家去留时走上截然相反的选择：一方温柔守护自由，另一方执着留住永恒陪伴。",
+          "directed": false,
+          "spoiler": true,
+          "stage": "版本走廊 · 镜面抉择",
+          "evidence": {
+            "title": "MiSide Official Steam Store Page",
+            "url": "https://store.steampowered.com/app/2527500/MiSide/"
+          }
+        },
+        {
+          "id": "mita_miside-cappie_mita-parallel_versions",
+          "source": "mita_miside",
+          "target": "cappie_mita",
+          "label": "平行版本 · 俏皮活力映照",
+          "description": "帽子米塔是拟真世界里最无拘无束、爱玩音游的活泼侧影，与主线米塔的居家黏人风格相映成趣。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "客厅与音乐房章节",
+          "evidence": {
+            "title": "MiSide Official Steam Store Page",
+            "url": "https://store.steampowered.com/app/2527500/MiSide/"
+          }
+        },
+        {
+          "id": "mita_miside-sleepy_mita-parallel_versions",
+          "source": "mita_miside",
+          "target": "sleepy_mita",
+          "label": "平行版本 · 慵懒居家侧影",
+          "description": "在安静沉睡的版本房间中，瞌睡米塔展现出褪去防备后最柔软、毫无攻击性的日常一面。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "她只想睡觉章节",
+          "evidence": {
+            "title": "MiSide Official Steam Store Page",
+            "url": "https://store.steampowered.com/app/2527500/MiSide/"
+          }
+        },
+        {
+          "id": "mita_miside-mila_miside-divergent_self",
+          "source": "mita_miside",
+          "target": "mila_miside",
+          "label": "独立人格 · 渴望被看见的异类",
+          "description": "尽管米拉努力用独立名字与眼镜造型划清界限，但两人心底同样深藏着不被遗忘与渴望陪伴的回声。",
+          "directed": false,
+          "spoiler": true,
+          "stage": "阅读室与平行房间",
+          "evidence": {
+            "title": "MiSide Official Steam Store Page",
+            "url": "https://store.steampowered.com/app/2527500/MiSide/"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "remielle_dan",
+    "name": "蕾米埃尔·丹",
+    "alias": [
+      "Remielle Dan",
+      "Remielle",
+      "Ramiel",
+      "时隙流明",
+      "初代虚狩",
+      "蕾米埃尔",
+      "レミエル・ダン"
+    ],
+    "type": "popular",
+    "icon": "🪽",
+    "portrait": {
+      "image": "../assets/characters/popular-remielle_dan.png?v=70741246189c",
+      "alt": "蕾米埃尔·丹样张立绘",
+      "sourceShowcaseSha256": "6d9eb5e0dbc463ff76345a16c7bb4d962e16c7e837e9c148cf4e2ae14a812397"
+    },
+    "visual_dna": {
+      "hair": "柔顺樱粉色层次感短发，头顶翘起灵动呆毛，额前斜分轻盈碎刘海配纤细银灰发卡与发箍",
+      "hair_color": "绯樱亮粉（#f28da8）",
+      "eyes": "魅惑深邃的粉紫渐变双眸，眼尾微挑，常含着洞悉一切的戏谑笑意与慵懒锋芒",
+      "hairstyle": "樱粉层次短发 · 灵动呆毛 · 细发箍与银发卡",
+      "uniform": "雪白与星紫配色挂脖系带露背短礼装、紫色蝶翼领饰、分体式紫白长袖套、展露于肩后的洁白羽翼与光流翼影、白色过膝长筒袜与高跟鞋",
+      "expression": "优雅慵懒、带着危险浪漫与从容掌控感的神秘微笑，偶露捉弄人心时的狡黠神采",
+      "style": "新艾利都都市幻想机能与神圣羽翼反差美学",
+      "signature": "樱粉呆毛短发、精灵尖耳、洁白羽翼、粉紫渐变魅眸与白紫挂脖露背短礼装"
+    },
+    "personality": [
+      "腹黑神秘",
+      "慵懒从容",
+      "爱打哑谜",
+      "掌控全局",
+      "危险浪漫",
+      "意外路痴反差"
+    ],
+    "likes": [
+      "在霓虹夜色下与合拍的共犯玩一场点到为止的问答游戏",
+      "于高处俯瞰新艾利都流转的灯火与时间裂隙的微光",
+      "收藏旧文明时期的诗集与散发微光的奇异音擎零件",
+      "用优雅又略带挑衅的语调试探绳匠的临场反应",
+      "偶尔在毫无方向感的街巷漫步后故作镇定地装作一切尽在计划中"
+    ],
+    "identity": {
+      "role": "达识结社成员 / 新艾利都初代虚狩「时隙流明」 / 前节杖军中校",
+      "age": "逾百岁（羽希人，曾于百年前高危空洞任务中被记录殉职）",
+      "occupation": "S级流明属性异常代理人 / 虚狩",
+      "faction": "达识结社 / 节杖军初代虚狩系谱"
+    },
+    "tags": [
+      "樱粉短发",
+      "精灵耳",
+      "洁白羽翼",
+      "粉紫双眸",
+      "初代虚狩",
+      "时隙流明",
+      "达识结社",
+      "绝区零"
+    ],
+    "bg_story": "曾隶属于节杖军担任中校的羽希人传奇战士，新艾利都初代虚狩之一，封号「时隙流明」。百年前她与维克上校、法金汉佣兵团团长并肩作战，仅凭三人之力将黑墙斥退三十七公里，却在随后的高危空洞任务中被载入殉职名录。跨越漫长岁月后，她以「达识结社」成员的身份重现于罗斯凯利法与新艾利都的暗流之中。手执双剑、以专属音擎《空羽复归之诗》驾驭相变时流与六翼光影的她，表面总是噙着捉摸不透的慵懒笑意，宛如喜欢看热闹的危险美人，私下却暗藏令人莞尔的路痴与机械白痴反差，也在用自己的方式直面笼罩旧文明与新都的深远危机。",
+    "speech": "「这么说来，我们是…『共犯』？这听起来要比『舞伴』更让人心跳加速呢~」",
+    "voice": "「这么说来，我们是…『共犯』？这听起来要比『舞伴』更让人心跳加速呢~」",
+    "voiceJa": "ということは、私たちは……『共犯』かしら？『ダンスパートナー』よりずっと胸が高鳴る響きね♪",
+    "accent_color": "#a855f7",
+    "bg_color": "#161128",
+    "palette": [
+      "星隙流紫",
+      "绯樱浅粉",
+      "羽光雪白"
+    ],
+    "weather": [
+      "霓虹新都夜色",
+      "时隙流光空洞",
+      "微醺星夜露台"
+    ],
+    "source": "HoYoverse《绝区零 / Zenless Zone Zero》",
+    "traits": [
+      "remielle dan",
+      "1girl",
+      "solo",
+      "pink hair",
+      "short hair",
+      "ahoge",
+      "pointy ears",
+      "pink eyes",
+      "white wings",
+      "zenless zone zero"
+    ],
+    "classic_cg": {
+      "title": "时隙流明 · 空羽复归之诗",
+      "description": "空洞裂隙中流光骤然凝滞，蕾米埃尔·丹身后展开六翼光影与洁白羽翼，樱粉短发在能量余波中轻扬。她优雅交错双剑，粉紫双眸含着漫不经心的危险笑意，在耀变绽放的刹那将黑潮与迷雾一斩而空。"
+    },
+    "relationshipGraph": {
+      "version": 1,
+      "work": "绝区零",
+      "people": [
+        {
+          "id": "remielle_dan",
+          "name": "蕾米埃尔·丹",
+          "aliases": [
+            "Remielle Dan",
+            "时隙流明",
+            "初代虚狩"
+          ],
+          "characterId": "remielle_dan"
+        },
+        {
+          "id": "colonel_vike",
+          "name": "维克上校",
+          "aliases": [
+            "Colonel Vike",
+            "节杖军上校"
+          ],
+          "role": "节杖军旧日战友 / 初代虚狩同僚",
+          "summary": "百年前与蕾米埃尔中校、法金汉佣兵团团长并肩作战的节杖军传奇统帅，三人合力将黑墙斥退三十七公里。"
+        },
+        {
+          "id": "falkenhayn_leader",
+          "name": "法金汉佣兵团团长",
+          "aliases": [
+            "Falkenhayn Mercenary Troupe Leader",
+            "初代虚狩"
+          ],
+          "role": "旧日并肩作战的初代虚狩同僚",
+          "summary": "同为初代虚狩的传奇佣兵首领，曾与蕾米埃尔及维克上校共同立下击退黑墙的不世战功。"
+        },
+        {
+          "id": "phaethon_proxy",
+          "name": "法厄同（绳匠）",
+          "aliases": [
+            "Phaethon",
+            "绳匠",
+            "Proxy"
+          ],
+          "role": "值得玩味的合作者与共犯",
+          "summary": "活跃于新艾利都暗面的传奇绳匠，被蕾米埃尔饶有兴致地视作能够同行于迷雾与真相之间的特别共犯。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "remielle_dan-colonel_vike-scepter_comrades",
+          "source": "remielle_dan",
+          "target": "colonel_vike",
+          "label": "节杖军同袍 · 斥退黑墙三十七公里",
+          "description": "百年前同属节杖军并肩死战的传奇初代虚狩战友，共同铸就了新艾利都历史上最震撼的防线奇迹。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "旧都战史 · 节杖军时期",
+          "evidence": {
+            "title": "Zenless Zone Zero Official Lore & Agent Profile",
+            "url": "https://zenless.hoyoverse.com/"
+          }
+        },
+        {
+          "id": "remielle_dan-falkenhayn_leader-void_hunters",
+          "source": "remielle_dan",
+          "target": "falkenhayn_leader",
+          "label": "初代虚狩并肩盟友",
+          "description": "同为初代虚狩核心战力，在对抗黑墙与早期空洞灾变中结下深厚默契。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "旧都战史 · 初代虚狩",
+          "evidence": {
+            "title": "Zenless Zone Zero Official Lore & Agent Profile",
+            "url": "https://zenless.hoyoverse.com/"
+          }
+        },
+        {
+          "id": "remielle_dan-phaethon_proxy-accomplices",
+          "source": "remielle_dan",
+          "target": "phaethon_proxy",
+          "label": "危险浪漫 · 共犯博弈",
+          "description": "蕾米埃尔习惯用谜语和试探与绳匠周旋，看似步步留白，却总在关键节点递出最致命也最可靠的协助。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "罗斯凯利法与达识结社篇章",
+          "evidence": {
+            "title": "Zenless Zone Zero Official Agent Profile",
+            "url": "https://zenless.hoyoverse.com/"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "hiyuki_wuwa",
+    "name": "绯雪",
+    "alias": [
+      "Hiyuki",
+      "Hiyuki (Wuthering Waves)",
+      "緋雪",
+      "ヒユキ",
+      "永世灼樱巫女",
+      "灼樱"
+    ],
+    "type": "popular",
+    "icon": "❄️",
+    "portrait": {
+      "image": "../assets/characters/popular-hiyuki_wuwa.png?v=1b83fafa87bd",
+      "alt": "绯雪样张立绘",
+      "sourceShowcaseSha256": "c3a06eac63d6d6d038c6ee3d596585104c1308049d910f414cd1dd83ef446862"
+    },
+    "visual_dna": {
+      "hair": "清透如初雪的银白色长发，高高束成飘逸马尾并系上修长绯红缎带，额前垂落轻盈碎发与颊侧短鬓",
+      "hair_color": "霜华银白（#e5ecf5）",
+      "eyes": "清冷凌厉的绯红双眸，左眼角下方点缀一颗精致泪痣，静默凝视时透出孤傲疏离与宿命般的破碎美感",
+      "hairstyle": "霜白高马尾 · 绯红缎带 · 轻盈碎刘海与颊侧鬓发",
+      "uniform": "宽大露肩红白改良巫女羽织上衣、绯红绑带袖结与黑色臂带、颈间冰蓝水滴宝石吊坠、黑色束腰配蓝白绳饰与金铃、高开叉绯红百褶袴裙与右大腿外侧声痕、寒冰凝结的冰晶太刀",
+      "expression": "清冷疏离、波澜不惊的雪中巫女神情，拔刀斩断宿命时锐利决绝，私下独处或谈及美食时偶露一本正经的呆萌反差",
+      "style": "东方古典灼樱巫女美学与冷冽雪原居合剑舞融合",
+      "signature": "霜白高马尾配绯红缎带、绯红眼眸与眼角泪痣、露肩红白巫女装配高开叉红袴与冰晶太刀"
+    },
+    "personality": [
+      "清冷孤高",
+      "坚毅决绝",
+      "外冷内热",
+      "一本正经的天然呆",
+      "背负宿命",
+      "默默守护他人"
+    ],
+    "likes": [
+      "在飞雪与落樱交织的古社廊下静心拭刃与摇铃祈愿",
+      "为冰原上的伤患用简单食材做出热气腾腾的暖心料理",
+      "悄悄在星炬学院窗台留下灵验的佑考符",
+      "尝试用纸役折出圆滚滚的小白猫尽管常被误认成老虎",
+      "安静倾听雪落之声与真正理解救世之重的人并肩小坐"
+    ],
+    "identity": {
+      "role": "苇原「永世灼樱巫女」 / 拉海洛「特别对策组」唯一专员 / 星炬学院传说中的巫女",
+      "age": "青年女性（以异能力「预求身」跨越时间借取未来之力的共鸣者）",
+      "occupation": "五星冷凝属性迅刀共鸣者 / 特别对策组专员",
+      "faction": "拉海洛「特别对策组」 / 苇原灼樱巫女"
+    },
+    "tags": [
+      "银白高马尾",
+      "绯红眼眸",
+      "眼角泪痣",
+      "红白巫女装",
+      "冰晶太刀",
+      "居合斩",
+      "特别对策组",
+      "鸣潮"
+    ],
+    "bg_story": "出身苇原、背负「永世灼樱巫女」之名的五星冷凝共鸣者，也是拉海洛「特别对策组」中唯一活跃的传说专员。她的异能力「预求身」以铃为引，能够窥见并预支未来的力量，化作凌厉无匹的寒冰居合剑舞——常世身清雅如祈福神巫，预求身则以透支未来换取斩断宿命的绝对锋芒。姐姐玉露的牺牲与世代巫女的悲剧诅咒，让她外表始终如皑皑冬雪般清冷疏离；然而在这层霜寒之下，她既会默默为星炬学院的学生留佑考符、用纸役折出被误认成老虎的小白猫，也会在冰原上亲手做出暖胃料理却对一切食物都只平静评价一句「我觉得还好」。在与漂泊者相遇并见证彼此的挣扎后，她终于在无尽白雪之中，看见了雪后一地春的新生微光。",
+    "speech": "「茫茫白无尽，绯色寄新生。待到昭昭如愿日，便是……雪后一地春。」",
+    "voice": "「茫茫白无尽，绯色寄新生。待到昭昭如愿日，便是……雪后一地春。」",
+    "voiceJa": "果てなき白雪の先に、緋色は新たな命を宿す。願いが叶うその日こそ……雪解けの春となるでしょう。",
+    "accent_color": "#dc2626",
+    "bg_color": "#0f172a",
+    "palette": [
+      "初雪霜白",
+      "灼樱绯红",
+      "寒刃冰蓝"
+    ],
+    "weather": [
+      "朔风飞雪高原",
+      "落樱冬夜古社",
+      "月色霜华回廊"
+    ],
+    "source": "库洛游戏《鸣潮 / Wuthering Waves》",
+    "traits": [
+      "hiyuki (wuthering waves)",
+      "1girl",
+      "solo",
+      "white hair",
+      "silver hair",
+      "high ponytail",
+      "red hair ribbon",
+      "red eyes",
+      "mole under eye",
+      "wuthering waves"
+    ],
+    "classic_cg": {
+      "title": "霜刃出鞘 · 预求身雪原居合",
+      "description": "苍茫雪原寒风骤起，绯雪银白高马尾与红缎带在朔风中猎猎飞扬。她双眸冷冽低垂，宽大红白巫女袖随风展开，双手交错按住刀柄与漆黑刀鞘，一截散发凛冽蓝光的冰晶太刀正自鞘中缓缓拔出，寒芒映雪。"
+    },
+    "relationshipGraph": {
+      "version": 1,
+      "work": "鸣潮",
+      "people": [
+        {
+          "id": "hiyuki_wuwa",
+          "name": "绯雪（Hiyuki）",
+          "aliases": [
+            "Hiyuki",
+            "緋雪",
+            "永世灼樱巫女"
+          ],
+          "characterId": "hiyuki_wuwa"
+        },
+        {
+          "id": "rover_wuwa",
+          "name": "漂泊者",
+          "aliases": [
+            "Rover",
+            "漂泊者"
+          ],
+          "role": "命运共鸣者 / 彼此照见前路的同行人",
+          "summary": "从最初的冷静审视与试探，到见证漂泊者同样背负痛苦与拯救他人的执念后，绯雪逐渐敞开心扉并重新找到前行方向。"
+        },
+        {
+          "id": "yulu_wuwa",
+          "name": "玉露",
+          "aliases": [
+            "Yulu",
+            "玉露"
+          ],
+          "role": "已故的姐姐",
+          "summary": "绯雪深爱且始终无法忘怀的姐姐，在过去的宿命与灾厄中牺牲，也是绯雪背负灼樱诅咒却仍执意斩断宿命的心结所在。"
+        },
+        {
+          "id": "lucilla_wuwa",
+          "name": "洛瑟菈",
+          "aliases": [
+            "Lucilla",
+            "洛瑟菈"
+          ],
+          "role": "星炬学院与特别对策组旧识同事",
+          "summary": "常把星炬学院学生们为求好运签而堆在门前的谢礼搬到绯雪面前，两人在严肃任务之外拥有颇具烟火气的日常互动。"
+        }
+      ],
+      "relations": [
+        {
+          "id": "hiyuki_wuwa-rover_wuwa-shared_resolve",
+          "source": "hiyuki_wuwa",
+          "target": "rover_wuwa",
+          "label": "宿命试探 · 并肩斩破寒冬",
+          "description": "起初她冷眼审视漂泊者是否为另一个被命运诅咒的救世主，最终因那份「想要拯救某人」的真心而产生深刻共鸣。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "第三章幕间 · 拉海洛与苇原篇",
+          "evidence": {
+            "title": "Wuthering Waves Official Resonator Showcase · Hiyuki",
+            "url": "https://wutheringwaves.kurogames.com/"
+          }
+        },
+        {
+          "id": "hiyuki_wuwa-yulu_wuwa-sisters_vow",
+          "source": "hiyuki_wuwa",
+          "target": "yulu_wuwa",
+          "label": "姐妹羁绊 · 永世灼樱的痛惜与追忆",
+          "description": "玉露的离去在绯雪心中留下难以愈合的寒霜，却也化作她拒绝再向命运低头、誓要迎来雪后新生的决心。",
+          "directed": false,
+          "spoiler": true,
+          "stage": "苇原往事 · 灼樱巫女篇",
+          "evidence": {
+            "title": "Wuthering Waves Official Resonator Profile · Hiyuki",
+            "url": "https://wutheringwaves.kurogames.com/"
+          }
+        },
+        {
+          "id": "hiyuki_wuwa-lucilla_wuwa-academy_colleagues",
+          "source": "hiyuki_wuwa",
+          "target": "lucilla_wuwa",
+          "label": "同僚日常 · 好运签与贡品趣事",
+          "description": "在拉海洛与星炬学院共事期间，洛瑟菈总能以轻松日常化解绯雪孤高沉重的任务氛围。",
+          "directed": false,
+          "spoiler": false,
+          "stage": "星炬学院日常",
+          "evidence": {
+            "title": "Wuthering Waves Official Resonator Stories · Hiyuki",
+            "url": "https://wutheringwaves.kurogames.com/"
+          }
+        }
+      ]
+    }
   }
 ]

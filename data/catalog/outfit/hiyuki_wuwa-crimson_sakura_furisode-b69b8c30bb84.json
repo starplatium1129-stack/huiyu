@@ -1,0 +1,32 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/crimson_sakura_furisode",
+  "revision": 1,
+  "sortOrder": 4267,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "crimson_sakura_furisode",
+      "name": "苇原灼樱绯白绘羽振袖和服",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "传统和服",
+      "prose": "An heirloom ceremonial Ashihara furisode kimono crafted from lustrous pearl-white and deep-crimson silk embroidered with gilded drifting cherry blossoms and frost motifs, cinched with a richly brocaded black-and-gold obi, crimson braided obijime cord with a golden shrine bell, white tabi socks, and lacquered zori sandals.",
+      "tokens": [
+        "furisode",
+        "white and red kimono",
+        "cherry blossom print",
+        "gold embroidery",
+        "wide sleeves",
+        "black and gold obi",
+        "red obijime",
+        "shrine bell",
+        "white tabi",
+        "zori"
+      ]
+    }
+  }
+}

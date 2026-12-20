@@ -1,0 +1,32 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/crimson_lace_lingerie",
+  "revision": 1,
+  "sortOrder": 4272,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "crimson_lace_lingerie",
+      "name": "绯红与雪白蕾丝吊带寝衣（私密内衣）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "私密衣装",
+      "prose": "Alluring crimson-and-ivory sheer floral lace lingerie with dainty red satin ribbon bows, matching lacy panties, a white silk garter belt, sheer pearl-white lace-top thigh-high stockings, her blue teardrop gem necklace, and a translucent white silk haori slipping loosely off her shoulders.",
+      "tokens": [
+        "lingerie",
+        "red and white lace bra",
+        "red panties",
+        "see-through lace",
+        "garter belt",
+        "white thighhighs",
+        "blue gemstone necklace",
+        "sheer silk robe",
+        "off shoulder",
+        "bare shoulders"
+      ]
+    }
+  }
+}

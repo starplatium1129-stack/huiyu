@@ -1,0 +1,33 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/vampire_halloween_gown",
+  "revision": 1,
+  "sortOrder": 4249,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "vampire_halloween_gown",
+      "name": "万圣节哥特魅魔礼装（游戏解锁）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "官方衣装",
+      "prose": "Her unlockable Halloween vampire gothic dress featuring a crimson Victorian off-shoulder blouse with dramatic sheer flared lace sleeves, a black-and-red ruffled gothic collar choker, a structured royal-blue lace-up corset cinching her waist, a layered dark-blue and crimson puffed gothic miniskirt, sheer black stockings, and laced black knee-high boots.",
+      "tokens": [
+        "gothic dress",
+        "vampire costume",
+        "red blouse",
+        "off shoulder",
+        "wide sleeves",
+        "black lace trim",
+        "blue corset",
+        "frilled skirt",
+        "black choker",
+        "black thighhighs",
+        "black boots"
+      ]
+    }
+  }
+}

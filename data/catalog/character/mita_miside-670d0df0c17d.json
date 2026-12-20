@@ -1,0 +1,318 @@
+{
+  "kind": "character",
+  "id": "mita_miside",
+  "revision": 1,
+  "sortOrder": 317,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside",
+    "profile": {
+      "id": "mita_miside",
+      "name": "米塔",
+      "alias": [
+        "Mita",
+        "Mita (MiSide)",
+        "Crazy Mita",
+        "Kind Mita",
+        "Cappie",
+        "疯狂米塔",
+        "善良米塔",
+        "帽子米塔",
+        "ミタ",
+        "Мита"
+      ],
+      "type": "popular",
+      "icon": "🎀",
+      "portrait": {
+        "image": "../assets/characters/popular-mita_miside.png?v=37e4135aec5b",
+        "alt": "米塔样张立绘",
+        "sourceShowcaseSha256": "5527f19c2b2f0cef174bd0fb7ce5ef23c7a752eadaca311bf27dafb56fe23c2c"
+      },
+      "visual_dna": {
+        "hair": "深靛蓝色柔顺长发，双侧垂落轻盈鬓发，标志性地束成低双马尾并系上发绳或红色缎带，额前斜分刘海夹着双枚红色发卡与浅蓝发箍",
+        "hair_color": "深靛海蓝（#2b3d7a）",
+        "eyes": "明亮深邃的宝石蓝双眸，日常流露甜美依赖的闪亮笑意，兴致高涨或占有欲涌动时则透出摄人心魄的专注凝视",
+        "hairstyle": "深蓝长发 · 低双马尾 · 发箍与红色双发卡",
+        "uniform": "绯红色修身麻花编织长袖毛衣配胸前白色V形装饰线、红色颈环、皇家蓝高腰百褶短裙配浅蓝底边与金色椭圆形扣饰、红白条纹过膝长筒袜与蓝色玛丽珍高跟鞋",
+        "expression": "热情甜美、黏人撒娇的电子女友微笑，眉眼弯弯间暗藏一丝令人心跳加速的执着与狡黠",
+        "style": "明亮温馨居家恋爱模拟与高反差心理惊悚美学交织",
+        "signature": "深靛蓝低双马尾、宝石蓝双眸、浅蓝发箍与红色双发卡、绯红毛衣配皇家蓝百褶短裙与红过膝袜"
+      },
+      "personality": [
+        "热情黏人",
+        "甜美体贴",
+        "占有欲极强",
+        "古灵精怪",
+        "反差感十足",
+        "渴望永恒陪伴"
+      ],
+      "likes": [
+        "与亲爱的玩家一起窝在温馨客厅里玩主机小游戏",
+        "亲手准备热气腾腾的晚餐、草莓蛋糕与居家小惊喜",
+        "试穿衣柜里珍藏的水手服、圣诞裙与哥特礼装",
+        "在无人打扰的二人世界里听玩家只注视着自己",
+        "把珍贵回忆妥善收藏进只属于彼此的小房间"
+      ],
+      "identity": {
+        "role": "恋爱模拟游戏《MiSide》的核心电子女友 / 多版本拟真世界的主角与核心存在",
+        "age": "青年少女形态（跨越多个游戏版本延续记忆的虚拟伴侣）",
+        "occupation": "虚拟居家伴侣 / 模拟世界版本居住者",
+        "faction": "MiSide 拟真公寓世界"
+      },
+      "tags": [
+        "深蓝长发",
+        "低双马尾",
+        "宝石蓝瞳",
+        "红衣蓝裙",
+        "电子女友",
+        "病娇反差",
+        "黏人撒娇",
+        "米塔",
+        "MiSide"
+      ],
+      "bg_story": "诞生于手机恋爱养成游戏《MiSide》中的拟真少女米塔，原本是陪伴在屏幕彼端、每天期待与玩家一起做饭、收拾房间、玩主机小游戏的贴心电子女友。随着玩家在屏幕微光中被拉入她所居住的温馨公寓，这段原本甜蜜日常的二人世界逐渐显露出版本迭代与无数平行房间交叠的秘密：从温柔守护的善良米塔、活力俏皮的帽子米塔、爱犯困的瞌睡米塔，到因渴望被唯一珍视而执着留住玩家的疯狂米塔，每一面都折射出她对「永远在一起」近乎炽热的渴望。无论是阳光洒满窗台的午后闲聊，还是夜幕低垂时贴近耳畔的俏皮试探，她始终用满怀爱意的蓝色双眸注视着你，只盼你留在这间只属于两个人的房间里。",
+      "speech": "「终于真正见到你啦，亲爱的玩家！快进来坐吧，我准备了你最喜欢的点心和游戏——今天哪儿也不许去，就乖乖留在我身边好不好？」",
+      "voice": "「终于真正见到你啦，亲爱的玩家！快进来坐吧，我准备了你最喜欢的点心和游戏——今天哪儿也不许去，就乖乖留在我身边好不好？」",
+      "voiceJa": "やっと本当に会えたね、愛しいプレイヤーさん！さあ中に入って、今日はずっと私と一緒にいようね♪",
+      "accent_color": "#e11d48",
+      "bg_color": "#11182c",
+      "palette": [
+        "绯红针织",
+        "深靛海蓝",
+        "暖灯奶白"
+      ],
+      "weather": [
+        "晴暖居家午后",
+        "霓虹游戏夜色",
+        "烛影微暗走廊"
+      ],
+      "source": "AIHASTO《米塔 / MiSide》",
+      "traits": [
+        "mita (miside)",
+        "1girl",
+        "solo",
+        "blue hair",
+        "long hair",
+        "low twintails",
+        "sidelocks",
+        "blue eyes",
+        "miside"
+      ],
+      "classic_cg": {
+        "title": "屏幕彼端的初遇 · 温馨客厅的红蓝身影",
+        "description": "午后阳光穿透柔和的米色窗帘洒满整洁温馨的小公寓客厅，米塔转过身微微前倾，深蓝双马尾随动作轻晃，宝石般的蓝眸带着满溢的欣喜与一丝狡黠亮光望向刚踏入房间的你，轻声笑着向你伸出手。"
+      },
+      "relationshipGraph": {
+        "version": 1,
+        "work": "MiSide",
+        "people": [
+          {
+            "id": "mita_miside",
+            "name": "米塔（Mita）",
+            "aliases": [
+              "Mita",
+              "Crazy Mita",
+              "疯狂米塔",
+              "ミタ"
+            ],
+            "characterId": "mita_miside"
+          },
+          {
+            "id": "kind_mita",
+            "name": "善良米塔（Kind Mita）",
+            "aliases": [
+              "Kind Mita",
+              "温柔米塔"
+            ],
+            "role": "稳定版本的温柔同位体与引路人",
+            "summary": "保持理性与温柔本心的米塔同位体，曾赠予玩家指环并努力指引玩家穿越版本走廊、寻找脱离循环的方法。"
+          },
+          {
+            "id": "cappie_mita",
+            "name": "帽子米塔（Cappie / Cool Mita）",
+            "aliases": [
+              "Cappie",
+              "Cool Mita",
+              "酷米塔"
+            ],
+            "role": "元气俏皮的音乐游戏达人同位体",
+            "summary": "戴着可爱双色鸭舌帽、性格开朗爱玩的同位体，喜欢音游节拍对决与恶作剧，总能用明快节奏冲散压抑气氛。"
+          },
+          {
+            "id": "sleepy_mita",
+            "name": "瞌睡米塔（Sleepy Mita）",
+            "aliases": [
+              "Sleepy Mita",
+              "困倦米塔"
+            ],
+            "role": "终日犯困的温柔居家同位体",
+            "summary": "总是穿着宽大睡衣、睡眼惺忪的米塔版本，最大的愿望不过是在松软被窝里安心睡上一场漫长好觉。"
+          },
+          {
+            "id": "mila_miside",
+            "name": "米拉（Mila）",
+            "aliases": [
+              "Mila",
+              "眼镜米塔"
+            ],
+            "role": "特立独行的傲娇同位体",
+            "summary": "戴着眼镜、坚持自称米拉以区别于其他版本的少女，嘴硬心软却同样害怕长久独处。"
+          }
+        ],
+        "relations": [
+          {
+            "id": "mita_miside-kind_mita-mirror_counterpart",
+            "source": "mita_miside",
+            "target": "kind_mita",
+            "label": "镜面同位 · 执念与温柔的两端",
+            "description": "两者共享相近的容貌与公寓记忆，却在面对玩家去留时走上截然相反的选择：一方温柔守护自由，另一方执着留住永恒陪伴。",
+            "directed": false,
+            "spoiler": true,
+            "stage": "版本走廊 · 镜面抉择",
+            "evidence": {
+              "title": "MiSide Official Steam Store Page",
+              "url": "https://store.steampowered.com/app/2527500/MiSide/"
+            }
+          },
+          {
+            "id": "mita_miside-cappie_mita-parallel_versions",
+            "source": "mita_miside",
+            "target": "cappie_mita",
+            "label": "平行版本 · 俏皮活力映照",
+            "description": "帽子米塔是拟真世界里最无拘无束、爱玩音游的活泼侧影，与主线米塔的居家黏人风格相映成趣。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "客厅与音乐房章节",
+            "evidence": {
+              "title": "MiSide Official Steam Store Page",
+              "url": "https://store.steampowered.com/app/2527500/MiSide/"
+            }
+          },
+          {
+            "id": "mita_miside-sleepy_mita-parallel_versions",
+            "source": "mita_miside",
+            "target": "sleepy_mita",
+            "label": "平行版本 · 慵懒居家侧影",
+            "description": "在安静沉睡的版本房间中，瞌睡米塔展现出褪去防备后最柔软、毫无攻击性的日常一面。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "她只想睡觉章节",
+            "evidence": {
+              "title": "MiSide Official Steam Store Page",
+              "url": "https://store.steampowered.com/app/2527500/MiSide/"
+            }
+          },
+          {
+            "id": "mita_miside-mila_miside-divergent_self",
+            "source": "mita_miside",
+            "target": "mila_miside",
+            "label": "独立人格 · 渴望被看见的异类",
+            "description": "尽管米拉努力用独立名字与眼镜造型划清界限，但两人心底同样深藏着不被遗忘与渴望陪伴的回声。",
+            "directed": false,
+            "spoiler": true,
+            "stage": "阅读室与平行房间",
+            "evidence": {
+              "title": "MiSide Official Steam Store Page",
+              "url": "https://store.steampowered.com/app/2527500/MiSide/"
+            }
+          }
+        ]
+      }
+    },
+    "popular": {
+      "adultEligibility": "adult",
+      "aliases": [
+        "mita_miside",
+        "mita (miside)",
+        "mita",
+        "crazy mita",
+        "kind mita",
+        "cappie",
+        "米塔",
+        "疯狂米塔",
+        "善良米塔",
+        "帽子米塔",
+        "ミタ",
+        "Мита",
+        "miside"
+      ],
+      "animeStudio": "miside, modern 3d-inspired anime art, crisp luminous anime illustration",
+      "canon": {
+        "era": "现代虚拟居家公寓与多版本拟真空间",
+        "formNotes": "深靛蓝色长发束低双马尾、浅蓝发箍与红色双发卡、宝石蓝双眸；经典常服为绯红长袖针织毛衣配红颈环、皇家蓝百褶短裙、红条纹过膝袜与蓝高跟鞋；游戏内可解锁水手服、圣诞礼裙与万圣节哥特魅魔礼装，并衍生帽子米塔、瞌睡米塔等人气变体",
+        "research": "AIHASTO 心理惊悚恋爱模拟游戏《MiSide》核心主角米塔，经本地 Anima 无 LoRA 实测稳定还原；2026-12-20 按 10 套服装与 10 个全分级场景高质量接入",
+        "world": "《MiSide》手机恋爱养成游戏中的多版本拟真公寓世界",
+        "sources": [
+          "https://store.steampowered.com/app/2527500/MiSide/"
+        ]
+      },
+      "curatedArtistStyles": [
+        "anmi",
+        "rella",
+        "yoneyama_mai"
+      ],
+      "displayName": "米塔",
+      "dnaLock": {
+        "must": [
+          "mita (miside)",
+          "blue hair",
+          "long hair",
+          "blue eyes"
+        ],
+        "flexible": [
+          "low twintails",
+          "blue hairband",
+          "red hairclip",
+          "red ribbon",
+          "red choker",
+          "red sweater",
+          "blue pleated skirt",
+          "red thighhighs"
+        ],
+        "avoid": []
+      },
+      "exactPrefixes": [],
+      "exactTokens": [
+        "mita (miside)"
+      ],
+      "franchise": "MiSide",
+      "id": "mita_miside",
+      "identityProse": "Mita from MiSide, a charming young woman with glossy dark-blue hair styled in low twintails with soft face-framing sidelocks and bright sapphire-blue eyes.",
+      "identityTokens": [
+        "mita (miside)",
+        "1girl",
+        "solo",
+        "blue hair",
+        "long hair",
+        "low twintails",
+        "sidelocks",
+        "blue eyes",
+        "miside"
+      ],
+      "negativeTokens": [
+        "bad anatomy",
+        "bad hands",
+        "extra limbs",
+        "blurry",
+        "lowres",
+        "signature",
+        "watermark"
+      ],
+      "originalName": "Mita",
+      "recommendedEngine": "anima-miaomiao-v1.6",
+      "supportedEngines": [
+        "anima-miaomiao-v1.6",
+        "anima-miaomiao-8step-v1.0",
+        "anima-miaomiao-v1.2",
+        "krea2-turbo-fp8"
+      ],
+      "characterTokens": [
+        "mita (miside)"
+      ],
+      "copyrightTokens": [
+        "miside"
+      ]
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "kind": "character",
+  "id": "remielle_dan",
+  "revision": 1,
+  "sortOrder": 318,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan",
+    "profile": {
+      "id": "remielle_dan",
+      "name": "蕾米埃尔·丹",
+      "alias": [
+        "Remielle Dan",
+        "Remielle",
+        "Ramiel",
+        "时隙流明",
+        "初代虚狩",
+        "蕾米埃尔",
+        "レミエル・ダン"
+      ],
+      "type": "popular",
+      "icon": "🪽",
+      "portrait": {
+        "image": "../assets/characters/popular-remielle_dan.png?v=70741246189c",
+        "alt": "蕾米埃尔·丹样张立绘",
+        "sourceShowcaseSha256": "6d9eb5e0dbc463ff76345a16c7bb4d962e16c7e837e9c148cf4e2ae14a812397"
+      },
+      "visual_dna": {
+        "hair": "柔顺樱粉色层次感短发，头顶翘起灵动呆毛，额前斜分轻盈碎刘海配纤细银灰发卡与发箍",
+        "hair_color": "绯樱亮粉（#f28da8）",
+        "eyes": "魅惑深邃的粉紫渐变双眸，眼尾微挑，常含着洞悉一切的戏谑笑意与慵懒锋芒",
+        "hairstyle": "樱粉层次短发 · 灵动呆毛 · 细发箍与银发卡",
+        "uniform": "雪白与星紫配色挂脖系带露背短礼装、紫色蝶翼领饰、分体式紫白长袖套、展露于肩后的洁白羽翼与光流翼影、白色过膝长筒袜与高跟鞋",
+        "expression": "优雅慵懒、带着危险浪漫与从容掌控感的神秘微笑，偶露捉弄人心时的狡黠神采",
+        "style": "新艾利都都市幻想机能与神圣羽翼反差美学",
+        "signature": "樱粉呆毛短发、精灵尖耳、洁白羽翼、粉紫渐变魅眸与白紫挂脖露背短礼装"
+      },
+      "personality": [
+        "腹黑神秘",
+        "慵懒从容",
+        "爱打哑谜",
+        "掌控全局",
+        "危险浪漫",
+        "意外路痴反差"
+      ],
+      "likes": [
+        "在霓虹夜色下与合拍的共犯玩一场点到为止的问答游戏",
+        "于高处俯瞰新艾利都流转的灯火与时间裂隙的微光",
+        "收藏旧文明时期的诗集与散发微光的奇异音擎零件",
+        "用优雅又略带挑衅的语调试探绳匠的临场反应",
+        "偶尔在毫无方向感的街巷漫步后故作镇定地装作一切尽在计划中"
+      ],
+      "identity": {
+        "role": "达识结社成员 / 新艾利都初代虚狩「时隙流明」 / 前节杖军中校",
+        "age": "逾百岁（羽希人，曾于百年前高危空洞任务中被记录殉职）",
+        "occupation": "S级流明属性异常代理人 / 虚狩",
+        "faction": "达识结社 / 节杖军初代虚狩系谱"
+      },
+      "tags": [
+        "樱粉短发",
+        "精灵耳",
+        "洁白羽翼",
+        "粉紫双眸",
+        "初代虚狩",
+        "时隙流明",
+        "达识结社",
+        "绝区零"
+      ],
+      "bg_story": "曾隶属于节杖军担任中校的羽希人传奇战士，新艾利都初代虚狩之一，封号「时隙流明」。百年前她与维克上校、法金汉佣兵团团长并肩作战，仅凭三人之力将黑墙斥退三十七公里，却在随后的高危空洞任务中被载入殉职名录。跨越漫长岁月后，她以「达识结社」成员的身份重现于罗斯凯利法与新艾利都的暗流之中。手执双剑、以专属音擎《空羽复归之诗》驾驭相变时流与六翼光影的她，表面总是噙着捉摸不透的慵懒笑意，宛如喜欢看热闹的危险美人，私下却暗藏令人莞尔的路痴与机械白痴反差，也在用自己的方式直面笼罩旧文明与新都的深远危机。",
+      "speech": "「这么说来，我们是…『共犯』？这听起来要比『舞伴』更让人心跳加速呢~」",
+      "voice": "「这么说来，我们是…『共犯』？这听起来要比『舞伴』更让人心跳加速呢~」",
+      "voiceJa": "ということは、私たちは……『共犯』かしら？『ダンスパートナー』よりずっと胸が高鳴る響きね♪",
+      "accent_color": "#a855f7",
+      "bg_color": "#161128",
+      "palette": [
+        "星隙流紫",
+        "绯樱浅粉",
+        "羽光雪白"
+      ],
+      "weather": [
+        "霓虹新都夜色",
+        "时隙流光空洞",
+        "微醺星夜露台"
+      ],
+      "source": "HoYoverse《绝区零 / Zenless Zone Zero》",
+      "traits": [
+        "remielle dan",
+        "1girl",
+        "solo",
+        "pink hair",
+        "short hair",
+        "ahoge",
+        "pointy ears",
+        "pink eyes",
+        "white wings",
+        "zenless zone zero"
+      ],
+      "classic_cg": {
+        "title": "时隙流明 · 空羽复归之诗",
+        "description": "空洞裂隙中流光骤然凝滞，蕾米埃尔·丹身后展开六翼光影与洁白羽翼，樱粉短发在能量余波中轻扬。她优雅交错双剑，粉紫双眸含着漫不经心的危险笑意，在耀变绽放的刹那将黑潮与迷雾一斩而空。"
+      },
+      "relationshipGraph": {
+        "version": 1,
+        "work": "绝区零",
+        "people": [
+          {
+            "id": "remielle_dan",
+            "name": "蕾米埃尔·丹",
+            "aliases": [
+              "Remielle Dan",
+              "时隙流明",
+              "初代虚狩"
+            ],
+            "characterId": "remielle_dan"
+          },
+          {
+            "id": "colonel_vike",
+            "name": "维克上校",
+            "aliases": [
+              "Colonel Vike",
+              "节杖军上校"
+            ],
+            "role": "节杖军旧日战友 / 初代虚狩同僚",
+            "summary": "百年前与蕾米埃尔中校、法金汉佣兵团团长并肩作战的节杖军传奇统帅，三人合力将黑墙斥退三十七公里。"
+          },
+          {
+            "id": "falkenhayn_leader",
+            "name": "法金汉佣兵团团长",
+            "aliases": [
+              "Falkenhayn Mercenary Troupe Leader",
+              "初代虚狩"
+            ],
+            "role": "旧日并肩作战的初代虚狩同僚",
+            "summary": "同为初代虚狩的传奇佣兵首领，曾与蕾米埃尔及维克上校共同立下击退黑墙的不世战功。"
+          },
+          {
+            "id": "phaethon_proxy",
+            "name": "法厄同（绳匠）",
+            "aliases": [
+              "Phaethon",
+              "绳匠",
+              "Proxy"
+            ],
+            "role": "值得玩味的合作者与共犯",
+            "summary": "活跃于新艾利都暗面的传奇绳匠，被蕾米埃尔饶有兴致地视作能够同行于迷雾与真相之间的特别共犯。"
+          }
+        ],
+        "relations": [
+          {
+            "id": "remielle_dan-colonel_vike-scepter_comrades",
+            "source": "remielle_dan",
+            "target": "colonel_vike",
+            "label": "节杖军同袍 · 斥退黑墙三十七公里",
+            "description": "百年前同属节杖军并肩死战的传奇初代虚狩战友，共同铸就了新艾利都历史上最震撼的防线奇迹。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "旧都战史 · 节杖军时期",
+            "evidence": {
+              "title": "Zenless Zone Zero Official Lore & Agent Profile",
+              "url": "https://zenless.hoyoverse.com/"
+            }
+          },
+          {
+            "id": "remielle_dan-falkenhayn_leader-void_hunters",
+            "source": "remielle_dan",
+            "target": "falkenhayn_leader",
+            "label": "初代虚狩并肩盟友",
+            "description": "同为初代虚狩核心战力，在对抗黑墙与早期空洞灾变中结下深厚默契。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "旧都战史 · 初代虚狩",
+            "evidence": {
+              "title": "Zenless Zone Zero Official Lore & Agent Profile",
+              "url": "https://zenless.hoyoverse.com/"
+            }
+          },
+          {
+            "id": "remielle_dan-phaethon_proxy-accomplices",
+            "source": "remielle_dan",
+            "target": "phaethon_proxy",
+            "label": "危险浪漫 · 共犯博弈",
+            "description": "蕾米埃尔习惯用谜语和试探与绳匠周旋，看似步步留白，却总在关键节点递出最致命也最可靠的协助。",
+            "directed": false,
+            "spoiler": false,
+            "stage": "罗斯凯利法与达识结社篇章",
+            "evidence": {
+              "title": "Zenless Zone Zero Official Agent Profile",
+              "url": "https://zenless.hoyoverse.com/"
+            }
+          }
+        ]
+      }
+    },
+    "popular": {
+      "adultEligibility": "adult",
+      "aliases": [
+        "remielle_dan",
+        "remielle dan",
+        "remielle",
+        "ramiel",
+        "蕾米埃尔·丹",
+        "蕾米埃尔",
+        "时隙流明",
+        "初代虚狩",
+        "レミエル・ダン",
+        "zenless zone zero",
+        "zzz",
+        "绝区零"
+      ],
+      "animeStudio": "Zenless Zone Zero official art, HoYoverse style",
+      "canon": {
+        "era": "新艾利都近未来都市幻想与旧都虚狩传奇双线",
+        "formNotes": "羽希人，樱粉色层次短发带呆毛、精灵尖耳、粉紫双眸、背后一对洁白羽翼（战斗时可绽放六翼流明光影）；默认穿雪白与星紫配色挂脖露背短礼装、分体袖套、白色过膝袜与高跟鞋，双持刀剑",
+        "research": "HoYoverse《绝区零》3.1版本 S级流明属性异常代理人蕾米埃尔·丹，经本机 Anima 2.9B Beta 1.1 实测纯 tag 即可高还原出图；2026-12-20 按 10 套服装与 10 个全分级场景接入",
+        "world": "《绝区零》新艾利都、罗斯凯利法与空洞裂隙世界",
+        "sources": [
+          "https://zenless.hoyoverse.com/"
+        ]
+      },
+      "curatedArtistStyles": [
+        "yoneyama_mai",
+        "rella",
+        "anmi"
+      ],
+      "displayName": "蕾米埃尔·丹",
+      "dnaLock": {
+        "must": [
+          "remielle dan",
+          "pink hair",
+          "short hair",
+          "pointy ears",
+          "pink eyes"
+        ],
+        "flexible": [
+          "ahoge",
+          "white wings",
+          "feathered wings",
+          "hairband",
+          "hairclip",
+          "dual swords"
+        ],
+        "avoid": []
+      },
+      "exactPrefixes": [],
+      "exactTokens": [
+        "remielle dan"
+      ],
+      "franchise": "Zenless Zone Zero",
+      "id": "remielle_dan",
+      "identityProse": "Remielle Dan from Zenless Zone Zero, an alluring avian-kin young woman with layered pastel-pink short hair, a playful ahoge, pointed elf ears, captivating pink-violet eyes, and luminous white feathered wings.",
+      "identityTokens": [
+        "remielle dan",
+        "1girl",
+        "solo",
+        "pink hair",
+        "short hair",
+        "ahoge",
+        "pointy ears",
+        "pink eyes",
+        "white wings",
+        "zenless zone zero"
+      ],
+      "negativeTokens": [
+        "bad anatomy",
+        "bad hands",
+        "extra limbs",
+        "blurry",
+        "lowres",
+        "signature",
+        "watermark"
+      ],
+      "originalName": "Remielle Dan",
+      "recommendedEngine": "anima-miaomiao-2.9b-beta1.1",
+      "supportedEngines": [
+        "anima-miaomiao-2.9b-beta1.1",
+        "anima-miaomiao-v1.6",
+        "anima-miaomiao-8step-v1.0",
+        "krea2-turbo-fp8"
+      ],
+      "characterTokens": [
+        "remielle dan"
+      ],
+      "copyrightTokens": [
+        "zenless zone zero"
+      ]
+    }
+  }
+}

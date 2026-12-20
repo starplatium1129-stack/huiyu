@@ -1,0 +1,62 @@
+{
+  "kind": "blueprint",
+  "id": "hiyuki_wuwa_academy_window_talisman",
+  "revision": 1,
+  "sortOrder": 19152,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "id": "hiyuki_wuwa_academy_window_talisman",
+    "characterId": "hiyuki_wuwa",
+    "title": "绯雪 · 星炬学院冬窗前的佑考符与折纸猫",
+    "category": "校园日常",
+    "action": "在落雪的学院长廊窗边安静站立，掌心托着一只棱角分明、神似小老虎的白色折纸猫与红绳佑考符望向你",
+    "location": "雪花轻敲玻璃、充满宁静学术气息的星炬学院暖灯长廊",
+    "timeOfDay": "午后",
+    "lighting": "窗外清透雪光与室内柔暖吊灯交织，柔和映亮雪白长风衣与她一本正经的呆萌侧颜",
+    "camera": "medium close-up, by snowy corridor window, soft natural bokeh",
+    "mood": "清雅静谧又带着高冷巫女一本正经折纸的绝妙反差萌",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "kyotoani_style",
+    "animaStyleHint": "kyotoani_style",
+    "description": "星炬学院的冬日长廊安静无人，细雪落在高大的拱形玻璃窗外。换上雪白长风衣制服的绯雪悄然立于窗台前，刚放下一枚系着红绳的灵验佑考符，又一本正经地向走近的你托起掌心新折好的白色纸役——一只耳朵尖锐、气势威严得活像小老虎的「小白猫」。她神情依旧清冷端庄，绯红眼眸微微一眨，认真解释道：「……是猫。顺手折的，拿去吧。」",
+    "outfitId": "torch_academy_coat",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "academy_corridor",
+      "snowy_window",
+      "paper_origami",
+      "talisman",
+      "deadpan_cute",
+      "winter_afternoon"
+    ],
+    "promptTokens": [
+      "quiet academy corridor",
+      "tall snowy glass windows",
+      "standing by window ledge",
+      "holding small white origami paper cat and red-corded charm in palm",
+      "offering origami gently toward viewer",
+      "calm deadpan serious expression with faint blush",
+      "looking at viewer",
+      "soft crisp winter window light and warm indoor lamp glow",
+      "medium close-up",
+      "upper body",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "katana",
+      "sword",
+      "battle",
+      "blood"
+    ],
+    "promptProse": "Framed in a tender winter medium close-up beside a tall snow-dusted window inside the quiet Torchlight Academy corridor, Hiyuki wears her crisp white trench coat and gently holds out a small white folded origami paper cat and red-corded talisman in her palm, looking at the viewer with an earnestly calm, subtly endearing expression.",
+    "animaCaption": "In a soft winter medium close-up by a snowy academy corridor window, she holds out a tiny white origami paper cat and red-corded charm in her palm, gazing at the viewer with an earnestly calm expression in crisp window light.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "blueprint",
+  "id": "remielle_dan_r18_velvet_bed_straddle",
+  "revision": 1,
+  "sortOrder": 19148,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan_r18_velvet_bed_straddle",
+    "characterId": "remielle_dan",
+    "title": "蕾米埃尔·丹 · 紫纱暖灯床榻的俯身试探",
+    "category": "成人",
+    "action": "在垂落紫纱的宽大床榻上跨俯靠近，星紫蕾丝胸衣肩带滑落敞开，双手撑榻面含笑俯视镜头",
+    "location": "淡紫薄纱帷幔与琥珀壁灯交映的私密套房大床",
+    "timeOfDay": "深夜",
+    "lighting": "床畔暖金柔光轻吻微汗雪肤、洁白羽翼与半透蕾丝丝袜光泽，深紫阴影柔化景深",
+    "camera": "low angle, pov, looking down at viewer, close intimate framing",
+    "mood": "优雅掌控、危险甜美又令人心跳失控的近距离亲密",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "r18_sensual_cg",
+    "description": "柔软的淡紫薄纱垂落床榻四周，床头琥珀壁灯将夜色晕染得温热迷离。蕾米埃尔·丹轻盈地俯身跨坐靠近，双手撑在你身侧凌乱的丝绸床垫上，洁白羽翼在身后温柔半拢隔绝外界。星紫与雪白蕾丝胸衣早已松开系带滑落肩头，半透丝绸睡袍敞挂臂弯，修长双腿仍穿着蕾丝边白色过膝丝袜。她双颊绯红、呼吸滚烫地俯视着你，粉紫双眸盈满戏谑与炽热——「现在这场一对一的游戏，可不准中途认输哦。」",
+    "outfitId": "amethyst_lace_lingerie",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "canopy_bed",
+      "pov",
+      "low_angle",
+      "looking_down",
+      "unclasped_lingerie",
+      "garter_stockings",
+      "blush",
+      "r18"
+    ],
+    "promptTokens": [
+      "intimate luxury suite canopy bed",
+      "sheer lavender bed curtains",
+      "rumpled satin sheets",
+      "low angle",
+      "pov",
+      "leaning closely over viewer",
+      "looking down at viewer",
+      "hands braced on mattress",
+      "white wings gently framing behind",
+      "flushed cheeks and pointy ears",
+      "parted lips",
+      "seductive playful gaze",
+      "warm amber bedside lamp lighting",
+      "intimate shallow depth of field"
+    ],
+    "negativeTokens": [
+      "swords",
+      "coat",
+      "armor"
+    ],
+    "promptProse": "Viewed from a dramatic low-angle first-person perspective beneath sheer lavender canopy curtains at midnight, Remielle Dan leans closely over the viewer with hands braced on the rumpled satin sheets and white wings gently framing her silhouette, her flushed face and seductive pink-violet eyes locked intensely downward.",
+    "animaCaption": "Viewed from a low POV angle on a warmly lit canopy bed, she leans closely over the viewer with her amethyst lace bralette unclasped and slipped off her bare breasts while wearing her white silk garter belt and sheer white lace thigh-high stockings.",
+    "nsfwTokens": [
+      "unclasped bra",
+      "purple lace bra slipping off",
+      "bare breasts",
+      "nipples",
+      "garter belt",
+      "white lace thighhighs",
+      "lingerie pulled aside",
+      "open silk robe",
+      "nsfw"
+    ],
+    "nsfwProse": "Her sheer amethyst floral lace bralette is unclasped and slipped down off her shoulders, leaving her bare breasts fully exposed beneath her open lavender silk robe while she wears only her white silk garter belt and sheer white lace-top thigh-high stockings.",
+    "compositionIntent": "single"
+  }
+}

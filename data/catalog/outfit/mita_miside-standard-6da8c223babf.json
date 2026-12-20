@@ -1,0 +1,34 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/standard",
+  "revision": 1,
+  "sortOrder": 4245,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "standard",
+      "name": "经典红衣蓝裙常服（默认）",
+      "default": true,
+      "isDefault": true,
+      "isNsfw": false,
+      "category": "官方衣装",
+      "prose": "Her iconic MiSide home outfit featuring a blue headband, twin red hairpins clipped into her bangs, red ribbon hair ties on her low twintails, a fitted crimson-red long-sleeve cable-knit sweater with subtle white chevron trim and a matching red neck choker, a royal-blue high-waisted pleated miniskirt with a light-blue hem stripe and gold oval buckle, striped crimson thigh-high stockings, and blue Mary Jane heels.",
+      "tokens": [
+        "blue hairband",
+        "red hairclip",
+        "red hair ribbon",
+        "red choker",
+        "red sweater",
+        "long sleeves",
+        "ribbed sweater",
+        "blue pleated skirt",
+        "miniskirt",
+        "red thighhighs",
+        "striped thighhighs",
+        "blue footwear"
+      ]
+    }
+  }
+}

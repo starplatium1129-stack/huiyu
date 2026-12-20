@@ -1,0 +1,29 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/cozy_snow_cabin_knit",
+  "revision": 1,
+  "sortOrder": 4268,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "cozy_snow_cabin_knit",
+      "name": "雪屋米白高领针织居家服",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "现代日常",
+      "prose": "Soft off-duty lounge attire consisting of an oversized ivory ribbed knit sweater slipping slightly at the collarbone with long cozy sleeves covering the backs of her hands, a soft burgundy knitted home skirt, warm cream knee-high socks, and barefoot over woven wool rugs.",
+      "tokens": [
+        "oversized sweater",
+        "white ribbed sweater",
+        "sleeves past wrists",
+        "burgundy skirt",
+        "blue gemstone necklace",
+        "cream kneehighs",
+        "barefoot"
+      ]
+    }
+  }
+}

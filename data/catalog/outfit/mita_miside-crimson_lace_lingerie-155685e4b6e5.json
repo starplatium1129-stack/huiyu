@@ -1,0 +1,32 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/crimson_lace_lingerie",
+  "revision": 1,
+  "sortOrder": 4252,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "crimson_lace_lingerie",
+      "name": "绯红与靛蓝蕾丝吊带寝衣（私密内衣）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "私密衣装",
+      "prose": "An alluring crimson-red and midnight-blue sheer floral lace bralette accented with dainty satin bows and matching scalloped lace panties, paired with a silk garter belt, sheer crimson thigh-high stockings, a delicate red velvet neck ribbon, and an unfastened translucent red silk robe draping loosely off her shoulders.",
+      "tokens": [
+        "lingerie",
+        "red lace bra",
+        "red panties",
+        "see-through lace",
+        "garter belt",
+        "sheer red thighhighs",
+        "red choker",
+        "silk robe",
+        "off shoulder",
+        "bare shoulders"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/christmas_santa_dress",
+  "revision": 1,
+  "sortOrder": 4248,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "christmas_santa_dress",
+      "name": "冬夜圣诞红白绒边礼裙（游戏解锁）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": false,
+      "category": "官方衣装",
+      "prose": "Her unlockable festive Santa dress featuring a tilted red velvet Santa hat with a fluffy white pom-pom, a red ribbon choker adorned with a tiny golden jingle bell, an off-shoulder crimson velvet mini dress trimmed with plush white fur and decorative white pom-poms, fur-cuffed red evening gloves, white thigh-high stockings, and red bow-trimmed ankle boots.",
+      "tokens": [
+        "santa costume",
+        "santa hat",
+        "bell choker",
+        "red velvet dress",
+        "fur-trimmed dress",
+        "off shoulder",
+        "white pom poms",
+        "red gloves",
+        "white thighhighs",
+        "red boots"
+      ]
+    }
+  }
+}

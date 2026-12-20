@@ -1,0 +1,65 @@
+{
+  "kind": "blueprint",
+  "id": "remielle_dan_cafe_lost_map_tease",
+  "revision": 1,
+  "sortOrder": 19144,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan_cafe_lost_map_tease",
+    "characterId": "remielle_dan",
+    "title": "蕾米埃尔·丹 · 咖啡馆摊开地图的路痴反差",
+    "category": "现代日常",
+    "action": "在阳光咖啡馆木桌前拿反了手绘街区地图，被看穿后轻轻抿唇偏头掩饰尴尬",
+    "location": "新艾利都街角充满绿植与黑胶唱片的复古露天咖啡馆",
+    "timeOfDay": "午后",
+    "lighting": "树影斑驳的温暖午后日光洒落咖啡杯与奶白针织毛衣，柔和自然充满松弛日常感",
+    "camera": "close-up, across cafe table, warm sunlit bokeh",
+    "mood": "轻松诙谐、打破高冷虚狩滤镜的可爱路痴反差萌",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "kyotoani_style",
+    "animaStyleHint": "kyotoani_style",
+    "description": "六分街转角的复古咖啡馆午后飘着烘焙香气，桌面上摊开着一张折叠街区地图和两杯拉花拿铁。平日里步步为营、令强敌胆寒的初代虚狩正穿着温柔的露肩白针织衫，一本正经地把地图上下颠倒举在眼前研究路线。被你含笑戳破之后，她微红着耳尖迅速把地图一折，仍努力端出神秘从容的笑颜——「咳……这叫换个视角审视地形，不许笑出声哦？」",
+    "outfitId": "sixth_street_casual",
+    "recommendedSize": "896x1152",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "cafe",
+      "street_map",
+      "latte",
+      "cute_gap",
+      "sunlit_afternoon",
+      "date",
+      "cozy"
+    ],
+    "promptTokens": [
+      "cozy retro street corner cafe",
+      "wooden tabletop",
+      "latte art coffee cup",
+      "potted greenery and sunlit window",
+      "sitting at table",
+      "holding folded city map upside down",
+      "slightly flustered cute smirk",
+      "faint blush on cheeks and pointy ears",
+      "looking at viewer",
+      "dappled warm afternoon sunlight",
+      "close-up",
+      "upper body",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "swords",
+      "weapons",
+      "battle",
+      "dark"
+    ],
+    "promptProse": "Captured in a charming sunlit close-up across a wooden table inside a cozy New Eridu corner cafe, Remielle Dan holds a folded city map slightly askew while sporting a faint blush across her cheeks and pointed ears, flashing a subtly flustered yet playful smile at the viewer beside a warm latte cup.",
+    "animaCaption": "In a warm sunlit cafe close-up across a wooden table with a latte cup, she sits holding a folded city map with a faint blush on her cheeks and pointed ears, giving the viewer a cute slightly flustered smirk.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

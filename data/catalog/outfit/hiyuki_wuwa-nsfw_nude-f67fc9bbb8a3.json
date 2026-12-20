@@ -1,0 +1,44 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/nsfw_nude",
+  "revision": 1,
+  "sortOrder": 4274,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "nsfw_nude",
+      "name": "雪泉沐浴·凝脂全裸态（无着装）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "场景衣装状态",
+      "prose": "Completely free of shrine garments and ribbons except her slender blue teardrop gem necklace resting between her collarbones, with damp unbound silver-white hair trailing across her smooth bare shoulders, bare breasts, bare legs, and barefoot.",
+      "tokens": [
+        "nude",
+        "completely nude",
+        "blue gemstone necklace",
+        "bare shoulders",
+        "bare back",
+        "bare breasts",
+        "bare legs",
+        "barefoot"
+      ],
+      "identityTokensOverride": [
+        "hiyuki (wuthering waves)",
+        "1girl",
+        "solo",
+        "white hair",
+        "silver hair",
+        "very long hair",
+        "wet hair",
+        "loose hair",
+        "red eyes",
+        "mole under eye",
+        "wuthering waves"
+      ],
+      "identityProseOverride": "Hiyuki from Wuthering Waves, a luminous young woman with damp long silver-white hair clinging softly to her bare shoulders, piercing crimson eyes, and a delicate mole beneath her eye."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "outfit",
+  "id": "mita_miside/kitchen_naked_apron",
+  "revision": 1,
+  "sortOrder": 4253,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "characterId": "mita_miside",
+    "outfit": {
+      "id": "kitchen_naked_apron",
+      "name": "绯红心形缎带裸体围裙（居家私密）",
+      "default": false,
+      "isDefault": false,
+      "isNsfw": true,
+      "category": "私密衣装",
+      "prose": "Only a frilled crimson-red and white heart-embroidered waist apron worn directly over her bare skin with loose satin ribbons at the neck and waist revealing her bare shoulders, bare back, side curves, and bare thighs, paired with crimson thigh-high stockings and barefoot.",
+      "tokens": [
+        "naked apron",
+        "red apron",
+        "white frills",
+        "red choker",
+        "bare shoulders",
+        "bare back",
+        "sideboob",
+        "red thighhighs",
+        "barefoot"
+      ]
+    }
+  }
+}

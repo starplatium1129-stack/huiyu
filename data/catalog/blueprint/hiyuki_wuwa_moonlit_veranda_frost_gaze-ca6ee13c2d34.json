@@ -1,0 +1,64 @@
+{
+  "kind": "blueprint",
+  "id": "hiyuki_wuwa_moonlit_veranda_frost_gaze",
+  "revision": 1,
+  "sortOrder": 19155,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "id": "hiyuki_wuwa_moonlit_veranda_frost_gaze",
+    "characterId": "hiyuki_wuwa",
+    "title": "绯雪 · 月夜回廊寒霜凝眸的回身邀约",
+    "category": "盛装礼宴",
+    "action": "在银月如水的宴会石廊边轻扶汉白玉栏杆回身侧立，高开叉丝绸裙摆映出修长玉腿与微红侧眸",
+    "location": "满月悬空、霜花点缀的典雅星辉晚宴露台石廊",
+    "timeOfDay": "夜晚",
+    "lighting": "清辉满月冷银逆光与殿内琥珀水晶灯暖光交错，勾勒出露背银白丝绸与冰晶珠绣的绝美光泽",
+    "camera": "cowboy shot, graceful side-back turn, luminous moonlight rim light",
+    "mood": "冷艳绝尘、在静谧月色下悄然向你递出柔情缝隙的高贵撩人",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "light_novel_cover",
+    "animaStyleHint": "light_novel_cover",
+    "description": "银白满月高悬夜空，将高空石廊照得宛如冰晶雕琢。远离宴会喧嚣的绯雪换上冰晶银白露背高开叉礼裙，戴着半透白长手套的纤手轻搭栏杆，微风吹动高开叉裙摆与银白高马尾。听见你追来的脚步声，她缓缓回身半侧望向你，清冷绯红双眸在月色下泛起几分罕见的柔和微光——「宴席太吵了……若是你不介意夜风微凉，不妨在此多陪我站一会儿。」",
+    "outfitId": "frost_silk_evening_dress",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "formal"
+    ],
+    "sceneTags": [
+      "moonlit_veranda",
+      "evening_gown",
+      "high_slit",
+      "backless",
+      "full_moon",
+      "looking_back",
+      "r15"
+    ],
+    "promptTokens": [
+      "grand moonlit marble terrace corridor",
+      "bright full moon and drifting winter mist",
+      "warm ballroom crystal chandelier glow behind",
+      "standing by stone balustrade",
+      "graceful over-shoulder side turn",
+      "high skirt slit showing slender thigh",
+      "gloved hand resting on railing",
+      "alluring calm crimson gaze",
+      "faint rosy blush",
+      "looking at viewer",
+      "silvery moonlight rim light and warm amber accents",
+      "cowboy shot",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "katana",
+      "sword",
+      "crowd"
+    ],
+    "promptProse": "Composed as an arresting moonlit cowboy shot along a marble banquet terrace, Hiyuki rests one gloved hand on the balustrade in her backless high-slit pearl-white silk gown, turning gracefully over her bare shoulder to meet the viewer's eyes with a cool yet softly alluring crimson gaze bathed in silver moonlight.",
+    "animaCaption": "In a luminous moonlit terrace cowboy shot, she rests a gloved hand on the marble railing in a backless high-slit white silk gown and turns gracefully over her shoulder toward the viewer with a serene, alluring crimson gaze.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

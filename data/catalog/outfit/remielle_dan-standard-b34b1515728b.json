@@ -1,0 +1,33 @@
+{
+  "kind": "outfit",
+  "id": "remielle_dan/standard",
+  "revision": 1,
+  "sortOrder": 4255,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "characterId": "remielle_dan",
+    "outfit": {
+      "id": "standard",
+      "name": "时隙流明·白紫羽翼礼装（默认）",
+      "default": true,
+      "isDefault": true,
+      "isNsfw": false,
+      "category": "官方衣装",
+      "prose": "Her signature Void Hunter attire featuring a sleek white-and-violet halter backless mini dress with dark-purple collar ribbons, corset lacing down the bodice, flared pleated white skirt panels trimmed in luminous lavender, matching detached white-and-violet long sleeves with ribbon bands, white thigh-high stockings, and crisp white-and-violet heels.",
+      "tokens": [
+        "white dress",
+        "purple trim",
+        "halterneck",
+        "backless dress",
+        "cleavage cutout",
+        "detached sleeves",
+        "purple ribbon",
+        "miniskirt",
+        "white thighhighs",
+        "high heels",
+        "hairclip"
+      ]
+    }
+  }
+}

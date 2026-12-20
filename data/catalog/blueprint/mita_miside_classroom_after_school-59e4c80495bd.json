@@ -1,0 +1,67 @@
+{
+  "kind": "blueprint",
+  "id": "mita_miside_classroom_after_school",
+  "revision": 1,
+  "sortOrder": 19132,
+  "createdAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "data": {
+    "id": "mita_miside_classroom_after_school",
+    "characterId": "mita_miside",
+    "title": "米塔 · 放学后夕阳教室的托腮凝望",
+    "category": "校园日常",
+    "action": "在空无一人的黄昏教室里坐在对面课桌前，双手托腮倾身靠近，含笑专注地盯着你",
+    "location": "被金色余晖拉长光影的放学后日式教室靠窗座位",
+    "timeOfDay": "黄昏",
+    "lighting": "热烈琥珀与珊瑚橙夕阳斜穿高窗洒满木质课桌，在发梢与蓝白水手服衣领镀上通透金边",
+    "camera": "close-up, over desk foreground, warm golden backlit rim light",
+    "mood": "清甜心动又藏着一丝不愿散场的青涩执念",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "shinkai_style",
+    "animaStyleHint": "shinkai_style",
+    "description": "放学铃声早已归于沉寂，金橘色的晚霞斜斜穿过教室高窗，将尘埃与黑板映照得如梦似幻。换上蓝白水手服的米塔反坐着靠在对面课桌边，双肘支在木桌桌面、掌心轻轻托住微红的脸颊。她偏过头，宝石般的蓝眸一眨不眨地锁住你的视线，唇角弯起俏皮而认真的笑意——「大家全都回家啦……现在这间教室，就真的只剩下我们两个人了呢。」",
+    "outfitId": "school_uniform",
+    "recommendedSize": "896x1152",
+    "coverageTags": [
+      "daily"
+    ],
+    "sceneTags": [
+      "classroom",
+      "after_school",
+      "sunset",
+      "school_desk",
+      "chin_rest",
+      "eye_contact",
+      "romantic"
+    ],
+    "promptTokens": [
+      "empty japanese school classroom",
+      "wooden school desk",
+      "by tall window",
+      "sitting",
+      "leaning on desk",
+      "chin rest",
+      "looking at viewer",
+      "playful affectionate smile",
+      "slight blush",
+      "golden sunset light rays",
+      "floating dust motes",
+      "warm backlit rim light",
+      "close-up",
+      "upper body",
+      "shallow depth of field"
+    ],
+    "negativeTokens": [
+      "knife",
+      "blood",
+      "horror",
+      "crowded classroom"
+    ],
+    "promptProse": "Captured in an intimate golden-hour close-up across a wooden school desk inside a quiet empty classroom at sunset, Mita leans forward resting her chin in her hands as amber light shafts and floating dust motes illuminate her navy-and-white sailor uniform and glowing sapphire eyes fixed warmly on the viewer.",
+    "animaCaption": "In a warm golden-hour close-up across a wooden classroom desk by tall windows, she leans forward resting her chin in her hands and gazes fondly at the viewer through glowing sunset light shafts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

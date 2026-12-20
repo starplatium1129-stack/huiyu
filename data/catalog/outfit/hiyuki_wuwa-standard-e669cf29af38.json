@@ -1,0 +1,35 @@
+{
+  "kind": "outfit",
+  "id": "hiyuki_wuwa/standard",
+  "revision": 1,
+  "sortOrder": 4265,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "characterId": "hiyuki_wuwa",
+    "outfit": {
+      "id": "standard",
+      "name": "永世灼樱·红白露肩巫女礼装（默认）",
+      "default": true,
+      "isDefault": true,
+      "isNsfw": false,
+      "category": "官方衣装",
+      "prose": "Her signature modernized crimson-and-white miko shrine maiden attire featuring a wide off-shoulder white kimono top slipping gracefully over bare shoulders and deep cleavage with crimson sleeve ribbon ties and dark leather arm straps, a delicate blue teardrop gem pendant on a slender cord around her neck, a structured black obi sash accented with crimson cords and a golden shrine bell, a flowing high-slit crimson pleated hakama skirt revealing a dark tacet mark on her hip, and heeled sandals.",
+      "tokens": [
+        "japanese clothes",
+        "miko",
+        "white kimono",
+        "off shoulder",
+        "bare shoulders",
+        "wide sleeves",
+        "red ribbon",
+        "black arm straps",
+        "blue gemstone necklace",
+        "black obi",
+        "red hakama",
+        "high side slit",
+        "cleavage"
+      ]
+    }
+  }
+}

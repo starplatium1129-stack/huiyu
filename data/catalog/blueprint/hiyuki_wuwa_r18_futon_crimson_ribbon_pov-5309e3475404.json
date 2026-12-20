@@ -1,0 +1,77 @@
+{
+  "kind": "blueprint",
+  "id": "hiyuki_wuwa_r18_futon_crimson_ribbon_pov",
+  "revision": 1,
+  "sortOrder": 19158,
+  "createdAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "data": {
+    "id": "hiyuki_wuwa_r18_futon_crimson_ribbon_pov",
+    "characterId": "hiyuki_wuwa",
+    "title": "绯雪 · 雪夜和室绯红蕾丝与丝带的融冰俯视",
+    "category": "成人",
+    "action": "在暖灯和室被褥间俯身贴近，绯红雪白蕾丝胸衣肩带滑落敞开，双手轻撑被面含羞俯视镜头",
+    "location": "暖灯微明、铺着柔软白绸被褥的雪夜私密和室卧榻",
+    "timeOfDay": "深夜",
+    "lighting": "床畔和纸暖灯温柔勾勒微汗雪肤、眼角泪痣与半透蕾丝丝袜光泽，深雪夜色柔化背景",
+    "camera": "low angle, pov, looking down at viewer, close intimate framing",
+    "mood": "冷艳冰雪彻底融化后的炽热依赖、羞红微颤的贴身私密",
+    "adult": true,
+    "sampleRating": "R18",
+    "kreaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "r18_sensual_cg",
+    "description": "雪夜和室里暖炉融融，柔和纸灯光晕漫过雪白丝绸被褥。素日清冷如冰的绯雪此刻双颊泛起浓烈绯红，双手轻撑在你身侧缓缓俯身靠近，霜白发丝垂落颊边轻拂视野。绯红与雪白蕾丝胸衣早已解开肩带滑下圆润肩头，半透白丝外袍敞落臂弯，修长雪腿仍穿着蕾丝边白丝过膝袜。她微抿湿润红唇、眼角泪痣在暖光下格外动人，绯红双眸满是卸下所有防备后的柔情与渴望——「说好要一起迎来春天的……此刻，请再靠近我一点。」",
+    "outfitId": "crimson_lace_lingerie",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "special_nsfw"
+    ],
+    "sceneTags": [
+      "japanese_futon",
+      "pov",
+      "low_angle",
+      "looking_down",
+      "unclasped_lingerie",
+      "garter_stockings",
+      "blush",
+      "r18"
+    ],
+    "promptTokens": [
+      "intimate softly lit japanese bedroom futon",
+      "rumpled white silk bedding",
+      "warm glowing bedside paper lantern",
+      "low angle",
+      "pov",
+      "leaning closely over viewer",
+      "looking down at viewer",
+      "hands braced on bedding",
+      "silver-white hair cascading forward around flushed face",
+      "deep rosy blush",
+      "parted lips",
+      "tender passionate crimson eyes",
+      "soft warm skin glow",
+      "intimate shallow depth of field"
+    ],
+    "negativeTokens": [
+      "katana",
+      "sword",
+      "snowstorm",
+      "coat"
+    ],
+    "promptProse": "Viewed from a deeply intimate low-angle first-person perspective on soft white silk bedding inside a lantern-lit Japanese bedroom at midnight, Hiyuki leans closely over the viewer with hands braced on the rumpled sheets, her silver-white hair spilling around her deeply flushed face and meltingly tender crimson eyes.",
+    "animaCaption": "Viewed from a low POV angle on warm lantern-lit silk bedding, she leans closely over the viewer with her crimson-and-white lace bralette unclasped and slipped off her bare breasts while still wearing her white garter belt and sheer white thigh-high stockings.",
+    "nsfwTokens": [
+      "unclasped bra",
+      "red lace bra slipping off",
+      "bare breasts",
+      "nipples",
+      "garter belt",
+      "white thighhighs",
+      "lingerie pulled aside",
+      "open white silk robe",
+      "nsfw"
+    ],
+    "nsfwProse": "Her crimson-and-ivory sheer floral lace bralette is unclasped and slipped down off her shoulders, leaving her bare breasts fully exposed beneath her open white silk robe while she wears only her blue teardrop pendant, white silk garter belt, and sheer white thigh-high stockings.",
+    "compositionIntent": "single"
+  }
+}

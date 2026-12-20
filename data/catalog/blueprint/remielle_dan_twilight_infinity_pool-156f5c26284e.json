@@ -1,0 +1,66 @@
+{
+  "kind": "blueprint",
+  "id": "remielle_dan_twilight_infinity_pool",
+  "revision": 1,
+  "sortOrder": 19147,
+  "createdAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "data": {
+    "id": "remielle_dan_twilight_infinity_pool",
+    "characterId": "remielle_dan",
+    "title": "蕾米埃尔·丹 · 暮色高空泳池畔的羽影微醺",
+    "category": "夏日海滩",
+    "action": "赤足立于晚霞染紫的高空无边泳池浅水阶梯，抬手轻撩微湿粉发回头含笑望向你",
+    "location": "俯瞰玫瑰金云海与都市天际线的私密高空无边泳池",
+    "timeOfDay": "黄昏",
+    "lighting": "玫瑰金与暮紫夕阳斜照荡漾池面，晶莹水珠沿锁骨与羽梢折射璀璨高光",
+    "camera": "cowboy shot, low angle, warm sunset backlit rim light",
+    "mood": "华美明艳、带着水汽微风与轻度撩人笑意的黄昏度假时光",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "anime_key_visual",
+    "animaStyleHint": "anime_key_visual",
+    "description": "黄昏把高空无边泳池的水面染成融化的玫瑰金与淡薰衣草紫。换上紫白羽饰系带比基尼的蕾米埃尔·丹赤足站在浅水石阶上，微湿的腰间薄纱随晚风轻扬，晶莹水珠顺着圆润肩头与白皙腰线滑落。她微微侧身收拢半展的洁白羽翼，抬手轻拨耳畔微湿的樱粉发丝，回眸冲你扬起狡黠而明艳的笑意——「风景确实不错……不过你的视线，好像一直在看别处呢？」",
+    "outfitId": "lavender_resort_bikini",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "swimsuit"
+    ],
+    "sceneTags": [
+      "infinity_pool",
+      "sunset",
+      "swimsuit",
+      "water_droplets",
+      "wet_skin",
+      "barefoot",
+      "teasing",
+      "r15"
+    ],
+    "promptTokens": [
+      "private rooftop infinity pool",
+      "shimmering rose-gold and lavender sunset water",
+      "standing ankle-deep on shallow pool steps",
+      "brushing damp pink hair behind pointy ear",
+      "glistening water droplets on shoulders",
+      "wet skin highlights",
+      "playful teasing smile",
+      "slight blush",
+      "looking at viewer",
+      "rose-gold and violet twilight sky",
+      "warm backlit rim light",
+      "cowboy shot",
+      "low angle",
+      "depth of field"
+    ],
+    "negativeTokens": [
+      "swords",
+      "boots",
+      "coat"
+    ],
+    "promptProse": "Framed from a flattering low-angle cowboy shot on the shallow steps of a private rooftop infinity pool at twilight, Remielle Dan brushes damp pink hair behind her pointed ear as sunlit water droplets glisten across her shoulders and wings, offering the viewer a playful, teasing smile against a rose-gold and violet sky.",
+    "animaCaption": "From a low-angle cowboy shot on the shallow steps of a twilight infinity pool, she brushes damp pink hair behind her pointed ear with glistening water droplets on her skin and gives the viewer a playful teasing smile.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}
