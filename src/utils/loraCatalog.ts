@@ -29,10 +29,38 @@ function modelArchitecture(identity: ModelIdentity): string | undefined {
     ?? imageModelMap[base]?.architecture
 }
 
+function inferredAnimaArchitecture(modelId: string): string | undefined {
+  const normalized = modelId.trim().replace(/-sdcpp$/, '').toLowerCase()
+  if (!normalized.startsWith('anima-')) return undefined
+  return /(?:2[.-]?9b|29b)/.test(normalized) ? 'anima-2.9b' : 'anima-2b'
+}
+
 function loraMatchesModel(lora: ArchitectureLora, identity: ModelIdentity): boolean {
-  const architecture = modelArchitecture(identity)
-  if (architecture && lora.compatibleArchitectures?.includes(architecture)) return true
-  return lora.compatibleModels?.includes(baseModelId(identity)) ?? false
+  const architecture = modelArchitecture(identity) ?? inferredAnimaArchitecture(baseModelId(identity))
+  const declaredArchitectures = lora.compatibleArchitectures?.filter(Boolean) ?? []
+
+  // An explicit architecture declaration is the only hard incompatibility
+  // signal. Model ids are version aliases (for example Anima 8-step), so an
+  // exact compatibleModels list must not reject a model with the same
+  // architecture.
+  if (architecture && declaredArchitectures.length) {
+    return declaredArchitectures.includes(architecture)
+  }
+
+  const base = baseModelId(identity)
+  if (lora.compatibleModels?.includes(base)) return true
+
+  // Treat model lists as advisory across variants of the same Anima
+  // architecture. This keeps 8-step compatible with LoRAs trained on the
+  // regular Anima 2B aliases without weakening an explicit architecture gate.
+  if (architecture && lora.compatibleModels?.some(model => inferredAnimaArchitecture(model) === architecture)) {
+    return true
+  }
+
+  // Older/custom LoRA records often have no machine-readable compatibility
+  // metadata. Let the runtime attempt them and surface a warning instead of
+  // blocking a workflow that may be valid.
+  return true
 }
 
 /** Endfield character bindings, including Si's dedicated Anima Base LoRA. */
