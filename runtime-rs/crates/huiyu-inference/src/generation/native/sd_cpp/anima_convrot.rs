@@ -262,10 +262,11 @@ fn verify_pack(
 
 /// Share only across identical verified checkpoints. A failed conversion
 /// still falls back to stock sd.cpp without displacing any other model.
-pub(super) fn prepare(
+fn prepare_inner(
     source: &FileLease,
     source_sha: &str,
     cache: &Path,
+    expected: Option<&str>,
     cancel: &CancellationToken,
 ) -> Option<FileLease> {
     if fast_trust::strict() || cancel.is_cancelled() || !source.valid() {
@@ -273,7 +274,6 @@ pub(super) fn prepare(
     }
     let path = cache_path(cache, source_sha)?;
     let _pins = onnx_runtime::pin_parents(&path).ok()?;
-    let expected = pinned_digest(source_sha);
     match fs::symlink_metadata(&path) {
         Ok(m) if m.is_file() && !onnx_runtime::reparse(&m) => {
             if let Some(hit) = acquire_trusted_graph_lease(&path, source_sha)
@@ -322,6 +322,32 @@ pub(super) fn prepare(
     let id = file_identity::file(temp.as_file()).ok()?;
     drop(temp.persist(&path).ok()?);
     verify_pack(&path, source_sha, &sha, Some(id), cancel)
+}
+
+/// Share only across identical verified checkpoints. A failed conversion
+/// still falls back to stock sd.cpp without displacing any other model.
+pub(super) fn prepare(
+    source: &FileLease,
+    source_sha: &str,
+    cache: &Path,
+    cancel: &CancellationToken,
+) -> Option<FileLease> {
+    // ConvRot is an opt-in optimization with a signed source/output pair. An
+    // unknown checkpoint hash must use the stock sd.cpp path, never a guessed
+    // or merely cached packed graph.
+    let expected = pinned_digest(source_sha)?;
+    prepare_inner(source, source_sha, cache, Some(expected), cancel)
+}
+
+#[cfg(test)]
+fn prepare_unpinned_for_test(
+    source: &FileLease,
+    source_sha: &str,
+    cache: &Path,
+    cancel: &CancellationToken,
+) -> Option<FileLease> {
+    // Keep the cache-integrity test independent from the production pin table.
+    prepare_inner(source, source_sha, cache, None, cancel)
 }
 
 #[cfg(test)]
@@ -423,19 +449,19 @@ mod tests {
         assert!(cache_path(temp.path(), &format!("../{}", "a".repeat(61))).is_none());
         let stopped = CancellationToken::new();
         stopped.cancel();
-        assert!(prepare(&source, &sha, temp.path(), &stopped).is_none());
+        assert!(prepare_unpinned_for_test(&source, &sha, temp.path(), &stopped).is_none());
         assert!(!cached.exists());
         if fast_trust::strict()
             || crate::resources::available_space(temp.path()).unwrap() <= (4 << 30)
         {
-            assert!(prepare(&source, &sha, temp.path(), &cancel).is_none());
+            assert!(prepare_unpinned_for_test(&source, &sha, temp.path(), &cancel).is_none());
             return;
         }
-        let packed = prepare(&source, &sha, temp.path(), &cancel).expect("publish packed weights");
+        let packed = prepare_unpinned_for_test(&source, &sha, temp.path(), &cancel).expect("publish packed weights");
         assert!(packed.valid());
         assert!(acquire_trusted_graph_lease(&cached, &"a".repeat(64)).is_none());
         assert!(File::options().write(true).open(&cached).is_err());
-        let hit = prepare(&source, &sha, temp.path(), &cancel).unwrap();
+        let hit = prepare_unpinned_for_test(&source, &sha, temp.path(), &cancel).unwrap();
         assert_eq!(packed.identity(), hit.identity());
         let original = packed.identity().cloned();
         drop((hit, packed));
@@ -460,9 +486,9 @@ mod tests {
             aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, &other_bytes).as_ref(),
         );
         let other = acquire_file_lease(&other_path, &other_sha, &cancel).unwrap();
-        let second = prepare(&other, &other_sha, temp.path(), &cancel).unwrap();
+        let second = prepare_unpinned_for_test(&other, &other_sha, temp.path(), &cancel).unwrap();
         assert_ne!(second.path(), cached);
-        let again = prepare(&source, &sha, temp.path(), &cancel).unwrap();
+        let again = prepare_unpinned_for_test(&source, &sha, temp.path(), &cancel).unwrap();
         assert_eq!(again.identity(), original.as_ref());
         drop(again);
 
@@ -480,14 +506,31 @@ mod tests {
         let stamp = fast_trust::Fingerprint::of(&file).unwrap();
         fast_trust::record_graph(&legacy, &digest, &stamp, &other_sha);
         assert_eq!(
-            prepare(&other, &other_sha, temp.path(), &cancel)
+            prepare_unpinned_for_test(&other, &other_sha, temp.path(), &cancel)
                 .unwrap()
                 .path(),
             legacy
         );
         assert_eq!(
-            prepare(&source, &sha, temp.path(), &cancel).unwrap().path(),
+            prepare_unpinned_for_test(&source, &sha, temp.path(), &cancel).unwrap().path(),
             cached
         );
     }
+    #[test]
+    fn unknown_convrot_hash_uses_the_stock_sd_cpp_path() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("net.safetensors");
+        let bytes = b"unregistered checkpoint";
+        fs::write(&path, bytes).unwrap();
+        let sha = hex::encode(
+            aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, bytes).as_ref(),
+        );
+        let cancel = CancellationToken::new();
+        let source = acquire_file_lease(&path, &sha, &cancel).unwrap();
+
+        assert!(pinned_digest(&sha).is_none());
+        assert!(prepare(&source, &sha, temp.path(), &cancel).is_none());
+        assert_eq!(fs::read_dir(temp.path()).unwrap().count(), 1);
+    }
+
 }

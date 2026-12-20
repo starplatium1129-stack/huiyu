@@ -2,7 +2,7 @@
 //!
 //! Keeps every registered filename immutable for the lifetime of the worker context (so
 //! path-keyed DGL graphs remain valid) while lifting the legacy 2-file hardcoded allowlist
-//! to a bounded pool (up to 8 LoRAs / 1 GiB CPU RAM) with LRU tracking and unified VRAM
+//! to a bounded pool (up to 8 LoRAs / 2 GiB CPU RAM) with LRU tracking and unified VRAM
 //! reclamation before falling back to worker recycle.
 use super::*;
 use std::collections::VecDeque;
@@ -10,7 +10,7 @@ use std::collections::VecDeque;
 const MIB: u64 = 1 << 20;
 const MAX_POOL_LORAS: usize = 8;
 const MAX_SINGLE_LORA_BYTES: u64 = 512 * MIB;
-const MAX_POOL_BYTES: u64 = 1024 * MIB;
+const MAX_POOL_BYTES: u64 = 2 * GIB;
 
 fn strict_allowlist_enabled() -> bool {
     std::env::var_os("HUIYU_ANIMA_LORA_STRICT_ALLOWLIST").as_deref()
@@ -26,6 +26,11 @@ fn tested(entry: &LoraIdentity) -> bool {
         "48659b6e5d7b0782b4b91c0c56bce37794da704edc1a9a1e986669d0e31af2c2"
             | "3a5fe2e772f027f6248db865e67f38aee50e1bfcd633200ebb3f0818b774b6b4"
     )
+}
+
+fn is_anima_architecture(model_id: &str) -> bool {
+    super::super::adapters::model(model_id)
+        .is_some_and(|spec| spec["family"].as_str() == Some("anima"))
 }
 
 /// Bounded CPU main-memory LRU pool tracking LoRAs registered in one resident sd-cpp worker.
@@ -115,10 +120,13 @@ impl SdCppServer {
         control: Option<&Arc<dyn crate::generation::InferenceControl>>,
         cancel: &CancellationToken,
     ) -> Result<bool> {
-        if next.model_id != "anima-miaomiao-8step-v1.0-sdcpp"
+        // Hot switching is an architecture capability, not a model-id allowlist. The
+        // manifest family is the stable contract shared by all Anima checkpoints.
+        if !is_anima_architecture(&next.model_id)
             || next.backend != "cuda0"
             || next.placement != WeightPlacement::AnimaResident
             || !next.int8_fused
+            || !self.identity.int8_fused
             || !self.anima_prepacked
             || !self.split_kernels
             || self.worker.is_none()
@@ -176,7 +184,7 @@ impl SdCppServer {
                 added.push(entry.clone());
             }
         }
-        // Pin up to MAX_POOL_LORAS (8) files within MAX_POOL_BYTES (1 GiB) CPU RAM;
+        // Pin up to MAX_POOL_LORAS (8) files within MAX_POOL_BYTES (2 GiB) CPU RAM;
         // once the bounded pool is full, recycle the context cleanly instead of rebinding paths.
         if !added.is_empty() && !self.registered_loras.can_admit(&added_sizes) {
             return Ok(false);
@@ -264,13 +272,19 @@ mod tests {
     }
 
     #[test]
+    fn anima_family_is_not_limited_to_the_8step_model_id() {
+        assert!(is_anima_architecture("anima-miaomiao-v1.6-sdcpp"));
+        assert!(!is_anima_architecture("moss-miaomiao-base-v1.1-sdcpp"));
+    }
+
+    #[test]
     fn pool_enforces_single_file_and_total_byte_caps() {
         let mut pool = LoraLruPool::default();
         assert!(!pool.can_admit(&[600 * MIB])); // > 512 MiB single-file limit
-        assert!(pool.can_admit(&[400 * MIB, 400 * MIB]));
-        pool.insert(lora("a"), 400 * MIB);
-        pool.insert(lora("b"), 400 * MIB);
-        assert!(pool.can_admit(&[224 * MIB]));
-        assert!(!pool.can_admit(&[225 * MIB])); // 800 + 225 > 1024 MiB
+        assert!(pool.can_admit(&[800 * MIB, 800 * MIB]));
+        pool.insert(lora("a"), 800 * MIB);
+        pool.insert(lora("b"), 800 * MIB);
+        assert!(pool.can_admit(&[448 * MIB]));
+        assert!(!pool.can_admit(&[449 * MIB])); // 1600 + 449 > 2048 MiB
     }
 }
