@@ -213,7 +213,13 @@ impl Receipt {
             ) WITHOUT ROWID")?;
             let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
             let now = crate::host::now_ms() as i64;
-            tx.execute("DELETE FROM deliveries WHERE expires_at <= ?1", [now])?;
+            // A request in `sending` has no QQ idempotency key. Keep its receipt
+            // beyond the normal retention window: QQ may accept the POST after our
+            // timeout, and deleting it would let a same-key retry send a duplicate.
+            tx.execute(
+                "DELETE FROM deliveries WHERE expires_at <= ?1 AND state IN ('sent','retry','preparing')",
+                [now],
+            )?;
             let prior: Option<(String, String, i64)> = tx.query_row(
                 "SELECT fingerprint, state, preparing_until FROM deliveries WHERE request_key = ?1",
                 [&receipt.key], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?))
@@ -504,5 +510,91 @@ pub(super) mod ingest {
                 let _ = api.text(message.destination(), &message.id, notice).await;
             }
         }
+    }
+}
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn receipt(path: &std::path::Path, key: &str, attempt: &str) -> Receipt {
+        Receipt {
+            file: path.to_owned(),
+            key: key.to_owned(),
+            fingerprint: "fingerprint".into(),
+            attempt: attempt.to_owned(),
+        }
+    }
+
+    async fn seed(
+        receipt: &Receipt,
+        state: &'static str,
+        preparing_until: i64,
+        expires_at: i64,
+    ) {
+        receipt
+            .db(move |db, receipt| {
+                db.execute_batch(
+                    "CREATE TABLE IF NOT EXISTS deliveries (
+                        request_key TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, attempt TEXT NOT NULL,
+                        state TEXT NOT NULL, preparing_until INTEGER NOT NULL, expires_at INTEGER NOT NULL
+                    ) WITHOUT ROWID",
+                )?;
+                db.execute(
+                    "INSERT INTO deliveries(request_key,fingerprint,attempt,state,preparing_until,expires_at)
+                     VALUES (?1,?2,?3,?4,?5,?6)",
+                    rusqlite::params![
+                        receipt.key,
+                        receipt.fingerprint,
+                        receipt.attempt,
+                        state,
+                        preparing_until,
+                        expires_at,
+                    ],
+                )?;
+                Ok(())
+            })
+            .await
+            .expect("seed receipt");
+    }
+
+    #[tokio::test]
+    async fn ambiguous_sending_receipt_survives_ttl_and_blocks_reentry() {
+        let directory = tempfile::tempdir().expect("temporary receipt directory");
+        let path = directory.path().join("receipts.sqlite3");
+        let original = receipt(&path, "request-key", "original-attempt");
+        seed(&original, "sending", 0, 0).await;
+
+        let retry = receipt(&path, "request-key", "retry-attempt");
+        let result = retry.claim().await;
+        let error = match result {
+            Err(error) => error,
+            Ok(_) => panic!("an ambiguous sending receipt must not be reclaimed"),
+        };
+        assert_eq!(error.code, "QQ_MUSE_SEND_UNCERTAIN");
+    }
+
+    #[tokio::test]
+    async fn expired_preparing_lease_replaces_attempt_and_fences_stale_transition() {
+        let directory = tempfile::tempdir().expect("temporary receipt directory");
+        let path = directory.path().join("receipts.sqlite3");
+        let stale = receipt(&path, "request-key", "stale-attempt");
+        seed(
+            &stale,
+            "preparing",
+            0,
+            crate::host::now_ms() as i64 + RECEIPT_TTL_MS,
+        )
+        .await;
+
+        let fresh = receipt(&path, "request-key", "fresh-attempt");
+        assert!(matches!(fresh.claim().await, Ok(Claim::Prepare)));
+        let result = stale.transition("preparing", "sending").await;
+        let error = match result {
+            Err(error) => error,
+            Ok(()) => panic!("stale attempt must be fenced after lease replacement"),
+        };
+        assert_eq!(error.code, "QQ_MUSE_SEND_PENDING");
     }
 }
