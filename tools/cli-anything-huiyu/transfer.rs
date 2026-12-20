@@ -1,5 +1,5 @@
 use super::*;
-use huiyu_catalog::maintenance::fs as checked_fs;
+use huiyu_core::checked_fs;
 use huiyu_cli::{
     files::{Output, image_meta, image_mismatch, valid_hash, with_batch_preview},
     transport::checked,
@@ -195,7 +195,7 @@ impl Asset<'_> {
         {
             return Err(image_mismatch());
         }
-        let data = axum::body::to_bytes(res.into_body(), len).await.map_err(|_| image_mismatch())?;
+        let data = huiyu_cli::body::to_bytes(res.into_body(), len).await.map_err(|_| image_mismatch())?;
         if mode == "parts" && digest(&data) != part {
             return Err(image_mismatch());
         }

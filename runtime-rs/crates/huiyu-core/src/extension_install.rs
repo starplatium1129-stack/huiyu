@@ -1,10 +1,13 @@
 //! Local desktop packages only. The installed descriptor is the authority,
 //! never the archive name, its paths or an adjacent checksum file.
+use crate::zip64::{self, ZipLimits};
 use std::{
+    collections::HashSet,
     fs,
-    io::{self, Read},
+    io::{self, Write},
     path::Path,
 };
+use tokio_util::sync::CancellationToken;
 
 fn plain(meta: &fs::Metadata) -> bool {
     #[cfg(windows)]
@@ -24,11 +27,27 @@ fn safe_dir(dir: &Path) -> bool {
             .all(|p| fs::symlink_metadata(p).is_ok_and(|m| m.is_dir() && plain(&m)))
 }
 
+fn zip_invalid() -> io::Error {
+    io::ErrorKind::InvalidData.into()
+}
+
 fn unpack(path: &Path, stage: &Path, directory: &str, files: &[(&str, u64)]) -> io::Result<()> {
-    let mut zip = zip::ZipArchive::new(fs::File::open(path)?)?;
-    if zip.len() != files.len() {
-        return Err(io::ErrorKind::InvalidData.into());
+    let mut archive = fs::File::open(path)?;
+    let (entries, cd_offset) = zip64::read_entries(
+        &mut archive,
+        ZipLimits {
+            max_files: files.len().max(1),
+            max_cd_bytes: 32 * 1024 * 1024,
+        },
+    )
+    .map_err(|_| zip_invalid())?;
+    if entries.len() != files.len() {
+        return Err(zip_invalid());
     }
+    let mut seen = HashSet::new();
+    let table = zip64::crc32_table();
+    let cancel = CancellationToken::new();
+    let mut buf = vec![0u8; 64 * 1024];
     for &(name, size) in files {
         if !name.split('/').all(|part| {
             !part.is_empty()
@@ -40,20 +59,41 @@ fn unpack(path: &Path, stage: &Path, directory: &str, files: &[(&str, u64)]) -> 
                         || (directory.starts_with("live2d-") && ('一'..='鿿').contains(&c))
                 })
         }) {
-            return Err(io::ErrorKind::InvalidData.into());
+            return Err(zip_invalid());
         }
-        let mut entry = zip.by_name(&format!("{directory}/{name}"))?;
-        if entry.size() != size || !entry.is_file() || entry.encrypted() {
-            return Err(io::ErrorKind::InvalidData.into());
+        let expected = format!("{directory}/{name}");
+        let entry = entries
+            .iter()
+            .find(|entry| entry.name == expected)
+            .ok_or_else(zip_invalid)?;
+        let directory_attr = ((entry.external_attrs >> 16) & 0o170000) == 0o040000;
+        if !seen.insert(expected)
+            || entry.uncompressed_size != size
+            || entry.name.ends_with('/')
+            || directory_attr
+            || entry.is_unix_symlink()
+        {
+            return Err(zip_invalid());
         }
         let out = stage.join(name);
         fs::create_dir_all(out.parent().unwrap())?;
         if !safe_dir(out.parent().unwrap()) {
-            return Err(io::ErrorKind::InvalidData.into());
+            return Err(zip_invalid());
         }
+        zip64::seek_entry_data(&mut archive, entry, cd_offset, true).map_err(|_| zip_invalid())?;
         let mut file = fs::File::create_new(out)?;
-        if io::copy(&mut entry.by_ref().take(size + 1), &mut file)? != size {
-            return Err(io::ErrorKind::InvalidData.into());
+        let (written, crc) = zip64::stream_entry(
+            &mut archive,
+            entry,
+            size,
+            &table,
+            &mut buf,
+            &cancel,
+            |chunk| file.write_all(chunk),
+        )
+        .map_err(|_| zip_invalid())?;
+        if written != size || crc != entry.crc32 {
+            return Err(zip_invalid());
         }
     }
     Ok(())

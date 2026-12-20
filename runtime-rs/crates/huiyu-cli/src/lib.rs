@@ -1,5 +1,6 @@
 //! Shared request validation and dispatch for the local Axum and external HTTP clients.
 pub mod arguments;
+pub mod body;
 pub mod files;
 pub mod media;
 pub mod query;
@@ -7,7 +8,7 @@ pub mod receipt;
 pub mod transport;
 
 use arguments::{Call, key};
-use axum::http::Method;
+use http::Method;
 use receipt::{Failure, Result};
 use serde_json::{Map, Value};
 use std::path::Path;

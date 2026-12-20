@@ -1,7 +1,10 @@
 use super::*;
-use axum::{body::Body, response::Response};
-use futures_util::future::BoxFuture;
-use huiyu_cli::transport::{Transport, checked, parse_json};
+use futures_util::{StreamExt, future::BoxFuture};
+use http_body_util::{Empty, StreamBody};
+use huiyu_cli::{
+    body::{Response, boxed},
+    transport::{Transport, checked, parse_json},
+};
 use reqwest::RequestBuilder;
 
 // Setup, direct and relay requests share sockets, never credentials. No redirects
@@ -102,10 +105,15 @@ pub async fn send(req: RequestBuilder) -> Result<Response> {
             e.without_url().to_string(),
         )
     })?;
-    let mut response = Response::new(Body::empty());
-    *response.status_mut() = res.status();
-    *response.headers_mut() = res.headers().clone();
-    *response.body_mut() = Body::from_stream(res.bytes_stream());
+    let status = res.status();
+    let headers = res.headers().clone();
+    let stream = res
+        .bytes_stream()
+        .map(|chunk| chunk.map(http_body::Frame::data));
+    let mut response = Response::new(boxed(Empty::<bytes::Bytes>::new()));
+    *response.status_mut() = status;
+    *response.headers_mut() = headers;
+    *response.body_mut() = boxed(StreamBody::new(stream));
     Ok(response)
 }
 impl Transport for Http {
