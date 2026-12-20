@@ -66,3 +66,17 @@ DX12 锐化仍在原槽位中完成。只有独立持有的 RGB、最多 12 MiB�
 | CUDA 分离加速库 | 设 `AICS_SDCPP_CUDA_EXT=0` 并重启，保留原运行器选择与完整校验 |
 
 尚未做慢盘断电恢复、全模型和多显卡矩阵、语音 CPU 回退和完整播放器打断测试。没有更改 Python 扩展、SQLite 事务边界、目录安全检查、HTTP 身份确认或发行编译参数。
+
+
+## 本地部署：验证增量同步
+
+同版本、已登记的开发机安装，先关闭未保存的工作。仓库根目录用下面一行强制重建一次，再从同一绑定做一次纯资源同步；第二次会按常规流程启动桌面。需要原有的 Windows 构建工具、Cubism SDK 和写入安装目录的权限。
+
+```cmd
+cmd /d /c "set AICS_WORKFLOW_NONINTERACTIVE=1&& call deploy-desktop.bat -ForceBuild -NoRestart && call deploy-desktop.bat -ResourcesOnly -SkipBuild"
+```
+
+观察终端或 `runtime/desktop-deploy-last.log` 的 `[desktop:sync]`：
+- 本地构建将两个 Vite 产物分别写到私有候选，完成预处理后再发布到 `dist` 与 `desktop-tauri/web`。未改文件保留原字节和时间；静态暂存与已安装资源按内容比较。第二次若输入未变，应为更新 0、删除 0。各阶段时间独立，不要相加当作整次耗时。
+- 只删除旧清单登记且仍吻合原大小、SHA-256 的产物。未知或已改写的安装外文件不会按目录镜像删除；静态修复不递归扫描安装目录。用户的模型、作品和工作区数据库不是同步目标。
+- 升级前没有可信构建回执且旧 UI 目录存在冲突，或在生成目录手工放入额外文件时，构建停止且保留它们。将提示的文件移出生成目录后重试；若要留一份完整旧 UI，可以先把对应的 `dist` 或 `desktop-tauri/web` 目录另行保存。不要清理个人数据。

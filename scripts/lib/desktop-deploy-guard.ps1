@@ -415,6 +415,11 @@ function Invoke-DesktopResourceCleanup {
     $output = & $cleaner $InstallDir @legacy 2>&1
     $cleanExitCode = $LASTEXITCODE
   } finally { $ErrorActionPreference = $previousPreference }
-  foreach ($line in $output) { Write-Host "[desktop:cleanup] $line" }
+  $removed = $null
+  foreach ($line in $output) {
+    Write-Host "[desktop:cleanup] $line"
+    if ($line.ToString() -match '^已清理旧版随包文件 (\d+) 个') { $removed = [int]$Matches[1] }
+  }
   if ($cleanExitCode -ne 0) { throw "旧资源清理未完成，退出码 $cleanExitCode" }
+  return $removed
 }

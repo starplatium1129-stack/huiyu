@@ -10,6 +10,8 @@ pub(super) const MAX_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 #[derive(Default, Deserialize, Serialize)]
 pub(super) struct Record {
     pub identity: String,
+    // Fingerprint of the requested transport URL; old records were primary-only.
+    pub source: Option<String>,
     pub etag: Option<String>,
     pub resource: String,
     pub total: Option<u64>,

@@ -12,6 +12,7 @@ import {
 } from './desktop-build-environment.ts';
 import { COMPRESSIBLE } from './precompressed-artifacts.ts';
 import { createHash, randomUUID } from 'node:crypto';
+import { hasPendingStaticRetirements } from './desktop-output-ownership.ts';
 import * as installerBinding from './desktop-installer-binding.ts';
 import { voiceBuildInputs, h3BuildInputs } from './desktop-native-distribution.ts';
 
@@ -21,11 +22,12 @@ const uiSections = ['src/', 'public/', 'css/', 'assets/chibi/', 'types/'];
 const uiFiles = new Set([
   'package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'tsconfig.app.json',
   'index.html', 'companion.html', 'resource-assistant.html', 'try.html',
-  'assets/favicon.svg', 'assets/logo.svg', 'assets/logo-light.svg', 'assets/theme-bootstrap.js',
+  'assets/favicon.svg', 'assets/logo.svg', 'assets/logo-light.svg', 'assets/theme-bootstrap.ts', 'assets/theme-bootstrap.js',
   'data/popular-onboarding.json', 'data/presets.json', 'data/tags-dictionary.json',
   'scripts/lib/data-version.ts', 'scripts/lib/precompressed-artifacts.ts', 'scripts/lib/route-byte-hints.mts',
-  'scripts/maintenance/first-screen-deps.ts',
-  'scripts/maintenance/check-bundle-budget.ts', 'scripts/maintenance/precompress.ts',
+  'scripts/lib/chinese-font-subsets.mts', 'scripts/lib/studio-browser-catalogs.mts', 'scripts/maintenance/first-screen-deps.ts',
+  'scripts/maintenance/check-bundle-budget.ts', 'scripts/maintenance/precompress.ts', 'scripts/maintenance/prepare-tauri.ts',
+  'scripts/lib/desktop-ui-stage.ts', 'scripts/lib/desktop-output-ownership.ts', 'scripts/lib/desktop-local-resource-stage.ts',
 ]);
 const viteEnvFiles = ['.env', '.env.local', '.env.production', '.env.production.local', '.env.desktop', '.env.desktop.local'];
 const viteEnvPattern = /^(?:VITE_|BROWSERSLIST|NODE_ENV$|NODE_OPTIONS$)/i;
@@ -450,6 +452,15 @@ async function deploymentPlan(root: string, options: { installDir?: string; inst
     try {
       const detail = await installerBinding.inspectInstalledBuild(root, receipt, options.installDir);
       if (detail.mismatchCount === 0) {
+        const prefix = 'desktop-tauri/src-tauri/resources/';
+        const staged = receipt.build.entries.filter(e => e.status === 'file' && e.path.startsWith(prefix))
+          .map(e => ({ path: e.path.slice(prefix.length) }));
+        try {
+          if (hasPendingStaticRetirements(options.installDir, staged)) return { mode: 'resources', ...detail,
+            reason: '当前应用文件已匹配，仍需按安装清单完成旧静态资源清理与登记' };
+        } catch (error) {
+          return { mode: 'resources', ...detail, reason: '当前应用文件已匹配，旧资源清单仍待核验：' + (error instanceof Error ? error.message : String(error)) };
+        }
         return { mode:'current', ...detail,
           reason:`已安装文件与当前源码和构建完全一致（${detail.fileCount} 项），无需升级包或重复部署` };
       }

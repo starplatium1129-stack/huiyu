@@ -10,7 +10,7 @@ import * as safe from './delivery-paths.ts';
 import type { DesktopStageTrace } from './desktop-stage-trace.ts';
 import type { FileIdentity, Snapshot } from './delivery-core.ts';
 
-type BytesIdentity = Pick<FileIdentity, 'bytes' | 'sha256'>;
+export type BytesIdentity = Pick<FileIdentity, 'bytes' | 'sha256'>;
 type Scan = ReturnType<typeof safe.pathScan>;
 type CheckedPath = ReturnType<Scan>;
 type VerifiedFile = { identity: FileIdentity; checked: CheckedPath };
@@ -59,11 +59,16 @@ export class LocalResourceStage {
   private readonly candidates: string;
   private readonly backup: string;
 
+  private readonly owned?: ReadonlyMap<string, BytesIdentity>;
+  private readonly fallbackOwner?: (name: string, actual: BytesIdentity) => boolean;
   private readonly root: string;
   private readonly stage: string;
   private readonly trace?: DesktopStageTrace;
 
-  constructor(root: string, stage: string, scratch: string, source?: Snapshot, trace?: DesktopStageTrace) {
+  constructor(root: string, stage: string, scratch: string, source?: Snapshot, trace?: DesktopStageTrace,
+    owned?: ReadonlyMap<string, BytesIdentity>, fallbackOwner?: (name: string, actual: BytesIdentity) => boolean) {
+    this.owned = owned;
+    this.fallbackOwner = fallbackOwner;
     this.trace = trace;
     this.root = root;
     this.stage = stage;
@@ -136,6 +141,13 @@ export class LocalResourceStage {
     });
   }
 
+  /** The caller built this tree in a private sibling on this volume. Consume only
+   * differing candidate files; identical output paths retain their file identity. */
+  takeGenerated(source: string, destination: string) {
+    const identity = this.source(source);
+    this.plan(destination, identity, candidate => fs.renameSync(source, candidate));
+  }
+
   write(destination: string, data: Buffer) {
     this.plan(destination, { bytes: data.length, sha256: safe.sha256(data) }, candidate => {
       fs.writeFileSync(candidate, data, { flag: 'wx' });
@@ -182,6 +194,13 @@ export class LocalResourceStage {
   private retire(name: string) {
     const destination = safe.resolveSafe(this.stage, name);
     if (!regular(destination)) throw Error('Staged resource disappeared: ' + name);
+    if (this.owned) {
+      const expected = this.owned.get(name);
+      const actual = verifyFile(this.stage, name, this.priorScan, this.trace).identity;
+      if (!(expected && same(expected, actual)) && !this.fallbackOwner?.(name, actual)) {
+        throw Error('保留未登记或已自行修改的文件；请先将其移出构建产物目录，再重试：' + destination);
+      }
+    }
     const prior = safe.resolveSafe(this.backup, name, true);
     fs.mkdirSync(path.dirname(prior), { recursive: true });
     fs.renameSync(destination, prior);
@@ -191,11 +210,20 @@ export class LocalResourceStage {
     return change;
   }
 
-  publish() {
+  publish(commitMetadata?: () => void) {
     let written = 0, writtenBytes = 0, keptBytes = 0;
     try {
       for (const name of this.priorFiles.keys()) {
         if (!this.files.has(name) || this.files.get(name)?.changed) this.retire(name);
+      }
+      // Only remove a retired directory if the previous manifest proves it held
+      // application files. Preserve unknown empty folders as well as their parents.
+      if (this.owned) {
+        const ownedDirs = new Set<string>();
+        for (const file of this.owned.keys()) {
+          for (let dir = path.posix.dirname(file); dir !== '.' && !ownedDirs.has(dir); dir = path.posix.dirname(dir)) ownedDirs.add(dir);
+        }
+        for (const dir of this.priorDirs) if (!ownedDirs.has(dir)) this.includeDirectory(dir);
       }
       for (const name of [...this.priorDirs].filter(name => !this.dirs.has(name)).sort((a, b) => b.length - a.length)) {
         const directory = safe.resolveSafe(this.stage, name);
@@ -231,6 +259,7 @@ export class LocalResourceStage {
       if (pending.size || dirs.size !== this.dirs.size || [...dirs].some(name => !this.dirs.has(name))) {
         throw Error('Resource staging contents changed before publication');
       }
+      commitMetadata?.();
     } catch (error) {
       try {
         for (const change of this.changes) if (change.installed) {
@@ -253,7 +282,7 @@ export class LocalResourceStage {
     }
     this.trace?.volume('publishedWrites', written, writtenBytes);
     this.trace?.volume('publishedUnchanged', this.files.size - written, keptBytes);
-    return { written, removed: this.changes.filter(change => change.prior && !change.installed).length };
+    return { skipped: this.files.size - written, written, removed: this.changes.filter(change => change.prior && !change.installed).length };
   }
 }
 

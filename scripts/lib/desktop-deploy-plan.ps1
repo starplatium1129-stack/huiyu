@@ -95,7 +95,12 @@ function Select-CurrentFullInstaller {
   Write-DeploymentLog "[desktop:auto] 使用当前版本完整包：$($full.FullName)"
   return $full.FullName
 }
-function Complete-CurrentDeployment {
+function Complete-CurrentDeployment($VerifiedFiles = $null) {
+  if ($null -ne $VerifiedFiles) {
+    $summary = "[desktop:sync] 安装资源整体验证复用：跳过 $VerifiedFiles / 更新 0 / 删除 0 个文件，检测耗时 $($script:overallTimer.ElapsedMilliseconds) ms。"
+    Write-Host $summary
+    Write-DeploymentLog $summary
+  }
   $allProcesses = @(Get-DesktopInstallationProcesses -InstallDir $installDir)
   $hosts = @($allProcesses | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
   if ($hosts.Count -gt 1 -or ($hosts.Count -eq 0 -and $allProcesses.Count -gt 0)) {
@@ -214,7 +219,7 @@ if ($DirectInstall -and -not ($DirectPlanId -or $DeploymentPlanApplied)) {
       $DirectPlanSha256 = $plan.sha256
       if (Test-DirectDeploymentCurrent $plan) {
         Write-DesktopDecision -Mode '已是最新（免提权、免构建）' -Reason "已安装的全部 $($plan.files) 项文件与当前源码和构建完全一致"
-        try { $null = Complete-CurrentDeployment; $moduleExitCode = 0; return } finally { Remove-DirectDeploymentPlan; Publish-DeploymentLog }
+        try { $null = Complete-CurrentDeployment $plan.files; $moduleExitCode = 0; return } finally { Remove-DirectDeploymentPlan; Publish-DeploymentLog }
       }
       Write-DesktopDecision -Mode "本机清单直写（复用现有构建，更新 $($plan.changed) / $($plan.files) 项）" -Reason $directEligibility.Reason
       Write-DeploymentLog "[desktop:auto] 复用构建，按绑定清单直写 $($plan.changed) 项"
@@ -243,7 +248,7 @@ if ($DirectInstall -and -not ($DirectPlanId -or $DeploymentPlanApplied)) {
       $DirectPlanSha256 = $plan.sha256
       if (Test-DirectDeploymentCurrent $plan) {
         Write-Host '  ✓ 构建完成后与已安装文件完全一致，无需提权写入。' -ForegroundColor Green
-        try { $null = Complete-CurrentDeployment; $moduleExitCode = 0; return } finally { Remove-DirectDeploymentPlan; Publish-DeploymentLog }
+        try { $null = Complete-CurrentDeployment $plan.files; $moduleExitCode = 0; return } finally { Remove-DirectDeploymentPlan; Publish-DeploymentLog }
       }
       Write-Host "  ✓ 构建完成，检测到 $($plan.changed) / $($plan.files) 项文件变化，准备写入安装目录。" -ForegroundColor Green
       Write-DeploymentLog "[desktop:auto] 构建完成，按绑定清单直写 $($plan.changed) / $($plan.files) 项"
@@ -288,7 +293,7 @@ if (-not ($DirectInstall -or $UseInstaller -or $ResourcesOnly -or $StartupRepair
           $SkipBuild = $true
           $QuietInstall = $false
         } else {
-          try { $null = Complete-CurrentDeployment; $moduleExitCode = 0; return } finally { Publish-DeploymentLog }
+          try { $null = Complete-CurrentDeployment $plan.fileCount; $moduleExitCode = 0; return } finally { Publish-DeploymentLog }
         }
       }
       'resources' {

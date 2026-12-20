@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { timeDesktopBuild, type DesktopBuildProfile } from '../lib/desktop-build-environment.ts';
-import { purgeWoffFonts } from './precompress.ts';
+import { precompress, purgeWoffFonts } from './precompress.ts';
+import { stageUiOutput, syncSummary } from '../lib/desktop-ui-stage.ts';
 import { errorStack } from '../lib/runtime-errors.ts';
 import type { Snapshot } from '../lib/delivery-core.ts';
 import { withWorkspaceLock } from '../lib/workspace-lock.ts';
@@ -17,7 +18,8 @@ type PrepareOptions = {
   source?: Snapshot;
   buildWeb?: boolean;
   direct?: boolean;
-  reuseUi?: boolean;
+  reuseUi?: Snapshot;
+  uiVerificationMs?: number;
   refreshDataSidecars?: boolean;
   /** Optional hook run once web UI outputs are built, overlapping with Rust runtime compilation. */
   onUiReady?: () => Promise<void> | void;
@@ -50,26 +52,40 @@ async function prepareTauri(options: PrepareOptions = {}) {
       ...(options.direct ? ['--resources-only'] : [])], root, true));
   const runtime = () => timeDesktopBuild(`Rust runtime (${buildProfile})`, () =>
     runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/run-rust-runtime.ts'), 'build', '--profile', buildProfile], root, true));
-  const gatewayWeb = () => {
-    const npm = resolveNpmInvocation();
-    // The caller's desktop entry point already compiled runtime tools.
-    return timeDesktopBuild('web build and precompression', () =>
-      runBuildTool(npm.command, [...npm.args, 'run', 'build:web:run'], root, true, webEnvironment));
-  };
-  const desktopWeb = async () => {
-    await timeDesktopBuild('desktop UI', () => runBuildTool(process.execPath,
-      [path.join(path.dirname(require.resolve('vite/package.json')), 'bin/vite.js'), 'build', '--mode', 'desktop', '--outDir', webDir], root, true));
-    if (!fs.existsSync(path.join(webDir, 'index.html'))) throw Error('Desktop bundled UI was not built');
-    purgeWoffFonts(root, 'desktop-tauri/web');
+  const vite = path.join(path.dirname(require.resolve('vite/package.json')), 'bin/vite.js');
+  const renderUi = async (output: 'dist' | 'desktop-tauri/web') => {
+    const desktop = output === 'desktop-tauri/web';
+    const phase = desktop ? 'desktop UI' : 'web build and precompression';
+    // Release retains the existing production build and budget/compression gates.
+    if (!local && !desktop) {
+      const npm = resolveNpmInvocation();
+      return timeDesktopBuild(phase, () => runBuildTool(npm.command, [...npm.args, 'run', 'build:web:run'], root, true, webEnvironment));
+    }
+    const build = async (directory: string) => {
+      await runBuildTool(process.execPath, [vite, 'build', ...(desktop ? ['--mode', 'desktop'] : []), '--outDir', directory], root, true, webEnvironment);
+      if (!fs.existsSync(path.join(directory, 'index.html'))) throw Error('Desktop bundled UI was not built');
+      const relative = path.relative(root, directory);
+      if (desktop) purgeWoffFonts(root, relative);
+      else {
+        await runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/check-bundle-budget.ts'), directory], root, true, webEnvironment);
+        if (await precompress(root, ['--fast'], relative) !== 0) throw Error('Desktop UI precompression failed');
+      }
+    };
+    await timeDesktopBuild(phase, async () => {
+      if (!local) return build(webDir);
+      const stats = await stageUiOutput(root, output, build);
+      console.log(syncSummary(output, stats.skipped, stats.written, stats.removed, stats.elapsedMs));
+    });
   };
   const prepareWeb = async () => {
     if (options.reuseUi) {
-      console.log('[tauri] Reusing verified dist and desktop-tauri/web');
+      const count = options.reuseUi.entries.filter(item => item.status === 'file').length;
+      console.log(syncSummary('dist + desktop-tauri/web（整体验证复用）', count, 0, 0, options.uiVerificationMs ?? 0));
       if (options.refreshDataSidecars) await timeDesktopBuild('data precompression', () =>
         runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/precompress.ts'), '--data-only'], root, true, webEnvironment));
     } else {
-      if (options.buildWeb) await gatewayWeb();
-      await desktopWeb();
+      if (options.buildWeb) await renderUi('dist');
+      await renderUi('desktop-tauri/web');
     }
     if (options.onUiReady) await options.onUiReady();
   };

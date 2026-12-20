@@ -69,9 +69,14 @@ async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, ar
   const frontend = binding.frontendInput(root, source, env);
   const previous = useCachedOutputs ? binding.readLocalReuse(root) : undefined;
   let reusedUi: Snapshot | undefined;
+  let uiVerificationMs: number | undefined;
   if (previous?.inputs.frontend === frontend) {
+    const started = performance.now();
     const existing = await timeDesktopBuild('cached frontend verification', () => identity.snapshotParallel(root, binding.uiOutputs));
-    if (binding.matchOutputs(existing, previous.build, binding.uiOutputs)) reusedUi = existing;
+    if (binding.matchOutputs(existing, previous.build, binding.uiOutputs)) {
+      reusedUi = existing;
+      uiVerificationMs = Math.round(performance.now() - started);
+    }
   }
   let ui: Snapshot | undefined;
   let host: string | undefined;
@@ -84,7 +89,7 @@ async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, ar
   const canOverlapHost = fs.existsSync(path.join(root, 'desktop-tauri/src-tauri/resources/Engine'));
   await prepareTauri({
     root, buildProfile: 'desktop-local', source, buildWeb: true, direct,
-    reuseUi: Boolean(reusedUi),
+    reuseUi: reusedUi, uiVerificationMs,
     refreshDataSidecars: Boolean(reusedUi) && previous?.inputs.data !== binding.dataCompressionState(root),
     onUiReady: async () => {
       if (binding.frontendInput(root, source, env) !== frontend) {

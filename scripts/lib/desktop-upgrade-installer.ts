@@ -14,7 +14,7 @@ type Asset = { path: string; bytes: number; sha256: string };
 // Character pictures and particle grids change with content updates and ship in the upgrade.
 const RETAIN = /^Resources\/assets\/(?:live2d|chibi|dual-poses)\//;
 // UpgradeCheck requires a subdirectory under Tools. Ship top-level tools in the payload.
-const LOCAL_RETAIN = /^(?:Resources\/(?:assets|data|dist|docs|scripts)\/|Tools\/[^/]+\/|Engine\/(?:(?:native-licenses|native|Node)\/|huiyu-runtime\.exe$))/;
+const LOCAL_RETAIN = /^(?:Resources\/(?:assets|data|dist|docs|scripts)\/|Tools\/[^/]+\/|Engine\/(?:(?:native-licenses|native)\/|huiyu-runtime\.exe$))/;
 function once(source: string, from: string, to: string) {
   if (source.split(from).length !== 2) throw Error(`Upgrade template anchor drift: ${from.slice(0, 70)}`);
   return source.replace(from, to);

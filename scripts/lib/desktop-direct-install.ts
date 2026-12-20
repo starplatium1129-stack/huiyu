@@ -4,6 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import * as binding from './desktop-build-binding.ts';
 import * as installer from './desktop-installer-binding.ts';
 import * as safe from './delivery-paths.ts';
+import { bundledOwnership, hasPendingStaticRetirements } from './desktop-output-ownership.ts';
 import { desktopHostExecutable } from './desktop-build-environment.ts';
 import type { FileIdentity } from './delivery-core.ts';
 import { errorCode, errorMessage } from './runtime-errors.ts';
@@ -108,7 +109,8 @@ async function prepare(root: string, installDir: string, id: string) {
   fs.mkdirSync(directory);
   const bytes = JSON.stringify(plan);
   fs.writeFileSync(safe.resolveSafe(root, name, true), bytes, { flag: 'wx' });
-  return { mode: detail.mismatchCount ? 'direct' : 'current', id, changed: detail.mismatchCount, files: detail.fileCount, sha256: safe.sha256(bytes) };
+  const cleanupPending = !detail.mismatchCount && hasPendingStaticRetirements(installDir, files);
+  return { mode: detail.mismatchCount || cleanupPending ? 'direct' : 'current', id, changed: detail.mismatchCount, files: detail.fileCount, sha256: safe.sha256(bytes) };
 }
 
 function chooseTarget(root: string, relative: string) {
@@ -160,6 +162,15 @@ export function loadPlan(root: string, installDir: string, id: string, expectedH
 
 export async function apply(root: string, installDir: string, id: string, expectedHash: string) {
   const plan = loadPlan(root, installDir, id, expectedHash);
+  const protect = (file: string) => /^Resources\/(?:assets|data|dist|docs|scripts)\//.test(file);
+  const prior = plan.changed.some(protect) ? bundledOwnership(installDir) ?? new Map() : undefined;
+  return applySelectedFiles(root, installDir, plan, prior, protect);
+}
+
+async function applySelectedFiles(root: string, installDir: string, plan: Pick<Plan, 'files' | 'changed'> & { host?: FileIdentity },
+  previousOwners?: ReadonlyMap<string, Pick<InstallFile, 'bytes' | 'sha256'>>, protect = (_file: string) => true) {
+  root = safe.rootPath(root);
+  installDir = safe.rootPath(installDir);
   const scratch = safe.resolveSafe(installDir, `.huiyu-local-${randomUUID()}`, true);
   fs.mkdirSync(scratch);
   const scratchFiles: string[] = [];
@@ -172,6 +183,7 @@ export async function apply(root: string, installDir: string, id: string, expect
       const next = path.join(scratch, `${i}.next`);
       scratchFiles.push(next);
       if (relative === hostPath) {
+        if (!plan.host) throw Error('静态修复不允许写入桌面宿主');
         const bytes = installer.installedHostBytes(root, plan.host);
         if (bytes.length !== file.bytes || safe.sha256(bytes) !== file.sha256) throw Error('候选宿主与 NSS 清单不一致');
         fs.writeFileSync(next, bytes, { flag: 'wx' });
@@ -183,7 +195,15 @@ export async function apply(root: string, installDir: string, id: string, expect
       const previous = chooseTarget(installDir, relative);
       const backup = previous.stat ? path.join(scratch, `${i}.previous`) : undefined;
       if (backup) scratchFiles.push(backup);
-      const previousStat = backup ? copyFile(installDir, relative, backup) : undefined;
+      const owners = protect(relative) ? previousOwners : undefined;
+      const old = owners?.get(relative);
+      // The icon is the explicit, fixed application icon (it is bound separately,
+      // not in the bundled resource inventory). Everything else must show the
+      // old packaged bytes before overwriting a conflicting existing file.
+      if (backup && owners && !old && relative !== iconPath) {
+        throw Error('未登记的同名本地文件已保留；请先移走再部署：' + relative);
+      }
+      const previousStat = backup ? copyFile(installDir, relative, backup, old && { path: relative, ...old }) : undefined;
       return { relative, next, backup, previousStat };
     });
     // Publish the launcher after the files it opens on startup.
@@ -225,13 +245,45 @@ export async function apply(root: string, installDir: string, id: string, expect
   }
 }
 
+/** Resource-only deploy can write only the subset already owned by its former
+ * PowerShell branch; there is no recursive copy or destination enumeration. */
+export async function syncStaticFiles(root: string, installDir: string, files: InstallFile[], startupRepair: boolean) {
+  const selected = files.filter(file => {
+    if (!managed(file.path)) return false;
+    if (file.path === iconPath || file.path.startsWith('Resources/docs/')) return true;
+    if (startupRepair) return false;
+    return /^(Resources\/(?:data|assets|dist|scripts\/lib)\/|Tools\/|Engine\/native-licenses\/|Extensions\/)/.test(file.path)
+      || ['Resources/resource-layers.json', 'Engine/rust-runtime-build.json', 'Engine/native-dependencies.windows-x64.json',
+        'System/Manifests/bundled-resource-inventory.json', 'Resources/remote-scene-recipes.sqlite'].includes(file.path);
+  });
+  const start = performance.now();
+  const compared = await installer.compareInstalledFilesParallel(selected, installDir);
+  if (compared.unsafePaths.length) throw Error('安装资源路径含链接、硬链接或不可读：' + compared.unsafePaths.slice(0, 5).join(', '));
+  if (compared.mismatchCount) {
+    const owners = bundledOwnership(installDir) ?? new Map();
+    await applySelectedFiles(root, installDir, { files: selected, changed: compared.mismatchPaths }, owners);
+  }
+  return { skipped: selected.length - compared.mismatchCount, updated: compared.mismatchCount, elapsedMs: Math.round(performance.now() - start) };
+}
+
 async function main() {
   const [action, worktree, installed, id, sha256] = process.argv.slice(2);
   if (!worktree || !installed || !id) throw Error('需要工作区、已登记安装目录和部署编号');
   const root = exactRoot(worktree);
   const installDir = exactRoot(installed);
   let result;
-  if (action === 'prepare') result = await prepare(root, installDir, id);
+  if (action === 'static' && ['resources', 'startup'].includes(id) && !sha256) {
+    const receipt = await binding.verifyBuildParallel(root);
+    const { files } = installer.installedBuildFiles(root, receipt);
+    // Keep the same native-compatibility gate as the PowerShell preflight at
+    // the actual write boundary, even when invoking this helper directly.
+    const native = files.filter(file => installer.REQUIRED.includes(file.path)
+      && !file.path.startsWith('Tools/') && !file.path.startsWith('System/Manifests/'));
+    if ((await installer.compareInstalledFilesParallel(native, installDir)).mismatchCount) {
+      throw Error('DESKTOP_FULL_INSTALL_REQUIRED: 已安装宿主或原生运行组件与候选不一致，未同步静态资源');
+    }
+    result = await syncStaticFiles(root, installDir, files, id === 'startup');
+  } else if (action === 'prepare') result = await prepare(root, installDir, id);
   else if (action === 'validate' && sha256) result = { files: loadPlan(root, installDir, id, sha256).files.length };
   else if (action === 'apply' && sha256) result = await apply(root, installDir, id, sha256);
   else throw Error('仅支持 prepare、validate 或 apply');

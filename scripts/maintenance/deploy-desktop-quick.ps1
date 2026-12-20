@@ -19,6 +19,8 @@
 #   -ReferenceIds 同步指定角色的个人参考分片（逗号分隔）
 #   -NoRestart     结束后不启动桌面端
 param(
+  # Read-only: preview user/machine scope and exit before logging or deployment.
+  [switch]$InspectInstallScope,
   [switch]$SyncLocalModels,
   [switch]$SkipBuild,
   [switch]$ForceBuild,
@@ -49,6 +51,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if ($InspectInstallScope) {
+  & (Join-Path $PSScriptRoot 'desktop-install-scope.ps1')
+  return
+}
 if ($StartupRepair -and $ResourcesOnly) {
   throw '-StartupRepair 与 -ResourcesOnly 不能同时使用。'
 }

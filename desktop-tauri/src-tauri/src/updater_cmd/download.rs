@@ -1,7 +1,7 @@
 //! Bounded single-stream resume for the desktop updater, not a general downloader.
 use super::cache::{strong_etag, Cache, Record, MAX_BYTES};
 use reqwest::{header, Client, ClientBuilder, Response, StatusCode, Url};
-use std::time::Duration;
+use std::{error::Error as _, io, time::Duration};
 
 pub(super) fn configure_client(client: ClientBuilder) -> ClientBuilder {
     if rustls::crypto::CryptoProvider::get_default().is_none() {
@@ -21,7 +21,10 @@ pub(super) fn configure_client(client: ClientBuilder) -> ClientBuilder {
 }
 
 pub(super) fn client(update: &tauri_plugin_updater::Update) -> Result<Client, String> {
-    let mut builder = configure_client(Client::builder()).user_agent("tauri-plugin-updater/2.13.0");
+    let mut builder = configure_client(Client::builder())
+        .redirect(super::mirrors::redirect_policy())
+        .referer(false)
+        .user_agent("tauri-plugin-updater/2.13.0");
     if update.no_proxy {
         builder = builder.no_proxy();
     } else if let Some(proxy) = &update.proxy {
@@ -66,31 +69,116 @@ fn range(value: &str) -> Option<(u64, u64, u64)> {
     (start <= end && end < total && total <= MAX_BYTES).then_some((start, end, total))
 }
 
-fn network(error: reqwest::Error) -> String {
-    if error.is_timeout() {
-        "更新下载超时。请检查 GitHub 连通性和系统代理，重试时将检查能否续传。".into()
-    } else {
-        // Library errors can carry a redirect URL or proxy details.
-        "更新下载中断。请检查 GitHub 连通性和系统代理，重试时将检查能否续传。".into()
+enum Failure {
+    Source(String),
+    Stop(String),
+}
+
+// Local/cache/signature/policy errors must never dispatch another request.
+impl From<String> for Failure {
+    fn from(message: String) -> Self {
+        Self::Stop(message)
     }
 }
 
-/// Dropping this future closes the response. Writes are synchronous and bounded
-/// by a received chunk, so no detached file-write task can race the next retry.
+fn network(error: reqwest::Error) -> Failure {
+    let mut cause = error.source();
+    let mut interrupted = error.is_timeout() || error.is_body() || error.is_decode();
+    while let Some(current) = cause {
+        if current.is::<rustls::Error>() {
+            return Failure::Stop("更新源 TLS 验证或传输失败，请检查证书与代理配置后重试。".into());
+        }
+        if let Some(io) = current.downcast_ref::<io::Error>() {
+            interrupted |= matches!(
+                io.kind(),
+                io::ErrorKind::ConnectionRefused
+                    | io::ErrorKind::ConnectionReset
+                    | io::ErrorKind::ConnectionAborted
+                    | io::ErrorKind::NotConnected
+                    | io::ErrorKind::NetworkUnreachable
+                    | io::ErrorKind::HostUnreachable
+                    | io::ErrorKind::BrokenPipe
+                    | io::ErrorKind::UnexpectedEof
+                    | io::ErrorKind::TimedOut
+            );
+        }
+        cause = current.source();
+    }
+    if interrupted {
+        Failure::Source("更新源连接超时或中断".into())
+    } else {
+        // TLS/redirect/proxy policy errors are terminal; never log URLs/tokens.
+        Failure::Stop("更新连接失败，请检查系统网络、证书与代理配置后重试。".into())
+    }
+}
+
+/// Dropping this future stops the active response; there is no detached retry.
 pub(super) async fn fetch(
     client: &Client,
-    url: &Url,
+    mut sources: Vec<super::mirrors::Source>,
     headers: &header::HeaderMap,
     cache: &mut Cache,
+    mut on_source: impl FnMut(&str),
     mut progress: impl FnMut(u64, Option<u64>, u64),
 ) -> Result<(), String> {
-    let identity = cache.record.identity.clone();
-    let mut offset = cache.len()?;
-    let mut transferred = 0;
-    progress(offset, cache.record.total, transferred);
-    if offset > 0 && cache.record.total == Some(offset) {
-        return Ok(()); // Caller still verifies all cached bytes before installation.
+    let len = cache.len()?;
+    progress(len, cache.record.total, 0);
+    if len > 0 && cache.record.total == Some(len) {
+        return Ok(());
+    } // Still verified by caller.
+      // Resume a previous mirror's own validated prefix before trying other sources.
+    if let Some(index) = sources
+        .iter()
+        .position(|s| cache.record.source.as_deref() == Some(&resource(&s.url)))
+    {
+        let previous = sources.remove(index);
+        sources.insert(0, previous);
     }
+    let (mut transferred, mut failures) = (0, Vec::new());
+    let anonymous = header::HeaderMap::new();
+    for source in sources {
+        on_source(source.label);
+        match fetch_one(
+            client,
+            &source,
+            if source.primary { headers } else { &anonymous },
+            cache,
+            &mut transferred,
+            &mut progress,
+        )
+        .await
+        {
+            Ok(()) => return Ok(()),
+            Err(Failure::Stop(message)) => return Err(message),
+            Err(Failure::Source(message)) => {
+                failures.push(format!("{}：{}", source.label, message))
+            }
+        }
+    }
+    Err(format!(
+        "下载未完成（{}），可重试或在浏览器打开发行页。",
+        failures.join("；")
+    ))
+}
+
+async fn fetch_one(
+    client: &Client,
+    source: &super::mirrors::Source,
+    headers: &header::HeaderMap,
+    cache: &mut Cache,
+    transferred: &mut u64,
+    progress: &mut impl FnMut(u64, Option<u64>, u64),
+) -> Result<(), Failure> {
+    let identity = cache.record.identity.clone();
+    let source_id = resource(&source.url);
+    // Never give another origin an old ETag or concatenate cross-source bytes.
+    // Preserve the old prefix until a replacement responds successfully.
+    let same_source = cache
+        .record
+        .source
+        .as_deref()
+        .map_or(source.primary, |s| s == source_id);
+    let mut offset = if same_source { cache.len()? } else { 0 };
     // At most one clean retry for an unusable partial response, never a loop of
     // retries after network errors or a silent unbounded background download.
     for attempt in 0..2 {
@@ -105,7 +193,7 @@ pub(super) async fn fetch(
             header::ACCEPT,
             header::HeaderValue::from_static("application/octet-stream"),
         );
-        let mut request = client.get(url.clone()).headers(request_headers);
+        let mut request = client.get(source.url.clone()).headers(request_headers);
         if offset > 0 {
             request = request
                 .header(header::RANGE, format!("bytes={offset}-"))
@@ -113,6 +201,22 @@ pub(super) async fn fetch(
         }
         let mut response = request.send().await.map_err(network)?;
         let status = response.status();
+        // Error pages frequently use gzip/HTML. Classify the status first: a
+        // 503 is a source failure, not an invalid package representation.
+        if !matches!(
+            status,
+            StatusCode::OK | StatusCode::PARTIAL_CONTENT | StatusCode::RANGE_NOT_SATISFIABLE
+        ) {
+            let message = format!("更新服务器返回 HTTP {}", status.as_u16());
+            // Do not reroute around authentication, access denial, rate limits or legal restrictions.
+            return Err(
+                if matches!(status.as_u16(), 404 | 408 | 500 | 502 | 503 | 504) {
+                    Failure::Source(message)
+                } else {
+                    Failure::Stop(message)
+                },
+            );
+        }
         let etag = text(&response, header::ETAG).filter(|s| strong_etag(s));
         let final_resource = resource(response.url());
         let length = response.content_length();
@@ -135,50 +239,55 @@ pub(super) async fn fetch(
             || status == StatusCode::RANGE_NOT_SATISFIABLE
             || !encoding_ok
         {
-            cache.reset(&identity)?;
-            offset = 0;
-            progress(0, None, transferred);
+            if offset > 0 {
+                cache.reset(&identity)?;
+                offset = 0;
+                progress(0, None, *transferred);
+            }
             if attempt == 0 {
                 continue;
             }
-            return Err("更新服务器返回的范围或编码无效，请稍后重试".into());
+            return Err(Failure::Stop(
+                "更新服务器返回的范围或编码无效，请稍后重试".into(),
+            ));
         }
         let total = if status == StatusCode::OK {
             // Ignored Range, changed ETag or unsupported resume: use this complete
             // response after truncation. Never append a 200 body to an old prefix.
+            if length.is_some_and(|n| n == 0 || n > MAX_BYTES) {
+                return Err(Failure::Stop("更新安装包大小超出允许范围".into()));
+            }
             cache.reset(&identity)?;
             offset = 0;
             length
-        } else if status == StatusCode::PARTIAL_CONTENT {
-            resumed.map(|(_, _, total)| total)
         } else {
-            return Err(format!("更新服务器返回 HTTP {status}，请稍后重试"));
+            // Only an already-validated 206 can reach this branch.
+            resumed.map(|(_, _, total)| total)
         };
-        if total.is_some_and(|n| n == 0 || n > MAX_BYTES) {
-            cache.reset(&identity)?;
-            return Err("更新安装包大小超出允许范围".into());
-        }
         cache.record = Record {
             identity: identity.clone(),
+            source: Some(source_id.clone()),
             etag,
             resource: final_resource,
             total,
         };
         cache.save()?;
-        progress(offset, total, transferred);
+        progress(offset, total, *transferred);
         while let Some(chunk) = response.chunk().await.map_err(network)? {
             let end = offset.saturating_add(chunk.len() as u64);
             if end > total.unwrap_or(MAX_BYTES) {
                 cache.reset(&identity)?;
-                return Err("更新安装包长度不符，缓存已失效，请重试".into());
+                return Err(Failure::Stop(
+                    "更新安装包长度不符，缓存已失效，请重试".into(),
+                ));
             }
             cache.append(&chunk)?;
             offset = end;
-            transferred += chunk.len() as u64;
-            progress(offset, total, transferred);
+            *transferred += chunk.len() as u64;
+            progress(offset, total, *transferred);
         }
         if offset == 0 || total.is_some_and(|n| n != offset) {
-            return Err("更新安装包未下载完整，重试时检查续传".into());
+            return Err(Failure::Source("更新安装包未下载完整".into()));
         }
         return Ok(());
     }

@@ -27,7 +27,6 @@ const brotliDecompress = promisify(zlib.brotliDecompress);
 const gunzip = promisify(zlib.gunzip);
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
-const TARGET_DIRS = ['dist', 'data'];
 
 function walk(dir: string, skipDir?: string): string[] {
   if (dir === skipDir || !fs.existsSync(dir)) return [];
@@ -131,7 +130,7 @@ function listStaleArtifacts(root: string, targetDirs: string[]) {
   return stale;
 }
 
-async function main(root = ROOT, argv = process.argv.slice(2)) {
+export async function precompress(root = ROOT, argv = process.argv.slice(2), outputDirectory = 'dist') {
   const checkOnly = argv.includes('--check');
   const fast = !checkOnly && (argv.includes('--fast') || process.env.AICS_PRECOMPRESS_FAST === '1');
   const maxJobs = fast ? 8 : 4;
@@ -141,8 +140,8 @@ async function main(root = ROOT, argv = process.argv.slice(2)) {
     throw Error('PRECOMPRESS_JOBS must be an integer from 1 to ' + maxJobs);
   }
   const dataOnly = argv.includes('--data-only');
-  const targetDirs = dataOnly ? ['data'] : TARGET_DIRS;
-  if (!checkOnly && !dataOnly) purgeWoffFonts(root);
+  const targetDirs = dataOnly ? ['data'] : [outputDirectory, 'data'];
+  if (!checkOnly && !dataOnly) purgeWoffFonts(root, outputDirectory);
   let files = 0;
   let reused = 0;
   let rawTotal = 0;
@@ -206,7 +205,7 @@ async function main(root = ROOT, argv = process.argv.slice(2)) {
     return 0;
   }
 
-  const dist = path.join(root, 'dist') + path.sep;
+  const dist = path.join(root, outputDirectory) + path.sep;
   const cache = fast || dataOnly ? undefined : distCompressionCache(root);
   let cursor = 0, failed = false;
   async function worker() {
@@ -234,5 +233,5 @@ async function main(root = ROOT, argv = process.argv.slice(2)) {
 }
 
 if (import.meta.main) {
-  main().then(code => { process.exitCode = code; }).catch(error => { console.error(error); process.exitCode = 1; });
+  precompress().then(code => { process.exitCode = code; }).catch(error => { console.error(error); process.exitCode = 1; });
 }

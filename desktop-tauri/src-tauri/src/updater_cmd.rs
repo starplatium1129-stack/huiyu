@@ -1,7 +1,7 @@
 //! 桌面端自动更新（2026-08-29 产品运营审计 P1：Tauri updater 落地）。
 //!
 //! 公钥与 GitHub Releases 端点在 tauri.conf.json `plugins.updater`；产物由
-//! scripts/maintenance/release-desktop-update.js 签名发布。启动时后台检查一次：
+//! scripts/maintenance/release-desktop-update.ts 签名发布。启动时后台检查一次：
 //! 发现新版本 → 系统通知 + 全局事件
 //! `desktop-update-found`；控制面板横幅点击后经 `desktop_update_install`
 //! 下载安装并由安装器重启（passive 模式，不弹交互向导）。
@@ -16,6 +16,7 @@ use tauri_plugin_updater::UpdaterExt;
 
 mod cache;
 mod download;
+mod mirrors;
 mod notice;
 mod session;
 #[allow(dead_code)]
@@ -239,9 +240,13 @@ pub async fn desktop_update_install(window: tauri::WebviewWindow) -> Result<bool
             }
             download::fetch(
                 &download::client(&update)?,
-                &update.download_url,
+                mirrors::sources(&update.download_url, &update.version, &update.headers),
                 &update.headers,
                 &mut cache,
+                |source| {
+                    session.report(&app, UpdatePhase::Downloading, None,
+                        format!("正在连接{source}，校验规则不变…"), None);
+                },
                 |downloaded, total, transferred| {
                     if let Some(text) =
                         progress.report(downloaded, total, transferred, started.elapsed())

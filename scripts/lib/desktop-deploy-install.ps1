@@ -11,6 +11,7 @@ function Write-DesktopDuration([string]$Phase) {
 }
 $stageGateway = Join-Path $root 'desktop-tauri\src-tauri\resources'
 $hostExecutable = $null
+$sync = $null
 # Validate selected source/build/distribution before drain and before restart.
 function Assert-CurrentBuildBinding {
   if ($DirectInstall) { $null = Invoke-BoundDirectDeployment -Action validate -Id $DirectPlanId -Sha256 $DirectPlanSha256; return }
@@ -38,7 +39,7 @@ if ($DirectInstall) {
     $DirectPlanSha256 = $plan.sha256
     if (Test-DirectDeploymentCurrent $plan) {
       Write-Host '  ✓ 构建完成后与已安装文件完全一致，无需写入。' -ForegroundColor Green
-      try { $null = Complete-CurrentDeployment; $moduleExitCode = 0; return } finally { Remove-DirectDeploymentPlan }
+      try { $null = Complete-CurrentDeployment $plan.files; $moduleExitCode = 0; return } finally { Remove-DirectDeploymentPlan }
     }
   }
 } elseif ($buildUpgrade) {
@@ -97,15 +98,16 @@ Write-DesktopDuration '构建准备与首次校验'
 Stop-DesktopForDeployment -InstallDir $installDir -ConfigRoot $configRoot
 Write-DesktopDuration '应用维护退出'
 Write-Host '[2/6] 宿主与自有 Rust 网关已退出，工作区锁已释放' -ForegroundColor DarkGray
-if (-not $DirectInstall) { Assert-CurrentBuildBinding }
-if (-not ($installWithPackage -or $DirectInstall)) { Assert-DesktopRuntimeMatches -StageGateway $stageGateway -InstallDir $installDir -HostExecutable $hostExecutable }
+# The static-only transaction verifies the build and native host set again at write time.
+if ($installWithPackage) { Assert-CurrentBuildBinding }
 Write-DesktopDuration '写入前校验'
 Write-Host '[3/6] 安装边界核验完成' -ForegroundColor DarkGray
 if ($DirectInstall) {
   Write-Host '[4/6] 原子替换绑定清单中的差异文件 ...' -ForegroundColor Cyan
   Assert-DesktopDeploymentStopped -InstallDir $installDir -ConfigRoot $configRoot
+  $directSyncTime = [Diagnostics.Stopwatch]::StartNew()
   $applied = Invoke-BoundDirectDeployment -Action apply -Id $DirectPlanId -Sha256 $DirectPlanSha256
-  Write-Host "[desktop:direct] 替换 $($applied.changed) 项，安装后校验 $($applied.files) 项。"
+  $sync = @{ skipped = $applied.files - $applied.changed; updated = $applied.changed; elapsedMs = $directSyncTime.ElapsedMilliseconds }
 } elseif ($installWithPackage) {
   Write-Host '[4/6] 运行本次已绑定的安装包 ...' -ForegroundColor Cyan
   # NSIS requires /D= last and unquoted; the modern wrapper forwards it and
@@ -118,30 +120,12 @@ if ($DirectInstall) {
   $gatewayDir = Get-DesktopResourcesPath $installDir
 } else {
   Write-Host '[4/6] 同步已绑定的 Rust 静态资源 ...' -ForegroundColor Cyan
-  # data precedes dist; copy only staged allowlisted content, never raw user data.
-  $directories = if ($StartupRepair) { @('Resources\docs') } else {
-    @('Resources\data','Resources\assets','Resources\docs','Tools','Resources\scripts\lib','Engine\native-licenses','Resources\dist','Extensions')
-  }
-  foreach ($relative in $directories) {
-    $source = Resolve-DesktopChildPath -Root $stageGateway -Relative $relative
-    $target = Resolve-DesktopChildPath -Root $installDir -Relative $relative
-    if (-not (Test-Path -LiteralPath $source -PathType Container)) { throw "Missing staged resource: $relative" }
-    if (Test-Path -LiteralPath $target) {
-      if (@(Get-ChildItem -LiteralPath $target -Recurse -Force | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count -gt 0) { throw 'DESKTOP_LINK_UNSUPPORTED: 安装资源树含链接，拒绝穿过链接覆盖文件。' }
-    }
-    New-Item -ItemType Directory -Force -Path $target | Out-Null
-    Get-ChildItem -LiteralPath $source -Force | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $target -Recurse -Force }
-  }
-  if (-not $StartupRepair) {
-    foreach ($name in @('Resources\resource-layers.json','Engine\rust-runtime-build.json','Engine\native-dependencies.windows-x64.json',
-        'System\Manifests\bundled-resource-inventory.json','Resources\remote-scene-recipes.sqlite')) {
-      $source = Resolve-DesktopChildPath $stageGateway $name
-      if (Test-Path -LiteralPath $source -PathType Leaf) {
-        Copy-Item -LiteralPath $source -Destination (Resolve-DesktopChildPath $installDir $name) -Force
-      }
-    }
-  }
-  Copy-Item -LiteralPath (Join-Path $root 'desktop-tauri\src-tauri\icons\icon.ico') -Destination (Resolve-DesktopChildPath $installDir 'System\Icons\Huiyu.ico') -Force
+  # The helper validates the complete build at the point of use and applies
+  # only differing files from the bound resource subset (including the icon).
+  $staticScope = if ($StartupRepair) { 'startup' } else { 'resources' }
+  $rawSync = & node (Join-Path $root 'scripts\lib\desktop-direct-install.ts') static $root $installDir $staticScope
+  if ($LASTEXITCODE -ne 0) { throw 'DESKTOP_STATIC_SYNC: 已绑定的静态资源同步失败。' }
+  $sync = ($rawSync | Out-String) | ConvertFrom-Json
   if ($StartupRepair) {
     $shell = New-Object -ComObject WScript.Shell
     $icon = Resolve-DesktopChildPath $installDir 'System\Icons\Huiyu.ico'
@@ -167,7 +151,13 @@ if (-not $DirectInstall) {
   else { Assert-DesktopRuntimeMatches -StageGateway $stageGateway -InstallDir $installDir -HostExecutable $hostExecutable }
 }
 if (-not $StartupRepair) {
-  Invoke-DesktopResourceCleanup -Root $root -InstallDir $installDir -StageGateway $stageGateway -InstalledFromPackage:$installWithPackage -DirectFromBuild:$DirectInstall -InstallerPath $InstallerPath
+  $cleanupTime = [Diagnostics.Stopwatch]::StartNew()
+  $removed = Invoke-DesktopResourceCleanup -Root $root -InstallDir $installDir -StageGateway $stageGateway -InstalledFromPackage:$installWithPackage -DirectFromBuild:$DirectInstall -InstallerPath $InstallerPath
+  if ($sync) { $sync.elapsedMs += $cleanupTime.ElapsedMilliseconds }
+} else { $removed = 0 }
+if ($sync) {
+  $deleteLabel = if ($null -ne $removed) { "$removed" } else { '清理工具未报告' }
+  Write-Host "[desktop:sync] 安装资源：跳过 $($sync.skipped) / 更新 $($sync.updated) / 删除 $deleteLabel 个文件，耗时 $($sync.elapsedMs) ms。"
 }
 Write-DesktopDuration '安装后校验'
 if (-not $StartupRepair) {

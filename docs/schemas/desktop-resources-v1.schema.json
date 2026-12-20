@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HUIYU desktop resource set v1 (proposed)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "appId", "target", "channel", "sequence", "releaseTag", "shell", "packages"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "appId": {"const": "com.aics.studio"},
+    "target": {"const": "windows-x86_64"},
+    "channel": {"enum": ["stable", "preview"]},
+    "sequence": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "releaseTag": {"type": "string", "maxLength": 64, "pattern": "^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "shell": {
+      "type": "object", "additionalProperties": false,
+      "required": ["minVersion", "maxVersionExclusive", "protocol"],
+      "properties": {
+        "minVersion": {"$ref": "#/$defs/version"},
+        "maxVersionExclusive": {"$ref": "#/$defs/version"},
+        "protocol": {"type": "integer", "minimum": 1, "maximum": 65535}
+      }
+    },
+    "packages": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"$ref": "#/$defs/package"}}
+  },
+  "$defs": {
+    "version": {"type": "string", "maxLength": 63, "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "digest": {"type": "string", "pattern": "^[a-f0-9]{64}$", "minLength": 64, "maxLength": 64},
+    "size": {"type": "integer", "minimum": 0, "maximum": 2147483648},
+    "package": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "root", "required", "asset", "bytes", "sha256", "expandedBytes", "files"],
+      "properties": {
+        "id": {"type": "string", "maxLength": 64, "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "root": {"enum": ["Engine", "Resources"]},
+        "required": {"type": "boolean"},
+        "asset": {"type": "string", "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*(?:\\.[A-Za-z0-9_-]+)*\\.zip$"},
+        "bytes": {"type": "integer", "minimum": 1, "maximum": 2147483648},
+        "sha256": {"$ref": "#/$defs/digest"},
+        "expandedBytes": {"$ref": "#/$defs/size"},
+        "files": {"type": "array", "minItems": 1, "maxItems": 65536, "items": {"$ref": "#/$defs/file"}}
+      }
+    },
+    "file": {
+      "type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"],
+      "properties": {
+        "path": {"type": "string", "maxLength": 220, "pattern": "^(?!.*(?:^|/)(?:\\.{1,2})(?:/|$))(?:[^/\\\\:\\u0000-\\u001f<>\\\"|?*]+/)*[^/\\\\:\\u0000-\\u001f<>\\\"|?*]+$"},
+        "bytes": {"$ref": "#/$defs/size"},
+        "sha256": {"$ref": "#/$defs/digest"}
+      }
+    }
+  }
+}

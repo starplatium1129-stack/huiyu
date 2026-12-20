@@ -4,3 +4,5 @@
 - [浏览手册](index.html) · [上手教程](getting-started.html)
 - [专题指南](guides/README.md)
 - 发行说明：[0.1.0](releases/v0.1.0.md)
+
+- [桌面打包依赖、安装范围与更新设计](guides/desktop-distribution.md)

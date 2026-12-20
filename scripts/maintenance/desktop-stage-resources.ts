@@ -3,18 +3,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 import { withWorkspaceLock } from '../lib/workspace-lock.ts';
 import { copyRustPayload, runtimeBuild } from './desktop-rust-inputs.ts';
 import * as catalog from '../lib/catalog-snapshot.ts';
 import { desktopBuildEnvironment, timeDesktopBuild, type DesktopBuildProfile } from '../lib/desktop-build-environment.ts';
 import type { Snapshot } from '../lib/delivery-core.ts';
+import { resourceOwnership } from '../lib/desktop-output-ownership.ts';
+import { syncSummary } from '../lib/desktop-ui-stage.ts';
 import { DesktopStageTrace } from '../lib/desktop-stage-trace.ts';
 import { LocalResourceStage, stageRemoteSceneRecipes } from '../lib/desktop-local-resource-stage.ts';
 import { applyResourceProfile, includeAsset, profileTransformsAsset } from './desktop-resource-profile.ts';
 import * as safe from '../lib/delivery-paths.ts';
 import { pythonExtensionManifest, assertNativeDesktopFiles, bundledVoiceFiles, voiceInstallPath } from '../lib/desktop-python-extension.ts';
-import { qqExtensionManifest } from '../lib/desktop-qq-extension.ts';
+import { qqExtensionManifest, stageQqExtension } from '../lib/desktop-qq-extension.ts';
 import { live2dExtensionManifest } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, desktopAcceleratorManifest } from '../lib/desktop-sdcpp-distribution.ts';
 import { h3RuntimeManifest, desktopH3RuntimeManifest } from '../lib/desktop-h3-distribution.ts';
@@ -186,28 +187,6 @@ function stageSdCppPngServer(root: string, gateway: string, io: StagingIO) {
   io.copy(safe.resolveSafe(root, `${dir}/png-server/THIRD_PARTY_LICENSES.txt`), path.join(installed, 'PNG-LICENSE.txt'));
 }
 
-function stageQqSdk(root: string, gateway: string, io = directIO) {
-  const qq = path.join(gateway, 'Extensions/qq-sdk');
-  const modules = path.join(qq, 'node_modules');
-  const sdkModule = safe.resolveSafe(root, 'node_modules/@tencent-connect/qqbot-nodejs');
-  const sdkTarget = path.join(modules, '@tencent-connect/qqbot-nodejs');
-  const resolveSdkDep = createRequire(path.join(sdkModule, 'package.json'));
-  const wsModule = path.dirname(resolveSdkDep.resolve('ws/package.json'));
-  const wsTarget = path.join(modules, 'ws');
-  io.directory(qq);
-  io.copy(safe.resolveSafe(root, 'node_modules/node-win-x64/bin/node.exe'), path.join(qq, 'node.exe'));
-  io.copy(safe.resolveSafe(root, 'tools/qq/Node-LICENSE.txt'), path.join(qq, 'Node-LICENSE.txt'));
-  io.copy(safe.resolveSafe(root, 'scripts/maintenance/qq-sdk-worker.mjs'), path.join(qq, 'sdk-worker.mjs'));
-  copyDir(path.join(sdkModule, 'dist'), path.join(sdkTarget, 'dist'), file => fs.statSync(file).isDirectory() || file.endsWith('.js'), io);
-  copyDir(path.join(wsModule, 'lib'), path.join(wsTarget, 'lib'), undefined, io);
-  for (const name of ['package.json', 'LICENSE']) {
-    io.copy(path.join(sdkModule, name), path.join(sdkTarget, name));
-    io.copy(path.join(wsModule, name), path.join(wsTarget, name));
-  }
-  for (const name of ['index.js', 'wrapper.mjs', 'browser.js']) {
-    io.copy(path.join(wsModule, name), path.join(wsTarget, name));
-  }
-}
 function resolveNpmInvocation() {
   const candidates = [process.env.npm_execpath, path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js'),
     path.join(process.env.ProgramFiles || 'C:\\Program Files', 'nodejs/node_modules/npm/bin/npm-cli.js')];
@@ -270,9 +249,10 @@ async function stageResources(options: StageOptions = {}) {
   }
 }
 async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfile, options: StageOptions, trace: DesktopStageTrace) {
+  const started = performance.now();
   const stage = path.resolve(options.stage || path.join(root, 'desktop-tauri/src-tauri/resources'));
   const rel = path.relative(root, stage).replaceAll('\\', '/');
-  if (!rel || rel.startsWith('../') || path.isAbsolute(rel) || ['data', 'assets', 'dist', 'tools', 'docs', 'runtime-rs'].some(dir => rel === dir || rel.startsWith(dir + '/'))) throw Error('Staging destination must be an isolated child of workspace');
+  if (rel !== 'desktop-tauri/src-tauri/resources') throw Error('Resource staging is restricted to desktop-tauri/src-tauri/resources');
   safe.resolveSafe(root, rel, true);
   const logger = options.logger || console.log, profile = options.resourceProfile || process.env.AICS_DESKTOP_RESOURCE_PROFILE || 'full';
   if (!['full', 'base', 'slim'].includes(profile)) throw Error('Resource profile must be full, base or slim');
@@ -293,7 +273,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
   const local = buildProfile === 'desktop-local';
   let incremental: LocalResourceStage | undefined;
   try {
-    if (local && fs.existsSync(stage)) incremental = trace.time('previousStageSnapshot', () => new LocalResourceStage(root, stage, temporary, options.source, trace));
+    if (local && fs.existsSync(stage)) incremental = trace.time('previousStageSnapshot', () => new LocalResourceStage(root, stage, temporary, options.source, trace, resourceOwnership(root, stage)));
     const destination = incremental ? stage : temporary;
     const gateway = path.join(destination, 'Resources');
     const io: StagingIO = incremental
@@ -314,7 +294,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
       io.copy(item.source, target);
     }
     if (!runners.voiceFiles.length) logger('[stage] 未提供 VoxCPM2 执行器或分发包；此构建仅可使用工作区已有的兼容执行器。');
-    if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqSdk(root, destination, io);
+    if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqExtension(root, path.join(destination, 'Extensions'), io);
     trace.time('cliStaging', () => stageDesktopCli(root, destination, io, trace, buildProfile));
     if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, destination, io, logger);
     stageSdCppPngServer(root, destination, io);
@@ -382,10 +362,13 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     if (incremental) {
       const staged = incremental;
       const result = trace.time('publish', () => staged.publish());
-      logger(`[stage] 增量暂存替换 ${result.written} 个文件，清理 ${result.removed} 个旧文件`);
+      logger(syncSummary('静态资源暂存', result.skipped, result.written, result.removed, Math.round(performance.now() - started)));
     } else {
       trace.time('publish', () => publishStage(temporary, stage, logger));
-      if (fresh) trace.volume('publishedWrites', fresh.files, fresh.bytes);
+      if (fresh) {
+        trace.volume('publishedWrites', fresh.files, fresh.bytes);
+        if (local) logger(syncSummary('静态资源首次暂存', 0, fresh.files, 0, Math.round(performance.now() - started)));
+      }
     }
     trace.time('cliSelfCheck', () => verifyDesktopCli(stage));
     logger('[stage] CLI help, MCP configuration, handshake and local tool call verified');

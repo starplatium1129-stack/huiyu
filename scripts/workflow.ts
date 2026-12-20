@@ -34,6 +34,17 @@ import { main } from './lib/workflow-runner.ts';
 import type { RegisteredWorkflows } from './lib/workflow-types.ts';
 
 const WORKFLOWS: RegisteredWorkflows = {
+  'creative:expression-album': {
+    desc: '预览或串行制作同角色 Anima 表情差分、Irodori 日语配音和已校验的本机归档相册',
+    cmd: ['node', 'scripts/workflow/expression-album.ts'], required: ['--run'],
+    opts: '--run <本机任务 ID> [--recipe <配方.json>] [--approve <预览摘要> | --interactive] [--retry-step draw-1|voice]',
+    docs: 'docs/guides/expression-album.md',
+    run: { nature: ['preview', 'read-only'], machine: ['node','gateway'],
+      switches: {'--approve':['external-model','writes-product'],'--interactive':['external-model','writes-product'],'--retry-step':['guard']},
+      resume: 'checkpoint', evidence: 'scripts/workflow/expression-album/run.ts',
+      notes: ['只接受已有本机 Muse 凭据；默认零写入。语音提交结果未知时停住，不盲重发。'],
+      unknown: ['本地 PNG/WAV 归档不等于写入桌面作品库；未实测目标 GPU。'] },
+  },
   'content:autofix': { desc: '蓝图/场景快速自动纠错：本地来源词库、确定规则、按需单次模型；合批写回，外站与出图不阻断',
     cmd: ['node', 'scripts/maintenance/repair-scene-prompts.ts'],
     opts: '[--changed | --ids <ID,...> | --character <ID> | --all] [--kind blueprint|scene] [--runtime-root runtime] [--output runtime/scene-repair/automatic] [--model <Anima模型>] [--reviewer <模型>] [--concurrency 1-8] [--limit <数量>] [--apply] [--dry-run] [--no-model] [--online-tags] [--render] [--gateway <URL>]',

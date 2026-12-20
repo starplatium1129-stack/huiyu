@@ -172,7 +172,7 @@ function Write-DesktopRelayLine {
     Write-Host "  ▸ $($Matches[2])" -ForegroundColor Cyan
     return
   }
-  if ($Line -match '^\[desktop:(cleanup|cache)\]\s*(.+)$') {
+  if ($Line -match '^\[desktop:(cleanup|cache|sync)\]\s*(.+)$') {
     Write-Host "    · $($Matches[2])" -ForegroundColor DarkGray
     return
   }
@@ -240,7 +240,7 @@ function Invoke-DesktopNpm {
     & $npmCommand.Source @Arguments 2>&1 | ForEach-Object {
       $line = $_.ToString()
       $detailWriter.WriteLine($line)
-      if ($line -match '^\[desktop:(stage|timing)\]') {
+      if ($line -match '^\[desktop:(stage|timing|sync)\]') {
         if ($PrettyConsole) {
           Write-DesktopRelayLine $line
           if (Get-Command Write-DeploymentLog -ErrorAction SilentlyContinue) { Write-DeploymentLog $line }

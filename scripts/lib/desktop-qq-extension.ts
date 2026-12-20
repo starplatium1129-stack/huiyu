@@ -110,6 +110,17 @@ function collectMappings(root: string): QqFileMapping[] {
   return list;
 }
 
+// Offline opt-in and the downloadable ZIP must carry precisely the same SDK.
+// Keep the legacy upgrade checks separate; they refer to previous installations.
+export function stageQqExtension(root: string, extensions: string,
+  io: { directory: (target: string) => void; copy: (source: string, target: string) => void }) {
+  for (const { source, archiveRel } of collectMappings(root)) {
+    const target = path.join(extensions, archiveRel);
+    io.directory(path.dirname(target));
+    io.copy(source, target);
+  }
+}
+
 function inventory(root: string) {
   const version: string = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Invalid desktop QQ extension version');
