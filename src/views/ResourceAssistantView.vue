@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FirstRunPanel from '@/components/FirstRunPanel.vue'
 import { readResourceAssistant, pickResourceArchive, installResourceArchive, cancelResourceInstall, finishResourceInstall,
   hasResourceAssistant, type OfflineInstallState } from '@/platform/desktop/resourceAssistant'
 import { computed, ref, watch, onMounted, onUnmounted, shallowRef } from 'vue'
@@ -151,6 +152,7 @@ const rawError = computed(() => state.value?.error || '')
         <div class="installer-includes"><span><ArchiveIcon name="character" />角色图片</span><span><ArchiveIcon name="image" />场景卡片</span><span><ArchiveIcon name="book" />素材画册</span></div>
       </aside>
       <section class="installer-content" aria-labelledby="install-title">
+        <FirstRunPanel v-if="available && state && !state.paused && !state.busy" assistant />
         <ol class="installer-steps" aria-label="安装步骤"><li v-for="(label, index) in steps" :key="label" :data-active="step === index + 1" :data-done="step > index + 1" :aria-current="step === index + 1 ? 'step' : undefined"><span><ArchiveIcon v-if="step > index + 1" name="success" /><template v-else>{{ index + 1 }}</template></span>{{ label }}</li></ol>
         <div class="installer-title"><span class="installer-eyebrow">{{ complete ? '准备完成' : '离线素材' }}</span><h1 id="install-title">{{ heading }}</h1><p>{{ detail }}</p></div>
         <p v-if="!available" class="installer-notice" role="status">请从绘遇桌面端的「资源与素材」打开此助手。</p>

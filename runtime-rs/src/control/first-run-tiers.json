@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "minimal": {
+    "image": "anima-base-v1.0-sdcpp",
+    "voice": "gpt-sovits-native"
+  },
+  "deferred": {
+    "defaultTier": "deferred",
+    "sources": ["native-model", "native-resource", "media-pack", "other-voice", "advanced-setup"],
+    "priority": [
+      "media:portraits",
+      "resource:L_NENE_V21_ANIMA",
+      "resource:L_NAT_V21_ANIMA",
+      "media:showcase",
+      "resource:ultrasharp-4x",
+      "model:anima-aesthetic-v1.1-sdcpp"
+    ]
+  }
+}

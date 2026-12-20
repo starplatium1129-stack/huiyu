@@ -35,6 +35,11 @@ impl DrawingGpu {
         }
     }
 
+    /// Resident-but-idle weights do not block a background resource transfer.
+    pub fn foreground_work_pending(&self) -> bool {
+        self.engine.admission.available_permits() != MAX_PENDING || !self.engine.queue.is_idle()
+    }
+
     pub fn owns_gpu(&self) -> bool {
         self.engine.owns_gpu()
     }

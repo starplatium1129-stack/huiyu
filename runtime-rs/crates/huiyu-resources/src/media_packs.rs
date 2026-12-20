@@ -374,7 +374,54 @@ impl MediaPacksService {
         })
     }
 
+    /// Offline lookup for a reviewed first-run item. Bind both the exact published
+    /// archives (including the delta chain) and the user's selected distribution source.
+    fn reviewed_pack(&self, id: &str) -> Option<(RemoteIndex, String, String)> {
+        use sha2::{Digest, Sha256};
+        if !matches!(id, "portraits" | "showcase") { return None; }
+        let settings = self.settings();
+        let pack = self.inner.lock().unwrap().remote_index.as_ref()?.packs.get(id)?.clone();
+        let identity = serde_json::to_vec(&(self.manifest_url(&settings), &settings.mirror_origin, &pack)).ok()?;
+        let mut packs = std::collections::HashMap::new();
+        packs.insert(id.to_owned(), pack);
+        Some((RemoteIndex { updated_at: String::new(), packs }, hex::encode(Sha256::digest(identity)), settings.mirror_origin))
+    }
+
+    pub async fn first_run_offers(&self, refresh: bool) -> Vec<Value> {
+        let status = self.status(refresh).await;
+        status["packs"].as_array().into_iter().flatten().filter_map(|item| {
+            let id = item["id"].as_str()?;
+            let reviewed = self.reviewed_pack(id);
+            let pack=reviewed.as_ref().and_then(|(index,_,_)|index.packs.get(id));
+            // Show the full transfer ceiling from the same immutable snapshot as the submitted pin.
+            let bytes=pack.and_then(|p|p.patches.iter().try_fold(p.archive.bytes,|n,patch|n.checked_add(patch.archive.bytes)));
+            Some(json!({"key":format!("media:{id}"),"label":item["label"],"ready":item["installed"],"bytes":bytes,
+                "source":pack.map(|p|p.archive.url.as_str()),"review":reviewed.as_ref().map(|(_,identity,_)| identity),
+                "available":pack.is_some() && bytes.is_some()}))
+        }).collect()
+    }
+
+    pub async fn start_reviewed_pack(self: &Arc<Self>, id: &str, review: &str, operation: &str) -> Result<Value, (&'static str, String)> {
+        let (index, _, mirror) = self.reviewed_pack(id).filter(|(_,key,_)| key == review)
+            .ok_or(("PLAN_CHANGED", "素材发行清单或来源已变更，请重新选择。".into()))?;
+        self.start_install_inner(vec![id.to_owned()], Some((index,mirror)), Some(operation)).await
+    }
+
+    /// A scheduler may observe/cancel its own operation, never another window's transfer.
+    pub fn background_task(&self, id: &str, stop: bool) -> Option<Value> {
+        let mut inner = self.inner.lock().unwrap();
+        if inner.task.as_ref()?.id != id { return None; }
+        if stop && inner.task.as_ref()?.state == "running" {
+            if let Some(cancel) = &inner.cancel { cancel.cancel(); }
+            if let Some(task) = &mut inner.task { task.state = "cancelling".into(); }
+        }
+        serde_json::to_value(&inner.task).ok()
+    }
+
     pub(super) async fn start_install(self: &Arc<Self>, raw_packs: Vec<String>) -> Result<Value, (&'static str, String)> {
+        self.start_install_inner(raw_packs, None, None).await
+    }
+    async fn start_install_inner(self: &Arc<Self>, raw_packs: Vec<String>, reviewed: Option<(RemoteIndex,String)>, operation: Option<&str>) -> Result<Value, (&'static str, String)> {
         let mut queue = Vec::new();
         for id in raw_packs {
             if !matches!(id.as_str(), "portraits" | "showcase") {
@@ -392,7 +439,7 @@ impl MediaPacksService {
             .map_err(|_| ("BUSY", "请等待当前资源包操作完成".to_owned()))?;
         let cancel = self.shutdown.child_token();
         let initial = TaskState {
-            id: uuid::Uuid::new_v4().to_string(),
+            id: operation.map(str::to_owned).unwrap_or_else(|| uuid::Uuid::new_v4().to_string()),
             state: "running".into(),
             pack_id: queue.first().cloned(),
             queue: queue.clone(),
@@ -426,7 +473,7 @@ impl MediaPacksService {
             let service = Arc::clone(self);
             self.workers.spawn(async move {
                 let _mutation = mutation;
-                service.run_install_queue(queue, cancel).await;
+                service.run_install_queue(queue, cancel, reviewed).await;
             });
         }
         Ok(serde_json::to_value(initial).unwrap_or(Value::Null))

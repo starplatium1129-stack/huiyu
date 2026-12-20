@@ -91,6 +91,15 @@ fn voice_plan_id(
     hex::encode(hash.finalize())
 }
 
+/// Passive quick-start evidence is tied to the installed files' identities, not just their names/lengths.
+/// An older valid installation can obtain these receipts via normal reviewed preparation, without redownloading.
+pub(super) fn first_run_base_receipts(root: &Path, engine: &str) -> bool {
+    voice_assets_manifest().ok().and_then(|m| m.engines.get(engine)).is_some_and(|spec| {
+        !spec.base_files.is_empty() && spec.base_files.iter().all(|f|
+            crate::fast_trust::has_file_receipt(&root.join(&spec.base_dir).join(&f.path), &f.sha256))
+    })
+}
+
 fn voice_setup_changed() -> ApiError {
     ApiError::new(
         409,
@@ -233,7 +242,7 @@ impl ControlService {
         self.voice_plan_for(&native_plan).await
     }
 
-    async fn voice_plan_for(&self, native_plan: &Value) -> Result<Value> {
+    pub(super) async fn voice_plan_for(&self, native_plan: &Value) -> Result<Value> {
         let assets = voice_assets_manifest()?;
         let ai_root = self.config.ai_workspace_root.clone();
         let app_root = self.config.app_root.clone();
@@ -607,6 +616,24 @@ impl ControlService {
 
         // Stage 3: Official character pack download + safe ZIP64 extraction
         self.stage(operation, 3);
+        if !is_vox {
+            let base = ai_root.join(&spec.base_dir);
+            let files = spec.base_files.clone();
+            let stop = cancel.clone();
+            self.tasks.spawn_blocking(move || -> Result<()> {
+                for f in files {
+                    stopped(&stop)?;
+                    let path = base.join(&f.path);
+                    let mut lease = crate::onnx_runtime::FileLease::open(&path)?;
+                    if lease.file.metadata()?.len() != f.bytes {
+                        return Err(ApiError::new(409, "VOICE_BASE_CHANGED", "基础声学文件大小不符，旧文件已保留；请在资源助手核对来源。"));
+                    }
+                    crate::fast_trust::verify_or_trust(&path, &mut lease.file, Some(&f.sha256), &stop)?;
+                }
+                Ok(())
+            }).await.map_err(|_| ApiError::new(503, "VOICE_SETUP_FAILED", "基础语音资源校验未完成"))??;
+        }
+
         let mut imported_pack = None;
         if engine_view["packReady"] != true {
             let cache_dir = ai_root.join("Voice/.downloads").join(&spec.pack.id);

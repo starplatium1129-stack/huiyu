@@ -1,6 +1,7 @@
 mod anima_models;
 use anima_models::checkpoint_models;
 mod flow;
+pub(super) mod first_run;
 mod image_models;
 mod irodori_setup;
 use image_models::image_resources;
@@ -118,6 +119,7 @@ pub(super) fn routes() -> Router<crate::AppState> {
         )
         .route("/api/inference/setup/activate", post(activate))
         .merge(pixai::routes())
+        .merge(first_run::routes())
 }
 fn bundles() -> Result<(Arc<RuntimeBundle>, Vec<Arc<ModelBundle>>)> {
     let runtime = runtime_bundle()?;

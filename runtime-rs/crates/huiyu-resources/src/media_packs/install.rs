@@ -54,12 +54,14 @@ impl MediaPacksService {
         self: Arc<Self>,
         queue: Vec<String>,
         cancel: CancellationToken,
+        reviewed: Option<(super::storage::RemoteIndex,String)>,
     ) {
-        let (index, fetch_err) = tokio::select! {
+        let (pinned, mirror) = reviewed.map_or((None, None), |(i,m)| (Some(i),Some(m)));
+        let (index, fetch_err) = if let Some(index) = pinned { (Some(index), None) } else { tokio::select! {
             biased;
             _ = cancel.cancelled() => (None, None),
             result = self.fetch_remote_index(true) => result,
-        };
+        }};
         if cancel.is_cancelled() {
             self.finish_task("cancelled", "已暂停下载，已下载部分已保留可续传", None);
             return;
@@ -99,7 +101,7 @@ impl MediaPacksService {
                 );
                 return;
             }
-            if let Err(error) = self.install_one(&pack_id, &remote, &cancel).await {
+            if let Err(error) = self.install_one(&pack_id, &remote, &cancel, mirror.as_deref()).await {
                 if error == "CANCELLED" || cancel.is_cancelled() {
                     self.finish_task("cancelled", "已暂停下载，已下载部分已保留可续传", None);
                 } else {
@@ -134,6 +136,7 @@ impl MediaPacksService {
         step_label: &str,
         prior_bytes: u64,
         grand_total: u64,
+        mirror: Option<&str>,
         cancel: &CancellationToken,
     ) -> Result<(PathBuf, PathBuf), String> {
         let downloads_dir = self.root.join("downloads");
@@ -178,8 +181,8 @@ impl MediaPacksService {
         });
 
         if offset < archive.bytes {
-            let settings = self.settings();
-            let candidates = build_candidates(&archive.url, &settings.mirror_origin);
+            let mirror = mirror.map(str::to_owned).unwrap_or_else(||self.settings().mirror_origin);
+            let candidates = build_candidates(&archive.url, &mirror);
             let mut downloaded = false;
             let mut last_error = String::from("所有下载源均连接失败");
 
@@ -349,6 +352,7 @@ impl MediaPacksService {
         pack_id: &str,
         remote: &RemotePack,
         cancel: &CancellationToken,
+        mirror: Option<&str>,
     ) -> Result<(), String> {
         let pack_root = self.root.join(pack_id);
         let current_dir = pack_root.join("current");
@@ -420,6 +424,7 @@ impl MediaPacksService {
                     &step_label,
                     prior_bytes,
                     grand_total,
+                    mirror,
                     cancel,
                 )
                 .await?;
@@ -447,6 +452,7 @@ impl MediaPacksService {
                     &step_label,
                     prior_bytes,
                     grand_total,
+                    mirror,
                     cancel,
                 )
                 .await?;

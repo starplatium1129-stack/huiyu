@@ -15,7 +15,7 @@ struct Job {
 pub struct ResourceAssistant(Mutex<Job>, Mutex<()>);
 
 pub fn command(name: &str) -> bool {
-    matches!(name, "resource_assistant_status" | "resource_assistant_pick" | "resource_assistant_install" | "resource_assistant_cancel" | "resource_assistant_finish")
+    matches!(name, "resource_assistant_status" | "resource_assistant_pick" | "resource_assistant_install" | "resource_assistant_cancel" | "resource_assistant_finish" | "resource_assistant_sync")
 }
 pub fn recovery_pending(app: &AppHandle) -> bool {
     app.state::<AppState>().paths.runtime_root.join("offline-install-pending.json").exists()
@@ -78,6 +78,34 @@ fn cancel(job: &mut Job) {
     job.cancelled = true;
     // EOF is cooperative cancellation, also when the desktop host exits.
     job.input.take();
+}
+// The offline window never gets the main window's general API/session bridge.
+#[tauri::command]
+pub async fn resource_assistant_sync(app: AppHandle, action: String, key: Option<String>) -> Result<Value, String> {
+    let state = app.state::<AppState>();
+    if crate::maintenance::active(&app) { return Err("画室正准备离线导入；在线同步已暂停。".into()); }
+    let port = state.gateway_endpoint.recover_lock().origin.ok_or("画室运行时尚未连接")?.0;
+    let client = reqwest::Client::builder().no_proxy().redirect(reqwest::redirect::Policy::none())
+        .timeout(std::time::Duration::from_secs(20)).build().map_err(|_|"无法连接本机资源服务")?;
+    let url = format!("http://127.0.0.1:{port}/api/first-run/");
+    let request = match action.as_str() {
+        "queue" | "plan" if key.is_none() => client.get(format!("{url}{action}")),
+        "pause" | "resume" if key.is_none() => client.post(format!("{url}queue")).header("content-type","application/json")
+            .body(json!({"action":action}).to_string()),
+        "priority" | "retry" if key.as_ref().is_some_and(|k| (1..=150).contains(&k.len()) && k.bytes().all(|c|c.is_ascii_alphanumeric() || b":._-".contains(&c))) =>
+            client.post(format!("{url}queue")).header("content-type","application/json").body(json!({"action":action,"key":key}).to_string()),
+        _ => return Err("不支持的资源助手操作".into()),
+    };
+    let mut response=request.send().await.map_err(|_|"无法连接画室；离线安装仍可使用")?;
+    let success=response.status().is_success();
+    let mut body=Vec::new();
+    while let Some(chunk)=response.chunk().await.map_err(|_|"读取资源状态中断")? {
+        if body.len()+chunk.len()>256*1024 {return Err("资源状态超过大小限制".into());}
+        body.extend_from_slice(&chunk);
+    }
+    let value:Value=serde_json::from_slice(&body).map_err(|_| "资源状态不可用")?;
+    if !success || value["ok"]!=true {return Err(value["error"].as_str().unwrap_or("无法确认同步状态").chars().take(512).collect());}
+    Ok(value)
 }
 #[tauri::command]
 pub fn resource_assistant_cancel(app: AppHandle) {

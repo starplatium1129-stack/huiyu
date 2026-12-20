@@ -189,6 +189,10 @@ impl TaskRuntime {
             _ = tokio::time::sleep(std::time::Duration::from_secs(2)) => Ok(()),
         }
     }
+    pub(crate) fn foreground_media_pending(&self) -> bool {
+        self.jobs.lock().unwrap().values().any(|job| job.dispatching || job.watching)
+            || !self.image_batches.lock().unwrap().is_empty()
+    }
     pub fn owns(&self, storage: &Storage, id: &str) -> bool {
         !self.closed.load(Ordering::Acquire)
             && self

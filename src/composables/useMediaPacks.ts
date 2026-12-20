@@ -2,7 +2,7 @@ import { computed, ref } from 'vue'
 import { ApiClientError } from '@/api/client'
 import { mediaPacksApi, type MediaPackId, type MediaPackItem, type MediaPacksStatus, type MediaPacksTask } from '@/api/resourceApi'
 import { setDownloadedPortraitIdentity } from '@/platform/mediaPackPortraits'
-import { isLocalStudioHost } from '@/platform/desktop/hostApi'
+import { hostApi, isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
 type MediaPackPreset = 'full' | 'lite' | 'missing'
@@ -173,15 +173,30 @@ async function loadMediaPacksStatus(refreshRemote: boolean, owner: string, contr
   }
 }
 
+function enteredStudio() {
+  // Local admission only: an old profile with no explicit queue never fetches an external resource.
+  if (hostApi()?.window.getCurrentWindow().label !== 'atelier') return
+  void import('@/api/firstRunApi').then(({ commandFirstRun }) => commandFirstRun({ action: 'enter' })).catch(() => {})
+}
+
 export async function checkMediaPacksOnboarding(): Promise<void> {
   const owner = runtimeResourceIdentity()
   if (checkedOwner === owner || !isLocalStudioHost()) return
   const current = await refreshMediaPacks(false)
   if (!current || owner !== runtimeResourceIdentity()) return
   checkedOwner = owner
-  if (current.onboarding.shouldPrompt) {
-    onboardingVisible.value = true
+  let prompt = current.onboarding.shouldPrompt
+  if (!prompt && !current.onboarding.dismissed && hostApi()?.window.getCurrentWindow().label === 'atelier') {
+    // Offline/full installers can supply both galleries without supplying either engine.
+    // Check only the local inventory; old gateways and previously dismissed profiles keep their behavior.
+    try {
+      const { firstRunPlan } = await import('@/api/firstRunApi')
+      prompt = !(await firstRunPlan()).ready
+    } catch { /* older runtime: use the original onboarding decision */ }
+    if (owner !== runtimeResourceIdentity()) return
   }
+  if (prompt) onboardingVisible.value = true
+  else enteredStudio()
 }
 
 export const onboardingVisibleState = onboardingVisible
@@ -194,6 +209,7 @@ function openMediaPacksOnboarding(): void {
 
 function closeMediaPacksOnboarding(): void {
   onboardingVisible.value = false
+  enteredStudio()
 }
 
 export function useMediaPacks() {
@@ -357,7 +373,7 @@ export function useMediaPacks() {
   }
 
   async function dismissOnboarding() {
-    onboardingVisible.value = false
+    closeMediaPacksOnboarding()
     if (!isLocal) return
     try {
       await mediaPacksApi.updateSettings({ onboardingDismissed: true })

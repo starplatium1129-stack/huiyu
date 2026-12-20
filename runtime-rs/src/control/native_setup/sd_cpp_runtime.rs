@@ -132,6 +132,27 @@ pub(super) fn sd_cpp_model_files_present(models_root: &Path, model: &ModelBundle
     model.files.iter().all(|file| installed_asset(models_root, model, file).is_some())
 }
 
+/// Passive status requires the same immutable file identities checked by the installer.
+/// A legacy model-level receipt alone cannot detect a same-size replaced component.
+pub(super) fn first_run_proven(root: &Path, model: &ModelBundle) -> bool {
+    !model.files.is_empty() && model.files.iter().all(|file| asset_match(root, model, file)
+        .is_some_and(|(path, _, sha)| crate::fast_trust::has_file_receipt(&path, sha)))
+}
+
+pub(super) fn confirm_first_run_files(root: &Path, model: &ModelBundle, cancel: &CancellationToken) -> Result<()> {
+    for file in &model.files {
+        stopped(cancel)?;
+        let (path, bytes, sha) = asset_match(root, model, file)
+            .ok_or_else(|| ApiError::new(409,"MODEL_INCOMPLETE","模型组件不完整，未启用极速首启"))?;
+        let mut lease = crate::onnx_runtime::FileLease::open(&path)?;
+        if lease.file.metadata()?.len()!=bytes {
+            return Err(ApiError::new(409,"MODEL_CHANGED","模型文件已变化，旧文件已保留"));
+        }
+        crate::fast_trust::verify_or_trust(&path,&mut lease.file,Some(sha),cancel)?;
+    }
+    Ok(())
+}
+
 pub(super) fn model_asset_root(models_root: &Path, id: &str) -> PathBuf {
     if uses_shared_layout(id) { models_root.to_owned() } else { models_root.join(id) }
 }

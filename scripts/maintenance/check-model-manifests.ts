@@ -204,6 +204,37 @@ function check(): void {
   const adapterBundles = listById(managedAdapter.models, managedAdapterFile + '.models');
   const auxiliaryBundles = listById(auxiliary.resources, auxiliaryFile + '.resources');
   const layouts = keyedById(adapter.layouts, adapterFile + '.layouts');
+  // Tier metadata is separate: old plan IDs and signed/pinned artifact records stay byte-identical.
+  const tiersPath = 'runtime-rs/src/control/first-run-tiers.json';
+  const tiers = readManifest(tiersPath);
+  const minimal = map(tiers.minimal, tiersPath + '.minimal');
+  const deferred = map(tiers.deferred, tiersPath + '.deferred');
+  const voice = map(readManifest('tools/voice/managed-voice-assets.json').engines, 'voice.engines');
+  const image = typeof minimal.image === 'string' ? adapters.get(minimal.image) : undefined;
+  const basicVoice = map(voice[String(minimal.voice)], 'firstRun.voice');
+  const components = map(image?.components, 'firstRun.image.components');
+  if (tiers.schemaVersion !== 1 || deferred.defaultTier !== 'deferred' ||
+      image?.media !== 'image' || image.runner !== 'sd-cpp' || image.requiresLocalCheckpoint === true ||
+      !['diffusion-model', 'llm', 'vae'].every(k => isId(components[k])) ||
+      minimal.voice !== 'gpt-sovits-native' || !Array.isArray(basicVoice.baseFiles) || !basicVoice.baseFiles.length ||
+      !isRow(basicVoice.pack) || !isByteCount(basicVoice.pack.bytes) || !hasDigest(basicVoice.pack.sha256, sha256)) {
+    fail(tiersPath, '极速首启需完整的原生画图模型（含编码器和 VAE）与可校验的基础声线包');
+  }
+  const styles = listById(readManifest('tools/inference/managed-image-resources.json').files, 'firstRun.styles');
+  const priority = array(deferred.priority, 'firstRun.priority');
+  const sources = array(deferred.sources, 'firstRun.sources');
+  if (new Set(sources).size !== 5 || !['native-model','native-resource','media-pack','other-voice','advanced-setup'].every(x => sources.includes(x))) {
+    fail(tiersPath, '扩展资源类别不完整');
+  }
+  if (priority.length > 64 || new Set(priority).size !== priority.length) fail(tiersPath, '优先队列重复或超长');
+  for (const key of priority) {
+    const [kind, id, ...extra] = String(key).split(':');
+    if (extra.length || !id || !(kind === 'media' ? ['portraits','showcase'].includes(id) :
+      kind === 'model' ? id !== minimal.image && adapters.get(id)?.runner === 'sd-cpp' :
+      kind === 'resource' && (setupModels.get(id)?.kind === 'lora' || styles.has(id) || auxiliaryBundles.has(id)))) {
+      fail(tiersPath, '无法解析或不允许在后台下载的资源：' + key);
+    }
+  }
   for (const id of Object.keys(map(adapter.pendingVideo, adapterFile + '.pendingVideo'))) {
     if (!isId(id)) fail(adapterFile + '.pendingVideo', '无效模型 ID ' + JSON.stringify(id));
   }

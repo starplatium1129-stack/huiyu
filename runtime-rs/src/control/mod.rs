@@ -52,6 +52,7 @@ pub struct ControlService {
     saved: Arc<RwLock<Value>>,
     state: Mutex<ControlState>,
     operation_journal: Mutex<Result<operation_journal::Journal>>,
+    first_run: native_setup::first_run::Coordinator,
     instance_id: String,
     probe_lock: tokio::sync::Mutex<()>,
     setup_verify_lock: Arc<tokio::sync::Semaphore>,
@@ -185,6 +186,7 @@ impl ControlService {
             .as_ref()
             .ok()
             .and_then(|journal| journal.get(None).ok().flatten());
+        let first_run = native_setup::first_run::Coordinator::open(&config.runtime_root);
         let service = Arc::new(Self {
             voice,
             inference,
@@ -205,6 +207,7 @@ impl ControlService {
                 ..Default::default()
             }),
             operation_journal: Mutex::new(operation_journal),
+            first_run,
             instance_id: uuid::Uuid::new_v4().to_string(),
             probe_lock: tokio::sync::Mutex::new(()),
             setup_verify_lock: Arc::new(tokio::sync::Semaphore::new(1)),
@@ -360,12 +363,16 @@ impl ControlService {
             .as_ref()
             .err()
             .is_some_and(|error| error.status == 499);
+        let error_code = result.as_ref().err().map(|e| e.code.clone());
         let error = result.err().map(|e| self.redact(&e.message));
         if let Some(error) = &error {
             self.log(error);
         }
         let mut state = self.state.lock().unwrap();
         huiyu_control::operations::finish(state.operation.as_mut(), id, cancelled, error);
+        if let (Some(code), Some(current)) = (error_code, state.operation.as_mut().filter(|o| o["id"] == id["id"])) {
+            current["errorCode"] = code.into();
+        }
         self.checkpoint_operation(&mut state, true);
     }
 }

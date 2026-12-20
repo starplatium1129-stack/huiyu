@@ -120,6 +120,7 @@ fn main() {
             maintenance::desktop_maintenance_ack,
             resource_assistant::open_resource_assistant,
             resource_assistant::resource_assistant_status,
+            resource_assistant::resource_assistant_sync,
             resource_assistant::resource_assistant_pick,
             resource_assistant::resource_assistant_install,
             resource_assistant::resource_assistant_cancel,

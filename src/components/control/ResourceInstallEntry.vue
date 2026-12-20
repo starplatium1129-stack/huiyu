@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { defineAsyncComponent, ref } from 'vue'
+import { firstRunText } from '@/i18n/firstRun'
+const FirstRunPanel = defineAsyncComponent(() => import('@/components/FirstRunPanel.vue'))
+const showFirstRun = ref(false)
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import collectionArt from '@/assets/illustrations/atelier-collection-spot.webp'
 import { openResourceAssistant } from '@/platform/desktop/resourceAssistant'
@@ -13,6 +16,8 @@ async function open() {
 }
 </script>
 <template>
+  <button class="btn btn-ghost" type="button" :aria-expanded="showFirstRun" @click="showFirstRun = !showFirstRun">{{ firstRunText('title') }} · {{ firstRunText('optional') }}</button>
+  <FirstRunPanel v-if="showFirstRun" />
   <div class="resource-install-entry">
     <div class="resource-install-copy"><span>离线素材</span><h3>导入离线素材</h3><p>支持 ZIP 压缩包或已解压目录，按需加载。</p><button class="btn btn-primary" type="button" :disabled="opening" @click="open"><ArchiveIcon name="download" />{{ opening ? '打开中…' : '资源安装助手' }}</button><p v-if="error" role="alert" class="resource-install-error">{{ error }}</p></div>
     <img :src="collectionArt" alt="" />

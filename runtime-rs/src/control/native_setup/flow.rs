@@ -224,6 +224,14 @@ impl ControlService {
         let mut activation = operation.clone();
         activation["flowStep"] = json!("activate");
         self.native_stage(&activation, 0);
+        if model.id == first_run::minimal_image_id() {
+            let proof_model=model.clone();
+            let models_root=self.config.ai_workspace_root.join("inference/models");
+            let proof_cancel=cancel.clone();
+            self.tasks.spawn_blocking(move ||
+                sd_cpp_runtime::confirm_first_run_files(&models_root,&proof_model,&proof_cancel)
+            ).await.map_err(|_|ApiError::new(503,"MODEL_CHECK_INTERRUPTED","首启底模组件校验中断"))??;
+        }
         let saved = self
             .activate_native_settings(body, &activation, cancel, permit)
             .await?;

@@ -541,6 +541,8 @@ pub(super) mod image_resources {
                 "directory":entry.directory,"root":root,"licenseUrl":entry.license_url,"sourceUrl":entry.source_url,
                 "downloadBytes":missing + runtime.map_or(0, |r| r.download_bytes),
                 "present":missing == 0 && !ort,
+                "verifiedFiles":missing == 0 && !ort && entry.files.iter().all(|f|
+                    crate::fast_trust::has_file_receipt(&root.join(&f.path),&f.sha256)),
                 "ortPending":ort,
                 "fileCount":entry.files.len(),"requiredBytes":missing.saturating_mul(2).saturating_add(32 * 1024 * 1024)
                     .saturating_add(runtime.map_or(0, |r| r.required_free_bytes)),

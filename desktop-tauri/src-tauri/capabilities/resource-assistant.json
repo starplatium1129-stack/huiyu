@@ -6,6 +6,7 @@
   "local": true,
   "permissions": [
     "allow-resource-assistant-status",
+    "allow-resource-assistant-sync",
     "allow-resource-assistant-pick",
     "allow-resource-assistant-install",
     "allow-resource-assistant-cancel",

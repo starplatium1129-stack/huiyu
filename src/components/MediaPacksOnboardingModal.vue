@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import FirstRunPanel from './FirstRunPanel.vue'
+import { firstRunText } from '@/i18n/firstRun'
 import { onboardingText as t } from '@/i18n/onboarding'
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import MediaPacksOnboardingProgress from '@/components/MediaPacksOnboardingProgress.vue'
@@ -14,6 +16,7 @@ const dialogRef = ref<HTMLDialogElement | null>(null)
 const progressPanel = ref<InstanceType<typeof MediaPacksOnboardingProgress> | null>(null)
 const fluid = useFluidDialog(dialogRef)
 const desktopAssistant = hasResourceAssistant()
+const showLegacy = ref(!desktopAssistant)
 const selectedMode = ref<'full' | 'lite'>('full')
 
 const {
@@ -180,6 +183,11 @@ onUnmounted(() => release())
         <span lang="zh-CN">{{ error || task?.error }}</span>
       </p>
 
+      <FirstRunPanel v-if="desktopAssistant && onboardingVisible" @leave="dismissOnboarding" />
+      <div v-if="desktopAssistant && !isRunning" class="media-onboarding-secondary">
+        <button class="btn btn-ghost" type="button" :aria-expanded="showLegacy" @click="showLegacy = !showLegacy">{{ firstRunText('library') }}</button>
+        <button v-if="!showLegacy" class="btn btn-ghost" type="button" @click="dismissOnboarding">{{ t('later') }}</button>
+      </div>
       <MediaPacksOnboardingProgress
         v-if="isRunning"
         ref="progressPanel"
@@ -192,7 +200,7 @@ onUnmounted(() => release())
         @cancel="cancel"
       />
 
-      <template v-else>
+      <template v-else-if="showLegacy">
         <fieldset class="media-preset-grid">
           <legend class="media-visually-hidden">{{ t('preset') }}</legend>
           <label class="media-preset-card" :class="{ selected: selectedMode === 'full' }" :for="`${titleId}-full`">
