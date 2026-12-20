@@ -176,6 +176,13 @@ impl Catalog {
         Ok(value)
     }
 
+    pub fn projection_json_bytes(&self, name: &str) -> Result<Option<Vec<u8>>> {
+        let transaction = self.connection.unchecked_transaction()?;
+        let bytes = self.projection_bytes(name)?;
+        transaction.commit()?;
+        Ok(bytes)
+    }
+
     /// Streams raw JSON bytes directly from SQLite for HTTP projections, avoiding
     /// intermediate `serde_json::Value` DOM construction and re-serialization.
     pub(super) fn projection_bytes(&self, name: &str) -> Result<Option<Vec<u8>>> {

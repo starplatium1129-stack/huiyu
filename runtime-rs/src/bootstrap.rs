@@ -8,6 +8,10 @@ use crate::{
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 use tokio_util::sync::CancellationToken;
+const REFERENCE_PRODUCTS: &[&str] = &[
+    "character-reference-standards.json",
+    "character-reference-view.json",
+];
 const PRODUCTS: &[&str] = &[
     "scenes.json",
     "scenes-nene.json",
@@ -212,13 +216,24 @@ fn run(config: &Config, cancel: &CancellationToken, packaged: bool) -> Result<Va
     };
     let mut result = json!({});
     if packaged {
-        for name in PRODUCTS {
+        let has_snapshot =
+            huiyu_core::config::has_catalog_snapshot(&options.root.join("data/catalog"));
+        let required = if has_snapshot {
+            REFERENCE_PRODUCTS
+        } else {
+            PRODUCTS
+        };
+        for name in required {
             if fs::safe(&options.root.join("data").join(name), false, true)?.is_none() {
                 return Err(invalid(format!("发布包缺少聚合产物：{name}")));
             }
         }
         for face in ["scenes", "popular", "blueprints", "tags", "references"] {
-            result[face] = json!({"rebuilt":false});
+            result[face] = if has_snapshot && face != "references" {
+                json!({"rebuilt":false,"source":"catalog-snapshot"})
+            } else {
+                json!({"rebuilt":false})
+            };
         }
         result["packaged"] = true.into();
         return Ok(result);
