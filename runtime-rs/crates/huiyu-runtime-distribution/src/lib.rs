@@ -21,6 +21,7 @@ pub mod sd_cpp_files;
 pub mod sd_cpp_install;
 pub mod sd_cpp_runtime;
 pub mod voice_pack;
+pub mod weight_header;
 
 fn transfer_time_ms() -> u64 {
     use std::time::{SystemTime, UNIX_EPOCH};
