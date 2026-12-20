@@ -83,7 +83,8 @@ pub struct ReclamationPlan {
 ///
 /// Order for foreground drawing / LoRA hot-swap:
 /// 1. Cancel speculative GPU prewarm (P2).
-/// 2. Stop exclusive local LLM (`Llama`) and managed `Comfy` if active.
+/// 2. Stop exclusive local LLM (`Llama`), and stop/verify `Comfy` when managed `Comfy`
+///    is active or `!demand.native_only` disallows unmanaged external Comfy.
 /// 3. If live free VRAM is unknown or below `required_free_bytes`, reclaim P2 caches
 ///    first: `Upscaler` -> `StandbyWorker` -> `Interrogate` (PixAI WebGPU ONNX).
 /// 4. Retire `Voice` only when coexistence is disallowed OR `voice_coexist_keep_ok`
@@ -109,7 +110,7 @@ pub fn plan_reclamation(
     if residents.llama_active {
         evict.push(VramConsumer::Llama);
     }
-    if residents.comfy_active {
+    if residents.comfy_active || !demand.native_only {
         evict.push(VramConsumer::Comfy);
     }
 
@@ -179,7 +180,7 @@ mod tests {
         let demand = VramDemand {
             required_free_bytes: 4 * GIB,
             allow_voice_coexist: true,
-            native_only: false,
+            native_only: true,
             is_foreground: true,
         };
 
@@ -214,7 +215,7 @@ mod tests {
         let demand = VramDemand {
             required_free_bytes: 4 * GIB,
             allow_voice_coexist: true,
-            native_only: false,
+            native_only: true,
             is_foreground: true,
         };
 

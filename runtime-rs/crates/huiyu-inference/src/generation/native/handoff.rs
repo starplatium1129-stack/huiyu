@@ -44,6 +44,26 @@ impl DrawingGpu {
         self.engine.owns_gpu()
     }
 
+    pub fn upscaler_resident(&self) -> bool {
+        sd_cpp::upscaler_resident()
+    }
+
+    pub async fn reclaim_upscaler(&self) -> bool {
+        if !sd_cpp::upscaler_resident() {
+            return false;
+        }
+        sd_cpp::release_upscaler().await;
+        true
+    }
+
+    pub async fn standby_worker_resident(&self) -> bool {
+        self.engine.standby_worker_resident().await
+    }
+
+    pub async fn reclaim_standby_worker(&self) -> Result<bool> {
+        self.engine.reclaim_standby().await
+    }
+
     pub fn try_voice_prewarm(&self) -> Option<OwnedSemaphorePermit> {
         let slot = self.engine.slot.clone().try_acquire_owned().ok()?;
         if self.closed.load(Ordering::Relaxed) || self.cancel.is_cancelled()

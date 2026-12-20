@@ -14,7 +14,7 @@ use axum::{
 use serde::Deserialize;
 
 use huiyu_control::{
-    voice_budget::{InferenceMemorySnapshot, voice_coexist_launch_ok},
+    voice_budget::{InferenceMemorySnapshot, voice_coexist_keep_ok, voice_coexist_launch_ok},
     vram_scheduler::{VramConsumer, VramDemand, VramResidentState, plan_reclamation},
 };
 use huiyu_core::host_memory::{host_memory_snapshot, voice_host_headroom};
@@ -144,6 +144,13 @@ impl ControlService {
     }
 
     async fn vram_resident_state(&self) -> VramResidentState {
+        let (upscaler_resident, standby_worker_resident) = match self.drawing.upgrade() {
+            Some(drawing) => (
+                drawing.gpu.upscaler_resident(),
+                drawing.gpu.standby_worker_resident().await,
+            ),
+            None => (false, false),
+        };
         let interrogate_gpu_resident = match &self.interrogate {
             Some(service) => service.gpu_resident().await,
             None => false,
@@ -155,8 +162,8 @@ impl ControlService {
             .as_ref()
             .is_some_and(|process| process.exited().ok().flatten().is_none());
         VramResidentState {
-            upscaler_resident: false,
-            standby_worker_resident: false,
+            upscaler_resident,
+            standby_worker_resident,
             interrogate_gpu_resident,
             voice_resident: self.active_voice_kind(),
             llama_active,
@@ -165,9 +172,10 @@ impl ControlService {
     }
 
     /// Reclaims lower-priority GPU residents in priority order (`SpeculativePrewarm` ->
-    /// idle `Interrogate` -> `Voice`) until live free VRAM reaches `required_free_bytes`.
-    /// Re-samples NVML free VRAM after reclaiming P2 caches so coexisting voice is only
-    /// retired when genuinely required to keep foreground drawing/LoRA hot-swap off Disk offload.
+    /// exclusive `Llama`/`Comfy` -> `Upscaler` -> `StandbyWorker` -> idle `Interrogate` ->
+    /// `Voice`) until live free VRAM reaches `required_free_bytes`.
+    /// Re-samples NVML free VRAM after each P2 cache step and checks `voice_coexist_keep_ok`
+    /// before retiring voice so coexisting voice stays resident whenever headroom permits.
     pub(crate) async fn reclaim_vram_for_drawing(
         &self,
         required_free_bytes: u64,
@@ -187,39 +195,21 @@ impl ControlService {
             residents,
             VramDemand {
                 required_free_bytes,
-                allow_voice_coexist: !allow_retire_voice,
+                allow_voice_coexist: true,
                 native_only: true,
                 is_foreground: true,
             },
         );
+        let headroom_satisfied = || {
+            required_free_bytes > 0
+                && cuda_free_bytes("cuda0")
+                    .is_some_and(|free| free >= required_free_bytes)
+        };
         let mut reclaimed = false;
         for consumer in plan.evict {
             match consumer {
                 VramConsumer::SpeculativePrewarm => {
                     self.invalidate_speculative_vram("vram_reclaim_drawing");
-                }
-                VramConsumer::Interrogate => {
-                    if let Some(interrogate) = &self.interrogate {
-                        if interrogate.retire_gpu_if_idle().await {
-                            reclaimed = true;
-                        }
-                    }
-                    if required_free_bytes > 0
-                        && cuda_free_bytes("cuda0")
-                            .is_some_and(|free| free >= required_free_bytes)
-                    {
-                        return Ok(reclaimed);
-                    }
-                }
-                VramConsumer::Voice(_) if allow_retire_voice => {
-                    if required_free_bytes > 0
-                        && cuda_free_bytes("cuda0")
-                            .is_some_and(|free| free >= required_free_bytes)
-                    {
-                        return Ok(reclaimed);
-                    }
-                    self.voice.retire_native().await?;
-                    reclaimed = true;
                 }
                 VramConsumer::Llama => {
                     self.stop_llama().await?;
@@ -229,7 +219,54 @@ impl ControlService {
                     self.stop_comfy_for_native().await?;
                     reclaimed = true;
                 }
-                VramConsumer::Upscaler | VramConsumer::StandbyWorker | VramConsumer::Voice(_) => {}
+                VramConsumer::Upscaler => {
+                    if reclaimed && headroom_satisfied() {
+                        return Ok(reclaimed);
+                    }
+                    if let Some(drawing) = self.drawing.upgrade()
+                        && drawing.gpu.reclaim_upscaler().await
+                    {
+                        reclaimed = true;
+                    }
+                    if headroom_satisfied() {
+                        return Ok(reclaimed);
+                    }
+                }
+                VramConsumer::StandbyWorker => {
+                    if reclaimed && headroom_satisfied() {
+                        return Ok(reclaimed);
+                    }
+                    if let Some(drawing) = self.drawing.upgrade()
+                        && drawing.gpu.reclaim_standby_worker().await?
+                    {
+                        reclaimed = true;
+                    }
+                    if headroom_satisfied() {
+                        return Ok(reclaimed);
+                    }
+                }
+                VramConsumer::Interrogate => {
+                    if reclaimed && headroom_satisfied() {
+                        return Ok(reclaimed);
+                    }
+                    if let Some(interrogate) = &self.interrogate
+                        && interrogate.retire_gpu_if_idle().await
+                    {
+                        reclaimed = true;
+                    }
+                    if headroom_satisfied() {
+                        return Ok(reclaimed);
+                    }
+                }
+                VramConsumer::Voice(kind) if allow_retire_voice => {
+                    let fresh = inference_memory_snapshot();
+                    if voice_coexist_keep_ok(kind, fresh, required_free_bytes) {
+                        return Ok(reclaimed);
+                    }
+                    self.voice.retire_native().await?;
+                    reclaimed = true;
+                }
+                VramConsumer::Voice(_) => {}
             }
         }
         Ok(reclaimed)
@@ -407,6 +444,8 @@ async fn vram_scheduler_status(Extension(s): Extension<Arc<ControlService>>) -> 
             "availCommitBytes": h.avail_commit,
         })),
         "residents": {
+            "upscaler": residents.upscaler_resident,
+            "standbyWorker": residents.standby_worker_resident,
             "voice": voice_kind,
             "interrogateGpu": residents.interrogate_gpu_resident,
             "llama": residents.llama_active,

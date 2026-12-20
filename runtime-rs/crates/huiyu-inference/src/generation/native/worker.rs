@@ -354,11 +354,25 @@ impl Engine {
         self.gpu_owned.store(false, Ordering::SeqCst);
         Ok((admission, slot))
     }
-    pub(super) async fn retire_standby(&self) -> Result<()> {
+    pub(super) async fn standby_worker_resident(&self) -> bool {
+        self.standby
+            .lock()
+            .await
+            .as_ref()
+            .is_some_and(|server| server.exited().ok().flatten().is_none())
+    }
+
+    pub(super) async fn reclaim_standby(&self) -> Result<bool> {
         if let Some(mut standby) = self.standby.lock().await.take() {
+            let was_alive = standby.exited().ok().flatten().is_none();
             standby.stop().await?;
+            return Ok(was_alive);
         }
-        Ok(())
+        Ok(false)
+    }
+
+    pub(super) async fn retire_standby(&self) -> Result<()> {
+        self.reclaim_standby().await.map(|_| ())
     }
 
     pub(super) async fn retire_worker(&self) -> Result<()> {
