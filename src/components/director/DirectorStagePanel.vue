@@ -174,6 +174,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/assets/css/director/generation-fx.css'
 import { drawingImageToolsText as panelText } from '@/i18n/drawingImageTools'
 import { drawingText as t } from '@/i18n/drawing'
 import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'

@@ -13,7 +13,7 @@ import {
   type ChatTurnEvent, type ChatTurnOwner, type ChatTurnTicket,
 } from './chatTurnState'
 import { cancelSpeculative } from '@/api/speculativeApi'
-import { createChatTurnRunner, type ChatTurnRequest } from './chatTurnRunner'
+import type { createChatTurnRunner, ChatTurnRequest } from './chatTurnRunner'
 import type { ChatConversationOptions, ChatTurn, TurnMessages } from './chatTurnTypes'
 
 export { useChatConversationClear } from './useChatConversationClear'
@@ -161,12 +161,18 @@ export function useChatConversation(options: ChatConversationOptions) {
     return turn
   }
 
-  const runTurn = createChatTurnRunner(options, {
-    streamingMid, replyAnnouncement, ownerFor, dispatch, releaseTurn,
-    get disposed() { return disposed },
-    owns: ticket => ownsChatTurn(turnState, ticket),
-    canAdvance: ticket => canAdvanceChatTurn(turnState, ticket),
-  })
+  let runTurnPromise: Promise<ReturnType<typeof createChatTurnRunner>> | null = null
+  function getRunTurn() {
+    return runTurnPromise ??= import('./chatTurnRunner').then(({ createChatTurnRunner }) => createChatTurnRunner(options, {
+      streamingMid, replyAnnouncement, ownerFor, dispatch, releaseTurn,
+      get disposed() { return disposed },
+      owns: ticket => ownsChatTurn(turnState, ticket),
+      canAdvance: ticket => canAdvanceChatTurn(turnState, ticket),
+    })).catch(error => {
+      runTurnPromise = null
+      throw error
+    })
+  }
 
   async function sendMessage(customText?: string, imageUrl?: string, sendOptions: CompanionChatSendOptions = {}) {
     const text = (customText !== undefined ? customText : inputText.value).trim()
@@ -175,8 +181,9 @@ export function useChatConversation(options: ChatConversationOptions) {
     const request = reserveTurn()
     if (!request) return
     try {
+      const pendingRunner = getRunTurn()
       const turn = await beginUserTurn(request, text, imageUrl, customText, sendOptions)
-      if (turn) await runTurn(request, turn, imageUrl, sendOptions)
+      if (turn) await (await pendingRunner)(request, turn, imageUrl, sendOptions)
     } finally { releaseTurn(request.ticket) }
   }
 
@@ -210,7 +217,7 @@ export function useChatConversation(options: ChatConversationOptions) {
           replyId: prepared.replyId, previousMid: prepared.previousMid, continuePrefix: prepared.prefix,
         })
         turn.continueMode = true; turn.continuePrefix = prepared.prefix; turn.messages = [...history]
-        await runTurn(request, turn)
+        await (await getRunTurn())(request, turn)
         return
       }
       if (textOnlyChatProvider(options.chatProvider.value, options.strataVision?.value) && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
@@ -226,7 +233,7 @@ export function useChatConversation(options: ChatConversationOptions) {
       }
       const turn = captureTurn(characterId, user, assistant, true, regeneration)
       turn.messages = [...history.slice(0, userIndex + 1), assistant]
-      await runTurn(request, turn)
+      await (await getRunTurn())(request, turn)
     } finally { releaseTurn(ticket) }
   }
   const regenerateMessage = (mid: string) => regenerateOrContinue(mid, false)

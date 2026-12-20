@@ -117,42 +117,7 @@ body > *:has(+ .footer),
 .nav-more-chevron { @apply tw:text-label-xs; }
 .nav-links .archive-icon { @apply tw:w-[1.05em] tw:h-[1.05em]; }
 
-/* ---- Local atelier status ---- */
-.local-status { @apply tw:relative; }
-.local-status-trigger {
-  @apply tw:inline-flex tw:items-center tw:gap-[7px] tw:min-h-[32px]; padding:5px 10px;
-  border:1px solid var(--border-soft); @apply tw:rounded-pill; background:var(--bg-elevated);
-  @apply tw:text-secondary tw:cursor-pointer; font: 650 var(--fs-label-xs) var(--font-sans);
-  transition:border-color var(--motion-hover),color var(--motion-hover),background var(--motion-hover);
-}
-.local-status-trigger:hover, .local-status-trigger[aria-expanded="true"] { @apply tw:border-strong tw:text-primary; background:var(--bg-elevated); }
-.local-status-led { @apply tw:w-[7px] tw:h-[7px]; border-radius:50%; background:var(--text-muted); box-shadow:0 0 0 3px color-mix(in srgb,var(--text-muted) 12%,transparent); }
-.local-status-trigger[data-state="online"] .local-status-led { background:var(--success); box-shadow:0 0 0 3px color-mix(in srgb,var(--success) 14%,transparent),0 0 10px color-mix(in srgb,var(--success) 45%,transparent); }
-.local-status-trigger[data-state="idle"] .local-status-led { background:var(--warning); box-shadow:0 0 0 3px color-mix(in srgb,var(--warning) 14%,transparent); }
-.local-status-trigger[data-state="offline"] .local-status-led { background:var(--danger); box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 12%,transparent); }
-.local-status.checking .local-status-led { animation:statusSoftPulse 1s ease-in-out infinite; }
-.local-status-panel {
-  @apply tw:absolute; top:calc(100% + 12px); @apply tw:right-0; width:min(330px,calc(100vw - 32px)); @apply tw:p-[14px];
-  border:1px solid var(--glass-edge); @apply tw:rounded-2xl; background:var(--glass-fill-strong);
-  box-shadow:var(--shadow-lg); -webkit-backdrop-filter:var(--glass-filter-menu); backdrop-filter:var(--glass-filter-menu);
-}
-.local-status-panel[hidden] { @apply tw:hidden; }
-.local-status-head { @apply tw:flex tw:items-center tw:justify-between tw:text-accent; font: 800 var(--fs-mono-xs) var(--font-mono); letter-spacing:.14em; }
-.local-status-refresh { @apply tw:w-[28px] tw:h-[28px]; border:0; border-radius:50%; background:transparent; @apply tw:text-muted tw:cursor-pointer tw:text-body-lg; }
-.local-status-refresh:hover { background:transparent; @apply tw:text-primary; }
-.local-status-summary { margin:5px 0 12px; @apply tw:text-muted tw:text-mono-sm tw:leading-body; }
-.local-status-services { @apply tw:grid tw:gap-[6px]; }
-.local-service { @apply tw:grid; grid-template-columns:28px 1fr auto; @apply tw:items-center tw:gap-[8px] tw:p-[9px]; border:1px solid var(--border-soft); @apply tw:rounded-lg; background:color-mix(in srgb,var(--bg-deep) 72%,transparent); }
-.local-service-icon { @apply tw:grid tw:w-[28px] tw:h-[28px]; place-items:center; @apply tw:rounded-md; background:var(--bg-surface); @apply tw:text-muted; }
-.local-service strong, .local-service small { @apply tw:block; }
-.local-service strong { @apply tw:text-primary tw:text-label-xs; }
-.local-service small { @apply tw:text-muted tw:text-mono-xs; }
-.local-service em { @apply tw:text-muted; font: 650 var(--fs-mono-sm) var(--font-sans); @apply tw:not-italic; }
-.local-service[data-state="online"] .local-service-icon, .local-service[data-state="online"] em { @apply tw:text-success-text; }
-.local-status-actions { @apply tw:grid; grid-template-columns:1fr 1fr; @apply tw:gap-[7px] tw:mt-[10px]; }
-.local-status-actions a { @apply tw:flex tw:justify-center; padding:8px 9px; border:1px solid var(--border-soft); @apply tw:rounded-md; background:var(--bg-surface); @apply tw:text-secondary tw:text-mono-sm; }
-.local-status-actions a:hover { @apply tw:border-strong tw:text-primary; }
-@keyframes statusSoftPulse { 50% { opacity:.35; transform:scale(.82); } }
+/* Static docs local-status widget styles live in css/docs.css. */
 
 /* ---- Theme toggle ---- */
 .theme-toggle {

@@ -354,37 +354,7 @@ a.btn-danger, a.btn-danger:hover, a.btn-danger:active { @apply tw:text-danger-te
   box-shadow: var(--shadow-sm);
 }
 
-/* ---- Prompt code block(统一 4 套语法高亮:scenario / color-script / prompt-spec / art-direction)
-   同一语义在各页曾经用不同颜色(quality 既是 mood-joy 又是 info),此处定为唯一映射。
-   短 class 名(.q/.c/.l…)是各页 JS 已经产出的历史名,保留为别名以免改动控制器。 */
-.prompt-code {
-  @apply tw:p-s-3;
-  border: 1px solid var(--border-soft);
-  @apply tw:rounded-md;
-  background: var(--bg-deep);
-  @apply tw:text-secondary;
-  font: 400 var(--fs-label) / 1.8 var(--font-mono);
-  @apply tw:whitespace-pre-wrap;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}
-.prompt-code .mod { @apply tw:block; padding: 1px 0; }
-.prompt-code .m-q,  .prompt-code .q,  .prompt-code .quality   { color: var(--mood-joy-text); }
-.prompt-code .m-c,  .prompt-code .c,  .prompt-code .character { @apply tw:text-accent; }
-.prompt-code .m-e,  .prompt-code .e,  .prompt-code .emotion   { color: var(--mood-warmth-text); }
-.prompt-code .m-s,  .prompt-code .s,  .prompt-code .scene     { color: var(--mood-calm-text); }
-.prompt-code .m-l,  .prompt-code .l,  .prompt-code .lighting  { @apply tw:text-info-text; }
-.prompt-code .m-cl, .prompt-code .x,  .prompt-code .composition { color: var(--mood-tension-text); }
-.prompt-code .m-lora, .prompt-code .lo, .prompt-code .lora    { @apply tw:text-success-text; }
-.prompt-code .m-sh, .prompt-code .m-co, .prompt-code .t       { color: var(--mood-sad-text); }
-.prompt-code .m-d { @apply tw:text-muted; }
-.prompt-code .violate {
-  padding: 0 var(--s-1);
-  @apply tw:rounded-sm;
-  background: color-mix(in srgb, var(--danger) 20%, transparent);
-  @apply tw:text-danger-text;
-  text-decoration: underline;
-}
+/* Static docs .prompt-code syntax highlighting lives in css/docs.css. */
 
 /* ---- Table ---- */
 table {

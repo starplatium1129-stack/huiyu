@@ -445,9 +445,7 @@ export async function parseNdjsonResponse(response: Response, onEvent: (event: C
   }
 }
 
-export function isAbortError(error: unknown): boolean {
-  return isRecord(error) && (error.name === 'AbortError' || error.code === 'ABORT_ERR')
-}
+export { isAbortError } from './abortError'
 
 export function streamErrorCode(error: unknown): string {
   return isRecord(error) && typeof error.code === 'string' ? error.code : ''

@@ -26,9 +26,6 @@
   .nav-links a { padding: var(--s-2) var(--s-3); @apply tw:rounded-md; background: var(--bg-deep); }
   .nav-more { grid-column:1 / -1; }
   .nav-more-trigger { @apply tw:rounded-md; background:var(--bg-deep); padding:var(--s-2) var(--s-3); }
-  .local-status { grid-column:1 / -1; }
-  .local-status-trigger { @apply tw:w-full tw:justify-start tw:min-h-[42px] tw:rounded-md; background:var(--bg-deep); }
-  .local-status-panel { @apply tw:static tw:w-auto tw:mt-s-2; }
 }
 
 @media (max-width: 768px) {

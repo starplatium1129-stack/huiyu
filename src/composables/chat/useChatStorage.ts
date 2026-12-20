@@ -14,7 +14,7 @@ import {
 import { useChatBranches } from './useChatBranches'
 import { createChatPreferences, readChatPreferences, type ChatPreferences } from '@/storage/chatPreferences'
 import { createChatNormalizeOptions, createChatStorageState, type ChatMessage, type ChatState } from './chatStorageState'
-import { useChatArchiveStorage, importChatArchive, restoreChatArchive } from './chatArchiveStorage'
+import { useChatArchiveStorage } from './chatArchiveStorage'
 import { createChatHistorySync, clearActiveChatHistories } from './chatHistorySync'
 import { createChatPreferenceSetters } from './chatPreferenceSetters'
 export type { ChatMessage, ChatState } from './chatStorageState'
@@ -357,6 +357,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   async function importArchiveJson(textValue: string, isCurrent: () => boolean = () => true): Promise<number> {
     if (!isCurrent() || !canWrite()) throw new Error('聊天归档受版本保护，无法安全修改。')
     const revision = resetRevision, current = () => !disposed && isCurrent() && revision === chatResetRevision()
+    const { importChatArchive } = await import('./chatArchiveActions')
     return importChatArchive(textValue, characterIds, state, { current, canWrite, archiveStorage, saveArchive, save })
   }
   /** 把该角色归档并回当前对话；返回并入条数。 */
@@ -371,6 +372,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       && branch === branchStorage.branchId(char) && selection === state.conversations[char].selectionRevision
       && revision === (state.historiesRevisions[char] ?? state.historiesRevision)
     if (!current() || !canWrite()) throw new Error('当前剧情或聊天资料已变化，请重新并入归档。')
+    const { restoreChatArchive } = await import('./chatArchiveActions')
     return restoreChatArchive({
       current,
       refresh: mergeRemoteIntoState,

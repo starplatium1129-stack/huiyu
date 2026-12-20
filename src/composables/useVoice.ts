@@ -1,22 +1,26 @@
 import { watch } from 'vue'
 import { IRODORI_ENGINE, IRODORI_JAPANESE_ONLY, IRODORI_LOCAL_ONLY, irodoriSynthesisIssue } from '../application/voice/enginePolicy.ts'
-import {
-  SentenceBuffer, extractSpokenDialogue, inferEmotion, isAbortError,
-} from '../utils/stream.ts'
+import { isAbortError } from '../utils/abortError.ts'
 import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '../platform/desktop/connection.ts'
 import { cancelSpeculative } from '../api/speculativeApi.ts'
-import { voiceApi } from '../api/voiceApi.ts'
-import { buildChatTranslateRequest } from '../utils/chatTranslateRequest.ts'
-import { recordVoiceFirstAudioMetric } from '../utils/localDiagnostics.ts'
 import { irodoriPauseMs } from './voice/irodoriPauses.ts'
-import { createVoicePlaybackEngine, type SynthesizedClip, type VoiceMessageSource } from './voice/voicePlaybackEngine.ts'
+import type { createVoicePlaybackEngine, SynthesizedClip, VoiceMessageSource } from './voice/voicePlaybackEngine.ts'
 
 export type { VoiceAvailability } from './useVoicePreparation.ts'
 import { useVoicePreparation, voiceErrorMessage, type VoiceDelivery } from './useVoicePreparation.ts'
 
 const loadVoicePcm = () => import('./voicePcmStream.ts')
+const loadVoicePlaybackEngine = () => import('./voice/voicePlaybackEngine.ts')
+const loadVoiceStreamTools = () => import('../utils/stream.ts')
+type VoicePlaybackEngine = ReturnType<typeof createVoicePlaybackEngine>
+type VoiceStreamTools = Pick<typeof import('../utils/stream.ts'), 'SentenceBuffer' | 'extractSpokenDialogue' | 'inferEmotion'>
+type VoiceSentenceBuffer = InstanceType<VoiceStreamTools['SentenceBuffer']>
+type PendingTurnOp =
+  | { type: 'emotion'; emotion: string; explicit: boolean }
+  | { type: 'append'; text: string; language: 'zh' | 'ja' }
+  | { type: 'finish' }
 
 interface VoiceTurn {
   mid: string
@@ -82,6 +86,11 @@ export function useVoice(options: {
   // A failed preload is reported by the awaited import during synthesis.
   const unwatchPcm = watch(() => enabled() && (availability.value.streamingPcm || availability.value.engineId === IRODORI_ENGINE),
     needed => { if (needed) void loadVoicePcm().catch(() => {}) })
+  const unwatchEngine = watch(enabled, active => {
+    if (!active) return
+    void ensureEngine().catch(() => {})
+    void ensureStreamTools().catch(() => {})
+  }, { immediate: true })
 
   // 内部不需要响应式的可变状态
   // GPT-SoVITS is much more stable with a little sentence context. Holding a
@@ -89,7 +98,11 @@ export function useVoice(options: {
   // "诶…那个…" style fragments.
   // 首句及其他引擎保留 56 个 UTF-16 单元上限。Irodori 后文按段合成。
   // 首句在句末累计 4 字即可放行，让短自然开场尽快开播。
-  const sentenceBuffer = new SentenceBuffer({ minimumLength: 12, maximumLength: 56, firstThreshold: 4 })
+  let streamTools: VoiceStreamTools | null = null
+  let streamToolsPromise: Promise<VoiceStreamTools> | null = null
+  let sentenceBuffer: VoiceSentenceBuffer | null = null
+  let pendingTurnOps: PendingTurnOp[] = []
+  let flushingSession = -1
   let session = 0, controller: AbortController | null = null
   let synthChain: Promise<void> = Promise.resolve()
   let pending = 0
@@ -97,52 +110,122 @@ export function useVoice(options: {
   let turnMetrics: VoiceTurnMetrics | null = null
   let lastClipEndedAt = 0
   let destroyed = false
+  let engine: VoicePlaybackEngine | null = null
+  let enginePromise: Promise<VoicePlaybackEngine> | null = null
+  let pendingVolume: number | null = null
 
-  const engine = createVoicePlaybackEngine({
-    getSession: () => session,
-    refreshAvailability,
-    canRequest: (voice, delivery, retain = false) => matchesDelivery(voice, delivery, retain),
-    hasPending: () => pending > 0,
-    onNeedIrodoriClip: () => {
-      if (!turn || turn.bufferedLanguage !== 'ja' || pending) return
-      const delivery = deliveryFor(turn)
-      if (delivery?.engineId !== IRODORI_ENGINE) return
-      turn.needsIrodoriClip = true
-      collectIrodori(turn, delivery, '')
-    },
-    isDestroyed: () => destroyed,
-    stopForReplay: () => stop({ preserveMessageAudio: true, silent: true }),
-    notifyActivity,
-    onStatus,
-    onError,
-    onSpeaking: (speaking, mid, speculativeHit) => {
-      const now = performance.now()
-      if (speaking && turnMetrics && mid === turnMetrics.mid) {
-        if (turnMetrics.firstPlayAt === null) {
-          turnMetrics.firstPlayAt = now
-          turnMetrics.turnToFirstPlayMs = Math.max(0, Math.round(now - turnMetrics.turnStartAt))
-          turnMetrics.firstSentenceToPlayMs = turnMetrics.firstSentenceAt !== null
-            ? Math.max(0, Math.round(now - turnMetrics.firstSentenceAt))
-            : null
-          turnMetrics.speculativeHit = speculativeHit ?? null
-          recordVoiceFirstAudioMetric({
-            turnToFirstPlayMs: turnMetrics.turnToFirstPlayMs,
-            firstSentenceToPlayMs: turnMetrics.firstSentenceToPlayMs,
-            speculativeHit: turnMetrics.speculativeHit,
-          })
-        } else if (lastClipEndedAt > 0) {
-          turnMetrics.interSentenceGapsMs.push(Math.max(0, Math.round(now - lastClipEndedAt)))
-          lastClipEndedAt = 0
+  function ensureStreamTools(): Promise<VoiceStreamTools> {
+    if (streamTools && sentenceBuffer) return Promise.resolve(streamTools)
+    if (!streamToolsPromise) {
+      streamToolsPromise = loadVoiceStreamTools().then(mod => {
+        streamTools = mod
+        if (!sentenceBuffer) {
+          sentenceBuffer = new mod.SentenceBuffer({ minimumLength: 12, maximumLength: 56, firstThreshold: 4 })
         }
-      } else if (!speaking && turnMetrics && mid === turnMetrics.mid) {
-        lastClipEndedAt = now
+        return mod
+      }).catch(error => {
+        streamToolsPromise = null
+        throw error
+      })
+    }
+    return streamToolsPromise
+  }
+
+  function schedulePendingTurnFlush(turnSession: number) {
+    if (flushingSession === turnSession) return
+    flushingSession = turnSession
+    void ensureStreamTools().then(() => {
+      if (destroyed || turnSession !== session || !turn) return
+      while (pendingTurnOps.length > 0) {
+        const ops = pendingTurnOps
+        pendingTurnOps = []
+        for (const op of ops) {
+          if (destroyed || turnSession !== session || !turn) return
+          if (op.type === 'emotion') applyTurnEmotion(op.emotion, op.explicit)
+          else if (op.type === 'append') applyAppendText(op.text, op.language)
+          else applyFinishTurn()
+        }
       }
-      onSpeaking(speaking, mid)
-    },
-    onExpression,
-    onMouth,
-    onAudioLevel,
-  })
+    }).catch(e => {
+      if (turnSession === session) {
+        pendingTurnOps = []
+        if (!isAbortError(e)) onError('语音模块加载失败（不影响聊天）：' + voiceErrorMessage(e))
+      }
+    }).finally(() => {
+      if (flushingSession === turnSession) flushingSession = -1
+    })
+  }
+
+  function ensureEngine(): Promise<VoicePlaybackEngine> {
+    if (engine) return Promise.resolve(engine)
+    if (!enginePromise) {
+      enginePromise = loadVoicePlaybackEngine().then(({ createVoicePlaybackEngine }) => {
+        const created = createVoicePlaybackEngine({
+          getSession: () => session,
+          refreshAvailability,
+          canRequest: (voice, delivery, retain = false) => matchesDelivery(voice, delivery, retain),
+          hasPending: () => pending > 0,
+          onNeedIrodoriClip: () => {
+            if (!turn || turn.bufferedLanguage !== 'ja' || pending || !sentenceBuffer) return
+            const delivery = deliveryFor(turn)
+            if (delivery?.engineId !== IRODORI_ENGINE) return
+            turn.needsIrodoriClip = true
+            collectIrodori(turn, delivery, '')
+          },
+          isDestroyed: () => destroyed,
+          stopForReplay: () => stop({ preserveMessageAudio: true, silent: true }),
+          notifyActivity,
+          onStatus,
+          onError,
+          onSpeaking: (speaking, mid, speculativeHit) => {
+            const now = performance.now()
+            if (speaking && turnMetrics && mid === turnMetrics.mid) {
+              if (turnMetrics.firstPlayAt === null) {
+                turnMetrics.firstPlayAt = now
+                turnMetrics.turnToFirstPlayMs = Math.max(0, Math.round(now - turnMetrics.turnStartAt))
+                turnMetrics.firstSentenceToPlayMs = turnMetrics.firstSentenceAt !== null
+                  ? Math.max(0, Math.round(now - turnMetrics.firstSentenceAt))
+                  : null
+                turnMetrics.speculativeHit = speculativeHit ?? null
+                const metric = {
+                  turnToFirstPlayMs: turnMetrics.turnToFirstPlayMs,
+                  firstSentenceToPlayMs: turnMetrics.firstSentenceToPlayMs,
+                  speculativeHit: turnMetrics.speculativeHit,
+                }
+                void import('../utils/localDiagnostics.ts').then(({ recordVoiceFirstAudioMetric }) => recordVoiceFirstAudioMetric(metric)).catch(() => {})
+              } else if (lastClipEndedAt > 0) {
+                turnMetrics.interSentenceGapsMs.push(Math.max(0, Math.round(now - lastClipEndedAt)))
+                lastClipEndedAt = 0
+              }
+            } else if (!speaking && turnMetrics && mid === turnMetrics.mid) {
+              lastClipEndedAt = now
+            }
+            onSpeaking(speaking, mid)
+          },
+          onExpression,
+          onMouth,
+          onAudioLevel,
+        })
+        if (destroyed) {
+          created.destroy()
+          return created
+        }
+        if (pendingVolume !== null) created.setVolume(pendingVolume)
+        engine = created
+        return created
+      }).catch(error => {
+        enginePromise = null
+        throw error
+      })
+    }
+    return enginePromise
+  }
+
+  function ensureAudioContext() {
+    if (engine) engine.ensureAudioContext()
+    else void ensureEngine().then(created => { if (!destroyed) created.ensureAudioContext() }).catch(() => {})
+  }
+
   const unwatchDelivery = watch([runtimeResourceIdentity, enabled], checkActiveDelivery, { flush: 'sync' })
   // A workspace switch can keep the same gateway URL. Neither the replay text
   // nor its local recordings belong to the next workspace or principal.
@@ -154,7 +237,7 @@ export function useVoice(options: {
     stop()
   })
 
-  function isActive() { return Boolean(pending > 0 || engine.isBusy()) }
+  function isActive() { return Boolean(pending > 0 || pendingTurnOps.length > 0 || engine?.isBusy()) }
   function ownsTurn(mid: string) { return turn?.mid === mid }
   function notifyActivity() { onActivity(isActive()) }
 
@@ -194,7 +277,7 @@ export function useVoice(options: {
   function checkActiveDelivery() {
     // A known capability or runtime change must also cancel already queued
     // sentences, rather than letting the queue pick up the replacement backend.
-    const replayUnavailable = !engine.replayAvailable()
+    const replayUnavailable = Boolean(engine && !engine.replayAvailable())
     if ((turn?.delivery && !deliveryFor(turn)) || replayUnavailable) {
       stop({ preserveMessageAudio: true })
       if (replayUnavailable && enabled()) onError('原声线已更改或暂时不可用，已停止重播。')
@@ -209,9 +292,13 @@ export function useVoice(options: {
     const translate = !meta.directJapanese && availability.value.needsTranslation !== false
     stop({ preserveMessageAudio: true, silent: true, preservePreparation: !meta.deferPreparation && enabled() && preparation.matches(meta.voice, translate) })
     if (!meta.voice) return
-    if (enabled()) engine.ensureAudioContext(); session++
+    if (enabled()) {
+      ensureAudioContext()
+      if (!streamTools) void ensureStreamTools().catch(() => {})
+    }
+    session++
     controller = new AbortController()
-    sentenceBuffer.reset(); synthChain = Promise.resolve()
+    sentenceBuffer?.reset(); pendingTurnOps = []; synthChain = Promise.resolve()
     const initialEmotion = meta.emotion?.trim().toLowerCase() || ''
     pending = 0
     turn = {
@@ -250,6 +337,16 @@ export function useVoice(options: {
 
   function setTurnEmotion(emotion: string, explicit = false) {
     if (!turn) return
+    if (!streamTools || !sentenceBuffer || pendingTurnOps.length > 0) {
+      pendingTurnOps.push({ type: 'emotion', emotion, explicit })
+      schedulePendingTurnFlush(turn.session)
+      return
+    }
+    applyTurnEmotion(emotion, explicit)
+  }
+
+  function applyTurnEmotion(emotion: string, explicit = false) {
+    if (!turn) return
     const next = emotion.trim().toLowerCase()
     if (!next) return
     if (!explicit) {
@@ -272,7 +369,17 @@ export function useVoice(options: {
   }
 
   function appendText(text: string, language: 'zh' | 'ja') {
-    if (!text) return
+    if (!text || !turn) return
+    if (!streamTools || !sentenceBuffer || pendingTurnOps.length > 0) {
+      pendingTurnOps.push({ type: 'append', text, language })
+      schedulePendingTurnFlush(turn.session)
+      return
+    }
+    applyAppendText(text, language)
+  }
+
+  function applyAppendText(text: string, language: 'zh' | 'ja') {
+    if (!text || !sentenceBuffer) return
     const activeTurn = turn
     const delivery = activeTurn && deliveryFor(activeTurn)
     if (!activeTurn || !delivery) return
@@ -287,7 +394,7 @@ export function useVoice(options: {
     } else if (language === 'ja' && !delivery.needsTranslation) return
     // Merge short sentences only within their source language. A held Japanese
     // tail can be all kanji; kana detection cannot recover its original route.
-    if (activeTurn.bufferedLanguage && activeTurn.bufferedLanguage !== language) finishTurn()
+    if (activeTurn.bufferedLanguage && activeTurn.bufferedLanguage !== language) applyFinishTurn()
     activeTurn.bufferedLanguage = language
     if (delivery.engineId === IRODORI_ENGINE) return collectIrodori(activeTurn, delivery, text)
     sentenceBuffer.push(text)
@@ -295,6 +402,7 @@ export function useVoice(options: {
   }
 
   function collectIrodori(meta: VoiceTurn, delivery: VoiceDelivery, text: string, emotionChange = false) {
+    if (!sentenceBuffer) return
     const mode = emotionChange ? 'emotion' : meta.needsIrodoriClip ? 'prefetch' : 'collect'
     for (const line of sentenceBuffer.push(text, false, mode)) {
       meta.needsIrodoriClip = false
@@ -303,6 +411,17 @@ export function useVoice(options: {
   }
 
   function finishTurn() {
+    if (!turn) return
+    if (!streamTools || !sentenceBuffer || pendingTurnOps.length > 0) {
+      pendingTurnOps.push({ type: 'finish' })
+      schedulePendingTurnFlush(turn.session)
+      return
+    }
+    applyFinishTurn()
+  }
+
+  function applyFinishTurn() {
+    if (!sentenceBuffer) return
     const activeTurn = turn
     const delivery = activeTurn && deliveryFor(activeTurn)
     if (!activeTurn || !delivery) return
@@ -326,29 +445,34 @@ export function useVoice(options: {
     if (turnMetrics && turnMetrics.mid === meta.mid && turnMetrics.firstSentenceAt === null) {
       turnMetrics.firstSentenceAt = performance.now()
     }
-    pending++; if (!engine.isPlaying()) onStatus('语音合成中…'); notifyActivity()
+    pending++; if (!engine?.isPlaying()) onStatus('语音合成中…'); notifyActivity()
     const prepared = prepareResolvedSentence(resolved, directJapanese)
     synthChain = synthChain.then(async () => {
       if (signal.aborted || !deliveryFor(meta)) return null
-      return synthesize(prepared, meta, signal, delivery, sentence.startsWith('\n'))
-    }).then(item => {
-      if (!item) return
-      if (!deliveryFor(meta)) { item.stream?.cancel(); return }
-      engine.enqueueSynthesized(item, meta.mid, sess)
+      const [item, activeEngine] = await Promise.all([
+        synthesize(prepared, meta, signal, delivery, sentence.startsWith('\n')),
+        ensureEngine(),
+      ])
+      return { item, activeEngine }
+    }).then(result => {
+      if (!result) return
+      if (!deliveryFor(meta)) { result.item.stream?.cancel(); return }
+      result.activeEngine.enqueueSynthesized(result.item, meta.mid, sess)
     }).catch(e => { if (!isAbortError(e) && sess === session) onError('一句配音失败（不影响聊天）：' + voiceErrorMessage(e)) })
       .finally(() => {
         if (sess !== session) return; pending = Math.max(0, pending - 1)
-        if (pending === 0 && !engine.isPlayingOrQueued()) onStatus('')
+        if (pending === 0 && !engine?.isPlayingOrQueued()) onStatus('')
         notifyActivity()
       })
   }
 
   function resolveSentenceEmotion(sourceText: string, meta: VoiceTurn): { cleaned: string; emotion: string; lockedReference: string } | null {
-    const dialogue = extractSpokenDialogue(sourceText)
+    if (!streamTools) return null
+    const dialogue = streamTools.extractSpokenDialogue(sourceText)
     const cleaned = dialogue.text.replace(/[「」『』"""']/g, '').trim()
     if (!cleaned) return null
     const directionText = dialogue.directions.join(' ')
-    const directionEmotion = directionText ? inferEmotion(directionText, meta.character) : 'neutral'
+    const directionEmotion = directionText ? streamTools.inferEmotion(directionText, meta.character) : 'neutral'
     const hasExplicitDirection = directionEmotion !== 'neutral'
     let emotion: string
     if (hasExplicitDirection) {
@@ -358,7 +482,7 @@ export function useVoice(options: {
       emotion = meta.explicitEmotion
       _neutralStreak = 0
     } else {
-      const rawEmotion = inferEmotion(cleaned, meta.character)
+      const rawEmotion = streamTools.inferEmotion(cleaned, meta.character)
       if (rawEmotion === 'neutral') {
         if (meta.hintEmotion) {
           emotion = meta.hintEmotion
@@ -424,11 +548,16 @@ export function useVoice(options: {
     }
     if (!delivery.needsTranslation || request.language === 'ja') return request
     if (/[\u3040-\u30ff]/.test(request.text)) return { ...request, language: 'ja' }
+    const [{ buildChatTranslateRequest }, { voiceApi }, tools] = await Promise.all([
+      import('../utils/chatTranslateRequest.ts'),
+      import('../api/voiceApi.ts'),
+      ensureStreamTools(),
+    ])
     const translateRequest = await buildChatTranslateRequest(request.text, signal)
     signal.throwIfAborted()
     const translated = await voiceApi.translate(translateRequest, { signal })
     signal.throwIfAborted()
-    const cleaned = extractSpokenDialogue(translated.translation).text.replace(/[「」『』"""']/g, '').trim()
+    const cleaned = tools.extractSpokenDialogue(translated.translation).text.replace(/[「」『』"""']/g, '').trim()
     if (!cleaned) throw new Error('未能得到日语配音文本，已跳过中文直读')
     return { ...request, text: cleaned, language: 'ja' }
   }
@@ -461,22 +590,22 @@ export function useVoice(options: {
   }
 
   function stop(opts: { preserveMessageAudio?: boolean; silent?: boolean; preservePreparation?: boolean; cancelSpeculativeReason?: 'client-cancel' | 'regenerate' | 'session-switch' | 'tool-call' } = {}) {
-    const hadActive = Boolean(turn || pending > 0 || engine.isBusy())
+    const hadActive = Boolean(turn || pending > 0 || engine?.isBusy())
     session++; controller?.abort(); controller = null; turn = null
     if (!opts.preservePreparation) preparation.cancelPreparation()
     if (opts.cancelSpeculativeReason || (hadActive && !opts.preservePreparation)) {
       cancelSpeculative({ lane: 'voice', reason: opts.cancelSpeculativeReason ?? 'client-cancel' })
     }
-    sentenceBuffer.reset(); synthChain = Promise.resolve(); pending = 0
+    sentenceBuffer?.reset(); pendingTurnOps = []; synthChain = Promise.resolve(); pending = 0
     _lastEmotion = 'neutral'; _neutralStreak = 0
-    engine.stopPlayback(opts)
+    engine?.stopPlayback(opts)
     notifyActivity()
   }
 
   function destroy() {
-    destroyed = true; unwatchPcm(); unwatchDelivery(); unwatchOwner(); preparation.dispose()
+    destroyed = true; unwatchPcm(); unwatchEngine(); unwatchDelivery(); unwatchOwner(); preparation.dispose()
     stop({ preserveMessageAudio: false, silent: true, preservePreparation: true })
-    engine.destroy()
+    engine?.destroy()
   }
 
   return {
@@ -484,7 +613,7 @@ export function useVoice(options: {
     refreshAvailability,
     readyFor,
     prepare,
-    ensureAudioContext: engine.ensureAudioContext,
+    ensureAudioContext,
     isActive,
     ownsTurn,
     wantsJapanese,
@@ -496,11 +625,11 @@ export function useVoice(options: {
     finishTurn,
     stop,
     destroy,
-    playMessage: (mid: string) => engine.playMessage(mid, ownsTurn(mid)),
-    hasAudio: engine.hasAudio,
-    cachedAudio: engine.cachedAudio,
-    clearMessages: engine.clearMessages,
-    setVolume: engine.setVolume,
+    playMessage: (mid: string) => engine ? engine.playMessage(mid, ownsTurn(mid)) : false,
+    hasAudio: (mid: string) => engine ? engine.hasAudio(mid) : false,
+    cachedAudio: (mid: string) => engine ? engine.cachedAudio(mid) : [],
+    clearMessages: (mids: string[]) => { engine?.clearMessages(mids) },
+    setVolume: (value: number) => { pendingVolume = value; engine?.setVolume(value) },
     lastTurnMetrics: () => turnMetrics ? { ...turnMetrics, interSentenceGapsMs: [...turnMetrics.interSentenceGapsMs] } : null,
   }
 }

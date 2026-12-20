@@ -1,4 +1,3 @@
-import { storySummaryBatch } from '@/utils/chatStorySummaryBatch'
 import { computed, onBeforeUnmount, ref, watch, type Ref } from 'vue'
 import type { ChatMessage } from '@/composables/chat/chatStorageState'
 import type { useChatStorage } from '@/composables/chat/useChatStorage'
@@ -103,63 +102,26 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
   async function maybeAutoSummarize(charId: string, completedBranchId: string) {
     const isCurrent = () => activeChar.value === charId && branchId.value === completedBranchId
     if (autoSummarizeAbort || stopRecovery || chatProvider.value === 'muse' || !isCurrent()) return
-    const maxMessages = rpSettings.rpState.value.contextBudget.maxMessages
-    const currentList = storage.messages(charId)
-    // Start rolling summaries before local storage trims at 120 messages or exceeds the active budget.
-    const triggerAt = Math.max(24, Math.min(maxMessages, 36))
     const controller = new AbortController()
     autoSummarizeAbort = controller
     try {
-      const { getStorySummary, requestStorySummary, queueStorySummary } = await import('@/utils/chatStorySummary')
+      const { runAutoSummarize } = await import('./chatAutoSummaryActions')
       if (controller.signal.aborted || !isCurrent()) return
-      const entry = getStorySummary(charId, completedBranchId)
-      if (!entry.autoEnabled) return
-      if (!entry.needsReconcile && currentList.length < triggerAt) return
-      const msgs = storage.messages(charId)
-      const prevIdx = entry.summarizedThroughMid ? msgs.findIndex(m => m.mid === entry.summarizedThroughMid) : -1
-      const keepRecent = Math.min(16, Math.max(8, Math.floor(maxMessages * 0.35)))
-      const summarizeEnd = msgs.length - keepRecent
-      if (summarizeEnd <= 0) return
-      if (!entry.needsReconcile && summarizeEnd <= prevIdx + 9) return
-      const batch = storySummaryBatch(msgs, entry.summarizedThroughMid, summarizeEnd)
-      if (!batch.throughMid) return
-      const summary = await requestStorySummary({
-        ...memorySummaryContext.value,
+      await runAutoSummarize({
+        charId,
+        completedBranchId,
+        maxMessages: rpSettings.rpState.value.contextBudget.maxMessages,
         characterName: currentCharacter.value.name,
-        existingSummary: entry.text,
-        reconcileConflict: Boolean(entry.needsReconcile),
-        messages: batch.messages,
+        storage,
+        context: memorySummaryContext.value,
         signal: controller.signal,
+        isCurrent,
+        setLastError: message => { lastAutoSummaryError.value = message },
+        onRecoveryListener: release => {
+          stopRecovery = () => { stopRecovery = undefined; release() }
+        },
+        setError,
       })
-      if (controller.signal.aborted || !isCurrent()) return
-      const latest = getStorySummary(charId, completedBranchId)
-      if (!latest.autoEnabled || latest.text !== entry.text || latest.summarizedThroughMid !== entry.summarizedThroughMid) return
-      const write = queueStorySummary(charId, completedBranchId, {
-        text: summary,
-        summarizedThroughMid: batch.throughMid,
-        coverageVerified: true,
-        needsReconcile: undefined,
-      })
-      try {
-        await write.receipt.confirm()
-      } catch {
-        if (controller.signal.aborted || !isCurrent()) return
-        const rejected = '本机未保存本次自动摘要，下次对话后将重试。'
-        if (write.receipt.retired) lastAutoSummaryError.value = rejected
-        else {
-          lastAutoSummaryError.value = '前情提要保存尚未确认，请检查本机资料保存状态。'
-          stopRecovery = write.receipt.onSettled(() => {
-            stopRecovery = undefined
-            if (isCurrent()) lastAutoSummaryError.value = write.receipt.retired ? rejected : ''
-          })
-        }
-        return
-      }
-      if (controller.signal.aborted || !isCurrent()) return
-      const confirmed = getStorySummary(charId, completedBranchId)
-      if (!confirmed.autoEnabled || confirmed.text !== write.entry.text || confirmed.summarizedThroughMid !== batch.throughMid) return
-      lastAutoSummaryError.value = ''
-      setError('已自动滚动更新前情提要。', 'info', 2500)
     } catch (error) {
       if (!controller.signal.aborted && isCurrent()) {
         lastAutoSummaryError.value = error instanceof Error ? error.message : '自动摘要暂未成功，下次对话后将重试。'
@@ -191,53 +153,27 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
     const originBranch = branchId.value
     const characterName = currentCharacter.value.name
     const allMessages = currentMessages.value
-    const index = allMessages.findIndex(item => item.mid === message.mid)
-    const isLatestWindow = index < 0 || index >= allMessages.length - 2
-    const targetMessage = { mid: message.mid, role: message.role, content: message.content }
-    const recent = (index >= 0 ? allMessages.slice(Math.max(0, index - 4), index + 1) : [message])
-      .map(({ role, content }) => ({ role, content }))
-    const { extractStatusUpdate } = await import('@/utils/chatSceneState')
-    // Reconstruct the scene state as it existed at the selected historical message instead of leaking later changes.
-    let location = ''
-    let outfit = ''
-    let mood = ''
-    const scanEnd = index >= 0 ? index : allMessages.length - 1
-    for (let i = 0; i <= scanEnd; i++) {
-      const status = extractStatusUpdate(allMessages[i]?.content || '')
-      if (!status) continue
-      if (status.location) location = status.location
-      if (status.outfit) outfit = status.outfit
-      if (status.mood) mood = status.mood
-    }
-    const sceneState = {
-      location: location || (isLatestWindow ? currentSceneState.value.location : ''),
-      outfit: outfit || (isLatestWindow ? currentSceneState.value.outfit : ''),
-      mood: mood || (isLatestWindow ? currentSceneState.value.mood : ''),
+    const fallbackSceneState = {
+      location: currentSceneState.value.location,
+      outfit: currentSceneState.value.outfit,
+      mood: currentSceneState.value.mood,
       updatedAt: currentSceneState.value.updatedAt,
     }
-    const promptContext = {
-      provider: memorySummaryContext.value.provider,
-      model: memorySummaryContext.value.model,
-      hostConfig: memorySummaryContext.value.hostConfig,
-      api: memorySummaryContext.value.api,
-      chatgptClientId: memorySummaryContext.value.chatgptClientId,
-      strataProfile: memorySummaryContext.value.strataProfile,
-      userName: memorySummaryContext.value.userName,
-    }
+    const promptContext = { ...memorySummaryContext.value }
     const originIsVisible = () => activeChar.value === characterId && branchId.value === originBranch
     const controller = new AbortController()
     illustrateController = controller
     illustration.value = { branch: originBranch, mid: message.mid, status: '正在理解剧情并构思英文画面描述…' }
     try {
-      const { illustrateChatMessage } = await import('./chatStoryIllustration')
+      const { runIllustrateMessage } = await import('./chatAutoSummaryActions')
       controller.signal.throwIfAborted()
-      await illustrateChatMessage({
+      await runIllustrateMessage({
         characterId,
-        branchId: originBranch,
+        originBranch,
         characterName,
-        targetMessage,
-        recentMessages: recent,
-        sceneState,
+        message,
+        allMessages,
+        fallbackSceneState,
         promptContext,
         storage,
         signal: controller.signal,

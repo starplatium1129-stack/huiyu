@@ -455,7 +455,7 @@ function lifecycleChunks(root: string) {
     // PopperArrow and TooltipArrow share this primitive. Leaving it in
     // TooltipContent would fetch the entire hover-only payload on every popover.
     if (file.endsWith('/reka-ui/dist/component/Arrow.js') ||
-        (file.includes('/src/components/ui/StudioPopover.vue') && !file.includes('type=style')) ||
+        (file.includes('/src/components/ui/StudioPopoverContent.vue') && !file.includes('type=style')) ||
       /\/node_modules\/(?:@floating-ui\/|reka-ui\/dist\/(?:FocusScope|DismissableLayer|Presence)\/|reka-ui\/dist\/(?:Popover|Popper)\/(?:Popover|Popper)(?:Content|Portal|Arrow))/.test(file)) return 'control-geometry'
     let groups = plans.get(ctx)
     if (!groups) { groups = plan(ctx); plans.set(ctx, groups) }

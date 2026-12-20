@@ -1,12 +1,11 @@
 import type { IrodoriRuntimeStatus, TtsEngine } from '../types/api.ts'
 import { IRODORI_ENGINE, irodoriSynthesisIssue, isTtsEngine, readIrodoriRuntime } from '../application/voice/enginePolicy.ts'
 import { ref } from 'vue'
-import { voiceApi } from '../api/voiceApi.ts'
 import { ApiClientError } from '../api/client.ts'
 import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
-import { isSystemSpeechSupported } from './voiceSpeechSynthesis.ts'
-import { isAbortError } from '../utils/stream.ts'
+import { isSystemSpeechSupported } from './voice/systemSpeechSupport.ts'
+import { isAbortError } from '../utils/abortError.ts'
 
 export interface VoiceAvailability {
   online: boolean; available?: boolean
@@ -95,6 +94,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     let value: VoiceAvailability
     let evidence: typeof observation
     try {
+      const { voiceApi } = await import('../api/voiceApi.ts')
       value = readVoiceAvailability(await voiceApi.getStatus())
       evidence = 'verified'
     } catch (error) {
@@ -170,10 +170,11 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
       void refreshAvailability()
       return false
     }
-    preparing = voiceApi.prepare({
+    const signal = prepareController.signal
+    preparing = import('../api/voiceApi.ts').then(({ voiceApi }) => voiceApi.prepare({
       voice, translation: false, background,
       expectedEngineId: delivery.engineId, expectedVoiceRevision: delivery.voiceRevision,
-    }, { signal: prepareController.signal }).then(result => {
+    }, { signal })).then(result => {
       if (!current()) return false
       if (result.engineId !== delivery.engineId && (result.engineId !== undefined || delivery.engineId === IRODORI_ENGINE)) return engineChanged()
       const active = confirmedDelivery(voice)

@@ -6,7 +6,6 @@ import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import { workspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource'
 import { imageFormat, withImageMime } from '@/utils/imageMedia'
-import { imageForInspection } from '@/utils/companionVision'
 import { useCompanionClipboardImport } from '@/composables/useCompanionClipboardImport'
 import { relayChatTurn, screenRelayAuthority } from '@/utils/companionChatRelay'
 
@@ -108,7 +107,7 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
       const authority = workspaceMediaAuthority()
       const image = await persistImage(selected, repository, authority, ownerRevision, check)
       if (!current()) return
-      const imageUrl = action ? undefined : await imageForInspection(selected.blob, controller.signal)
+      const imageUrl = action ? undefined : await (await import('@/utils/companionVision')).imageForInspection(selected.blob, controller.signal)
       if (!current()) return
       await relayChatTurn(bridge, text, character, imageUrl, controller.signal, { image, imageAuthority: authority, ...(action ? { action } : {}) })
       if (!current()) return

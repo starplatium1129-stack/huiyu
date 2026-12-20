@@ -4,29 +4,34 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { onMounted, onUnmounted, ref, watch, type Ref, onDeactivated, shallowRef } from 'vue'
 import type { CompanionDesktopBridge } from '@/types/desktop'
-import {
-  importLocalImages, retryLocalImageImport, type ImportSourceFile, endLocalImageImport,
-  localImageImportStatus, watchLocalImageImports,
-} from '@/utils/desktopImport'
+import type { ImportSourceFile, localImageImportStatus as LocalImageImportStatusFn } from '@/utils/desktopImport'
 import { imageMediaSession } from '../platform/imageMediaSession'
 import { onDesktopRuntime } from '../platform/desktop/runtime'
-import {
-  captureScreenFrame,
-  imageForInspection,
-  getCharacterInspectionPrompt,
-} from '@/utils/companionVision'
+
+type LocalImageImportStatus = ReturnType<typeof LocalImageImportStatusFn>
+const EMPTY_IMPORT_STATUS: LocalImageImportStatus = { items: [], error: '', busy: false }
+const loadDesktopImport = () => import('@/utils/desktopImport')
 
 function useLocalImageImportRecovery(onSaved: () => void) {
-  const status = shallowRef(localImageImportStatus())
+  const status = shallowRef<LocalImageImportStatus>(EMPTY_IMPORT_STATUS)
   const input = ref<HTMLInputElement>()
   const workingId = ref('')
   const feedback = ref('')
   let alive = true
   let action: AbortController | undefined
   let selection: { id: string; invalid: boolean; stop(): void } | undefined
-  const refresh = () => { status.value = localImageImportStatus() }
+  let stopWatcher: (() => void) | undefined
+  let readStatus: (() => LocalImageImportStatus) | undefined
+  const refresh = () => { if (readStatus) status.value = readStatus() }
   const bindInput = (value: HTMLInputElement | undefined) => { input.value = value }
-  const stop = watchLocalImageImports(refresh)
+  onMounted(() => {
+    void loadDesktopImport().then(({ localImageImportStatus, watchLocalImageImports }) => {
+      if (!alive) return
+      readStatus = localImageImportStatus
+      status.value = localImageImportStatus()
+      stopWatcher = watchLocalImageImports(refresh)
+    }).catch(() => {})
+  })
   async function resolve(id: string, kind: 'save' | 'abort', file?: Blob) {
     if (workingId.value || status.value.busy) return
     workingId.value = id; feedback.value = ''
@@ -38,6 +43,9 @@ function useLocalImageImportRecovery(onSaved: () => void) {
         message: '仅在确认原导入已结束后移除待办。已入册作品和已有图片不会删除；尚未入册的原图将不再由此入口保留。结果无法确认时，待办会继续保留。',
         confirmLabel: '结束待办', signal: controller.signal })) return
       if (controller.signal.aborted) return
+      const { retryLocalImageImport, endLocalImageImport, localImageImportStatus } = await loadDesktopImport()
+      readStatus = localImageImportStatus
+      if (!alive || controller.signal.aborted) return
       const outcome = await (kind === 'save' ? retryLocalImageImport(id, file) : endLocalImageImport(id))
       if (!alive || controller.signal.aborted) return
       if (outcome === 'saved') { feedback.value = '原图片已确认存入作品册，没有重复创建作品。'; onSaved() }
@@ -72,7 +80,7 @@ function useLocalImageImportRecovery(onSaved: () => void) {
     if (selection) { selection.invalid = true; selection.stop() }
   }
   onDeactivated(cancelInteraction)
-  onUnmounted(() => { alive = false; cancelInteraction(); stop() })
+  onUnmounted(() => { alive = false; cancelInteraction(); stopWatcher?.() })
   return { status, bindInput, workingId, feedback, refresh, retry, end, selectOriginal, selectedOriginal, cancelInteraction }
 }
 export type LocalImageImportRecovery = ReturnType<typeof useLocalImageImportRecovery>
@@ -197,6 +205,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
       try {
         const extension = blob.type === 'image/jpeg' ? 'jpg' : blob.type === 'image/webp' ? 'webp' : 'png'
         let imported = 0
+        const { importLocalImages, retryLocalImageImport } = await loadDesktopImport()
         if (card.importId) {
           const outcome = await retryLocalImageImport(card.importId, blob)
           if (outcome !== 'saved') {
@@ -236,6 +245,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
     importBusy = true
     const feedback = importFeedbackAccess()
     try {
+      const { importLocalImages } = await loadDesktopImport()
       const { imported, skipped, pending } = await importLocalImages(files)
       if (!feedback.current()) return
       if (imported > 0) {
@@ -303,6 +313,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
     const controller = new AbortController(); captureController = controller
     const unregister = registerMaintenanceParticipant(cancelScreen)
     try {
+      const { captureScreenFrame, getCharacterInspectionPrompt } = await import('@/utils/companionVision')
       const dataUrl = await captureScreenFrame(target.origin, controller.signal)
       if (!dataUrl || !active() || controller.signal.aborted || maintenanceFrozen()) return
       if (deps.busy.value || !deps.chatReady.value) {
@@ -332,6 +343,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
       && clipboardCard.value === card && revision === characterRevision
     clearTimeout(clipboardCardTimer); card.saving = true; card.error = ''
     try {
+      const { imageForInspection } = await import('@/utils/companionVision')
       const dataUrl = await imageForInspection(blob, controller.signal)
       if (!current() || deps.busy.value || !deps.chatReady.value) return
       await deps.handleSend('（这是我复制的图片）请结合画面回答。', dataUrl)

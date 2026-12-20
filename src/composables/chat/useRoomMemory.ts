@@ -1,6 +1,4 @@
 import { runtimeResourceIdentity } from '../../platform/runtimeUrl.ts'
-import { loadChatCharacterProfiles } from '../../utils/chatCardApi'
-import { catalogApi } from '@/api/catalogApi'
 import { isLocalStudioHost } from '../../platform/desktop/hostApi'
 import { computed, ref, watch, type Ref } from 'vue'
 import { chatProfile } from '@/storage/chatProfile'
@@ -118,11 +116,13 @@ function loadCharacterSettingCard(id: string): Promise<CharacterSettingRecord | 
   if (existing) return existing
   const current = (async () => {
     if (isLocalStudioHost()) {
+      const { catalogApi } = await import('@/api/catalogApi')
       const result = await catalogApi.record('character', id).catch(() => null)
       const data = result?.record.data
       const profile = data && !Array.isArray(data) ? parseRecord(data.profile) : null
       if (profile?.id === id) return profile
     }
+    const { loadChatCharacterProfiles } = await import('../../utils/chatCardApi')
     return parseRecord((await loadChatCharacterProfiles()).find(profile => profile.id === id))
   })().then(card => {
     if (cardsOwner === owner && pending.get(id) === current) cards.set(id, card)

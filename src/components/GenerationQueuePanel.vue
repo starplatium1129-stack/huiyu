@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import '@/assets/css/director/generation-fx.css'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import BorderBeam from '@/components/visual/BorderBeam.vue'

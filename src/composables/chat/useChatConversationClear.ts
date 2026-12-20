@@ -3,8 +3,6 @@ import { chatProfile } from '@/storage/chatProfile'
 import { chatResetRevision } from '@/storage/chatMaintenance'
 import { withChatTurn } from './chatWindowHelpers'
 import { confirmAction } from '@/composables/useConfirm'
-import { clearStorySummary } from '@/utils/chatStorySummary'
-import { clearStoredChatSceneState } from '@/utils/chatSceneState'
 import { CHAT_RESET_KEY } from '@/utils/storageKeys'
 import type { useChatStorage } from './useChatStorage'
 
@@ -75,6 +73,10 @@ export function useChatConversationClear(options: {
           storage.setDraft(character, '')
           options.clearAudio(mids)
           try {
+            const [{ clearStorySummary }, { clearStoredChatSceneState }] = await Promise.all([
+              import('@/utils/chatStorySummary'),
+              import('@/utils/chatSceneState'),
+            ])
             clearStorySummary(character, branch)
             clearStoredChatSceneState(character, branch)
             options.onBranchCleared?.(character, branch)

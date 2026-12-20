@@ -1,3 +1,6 @@
+import { isSystemSpeechSupported } from './voice/systemSpeechSupport.ts'
+export { isSystemSpeechSupported }
+
 export interface AudioWithSource extends HTMLAudioElement {
   __sourceNode?: MediaElementAudioSourceNode | null
 }
@@ -74,13 +77,6 @@ type SystemSpeechRequest = {
   onMouth?: (value: number) => void
   onAudioLevel?: (level: number, peak: number) => void
 } & ({ voice: string } | { rate: number; pitch: number })
-
-export function isSystemSpeechSupported(): boolean {
-  try {
-    return typeof window !== 'undefined' && typeof window.SpeechSynthesisUtterance === 'function'
-      && typeof window.speechSynthesis?.speak === 'function' && typeof window.speechSynthesis.cancel === 'function'
-  } catch { return false }
-}
 
 type SystemSpeechPlayback = { cancel: () => void; result: Promise<AudioEndReason> }
 // Browsers expose a single speech queue, shared by chat, replay and previews.

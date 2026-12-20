@@ -1,0 +1,76 @@
+@reference "../tailwind.css";
+
+/* ── 集中線：中心挖空的克制漫画庆祝态，成片瞬间一闪即收（峰值 opacity <= 0.22）── */
+.fx-focus-lines {
+  @apply tw:absolute;
+  inset: 0;
+  z-index: var(--z-raised);
+  @apply tw:pointer-events-none;
+  opacity: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 50%,
+    transparent 0deg 3.2deg,
+    color-mix(in srgb, var(--character-accent, var(--accent)) 68%, var(--text-primary)) 3.2deg 3.9deg,
+    transparent 3.9deg 7.4deg,
+    color-mix(in srgb, var(--character-accent, var(--accent)) 42%, var(--accent-violet)) 7.4deg 8.2deg);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0% 34%, #000 58%, transparent 86%);
+          mask: radial-gradient(circle at 50% 50%, transparent 0% 34%, #000 58%, transparent 86%);
+}
+.fx-focus-lines.is-bursting { animation: fx-focus-burst var(--motion-route-cut) var(--ease-out) both; }
+@keyframes fx-focus-burst {
+  0%   { opacity: 0;    transform: scale(0.84); }
+  24%  { opacity: 0.22; transform: scale(1.02); }
+  62%  { opacity: 0.14; transform: scale(1.08); }
+  100% { opacity: 0;    transform: scale(1.16); }
+}
+
+/* ── 速度線：斜向细线横向流动，用于"进行中"的持续状态 ──
+   伪元素做到 200% 宽再 translateX(-50%)，这样流动走的是合成器，
+   而不是动画 background-position（那会逐帧重绘）。 */
+.fx-speed-lines {
+  @apply tw:absolute;
+  inset: 0;
+  @apply tw:overflow-hidden tw:pointer-events-none;
+}
+.fx-speed-lines::before {
+  content: "";
+  @apply tw:absolute tw:top-0 tw:bottom-0 tw:left-0 tw:w-[200%];
+  background-image: repeating-linear-gradient(105deg,
+    transparent 0 6px,
+    var(--accent-soft) 6px 7px);
+  animation: fx-speed-scroll 1.1s linear infinite;
+}
+@keyframes fx-speed-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── 拟声詞：漫画式音效字，配合集中线使用 ──
+   paint-order 让描边画在填充之下，避免描边吃掉字形内侧。 */
+.fx-onome {
+  @apply tw:font-display tw:font-bold tw:italic;
+  letter-spacing: .04em;
+  @apply tw:text-accent;
+  -webkit-text-stroke: 3px var(--bg-deep);
+  paint-order: stroke fill;
+  transform: skewX(-8deg);
+  @apply tw:pointer-events-none;
+  opacity: 0;
+}
+.fx-onome.is-popping { animation: fx-onome-pop var(--motion-route-cut) var(--spring-bounce) both; }
+@keyframes fx-onome-pop {
+  0%   { opacity: 0;   transform: skewX(-8deg) scale(.5) rotate(-7deg); }
+  30%  { opacity: 1;   transform: skewX(-8deg) scale(1.18) rotate(3deg); }
+  62%  { opacity: 1;   transform: skewX(-8deg) scale(1) rotate(-1deg); }
+  to   { opacity: 0;   transform: skewX(-8deg) scale(1.06) translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .fx-focus-lines,
+  :root:not([data-motion='full']) .fx-focus-lines.is-bursting { animation: none; opacity: 0; }
+  :root:not([data-motion='full']) .fx-onome.is-popping { animation: none; opacity: 1; }
+  :root:not([data-motion='full']) .fx-speed-lines::before { animation: none; }
+}
+:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) .fx-focus-lines,
+:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) .fx-focus-lines.is-bursting { animation: none; opacity: 0; }
+:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) .fx-onome.is-popping { animation: none; opacity: 1; }
+:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) .fx-speed-lines::before { animation: none; }
