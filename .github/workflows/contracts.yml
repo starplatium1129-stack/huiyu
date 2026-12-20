@@ -49,3 +49,33 @@ jobs:
           node scripts/maintenance/detect-orphan-scripts.ts --check
       - name: Production build & bundle budget
         run: npm run build
+
+  rust-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1
+      - name: Cache Cargo registry and workspace target
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          workspaces: runtime-rs -> target
+      - name: Check runtime-rs workspace compilation
+        # Static compile gate only (no cargo test). desktop-tauri/src-tauri and
+        # native-live2d require Windows APIs and the proprietary Live2D Cubism
+        # Native SDK, so they are validated below via locked metadata and machete.
+        run: cargo check --locked --workspace --manifest-path runtime-rs/Cargo.toml
+      - name: Verify desktop-tauri Cargo lockfiles match manifests
+        run: |
+          cargo metadata --locked --no-deps --format-version 1 --manifest-path desktop-tauri/src-tauri/Cargo.toml > /dev/null
+          cargo metadata --locked --no-deps --format-version 1 --manifest-path desktop-tauri/native-live2d/Cargo.toml > /dev/null
+      - name: Check unused Rust dependencies
+        run: |
+          if ! command -v cargo-machete >/dev/null 2>&1; then
+            cargo install cargo-machete --version 0.10.1 --locked
+          fi
+          cargo machete --skip runtime-rs/native-licenses --skip-target-dir runtime-rs desktop-tauri/src-tauri desktop-tauri/native-live2d

@@ -51,7 +51,7 @@ dependencies = [
  "wgpu",
  "wgpu-types",
  "windows-core 0.62.2",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
  "zip",
 ]
 
@@ -2523,7 +2523,6 @@ version = "0.1.0"
 dependencies = [
  "bytemuck",
  "cc",
- "image",
  "serde",
  "serde_json",
  "wgpu",

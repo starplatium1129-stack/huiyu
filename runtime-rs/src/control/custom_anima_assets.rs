@@ -5,6 +5,7 @@
 //! model pass the native adapter validator.
 
 use crate::error::{ApiError, Result};
+use huiyu_runtime_distribution::weight_header::{self, HeaderProbe, ProbeError, WeightKind};
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -238,23 +239,34 @@ impl Registry {
         if let Some(source) = source {
             let staged = self.stage_copy(kind, &id, &source)?;
             let result = staged.result.clone();
-            copied = Some((staged, result));
+            let probe = staged.probe.clone();
+            copied = Some((staged, result, probe));
         } else if previous.is_none() {
             return Err(ApiError::invalid("新资产缺少 sourcePath"));
         }
 
-        let (staged, result) = copied
+        let (staged, result, probe) = copied
             .as_ref()
-            .map(|(staged, result)| (Some(staged), Some(result)))
-            .unwrap_or((None, None));
-        if let Some(result) = result {
+            .map(|(staged, result, probe)| (Some(staged), Some(result), Some(probe)))
+            .unwrap_or((None, None, None));
+        if let (Some(result), Some(probe)) = (result, probe) {
             object.insert("sourcePath".into(), Value::String(result.source.display().to_string()));
             object.insert("path".into(), Value::String(target.display().to_string()));
             object.insert("managedPath".into(), Value::String(target.display().to_string()));
             object.insert("sha256".into(), Value::String(result.sha256.clone()));
             object.insert("bytes".into(), Value::Number(result.bytes.into()));
+            object.insert("weightHeader".into(), weight_header_json(probe));
+            if kind == AssetKind::Model
+                && matches!(probe.kind, WeightKind::Anima2B | WeightKind::Anima29B)
+                && object
+                    .get("architecture")
+                    .and_then(Value::as_str)
+                    .is_none_or(|value| value.trim().is_empty())
+            {
+                object.insert("architecture".into(), Value::String(probe.kind.as_str().into()));
+            }
         } else if let Some(previous) = &previous {
-            for key in ["sourcePath", "path", "managedPath", "sha256", "bytes"] {
+            for key in ["sourcePath", "path", "managedPath", "sha256", "bytes", "weightHeader"] {
                 if let Some(value) = previous.get(key) {
                     object.insert(key.into(), value.clone());
                 }
@@ -270,10 +282,16 @@ impl Registry {
             .filter(|path| fs::symlink_metadata(path).is_ok())
             .map(|path| self.backup_path(path));
         if let (Some(old), Some(backup)) = (&old_path, &backup) {
-            self.rename_checked(old, backup)?;
+            if let Err(error) = self.rename_checked(old, backup) {
+                if let Some(staged) = staged {
+                    let _ = remove_path(&staged.stage);
+                }
+                return Err(error);
+            }
         }
         if let Some(staged) = staged {
             if let Err(error) = self.commit_stage(staged, &target) {
+                let _ = remove_path(&staged.stage);
                 if let (Some(old), Some(backup)) = (&old_path, &backup) {
                     let _ = fs::rename(backup, old);
                 }
@@ -357,12 +375,26 @@ impl Registry {
 
     fn stage_copy(&self, kind: AssetKind, id: &str, source: &Path) -> Result<Staged> {
         validate_source(source)?;
+        probe_weight_asset(kind, source, None)?;
         let root = self.destination_root(kind);
         ensure_destination_root(&root)?;
         let suffix = uuid::Uuid::new_v4().simple().to_string();
         let stage = root.join(format!(".huiyu-custom-{id}-{suffix}.partial"));
-        let result = copy_asset(source, &stage)?;
-        Ok(Staged { stage, result })
+        let result = match copy_asset(source, &stage) {
+            Ok(result) => result,
+            Err(error) => {
+                let _ = remove_path(&stage);
+                return Err(error);
+            }
+        };
+        let probe = match probe_weight_asset(kind, &stage, Some(source)) {
+            Ok(probe) => probe,
+            Err(error) => {
+                let _ = remove_path(&stage);
+                return Err(error);
+            }
+        };
+        Ok(Staged { stage, result, probe })
     }
 
     fn commit_stage(&self, staged: &Staged, target: &Path) -> Result<()> {
@@ -407,6 +439,7 @@ enum Mutation {
 struct Staged {
     stage: PathBuf,
     result: CopyResult,
+    probe: HeaderProbe,
 }
 #[derive(Clone)]
 struct CopyResult {
@@ -471,6 +504,105 @@ fn validate_source(path: &Path) -> Result<()> {
         return Err(ApiError::invalid("资产源必须是普通文件或目录"));
     }
     Ok(())
+}
+fn probe_weight_asset(kind: AssetKind, path: &Path, name_source: Option<&Path>) -> Result<HeaderProbe> {
+    reject_reparse_chain(path)?;
+    let metadata = fs::symlink_metadata(path)?;
+    if metadata.is_file() {
+        let file_name = name_source
+            .unwrap_or(path)
+            .file_name()
+            .and_then(|value| value.to_str());
+        let mut file = File::open(path)?;
+        let probe = weight_header::probe_file(&mut file, file_name).map_err(probe_error_to_api)?;
+        validate_probe_kind(kind, probe.kind)?;
+        return Ok(probe);
+    }
+    if !metadata.is_dir() {
+        return Err(ApiError::invalid("资产源必须是普通文件或目录"));
+    }
+    if kind == AssetKind::Lora {
+        return Err(ApiError::invalid("自定义 LoRA 资产必须是单个 .safetensors 或 .gguf 文件"));
+    }
+    let mut files = Vec::new();
+    collect_files(path, path, &mut files)?;
+    files.sort_by(|left, right| left.0.cmp(&right.0));
+    let mut primary: Option<HeaderProbe> = None;
+    let mut found_weight = false;
+    let mut all_lora = true;
+    for (_, file_path) in files {
+        if !is_weight_file(&file_path) {
+            continue;
+        }
+        found_weight = true;
+        let file_name = file_path.file_name().and_then(|value| value.to_str());
+        let mut file = File::open(&file_path)?;
+        let probe = weight_header::probe_file(&mut file, file_name).map_err(probe_error_to_api)?;
+        if probe.kind != WeightKind::Lora {
+            all_lora = false;
+        }
+        let replace = primary.as_ref().is_none_or(|current| {
+            probe_rank(probe.kind) > probe_rank(current.kind)
+                || (probe_rank(probe.kind) == probe_rank(current.kind)
+                    && probe.file_bytes > current.file_bytes)
+        });
+        if replace {
+            primary = Some(probe);
+        }
+    }
+    if !found_weight {
+        return Err(ApiError::new(
+            400,
+            "INVALID_WEIGHT_HEADER",
+            "模型目录中未找到 .safetensors 或 .gguf 权重文件",
+        ));
+    }
+    if all_lora {
+        validate_probe_kind(kind, WeightKind::Lora)?;
+    }
+    Ok(primary.expect("at least one weight file was probed"))
+}
+fn is_weight_file(path: &Path) -> bool {
+    path.extension()
+        .and_then(|value| value.to_str())
+        .is_some_and(|ext| matches!(ext.to_ascii_lowercase().as_str(), "safetensors" | "gguf"))
+}
+fn probe_rank(kind: WeightKind) -> u8 {
+    match kind {
+        WeightKind::Anima29B | WeightKind::Anima2B => 2,
+        WeightKind::Unknown => 1,
+        WeightKind::Lora => 0,
+    }
+}
+fn validate_probe_kind(kind: AssetKind, detected: WeightKind) -> Result<()> {
+    match (kind, detected) {
+        (AssetKind::Lora, WeightKind::Anima2B | WeightKind::Anima29B) => Err(ApiError::new(
+            400,
+            "INVALID_WEIGHT_KIND",
+            "检测到 Anima 底模权重，请注册到自定义模型而非 LoRA",
+        )),
+        (AssetKind::Model, WeightKind::Lora) => Err(ApiError::new(
+            400,
+            "INVALID_WEIGHT_KIND",
+            "检测到 LoRA 权重，请注册到自定义 LoRA 而非模型",
+        )),
+        _ => Ok(()),
+    }
+}
+fn probe_error_to_api(error: ProbeError) -> ApiError {
+    ApiError::new(400, "INVALID_WEIGHT_HEADER", format!("权重文件头校验失败: {error}"))
+}
+fn weight_header_json(probe: &HeaderProbe) -> Value {
+    let mut header = json!({
+        "format": probe.format.as_str(),
+        "kind": probe.kind.as_str(),
+        "tensorCount": probe.tensor_count,
+        "headerBytes": probe.header_bytes,
+    });
+    if let Some(version) = probe.gguf_version {
+        header["ggufVersion"] = json!(version);
+    }
+    header
 }
 fn reject_reparse_chain(path: &Path) -> Result<()> {
     for ancestor in path.ancestors() {
@@ -628,7 +760,12 @@ fn entries_for_status(value: Option<&Value>, kind: AssetKind, root: &Path) -> Ve
             object.insert("available".into(), Value::Bool(available));
             object.insert("readiness".into(), Value::String(if available { "files-ready" } else { "unavailable" }.into()));
             object.insert("validation".into(), Value::String("custom-registry".into()));
-            object.insert("formatValidation".into(), Value::String("on-load".into()));
+            let format_validation = if object.get("weightHeader").is_some() {
+                "header-probed"
+            } else {
+                "on-load"
+            };
+            object.insert("formatValidation".into(), Value::String(format_validation.into()));
             if kind == AssetKind::Model {
                 if !object.contains_key("label") {
                     let value = object.get("id").cloned().unwrap_or(Value::Null);

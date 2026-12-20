@@ -10,7 +10,6 @@ use std::{
     fmt,
     fs::File,
     io::{self, Read, Seek, SeekFrom},
-    path::{Component, Path, PathBuf},
 };
 
 /// Maximum format header accepted by this probe. The body is never read.
@@ -21,9 +20,6 @@ pub const MAX_HEADER_BYTES: u64 = 16 * 1024 * 1024;
 /// this bound. This is a probe safety boundary, not an asset allow-list: the
 /// signed model manifest remains authoritative for loading.
 pub const MAX_FILE_BYTES: u64 = 64 * 1024 * 1024 * 1024;
-// Compatibility aliases for callers that prefer the conventional SIZE names.
-pub const MAX_HEADER_SIZE: u64 = MAX_HEADER_BYTES;
-pub const MAX_WEIGHT_BYTES: u64 = MAX_FILE_BYTES;
 
 const MAX_PREFIX_BYTES: usize = MAX_HEADER_BYTES as usize + 64;
 const MAX_TENSOR_COUNT: u64 = 1_000_000;
@@ -76,12 +72,32 @@ pub enum WeightFormat {
     Gguf,
 }
 
+impl WeightFormat {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Safetensors => "safetensors",
+            Self::Gguf => "gguf",
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WeightKind {
     Anima2B,
     Anima29B,
     Lora,
     Unknown,
+}
+
+impl WeightKind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Anima2B => "anima-2b",
+            Self::Anima29B => "anima-2.9b",
+            Self::Lora => "lora",
+            Self::Unknown => "unknown",
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -93,14 +109,6 @@ pub struct HeaderProbe {
     pub tensor_count: u64,
     pub metadata_count: u64,
     pub gguf_version: Option<u32>,
-}
-
-pub fn validate_sha256(value: &str) -> bool {
-    value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
-}
-
-pub fn is_valid_sha256(value: &str) -> bool {
-    validate_sha256(value)
 }
 
 /// Check a basename without touching the filesystem. Path separators, control
@@ -138,103 +146,6 @@ pub fn validate_filename(name: &str) -> bool {
         return false;
     }
     true
-}
-
-pub fn filename_is_safe(name: &str) -> bool {
-    validate_filename(name)
-}
-
-/// Lexically join a model-root and a relative filename. This is intentionally
-/// pure: callers still need their normal no-reparse/open lease before reading.
-pub fn safe_model_path(root: &Path, relative: &Path) -> Option<PathBuf> {
-    if !root.is_absolute() || relative.is_absolute() {
-        return None;
-    }
-    let mut result = root.to_owned();
-    let mut saw_name = false;
-    for component in relative.components() {
-        match component {
-            Component::Normal(value) => {
-                if value.to_str()?.bytes().any(|byte| byte == 0) {
-                    return None;
-                }
-                result.push(value);
-                saw_name = true;
-            }
-            Component::CurDir | Component::ParentDir | Component::RootDir | Component::Prefix(_) => {
-                return None;
-            }
-        }
-    }
-    if !saw_name {
-        return None;
-    }
-    let file_name = result.file_name()?.to_str()?;
-    validate_filename(file_name).then_some(result)
-}
-
-pub fn validate_model_path(root: &Path, relative: &Path) -> bool {
-    safe_model_path(root, relative).is_some()
-}
-
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct LeaseSnapshot {
-    pub path: PathBuf,
-    pub file_name: String,
-    pub bytes: u64,
-    pub sha256: String,
-    pub modified_ns: i128,
-    pub file_id: u128,
-}
-
-pub type LeaseState = LeaseSnapshot;
-pub type FileLeaseIdentity = LeaseSnapshot;
-
-impl LeaseSnapshot {
-    pub fn well_formed(&self) -> bool {
-        self.path
-            .file_name()
-            .and_then(|name| name.to_str())
-            .is_some_and(|name| name == self.file_name)
-            && validate_filename(&self.file_name)
-            && validate_sha256(&self.sha256)
-            && self.bytes > 0
-            && self.bytes <= MAX_FILE_BYTES
-    }
-}
-
-pub fn lease_unchanged(before: &LeaseSnapshot, after: &LeaseSnapshot) -> bool {
-    before.well_formed()
-        && after.well_formed()
-        && before.path == after.path
-        && before.file_name == after.file_name
-        && before.bytes == after.bytes
-        && before.sha256.eq_ignore_ascii_case(&after.sha256)
-        && before.modified_ns == after.modified_ns
-        && before.file_id == after.file_id
-}
-
-pub fn lease_changed(before: &LeaseSnapshot, after: &LeaseSnapshot) -> bool {
-    !lease_unchanged(before, after)
-}
-
-pub fn lease_is_unchanged(before: &LeaseSnapshot, after: &LeaseSnapshot) -> bool {
-    lease_unchanged(before, after)
-}
-
-pub fn identity_matches(
-    snapshot: &LeaseSnapshot,
-    path: &Path,
-    file_name: &str,
-    bytes: u64,
-    sha256: &str,
-) -> bool {
-    snapshot.well_formed()
-        && path == snapshot.path
-        && file_name == snapshot.file_name
-        && bytes == snapshot.bytes
-        && validate_sha256(sha256)
-        && sha256.eq_ignore_ascii_case(&snapshot.sha256)
 }
 
 #[derive(Default)]
@@ -323,18 +234,52 @@ pub fn probe_file(
     file: &mut File,
     file_name: Option<&str>,
 ) -> Result<HeaderProbe, ProbeError> {
+    if let Some(name) = file_name {
+        if !validate_filename(name) {
+            return Err(ProbeError::UnsafeFilename);
+        }
+    }
     let file_bytes = file
         .metadata()
         .map_err(|error| ProbeError::Io(error.kind()))?
         .len();
     check_file_size(file_bytes)?;
-    let prefix_len = usize::try_from(file_bytes.min(MAX_PREFIX_BYTES as u64))
-        .map_err(|_| ProbeError::PrefixTooLarge)?;
-    let mut prefix = vec![0; prefix_len];
     file.seek(SeekFrom::Start(0))
         .map_err(|error| ProbeError::Io(error.kind()))?;
-    file.read_exact(&mut prefix)
+    let mut head = [0_u8; 8];
+    let head_len = usize::try_from(file_bytes.min(8)).map_err(|_| ProbeError::Truncated)?;
+    file.read_exact(&mut head[..head_len])
         .map_err(|error| ProbeError::Io(error.kind()))?;
+    let prefix_len = if head[..head_len].starts_with(b"GGUF") {
+        usize::try_from(file_bytes.min(MAX_PREFIX_BYTES as u64))
+            .map_err(|_| ProbeError::PrefixTooLarge)?
+    } else if head_len < 8 {
+        head_len
+    } else {
+        let header_bytes = u64::from_le_bytes(head);
+        if header_bytes == 0 {
+            let _ = file.seek(SeekFrom::Start(0));
+            return Err(ProbeError::InvalidLayout);
+        }
+        if header_bytes > MAX_HEADER_BYTES {
+            let _ = file.seek(SeekFrom::Start(0));
+            return Err(ProbeError::HeaderTooLarge);
+        }
+        let end = 8_u64
+            .checked_add(header_bytes)
+            .ok_or(ProbeError::HeaderTooLarge)?;
+        if end > file_bytes {
+            let _ = file.seek(SeekFrom::Start(0));
+            return Err(ProbeError::Truncated);
+        }
+        usize::try_from(end).map_err(|_| ProbeError::HeaderTooLarge)?
+    };
+    let mut prefix = vec![0; prefix_len];
+    prefix[..head_len].copy_from_slice(&head[..head_len]);
+    if prefix_len > head_len {
+        file.read_exact(&mut prefix[head_len..])
+            .map_err(|error| ProbeError::Io(error.kind()))?;
+    }
     file.seek(SeekFrom::Start(0))
         .map_err(|error| ProbeError::Io(error.kind()))?;
     probe_header(&prefix, file_bytes, file_name)
@@ -764,58 +709,6 @@ mod tests {
             }, bytes.len() as u64, Some("anima.gguf")),
             Err(ProbeError::UnsupportedGgufVersion)
         );
-    }
-
-    #[test]
-    fn pure_identity_and_lease_guards_detect_all_changes() {
-        let make = |sha: &str, path: &str| LeaseSnapshot {
-            path: PathBuf::from(path),
-            file_name: Path::new(path).file_name().unwrap().to_str().unwrap().into(),
-            bytes: 42,
-            sha256: sha.into(),
-            modified_ns: 7,
-            file_id: 9,
-        };
-        let a = make(&"a".repeat(64), "/models/anima.safetensors");
-        assert!(a.well_formed());
-        assert!(lease_unchanged(&a, &a));
-        assert!(identity_matches(
-            &a,
-            Path::new("/models/anima.safetensors"),
-            "anima.safetensors",
-            42,
-            &"A".repeat(64),
-        ));
-        let mut changed = a.clone();
-        changed.file_name = "other.safetensors".into();
-        assert!(lease_changed(&a, &changed));
-        changed = a.clone();
-        changed.sha256 = "b".repeat(64);
-        assert!(lease_changed(&a, &changed));
-        changed = a.clone();
-        changed.file_id = 10;
-        assert!(lease_changed(&a, &changed));
-    }
-
-    #[test]
-    fn path_and_filename_checks_are_lexical_only() {
-        let root = if cfg!(windows) {
-            Path::new(r"C:\models")
-        } else {
-            Path::new("/models")
-        };
-        assert_eq!(
-            safe_model_path(root, Path::new("anima.safetensors")),
-            Some(root.join("anima.safetensors"))
-        );
-        assert!(safe_model_path(root, Path::new("../anima.safetensors")).is_none());
-        assert!(safe_model_path(root, Path::new("sub/../anima.safetensors")).is_none());
-        assert!(!validate_filename("CON.safetensors"));
-        assert!(!validate_filename("anima.safetensors/other"));
-        assert!(!validate_filename("\x7fanima.safetensors"));
-        assert!(validate_filename("anima.safetensors"));
-        assert!(validate_sha256(&"a".repeat(64)));
-        assert!(!validate_sha256(&"z".repeat(64)));
     }
 
     #[test]

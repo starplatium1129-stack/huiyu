@@ -299,7 +299,7 @@ pub fn recover_exited_owner(config_root: &std::path::Path) -> Result<bool, Strin
         }
     };
     if !exited { return Ok(false); }
-    let disposition = FILE_DISPOSITION_INFO { DeleteFile: 1 };
+    let disposition = FILE_DISPOSITION_INFO { DeleteFile: true };
     if unsafe { SetFileInformationByHandle(file.as_raw_handle() as _, FileDispositionInfo,
         &disposition as *const _ as _, std::mem::size_of_val(&disposition) as u32) } == 0 {
         return Err(failure(std::io::Error::last_os_error()));
@@ -327,7 +327,7 @@ pub fn release_exited_owner(snapshot: Option<OwnerSnapshot>, child: &mut std::pr
         if std::io::Read::by_ref(&mut file).take(snapshot.bytes.len() as u64 + 1).read_to_end(&mut bytes).is_ok()
             && bytes == snapshot.bytes
         {
-            let disposition = FILE_DISPOSITION_INFO { DeleteFile: 1 };
+            let disposition = FILE_DISPOSITION_INFO { DeleteFile: true };
             let _ = unsafe {
                 SetFileInformationByHandle(
                     file.as_raw_handle() as _,
