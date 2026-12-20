@@ -44,6 +44,10 @@ const messages = {
   useRunner: "用 {value1} 运行同款模型",
   prepareRunner: "准备同款 {value1} 模型",
   unconfirmed: "同款模型的就绪状态尚未确认。",
+  customBadge: "自定义",
+  customModelHint: "自定义底模",
+  customAssets: "Anima 自定义资源",
+  customAssetsSummary: "本机资源与兼容提示",
   notAvailable: "没有另一核心的同款模型，可在基础模型中另选。",
 } as const
 

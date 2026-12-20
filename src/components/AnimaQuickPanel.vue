@@ -2,7 +2,7 @@
 import { animaQuickPanelText as t } from '@/i18n/animaQuickPanel'
 import { engineParameters } from '../../types/engine-manifest.mts'
 const engineLimits = engineParameters.anima
-import { computed, useId } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { AnimaGenerationState } from '@/types/anima'
 import { resolveDrawCapabilities } from '@/utils/drawCapabilities'
@@ -13,9 +13,12 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
+import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import { ANIMA_HIRES_PRESET, ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
 import { kreaStyleLoraLabel } from '@/config/kreaStyleLoraLabels'
 import { KREA_STYLE_RECIPES } from '@/config/kreaStyleRecipes'
+
+const loadAnimaCustomAssets = () => import('@/components/AnimaCustomAssetsPanel.vue')
 
 const props = defineProps<{
   state: AnimaGenerationState
@@ -144,6 +147,10 @@ const outputSize = computed(() => {
 })
 const selectedModel = computed(() => props.state.models.find(model => model.id === props.state.modelId) ?? null)
 const selectedLora = computed(() => props.state.loras.find(lora => lora.id === props.state.loraId) ?? null)
+const customAssetsLoaded = ref(false)
+function onCustomAssetsToggle(event: Event) {
+  if ((event.currentTarget as HTMLDetailsElement).open) customAssetsLoaded.value = true
+}
 /** 当前底模能力表：引擎默认值 + 后端模型能力合并（UI 不再按 family 散落判断）。 */
 const capabilities = computed(() => resolveDrawCapabilities(props.state.family, null, selectedModel.value?.capabilities ?? null))
 const nativeAnima = computed(() => native.value && props.state.family === 'anima')
@@ -181,6 +188,16 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
        <RouterLink v-if="state.family === 'krea2' && !state.online" class="btn btn-ghost anima-setup-link" :to="{ path: '/control', query: { engine: 'krea2' } }">{{ t('kreaSetup') }}</RouterLink>
        <p v-if="capabilities.promptFormat === 'natural-language'" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>Krea 2</strong> {{ t('naturalLanguage') }}</p>
         <p v-else-if="selectedLora?.preview" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>{{ t('experimental') }}</strong> {{ t('experimentalLora') }}</p>
+
+       <details v-if="state.family === 'anima'" class="inspector-route anima-custom-assets-route" @toggle="onCustomAssetsToggle">
+        <StudioDisclosureSummary>
+          <span>{{ t('customAssets') }}</span>
+          <span class="anima-summary-pill">{{ t('customBadge') }}</span>
+        </StudioDisclosureSummary>
+        <AsyncPanel v-if="customAssetsLoaded" :loader="loadAnimaCustomAssets" :label="t('customAssets')" v-slot="{ component }">
+          <component :is="component" :models="state.models" :loras="state.loras" :model-id="state.modelId" :lora-id="state.loraId" />
+        </AsyncPanel>
+       </details>
 
        <div v-if="capabilities.lora && !noLoraMode && !studioLoraDisabled && hasLoraOptions" class="anima-lora-group">
         <div class="anima-field anima-form-field">
@@ -385,6 +402,7 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
 .anima-seed-control .btn { flex:none; }
 .anima-hires-icon { flex:none; width:16px; height:16px; color:var(--accent); }
 .anima-body > .inspector-route { min-width:0; border-top:1px solid var(--border-soft); padding-block:var(--s-1) 0; }
+.anima-custom-assets-route :deep(.anima-custom-assets) { padding-block:var(--s-2); }
 .anima-body > .inspector-route > summary { color:var(--text-secondary); cursor:pointer; font-size:var(--fs-label); }
 .anima-body > .inspector-route::details-content { transition:none; }
 .anima-route-controls { padding-block:var(--s-2); }

@@ -51,6 +51,12 @@ export interface AnimaOption {
   nodeReadiness?: ComfyNodeReadiness
   family?: 'anima' | 'krea2'
   profileId?: string
+  /** Front-end catalog metadata for locally discovered custom resources. */
+  custom?: boolean
+  source?: string
+  parameterCount?: string
+  triggerWords?: string[]
+  trigger_words?: string[]
   defaults?: Record<string, unknown>
   teaCacheProfile?: {
     support: 'experimental-candidate' | 'builtin-anima' | 'sd-cpp-easycache'

@@ -11,6 +11,7 @@
     <div v-content-motion:fade="drawEngine" class="base-model-picker">
       <div class="base-model-header">
         <label for="baseModel">{{ panelText('baseModel') }}</label>
+        <span v-if="isCustomAnimaModel(selectedAnimaModel)" class="base-model-badge">{{ panelText('customBadge') }}</span>
       </div>
       <StudioSelect id="baseModel" size="sm" :label="panelText('baseModel')" :model-value="animaState.modelId"
         :disabled="generationBusy" :hint="generationBusy ? BUSY_HINT : undefined"
@@ -25,6 +26,15 @@
       <small v-if="!supportsNoLora">{{ panelText('loraUnknown') }}</small>
     </div>
     </div>
+    <details v-if="drawEngine === 'anima' && pb.directorMode !== 'pro'" class="inspector-route inspector-custom-assets" @toggle="onCustomAssetsToggle">
+      <StudioDisclosureSummary>
+        <span>{{ panelText('customAssets') }}</span>
+        <span class="anima-summary-pill">{{ panelText('customAssetsSummary') }}</span>
+      </StudioDisclosureSummary>
+      <AsyncPanel v-if="customAssetsLoaded" :loader="loadAnimaCustomAssets" :label="panelText('customAssets')" v-slot="{ component }">
+        <component :is="component" :models="animaState.models" :loras="animaState.loras" :model-id="animaState.modelId" :lora-id="animaState.loraId" />
+      </AsyncPanel>
+    </details>
     <section class="inspector-size-section"><slot name="size" /></section>
     <section class="inspector-style-section"><slot name="style" /></section>
     <details class="inspector-route inspector-advanced" @toggle="onAdvancedToggle">
@@ -61,13 +71,19 @@ import { ANIMA_LORA_BY_CHARACTER } from '@/composables/generation/animaSessionCo
 import { isSdCppModelId, setNativeRunnerMode, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
 const loadCreativeSliders = () => import('@/components/director/CasualCreativeSliders.vue')
 const loadAnimaQuickPanel = () => import('@/components/AnimaQuickPanel.vue')
+const loadAnimaCustomAssets = () => import('@/components/AnimaCustomAssetsPanel.vue')
 import type { StudioSelectOption } from '@/components/ui/StudioSelect.vue'
+import type { AnimaOption } from '@/types/anima'
 import type { PromptRenderBindings } from '@/composables/prompt/promptPanelBindings'
 const ManagedDrawingRouteCard = defineAsyncComponent(() => import('@/components/ManagedDrawingRouteCard.vue'))
 const props = defineProps<{ bindings: PromptRenderBindings }>()
 const advancedLoaded = ref(false)
+const customAssetsLoaded = ref(false)
 function onAdvancedToggle(event: Event) {
   if ((event.currentTarget as HTMLDetailsElement).open) advancedLoaded.value = true
+}
+function onCustomAssetsToggle(event: Event) {
+  if ((event.currentTarget as HTMLDetailsElement).open) customAssetsLoaded.value = true
 }
 const { pb, generationBusy, generationPresentation, animaState, drawEngine, generationPresetSummary, managedRoute, applyManagedRoute,
   reuseSuccessfulRecipe, BUSY_HINT, selectAnimaModel,
@@ -75,11 +91,18 @@ const { pb, generationBusy, generationPresentation, animaState, drawEngine, gene
 const hasDualRunnerModes = computed(() => animaState.value.provider === 'native'
   && animaState.value.models.some(model => isSdCppModelId(model.id))
   && animaState.value.models.some(model => !isSdCppModelId(model.id)))
+function isCustomAnimaModel(model: AnimaOption | null | undefined): boolean {
+  if (!model) return false
+  if (model.custom === true || model.source === 'custom') return true
+  return /(?:^|[-_:. ])(?:custom|user|local)(?:[-_:. ]|$)/i.test([model.id, model.label ?? '', model.name ?? ''].join(' '))
+}
 const animaModelOptions = computed<StudioSelectOption[]>(() => [...animaState.value.models]
   .sort((a, b) => Number(a.available === false) - Number(b.available === false))
   .map(model => ({
     value: model.id,
-    label: model.available === false ? animaState.value.provider === 'native' ? panelText('nativeUnready', { value1: model.label || model.id }) : panelText('unavailable', { value1: model.label || model.id }) : model.label || model.id,
+    label: (model.available === false
+      ? animaState.value.provider === 'native' ? panelText('nativeUnready', { value1: model.label || model.id }) : panelText('unavailable', { value1: model.label || model.id })
+      : model.label || model.id) + (isCustomAnimaModel(model) ? ' · ' + panelText('customBadge') : ''),
     disabled: model.available === false,
   })))
 function chooseRunnerModel(id: string, mode: NativeRunnerMode) {
@@ -87,6 +110,7 @@ function chooseRunnerModel(id: string, mode: NativeRunnerMode) {
   selectAnimaModel(id)
   setNativeRunnerMode(mode)
 }
+const selectedAnimaModel = computed(() => animaState.value.models.find(model => model.id === animaState.value.modelId) ?? null)
 const supportsNoLora = computed(() => currentCapabilities.value.noLora)
 function setCharacterLoraEnabled(enabled: boolean) {
   const character = pb.char
@@ -105,6 +129,7 @@ function onAnimaModelSelected(value: string | number) { selectAnimaModel(String(
 .pb .base-model-picker { @apply tw:grid tw:min-w-0 tw:gap-s-2; }
 .pb .base-model-header { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); min-width:0; }
 .pb .base-model-picker label { @apply tw:text-secondary tw:text-label tw:font-semibold; }
+.pb .base-model-badge { padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); color:var(--accent); font-size:var(--fs-label-xs); font-weight:600; }
 .pb .base-model-picker .studio-select-wrapper { @apply tw:w-full tw:min-w-0; }
 .pb .character-lora-setting { display:grid; gap:var(--s-2); padding-top:var(--s-2); color:var(--text-secondary); }
 .pb .character-lora-setting .toggle-switch { width:100%; font:400 var(--fs-label)/var(--lh-label) var(--font-sans); }
@@ -112,6 +137,7 @@ function onAnimaModelSelected(value: string | number) { selectAnimaModel(String(
 
 
 .pb .inspector-advanced-body { @apply tw:grid tw:gap-s-3 tw:pt-s-3; }
+.pb .inspector-custom-assets :deep(.anima-custom-assets) { padding-block:var(--s-2); }
 .pb .inspector-advanced-body .panel { margin:0; }
 .pb .inspector-generation-error { @apply tw:grid tw:gap-s-2 tw:p-s-3 tw:rounded-md tw:text-danger-text tw:text-label; border:1px solid var(--border-strong); background:var(--bg-deep); overflow-wrap:anywhere; }
 .pb .inspector-generation-error p { margin:0; line-height:var(--lh-body); }
