@@ -478,9 +478,11 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
       const catalog = JSON.parse(readFileSync(id, 'utf8'))
       const imageFields = ['family', 'runner', 'label', 'licenseUrl', 'alignment', 'maxSize', 'steps', 'cfg',
         'distilled', 'negative', 'edit', 'mossPreview']
+      const animaFields = ['architecture', 'capabilities']
       const models: Record<string, unknown> = {}
       for (const [key, spec] of Object.entries<Record<string, unknown>>(catalog.models)) {
-        const fields = key === LIVE_ANIMA_MODEL ? ['cfg', 'sampler', 'scheduler']
+        const fields = key === LIVE_ANIMA_MODEL ? [...animaFields, 'cfg', 'sampler', 'scheduler']
+          : spec.family === 'anima' ? animaFields
           : spec.media === 'video' ? ['media', 'negative', 'audio', 'drivingInput', 'steps']
           : spec.family === 'moss-image' || spec.family === 'qwen-image' ? imageFields : null
         if (fields) models[key] = Object.fromEntries(fields.map(field => [field, spec[field]]))

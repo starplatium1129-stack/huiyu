@@ -17,10 +17,11 @@ interface BuildAnimaRequestInput {
 }
 
 /** Same reason in the action bar and at request admission; never swap the selected base model. */
-export function popularAnimaIssue(characterId: string, state: Pick<AnimaGenerationState, 'family' | 'modelId' | 'loras'>,
+export function popularAnimaIssue(characterId: string, state: Pick<AnimaGenerationState, 'family' | 'modelId' | 'loras'> & { models?: AnimaOption[] },
   noLora: boolean, nativeNoLora: boolean): string {
   if (!noLora) return '当前底模不支持这个角色，请另选兼容底模或采用推荐路线'
-  const binding = nativeNoLora ? null : endfieldAnimaBinding(characterId, state.family, state.modelId)
+  const selected = state.models?.find(model => model.id === state.modelId)
+  const binding = nativeNoLora ? null : endfieldAnimaBinding(characterId, state.family, selected ?? state.modelId)
   if (!binding && !nativeNoLora && endfieldAnimaBinding(characterId, state.family)) {
     return '当前底模不兼容这个角色的 LoRA，请另选兼容底模或采用推荐路线'
   }
@@ -60,7 +61,7 @@ export function buildAnimaRequest(input: BuildAnimaRequestInput): AnimaRequest {
   if (popular) {
     const issue = popularAnimaIssue(subject.characterId, state, capabilities.noLora, nativeNoLora)
     if (issue) throw new Error(issue)
-    const binding = nativeNoLora ? null : endfieldAnimaBinding(subject.characterId, state.family, state.modelId)
+    const binding = nativeNoLora ? null : endfieldAnimaBinding(subject.characterId, state.family, selected ?? state.modelId)
     return { ...settings, loraId: binding?.loraId ?? null, loraStrength: binding ? state.loraStrength : null, character: binding?.character ?? null }
   }
   const charKey = char === 'nene' || char === 'natsume' ? char : null

@@ -144,7 +144,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     const compatibleModels = popular || character === 'none'
       ? familyModels.filter(model => model.capabilities?.noLora === true
         && (!popular || !endfieldAnimaBinding(popularCharacterId, family)
-          || Boolean(endfieldAnimaBinding(popularCharacterId, family, model.id))
+          || Boolean(endfieldAnimaBinding(popularCharacterId, family, model))
           || isNoLoraNativeAnimaModel(model)))
       : familyModels
     const provider: 'native' | 'comfy' = data.provider === 'native' ? 'native' : 'comfy'
@@ -163,10 +163,10 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     const modelIdCurrent = nativeDefault ?? (visibleModels.some(model => model.id === current && (!providerChanged || model.available))
       ? current
       : (compatibleModels.find(model => model.available)?.id || compatibleModels[0]?.id || ''))
-    const endfield = popular ? endfieldAnimaBinding(popularCharacterId, family, modelIdCurrent) : null
+    const selectedModel = visibleModels.find(model => model.id === modelIdCurrent)
+    const endfield = popular ? endfieldAnimaBinding(popularCharacterId, family, selectedModel ?? modelIdCurrent) : null
     const familyLoras = family === 'krea2' ? [] : popular
       ? loras.filter(lora => lora.id === endfield?.loraId) : loras
-    const selectedModel = visibleModels.find(model => model.id === modelIdCurrent)
     return { popular, family, provider, styleLoras, visibleModels, modelIdCurrent, endfield, familyLoras, selectedModel }
   }
 
@@ -176,7 +176,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
       return { loraId: '' }
     }
     if (options.isPopular()) {
-      const binding = endfieldAnimaBinding(options.getPopularCharacterId?.(), options.getFamily(), modelIdCurrent)
+      const binding = endfieldAnimaBinding(options.getPopularCharacterId?.(), options.getFamily(), selectedModel ?? modelIdCurrent)
       const available = binding && loras.some(lora => lora.id === binding.loraId && lora.available !== false)
       return {
         loraId: available ? binding.loraId : '',

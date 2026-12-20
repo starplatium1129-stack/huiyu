@@ -120,9 +120,13 @@ export function isNoLoraNativeAnimaModel(
   model: { id?: string; architecture?: string; lora?: boolean; noLora?: boolean; capabilities?: { lora?: boolean; noLora?: boolean } } | null | undefined,
 ): boolean {
   if (!model?.id) return false
-  const lora = model.capabilities?.lora ?? model.lora
-  const noLora = model.capabilities?.noLora ?? model.noLora
-  const architecture = model.architecture ?? modelArchitecture(model.id)
+  const base = baseModelId(model.id)
+  const catalog = adapterModelMap[base]
+    ?? adapterModelMap[base + '-sdcpp']
+    ?? imageModelMap[base]
+  const lora = model.capabilities?.lora ?? model.lora ?? catalog?.capabilities?.lora ?? catalog?.lora
+  const noLora = model.capabilities?.noLora ?? model.noLora ?? catalog?.capabilities?.noLora ?? catalog?.noLora
+  const architecture = model.architecture ?? modelArchitecture(model.id) ?? inferredAnimaArchitecture(model.id)
   if (architecture === 'anima-2.9b') {
     return noLora !== false && lora !== true
   }
