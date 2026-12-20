@@ -21,7 +21,13 @@ fn capability(spec: &Value, name: &str, legacy: &str) -> bool {
 }
 
 fn supports_lora(spec: &Value) -> bool {
-    capability(spec, "lora", "lora")
+    // A missing capability is advisory metadata, not a hard incompatibility.
+    // Explicit lora=false remains authoritative (current 2.9B manifests), while
+    // older/custom 2B manifests are allowed to reach the real loader.
+    spec["capabilities"]["lora"]
+        .as_bool()
+        .or_else(|| spec["lora"].as_bool())
+        .unwrap_or(true)
 }
 
 fn lora_compatible(lora: &Value, spec: &Value, model_id: &str) -> bool {
