@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
-  "revision": 1,
+  "revision": 3,
   "sortOrder": 19157,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T18:15:22.648994700+00:00",
   "data": {
     "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
     "characterId": "hiyuki_wuwa",
@@ -14,7 +14,7 @@
     "location": "窗外雪夜静谧、室内纸灯摇曳的苇原传统私密和室",
     "timeOfDay": "夜晚",
     "lighting": "和纸落地灯柔暖微光穿透薄纱寝衣，映照出披散如瀑的霜白长发与白皙锁骨阴影",
-    "camera": "medium shot, seated tatami eye-level intimate framing, soft lantern depth of field",
+    "camera": "medium close-up, upper body, eye-level intimate framing",
     "mood": "卸下巫女礼冠与战刃后独属于你的柔软温存与心跳暧昧",
     "adult": false,
     "sampleRating": "R15",
@@ -36,10 +36,11 @@
       "r15"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "quiet traditional japanese tatami room at night",
       "shoji paper sliding screens",
-      "warm glowing floor andon paper lantern",
-      "sitting gracefully on tatami cushion",
+      "warm glowing paper lantern in background",
       "holding untied red hair ribbon loosely in hand",
       "long unbound silver-white hair cascading over bare shoulder",
       "yukata collar parted slightly revealing collarbone",
@@ -47,17 +48,21 @@
       "tender vulnerable crimson eyes",
       "looking at viewer",
       "warm golden lantern glow",
-      "medium shot",
+      "upper body",
+      "medium close-up",
       "shallow depth of field"
     ],
     "negativeTokens": [
       "katana",
       "high ponytail",
       "daylight",
-      "armor"
+      "armor",
+      "feet",
+      "toes",
+      "bare feet"
     ],
-    "promptProse": "Captured in an intimate warm medium shot inside a quiet lantern-lit tatami room on a snowy night, Hiyuki sits softly on a floor cushion with her long silver-white hair newly unbound and cascading over one bare shoulder, holding her untied crimson ribbon as her sheer cherry-blossom yukata parts gently at the collarbone under golden paper-lantern light.",
-    "animaCaption": "In an intimate lantern-lit tatami room medium shot, she sits with her long silver-white hair unbound over her bare shoulder holding her untied red hair ribbon, wearing a loosely parted sheer white yukata with a tender flushed gaze.",
+    "promptProse": "Captured in an intimate warm upper-body close-up inside a quiet lantern-lit tatami room on a snowy night, Hiyuki has her long silver-white hair unbound over one bare shoulder and holds her untied crimson ribbon gently in front of her as her sheer cherry-blossom yukata parts softly at the collarbone under golden paper-lantern light.",
+    "animaCaption": "In an intimate lantern-lit tatami room upper-body shot, her long silver-white hair cascades unbound over one bare shoulder as she holds her untied red hair ribbon softly near her chest in a loosely parted sheer white yukata with a tender flushed gaze.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

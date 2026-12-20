@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_neon_lounge_accomplice",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19145,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T18:13:29.843821700+00:00",
   "data": {
     "id": "remielle_dan_neon_lounge_accomplice",
     "characterId": "remielle_dan",
@@ -36,12 +36,15 @@
       "r15"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "dim cyberpunk private velvet lounge",
       "magenta and violet neon venetian blind light",
       "plush dark velvet sofa",
       "sitting with legs crossed",
+      "matching black fishnet pantyhose on both legs",
       "leaning forward teasingly",
-      "beckoning with one finger",
+      "resting chin lightly on hand",
       "alluring mischievous smirk",
       "intense pink-violet gaze",
       "looking at viewer",
@@ -53,10 +56,13 @@
     "negativeTokens": [
       "swords",
       "crowd",
-      "daylight"
+      "daylight",
+      "mismatched tights",
+      "asymmetrical stockings",
+      "beckoning finger"
     ],
-    "promptProse": "Shot from a seductive slight low angle inside a dim private cyberpunk lounge streaked with magenta and violet neon light, Remielle Dan sits on a plush velvet sofa with legs crossed, leaning forward as she beckons playfully with one finger and locks onto the viewer with an alluring, mischievous smirk.",
-    "animaCaption": "From a moody low-angle medium shot on a dark velvet lounge sofa lit by magenta and violet neon strips, she sits with crossed legs leaning forward and beckoning playfully toward the viewer with an alluring smirk.",
+    "promptProse": "Shot from a seductive slight low angle inside a dim private cyberpunk lounge streaked with magenta and violet neon light, Remielle Dan sits on a plush velvet sofa with crossed legs wearing matching black fishnet pantyhose on both legs, leaning forward with her chin resting lightly on one hand and locking onto the viewer with an alluring mischievous smirk.",
+    "animaCaption": "From a moody low-angle medium shot on a dark velvet lounge sofa lit by magenta and violet neon strips, she sits with crossed legs in matching black fishnet pantyhose, leaning forward with her chin resting lightly on one hand and smiling playfully at the viewer.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_lumen_six_wings_duel",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19141,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T18:13:29.843821700+00:00",
   "data": {
     "id": "remielle_dan_lumen_six_wings_duel",
     "characterId": "remielle_dan",
@@ -36,12 +36,15 @@
       "dynamic"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "shattered hollow dimensional ruins",
       "floating luminous crystal shards",
       "glowing violet and white energy rings",
       "midair dynamic hover pose",
       "wielding dual slender swords",
-      "glowing light wing projections",
+      "six wings",
+      "three pairs of radiant white and violet feathered wings fanning symmetrically",
       "feathers drifting in wind",
       "confident enigmatic smirk",
       "looking down at viewer",
@@ -53,10 +56,11 @@
     "negativeTokens": [
       "blood",
       "gore",
-      "modern cafe"
+      "modern cafe",
+      "only two wings"
     ],
-    "promptProse": "Captured from a breathtaking dynamic low angle amid floating crystal shards in a luminous Hollow rift, Remielle Dan hovers effortlessly with radiant violet-and-white energy wing projections fanning behind her feathered wings, crossing her sleek dual blades with an enigmatic, confident smirk aimed down at the viewer.",
-    "animaCaption": "From a dramatic low action angle inside a shattered Hollow rift with glowing violet energy rings, she hovers midair crossing dual swords with luminous light-wing projections and drifting feathers, flashing a confident enigmatic smirk down at the viewer.",
+    "promptProse": "Captured from a breathtaking dynamic low angle amid floating crystal shards in a luminous Hollow rift, Remielle Dan hovers effortlessly with six radiant feathered wings fanning symmetrically in three glowing violet-and-white pairs behind her back, crossing her sleek dual blades with an enigmatic confident smirk aimed down at the viewer.",
+    "animaCaption": "From a dramatic low action angle inside a shattered Hollow rift with glowing violet energy rings, she hovers midair crossing dual swords with six luminous white-and-violet feathered wings fanning symmetrically in three pairs behind her, flashing a confident smirk down at the viewer.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

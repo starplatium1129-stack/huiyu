@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_04",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1666,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-20T17:56:58.339361800+00:00",
   "data": {
     "id": "cartethyia_r18_b9_04",
     "title": "卡提希娅 · 圣殿寝宫大床上的誓约臣服独奏",
@@ -30,7 +30,7 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "Lying on her back on white silk sheets beneath sanctuary moonlight, Cartethyia rests one hand gently over her collarbone while her sword leans far away against the distant stone wall.",
+    "promptProse": "Lying on her back on white silk sheets beneath sanctuary moonlight, Cartethyia rests one hand gently over her collarbone while her sword leans against the distant stone wall.",
     "promptTokens": [
       "1girl",
       "solo",

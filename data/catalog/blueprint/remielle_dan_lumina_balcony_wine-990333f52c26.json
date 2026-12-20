@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_lumina_balcony_wine",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19143,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-20T18:13:29.843821700+00:00",
   "data": {
     "id": "remielle_dan_lumina_balcony_wine",
     "characterId": "remielle_dan",
@@ -14,7 +14,7 @@
     "location": "俯瞰霓虹海湾与璀璨都市灯海的高空晚宴石栏露台",
     "timeOfDay": "夜晚",
     "lighting": "宴会厅暖金门光与都市紫蓝霓虹星海形成华丽冷暖对比，流光漫过丝绒礼裙与羽翼边缘",
-    "camera": "cowboy shot, over-shoulder elegant turn, city lights bokeh",
+    "camera": "cowboy shot, three-quarter front view, city lights bokeh",
     "mood": "华贵浪漫、微醺撩人、邀你步入共犯舞步的星夜邂逅",
     "adult": false,
     "sampleRating": "All",
@@ -36,17 +36,20 @@
       "bokeh"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "high-altitude stone terrace balcony",
       "panoramic neon night city skyline bokeh",
       "starry night sky",
-      "standing by railing",
-      "holding champagne flute",
-      "turning head gracefully over shoulder",
+      "standing beside railing",
+      "one hand resting on stone railing",
+      "other hand holding champagne flute by stem",
       "alluring playful smile",
       "looking at viewer",
       "warm ballroom backlight and cool violet city glow",
       "wind softly lifting pink short hair",
       "cowboy shot",
+      "three-quarter view",
       "shallow depth of field"
     ],
     "negativeTokens": [
@@ -54,8 +57,8 @@
       "weapons",
       "crowd"
     ],
-    "promptProse": "Composed as an elegant cowboy shot on a high-altitude terrace overlooking a shimmering neon city skyline at night, Remielle Dan leans lightly against the balustrade holding a sparkling champagne flute and turns gracefully over her shoulder with an alluring, playful smile as warm ballroom light rims her pink hair and white wings.",
-    "animaCaption": "In an elegant cowboy shot on a starry terrace overlooking neon city lights, she stands by the railing holding a champagne glass and turns over her shoulder toward the viewer with an alluring, playful smile.",
+    "promptProse": "Composed as an elegant three-quarter cowboy shot on a high-altitude terrace overlooking a shimmering neon city skyline at night, Remielle Dan rests one hand lightly on the stone balustrade and raises a sparkling champagne flute cleanly by its stem in her other hand, smiling playfully at the viewer as warm ballroom light rims her pink hair and white wings.",
+    "animaCaption": "In an elegant three-quarter cowboy shot on a starry terrace overlooking neon city lights, she stands beside the railing with one hand on the stone and the other cleanly holding a champagne flute by its stem, smiling playfully at the viewer.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"

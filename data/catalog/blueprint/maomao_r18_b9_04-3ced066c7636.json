@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1718,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-20T17:56:58.339361800+00:00",
   "data": {
     "id": "maomao_r18_b9_04",
     "title": "猫猫 · 药草堆床褥上试毒发情的理性崩塌独奏",
@@ -30,7 +30,7 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "On a soft linen futon in her dim apothecary room lined with distant shelves of ceramic herb jars, Maomao lies on her back under warm amber lantern light, flushed and breathing hard with one hand near her collarbone and the other resting between her thighs.",
+    "promptProse": "On a soft linen futon in her dim apothecary room lined with shelves of ceramic herb jars, Maomao lies on her back under warm amber lantern light, flushed and breathing hard with one hand near her collarbone and the other resting between her thighs.",
     "promptTokens": [
       "1girl",
       "solo",

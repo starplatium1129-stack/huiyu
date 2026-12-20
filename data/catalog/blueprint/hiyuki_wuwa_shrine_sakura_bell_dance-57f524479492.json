@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_shrine_sakura_bell_dance",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19153,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-20T18:13:29.843821700+00:00",
   "data": {
     "id": "hiyuki_wuwa_shrine_sakura_bell_dance",
     "characterId": "hiyuki_wuwa",
@@ -36,12 +36,16 @@
       "twilight"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "ancient snowy japanese mountain shrine",
       "vermilion torii gate",
       "blooming crimson cherry blossom trees in snow",
       "warm glowing stone lanterns",
       "graceful shrine dance pose",
-      "holding golden kagura shrine bell with red and white streamers",
+      "handheld kagura suzu shrine bell cluster on wooden handle",
+      "holding wooden handle cleanly with right hand",
+      "red and white ribbons tied below handle",
       "flowing kimono sleeves",
       "drifting pink sakura petals and snow",
       "serene gentle gaze",
@@ -53,10 +57,12 @@
     "negativeTokens": [
       "modern city",
       "katana",
-      "blood"
+      "blood",
+      "hanging temple bell",
+      "top loop handle"
     ],
-    "promptProse": "Composed as a poetic twilight cowboy shot before a snow-dusted vermilion shrine torii where crimson cherry blossoms bloom amid falling snow, Hiyuki turns gracefully mid-dance with billowing furisode sleeves and a golden kagura bell with fluttering streamers, gazing serenely toward the viewer in warm stone-lantern light.",
-    "animaCaption": "In a poetic twilight cowboy shot before a snowy Japanese shrine and blooming cherry blossoms, she turns gracefully in a white-and-red furisode holding a golden kagura bell with fluttering streamers amid drifting snow and petals.",
+    "promptProse": "Composed as a poetic twilight cowboy shot before a snow-dusted vermilion shrine torii where crimson cherry blossoms bloom amid falling snow, Hiyuki turns gracefully mid-dance with billowing furisode sleeves, her right hand gripping the wooden handle of a handheld golden kagura suzu bell cluster with red-and-white ribbons fluttering from its base, gazing serenely toward the viewer.",
+    "animaCaption": "In a poetic twilight cowboy shot before a snowy Japanese shrine and blooming cherry blossoms, she turns gracefully in a white-and-red furisode holding the wooden handle of a handheld golden kagura suzu bell cluster with red-and-white ribbons trailing from its base amid drifting snow and petals.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "compositionIntent": "single"
