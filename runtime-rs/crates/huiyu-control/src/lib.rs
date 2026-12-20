@@ -3,6 +3,7 @@
 pub mod logs;
 pub mod operations;
 pub mod voice_budget;
+pub mod vram_scheduler;
 fn now() -> u64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)

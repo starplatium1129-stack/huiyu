@@ -13,7 +13,10 @@ use axum::{
 };
 use serde::Deserialize;
 
-use huiyu_control::voice_budget::{InferenceMemorySnapshot, voice_coexist_launch_ok};
+use huiyu_control::{
+    voice_budget::{InferenceMemorySnapshot, voice_coexist_launch_ok},
+    vram_scheduler::{VramConsumer, VramDemand, VramResidentState, plan_reclamation},
+};
 use huiyu_core::host_memory::{host_memory_snapshot, voice_host_headroom};
 
 fn inference_memory_snapshot() -> InferenceMemorySnapshot {
@@ -28,6 +31,7 @@ pub(super) fn routes() -> Router<crate::AppState> {
     Router::new()
         .route("/api/inference/settings", get(settings).post(save))
         .route("/api/inference/status", get(status))
+        .route("/api/control/vram-scheduler", get(vram_scheduler_status))
         .route("/api/inference/muse-token", post(muse_relay::muse_token))
         .route(
             "/api/control/muse-relay/status",
@@ -127,6 +131,110 @@ impl ControlService {
         Ok((drawing, comfy))
     }
 
+    fn active_voice_kind(&self) -> Option<VoiceCoexistKind> {
+        if self.voice.voxcpm_ready() {
+            Some(self.voice.voxcpm_coexist_kind())
+        } else if self.voice.irodori_ready() {
+            Some(VoiceCoexistKind::Irodori)
+        } else if self.voice.native_ready() {
+            Some(VoiceCoexistKind::GptSoVits)
+        } else {
+            None
+        }
+    }
+
+    async fn vram_resident_state(&self) -> VramResidentState {
+        let interrogate_gpu_resident = match &self.interrogate {
+            Some(service) => service.gpu_resident().await,
+            None => false,
+        };
+        let llama_active = self
+            .llama_process
+            .lock()
+            .await
+            .as_ref()
+            .is_some_and(|process| process.exited().ok().flatten().is_none());
+        VramResidentState {
+            upscaler_resident: false,
+            standby_worker_resident: false,
+            interrogate_gpu_resident,
+            voice_resident: self.active_voice_kind(),
+            llama_active,
+            comfy_active: self.comfy_owned().await,
+        }
+    }
+
+    /// Reclaims lower-priority GPU residents in priority order (`SpeculativePrewarm` ->
+    /// idle `Interrogate` -> `Voice`) until live free VRAM reaches `required_free_bytes`.
+    /// Re-samples NVML free VRAM after reclaiming P2 caches so coexisting voice is only
+    /// retired when genuinely required to keep foreground drawing/LoRA hot-swap off Disk offload.
+    pub(crate) async fn reclaim_vram_for_drawing(
+        &self,
+        required_free_bytes: u64,
+        allow_retire_voice: bool,
+    ) -> Result<bool> {
+        let snapshot = inference_memory_snapshot();
+        if required_free_bytes > 0
+            && snapshot
+                .free_vram
+                .is_some_and(|free| free >= required_free_bytes)
+        {
+            return Ok(false);
+        }
+        let residents = self.vram_resident_state().await;
+        let plan = plan_reclamation(
+            snapshot,
+            residents,
+            VramDemand {
+                required_free_bytes,
+                allow_voice_coexist: !allow_retire_voice,
+                native_only: true,
+                is_foreground: true,
+            },
+        );
+        let mut reclaimed = false;
+        for consumer in plan.evict {
+            match consumer {
+                VramConsumer::SpeculativePrewarm => {
+                    self.invalidate_speculative_vram("vram_reclaim_drawing");
+                }
+                VramConsumer::Interrogate => {
+                    if let Some(interrogate) = &self.interrogate {
+                        if interrogate.retire_gpu_if_idle().await {
+                            reclaimed = true;
+                        }
+                    }
+                    if required_free_bytes > 0
+                        && cuda_free_bytes("cuda0")
+                            .is_some_and(|free| free >= required_free_bytes)
+                    {
+                        return Ok(reclaimed);
+                    }
+                }
+                VramConsumer::Voice(_) if allow_retire_voice => {
+                    if required_free_bytes > 0
+                        && cuda_free_bytes("cuda0")
+                            .is_some_and(|free| free >= required_free_bytes)
+                    {
+                        return Ok(reclaimed);
+                    }
+                    self.voice.retire_native().await?;
+                    reclaimed = true;
+                }
+                VramConsumer::Llama => {
+                    self.stop_llama().await?;
+                    reclaimed = true;
+                }
+                VramConsumer::Comfy => {
+                    self.stop_comfy_for_native().await?;
+                    reclaimed = true;
+                }
+                VramConsumer::Upscaler | VramConsumer::StandbyWorker | VramConsumer::Voice(_) => {}
+            }
+        }
+        Ok(reclaimed)
+    }
+
     pub(crate) async fn ensure_native_drawing(
         &self,
         cancel: &tokio_util::sync::CancellationToken,
@@ -137,6 +245,11 @@ impl ControlService {
             return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
         }
         self.invalidate_speculative_vram("ensure_native_drawing");
+        if !allow_voice_coexist {
+            if let Some(interrogate) = &self.interrogate {
+                let _ = interrogate.retire_gpu_if_idle().await;
+            }
+        }
         let voice_active = self.voice.native_ready() || self.voice.voxcpm_ready() || self.voice.irodori_ready();
         let keep_voice = allow_voice_coexist && self.can_keep_voice_for_sd_cpp_image();
         if !keep_voice {
@@ -154,6 +267,9 @@ impl ControlService {
 
     pub(crate) async fn retire_voice_for_drawing_oom(&self) -> Result<()> {
         self.invalidate_speculative_vram("drawing_oom");
+        if let Some(interrogate) = &self.interrogate {
+            let _ = interrogate.retire_gpu_if_idle().await;
+        }
         self.voice.retire_native().await
     }
 
@@ -270,6 +386,33 @@ impl ControlService {
         .await?;
         self.inference_snapshot(None).map(|(view, _)| view)
     }
+}
+
+async fn vram_scheduler_status(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<Value>> {
+    let snapshot = inference_memory_snapshot();
+    let residents = s.vram_resident_state().await;
+    let voice_kind = residents.voice_resident.map(|kind| match kind {
+        VoiceCoexistKind::GptSoVits => "gpt-sovits",
+        VoiceCoexistKind::VoxCpm2Compact => "voxcpm2-compact",
+        VoiceCoexistKind::Irodori => "irodori",
+        VoiceCoexistKind::VoxCpm2 => "voxcpm2",
+    });
+    Ok(Json(json!({
+        "ok": true,
+        "totalVramBytes": snapshot.total_vram,
+        "freeVramBytes": snapshot.free_vram,
+        "host": snapshot.host.map(|h| json!({
+            "totalPhysBytes": h.total_phys,
+            "availPhysBytes": h.avail_phys,
+            "availCommitBytes": h.avail_commit,
+        })),
+        "residents": {
+            "voice": voice_kind,
+            "interrogateGpu": residents.interrogate_gpu_resident,
+            "llama": residents.llama_active,
+            "comfy": residents.comfy_active,
+        }
+    })))
 }
 
 async fn settings(Extension(s): Extension<Arc<ControlService>>) -> Result<Json<InferenceSettingsSnapshot>> {

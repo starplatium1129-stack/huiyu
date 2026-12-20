@@ -413,7 +413,7 @@ pub(in super::super) async fn prewarm_sd_cpp(
             WarmBudget::Anima { .. } => ReusePolicy::Anima(reserve),
             WarmBudget::Moss { total, .. } => ReusePolicy::Moss { reserve, total },
         };
-        if let Some(mut server) = inner.native.take_sd_cpp(&identity, reuse, cancel).await? {
+        if let Some(mut server) = inner.native.take_sd_cpp(&identity, reuse, None, cancel).await? {
             #[cfg(windows)]
             if server.has_registered_loras() && payload.get("lora").is_none() {
                 payload["lora"] = json!([]);

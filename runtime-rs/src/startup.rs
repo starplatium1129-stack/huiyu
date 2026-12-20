@@ -137,9 +137,13 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let voice = Arc::new(crate::voice::VoiceService::new(
         &state.config, shutdown.clone(), state.speculative.clone(),
     ));
+    let interrogate = Arc::new(crate::interrogate::InterrogateService::new(
+        &state.config,
+        shutdown.clone(),
+    ));
     let control = crate::control::ControlService::new(
         state.config.clone(), shutdown.clone(), voice.clone(), chat.clone(),
-        Some(images.drawing_capabilities()), state.speculative.clone(),
+        Some(interrogate.clone()), Some(images.drawing_capabilities()), state.speculative.clone(),
     );
     let ports = crate::generation::RuntimePorts {
         control: Some(control.clone()), speculative: Some(state.speculative.clone()),
@@ -189,10 +193,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     state.maintenance = Some(Arc::new(crate::maintenance::MaintenanceService::new(
         &state.config,
     )));
-    state.interrogate = Some(Arc::new(crate::interrogate::InterrogateService::new(
-        &state.config,
-        shutdown.clone(),
-    )));
+    state.interrogate = Some(interrogate);
     state.remote = Some(Arc::new(crate::remote_content::RemoteAccess::new(
         &state.config,
         shutdown.clone(),

@@ -68,6 +68,8 @@ DX12 锐化仍在原槽位中完成。只有独立持有的 RGB、最多 12 MiB�
 尚未做慢盘断电恢复、全模型和多显卡矩阵、语音 CPU 回退和完整播放器打断测试。没有更改 Python 扩展、SQLite 事务边界、目录安全检查、HTTP 身份确认或发行编译参数。
 
 
+- 多 LoRA 池与统一显存回收可用 `node scripts/maintenance/bench-vram-lora.ts` 在本机 16 GB 显卡复测；如需退回旧版双哈希白名单，可设 `HUIYU_ANIMA_LORA_STRICT_ALLOWLIST=1`。
+
 ## 本地部署：验证增量同步
 
 同版本、已登记的开发机安装，先关闭未保存的工作。仓库根目录用下面一行强制重建一次，再从同一绑定做一次纯资源同步；第二次会按常规流程启动桌面。需要原有的 Windows 构建工具、Cubism SDK 和写入安装目录的权限。

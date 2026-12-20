@@ -125,3 +125,22 @@ pub fn voice_coexist_launch_ok(
     }
     voice_coexist_host_ok(kind, snapshot.host, worker_ready)
 }
+
+/// Checks whether an already-resident voice worker can stay in VRAM alongside
+/// a foreground drawing or LoRA hot-swap request without pushing free VRAM
+/// below `drawing_required_free_bytes` (which would force slow Disk offload).
+pub fn voice_coexist_keep_ok(
+    kind: VoiceCoexistKind,
+    snapshot: InferenceMemorySnapshot,
+    drawing_required_free_bytes: u64,
+) -> bool {
+    if !voice_coexist_launch_ok(kind, snapshot, true) {
+        return false;
+    }
+    if drawing_required_free_bytes == 0 {
+        return true;
+    }
+    snapshot
+        .free_vram
+        .is_some_and(|free| free >= drawing_required_free_bytes)
+}

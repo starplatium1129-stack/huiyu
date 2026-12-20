@@ -99,6 +99,12 @@ impl InterrogateService {
     pub(super) async fn probe(&self) -> Value {
         self.client.read().await.probe().await
     }
+    pub(crate) async fn gpu_resident(&self) -> bool {
+        self.client.read().await.gpu_resident()
+    }
+    pub(crate) async fn retire_gpu_if_idle(&self) -> bool {
+        self.client.read().await.retire_gpu_if_idle().await
+    }
     pub(super) async fn cache_stats(&self) -> Value {
         self.cache.stats().await
     }

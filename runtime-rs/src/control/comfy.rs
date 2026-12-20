@@ -539,4 +539,7 @@ impl crate::generation::InferenceControl for ControlService {
     fn ensure_native_drawing<'a>(&'a self, cancel: &'a CancellationToken, native_only: bool, allow_voice_coexist: bool) -> futures_util::future::BoxFuture<'a, Result<bool>> {
         Box::pin(ControlService::ensure_native_drawing(self, cancel, native_only, allow_voice_coexist))
     }
+    fn reclaim_vram_for_drawing(&self, required_free_bytes: u64, allow_retire_voice: bool) -> futures_util::future::BoxFuture<'_, Result<bool>> {
+        Box::pin(ControlService::reclaim_vram_for_drawing(self, required_free_bytes, allow_retire_voice))
+    }
 }

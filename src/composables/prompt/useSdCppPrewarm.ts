@@ -5,7 +5,8 @@ import { cancelSpeculative } from '@/api/speculativeApi'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '@/platform/desktop/connection'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 
-const RECIPE_PREWARM_DEBOUNCE_MS = 650
+const RECIPE_PREWARM_DEBOUNCE_MS = 300
+const MAX_WARMED_RECIPE_KEYS = 16
 
 type Selection = {
   family: 'anima' | 'moss'
@@ -28,16 +29,26 @@ export function useSdCppPrewarm(
 ) {
   const warming = ref(false)
   // The two drawing tabs can briefly have no selection while the next
-  // session opens. Keep the last model and recipe across that gap, scoped to this canvas.
+  // session opens. Keep the last model and bounded LRU of warmed recipes across that gap.
   let previousModel: string | undefined
-  let previousRecipeKey: string | undefined
+  const warmedRecipeKeys: string[] = []
+  const hasWarmedRecipe = (key: string) => warmedRecipeKeys.includes(key)
+  const recordWarmedRecipe = (key: string) => {
+    const existing = warmedRecipeKeys.indexOf(key)
+    if (existing !== -1) warmedRecipeKeys.splice(existing, 1)
+    warmedRecipeKeys.push(key)
+    while (warmedRecipeKeys.length > MAX_WARMED_RECIPE_KEYS) warmedRecipeKeys.shift()
+  }
+  const clearWarmedRecipes = () => {
+    warmedRecipeKeys.length = 0
+  }
   let runtimeOwner = desktopRuntimeIdentity()
   let activeController: AbortController | null = null
   const unwatchRuntime = onDesktopRuntime(() => {
     const next = desktopRuntimeIdentity()
     if (next === runtimeOwner) return
     runtimeOwner = next
-    previousRecipeKey = undefined
+    clearWarmedRecipes()
     activeController?.abort()
     activeController = null
     warming.value = false
@@ -55,8 +66,14 @@ export function useSdCppPrewarm(
     const { family, recipeKey, ...selection }: Selection = JSON.parse(snapshot)
     previousModel ??= selection.modelId
     const modelSwitch = !selection.livePreview && previousModel !== selection.modelId
+    if (modelSwitch) clearWarmedRecipes()
     const hasRecipe = Boolean(recipeKey && selection.prompt?.trim())
-    const recipeWarm = !selection.livePreview && !modelSwitch && hasRecipe && previousRecipeKey !== recipeKey
+    const alreadyWarmed = Boolean(recipeKey && hasWarmedRecipe(recipeKey))
+    if (alreadyWarmed && recipeKey) {
+      recordWarmedRecipe(recipeKey)
+      onWarmed?.(recipeKey)
+    }
+    const recipeWarm = !selection.livePreview && !modelSwitch && hasRecipe && !alreadyWarmed
     let inFlightRecipeWarm = false
     let retries = 2
     const warm = async (): Promise<void> => {
@@ -93,7 +110,7 @@ export function useSdCppPrewarm(
       if (controller.signal.aborted) return
       warming.value = false
       if (result?.state === 'ready' && recipeKey && (recipeWarm || result.recipeWarm || result.recipeCached)) {
-        previousRecipeKey = recipeKey
+        recordWarmedRecipe(recipeKey)
         onWarmed?.(recipeKey)
       }
       // Give an earlier speculative load time to release the GPU slot.
@@ -101,8 +118,8 @@ export function useSdCppPrewarm(
         timer = setTimeout(warm, 500)
       }
     }
-    // Start early on open, debounce model switches, and pause 650ms after
-    // character/outfit/scene recipe edits before read-only conditioning warmup.
+    // Start early on open, debounce model switches, and pause 300ms after
+    // character/outfit/scene/prompt edits before read-only conditioning warmup.
     const delay = selection.livePreview ? 0 : modelSwitch ? 450 : recipeWarm ? RECIPE_PREWARM_DEBOUNCE_MS : 220
     let timer = setTimeout(warm, delay)
     cleanup(() => {

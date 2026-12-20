@@ -54,6 +54,14 @@ pub trait InferenceControl: Send + Sync {
         native_only: bool,
         allow_voice_coexist: bool,
     ) -> futures_util::future::BoxFuture<'a, Result<bool>>;
+    /// Reclaim lower-priority GPU residents (speculative prewarm, idle interrogate ONNX,
+    /// and if still below `required_free_bytes`, coexisting voice) so foreground drawing
+    /// or LoRA hot-swap stays on the fast resident path instead of degrading to offload.
+    fn reclaim_vram_for_drawing(
+        &self,
+        required_free_bytes: u64,
+        allow_retire_voice: bool,
+    ) -> futures_util::future::BoxFuture<'_, Result<bool>>;
 }
 
 /// A resource owner can invalidate speculative GPU work, but cannot start it.

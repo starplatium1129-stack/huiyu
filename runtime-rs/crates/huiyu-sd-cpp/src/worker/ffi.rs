@@ -620,11 +620,13 @@ impl UnloadHandle {
 
 // The parent pins and hashes the files before sending this command. Keep every
 // binding immutable for the context lifetime, including cached DGL graphs.
+const MAX_REGISTERED_LORAS: usize = 8;
+
 fn extend_loras(
     current: &mut std::collections::BTreeMap<String, std::path::PathBuf>,
     paths: Vec<std::path::PathBuf>,
 ) -> io::Result<()> {
-    if paths.is_empty() || paths.len() > 2usize.saturating_sub(current.len()) {
+    if paths.is_empty() || paths.len() > MAX_REGISTERED_LORAS.saturating_sub(current.len()) {
         return Err(invalid());
     }
     let mut next = current.clone();
@@ -652,8 +654,13 @@ fn registration_is_atomic_bounded_and_cannot_rebind_a_filename() {
     for bad in [r"C:\other\A.safetensors", r"C:\loras\..\b.safetensors", "b.safetensors", r"C:\loras\b.dll"] {
         assert!(extend_loras(&mut entries, vec![bad.into()]).is_err());
     }
-    assert!(extend_loras(&mut entries, vec![root.join("b.safetensors"), root.join("c.safetensors")]).is_err());
-    assert_eq!(entries.len(), 1);
+    let fill: Vec<_> = (1..MAX_REGISTERED_LORAS)
+        .map(|i| root.join(format!("lora_{i}.safetensors")))
+        .collect();
+    extend_loras(&mut entries, fill).unwrap();
+    assert_eq!(entries.len(), MAX_REGISTERED_LORAS);
+    assert!(extend_loras(&mut entries, vec![root.join("overflow.safetensors")]).is_err());
+    assert_eq!(entries.len(), MAX_REGISTERED_LORAS);
     assert_eq!(entries["a.safetensors"], root.join("a.safetensors"));
 }
 

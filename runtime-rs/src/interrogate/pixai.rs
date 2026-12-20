@@ -320,6 +320,36 @@ impl Client {
         })
     }
 
+    pub fn gpu_resident(&self) -> bool {
+        let status = self
+            .snapshot
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        status.cached && status.onnx_device == Some("webgpu")
+    }
+
+    /// Unload a cached WebGPU ONNX session if no interrogate request is currently running.
+    pub async fn retire_gpu_if_idle(&self) -> bool {
+        if !self.gpu_resident() {
+            return false;
+        }
+        let Ok(_permit) = self.gate.clone().try_acquire_owned() else {
+            return false;
+        };
+        let Some(old) = self.onnx.lock().await.take() else {
+            return false;
+        };
+        old.idle.cancel();
+        drop(old);
+        let mut status = self
+            .snapshot
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        status.cached = false;
+        status.loading = false;
+        true
+    }
+
     pub async fn close(&self) {
         {
             *self

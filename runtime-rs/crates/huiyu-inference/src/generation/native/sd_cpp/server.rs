@@ -82,7 +82,7 @@ pub(in super::super) struct SdCppServer {
     pub(in super::super) current_temp: Arc<std::sync::Mutex<Option<Arc<RunFiles>>>>,
     leases: Vec<FileLease>,
     #[cfg(windows)]
-    registered_loras: Vec<LoraIdentity>,
+    registered_loras: lora::LoraLruPool,
     directory: tempfile::TempDir,
     pub(super) identity: ServerIdentity,
     pub(super) context_id: String,
@@ -1132,7 +1132,7 @@ pub(super) async fn spawn_server(
         directory,
         leases,
         #[cfg(windows)]
-        registered_loras: identity.anima_loras.clone(),
+        registered_loras: lora::LoraLruPool::from_initial(&identity.anima_loras),
         identity: identity.clone(),
         context_id: uuid::Uuid::new_v4().simple().to_string(),
         http,

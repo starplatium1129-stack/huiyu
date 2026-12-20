@@ -171,7 +171,8 @@ pub(super) async fn manga_rewrite(
         anima_loras: Vec::new(),
         text_encoder_cpu: false,
     };
-    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, ReusePolicy::Exact, cancel).await? {
+    let control = inner.control();
+    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, ReusePolicy::Exact, control.as_ref(), cancel).await? {
         Some(server) => {
             *server.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
             (true, server)
@@ -472,27 +473,51 @@ pub(super) async fn run_attempt(
     } else {
         adaptive_anima.map_or(ReusePolicy::Exact, ReusePolicy::Anima)
     };
-    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, reuse, &attempt_cancel).await {
+    let control = inner.control();
+    let (reused, mut server) = match inner.native.take_sd_cpp(&identity, reuse, control.as_ref(), &attempt_cancel).await {
         Ok(Some(server)) => {
             *server.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
             (true, server)
         }
         Ok(None) => {
-            if let Some(reserve) = adaptive_anima
-                && let Some(available) = cuda_free_bytes(&identity.backend)
-            {
+            if let Some(reserve) = adaptive_anima {
                 let weights = components.get("diffusion-model").and_then(|(path, _)| path.metadata().ok()).map_or(0, |meta| meta.len());
-                fit_anima_budget(&mut identity, available, anima_minimum_vram(model_id, weights, int8_fused), reserve);
+                let minimum = anima_minimum_vram(model_id, weights, int8_fused);
+                let needed = minimum.saturating_add(reserve);
+                if cuda_free_bytes(&identity.backend).is_some_and(|free| free < needed) {
+                    if upscaler_resident() { release_upscaler().await; }
+                    if cuda_free_bytes(&identity.backend).is_some_and(|free| free < needed)
+                        && let Some(control) = control.as_ref()
+                    {
+                        let _ = control.reclaim_vram_for_drawing(needed, true).await;
+                    }
+                }
+                if let Some(available) = cuda_free_bytes(&identity.backend) {
+                    fit_anima_budget(&mut identity, available, minimum, reserve);
+                }
             }
             if spec["family"] == "moss-image" {
                 // take_sd_cpp retires standby workers on MOSS transitions. Reclaim
                 // the previous upscaler too, before measuring the new model's budget.
                 if upscaler_resident() { release_upscaler().await; }
                 // Read free memory after any previous worker has exited.
-                let available = moss_reserve.and_then(|_| cuda_free_bytes(&identity.backend));
-                let fitted = MossMemory::fit(
-                    placement, shot_budget, vram_bytes, available, moss_reserve.unwrap_or(0),
+                let reserve_bytes = moss_reserve.unwrap_or(0);
+                let mut available = moss_reserve.and_then(|_| cuda_free_bytes(&identity.backend));
+                let mut fitted = MossMemory::fit(
+                    placement, shot_budget, vram_bytes, available, reserve_bytes,
                 );
+                if fitted.placement == WeightPlacement::Disk
+                    && placement != WeightPlacement::Disk
+                    && let Some(control) = control.as_ref()
+                {
+                    let needed = shot_budget.saturating_mul(server::GIB).saturating_add(reserve_bytes);
+                    if control.reclaim_vram_for_drawing(needed, true).await.unwrap_or(false) {
+                        available = moss_reserve.and_then(|_| cuda_free_bytes(&identity.backend));
+                        fitted = MossMemory::fit(
+                            placement, shot_budget, vram_bytes, available, reserve_bytes,
+                        );
+                    }
+                }
                 identity.placement = fitted.placement;
                 identity.budget_gib = fitted.budget_gib;
             }

@@ -454,6 +454,7 @@ impl Engine {
         &self,
         identity: &super::sd_cpp::ServerIdentity,
         reuse: super::sd_cpp::ReusePolicy,
+        control: Option<&Arc<dyn crate::generation::InferenceControl>>,
         _cancel: &CancellationToken,
     ) -> Result<Option<super::sd_cpp::SdCppServer>> {
         let mut parked_active: Option<super::sd_cpp::SdCppServer> = None;
@@ -474,7 +475,7 @@ impl Engine {
                     }
                     #[cfg(windows)]
                     if !crate::fast_trust::strict() && exited.is_none() {
-                        match server.switch_loras(identity, reuse, _cancel).await {
+                        match server.switch_loras(identity, reuse, control, _cancel).await {
                             Ok(true) => return Ok(Some(server)),
                             Ok(false) => {}
                             Err(error) => {

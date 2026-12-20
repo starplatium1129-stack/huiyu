@@ -27,6 +27,17 @@ pub(super) struct LoraIdentity {
     strength_bits: u64,
 }
 
+#[cfg(test)]
+impl LoraIdentity {
+    pub(super) fn for_test(path: PathBuf, sha256: String, strength: f64) -> Self {
+        Self {
+            path,
+            sha256,
+            strength_bits: strength.to_bits(),
+        }
+    }
+}
+
 pub(in super::super) use huiyu_runtime_distribution::sd_cpp_files::reject_reparse_chain;
 pub(super) use huiyu_runtime_distribution::{
     sd_cpp_files::{FileLease, acquire_file_lease, acquire_hashed_lease, open_pinned_file, verify_unlocked_leases},

@@ -38,6 +38,7 @@ use tokio_util::{sync::CancellationToken, task::TaskTracker};
 pub struct ControlService {
     voice: Arc<crate::voice::VoiceService>,
     chat: Arc<crate::chat::ChatService>,
+    interrogate: Option<Arc<crate::interrogate::InterrogateService>>,
     config: Arc<Config>,
     shutdown: CancellationToken,
     transport: LocalUpstream,
@@ -157,6 +158,7 @@ impl ControlService {
         shutdown: CancellationToken,
         voice: Arc<crate::voice::VoiceService>,
         chat: Arc<crate::chat::ChatService>,
+        interrogate: Option<Arc<crate::interrogate::InterrogateService>>,
         drawing: Option<&Arc<huiyu_images::coordination::DrawingCapabilities>>,
         speculative: Arc<dyn huiyu_core::runtime_ports::VramPressureSignal>,
     ) -> Arc<Self> {
@@ -189,6 +191,7 @@ impl ControlService {
         let first_run = native_setup::first_run::Coordinator::open(&config.runtime_root);
         let service = Arc::new(Self {
             voice,
+            interrogate,
             inference,
             inference_probe: tokio::sync::Mutex::new(()),
             drawing: drawing.map(Arc::downgrade).unwrap_or_default(),
