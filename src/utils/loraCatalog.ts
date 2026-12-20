@@ -49,15 +49,22 @@ function inferredAnimaArchitecture(modelId: string): string | undefined {
 function modelAllowsLora(identity: ModelIdentity): boolean {
   const base = baseModelId(identity)
   const inline = typeof identity === 'string' ? undefined : identity
-  const metadata = inline
-    ?? adapterModelMap[base]
+  const catalog = adapterModelMap[base]
     ?? adapterModelMap[base + '-sdcpp']
     ?? imageModelMap[base]
-  const capabilities = metadata?.capabilities
+  const capabilities: ModelCapabilities = {
+    ...catalog?.capabilities,
+    ...inline?.capabilities,
+  }
+  const explicitLora = capabilities.lora ?? inline?.lora ?? catalog?.lora
   // Keep an explicit no-LoRA declaration authoritative. This is what makes
   // current Anima 2.9B entries stay disabled while the 8-step 2B entry, which
-  // explicitly declares lora=true, remains mountable.
-  return capabilities?.lora !== false && metadata?.lora !== false
+  // explicitly declares lora=true, remains mountable. An object identity from
+  // a status response may omit capabilities, so merge it with catalog metadata
+  // before deciding.
+  if (explicitLora === false) return false
+  if (explicitLora === true) return true
+  return capabilities.noLora !== true && inline?.noLora !== true && catalog?.noLora !== true
 }
 
 function loraMatchesModel(lora: ArchitectureLora, identity: ModelIdentity): boolean {
