@@ -60,6 +60,16 @@ const messages = {
   disabledNotice: "已停用此角色的 Irodori 声线；原资料保留。",
   saveUnknown: "声线设置结果尚未确认。",
   noRetry: "本次不会自动重试。",
+  capabilityDetails: "能力与限制",
+  native: "本机原生",
+  nativeTooltip: "在本机原生执行，不依赖 Python 运行时。",
+  japaneseOnly: "仅日语",
+  japaneseTooltip: "仅支持日语发声；中文原文不自动翻译。",
+  noPython: "无需 Python",
+  noPythonTooltip: "安装和运行路径不需要 Python。",
+  scope: "使用范围与限制",
+  profileSummary: "{enabled} / {total} 已启用",
+  referenceDiagnostics: "查看参考音频检查",
 } as const
 
 export type IrodoriVoiceCardMessageKey = keyof typeof messages

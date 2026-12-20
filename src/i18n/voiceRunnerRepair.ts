@@ -31,6 +31,17 @@ const messages = {
   architectureMissing: "安装包未提供适配本机显卡的 VoxCPM2 执行器。请使用含对应架构的安装包，保留现有 AI 工作区。",
   requiredSpace: "请确认工作区可用空间至少为 ",
   mismatch: "安装清单和语音检查结果不一致，请刷新语音状态。",
+  capabilityNative: "原生运行时",
+  capabilityPreserve: "保留模型与设置",
+  capabilityOnnx: "ONNX Runtime",
+  capabilityCuda: "CUDA",
+  statusBlocked: "不可修复",
+  statusUnknown: "状态未确认",
+  statusRepairing: "修复中",
+  statusChecking: "检查中",
+  statusNeedsCheck: "需要检查",
+  statusReady: "可修复",
+  diagnostics: "安装与运行诊断",
 } as const
 
 export type VoiceRunnerRepairMessageKey = keyof typeof messages

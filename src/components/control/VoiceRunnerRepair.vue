@@ -7,6 +7,7 @@ import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { formatSetupBytes } from '@/utils/localSetupPreparation'
 import type { VoiceSetupStatus } from '@/types/api'
 import type { InferenceSetupOperation } from '@/api/inferenceSetupApi'
+import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 
 const props = defineProps<{
   status: VoiceSetupStatus
@@ -63,6 +64,22 @@ function inspect() {
   else void setup.recheck()
 }
 const retryBlocked = computed(() => props.blocked || checking.value || (busy.value && !operationUncertain.value))
+const statusLabel = computed(() => {
+  if (unavailable.value) return voiceRunnerRepairText('statusBlocked')
+  if (operationUncertain.value) return voiceRunnerRepairText('statusUnknown')
+  if (busy.value) return voiceRunnerRepairText('statusRepairing')
+  if (checking.value) return voiceRunnerRepairText('statusChecking')
+  if (error.value || reason.value) return voiceRunnerRepairText('statusNeedsCheck')
+  return voiceRunnerRepairText('statusReady')
+})
+const statusState = computed(() => {
+  if (unavailable.value) return 'blocked'
+  if (operationUncertain.value) return 'unknown'
+  if (busy.value) return 'busy'
+  if (checking.value) return 'checking'
+  if (error.value || reason.value) return 'needs-check'
+  return 'ready'
+})
 function recheck() {
   if (unavailable.value || retryBlocked.value) return
   // Keep unresolved work bound to its receipt. When idle, refresh the voice
@@ -76,17 +93,38 @@ watch(() => props.status, inspect)
 </script>
 
 <template>
-  <div class="voice-repair" :aria-label="isGsv ? voiceRunnerRepairText('gsv') : voiceRunnerRepairText('vox')">
-    <strong>{{ target === 'onnx-runtime' ? voiceRunnerRepairText('ortMissing') : target === 'voxcpm2' ? voiceRunnerRepairText('runnerMissing') : voiceRunnerRepairText('cudaMissing') }}</strong>
-    <p v-if="error" role="alert">{{ error }}</p>
-    <p v-else-if="reason">{{ reason }}</p>
-    <p v-else-if="busy || checking" role="status">{{ busy ? message || voiceRunnerRepairText('preparing') : voiceRunnerRepairText('checking') }} {{ progress }}</p>
-    <template v-if="item && !reason && !busy && !checking && !operationUncertain">
-      <p>{{ voiceRunnerRepairText('keep', { value: target === 'onnx-runtime' ? voiceRunnerRepairText('ortOnly') : target === 'voxcpm2' ? voiceRunnerRepairText('runnerAndCuda') : voiceRunnerRepairText('cudaOnly') }) }}</p>
-      <p>{{ item.downloadBytes ? voiceRunnerRepairText('maximum') + formatSetupBytes(item.downloadBytes) : voiceRunnerRepairText('localRestore') }}。
-        <template v-if="target !== 'onnx-runtime' && cuda?.downloadBytes">{{ voiceRunnerRepairText('terms') }}<a :href="license || 'https://docs.nvidia.com/cuda/eula/index.html'" target="_blank" rel="noopener noreferrer">{{ voiceRunnerRepairText('cudaLicense') }}</a>。</template>
-      </p>
-    </template>
+  <div class="voice-repair" :data-state="statusState" :aria-label="isGsv ? voiceRunnerRepairText('gsv') : voiceRunnerRepairText('vox')">
+    <div class="voice-repair-heading">
+      <div class="voice-repair-title">
+        <strong>{{ target === 'onnx-runtime' ? voiceRunnerRepairText('ortMissing') : target === 'voxcpm2' ? voiceRunnerRepairText('runnerMissing') : voiceRunnerRepairText('cudaMissing') }}</strong>
+        <div class="voice-repair-chips" :aria-label="voiceRunnerRepairText('diagnostics')">
+          <span class="voice-repair-chip">{{ isGsv ? voiceRunnerRepairText('capabilityOnnx') : voiceRunnerRepairText('capabilityCuda') }}</span>
+          <span class="voice-repair-chip">{{ voiceRunnerRepairText('capabilityNative') }}</span>
+          <span class="voice-repair-chip">{{ voiceRunnerRepairText('capabilityPreserve') }}</span>
+        </div>
+      </div>
+      <span class="voice-repair-status" role="status">
+        <span class="voice-repair-status-dot" :data-state="statusState" aria-hidden="true" />
+        {{ statusLabel }}
+      </span>
+    </div>
+
+    <div class="voice-repair-message">
+      <p v-if="error" role="alert">{{ error }}</p>
+      <p v-else-if="reason">{{ reason }}</p>
+      <p v-else-if="busy || checking" role="status">{{ busy ? message || voiceRunnerRepairText('preparing') : voiceRunnerRepairText('checking') }} {{ progress }}</p>
+    </div>
+
+    <details v-if="item && !reason && !busy && !checking && !operationUncertain" class="voice-repair-details">
+      <StudioDisclosureSummary>{{ voiceRunnerRepairText('diagnostics') }}</StudioDisclosureSummary>
+      <div data-disclosure-content class="voice-repair-diagnostics">
+        <p>{{ voiceRunnerRepairText('keep', { value: target === 'onnx-runtime' ? voiceRunnerRepairText('ortOnly') : target === 'voxcpm2' ? voiceRunnerRepairText('runnerAndCuda') : voiceRunnerRepairText('cudaOnly') }) }}</p>
+        <p>{{ item.downloadBytes ? voiceRunnerRepairText('maximum') + formatSetupBytes(item.downloadBytes) : voiceRunnerRepairText('localRestore') }}。
+          <template v-if="target !== 'onnx-runtime' && cuda?.downloadBytes">{{ voiceRunnerRepairText('terms') }}<a :href="license || 'https://docs.nvidia.com/cuda/eula/index.html'" target="_blank" rel="noopener noreferrer">{{ voiceRunnerRepairText('cudaLicense') }}</a>。</template>
+        </p>
+      </div>
+    </details>
+
     <div v-if="!unavailable" class="voice-repair-actions">
       <button v-if="!reason && !operationUncertain" class="btn btn-primary btn-sm" type="button" :disabled="!ready" @click="repair">{{ busy ? voiceRunnerRepairText('repairing') : voiceRunnerRepairText('repair') }}</button>
       <button v-if="busy && canCancel && !operationUncertain" class="btn btn-quiet btn-sm" type="button" @click="setup.cancel">{{ voiceRunnerRepairText('cancel') }}</button>
@@ -96,9 +134,21 @@ watch(() => props.status, inspect)
 </template>
 
 <style scoped>
-.voice-repair { display: grid; gap: var(--s-2); min-inline-size: 0; padding: var(--s-3) var(--s-4); border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--bg-base); overflow-wrap: anywhere; }
-.voice-repair strong { font-size: var(--fs-label-sm); color: var(--text-primary); }
+.voice-repair { display: grid; gap: var(--s-3); min-inline-size: 0; padding: var(--s-3) var(--s-4); border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--bg-base); overflow-wrap: anywhere; }
+.voice-repair-heading { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-2); }
+.voice-repair-title { display: grid; gap: var(--s-2); flex: 1 1 16rem; min-inline-size: 0; }
+.voice-repair-title strong { font-size: var(--fs-label-sm); color: var(--text-primary); }
+.voice-repair-chips { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.voice-repair-chip { display: inline-flex; align-items: center; min-block-size: 1.5rem; padding: 0 var(--s-2); border: 1px solid var(--border-soft); border-radius: 999px; color: var(--text-secondary); background: var(--bg-base); font-size: var(--fs-label-xs); }
+.voice-repair-status { display: inline-flex; align-items: center; gap: var(--s-1); flex: 0 1 auto; color: var(--text-secondary); font-size: var(--fs-label-xs); white-space: nowrap; }
+.voice-repair-status-dot { inline-size: .5rem; block-size: .5rem; flex: 0 0 .5rem; border-radius: 50%; background: var(--text-secondary); }
+.voice-repair-status-dot[data-state='ready'] { background: var(--text-primary); }
+.voice-repair-status-dot[data-state='needs-check'], .voice-repair-status-dot[data-state='blocked'] { background: var(--danger-text); }
+.voice-repair-status-dot[data-state='busy'], .voice-repair-status-dot[data-state='checking'] { opacity: .55; }
+.voice-repair-message { display: grid; gap: var(--s-1); }
 .voice-repair p { margin: 0; font-size: var(--fs-label-xs); line-height: 1.6; color: var(--text-secondary); }
 .voice-repair p[role='alert'] { color: var(--danger-text); }
+.voice-repair-details { border-block-start: 1px solid var(--border-soft); padding-block-start: var(--s-2); }
+.voice-repair-diagnostics { display: grid; gap: var(--s-2); }
 .voice-repair-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 </style>
