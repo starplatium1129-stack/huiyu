@@ -77,6 +77,7 @@ function Get-DesktopResourcesPath([string]$Directory) {
 $gatewayDir = Get-DesktopResourcesPath $installDir
 $configRoot = Join-Path $profileAppData 'com.aics.studio'
 . (Join-Path $root 'scripts\lib\desktop-deploy-guard.ps1')
+. (Join-Path $root 'scripts\lib\desktop-deploy-ui.ps1')
 $script:DesktopStageNames = @{
   'data preparation' = '准备数据与配置'
   'source identity' = '计算源码指纹'
@@ -122,11 +123,26 @@ function Write-DesktopBanner {
     [string]$InstallState,
     [string]$RunningState
   )
+  $versionLine = if ($GitInfo) { "v$Version  ($GitInfo)" } else { "v$Version" }
+  if ($script:UiState -and $script:UiState.AnsiEnabled) {
+    $rows = @(
+      @{ Label = '工作区版本'; Value = $versionLine }
+    )
+    if ($BranchWarning) {
+      $rows += @{ Label = '分支提醒'; Value = $BranchWarning; ValueColor = @(251, 191, 36) }
+    }
+    $rows += @(
+      @{ Label = '安装目录'; Value = $InstallDir },
+      @{ Label = '当前状态'; Value = "$InstallState  |  $RunningState"; ValueColor = @(148, 163, 184) }
+    )
+    Set-DesktopUiHeaderMeta -Rows $rows -Badge 'AUTO DEPLOY'
+    Play-DesktopUiIntro
+    return
+  }
   Write-Host ''
   Write-Host '============================================================' -ForegroundColor Cyan
   Write-Host '  绘遇 HUIYU · 桌面端自动部署' -ForegroundColor Cyan
   Write-Host '============================================================' -ForegroundColor Cyan
-  $versionLine = if ($GitInfo) { "v$Version  ($GitInfo)" } else { "v$Version" }
   Write-Host '  · 工作区版本  ' -NoNewline -ForegroundColor DarkGray; Write-Host $versionLine -ForegroundColor White
   if ($BranchWarning) {
     Write-Host '  ! 分支提醒    ' -NoNewline -ForegroundColor Yellow; Write-Host $BranchWarning -ForegroundColor Yellow
@@ -139,6 +155,15 @@ function Write-DesktopBanner {
 
 function Write-DesktopDecision {
   param([string]$Mode, [string]$Reason)
+  if ($script:UiState -and $script:UiState.AnsiEnabled) {
+    $rows = @($script:UiState.HeaderMeta | Where-Object { $_.Label -ne '部署方案' })
+    $rows += @{ Label = '部署方案'; Value = $Mode; ValueColor = @(232, 121, 249) }
+    $badge = if ($Mode -match '直写') { 'DIRECT SYNC' } elseif ($Mode -match '升级|安装') { 'INSTALLER' } elseif ($Mode -match '资源') { 'STATIC SYNC' } else { 'AUTO DEPLOY' }
+    Set-DesktopUiHeaderMeta -Rows $rows -Badge $badge
+    if ($Reason) { Push-DesktopUiFeed "判定：$Reason" }
+    Render-DesktopMissionBoard -Force
+    return
+  }
   Write-Host '  ▸ 部署方案    ' -NoNewline -ForegroundColor Cyan; Write-Host $Mode -ForegroundColor White
   if ($Reason) {
     Write-Host '  · 判定依据    ' -NoNewline -ForegroundColor DarkGray; Write-Host $Reason -ForegroundColor Gray
@@ -149,47 +174,104 @@ function Write-DesktopDecision {
 function Write-DesktopRelayLine {
   param([string]$Line)
   if (-not $Line) { return }
-  if ($Line -match '^\[([1-6]/6)\]\s*(.+)$') {
-    Write-Host "[$($Matches[1])] $($Matches[2])" -ForegroundColor Cyan
+  $useAnsi = ($script:UiState -and $script:UiState.AnsiEnabled)
+  if ($Line -match '^\[([1-6])/6\]\s*(.+)$') {
+    $stepNum = [int]$Matches[1]
+    $stepMsg = $Matches[2]
+    if ($useAnsi) {
+      Set-DesktopLiveStep -Current $stepNum -Total 6 -Title $stepMsg
+      Set-DesktopLiveStage ''
+      Push-DesktopUiFeed "▸ [$stepNum/6] $stepMsg"
+      Render-DesktopMissionBoard -Force
+    } else {
+      Write-Host "[$($Matches[1])] $($Matches[2])" -ForegroundColor Cyan
+    }
     return
   }
   if ($Line -match '^\[desktop:stage\]\s*(.+?)\s*(?:\.\.\.)?$') {
     $label = Format-DesktopStageName $Matches[1]
-    Write-Host "    ▸ $label ..." -ForegroundColor DarkCyan
+    if ($useAnsi) {
+      Set-DesktopLiveStage $label
+      Render-DesktopMissionBoard -Force
+    } else {
+      Write-Host "    ▸ $label ..." -ForegroundColor DarkCyan
+    }
     return
   }
   if ($Line -match '^\[desktop:timing\]\s*(.+?):\s*([0-9.]+s)$') {
     $label = Format-DesktopStageName $Matches[1]
-    $color = if ($label -eq '部署总耗时') { 'Green' } else { 'DarkGray' }
-    Write-Host "    ✓ $label（$($Matches[2])）" -ForegroundColor $color
+    $dur = $Matches[2]
+    if ($useAnsi) {
+      Add-DesktopLiveTiming -Label $label -DurationText $dur
+      Push-DesktopUiFeed "✓ $label（$dur）"
+      Render-DesktopMissionBoard -Force
+    } else {
+      $color = if ($label -eq '部署总耗时') { 'Green' } else { 'DarkGray' }
+      Write-Host "    ✓ $label（$dur）" -ForegroundColor $color
+    }
     return
   }
   if ($Line -match '^\[desktop:(direct|catalog|ok)\]\s*(.+)$') {
-    Write-Host "  ✓ $($Matches[2])" -ForegroundColor Green
+    if ($useAnsi) {
+      Push-DesktopUiFeed "✓ $($Matches[2])"
+      Render-DesktopMissionBoard -Force
+    } else {
+      Write-Host "  ✓ $($Matches[2])" -ForegroundColor Green
+    }
     return
   }
   if ($Line -match '^\[desktop:(auto|detect)\]\s*(.+)$') {
-    Write-Host "  ▸ $($Matches[2])" -ForegroundColor Cyan
+    if ($useAnsi) {
+      Push-DesktopUiFeed "▸ $($Matches[2])"
+      Render-DesktopMissionBoard -Force
+    } else {
+      Write-Host "  ▸ $($Matches[2])" -ForegroundColor Cyan
+    }
     return
   }
   if ($Line -match '^\[desktop:(cleanup|cache|sync)\]\s*(.+)$') {
-    Write-Host "    · $($Matches[2])" -ForegroundColor DarkGray
+    if ($useAnsi) {
+      Push-DesktopUiFeed "· $($Matches[2])"
+      Render-DesktopMissionBoard -Force
+    } else {
+      Write-Host "    · $($Matches[2])" -ForegroundColor DarkGray
+    }
     return
   }
   if ($Line -match '^\[desktop:(recovery|warn)\]\s*(.+)$') {
-    Write-Host "  ! $($Matches[2])" -ForegroundColor Yellow
+    if ($useAnsi) {
+      Push-DesktopUiFeed "! $($Matches[2])"
+      Render-DesktopMissionBoard -Force
+    } else {
+      Write-Host "  ! $($Matches[2])" -ForegroundColor Yellow
+    }
     return
   }
   if ($Line -match '^\[desktop:detail\]\s*(.*)$') {
-    Write-Host "    | $($Matches[1])" -ForegroundColor DarkRed
+    if ($useAnsi) {
+      Push-DesktopUiFeed "| $($Matches[1])"
+      Render-DesktopMissionBoard -Force
+    } else {
+      Write-Host "    | $($Matches[1])" -ForegroundColor DarkRed
+    }
     return
   }
   if ($Line -match '^\[desktop:failed\]\s*(.+)$') {
-    Write-Host "  ✗ $($Matches[1])" -ForegroundColor Red
+    if ($useAnsi) {
+      Fail-DesktopUiStep $Matches[1]
+      Render-DesktopMissionBoard -Force -Failed
+    } else {
+      Write-Host "  ✗ $($Matches[1])" -ForegroundColor Red
+    }
     return
   }
   if ($Line -match '^DESKTOP_') {
-    Write-Host "  ✗ $Line" -ForegroundColor Red
+    if ($useAnsi) {
+      Fail-DesktopUiStep $Line
+      Render-DesktopMissionBoard -Force -Failed
+    } else {
+      Write-Host "  ✗ $Line" -ForegroundColor Red
+    }
     return
   }
 }
@@ -200,6 +282,47 @@ function Write-DesktopSummary {
     [string]$Title,
     [string[]]$Details = @()
   )
+  if ($script:UiState -and $script:UiState.AnsiEnabled) {
+    if ($Kind -eq 'success' -and $script:UiState.BoardMode) {
+      for ($i = 1; $i -le $script:UiState.Steps.Count; $i++) {
+        if ($script:UiState.Steps[$i - 1].Status -ne 'done') {
+          Complete-DesktopUiStep -Number $i -DurationText $script:UiState.Steps[$i - 1].Duration
+        }
+      }
+      Invoke-DesktopUiCelebrate
+      $script:UiState.BoardMode = $false
+      $script:UiState.LiveActive = $false
+    } elseif ($script:UiState.BoardMode) {
+      if ($Kind -eq 'error') { Render-DesktopMissionBoard -Force -Failed }
+      $script:UiState.BoardMode = $false
+      $script:UiState.LiveActive = $false
+    }
+    Stop-DesktopLiveUi
+    $rgb = switch ($Kind) {
+      'success'   { @(52, 211, 153) }
+      'cancelled' { @(251, 191, 36) }
+      'busy'      { @(251, 191, 36) }
+      default     { @(248, 113, 113) }
+    }
+    $icon = switch ($Kind) {
+      'success'   { '✓' }
+      'cancelled' { '!' }
+      'busy'      { '!' }
+      default     { '✗' }
+    }
+    $rows = @()
+    foreach ($item in $Details) {
+      if (-not $item) { continue }
+      if ($item -match '^([^：:]+)[：:]\s*(.+)$') {
+        $rows += @{ Label = $Matches[1].Trim(); Value = $Matches[2].Trim() }
+      } else {
+        $rows += @{ Label = '说明'; Value = $item }
+      }
+    }
+    Write-DesktopUiCard -Title "$icon $Title" -R $rgb[0] -G $rgb[1] -B $rgb[2] -Rows $rows
+    return
+  }
+  Stop-DesktopLiveUi
   $color = switch ($Kind) {
     'success' { 'Green' }
     'cancelled' { 'Yellow' }
@@ -236,27 +359,83 @@ function Invoke-DesktopNpm {
   $detailWriter = New-Object IO.StreamWriter($detailStream, (New-Object Text.UTF8Encoding($false)))
   try {
     $detailWriter.WriteLine(("`n[{0:yyyy-MM-dd HH:mm:ss}] npm {1}" -f (Get-Date), ($Arguments -join ' ')))
-    $ErrorActionPreference = 'Continue'
-    & $npmCommand.Source @Arguments 2>&1 | ForEach-Object {
-      $line = $_.ToString()
-      $detailWriter.WriteLine($line)
-      if ($line -match '^\[desktop:(stage|timing|sync)\]') {
-        if ($PrettyConsole) {
+    if ($PrettyConsole -and $script:UiState -and $script:UiState.AnsiEnabled) {
+      # 异步 ReadLineAsync 轮询：编译静默期也能保持 Spinner、流光进度条与秒表丝滑刷新（100% 主线程安全）
+      $psi = New-Object Diagnostics.ProcessStartInfo
+      $psi.FileName = $npmCommand.Source
+      $psi.Arguments = (($Arguments | ForEach-Object { if ($_ -match '[\s"]') { '"' + $_.Replace('"', '\"') + '"' } else { $_ } }) -join ' ')
+      $psi.WorkingDirectory = (Get-Location).Path
+      $psi.UseShellExecute = $false
+      $psi.RedirectStandardOutput = $true
+      $psi.RedirectStandardError = $true
+      $psi.StandardOutputEncoding = New-Object Text.UTF8Encoding($false)
+      $psi.StandardErrorEncoding = New-Object Text.UTF8Encoding($false)
+      $psi.CreateNoWindow = $true
+      $proc = [Diagnostics.Process]::Start($psi)
+      $handleLine = {
+        param([string]$line)
+        $detailWriter.WriteLine($line)
+        if ($line -match '^\[desktop:(stage|timing|sync)\]') {
           Write-DesktopRelayLine $line
           if (Get-Command Write-DeploymentLog -ErrorAction SilentlyContinue) { Write-DeploymentLog $line }
-        } else {
-          Write-Host $line
-        }
-      } elseif ($line -match '^error(?:\[|:|\s)|^npm (?:ERR!|error)') {
-        if ($PrettyConsole) {
-          Write-Host "    | $line" -ForegroundColor DarkRed
+        } elseif ($line -match '^error(?:\[|:|\s)|^npm (?:ERR!|error)') {
+          Write-DesktopStaticLine ('    ' + (Format-DesktopRgbText "| $line" 248 113 113))
           if (Get-Command Write-DeploymentLog -ErrorAction SilentlyContinue) { Write-DeploymentLog "[desktop:detail] $line" }
-        } else {
-          Write-Host $line
+        } elseif ($line -match '\S') {
+          $plain = $line.Trim()
+          if ($plain -notmatch '^warning:|^note:|^To eliminate this warning|^\(Use `node --trace-warnings') {
+            Set-DesktopLiveDetail $plain
+          }
         }
       }
+      try {
+        $outTask = $proc.StandardOutput.ReadLineAsync()
+        $errTask = $proc.StandardError.ReadLineAsync()
+        while ((-not $proc.HasExited) -or ($null -ne $outTask) -or ($null -ne $errTask)) {
+          $progressed = $false
+          if ($null -ne $outTask -and $outTask.IsCompleted) {
+            $outLine = $outTask.GetAwaiter().GetResult()
+            if ($null -eq $outLine) { $outTask = $null }
+            else { . $handleLine $outLine; $outTask = $proc.StandardOutput.ReadLineAsync() }
+            $progressed = $true
+          }
+          if ($null -ne $errTask -and $errTask.IsCompleted) {
+            $errLine = $errTask.GetAwaiter().GetResult()
+            if ($null -eq $errLine) { $errTask = $null }
+            else { . $handleLine $errLine; $errTask = $proc.StandardError.ReadLineAsync() }
+            $progressed = $true
+          }
+          Update-DesktopLiveFrame
+          if (-not $progressed) { Start-Sleep -Milliseconds 85 }
+        }
+        $proc.WaitForExit()
+        $buildExitCode = $proc.ExitCode
+      } finally {
+        $proc.Dispose()
+      }
+    } else {
+      $ErrorActionPreference = 'Continue'
+      & $npmCommand.Source @Arguments 2>&1 | ForEach-Object {
+        $line = $_.ToString()
+        $detailWriter.WriteLine($line)
+        if ($line -match '^\[desktop:(stage|timing|sync)\]') {
+          if ($PrettyConsole) {
+            Write-DesktopRelayLine $line
+            if (Get-Command Write-DeploymentLog -ErrorAction SilentlyContinue) { Write-DeploymentLog $line }
+          } else {
+            Write-Host $line
+          }
+        } elseif ($line -match '^error(?:\[|:|\s)|^npm (?:ERR!|error)') {
+          if ($PrettyConsole) {
+            Write-Host "    | $line" -ForegroundColor DarkRed
+            if (Get-Command Write-DeploymentLog -ErrorAction SilentlyContinue) { Write-DeploymentLog "[desktop:detail] $line" }
+          } else {
+            Write-Host $line
+          }
+        }
+      }
+      $buildExitCode = $LASTEXITCODE
     }
-    $buildExitCode = $LASTEXITCODE
   } finally { $ErrorActionPreference = $previousPreference; $detailWriter.Dispose() }
   if ($buildExitCode -ne 0) {
     if ($PrettyConsole) {

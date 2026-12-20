@@ -21,6 +21,8 @@
 param(
   # Read-only: preview user/machine scope and exit before logging or deployment.
   [switch]$InspectInstallScope,
+  # Read-only: play the ANSI deployment dashboard animation without touching disk or UAC.
+  [switch]$PreviewUi,
   [switch]$SyncLocalModels,
   [switch]$SkipBuild,
   [switch]$ForceBuild,
@@ -64,11 +66,17 @@ try { [Console]::InputEncoding = $utf8NoBom } catch { }
 $OutputEncoding = $utf8NoBom
 $script:overallTimer = [Diagnostics.Stopwatch]::StartNew()
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+if ($PreviewUi) {
+  . (Join-Path $root 'scripts\lib\desktop-deploy-ui.ps1')
+  Invoke-DesktopUiPreview
+  return
+}
 if (-not $DeploymentLogId) { $DeploymentLogId = [Guid]::NewGuid().ToString('N') }
 if ($DeploymentLogId -cnotmatch '^[a-f0-9]{32}$') { throw '无效的部署日志编号' }
 $logRelative = "runtime\desktop-deploy-logs\$DeploymentLogId.log"
 $deploymentLogPath = Join-Path $root $logRelative
 . (Join-Path $root 'scripts\lib\desktop-deploy-context.ps1')
+if (-not $DeferRestart) { Initialize-DesktopUi }
 
 try {
 $lockPath = Resolve-DesktopChildPath -Root $root -Relative 'runtime\desktop-deploy.lock'
@@ -171,15 +179,25 @@ if (-not $isElevated) {
       }
     }
     $script:lastElevatedError = ''
+    if ($script:UiState -and $script:UiState.AnsiEnabled) {
+      Set-DesktopLiveDetail '已授权提权，正在执行安装与校验…'
+      Update-DesktopLiveFrame -Force
+    }
     do {
-      $finished = $elevatedProcess.WaitForExit(500)
+      $finished = $elevatedProcess.WaitForExit(65)
       . $drainLog
+      Update-DesktopLiveFrame
     } while (-not $finished)
     Start-Sleep -Milliseconds 100
     . $drainLog
+    Stop-DesktopLiveUi
     $deploymentExitCode = $elevatedProcess.ExitCode
     if ($null -eq $deploymentExitCode) { throw 'DESKTOP_DEPLOY_EXITCODE: 无法读取提权部署进程的退出码。' }
-  } finally { if ($logReader) { $logReader.Dispose() }; if ($elevatedProcess) { $elevatedProcess.Dispose() } }
+  } finally {
+    Stop-DesktopLiveUi
+    if ($logReader) { $logReader.Dispose() }
+    if ($elevatedProcess) { $elevatedProcess.Dispose() }
+  }
   $startedInfo = $null
   if ($deploymentExitCode -eq 0 -and -not $NoRestart) {
     try {
@@ -249,6 +267,7 @@ if ($null -ne $moduleExitCode) { exit $moduleExitCode }
   }
 }
 } catch {
+  Stop-DesktopLiveUi
   if ($DeferRestart -and $script:elevatedFailureLogged) { exit 1 }
   $hints = @()
   if ($installWithPackage -and $InstallerManifestSha256) {
