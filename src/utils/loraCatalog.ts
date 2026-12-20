@@ -2,10 +2,14 @@ import endfieldLora from '#contracts/endfield-lora.json' with { type: 'json' }
 import adapterModels from '../../tools/inference/adapter-models.json' with { type: 'json' }
 import imageCatalog from '../../runtime-rs/src/images/catalog.json' with { type: 'json' }
 
+type ModelCapabilities = { lora?: boolean; noLora?: boolean }
+
 type ModelIdentity = string | {
   id?: string
   architecture?: string
-  capabilities?: { lora?: boolean; noLora?: boolean }
+  lora?: boolean
+  noLora?: boolean
+  capabilities?: ModelCapabilities
 }
 
 type ArchitectureLora = {
@@ -13,8 +17,15 @@ type ArchitectureLora = {
   compatibleArchitectures?: string[]
 }
 
-const adapterModelMap = adapterModels.models as Record<string, { architecture?: string; capabilities?: { lora?: boolean; noLora?: boolean } }>
-const imageModelMap = imageCatalog.MODELS as Record<string, { architecture?: string }>
+type ModelMetadata = {
+  architecture?: string
+  lora?: boolean
+  noLora?: boolean
+  capabilities?: ModelCapabilities
+}
+
+const adapterModelMap = adapterModels.models as Record<string, ModelMetadata>
+const imageModelMap = imageCatalog.MODELS as Record<string, ModelMetadata>
 const imageLoraMap = imageCatalog.LORAS as Record<string, ArchitectureLora>
 
 function baseModelId(identity: ModelIdentity): string {
@@ -35,7 +46,22 @@ function inferredAnimaArchitecture(modelId: string): string | undefined {
   return /(?:2[.-]?9b|29b)/.test(normalized) ? 'anima-2.9b' : 'anima-2b'
 }
 
+function modelAllowsLora(identity: ModelIdentity): boolean {
+  const base = baseModelId(identity)
+  const inline = typeof identity === 'string' ? undefined : identity
+  const metadata = inline
+    ?? adapterModelMap[base]
+    ?? adapterModelMap[base + '-sdcpp']
+    ?? imageModelMap[base]
+  const capabilities = metadata?.capabilities
+  // Keep an explicit no-LoRA declaration authoritative. This is what makes
+  // current Anima 2.9B entries stay disabled while the 8-step 2B entry, which
+  // explicitly declares lora=true, remains mountable.
+  return capabilities?.lora !== false && metadata?.lora !== false
+}
+
 function loraMatchesModel(lora: ArchitectureLora, identity: ModelIdentity): boolean {
+  if (!modelAllowsLora(identity)) return false
   const architecture = modelArchitecture(identity) ?? inferredAnimaArchitecture(baseModelId(identity))
   const declaredArchitectures = lora.compatibleArchitectures?.filter(Boolean) ?? []
 
