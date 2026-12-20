@@ -2,7 +2,11 @@
 // Both the gateway path and the bundled hash route need the first-paint theme.
 const startupRoute = (location.hash.startsWith('#/') ? location.hash.slice(1) : location.pathname)
   .split('?')[0]?.replace(/\/+$/, '') || '/'
+const bootVisuals = (window as Window & { __HUIYU_BOOT__?: import('../types/desktop-boot').DesktopBootVisuals }).__HUIYU_BOOT__
 const startupDesktop = '__TAURI_INTERNALS__' in window || 'companionDesktop' in window
+const atelierSeed = startupDesktop && window.top === window && bootVisuals?.version === 1 && bootVisuals.windowRole === 'atelier'
+  && Object.isFrozen(bootVisuals) && (['http://tauri.localhost','https://tauri.localhost'].includes(location.origin)
+    || bootVisuals.gatewayOrigin === location.origin && /^http:\/\/127\.0\.0\.1(?::[0-9]{1,5})?$/.test(location.origin)) ? bootVisuals : null
 if (startupDesktop && (startupRoute === '/companion' || startupRoute === '/companion.html' || startupRoute === '/companion-chat')) {
   document.documentElement.classList.add('companion-mode', 'companion-desktop');
 } else if (startupDesktop) {
@@ -11,12 +15,7 @@ if (startupDesktop && (startupRoute === '/companion' || startupRoute === '/compa
 // Match the static first-paint skeleton layout to the active route before JS arrives.
 let effectiveBootRoute = startupRoute
 if (startupDesktop && startupRoute === '/') {
-  try {
-    const startPref = localStorage.getItem('huiyu.desktop.startPage') || ''
-    const lastPref = localStorage.getItem('huiyu.desktop.lastPage') || ''
-    const predicted = startPref === 'last' ? lastPref : startPref
-    if (predicted && predicted.startsWith('/')) effectiveBootRoute = predicted.split('?')[0]?.replace(/\/+$/, '') || '/'
-  } catch { /* Ignore storage restrictions before hydration. */ }
+  effectiveBootRoute = atelierSeed?.startPage || startupRoute
 }
 document.documentElement.dataset.bootRoute =
   effectiveBootRoute === '/prompt-builder' || effectiveBootRoute === '/qwen-studio' || effectiveBootRoute === '/moss-studio'
@@ -31,7 +30,7 @@ document.documentElement.dataset.glassMaterial = 'light';
 document.documentElement.dataset.themeStyle = 'atelier';
 let startupThemeMode: unknown;
 try {
-  const appearance = JSON.parse(localStorage.getItem('atelier-desktop-appearance-v1') || 'null');
+  const appearance = atelierSeed?.appearance ?? JSON.parse(localStorage.getItem('atelier-desktop-appearance-v1') || 'null');
   // The allowlist matches src/i18n/locales.ts. ProfilePort takes over when ready.
   if (appearance?.uiLocale === 'en' || appearance?.uiLocale === 'ja') {
     document.documentElement.lang = appearance.uiLocale;
@@ -41,16 +40,15 @@ try {
   }
   startupThemeMode = appearance?.theme;
   const pixelTheme = appearance?.style === 'terraria';
-  document.documentElement.dataset.themeStyle = pixelTheme ? 'terraria' : 'atelier';
-  if (!pixelTheme && appearance?.palette === 'yozakura') document.documentElement.dataset.themePalette = 'yozakura';
-  const reduced = pixelTheme || appearance?.reducedGlass === true || ['(forced-colors: active)', '(prefers-contrast: more)', '(prefers-reduced-transparency: reduce)']
+  document.documentElement.dataset.themeStyle = pixelTheme ? 'terraria' : appearance?.style === 'manga' ? 'manga' : 'atelier';
+  if (document.documentElement.dataset.themeStyle === 'atelier' && appearance?.palette === 'yozakura') document.documentElement.dataset.themePalette = 'yozakura';
+  const reduced = document.documentElement.dataset.themeStyle !== 'atelier' || appearance?.reducedGlass === true || ['(forced-colors: active)', '(prefers-contrast: more)', '(prefers-reduced-transparency: reduce)']
     .some(query => matchMedia(query).matches);
   document.documentElement.dataset.reducedGlass = String(reduced);
   if (appearance?.glass === 'liquid' && !reduced) document.documentElement.dataset.glassMaterial = 'liquid';
 } catch { /* Invalid or unavailable preferences keep the light material. */ }
 try {
-  const savedTheme = localStorage.getItem('aics_theme');
-  const selectedTheme = startupThemeMode ?? savedTheme;
+  const selectedTheme = startupThemeMode ?? localStorage.getItem('aics_theme');
   const clock = new Date();
   const localMinute = clock.getHours() * 60 + clock.getMinutes();
   // Keep the classic first-paint script in step with terrariaDaylightTheme.

@@ -1,5 +1,6 @@
 import { nextTick, onActivated, onDeactivated, onMounted, onScopeDispose, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { isQuickRoute, nativeRouteCapturing, QUICK_SWITCH_MS } from '@/router/nativeRouteTransition'
 import { navigationRelation, type NavigationRelation } from '@/router/navigationItems'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 import { markUiFluidityForPath } from '@/utils/uiFluidityMeasurement'
@@ -14,7 +15,6 @@ const ROUTE_SPRING_FREQUENCY = 2.8
 const ROUTE_DURATION = 460
 const ROUTE_EASING = 'cubic-bezier(.22, 1, .36, 1)'
 const REDUCED_FADE_DURATION = 110
-const QUICK_SWITCH_MS = 220
 
 let cachedRouteCurve: { samples: number[]; duration: number } | undefined
 
@@ -67,11 +67,11 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
   watch(() => route.path, (to, from) => {
     if (from && from !== to) {
       const now = performance.now()
-      quickSwitch = now - lastNavigation < QUICK_SWITCH_MS
+      quickSwitch = isQuickRoute(route.fullPath) || now - lastNavigation < QUICK_SWITCH_MS
       lastNavigation = now
       hasNavigated = true
       relation = navigationRelation(from, to)
-      leaveScrollY = typeof window !== 'undefined' ? window.scrollY : 0
+      leaveScrollY = !nativeRouteCapturing() && typeof window !== 'undefined' ? window.scrollY : 0
     }
   }, { flush: 'sync' })
 
@@ -133,6 +133,7 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
     const path = isPageRoot ? (isShell && hasNavigated ? root.dataset.routePath : undefined) : root.dataset.routePath
     if (path && !isPageRoot) markUiFluidityForPath(path, 'shell-ready')
 
+    const native = nativeRouteCapturing()
     const effects: Animation[] = []
     let finished = false
     function finish() {
@@ -143,7 +144,7 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
       root.removeEventListener('pointerdown', accelerate, true)
       root.removeEventListener('keydown', accelerate, true)
       delete root.dataset.routeEntering
-      if (path && !isPageRoot) markUiFluidityForPath(path, 'settled')
+      if (!native && path && !isPageRoot) markUiFluidityForPath(path, 'settled')
       done()
     }
     function accelerate() {
@@ -160,7 +161,7 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
       ? (isControlPage || (isPageRoot && hasNavigated) ? root : null)
       : (isRouteView ? root : null)
     const surfaceContainer = isControlPage ? root.querySelector<HTMLElement>('#control-main') : outerTarget
-    if (!path || !outerTarget?.animate || document.hidden) { finish(); return }
+    if (native || !path || !outerTarget?.animate || document.hidden) { finish(); return }
 
     function playArrival() {
       arrival = { root, finish, accelerate }
@@ -261,7 +262,7 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
       : root.classList.contains('route-view')
     // Even an absolutely positioned outgoing desk still matches :has().
     // Release it before the next pixel page chooses its canopy height.
-    if (quickSwitch || !canAnimateLeave || !root.animate || document.hidden || prefersReducedMotion() || isPixelPage()) {
+    if (nativeRouteCapturing() || quickSwitch || !canAnimateLeave || !root.animate || document.hidden || prefersReducedMotion() || isPixelPage()) {
       done()
       return
     }

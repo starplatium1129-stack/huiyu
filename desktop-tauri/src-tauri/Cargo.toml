@@ -9,6 +9,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 huiyu-desktop-protocol = { path = "../../runtime-rs/crates/huiyu-desktop-protocol" }
+rusqlite = { version = "0.40", default-features = false, features = ["bundled"] }
 ring = "0.17.14"
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-global-shortcut = "2"

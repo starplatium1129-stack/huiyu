@@ -1,5 +1,38 @@
 @reference "./tailwind.css";
 @import "./card-glint.css";
+/* Keep the actual section as the observer/anchor target. Do not apply this to
+   the hero, fixed dialogs, or individual measured/virtualized list rows. The
+   remembered intrinsic block size (not an inline-size override) survives
+   scrolling away and back. Print always lays out the full page. */
+@media screen {
+  .home-journal, .home-atelier, .home-inspiration, .home-recent-scenes, .home-chibi-section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--home-section-estimate);
+    overflow-clip-margin: 1rem;
+  }
+  .home-journal { --home-section-estimate: clamp(32rem, calc(14rem + 43vw), 65rem); }
+  .home-inspiration { --strip-estimate: 22.4rem; --home-section-estimate: 0px; }
+  .home-inspiration.is-directory-pending, .home-inspiration:has(.pop-strip) { --home-section-estimate: var(--strip-estimate); }
+  .home-inspiration.is-directory-pending { min-block-size: var(--strip-estimate); }
+  .home-atelier { --home-section-estimate: 57rem; }
+  .home-chibi-section { --home-section-estimate: 30.5rem; }
+  .home-recent-scenes { --home-section-estimate: 320px; }
+  :root[data-theme-style='manga'] .home-atelier { --home-section-estimate: 240px; }
+  @media (max-width: 1000px) {
+    .home-atelier { --home-section-estimate: 88rem; }
+    .home-chibi-section { --home-section-estimate: 27.5rem; }
+  }
+  @media (max-width: 600px) {
+    .home-inspiration { --strip-estimate: 23.5rem; }
+    /* The document can temporarily be shorter on the first narrow-screen
+       history return. Keep these sections measured so the browser doesn't
+       clamp the saved bottom position to an estimated block size. */
+    .home-journal, .home-atelier, .home-inspiration, .home-recent-scenes, .home-chibi-section {
+      content-visibility: visible;
+      contain-intrinsic-block-size: none;
+    }
+  }
+}
 /* Character opening: artwork and an opaque reading plane share one stage. */
 .home-page { @apply tw:pb-s-8; }
 .home-page .container { max-width:1800px; padding-inline:var(--workspace-gutter,var(--s-5)); }
@@ -139,6 +172,7 @@
   opacity: 0;
   animation: hero-mote-drift var(--hm-duration) var(--atmosphere-mote-timing, var(--ease-in-out)) var(--hm-delay) infinite;
 }
+:root[data-overlay-open="true"] .home-hero :is(.hero-stage-glow, .hero-portrait-breath, .hero-mote),
 .home-hero[data-stage-paused="true"] :is(.hero-stage-glow, .hero-portrait-breath, .hero-mote) {
   animation-play-state: paused;
 }
@@ -219,6 +253,8 @@
 .atelier-archive-band { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--border-soft); }
 /* Authored illustrations and a larger drawing entry form one feature spread. */
 .home-atelier { padding-block:var(--s-4); }
+/* Anchor the real image box before its observer assigns a URL, without exposing a broken-image icon. */
+.home-atelier img:not([src]) { visibility: hidden; }
 .atelier-entries { display:grid; grid-template-columns:1.12fr 1fr 1fr; gap:var(--s-4); }
 @media (max-width:1000px) {
   .atelier-entries { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -298,6 +334,7 @@
 .pop-viewport.is-marquee .pop-track {
   animation: pop-marquee 56s linear infinite;
 }
+:root[data-overlay-open="true"] .pop-viewport.is-marquee .pop-track,
 .pop-viewport.is-marquee:is(:hover, :focus-within, [data-paused="true"]) .pop-track {
   animation-play-state: paused;
 }

@@ -1,12 +1,14 @@
 import { startArtworkSession, stopArtworkSession } from './storage/artworkSession'
 import { createApp, h, watch, type Component } from 'vue'
 import { createPinia } from 'pinia'
-import { initializePlatform, isDesktopHost } from './platform/initializePlatform'
+import { initializePlatform, isDesktopHost, readPlatformPresentation } from './platform/initializePlatform'
 import { setStartupProfile } from './platform/startupProfile'
 import { getDesktopWindowRole } from './platform/desktop/runtime'
 import { initializeTheme } from './composables/useTheme'
 import { initializeDesktopPreferences, installDesktopInteraction, useDesktopPreferences } from './composables/useDesktopInteraction'
 import { installFluidGlass, glassOptics } from './utils/fluidGlass'
+import { chineseFontWeights } from './assets/fontsChinese'
+import { scheduleBackgroundSteps } from './utils/taskScheduler'
 import { installDesktopZoom } from './composables/useDesktopZoom'
 import { contentMotion, installContentMotion } from './directives/contentMotion'
 import { shellText } from './i18n/shell'
@@ -38,6 +40,7 @@ let stopFontPreference = () => {}
 void (async () => {
   const role = getDesktopWindowRole()
   const desktopHost = isDesktopHost()
+  const boot = desktopHost ? readPlatformPresentation() : null
   const windowsDesktop = desktopHost && /^Win/.test(navigator.platform)
   if (windowsDesktop) document.documentElement.dataset.windowsDesktop = ''
   const appPromise = import('./App.vue')
@@ -71,14 +74,7 @@ void (async () => {
     }
   }
   preloadInitialRoute(initialPath)
-  if (role === 'atelier' && initialPath === '/') {
-    try {
-      const startPref = localStorage.getItem('huiyu.desktop.startPage') || ''
-      const lastPref = localStorage.getItem('huiyu.desktop.lastPage') || ''
-      const predicted = startPref === 'last' ? lastPref : startPref
-      if (predicted && predicted !== '/') preloadInitialRoute(predicted)
-    } catch { /* Ignore storage restrictions before profile hydration. */ }
-  }
+  if (boot && initialPath === '/' && boot.startPage !== '/') preloadInitialRoute(boot.startPage)
   let root: Component
   const app = createApp(() => h(root)).directive('content-motion', contentMotion).directive('glass-optics', glassOptics).use(createPinia())
   const routerReady = Promise.all([
@@ -100,43 +96,39 @@ void (async () => {
     else stopPlatform = platform.stop
     return platform
   })
-  if (desktopHost) setStartupProfile(platformReady)
+  if (desktopHost) setStartupProfile(platformReady, boot?.startPage === '/' && initialPath === '/')
   else void platformReady.catch(error => console.warn('资料初始化暂不可用', error))
-  initializeTheme()
+  const paintedTheme = boot && document.documentElement.dataset.theme
+  initializeTheme(paintedTheme === 'light' || paintedTheme === 'dark' ? paintedTheme : undefined)
   // Route and shell load in parallel with the theme and document lease.
   // The atelier can mount its status UI while the initial page is pending.
   const [shell, router] = await Promise.all([
     appPromise, routerReady,
-    initializeDesktopPreferences(),
+    initializeDesktopPreferences(boot?.appearance),
     startArtworkSession().catch(error => console.warn('作品清理保护不可用', error)),
   ])
   if (!router || disposed) return
   root = shell.default
   app.mount('#app')
-  let fontFrame = requestAnimationFrame(() => {
-    fontFrame = requestAnimationFrame(() => {
+  // Native companion controls and provider wiring are not speculative: don't
+  // strand them behind an idle timer (including when the document is hidden).
+  let platformFrame = requestAnimationFrame(() => {
+    platformFrame = requestAnimationFrame(() => {
       void platformReady.then(platform => { if (!disposed) return platform.afterMount() }).catch(error => console.warn('桌面辅助功能暂未就绪', error))
-      const load = () => {
-        if (disposed) return
-        void import('./assets/fonts').catch(error => console.warn('等宽字体暂未加载', error))
-        const { themeStyle } = useDesktopPreferences()
-        const loadChineseFont = () => void import('./assets/fontsChinese').catch(error => console.warn('中文字体暂未加载', error))
-        if (windowsDesktop) {
-          stopFontPreference = watch(themeStyle, style => {
-            if (style === 'terraria') loadChineseFont()
-          }, { immediate: true })
-        } else loadChineseFont()
-      }
-      if ('requestIdleCallback' in window) {
-        const idle = window.requestIdleCallback(load, { timeout: 1000 })
-        stopFontLoad = () => window.cancelIdleCallback(idle)
-      } else {
-        const timer = setTimeout(load, 0)
-        stopFontLoad = () => clearTimeout(timer)
-      }
     })
   })
-  stopFontLoad = () => cancelAnimationFrame(fontFrame)
+  const chineseFonts = chineseFontWeights.map(load => () => load().catch(error => console.warn('中文字体暂未加载', error)))
+  const stopFonts = scheduleBackgroundSteps([
+    () => import('./assets/fonts').catch(error => console.warn('等宽字体暂未加载', error)),
+    ...(windowsDesktop ? [] : chineseFonts),
+  ])
+  if (windowsDesktop) {
+    const { themeStyle } = useDesktopPreferences()
+    stopFontPreference = watch(themeStyle, (style, _, onCleanup) => {
+      if (style === 'terraria') onCleanup(scheduleBackgroundSteps(chineseFonts))
+    }, { immediate: true })
+  }
+  stopFontLoad = () => { cancelAnimationFrame(platformFrame); stopFonts() }
   const stopDesktopInteraction = installDesktopInteraction(router, desktopHost)
   const stopFluidGlass = installFluidGlass()
   const stopDesktopZoom = installDesktopZoom()

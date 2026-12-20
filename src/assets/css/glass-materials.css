@@ -102,6 +102,12 @@
     backdrop-filter:var(--liquid-filter-menu);
   }
 
+  /* This is the only full-width navigation popover. Keep its tint/rim but use
+     a smaller, constant kernel; never animate the backdrop root or the filter. */
+  body .nav-more-menu {
+    --liquid-filter-menu:blur(6px) saturate(150%) brightness(var(--liquid-brightness));
+  }
+
   /* Clear optical chrome over artwork/canvas. */
   body [data-fluid-glass='clear'] {
     isolation:isolate;

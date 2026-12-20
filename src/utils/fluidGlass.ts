@@ -1,5 +1,6 @@
 import type { ObjectDirective } from 'vue'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
+import { scheduleBackgroundSteps } from './taskScheduler'
 import { prefersReducedMotion } from './motionPreference'
 
 const surfaces = new Set<HTMLElement>()
@@ -58,19 +59,29 @@ export function installFluidGlass(): () => void {
   let disposed = false
   let visible = !document.hidden
   let mount: typeof import('./fluidGlassRenderer').mountFluidGlass | undefined
-  let loading = false
+  let pending: (() => void) | undefined
   function reconcile() {
     if (disposed) return
-    if (!allowsLiquidGlass()) { renderer?.stop(); renderer = undefined; return }
-    if (mount) {
-      if (visible) renderer ??= mount()
-      renderer?.setPaused(!visible)
-    } else if (visible && !loading) {
-      loading = true
-      void Promise.all([import('./fluidGlassRenderer'), import('../assets/css/glass-materials.css')]).then(([renderer]) => {
-        mount = renderer.mountFluidGlass; loading = false; reconcile()
-      }).catch(() => { loading = false /* Keep the existing frosted fallback if the optional chunk fails. */ })
+    if (!allowsLiquidGlass()) {
+      pending?.(); pending = undefined
+      renderer?.stop(); renderer = undefined
+      return
     }
+    if (renderer) { renderer.setPaused(!visible); return }
+    if (!visible || pending) return
+    // A theme or visibility change during the import must not construct a stale
+    // renderer. Its DOM reads/observer setup get their own later background slice.
+    pending = scheduleBackgroundSteps([
+      async signal => {
+        if (mount) return
+        const [module] = await Promise.all([import('./fluidGlassRenderer'), import('../assets/css/glass-materials.css')])
+        if (!signal.aborted) mount = module.mountFluidGlass
+      },
+      () => {
+        pending = undefined
+        if (!disposed && visible && allowsLiquidGlass() && mount) renderer = mount()
+      },
+    ], { spacing: 0 })
   }
   const preferences = new MutationObserver(reconcile)
   preferences.observe(root, { attributes: true, attributeFilter: ['data-glass-material', 'data-fluid-effects', 'data-reduced-glass', 'data-theme-style'] })
@@ -78,7 +89,7 @@ export function installFluidGlass(): () => void {
   const stopVisibility = observeWindowVisibility(value => { visible = value; reconcile() })
   installed = () => {
     if (disposed) return
-    disposed = true
+    disposed = true; pending?.(); pending = undefined
     preferences.disconnect()
     queries.forEach(query => query.removeEventListener('change', reconcile))
     stopVisibility()

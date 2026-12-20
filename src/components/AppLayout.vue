@@ -7,8 +7,8 @@
     <GuestGuide v-if="!startupProfilePending" />
     <!-- 必须是真的 <main>：skip-link 指向这里，之前是 div，跳转链接落在一个普通容器上 -->
     <main id="main" class="page-main tw:relative tw:z-(--z-raised) tw:flex-1 tw:min-w-0 tw:grid" tabindex="-1"
-      :aria-busy="startupProfilePending || !!pendingPath || undefined">
-      <StudioPageSkeleton v-if="startupProfilePending" class="startup-profile-skeleton" variant="home" :label="t('localProfile')" />
+      :aria-busy="blockStartupPage || !!pendingPath || undefined">
+      <StudioPageSkeleton v-if="blockStartupPage" class="startup-profile-skeleton" variant="home" :label="t('localProfile')" />
       <RouterView v-else v-slot="{ Component, route }">
         <Transition appear :css="false" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave" @enter-cancelled="onEnterCancelled" @leave-cancelled="onLeaveCancelled">
           <!-- 缓存页面的筛选、滚动与编辑状态；作品册停用时释放有缩略图的原图，
@@ -60,10 +60,13 @@ import StudioPageSkeleton from './ui/StudioPageSkeleton.vue'
 import { useRoute } from 'vue-router'
 import { computed, defineAsyncComponent } from 'vue'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
-import { startupProfilePending } from '@/platform/startupProfile'
+import { startupHomePreview, startupProfilePending } from '@/platform/startupProfile'
 
 const ThemeClickFeedback = defineAsyncComponent(() => import('./visual/ThemeClickFeedback.vue'))
 const currentRoute = useRoute()
+// Only the public home surface can mount early. Editor drafts, galleries and
+// guest onboarding remain behind their original profile barrier.
+const blockStartupPage = computed(() => startupProfilePending.value && !(startupHomePreview.value && currentRoute.path === '/'))
 const documentationUrl = computed(() => resolveRuntimeUrl('/docs/index.html'))
 function focusMain() { document.getElementById('main')?.focus({ preventScroll: true }) }
 const { onBeforeEnter, onEnter, onLeave, onEnterCancelled, onLeaveCancelled } = useRouteTransition()

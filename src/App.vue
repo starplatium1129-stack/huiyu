@@ -52,11 +52,13 @@ import { useRouteTransition } from '@/composables/useRouteTransition'
 import { routeRecovery } from '@/router/navigationRequests'
 import { isLocalStudioHost, offHostEvent, onHostEvent } from '@/platform/desktop/hostApi'
 import { useDesktopDiagnostics } from '@/composables/useDesktopDiagnostics'
+import { scheduleBackgroundSteps } from '@/utils/taskScheduler'
 import { onDesktopShellMenuAction } from '@/platform/desktop/shell'
 
 function useCharacterArtRefresh() {
   let controller: AbortController | null = null
   let channel: BroadcastChannel | null = null
+  let stopStartupRefresh: (() => void) | undefined
   async function refresh() {
     controller?.abort()
     if (!isLocalStudioHost()) { clearCharacterArtManifest(); return }
@@ -64,19 +66,21 @@ function useCharacterArtRefresh() {
     try { await characterArtApi.get({ signal: current.signal }) }
     catch { /* Optional overrides leave the builtin catalog available while disconnected. */ }
   }
-  watch(runtimeResourceIdentity, () => { clearCharacterArtManifest(); void refresh() })
+  // Invalidation must still be immediate when the user switches workspaces.
+  function refreshNow() { stopStartupRefresh?.(); void refresh() }
+  watch(runtimeResourceIdentity, () => { clearCharacterArtManifest(); refreshNow() })
   onMounted(() => {
-    void refresh()
+    stopStartupRefresh = scheduleBackgroundSteps([refresh])
     if (isLocalStudioHost() && typeof BroadcastChannel !== 'undefined') {
       try {
         channel = new BroadcastChannel(CHARACTER_ART_CHANNEL)
         channel.onmessage = ({ data }) => {
-          if (data?.identity === runtimeResourceIdentity() && data?.sender !== CHARACTER_ART_SENDER) void refresh()
+          if (data?.identity === runtimeResourceIdentity() && data?.sender !== CHARACTER_ART_SENDER) refreshNow()
         }
       } catch { /* Builtin art remains available if this origin disallows channels. */ }
     }
   })
-  onUnmounted(() => { controller?.abort(); channel?.close() })
+  onUnmounted(() => { stopStartupRefresh?.(); controller?.abort(); channel?.close() })
 }
 
 const IDLE_DELAY_MS = 5 * 60_000
@@ -160,6 +164,7 @@ onErrorCaptured((error, instance, info) => {
 })
 const layoutMotion = useRouteTransition({ shell: true })
 let detachDesktopNavigation: (() => void) | undefined
+let stopMediaCheck: (() => void) | undefined
 let detachMediaBootstrap: (() => void) | undefined
 let detachDiagnostics: (() => void) | undefined
 const onOpenMediaOnboarding = () => {
@@ -170,22 +175,35 @@ onMounted(() => {
   if (diagnostics) detachDiagnostics = onDesktopShellMenuAction('export-diagnostics', () => { void diagnostics.exportDiagnostics() })
   if (localStudioHost && !isCompanion.value) {
     window.addEventListener('huiyu:media-packs-onboarding', onOpenMediaOnboarding)
-    const check = async () => {
-      const mod = await import('@/composables/useMediaPacks')
-      if (isCompanion.value) return
-      await mod.checkMediaPacksOnboarding()
-      if (mod.onboardingVisibleState.value) onOpenMediaOnboarding()
+    let scheduledOwner: string | undefined
+    const cancelCheck = () => { stopMediaCheck?.(); stopMediaCheck = undefined; scheduledOwner = undefined }
+    const check = () => {
+      const owner = runtimeResourceIdentity()
+      // Ready notifications can repeat while the gateway is publishing state.
+      // Do not continually restart the same owner's pending idle window.
+      if (stopMediaCheck && owner === scheduledOwner) return
+      cancelCheck(); scheduledOwner = owner
+      stopMediaCheck = scheduleBackgroundSteps([async signal => {
+        try {
+          const mod = await import('@/composables/useMediaPacks')
+          if (signal.aborted || isCompanion.value) return
+          await mod.checkMediaPacksOnboarding()
+          if (!signal.aborted && mod.onboardingVisibleState.value) onOpenMediaOnboarding()
+        } finally { if (!signal.aborted) stopMediaCheck = undefined }
+      }])
     }
     if (desktop) {
       detachMediaBootstrap = onDesktopRuntime(state => {
-        if (state.connection === 'ready') void check()
+        if (state.connection === 'ready') check()
+        else cancelCheck()
       })
-    } else void check()
+    } else check()
   }
 })
 onUnmounted(() => {
   detachDesktopNavigation?.()
   detachMediaBootstrap?.()
+  stopMediaCheck?.()
   detachDiagnostics?.()
   window.removeEventListener('huiyu:media-packs-onboarding', onOpenMediaOnboarding)
 })

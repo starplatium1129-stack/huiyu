@@ -1,4 +1,5 @@
 import { watchEffect } from 'vue'
+import { installNativeRouteTransitions } from './nativeRouteTransition'
 import { shellText } from '@/i18n/shell'
 import { routeTitle } from './routeTitle'
 import { useTaskCenter, approveTaskReload } from '@/composables/useTaskCenter'
@@ -182,6 +183,7 @@ const stopTitle = watchEffect(() => {
   const title = routeTitle(route, 'brand')
   document.title = title === brand ? brand : `${title} · ${brand}`
 })
-if (import.meta.hot) import.meta.hot.dispose(stopTitle)
+const stopNativeMotion = installNativeRouteTransitions(router)
+if (import.meta.hot) import.meta.hot.dispose(() => { stopTitle(); stopNativeMotion() })
 
 export default router

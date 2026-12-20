@@ -62,6 +62,7 @@
     "scenes:build": "node scripts/maintenance/build-scenes.ts",
     "scenes:pin": "node scripts/maintenance/pin-scene-prompts.ts --check",
     "scenes:pin-capture": "node scripts/maintenance/pin-scene-prompts.ts --capture",
+    "home-art:build": "node scripts/maintenance/build-home-chapter-art.ts",
     "particles:build": "python scripts/maintenance/build-particle-portraits.py",
     "character:onboard": "node scripts/maintenance/workflow-onboard-popular-character.ts",
     "popular:build": "node scripts/maintenance/build-popular.ts",

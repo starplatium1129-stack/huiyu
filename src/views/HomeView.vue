@@ -79,7 +79,7 @@
     <nav v-if="manga" class="container manga-chapters" :aria-label="t('chapters')">
       <RouterLink v-for="(entry,index) in creationEntries" :key="entry.id" :to="entry.to"
         :style="{ '--panel': index }" :title="entry.action">
-        <img :src="entryPreviews.get(entry.art) || entry.art" alt="" decoding="async" draggable="false" />
+        <HomeChapterArt :art="entry.art" :lead="entry.id === 'make'" panel />
         <span aria-hidden="true">0{{ index + 1 }}</span>
         <strong>{{ entry.title }} <ArchiveIcon name="chevron-down" /></strong>
       </RouterLink>
@@ -128,7 +128,7 @@
         @close="recentPreview = null" @resume="resumeRecent" />
     </section>
     <!-- 最近用过的场景 -->
-    <section class="container home-section" v-if="recentScenes.length" data-reveal>
+    <section class="container home-section home-recent-scenes" v-if="recentScenes.length" data-reveal>
       <div class="home-section-head">
         <h2 data-screentone-furniture>{{ t('recentScenes') }}</h2>
         <RouterLink to="/scene-explorer" class="link">{{ t('viewAll') }}</RouterLink>
@@ -146,9 +146,9 @@
       </div>
     </section>
 
-    <HomeArtJournal :scenes="featuredScenes" :loading="!journalReady || journalLoading" :error="journalError" :can-refresh="canRefreshJournal" @approach="journalReady = true" @refresh="refreshJournal" />
+    <HomeArtJournal class="home-journal" :scenes="featuredScenes" :loading="!journalReady || journalLoading" :error="journalError" :can-refresh="canRefreshJournal" @approach="journalReady = true" @refresh="refreshJournal" />
 
-    <section ref="inspirationSection" class="container home-inspiration" :aria-label="t('inspirationSection')">
+    <section ref="inspirationSection" class="container home-inspiration" :class="{ 'is-directory-pending': directoryPending && !popularCharacters.length }" :aria-label="t('inspirationSection')">
         <!-- 热门角色：样张立绘横条，点击进入该角色的场景库 -->
         <ArchiveStatePanel v-if="artworkReady.characters && sceneStore.metaFailedFiles.has('popular-directory.json')" compact kind="error" :title="t('characterListFailed')">
           <button type="button" class="btn btn-ghost btn-sm" @click="loadPopularCharacters"><ArchiveIcon name="refresh" />{{ t('tryAgain') }}</button>
@@ -231,14 +231,14 @@
       </div>
       <div v-if="!manga" class="atelier-entries">
         <StudioIllustratedCard v-for="entry in creationEntries" :key="entry.id" :to="entry.to" :title="entry.title" :action="entry.action" :lead="entry.id === 'make'">
-          <template #art><img v-if="artworkReady.entries" :srcset="entrySrcset(entry.art)" sizes="(max-width: 1000px) 46vw, min(33vw, 520px)" :src="entry.art" width="1536" height="1024" alt="" loading="lazy" decoding="async" draggable="false" /></template>
+          <template #art><HomeChapterArt :art="entry.art" :active="artworkReady.entries" :lead="entry.id === 'make'" /></template>
         </StudioIllustratedCard>
       </div>
       <div ref="toolsSection" class="atelier-archive-band" :aria-label="t('resourcesAndWorks')">
         <div class="tools-grid">
-          <StudioIllustratedCard to="/character" :title="shellText('characters')" icon="character" compact><template #art><img v-if="artworkReady.tools" :src="characterSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
-          <StudioIllustratedCard to="/lora" :title="t('models')" icon="model" compact><template #art><img v-if="artworkReady.tools" :src="modelSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
-          <StudioIllustratedCard to="/gallery" :title="shellText('navWorks')" icon="gallery" compact><template #art><img v-if="artworkReady.tools" :src="collectionSpot" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
+          <StudioIllustratedCard to="/character" :title="shellText('characters')" icon="character" compact><template #art><img :src="artworkReady.tools ? characterSpot : undefined" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
+          <StudioIllustratedCard to="/lora" :title="t('models')" icon="model" compact><template #art><img :src="artworkReady.tools ? modelSpot : undefined" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
+          <StudioIllustratedCard to="/gallery" :title="shellText('navWorks')" icon="gallery" compact><template #art><img :src="artworkReady.tools ? collectionSpot : undefined" width="512" height="512" alt="" loading="lazy" decoding="async" draggable="false" /></template></StudioIllustratedCard>
         </div>
       </div>
     </section>
@@ -251,6 +251,8 @@ import { homeText as t } from '@/i18n/home'
 import { shellText } from '@/i18n/shell'
 import { uiLocale } from '@/i18n/runtime'
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { startupHomePreview, startupProfilePending } from '@/platform/startupProfile'
+import { onDesktopRuntime } from '@/platform/desktop/connection'
 import { profileSnapshotIsCurrent } from '@/platform/initializePlatform'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
@@ -286,7 +288,18 @@ function resumeRecent(item: ArtworkRecord) { void router.push(artworkContinueTar
 // while hidden, but never blank or re-deal an already opened page on return.
 const active = ref(true), windowVisible = ref(false), opened = ref(false)
 const stopVisibility = observeWindowVisibility(visible => { windowVisible.value = visible })
-const foreground = computed(() => active.value && windowVisible.value)
+// Text, navigation and muse controls are safe to mount before profile authority.
+// Never start artwork/draft/media reads against a provisional repository.
+const previewHome = startupHomePreview.value
+const confirmed = ref(!previewHome)
+if (previewHome) {
+  const refresh = () => { confirmed.value = profileSnapshotIsCurrent() }
+  const stop = onDesktopRuntime(refresh)
+  window.addEventListener('huiyu:profile-sync-complete', refresh)
+  onUnmounted(() => { stop(); window.removeEventListener('huiyu:profile-sync-complete', refresh) })
+}
+const profileReadable = computed(() => !startupProfilePending.value && confirmed.value)
+const foreground = computed(() => active.value && windowVisible.value && profileReadable.value)
 watch(foreground, shown => { if (shown) opened.value = true }, { immediate: true })
 onActivated(() => { active.value = true })
 onDeactivated(() => { active.value = false; recentPreview.value = null })
@@ -314,16 +327,8 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import { useStageParallax } from '@/composables/useStageParallax'
 import { useMotionPreference } from '@/composables/useMotionPreference'
-import studioOriginal from '@/assets/illustrations/atelier-studio.webp'
-import studioPreview from '@/assets/illustrations/atelier-studio-768.webp'
-import scenePreview from '@/assets/illustrations/home-scene-768.webp'
-import motionPreview from '@/assets/illustrations/home-motion-768.webp'
-import roomPreview from '@/assets/illustrations/home-room-768.webp'
-import archivePreview from '@/assets/illustrations/home-archive-768.webp'
-import sceneOriginal from '@/assets/illustrations/home-scene.webp'
-import motionOriginal from '@/assets/illustrations/home-motion.webp'
-import roomOriginal from '@/assets/illustrations/home-room.webp'
-import archiveOriginal from '@/assets/illustrations/home-archive.webp'
+import HomeChapterArt from '@/components/home/HomeChapterArt.vue'
+import { useHomeChapterArt } from '@/composables/useHomeChapterArt'
 import characterOriginal from '@/assets/illustrations/atelier-character-spot.webp'
 import modelOriginal from '@/assets/illustrations/atelier-model-spot.webp'
 import collectionOriginal from '@/assets/illustrations/atelier-collection-spot.webp'
@@ -373,11 +378,11 @@ onMounted(() => {
   for (const section of sections.keys()) if (section) artworkObserver.observe(section)
 })
 onUnmounted(() => artworkObserver?.disconnect())
-const studioArt = useThemeIllustration(studioOriginal, 'draw')
-const sceneArt = useThemeIllustration(sceneOriginal, 'scene')
-const motionArt = useThemeIllustration(motionOriginal, 'motion')
-const roomArt = useThemeIllustration(roomOriginal, 'room')
-const archiveArt = useThemeIllustration(archiveOriginal, 'collection')
+const studioArt = useHomeChapterArt('draw')
+const sceneArt = useHomeChapterArt('scene')
+const motionArt = useHomeChapterArt('motion')
+const roomArt = useHomeChapterArt('room')
+const archiveArt = useHomeChapterArt('collection')
 const characterSpot = useThemeIllustration(characterOriginal, 'character')
 const modelSpot = useThemeIllustration(modelOriginal, 'model')
 const collectionSpot = useThemeIllustration(collectionOriginal, 'collection')
@@ -411,12 +416,6 @@ const homeMuse = ref<'nene' | 'natsume'>('nene')
 const museDirection = ref<'next' | 'prev'>('next')
 const museSheenKey = ref(0)
 const museThemeStyle = useCharacterAtmosphere(() => homeMuse.value, () => sceneStore.characters)
-const entryPreviews = new Map([[studioOriginal, studioPreview], [sceneOriginal, scenePreview],
-  [motionOriginal, motionPreview], [roomOriginal, roomPreview], [archiveOriginal, archivePreview]])
-function entrySrcset(source: string) {
-  const preview = entryPreviews.get(source)
-  return preview ? `${preview} 768w, ${source} 1536w` : undefined
-}
 const creationEntries = computed(() => [
   { id: 'make', title: t('startDrawing'), action: t('openDrawing'), to: '/prompt-builder', art: studioArt.value },
   { id: 'scene', title: shellText('inspiration'), action: t('findInspiration'), to: '/scene-explorer', art: sceneArt.value },
@@ -488,10 +487,16 @@ function retryHero(event: MouseEvent) {
 const popularCharacters = computed(() => sceneStore.directoryCharacters)
 const popularStripCharacters = computed(() => popularCharacters.value.slice(0, 16))
 const canPopMarquee = computed(() => popularStripCharacters.value.length >= 6)
+const directoryPending = ref(true)
+let directoryRequest = 0
 function loadPopularCharacters() {
+  if (!profileReadable.value) return
+  const request = ++directoryRequest
+  directoryPending.value = true
   void sceneStore.loadCharacterDirectory().catch(error => console.warn('角色加载失败：', error))
+    .finally(() => { if (request === directoryRequest) directoryPending.value = false })
 }
-watch(() => sceneStore.version, () => { if (artworkReady.characters) loadPopularCharacters() })
+watch([() => sceneStore.version, profileReadable], () => { if (artworkReady.characters) loadPopularCharacters() })
 function portraitSrc(id: string): string {
   // 横条卡片仅 ~180px 宽，加载 1.2MB 原图曾把首页资源预算打爆 5 倍（16MB）。
   // 改用 build-character-thumbs.py 预生成的 360px WebP 缩略图（~19KB/张）；

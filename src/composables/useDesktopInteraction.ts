@@ -1,4 +1,5 @@
-import { profileLocalStorage as localStorage, subscribeProfileKey } from '../platform/web/profileStorage.ts'
+import type { DesktopBootVisuals } from '../../types/desktop-boot'
+import { profileLocalStorage as localStorage, profileWriteStatus, subscribeProfileKey } from '../platform/web/profileStorage.ts'
 import { nextTick, readonly, ref, watch } from 'vue'
 import type { Router } from 'vue-router'
 import { applyTheme, runThemeReveal, useTheme } from './useTheme'
@@ -58,7 +59,7 @@ function loadThemeStyle() {
   ]).catch(error => console.warn('像素主题样式加载失败，可刷新后重试', error))
 }
 
-export function initializeDesktopPreferences() {
+export function initializeDesktopPreferences(preview?: DesktopBootVisuals['appearance']) {
   if (initialized) return loadThemeStyle()
   initialized = true
   const dark = matchMedia('(prefers-color-scheme: dark)')
@@ -72,16 +73,16 @@ export function initializeDesktopPreferences() {
   let lastLegacy: string | null | undefined
   let tintFrame = 0
   let daylightTimer: ReturnType<typeof setTimeout> | undefined
-  function read() {
+  function read(firstPaint?: DesktopBootVisuals['appearance']) {
     let locale: unknown
     reading = true
     try {
-      const raw = localStorage.getItem(KEY)
-      const legacy = localStorage.getItem(THEME_SETTING.key)
-      if (raw === lastAppearance && legacy === lastLegacy) return false
+      const raw = firstPaint ? undefined : localStorage.getItem(KEY)
+      const legacy = firstPaint ? undefined : localStorage.getItem(THEME_SETTING.key)
+      if (!firstPaint && raw === lastAppearance && legacy === lastLegacy) return false
       lastAppearance = raw
       lastLegacy = legacy
-      const saved = JSON.parse(raw || 'null')
+      const saved = firstPaint ?? JSON.parse(raw || 'null')
       locale = saved?.uiLocale
       themeMode.value = ['system', 'dark', 'light', 'daylight'].includes(saved?.theme) ? saved.theme : legacy === 'dark' || legacy === 'light' ? legacy : 'system'
       themeStyle.value = readThemeStyle(saved?.style)
@@ -135,7 +136,7 @@ export function initializeDesktopPreferences() {
     if (motionChanged) window.dispatchEvent(new Event('atelier:motion-preference'))
     return loadThemeStyle()
   }
-  read()
+  read(preview)
   const appearanceReady = apply()
   watch([themeMode, themeStyle, themePalette, motionMode, reducedGlass, glassMode], () => { if (!reading) { save(); apply() } }, { flush: 'sync' })
   // Tint previews coalesce CSS updates per frame and debounce storage writes to keep slider dragging lockstep smooth.
@@ -153,6 +154,8 @@ export function initializeDesktopPreferences() {
   function syncAppearance() {
     // Optimistic cache notifications and an older acknowledgement must not
     // displace a more recent preview. Re-read merged fields once it settles.
+    if (preview && profileWriteStatus().blocked) return
+    preview = undefined
     if (!appearanceWriter.holdsPreview() && read()) apply()
   }
   watch(appearanceWriter.state, state => {

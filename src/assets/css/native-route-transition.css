@@ -1,0 +1,32 @@
+/* Route snapshots animate only the changing workspace, never the live nav or
+   an offscreen duplicate KeepAlive tree. /control changes the whole shell. */
+:root[data-route-transition] { view-transition-name: none; }
+:root[data-route-transition]:not([data-route-transition^='shell']) .page-main,
+:root[data-route-transition^='shell'] .route-stage { view-transition-name: huiyu-route; }
+:root[data-route-transition]::view-transition { pointer-events: none; }
+:root[data-route-transition]::view-transition-group(huiyu-route) {
+  --turn-travel: 12px;
+  --turn-slant: 0px;
+  --turn-x: 0px;
+  --turn-y: var(--turn-travel);
+  --turn-time: 180ms;
+  animation: none;
+}
+:root[data-theme-style='manga']::view-transition-group(huiyu-route) {
+  --turn-travel: 15px; --turn-slant: 3px; --turn-x: var(--turn-slant); --turn-time: 155ms;
+}
+:root[data-theme-style='terraria']::view-transition-group(huiyu-route) {
+  --turn-travel: 6px; --turn-time: 130ms;
+}
+:root[data-route-transition='left']::view-transition-group(huiyu-route) { --turn-x: calc(-1 * var(--turn-travel)); --turn-y: var(--turn-slant); }
+:root[data-route-transition='right']::view-transition-group(huiyu-route) { --turn-x: var(--turn-travel); --turn-y: var(--turn-slant); }
+:root:is([data-route-transition='up'], [data-route-transition='shell-back'])::view-transition-group(huiyu-route) { --turn-y: calc(-1 * var(--turn-travel)); }
+:root[data-route-transition]::view-transition-old(huiyu-route),
+:root[data-route-transition]::view-transition-new(huiyu-route) {
+  mix-blend-mode: normal;
+  animation: var(--turn-time) var(--ease-out) both;
+}
+:root[data-route-transition]::view-transition-old(huiyu-route) { animation-name: huiyu-route-depart; }
+:root[data-route-transition]::view-transition-new(huiyu-route) { animation-name: huiyu-route-arrive; }
+@keyframes huiyu-route-depart { to { opacity: 0; } }
+@keyframes huiyu-route-arrive { from { opacity: .35; transform: translate(var(--turn-x), var(--turn-y)); } }

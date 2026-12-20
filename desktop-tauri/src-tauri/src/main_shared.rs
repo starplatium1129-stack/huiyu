@@ -211,7 +211,18 @@ pub fn open_atelier(app: &AppHandle, gateway_url: &str, target: Option<&str>) {
         let bounds = &placement.logical;
         let presentation = load_window_presentation(&state.paths.atelier_window_file);
         save_window_bounds(&state.paths.atelier_window_file, bounds, Some(&placement.physical));
-        match webview_builder(&app, "atelier", source)
+        let mut builder = webview_builder(&app, "atelier", source);
+        // An externally attached server can have a different durable workspace;
+        // its origin proof alone does not make this host's settings current.
+        let managed = app.try_state::<crate::gateway::GatewaySupervisor>().is_some_and(|gateway| gateway.owns_gateway());
+        if state.bundled_ui || managed {
+            let endpoint = state.gateway_endpoint.recover_lock().origin.map(|origin| origin.0);
+            if let Some(script) = crate::atelier_boot::script(&state.paths.config_root, &state.paths.source_profile_id,
+                state.bundled_ui, endpoint, &pathname) {
+                builder = builder.initialization_script(script);
+            }
+        }
+        match builder
             .title("绘遇 · HUIYU")
             // The controlled bridge clamps and persists Ctrl±/0 and Ctrl+wheel.
             .zoom_hotkeys_enabled(false)

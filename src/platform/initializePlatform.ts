@@ -1,3 +1,4 @@
+import { readAtelierBoot } from './desktop/bootVisuals'
 import { configureArtworkRepository } from '@/storage/artworkRepository'
 import { createWebArtworkRepository } from './web/artworkRepository'
 import { assertMigrationAuthority, hasPendingArtworkSource, initializeMigrationParticipant, retireWebArtworkWrites } from './web/migrationBarrier'
@@ -11,6 +12,10 @@ import type { ProfileDomain } from '../../types/profile'
 import { artworkCleanupFrozen, consumeTaskReloadApproval, maintenanceFrozen, windowTasksBusy } from './maintenanceParticipants'
 
 export { isDesktopHost }
+
+// Capture display hints separately from the authoritative bootstrap. Calling this
+// never configures a runtime URL, opens storage, or unblocks an operation.
+export function readPlatformPresentation() { return readAtelierBoot() }
 
 // A ready gateway may already belong to B while the profile cache is still A.
 // Consumers showing a snapshot can check the same fence as the desktop sync.
@@ -82,8 +87,8 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
           await activateProfileStorage(createProfilePort(command => { check(); return workspaceRequest(command) }, profileEpoch), windowId)
         } else { setProfileConnectionBlocked(false); await refreshProfileStorage(domains) }
       } else if (!profileRuntimeActive() && !isNativeDesktopOrigin(location.origin)) setProfileConnectionBlocked(false)
-      if (alive && !profileWriteStatus().blocked) window.dispatchEvent(new Event('huiyu:profile-sync-complete'))
       syncedAuthority = authority; syncedEpoch = profileEpoch()
+      if (alive && !profileWriteStatus().blocked) window.dispatchEvent(new Event('huiyu:profile-sync-complete'))
       return state
     }
     const failure = () => { setProfileConnectionBlocked(true); window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: '本机资料尚未连接，请重试连接并保持窗口打开。' })) }

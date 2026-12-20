@@ -13,7 +13,7 @@ import type { CharacterConfig } from '@/config/characters'
 import type { useChatStorage } from '@/composables/chat/useChatStorage'
 import { useVoice } from '@/composables/useVoice'
 import type { CharacterPetControls } from '@/composables/chat/useCharacterStageBridge'
-import { clearStoredChatContent, chatResetRevision } from '@/storage/chatMaintenance'
+import { chatResetRevision } from '@/storage/chatMaintenance'
 import { confirmAction } from '@/composables/useConfirm'
 import { withChatTurn, useChatRegenerationEligibility } from './chatWindowHelpers'
 import { notifyChatPlayback } from '@/storage/chatWindowState'
@@ -382,6 +382,8 @@ export function useCharacterRoomLifecycle(options: {
     if (busy.value) abortCurrentRequest(true)
     voice.stop({ preserveMessageAudio: false, silent: true })
     try {
+      const { clearStoredChatContent } = await import('@/storage/clearStoredChatContent')
+      if (isDisposed()) return
       const result = await clearStoredChatContent()
       if (isDisposed()) return
       if (activeChar.value === inputOwner.character && inputRevision === inputOwner.revision) clearDraftInput()

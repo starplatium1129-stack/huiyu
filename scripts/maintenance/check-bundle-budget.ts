@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { Manifest } from 'vite';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { firstScreenDependencyViolations, type ChunkHeavyPackages } from './first-screen-deps.ts';
+import { commonBootSources, firstScreenDependencyViolations, type ChunkHeavyPackages } from './first-screen-deps.ts';
 
 interface PageMapping { route: string; sources: string[]; unknown: string[] }
 
@@ -181,6 +181,25 @@ function staticClosureKeys(manifest: Manifest, roots: readonly string[]) {
   return [...seen];
 }
 
+/** Count actual output files once, not the number of manifest edges. Keep the
+ * four-source cold-home audit comparable to the initial baseline and ALSO check
+ * the router/navigation imports started by main.ts (they are not Vue route records). */
+function traffic(manifest: Manifest, roots: string[], sizeOf: (file: string) => number, warm = new Set<string>()) {
+  const files = new Set<string>();
+  for (const key of staticClosureKeys(manifest, roots)) {
+    const entry = manifest[key];
+    if (!entry) throw new Error(`Missing startup manifest entry: ${key}`);
+    for (const file of [entry.file, ...(entry.css ?? [])]) {
+      if (/\.(?:js|css)$/.test(file) && !warm.has(file)) files.add(file);
+    }
+  }
+  const js = [...files].filter(file => file.endsWith('.js'));
+  const css = [...files].filter(file => file.endsWith('.css'));
+  return { javascript: js.length, stylesheets: css.length, requests: files.size,
+    jsBytes: js.reduce((n, file) => n + sizeOf(file), 0), cssBytes: css.reduce((n, file) => n + sizeOf(file), 0),
+    jsUnder5KiB: js.filter(file => sizeOf(file) < 5 * 1024).length, files: [...files].sort() };
+}
+
 function staticClosureSize(manifest: Manifest, startKey: string, sizeOf: (file: string) => number) {
   return staticClosureKeys(manifest, [startKey]).reduce((total, key) => {
     const file = manifest[key] && manifest[key].file;
@@ -253,6 +272,10 @@ function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options:
     pages?: ReturnType<typeof pageBundleReport>;
     pageMeasurement?: { mode: string; unit: string; scope: string; manifestSha256: string; routerSha256: string };
     entryClosureJavaScript?: number;
+    traffic?: {
+      manifestEntries: number; appJsCssFiles: number; coldHome: ReturnType<typeof traffic>; boot: ReturnType<typeof traffic>;
+      addedFromHome: Record<string, ReturnType<typeof traffic>>;
+    };
     firstScreen?: { javascript: number; files: string[]; excludedHeavyPackages: true };
   } = evaluateManifest(manifest, entry.key, sizeOf);
   const routerSource = fs.readFileSync(path.resolve(import.meta.dirname, '../../src/router/index.ts'), 'utf8');
@@ -270,9 +293,27 @@ function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options:
   const moduleInventoryPath = path.join(distDir, '.vite', 'first-screen-deps.json');
   if (!fs.existsSync(moduleInventoryPath)) throw new Error(`Vite bundled-module inventory missing: ${moduleInventoryPath}`);
   const inventory: ChunkHeavyPackages = JSON.parse(fs.readFileSync(moduleInventoryPath, 'utf8'));
-  const dependencyViolations = firstScreenDependencyViolations(homepage.javascriptFiles, inventory);
+  const bootSources: Record<string, string> = JSON.parse(fs.readFileSync(path.join(distDir, '.vite/boot-sources.json'), 'utf8'));
+  const [appRoot, ...routerRoots] = commonBootSources.map(source => {
+    const file = bootSources[source];
+    const actual = Object.keys(manifest).find(key => manifest[key].file === file);
+    if (!actual) throw new Error(`Missing verified cold boot output for ${source}`);
+    return actual;
+  }) as [string, ...string[]];
+  const cold = traffic(manifest, [...homepage.roots, appRoot], sizeOf);
+  const boot = traffic(manifest, [...homepage.roots, appRoot, ...routerRoots], sizeOf);
+  const initialJavaScript = boot.files.filter(file => file.endsWith('.js'));
+  const dependencyViolations = firstScreenDependencyViolations(initialJavaScript, inventory);
   if (dependencyViolations.length) throw new Error(`Homepage lazy dependency boundary violated:\n${dependencyViolations.join('\n')}`);
-  result.firstScreen = { javascript: homepage.pageJavaScript, files: homepage.javascriptFiles, excludedHeavyPackages: true };
+  result.firstScreen = { javascript: boot.jsBytes, files: initialJavaScript, excludedHeavyPackages: true };
+  const warm = new Set(boot.files);
+  result.traffic = {
+    manifestEntries: Object.keys(manifest).length,
+    appJsCssFiles: fs.readdirSync(path.join(distDir, '_app')).filter(file => /\.(?:js|css)$/.test(file)).length,
+    coldHome: cold, boot,
+    addedFromHome: Object.fromEntries(result.pages.filter(page => page.status === 'measured').map(page =>
+      [page.route, traffic(manifest, [...page.roots, appRoot, ...routerRoots], sizeOf, warm)])),
+  };
 
   if (result.routes.length < 12) {
     throw new Error(`Expected at least 12 lazy route chunks, found ${result.routes.length}`);
@@ -326,6 +367,8 @@ function run(distDir = path.resolve(import.meta.dirname, '../../dist'), options:
     );
     const measured = result.pages.filter((page): page is typeof page & { pageJavaScript: number } => page.status === 'measured').sort((a, b) => b.pageJavaScript - a.pageJavaScript);
     console.log(`Homepage static JS: ${kib(homepage.pageJavaScript)} across ${homepage.javascriptFiles.length} chunks; heavy packages verified lazy`);
+    console.log(`Homepage shell + route: ${cold.javascript} JS + ${cold.stylesheets} CSS, ${cold.jsBytes + cold.cssBytes} bytes; including router startup: ${boot.requests} files. `
+      + `Added from warm home: ${['/popular-scenes', '/lora', '/character', '/scene-explorer'].map(path => path + ' ' + result.traffic!.addedFromHome[path]!.requests).join('; ')}`);
     console.log(`Page JS union (report only): ${measured.length}/${result.pages.length} resolved; `
       + measured.slice(0, 3).map(page => `${page.route} ${kib(page.pageJavaScript)}`).join('; '));
     for (const page of result.pages.filter(page => page.status === 'unknown')) {

@@ -8,6 +8,12 @@
 
 新装默认使用 `C:\Program Files\HUIYU`。升级会沿用原位置。双击 `Huiyu.exe` 打开绘遇，`Bin` 放命令行和 MCP 入口，`Engine` 放运行库，`Resources` 放应用内容，`Tools` 放助手脚本，`Extensions` 放扩展信息，`System` 放安装维护文件。个人作品和 AI 工作区的位置不变。
 
+## 主窗口首屏与回退
+
+主画室首次打开时只读取主题、语言和起始页等展示偏好。起始页是首页时，标题、角色切换和导航可先显示；作品、草稿及工作台仍等待真实工作区握手。主窗口重载、旧版或未核实的来源、未完成的迁移及繁忙或损坏的资料库使用原有等待流程。不会将令牌、工作区标识或用户内容写入启动脚本，也不会创建第二份设置库。
+
+排查首屏问题时，完全退出绘遇后，可在 PowerShell 中用 `$env:AICS_DISABLE_ATELIER_BOOT='1'` 再启动桌面程序，恢复握手优先的路径。移除该环境变量并重新启动即可恢复优化。纯 Web 和伴侣窗口不使用此注入。
+
 ## 桌面离线安装
 
 1. **准备安装包**：在 [Release 发布页](https://github.com/starplatium1129-stack/huiyu/releases) 下载完整桌面安装包与配套素材包，程序与素材分开安装。
@@ -76,6 +82,11 @@ npm run start:run
 ```
 
 ## 常见问题
+
+### 如何试用或回退原生切页动效？
+默认保留原有切页动画。在当前窗口的开发者工具执行 `sessionStorage.setItem('huiyu:route-transitions', 'native')` 可试用原生快照（首次进入若样式尚未加载，仍走旧动画而不等待），执行 `sessionStorage.setItem('huiyu:route-transitions', 'legacy')` 即回退，下一次切页生效，无需重启、不改工作区资料。`sessionStorage.removeItem('huiyu:route-transitions')` 恢复构建默认值。构建前设 `VITE_HUIYU_ROUTE_TRANSITIONS=native` 可默认试用；设 `legacy` 则整包强制关闭。系统/应用减少动态、快速连续导航或缺少 API 时不会启动原生切页；主题按钮的圆形切换不受开关控制。
+
+实测边界：Linux Chromium 158 软件合成，1440×800，同一 Rust 网关，预热后在图库、指南间交替点击，以旧/新/新/旧顺序各测 12 次。每次点击后 600 ms 内的长动画帧数从旧通道的 6 次变为原生的 16 次；这些长帧的中位数 59.5 → 70.0 ms，P95 114.4 → 144.6 ms。点击至目标 DOM 就绪的中位数 11.0 → 35.7 ms，而视觉过渡结束更早：356.6 → 319.9 ms。此结果不是 Windows WebView2 或真实 GPU 数据，不能据此默认启用原生通道。
 
 ### 本地网页能打开，但无法生成图片
 - 确认从控制室的 **本机地址 → 打开** 进入。

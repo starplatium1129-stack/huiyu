@@ -3,6 +3,7 @@ import { profileRuntimeActive } from '@/platform/web/profileStorage'
 import { settingsRepository, THEME_SETTING, type Theme } from '@/storage/settingsRepository'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 import { cssTimeToMilliseconds } from '@/utils/motionPreference'
+import { interruptViewTransition, ownViewTransition } from '@/utils/viewTransitionOwner'
 import '@/assets/css/theme-motion.css'
 
 function preferredTheme(): Theme { return settingsRepository.get(THEME_SETTING) || 'dark' }
@@ -53,6 +54,7 @@ function commitPalette(value: Theme) {
 }
 
 export function applyTheme(value: Theme) {
+  if (displayTheme.value !== value) interruptViewTransition('route')
   theme.value = requestedTheme = value
   stopReveal()
   commitPalette(value)
@@ -60,8 +62,8 @@ export function applyTheme(value: Theme) {
 function onThemeStorage(event: StorageEvent) {
   if (!profileRuntimeActive() && (event.key === THEME_SETTING.key || event.key === null)) applyTheme(preferredTheme())
 }
-export function initializeTheme() {
-  applyTheme(preferredTheme())
+export function initializeTheme(firstPaint?: Theme) {
+  applyTheme(firstPaint ?? preferredTheme())
   if (initialized) return
   initialized = true
   window.addEventListener('storage', onThemeStorage)
@@ -73,6 +75,7 @@ function setTheme(value: Theme, origin?: HTMLElement) {
   if (requestedTheme === value) return
   settingsRepository.set(THEME_SETTING, value)
   theme.value = requestedTheme = value
+  const interruptedRoute = interruptViewTransition('route')
   const previous = reveal
   if (previous) {
     if (origin === previous.origin && canReveal() && (!previous.animation || previous.animation.playState === 'running')) {
@@ -85,7 +88,7 @@ function setTheme(value: Theme, origin?: HTMLElement) {
     commitPalette(value)
     return
   }
-  if (!origin?.isConnected || !canReveal()) { commitPalette(value); return }
+  if (interruptedRoute || !origin?.isConnected || !canReveal()) { commitPalette(value); return }
   const rect = origin.getBoundingClientRect()
   const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
@@ -124,6 +127,7 @@ function setTheme(value: Theme, origin?: HTMLElement) {
     origin.click()
   }
   const onMotion = () => { if (!canReveal()) interrupt() }
+  const releaseOwner = ownViewTransition('theme', interrupt)
   const releaseMotion = listenMotionChanges(onMotion)
   document.addEventListener('pointerdown', onPointerDown, true)
   document.addEventListener('click', onClick, true)
@@ -133,7 +137,7 @@ function setTheme(value: Theme, origin?: HTMLElement) {
   window.addEventListener('pagehide', interrupt)
   window.addEventListener('popstate', interrupt)
   const current: ThemeReveal = { target:value, origin, retarget, release: () => {
-    releaseMotion()
+    releaseOwner(); releaseMotion()
     document.removeEventListener('pointerdown', onPointerDown, true)
     document.removeEventListener('click', onClick, true)
     document.removeEventListener('keydown', interrupt, true)
@@ -166,7 +170,7 @@ function setTheme(value: Theme, origin?: HTMLElement) {
 /** Run a circular View Transition reveal from an explicit pointer origin (style/palette switch). */
 export function runThemeReveal(origin: HTMLElement | null | undefined, commit: () => void | Promise<void>) {
   const allowInsideDialog = Boolean(origin?.closest('dialog[open]'))
-  if (!origin?.isConnected || !canReveal(allowInsideDialog)) {
+  if (interruptViewTransition('route') || !origin?.isConnected || !canReveal(allowInsideDialog)) {
     void commit()
     return
   }
@@ -195,6 +199,7 @@ export function runThemeReveal(origin: HTMLElement | null | undefined, commit: (
   const interrupt = () => { if (reveal === current) stopReveal() }
   const onClick = (event: MouseEvent) => { if (event.detail === 0) interrupt() }
   const onMotion = () => { if (!canReveal(allowInsideDialog)) interrupt() }
+  const releaseOwner = ownViewTransition('theme', interrupt)
   const releaseMotion = listenMotionChanges(onMotion)
   document.addEventListener('pointerdown', interrupt, true)
   document.addEventListener('click', onClick, true)
@@ -208,7 +213,7 @@ export function runThemeReveal(origin: HTMLElement | null | undefined, commit: (
     origin,
     retarget: interrupt,
     release: () => {
-      releaseMotion()
+      releaseOwner(); releaseMotion()
       document.removeEventListener('pointerdown', interrupt, true)
       document.removeEventListener('click', onClick, true)
       document.removeEventListener('keydown', interrupt, true)

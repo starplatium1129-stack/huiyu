@@ -1,5 +1,6 @@
 import { LIVE_ANIMA_MODEL } from './src/config/animaPreview'
 import { build, defineConfig, type Plugin, type ResolvedConfig, type UserConfig } from 'vite'
+import { RUNTIME_MODULE_ID, type ChunkingContext } from 'rolldown'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import { compile as compileWithNode, Polyfills, toSourceMap } from '@tailwindcss/node'
@@ -9,11 +10,13 @@ import { dirname, join, resolve } from 'node:path'
 import type { IncomingMessage } from 'node:http'
 import { createRequire } from 'node:module'
 import { fileURLToPath, URL } from 'node:url'
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { heavyPackagesInModules, type ChunkHeavyPackages } from './scripts/maintenance/first-screen-deps'
+import { commonBootSources, heavyPackagesInModules, type ChunkHeavyPackages } from './scripts/maintenance/first-screen-deps'
 
+import { routeByteHints } from './scripts/lib/route-byte-hints.mts'
 import { studioBrowserCatalogs } from './scripts/lib/studio-browser-catalogs.mts'
+import { chineseFontSubsets } from './scripts/lib/chinese-font-subsets.mts'
 
 const runtimeRequire = createRequire(import.meta.url)
 const startupAssets = ['favicon.svg', 'logo.svg', 'logo-light.svg', 'theme-bootstrap.js']
@@ -344,58 +347,120 @@ function firstScreenModuleInventory(): Plugin {
       for (const [file, entry] of Object.entries(bundle)) {
         if (entry.type === 'chunk') chunks[file] = heavyPackagesInModules(entry.moduleIds)
       }
+      const output = Object.values(bundle).filter(value => value.type === 'chunk')
+      const sources = Object.fromEntries(commonBootSources.map(source => {
+        const matches = (id: string | null | undefined) => id?.replaceAll('\\', '/').endsWith('/' + source)
+        // A dynamic facade re-exports its implementation; including its imports
+        // counts both. Otherwise use unique bundled-module provenance, never a fuzzy filename.
+        const facade = output.find(chunk => matches(chunk.facadeModuleId))
+        const owners = facade ? [facade] : output.filter(chunk => chunk.moduleIds.some(matches))
+        if (owners.length !== 1) this.error(`Cannot resolve cold boot source ${source}: ${owners.length} emitted owners`)
+        return [source, owners[0]!.fileName]
+      }))
+      this.emitFile({ type: 'asset', fileName: '.vite/boot-sources.json', source: JSON.stringify(sources) })
       this.emitFile({ type: 'asset', fileName: '.vite/first-screen-deps.json', source: JSON.stringify(chunks) })
     },
   }
 }
 
-function featureChunk(id: string) {
-  // 框架单独成块：应用代码改动不该让 Vue/Router/Pinia 的缓存一起失效
-  if (id.includes('node_modules/vue/') ||
-      id.includes('node_modules/@vue/') ||
-      id.includes('node_modules/vue-router/') ||
-      id.includes('node_modules/pinia/')) {
-    return 'vendor'
+/** Assign the hot surfaces by lifetime, not by every combination of async consumers.
+ * Walk static application imports only: a barrel inside a library is not a live module
+ * graph (e.g. Reka exports its entire catalog). The bundler owns library tree-shaking. */
+function lifecycleChunks(root: string) {
+  const plans = new WeakMap<ChunkingContext, Map<string, string>>()
+  function plan(ctx: ChunkingContext) {
+    const owners = new Map<string, number>()
+    const rootOf = (file: string) => resolve(root, file).replaceAll('\\', '/')
+    const MAIN = 1, FRAME = 2, LAYOUT = 4, HOME = 8, OTHER = 16, ROOM = 32, ASSISTANT = 64
+    const CHARACTER = 128, POPULAR = 256, SCENE = 512, LORA = 1024
+    const LIB = CHARACTER | POPULAR | SCENE | LORA
+    const roots = [
+      [MAIN, ['src/main.ts']],
+      [FRAME, ['src/App.vue', 'src/router/index.ts', 'src/router/workspaceNavigation.ts']],
+      [LAYOUT, ['src/components/AppLayout.vue']],
+      [HOME, ['src/views/HomeView.vue']],
+      [ROOM, ['src/views/ChatView.vue','src/views/CompanionView.vue','src/views/CompanionChatView.vue']],
+      [CHARACTER, ['src/views/CharacterView.vue']],
+      [POPULAR, ['src/views/PopularSceneExplorerView.vue']],
+      [SCENE, ['src/views/SceneExplorerView.vue']],
+      [LORA, ['src/views/LoraView.vue']],
+      [ASSISTANT, ['src/views/ResourceAssistantView.vue','src/resource-assistant.ts']],
+      [OTHER, readdirSync(resolve(root, 'src/views')).filter(file => file.endsWith('.vue') &&
+        !['HomeView.vue', 'CharacterView.vue', 'PopularSceneExplorerView.vue', 'SceneExplorerView.vue', 'LoraView.vue'].includes(file)).map(file => 'src/views/' + file)],
+    ] as const
+    for (const [flag, files] of roots) {
+      const pending = files.map(rootOf)
+      while (pending.length) {
+        const id = pending.pop()!
+        if ((!id.startsWith(rootOf('src') + '/') && !id.replaceAll('\\', '/').includes('/assets/')) || ((owners.get(id) ?? 0) & flag)) continue
+        const info = ctx.getModuleInfo(id)
+        if (!info) continue
+        owners.set(id, (owners.get(id) ?? 0) | flag)
+        pending.push(...info.importedIds)
+      }
+    }
+    const result = new Map<string, string>()
+    for (const [id, owner] of owners) {
+      if (!(owner & (MAIN | FRAME | LAYOUT | HOME))) {
+        const route = owner & LIB
+        if (!route || owner & (ROOM | ASSISTANT)) continue
+        const many = (route & (route - 1)) !== 0
+        if (owner & OTHER) {
+          // The general browser/search strip and the artwork stage have different
+          // lifetimes. Do not load the stage just to show a search box.
+          if (many && /\/(?:StudioToggleIcon|StudioDisclosureSummary|StudioSearch)\.vue(?:\?|$)|\/useBrowseSearch\.ts$/.test(id)) result.set(id, 'catalog-search')
+          else if (many && /\/(?:ArtworkViewerStage|ShowcasePreviewSource)\.vue(?:\?|$)|\/useArtworkViewerSurface\.ts$|\/(?:gallery-)?viewer\.css(?:\?|$)/.test(id)) result.set(id, 'catalog-artwork-stage')
+          continue
+        }
+        if (id.endsWith('View.vue')) continue
+        result.set(id, many ? 'catalog-common' : ({[CHARACTER]:'character-browser',[POPULAR]:'popular-scenes-browser',
+          [SCENE]:'scene-browser',[LORA]:'lora-browser'})[route]!)
+        continue
+      }
+      if (owner & ASSISTANT) result.set(id, 'shell-foundation')
+      else if (owner & MAIN) result.set(id, owner & ROOM ? 'shell-core' : owner & (LIB | OTHER) ? 'shell-navigation' : 'shell-start')
+      else if (owner & ROOM) result.set(id, owner & LIB ? 'shell-controls' : 'shell-room')
+      else if (owner & LIB) result.set(id, owner & (FRAME | LAYOUT) ? 'shell-selection' : 'library-utilities')
+      else if (owner & (FRAME | LAYOUT)) result.set(id, 'shell-frame')
+      else result.set(id, 'home-surface')
+      if (owner & MAIN && /\.css(?:\?|$)/.test(id)) result.set(id, 'shell-foundation')
+      if (!(owner & (MAIN | ASSISTANT)) && (/\.css(?:\?|$)/.test(id) || /[?&]type=style(?:&|$)/.test(id))) result.set(id, owner & HOME && !(owner & (FRAME | LAYOUT | OTHER | LIB)) ? 'home-surface' : 'shell-controls')
+      if (id.endsWith('/src/components/AppLayout.vue') || id.endsWith('/src/App.vue') ||
+          id.endsWith('/src/views/HomeView.vue') || id.endsWith('/src/router/index.ts') || id.endsWith('/src/router/workspaceNavigation.ts')) result.delete(id)
+    }
+    // Merge only the spring generator's actual static imports, not all of motion-dom.
+    const spring = rootOf('node_modules/motion-dom/dist/es/animation/generators/spring.mjs')
+    if (existsSync(spring)) {
+      const frame = rootOf('node_modules/motion-dom/dist/es/frameloop/frame.mjs')
+      const pending = [spring, frame].filter(existsSync).map(file => realpathSync.native(file).replaceAll('\\', '/')), visited = new Set<string>()
+      while (pending.length) {
+        const id = pending.pop()!
+        if (visited.has(id) || !/\/node_modules\/(?:motion-utils|motion-dom)\//.test(id)) continue
+        visited.add(id)
+        const info = ctx.getModuleInfo(id)
+        if (!info) continue
+        result.set(id, 'shell-foundation')
+        pending.push(...info.importedIds)
+      }
+    }
+    return result
   }
-  if (id.includes('node_modules/motion/') || id.includes('node_modules/framer-motion/')) {
-    return 'motion'
+  return (id: string, ctx: ChunkingContext) => {
+    const file = id.replaceAll('\\', '/')
+    // The provider/trigger are part of the visible shell. A click-only floating
+    // layer must not be dragged into chat by PopperRoot or TooltipProvider.
+    if (/\/node_modules\/(?:@vueuse\/(?:shared|core)\/|aria-hidden\/|defu\/|reka-ui\/dist\/(?:shared|Primitive|ConfigProvider|VisuallyHidden|Teleport)\/)/.test(file)
+      || /\/reka-ui\/dist\/(?:Tooltip\/(?:utils|Tooltip(?:Root|Trigger|Provider))|(?:Popper|Popover)\/(?:utils|(?:Popper|Popover)(?:Root|Anchor|Trigger)))\.js$/.test(file)) return 'shell-foundation'
+    if (file.endsWith('/src/styles/first-paint.css')) return 'shell-foundation'
+    // PopperArrow and TooltipArrow share this primitive. Leaving it in
+    // TooltipContent would fetch the entire hover-only payload on every popover.
+    if (file.endsWith('/reka-ui/dist/component/Arrow.js') ||
+        (file.includes('/src/components/ui/StudioPopover.vue') && !file.includes('type=style')) ||
+      /\/node_modules\/(?:@floating-ui\/|reka-ui\/dist\/(?:FocusScope|DismissableLayer|Presence)\/|reka-ui\/dist\/(?:Popover|Popper)\/(?:Popover|Popper)(?:Content|Portal|Arrow))/.test(file)) return 'control-geometry'
+    let groups = plans.get(ctx)
+    if (!groups) { groups = plan(ctx); plans.set(ctx, groups) }
+    return groups.get(file)
   }
-  // Shared helpers belong outside the Live2D group. entriesAware also
-  // separates consumers within each group to retain lazy boundaries.
-  if (id.includes('node_modules/@vueuse/') ||
-      id.includes('src/api/client') ||
-      id.includes('src/api/mediaStatusApi') ||
-      // Shared by the entry and Live2D: never pull the heavy chunk into first paint.
-      id.includes('src/utils/motionPreference') ||
-      id.includes('src/utils/storageKeys') ||
-      id.includes('src/utils/localDiagnostics') ||
-      id.includes('src/utils/sdStatus') ||
-      id.includes('src/config/characters') ||
-      id.includes('companionAffection') ||
-      id.includes('useCompanionAffection') ||
-      id.includes('vite/preload-helper')) {
-    return 'shared'
-  }
-  // Prompt rendering, draft persistence and shared variation helpers are cached
-  // by their actual consumers; full static closures remain budgeted.
-  if (id.includes('src/composables/prompt/usePromptDraft') ||
-      id.includes('src/composables/prompt/usePromptHistoryReuse') ||
-      id.includes('src/utils/promptBuilderPersistence') ||
-      id.includes('src/utils/randomVariation') ||
-      id.includes('src/utils/promptPolicy') ||
-      id.includes('src/utils/promptCompiler') ||
-      id.includes('src/utils/studioDualSubject') ||
-      id.includes('src/utils/popularContent') ||
-      id.includes('src/config/artistStyleCatalog') ||
-      id.includes('src/config/artistStyles')) {
-    return 'prompt'
-  }
-  if (id.includes('src/composables/live2d/') ||
-      id.includes('src/utils/emotionRuntime') ||
-      id.includes('src/utils/blinkScheduler')) {
-    return 'live2d'
-  }
-  return undefined
 }
 
 // Rust gateway 默认运行在 3000 端口；Vite dev server 在 5173
@@ -425,6 +490,8 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
   }
   const plugins = [
     studioBrowserCatalogs(),
+    routeByteHints(),
+    chineseFontSubsets(),
     directModelCatalog,
     componentTailwindPlugin(tailwindCache),
     tailwindcss(),
@@ -518,30 +585,15 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
       preserveEntrySignatures: false,
       output: {
         strictExecutionOrder: true,
-        // entriesAware names concatenate consumers; keep preload URL tables compact
-        // while retaining the content hash and original manifest chunk names.
-        chunkFileNames: (chunk: { name: string }) => `_app/${chunk.name.split('~')[0]}-[hash].js`,
+        chunkFileNames: '_app/[name]-[hash].js',
         codeSplitting: {
-          // Inline small automatic shared chunks without copying extracted styles.
+          includeDependenciesRecursively: false,
           experimentalInlineCommonChunks: {
-            maxSize: 4 * 1024,
+            maxSize: 8 * 1024,
             exclude: /\.(css|scss|sass|less|styl|stylus|pcss|postcss|sss)(\?|$)/,
           },
-          // Split feature groups by their actual consumers, retaining lazy
-          // boundaries when shared helpers also appear in another route.
-          // Keep the HTML wrapper and main's startup effects out of shared helpers.
-          // Initial dependencies stay together; visual primitives retain their
-          // consumer boundaries so a static icon cannot pull in async popovers.
           groups: [
-            { name: 'startup', test: /[\\/](?:src[\\/]main\.ts|index\.html)$/,
-              priority: 110, includeDependenciesRecursively: false },
-            { name: 'motion-timing', test: /[\\/]src[\\/]utils[\\/]motionTiming\.ts$/,
-              priority: 105 },
-            { name: 'bootstrap', tags: ['$initial'], priority: 100, entriesAware: true, entriesAwareMergeThreshold: 10 * 1024 },
-            { name: 'ui-base', priority: 95, entriesAware: true, entriesAwareMergeThreshold: 14 * 1024,
-              test: /[\\/]src[\\/]components[\\/](visual[\\/](ArchiveIcon|FluidTransition|AnimatedSelection|ToggleSwitch|ArchiveStatePanel)|ui[\\/](StudioTooltip|StudioPopover|StudioDisclosureSummary|StudioSearch))\.vue/ },
-            // Vite 8 / Rolldown's native equivalent of manualChunks. Group packages
-            // by actual consumer sets; never move Vue or entry helpers into a lazy group.
+            { name: 'vendor', test: (id: string) => id === RUNTIME_MODULE_ID || id.includes('vite/preload-helper') || /[\\/]node_modules[\\/](?:@vue[\\/]|vue[\\/]|vue-router[\\/]|pinia[\\/])/.test(id), priority: 110 },
             ...([
               ['live2d-runtime', /(?:node_modules|vendor)\/(?:wl-live2d|pixi-live2d-display)\//],
               ['relation-flow', /node_modules\/@vue-flow\/core\//],
@@ -549,12 +601,10 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
               ['photo-viewer', /node_modules\/photoswipe\//],
             ] as const).map(([name, pattern]) => ({
               name, test: (id: string) => pattern.test(id.replaceAll('\\', '/')) && !id.includes('.css'),
-              priority: 90, entriesAware: true, includeDependenciesRecursively: false,
+              priority: 100,
             })),
-            ...['vendor', 'shared', 'motion', 'prompt', 'live2d'].map((name, index) => ({
-              name, test: (id: string) => featureChunk(id) === name,
-              priority: 80 - index * 10, entriesAware: true, entriesAwareMergeThreshold: 10 * 1024,
-            })),
+            { name: 'startup', test: /[\\/](?:src[\\/]main\.ts|index\.html)$/, priority: 90 },
+            { name: lifecycleChunks(projectRoot), debugName: 'shell-lifecycle', priority: 80 },
           ],
         },
       }

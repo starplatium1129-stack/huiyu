@@ -69,6 +69,7 @@
 
 <script setup lang="ts">
 import { shellText as t } from '@/i18n/shell'
+import { useClippedMenuFocus } from '@/composables/useClippedMenuFocus'
 import { useMotionPreference } from '../composables/useMotionPreference'
 import BrandLogo from '@/components/BrandLogo.vue'
 import {
@@ -323,29 +324,13 @@ function isNavigationTarget(target: EventTarget | null) {
   return target instanceof Node && Boolean(linksEl.value?.contains(target) || menuToggleEl.value?.contains(target)
     || target instanceof Element && target.closest('.nav-more-menu'))
 }
-// The two compact menus share a scrollport. Keep focus in that port without
-// scrolling the page behind it, including after the window gets shorter.
-function revealMenuFocus() {
-  const panel = linksEl.value, item = document.activeElement
-  if (!menuOpen.value || !panel || !item || !panel.contains(item) || panel.scrollHeight <= panel.clientHeight) return
-  const bounds = panel.getBoundingClientRect(), target = item.getBoundingClientRect()
-  const inset = panel.clientTop + 4
-  const before = target.top - bounds.top - inset
-  const after = target.bottom - bounds.bottom + inset
-  if (before < 0 || after > 0) panel.scrollBy({ top: before < 0 ? before : after, behavior:'instant' })
-}
-watch(menuOpen, (open, _, onCleanup) => {
-  if (!open || !linksEl.value) return
-  const size = new ResizeObserver(revealMenuFocus)
-  size.observe(linksEl.value)
-  onCleanup(() => size.disconnect())
-}, { flush:'post' })
+// Both levels of the compact menu share one scrollport.
+useClippedMenuFocus(linksEl, () => compactLayout.value && menuOpen.value)
 function onDocFocus(event: FocusEvent) {
   // CSS hiding a focused link can fall back to body before the media query callback.
   if (event.target instanceof HTMLElement && event.target !== document.body) {
     lastNavigationFocus = isNavigationTarget(event.target) ? event.target : null
     if (menuOpen.value && !lastNavigationFocus) closeMenu()
-    else if (menuOpen.value) revealMenuFocus()
   }
 }
 function onDocKey(e: KeyboardEvent) {

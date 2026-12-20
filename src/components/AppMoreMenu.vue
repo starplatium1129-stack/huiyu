@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { shellText as t } from '@/i18n/shell'
-import { nextTick, onDeactivated, ref, useId, watch } from 'vue'
-import { createReusableTemplate, useResizeObserver } from '@vueuse/core'
+import { nextTick, ref, useId, watch } from 'vue'
+import { createReusableTemplate } from '@vueuse/core'
+import { useClippedMenuFocus } from '@/composables/useClippedMenuFocus'
+import { acquireOverlayBackdrop } from '@/utils/overlayBackdrop'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
 import AppearanceLaunchers from './AppearanceLaunchers.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { ArchiveGroup } from '@/router/navigationItems'
 
-defineProps<{
+const props = defineProps<{
   compact: boolean
   groups: readonly ArchiveGroup[]
   activeId: string
@@ -22,37 +24,44 @@ const menuContent = ref<HTMLElement | null>(null)
 const inlineContent = ref<HTMLElement | null>(null)
 const inlineTrigger = ref<HTMLButtonElement | null>(null)
 const inlineId = useId()
-watch(inlineContent, panel => {
-  if (panel) panel.querySelector<HTMLElement>('.nav-back-button')?.focus({ preventScroll:true })
+const inlineReady = ref(false)
+watch(() => props.compact && open.value, (shown, _, cleanup) => {
+  if (!shown) return
+  inlineReady.value = true
+  cleanup(acquireOverlayBackdrop())
+}, { immediate: true, flush: 'sync' })
+watch(() => props.compact && open.value, async shown => {
+  if (!shown) return
+  // On re-entry v-show's updated hook still has to remove display:none.
+  await nextTick()
+  if (props.compact && open.value) inlineContent.value?.querySelector<HTMLElement>('.nav-back-button')?.focus({ preventScroll:true })
 }, { flush:'post' })
 async function back() {
   open.value = false
   await nextTick()
   inlineTrigger.value?.focus({ preventScroll:true })
 }
-useResizeObserver(menuContent, () => {
-  const panel = menuContent.value
-  const active = document.activeElement
-  if (!open.value || !panel || !(active instanceof HTMLElement) || !panel.contains(active)
-    || panel.scrollHeight <= panel.clientHeight) return
-  // A short window can clip keyboard focus. Scroll only the menu and only as far as needed.
-  const top = panel.getBoundingClientRect().top + panel.clientTop
-  const item = active.getBoundingClientRect()
-  const before = item.top - top
-  const after = item.bottom - (top + panel.clientHeight)
-  if (before < 0 || after > 0) panel.scrollBy({ top: before < 0 ? before : after, behavior: 'instant' })
-}, { box:'border-box' })
-onDeactivated(() => { menuContent.value = null })
+
+useClippedMenuFocus(menuContent, () => open.value && !props.compact)
 function onCloseAutoFocus(event: Event) {
-  if (event.target === menuContent.value) menuContent.value = null
+  if (!open.value) menuContent.value = null
   emit('closeAutoFocus', event)
 }
 function focusFirstPage(event: Event) {
-  menuContent.value = event.target instanceof HTMLElement ? event.target : null
-  const firstPage = menuContent.value?.querySelector<HTMLAnchorElement>('.nav-more-group a[href]')
-  if (!firstPage) return
+  const host = event.target
+  if (!(host instanceof HTMLElement)) return
   event.preventDefault()
-  firstPage.focus({ preventScroll: true })
+  // Reka dispatches on the active scope. A newly attached host may still be
+  // receiving the parked menu in Vue's current patch, before the first paint.
+  void nextTick(() => {
+    if (!open.value || !host.isConnected) return
+    menuContent.value = host.querySelector<HTMLElement>('.nav-more-menu')
+    const first = menuContent.value?.querySelector<HTMLAnchorElement>('.nav-more-group a[href]')
+    if (!first) return
+    // Accessibility focus on open is not a request to execute the Projects route.
+    first.dataset.navigationAutofocus = ''
+    try { first.focus({ preventScroll: true }) } finally { delete first.dataset.navigationAutofocus }
+  })
 }
 </script>
 
@@ -77,10 +86,10 @@ function focusFirstPage(event: Event) {
     </div>
   </DefineLinks>
   <template v-if="compact">
-    <button v-show="!open" ref="inlineTrigger" type="button" class="nav-more-trigger" :aria-expanded="open" :aria-controls="open ? inlineId : undefined" @click="open = true">
+    <button v-show="!open" ref="inlineTrigger" type="button" class="nav-more-trigger" data-prefetch-secondary :aria-expanded="open" :aria-controls="open ? inlineId : undefined" @click="open = true">
       <span class="nav-more-label">{{ t('more') }}</span><ArchiveIcon name="chevron-down" class="nav-more-chevron" />
     </button>
-    <section v-if="open" :id="inlineId" ref="inlineContent" class="nav-more-menu nav-more-inline" :aria-label="t('morePages')">
+    <section v-if="inlineReady" v-show="open" :inert="!open" :id="inlineId" ref="inlineContent" class="nav-more-menu nav-more-inline" :aria-label="t('morePages')">
       <header class="nav-more-heading">
         <strong>{{ t('morePages') }}</strong>
         <button class="btn btn-quiet btn-sm nav-back-button" type="button" @click="back">{{ t('backMenu') }}</button>
@@ -88,8 +97,8 @@ function focusFirstPage(event: Event) {
       <MenuLinks />
     </section>
   </template>
-  <StudioPopover v-else v-model:open="open" instant :label="t('morePages')" content-class="nav-more-menu" @open-auto-focus="focusFirstPage" @close-auto-focus="onCloseAutoFocus">
-    <template #trigger><button type="button" class="nav-more-trigger"><span class="nav-more-label">{{ t('more') }}</span><ArchiveIcon name="chevron-down" class="nav-more-chevron" /></button></template>
+  <StudioPopover v-else v-model:open="open" instant keep-mounted :label="t('morePages')" content-class="nav-more-menu" @open-auto-focus="focusFirstPage" @close-auto-focus="onCloseAutoFocus">
+    <template #trigger><button type="button" class="nav-more-trigger" data-prefetch-secondary><span class="nav-more-label">{{ t('more') }}</span><ArchiveIcon name="chevron-down" class="nav-more-chevron" /></button></template>
     <header class="nav-more-heading"><strong>{{ t('morePages') }}</strong><button class="btn btn-quiet btn-icon" type="button" :aria-label="t('closeMore')" @click="open = false"><ArchiveIcon name="close" /></button></header>
     <MenuLinks />
   </StudioPopover>
@@ -99,9 +108,7 @@ function focusFirstPage(event: Event) {
 @reference "../assets/css/tailwind.css";
 .nav-more-trigger > .nav-more-chevron { transition: transform var(--motion-control) var(--ease-out); }
 .nav-more-trigger[aria-expanded='true'] > .nav-more-chevron { transform: rotate(180deg); }
-/* Focus and hit targets are ready immediately, including on the compact menu. */
-.nav-more-menu { animation:nav-more-arrive var(--motion-hover) var(--ease-out); }
-@keyframes nav-more-arrive { from { opacity:.55; } to { opacity:1; } }
+/* Keep the backdrop root stable; the disclosure chevron supplies the motion. */
 /* This surface is portalled, so its links cannot inherit .nav-links rules. */
 .studio-popover.nav-more-menu { @apply tw:grid tw:gap-s-3 tw:p-s-3; grid-template-columns:repeat(3,minmax(0,1fr)); width:min(580px,calc(100vw - 32px)); scroll-padding-block:var(--s-2); }
 /* The optional liquid material owns its tint and rim; painted mode stays opaque. */

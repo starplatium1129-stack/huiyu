@@ -4,6 +4,7 @@ mod bridge;
 mod companion_window;
 mod save_image;
 mod portable_backup;
+mod atelier_boot;
 mod bootstrap;
 mod ui_entry;
 mod credentials;

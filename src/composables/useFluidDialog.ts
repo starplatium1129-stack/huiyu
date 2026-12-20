@@ -2,6 +2,7 @@ import { onBeforeUnmount, onDeactivated, type Ref } from 'vue'
 import { createFluidSurface, useFluidSurface } from './useFluidSurface'
 import { prepareNativeModal } from './useFocusTrap'
 import { cssTimeToMilliseconds, prefersReducedMotion } from '@/utils/motionPreference'
+import { acquireOverlayBackdrop } from '@/utils/overlayBackdrop'
 import '@/assets/css/fluid-dialog.css'
 
 /** Native close removes the top layer immediately. Lease only its inert picture to the exit motion. */
@@ -100,7 +101,7 @@ function unlockPageScroll() {
 /** Native semantics close now; a leased picture carries the reversible exit. */
 export function useFluidDialog(dialog: Ref<HTMLDialogElement | null>, imageMotion?: ReturnType<typeof useFluidSurface>) {
   const surface = imageMotion ?? useFluidSurface(undefined, { animatePanel: true })
-  let locked = false
+  let releaseBackdrop: (() => void) | undefined
   let listenerTarget: HTMLDialogElement | null = null
   let returnFocus: HTMLElement | null = null
   let returnLocation = ''
@@ -139,8 +140,8 @@ export function useFluidDialog(dialog: Ref<HTMLDialogElement | null>, imageMotio
     listenerTarget = el
   }
   function releaseScrollLock() {
-    if (!locked) return
-    locked = false
+    if (!releaseBackdrop) return
+    releaseBackdrop(); releaseBackdrop = undefined
     restoreAfterClose = unlockPageScroll()
   }
   function open(source: HTMLElement | null = document.activeElement as HTMLElement | null) {
@@ -148,7 +149,7 @@ export function useFluidDialog(dialog: Ref<HTMLDialogElement | null>, imageMotio
     if (!el) return
     restoreAfterClose = null
     // Capture the laid-out reading position before changing any dialog styles.
-    if (!locked) { locked = true; lockPageScroll() }
+    if (!releaseBackdrop) { lockPageScroll(); releaseBackdrop = acquireOverlayBackdrop() }
     el.setAttribute('data-fluid-dialog', '')
     if (!el.open) {
       returnFocus = source && source !== document.body ? source : null

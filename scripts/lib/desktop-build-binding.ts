@@ -23,7 +23,8 @@ const uiFiles = new Set([
   'index.html', 'companion.html', 'resource-assistant.html', 'try.html',
   'assets/favicon.svg', 'assets/logo.svg', 'assets/logo-light.svg', 'assets/theme-bootstrap.js',
   'data/popular-onboarding.json', 'data/presets.json', 'data/tags-dictionary.json',
-  'scripts/lib/data-version.ts', 'scripts/lib/precompressed-artifacts.ts',
+  'scripts/lib/data-version.ts', 'scripts/lib/precompressed-artifacts.ts', 'scripts/lib/route-byte-hints.mts',
+  'scripts/maintenance/first-screen-deps.ts',
   'scripts/maintenance/check-bundle-budget.ts', 'scripts/maintenance/precompress.ts',
 ]);
 const viteEnvFiles = ['.env', '.env.local', '.env.production', '.env.production.local', '.env.desktop', '.env.desktop.local'];

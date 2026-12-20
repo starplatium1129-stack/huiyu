@@ -1,4 +1,5 @@
 import { ref, watch, watchEffect, onActivated, onDeactivated, onUnmounted, nextTick, type Ref } from 'vue'
+import { acquireOverlayBackdrop } from '@/utils/overlayBackdrop'
 
 let scrollLockCount = 0
 let restoreScrollLock: (() => void) | undefined
@@ -135,6 +136,7 @@ export function useFocusTrap(
   let fallbackRoot: HTMLElement | null = null
   let activeRoot: HTMLElement | null = null
   let unlockScroll: (() => void) | undefined
+  let releaseBackdrop: (() => void) | undefined
   const trap: ActiveTrap = { owner, root: () => root.value ?? activeRoot, returnFocus, focus: focusInitial }
 
   function isActive() {
@@ -210,6 +212,7 @@ export function useFocusTrap(
   }
 
   function release(restoreFocus: boolean) {
+    releaseBackdrop?.(); releaseBackdrop = undefined
     document.removeEventListener('keydown', onKeydown)
     document.removeEventListener('focusin', onFocusin)
     const top = trapStack.at(-1) === trap
@@ -249,6 +252,7 @@ export function useFocusTrap(
       document.addEventListener('focusin', onFocusin)
       syncModalBackground()
       if (lockScroll) unlockScroll = acquirePageScrollLock()
+      releaseBackdrop = acquireOverlayBackdrop()
       nextTick(() => { syncModalBackground(); focusInitial() })
     } else {
       release(attached.value)

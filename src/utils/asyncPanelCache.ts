@@ -1,5 +1,6 @@
 import type { Component } from 'vue'
-import { isWindowVisible, observeWindowVisibility } from '@/platform/windowVisibility'
+import { isWindowVisible } from '@/platform/windowVisibility'
+import { scheduleBackgroundSteps } from './taskScheduler'
 
 export type AsyncPanelLoader<T extends Component = Component> = () => Promise<{ default: T }>
 
@@ -88,62 +89,18 @@ export function prefetchAsyncPanel(loader: AsyncPanelLoader, key?: string): void
   void loadAsyncPanel(loader, key).catch(() => {})
 }
 
-/** Run lightweight prewarm tasks one-by-one during browser idle slices so they never compete with input or paint. */
+/** Existing panel owners can use the same quiet admission boundary; only byte
+ * hints opt into abort-and-retry, never an already-running module evaluation. */
 export function scheduleIdlePrewarm(
-  tasks: ReadonlyArray<() => void>,
-  initialDelayMs = 260,
-  stepDelayMs = 90,
+  tasks: ReadonlyArray<(signal: AbortSignal) => void | Promise<unknown>>,
+  initialDelayMs = 0,
+  stepDelayMs = 750,
   shouldYield?: () => boolean,
+  kind: 'panel' | 'route-bytes' = 'panel',
 ): () => void {
-  if (typeof window === 'undefined' || !tasks.length || !connectionAllowsPrewarm()) return () => {}
-  let index = 0
-  let visible = false
-  let cancelled = false
-  let due = performance.now() + initialDelayMs
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let idleId: number | undefined
-  let stopVisibility: (() => void) | undefined
-
-  function clearPending() {
-    if (timer !== undefined) clearTimeout(timer)
-    if (idleId !== undefined) window.cancelIdleCallback(idleId)
-    timer = idleId = undefined
-  }
-  function stop() {
-    cancelled = true
-    clearPending()
-    stopVisibility?.()
-    stopVisibility = undefined
-  }
-  function run() {
-    idleId = undefined
-    if (cancelled || !visible || document.hidden) return
-    // An idle callback can arrive during a network wait or a composited
-    // transition. Retry the same task next time instead of skipping it.
-    if (!shouldYield?.()) {
-      try { tasks[index++]?.() } catch { /* Prefetch errors stay silent until explicitly opened. */ }
-    }
-    if (index >= tasks.length) { stop(); return }
-    due = performance.now() + stepDelayMs
-    scheduleNext()
-  }
-  function scheduleNext() {
-    if (cancelled || !visible) return
-    timer = setTimeout(() => {
-      timer = undefined
-      if (cancelled || !visible || document.hidden) return
-      if (typeof window.requestIdleCallback === 'function' && typeof window.cancelIdleCallback === 'function') {
-        idleId = window.requestIdleCallback(run, { timeout: 1200 })
-      } else run()
-    }, Math.max(0, due - performance.now()))
-  }
-
-  // WebView2 can stay document-visible in the tray. Pause both scheduling
-  // stages; returning to the window resumes without replaying completed work.
-  stopVisibility = observeWindowVisibility(shown => {
-    visible = shown
-    if (shown) scheduleNext()
-    else clearPending()
+  if (!connectionAllowsPrewarm()) return () => {}
+  return scheduleBackgroundSteps(tasks, {
+    delay: initialDelayMs, spacing: stepDelayMs, retryOnInterrupt: kind === 'route-bytes',
+    blocked: () => !connectionAllowsPrewarm() || document.documentElement.dataset.overlayOpen === 'true' || !!shouldYield?.(),
   })
-  return stop
 }
