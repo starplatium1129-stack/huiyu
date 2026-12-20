@@ -182,6 +182,14 @@ async fn fetch_one(
     // At most one clean retry for an unusable partial response, never a loop of
     // retries after network errors or a silent unbounded background download.
     for attempt in 0..2 {
+        // RFC 9110 If-Range requires a strong validator. A missing or weak ETag
+        // cannot be sent, and an empty If-Range is rejected by strict CDNs as
+        // HTTP 400. Drop an unverifiable prefix and download the full object.
+        if offset > 0 && !cache.record.etag.as_deref().is_some_and(strong_etag) {
+            cache.reset(&identity)?;
+            offset = 0;
+            progress(0, None, *transferred);
+        }
         let mut request_headers = headers.clone();
         request_headers.remove(header::RANGE);
         request_headers.remove(header::IF_RANGE);
@@ -195,12 +203,30 @@ async fn fetch_one(
         );
         let mut request = client.get(source.url.clone()).headers(request_headers);
         if offset > 0 {
-            request = request
-                .header(header::RANGE, format!("bytes={offset}-"))
-                .header(header::IF_RANGE, cache.record.etag.as_deref().unwrap_or(""));
+            if let Some(etag) = cache
+                .record
+                .etag
+                .as_deref()
+                .filter(|value| strong_etag(value))
+            {
+                request = request
+                    .header(header::RANGE, format!("bytes={offset}-"))
+                    .header(header::IF_RANGE, etag);
+            }
         }
         let mut response = request.send().await.map_err(network)?;
         let status = response.status();
+        // A resumed request that a CDN rejects as malformed should not pin the
+        // user to a bad prefix or skip remaining mirrors.
+        if status == StatusCode::BAD_REQUEST && offset > 0 {
+            cache.reset(&identity)?;
+            offset = 0;
+            progress(0, None, *transferred);
+            if attempt == 0 {
+                continue;
+            }
+            return Err(Failure::Source("更新服务器返回 HTTP 400".into()));
+        }
         // Error pages frequently use gzip/HTML. Classify the status first: a
         // 503 is a source failure, not an invalid package representation.
         if !matches!(
