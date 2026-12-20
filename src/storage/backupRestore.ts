@@ -1,6 +1,7 @@
 import {
-  CHAT_DRAFT_PREFIX, CHAT_MEMORY_KEY, CHAT_VOLUME_KEY, CHAT_PREFERENCES_KEY, isLiveLocalKey,
-  CHAT_ARCHIVE_CHANGED_KEY, ARTWORK_HISTORY_KV_KEY, ARTWORK_PROJECTS_KV_KEY,
+  CHAT_DRAFT_PREFIX, CHAT_MEMORY_KEY, CHAT_VOLUME_KEY, CHAT_PREFERENCES_KEY,
+  CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, CHAT_USER_PROFILE_KEY, RETIRED_COMPANION_CHAT_KEY,
+  isLiveLocalKey, CHAT_ARCHIVE_CHANGED_KEY, ARTWORK_HISTORY_KV_KEY, ARTWORK_PROJECTS_KV_KEY,
   collectLiveLocalSettings, isDrawingProfileKey, assertChatVersion,
 } from '../utils/storageKeys'
 import { chatPreferencesFromState, parseChatPreferences, cloneChatMessages } from '../utils/chatStorageSchema'
@@ -93,6 +94,36 @@ function cloneChatMessagesByCharacter(histories: Record<string, import('../utils
   return Object.fromEntries(Object.entries(histories).map(([char, messages]) => [char, cloneChatMessages(messages)]))
 }
 
+/** Merge only a newer incoming ID, retaining unknown local fields and treating
+ * null/undefined as an absent field from a partial/older exporter. Replace mode
+ * still publishes the backup snapshot verbatim. */
+function mergeBackupRecordsPreservingUnknowns(current: BackupRecord[], incoming: BackupRecord[]): BackupRecord[] {
+  const merged = mergeBackupRecords(current, incoming)
+  const identity = (record: BackupRecord, source: 'current' | 'incoming', index: number) => {
+    if (record.id !== undefined && record.id !== null) return 'id:' + String(record.id)
+    const raw = record.timestamp ?? record.createdAt ?? record.updatedAt
+    const timestamp = typeof raw === 'number' ? raw : typeof raw === 'string' ? Number(raw) : 0
+    return Number.isFinite(timestamp) && timestamp ? 'legacy:' + timestamp : source + ':' + index
+  }
+  const editTime = (record: BackupRecord) => {
+    const raw = record.updatedAt
+    const value = typeof raw === 'number' ? raw : typeof raw === 'string' ? Number(raw) : 0
+    return Number.isFinite(value) ? Math.max(0, value) : 0
+  }
+  const oldById = new Map(current.map((record, index) => [identity(record, 'current', index), record]))
+  const incomingById = new Map(incoming.map((record, index) => [identity(record, 'incoming', index), record]))
+  return merged.map(record => {
+    const key = identity(record, 'current', -1)
+    const old = oldById.get(key), next = incomingById.get(key)
+    if (!old || !next || editTime(old) <= 0 || editTime(next) <= editTime(old)) return record
+    const preserved = { ...old }
+    for (const [field, value] of Object.entries(next)) {
+      if (value !== null && value !== undefined) preserved[field] = value
+    }
+    return preserved
+  })
+}
+
 const imageFields = new Set(['image_id', 'imageId', 'videoImageId', 'lastFrameImageId', 'imageIds'])
 const mergeableSettings = new Set([CHAT_MEMORY_KEY, CHAT_ARCHIVE_KEY, 'aics_chat_v1'])
 function remap(value: unknown, aliases: Map<string, string>, field = ''): unknown {
@@ -130,7 +161,15 @@ export async function restoreBackupData(imported: BackupFile, replace: boolean, 
   return withArtworkMutation(() => {
     owner.check()
     const restore = () => { owner.check(); return restoreBackupDataNow(imported, replace, owner) }
-    return replace || CHAT_ARCHIVE_KEY in imported.data.settings ? withChatArchiveMutation(restore) : restore()
+    // Chat clear owns this lock for every content key it removes.  A merge
+    // touching any of those keys must wait as well, otherwise a clear that
+    // runs during image staging can be resurrected by the later publication.
+    const chatClearLockTouched = replace || Object.keys(imported.data.settings).some(key =>
+      key === 'aics_chat_v1' || key === CHAT_MEMORY_KEY || key === CHAT_ARCHIVE_KEY
+      || key === CHAT_STORY_SUMMARY_KEY || key === CHAT_SCENE_STATE_KEY
+      || key === CHAT_USER_PROFILE_KEY || key === RETIRED_COMPANION_CHAT_KEY
+      || key.startsWith(CHAT_DRAFT_PREFIX))
+    return chatClearLockTouched ? withChatArchiveMutation(restore) : restore()
   })
 }
 
@@ -220,8 +259,8 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
     settingsTouched = true
     writeSettings(nextSettings, replace, canClear, check)
     pendingEntries = [
-      { key: ARTWORK_HISTORY_KV_KEY, value: replace ? importedHistory : mergeBackupRecords(history || [], importedHistory) },
-      { key: ARTWORK_PROJECTS_KV_KEY, value: replace ? importedProjects : mergeBackupRecords(projects || [], importedProjects) },
+      { key: ARTWORK_HISTORY_KV_KEY, value: replace ? importedHistory : mergeBackupRecordsPreservingUnknowns(history || [], importedHistory) },
+      { key: ARTWORK_PROJECTS_KV_KEY, value: replace ? importedProjects : mergeBackupRecordsPreservingUnknowns(projects || [], importedProjects) },
     ]
     if (archiveTouched) {
       const ids = listCompanionCharacterIds()
