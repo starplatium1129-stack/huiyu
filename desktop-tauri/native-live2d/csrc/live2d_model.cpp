@@ -153,7 +153,7 @@ void l2d_model_destroy(l2d_model* m)
 int l2d_model_add_motion(l2d_model* m, const char* group, int index,
                          const uint8_t* json, size_t size)
 {
-    if (!m || !group || !json || size == 0) { return 1; }
+    if (!m || !group || !json || size == 0 || index < 0) { return 1; }
     csmString groupName(group);
 
     if (!m->motionGroups.IsExist(groupName))
@@ -180,7 +180,9 @@ int l2d_model_add_motion(l2d_model* m, const char* group, int index,
     {
         motions->PushBack(nullptr);
     }
+    ACubismMotion* previous = (*motions)[index];
     (*motions)[index] = motion;
+    if (previous) { ACubismMotion::Delete(previous); }
     return 0;
 }
 
@@ -191,23 +193,32 @@ int l2d_model_add_expression(l2d_model* m, const char* name,
     ACubismMotion* expression = CubismExpressionMotion::Create(
         reinterpret_cast<const csmByte*>(json), static_cast<csmSizeInt>(size));
     if (!expression) { return 1; }
-    m->expressions[csmString(name)] = expression;
+    csmString exprName(name);
+    ACubismMotion* previous = m->expressions.IsExist(exprName) ? m->expressions[exprName] : nullptr;
+    m->expressions[exprName] = expression;
+    if (previous) { ACubismMotion::Delete(previous); }
     return 0;
 }
 
 int l2d_model_load_physics(l2d_model* m, const uint8_t* json, size_t size)
 {
     if (!m || !json || size == 0) { return 1; }
-    m->physics = CubismPhysics::Create(reinterpret_cast<const csmByte*>(json), static_cast<csmSizeInt>(size));
-    if (!m->physics) { return 1; }
+    CubismPhysics* loaded = CubismPhysics::Create(
+        reinterpret_cast<const csmByte*>(json), static_cast<csmSizeInt>(size));
+    if (!loaded) { return 1; }
+    if (m->physics) { CubismPhysics::Delete(m->physics); }
+    m->physics = loaded;
     /* physics driven manually in l2d_model_update */    return 0;
 }
 
 int l2d_model_load_pose(l2d_model* m, const uint8_t* json, size_t size)
 {
     if (!m || !json || size == 0) { return 1; }
-    m->pose = CubismPose::Create(reinterpret_cast<const csmByte*>(json), static_cast<csmSizeInt>(size));
-    if (!m->pose) { return 1; }
+    CubismPose* loaded = CubismPose::Create(
+        reinterpret_cast<const csmByte*>(json), static_cast<csmSizeInt>(size));
+    if (!loaded) { return 1; }
+    if (m->pose) { CubismPose::Delete(m->pose); }
+    m->pose = loaded;
     /* pose driven manually in l2d_model_update */    return 0;
 }
 
@@ -246,15 +257,25 @@ int l2d_model_is_finished(l2d_model* m, int64_t handle)
 void l2d_model_set_parameter(l2d_model* m, const char* id, float value, float weight)
 {
     if (!m || !id || !m->model) { return; }
-    CubismIdHandle paramId = CubismFramework::GetIdManager()->GetId(id);
-    m->model->SetParameterValue(m->model->GetParameterIndex(paramId), value, weight);
+    CubismIdManager* ids = CubismFramework::GetIdManager();
+    if (!ids) { return; }
+    CubismIdHandle paramId = ids->GetId(id);
+    if (!paramId) { return; }
+    const csmInt32 index = m->model->GetParameterIndex(paramId);
+    if (index < 0) { return; }
+    m->model->SetParameterValue(index, value, weight);
 }
 
 float l2d_model_get_parameter(l2d_model* m, const char* id)
 {
     if (!m || !id || !m->model) { return 0.0f; }
-    CubismIdHandle paramId = CubismFramework::GetIdManager()->GetId(id);
-    return m->model->GetParameterValue(m->model->GetParameterIndex(paramId));
+    CubismIdManager* ids = CubismFramework::GetIdManager();
+    if (!ids) { return 0.0f; }
+    CubismIdHandle paramId = ids->GetId(id);
+    if (!paramId) { return 0.0f; }
+    const csmInt32 index = m->model->GetParameterIndex(paramId);
+    if (index < 0) { return 0.0f; }
+    return m->model->GetParameterValue(index);
 }
 
 void l2d_model_set_parameter_by_index(l2d_model* m, int index, float value, float weight)
