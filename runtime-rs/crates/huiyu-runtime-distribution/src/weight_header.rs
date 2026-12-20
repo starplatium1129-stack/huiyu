@@ -799,10 +799,14 @@ mod tests {
 
     #[test]
     fn path_and_filename_checks_are_lexical_only() {
-        let root = Path::new("/models");
+        let root = if cfg!(windows) {
+            Path::new(r"C:\models")
+        } else {
+            Path::new("/models")
+        };
         assert_eq!(
             safe_model_path(root, Path::new("anima.safetensors")),
-            Some(PathBuf::from("/models/anima.safetensors"))
+            Some(root.join("anima.safetensors"))
         );
         assert!(safe_model_path(root, Path::new("../anima.safetensors")).is_none());
         assert!(safe_model_path(root, Path::new("sub/../anima.safetensors")).is_none());

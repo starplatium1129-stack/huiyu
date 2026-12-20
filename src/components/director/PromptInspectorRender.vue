@@ -137,7 +137,7 @@ function onAnimaModelSelected(value: string | number) { selectAnimaModel(String(
 
 
 .pb .inspector-advanced-body { @apply tw:grid tw:gap-s-3 tw:pt-s-3; }
-.pb .inspector-custom-assets :deep(.anima-custom-assets) { padding-block:var(--s-2); }
+.pb .inspector-custom-assets .anima-custom-assets { padding-block:var(--s-2); }
 .pb .inspector-advanced-body .panel { margin:0; }
 .pb .inspector-generation-error { @apply tw:grid tw:gap-s-2 tw:p-s-3 tw:rounded-md tw:text-danger-text tw:text-label; border:1px solid var(--border-strong); background:var(--bg-deep); overflow-wrap:anywhere; }
 .pb .inspector-generation-error p { margin:0; line-height:var(--lh-body); }

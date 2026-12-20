@@ -281,9 +281,10 @@ mod tests {
     fn pool_enforces_single_file_and_total_byte_caps() {
         let mut pool = LoraLruPool::default();
         assert!(!pool.can_admit(&[600 * MIB])); // > 512 MiB single-file limit
-        assert!(pool.can_admit(&[800 * MIB, 800 * MIB]));
-        pool.insert(lora("a"), 800 * MIB);
-        pool.insert(lora("b"), 800 * MIB);
+        assert!(pool.can_admit(&[400 * MIB, 400 * MIB, 400 * MIB, 400 * MIB]));
+        for name in ["a", "b", "c", "d"] {
+            pool.insert(lora(name), 400 * MIB);
+        }
         assert!(pool.can_admit(&[448 * MIB]));
         assert!(!pool.can_admit(&[449 * MIB])); // 1600 + 449 > 2048 MiB
     }
