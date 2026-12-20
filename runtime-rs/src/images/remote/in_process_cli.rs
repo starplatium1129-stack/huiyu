@@ -6,9 +6,9 @@ use axum::{
     body::Body,
     extract::{ConnectInfo, Request},
     http::{Method, header},
-    response::Response,
 };
 use futures_util::future::BoxFuture;
+use huiyu_cli::body::Response;
 use huiyu_cli::{
     Params,
     arguments::{self, Call, new_key},
@@ -23,9 +23,9 @@ use std::{convert::Infallible, future::poll_fn, net::SocketAddr};
 
 // Axum's ServiceExt exposes the locked tower-service supertrait through this bound.
 async fn call(
-    mut service: impl ServiceExt<Request, Response = Response, Error = Infallible>,
+    mut service: impl ServiceExt<Request, Response = axum::response::Response, Error = Infallible>,
     request: Request,
-) -> Response {
+) -> axum::response::Response {
     let Ok(()) = poll_fn(|cx| service.poll_ready(cx)).await;
     let Ok(response) = service.call(request).await;
     response
@@ -65,7 +65,7 @@ impl Transport for MuseRoutes {
                 .extensions_mut()
                 .insert(ConnectInfo(SocketAddr::from(([127, 0, 0, 1], 0))));
             let response = call(self.internal.clone(), request).await;
-            Ok(response)
+            Ok(huiyu_cli::body::from_response(response))
         })
     }
 }

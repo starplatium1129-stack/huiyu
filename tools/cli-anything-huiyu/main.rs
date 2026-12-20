@@ -5,7 +5,7 @@ mod setup;
 mod stdio;
 mod transfer;
 
-use axum::http::Method;
+use ::http::Method;
 use base64::{Engine, engine::general_purpose::STANDARD};
 use futures_util::{StreamExt, TryStreamExt, stream};
 use http::Http;

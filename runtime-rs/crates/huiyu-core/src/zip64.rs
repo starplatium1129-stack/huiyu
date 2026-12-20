@@ -244,29 +244,48 @@ pub fn read_entries(file: &mut File, limits: ZipLimits) -> Result<(Vec<ZipEntry>
 
         let mut ex = extra_start;
         let ex_end = extra_start + extra_len;
-        while ex + 4 <= ex_end {
+        while ex < ex_end {
+            if ex + 4 > ex_end {
+                return Err(ZipError::Invalid("ZIP Extra Field 已截断".into()));
+            }
             let id = read_u16(&cd, ex);
             let sz = read_u16(&cd, ex + 2) as usize;
             let body = ex + 4;
             if body + sz > ex_end {
-                break;
+                return Err(ZipError::Invalid("ZIP Extra Field 已截断".into()));
             }
             if id == 0x0001 {
                 let mut pos = body;
-                if uncompressed_size == 0xffff_ffff && pos + 8 <= body + sz {
+                let zip64_end = body + sz;
+                if uncompressed_size == 0xffff_ffff {
+                    if pos + 8 > zip64_end {
+                        return Err(ZipError::Invalid("ZIP64 Extra Field 已截断".into()));
+                    }
                     uncompressed_size = read_u64(&cd, pos);
                     pos += 8;
                 }
-                if compressed_size == 0xffff_ffff && pos + 8 <= body + sz {
+                if compressed_size == 0xffff_ffff {
+                    if pos + 8 > zip64_end {
+                        return Err(ZipError::Invalid("ZIP64 Extra Field 已截断".into()));
+                    }
                     compressed_size = read_u64(&cd, pos);
                     pos += 8;
                 }
-                if local_header_offset == 0xffff_ffff && pos + 8 <= body + sz {
+                if local_header_offset == 0xffff_ffff {
+                    if pos + 8 > zip64_end {
+                        return Err(ZipError::Invalid("ZIP64 Extra Field 已截断".into()));
+                    }
                     local_header_offset = read_u64(&cd, pos);
                 }
                 break;
             }
             ex = body + sz;
+        }
+        if uncompressed_size == 0xffff_ffff
+            || compressed_size == 0xffff_ffff
+            || local_header_offset == 0xffff_ffff
+        {
+            return Err(ZipError::Invalid("ZIP64 Extra Field 缺失或已截断".into()));
         }
         entries.push(ZipEntry {
             name,

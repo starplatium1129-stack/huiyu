@@ -3,7 +3,7 @@ use super::{
     arguments::{MAX_SAFE_INTEGER, int_range, js_string, key, new_key, safe_text, truthy},
     files, transport,
 };
-use axum::http::{Method, StatusCode};
+use http::{Method, StatusCode};
 use serde_json::{Value, json};
 use std::{collections::HashSet, path::Path};
 

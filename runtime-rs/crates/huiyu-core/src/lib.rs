@@ -1,6 +1,7 @@
 //! Shared runtime configuration, I/O and media primitives.
 pub mod byte_buffer;
 pub mod canonical;
+pub mod checked_fs;
 pub mod collation;
 pub mod config;
 pub mod download_transport;

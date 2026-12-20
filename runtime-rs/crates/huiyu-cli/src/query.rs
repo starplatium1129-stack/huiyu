@@ -2,10 +2,18 @@ use super::{
     Call, Client, Failure, Result,
     arguments::{agent_name, int_range, js_string, safe_integer, safe_text, truthy},
 };
-use axum::http::StatusCode;
+use http::StatusCode;
 use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, utf8_percent_encode};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
+
+fn card_id(id: &str) -> bool {
+    id.strip_prefix("card-").is_some_and(|s| {
+        s.len() == 64
+            && s.bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    })
+}
 
 pub fn valid_project_id(id: &str) -> bool {
     !id.trim().is_empty()
@@ -109,7 +117,7 @@ pub async fn dispatch(client: &Client<'_>, call: Call<'_>) -> Result<Value> {
                 .and_then(Value::as_str)
                 .ok_or("请提供字符串 id。")?;
             let resource = if call.action == "card_show" {
-                if !huiyu_catalog::card::is_id(id) {
+                if !card_id(id) {
                     return Err("角色卡 ID 无效。".into());
                 }
                 "cards"
