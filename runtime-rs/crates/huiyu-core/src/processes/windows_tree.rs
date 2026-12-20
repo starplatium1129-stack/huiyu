@@ -1,6 +1,7 @@
 //! An adapter can start an additional process that owns the GPU context.
 //! Attach before sending the first job and wait for the whole tree on handoff.
 use super::*;
+use crate::mutex::RecoverMutex;
 use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
 use windows_sys::Win32::System::JobObjects::{
     AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
@@ -13,7 +14,7 @@ pub struct WorkerTree(OwnedHandle);
 
 impl OwnedProcess {
     pub fn own_worker_tree(&self) -> Result<WorkerTree> {
-        let children = self.pool.children.lock().unwrap();
+        let children = self.pool.children.recover_lock();
         let process = children
             .get(&self.id)
             .and_then(|e| e.child.raw_handle())

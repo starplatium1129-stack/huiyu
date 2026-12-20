@@ -18,6 +18,7 @@ pub mod image_decode;
 pub mod image_resize;
 pub mod inference_activity;
 pub mod local_request;
+pub mod mutex;
 pub mod native_images;
 pub mod processes;
 pub mod request_key;

@@ -1,4 +1,5 @@
 use crate::error::{ApiError, Result};
+use crate::mutex::RecoverMutex;
 #[cfg(windows)]
 pub mod windows_tree;
 #[cfg(windows)]
@@ -64,7 +65,7 @@ impl Processes {
         permit: Option<Arc<OwnedSemaphorePermit>>,
         keep_alive: Option<Arc<dyn Send + Sync>>,
     ) -> Result<OwnedProcess> {
-        let mut children = self.children.lock().unwrap();
+        let mut children = self.children.recover_lock();
         if self.closed.load(Ordering::Acquire) {
             return Err(ApiError::new(499, "ABORT_ERR", "进程操作已取消"));
         }
@@ -73,9 +74,14 @@ impl Processes {
         command.creation_flags(0x08000000);
         #[cfg(unix)]
         command.process_group(0);
-        let child = command
-            .spawn()
-            .map_err(|_| ApiError::new(503, "PROCESS_UNAVAILABLE", "本地进程启动失败"))?;
+        let child = command.spawn().map_err(|error| {
+            eprintln!("local process spawn failed: {error}");
+            ApiError::new(
+                503,
+                "PROCESS_UNAVAILABLE",
+                format!("本地进程启动失败: {error}"),
+            )
+        })?;
         child
             .id()
             .ok_or_else(|| ApiError::new(503, "PROCESS_UNAVAILABLE", "本地进程已退出"))?;
@@ -102,7 +108,7 @@ impl Processes {
     pub async fn close(self: &Arc<Self>) {
         self.closed.store(true, Ordering::Release);
         {
-            let mut children = self.children.lock().unwrap();
+            let mut children = self.children.recover_lock();
             // A failed wait retains the owned handle and guards in this same map.
             // Closure may confirm its exit, but must not repeat an unknown kill.
             children.retain(|_, entry| !entry.quarantined || !reaped(entry));
@@ -124,8 +130,7 @@ impl OwnedProcess {
     pub fn pid(&self) -> Option<u32> {
         self.pool
             .children
-            .lock()
-            .unwrap()
+            .recover_lock()
             .get(&self.id)
             .filter(|entry| !entry.quarantined)
             .and_then(|entry| entry.child.id())
@@ -134,7 +139,7 @@ impl OwnedProcess {
         Ok(self.exit_status()?.map(|status| status.success()))
     }
     pub fn exit_status(&self) -> Result<Option<std::process::ExitStatus>> {
-        let mut children = self.pool.children.lock().unwrap();
+        let mut children = self.pool.children.recover_lock();
         let Some(child) = children.get_mut(&self.id) else {
             return Err(ApiError::new(499, "ABORT_ERR", "进程操作已取消"));
         };
@@ -158,7 +163,7 @@ impl OwnedProcess {
     /// wait on this owner; the pool can still stop it during shutdown.
     pub async fn wait_status(&mut self) -> Result<std::process::ExitStatus> {
         let wait = poll_fn(|cx| {
-            let mut children = self.pool.children.lock().unwrap();
+            let mut children = self.pool.children.recover_lock();
             let Some(entry) = children.get_mut(&self.id) else {
                 return Poll::Ready(Err(ApiError::new(499, "ABORT_ERR", "进程操作已取消")));
             };
@@ -186,7 +191,7 @@ impl OwnedProcess {
 
     pub async fn stop(&self) -> Result<()> {
         let cleanup = {
-            let mut children = self.pool.children.lock().unwrap();
+            let mut children = self.pool.children.recover_lock();
             if let Some(entry) = children.get_mut(&self.id).filter(|entry| entry.quarantined) {
                 if reaped(entry) {
                     children.remove(&self.id);
@@ -221,7 +226,7 @@ impl OwnedProcess {
         }
     }
     pub fn take_output(&self) -> (Option<ChildStdout>, Option<ChildStderr>) {
-        let mut children = self.pool.children.lock().unwrap();
+        let mut children = self.pool.children.recover_lock();
         let Some(child) = children
             .get_mut(&self.id)
             .filter(|entry| !entry.quarantined)
@@ -233,8 +238,7 @@ impl OwnedProcess {
     pub fn take_input(&self) -> Option<tokio::process::ChildStdin> {
         self.pool
             .children
-            .lock()
-            .unwrap()
+            .recover_lock()
             .get_mut(&self.id)
             .filter(|entry| !entry.quarantined)
             .and_then(|entry| entry.child.stdin.take())
@@ -242,7 +246,7 @@ impl OwnedProcess {
 }
 impl Drop for OwnedProcess {
     fn drop(&mut self) {
-        let mut children = self.pool.children.lock().unwrap();
+        let mut children = self.pool.children.recover_lock();
         if let Some(entry) = children.get_mut(&self.id).filter(|entry| entry.quarantined) {
             if reaped(entry) {
                 children.remove(&self.id);
@@ -294,7 +298,7 @@ async fn reap(pool: Arc<Processes>, id: u64, mut entry: ChildEntry) {
             // A wait error is not proof of exit. Preserve the complete entry for a
             // later handle check; stop, Drop and close must not release these guards.
             entry.quarantined = true;
-            pool.children.lock().unwrap().insert(id, entry);
+            pool.children.recover_lock().insert(id, entry);
             eprintln!("owned process wait unconfirmed: {error}");
         }
     }
