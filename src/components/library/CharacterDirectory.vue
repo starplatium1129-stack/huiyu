@@ -19,13 +19,21 @@
         <div class="directory-count"><span role="status">{{ t('foundCharacters', { count: results.length }) }}</span><button v-if="query || series" type="button" @click="clearFilters">{{ t('clearFilters') }}</button></div>
       </div>
       <div ref="list" v-content-motion:up="`${series}:${page}`" class="directory-list tw:min-h-[120px] tw:overflow-y-auto" role="group" :aria-label="t('characterList')" @keydown="onListKeys">
-        <MeasuredVirtualRows ref="characterRows" :items="visibleResults" :item-key="item => item.id" :estimate="catalog ? (compactCatalog ? 68 : 230) : 72" :threshold="12" :keep-keys="tabStopId ? [tabStopId] : []" v-slot="{ item }">
-        <StudioTooltip :content="franchiseLabel(franchiseKey(item.source))">
+        <MeasuredVirtualRows ref="characterRows" :items="visibleResults" :item-key="item => item.id" :estimate="catalog ? (compactCatalog ? 68 : 230) : 72" :threshold="24" :keep-keys="tabStopId ? [tabStopId] : []" v-slot="{ item }">
+        <button v-if="catalog" type="button" class="directory-item" :data-character="item.id" :tabindex="tabStopId === item.id ? 0 : -1" @focus="focusedId = item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
+          <CharacterPortrait :src="resolveRuntimeUrl(item.image)" :name="item.name" />
+          <span class="directory-label">
+            <strong>{{ item.name }}</strong>
+              <small>{{ labelForSource(item.source) }}</small>
+          </span>
+          <span v-if="selectedId === item.id" class="directory-selected tw:ml-auto tw:text-primary" aria-hidden="true"><ArchiveIcon name="success" /></span>
+        </button>
+        <StudioTooltip v-else :content="labelForSource(item.source)">
         <button type="button" class="directory-item" :data-character="item.id" :tabindex="tabStopId === item.id ? 0 : -1" @focus="focusedId = item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
           <CharacterPortrait :src="resolveRuntimeUrl(item.image)" :name="item.name" />
           <span class="directory-label">
             <strong>{{ item.name }}</strong>
-              <small>{{ franchiseLabel(franchiseKey(item.source)) }}</small>
+              <small>{{ labelForSource(item.source) }}</small>
           </span>
           <span v-if="selectedId === item.id" class="directory-selected tw:ml-auto tw:text-primary" aria-hidden="true"><ArchiveIcon name="success" /></span>
         </button>
@@ -105,17 +113,27 @@ watch([() => props.selectedId, () => props.pageSize], async () => {
     })
   })
 }, { immediate: true })
+const zhCollator = new Intl.Collator('zh-CN')
+const sourceLabelCache = new Map<string, string>()
+function labelForSource(source: string): string {
+  let cached = sourceLabelCache.get(source)
+  if (cached === undefined) {
+    cached = franchiseLabel(franchiseKey(source))
+    sourceLabelCache.set(source, cached)
+  }
+  return cached
+}
 const groups = computed(() => {
   const counts = new Map<string, number>()
   for (const item of props.items) { const key = franchiseKey(item.source); counts.set(key, (counts.get(key) || 0) + 1) }
   return [...counts].map(([key, count]) => {
     const label = franchiseLabel(key)
     return { key, count, label, text: [key, label].join(' ').toLocaleLowerCase() }
-  }).sort((a, b) => (props.catalog ? b.count - a.count : 0) || a.label.localeCompare(b.label, 'zh-CN'))
+  }).sort((a, b) => (props.catalog ? b.count - a.count : 0) || zhCollator.compare(a.label, b.label))
 })
 const indexed = computed(() => props.items.map(item => {
   const key = franchiseKey(item.source)
-  return { item, key, name: item.name.toLocaleLowerCase(), text: [item.id, item.name, item.source, franchiseLabel(key), ...(item.aliases || [])].join(' ').toLocaleLowerCase() }
+  return { item, key, name: item.name.toLocaleLowerCase(), text: [item.id, item.name, item.source, labelForSource(item.source), ...(item.aliases || [])].join(' ').toLocaleLowerCase() }
 }))
 const seriesOptions = computed(() => [{ value: '', label: t('allSeries') },
   ...groups.value.map(group => ({ value: group.key, label: `${group.label} · ${group.count}` }))])

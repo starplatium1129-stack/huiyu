@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { characterLibraryText as t } from '@/i18n/characterLibrary'
-import { nextTick, ref, useId } from 'vue'
+import { nextTick, onBeforeUnmount, ref, useId } from 'vue'
 import { useFluidDialog } from '@/composables/useFluidDialog'
 import CharacterDirectory, { type DirectoryCharacter } from '@/components/library/CharacterDirectory.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -13,10 +13,27 @@ const directoryLoaded = ref(false)
 const motion = useFluidDialog(dialog)
 const titleId = useId()
 
-async function open(source: HTMLElement) {
-  directoryLoaded.value = true
-  await nextTick()
-  if (source.isConnected && source.getClientRects().length) motion.open(source)
+let mountFrame = 0
+onBeforeUnmount(() => cancelAnimationFrame(mountFrame))
+
+function open(source: HTMLElement) {
+  if (!source.isConnected || !source.getClientRects().length) return
+  motion.open(source)
+  if (directoryLoaded.value) return
+  cancelAnimationFrame(mountFrame)
+  mountFrame = requestAnimationFrame(() => {
+    mountFrame = 0
+    if (!dialog.value?.open) return
+    directoryLoaded.value = true
+    void nextTick(() => {
+      const el = dialog.value
+      if (!el?.open) return
+      const active = document.activeElement
+      if (!active || active === document.body || active === el || el.contains(active) && active.closest('.character-browser-heading')) {
+        el.querySelector<HTMLInputElement>('.directory-search input')?.focus({ preventScroll: true })
+      }
+    })
+  })
 }
 
 function select(id: string) {
