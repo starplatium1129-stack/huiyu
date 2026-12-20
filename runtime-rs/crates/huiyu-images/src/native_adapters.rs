@@ -25,9 +25,15 @@ fn supports_lora(spec: &Value) -> bool {
 }
 
 fn lora_compatible(lora: &Value, spec: &Value, model_id: &str) -> bool {
-    // Architecture is the only hard compatibility boundary. Model ids are
-    // version aliases (notably Anima 8-step), so an exact compatibleModels
-    // list must not reject a LoRA when the runtime has no explicit conflict.
+    // The manifest capability is authoritative: current Anima 2.9B entries
+    // explicitly set lora=false and must remain disabled, while the 8-step
+    // Anima 2B entry explicitly sets lora=true and can mount LoRA.
+    if !supports_lora(spec) {
+        return false;
+    }
+    // Architecture is the hard compatibility boundary after capability.
+    // Model ids are version aliases (notably Anima 8-step), so an exact
+    // compatibleModels list must not reject a LoRA when no conflict is known.
     if let Some(architecture) = architecture(spec) {
         if let Some(values) = lora["compatibleArchitectures"].as_array() {
             if !values.is_empty() {
