@@ -5,10 +5,10 @@
         <p v-if="requestedService" class="service-context">{{ controlServicesPanelText('requiresComfy', { requestedEngineLabel }) }}</p>
         <RouterLink v-if="route.query.engine === 'video'" class="btn btn-quiet btn-sm" :to="videoReturnLocation(route.query)">{{ controlServicesPanelText('returnVideo') }}</RouterLink>
         <div class="status-wall service-rows">
-          <article v-for="service in serviceCards" :key="service.key" :id="`control-service-${service.key}`" class="status-tile service-row" tabindex="-1" :aria-label="service.name"
+          <article v-for="service in serviceCards" :key="service.key" :id="`control-service-${service.key}`" class="status-tile service-row" tabindex="-1" :aria-labelledby="`control-service-${service.key}-heading`"
             :class="{ 'service-required': requestedService === service.key }" :data-state="!statusUsable ? 'checking' : service.online ? 'on' : 'off'">
-            <div class="service-row-copy"><h3 class="status-tile-head service-row-name"><ArchiveIcon :name="service.icon" />{{ service.name }}</h3><p class="status-tile-detail">{{ service.detail }}</p></div>
-            <strong>{{ serviceState(service.key, service.online) }}</strong>
+            <div class="service-row-copy"><h3 :id="`control-service-${service.key}-heading`" class="status-tile-head service-row-name"><ArchiveIcon :name="service.icon" />{{ service.name }}</h3><p class="status-tile-detail" :title="service.detail">{{ service.detail }}</p></div>
+            <strong class="service-state" :data-online="statusUsable && service.online">{{ serviceState(service.key, service.online) }}</strong>
             <div class="service-row-actions">
               <button v-if="startingService === service.key && canCancelOperation" :key="operation?.id" class="btn btn-ghost btn-sm" type="button" :disabled="operationCancelling" @click="cancelOperation">{{ operationCancelling ? controlServicesPanelText('cancelling') : controlServicesPanelText('cancelStart') }}</button>
               <template v-if="service.key === 'llama'">
@@ -46,11 +46,11 @@
         <div class="mode-grid">
           <button class="mode-card" type="button" :disabled="!canSubmitService" @click="switchMode('draw')">
             <span class="mode-title"><ArchiveIcon name="spark" />{{ controlServicesPanelText('drawFirst') }}<ArchiveIcon class="mode-arrow" name="chevron-down" /></span>
-            <span class="mode-desc">{{ imageProvider === 'remote' ? controlServicesPanelText('connectRemote') : imageProvider === 'native' ? controlServicesPanelText('freeChatVoice') : controlServicesPanelText('freeStartComfy') }}</span>
+            <span class="mode-desc" :title="imageProvider === 'remote' ? controlServicesPanelText('connectRemote') : imageProvider === 'native' ? controlServicesPanelText('freeChatVoice') : controlServicesPanelText('freeStartComfy')">{{ imageProvider === 'remote' ? controlServicesPanelText('connectRemote') : imageProvider === 'native' ? controlServicesPanelText('freeChatVoice') : controlServicesPanelText('freeStartComfy') }}</span>
           </button>
           <button class="mode-card" type="button" :disabled="!canSubmitService" @click="switchMode('chat')">
             <span class="mode-title"><ArchiveIcon name="coffee" />{{ controlServicesPanelText('chatFirst') }}<ArchiveIcon class="mode-arrow" name="chevron-down" /></span>
-            <span class="mode-desc">{{ controlServicesPanelText('freeDrawing') }}</span>
+            <span class="mode-desc" :title="controlServicesPanelText('freeDrawing')">{{ controlServicesPanelText('freeDrawing') }}</span>
           </button>
         </div>
 
@@ -263,3 +263,29 @@ const serviceCards = computed<Array<{ key: ControlService; name: string; icon: A
   { key: 'ollama', name: controlServicesPanelText('ollama'), icon: 'chat', online: ollamaOnline.value, detail: ollamaOnline.value ? ollamaMeta.value : controlServicesPanelText('onDemand') },
 ])
 </script>
+
+<style scoped>
+/* Keep status tiles scannable; full detail remains available on hover/focus. */
+.status-tile-detail,
+.mode-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.service-state {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.2rem var(--s-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-pill);
+  color: var(--text-secondary);
+  font-size: var(--fs-label-xs);
+  font-weight: 600;
+}
+.service-state[data-online='true'] {
+  color: var(--success-text);
+  border-color: var(--border-strong);
+}
+</style>

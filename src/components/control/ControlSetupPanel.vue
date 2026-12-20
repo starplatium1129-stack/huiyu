@@ -2,8 +2,12 @@
   <div class="control-panel-stack">
     <div class="setup-engine-switch studio-segments" role="group" :aria-label="controlSetupPanelText('entry')">
       <AnimatedSelection />
-      <button type="button" :aria-pressed="mode === 'native'" @click="choose('native')">{{ controlSetupPanelText('quick') }}</button>
-      <button type="button" :aria-pressed="mode === 'comfy'" @click="choose('comfy')">{{ controlSetupPanelText('advanced') }}</button>
+      <button class="setup-engine-option" type="button" :aria-pressed="mode === 'native'" :title="controlSetupPanelText('quick')" @click="choose('native')">
+        <ArchiveIcon name="spark" /><span>{{ controlSetupPanelText('quick') }}</span>
+      </button>
+      <button class="setup-engine-option" type="button" :aria-pressed="mode === 'comfy'" :title="controlSetupPanelText('advanced')" @click="choose('comfy')">
+        <ArchiveIcon name="model" /><span>{{ controlSetupPanelText('advanced') }}</span>
+      </button>
     </div>
     <p v-if="!mode" class="tw:text-label-sm tw:text-secondary" role="status">{{ controlSetupPanelText('checking') }}</p>
     <div v-if="localVisited || recoverLocal" v-show="mode === 'comfy'" class="panel-card">
@@ -23,6 +27,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
+import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import InferenceSettingsPanel from '@/components/InferenceSettingsPanel.vue'
 import AvailableDrawingModels from './AvailableDrawingModels.vue'
 import { isInferenceSetupOperation } from '@/api/inferenceSetupApi'
@@ -78,6 +83,9 @@ watch(status.operation, operation => {
 <style scoped>
 .setup-engine-switch { align-self:start; max-inline-size:100%; flex-wrap:wrap; padding:var(--s-1); }
 .setup-engine-switch button { min-height:var(--control-height); }
+.setup-engine-option { display:inline-flex; align-items:center; gap:var(--s-2); min-inline-size:0; }
+.setup-engine-option .archive-icon { flex:0 0 auto; width:1rem; height:1rem; }
+.setup-engine-option span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .control-native-options { scroll-margin-top:var(--s-6); }
 .control-native-options :deep(.inference-settings) { padding:0; border:0; box-shadow:none; }
 @media(max-width:1000px) { .control-native-options { scroll-margin-top:100px; } }

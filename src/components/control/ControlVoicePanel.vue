@@ -505,7 +505,8 @@ const ids = {
 }
 .voice-active-chip .archive-icon { width: 14px; height: 14px; }
 .voice-feedback { margin: 0; color: var(--success-text); font-size: var(--fs-label-sm); }
-.voice-error, .voice-warn { margin: 0; color: var(--danger-text); font-size: var(--fs-label-sm); }
+.voice-error { margin: 0; color: var(--danger-text); font-size: var(--fs-label-sm); }
+.voice-warn { margin: 0; color: var(--warning-text); font-size: var(--fs-label-sm); }
 .voice-mode-fieldset, .voice-fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
 .voice-mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
 .voice-mode-card {

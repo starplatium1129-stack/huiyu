@@ -52,7 +52,7 @@
         <RouterLink class="btn btn-quiet btn-sm" :to="{ query: route.query, hash: '#control-logs' }">{{ controlOperationText('viewLog') }}</RouterLink>
       </div>
     </div>
-    <p v-else-if="operation.status !== 'running'" class="operation-msg">{{ (failedService && operation.error) || operation.message }}</p>
+    <p v-else-if="operation.status !== 'running'" class="operation-msg" :role="operation.status === 'failed' ? 'alert' : 'status'">{{ (failedService && operation.error) || operation.message }}</p>
     <div v-else-if="!transfer" class="operation-detail">
       <div class="operation-current-stage">
         <span>{{ operation.stages?.[operation.stageIndex] || controlOperationText('processing') }}</span>
