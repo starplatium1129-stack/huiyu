@@ -1,4 +1,5 @@
 mod actions;
+mod custom_anima_assets;
 mod comfy;
 use probe::hardware;
 mod http;
@@ -71,6 +72,7 @@ pub struct ControlService {
     tunnel_action: tokio::sync::Mutex<()>,
     build_cache: Mutex<http::WebBuildCache>,
     log_tails: huiyu_control::logs::LogTails,
+    custom_assets: Arc<custom_anima_assets::Registry>,
 }
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum ServiceKind {
@@ -189,6 +191,10 @@ impl ControlService {
             .ok()
             .and_then(|journal| journal.get(None).ok().flatten());
         let first_run = native_setup::first_run::Coordinator::open(&config.runtime_root);
+        let custom_assets = custom_anima_assets::Registry::new(
+            config.runtime_root.clone(),
+            config.ai_workspace_root.clone(),
+        );
         let service = Arc::new(Self {
             voice,
             interrogate,
@@ -228,11 +234,36 @@ impl ControlService {
             tunnel_action: tokio::sync::Mutex::new(()),
             build_cache: Mutex::default(),
             log_tails: Default::default(),
+            custom_assets,
         });
         // Restore only the explicitly managed Comfy intent. Opening the app does
         // not launch a model: the first generation wakes it, then watchdog owns it.
         service.state.lock().unwrap().managed[ServiceKind::Comfy as usize].desired = service.saved_comfy_intent();
         service
+    }
+    pub(crate) fn custom_asset_snapshot(&self) -> Result<Value> {
+        self.custom_assets.snapshot()
+    }
+    pub(crate) fn custom_asset_status(&self) -> Result<(Vec<Value>, Vec<Value>)> {
+        self.custom_assets.status_entries()
+    }
+    pub(crate) async fn register_custom_model(&self, body: Value) -> Result<Value> {
+        self.custom_assets.clone().create(custom_anima_assets::AssetKind::Model, body).await
+    }
+    pub(crate) async fn patch_custom_model(&self, id: String, body: Value) -> Result<Value> {
+        self.custom_assets.clone().patch(custom_anima_assets::AssetKind::Model, id, body).await
+    }
+    pub(crate) async fn delete_custom_model(&self, id: String, lease: Option<String>) -> Result<Value> {
+        self.custom_assets.clone().delete(custom_anima_assets::AssetKind::Model, id, lease).await
+    }
+    pub(crate) async fn register_custom_lora(&self, body: Value) -> Result<Value> {
+        self.custom_assets.clone().create(custom_anima_assets::AssetKind::Lora, body).await
+    }
+    pub(crate) async fn patch_custom_lora(&self, id: String, body: Value) -> Result<Value> {
+        self.custom_assets.clone().patch(custom_anima_assets::AssetKind::Lora, id, body).await
+    }
+    pub(crate) async fn delete_custom_lora(&self, id: String, lease: Option<String>) -> Result<Value> {
+        self.custom_assets.clone().delete(custom_anima_assets::AssetKind::Lora, id, lease).await
     }
     pub(crate) fn start_watchdog(self: &Arc<Self>) {
         let weak = Arc::downgrade(self);

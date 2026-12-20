@@ -9,7 +9,7 @@ use axum::{
     extract::{ConnectInfo, DefaultBodyLimit, OriginalUri, Path, Query, State},
     http::{HeaderMap, HeaderValue, Method, StatusCode, header},
     response::{IntoResponse, Response},
-    routing::{get, post},
+    routing::{get, patch, post},
 };
 use serde_json::{Value, json};
 use std::{collections::HashMap, net::SocketAddr, sync::Arc};
@@ -50,6 +50,17 @@ pub(super) fn router(service: Arc<Service>) -> Router<AppState> {
         .route("/api/anima/prewarm", post(prewarm).layer(DefaultBodyLimit::max(32 * 1024)))
         .route("/api/moss/prewarm", post(prewarm).layer(DefaultBodyLimit::max(32 * 1024)))
         .route("/api/moss/release-voice", post(release_voice))
+        .route("/api/anima/custom-assets", get(custom_assets))
+        .route("/api/anima/custom-models", post(create_custom_model))
+        .route(
+            "/api/anima/custom-models/{id}",
+            patch(patch_custom_model).delete(delete_custom_model),
+        )
+        .route("/api/anima/custom-loras", post(create_custom_lora))
+        .route(
+            "/api/anima/custom-loras/{id}",
+            patch(patch_custom_lora).delete(delete_custom_lora),
+        )
         .layer(Extension(Arc::new(Http { service })))
         .layer(axum::middleware::from_fn_with_state(
             Arc::new(generation::RateLimit::new("Anima 出图")),
@@ -187,6 +198,13 @@ async fn status(
             }
             let family = family(&uri);
             let mut status = http.service.get_status(family).await?;
+            if guest.is_none() && family == "anima" {
+                if let Some(control) = &state.control {
+                    let (models, loras) = control.custom_asset_status()?;
+                    append_custom_status(&mut status["models"], models);
+                    append_custom_status(&mut status["loras"], loras);
+                }
+            }
             if guest.is_some() {
                 let available = status["models"]
                     .as_array()
@@ -210,6 +228,144 @@ async fn status(
         .await,
         StatusCode::OK,
     )
+}
+
+fn append_custom_status(target: &mut Value, entries: Vec<Value>) {
+    if !target.is_array() {
+        *target = Value::Array(Vec::new());
+    }
+    let Some(list) = target.as_array_mut() else { return; };
+    for entry in entries {
+        let id = entry["id"].as_str();
+        if id.is_some() && list.iter().any(|existing| existing["id"].as_str() == id) {
+            continue;
+        }
+        list.push(entry);
+    }
+}
+
+fn custom_control(
+    state: &AppState,
+    headers: &HeaderMap,
+    peer: SocketAddr,
+) -> Result<Arc<crate::control::ControlService>> {
+    state.host.check_running()?;
+    if !crate::security::is_direct_local(headers, peer.ip()) {
+        return Err(ApiError::new(403, "LOCAL_ONLY", "自定义 Anima 资产仅供本机工作台使用"));
+    }
+    state
+        .control
+        .clone()
+        .ok_or_else(|| ApiError::new(503, "CONTROL_UNAVAILABLE", "控制服务尚未就绪"))
+}
+
+async fn custom_assets(
+    State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+) -> Response {
+    let result = async {
+        let control = custom_control(&state, &headers, peer)?;
+        control.custom_asset_snapshot()
+    }
+    .await;
+    response(result, StatusCode::OK)
+}
+
+async fn create_custom_model(
+    State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Response {
+    let result = async {
+        let control = custom_control(&state, &headers, peer)?;
+        control.register_custom_model(body).await
+    }
+    .await;
+    response(result, StatusCode::CREATED)
+}
+
+async fn patch_custom_model(
+    State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(body): Json<Value>,
+) -> Response {
+    let result = async {
+        let control = custom_control(&state, &headers, peer)?;
+        control.patch_custom_model(id, body).await
+    }
+    .await;
+    response(result, StatusCode::OK)
+}
+
+async fn delete_custom_model(
+    State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Query(query): Query<HashMap<String, String>>,
+    body: Option<Json<Value>>,
+) -> Response {
+    let result = async {
+        let control = custom_control(&state, &headers, peer)?;
+        let lease = body
+            .and_then(|Json(value)| value.get("lease").and_then(Value::as_str).map(str::to_owned))
+            .or_else(|| query.get("lease").cloned());
+        control.delete_custom_model(id, lease).await
+    }
+    .await;
+    response(result, StatusCode::OK)
+}
+
+async fn create_custom_lora(
+    State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Response {
+    let result = async {
+        let control = custom_control(&state, &headers, peer)?;
+        control.register_custom_lora(body).await
+    }
+    .await;
+    response(result, StatusCode::CREATED)
+}
+
+async fn patch_custom_lora(
+    State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(body): Json<Value>,
+) -> Response {
+    let result = async {
+        let control = custom_control(&state, &headers, peer)?;
+        control.patch_custom_lora(id, body).await
+    }
+    .await;
+    response(result, StatusCode::OK)
+}
+
+async fn delete_custom_lora(
+    State(state): State<AppState>,
+    ConnectInfo(peer): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Query(query): Query<HashMap<String, String>>,
+    body: Option<Json<Value>>,
+) -> Response {
+    let result = async {
+        let control = custom_control(&state, &headers, peer)?;
+        let lease = body
+            .and_then(|Json(value)| value.get("lease").and_then(Value::as_str).map(str::to_owned))
+            .or_else(|| query.get("lease").cloned());
+        control.delete_custom_lora(id, lease).await
+    }
+    .await;
+    response(result, StatusCode::OK)
 }
 
 fn moss_runtime_for(state: &AppState, service: &Service) -> Value {
