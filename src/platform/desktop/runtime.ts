@@ -10,7 +10,7 @@ import {
 import { configureSamplerPreviewShmPort, type SamplerPreviewShmPort } from '../../utils/samplerPreview.ts'
 
 const desktopPreviewShmPort: SamplerPreviewShmPort = {
-  isSupported: isWebViewShmSupported,
+  isSupported: () => getDesktopRuntime().bootstrap?.windowRole === 'atelier' && isWebViewShmSupported(),
   readFrame: readDesktopPreviewFrame,
   isLiveToken: isLiveShmPreviewToken,
   dropToken: dropShmPreviewToken,

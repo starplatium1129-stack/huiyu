@@ -149,8 +149,13 @@ pub(super) async fn read(
                     .await;
                 return Ok(preview_response(frame));
             }
+            // Opt-in polling matches SSE's version-only projection. Older
+            // clients, remote compatibility previews and durable data keep their paths.
+            let binary = url::form_urlencoded::parse(uri.query().unwrap_or("").as_bytes())
+                .any(|(key, value)| key == "binary" && value == "1");
             result["liveProgress"] = runtime
-                .live_progress(storage, &session.principal_id, &result, PreviewMode::Inline)
+                .live_progress(storage, &session.principal_id, &result,
+                    if binary { PreviewMode::Version } else { PreviewMode::Inline })
                 .await
                 .unwrap_or(Value::Null);
         }

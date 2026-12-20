@@ -225,6 +225,9 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         // The parent wakes its authenticated handshake from this exact child
         // pipe. Leave the periodic probe available if stdout has already closed.
         let _ = std::io::Write::flush(&mut std::io::stdout());
+        if let Some(generation) = state.generation.clone() {
+            tokio::spawn(renderer_pressure(generation, voice.clone(), shutdown.clone()));
+        }
     }
     timing.mark("candidateWritten");
     timing.finish(state.config.is_packaged(), aggregate_ok);
@@ -284,4 +287,41 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     signal_task.abort();
     served?;
     Ok(())
+}
+
+/// A non-authoritative, expiring render-budget hint on the existing owned
+/// gateway pipe. No HTTP polling, model load, or queue documents are needed.
+async fn renderer_pressure(
+    generation: Arc<crate::generation::GenerationService>,
+    voice: Arc<crate::voice::VoiceService>,
+    shutdown: CancellationToken,
+) {
+    use std::io::Write;
+    use std::time::Duration;
+    let wake = huiyu_core::inference_activity::desktop_wakeup();
+    let mut busy_before = false;
+    let mut renew = tokio::time::Instant::now();
+    loop {
+        if shutdown.is_cancelled() { return; }
+        let busy = generation.native_inference_running() || voice.local_inference_running();
+        let now = tokio::time::Instant::now();
+        // Idle is silent. Renew the lease during a long run, including when a
+        // renderer is opened halfway through it. Cloud speech has its own lane.
+        if busy != busy_before || (busy && now >= renew) {
+            let mut out = std::io::stdout().lock();
+            if writeln!(out, "HUIYU_RENDER_PRESSURE_V1 {}", u8::from(busy)).and_then(|()| out.flush()).is_err() {
+                return;
+            }
+            busy_before = busy;
+            renew = now + Duration::from_secs(1);
+        }
+        // No idle timer or HTTP polls, even when the companion is closed.
+        // Starts wake immediately; sample only an occupied lane for release.
+        tokio::select! {
+            biased;
+            _ = shutdown.cancelled() => return,
+            _ = wake.notified() => {},
+            _ = tokio::time::sleep(Duration::from_millis(250)), if busy => {},
+        }
+    }
 }

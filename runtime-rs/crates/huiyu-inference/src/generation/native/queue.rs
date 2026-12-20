@@ -70,6 +70,12 @@ impl Queue {
         ids
     }
 
+    /// True only between GPU slot acquisition and ticket retirement. A warm
+    /// resident or a paused/queued job alone is not executing inference.
+    pub(super) fn running(&self) -> bool {
+        self.state.lock().unwrap_or_else(|error| error.into_inner()).started.is_some()
+    }
+
     pub fn resident(&self, model: Option<String>) {
         let mut state = self.state.lock().unwrap_or_else(|error| error.into_inner());
         if state.active.is_none() && state.waiting.is_empty() {
@@ -184,6 +190,8 @@ impl Ticket {
                 state.last_wait_ms = state.active.as_ref().map(|e| now.duration_since(e.queued).as_millis());
                 state.selected = None;
                 state.started = Some(now);
+                drop(state);
+                huiyu_core::inference_activity::local_execution_started();
                 Ok(permit)
             },
         }

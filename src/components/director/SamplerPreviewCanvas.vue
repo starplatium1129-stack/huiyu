@@ -12,7 +12,7 @@
     :style="stageStyle"
     aria-hidden="true"
   >
-    <div v-if="animate" class="stage-preview-ambient">
+    <div v-if="animate && paintSurface" class="stage-preview-ambient">
       <canvas v-if="useCanvas" ref="ambientCanvasEl" class="stage-preview-ambient-layer" />
       <img v-else-if="currImgSrc" :src="currImgSrc" decoding="async" class="stage-preview-ambient-layer" alt="" />
     </div>
@@ -20,11 +20,11 @@
     <div class="stage-preview-frame">
       <div class="stage-preview-media">
         <canvas
-          v-if="useCanvas"
+          v-if="paintSurface && useCanvas"
           ref="canvasEl"
           class="stage-preview-surface"
         />
-        <template v-else-if="currImgSrc">
+        <template v-else-if="paintSurface && currImgSrc">
           <img
             v-if="prevImgSrc"
             :src="prevImgSrc"
@@ -58,7 +58,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onDeactivated, onUnmounted, ref, watch } from 'vue'
+import { observeWindowResourceIdle } from '@/platform/windowVisibility'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useTheme } from '@/composables/useTheme'
 import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 import { isShmPreviewToken } from '@/utils/webviewShmProtocol'
@@ -102,6 +103,10 @@ const ambientCanvasEl = ref<HTMLCanvasElement | null>(null)
 const urlCanvasFailed = ref(false)
 const hasFrame = computed(() => Boolean(props.src))
 const useCanvas = computed(() => !props.src || isShmPreviewToken(props.src) || !urlCanvasFailed.value)
+const resourceIdle = ref(false)
+const viewActive = ref(true)
+const paintSurface = computed(() => !resourceIdle.value && viewActive.value)
+let stopIdle: (() => void) | undefined
 const rendererBackend = ref<'webgpu' | 'canvas2d' | 'uninitialized'>('uninitialized')
 const frameAspect = ref<number | null>(null)
 const liveDominantColor = ref<string | null>(null)
@@ -344,7 +349,7 @@ function pauseAndDeferRelease(): void {
 
 function ensureRenderer(): SamplerPreviewRenderer | null {
   const el = canvasEl.value
-  if (!el) return null
+  if (!el || !paintSurface.value) return null
   if (!renderer) {
     resolvedPalette.value = readThemePalette()
     renderer = createSamplerPreviewRenderer(el, {
@@ -381,6 +386,7 @@ async function drainRenderQueue(): Promise<void> {
           if (currentEpoch !== epoch) return false
           return activeRenderer.renderShmFrame(payload, header)
         })
+        if (currentEpoch !== epoch) continue
         if (rendered.ok && rendered.value) {
           lastRenderedSource = source
           hadRenderedFrame = true
@@ -388,6 +394,7 @@ async function drainRenderQueue(): Promise<void> {
         }
       } else {
         const rendered = await activeRenderer.renderImageUrl(source)
+        if (currentEpoch !== epoch) continue
         if (rendered) {
           lastRenderedSource = source
           hadRenderedFrame = true
@@ -491,8 +498,16 @@ function resetSession(): void {
 
 defineExpose({ handoverFinalImage, resetSession })
 
-onDeactivated(releaseRenderer)
-onBeforeUnmount(pauseAndDeferRelease)
+onMounted(() => {
+  stopIdle = observeWindowResourceIdle(idle => {
+    resourceIdle.value = idle
+    if (idle) releaseRenderer()
+    // Remounting the owned canvases replays only the current source.
+  })
+})
+onActivated(() => { viewActive.value = true })
+onDeactivated(() => { viewActive.value = false; releaseRenderer() })
+onBeforeUnmount(() => { stopIdle?.(); pauseAndDeferRelease() })
 onUnmounted(() => {
   if (deferredDisposeTarget && !deferredDisposeTarget.isConnected) {
     runDeferredDispose?.()

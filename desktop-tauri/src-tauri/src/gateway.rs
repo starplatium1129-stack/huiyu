@@ -14,6 +14,7 @@ mod identity;
 #[path = "gateway_host.rs"]
 mod host;
 mod lifecycle;
+mod render_pressure;
 #[cfg(windows)]
 use crate::process_job as job;
 pub use host::profile_id;
@@ -110,6 +111,7 @@ pub struct GatewaySupervisor {
     env: Vec<(String, String)>,
     on_output: Arc<dyn Fn(&str, &str) + Send + Sync>,
     child: Mutex<Option<GatewayChild>>,
+    render_pressure: render_pressure::Publisher,
     pub(crate) child_exit: Arc<tokio::sync::Notify>,
     start_lock: tokio::sync::Mutex<()>,
     owned: AtomicBool,
@@ -128,12 +130,14 @@ impl GatewaySupervisor {
         port: u16,
         env: Vec<(String, String)>,
         on_output: impl Fn(&str, &str) + Send + Sync + 'static,
+        on_render_pressure: impl Fn(bool) + Send + Sync + 'static,
     ) -> Self {
         Self {
             cwd,
             runtime_path,
             env,
             on_output: Arc::new(on_output),
+            render_pressure: render_pressure::Publisher::new(on_render_pressure),
             child: Mutex::new(None),
             child_exit: Arc::default(),
             start_lock: tokio::sync::Mutex::new(()),
@@ -336,10 +340,10 @@ impl GatewaySupervisor {
             let authorized: std::io::Result<()> = Ok(());
             authorized.map(|()| {
                 if let Some(stdout) = child.process.stdout.take() {
-                    pipe_output(stdout, "stdout", self.on_output.clone(), Some((self.base_url(), ready_sender)));
+                    pipe_output(stdout, "stdout", self.on_output.clone(), Some((self.base_url(), ready_sender)), Some(self.render_pressure.attach()));
                 }
                 if let Some(stderr) = child.process.stderr.take() {
-                    pipe_output(stderr, "stderr", self.on_output.clone(), None);
+                    pipe_output(stderr, "stderr", self.on_output.clone(), None, None);
                 }
             })
         };
@@ -408,6 +412,7 @@ fn pipe_output<R: Read + Send + 'static>(
     stream: &'static str,
     on_output: Arc<dyn Fn(&str, &str) + Send + Sync>,
     mut ready: Option<(String, tokio::sync::oneshot::Sender<()>)>,
+    render_pressure: Option<render_pressure::Feed>,
 ) {
     std::thread::spawn(move || {
         let mut reader = BufReader::new(reader);
@@ -418,6 +423,7 @@ fn pipe_output<R: Read + Send + 'static>(
             match reader.by_ref().take(16 * 1024).read_until(b'\n', &mut line) {
                 Ok(0) => break,
                 Ok(_) => {
+                    if render_pressure.as_ref().is_some_and(|feed| feed.consume(&line)) { continue; }
                     if ready.as_ref().is_some_and(|(origin, _)| {
                         serde_json::from_slice::<serde_json::Value>(&line).is_ok_and(|value| {
                             value["event"] == "ready" && value["runtime"] == "rust"

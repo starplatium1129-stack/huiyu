@@ -32,6 +32,7 @@ pub enum Command {
     SetEmotion { name: String, intensity: f32 },
     SetGaze { x: f32, y: f32 },
     SetMaxFps { fps: u32 },
+    SetInferencePressure { busy: bool },
     HitTest { x: f32, y: f32 },
     Destroy,
     Shutdown,

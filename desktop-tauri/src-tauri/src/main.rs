@@ -305,6 +305,7 @@ fn main() {
                 move |stream, text| {
                     gateway_log.debug(&format!("[gateway:{stream}] {}", text.trim()));
                 },
+                live2d_overlay::set_inference_pressure,
             );
             app.manage(supervisor);
 

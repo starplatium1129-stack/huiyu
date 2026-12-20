@@ -64,6 +64,9 @@ impl VoiceService {
             probes,
         }
     }
+    pub(crate) fn local_inference_running(&self) -> bool {
+        self.speech.queue.local_running()
+    }
     pub fn queue_status(&self) -> Value {
         let queue = self.speech.queue.status();
         json!({"running": queue["active"].as_u64().unwrap_or(0) > 0, "pending": queue["pending"]})

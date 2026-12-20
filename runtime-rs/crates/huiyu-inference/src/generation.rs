@@ -458,20 +458,25 @@ impl Service {
         jobs::public(&job).await
     }
     pub async fn image_job(&self, id: &str, owner: &str, family: &str) -> Result<Value> {
-        self.image_view(id, owner, family, true).await
+        self.image_view(id, owner, family, Some(PreviewMode::Inline)).await
+    }
+    pub async fn image_job_preview_version(&self, id: &str, owner: &str, family: &str) -> Result<Value> {
+        self.image_view(id, owner, family, Some(PreviewMode::Version)).await
     }
     /// The transport only needs the scoped delivery receipt, not the recipe
     /// or latest sampler preview.
     pub async fn image_delivery(&self, id: &str, owner: &str, family: &str) -> Result<Value> {
-        self.image_view(id, owner, family, false).await
+        self.image_view(id, owner, family, None).await
     }
-    async fn image_view(&self, id: &str, owner: &str, family: &str, full: bool) -> Result<Value> {
+    async fn image_view(&self, id: &str, owner: &str, family: &str, preview: Option<PreviewMode<'_>>) -> Result<Value> {
         match jobs::find_scoped(&self.inner, id, owner, false, Some(family)).await {
-            Ok(job) if full => jobs::public(&job).await,
-            Ok(job) => Ok(jobs::delivery(&job).await),
+            Ok(job) => match preview {
+                Some(mode) => jobs::snapshot(&job, mode).await,
+                None => Ok(jobs::delivery(&job).await),
+            },
             Err(error) if matches!(error.status.as_u16(), 404 | 410) => {
                 match self.remote_store().filter(|store| store.owner == owner) {
-                    Some(store) if full => store.get(id, family).await?.ok_or(error),
+                    Some(store) if preview.is_some() => store.get(id, family).await?.ok_or(error),
                     Some(store) => store.delivery(id, family).await?.ok_or(error),
                     None => Err(error),
                 }

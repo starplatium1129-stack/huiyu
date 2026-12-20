@@ -986,8 +986,9 @@ pub async fn read_preview_frame(
     } else {
         (FORMAT_JPEG, 0, 0, 0, MAX_PREVIEW_BYTES, None)
     };
-    if let Some(len) = response.content_length() {
-        let len_usize = len as usize;
+    let content_length = response.content_length();
+    if let Some(len) = content_length {
+        let Ok(len_usize) = usize::try_from(len) else { return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview)); };
         if len_usize == 0 || len_usize > max_bytes || exact_bytes.is_some_and(|want| len_usize != want) {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
         }
@@ -996,7 +997,12 @@ pub async fn read_preview_frame(
     // Stream bounded chunks from loopback, then copy straight into the double-buffered SHM slot.
     let mut chunks = Vec::with_capacity(if is_rgba { 16 } else { 4 });
     let mut total_len: usize = 0;
-    while let Ok(Some(chunk)) = response.chunk().await {
+    loop {
+        let chunk = match response.chunk().await {
+            Ok(Some(chunk)) => chunk,
+            Ok(None) => break,
+            Err(_) => return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview)),
+        };
         if chunk.is_empty() {
             continue;
         }
@@ -1009,7 +1015,8 @@ pub async fn read_preview_frame(
         total_len = next_total;
         chunks.push(chunk);
     }
-    if total_len == 0 || exact_bytes.is_some_and(|want| total_len != want) {
+    if total_len == 0 || exact_bytes.is_some_and(|want| total_len != want)
+        || content_length.is_some_and(|want| total_len as u64 != want) {
         return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Preview));
     }
 

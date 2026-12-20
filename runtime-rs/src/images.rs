@@ -336,6 +336,12 @@ impl Service {
         }
         self.backend.image_job(id, owner, family).await
     }
+    pub(crate) async fn poll_job(&self, id: &str, owner: &str, family: &str, binary: bool) -> Result<Value> {
+        if binary && self.remote.is_none() {
+            return self.backend.image_job_preview_version(id, owner, family).await;
+        }
+        self.get_job(id, owner, family).await
+    }
     pub(crate) async fn get_delivery(&self, id: &str, owner: &str, family: &str) -> Result<Value> {
         if self.remote.is_some() {
             return self.get_job(id, owner, family).await;

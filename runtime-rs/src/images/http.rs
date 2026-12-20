@@ -287,10 +287,11 @@ async fn get_job(
             let mut value = json!({"job":null});
             value["job"] = http
                 .service
-                .get_job(
+                .poll_job(
                     &id,
                     &generation::request_owner(&headers, peer, &query),
                     family(&uri),
+                    guest.is_none() && query.get("binary").is_some_and(|value| value == "1"),
                 )
                 .await?;
             Ok(value)

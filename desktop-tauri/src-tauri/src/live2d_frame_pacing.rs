@@ -35,9 +35,9 @@ pub fn display_refresh_hz(hwnd: HWND) -> u32 {
     }
 }
 
-pub fn model_fps(limit: u32, display_hz: u32, active: bool) -> u32 {
+pub fn model_fps(limit: u32, display_hz: u32, active: bool, inference_busy: bool) -> u32 {
     let configured = if limit == 0 { display_hz } else { display_hz.min(limit) };
-    if active { configured } else { configured.min(IDLE_HZ) }
+    super::render_budget::cap(if active { configured } else { configured.min(IDLE_HZ) }, inference_busy)
 }
 
 pub fn interval(hz: u32) -> Duration {
@@ -56,6 +56,10 @@ pub fn wait<T>(commands: &Receiver<T>, next_tick: Option<Instant>) -> Option<T> 
         deadline.saturating_duration_since(Instant::now())
     });
     commands.recv_timeout(timeout).ok()
+}
+
+pub fn window_hidden(window: HWND) -> bool {
+    unsafe { IsWindowVisible(window) == 0 || IsIconic(window) != 0 }
 }
 
 pub fn desktop_blocks_present() -> bool {

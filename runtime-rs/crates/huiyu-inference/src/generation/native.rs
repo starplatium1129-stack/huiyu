@@ -164,6 +164,11 @@ impl Engine {
     }
 }
 impl Service {
+    /// Generation, image and video scopes share this native execution queue.
+    pub fn native_inference_running(&self) -> bool {
+        self.inner.native.queue.running()
+    }
+
     pub fn remote_capacity(&self) -> Result<bool> {
         if self.inner.cancel.is_cancelled() || self.inner.closed.load(Ordering::Relaxed) {
             return Err(closed());

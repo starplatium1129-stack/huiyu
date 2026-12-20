@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch, type Ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch, type Ref } from 'vue'
 import { ANIME_EXPRESSIONS, ANIME_MOTIONS } from '@/anime25d/capabilities'
 import type {
   Anime25DCapabilityItem,
@@ -7,6 +7,7 @@ import type {
   IkiRuntimeHandle,
   LegacyAnime25DRecord,
 } from '@/anime25d/types'
+import { observeWindowResourceIdle } from '@/platform/windowVisibility'
 import { useMotionPreference } from '@/composables/useMotionPreference'
 
 const DB_NAME = 'huiyu-anime25d'
@@ -110,6 +111,9 @@ export function useAnime25DStage(
   let mountRequest = 0
   let pendingImport: AbortController | null = null
   let visible = true
+  let hiddenIdle = false
+  let parked: Anime25DModelRecord | null = null
+  let stopIdle: (() => void) | undefined
   let onBattery = false
   let currentEmotion = 'neutral'
   let globalPointerActive = false
@@ -360,9 +364,26 @@ export function useAnime25DStage(
     }
   }
 
+  function reconcileIdleModel() {
+    // An import, save or restore owns its commit. Reclaim only a completely
+    // mounted visual instance; the selected record remains in IndexedDB.
+    if (busy.value) return
+    if (hiddenIdle && runtime && active.value) {
+      parked = model.value
+      unmountRuntime()
+    } else if (!hiddenIdle && visible && parked) {
+      const restore = parked === model.value && parked.characterId === characterId() && !runtime
+      parked = null
+      if (restore) void retry()
+    }
+  }
+  watch(operation, reconcileIdleModel)
+  onMounted(() => { stopIdle = observeWindowResourceIdle(idle => { hiddenIdle = idle; reconcileIdleModel() }) })
+
   function setVisible(next: boolean) {
     visible = Boolean(next)
     runtime?.setVisible(visible)
+    reconcileIdleModel()
   }
 
   function setBattery(next: boolean) {
@@ -426,6 +447,8 @@ export function useAnime25DStage(
   })
 
   onBeforeUnmount(() => {
+    stopIdle?.()
+    parked = null
     cancelImport()
     mountRequest++
     unmountRuntime()

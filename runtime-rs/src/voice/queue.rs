@@ -74,6 +74,7 @@ impl Queue {
                 prev.cancel();
             }
         }
+        huiyu_core::inference_activity::local_execution_started();
         Some(SpeculativePermit {
             permit: Permit::immediate(slot, serial),
             active: self.active_speculative.clone(),
@@ -105,6 +106,7 @@ impl Queue {
             _ = tokio::time::sleep_until(deadline) => return Err(timeout()),
             result = self.serial.clone().acquire_owned() => result.map_err(|_| cancelled())?,
         };
+        huiyu_core::inference_activity::local_execution_started();
         Ok(reservation.admit(serial))
     }
     /// Cloud TTS endpoints do not contend for local GPU memory; allow bounded parallel prefetch.
@@ -126,6 +128,9 @@ impl Queue {
             result = self.cloud.clone().acquire_owned() => result.map_err(|_| cancelled())?,
         };
         Ok(reservation.admit(permit))
+    }
+    pub(super) fn local_running(&self) -> bool {
+        self.serial.available_permits() == 0
     }
     pub fn status(&self) -> Value {
         let active = 1 - self.serial.available_permits();

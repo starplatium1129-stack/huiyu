@@ -53,7 +53,7 @@ async function readTask<T extends TaskSummary>(id: string, query: string, signal
   assertRuntimeTaskSession(task)
   return task
 }
-export async function getRuntimeTask(id: string, signal?: AbortSignal) { return remember(await readTask<TaskRecord>(id, '', signal)) }
+export async function getRuntimeTask(id: string, signal?: AbortSignal, binary = false) { return remember(await readTask<TaskRecord>(id, binary ? '?binary=1' : '', signal)) }
 export async function retryRuntimeMangaTask(source: TaskSummary, signal?: AbortSignal): Promise<TaskRecord> {
   assertRuntimeTaskSession(source)
   const key = runtimeMangaRetryKey(source)
@@ -61,8 +61,8 @@ export async function retryRuntimeMangaTask(source: TaskSummary, signal?: AbortS
     if (task.kind !== source.kind || task.metadata.retryOfTaskId !== source.taskId) throw new Error('重试记录与原任务不符，请重新核对')
   })
 }
-export async function getRuntimeTaskSummary(id: string, signal?: AbortSignal): Promise<TaskSummary> {
-  const task = await readTask<TaskSummary>(id, '?summary=true', signal)
+export async function getRuntimeTaskSummary(id: string, signal?: AbortSignal, binary = false): Promise<TaskSummary> {
+  const task = await readTask<TaskSummary>(id, binary ? '?summary=true&binary=1' : '?summary=true', signal)
   mergeTasks([task], epoch())
   return task
 }

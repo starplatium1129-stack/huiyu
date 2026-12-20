@@ -90,6 +90,15 @@ pub fn prewarm(app: &AppHandle) {
     ensure_overlay(app, overlay_assets_root(app));
 }
 
+/// Advisory only: a scheduler can call this without starting a model, changing
+/// the chosen FPS or granting anything to a WebView.
+pub fn set_inference_pressure(busy: bool) {
+    crate::live2d_renderer::render_budget::set_inference_pressure(busy);
+    if let Some(process) = crate::live2d_process::current() {
+        process.hint_inference_pressure(busy);
+    }
+}
+
 pub fn first_frame_ready(app: &AppHandle) -> bool {
     app.try_state::<Arc<Live2DOverlayState>>().is_some_and(|state| state.first_frame_ready.load(Ordering::Acquire))
 }

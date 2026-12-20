@@ -400,7 +400,15 @@ export async function readDesktopPreviewFrame(
 }
 
 export function isLiveShmPreviewToken(url: string): boolean {
-  return isShmPreviewToken(url) && activePreviewFrames.has(url)
+  const frame = isShmPreviewToken(url) ? activePreviewFrames.get(url) : null
+  if (!frame) return false
+  const channel = channelStates.get('preview')
+  const buffer = channel?.buffers[frame.slotIndex]
+  // Another task may already own this double-buffer slot. Returning the same
+  // token for an unchanged version would otherwise strand a resumed canvas.
+  return Boolean(buffer && channel?.generation === frame.generation
+    && readShmPayloadZeroCopy(buffer, channelIdFor('preview'), frame.slotIndex, frame.seq,
+      frame.frameVersion, frame.payloadLength, () => true).ok)
 }
 
 export function dropShmPreviewToken(token: string): void {

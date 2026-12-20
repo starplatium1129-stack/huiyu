@@ -263,7 +263,8 @@ pub(crate) fn overlay_window_thread(
                 desktop_blocked = frame_pacing::desktop_blocks_present()
                     || (state.revealed.load(Ordering::Acquire)
                         && state.first_frame_ready.load(Ordering::Acquire)
-                        && frame_pacing::fully_covered(hwnd, companion.map_or(std::ptr::null_mut(), |handle| handle as HWND), rect));
+                        && (companion.is_some_and(|handle| frame_pacing::window_hidden(handle as HWND))
+                            || frame_pacing::fully_covered(hwnd, companion.map_or(std::ptr::null_mut(), |handle| handle as HWND), rect)));
                 next_visibility_check = iteration_started + Duration::from_millis(250);
             }
             let blocked = desktop_blocked || state.session_locked.load(Ordering::Acquire)
@@ -308,7 +309,7 @@ pub(crate) fn overlay_window_thread(
                 || renderer.mouth_level > 0.01 || renderer.overlay_settler.is_some()
                 || renderer.active_motion.as_ref().is_some_and(|motion| motion.phase != MotionPhase::Idle)
                 || !state.first_frame_ready.load(Ordering::Acquire);
-            let model_hz = frame_pacing::model_fps(fps_limit, display_hz, active);
+            let model_hz = frame_pacing::model_fps(fps_limit, display_hz, active, render_budget::inference_busy());
             if model_hz > state.target_fps.swap(model_hz, Ordering::Relaxed) {
                 next_frame = next_frame.min(iteration_started);
             }

@@ -9,6 +9,8 @@ export interface SamplerPreviewShmPort {
 }
 
 let shmPort: SamplerPreviewShmPort | null = null
+const channelUsers = new Set<symbol>()
+export const supportsBinarySamplerPolling = () => Boolean(shmPort?.isSupported())
 
 export function configureSamplerPreviewShmPort(port: SamplerPreviewShmPort | null): void {
   shmPort = port
@@ -29,7 +31,8 @@ export function samplerPreview(
   options: SamplerPreviewOptions = {},
 ) {
   let current = '', version = ''
-  let usedShm = false
+  const owner = Symbol()
+  let usedPort: SamplerPreviewShmPort | null = null
   let pending: AbortController | undefined
   function release() {
     if (current) {
@@ -46,19 +49,33 @@ export function samplerPreview(
     async read(progress: { previewVersion?: string; previewDataUrl?: string | null }, signal: AbortSignal) {
       const next = progress.previewVersion
       if (!next || !/^[a-f0-9]{32}$/.test(next)) return
-      if (next === version) { progress.previewDataUrl = current; return }
+      if (next === version && (!isShmPreviewToken(current) || shmPort?.isLiveToken(current))) { progress.previewDataUrl = current; return }
+      if (signal.aborted) return
       pending?.abort()
       const request = pending = new AbortController()
       const abort = () => request.abort()
-      if (signal.aborted) return
       signal.addEventListener('abort', abort, { once: true })
       const timer = setTimeout(abort, 1500)
       try {
         const activeShm = shmPort
         if (activeShm?.isSupported()) {
-          const shmFrame = await activeShm.readFrame(path, next, options.sessionToken?.(), request.signal)
+          channelUsers.add(owner)
+          usedPort = activeShm
+          // The native invoke itself may outlive an AbortSignal. Give it a
+          // bounded share of the preview budget and reserve time for HTTP.
+          const attempt = new AbortController()
+          const stop = () => attempt.abort()
+          request.signal.addEventListener('abort', stop, { once: true })
+          const limit = setTimeout(stop, 750)
+          const aborted = new Promise<null>(resolve => attempt.signal.addEventListener('abort', () => resolve(null), { once: true }))
+          const shmFrame = await Promise.race([
+            activeShm.readFrame(path, next, options.sessionToken?.(), attempt.signal).catch(() => null), aborted,
+          ]).finally(() => {
+            clearTimeout(limit)
+            request.signal.removeEventListener('abort', stop)
+            stop()
+          })
           if (shmFrame && !request.signal.aborted) {
-            usedShm = true
             release()
             current = progress.previewDataUrl = shmFrame.token
             version = next
@@ -91,10 +108,8 @@ export function samplerPreview(
     close() {
       pending?.abort()
       release()
-      if (usedShm) {
-        usedShm = false
-        void shmPort?.releaseChannel()
-      }
+      if (channelUsers.delete(owner) && !channelUsers.size) void usedPort?.releaseChannel()
+      usedPort = null
     },
   }
 }

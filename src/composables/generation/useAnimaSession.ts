@@ -1,4 +1,5 @@
 import { kreaStyleState } from '@/utils/kreaStyleSelection'
+import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { computed, getCurrentInstance, onUnmounted, ref, watch } from 'vue'
 import { ApiClientError, apiClient } from '@/api/client'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -93,7 +94,8 @@ export function useAnimaSession(options: AnimaSessionOptions) {
   let cachedCatalog: { owner: string; data: AnimaStatusResponse } | undefined
   let statusEpoch = 0, refreshSettingsRevision = 0
   let disposed = false
-  const statusPolling = usePolling({ intervalMs: 15_000, tickTimeoutMs: 10_000, immediate: false, paused: () => document.hidden,
+  let statusVisible = true, stopStatusVisibility: (() => void) | undefined
+  const statusPolling = usePolling({ intervalMs: 15_000, tickTimeoutMs: 10_000, immediate: false, paused: () => !statusVisible,
     tick: async () => { await refreshBackend() } })
 
   /**
@@ -459,12 +461,16 @@ export function useAnimaSession(options: AnimaSessionOptions) {
   function startStatusPolling() {
     stopStatusPolling()
     if (disposed) return
-    document.addEventListener('visibilitychange', statusVisibilityChanged)
-    if (!document.hidden) statusPolling.start()
+    let initial = true
+    stopStatusVisibility = observeWindowVisibility(visible => {
+      statusVisible = visible
+      if (initial) { initial = false; if (visible) statusPolling.start(); return }
+      statusVisibilityChanged()
+    })
   }
 
   function statusVisibilityChanged() {
-    if (document.hidden) {
+    if (!statusVisible) {
       statusPolling.stop()
       discardStatusRead()
     } else if (!statusPolling.isActive()) {
@@ -475,7 +481,8 @@ export function useAnimaSession(options: AnimaSessionOptions) {
 
   function stopStatusPolling() {
     statusPolling.stop()
-    document.removeEventListener('visibilitychange', statusVisibilityChanged)
+    stopStatusVisibility?.()
+    stopStatusVisibility = undefined
   }
 
   function discardStatusRead() {

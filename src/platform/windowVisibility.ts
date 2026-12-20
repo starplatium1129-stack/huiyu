@@ -41,3 +41,19 @@ export function observeWindowVisibility(onChange: (visible: boolean) => void): (
     if (!observers.size) { disconnect?.(); disconnect = undefined }
   }
 }
+
+/** Expensive visual owners keep warm on brief tab/minimize switches. Never
+ * park task observation, persistence or audio behind this UI-only threshold. */
+export function observeWindowResourceIdle(onIdle: (idle: boolean) => void, graceMs = 30_000): () => void {
+  let idle = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const stop = observeWindowVisibility(shown => {
+    clearTimeout(timer)
+    if (shown) {
+      if (idle) { idle = false; onIdle(false) }
+    } else {
+      timer = setTimeout(() => { idle = true; onIdle(true) }, graceMs)
+    }
+  })
+  return () => { clearTimeout(timer); stop() }
+}

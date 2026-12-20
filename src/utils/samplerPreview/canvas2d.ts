@@ -143,6 +143,9 @@ export function createPreviewCanvas2d(
       if (ctx2d && canvas.width > 0 && canvas.height > 0) ctx2d.clearRect(0, 0, canvas.width, canvas.height)
     },
     dispose() {
+      // Return both full-size backing stores now rather than waiting for GC.
+      if (prev2dCanvas) prev2dCanvas.width = prev2dCanvas.height = 0
+      if (curr2dCanvas) curr2dCanvas.width = curr2dCanvas.height = 0
       ctx2d = null
       prev2dCanvas = null
       curr2dCanvas = null

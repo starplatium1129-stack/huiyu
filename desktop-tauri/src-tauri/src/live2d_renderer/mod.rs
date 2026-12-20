@@ -27,6 +27,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 use live2d_native::model::{self, Model, ViewTransform};
 use live2d_native::renderer::{self, Renderer};
 
+pub(crate) mod render_budget;
 mod blink;
 mod device;
 #[path = "model.rs"]

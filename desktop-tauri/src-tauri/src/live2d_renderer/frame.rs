@@ -133,6 +133,7 @@ pub(crate) fn state_snapshot(state: &Live2DOverlayState) -> serde_json::Value {
         "targetFps": state.target_fps.load(Ordering::Relaxed),
         "displayRefreshHz": display_hz,
         "renderSuspended": state.render_suspended.load(Ordering::Relaxed),
+        "inferenceBusy": render_budget::inference_busy(),
         "ready": state.model_ready.load(Ordering::SeqCst),
         "windowReady": state.window_ready.load(Ordering::SeqCst),
         "rendererAttached": state.renderer_attached.load(Ordering::SeqCst),

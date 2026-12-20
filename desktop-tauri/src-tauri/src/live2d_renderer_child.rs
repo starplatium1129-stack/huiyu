@@ -151,6 +151,7 @@ impl ChildRuntime {
             Command::SetMouthLevel { level } => self.state.publish_mouth(level),
             Command::SetEmotion { name, intensity } => send_command(&self.state, OverlayCommand::SetEmotion { name, intensity })?,
             Command::SetGaze { x, y } => self.state.publish_gaze(x, y),
+            Command::SetInferencePressure { busy } => crate::live2d_renderer::render_budget::set_inference_pressure(busy),
             Command::SetMaxFps { fps } => send_command(&self.state, OverlayCommand::SetMaxFps(fps))?,
             Command::HitTest { x, y } => {
                 let areas = self.acknowledged(|reply| OverlayCommand::HitTest { x, y, reply })?;

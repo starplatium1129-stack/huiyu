@@ -3,7 +3,7 @@ import { ApiClientError } from '../client'
 import { desktopRuntimeFetch, assertRuntimeTaskSession, getDesktopRuntime } from '../../platform/desktop/runtime.ts'
 import type { TaskRecord, TaskSummary } from '../../../types/tasks'
 import { mergeTasks } from '../../stores/runtimeTaskState'
-import { samplerPreview } from '@/utils/samplerPreview'
+import { samplerPreview, supportsBinarySamplerPolling } from '@/utils/samplerPreview'
 import { createPreviewReader, createSseLineBlocks } from '@/utils/sseFrames'
 import { epoch, assertTaskEpoch, ensureAuthority, base } from './transport'
 import { getRuntimeTask, getRuntimeTaskSummary } from './commands'
@@ -33,6 +33,14 @@ function waitForPoll(signal: AbortSignal, interval = 1000) {
   })
 }
 
+function taskPreview(id: string) {
+  return samplerPreview(
+    `${base}/${encodeURIComponent(id)}`,
+    (url, init) => desktopRuntimeFetch(url + '&summary=true', init),
+    { sessionToken: () => getDesktopRuntime().bootstrap?.runtime?.workspace?.token },
+  )
+}
+
 async function tryWaitViaSse(
   id: string,
   signal: AbortSignal,
@@ -54,11 +62,7 @@ async function tryWaitViaSse(
   }
   expectSnapshot()
   let response: Response | undefined
-  const preview = samplerPreview(
-    `${base}/${encodeURIComponent(id)}`,
-    (url, init) => desktopRuntimeFetch(url + '&summary=true', init),
-    { sessionToken: () => getDesktopRuntime().bootstrap?.runtime?.workspace?.token },
-  )
+  const preview = taskPreview(id)
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined
   try {
     // Older runtimes ignore the query and keep sending complete records.
@@ -164,7 +168,13 @@ async function observeRuntimeTask(id: string, signal: AbortSignal, update: (task
   const expected = epoch()
   const streamed = await tryWaitViaSse(id, signal, update, options)
   if (streamed?.kind === 'detail') return streamed.task
-  let needsFinalDetail = streamed?.kind === 'summary-complete'
+  const preview = taskPreview(id)
+  try { return await pollRuntimeTask(id, signal, update, options, expected, streamed?.kind === 'summary-complete', preview) }
+  finally { preview.close() }
+}
+
+async function pollRuntimeTask(id: string, signal: AbortSignal, update: (task: TaskSummary) => void,
+  options: RuntimeTaskWaitOptions, expected: string, needsFinalDetail: boolean, preview: ReturnType<typeof taskPreview>): Promise<TaskRecord> {
   let consecutiveFailures = 0
   for (;;) {
     signal.throwIfAborted()
@@ -174,9 +184,10 @@ async function observeRuntimeTask(id: string, signal: AbortSignal, update: (task
     try {
       // A terminal SSE summary already establishes which task needs its recipe.
       // Fetch that record directly, while still rechecking its current state.
-      detail = options.onDetail || needsFinalDetail ? await getRuntimeTask(id, signal) : undefined
+      const binary = supportsBinarySamplerPolling()
+      detail = options.onDetail || needsFinalDetail ? await getRuntimeTask(id, signal, binary) : undefined
       needsFinalDetail = false
-      task = detail ?? await getRuntimeTaskSummary(id, signal)
+      task = detail ?? await getRuntimeTaskSummary(id, signal, binary)
       if (!detail && task.upstreamSettled && task.status === 'succeeded' && task.resultState === 'available'
         && task.recoveryState !== 'unknown' && task.recoveryState !== 'interrupted') {
         // Only successful delivery needs the full recipe/checkpoint. Recheck the
@@ -201,6 +212,11 @@ async function observeRuntimeTask(id: string, signal: AbortSignal, update: (task
     }
     signal.throwIfAborted()
     assertTaskEpoch(expected)
+    if (task.liveProgress?.previewVersion) {
+      await preview.read(task.liveProgress, signal)
+      signal.throwIfAborted()
+      assertTaskEpoch(expected)
+    }
     consecutiveFailures = 0
     if (detail) options.onDetail?.(detail)
     update(task)

@@ -4,7 +4,7 @@ import { AcceptedTaskTerminalError } from '../application/artwork/taskResultIden
 import { resolveRuntimeUrl, runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { AnimaPublicJob } from '@/types/anima'
 import { readImageResultBody } from './imageResultBody'
-import { samplerPreview } from '@/utils/samplerPreview'
+import { samplerPreview, supportsBinarySamplerPolling } from '@/utils/samplerPreview'
 import { createPreviewReader } from '@/utils/sseFrames'
 
 type DirectImageFamily = 'anima' | 'krea2' | 'qwen' | 'keyframe' | 'moss' | 'manga'
@@ -153,28 +153,39 @@ export async function waitForDirectImageJob(family: DirectImageFamily, id: strin
     const sseResult = await observeDirectImageJobSse(family, id, owner, deadline, signal, options.update, options.sseIdleTimeoutMs)
     if (sseResult) return sseResult
   }
-  let immediate = options.immediate === true || (!options.client && typeof EventSource === 'function')
-  for (;;) {
-    signal.throwIfAborted()
-    if (!immediate) {
-      const delay = typeof options.intervalMs === 'function' ? options.intervalMs() : (options.intervalMs ?? 1000)
-      await pause(delay, signal)
-    }
-    immediate = false
-    assertDirectImageRuntime(owner)
-    if (Date.now() >= deadline) throw new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })
-    let data: Record<string, unknown>
-    try { data = await client.request(jobPath(family, id), { cache: 'no-store', signal, timeoutMs: 15_000 }) }
-    catch (error) {
+  const path = jobPath(family, id)
+  const preview = samplerPreview(path, runtimeFetch)
+  try { return await poll() } finally { preview.close() }
+  async function poll() {
+    let immediate = options.immediate === true || (!options.client && typeof EventSource === 'function')
+    for (;;) {
       signal.throwIfAborted()
-      if (!(error instanceof ApiClientError) || !(error.kind === 'network' || error.kind === 'timeout' || error.kind === 'http' && error.status >= 500)) throw error
-      options.reconnecting?.(); continue
+      if (!immediate) {
+        const delay = typeof options.intervalMs === 'function' ? options.intervalMs() : (options.intervalMs ?? 1000)
+        await pause(delay, signal)
+      }
+      immediate = false
+      assertDirectImageRuntime(owner)
+      if (Date.now() >= deadline) throw new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })
+      let data: Record<string, unknown>
+      const binary = !options.client && supportsBinarySamplerPolling()
+      try { data = await client.request(binary ? path + '?binary=1' : path, { cache: 'no-store', signal, timeoutMs: 15_000 }) }
+      catch (error) {
+        signal.throwIfAborted()
+        if (!(error instanceof ApiClientError) || !(error.kind === 'network' || error.kind === 'timeout' || error.kind === 'http' && error.status >= 500)) throw error
+        options.reconnecting?.(); continue
+      }
+      signal.throwIfAborted()
+      assertDirectImageRuntime(owner)
+      const job = imageJob(data, id)
+      if (job.previewVersion) {
+        await preview.read(job, signal)
+        signal.throwIfAborted()
+        assertDirectImageRuntime(owner)
+      }
+      const done = handleDirectImageJobState(job, id, options.update)
+      if (done) return done
     }
-    signal.throwIfAborted()
-    assertDirectImageRuntime(owner)
-    const job = imageJob(data, id)
-    const done = handleDirectImageJobState(job, id, options.update)
-    if (done) return done
   }
 }
 

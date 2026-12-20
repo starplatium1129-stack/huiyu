@@ -83,6 +83,20 @@ impl RendererProcess {
         }
     }
 
+    /// Never block monitor/pipe handling or stop a renderer for an advisory
+    /// hint. A dropped renewal retries on the next pulse; a dropped idle edge
+    /// expires in the child. No model or renderer is created here.
+    pub(crate) fn hint_inference_pressure(&self, busy: bool) {
+        let id = self.next_id.fetch_add(1, Ordering::Relaxed);
+        let Ok(mut bytes) = serde_json::to_vec(&Request { id, command: Command::SetInferencePressure { busy } }) else { return; };
+        bytes.push(b'\n');
+        let Ok(_admission) = self.pending.try_lock() else { return; };
+        if self.stopped.load(Ordering::Acquire) || self.shutdown_requested.load(Ordering::Acquire) { return; }
+        if let Ok(writer) = self.writer.try_lock() {
+            if let Some(writer) = writer.as_ref() { let _ = writer.try_send(bytes); }
+        }
+    }
+
     pub fn diagnostics(&self) -> Value {
         json!({"alive": !self.stopped.load(Ordering::SeqCst), "childPid": self.pid,
             "generation": self.generation, "pending": self.pending.recover_lock().len()})
@@ -320,7 +334,7 @@ pub async fn get_or_start(assets_root: PathBuf, local_root: Option<PathBuf>, emi
 
 pub fn inactive_state() -> Value {
     json!({"active": false, "rect": {"x": 0, "y": 0, "width": 0, "height": 0},
-        "visible": false, "frameCount": 0, "targetFps": 0, "character": null,
+        "visible": false, "frameCount": 0, "targetFps": 0, "character": null, "inferenceBusy": false,
         "ready": false, "windowReady": false, "rendererAttached": false, "starting": false,
         "modelBounds": null, "mouthLevel": 0.0, "mouthMappedValue": 0.0,
         "surfaceFailures": 0, "surfaceRecoveries": 0, "renderErrors": 0})
