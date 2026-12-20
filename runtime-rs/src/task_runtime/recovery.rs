@@ -212,6 +212,54 @@ impl TaskRuntime {
             }
         }
     }
+    async fn recovery_interrupted(&self, storage: &Storage, principal: &str, id: &str) -> Result<()> {
+        let operation = self
+            .jobs
+            .lock()
+            .unwrap()
+            .entry(identity(storage, id))
+            .or_insert_with(|| JobBinding::new(String::new()))
+            .operation
+            .clone();
+        // Do not race a reconcile/cancel operation. If it currently owns the
+        // operation lock, it is the authority that will publish the next state.
+        let Ok(_guard) = operation.try_lock_owned() else {
+            return Ok(());
+        };
+        let current = Self::get(storage, principal, id).await?;
+        let dispatching = self
+            .jobs
+            .lock()
+            .unwrap()
+            .get(&identity(storage, id))
+            .is_some_and(|job| job.dispatching);
+        // A shutdown observation cannot downgrade a durable terminal state, and
+        // it must not compete with a dispatcher that may still report a receipt.
+        if !should_mark_shutdown_recovery(current.upstream_settled, current.status, dispatching) {
+            return Ok(());
+        }
+        // Use one CAS attempt instead of patch(), whose generic retry loop
+        // refreshes the revision and could apply Unknown after a concurrent
+        // terminal write. A conflict means the newer owner won the race.
+        match storage
+            .patch_task(
+                id,
+                current.revision,
+                TaskPatch {
+                    recovery_state: Some(TaskRecoveryState::Unknown),
+                    error_code: Some(Some("TASK_RUNTIME_INTERRUPTED".into())),
+                    ..Default::default()
+                },
+                principal,
+            )
+            .await
+        {
+            Err(error) if error.code == "REVISION_CONFLICT" => Ok(()),
+            Ok(_) => Ok(()),
+            Err(error) => Err(error),
+        }
+    }
+
     async fn recovery_unknown(&self, storage: &Storage, principal: &str, id: &str) -> Result<()> {
         let operation = self
             .jobs
@@ -420,7 +468,11 @@ impl TaskRuntime {
             completed = tokio::select! {
                 biased;
                 _=self.shutdown.cancelled()=>{
-                    let _=patch(storage,principal,id,TaskPatch { recovery_state: Some(TaskRecoveryState::Unknown), error_code: Some(Some("TASK_RUNTIME_INTERRUPTED".into())), ..Default::default() }).await;
+                    // Shutdown is not evidence that the provider settled. Re-check
+                    // under the per-task operation lock so a concurrent reconcile or
+                    // dispatcher can publish its terminal result without being
+                    // overwritten by this observer's Unknown marker.
+                    let _ = self.recovery_interrupted(storage, principal, id).await;
                     if let Some(job)=self.jobs.lock().unwrap().get_mut(&identity(storage,id))
                         && Arc::ptr_eq(&job.changed, &notification) {job.watching=false;}
                     return;
@@ -506,6 +558,14 @@ impl TaskRuntime {
             .await
     }
 }
+fn should_mark_shutdown_recovery(
+    upstream_settled: bool,
+    status: TaskStatus,
+    dispatching: bool,
+) -> bool {
+    !upstream_settled && !status.terminal() && !dispatching
+}
+
 fn recovery_closed() -> ApiError {
     ApiError::new(503, "TASK_RUNTIME_CLOSED", "Task runtime is draining")
 }
@@ -515,4 +575,33 @@ fn recovery_timeout() -> ApiError {
         "TASK_RECOVERY_TIMEOUT",
         "Task recovery observation timed out; retry the original task",
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shutdown_recovery_does_not_downgrade_settled_or_dispatching_tasks() {
+        assert!(should_mark_shutdown_recovery(
+            false,
+            TaskStatus::Running,
+            false,
+        ));
+        assert!(!should_mark_shutdown_recovery(
+            true,
+            TaskStatus::Succeeded,
+            false,
+        ));
+        assert!(!should_mark_shutdown_recovery(
+            false,
+            TaskStatus::Succeeded,
+            false,
+        ));
+        assert!(!should_mark_shutdown_recovery(
+            false,
+            TaskStatus::Running,
+            true,
+        ));
+    }
 }
