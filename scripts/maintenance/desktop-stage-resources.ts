@@ -28,8 +28,8 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 const ENTRIES = ['docs', 'data', 'dist', 'assets', 'tools'];
 const DATA_ROOTS=new Set(['character-reference-standards.json','character-reference-view.json','characters.json','curation.json','loras.json','popular-characters.json','popular-onboarding.json','presets.json','prompt-pinned-scenes.json','retired-scenes.json','scene-blueprints.json','scenes-core.json','scenes-index.json','scenes-natsume.json','scenes-nene.json','scenes-shared.json','scenes.json','tags-dictionary.json','tags.json']);
 const DATA_SHARDS=new Set(['catalog','blueprints','popular','references','scenes','tags']);
-// These HTTP responses come from Catalog::projection, before static files.
-// Keep raw products for native maintenance and remote publication readers.
+// Served from SQLite via Catalog::projection when catalogSnapshot is enabled.
+// Skip both raw and precompressed copies in snapshot-backed desktop bundles.
 const CATALOG_PROJECTED_DATA=new Set(['characters.json','popular-characters.json','scene-blueprints.json','curation.json','tags.json','tags-dictionary.json','loras.json','scenes.json','scenes-nene.json','scenes-natsume.json','scenes-shared.json','scenes-core.json','scenes-index.json']);
 const OFFLINE_TOOLS = ['Install-OfflineResources.cmd', 'offline-resource-assistant.ps1', 'install-offline-resources.ps1', 'offline-resource-job.ps1'];
 const TOOLS = new Set(['nav.js', 'theme.js', 'local-status.js', ...OFFLINE_TOOLS]);
@@ -55,7 +55,7 @@ function includeTools(parts:string[],file:string):boolean {
 }
 function includeData(parts: string[], file: string, catalogSnapshot = false, entry?: fs.Dirent): boolean {
   if(parts.some(part=>part.startsWith('.')))return false;
-  if(catalogSnapshot&&parts.length===1&&/\.(?:br|gz)$/i.test(parts[0])&&CATALOG_PROJECTED_DATA.has(parts[0].replace(/\.(?:br|gz)$/i,'')))return false;
+  if(catalogSnapshot&&parts.length===1&&CATALOG_PROJECTED_DATA.has(parts[0].replace(/\.(?:br|gz)$/i,'')))return false;
   // Current installs seed SQLite from the validated snapshot. Legacy shards
   // remain available to old source workspaces, never as a second bundled seed.
   if(catalogSnapshot&&['catalog','blueprints','popular','scenes'].includes(parts[0]))return false;
@@ -87,13 +87,15 @@ function stageDesktopCli(root: string, destination: string, io = directIO, trace
   // Use the gateway's incremental profile only for local deployments. Cargo
   // still checks the package graph, and every staged alias is self-tested.
   const profile = buildProfile === 'desktop-local' && env.AICS_DESKTOP_CLI_RELEASE !== '1' ? 'desktop-local' : 'release';
-  const build = () => execFileSync('cargo', ['build', '--locked', '--profile', profile, '-p', 'huiyu-cli', '--bin', 'huiyu-cli'],
+  const build = () => execFileSync('cargo', ['build', '--locked', '--profile', profile, '-p', 'huiyu-cli', '--bin', 'huiyu-cli', '--bin', 'huiyu-cli-shim'],
     { cwd, env, windowsHide: true, stdio: 'inherit' });
   if (trace) trace.time('cliCargoBuild', build); else build();
   const binary = safe.resolveSafe(root, `runtime-rs/target/${profile}/huiyu-cli.exe`);
+  const shim = safe.resolveSafe(root, `runtime-rs/target/${profile}/huiyu-cli-shim.exe`);
   const bin = path.join(destination, 'Bin');
   io.directory(bin);
-  for (const name of ['huiyu-cli.exe', 'huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(binary, path.join(bin, name));
+  io.copy(binary, path.join(bin, 'huiyu-cli.exe'));
+  for (const name of ['huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(shim, path.join(bin, name));
   const target = path.join(destination, 'Tools/CLI');
   io.directory(target);
   for (const name of ['LICENSE', 'tool.json', 'mcp-tools.json', 'engine-manifest.json']) {

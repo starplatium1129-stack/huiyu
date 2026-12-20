@@ -9,6 +9,10 @@ publish.workspace = true
 name = "huiyu-cli"
 path = "../../../tools/cli-anything-huiyu/main.rs"
 
+[[bin]]
+name = "huiyu-cli-shim"
+path = "../../../tools/cli-anything-huiyu/shim.rs"
+
 [dependencies]
 huiyu-core.workspace = true
 tokio.workspace = true
@@ -31,6 +35,9 @@ bytes.workspace = true
 http = "1"
 http-body.workspace = true
 http-body-util = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
 
 [dev-dependencies]
 axum.workspace = true

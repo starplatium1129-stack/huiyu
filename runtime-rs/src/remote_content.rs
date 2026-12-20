@@ -224,8 +224,20 @@ impl RemoteContent {
         if size > maximum {
             return Err(unpublished());
         }
-        let file = rooted(&root, relative).await?;
-        let bytes = read_bounded(&file, maximum).await?;
+        let disk_bytes = match rooted(&root, relative).await {
+            Ok(file) => Some(read_bounded(&file, maximum).await?),
+            Err(_)
+                if domain == "data"
+                    && huiyu_desktop_protocol::catalog::projected_file(relative)
+                    && matches!(
+                        tokio::fs::symlink_metadata(root.join(relative)).await,
+                        Err(error) if error.kind() == std::io::ErrorKind::NotFound
+                    ) =>
+            {
+                None
+            }
+            Err(error) => return Err(error),
+        };
         let name = json_name.map(str::to_owned);
         let options = crate::catalog::Options {
             source: self.app.clone(),
@@ -234,31 +246,57 @@ impl RemoteContent {
         };
         let catalog = self.catalog.clone();
         let (output, permit) = tokio::task::spawn_blocking(move || -> Result<_> {
-            if bytes.len() != size || hex::encode(Sha256::digest(&bytes)) != digest {
-                return Err(unpublished());
-            }
-            let output = if let Some(name) = name {
-                let approved: Value = serde_json::from_slice(&bytes)?;
-                drop(bytes);
-                let current = if options.database.is_file()
-                    || options.database.with_extension("identity.json").exists()
-                {
-                    // Reuse only the SQLite handle. Approval, revocation and
-                    // the current projection still have to match on every read.
-                    catalog.with(options, |catalog, _, _| catalog.projection(&name))
-                        .map_err(|_| unpublished())?
-                } else {
-                    None
-                };
-                if current
-                    .as_ref()
-                    .is_some_and(|value| !catalog_equal(value, &approved))
-                {
-                    return Err(unpublished());
+            let output = match (disk_bytes, name) {
+                (Some(bytes), Some(name)) => {
+                    if bytes.len() != size || hex::encode(Sha256::digest(&bytes)) != digest {
+                        return Err(unpublished());
+                    }
+                    let approved: Value = serde_json::from_slice(&bytes)?;
+                    drop(bytes);
+                    let current = if options.database.is_file()
+                        || options.database.with_extension("identity.json").exists()
+                    {
+                        // Reuse only the SQLite handle. Approval, revocation and
+                        // the current projection still have to match on every read.
+                        catalog
+                            .with(options, |catalog, _, _| catalog.projection(&name))
+                            .map_err(|_| unpublished())?
+                    } else {
+                        None
+                    };
+                    if current
+                        .as_ref()
+                        .is_some_and(|value| !catalog_equal(value, &approved))
+                    {
+                        return Err(unpublished());
+                    }
+                    serde_json::to_vec(&projection::project(&name, current.unwrap_or(approved)))?
                 }
-                serde_json::to_vec(&projection::project(&name, current.unwrap_or(approved)))?
-            } else {
-                bytes
+                (None, Some(name)) => {
+                    if !options.database.is_file()
+                        && !options.database.with_extension("identity.json").exists()
+                    {
+                        return Err(unpublished());
+                    }
+                    let Some(bytes) = catalog
+                        .with(options, |catalog, _, _| catalog.projection_json_bytes(&name))
+                        .map_err(|_| unpublished())?
+                    else {
+                        return Err(unpublished());
+                    };
+                    if bytes.len() != size || hex::encode(Sha256::digest(&bytes)) != digest {
+                        return Err(unpublished());
+                    }
+                    let current: Value = serde_json::from_slice(&bytes)?;
+                    serde_json::to_vec(&projection::project(&name, current))?
+                }
+                (Some(bytes), None) => {
+                    if bytes.len() != size || hex::encode(Sha256::digest(&bytes)) != digest {
+                        return Err(unpublished());
+                    }
+                    bytes
+                }
+                (None, None) => return Err(unpublished()),
             };
             Ok((output, permit))
         })
