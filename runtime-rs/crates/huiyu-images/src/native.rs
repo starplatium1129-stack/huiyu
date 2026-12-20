@@ -288,7 +288,15 @@ fn local_status(
                 && (family.is_empty() || spec["family"] == family)
             {
                 let mut model = adapters.model(id);
-                if spec["family"] == "anima" {
+                if spec["architecture"].is_string() {
+                    model["architecture"] = spec["architecture"].clone();
+                }
+                if let Some(capabilities) = spec["capabilities"].as_object() {
+                    for (key, value) in capabilities {
+                        model["capabilities"][key] = value.clone();
+                    }
+                }
+                if native_adapters::is_anima(spec) {
                     let max = spec["maxSize"].as_u64().unwrap();
                     model["capabilities"]["customSize"] = json!({
                         "min": spec["minSize"], "max": max, "step": spec["alignment"], "maxPixels": max * max
@@ -344,7 +352,7 @@ fn local_status(
         if id == "anima-miaomiao-v1.6" {
             defaults["loraStrength"] = json!(0.8);
         }
-        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"profileId":model["profileId"],"available":false,"readiness":"unavailable","unavailableReason":issue,"sizes":model["sizes"],"defaults":defaults,"teaCacheProfile":{"support":"builtin-anima","readiness":"builtin","policy":"builtin-anima","validation":"on-load","performanceVerified":false,"qualityVerified":false},"capabilities":{"negative":true,"lora":model["lora"] != false,"noLora":model["noLora"]==true,"characterIdentity":true,"experimental":true,"teaCache":false,"hires":false,"rcas":false,"weightSyntax":false,"hiresUpscalers":[],"customSize":validation::anima_size_limits(),"automaticMask":false,"sketchControl":false,"regionalPrompting":false}});
+        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"architecture":model["architecture"],"profileId":model["profileId"],"available":false,"readiness":"unavailable","unavailableReason":issue,"sizes":model["sizes"],"defaults":defaults,"teaCacheProfile":{"support":"builtin-anima","readiness":"builtin","policy":"builtin-anima","validation":"on-load","performanceVerified":false,"qualityVerified":false},"capabilities":{"negative":true,"lora":model["capabilities"]["lora"].as_bool().unwrap_or(model["lora"] != false),"noLora":model["capabilities"]["noLora"].as_bool().unwrap_or(model["noLora"]==true),"characterIdentity":true,"experimental":true,"teaCache":false,"hires":false,"rcas":false,"weightSyntax":false,"hiresUpscalers":[],"customSize":validation::anima_size_limits(),"automaticMask":false,"sketchControl":false,"regionalPrompting":false}});
         let sketch = composition::status(runtime, None, false);
         entry["capabilities"]["sketchControlStatus"] = sketch;
         models.push(entry);
@@ -352,7 +360,7 @@ fn local_status(
     let native_moss_upscale = sd_cpp_ready && adapter_models.iter().any(|model| model["mossRemacri"] == true);
     let native_ready = native_moss_upscale
         || adapter_models.iter().any(|model| model["available"] == true && model["zeroPython"] == true);
-    let anima_native = adapter_models.iter().filter(|model| model["family"] == "anima").collect::<Vec<_>>();
+    let anima_native = adapter_models.iter().filter(|model| native_adapters::is_anima(model)).collect::<Vec<_>>();
     let mut loras = Vec::new();
     for (id, lora) in catalog::CATALOG["LORAS"].as_object().unwrap() {
         status_check(cancel)?;
@@ -365,12 +373,18 @@ fn local_status(
                 return None;
             }
             let base = model["id"].as_str()?.strip_suffix("-sdcpp")?;
-            let compat = lora["compatibleModels"].as_array()?;
-            let matched = compat.iter().any(|id| id == base)
-                || (base.starts_with("anima-miaomiao-") && compat.iter().any(|id| id == "anima-miaomiao-v1.6"));
-            matched.then(|| model["id"].clone())
+            let architecture = model["architecture"].as_str();
+            let architecture_match = architecture.is_some_and(|value| {
+                lora["compatibleArchitectures"].as_array().is_some_and(|values| {
+                    values.iter().any(|candidate| candidate.as_str() == Some(value))
+                })
+            });
+            let model_match = lora["compatibleModels"].as_array().is_some_and(|compat| {
+                compat.iter().any(|candidate| candidate.as_str() == Some(base))
+            });
+            (architecture_match || model_match).then(|| model["id"].clone())
         }));
-        loras.push(json!({"id":id,"name":lora["name"],"character":lora["character"],"characters":lora["characters"],"compatibleModels":compatible_models,"preview":lora["preview"]==true,"validation":lora["validation"].as_str().unwrap_or("production"),"available":available,"formatValidation":"on-load"}));
+        loras.push(json!({"id":id,"name":lora["name"],"character":lora["character"],"characters":lora["characters"],"compatibleModels":compatible_models,"compatibleArchitectures":lora["compatibleArchitectures"],"preview":lora["preview"]==true,"validation":lora["validation"].as_str().unwrap_or("production"),"available":available,"formatValidation":"on-load"}));
     }
     models.extend(adapter_models);
     let runtime_error = if native_ready { None } else { runtime_error };

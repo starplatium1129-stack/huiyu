@@ -4,6 +4,11 @@
       "file": "anima-base-v1.0.safetensors",
       "label": "Anima Base v1.0",
       "family": "anima",
+      "architecture": "anima-2b",
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "profileId": "anima_base_v10",
       "noLora": true,
       "steps": 30,
@@ -21,6 +26,11 @@
       "file": "anima-aesthetic-v1.1.safetensors",
       "label": "Anima Aesthetic v1.1",
       "family": "anima",
+      "architecture": "anima-2b",
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "profileId": "anima_aesthetic_v11",
       "steps": 30,
       "cfg": 4.5,
@@ -37,6 +47,11 @@
       "file": "miaomiaoHarem_29BBETA11.safetensors",
       "label": "MiaoMiao Harem Anima 2.9B Beta 1.1",
       "family": "anima",
+      "architecture": "anima-2.9b",
+      "capabilities": {
+        "lora": false,
+        "noLora": true
+      },
       "profileId": "anima_miaomiao_29b_beta11",
       "lora": false,
       "steps": 30,
@@ -57,6 +72,11 @@
       "file": "miaomiaoRealskin_anima29B10.safetensors",
       "label": "MiaoMiao RealSkin Anima 2.9B 1.0",
       "family": "anima",
+      "architecture": "anima-2.9b",
+      "capabilities": {
+        "lora": false,
+        "noLora": true
+      },
       "profileId": "anima_miaomiao_realskin_29b_v10",
       "lora": false,
       "steps": 30,
@@ -76,6 +96,11 @@
       "file": "AnimaYume_v10_final_base.safetensors",
       "label": "Anima Yume v1.0",
       "family": "anima",
+      "architecture": "anima-2b",
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "profileId": "anima_yume_v10",
       "steps": 30,
       "cfg": 5.5,
@@ -93,6 +118,11 @@
       "file": "miaomiaoHarem_anima12.safetensors",
       "label": "MiaoMiao Harem Anima v1.2",
       "family": "anima",
+      "architecture": "anima-2b",
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "profileId": "anima_miaomiao_v12",
       "steps": 30,
       "cfg": 4.5,
@@ -112,6 +142,11 @@
       "file": "miaomiaoHarem_anima16.safetensors",
       "label": "MiaoMiao Harem Anima v1.6",
       "family": "anima",
+      "architecture": "anima-2b",
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "profileId": "anima_miaomiao_v16",
       "steps": 30,
       "cfg": 4.5,
@@ -176,6 +211,9 @@
         "anima-miaomiao-v1.2",
         "anima-miaomiao-v1.6"
       ],
+      "compatibleArchitectures": [
+        "anima-2b"
+      ],
       "minStrength": 0.65,
       "maxStrength": 1
     },
@@ -190,6 +228,9 @@
         "anima-miaomiao-v1.2",
         "anima-miaomiao-v1.6"
       ],
+      "compatibleArchitectures": [
+        "anima-2b"
+      ],
       "minStrength": 0.65,
       "maxStrength": 1
     },
@@ -200,6 +241,9 @@
       "compatibleModels": [
         "anima-base-v1.0",
         "anima-miaomiao-v1.6"
+      ],
+      "compatibleArchitectures": [
+        "anima-2b"
       ],
       "minStrength": 0.5,
       "maxStrength": 1
@@ -214,6 +258,9 @@
         "anima-yume-v1.0",
         "anima-miaomiao-v1.2",
         "anima-miaomiao-v1.6"
+      ],
+      "compatibleArchitectures": [
+        "anima-2b"
       ],
       "minStrength": 0.6,
       "maxStrength": 1

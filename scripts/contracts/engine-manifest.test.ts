@@ -28,11 +28,14 @@ type ModelRow = {
   pipeline?: string
   layout?: string
   files?: unknown[]
+  architecture?: string
+  lora?: boolean
+  capabilities?: { lora?: boolean; noLora?: boolean }
 }
 function load<T>(path: string): T {
   return JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')) as T
 }
-const images = load<{ MODELS: Record<string, ModelRow> }>('runtime-rs/src/images/catalog.json')
+const images = load<{ MODELS: Record<string, ModelRow>; LORAS: Record<string, ModelRow & { compatibleArchitectures?: string[] }> }>('runtime-rs/src/images/catalog.json')
 const videos = load<{ constants: { MODEL_CATALOG: ModelRow[] } }>('runtime-rs/src/video/catalog.json').constants.MODEL_CATALOG
 const adapters = load<{ models: Record<string, ModelRow>; keyframeAssets: Record<string, unknown>; layouts: Record<string, unknown> }>('tools/inference/adapter-models.json')
 const managed = new Map(load<{ models: ModelRow[] }>('tools/inference/managed-adapter-models.json').models.map(m => [m.id, m]))
@@ -99,4 +102,28 @@ test('CLI and MCP describe the same bounds without widening or rejecting old req
   const common = schemas.filter(t => t.name !== 'huiyu_setup').flatMap(t => t.inputSchema.properties.action.enum ?? [])
   assert.deepEqual(new Set(common), new Set(legacy.function.parameters.properties.action.enum))
   assert.deepEqual(engineManifest.parameterMapping.lastFrame, { cli: 'last-frame', mcp: 'lastFrame' })
+})
+
+test('Anima compatibility is declared by architecture, including 2.9B no-LoRA', () => {
+  const adapterAnima = Object.entries(adapters.models).filter(([, model]) => model.family === 'anima')
+  assert.ok(adapterAnima.length)
+  for (const [id, model] of adapterAnima) {
+    const architecture = id.includes('2.9b') ? 'anima-2.9b' : 'anima-2b'
+    assert.equal(model.architecture, architecture, id)
+    assert.equal(model.capabilities?.noLora, true, id)
+    assert.equal(model.capabilities?.lora, architecture === 'anima-2b', id)
+  }
+  const catalogAnima = Object.entries(images.MODELS).filter(([, model]) => model.family === 'anima')
+  assert.ok(catalogAnima.length)
+  for (const [id, model] of catalogAnima) {
+    const architecture = id.includes('2.9b') ? 'anima-2.9b' : 'anima-2b'
+    assert.equal(model.architecture, architecture, id)
+    assert.equal(model.capabilities?.noLora, true, id)
+    assert.equal(model.capabilities?.lora, architecture === 'anima-2b', id)
+  }
+  for (const [id, lora] of Object.entries(images.LORAS)) {
+    assert.ok(lora.compatibleArchitectures?.includes('anima-2b'), id)
+  }
+  const endfield = load<{ compatibleArchitectures?: string[] }>('runtime-rs/src/images/endfield-lora.json')
+  assert.deepEqual(endfield.compatibleArchitectures, ['anima-2b'])
 })

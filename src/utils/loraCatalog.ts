@@ -1,29 +1,71 @@
 import endfieldLora from '#contracts/endfield-lora.json' with { type: 'json' }
+import adapterModels from '../../tools/inference/adapter-models.json' with { type: 'json' }
+import imageCatalog from '../../runtime-rs/src/images/catalog.json' with { type: 'json' }
+
+type ModelIdentity = string | {
+  id?: string
+  architecture?: string
+  capabilities?: { lora?: boolean; noLora?: boolean }
+}
+
+type ArchitectureLora = {
+  compatibleModels?: string[]
+  compatibleArchitectures?: string[]
+}
+
+const adapterModelMap = adapterModels.models as Record<string, { architecture?: string; capabilities?: { lora?: boolean; noLora?: boolean } }>
+const imageModelMap = imageCatalog.MODELS as Record<string, { architecture?: string }>
+const imageLoraMap = imageCatalog.LORAS as Record<string, ArchitectureLora>
+
+function baseModelId(identity: ModelIdentity): string {
+  return (typeof identity === 'string' ? identity : identity.id ?? '').replace(/-sdcpp$/, '')
+}
+
+function modelArchitecture(identity: ModelIdentity): string | undefined {
+  if (typeof identity !== 'string' && identity.architecture) return identity.architecture
+  const base = baseModelId(identity)
+  return adapterModelMap[base]?.architecture
+    ?? adapterModelMap[base + '-sdcpp']?.architecture
+    ?? imageModelMap[base]?.architecture
+}
+
+function loraMatchesModel(lora: ArchitectureLora, identity: ModelIdentity): boolean {
+  const architecture = modelArchitecture(identity)
+  if (architecture && lora.compatibleArchitectures?.includes(architecture)) return true
+  return lora.compatibleModels?.includes(baseModelId(identity)) ?? false
+}
 
 /** Endfield character bindings, including Si's dedicated Anima Base LoRA. */
-export function endfieldAnimaBinding(characterId: string | null | undefined, family = 'anima', modelId = 'anima-miaomiao-v1.6') {
+export function endfieldAnimaBinding(characterId: string | null | undefined, family = 'anima', model: ModelIdentity = 'anima-miaomiao-v1.6') {
   if (family !== 'anima' || !characterId) return null
-  const baseModelId = modelId.replace(/-sdcpp$/, '')
+  const baseModel = baseModelId(model)
   if (characterId === 'si_arknights') {
-    if (!['anima-base-v1.0', 'anima-miaomiao-v1.6'].includes(baseModelId)) return null
+    if (!loraMatchesModel(imageLoraMap.L_SI_ANIMA_BASE_V1 ?? {}, model)) return null
     return { character: characterId, loraId: 'L_SI_ANIMA_BASE_V1', loraStrength: 0.8 }
   }
   if (characterId === 'arcane_arknights') {
-    if (!['anima-base-v1.0', 'anima-aesthetic-v1.1', 'anima-yume-v1.0', 'anima-miaomiao-v1.2', 'anima-miaomiao-v1.6'].includes(baseModelId)) return null
+    if (!loraMatchesModel(imageLoraMap.L_ARCANE_ANIMA_V2 ?? {}, model)) return null
     return { character: characterId, loraId: 'L_ARCANE_ANIMA_V2', loraStrength: 0.95 }
   }
   const nativeCharacters = endfieldLora.nativeCharactersByModel as Record<string, string[]>
+  const compatible = loraMatchesModel(endfieldLora, model)
   if (!Object.hasOwn(endfieldLora.characters, characterId)
-    || !endfieldLora.compatibleModels.includes(baseModelId) || nativeCharacters[baseModelId]?.includes(characterId)) return null
+    || !compatible || nativeCharacters[baseModel]?.includes(characterId)) return null
   return { character: characterId, loraId: endfieldLora.id, loraStrength: endfieldLora.strength }
 }
 
-/** Anima models that natively support no-LoRA generation without accepting 2B character LoRAs (e.g. 2.9B series). */
+/** Anima models that natively support no-LoRA generation without accepting 2B character LoRAs. */
 export function isNoLoraNativeAnimaModel(
-  model: { id?: string; capabilities?: { lora?: boolean; noLora?: boolean } } | null | undefined,
+  model: { id?: string; architecture?: string; lora?: boolean; noLora?: boolean; capabilities?: { lora?: boolean; noLora?: boolean } } | null | undefined,
 ): boolean {
   if (!model?.id) return false
-  return model.capabilities?.noLora === true && (model.capabilities?.lora === false || model.id.includes('2.9b'))
+  const lora = model.capabilities?.lora ?? model.lora
+  const noLora = model.capabilities?.noLora ?? model.noLora
+  const architecture = model.architecture ?? modelArchitecture(model.id)
+  if (architecture === 'anima-2.9b') {
+    return noLora !== false && lora !== true
+  }
+  return noLora === true && lora === false
 }
 
 interface LoraWeightMap {

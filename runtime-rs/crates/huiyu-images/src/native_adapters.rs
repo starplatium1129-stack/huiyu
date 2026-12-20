@@ -1,6 +1,42 @@
 //! Native image parameters are distinct from Anima and Comfy sampling recipes.
 use super::*;
 use generation::native::{adapters, sd_cpp};
+
+/// Architecture is the stable compatibility key. family remains the route
+/// selector for old receipts and older manifests.
+pub(crate) fn architecture(spec: &Value) -> Option<&str> {
+    spec["architecture"].as_str()
+}
+
+pub(crate) fn is_anima(spec: &Value) -> bool {
+    architecture(spec).is_some_and(|value| matches!(value, "anima-2b" | "anima-2.9b"))
+        || spec["family"] == "anima"
+}
+
+fn capability(spec: &Value, name: &str, legacy: &str) -> bool {
+    spec["capabilities"][name]
+        .as_bool()
+        .or_else(|| spec[legacy].as_bool())
+        .unwrap_or(false)
+}
+
+fn supports_lora(spec: &Value) -> bool {
+    capability(spec, "lora", "lora")
+}
+
+fn lora_compatible(lora: &Value, spec: &Value, model_id: &str) -> bool {
+    if let Some(architecture) = architecture(spec) {
+        if lora["compatibleArchitectures"].as_array().is_some_and(|values| {
+            values.iter().any(|value| value.as_str() == Some(architecture))
+        }) {
+            return true;
+        }
+    }
+    let base = model_id.trim_end_matches("-sdcpp");
+    lora["compatibleModels"].as_array().is_some_and(|models| {
+        models.iter().any(|model| model.as_str() == Some(base))
+    })
+}
 pub const KEYS: &[&str] = &[
     "mossSampler",
     "mossAcceleration",
@@ -92,7 +128,7 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
     let spec = adapters::model(id)
         .filter(|m| m["media"] == "image")
         .ok_or_else(|| error("UNKNOWN_MODEL", "未知原生图像模型"))?;
-    let anima = spec["family"] == "anima";
+    let anima = is_anima(spec);
     for key in object.keys() {
         let key = key.as_str();
         if !KEYS.contains(&key) && !UNSUPPORTED.contains(&key)
@@ -383,20 +419,16 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
             Some(_) => return Err(error("INVALID_PARAMETER", "character 必须为文本")),
         };
         let (_, tags) = sd_cpp::parse_lora_prompt(prompt)?;
-        if spec["lora"] == false && (lora_id.is_some() || !tags.is_empty()) {
+        if !supports_lora(spec) && (lora_id.is_some() || !tags.is_empty()) {
             return Err(error("NATIVE_FEATURE_UNSUPPORTED", "此 Anima 版本不支持 LoRA"));
         }
         if lora_id.is_none() && character.is_some() {
             return Err(error("INVALID_PARAMETER", "no-LoRA 模式不接受角色身份字段"));
         }
         if let Some(id) = lora_id {
-            let lora = id.as_str().and_then(catalog::lora).filter(|lora| {
-                let base = input["modelId"].as_str().unwrap_or_default().trim_end_matches("-sdcpp");
-                lora["compatibleModels"].as_array().is_some_and(|models| {
-                    models.iter().any(|model| model == base)
-                        || (base.starts_with("anima-miaomiao-") && models.iter().any(|model| model == "anima-miaomiao-v1.6"))
-                })
-            }).ok_or_else(|| error("UNKNOWN_LORA", "未知或不兼容的 Anima LoRA"))?;
+            let lora = id.as_str().and_then(catalog::lora)
+                .filter(|lora| lora_compatible(lora, spec, input["modelId"].as_str().unwrap_or_default()))
+                .ok_or_else(|| error("UNKNOWN_LORA", "未知或不兼容的 Anima LoRA"))?;
             if let Some(ch) = character {
                 if catalog::CATALOG["CHARACTERS"]
                     .get(ch)
@@ -510,7 +542,7 @@ fn validate_hires(raw: &Value, spec: &Value, input: &mut Value) -> Result<()> {
 }
 
 pub fn normalize(raw: &Value, mut input: Value) -> Result<Value> {
-    let anima = input["family"] == "anima";
+    let anima = is_anima(&input);
     supported_options(raw, anima)?;
     let mut request = serde_json::Map::new();
     for key in KEYS.iter().chain(ANIMA_KEYS.iter().filter(|_| anima)) {
@@ -533,7 +565,7 @@ pub async fn plan(
     mut input: Value,
     image: Option<generation::native::InputFile>,
 ) -> Result<generation::native::Plan> {
-    if input["family"] == "anima" {
+    if is_anima(&input) {
         if input["hiresOnly"] == true && input["hiresUpscaler"] == "Remacri" {
             return adapters::plan(settings, input, image).await;
         }

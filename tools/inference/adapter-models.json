@@ -418,6 +418,7 @@
     "anima-base-v1.0-sdcpp": {
       "label": "Anima Base v1.0 · sd.cpp",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -442,6 +443,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-base-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -451,6 +456,7 @@
     "anima-aesthetic-v1.1-sdcpp": {
       "label": "Anima Aesthetic v1.1 · sd.cpp",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -474,6 +480,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-aesthetic-v1.1-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -483,6 +493,7 @@
     "anima-miaomiao-v1.6-sdcpp": {
       "label": "MiaoMiao Harem Anima 1.6 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -509,6 +520,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-v1.6-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -522,6 +537,7 @@
     "anima-miaomiao-v1.2-sdcpp": {
       "label": "MiaoMiao Harem Anima 1.2 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -548,6 +564,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-v1.2-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -561,6 +581,7 @@
     "anima-yume-v1.0-sdcpp": {
       "label": "Anima Yume v1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -585,6 +606,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-yume-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -598,6 +623,7 @@
     "anima-miaomiao-2.9b-beta1.1-sdcpp": {
       "label": "MiaoMiao Anima 2.9B Beta 1.1 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2.9b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -624,6 +650,10 @@
       "edit": true,
       "negative": true,
       "lora": false,
+      "capabilities": {
+        "lora": false,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-2.9b-beta1.1-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -636,6 +666,7 @@
     "anima-miaomiao-realskin-2.9b-v1.0-sdcpp": {
       "label": "MiaoMiao RealSkin Anima 2.9B 1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2.9b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -661,6 +692,10 @@
       "edit": true,
       "negative": true,
       "lora": false,
+      "capabilities": {
+        "lora": false,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-realskin-2.9b-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -673,6 +708,7 @@
     "anima-miaomiao-coloring-v1.0-sdcpp": {
       "label": "MiaoMiao Anime Coloring 1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -692,6 +728,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-coloring-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -705,6 +745,7 @@
     "anima-miaomiao-8step-v1.0-sdcpp": {
       "label": "MiaoMiao Anima 8-Step 蒸馏 1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -724,6 +765,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-8step-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -737,6 +782,7 @@
     "anima-miaomiao-3d-2.9b-v1.0-sdcpp": {
       "label": "MiaoMiao 3D Harem Anima 2.9B 1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2.9b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -756,6 +802,10 @@
       "edit": true,
       "negative": true,
       "lora": false,
+      "capabilities": {
+        "lora": false,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-3d-2.9b-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -768,6 +818,7 @@
     "anima-miaomiao-reality-v1.1-sdcpp": {
       "label": "MiaoMiao Anime Reality 1.1 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -787,6 +838,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-reality-v1.1-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -800,6 +855,7 @@
     "anima-miaomiao-mature-2.9b-v1.0-sdcpp": {
       "label": "MiaoMiao Mature Edition 2.9B 1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2.9b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -819,6 +875,10 @@
       "edit": true,
       "negative": true,
       "lora": false,
+      "capabilities": {
+        "lora": false,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-mature-2.9b-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -831,6 +891,7 @@
     "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp": {
       "label": "NyaNya Harem Anima 2.9B 1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2.9b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -850,6 +911,10 @@
       "edit": true,
       "negative": true,
       "lora": false,
+      "capabilities": {
+        "lora": false,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -862,6 +927,7 @@
     "anima-miaomiao-pvc-2.9b-v1.0-sdcpp": {
       "label": "MiaoMiao PVC 手办 Anima 2.9B 1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2.9b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -881,6 +947,10 @@
       "edit": true,
       "negative": true,
       "lora": false,
+      "capabilities": {
+        "lora": false,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-pvc-2.9b-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -893,6 +963,7 @@
     "anima-miaomiao-blocks-v1.0-sdcpp": {
       "label": "MiaoMiao Blocks Anima 1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -912,6 +983,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-blocks-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
@@ -925,6 +1000,7 @@
     "anima-miaomiao-25d-v1.0-sdcpp": {
       "label": "MiaoMiao Harem Ani 2.5D 1.0 · 免 Python 原生",
       "family": "anima",
+      "architecture": "anima-2b",
       "media": "image",
       "runner": "sd-cpp",
       "repository": "circlestone-labs/Anima",
@@ -944,6 +1020,10 @@
       "edit": true,
       "negative": true,
       "lora": true,
+      "capabilities": {
+        "lora": true,
+        "noLora": true
+      },
       "components": {
         "diffusion-model": "anima-miaomiao-25d-v1.0-sdcpp",
         "llm": "anima-qwen3-06b",
