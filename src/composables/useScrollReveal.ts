@@ -14,9 +14,20 @@ export function useScrollReveal(selector = '[data-reveal]', options?: Intersecti
   let root: Element | null = null
   // Masonry moves and cached returns must not replay an already viewed card.
   const revealedKeys = new Set<string>()
-  function reveal(el: Element) {
+  function reveal(el: Element, wave?: number) {
     // Vue replaces dynamic classes when card actions change. Keep visibility
     // in a separate DOM attribute so those updates cannot hide revealed content.
+    if (wave !== undefined && wave > 0) {
+      el.setAttribute('data-reveal-wave', String(Math.min(wave, 4)))
+      const onEnd = (event: Event) => {
+        if (event.target !== el) return
+        el.removeAttribute('data-reveal-wave')
+        el.removeEventListener('animationend', onEnd)
+      }
+      el.addEventListener('animationend', onEnd)
+    } else {
+      el.removeAttribute('data-reveal-wave')
+    }
     el.setAttribute('data-revealed', '')
     const key = el.getAttribute('data-reveal-key')
     if (key) revealedKeys.add(key)
@@ -76,7 +87,23 @@ export function useScrollReveal(selector = '[data-reveal]', options?: Intersecti
     root = element instanceof Element ? element : document.querySelector('main') || document.body
     media = matchMedia('(prefers-reduced-motion: reduce)')
     if ('IntersectionObserver' in window) observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (active && root?.contains(entry.target) && entry.isIntersecting) reveal(entry.target) })
+      const entering: Element[] = []
+      for (const entry of entries) {
+        if (active && root?.contains(entry.target) && entry.isIntersecting) entering.push(entry.target)
+      }
+      if (!entering.length) return
+      if (entering.length > 1) {
+        entering.sort((a, b) => {
+          const pos = a.compareDocumentPosition(b)
+          if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1
+          if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1
+          return 0
+        })
+        const reduced = prefersReducedMotion()
+        entering.forEach((el, index) => reveal(el, reduced ? undefined : index))
+      } else {
+        reveal(entering[0])
+      }
     }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px', ...options })
     media.addEventListener('change', preference)
     window.addEventListener('atelier:motion-preference', preference)

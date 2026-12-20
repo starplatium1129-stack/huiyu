@@ -110,15 +110,36 @@
    ============================================================ */
 
 /* ── 滚动揭示：初始轻沉微缩 → JS 添加 data-revealed 后弹性舒展 ── */
+@keyframes reveal-wave-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px) scale(.985);
-  transition: opacity var(--motion-atmosphere) var(--ease-out), transform var(--motion-atmosphere) var(--spring-soft);
+  transform: translate3d(0, 16px, 0) scale(.985);
+  transition: opacity var(--motion-surface) var(--ease-out), transform var(--motion-route) var(--spring-soft);
 }
 [data-reveal][data-revealed] {
   opacity: 1;
   transform: none;
 }
+/* 同批进入视口的卡片使用一次性关键帧错峰展开，结束后释放 transform 以保持悬停与排序即时响应 */
+[data-reveal][data-revealed][data-reveal-wave]:not(:hover):not(:focus-within) {
+  transition: none;
+}
+[data-reveal][data-revealed][data-reveal-wave] {
+  animation: reveal-wave-rise var(--motion-surface) var(--spring-soft) backwards;
+}
+[data-reveal][data-revealed][data-reveal-wave="1"] { animation-delay: 36ms; }
+[data-reveal][data-revealed][data-reveal-wave="2"] { animation-delay: 72ms; }
+[data-reveal][data-revealed][data-reveal-wave="3"] { animation-delay: 108ms; }
+[data-reveal][data-revealed][data-reveal-wave="4"] { animation-delay: 144ms; }
 
 /* ============================================================
    日系演出元素：立绘交接 / 赛璐珞光泽 / 集中线 / 速度线 / 拟声词 / 对话标

@@ -126,7 +126,8 @@
 :global(.scene-artwork-viewer .pop-viewer-draw:focus-visible) { outline:none; box-shadow:var(--focus-shadow); }
 
 /* The same bounded image focus used by the artwork and reference libraries. */
-.popular-scene-library .pop-grid .pop-card { --card-focus-lift:-8px; --card-focus-scale:1.06; transition:transform var(--motion-route) var(--spring-soft); }
+.popular-scene-library .pop-grid .pop-card { --card-focus-lift:-8px; --card-focus-scale:1.06; transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-route) var(--spring-soft); }
+.popular-scene-library .pop-grid .pop-card[data-reveal][data-revealed][data-reveal-wave]:not(:hover):not(:focus-within) { transition:none; }
 .popular-scene-library .pop-card:has(:focus-visible) { transform:none; transition:none; box-shadow:none; }
 .pop-card:has(:focus-visible) .pop-thumb img:not(.pop-thumb-r18) { transform:none; transition:none; }
 .pop-card:has(:focus-visible) .pop-card-head h3 { color:var(--text-primary); }

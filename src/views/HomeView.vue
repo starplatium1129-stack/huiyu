@@ -34,12 +34,12 @@
             <button type="button" :aria-pressed="homeMuse === 'natsume'" @click="selectMuse('natsume', $event)"><img v-if="themeStyle !== 'terraria'" src="@/assets/illustrations/natsume-avatar-256.webp" alt="" width="34" height="34" /><span v-else class="muse-marker muse-marker-natsume" aria-hidden="true"></span> {{ t('natsume') }}</button>
           </div>
         </div>
-        <aside class="hero-orbit" data-route-arrive :class="{ 'has-fallback': heroFailed && !displayedMuse }" :data-portrait-dir="museDirection" :aria-label="t('portrait', { name: portraitName })" :aria-busy="!heroFailed && !heroLoaded">
+        <aside class="hero-orbit" data-route-arrive :class="{ 'has-fallback': heroFailed && !displayedMuse }" :aria-label="t('portrait', { name: portraitName })" :aria-busy="!heroFailed && !heroLoaded">
           <img v-if="visibleHero !== heroImage && heroImage.src && !heroFailed" v-bind="heroImage" class="hero-preload"
             alt="" aria-hidden="true" loading="eager" fetchpriority="high" decoding="async" />
           <div class="hero-portrait-stage">
             <div class="hero-portrait-breath">
-              <Transition name="anime-portrait" :css="!!displayedMuse && !heroImmediate">
+              <Transition name="hero-fade" :css="!!displayedMuse && !heroImmediate">
                 <img
                   v-if="visibleHero.src && (displayedMuse || !heroFailed)"
                   v-bind="visibleHero"
@@ -55,14 +55,6 @@
               </Transition>
             </div>
           </div>
-          <span
-            v-if="themeStyle === 'atelier' && museSheenKey"
-            :key="museSheenKey"
-            class="anime-cel-sheen anime-cel-sheen--overlay hero-muse-sheen"
-            aria-hidden="true"
-            @animationend.self="museSheenKey = 0"
-            @animationcancel.self="museSheenKey = 0"
-          />
           <div v-if="heroFailed" class="hero-fallback is-current" :class="[homeMuse, { 'over-art': displayedMuse }]">
             <ArchiveIcon name="image" />
             <div role="status" class="hero-fallback-copy"><strong class="hero-fallback-text">{{ t('portraitFailed') }}</strong><p>{{ t('portraitFailedDetails', { name: heroName }) }}</p></div>
@@ -148,7 +140,7 @@
 
     <HomeArtJournal class="home-journal" :scenes="featuredScenes" :loading="!journalReady || journalLoading" :error="journalError" :can-refresh="canRefreshJournal" @approach="journalReady = true" @refresh="refreshJournal" />
 
-    <section ref="inspirationSection" class="container home-inspiration" :class="{ 'is-directory-pending': directoryPending && !popularCharacters.length }" :aria-label="t('inspirationSection')">
+    <section ref="inspirationSection" class="container home-inspiration" :class="{ 'is-directory-pending': directoryPending && !popularCharacters.length }" :aria-label="t('inspirationSection')" data-reveal>
         <!-- 热门角色：样张立绘横条，点击进入该角色的场景库 -->
         <ArchiveStatePanel v-if="artworkReady.characters && sceneStore.metaFailedFiles.has('popular-directory.json')" compact kind="error" :title="t('characterListFailed')">
           <button type="button" class="btn btn-ghost btn-sm" @click="loadPopularCharacters"><ArchiveIcon name="refresh" />{{ t('tryAgain') }}</button>
@@ -413,8 +405,6 @@ const { recentScenes, featuredScenes, loading: journalLoading, error: journalErr
 const { entryFor: sampleEntryFor, thumbUrl: sampleThumbUrl } = useShowcaseAssets(undefined, journalEnabled)
 const sceneStore = useSceneStore()
 const homeMuse = ref<'nene' | 'natsume'>('nene')
-const museDirection = ref<'next' | 'prev'>('next')
-const museSheenKey = ref(0)
 const museThemeStyle = useCharacterAtmosphere(() => homeMuse.value, () => sceneStore.characters)
 const creationEntries = computed(() => [
   { id: 'make', title: t('startDrawing'), action: t('openDrawing'), to: '/prompt-builder', art: studioArt.value },
@@ -463,10 +453,6 @@ watch([foreground, heroLoaded], ([shown, loaded]) => {
 })
 watch(runtimeResourceIdentity, () => { delete paintedHeroes.nene; delete paintedHeroes.natsume; preloadedHeroUrls.clear(); displayedMuse.value = null }, { flush: 'sync' })
 function selectMuse(muse: 'nene' | 'natsume', event: MouseEvent) {
-  if (muse !== homeMuse.value) {
-    museDirection.value = muse === 'natsume' ? 'next' : 'prev'
-    if (event.detail !== 0 && themeStyle.value === 'atelier') museSheenKey.value++
-  }
   heroImmediate.value = event.detail === 0
   homeMuse.value = muse
 }

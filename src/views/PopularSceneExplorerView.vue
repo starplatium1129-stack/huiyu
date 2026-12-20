@@ -68,6 +68,7 @@
       <!-- 场景卡片网格 -->
       <div ref="listRoot" class="pop-grid">
         <article v-for="(blueprint, index) in paged" :key="blueprint.id" class="pop-card"
+          data-reveal :data-reveal-key="`bp:${blueprint.id}`"
           :class="{ adult: blueprint.adult }" :data-blueprint-id="blueprint.id" :data-list-key="blueprint.id"
           :style="{ '--scene-preview-ratio': previewRatio(blueprint) }">
           <!-- 样张缩略图：与灵感场景一致的真实样张预览；仅角色专属蓝图有样张 -->
@@ -155,6 +156,7 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import SceneArtworkViewer from '@/components/scene/SceneArtworkViewer.vue'
 import { useListTransition } from '@/composables/useListTransition'
+import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useBrowseSearch } from '@/composables/useBrowseSearch'
 
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
@@ -315,6 +317,7 @@ const visibleCount = ref(pageSize)
 const paged = computed(() => filtered.value.slice(0, visibleCount.value))
 const listRoot = ref<HTMLElement | null>(null)
 useListTransition(listRoot, () => paged.value.map(blueprint => blueprint.id))
+useScrollReveal()
 const imageRatios = ref<Record<string, { src: string; ratio: number }>>({})
 function previewRatio(blueprint: SceneBlueprint) {
   const measured = imageRatios.value[blueprint.id]

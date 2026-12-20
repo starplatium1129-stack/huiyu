@@ -121,7 +121,17 @@
   .hero-orbit::after { background: linear-gradient(90deg, var(--bg-deep), transparent 24%); }
   .hero-fallback.over-art, .hero-loading.over-art { max-inline-size: calc(100% - var(--s-4) * 2); }
 }
-.hero-orbit[data-portrait-dir="prev"] { --portrait-shift: -18px; }
+.hero-fade-enter-active,
+.hero-fade-leave-active {
+  transition: opacity var(--motion-hover) var(--ease-out);
+}
+.hero-fade-leave-active {
+  pointer-events: none;
+}
+.hero-fade-enter-from,
+.hero-fade-leave-to {
+  opacity: 0;
+}
 .hero-orbit::after {
   content: '';
   @apply tw:absolute;
@@ -208,6 +218,16 @@
       from { transform: translate3d(0, 0, 0) scale(1); }
       to { transform: translate3d(0, 26px, 0) scale(1.03); }
     }
+    @keyframes home-section-unfold {
+      from {
+        opacity: 0.18;
+        transform: perspective(1200px) translate3d(0, 22px, 0) rotateX(3.5deg) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
     :root:not([data-motion='reduce']):not([data-motion='reduced']):not([data-reduced-motion='true']) .home-hero {
       view-timeline: --home-hero-stage block;
     }
@@ -215,6 +235,16 @@
       animation: hero-scroll-depth linear both;
       animation-timeline: --home-hero-stage;
       animation-range: exit 0% exit 90%;
+    }
+    /* 首页非虚拟化内容分区随滚动条跟手翻出（纯合成层，降级为 data-reveal） */
+    :root:not([data-motion='reduce']):not([data-motion='reduced']):not([data-reduced-motion='true']) .home-page :is(.home-recent-scenes, .home-journal, .home-inspiration, .home-atelier, .home-chibi-section) {
+      opacity: 1;
+      transform: none;
+      transform-origin: center top;
+      transition: none;
+      animation: home-section-unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
     }
   }
 }
@@ -233,9 +263,9 @@
 .hero-orbit.has-fallback::after { @apply tw:hidden; }
 .hero-muses { width: fit-content; @apply tw:max-w-full tw:flex-nowrap tw:mt-s-3; }
 .home-hero .hero-muses .animated-selection { background:color-mix(in srgb,var(--accent) 12%,var(--bg-surface)); border-color:var(--border-strong); }
-.home-hero[data-immediate="true"] :is(.hero-character, .hero-fallback) { transition:none; }
-:root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page :is(.hero-character, .hero-fallback, .pop-card-mini, .recent-card) { transition:none; }
-:root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page :is(.hero-stage-glow, .hero-portrait-breath, .hero-orbit, .hero-mote, .pop-track) { animation:none; transform:none; }
+.home-hero[data-immediate="true"] :is(.hero-character, .hero-fallback, .hero-fade-enter-active, .hero-fade-leave-active) { transition:none; }
+:root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page :is(.hero-character, .hero-fallback, .hero-fade-enter-active, .hero-fade-leave-active, .pop-card-mini, .recent-card) { transition:none; }
+:root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page :is(.hero-stage-glow, .hero-portrait-breath, .hero-orbit, .hero-mote, .pop-track, .home-recent-scenes, .home-journal, .home-inspiration, .home-atelier, .home-chibi-section) { animation:none; transform:none; }
 :root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page .pop-viewport.is-marquee { overflow-x:auto; -webkit-mask-image:none; mask-image:none; }
 :root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page .pop-track-clone { display:none; }
 :root:is([data-motion="reduce"], [data-motion="reduced"], [data-reduced-motion="true"]) .home-page :is(.hero-copy, .hero-portrait-stage, .hero-stage-motes) { transform:none; }
@@ -393,8 +423,8 @@
   .recent-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='full']) .home-page :is(.hero-character, .hero-fallback, .pop-card-mini, .recent-card) { transition:none; }
-  :root:not([data-motion='full']) .home-page :is(.hero-stage-glow, .hero-portrait-breath, .hero-orbit, .hero-mote, .pop-track) { animation:none; transform:none; }
+  :root:not([data-motion='full']) .home-page :is(.hero-character, .hero-fallback, .hero-fade-enter-active, .hero-fade-leave-active, .pop-card-mini, .recent-card) { transition:none; }
+  :root:not([data-motion='full']) .home-page :is(.hero-stage-glow, .hero-portrait-breath, .hero-orbit, .hero-mote, .pop-track, .home-recent-scenes, .home-journal, .home-inspiration, .home-atelier, .home-chibi-section) { animation:none; transform:none; }
   :root:not([data-motion='full']) .home-page .pop-viewport.is-marquee { overflow-x:auto; -webkit-mask-image:none; mask-image:none; }
   :root:not([data-motion='full']) .home-page .pop-track-clone { display:none; }
   :root:not([data-motion='full']) .home-page :is(.hero-copy, .hero-portrait-stage, .hero-stage-motes) { transform:none; }
