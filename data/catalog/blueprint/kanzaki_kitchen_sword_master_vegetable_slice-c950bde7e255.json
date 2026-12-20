@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_kitchen_sword_master_vegetable_slice",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2299,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "kanzaki_kitchen_sword_master_vegetable_slice",
     "characterId": "kanzaki_kaori",
@@ -19,24 +19,32 @@
     "lighting": "warm cheerful afternoon sunlight streaming onto kitchen counter",
     "camera": "medium_shot",
     "mood": "温存与英气",
-    "promptProse": "In a sunny kitchen slicing vegetables, Kaori Kanzaki blushes warmly as partner hugs her toned midriff from behind, turning with loving purple eyes.",
+    "promptProse": "At a sunny kitchen counter slicing vegetables on a wooden board, Kaori Kanzaki blushes warmly as a brown-haired male companion wraps his arms around her waist from behind while she glances back with a gentle smile.",
     "promptTokens": [
+      "1girl",
+      "1boy",
+      "hetero",
       "kitchen",
       "cooking",
       "chopping board",
       "hug from behind",
-      "midriff",
+      "male arms around waist",
       "blushing",
       "sweet smile",
       "high ponytail",
       "afternoon sunlight",
       "medium shot"
     ],
-    "negativeTokens": [],
-    "animaCaption": "Kaori Kanzaki blushing happily as partner hugs her waist while cooking.",
+    "negativeTokens": [
+      "2girls",
+      "clone",
+      "yuri"
+    ],
+    "animaCaption": "At the sunny kitchen counter chopping vegetables, Kaori Kanzaki blushes warmly as a short-haired male companion hugs her waist from behind.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "compositionIntent": "group"
   }
 }

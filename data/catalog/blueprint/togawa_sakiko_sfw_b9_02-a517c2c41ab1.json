@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1749,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_02",
     "title": "丰川祥子 · 唱片店试听的午后",
@@ -16,7 +16,7 @@
     "action": "扶住耳机在膝上打拍，听到和声后停手浅笑。",
     "timeOfDay": "afternoon",
     "lighting": "soft frontal shop light",
-    "camera": "medium shot, environmental portrait",
+    "camera": "medium shot",
     "mood": "自然日常",
     "sceneTags": [
       "record_store",
@@ -34,6 +34,8 @@
     ],
     "promptProse": "Sakiko holds one headphone cup, other hand paused on her knee as a harmony draws a faint smile; soft shop light falls on her face at the listening station.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "headphones",
       "turntable",
       "record shop",
@@ -46,7 +48,10 @@
     "negativeTokens": [
       "piano",
       "musical keyboard",
-      "playing instrument"
+      "extra arm",
+      "disconnected hand",
+      "2girls",
+      "1boy"
     ],
     "recommendedSize": "1152x1536",
     "adult": false,
@@ -56,6 +61,7 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds an earcup while the other pauses on her knee at the listening station."
+    "animaCaption": "Seated alone at the record shop listening booth, Sakiko touches one earcup with one hand while the other rests quietly on her knee.",
+    "compositionIntent": "single"
   }
 }

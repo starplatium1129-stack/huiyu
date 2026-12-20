@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_r18_b8_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 800,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:26:10.837824800+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "action": "跨坐在画面外同伴腰间，身体微前倾，双手捧住自己的脸颊，带着坏笑看向对方。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "low angle, pov, cowboy shot",
+    "camera": "three-quarter view, cowboy shot",
     "category": "主控骑乘",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -23,7 +23,10 @@
     "lighting": "warm_cinematic_lighting",
     "location": "成年同事会器材备品室·锁门后",
     "mood": "主动亲密与失神",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "mangled anatomy",
+      "extra head"
+    ],
     "nsfwProse": "Her silver-piped navy blazer hangs open over her bare breasts while her pleated miniskirt is lifted high to her waist above torn sheer black pantyhose as she rides astride her partner's lap.",
     "nsfwTokens": [
       "navy blazer",
@@ -33,9 +36,7 @@
       "pleated skirt",
       "skirt lift",
       "black pantyhose",
-      "torn pantyhose",
-      "cowgirl position",
-      "sex"
+      "cowgirl position"
     ],
     "outfitId": "council_blazer_skirt",
     "promptProse": "Inside the locked council storeroom on stacked floor cushions at night, Yuki lets her tailored navy blazer hang open over her bare breasts and lifts her pleated miniskirt high above her torn sheer black pantyhose. Straddling her partner's lap in cowgirl position, she leans forward with both hands playfully cupping her own cheeks and gives him a wicked, flushed smirk in dim warm room light.",
@@ -43,16 +44,15 @@
       "1girl",
       "1boy",
       "hetero",
-      "pov",
       "straddling",
       "leaning forward",
-      "hands on own cheeks",
+      "hands on shoulders",
       "smirk",
       "blush",
       "storage room",
       "cushion",
       "warm lighting",
-      "from below",
+      "three-quarter view",
       "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
@@ -71,7 +71,7 @@
     ],
     "timeOfDay": "night",
     "title": "周防有希 · 成年同事会备用品室暗处的制服主控诱惑",
-    "animaCaption": "Riding astride her partner's lap on the locked storeroom cushions with her navy blazer open over her bare breasts and pleated skirt lifted above black pantyhose, Yuki leans forward cupping her cheeks with a wicked, flushed smirk. Dim warm light fills the quiet room.",
+    "animaCaption": "Seen from a three-quarter angle on the cushions inside the dim storeroom, Yuki straddles her male partner with both hands placed neatly on his shoulders, her navy blazer hanging open with a playful flushed smirk.",
     "compositionIntent": "group"
   }
 }

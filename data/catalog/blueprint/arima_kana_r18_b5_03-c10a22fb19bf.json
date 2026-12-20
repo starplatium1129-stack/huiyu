@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 980,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "action": "身体前倾靠着试衣台，双手伸到背后尝试拉开拉链并回眸，紧身包臀裙卡死勒肉，贝雷帽微歪娇恼",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot, eye level",
+    "camera": "three-quarter rear view, cowboy shot",
     "category": "更衣事故",
     "characterId": "arima_kana",
     "coverageTags": [
@@ -23,29 +23,32 @@
     "lighting": "warm_cinematic_lighting",
     "location": "服装品牌赞助更衣室·午后",
     "mood": "意外失控与羞赧",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra hands",
+      "extra arms",
+      "floating hand",
+      "disconnected arm"
+    ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "wine_red_fitting_dress",
-    "promptProse": "She leans against the fitting counter and reaches behind her back with both hands for the jammed zipper, the dress hem caught above her stockings and lace panties. She looks back with her beret askew.",
+    "promptProse": "In a warm-lit fitting room, Kana leans slightly toward the counter with one hand resting on its edge and her other at her hip, glancing back over her shoulder with a flustered blush as the back zipper of her tight dark-red mini dress sits partially open.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "dressing room",
       "dark red mini dress",
       "tight dress",
-      "stuck zipper",
-      "bent over",
-      "sideboob",
+      "open back",
       "bare back",
       "black stockings",
-      "lace panties",
       "looking back",
-      "tears",
-      "white piping",
       "red beret",
-      "hands behind back",
-      "clothes pull",
-      "hat askew",
+      "one hand on hip",
+      "one hand on counter",
+      "blush",
       "warm lighting",
+      "three-quarter rear view",
       "cowboy shot"
     ],
     "recommendedSize": "1536x1152",
@@ -65,6 +68,7 @@
     ],
     "timeOfDay": "afternoon",
     "title": "有马加奈 · 试衣间紧身迷你裙的拉链卡死事故",
-    "animaCaption": "Both hands reach behind her back for the jammed zipper as she looks over her shoulder."
+    "animaCaption": "Standing in the warm dressing room with one hand braced on the counter and the other resting near her waist, Kana glances back over her shoulder with flushed cheeks as her dark red dress hangs unzipped along her back.",
+    "compositionIntent": "single"
   }
 }

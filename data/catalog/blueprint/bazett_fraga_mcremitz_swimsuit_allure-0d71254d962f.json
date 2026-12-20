@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3494,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_swimsuit_allure",
     "characterId": "bazett_fraga_mcremitz",
@@ -18,7 +18,10 @@
     "coverageTags": [
       "daily"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra arms",
+      "merged arms"
+    ],
     "nsfwTokens": [],
     "nsfwProse": "",
     "title": "巴泽特 · 晨跑终点处的海岸伸展拉筋",
@@ -26,7 +29,7 @@
     "location": "外海防波石堤与空旷水泥堤道交界处",
     "timeOfDay": "清晨",
     "lighting": "初升红日的侧光照亮凌厉挺拔的肌肉线条，空气中弥漫着清新的海雾与晨光红晕",
-    "camera": "cowboy shot, three-quarter angle, crisp geometric lines, athletic emphasis",
+    "camera": "three-quarter view, full body",
     "mood": "严谨自律、充满爆发力与卸除西装后的率真自然",
     "description": "晨跑十公里的终点是海浪不断击打的防波堤。巴泽特踏上海堤石阶，双手向后拉伸舒展肩背肌群，微喘的呼吸在海风里迅速平复。看到走来的你，她爽快地立正点头，眼眸里充满晨起后的神采——「早上好！晨跑的配速比平时快了三分钟，这里的海风阻力正适合体能锻炼。走吧，早餐前还可以再做两百次击水挥拳练习！」",
     "sceneTags": [
@@ -46,16 +49,19 @@
       "black athletic swimsuit",
       "red bands",
       "wristbands",
-      "stretching pose",
+      "standing",
+      "hand on hip",
+      "stretching arm",
       "breakwater stones",
       "ocean waves",
       "early morning light",
       "toned physique",
       "confident smile",
-      "depth of field",
-      "cinematic lighting"
+      "three-quarter view",
+      "full body"
     ],
     "promptProse": "Bazett Fraga McRemitz stretches her athletic physique against the sea breeze on a concrete breakwater at dawn, wearing her black-and-crimson sport swimsuit with quiet, disciplined strength.",
-    "animaCaption": "Clean morning rays chisel across her toned silhouette as she completes her vigorous seaside training run."
+    "animaCaption": "Standing on the sunlit stone breakwater in her athletic swimsuit, Bazett rests one hand firmly on her hip while lifting her other arm overhead in a clean shoulder stretch.",
+    "compositionIntent": "single"
   }
 }

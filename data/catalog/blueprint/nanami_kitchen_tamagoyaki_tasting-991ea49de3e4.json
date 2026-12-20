@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nanami_kitchen_tamagoyaki_tasting",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2286,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "nanami_kitchen_tamagoyaki_tasting",
     "characterId": "aoyama_nanami",
@@ -17,26 +17,35 @@
     "action": "她用筷子夹起一块吹了吹递到你嘴边，红着脸颊眼含期待地等待你的评价",
     "timeOfDay": "afternoon",
     "lighting": "warm golden evening sunlight pouring through kitchen window",
-    "camera": "medium_shot",
+    "camera": "medium shot",
     "mood": "温存与神圣",
     "promptProse": "In a cozy kitchen wearing a pink apron, Nanami Aoyama feeds partner a piece of rolled egg on chopsticks, blushing warmly with hopeful amber eyes.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "standing",
       "kitchen",
       "cooking",
       "apron",
       "holding chopsticks",
       "tamagoyaki",
-      "feeding",
       "blushing",
       "sweet smile",
       "afternoon sunlight",
       "medium shot"
     ],
-    "negativeTokens": [],
-    "animaCaption": "Nanami Aoyama in apron feeding partner lovingly in kitchen.",
+    "negativeTokens": [
+      "kneeling",
+      "floating",
+      "hovering",
+      "2girls",
+      "clone"
+    ],
+    "animaCaption": "Standing squarely beside the kitchen stove in her pink gingham apron, Nanami holds up a piece of rolled egg with chopsticks toward the viewer with a bright shy smile.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "compositionIntent": "single"
   }
 }

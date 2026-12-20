@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_supermarket_shopping",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 811,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "yor_supermarket_shopping",
     "title": "约尔·福杰 · 蔬菜摊前的认真挑选",
@@ -36,7 +36,13 @@
     ],
     "promptProse": "Yor examines a carrot beside the low vegetable crates with one hand while her other hand steadies the handle of the basket resting by her feet under the store lights.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "Yor",
+      "fully clothed",
+      "black turtleneck",
+      "belted beige trench coat",
+      "closed coat",
       "carrot",
       "shopping basket",
       "crouching",
@@ -47,11 +53,20 @@
       "focused",
       "overhead lighting"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "nude",
+      "topless",
+      "nsfw",
+      "open coat",
+      "bare breasts",
+      "cleavage",
+      "off shoulder"
+    ],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand examines the carrot while the other steadies the handle of the basket beside her feet."
+    "animaCaption": "Fully clothed in a belted beige trench coat over a black turtleneck sweater dress, Yor crouches beside the vegetable crates inspecting a carrot in one hand while steadying the basket handle with the other.",
+    "compositionIntent": "single"
   }
 }

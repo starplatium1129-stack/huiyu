@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_hotel_bed_embrace",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1871,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "firefly_r18_hotel_bed_embrace",
     "characterId": "firefly_hsr",
@@ -21,24 +21,24 @@
     "timeOfDay": "清晨",
     "mood": "羞怯温存",
     "lighting": "晨曦微暖的柔和侧照白光",
-    "camera": "high angle, from above, intimate cowboy shot",
+    "camera": "three-quarter view, medium shot",
     "promptTokens": [
+      "1girl",
+      "1boy",
+      "hetero",
       "adult",
       "lying on bed",
-      "partially covered by blanket",
+      "on side",
+      "blanket",
       "off-shoulder",
       "bare shoulders",
-      "holding arm",
+      "hugging arm",
       "blush",
       "tender look",
       "morning light",
-      "intimate",
       "white sheets",
-      "looking up",
-      "side lighting",
-      "high angle",
-      "from above",
-      "cowboy shot"
+      "three-quarter view",
+      "medium shot"
     ],
     "sceneTags": [
       "bed",
@@ -52,12 +52,17 @@
       "from_above",
       "cowboy_shot"
     ],
-    "promptProse": "Captured from an intimate high angle above plush white bedsheets washed in soft morning sun, Firefly rests close against her companion's side with the duvet draped at her waist and her soft loungewear sliding off her bare shoulders. Holding his arm with both hands, she looks upward with deeply flushed cheeks and starry devotion.",
-    "negativeTokens": [],
+    "promptProse": "Seen from a clean three-quarter angle on sunlit white hotel sheets, adult Firefly lies on her side beside her male partner under the duvet, gently hugging his arm with both hands and gazing up with tender blush.",
+    "negativeTokens": [
+      "merged limbs",
+      "extra arms",
+      "missing head"
+    ],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Viewed from a tender high angle over sunlit white hotel sheets, Firefly nestles close with the blanket draped at her waist and her loungewear slipping off her bare shoulders, clutching her companion's arm and gazing up with flushed devotion."
+    "animaCaption": "Lying on her side on sunlit white sheets beside her male partner, adult Firefly hugs his arm neatly against her chest and looks up with flushed cheeks and a gentle smile.",
+    "compositionIntent": "group"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_lost_property",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2015,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "shirai_kuroko_daily_lost_property",
     "title": "白井黑子 · 失物袋上的小蝴蝶结",
@@ -16,15 +16,16 @@
       "sitting",
       "office",
       "desk",
-      "hairclip",
+      "gold wristwatch",
       "transparent bag",
       "lost property",
       "looking at viewer",
       "attentive",
-      "window light"
+      "window light",
+      "medium shot"
     ],
-    "promptProse": "Kuroko sits at the Judgment branch desk in her beige school vest and brown skirt. She places a ribbon-shaped hair clip into a clear lost-property bag and looks toward the viewer attentively. Daylight from the office window falls over the neatly arranged items.",
-    "animaCaption": "The hair clip is inside the clear bag held above the desk, separate from her own hair ribbons.",
+    "promptProse": "Kuroko sits at the Judgment branch desk in her beige school vest and brown skirt, placing a small lost gold wristwatch into a clear lost-property bag under bright window daylight.",
+    "animaCaption": "Seated neatly at the Judgment desk in daylight, Kuroko places a small lost gold wristwatch into a clear plastic evidence bag while looking attentively toward the viewer.",
     "camera": "medium shot",
     "recommendedSize": "1216x832",
     "lighting": "office window daylight",
@@ -46,7 +47,12 @@
       "attentive",
       "window_light"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "wig",
+      "detached hair",
+      "hairpiece",
+      "2girls"
+    ],
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",

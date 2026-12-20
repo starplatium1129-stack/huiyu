@@ -4,7 +4,7 @@
   "revision": 9,
   "sortOrder": 1718,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "maomao_r18_b9_04",
     "title": "猫猫 · 药草堆床褥上试毒发情的理性崩塌独奏",
@@ -15,7 +15,7 @@
     "action": "仰卧药草草席全裸手指插穴自抚，双腿大开剧烈抽送，理性崩塌失神猫啼",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "intimate vertical medium shot",
+    "camera": "three-quarter view, cowboy shot",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,19 +30,28 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "Maomao touches herself on the herb-covered futon in red light.",
+    "promptProse": "On a soft linen futon in her dim apothecary room lined with distant shelves of ceramic herb jars, Maomao lies on her back under warm amber lantern light, flushed and breathing hard with one hand near her collarbone and the other resting between her thighs.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "nude",
-      "masturbation",
-      "fingering",
+      "lying",
       "on back",
       "spread legs",
-      "aphrodisiac",
-      "herbs",
+      "masturbation",
       "futon",
-      "red light"
+      "wooden shelf",
+      "medicine jars",
+      "warm lantern light",
+      "three-quarter view",
+      "cowboy shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "herbs on body",
+      "plants on body",
+      "red monochrome",
+      "flat shading"
+    ],
     "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
@@ -50,7 +59,9 @@
     "sampleRating": "R18",
     "nsfwTokens": [
       "nipples",
-      "pussy"
+      "pussy",
+      "blush",
+      "sweat"
     ],
     "nsfwProse": "",
     "outfitId": "nsfw_boudoir",
@@ -59,6 +70,7 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, her hand rests between her thighs on the herb-covered futon."
+    "animaCaption": "Lying on her back on the linen futon beside shelves of medicine jars in warm lantern light, Maomao parts her legs slightly with one hand resting on her chest and the other between her thighs.",
+    "compositionIntent": "single"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_03",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1665,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "cartethyia_r18_b9_03",
     "title": "卡提希娅 · 骑士礼装锁扣卡死在佩剑绑带上的事故",
@@ -15,7 +15,7 @@
     "action": "一手撑武器架前倾回眸，另一手伸到背后解卡住的锁甲搭扣，银甲滑脱，咬唇羞赧",
     "timeOfDay": "afternoon",
     "lighting": "warm_cinematic_lighting",
-    "camera": "wide shot",
+    "camera": "three-quarter rear view, cowboy shot",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -32,24 +32,30 @@
     ],
     "promptProse": "She braces one hand on the weapon rack while the other reaches behind for the armor buckle caught in her scabbard straps. Afternoon window light reaches the silver armor and open back.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "armory",
       "silver armor",
-      "chainmail",
-      "tangled straps",
-      "open clothes",
-      "topless",
+      "white tunic",
+      "open back",
       "bare back",
+      "standing",
       "bent over",
       "looking back",
-      "wide shot",
-      "hand behind back",
+      "hands on weapon rack",
       "weapon rack",
       "biting lip",
       "blush",
       "window light",
-      "afternoon"
+      "afternoon",
+      "three-quarter rear view",
+      "cowboy shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra arms",
+      "asymmetric armor",
+      "glitched armor"
+    ],
     "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
@@ -63,6 +69,7 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Her armor buckle is caught in the scabbard straps behind her."
+    "animaCaption": "Standing in the sunlit armory with both palms braced neatly on the wooden weapon rack, Cartethyia glances back over her shoulder blushing as her loosened back armor clasps hang open.",
+    "compositionIntent": "single"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1697,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_03",
     "title": "艾尔菲利亚 · 礼装被冰晶冻住拉链的更衣事故",
@@ -15,7 +15,7 @@
     "action": "一手撑冰雕梳妆台前倾，另一手伸向背后冻结的拉链，回眸咬唇求助",
     "timeOfDay": "dawn",
     "lighting": "morning window light refracted through the crystal vanity and frost",
-    "camera": "cowboy shot, eye level",
+    "camera": "three-quarter rear view, cowboy shot",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,27 +30,32 @@
       "stuck_zipper",
       "frozen"
     ],
-    "promptProse": "Her gown's rear zipper has frozen shut. She leans forward with one hand braced on the ice-carved vanity and the other reaching behind for the zipper, looking back for help. Morning window light refracts through the crystal surface and frost.",
+    "promptProse": "Seen from a three-quarter rear angle, Elfaria stands before the ice-carved vanity with both hands braced neatly on its edge, glancing back over her shoulder in embarrassment as the rear seam of her frosted blue gown stays half open in morning window light.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "light blue robe",
       "white embroidered panels",
       "long sleeves",
-      "torn white stockings",
-      "wardrobe malfunction",
-      "topless",
-      "bent over",
+      "white stockings",
+      "open back",
+      "bare back",
+      "standing",
       "vanity",
       "looking back",
       "blush",
-      "ice",
-      "frozen zipper",
-      "hand on vanity",
-      "reaching behind",
       "frost",
+      "hands on vanity",
       "window light",
+      "three-quarter rear view",
       "cowboy shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra hands",
+      "extra arms",
+      "floating hand",
+      "disconnected hand"
+    ],
     "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
@@ -64,6 +69,7 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "One hand braces on the crystal vanity while the other reaches behind for the frozen zipper."
+    "animaCaption": "Both hands rest clearly on the frost-rimmed crystal vanity as Elfaria glances back over her shoulder with flushed cheeks, the back lacing of her light blue robe loosely parted.",
+    "compositionIntent": "single"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "violet_evening_library_reading_together",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1386,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "action": "坐在深色长木椅上，身子微微倚靠在你的肩头，银色手指轻按泛黄书页，神色恬静安详",
     "adult": false,
@@ -24,19 +24,30 @@
     "lighting": "晚霞透过高耸彩绘玻璃投射的浓郁暖橙与古铜金斜射光",
     "location": "莱顿大学皇家藏书馆一角",
     "mood": "沉静治愈、心照不宣",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "prosthetic hand on boy",
+      "metal hand on male",
+      "robot hand on man"
+    ],
     "outfitId": "casual_white_summer_dress",
     "promptProse": "In the old library, Violet leans her loose blond hair against the shoulder of the man beside her on the wooden bench. He has short brown hair, round reading glasses and a charcoal cardigan, and steadies the poetry book with his bare hand while her silver fingertips flatten the yellowing page. Sunset through the stained glass reaches both readers and the tabletop.",
     "promptTokens": [
       "1girl",
       "1boy",
+      "violet evergarden",
+      "blonde hair",
+      "white dress",
+      "silver prosthetic arms",
+      "mechanical hands",
+      "brown-haired man",
+      "glasses",
+      "charcoal cardigan",
+      "human hands",
       "poetry book",
       "leaning on shoulder",
       "library",
       "medium shot",
       "reading",
-      "mechanical hands",
-      "hand on page",
       "stained glass",
       "sunset light"
     ],
@@ -64,6 +75,6 @@
       "blue eyes",
       "mechanical hands"
     ],
-    "animaCaption": "Violet in a white dress leans against the short brown-haired reader in glasses and a charcoal cardigan. Her silver fingertips pin the shared poetry book open while his bare hand supports the cover."
+    "animaCaption": "Violet with her own silver mechanical prosthetic hands sits on the left leaning her head on the brown-haired man shoulder, holding the book page while the man natural flesh hands support the cover."
   }
 }

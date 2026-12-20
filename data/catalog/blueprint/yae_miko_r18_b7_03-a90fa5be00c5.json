@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 40,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "yae_miko_r18_b7_03",
     "title": "八重神子 · 神社更衣室朱红礼袍系带被狐尾缠死的事故",
@@ -15,7 +15,7 @@
     "action": "双手撑住梳妆台，侧头回望；身后的狐尾缠住礼袍系带。",
     "timeOfDay": "afternoon",
     "lighting": "warm_cinematic_lighting",
-    "camera": "wide shot, horizontal framing, vanity and tangled cords visible",
+    "camera": "three-quarter rear view, cowboy shot",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -32,27 +32,38 @@
     ],
     "promptProse": "Yae Miko braces both hands on the vanity and looks back for help as her tails knot the robe cords and pull its bodice open.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "white kimono",
       "red hakama",
-      "tangled tails",
-      "bent over",
+      "single fox tail",
+      "fox ears",
+      "standing",
       "vanity",
       "looking back",
       "sunset",
-      "wide shot",
       "hands on vanity",
       "open clothes",
-      "tangled cords",
-      "warm lighting"
+      "bare shoulders",
+      "blush",
+      "warm lighting",
+      "three-quarter rear view",
+      "cowboy shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra tail",
+      "bondage knot",
+      "floating cords",
+      "extra arms"
+    ],
     "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
     "nsfwTokens": [
-      "breast slip"
+      "off shoulder",
+      "cleavage"
     ],
     "nsfwProse": "",
     "outfitId": "sfw_shrine",
@@ -61,6 +72,7 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Both hands brace on the vanity as her tails knot the robe cords and draw its bodice open."
+    "animaCaption": "Standing beside the sunlit shrine vanity with both hands braced neatly on the tabletop, Yae Miko looks back over her shoulder blushing as her red-and-white robe slips gently off one shoulder.",
+    "compositionIntent": "single"
   }
 }

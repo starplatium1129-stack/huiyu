@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ciel_nsfw_altar_table_bent_over_prone",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1341,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "action": "一手撑在长木桌俯身弓腰翘臀，法衣半褪单手探入内裤自抚花瓣，戴着微斜的眼镜回头含泪娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, dutch angle",
+    "camera": "side view, cowboy shot",
     "category": "私密承载",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
@@ -23,27 +23,31 @@
     "lighting": "高耸彩窗透下的幽冷银蓝月光",
     "location": "空旷圣堂中央沉重橡木教坛长桌旁",
     "mood": "神圣禁忌、唯美自抚",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "dutch angle",
+      "futa",
+      "protrusion"
+    ],
     "outfitId": "official_burial_agency_habit",
     "promptProse": "With her habit lowered to her waist, she leans across the oak table, gripping its edge with one hand while the other rests beneath the raised skirt. Silver-blue moonlight enters through the high stained-glass windows.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "white trim",
       "church",
       "table",
       "navy clergy habit",
       "skirt lift",
-      "panties aside",
+      "panties",
       "bent over",
-      "masturbation",
       "glasses",
       "looking back",
       "moonlight",
-      "arched back",
-      "hand on table",
+      "hands on table",
       "heavy blush",
       "teary eyes",
-      "cowboy shot",
-      "dutch angle"
+      "side view",
+      "cowboy shot"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R18",
@@ -65,6 +69,11 @@
     ],
     "timeOfDay": "深夜月明",
     "title": "希耶尔 · 圣堂教坛前法衣半褪的自抚",
-    "animaCaption": "One hand grips the oak table edge beneath the high stained-glass windows."
+    "animaCaption": "Seen from a clean side view under stained-glass moonlight, Ciel braces both palms firmly on the oak table edge, leaning forward in her habit and glancing back over her shoulder with flushed cheeks.",
+    "compositionIntent": "single",
+    "nsfwTokens": [
+      "bare thighs",
+      "bare legs"
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_banquet_formal_dress_smile",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 371,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "haruno_banquet_formal_dress_smile",
     "title": "雪之下阳乃 · 晚宴幕间的独处",
@@ -16,7 +16,7 @@
     "action": "摘下耳夹放在掌心，坐着望向安静走廊。",
     "timeOfDay": "night",
     "lighting": "warm wall lamp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "medium shot",
     "mood": "名媛伪装、戴着面具起舞",
     "sceneTags": [
       "sitting",
@@ -33,6 +33,11 @@
     ],
     "promptProse": "Seated at the velvet chair's edge, Haruno holds the removed clip-on earring in her palm and looks along the quiet corridor, her social smile easing into fatigue. The wall lamp picks out the small silver glint.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "fully clothed",
+      "blue satin tuxedo",
+      "ivory silk blouse",
       "earring",
       "sitting",
       "alcove",
@@ -45,6 +50,12 @@
       "wall lamp"
     ],
     "negativeTokens": [
+      "nude",
+      "topless",
+      "nsfw",
+      "open jacket",
+      "bare breasts",
+      "cleavage",
       "mirror",
       "guests"
     ],
@@ -58,6 +69,7 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The removed clip-on earring rests in her palm as she looks along the quiet corridor."
+    "animaCaption": "Fully clothed in her midnight-blue satin tuxedo jacket over an ivory silk blouse, Haruno sits in the quiet alcove holding her removed earring in her palm beneath the wall lamp.",
+    "compositionIntent": "single"
   }
 }

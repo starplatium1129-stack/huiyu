@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_r18_b7_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 315,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "kama_fate_r18_b7_03",
     "title": "迦摩 · 大奥金饰薄纱缠绕腰肢的受力事故",
@@ -15,7 +15,7 @@
     "action": "撑屏风塌腰回眸金链缠腰勒肉溢乳，薄纱滑脱露胸，红眸羞急咬唇娇嗔",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
+    "camera": "three-quarter view, medium shot",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -35,7 +35,6 @@
       "solo",
       "black sheer veil",
       "gold jewelry",
-      "tangled chain",
       "bare breasts",
       "leaning forward",
       "looking over shoulder",
@@ -48,7 +47,10 @@
       "medium shot"
     ],
     "negativeTokens": [
-      "horns"
+      "horns",
+      "extra arms",
+      "extra hands",
+      "disconnected arm"
     ],
     "recommendedSize": "1536x1152",
     "adult": true,
@@ -63,6 +65,7 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Both hands brace against the screen as the tangled waist chain draws her veil aside."
+    "animaCaption": "Standing alone beside the gilded palace screen, Kama places both palms squarely on the wooden screen and looks back over her shoulder with flushed cheeks under warm lantern light.",
+    "compositionIntent": "single"
   }
 }

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_moonlit_nude_wolf_mating",
-  "revision": 9,
+  "revision": 11,
   "sortOrder": 679,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-20T17:21:32.549057800+00:00",
   "data": {
     "action": "纯裸侧卧月光石阶银发狂舞，狼尾缠裹腰腿，单手托胸另一手深层自抚，含泪娇喘抽泣",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "wide shot, side view",
+    "camera": "three-quarter view, full body",
     "category": "深层欢愉",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -22,22 +22,28 @@
     "lighting": "苍白浩瀚圆月洒在白理石阶与全裸无暇雪肌上的凄美皎洁月华",
     "location": "叙拉古荒原遗迹月光白理石阶上",
     "mood": "极乐沉沦",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "twisted torso",
+      "tail around thighs",
+      "merged legs",
+      "extra tail"
+    ],
     "nsfwProse": "",
     "nsfwTokens": [
-      "hand on own breast",
-      "masturbation",
-      "fingering",
+      "hand on own chest",
       "nipples",
-      "pussy"
+      "blush"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Lappland lies on her side in the marble ruins, her tail curled around her thighs as she cups one breast and touches herself.",
+    "promptProse": "Seated on the cool marble steps of the moonlit ruins with her legs drawn together and her single silver wolf tail resting neatly along the stone beside her, Lappland looks toward the viewer with one hand over her chest and glistening eyes.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "nude",
-      "lying on side",
-      "wolf tail",
-      "tail around thighs",
+      "sitting",
+      "legs together",
+      "single wolf tail",
+      "tail resting beside",
       "windblown hair",
       "ruins",
       "marble steps",
@@ -46,8 +52,8 @@
       "biting lip",
       "moonlight",
       "night",
-      "wide shot",
-      "side view"
+      "three-quarter view",
+      "full body"
     ],
     "recommendedSize": "1536x1152",
     "sampleRating": "R15",
@@ -69,6 +75,7 @@
     ],
     "timeOfDay": "深夜",
     "title": "拉普兰德 · 狂月之夜荒原废墟纯裸侧卧与狼尾缠腿深层真情释放",
-    "animaCaption": "Completely nude on the moonlit marble ruin steps with her fluffy wolf tail coiled tightly around her thighs, Lappland cups one bare breast while fingering herself, biting her lip through hot tears. Pale full-moon light washes over her trembling body and windblown silver hair."
+    "animaCaption": "Seated upright on the moonlit marble ruin steps with both legs neatly together and her single fluffy wolf tail resting beside her on the stone, nude Lappland rests one hand over her heart with a tearful blush.",
+    "compositionIntent": "single"
   }
 }

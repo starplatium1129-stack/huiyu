@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1717,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "maomao_r18_b9_03",
     "title": "猫猫 · 宫女襦裙系带被药柜抽屉夹住的更衣事故",
@@ -15,7 +15,7 @@
     "action": "俯身撑住药柜台面，裙带卡在抽屉内牵起衣裙，回头望向画外来人求助",
     "timeOfDay": "黄昏",
     "lighting": "warm_cinematic_lighting",
-    "camera": "medium shot, three-quarter rear view",
+    "camera": "three-quarter rear view, medium shot",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,23 +30,29 @@
       "stuck_clothes",
       "clothes_pull"
     ],
-    "promptProse": "Seen from a three-quarter rear view, Maomao braces both palms on the counter, her sash caught in the drawer and pulling her skirt and collar aside as she looks back for help.",
+    "promptProse": "Seen from a clean three-quarter rear view at sunset, Maomao stands beside the wooden medicine cabinet with both palms braced firmly on the counter. Her green hanfu sash hangs loosely undone, letting her outer collar slip slightly off one shoulder as she looks back with flustered eyes.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "green hanfu",
-      "stuck clothes",
-      "skirt lift",
-      "breast slip",
-      "bent over",
+      "cream long skirt",
+      "open clothes",
+      "standing",
+      "leaning forward",
       "looking back",
       "medicine cabinet",
       "sunset",
-      "cream long skirt",
-      "sleeve ties",
-      "three-quarter rear view",
       "hands on counter",
-      "sash caught"
+      "blush",
+      "three-quarter rear view",
+      "medium shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra arms",
+      "extra hands",
+      "disconnected limb",
+      "floating hand"
+    ],
     "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
@@ -60,6 +66,7 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Both palms brace on the counter as the sash catches in the drawer."
+    "animaCaption": "Standing at the apothecary counter with both palms planted firmly on the wood, Maomao glances back over her shoulder with flushed cheeks as her loose green hanfu slips down her back in sunset light.",
+    "compositionIntent": "single"
   }
 }

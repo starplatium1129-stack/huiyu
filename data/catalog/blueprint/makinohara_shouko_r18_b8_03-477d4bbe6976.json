@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_r18_b8_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 66,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "makinohara_shouko_r18_b8_03",
     "title": "牧之原翔子 · 教堂试衣间花嫁白纱的滑落事故",
@@ -15,7 +15,7 @@
     "action": "微躬身靠近更衣镜，双手都伸向背后卡住的拉链，侧脸回头求助，婚纱领口因受力绷紧。",
     "timeOfDay": "afternoon",
     "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
+    "camera": "three-quarter rear view, cowboy shot",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,23 +30,30 @@
       "stuck_zipper",
       "clothes_pull"
     ],
-    "promptProse": "Shouko leans beside the bridal vanity, both hands reaching for the caught back zipper. Her neckline pulls taut as she looks back to her off-frame companion for help.",
+    "promptProse": "Seen from a clean three-quarter rear view in the sunlit bridal room, Shouko rests both hands on the vanity table and looks back over her shoulder with a soft blush while the rear seam of her white mermaid wedding dress sits partially open.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "pearl trim",
       "white mermaid wedding dress",
-      "plunging V-neckline",
       "veil",
-      "stuck zipper",
-      "breast slip",
-      "bent over",
+      "open back",
+      "bare back",
+      "standing",
+      "leaning forward",
       "looking back",
       "vanity",
+      "hands on vanity",
       "sunlight",
-      "hands behind back",
       "warm lighting",
-      "medium shot"
+      "three-quarter rear view",
+      "cowboy shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra arms",
+      "extra hands",
+      "twisted torso"
+    ],
     "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
@@ -60,6 +67,7 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Both hands reach for the caught back zipper as she looks back for help."
+    "animaCaption": "Standing before the sunlit bridal vanity with both palms braced neatly on the table, Shouko glances back over her shoulder with flushed cheeks as the back of her white wedding dress hangs partially unfastened.",
+    "compositionIntent": "single"
   }
 }

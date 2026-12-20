@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_r18_mating_press_thermal_heat_squirt",
-  "revision": 4,
+  "revision": 7,
   "sortOrder": 1810,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-20T17:25:47.195552800+00:00",
   "data": {
     "id": "alice_r18_mating_press_thermal_heat_squirt",
     "title": "爱丽丝 · 恒温过载折叠按压的滚烫潮吹",
@@ -17,7 +17,7 @@
     "action": "双腿被折叠压向胸口深顶承受撞击，浑身滚烫通红，在绝顶潮吹中失神呜咽尖叫",
     "timeOfDay": "深夜",
     "lighting": "床头梦幻粉紫色童话小夜灯与两人汗津津肌肤上的湿滑反光",
-    "camera": "from above, three quarter view, cowboy shot",
+    "camera": "close-up, upper body, from above",
     "mood": "极度融化",
     "recommendedSize": "1152x1536",
     "coverageTags": [
@@ -44,35 +44,36 @@
     ],
     "promptTokens": [
       "1girl",
-      "1boy",
-      "hetero",
+      "solo",
       "lying",
       "on back",
-      "folded",
-      "spread legs",
-      "bedroom",
+      "pillow",
       "bed",
+      "nude",
       "sweat",
       "tears",
+      "heavy blush",
+      "parted lips",
       "pink lighting",
       "from above",
-      "cowboy shot"
+      "upper body",
+      "close-up"
     ],
-    "promptProse": "Seen from an elevated three-quarter angle on a soft bedroom mattress washed in pastel pink nightlight, Alice lies on her back beneath her partner with her legs pressed back toward her chest. Her skin glows warm with perspiration and her hair spreads across the rumpled pillows as she gasps with tear-bright eyes.",
-    "negativeTokens": [],
+    "promptProse": "Seen closely from above across the pink-lit bed pillows, Alice lies on her back with flushed cheeks, glistening sweat, and misty tear-bright eyes gazing upward.",
+    "negativeTokens": [
+      "1boy",
+      "lower body",
+      "legs",
+      "bloated thighs",
+      "tangled legs"
+    ],
     "nsfwTokens": [
-      "nude",
-      "sex",
-      "mating press",
-      "vaginal",
-      "penis",
-      "female ejaculation",
+      "bare breasts",
       "nipples",
-      "heavy blush",
-      "parted lips"
+      "collarbone"
     ],
-    "nsfwProse": "Completely unclothed in a deep mating press, her legs stay folded high while her partner thrusts into her, bright splashes of fluid misting across their joined hips and the damp bedsheets.",
-    "animaCaption": "Lying completely nude on the bedroom sheets under soft pink lamplight, she has both legs folded back toward her chest in a mating press with her partner, her flushed skin damp with sweat and her eyes misty with tears as fluid sprays from their joined hips.",
-    "compositionIntent": "group"
+    "nsfwProse": "Framed cleanly from the chest up on soft pink-lit bedding, bare shoulders and collarbone glow under warm lamplight.",
+    "animaCaption": "Framed closely from above on the soft pink-lit bed pillows, nude Alice lies on her back flushed and damp with sweat, looking up with misty eyes and parted lips.",
+    "compositionIntent": "single"
   }
 }

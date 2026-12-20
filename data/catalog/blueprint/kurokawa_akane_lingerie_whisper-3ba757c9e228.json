@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3275,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-20T09:56:49.046962+00:00",
   "data": {
     "id": "kurokawa_akane_lingerie_whisper",
     "characterId": "kurokawa_akane",
@@ -14,7 +14,7 @@
     "location": "整洁温馨的现代公寓卧室，床头散落着彩色荧光标记的厚厚剧本",
     "timeOfDay": "夜深研读台词时分",
     "lighting": "床头台灯投射出暖橙色漫射光，在发丝与丝绸睡裙上滑过温润的光泽",
-    "camera": "low angle, close-up",
+    "camera": "side view, full body",
     "mood": "全神贯注的演员魅力与私下纯粹依恋的融合，深情而动人",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "整洁温馨的现代公寓卧室，床头散落着彩色荧光标记的厚厚剧本。趴在绵软的大床上，双腿在身后轻快翘起交叠，下巴抵在枕芯上，翻动剧本的指尖微顿，含情脉脉地仰眸微笑，眼神深邃得能让人陷落。 她微微抬眸轻语——“为了揣摩这个角色……我试着换上了最接近她心境的私服。现在的我，能够走入你的内心了吗？”",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -33,15 +33,19 @@
       "night",
       "warm_lighting",
       "lying_on_stomach",
+      "feet_up",
+      "crossed_ankles",
       "hugging_pillow",
       "smile",
-      "close_up",
-      "low_angle"
+      "looking_at_viewer",
+      "side_view",
+      "full_body"
     ],
     "promptTokens": [
       "lying",
       "on stomach",
-      "legs up",
+      "feet up",
+      "crossed ankles",
       "chin on pillow",
       "open book",
       "paper",
@@ -51,15 +55,15 @@
       "pillow",
       "lamp",
       "warm lighting",
-      "low angle",
-      "close-up"
+      "side view",
+      "full body"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Lying on her stomach across her soft apartment bed late at night with highlighted acting scripts spread near the pillows, Akane wears a shimmering lavender silk camisole slip with a deep open back. Resting her chin on a pillow with her bare legs playfully crossed up behind her, she pauses with her fingertips on a script page and gazes straight ahead with a tender, captivating smile under warm bedside lamplight.",
-    "animaCaption": "Lying on her stomach on the bed in a pearlescent lavender silk slip with her bare legs crossed playfully behind her, Akane rests her chin on a pillow beside highlighted scripts and smiles warmly at the viewer. Amber bedside lamplight glides across the open back of her silk slip.",
+    "promptProse": "Seen from the side across her soft apartment bed late at night with highlighted acting scripts spread near the pillows, Akane lies on her stomach in a shimmering lavender silk camisole slip with a deep open back. Resting her chin on a pillow with her bare legs bent upward and ankles crossed behind her, she pauses with her fingertips on a script page and gazes toward the viewer with a tender, captivating smile under warm bedside lamplight.",
+    "animaCaption": "Lying on her stomach on the bed seen from the side, she rests her chin on a pillow beside highlighted scripts with her bare legs bent up and crossed behind her, smiling warmly at the viewer under amber bedside lamplight.",
     "nsfwTokens": [
       "purple nightgown",
       "silk",

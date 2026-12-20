@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_momo_velia_deviluke_garters_boudoir_mirror",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19054,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "pc_momo_velia_deviluke_garters_boudoir_mirror",
     "characterId": "momo_velia_deviluke",
@@ -15,7 +15,7 @@
     "action": "赤足坐于床沿轻扣黑蕾丝吊袜带银扣，抬眼含笑凝视",
     "timeOfDay": "深夜",
     "lighting": "香薰蜡烛暖橘微光与床幔柔影勾勒身段",
-    "camera": "四分之三中景，突出黑蕾丝吊袜带细节与狡黠目光",
+    "camera": "three-quarter view, medium shot",
     "mood": "娇媚、笃定、充满小恶魔式主动",
     "category": "私密内衣",
     "compositionIntent": "single",
@@ -33,25 +33,34 @@
       "night"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "dim bedroom",
       "sitting on bed edge",
       "fastening garter clasp",
+      "single demon tail",
+      "one tail",
       "barefoot",
       "teasing smile",
       "candlelight",
       "warm shadows",
       "looking at viewer",
-      "medium shot",
-      "indoors"
+      "three-quarter view",
+      "medium shot"
     ],
     "promptProse": "Seated barefoot on the edge of the candlelit bed, Momo deftly fastens the small silver clasp of her black floral-lace garter straps while her slender devil tail curls playfully behind her. She looks up beneath her lashes with a poised, mischievous smile bathed in warm amber glow.",
-    "animaCaption": "Sitting barefoot on the candlelit bed, she fastens her black lace garter clasp and looks up with a teasing smile.",
-    "negativeTokens": [],
+    "animaCaption": "Sitting barefoot on the candlelit bed edge, Momo adjusts her black lace garter clasp with her single slender black demon tail resting neatly behind her.",
+    "negativeTokens": [
+      "extra tail",
+      "two tails",
+      "multiple tails",
+      "mirror",
+      "reflection"
+    ],
     "nsfwTokens": [
       "black lace garter straps",
       "bare skin",
-      "sensual pose",
-      "seductive"
+      "sensual pose"
     ],
     "nsfwProse": "Black floral-lace garter bands, satin bows, and silver clasps contrast vividly against her warm candlelit thighs.",
     "coverageTags": [

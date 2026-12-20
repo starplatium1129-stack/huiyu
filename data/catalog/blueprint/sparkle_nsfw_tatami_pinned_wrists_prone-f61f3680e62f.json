@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_nsfw_tatami_pinned_wrists_prone",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1054,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "sparkle_nsfw_tatami_pinned_wrists_prone",
     "title": "花火 · 榻榻米和风短裙半褪的更衣自抚",
@@ -15,7 +15,7 @@
     "action": "一手和前臂支撑在榻榻米上，另一手留在撩起的裙边，侧头回望。",
     "timeOfDay": "深夜月光",
     "lighting": "障子门外洒进来的银白月光照亮雪白翘臀",
-    "camera": "wide shot, dutch angle, horizontal framing, tatami and supporting arm visible",
+    "camera": "three-quarter rear view, cowboy shot",
     "mood": "嘴硬破防、唯美自抚",
     "sceneTags": [
       "tatami",
@@ -31,19 +31,25 @@
       "looking_back",
       "horizontal_shot"
     ],
-    "promptProse": "Kneeling over the tatami, Sparkle supports herself on one hand and forearm, using the other hand to draw her panties aside and touch herself; she looks back beneath cool moonlight through the shoji.",
+    "promptProse": "Kneeling across the cool tatami mats beneath shoji moonlight, Sparkle braces her weight on both palms ahead of her and glances back over her shoulder with a flushed teasing gaze, her kimono skirt hiked up behind her.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "red and black kimono dress",
-      "bent over",
+      "kneeling",
+      "leaning forward",
       "looking back",
       "tatami",
       "moonlight",
-      "wide shot",
-      "kneeling",
-      "pov",
+      "three-quarter rear view",
+      "cowboy shot"
+    ],
+    "negativeTokens": [
+      "extra hands",
+      "floating hand",
+      "disconnected arm",
       "dutch angle"
     ],
-    "negativeTokens": [],
     "recommendedSize": "1536x1152",
     "adult": true,
     "sampleRating": "R18",
@@ -58,10 +64,12 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwProse": "",
     "nsfwTokens": [
-      "masturbation",
+      "skirt lift",
       "panties aside",
-      "hand between legs"
+      "hand on hip",
+      "heavy blush"
     ],
-    "animaCaption": "One hand and forearm support her on the tatami as she looks back through shoji moonlight."
+    "animaCaption": "Kneeling on the moonlit tatami with both palms supporting her slightly forward, Sparkle looks back over her shoulder with a teasing blush as the hem of her red-and-black kimono rides high.",
+    "compositionIntent": "single"
   }
 }

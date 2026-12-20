@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_r18_hotel_suite_bunny_suit_rear_thrust",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1823,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "anis_r18_hotel_suite_bunny_suit_rear_thrust",
     "title": "阿尼斯 · 皇家宴会套房兔女郎翘臀后入撞击",
@@ -17,7 +17,7 @@
     "action": "双手撑在沙发靠垫撅起蜜桃臀，兔女郎底裆拨开承受后入狂猛撞击，回首迷乱吐舌",
     "timeOfDay": "夜晚",
     "lighting": "华丽水晶吊灯的香槟金暖光与缎面兔女郎服的高光反射",
-    "camera": "from behind, cowboy shot",
+    "camera": "three-quarter rear view, cowboy shot",
     "mood": "奢靡狂热",
     "recommendedSize": "1152x1536",
     "coverageTags": [
@@ -49,19 +49,23 @@
       "1boy",
       "hetero",
       "bent over",
+      "hands on sofa",
       "sofa",
       "looking back",
-      "grabbing another's hips",
       "bunny ears",
       "hotel room",
       "chandelier",
       "warm lighting",
       "heavy blush",
-      "from behind",
+      "three-quarter rear view",
       "cowboy shot"
     ],
     "promptProse": "In a lavish hotel suite glowing beneath a crystal chandelier, Anis bends over a crimson velvet sofa with both hands sinking into the cushions. Her gold bunny ears tilt as she glances back over her shoulder with heavy blush, parted lips, and tongue out while her partner holds her hips firmly from behind.",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra hands",
+      "floating hands",
+      "detached limb"
+    ],
     "nsfwTokens": [
       "playboy bunny",
       "gold leotard",
@@ -70,12 +74,10 @@
       "sex from behind",
       "doggystyle",
       "vaginal",
-      "cum in pussy",
-      "ahegao",
-      "tongue out"
+      "parted lips"
     ],
     "nsfwProse": "Her glossy amber-gold satin bunny leotard is wrenched aside at the bottom and her black fishnet stockings are tugged down toward her knees, exposing her bare buttocks during standing rear entry with cum trickling from her thighs.",
-    "animaCaption": "Leaning forward into the crimson velvet sofa cushions with her gold bunny leotard pulled aside at the crotch and black fishnets pushed down past her bare hips, she looks back over her shoulder with flushed cheeks and tongue out as her partner grips her waist from behind beneath the chandelier.",
+    "animaCaption": "Seen from a three-quarter rear view beneath the chandelier, Anis bends over the velvet sofa with both palms planted on the cushions, glancing back over her shoulder as her male partner stands behind her hips.",
     "sampleRating": "R15",
     "compositionIntent": "group"
   }

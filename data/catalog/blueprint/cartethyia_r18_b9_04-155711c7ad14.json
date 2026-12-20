@@ -4,7 +4,7 @@
   "revision": 14,
   "sortOrder": 1666,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "cartethyia_r18_b9_04",
     "title": "卡提希娅 · 圣殿寝宫大床上的誓约臣服独奏",
@@ -15,7 +15,7 @@
     "action": "仰卧圣殿白床全裸自抚抽送，金色长发散落，双腿大开弓身含泪绝顶",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "cowboy shot",
+    "camera": "side view, cowboy shot",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,23 +30,30 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She lies on white silk with her sword against the bedpost and one hand between her legs. Moonlight passes through the sanctuary glass.",
+    "promptProse": "Lying on her back on white silk sheets beneath sanctuary moonlight, Cartethyia rests one hand gently over her collarbone while her sword leans far away against the distant stone wall.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "bedroom",
       "nude",
       "lying",
       "on back",
-      "spread legs",
-      "masturbation",
-      "sword",
+      "knees bent",
       "stained glass",
       "moonlight",
       "on bed",
       "white silk",
       "pillow",
+      "sword leaning against wall",
+      "background sword",
+      "side view",
       "cowboy shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "sword between legs",
+      "sword on bed",
+      "floating sword"
+    ],
     "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
@@ -54,7 +61,8 @@
     "sampleRating": "R15",
     "nsfwTokens": [
       "nipples",
-      "pussy"
+      "blush",
+      "hand on chest"
     ],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
@@ -74,6 +82,7 @@
       "pointy_ears",
       "halo"
     ],
-    "animaCaption": "Lying on her back with her legs parted, her sword rests against the bedpost beneath the sanctuary glass."
+    "animaCaption": "Lying on her back on white silk sheets beneath the stained-glass sanctuary window, Cartethyia rests peacefully with her sword leaning far away against the stone wall in the background.",
+    "compositionIntent": "single"
   }
 }

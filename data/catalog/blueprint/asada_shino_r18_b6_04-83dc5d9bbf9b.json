@@ -4,7 +4,7 @@
   "revision": 11,
   "sortOrder": 1386,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "asada_shino_r18_b6_04",
     "title": "朝田诗乃 · 抱紧模型枪床褥深处的安全感宣泄",
@@ -15,7 +15,7 @@
     "action": "仰卧小床抱模型手枪全裸自抚抽送，长腿分开展露湿润，眼泛泪光绝顶高潮",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "intimate vertical medium shot",
+    "camera": "three-quarter view, cowboy shot",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,23 +30,29 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She holds a model handgun to her chest on the narrow bed, with her other hand between her legs. City moonlight enters through the curtains.",
+    "promptProse": "Lying on her back across the narrow moonlit bed, Sinon keeps a model handgun resting aside on the wooden nightstand while holding one hand softly over her heart under cool light through the curtains.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "bedroom",
       "nude",
       "lying",
       "on back",
-      "spread legs",
-      "arched back",
-      "model gun",
-      "masturbation",
+      "bed",
+      "handgun on nightstand",
+      "nightstand",
       "tears",
       "moonlight",
       "hand on chest",
-      "hand between legs",
-      "curtains"
+      "curtains",
+      "three-quarter view",
+      "cowboy shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "gun on body",
+      "gun between legs",
+      "gun near crotch"
+    ],
     "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
@@ -54,7 +60,8 @@
     "sampleRating": "R15",
     "nsfwTokens": [
       "nipples",
-      "pussy"
+      "blush",
+      "parted lips"
     ],
     "nsfwProse": "",
     "outfitId": "nsfw_boudoir",
@@ -63,6 +70,7 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, she holds the model handgun against her chest with one hand."
+    "animaCaption": "Lying on her back on the moonlit bed with a model handgun resting safely aside on the nightstand, Sinon keeps one hand over her chest with misty eyes.",
+    "compositionIntent": "single"
   }
 }

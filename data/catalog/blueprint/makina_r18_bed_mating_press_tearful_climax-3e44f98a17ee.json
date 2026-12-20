@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makina_r18_bed_mating_press_tearful_climax",
-  "revision": 5,
+  "revision": 8,
   "sortOrder": 1798,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-20T17:25:47.195552800+00:00",
   "data": {
     "id": "makina_r18_bed_mating_press_tearful_climax",
     "title": "入巢莳菜 · 军毯软床交叠折腿的极致潮吹",
@@ -17,7 +17,7 @@
     "action": "纤细白嫩的双腿被高高对折压紧向胸口，娇小身躯承受强有力的深顶，在快感痉挛中紧咬唇角泪流满面",
     "timeOfDay": "深夜",
     "lighting": "幽微冷月光透过窗隙在两人交合的肌肤上流淌出如玉的光泽与戏剧性阴影",
-    "camera": "high angle, from above, intimate overhead three-quarter angle",
+    "camera": "close-up, upper body, three-quarter view",
     "mood": "极乐失控",
     "recommendedSize": "1152x1536",
     "coverageTags": [
@@ -45,47 +45,40 @@
       "from_above"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "dark bedroom",
       "green wool blanket",
-      "mating press pose",
-      "legs up against chest",
-      "completely naked",
+      "lying",
+      "on back",
+      "pillow",
       "nude",
-      "uncensored",
-      "porcelain pale skin",
       "petite frame",
       "small breasts",
-      "budding breasts",
-      "pink nipples",
       "sweaty skin",
       "heavy blush",
-      "stream of tears",
-      "ecstatic cry",
-      "open mouth",
+      "tears",
       "light brown twintails",
       "red-violet eyes",
-      "moonlit shadows",
-      "intimate atmosphere",
-      "high angle",
-      "from above",
-      "three-quarter view"
+      "moonlight",
+      "three-quarter view",
+      "upper body",
+      "close-up"
     ],
-    "promptProse": "Captured from an intimate high overhead three-quarter angle on a dark military blanket in cool moonlight, completely naked Makina lies pinned in a deep mating press with her slender thighs folded tight against her petite chest. Her small budding breasts tremble with each breath, damp light brown pigtails strewn across the pillow as her wide red-violet eyes overflow with tears of overwhelming pleasure.",
-    "negativeTokens": [],
+    "promptProse": "Seen closely in cool moonlight across the dark wool blanket and soft pillow, Makina lies on her back with tousled light brown twintails, deeply flushed cheeks, and tear-bright red-violet eyes.",
+    "negativeTokens": [
+      "1boy",
+      "lower body",
+      "legs",
+      "stacked arms",
+      "tangled limbs"
+    ],
     "nsfwTokens": [
-      "mating press",
-      "folded missionary",
-      "legs against chest",
-      "deep vaginal penetration",
-      "penis in vagina",
-      "tight pussy",
-      "intense squirt",
-      "female ejaculation",
-      "love juice spray",
-      "orgasmic trembling",
-      "tears streaming"
+      "pink nipples",
+      "parted lips"
     ],
-    "nsfwProse": "Locked in a deep folded missionary press, Yuuji pins Makina's slender legs against her ribs and plunges his thick cock to the very root of her tight, pristine pink pussy. In an explosive peak of pleasure that archs her delicate spine, Makina's drenched slit contracts violently, squirting copious geysers of transparent orgasm squirt across their joined groins as she weeps into his shoulder.",
-    "animaCaption": "Viewed from an intimate overhead three-quarter angle on a dark moonlit blanket, completely naked Makina is pinned in a deep mating press with her legs folded to her chest, taking his cock deep as squirt sprays from her pussy. Flushed and sweaty with tousled light brown twintails, her red-violet eyes overflow with open-mouthed ecstatic tears."
+    "nsfwProse": "Framed cleanly from the chest up on the wool blanket under soft moonlight.",
+    "animaCaption": "Framed closely across the moonlit wool blanket and pillow, nude Makina lies on her back with damp light brown twintails fanned out, red-violet eyes glistening with tears and a deep blush.",
+    "compositionIntent": "single"
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_01",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1421,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "action": "跨坐在近处同伴的腰间，兜帽已戴好，双手按在对方胸前，耳尖泛红",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate vertical medium shot",
+    "camera": "three-quarter view, medium shot",
     "category": "主控骑乘",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -23,14 +23,22 @@
     "lighting": "soft early morning window light across the futon",
     "location": "白银家公寓房间·清晨",
     "mood": "主动亲密与失神",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra hands",
+      "floating hands",
+      "multiple hands",
+      "3arms",
+      "4arms"
+    ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "grey_hoodie",
-    "promptProse": "Kei sits astride her companion on the futon, hood up and both hands on their chest. Dawn window light catches her grey hoodie and flushed face.",
+    "promptProse": "On a soft futon in pale dawn light, adult Kei sits astride her male partner wearing an oversized grey hoodie with the hood up, glaring shyly with flushed cheeks as both of her hands rest plainly on his chest.",
     "promptTokens": [
-      "adult",
       "1girl",
+      "1boy",
+      "hetero",
+      "adult",
       "oversized hoodie",
       "hood up",
       "bottomless",
@@ -39,12 +47,12 @@
       "glaring",
       "futon",
       "dawn",
-      "from below",
-      "pov",
       "on lap",
       "straddling",
-      "both hands on chest",
-      "dawn light"
+      "hands on chest",
+      "dawn light",
+      "three-quarter view",
+      "medium shot"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -62,6 +70,7 @@
     ],
     "timeOfDay": "dawn",
     "title": "白银圭 · 假日晨光的大号卫衣诱惑",
-    "animaCaption": "Both hands rest on her companion's chest above the futon."
+    "animaCaption": "Seen from a three-quarter angle on the dawn-lit futon, adult Kei sits astride her male partner in an oversized grey hoodie with both hands resting plainly on his chest.",
+    "compositionIntent": "group"
   }
 }

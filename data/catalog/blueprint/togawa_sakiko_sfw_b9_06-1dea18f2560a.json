@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1753,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_06",
     "title": "丰川祥子 · 和解后的合奏",
@@ -36,18 +36,25 @@
     "promptProse": "Sakiko plays keyboard in front; the vocalist, guitarist and bassist face inward while the drummer sits behind them in afternoon light.",
     "promptTokens": [
       "5girls",
+      "distinct characters",
       "keyboard",
+      "playing keyboard",
+      "foreground focus",
       "microphone",
       "guitar",
       "bass guitar",
       "drums",
-      "rehearsal",
+      "rehearsal room",
       "wide shot",
-      "playing keyboard",
       "closed eyes",
-      "afternoon light"
+      "afternoon light",
+      "depth of field"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "clone",
+      "duplicate blue hair",
+      "identical faces"
+    ],
     "recommendedSize": "1536x1152",
     "adult": false,
     "sampleRating": "SFW",
@@ -57,6 +64,6 @@
       "daily"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Sakiko plays in front; vocalist, guitarist and bassist face inward, drummer seated behind them."
+    "animaCaption": "In the foreground right, blue-haired Sakiko plays keyboard with closed eyes while four distinct bandmates in the softly blurred background perform on vocals, guitar, bass, and drums."
   }
 }

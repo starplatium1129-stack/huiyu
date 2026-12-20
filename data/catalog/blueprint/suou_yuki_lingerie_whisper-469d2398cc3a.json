@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3353,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-20T09:56:49.046962+00:00",
   "data": {
     "id": "suou_yuki_lingerie_whisper",
     "characterId": "suou_yuki",
@@ -14,7 +14,7 @@
     "location": "周防家名门和风书房角落，屏风后藏着满满一箱偷偷买来的二次元周边",
     "timeOfDay": "深宵躲开政近的阿宅鉴赏时刻",
     "lighting": "手机屏幕的冷光照亮了小说插画与少女通透的粉润唇瓣，室内柔和月光铺洒在背后",
-    "camera": "close-up, eye level",
+    "camera": "three-quarter view, full body",
     "mood": "名门大小姐外表下的小恶魔宅妹反差，智商碾压与极致妹系挑逗",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "周防家名门和风书房角落，屏风后藏着满满一箱偷偷买来的二次元周边。趴在铺着凉席的地板上，手里拿着最新一期的百合轻小说，嘴角挂着看透一切的恶魔浅笑，短发下的一对红瞳透着绝对控场的狡黠聪颖。 她微微抬眸轻语——“哎呀……哥哥不在的时候，你居然敢一个人溜进有希的秘密基地？那么……做好被我捉弄到底的觉悟了吗？”",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -34,9 +34,10 @@
       "moonlight",
       "cool_lighting",
       "lying_on_stomach",
+      "feet_up",
       "smile",
-      "close_up",
-      "eye_level"
+      "three_quarter_view",
+      "full_body"
     ],
     "promptTokens": [
       "lying",
@@ -51,11 +52,12 @@
       "books",
       "moonlight",
       "night",
-      "close-up"
+      "three-quarter view",
+      "full body"
     ],
     "negativeTokens": [],
-    "promptProse": "Sprawled on her stomach across the tatami corner of her study behind a screen hiding her secret collection of books and hobby goods, Yuki holds an open light novel and glances up with a sharp, teasing smile in the cool moonlight.",
-    "animaCaption": "Lying on her stomach across the cool tatami mat behind a folding screen with her bare feet kicked up and a light novel in hand, she flashes a mischievous knowing smirk wearing a smoky-charcoal sheer lace slip dress accented with black velvet bows.",
+    "promptProse": "Seen from a three-quarter full-body angle in the tatami corner of her study behind a folding screen hiding her secret collection of books and hobby goods, Yuki lies on her stomach with her bare feet kicked up behind her. Holding an open light novel, she glances toward the viewer with a sharp, teasing smile in the cool moonlight.",
+    "animaCaption": "Lying on her stomach on the tatami mat behind a folding screen with her bare feet kicked up behind her and a light novel in hand, she turns toward the viewer with a mischievous smirk in cool moonlight.",
     "nsfwTokens": [
       "black slip",
       "black lace",

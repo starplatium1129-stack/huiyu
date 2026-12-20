@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arcueid_nsfw_windowsill_bent_over_prone",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1330,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "action": "一手撑在玻璃窗上俯身弓腰翘臀，裙摆被撩起，单手探入内裤自抚花瓣，回头含泪咬唇喘息",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "dutch angle, cowboy shot",
+    "camera": "side view, cowboy shot",
     "category": "私密承载",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -23,10 +23,16 @@
     "lighting": "落地大窗倾泻入室的皎洁满月银辉与雪白大理石反光",
     "location": "落地玻璃大窗前的加宽大理石窗台边",
     "mood": "狂乱自抚、唯美心动",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "dutch angle",
+      "futa",
+      "protrusion"
+    ],
     "outfitId": "official_white_sweater_purple_skirt",
     "promptProse": "Before a panoramic high-rise window overlooking the night city, Arcueid leans over the cold marble sill with one hand braced on the glass, her breath misting the pane. Bright moonlight streams across her arched back and flushed profile.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "window",
       "marble sill",
       "bent over",
@@ -38,7 +44,7 @@
       "full moon",
       "moonlight",
       "city lights",
-      "dutch angle",
+      "side view",
       "cowboy shot"
     ],
     "recommendedSize": "1536x1152",
@@ -60,17 +66,16 @@
     ],
     "timeOfDay": "深夜月色",
     "title": "爱尔奎特 · 落地月光窗前的毛衣半褪自抚",
-    "animaCaption": "Bending forward over the marble windowsill with one palm pressed against the fogged glass, she has her white sweater pushed up above her chest and purple skirt gathered at her waist while her free hand slips under her panties as she glances back tearfully.",
+    "animaCaption": "Seen from a clean side view before the moonlit high-rise window, Arcueid leans over the marble sill with both hands resting on the cold glass, her white sweater lifted and purple skirt hiked slightly as she glances back blushing.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "white sweater",
       "clothes lift",
       "purple skirt",
       "skirt lift",
-      "panties aside",
+      "panties",
       "topless",
-      "hand between legs",
-      "masturbation"
+      "bare breasts"
     ],
     "nsfwProse": "Her white wool turtleneck is bunched high above her bare breasts and her long purple skirt is lifted to her waist, revealing her panties pulled aside as her free hand touches herself."
   }

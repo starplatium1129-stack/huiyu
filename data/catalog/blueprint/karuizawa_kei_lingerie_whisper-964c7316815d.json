@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "karuizawa_kei_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3465,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:16:53.827539800+00:00",
+  "updatedAt": "2026-12-20T09:56:49.046962+00:00",
   "data": {
     "id": "karuizawa_kei_lingerie_whisper",
     "characterId": "karuizawa_kei",
@@ -14,7 +14,7 @@
     "location": "高度育成高中轻井泽个人公寓床沿地毯前",
     "timeOfDay": "晚间",
     "lighting": "梳妆台暖黄射灯照亮刚洗完吹干的金色长卷发，在香槟米色丝缎蕾丝细带吊带短裙上泛起温柔的光泽",
-    "camera": "intimate high-angle three-quarter bedside close-up looking down as she paints toenails and peeks up, depth of field",
+    "camera": "high angle, three-quarter view, full body, depth of field",
     "mood": "纯真娇羞、完全信赖、初恋少女的深情交付",
     "adult": true,
     "sampleRating": "R15",
@@ -30,6 +30,7 @@
       "bedroom_rug",
       "nail_polish_bottle",
       "champagne_silk_slip",
+      "sitting",
       "painting_toenails",
       "golden_curls",
       "sweet_blush",
@@ -39,9 +40,11 @@
       "high_angle",
       "three_quarter_view",
       "looking_up",
+      "full_body",
       "depth_of_field"
     ],
     "promptTokens": [
+      "sitting",
       "champagne silk slip dress",
       "painting toenails",
       "blonde wavy hair",
@@ -55,12 +58,12 @@
       "high angle",
       "three-quarter view",
       "looking up",
-      "medium close-up",
+      "full body",
       "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a sweet high-angle three-quarter perspective beside her dorm bed late at night, Kei Karuizawa sits along the mattress edge in a champagne-beige eyelash-lace silk slip carefully applying pink polish to her toenails, peeking upward with blow-dried honey-blonde curls and tender, devoted trust.",
-    "animaCaption": "Captured from a sweet high-angle three-quarter bedside perspective under golden vanity sconce light, Kei sits on the mattress edge in her champagne lace silk slip painting her toenails and peeking up with flushed cheeks.",
+    "promptProse": "Captured from a high-angle three-quarter full-body perspective beside her dorm bed late at night, Kei Karuizawa sits along the mattress edge in a champagne-beige eyelash-lace silk slip, carefully applying pink polish to her toenails while peeking upward with blow-dried honey-blonde curls and tender, devoted trust.",
+    "animaCaption": "Seated on the mattress edge under golden vanity sconce light, Kei bends forward carefully painting her toenails and peeks up at the viewer with flushed cheeks.",
     "nsfwTokens": [],
     "nsfwProse": ""
   }

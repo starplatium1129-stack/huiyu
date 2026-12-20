@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "mako_r18_tatami_solo_fingering_blush",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1144,
   "createdAt": null,
-  "updatedAt": "2026-11-02T05:05:48.579496300+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "action": "倚着低矮木扶手，一手撑木边，另一手留在掀起的袍摆内",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, seated intimacy, focus on blushing face, cat mouth, and lifted skirt",
+    "camera": "three-quarter view, medium shot",
     "category": "私密探索",
     "characterId": "hitachi_mako",
     "coverageTags": [
@@ -21,7 +21,13 @@
     "lighting": "窗帘缝隙透射的幽蓝月色与床头暗调台灯暖色交融",
     "location": "私密卧房被褥边缘坐姿",
     "mood": "极乐沉沦",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra hands",
+      "extra arms",
+      "floating hand",
+      "2girls",
+      "1boy"
+    ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "private_robe",
@@ -33,8 +39,7 @@
       "open long robe",
       "wide sleeves",
       "bare breasts",
-      "raised thigh",
-      "fingering",
+      "sitting",
       "armrest",
       "tatami",
       "moonlight",
@@ -42,6 +47,7 @@
       "heavy blush",
       "teary eyes",
       "lamplight",
+      "three-quarter view",
       "medium shot"
     ],
     "recommendedSize": "1536x1152",
@@ -57,6 +63,7 @@
     ],
     "timeOfDay": "深夜",
     "title": "常陆茉子 · 闺房暗夜的私密情愫自抚",
-    "animaCaption": "One hand braces on the low wooden armrest while her other hand rests beneath the lifted robe."
+    "animaCaption": "Seated alone on the tatami leaning against the low wooden armrest with one hand braced on the wood and her other hand beneath the parted hem of her robe, Mako looks toward the viewer with teary blushes.",
+    "compositionIntent": "single"
   }
 }

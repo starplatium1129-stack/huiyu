@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "haruno_nsfw_apartment_sofa_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 376,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "haruno_nsfw_apartment_sofa_straddle",
     "title": "雪之下阳乃 · 深夜单身公寓的黑丝魅影",
@@ -15,7 +15,7 @@
     "action": "跨坐近处同伴腰间，双手扶住对方肩膀，睡裙聚在腰侧",
     "timeOfDay": "深夜",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "three-quarter view, cowboy shot",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "apartment",
@@ -33,18 +33,23 @@
       "hetero",
       "straddling",
       "on lap",
-      "hands on another's shoulders",
+      "hands on shoulders",
       "leaning forward",
       "blush",
       "sofa",
       "apartment",
       "city lights",
       "warm lamp",
-      "from below",
-      "pov",
+      "three-quarter view",
       "cowboy shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra arms",
+      "extra hands",
+      "floating hands",
+      "disconnected arms",
+      "backless"
+    ],
     "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
@@ -65,7 +70,7 @@
       "garter straps",
       "sex"
     ],
-    "animaCaption": "Straddling the viewer on her apartment sofa with her sheer black chemise gathered at her hips and black garter stockings gripping their waist, she digs her fingers into their shoulders and leans close with a feverish blush. Soft lamplight mingles with midnight city lights outside.",
+    "animaCaption": "Seen from a three-quarter view on her moonlit apartment sofa, Haruno straddles her male partner with both hands placed clearly on his shoulders, her black chemise slipped down to her waist.",
     "compositionIntent": "group"
   }
 }

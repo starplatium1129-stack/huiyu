@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_tea_pavilion",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19094,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "arcane_arknights_tea_pavilion",
     "characterId": "arcane_arknights",
@@ -14,7 +14,7 @@
     "location": "宏山休养院临窗茶室",
     "timeOfDay": "清晨",
     "lighting": "柔和温暖的晨曦斜照窗格与茶烟",
-    "camera": "medium shot",
+    "camera": "cowboy shot",
     "mood": "清雅静谧",
     "description": "难得没有外勤通报的早晨，李织烟换下硬挺的黑色战术装，穿一身烟青立领亚麻茶服坐在临窗木案旁。窗外竹影随风轻晃，她指节修长地托起温热的青瓷茶盏，眉梢间那层常年不散的冷意在晨光与茶香里稍稍融化了些许。",
     "outfitId": "hongshan_tea_shirt",
@@ -31,21 +31,32 @@
       "serene"
     ],
     "promptTokens": [
-      "medium shot",
+      "1girl",
+      "solo",
+      "fully clothed",
+      "long pants",
+      "wide-leg trousers",
       "sitting at wooden tea table",
       "holding porcelain teacup",
       "steaming tea",
       "soft composed smile",
       "looking at viewer",
-      "quiet traditional tea room",
-      "morning sunlight through window",
+      "traditional tea room",
+      "morning sunlight",
       "bamboo shadows",
-      "serene atmosphere"
+      "cowboy shot"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "nsfw",
+      "nude",
+      "bare butt",
+      "no pants",
+      "bottomless"
+    ],
     "promptProse": "Seated calmly at a sunlit wooden tea table beside a lattice window, Arcane holds a warm porcelain teacup with delicate poise and meets the viewer's gaze with a faint, serene smile.",
-    "animaCaption": "She sits quietly beside the sunlit window holding a steaming porcelain teacup, looking calmly toward the viewer with a faint smile.",
+    "animaCaption": "Fully clothed in her slate-blue mandarin shirt and full-length charcoal trousers, Arcane sits calmly on a wooden stool at the tea table holding a warm porcelain teacup.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "compositionIntent": "single"
   }
 }

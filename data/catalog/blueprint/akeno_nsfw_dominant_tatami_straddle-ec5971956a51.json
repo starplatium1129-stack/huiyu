@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_dominant_tatami_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1296,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "akeno_nsfw_dominant_tatami_straddle",
     "title": "姬岛朱乃 · 榻榻米上的雷光恶魔骑乘",
@@ -15,7 +15,7 @@
     "action": "全裸跨坐在腰间主导骑乘，双手按住肩膀，长马尾与黑翼在背后晃动，咬唇喘息娇笑",
     "timeOfDay": "深夜",
     "lighting": "烛台摇曳的暖黄光与堕天使羽翼黑影",
-    "camera": "from below, pov, cowboy shot",
+    "camera": "three-quarter view, cowboy shot",
     "mood": "恶魔主导",
     "sceneTags": [
       "tatami",
@@ -34,20 +34,22 @@
       "1girl",
       "1boy",
       "hetero",
-      "pov",
       "straddling",
       "hands on shoulders",
       "black wings",
       "spread wings",
-      "looking down",
+      "looking at viewer",
       "tatami",
       "candlelight",
       "night",
-      "from below",
+      "three-quarter view",
       "cowboy shot"
     ],
     "negativeTokens": [
-      "large flames"
+      "large flames",
+      "extra arms",
+      "extra hands",
+      "merged limbs"
     ],
     "recommendedSize": "1152x1536",
     "adult": true,
@@ -71,7 +73,7 @@
       "heavy blush",
       "smirk"
     ],
-    "animaCaption": "Completely nude with her fallen-angel wings spread behind her, she straddles her partner on the tatami and presses both hands onto his shoulders, looking down with a flushed teasing smile in the candlelight.",
+    "animaCaption": "Seen from a clean three-quarter angle on the candlelit tatami, nude Akeno straddles her male partner with both hands braced neatly on his shoulders and her black wings spread behind her.",
     "compositionIntent": "group"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_r18_tatami_yukata_open",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1853,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-20T09:56:49.046962+00:00",
   "data": {
     "id": "nakano_miku_r18_tatami_yukata_open",
     "characterId": "nakano_miku",
@@ -24,6 +24,8 @@
     "camera": "intimate high-angle three-quarter tatami angle looking down across spread open blue yukata, moonlight, and warm paper lantern, cowboy shot",
     "promptTokens": [
       "adult",
+      "lying",
+      "on back",
       "open yukata",
       "bare breasts",
       "pink nipples",
@@ -46,6 +48,8 @@
     "sceneTags": [
       "japanese_room",
       "tatami",
+      "lying",
+      "on_back",
       "open_yukata",
       "completely_exposed",
       "bare_breasts",
@@ -60,12 +64,12 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from an intimate high-angle three-quarter perspective looking down across the woven tatami mats at night, adult Miku arches her back with her blue yukata spread completely open exposing her bare breasts and wide-parted legs in trembling release under moonlight and warm lantern glow.",
+    "promptProse": "Captured from an intimate high-angle three-quarter perspective looking down across the woven tatami mats at night, adult Miku lies on her back arching upward with her blue yukata spread completely open, exposing her bare breasts and wide-parted raised legs in trembling release under moonlight and warm lantern glow.",
     "negativeTokens": [],
     "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Captured from an intimate high-angle three-quarter perspective over the tatami mats, adult Miku arches her back in flushed tearful climax with her blue yukata thrown wide open exposing her pink-nippled breasts and spread legs between garden moonlight and paper lantern glow."
+    "animaCaption": "Lying on her back on the tatami mats, adult Miku arches her back in flushed tearful climax with her blue yukata thrown open and her legs raised wide apart under garden moonlight and paper lantern glow."
   }
 }

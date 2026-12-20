@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemon_bicycle_ride_backseat_wind",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2275,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "lemon_bicycle_ride_backseat_wind",
     "characterId": "yakishio_lemon",
@@ -19,27 +19,36 @@
     "lighting": "cool violet and orange dusk sky reflecting on river water",
     "camera": "cowboy_shot",
     "mood": "温存与神圣",
-    "promptProse": "Riding on bicycle backseat along a grassy riverside, Lemon Yakishio hugs partner waist with windblown short hair and a peaceful blissful smile.",
+    "promptProse": "Along a grassy riverside path at golden sunset, a short-haired boy in a casual shirt pedals a bicycle while Lemon Yakishio rides on the backseat behind him, arms wrapped around his waist with windblown hair and a joyful smile.",
     "promptTokens": [
+      "1girl",
+      "1boy",
+      "hetero",
       "bicycle",
       "riverbank",
       "riding",
+      "backseat",
+      "short brown hair",
+      "male cyclist",
       "arms around waist",
-      "leaning on back",
-      "wind blown hair",
+      "windblown hair",
       "happy smile",
       "dusk",
       "cowboy shot",
       "sunset",
       "golden hour",
-      "water reflection",
       "soft lighting"
     ],
-    "negativeTokens": [],
-    "animaCaption": "Lemon Yakishio hugging partner waist happily on bicycle backseat.",
+    "negativeTokens": [
+      "2girls",
+      "clone",
+      "yuri"
+    ],
+    "animaCaption": "Seated on the backseat of a bicycle pedaled by a short-haired boy along the sunset riverbank, Lemon hugs his waist with windblown hair and a bright smile.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "compositionIntent": "group"
   }
 }

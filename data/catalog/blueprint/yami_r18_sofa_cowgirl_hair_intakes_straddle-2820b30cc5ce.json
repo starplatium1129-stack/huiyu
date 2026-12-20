@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yami_r18_sofa_cowgirl_hair_intakes_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1232,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "action": "抹胸拉下跨坐骑乘，双手抵胸借力上下起伏，金发散落娇喘连连，红眸含羞凝视",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, first-person view from below",
+    "camera": "three-quarter view, cowboy shot",
     "category": "深层欢愉",
     "characterId": "golden_darkness",
     "coverageTags": [
@@ -21,17 +21,22 @@
     "lighting": "dim warm floor-lamp light across the sofa and golden hair",
     "location": "客厅真皮大沙发中央骑乘姿态",
     "mood": "极乐沉沦",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra arms",
+      "extra hands",
+      "multiple hands",
+      "3arms",
+      "4arms"
+    ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gothic_dress",
-    "promptProse": "Adult Yami sits astride her companion's lap on the leather sofa, both hands braced on their chest. Her loosened black dress and flowing golden hair catch the dim floor-lamp light.",
+    "promptProse": "Seen from a three-quarter angle on the leather sofa at night, adult Yami sits astride her male partner with both hands braced neatly on his shoulders. Her loosened black leather dress and flowing golden hair catch the dim floor-lamp light.",
     "promptTokens": [
-      "crimson lining",
-      "silver chain clasps",
-      "adult",
       "1girl",
-      "solo",
+      "1boy",
+      "hetero",
+      "adult",
       "black leather strapless dress",
       "open clothes",
       "topless",
@@ -40,11 +45,10 @@
       "sofa",
       "night",
       "on lap",
-      "hands on chest",
+      "hands on shoulders",
       "floor lamp",
-      "medium shot",
-      "from below",
-      "pov"
+      "three-quarter view",
+      "cowboy shot"
     ],
     "recommendedSize": "1152x1536",
     "sampleRating": "R15",
@@ -60,6 +64,7 @@
     ],
     "timeOfDay": "深夜",
     "title": "金色暗影 · 沙发跨坐骑乘与金发凌乱起伏",
-    "animaCaption": "Both hands brace on her companion's chest above the leather sofa as her loose hair catches the floor-lamp light."
+    "animaCaption": "Seen from a three-quarter angle on the leather sofa, adult Yami straddles her male partner with both hands resting clearly on his shoulders as warm floor-lamp light catches her golden hair.",
+    "compositionIntent": "group"
   }
 }

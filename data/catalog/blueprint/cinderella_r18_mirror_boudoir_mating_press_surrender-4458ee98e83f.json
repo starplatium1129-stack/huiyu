@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_r18_mirror_boudoir_mating_press_surrender",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1816,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "cinderella_r18_mirror_boudoir_mating_press_surrender",
     "title": "灰姑娘 · 水晶镜殿床榻上的红瞳迷离承欢",
@@ -17,7 +17,7 @@
     "action": "全裸仰卧深蓝天鹅绒床榻，双腿架于肩上承受折叠按压抽插，仰颈娇泣承欢",
     "timeOfDay": "夜晚",
     "lighting": "四周镜面折射的静谧月光与床头幽蓝水晶烛台暖光",
-    "camera": "from above, cowboy shot",
+    "camera": "side view, cowboy shot",
     "mood": "极致沉沦",
     "recommendedSize": "1152x1536",
     "coverageTags": [
@@ -51,30 +51,31 @@
       "lying",
       "on back",
       "legs up",
-      "mirror",
-      "reflection",
       "bedroom",
       "bed",
       "dark sheets",
       "cool lighting",
-      "from above",
+      "side view",
       "cowboy shot"
     ],
-    "promptProse": "Viewed from above in a silver-mirrored boudoir where the overhead glass repeats the scene, Cinderella lies back on dark velvet bedding with her slender legs lifted onto her partner's shoulders. Soft ethereal reflections illuminate her arched throat and tear-bright gaze.",
-    "negativeTokens": [],
+    "promptProse": "Seen from a side angle on dark blue velvet bedding in cool silver light, Cinderella lies on her back beneath her male partner in a tender missionary embrace, arching her neck with flushed cheeks and tear-bright eyes.",
+    "negativeTokens": [
+      "mirror",
+      "reflection",
+      "second view",
+      "split frame"
+    ],
     "nsfwTokens": [
       "nude",
       "sex",
-      "mating press",
+      "missionary",
       "vaginal",
-      "cum in pussy",
-      "cumdrip",
       "nipples",
       "heavy blush",
       "teary eyes"
     ],
-    "nsfwProse": "Completely unclothed in a deep mating press on the dark sheets, her pale skin gleams against the midnight velvet as her partner enters her deeply and white cum pools between her thighs.",
-    "animaCaption": "Lying completely nude on the dark blue velvet mattress beneath a mirrored ceiling that reflects their coupling, she has her legs raised onto her partner's shoulders in a mating press, arching her neck with flushed cheeks and tearful eyes.",
+    "nsfwProse": "Unclothed on the midnight velvet sheets in a clean missionary embrace, her pale skin gleams gently in cool lunar light.",
+    "animaCaption": "Seen from a clean side angle on the dark blue velvet bed under cool moonlight, nude Cinderella lies on her back beneath her male partner with her legs raised gently beside his hips.",
     "compositionIntent": "group"
   }
 }

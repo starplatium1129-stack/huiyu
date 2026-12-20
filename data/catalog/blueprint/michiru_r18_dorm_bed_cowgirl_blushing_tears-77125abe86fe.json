@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "michiru_r18_dorm_bed_cowgirl_blushing_tears",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1792,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "michiru_r18_dorm_bed_cowgirl_blushing_tears",
     "title": "松岛满 · 宿舍软榻跨坐乘骑的娇啼潮红",
@@ -17,7 +17,7 @@
     "action": "赤裸跨坐在雄二腹股上起伏乘骑，双手按在雄二胸肌上支撑，两颊通红满是泪光与娇羞呻吟",
     "timeOfDay": "深夜",
     "lighting": "床头暖橙色台灯投下的侧向柔光与身体起伏的暖调暗影",
-    "camera": "from below, medium shot",
+    "camera": "three-quarter view, cowboy shot",
     "mood": "沉醉极乐",
     "recommendedSize": "1152x1536",
     "coverageTags": [
@@ -56,24 +56,25 @@
       "sweat",
       "bedside lamp",
       "warm lighting",
-      "from below",
-      "medium shot"
+      "three-quarter view",
+      "cowboy shot"
     ],
     "promptProse": "Seen from a slightly low angle on a tangled dormitory bed lit by a warm bedside lamp, Michiru sits astride her partner with both hands braced against his chest and her hair falling loose across her flushed shoulders. Perspiration shines across her skin as she gazes down with teary, embarrassed warmth.",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra hands",
+      "mangled hand"
+    ],
     "nsfwTokens": [
       "nude",
       "sex",
       "cowgirl position",
-      "vaginal",
-      "penis",
       "nipples",
       "heavy blush",
       "teary eyes",
       "parted lips"
     ],
     "nsfwProse": "Unclothed in a cowgirl position above her partner's hips, her bare breasts sway with each rise and fall as glistening moisture clings around their joined thighs.",
-    "animaCaption": "Completely nude with her unbound hair spilling damply over her shoulders on the rumpled dorm bed, she straddles her partner with both hands pressed to his chest, biting her lip through heavy blush and tear-misted eyes in the warm bedside lamplight.",
+    "animaCaption": "Seen from a clean three-quarter angle on the warm-lit dorm bed, nude Michiru straddles her male partner with both hands placed neatly on his chest, looking back with teary blushes.",
     "compositionIntent": "group"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_pocket_watch_prayer_clock_shop",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2570,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "mayuri_pocket_watch_prayer_clock_shop",
     "title": "椎名真由理 · 老钟表行廊下的金怀表祈愿",
@@ -19,6 +19,8 @@
     "mood": "深情祈福",
     "promptProse": "Mayuri presses an antique gold pocket watch against her heart outside a quiet clockmaker shop, eyes closed in heartfelt, tender prayer.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "clock shop",
       "antique clocks",
       "holding pocket watch",
@@ -29,13 +31,20 @@
       "natural light",
       "cowboy shot"
     ],
-    "animaCaption": "Soft natural light falls across her folded hands cradling the gold pocket watch.",
+    "animaCaption": "Standing alone outside the quiet clockmaker shop, Mayuri cradles the gold pocket watch against her chest with closed eyes and a gentle smile.",
     "characterId": "shiina_mayuri",
     "recommendedSize": "832x1216",
-    "negativeTokens": [],
+    "negativeTokens": [
+      "extra legs",
+      "background person",
+      "crowd",
+      "2girls",
+      "1boy"
+    ],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "compositionIntent": "single"
   }
 }

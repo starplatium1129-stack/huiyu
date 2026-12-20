@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_r18_futon_overhead_devotion",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19128,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_r18_futon_overhead_devotion",
     "characterId": "tamamo_no_mae_fate",
@@ -14,7 +14,7 @@
     "location": "月色柔和、铺展绯白丝绸锦缎的和室寝具",
     "timeOfDay": "深夜",
     "lighting": "清柔银月与床头暖烛交融洒在丝绸被褥与潮红肌肤上，质感细腻温润",
-    "camera": "from above, cowboy shot, overhead intimate framing",
+    "camera": "from above, full body",
     "mood": "完全交付、温柔融化且满怀眷恋的深夜私密献身",
     "adult": true,
     "sampleRating": "R18",
@@ -37,37 +37,41 @@
       "r18"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
       "from above",
-      "cowboy shot",
+      "full body",
       "Japanese bedroom",
-      "crimson and ivory silk futon bedding",
+      "silk futon",
       "lying on back",
       "knees bent",
-      "fluffy pink fox tail curled beside bare thigh",
-      "long peach-pink hair spread across pillows",
-      "heavy warm blush",
+      "single fox tail",
+      "tail beside hip",
+      "pink fox tail",
+      "fox ears",
+      "long pink hair",
+      "blush",
       "parted lips",
-      "melting devoted gaze",
       "looking up at viewer",
-      "soft moonlight and warm bedside candlelight"
+      "moonlight",
+      "candlelight"
     ],
     "negativeTokens": [
       "kimono",
       "bikini",
-      "straw hat"
+      "straw hat",
+      "tail between legs",
+      "extra tail"
     ],
     "promptProse": "Viewed from directly above on plush crimson-and-ivory silk futon bedding bathed in soft moonlight and warm candlelight, Tamamo-no-Mae reclines on her back with her knees loosely bent, long peach-pink hair fanning across the pillow and her fluffy fox tail curled beside her thigh as she gazes up in breathless devotion.",
-    "animaCaption": "Seen from above lying completely naked on crimson-and-ivory silk futon bedding in soft moonlight, her plush pink fox tail curls beside her bare thighs and her flushed bare breasts catch the warm glow as she looks up with parted lips and melting amber eyes.",
+    "animaCaption": "Seen from above lying on her back on crimson-and-ivory silk futon bedding, nude Tamamo keeps her single fluffy pink fox tail curled neatly to the side beside her outer hip while looking up softly.",
     "nsfwTokens": [
       "nude",
       "completely nude",
       "red hair ribbon",
       "bare breasts",
       "nipples",
-      "bare legs",
-      "spread thighs",
-      "hand near chest",
-      "nsfw"
+      "bare legs"
     ],
     "nsfwProse": "Completely naked upon the rumpled silk futon wearing only a slender crimson hair ribbon beside her fox ears, her bare breasts, flushed collarbones, and slender torso are illuminated by soft lunar and candle light.",
     "compositionIntent": "single"

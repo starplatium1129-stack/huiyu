@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_r18_commander_desk_pinned_mating_press",
-  "revision": 5,
+  "revision": 7,
   "sortOrder": 1822,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-20T17:21:32.549057800+00:00",
   "data": {
     "id": "anis_r18_commander_desk_pinned_mating_press",
     "title": "阿尼斯 · 指挥官办公桌上的深情折叠按压",
@@ -17,7 +17,7 @@
     "action": "全裸仰躺办公桌，双腿被架在肩头承受折叠按压贯穿，环抱指挥官脖颈承欢",
     "timeOfDay": "深夜",
     "lighting": "台灯昏黄沉静的局部暖光，勾勒出两人汗湿交缠的身躯",
-    "camera": "from above, three quarter view, cowboy shot",
+    "camera": "medium shot, side view, upper-body desk framing",
     "mood": "浓烈深情",
     "recommendedSize": "1152x1536",
     "coverageTags": [
@@ -49,31 +49,32 @@
       "hetero",
       "lying",
       "on back",
-      "legs up",
       "arms around neck",
       "office",
       "wooden desk",
       "scattered papers",
       "desk lamp",
       "warm lighting",
-      "from above",
-      "cowboy shot"
+      "side view",
+      "medium shot",
+      "upper body"
     ],
-    "promptProse": "Seen from a high three-quarter angle across the Commander's mahogany desk strewn with tactical reports, Anis lies back with her thighs lifted high and her arms looped around her partner's neck. Warm light from the desk lamp catches the sweat along her arched torso and her tear-bright gaze.",
-    "negativeTokens": [],
+    "promptProse": "Seen from a clean side medium shot at the wooden command desk, Anis lies back atop scattered reports with her arms looped around her partner neck under warm desk lamplight.",
+    "negativeTokens": [
+      "tangled limbs",
+      "tangled legs",
+      "merged body"
+    ],
     "nsfwTokens": [
       "nude",
-      "sex",
-      "mating press",
-      "vaginal",
-      "cum in pussy",
-      "cumdrip",
+      "missionary",
       "nipples",
       "sweat",
-      "teary eyes"
+      "teary eyes",
+      "blush"
     ],
-    "nsfwProse": "Completely unclothed in a deep mating press atop the desk, her bare breasts heave with heavy breaths as her partner drives deep inside her and warm cum wells out along her inner thighs.",
-    "animaCaption": "Lying completely nude atop the scattered reports on the wooden command desk, she wraps both arms around her partner's neck as he raises her legs in a mating press under the warm desk lamp, her flushed face glistening with sweat and tears.",
+    "nsfwProse": "Unclothed from the waist up in a close embrace atop the wooden desk, her flushed skin gleams warmly with clean natural upper-body alignment.",
+    "animaCaption": "Framed as a clean warm-lit medium shot across the wooden desk, nude Anis lies back on scattered papers with both arms wrapped around her partner neck, flushed and teary under the desk lamp.",
     "compositionIntent": "group"
   }
 }

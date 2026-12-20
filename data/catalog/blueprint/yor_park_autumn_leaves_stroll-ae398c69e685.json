@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_park_autumn_leaves_stroll",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 806,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
   "data": {
     "id": "yor_park_autumn_leaves_stroll",
     "characterId": "yor_forger",
@@ -27,7 +27,13 @@
     ],
     "promptProse": "Seated sideways on the bench with knees together, Yor holds the maple leaf toward the sun with one hand and braces her other palm on the seat. Afternoon light shines through the red veins as she studies them with a quiet smile.",
     "promptTokens": [
+      "1girl",
+      "solo",
       "Yor",
+      "fully clothed",
+      "black turtleneck",
+      "belted beige trench coat",
+      "closed coat",
       "maple leaf",
       "bench",
       "autumn",
@@ -39,7 +45,15 @@
       "smile",
       "sunlight"
     ],
-    "negativeTokens": [],
+    "negativeTokens": [
+      "nude",
+      "topless",
+      "nsfw",
+      "open coat",
+      "bare breasts",
+      "cleavage",
+      "off shoulder"
+    ],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
@@ -53,6 +67,7 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the maple leaf toward the sun while her other palm braces on the bench."
+    "animaCaption": "Fully clothed in a belted beige trench coat over a black turtleneck sweater dress, Yor sits neatly on the park bench holding a maple leaf toward the sun with one hand while the other rests on the seat.",
+    "compositionIntent": "single"
   }
 }
