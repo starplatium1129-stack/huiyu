@@ -25,17 +25,30 @@ fn supports_lora(spec: &Value) -> bool {
 }
 
 fn lora_compatible(lora: &Value, spec: &Value, model_id: &str) -> bool {
+    // Architecture is the only hard compatibility boundary. Model ids are
+    // version aliases (notably Anima 8-step), so an exact compatibleModels
+    // list must not reject a LoRA when the runtime has no explicit conflict.
     if let Some(architecture) = architecture(spec) {
-        if lora["compatibleArchitectures"].as_array().is_some_and(|values| {
-            values.iter().any(|value| value.as_str() == Some(architecture))
-        }) {
-            return true;
+        if let Some(values) = lora["compatibleArchitectures"].as_array() {
+            if !values.is_empty() {
+                return values
+                    .iter()
+                    .any(|value| value.as_str() == Some(architecture));
+            }
         }
     }
     let base = model_id.trim_end_matches("-sdcpp");
-    lora["compatibleModels"].as_array().is_some_and(|models| {
+    if lora["compatibleModels"].as_array().is_some_and(|models| {
         models.iter().any(|model| model.as_str() == Some(base))
-    })
+    }) {
+        return true;
+    }
+
+    // Older/custom LoRA metadata may omit a compatibility matrix entirely or
+    // list only a few tested aliases. Do not turn that uncertainty into a
+    // hard rejection; the runtime can attempt the load and return its actual
+    // error if the tensor layout is incompatible.
+    true
 }
 pub const KEYS: &[&str] = &[
     "mossSampler",
