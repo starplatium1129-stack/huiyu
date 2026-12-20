@@ -25,7 +25,7 @@
     "predev": "npm run build:runtime",
     "dev": "vite",
     "prebuild": "npm run build:runtime",
-    "build:web:run": "vite build && node scripts/maintenance/check-bundle-budget.ts && node scripts/maintenance/precompress.ts",
+    "build:web:run": "node scripts/maintenance/build-web.ts",
     "build": "npm run build:web:run",
     "build:analyze": "vite build --mode analyze && node scripts/maintenance/check-bundle-budget.ts",
     "prod": "npm run build && npm run start:run",
