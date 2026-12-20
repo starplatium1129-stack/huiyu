@@ -110,7 +110,7 @@
         <button
           v-for="h in recentWorks"
           :key="h.id"
-          class="recent-card card-glint"
+          class="recent-card"
           :disabled="recentWorksLoading"
           type="button" :aria-label="t('viewWork', { title: h.sceneTitle || h.scene || t('untitled') })" @click="openRecentPreview(h, $event)"
         >
@@ -183,7 +183,7 @@
                 <RouterLink
                   v-for="c in popularStripCharacters"
                   :key="c.id"
-                  class="pop-card-mini card-glint"
+                  class="pop-card-mini"
                   :to="`/popular-scenes?character=${encodeURIComponent(c.id)}`"
                 >
                   <RuntimeImage
@@ -202,7 +202,7 @@
                 <RouterLink
                   v-for="c in popularStripCharacters"
                   :key="`clone-${c.id}`"
-                  class="pop-card-mini card-glint"
+                  class="pop-card-mini"
                   tabindex="-1"
                   :to="`/popular-scenes?character=${encodeURIComponent(c.id)}`"
                 >

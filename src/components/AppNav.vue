@@ -1,6 +1,6 @@
 <!-- Lucian UX/UI Prompt #212 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#212 -->
 <template>
-  <nav ref="navEl" class="nav u212" data-main-navigation :aria-label="t('mainNav')" :data-scroll-hidden="headerHidden" :data-scrolled="headerScrolled" :data-reduced-motion="headerReduced" @focusin="revealHeader">
+  <nav ref="navEl" class="nav u212" data-main-navigation :aria-label="t('mainNav')" :data-scroll-hidden="headerHidden" :data-pointer-revealed="headerPointerRevealed || undefined" :data-scrolled="headerScrolled" :data-reduced-motion="headerReduced" @focusin="revealHeader">
     <div class="nav-inner">
       <!-- 用真 RouterLink:role="link" 的 div 没有 href,没有右键菜单、
            中键新标签页,而 Space 激活链接也不是标准行为 -->
@@ -93,20 +93,21 @@ import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 
 // Lucian UX/UI Prompt #212 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#212
 
-const TOP_REVEAL_MARGIN = 12
+const TOP_REVEAL_MARGIN = 6
 const { effectiveGlassMode, themeStyle } = useDesktopPreferences()
 const wideLayout = useMediaQuery('(min-width:1440px)')
 // The timber rail draws its own active frame; it never displays a moving underline.
 const pixelRail = computed(() => themeStyle.value === 'terraria' && wideLayout.value)
 
 function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expanded: () => boolean) {
-  const hidden = ref(false), scrolled = ref(false), progress = ref<HTMLElement | null>(null)
+  const hidden = ref(false), pointerRevealed = ref(false), scrolled = ref(false), progress = ref<HTMLElement | null>(null)
   const reduced = useMotionPreference()
   let frame = 0, attached = false
   let layout: ResizeObserver | undefined
   let position = 0
+  let scrollHidden = false
   let headerTop = 0, headerHeight = 0, headerBottom = 0, headerTopDirty = true, pointerHeld = false
-  function reveal() { hidden.value = false }
+  function reveal() { scrollHidden = false; hidden.value = false; pointerRevealed.value = false }
   function update() {
     frame = 0
     const pinned = pixelRail.value || ['/prompt-builder', '/chat', '/video-studio'].includes(path())
@@ -115,8 +116,10 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
     scrolled.value = !pinned && y > 20
     // Reveal throughout the opening range, including a restored near-top
     // position; do not strand a previously hidden header a few pixels from zero.
-    if (pinned || expanded() || keyboardFocus || pointerHeld || y <= 20) hidden.value = false
-    else if (y > 60) hidden.value = true
+    if (pinned || expanded() || keyboardFocus || y <= 20) scrollHidden = false
+    else if (y > 60) scrollHidden = true
+    hidden.value = scrollHidden && !pointerHeld
+    pointerRevealed.value = scrollHidden && pointerHeld
     if (progress.value) {
       // At the top (including pinned pages) progress is already known.
       // Reading scrollHeight here would lay out a still-mounting route.
@@ -152,6 +155,7 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
     if (pointerHeld) {
       if (event.clientY > headerBottom) releasePointer()
     } else if (hidden.value && event.buttons === 0 && event.clientY <= headerTop + TOP_REVEAL_MARGIN) {
+      if (event.target instanceof Element && event.target.closest('.browse-toolbar, .gallery-toolbar, .studio-popover')) return
       pointerHeld = true
       schedule()
     }
@@ -205,7 +209,7 @@ function useScrollHeader(host: Ref<HTMLElement | null>, path: () => string, expa
   onActivated(start)
   onDeactivated(stop)
   onScopeDispose(stop)
-  return { hidden, scrolled, progress, reduced, reveal }
+  return { hidden, pointerRevealed, scrolled, progress, reduced, reveal }
 }
 
 const route = useRoute()
@@ -229,7 +233,7 @@ const moreEl = ref<HTMLDivElement | null>(null)
 const moreOpen = ref(false)
 const navEl = ref<HTMLElement | null>(null)
 const menuToggleEl = ref<HTMLButtonElement | null>(null)
-const { hidden: headerHidden, scrolled: headerScrolled, progress: readingProgress, reduced: headerReduced, reveal: revealHeader } = useScrollHeader(navEl, () => route.path, () => menuOpen.value || moreOpen.value)
+const { hidden: headerHidden, pointerRevealed: headerPointerRevealed, scrolled: headerScrolled, progress: readingProgress, reduced: headerReduced, reveal: revealHeader } = useScrollHeader(navEl, () => route.path, () => menuOpen.value || moreOpen.value)
 let moreHandoff = false
 let navigationActive = false
 let lastNavigationFocus: HTMLElement | null = null

@@ -92,8 +92,6 @@ const emit = defineEmits<{ open: [id: string]; featureArtist: [id: string] }>()
 .sample-image { @apply tw:h-full tw:object-contain; background:var(--art-mat); opacity:0; transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-art-hover) var(--spring-soft); }
 .sample-image-hd { position:absolute; inset:0; pointer-events:none; }
 .sample-image-ready { opacity:1; }
-/* Picture light stays below captions; rating masks retain their own layer. */
-.sample:not(.sample-r18) .sample-visual::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--on-art-primary) 18%,transparent),transparent 35%); opacity:0; transition:opacity var(--motion-route) var(--ease-out); }
 .sample-image-fallback { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:var(--s-2); height:100%; min-height:0; padding:var(--s-3); color:var(--on-art-secondary); font:400 var(--fs-label-sm)/var(--lh-body) var(--font-sans); text-align:center; }
 .sample-image-fallback > .archive-icon { width:28px; height:28px; }
 /* The blurred veil cross-fades above an otherwise stable sharp image. */
@@ -115,7 +113,6 @@ const emit = defineEmits<{ open: [id: string]; featureArtist: [id: string] }>()
 @media (hover: hover) and (pointer: fine) {
   :root body .showcase-page .sample:hover:not(:has(:focus-visible)) { transform:translateY(var(--card-focus-lift)); border-color:var(--border-strong); box-shadow:var(--shadow-md); }
   .sample:not(.sample-r18):hover:not(:has(:focus-visible)) .sample-image { transform:scale(var(--card-focus-scale)); }
-  .sample:not(.sample-r18):hover .sample-visual::after { opacity:1; }
   .sample:hover .sample-title { color:var(--text-primary); }
   .sample-r18:hover .sample-sensitive { opacity:0; }
 }
@@ -125,10 +122,8 @@ const emit = defineEmits<{ open: [id: string]; featureArtist: [id: string] }>()
   :root:not([data-motion='full']) .sample-image,
   :root:not([data-motion='full']) .sample-sensitive { transition:opacity var(--motion-press) var(--ease-out); }
   :root:not([data-motion='full']) body .showcase-page .sample { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-  :root:not([data-motion='full']) .sample-visual::after { transition:none; }
 }
 :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .sample-image,
 :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .sample-sensitive { transition:opacity var(--motion-press) var(--ease-out); }
 :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) body .showcase-page .sample { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .sample-visual::after { transition:none; }
 </style>

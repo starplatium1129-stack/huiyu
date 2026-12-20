@@ -8,7 +8,6 @@
 :root body .gallery-page .artwork { --card-focus-lift:-8px; --card-focus-scale:1.04; border-radius:var(--r-lg); transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-route) var(--spring-soft); }
 :root body .gallery-page .artwork:not(.artwork-selected) { box-shadow:inset 0 1px 0 var(--glass-highlight); }
 :root body .gallery-page .artwork:not(.artwork-selectable):not(.artwork-pending):has(:focus-visible) { border-color:var(--border-strong); box-shadow:inset 0 1px 0 var(--glass-highlight), var(--shadow-md); }
-.artwork:not(.artwork-selectable):not(.artwork-pending):has(:focus-visible) .artwork-media::after { opacity:1; }
 .artwork:has(:focus-visible) .artwork-name { color:var(--text-primary); }
 .artwork-button { @apply tw:block tw:w-full; padding:0; border:0; background:transparent; color:inherit; font:inherit; cursor:var(--cursor-zoom-in, zoom-in); }
 .artwork-selectable .artwork-button { cursor:pointer; }
@@ -42,13 +41,6 @@ a.artwork-tool:hover { color:var(--on-art-primary); }
 .artwork-media { @apply tw:relative tw:w-full; aspect-ratio:var(--art-ratio,3/4); content-visibility:auto; contain:layout style paint; overflow:hidden; background:var(--bg-elevated); }
 .artwork-plane { position:absolute; inset:0; pointer-events:none; transition:transform var(--motion-control) var(--ease-out); }
 .artwork-image { @apply tw:block tw:w-full tw:h-full tw:object-contain; background:var(--art-stage); transition:transform var(--motion-art-hover) var(--spring-soft) 40ms; }
-/* 分层轻弹 + 图片延迟微推近 + 单次赛璐珞微光泽 */
-.artwork-media::after {
-  content:""; position:absolute; inset:-20% -35%; pointer-events:none;
-  background:linear-gradient(112deg,transparent 38%,color-mix(in srgb,var(--on-art-sheen) 34%,transparent) 48%,var(--on-art-sheen) 50%,transparent 60%),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--on-art-primary) 16%,transparent),transparent 42%);
-  opacity:0; transform:translate3d(-42%,0,0);
-  transition:opacity var(--motion-route) var(--ease-out),transform var(--motion-route-cut) var(--ease-out);
-}
 .artwork:has(.artwork-button:focus-visible) .artwork-caption { box-shadow:var(--focus-shadow); }
 /* No dark interval when HD is the first available image. Cross-fade only over
    an already decoded thumbnail, never over an empty stage. */
@@ -78,7 +70,6 @@ a.artwork-tool:hover { color:var(--on-art-primary); }
 @media (hover: hover) and (pointer: fine) {
   :root body .gallery-page .artwork:not(.artwork-selectable):not(.artwork-pending):hover { transform:translateY(var(--card-focus-lift)); border-color:var(--border-strong); box-shadow:inset 0 1px 0 var(--glass-highlight), var(--shadow-md); }
   .artwork:not(.artwork-selectable):not(.artwork-pending):hover .artwork-image { transform:scale(var(--card-focus-scale)); }
-  .artwork:not(.artwork-selectable):not(.artwork-pending):hover .artwork-media::after { opacity:1; transform:translate3d(42%,0,0); }
   .artwork:hover .artwork-name { color:var(--text-primary); }
   .artwork[data-tools-hover] .artwork-tools { opacity:1; transform:none; @apply tw:pointer-events-auto; }
 }
@@ -91,9 +82,8 @@ a.artwork-tool:hover { color:var(--on-art-primary); }
 @media (prefers-reduced-motion:reduce) {
   :root:not([data-motion='full']) :is(.artwork-tools,.artwork-image,.artwork-image-hd) { transition:none; transform:none; }
   :root:not([data-motion='full']) body .gallery-page .artwork { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-  :root:not([data-motion='full']) .artwork-plane, :root:not([data-motion='full']) .artwork-media::after { transition:none; transform:none; }
+  :root:not([data-motion='full']) .artwork-plane { transition:none; transform:none; }
 }
 :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) :is(.artwork-tools,.artwork-image,.artwork-image-hd) { transition:none; transform:none; }
 :root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) body .gallery-page .artwork { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .artwork-plane,
-:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .artwork-media::after { transition:none; transform:none; }
+:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .artwork-plane { transition:none; transform:none; }

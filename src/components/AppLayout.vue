@@ -79,7 +79,7 @@ const currentYear = new Date().getFullYear()
 <style scoped>
 @reference "../assets/css/tailwind.css";
 .page-root { --app-navigation-visible-height:var(--app-navigation-height,80px); }
-.page-root:has(> .nav[data-scroll-hidden='true']) { --app-navigation-visible-height:0px; }
+.page-root:has(> .nav:is([data-scroll-hidden='true'], [data-pointer-revealed='true'])) { --app-navigation-visible-height:0px; }
 /* The complete wordmark gets its own row before the six controls run out
    of room. Keep menu and workspace offsets aligned with the taller header. */
 @media (max-width:359px), (pointer:coarse) and (max-width:383px) {

@@ -316,7 +316,7 @@
 }
 @media (min-width:1001px) and (min-height:38rem) {
   :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid']:not([data-reduced-glass='true']):not([data-fluid-effects='low']) body :is(.gallery-page .gallery-toolbar,.browse-toolbar) {
-    top:calc(var(--app-navigation-visible-height,0px) + var(--s-2));
+    --sticky-toolbar-gap:var(--s-2);
   }
 }
 

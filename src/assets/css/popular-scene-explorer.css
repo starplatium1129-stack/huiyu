@@ -127,25 +127,18 @@
 
 /* The same bounded image focus used by the artwork and reference libraries. */
 .popular-scene-library .pop-grid .pop-card { --card-focus-lift:-8px; --card-focus-scale:1.06; transition:transform var(--motion-route) var(--spring-soft); }
-.pop-thumb:not(.is-r18)::after {
-  content:''; position:absolute; inset:-20% -35%; pointer-events:none;
-  background:linear-gradient(112deg,transparent 38%,color-mix(in srgb,var(--on-art-sheen) 36%,transparent) 48%,var(--on-art-sheen) 50%,transparent 60%),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--on-art-primary) 16%,transparent),transparent 42%);
-  opacity:0; transform:translate3d(-42%,0,0);
-  transition:opacity var(--motion-route) var(--ease-out),transform var(--motion-route-cut) var(--ease-out);
-}
 .popular-scene-library .pop-card:has(:focus-visible) { transform:none; transition:none; box-shadow:none; }
 .pop-card:has(:focus-visible) .pop-thumb img:not(.pop-thumb-r18) { transform:none; transition:none; }
 .pop-card:has(:focus-visible) .pop-card-head h3 { color:var(--text-primary); }
 @media (hover:hover) and (pointer:fine) {
   .popular-scene-library .pop-card:hover:not(:has(:focus-visible)) { transform:translateY(var(--card-focus-lift)); border-color:var(--border-strong); box-shadow:var(--shadow-md); }
   .pop-card:hover:not(:has(:focus-visible)) .pop-thumb img:not(.pop-thumb-r18) { transform:scale(var(--card-focus-scale)); }
-  .pop-card:hover .pop-thumb:not(.is-r18)::after { opacity:1; transform:translate3d(42%,0,0); }
   .pop-card:hover .pop-card-head h3 { color:var(--text-primary); }
 }
 @media (prefers-reduced-motion:reduce) {
   :global(:root:not([data-motion='full']) .popular-scene-library .pop-card) { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-  :global(:root:not([data-motion='full']) .popular-scene-library :is(.pop-thumb img,.pop-thumb-hint,.pop-thumb::after)) { transition:none; transform:none; }
+  :global(:root:not([data-motion='full']) .popular-scene-library :is(.pop-thumb img,.pop-thumb-hint)) { transition:none; transform:none; }
 }
 :global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .popular-scene-library .pop-card) { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-:global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .popular-scene-library :is(.pop-thumb img,.pop-thumb-hint,.pop-thumb::after)) { transition:none; transform:none; }
+:global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .popular-scene-library :is(.pop-thumb img,.pop-thumb-hint)) { transition:none; transform:none; }
 @media (forced-colors:active) { .pop-thumb:focus-visible::before { display:none; } .pop-thumb:focus-visible { outline:2px solid Highlight; outline-offset:-4px; } }

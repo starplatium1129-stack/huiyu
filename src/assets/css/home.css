@@ -1,5 +1,4 @@
 @reference "./tailwind.css";
-@import "./card-glint.css";
 /* Keep the actual section as the observer/anchor target. Do not apply this to
    the hero, fixed dialogs, or individual measured/virtualized list rows. The
    remembered intrinsic block size (not an inline-size override) survives

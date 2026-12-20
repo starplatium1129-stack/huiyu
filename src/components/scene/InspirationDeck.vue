@@ -250,12 +250,10 @@ const cards = computed(() => Array.from({ length: Math.min(3, entries.value.leng
 .inspiration-deck-card.only-card { grid-column:1/-1; }
 .inspiration-deck-card.front { transform:translate3d(0,var(--card-focus-lift),0); }
 .inspiration-deck-stage:not(.dragging):not(.still) .inspiration-deck-card:has(:focus-visible) { --card-focus-lift:-6px; --card-focus-scale:1.06; border-color:var(--border-strong); box-shadow:var(--shadow-md); }
-.inspiration-deck-card:has(:focus-visible) :deep(.inspiration-artwork.ready::after) { opacity:1; }
 .inspiration-deck-card :deep(.inspiration-artwork.ready > img) { transform:scale(var(--card-focus-scale)); }
 .inspiration-deck-image:is(:hover,:focus-visible) :deep(.sensitive-preview-veil) { opacity:0; }
 @media (hover:hover) and (pointer:fine) {
   .inspiration-deck-stage:not(.dragging):not(.still) .inspiration-deck-card:hover { --card-focus-lift:-6px; --card-focus-scale:1.06; border-color:var(--border-strong); box-shadow:var(--shadow-md); }
-  .inspiration-deck-card:hover :deep(.inspiration-artwork.ready::after) { opacity:1; }
 }
 .inspiration-deck-stage.dragging .front, .inspiration-deck-stage.still .front { transition:none; }
 .inspiration-deck-stage.still .inspiration-deck-card { transition:none; --card-focus-lift:0px; --card-focus-scale:1; }

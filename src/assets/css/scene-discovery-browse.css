@@ -41,8 +41,9 @@
 .companion-avatar { display:block; flex:0 0 32px; width:32px; height:32px; object-fit:contain; }
 
 .scene-toolbar {
+  --sticky-toolbar-gap:var(--s-2);
   position:sticky;
-  top:calc(var(--desktop-chrome-height,0px) + var(--app-navigation-visible-height,0px) + var(--s-2));
+  top:calc(var(--desktop-chrome-height,0px) + var(--app-navigation-visible-height,0px) + var(--sticky-toolbar-gap,0px));
   z-index:var(--z-sticky);
   display:grid;
   grid-template-columns:auto minmax(240px,1fr);
@@ -114,30 +115,23 @@
 .scene-grid :deep(.sc-story) { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:var(--lh-body); }
 .scene-grid :deep(.sc-meta) { display:none; }
 .scene-grid :deep(.sc:is(.scene-selected,:focus-within)) { border-color:var(--border-strong); }
-/* 分层轻弹 + 图片延迟微推近 + 单次赛璐珞微光泽（修复 560ms --motion-atmosphere 黏滞悬停） */
+/* 分层轻弹 + 图片延迟微推近（修复 560ms --motion-atmosphere 黏滞悬停） */
 .scene-grid :deep(.sc) { --card-focus-lift:-8px; --card-focus-scale:1.06; transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-route) var(--spring-soft); }
 .scene-grid :deep(.sc-thumb) { transition:opacity var(--motion-hover) var(--ease-out),transform var(--motion-art-hover) var(--spring-soft) 40ms; }
-.scene-grid :deep(.sc:not([data-rating='R18']) .sc-band::after) {
-  display:block; inset:-20% -35%; border-radius:0;
-  background:linear-gradient(112deg,transparent 38%,color-mix(in srgb,var(--on-art-sheen) 36%,transparent) 48%,var(--on-art-sheen) 50%,transparent 60%),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--on-art-primary) 16%,transparent),transparent 42%);
-  opacity:0; transform:translate3d(-42%,0,0);
-  transition:opacity var(--motion-route) var(--ease-out),transform var(--motion-route-cut) var(--ease-out);
-}
 .scene-grid :deep(.sc:is(:focus-visible,:has(:focus-visible))) { transform:none; transition:none; border-color:var(--border-strong); box-shadow:var(--shadow-md); }
 .scene-grid :deep(.sc:is(:focus-visible,:has(:focus-visible)) .sc-thumb:not(.sc-thumb-r18)) { transform:none; transition:none; }
 .scene-grid :deep(.sc:is(:focus-visible,:has(:focus-visible)) .sc-title) { color:var(--text-primary); }
 @media (hover:hover) and (pointer:fine) {
   .scene-grid :deep(.sc:hover:not(:is(:focus-visible,:has(:focus-visible)))) { transform:translateY(var(--card-focus-lift)); border-color:var(--border-strong); box-shadow:var(--shadow-md); }
   .scene-grid :deep(.sc:hover:not(:is(:focus-visible,:has(:focus-visible))) .sc-thumb:not(.sc-thumb-r18)) { transform:scale(var(--card-focus-scale)); }
-  .scene-grid :deep(.sc:not([data-rating='R18']):hover .sc-band::after) { opacity:1; transform:translate3d(42%,0,0); }
   .scene-grid :deep(.sc:hover .sc-title) { color:var(--text-primary); }
 }
 @media (prefers-reduced-motion:reduce) {
   :global(:root:not([data-motion='full']) .scene-discovery .scene-grid .sc) { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-  :global(:root:not([data-motion='full']) .scene-discovery .scene-grid :is(.sc-thumb,.sc-band::after)) { transition:none; transform:none; }
+  :global(:root:not([data-motion='full']) .scene-discovery .scene-grid .sc-thumb) { transition:none; transform:none; }
 }
 :global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .scene-discovery .scene-grid .sc) { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-:global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .scene-discovery .scene-grid :is(.sc-thumb,.sc-band::after)) { transition:none; transform:none; }
+:global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .scene-discovery .scene-grid .sc-thumb) { transition:none; transform:none; }
 .ex-scene-line { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-1); color:var(--text-muted); font-size:var(--fs-label-xs); }
 .ex-scene-line strong { color:var(--text-secondary); font-weight:500; }
 .ex-scene-line span+span::before { content:'·'; margin-right:var(--s-1); }

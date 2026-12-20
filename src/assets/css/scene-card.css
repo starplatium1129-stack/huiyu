@@ -1,5 +1,4 @@
 @reference "./tailwind.css";
-@import "./card-glint.css";
 /* ============================================================
    Scene Card — 统一场景卡片(modifier:sc-strip / sc-recent)
    grid = 默认(Explorer / Gallery / 作品展示)
