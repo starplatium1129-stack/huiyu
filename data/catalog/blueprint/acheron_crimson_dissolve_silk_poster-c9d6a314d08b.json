@@ -1,0 +1,64 @@
+{
+  "kind": "blueprint",
+  "id": "acheron_crimson_dissolve_silk_poster",
+  "revision": 1,
+  "sortOrder": 19165,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "acheron_crimson_dissolve_silk_poster",
+    "characterId": "acheron",
+    "title": "黄泉 · 彼岸溶彩与侧影概念海报",
+    "category": "艺术海报",
+    "action": "在灰紫虚无被绯红泼彩撕裂的抽象画境中侧身反弓，一手轻覆胸口回眸凝视，真丝长袍化作彼岸花瓣与流彩消散",
+    "location": "单色灰紫与炽烈绯红泼彩对撞的虚无概念海报空间",
+    "timeOfDay": "不限",
+    "lighting": "冷冽银灰底光与高饱和绯红裂隙侧光",
+    "camera": "from side, dramatic arched back portrait, blurry crimson splatter foreground",
+    "mood": "孤寂凄美、虚无与炽烈色彩剧烈碰撞的视觉诗意",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "ink_wash_darkbrush",
+    "animaStyleHint": "ink_wash_darkbrush",
+    "description": "灰紫虚无底色被一抹剧烈的绯红与虹彩泼溅划破。黄泉身着暗纹真丝长袍侧身舒展反弓弧度，衣料边缘如梦境般溶解为飞舞的赤红彼岸花瓣与液态颜料，前景虚化的绯红泼彩自然勾勒出留白与巧合遮挡，她微微偏首望向镜头，眼神深邃而平静。",
+    "outfitId": "spider_lily_silk_robe",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "loungewear"
+    ],
+    "sceneTags": [
+      "art_poster",
+      "paint_splatter",
+      "dissolving_clothes",
+      "convenient_censoring",
+      "multicolored_background"
+    ],
+    "promptTokens": [
+      "paint splatter",
+      "blurry foreground",
+      "multicolored background",
+      "monochrome violet void shattered by vivid crimson splashes",
+      "colorful",
+      "dissolving clothes",
+      "silk kimono robe",
+      "floating red spider lily petals",
+      "arched back",
+      "hand on own chest",
+      "from side",
+      "looking at viewer",
+      "convenient censoring",
+      "high contrast artistic poster"
+    ],
+    "negativeTokens": [
+      "modern room",
+      "furniture",
+      "bright daytime street",
+      "explicit"
+    ],
+    "promptProse": "A dramatic artistic anime poster where a monochrome violet-grey void breaks apart into vivid crimson, magenta, and iridescent paint splatters. Viewed from the side with a fluid arched back, Acheron places one hand gently on her chest and gazes back at the viewer with quiet melancholic poise as her dark silk robe dissolves into floating red spider-lily petals and liquid color streaks, framed by blurred foreground crimson splashes that add depth and tasteful convenient censoring.",
+    "animaCaption": "In a dramatic artistic poster where a dark violet void erupts into crimson and iridescent paint splatters, Acheron arches her back from the side with one hand on her chest looking at the viewer as her silk robe dissolves into spider-lily petals and paint trails behind a blurry foreground.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

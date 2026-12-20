@@ -1,0 +1,64 @@
+{
+  "kind": "blueprint",
+  "id": "hoshimi_miyabi_ink_splatter_kimono_poster",
+  "revision": 1,
+  "sortOrder": 19164,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "hoshimi_miyabi_ink_splatter_kimono_poster",
+    "characterId": "hoshimi_miyabi",
+    "title": "星见雅 · 泼墨朱彩溶衣概念海报",
+    "category": "艺术海报",
+    "action": "在浓墨、冰蓝与朱红泼彩交织的抽象空间里侧身微弓背脊，手按胸口冷眸回望，和风丝绸衣袖随墨彩消散",
+    "location": "浓墨、朱砂与霜蓝颜料飞溅的东方先锋海报空间",
+    "timeOfDay": "不限",
+    "lighting": "冷青剑意轮廓光与朱红高对比反光",
+    "camera": "from side, arched back portrait, blurry foreground ink and crimson splatter",
+    "mood": "凛冽惊艳、东方水墨与当代泼彩碰撞的高概念张力",
+    "adult": false,
+    "sampleRating": "R15",
+    "kreaStyleHint": "ink_wash_darkbrush",
+    "animaStyleHint": "ink_wash_darkbrush",
+    "description": "将东方水墨与高饱和现代泼彩融为一体的先锋概念海报。浓墨、冰青与朱砂在多色抽象背景上肆意飞溅，星见雅身着织金真丝短浴衣，肩袖边缘在空气中化作流动颜料与墨雾；她侧身轻弓背脊、一手抵在胸前，狐耳警觉立起，赤红双眸穿透前景虚化的泼墨直视镜头。",
+    "outfitId": "moonlight_yukata",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "traditional"
+    ],
+    "sceneTags": [
+      "art_poster",
+      "ink_splash",
+      "paint_splatter",
+      "dissolving_clothes",
+      "convenient_censoring"
+    ],
+    "promptTokens": [
+      "paint splatter",
+      "ink splash",
+      "blurry foreground",
+      "multicolored background",
+      "colorful",
+      "dissolving clothes",
+      "kimono",
+      "arched back",
+      "hand on own chest",
+      "from side",
+      "looking at viewer",
+      "cool intense crimson gaze",
+      "convenient censoring",
+      "high contrast graphic poster"
+    ],
+    "negativeTokens": [
+      "modern office",
+      "concrete building",
+      "cluttered background",
+      "explicit"
+    ],
+    "promptProse": "A striking high-contrast anime concept poster fusing traditional sumi ink wash with vivid crimson, icy cyan, and gold paint splatters across a multicolored abstract background. Seen from the side with a taut arched back, Hoshimi Miyabi rests one hand on her chest and fixes her composed crimson eyes on the viewer as the dark silk sleeves of her kimono dissolve into swirling ink and color mist, with blurred foreground paint streaks providing natural depth and artistic convenient censoring.",
+    "animaCaption": "In a high-contrast ink-and-paint splatter concept poster against a vivid multicolored crimson and icy-cyan background, Hoshimi Miyabi arches her back from the side with one hand on her chest looking at the viewer as her dark kimono dissolves into flowing ink splashes behind a blurry foreground.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

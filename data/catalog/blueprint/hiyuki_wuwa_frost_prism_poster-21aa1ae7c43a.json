@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "hiyuki_wuwa_frost_prism_poster",
+  "revision": 1,
+  "sortOrder": 19166,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "hiyuki_wuwa_frost_prism_poster",
+    "characterId": "hiyuki_wuwa",
+    "title": "绯雪 · 冰绯泼彩与掌心微光概念海报",
+    "category": "艺术海报",
+    "action": "在冰蓝、绯樱与鎏金抽象笔刷交织的梦幻画境中双手捧起发光冰晶樱花贴近胸口，振袖衣缘化作雪彩微雾",
+    "location": "冰青、绯粉与暖金水彩笔触铺展的东方梦幻概念空间",
+    "timeOfDay": "不限",
+    "lighting": "掌心冰晶柔光与通透水彩逆光",
+    "camera": "medium shot, painterly concept poster, blurry foreground frost petals and paint flecks",
+    "mood": "清雅空灵、如冬樱初绽般的梦幻画集意境",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "dreamy_pastel",
+    "animaStyleHint": "dreamy_pastel",
+    "description": "融合水彩速写笔触与轻盈泼彩的东方幻想概念海报。背景抛开实体神社，由冰蓝、樱粉与淡金抽象笔刷和柔和色块构筑出空灵画境；绯雪身着绯白绘羽振袖，广袖边缘在霜雾与彩点中微微溶散，双手把一朵晶莹发光的冰樱捧在胸前，安宁望向镜头。",
+    "outfitId": "crimson_sakura_furisode",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "formal"
+    ],
+    "sceneTags": [
+      "art_poster",
+      "painterly",
+      "pastel_colors",
+      "abstract_background",
+      "glowing_object"
+    ],
+    "promptTokens": [
+      "sketchy painterly style",
+      "soft paint splatter",
+      "blurry foreground",
+      "abstract icy blue pink and gold brush strokes",
+      "soft pastel shapes",
+      "dreamy whimsical atmosphere",
+      "dissolving furisode sleeve edges into frost mist",
+      "hands up",
+      "holding glowing translucent ice crystal blossom close to chest",
+      "both hands",
+      "gentle serene gaze",
+      "looking at viewer",
+      "medium shot"
+    ],
+    "negativeTokens": [
+      "modern city",
+      "cluttered shrine buildings",
+      "dark horror",
+      "harsh neon"
+    ],
+    "promptProse": "An ethereal painterly anime concept poster painted with expressive abstract strokes of glacier cyan, sakura pink, and soft gold alongside dreamy pastel shapes. Wearing her crimson-and-white sakura furisode whose wide sleeve edges dissolve softly into shimmering frost-tinted pigment mist, Hiyuki cradles a small glowing translucent ice blossom close to her chest with both hands, her calm crimson eyes meeting the viewer through blurred foreground petals and delicate flecks of paint.",
+    "animaCaption": "In an ethereal painterly concept poster with abstract icy-blue, sakura-pink, and gold background brush strokes and soft pastel shapes, Hiyuki holds a small glowing translucent ice blossom close to her chest with both hands as her furisode sleeves soften into frost mist behind a blurry foreground.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

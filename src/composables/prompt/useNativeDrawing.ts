@@ -29,7 +29,7 @@ import { captureResultContext } from '@/utils/resultContext'
 import { mossModels } from '@/config/directImageModels'
 import {
   applyMossStyleModifiers, atmosphereBoostTokens, drawingAtmosphereBoosts,
-  drawingStyleEra, stripEraConflictingNegative, styleEraTokens,
+  drawingStyleEra, stripEraConflictingNegative, stripPromptConflictingNegative, styleEraTokens,
 } from '@/storage/styleEra'
 
 function layoutHash(input: string) {
@@ -89,7 +89,10 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
     const description = workspace.pb.visualDescription
     const negative = stripEraConflictingNegative(form?.negative ?? '', drawingStyleEra.value)
     try {
-      if (mode.value !== 'moss') return { ...nativeDrawingPrompt(workspace.healthBindings.structuredPlan.value, description, negative), error: '' }
+      if (mode.value !== 'moss') {
+        const rendered = nativeDrawingPrompt(workspace.healthBindings.structuredPlan.value, description, negative)
+        return { ...rendered, negative: stripPromptConflictingNegative(rendered.negative, rendered.prompt), error: '' }
+      }
       const size = mossCanvas()
       if (usingMossTaskPrompt.value) {
         const raw = form?.prompt ?? ''

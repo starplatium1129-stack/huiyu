@@ -40,7 +40,8 @@ function conflictsWithFairSkin(value: string): boolean {
 }
 function conflictsWithAtmosphereBackground(value: string): boolean {
   const text = normalizeKey(value).replace(/_/g, ' ')
-  return /^(?:simple|white|black|grey|gray|plain|solid|transparent|gradient|sharp|detailed|clear|crisp)\s+background$/.test(text)
+  return /^(?:simple|white|black|grey|gray|plain|solid|transparent|gradient|sharp|detailed|clear|crisp|abstract|multicolored|colorful|painted|painterly)\s+background$/.test(text)
+    || /\b(?:paint splatter|abstract background|multicolored background)\b/.test(text)
 }
 
 function buildAnimaVisualDirection(plan: PromptPlan): string {

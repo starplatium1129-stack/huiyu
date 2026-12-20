@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": [
+    "blueprint/acheron_crimson_dissolve_silk_poster-c9d6a314d08b.json",
     "blueprint/acheron_crimson_draw-f835518f859a.json",
     "blueprint/acheron_crossroads_map-8f86d1e0ddc0.json",
     "blueprint/acheron_dawn_blanket-bec939f7298e.json",
@@ -943,6 +944,7 @@
     "blueprint/frieren_lingerie_whisper-d7d7453e7173.json",
     "blueprint/frieren_magic_library-9110848cea93.json",
     "blueprint/frieren_park_bench-a0f0df716e1b.json",
+    "blueprint/frieren_pastel_brushstroke_gem_poster-29bdcd9bd968.json",
     "blueprint/frieren_r18_elf_ears-494b8dc91b68.json",
     "blueprint/frieren_r18_fireplace_night-63f90851a69b.json",
     "blueprint/frieren_r18_inn_bath-0d35be990189.json",
@@ -985,6 +987,7 @@
     "blueprint/furina_salon_solitaire_tea-11fa710c8b75.json",
     "blueprint/furina_stage_musical_climax-534ffa74982b.json",
     "blueprint/furina_swimsuit_allure-bf2865df270b.json",
+    "blueprint/furina_watercolor_dissolve_stage_poster-8cd3a4447a05.json",
     "blueprint/futaba_rio_r18_b8_01-0cf1694c80dd.json",
     "blueprint/futaba_rio_r18_b8_02-1ba0ab3c7f0e.json",
     "blueprint/futaba_rio_r18_b8_03-9946a432c685.json",
@@ -1056,6 +1059,7 @@
     "blueprint/haruno_record_player_melancholy-83fbf2d2b3e9.json",
     "blueprint/haruno_winter_trenchcoat_snow_walk-49efc9e83e71.json",
     "blueprint/hashima_izumi_lingerie_whisper-72d7323fdaad.json",
+    "blueprint/hatsune_miku_chromatic_splatter_poster-0502af3d266d.json",
     "blueprint/hatsune_miku_concert-ad0d8341ea90.json",
     "blueprint/hatsune_miku_convenience_night-a174bda37b9f.json",
     "blueprint/hatsune_miku_lingerie_whisper-292d88ecb648.json",
@@ -1101,6 +1105,7 @@
     "blueprint/hiuchidani_mei_swimsuit_allure-1946d154a923.json",
     "blueprint/hiyuki_wuwa_academy_window_talisman-b6eaefd92c39.json",
     "blueprint/hiyuki_wuwa_cabin_warm_soup_deadpan-4dfb347133e6.json",
+    "blueprint/hiyuki_wuwa_frost_prism_poster-21aa1ae7c43a.json",
     "blueprint/hiyuki_wuwa_glacier_hot_cove_swimsuit-015535c588da.json",
     "blueprint/hiyuki_wuwa_moonlit_veranda_frost_gaze-ca6ee13c2d34.json",
     "blueprint/hiyuki_wuwa_r18_futon_crimson_ribbon_pov-5309e3475404.json",
@@ -1167,6 +1172,7 @@
     "blueprint/hoshiguma_arknights_summer_fan-c9f4e37c06e4.json",
     "blueprint/hoshiguma_arknights_swimsuit_allure-64c4f70d6934.json",
     "blueprint/hoshiguma_arknights_tea_house-74cd56de931f.json",
+    "blueprint/hoshimi_miyabi_ink_splatter_kimono_poster-85d9d106ea90.json",
     "blueprint/hoshimi_miyabi_lingerie_whisper-e42dbbda30de.json",
     "blueprint/hoshimi_miyabi_swimsuit_allure-cfd6529f5c71.json",
     "blueprint/hoshino_ai_backstage-2a22b27eda1d.json",
@@ -7038,7 +7044,11 @@
     "scene/sc309-4368cbc71973.json",
     "scene/sc310-8d28d59ecb8e.json",
     "scene/sc311-c38813f4e2ff.json",
-    "scene/sc312-c1c3483db6a3.json"
+    "scene/sc312-c1c3483db6a3.json",
+    "scene/sc313-f27b7fcfb2c4.json",
+    "scene/sc314-db12be852e43.json",
+    "scene/sc315-5fb1dc4d6753.json",
+    "scene/sc316-abe6677ccaaf.json"
   ],
   "retired": [
     {

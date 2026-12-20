@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "frieren_pastel_brushstroke_gem_poster",
+  "revision": 1,
+  "sortOrder": 19162,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "frieren_pastel_brushstroke_gem_poster",
+    "characterId": "frieren",
+    "title": "芙莉莲 · 粉彩笔触与掌心蓝花绘本海报",
+    "category": "艺术海报",
+    "action": "在柔和绿黄粉抽象笔刷背景前双手捧着一枚发光的苍蓝魔力晶花贴近胸口，安静垂眸望向镜头",
+    "location": "柔和鼠尾草绿、鹅黄与淡粉抽象笔触铺陈的梦幻绘本空间",
+    "timeOfDay": "不限",
+    "lighting": "掌心苍蓝魔力微光近距照明与柔和粉彩漫射光",
+    "camera": "medium shot, centered storybook poster, painterly abstract brush strokes background",
+    "mood": "静谧童话、温柔隽永的千年旅途绘本诗意",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "soft_watercolor",
+    "animaStyleHint": "soft_watercolor",
+    "description": "用速写水彩与柔和粉彩色块替代真实风景的绘本概念海报。鼠尾草绿、浅黄与樱粉笔刷在身后自由晕开，芙莉莲双手把一朵凝结着微光的苍蓝晶花捧在胸口，微弱蓝光映亮她白金法袍的滚边与清澈绿眸，静谧而充满幻想气息。",
+    "outfitId": "wizard_robe",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "fantasy"
+    ],
+    "sceneTags": [
+      "art_poster",
+      "painterly",
+      "watercolor",
+      "abstract_background",
+      "glowing_object"
+    ],
+    "promptTokens": [
+      "sketchy painterly style",
+      "watercolor brush strokes",
+      "abstract green yellow and pink background",
+      "soft pastel shapes",
+      "dreamy whimsical atmosphere",
+      "hands up",
+      "holding glowing blue gem and blue flower close to chest",
+      "both hands",
+      "closed mouth",
+      "gentle focused expression",
+      "looking at viewer",
+      "soft glowing rim light on face",
+      "medium shot"
+    ],
+    "negativeTokens": [
+      "realistic room",
+      "modern city",
+      "dark horror",
+      "harsh neon"
+    ],
+    "promptProse": "A dreamy storybook anime illustration rendered in a sketchy, painterly watercolor style with abstract sage-green, butter-yellow, and soft rose-pink background brush strokes and drifting pastel shapes. Centered in a gentle medium portrait, Frieren cradles a small glowing azure mana gem and pale blue blossom close to her chest between both hands, its calm luminescence illuminating her silver twintails, gold-trimmed white robe, and quiet serene gaze.",
+    "animaCaption": "An anime illustration in a sketchy painterly style with abstract green, yellow, and pastel-pink background brush strokes and whimsical pastel shapes. Frieren holds a small glowing blue mana crystal close to her chest with both hands, looking gently toward the viewer in a dreamy atmosphere.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "scene",
+  "id": "sc313",
+  "revision": 1,
+  "sortOrder": 92,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "sc313",
+    "title": "泼彩溶解 · 绯樱和服概念海报",
+    "char": "nene",
+    "character": [
+      "nene"
+    ],
+    "category": "艺术海报",
+    "rating": "R15",
+    "mature": false,
+    "location": "多色泼彩与前景虚化颜料飞溅的抽象海报空间",
+    "time": "不限",
+    "timeOfDay": "all_day",
+    "season": "不限",
+    "weather": "抽象泼彩",
+    "lighting": "高饱和霓彩轮廓光与通透柔光",
+    "camera": "侧面反弓半身概念海报与前景泼彩虚化",
+    "emotion": "迷离脆弱",
+    "recommendedSize": "832×1216",
+    "lora": "ayachi_nene_v21_anima",
+    "prompt": "1girl, solo, ayachi_nene, white_hair, low_twintails, purple_eyes, ahoge, pink_hair_ribbons, paint splatter, blurry foreground, multicolored background, colorful, dissolving clothes, kimono, floral kimono, arched back, hand on own chest, from side, looking at viewer, blush, parted lips, convenient censoring, vibrant artbook poster, dynamic paint splashes",
+    "negative": "realistic room, furniture, flat grey background, watermark, text",
+    "animaCaption": "Captured from the side as an expressive graphic art poster against a vivid multicolored paint-splattered void, Ayachi Nene arches her back with one hand pressed lightly over her chest and looks back toward the viewer. Her lavender-and-crimson floral kimono dissolves along the shoulder and hem into bright bursts of magenta, cyan, and gold paint, while blurry foreground splatters drift across the lens for artistic convenient censoring.",
+    "promptProse": "An expressive anime artbook cover composition set against a vivid, multicolored abstract background exploding with layered paint splatters in magenta, sakura pink, turquoise, and gold. Seen from the side with a graceful arched back, Ayachi Nene rests one hand gently against her chest while turning her purple eyes directly toward the viewer with a flushed, breathless expression. Her silk floral kimono dissolves into liquid color trails and floating pigment droplets, while out-of-focus foreground paint splashes sweep across the frame to create crisp spatial depth and tasteful natural framing.",
+    "story": "脱离所有日常房间与布景的高概念艺术海报：浅紫绯樱和服在肩线与袖缘化作飞溅的绚丽颜料，宁宁侧身轻弓起背脊，一手按在胸口回眸望来，近景虚化的泼彩在镜头前掠过，留下一瞬似真似幻的画集封面张力。",
+    "tags": [
+      "art_poster",
+      "paint_splatter",
+      "blurry_foreground",
+      "multicolored_background",
+      "colorful",
+      "dissolving_clothes",
+      "kimono",
+      "arched_back",
+      "hand_on_own_chest",
+      "from_side",
+      "convenient_censoring"
+    ],
+    "usage": [
+      "艺术海报",
+      "壁纸级",
+      "展示图"
+    ]
+  }
+}

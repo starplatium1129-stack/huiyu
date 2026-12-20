@@ -119,5 +119,6 @@ export const SCENE_THEMES: SceneThemeDef[] = [
   { id:'travel',   label:'旅行',    iconName:'plane',     cat:['旅行'] },
   { id:'festival', label:'节日',    iconName:'flower',    cat:['祭典・节日'] },
   { id:'story',    label:'剧情',    iconName:'play',      cat:['战斗','Active Sync'] },
+  { id:'艺术海报', label:'艺术海报', iconName:'spark',     cat:['艺术海报'] },
   { id:'fanwork',  label:'同人',    iconName:'spark',     cat:['同人'] },
 ]

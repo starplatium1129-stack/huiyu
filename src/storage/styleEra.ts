@@ -50,6 +50,30 @@ export function stripEraConflictingNegative(negative: string, id = drawingStyleE
     .join(', ')
 }
 
+/** 正向词显式要求巧合遮挡或抽象/泼彩背景时，自动剥离默认负向里会抵消效果的冲突词。 */
+export function stripPromptConflictingNegative(negative: string, positive: string): string {
+  if (!negative.trim() || !positive.trim()) return negative
+  const normalizedPositive = positive.toLowerCase().replace(/_/g, ' ')
+  const blocked = new Set<string>()
+  if (/\bconvenient censoring\b/.test(normalizedPositive)) {
+    blocked.add('censor')
+  }
+  if (/\b(?:abstract background|multicolored background|paint splatter|sketchy painterly|watercolor brush strokes|pastel shapes)\b/.test(normalizedPositive)) {
+    blocked.add('abstract')
+    blocked.add('simple background')
+  }
+  if (!blocked.size) return negative
+  return negative
+    .split(',')
+    .map(part => part.trim())
+    .filter(part => {
+      if (!part) return false
+      const bare = part.toLowerCase().replace(/^[(\[]+|[)\]]+$/g, '').replace(/_/g, ' ').trim()
+      return !blocked.has(bare)
+    })
+    .join(', ')
+}
+
 /** Merge era (into quality line) and atmosphere tokens into a compiled MOSS prompt without breaking layout JSON. */
 export function applyMossStyleModifiers(
   prompt: string,

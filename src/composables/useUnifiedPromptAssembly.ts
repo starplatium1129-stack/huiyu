@@ -6,7 +6,7 @@ import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { STUDIO_PROMPT_SUBJECTS, SHOT, LIGHTING, COMPOSITION, COLOR_MOODS } from '@/config/promptConstants'
 import {
   atmosphereBoostTokens, drawingAtmosphereBoosts, drawingStyleEra,
-  stripEraConflictingNegative, styleEraTokens,
+  stripEraConflictingNegative, stripPromptConflictingNegative, styleEraTokens,
 } from '@/storage/styleEra'
 import { artistStyleProse, artistTagsForEngine } from '@/config/artistStyles'
 import {
@@ -350,7 +350,11 @@ export function useUnifiedPromptAssembly(
 
   // Batch preparation can read the studio negative independently of the selected subject.
   const studioResult = computed(() => engine.value === 'sd' ? null : buildResult('studio', engine.value))
-  const studioNegative = computed(() => stripEraConflictingNegative(engine.value === 'sd' ? studio.legacyNegative.value : studioResult.value?.negative ?? '', drawingStyleEra.value))
+  const studioNegative = computed(() => {
+    const raw = stripEraConflictingNegative(engine.value === 'sd' ? studio.legacyNegative.value : studioResult.value?.negative ?? '', drawingStyleEra.value)
+    const positive = engine.value === 'sd' ? studio.legacyPositive.value : studioResult.value?.prompt ?? ''
+    return stripPromptConflictingNegative(raw, positive)
+  })
   const result = computed(() => engine.value === 'sd' ? null : kind.value === 'studio' ? studioResult.value : buildResult(kind.value, engine.value))
   function withCast(plan: PromptPlan | null, target: 'anima' | 'moss') {
     if (!plan || !pb.cast.length) return plan
@@ -382,16 +386,17 @@ export function useUnifiedPromptAssembly(
 
   const negativePrompt = computed(() => {
     const eraId = drawingStyleEra.value
+    const positive = positivePrompt.value
     if (engine.value === 'sd') {
-      if (kind.value === 'studio') return stripEraConflictingNegative(studio.legacyNegative.value, eraId)
+      if (kind.value === 'studio') return stripPromptConflictingNegative(stripEraConflictingNegative(studio.legacyNegative.value, eraId), positive)
       return kind.value === 'free' && resolveDrawCapabilities('sd', modelProfile.value).negative
-        ? stripEraConflictingNegative(mergeTokenText(pb.sdParams.negativeCustom, modelProfile.value?.negative_prefix || ''), eraId) : ''
+        ? stripPromptConflictingNegative(stripEraConflictingNegative(mergeTokenText(pb.sdParams.negativeCustom, modelProfile.value?.negative_prefix || ''), eraId), positive) : ''
     }
-    const negative = stripEraConflictingNegative(result.value?.negative ?? '', eraId)
+    const negative = stripPromptConflictingNegative(stripEraConflictingNegative(result.value?.negative ?? '', eraId), positive)
     if (!animaCastPlan.value) return negative
     const shared = cleanCastNegative(negative)
     const keys = new Set(tokenize(shared).map(normalizeKey))
-    return stripEraConflictingNegative([shared, ...animaCastPlan.value.negative.filter(token => !keys.has(normalizeKey(token)))].filter(Boolean).join(', '), eraId)
+    return stripPromptConflictingNegative(stripEraConflictingNegative([shared, ...animaCastPlan.value.negative.filter(token => !keys.has(normalizeKey(token)))].filter(Boolean).join(', '), eraId), positive)
   })
   const previewPrompt = computed(() => {
     const positive = positivePrompt.value

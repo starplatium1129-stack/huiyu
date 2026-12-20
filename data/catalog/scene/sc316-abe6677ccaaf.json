@@ -1,0 +1,51 @@
+{
+  "kind": "scene",
+  "id": "sc316",
+  "revision": 1,
+  "sortOrder": 95,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "sc316",
+    "title": "暗刷水彩 · 琥珀微光绘本海报",
+    "char": "natsume",
+    "character": [
+      "natsume"
+    ],
+    "category": "艺术海报",
+    "rating": "All",
+    "mature": false,
+    "location": "青绿琥珀与淡绯抽象笔触铺陈的绘本画境",
+    "time": "不限",
+    "timeOfDay": "all_day",
+    "season": "秋",
+    "weather": "梦幻柔光",
+    "lighting": "掌心琥珀光球暖光与通透水彩环境光",
+    "camera": "半身绘本概念肖像与抽象水彩笔刷背景",
+    "emotion": "静谧温柔",
+    "recommendedSize": "832×1216",
+    "lora": "shiki_natsume_v21_anima",
+    "prompt": "1girl, solo, shiki_natsume, black_hair, long_hair, yellow_eyes, mole_under_eye, two red hairclips, white blouse, black ribbon trim, hands up, holding glowing gem, glowing amber orb, close to chest, closed mouth, gentle serene gaze, looking at viewer, sketchy painterly style, watercolor strokes, abstract green and amber background, soft pastel shapes, dreamy whimsical atmosphere, medium shot",
+    "negative": "photorealistic room, cluttered interior, harsh fluorescent light, watermark, text",
+    "animaCaption": "An expressive anime illustration in a sketchy, painterly watercolor style with abstract emerald, warm amber, and soft rose background strokes and drifting pastel shapes. Shiki Natsume wears an ivory blouse with crisp black trim and holds a small glowing amber crystal close to her chest with both hands, her rare quiet smile warmed by the golden light.",
+    "promptProse": "A poetic painterly anime illustration framed against abstract gouache and watercolor strokes in deep sage green, warm honey gold, and muted rose-pink pastel shapes. Wearing a minimalist ivory blouse edged with black trim, Shiki Natsume cradles a small glowing amber light-gem close to her chest between both hands, her long black hair and red hairclips catching soft warm rim highlights as she looks toward the viewer with quiet, unguarded tenderness.",
+    "story": "厚涂速写笔触与水彩晕染在背景铺开柔和的青绿与琥珀色块。素白黑边衬衫映衬着夏目沉静的侧颜，她用双手捧住一枚发着暖光的琥珀晶石，难得卸下防备，呈现出柔和通透的绘本级单幅质感。",
+    "tags": [
+      "art_poster",
+      "painterly",
+      "sketchy",
+      "watercolor",
+      "abstract_background",
+      "pastel_colors",
+      "holding_gem",
+      "glowing_object",
+      "dreamy",
+      "medium_shot"
+    ],
+    "usage": [
+      "艺术海报",
+      "壁纸级",
+      "展示图"
+    ]
+  }
+}

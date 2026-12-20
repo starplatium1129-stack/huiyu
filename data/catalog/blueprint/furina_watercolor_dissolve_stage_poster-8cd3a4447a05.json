@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "furina_watercolor_dissolve_stage_poster",
+  "revision": 1,
+  "sortOrder": 19163,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "furina_watercolor_dissolve_stage_poster",
+    "characterId": "furina",
+    "title": "芙宁娜 · 水彩溶纱与多色舞台概念海报",
+    "category": "艺术海报",
+    "action": "在多色水彩泼溅的抽象舞台光幕中轻盈后仰回眸，蓝白薄纱裙摆与缎带在边缘化作流光水彩飞溅",
+    "location": "群青、鎏金与湖蓝水彩泼溅交织的戏剧抽象海报空间",
+    "timeOfDay": "不限",
+    "lighting": "戏剧性冷暖撞色轮廓光与水彩通透反光",
+    "camera": "three-quarter side view, graceful arched posture, blurry foreground watercolor droplets",
+    "mood": "华丽轻盈、剧场谢幕般的浪漫梦幻感",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "soft_watercolor",
+    "animaStyleHint": "soft_watercolor",
+    "description": "宛如歌剧画集封面的水彩概念海报：没有实体幕布，只有群青、湖蓝与暖金水彩在空中飞溅晕染。芙宁娜身着蓝白薄纱舞台裙，裙尾与缎带在光影中逐渐溶化为半透明水色粒子，她侧身优雅后仰，一手轻按胸口望向镜头，异色双眸闪烁着剧场星芒。",
+    "outfitId": "blue_white_chiffon_gown",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "formal"
+    ],
+    "sceneTags": [
+      "art_poster",
+      "watercolor",
+      "paint_splatter",
+      "dissolving_clothes",
+      "colorful"
+    ],
+    "promptTokens": [
+      "paint splatter",
+      "watercolor splashes",
+      "blurry foreground",
+      "multicolored background",
+      "colorful",
+      "dissolving ribbons and sheer hem",
+      "arched back",
+      "hand on own chest",
+      "from side",
+      "looking at viewer",
+      "sparkling heterochromia eyes",
+      "luminous water droplets",
+      "theatrical artbook poster"
+    ],
+    "negativeTokens": [
+      "realistic theater seats",
+      "modern microphone",
+      "cluttered props",
+      "dull grey"
+    ],
+    "promptProse": "A luminous watercolor anime poster set against an abstract multicolored field of sapphire, cyan, pearl-white, and gold splashes. Captured in a graceful side-turned arched pose, Furina rests one hand lightly over her chest and looks back toward the viewer with sparkling mismatched eyes as the sheer ribbons and hem of her blue-and-white chiffon stage gown dissolve into radiant water droplets and painted mist, with blurred foreground splashes creating airy theatrical depth.",
+    "animaCaption": "In a luminous watercolor art poster against multicolored blue, cyan, and gold paint splashes, Furina arches gracefully from the side with one hand on her chest looking at the viewer while the sheer ribbons of her blue-and-white stage gown dissolve into glowing watercolor droplets behind a blurry foreground.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

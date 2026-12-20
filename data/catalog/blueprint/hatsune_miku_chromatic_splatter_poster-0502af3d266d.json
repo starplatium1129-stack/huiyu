@@ -1,0 +1,63 @@
+{
+  "kind": "blueprint",
+  "id": "hatsune_miku_chromatic_splatter_poster",
+  "revision": 1,
+  "sortOrder": 19161,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "hatsune_miku_chromatic_splatter_poster",
+    "characterId": "hatsune_miku",
+    "title": "初音未来 · 荧光泼彩与花瓣解构海报",
+    "category": "艺术海报",
+    "action": "在纯青与荧光泼彩的抽象视觉空间中比出俏皮手势回望镜头，发梢与肩侧绽放出撞色花瓣与颜料流光",
+    "location": "高饱和青绿底色与荧光粉黄泼彩构成的潮流艺术海报空间",
+    "timeOfDay": "不限",
+    "lighting": "通透高对比霓虹轮廓光与清爽平面插画受光",
+    "camera": "medium close-up, dynamic graphic poster framing, blurry foreground paint droplets",
+    "mood": "先锋绚丽、高饱和潮流电子歌姬视觉张力",
+    "adult": false,
+    "sampleRating": "All",
+    "kreaStyleHint": "neon_abstract",
+    "animaStyleHint": "neon_abstract",
+    "description": "完全脱离写实舞台的高饱和平面概念海报：明快青绿底色上炸开荧光品红、柠檬黄与钴蓝泼彩，鲜艳花朵与液态颜料从双马尾和肩线旁解构迸发。初音未来扬起灵动笑意望向镜头，前景虚化的彩滴拉出强烈景深，像一张限量版电子单曲封面。",
+    "outfitId": "stage",
+    "recommendedSize": "832x1216",
+    "coverageTags": [
+      "stage"
+    ],
+    "sceneTags": [
+      "art_poster",
+      "paint_splatter",
+      "colorful",
+      "abstract_background",
+      "pop_art"
+    ],
+    "promptTokens": [
+      "paint splatter",
+      "blurry foreground",
+      "multicolored background",
+      "vibrant turquoise graphic background",
+      "colorful",
+      "pop art flowers bursting around silhouette",
+      "dynamic paint streaks in magenta yellow and cyan",
+      "playful hand gesture near face",
+      "bright confident smile",
+      "looking at viewer",
+      "high contrast",
+      "artbook cover composition",
+      "medium close-up"
+    ],
+    "negativeTokens": [
+      "realistic room",
+      "crowd",
+      "cluttered stage equipment",
+      "muted dull colors"
+    ],
+    "promptProse": "A bold, high-contrast anime pop-art poster set against a vivid turquoise graphic background fractured by explosive magenta, lemon-yellow, and cobalt paint splatters. Hatsune Miku flashes a playful smile toward the viewer with dynamic hand gestures as bright stylized blossoms and fluid streaks of neon pigment burst around her flowing teal twintails and stage outfit, framed by blurred foreground color droplets for crisp editorial depth.",
+    "animaCaption": "In a bold high-contrast graphic poster against a vibrant turquoise background streaked with magenta and yellow paint splatters and stylized flowers, Hatsune Miku poses playfully looking at the viewer with blurred color droplets sweeping across the foreground.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
+  }
+}

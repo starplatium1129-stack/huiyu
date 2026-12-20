@@ -1,0 +1,53 @@
+{
+  "kind": "scene",
+  "id": "sc315",
+  "revision": 1,
+  "sortOrder": 94,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "sc315",
+    "title": "泼墨霓彩 · 溶羽和服概念海报",
+    "char": "natsume",
+    "character": [
+      "natsume"
+    ],
+    "category": "艺术海报",
+    "rating": "R15",
+    "mature": false,
+    "location": "朱红墨韵与青金泼彩交错的抽象海报空间",
+    "time": "不限",
+    "timeOfDay": "all_day",
+    "season": "不限",
+    "weather": "抽象泼彩",
+    "lighting": "高对比朱金侧逆光与冷青补光",
+    "camera": "侧面反弓肖像与前景泼墨飞溅虚化",
+    "emotion": "冷艳撩人",
+    "recommendedSize": "832×1216",
+    "lora": "shiki_natsume_v21_anima",
+    "prompt": "1girl, solo, shiki_natsume, black_hair, long_hair, yellow_eyes, mole_under_eye, two red hairclips, paint splatter, ink splash, blurry foreground, multicolored background, colorful, dissolving clothes, black and crimson kimono, arched back, hand on own chest, from side, looking at viewer, faint blush, cool seductive gaze, convenient censoring, high contrast, artistic poster",
+    "negative": "realistic room, furniture, mundane street, watermark, text",
+    "animaCaption": "Framed from the side as a striking high-contrast graphic poster against multicolored vermilion, teal, and gold paint splatters, Shiki Natsume arches her back with one hand resting on her chest and fixes her sharp golden eyes on the viewer. Her black-and-crimson silk kimono dissolves into swirling ink and vivid paint droplets, while blurred foreground splashes sweep across the lens for seamless artistic convenient censoring.",
+    "promptProse": "A high-contrast anime concept poster set inside an abstract field of explosive crimson, teal, gold, and sumi-ink splatters. Captured in a dramatic side profile with an arched back, Shiki Natsume presses one hand lightly over her chest while turning her cool golden gaze and faint tear-mole profile toward the viewer. Her dark obsidian and vermilion kimono dissolves along its edges into luminous liquid pigment, while out-of-focus foreground ink and color splashes cut dynamically across the camera for layered depth and tasteful artistic concealment.",
+    "story": "黑红织锦和服在飞溅的朱砂、墨色与青金颜料间层层溶解。夏目于侧影中舒展反弓线条，指尖轻抵胸口，金眸隔着前景虚化的泼墨直视镜头，冷冽又带着一丝危险的画册封面美感。",
+    "tags": [
+      "art_poster",
+      "paint_splatter",
+      "ink_splash",
+      "blurry_foreground",
+      "multicolored_background",
+      "colorful",
+      "dissolving_clothes",
+      "kimono",
+      "arched_back",
+      "hand_on_own_chest",
+      "from_side",
+      "convenient_censoring"
+    ],
+    "usage": [
+      "艺术海报",
+      "壁纸级",
+      "展示图"
+    ]
+  }
+}

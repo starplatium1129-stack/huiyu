@@ -1,0 +1,51 @@
+{
+  "kind": "scene",
+  "id": "sc314",
+  "revision": 1,
+  "sortOrder": 93,
+  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
+  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "data": {
+    "id": "sc314",
+    "title": "粉彩笔触 · 掌心星芒绘本海报",
+    "char": "nene",
+    "character": [
+      "nene"
+    ],
+    "category": "艺术海报",
+    "rating": "All",
+    "mature": false,
+    "location": "柔和绿黄粉抽象笔刷与粉彩色块构成的绘本画境",
+    "time": "不限",
+    "timeOfDay": "all_day",
+    "season": "春",
+    "weather": "梦幻柔光",
+    "lighting": "掌心发光星晶近距暖光与粉彩漫射天光",
+    "camera": "半身居中绘本概念肖像与抽象笔触背景",
+    "emotion": "温柔专注",
+    "recommendedSize": "832×1216",
+    "lora": "ayachi_nene_v21_anima",
+    "prompt": "1girl, solo, ayachi_nene, white_hair, low_twintails, purple_eyes, ahoge, pink_hair_ribbons, white dress, black trim, hands up, holding glowing gem, glowing violet crystal, close to chest, blush, closed mouth, gentle expression, looking at viewer, sketchy painterly style, abstract background, pastel shapes, green and yellow brush strokes, dreamy whimsical atmosphere, colorful, medium shot",
+    "negative": "photorealistic room, cluttered interior, harsh shadows, dark horror, watermark, text",
+    "animaCaption": "An anime illustration in a sketchy, painterly style with expressive abstract green, yellow, and pastel-pink background brush strokes and dreamy whimsical shapes. Ayachi Nene wears a crisp white dress with fine black trim and cradles a small glowing violet crystal close to her chest with both hands, her gentle focused gaze lit softly by the radiant gem.",
+    "promptProse": "A dreamy storybook anime illustration rendered with loose painterly brushwork and soft pastel geometric shapes in fresh mint green, butter yellow, and blossom pink swirling across an abstract background. Centered in a tender medium portrait, Ayachi Nene wears a delicate white dress with subtle black ribbon trim as she cups a small, luminous amethyst-blue gem close to her chest with both hands. Soft radiance from the crystal warms her cheeks and catches the highlights in her silver-white low twintails and purple eyes, balancing expressive sketchy texture with crisp, vibrant color.",
+    "story": "像手绘插画集扉页一样轻盈的抽象笔触海报：没有具体房间，只有绿黄粉三色交织的柔和笔刷与色块。宁宁换上干净的黑边白裙，双手把一枚微微发光的紫晶捧在胸口，光晕映亮她专注又温柔的眼神。",
+    "tags": [
+      "art_poster",
+      "painterly",
+      "sketchy",
+      "abstract_background",
+      "pastel_colors",
+      "holding_gem",
+      "glowing_object",
+      "white_dress",
+      "dreamy",
+      "medium_shot"
+    ],
+    "usage": [
+      "艺术海报",
+      "壁纸级",
+      "展示图"
+    ]
+  }
+}
