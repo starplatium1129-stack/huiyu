@@ -1,16 +1,263 @@
 use crate::{AppState, error::ApiError};
 use axum::{
-    body::Body,
+    body::{Body, Bytes},
     extract::{Request, State},
     http::{HeaderValue, Method, StatusCode},
     response::{IntoResponse, Response},
 };
 use futures_util::StreamExt;
-use std::path::{Path, PathBuf};
+use lru::LruCache;
+use std::{
+    num::NonZeroUsize,
+    path::{Path, PathBuf},
+    sync::Mutex,
+};
 use tower_http::services::ServeFile;
 mod extra;
 pub(crate) mod preview;
 mod showcase;
+
+const IMMUTABLE_CACHE_ENTRIES: usize = 256;
+const IMMUTABLE_CACHE_MAX_BYTES: usize = 16 * 1024 * 1024;
+const IMMUTABLE_MAX_FILE_BYTES: u64 = 512 * 1024;
+const MUTABLE_CACHE_ENTRIES: usize = 64;
+const MUTABLE_CACHE_MAX_BYTES: usize = 4 * 1024 * 1024;
+const MUTABLE_MAX_FILE_BYTES: u64 = 256 * 1024;
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+enum EncodingPref {
+    Identity,
+    BrOnly,
+    GzipOnly,
+    BrFirst,
+    GzipFirst,
+}
+
+impl EncodingPref {
+    fn from_header(header: Option<&str>) -> Self {
+        let Some(value) = header else {
+            return Self::Identity;
+        };
+        let br = crate::remote_content::encoding_quality(value, "br");
+        let gz = crate::remote_content::encoding_quality(value, "gzip");
+        match (br > 0.0, gz > 0.0) {
+            (false, false) => Self::Identity,
+            (true, false) => Self::BrOnly,
+            (false, true) => Self::GzipOnly,
+            (true, true) => {
+                if gz > br {
+                    Self::GzipFirst
+                } else {
+                    Self::BrFirst
+                }
+            }
+        }
+    }
+}
+
+#[derive(Clone, PartialEq, Eq, Hash)]
+struct StaticCacheKey {
+    base: PathBuf,
+    relative: String,
+    pref: EncodingPref,
+}
+
+#[derive(Clone)]
+struct CachedStaticPayload {
+    bytes: Bytes,
+    etag: String,
+    encoding: Option<&'static str>,
+    content_type: &'static str,
+    vary_encoding: bool,
+    resolved_webp: bool,
+    immutable: bool,
+}
+
+#[derive(Clone)]
+struct CachedMutablePayload {
+    source_file: PathBuf,
+    source_stamp: (u64, u128),
+    served_file: PathBuf,
+    served_stamp: (u64, u128),
+    payload: CachedStaticPayload,
+}
+
+struct ByteLru<V> {
+    entries: LruCache<StaticCacheKey, V>,
+    bytes: usize,
+    max_bytes: usize,
+}
+
+impl<V> ByteLru<V> {
+    fn new(capacity: usize, max_bytes: usize) -> Self {
+        Self {
+            entries: LruCache::new(NonZeroUsize::new(capacity).unwrap()),
+            bytes: 0,
+            max_bytes,
+        }
+    }
+
+    fn put(&mut self, key: StaticCacheKey, value: V, size: usize, size_of: impl Fn(&V) -> usize) {
+        if size > self.max_bytes {
+            return;
+        }
+        if let Some(old) = self.entries.pop(&key) {
+            self.bytes = self.bytes.saturating_sub(size_of(&old));
+        }
+        while self.bytes + size > self.max_bytes {
+            let Some((_, old)) = self.entries.pop_lru() else {
+                break;
+            };
+            self.bytes = self.bytes.saturating_sub(size_of(&old));
+        }
+        self.bytes += size;
+        self.entries.put(key, value);
+    }
+
+    fn remove(&mut self, key: &StaticCacheKey, size_of: impl Fn(&V) -> usize) {
+        if let Some(old) = self.entries.pop(key) {
+            self.bytes = self.bytes.saturating_sub(size_of(&old));
+        }
+    }
+}
+
+struct StaticCacheInner {
+    immutable: ByteLru<CachedStaticPayload>,
+    mutable: ByteLru<CachedMutablePayload>,
+}
+
+pub(crate) struct StaticCache(Mutex<StaticCacheInner>);
+
+impl Default for StaticCache {
+    fn default() -> Self {
+        Self(Mutex::new(StaticCacheInner {
+            immutable: ByteLru::new(IMMUTABLE_CACHE_ENTRIES, IMMUTABLE_CACHE_MAX_BYTES),
+            mutable: ByteLru::new(MUTABLE_CACHE_ENTRIES, MUTABLE_CACHE_MAX_BYTES),
+        }))
+    }
+}
+
+impl StaticCache {
+    fn get_immutable(&self, key: &StaticCacheKey) -> Option<CachedStaticPayload> {
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .immutable
+            .entries
+            .get(key)
+            .cloned()
+    }
+
+    fn put_immutable(&self, key: StaticCacheKey, payload: CachedStaticPayload) {
+        let size = payload.bytes.len();
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .immutable
+            .put(key, payload, size, |v| v.bytes.len());
+    }
+
+    fn get_mutable(&self, key: &StaticCacheKey) -> Option<CachedMutablePayload> {
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .mutable
+            .entries
+            .get(key)
+            .cloned()
+    }
+
+    fn put_mutable(&self, key: StaticCacheKey, entry: CachedMutablePayload) {
+        let size = entry.payload.bytes.len();
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .mutable
+            .put(key, entry, size, |v| v.payload.bytes.len());
+    }
+
+    fn evict_mutable(&self, key: &StaticCacheKey) {
+        self.0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .mutable
+            .remove(key, |v| v.payload.bytes.len());
+    }
+}
+
+fn metadata_stamp(meta: &std::fs::Metadata) -> (u64, u128) {
+    let modified = meta
+        .modified()
+        .ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    (meta.len(), modified)
+}
+
+fn known_content_type(
+    relative: &str,
+    media_type: Option<&'static str>,
+    resolved_webp: bool,
+) -> Option<&'static str> {
+    if resolved_webp {
+        return Some("image/webp");
+    }
+    if let Some(mt) = media_type {
+        return Some(mt);
+    }
+    match relative.rsplit_once('.')?.1.to_ascii_lowercase().as_str() {
+        "woff2" => Some("font/woff2"),
+        "png" => Some("image/png"),
+        "webp" => Some("image/webp"),
+        "jpg" | "jpeg" => Some("image/jpeg"),
+        "ico" => Some("image/x-icon"),
+        "wasm" => Some("application/wasm"),
+        _ => None,
+    }
+}
+
+fn cached_payload_response(
+    payload: &CachedStaticPayload,
+    head: bool,
+    condition: Option<&HeaderValue>,
+) -> Response {
+    let cache = if payload.immutable {
+        "public, max-age=31536000, immutable"
+    } else {
+        "private, no-cache"
+    };
+    let apply_headers = |response: &mut Response| {
+        let headers = response.headers_mut();
+        headers.insert("cache-control", HeaderValue::from_static(cache));
+        if payload.vary_encoding {
+            headers.append("vary", HeaderValue::from_static("Accept-Encoding"));
+        }
+        if payload.resolved_webp {
+            headers.append("vary", HeaderValue::from_static("Accept"));
+        }
+        if let Some(encoding) = payload.encoding {
+            headers.insert("content-encoding", HeaderValue::from_static(encoding));
+        }
+        headers.insert("content-type", HeaderValue::from_static(payload.content_type));
+        headers.insert("etag", payload.etag.parse().unwrap());
+    };
+    if matches_condition(condition, &payload.etag, true) {
+        let mut response = StatusCode::NOT_MODIFIED.into_response();
+        apply_headers(&mut response);
+        return response;
+    }
+    let length = payload.bytes.len();
+    let mut response = if head {
+        let mut res = Body::empty().into_response();
+        res.headers_mut().insert("content-length", length.into());
+        res
+    } else {
+        payload.bytes.clone().into_response()
+    };
+    apply_headers(&mut response);
+    response
+}
 
 use crate::remote_content::PUBLIC_DATA_FILES;
 const PAGES: &[&str] = &[
@@ -197,7 +444,54 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
             .and_then(|value| value.to_str().ok())
             .map(str::to_owned)
     });
+    let head = request.method() == Method::HEAD;
+    let condition = request.headers().get("if-none-match").cloned();
+    let cache_eligible = !path.starts_with("/scene-showcase/")
+        && !request.headers().contains_key("range")
+        && !(condition.is_none() && request.headers().contains_key("if-modified-since"));
+    let cache_key = cache_eligible.then(|| StaticCacheKey {
+        base: base.clone(),
+        relative: relative.clone(),
+        pref: EncodingPref::from_header(accept_encoding.as_deref()),
+    });
+    if immutable
+        && let Some(key) = cache_key.as_ref()
+        && let Some(payload) = state.static_cache.get_immutable(key)
+    {
+        return cached_payload_response(&payload, head, condition.as_ref());
+    }
+    if !immutable
+        && let Some(key) = cache_key.as_ref()
+        && let Some(entry) = state.static_cache.get_mutable(key)
+    {
+        let check = entry.clone();
+        let still_fresh = tokio::task::spawn_blocking(move || {
+            let Ok(source_meta) = std::fs::metadata(&check.source_file) else {
+                return false;
+            };
+            if !source_meta.is_file() || metadata_stamp(&source_meta) != check.source_stamp {
+                return false;
+            }
+            if check.served_file != check.source_file {
+                let Ok(served_meta) = std::fs::metadata(&check.served_file) else {
+                    return false;
+                };
+                if !served_meta.is_file() || metadata_stamp(&served_meta) != check.served_stamp {
+                    return false;
+                }
+            }
+            true
+        })
+        .await
+        .unwrap_or(false);
+        if still_fresh {
+            return cached_payload_response(&entry.payload, head, condition.as_ref());
+        }
+        state.static_cache.evict_mutable(key);
+    }
     let resolve_relative = relative.clone();
+    let static_cache = state.static_cache.clone();
+    let fill_key = cache_key.clone();
     let resolved = tokio::task::spawn_blocking(move || {
         let located = Located::resolve_with_webp_sync(
             &base,
@@ -222,14 +516,80 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
             ),
             _ => None,
         };
-        Some((located, compressed))
+        let mut cached_payload = None;
+        if let Some(key) = fill_key
+            && let Some(content_type) =
+                known_content_type(&resolve_relative, media_type, located.resolved_webp)
+        {
+            let max_bytes = if immutable {
+                IMMUTABLE_MAX_FILE_BYTES
+            } else {
+                MUTABLE_MAX_FILE_BYTES
+            };
+            let (served_path, encoding, served_stamp_opt) = match compressed.as_ref() {
+                Some((file, enc)) => (
+                    file,
+                    Some(*enc),
+                    std::fs::metadata(file).ok().map(|m| metadata_stamp(&m)),
+                ),
+                None => (
+                    &located.file,
+                    None,
+                    Some(metadata_stamp(&located.metadata)),
+                ),
+            };
+            if let Some(served_stamp) = served_stamp_opt
+                && served_stamp.0 <= max_bytes
+                && let Ok(raw_bytes) = std::fs::read(served_path)
+            {
+                let source_stamp = metadata_stamp(&located.metadata);
+                let tag = format!("{:x}-{:x}", source_stamp.0, source_stamp.1);
+                let variant = if located.resolved_webp {
+                    "webp"
+                } else {
+                    encoding.unwrap_or("identity")
+                };
+                let payload = CachedStaticPayload {
+                    bytes: Bytes::from(raw_bytes),
+                    etag: validator(&tag, variant),
+                    encoding,
+                    content_type,
+                    vary_encoding: media_type.is_some(),
+                    resolved_webp: located.resolved_webp,
+                    immutable,
+                };
+                if immutable {
+                    static_cache.put_immutable(key, payload.clone());
+                } else if !(media_type.is_some()
+                    && encoding.is_none()
+                    && key.pref != EncodingPref::Identity
+                    && source_stamp.0 >= 1024)
+                {
+                    static_cache.put_mutable(
+                        key,
+                        CachedMutablePayload {
+                            source_file: located.file.clone(),
+                            source_stamp,
+                            served_file: served_path.clone(),
+                            served_stamp,
+                            payload: payload.clone(),
+                        },
+                    );
+                }
+                cached_payload = Some(payload);
+            }
+        }
+        Some((located, compressed, cached_payload))
     })
     .await
     .ok()
     .flatten();
-    let Some((located, compressed)) = resolved else {
+    let Some((located, compressed, cached_payload)) = resolved else {
         return StatusCode::NOT_FOUND.into_response();
     };
+    if let Some(payload) = cached_payload {
+        return cached_payload_response(&payload, head, condition.as_ref());
+    }
     if path == "/scene-showcase/manifest.json" {
         let mut refresh = false;
         let mut view = showcase::View::Full;

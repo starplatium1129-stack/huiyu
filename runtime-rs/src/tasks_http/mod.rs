@@ -255,22 +255,25 @@ fn parked_image(task: &Value) -> bool {
         && task["resultRefs"].as_array().is_some_and(Vec::is_empty)
 }
 
-fn project_task(
+fn project_task_with_owned(
     task: &mut Value,
     session: &Session,
     state: &AppState,
+    owned: Option<&std::collections::HashSet<String>>,
     storage: &Storage,
 ) -> Result<()> {
     if task["principalId"] != session.principal_id || task["workspaceId"] != session.workspace_id {
         return Err(invalid_record());
     }
-    if task["upstreamSettled"] != true
-        && !state.tasks.as_ref().is_some_and(|runtime| {
+    let is_owned = match owned {
+        Some(set) => task["taskId"].as_str().is_some_and(|id| set.contains(id)),
+        None => state.tasks.as_ref().is_some_and(|runtime| {
             task["taskId"]
                 .as_str()
                 .is_some_and(|id| runtime.owns(storage, id))
-        })
-    {
+        }),
+    };
+    if task["upstreamSettled"] != true && !is_owned {
         // A persisted running status is not evidence of execution in this process.
         // Projection is read-only: no reconciliation, cancellation or resubmission.
         task["executionAvailable"] = json!(false);
@@ -283,6 +286,48 @@ fn project_task(
         }
     }
     Ok(())
+}
+
+fn project_task(
+    task: &mut Value,
+    session: &Session,
+    state: &AppState,
+    storage: &Storage,
+) -> Result<()> {
+    project_task_with_owned(task, session, state, None, storage)
+}
+
+async fn get_many_summaries(
+    state: &AppState,
+    storage: &Storage,
+    session: &Session,
+    ids: &[String],
+) -> Result<Vec<Value>> {
+    if ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut results = Vec::with_capacity(ids.len());
+    for chunk in ids.chunks(256) {
+        let mut response = request(
+            state,
+            storage,
+            session,
+            json!({"kind":"task.getMany","taskIds":chunk}),
+        )
+        .await?;
+        let items = response["items"]
+            .as_array_mut()
+            .ok_or_else(invalid_record)?;
+        for task in items.drain(..) {
+            if task["principalId"] != session.principal_id
+                || task["workspaceId"] != session.workspace_id
+            {
+                return Err(invalid_record());
+            }
+            results.push(task);
+        }
+    }
+    Ok(results)
 }
 
 async fn get(

@@ -102,6 +102,78 @@ interface TaskEntry {
   run: () => Promise<CheckResult>;
 }
 
+function resolveRustWorkspacePackages(changed: string[]): string[] | null {
+  const rsChanges = changed.filter(f => f.startsWith('runtime-rs/'));
+  if (!rsChanges.length) return null;
+  // Manifest/lockfile/build-script changes affect the entire workspace.
+  if (rsChanges.some(f => /^runtime-rs\/(?:Cargo\.(?:toml|lock)|src\/build\.rs|crates\/[^/]+\/(?:Cargo\.toml|build\.rs))$/.test(f))) {
+    return null;
+  }
+  const cratesDir = path.join(ROOT, 'runtime-rs', 'crates');
+  const members: Array<{ name: string; manifest: string }> = [
+    { name: 'huiyu-runtime', manifest: path.join(ROOT, 'runtime-rs', 'Cargo.toml') },
+  ];
+  try {
+    for (const entry of fs.readdirSync(cratesDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const manifest = path.join(cratesDir, entry.name, 'Cargo.toml');
+      if (!fs.existsSync(manifest)) continue;
+      const text = fs.readFileSync(manifest, 'utf8');
+      const match = text.match(/^\s*name\s*=\s*"([^"]+)"/m);
+      if (match) members.push({ name: match[1], manifest });
+    }
+  } catch {
+    return null;
+  }
+  const knownNames = new Set(members.map(m => m.name));
+  const reverseDeps = new Map<string, Set<string>>();
+  for (const name of knownNames) reverseDeps.set(name, new Set());
+  for (const member of members) {
+    let text: string;
+    try { text = fs.readFileSync(member.manifest, 'utf8'); } catch { return null; }
+    for (const dep of knownNames) {
+      if (dep === member.name) continue;
+      const escaped = dep.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (new RegExp(`^\\s*${escaped}\\s*=`, 'm').test(text)) {
+        reverseDeps.get(dep)!.add(member.name);
+      }
+    }
+  }
+  const dirToName = new Map<string, string>();
+  for (const member of members) {
+    if (member.name !== 'huiyu-runtime') {
+      dirToName.set(path.basename(path.dirname(member.manifest)), member.name);
+    }
+  }
+  const seeds = new Set<string>();
+  for (const file of rsChanges) {
+    const crateMatch = file.match(/^runtime-rs\/crates\/([^/]+)\//);
+    if (crateMatch) {
+      const name = dirToName.get(crateMatch[1]);
+      if (!name) return null;
+      seeds.add(name);
+    } else if (file.startsWith('runtime-rs/src/')) {
+      seeds.add('huiyu-runtime');
+    } else {
+      return null;
+    }
+  }
+  const affected = new Set<string>(seeds);
+  const queue = [...seeds];
+  while (queue.length) {
+    const cur = queue.pop()!;
+    for (const dependent of reverseDeps.get(cur) ?? []) {
+      if (!affected.has(dependent)) {
+        affected.add(dependent);
+        queue.push(dependent);
+      }
+    }
+  }
+  // If more than half the workspace is affected, running --workspace is simpler and avoids arg bloat.
+  if (affected.size === 0 || affected.size * 2 >= members.length) return null;
+  return [...affected].sort();
+}
+
 function single(task: CheckTask): TaskEntry {
   return { name: task.name, run: () => runTask(task) };
 }
@@ -211,7 +283,30 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   }
   if (runtimeRsChanged || tauriChanged || changed.includes('types/runtime.generated.ts')) tasks.push(checkContracts);
   if (runtimeRsChanged) {
-    tasks.push(rustRuntimeTask);
+    const scopedPackages = resolveRustWorkspacePackages(changed);
+    if (scopedPackages) {
+      const pkgFlags = scopedPackages.flatMap(pkg => ['-p', pkg]);
+      const scopedLabel = `rust:runtime-rs(${scopedPackages.length})`;
+      tasks.push({
+        name: scopedLabel,
+        run: () => runSequence(scopedLabel, [
+          {
+            name: 'clippy:runtime-rs',
+            cmd: 'cargo',
+            args: ['clippy', '--manifest-path', 'runtime-rs/Cargo.toml', ...pkgFlags, '--all-targets', '--', '-A', 'warnings', '-D', 'clippy::correctness'],
+            env,
+          },
+          {
+            name: 'test:runtime-rs',
+            cmd: 'cargo',
+            args: ['test', '--manifest-path', 'runtime-rs/Cargo.toml', ...pkgFlags, '-q'],
+            env,
+          },
+        ]),
+      });
+    } else {
+      tasks.push(rustRuntimeTask);
+    }
   }
   if (tauriChanged) {
     tasks.push(single({ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env }));

@@ -28,7 +28,7 @@
             :aria-pressed="pb.manualTags.has(tag.en)"
             @click="pb.toggleManualTag(tag.en)">
             <ArchiveIcon name="success" class="tag-option-check" />
-            <strong>{{ tag.meaning }}</strong><small>{{ tag.label.value }}</small>
+            <strong>{{ tag.meaning }}</strong><small>{{ displayTag(tag.en) }}</small>
           </button>
         <div v-if="hiddenTagCount" :key="visibleTags.length" ref="tagLoadSentinel" class="workbench-load-sentinel" aria-hidden="true"></div>
         <div v-if="!visibleTags.length" class="tag-results-empty" role="status">
@@ -92,8 +92,8 @@
           @mouseenter="activeSuggestionIndex = index"
         >
           <span class="tag-suggest-copy">
-            <strong>{{ tag.cn || tag.label.value }}</strong>
-            <small>{{ tag.label.value }}</small>
+            <strong>{{ tag.cn || displayTag(tag.en) }}</strong>
+            <small>{{ displayTag(tag.en) }}</small>
           </span>
           <ArchiveIcon v-if="pb.manualTags.has(tag.en)" name="success" class="tag-suggest-check" />
         </li>
@@ -168,7 +168,7 @@ const dictionaryTags = computed(() => pb.tagDictionary.entries.map(tag => {
   return {
     en: tag.canonicalTag, cn: tag.zhLabel, cat: tag.category, desc: tag.description,
     aliases: tag.aliases, source: tag.source, verification: tag.verification,
-    meaning, searchKeys, label: computed(() => displayTag(tag.canonicalTag)),
+    meaning, searchKeys,
   }
 }))
 const verifiedTagCount = computed(() => dictionaryTags.value.filter(tag => tag.source === 'gelbooru' && tag.verification?.canonicalTag === tag.en).length)
@@ -182,7 +182,7 @@ function tagDescription(tag: TagEntry): string {
 }
 
 const { query: tagSearch, settledQuery: debouncedTagSearch } = useBrowseSearch('', 100)
-const tagInputText = ref('')
+const { query: tagInputText, settledQuery: debouncedTagInput } = useBrowseSearch('', 80)
 const feedback = ref<string[]>([])
 watch([tagInputText, () => pb.manualTags], () => { feedback.value = [] }, { flush: 'sync' })
 const tagInput = ref<HTMLInputElement | null>(null)
@@ -213,8 +213,8 @@ function tagMatcher(query: string) {
   return (tag: IndexedTag) => words.every(word => tag.searchKeys.some(key => key.includes(word)))
 }
 const inputSuggestions = computed(() => {
-  const query = tagInputText.value.trim(), suggestions: IndexedTag[] = []
-  if (!query || /[,，、\r\n]/.test(tagInputText.value)) return suggestions
+  const raw = debouncedTagInput.value, query = raw.trim(), suggestions: IndexedTag[] = []
+  if (!query || /[,，、\r\n]/.test(raw)) return suggestions
   const matches = tagMatcher(query)
   for (const tag of dictionaryTags.value) {
     if (isMoss.value && tag.source === 'huiyu/lora') continue
@@ -237,7 +237,7 @@ const tagCategory = ref('all')
 const isOutfitLibrary = computed(() => tagCategory.value === 'Clothing')
 
 function applySuggestion(tag: IndexedTag) {
-  if (pb.addManualTag(tag.en) === 'duplicate') pb.flash(t('alreadyPresent', { value1: tag.cn || tag.label.value }))
+  if (pb.addManualTag(tag.en) === 'duplicate') pb.flash(t('alreadyPresent', { value1: tag.cn || displayTag(tag.en) }))
   tagInputText.value = ''
   activeSuggestionIndex.value = -1
   suggestDismissed.value = false

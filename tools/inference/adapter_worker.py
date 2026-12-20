@@ -252,7 +252,14 @@ def generate(job, control, prepared, *, resident=None, ref2va_hook=None):
             else:
                 output = pipeline(**args)
         control.stage("saving")
-        media.png(output.images[0], job["outputPath"], data, Error)
+        if _lifecycle().pipe_png_enabled(control.stream):
+            encoded = media.png_bytes(output.images[0], data, Error)
+            if 0 < len(encoded) <= 32 * 1024 * 1024:
+                result_png = encoded
+            else:
+                media.png(output.images[0], job["outputPath"], data, Error)
+        else:
+            media.png(output.images[0], job["outputPath"], data, Error)
         control.check()
         observation["memoryScheduling"] = cache.memory.observation()
         success = True

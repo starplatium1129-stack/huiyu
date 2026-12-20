@@ -65,43 +65,54 @@ export function distCompressionCache(root: string) {
     process.platform, process.arch, GZIP_OPTIONS]);
   type Pair = [string, string, string];
   const previous = new Map<string, Pair>(), next = new Map<string, Pair>();
+  let loaded = false;
   const checksum = (key: string, br: string, gz: string) =>
     createHash('sha256').update(key).update(br).update(':').update(gz).digest('hex');
-  try {
-    const stored = readJson(fs, file);
-    if (object(stored)) for (const [key, pair] of Object.entries(stored)) {
-      if (/^[a-f0-9]{64}$/.test(key) && Array.isArray(pair) && pair.length === 3
-        && pair.every(item => typeof item === 'string') && pair[2] === checksum(key, pair[0], pair[1])) {
-        previous.set(key, pair as Pair);
+
+  function ensureLoaded() {
+    if (loaded) return;
+    loaded = true;
+    try {
+      const stored = readJson(fs, file);
+      if (object(stored)) for (const [key, pair] of Object.entries(stored)) {
+        if (/^[a-f0-9]{64}$/.test(key) && Array.isArray(pair) && pair.length === 3
+          && pair.every(item => typeof item === 'string') && pair[2] === checksum(key, pair[0], pair[1])) {
+          previous.set(key, pair as Pair);
+        }
       }
-    }
-  } catch { /* Missing, unreadable or malformed cache: encode normally. */ }
+    } catch { /* Missing, unreadable or malformed cache: encode normally. */ }
+  }
 
   // Match the bounded JSON reader. Account for two SHA-256 hex strings and
   // punctuation before allocating base64 for a potentially very large chunk.
   const limit = 16 * 1024 * 1024, overhead = 144;
   let bytes = 2;
-  function retain(key: string, pair = previous.get(key)) {
-    if (!pair || next.has(key)) return;
-    const size = overhead + pair[0].length + pair[1].length;
+  function retain(key: string, pair?: Pair) {
+    ensureLoaded();
+    const resolved = pair ?? previous.get(key);
+    if (!resolved || next.has(key)) return;
+    const size = overhead + resolved[0].length + resolved[1].length;
     if (bytes + size > limit) return;
     bytes += size;
-    next.set(key, pair);
+    next.set(key, resolved);
   }
   return {
     key: (raw: Buffer) => createHash('sha256').update(codec)
       .update(JSON.stringify(brotliOptions(raw.length))).update(raw).digest('hex'),
     retain: (key: string) => retain(key),
     get(key: string) {
+      ensureLoaded();
       const pair = previous.get(key);
       return pair && { brotli: Buffer.from(pair[0], 'base64'), gzip: Buffer.from(pair[1], 'base64') };
     },
     add(key: string, brotli: Buffer, gzip: Buffer) {
+      ensureLoaded();
       if (bytes + overhead + 4 * (Math.ceil(brotli.length / 3) + Math.ceil(gzip.length / 3)) > limit) return;
       const br = brotli.toString('base64'), gz = gzip.toString('base64');
       retain(key, [br, gz, checksum(key, br, gz)]);
     },
     commit() {
+      if (!loaded) return;
       if (next.size === previous.size && [...next].every(([key, pair]) => previous.get(key) === pair)) return;
       try { atomicWrite(file, JSON.stringify(Object.fromEntries(next)), true); }
       catch { /* Cache I/O must not invalidate a successful build. */ }
@@ -132,13 +143,112 @@ async function reuseArtifactsAsync(file: string, raw: Buffer, fast: boolean) {
   } catch { return null; }
 }
 
-export async function compressAsync(file: string, fast = false, cache?: ReturnType<typeof distCompressionCache>) {
+export function verifiedSidecarCache(root: string) {
+  const file = path.join(root, '.cache', 'precompress-verified-v1.json');
+  type Entry = [string, string, string, string, string, string];
+  const previous = new Map<string, Entry>();
+  const next = new Map<string, Entry>();
+  try {
+    const stored = readJson(fs, file);
+    if (object(stored)) {
+      for (const [rel, entry] of Object.entries(stored)) {
+        if (Array.isArray(entry) && entry.length === 6 && entry.every(v => typeof v === 'string')) {
+          previous.set(rel, entry as Entry);
+        }
+      }
+    }
+  } catch { /* Missing or malformed cache: verify normally. */ }
+
+  function stampFromStats(raw: fs.BigIntStats, br: fs.BigIntStats, gz: fs.BigIntStats): Entry | null {
+    if (br.size >= raw.size || gz.size >= raw.size) return null;
+    return [
+      raw.size.toString(), raw.mtimeNs.toString(),
+      br.size.toString(), br.mtimeNs.toString(),
+      gz.size.toString(), gz.mtimeNs.toString(),
+    ];
+  }
+
+  function stampOf(target: string, rawStat?: fs.BigIntStats): Entry | null {
+    try {
+      const raw = rawStat ?? fs.statSync(target, { bigint: true });
+      const br = fs.statSync(target + '.br', { bigint: true });
+      const gz = fs.statSync(target + '.gz', { bigint: true });
+      return stampFromStats(raw, br, gz);
+    } catch {
+      return null;
+    }
+  }
+
+  async function stampOfAsync(target: string, rawStat?: fs.BigIntStats): Promise<Entry | null> {
+    try {
+      const [raw, br, gz] = await Promise.all([
+        rawStat ? Promise.resolve(rawStat) : fs.promises.stat(target, { bigint: true }),
+        fs.promises.stat(target + '.br', { bigint: true }),
+        fs.promises.stat(target + '.gz', { bigint: true }),
+      ]);
+      return stampFromStats(raw, br, gz);
+    } catch {
+      return null;
+    }
+  }
+
+  function matchEntry(rel: string, prev: Entry, current: Entry | null) {
+    if (!current || prev.some((v, i) => v !== current[i])) return null;
+    next.set(rel, current);
+    return {
+      raw: Number(current[0]),
+      brotli: Number(current[2]),
+      gzip: Number(current[4]),
+      reused: true,
+    };
+  }
+
+  return {
+    tryReuse(target: string, rawStat?: fs.BigIntStats) {
+      const rel = path.relative(root, target).replace(/\\/g, '/');
+      const prev = previous.get(rel);
+      if (!prev) return null;
+      return matchEntry(rel, prev, stampOf(target, rawStat));
+    },
+    async tryReuseAsync(target: string, rawStat?: fs.BigIntStats) {
+      const rel = path.relative(root, target).replace(/\\/g, '/');
+      const prev = previous.get(rel);
+      if (!prev) return null;
+      return matchEntry(rel, prev, await stampOfAsync(target, rawStat));
+    },
+    record(target: string) {
+      const rel = path.relative(root, target).replace(/\\/g, '/');
+      const current = stampOf(target);
+      if (current) next.set(rel, current);
+    },
+    commit() {
+      if (next.size === previous.size && [...next].every(([k, v]) => {
+        const p = previous.get(k);
+        return p && p.every((item, i) => item === v[i]);
+      })) return;
+      try { atomicWrite(file, JSON.stringify(Object.fromEntries(next)), true); }
+      catch { /* Cache I/O must not invalidate a successful build. */ }
+    },
+  };
+}
+
+export async function compressAsync(
+  file: string,
+  fast = false,
+  cache?: ReturnType<typeof distCompressionCache>,
+  verified?: ReturnType<typeof verifiedSidecarCache>,
+) {
+  if (!fast && verified) {
+    const fastReused = verified.tryReuse(file);
+    if (fastReused) return fastReused;
+  }
   const raw = await fs.promises.readFile(file);
   if (raw.length < MIN_BYTES) return null;
   const key = !fast && cache ? cache.key(raw) : '';
   const reused = !key || fs.existsSync(file + '.br') ? await reuseArtifactsAsync(file, raw, fast) : null;
   if (reused) {
     if (key) cache?.retain(key);
+    if (!fast) verified?.record(file);
     return reused;
   }
   // A cache hit is only a candidate: decode both streams against the exact
@@ -146,12 +256,16 @@ export async function compressAsync(file: string, fast = false, cache?: ReturnTy
   const hit = key && cache?.get(key);
   if (hit && await matches(raw, hit.brotli, hit.gzip)) {
     cache?.retain(key);
-    return { ...writeArtifacts(file, raw, hit.brotli, hit.gzip), reused: true };
+    const result = { ...writeArtifacts(file, raw, hit.brotli, hit.gzip), reused: true };
+    if (!fast) verified?.record(file);
+    return result;
   }
   const [brotli, gzip] = await Promise.all([
     brotliCompress(raw, brotliOptions(raw.length, fast)),
     fast ? undefined : gzipCompress(raw, GZIP_OPTIONS),
   ]);
   if (key && gzip && brotli.length < raw.length && gzip.length < raw.length) cache?.add(key, brotli, gzip);
-  return writeArtifacts(file, raw, brotli, gzip);
+  const result = writeArtifacts(file, raw, brotli, gzip);
+  if (!fast) verified?.record(file);
+  return result;
 }

@@ -151,6 +151,31 @@ pub(super) fn execute(c: &mut Context, principal: &str, command: &Value) -> Resu
     if kind == "task.legacy-history" {
         return history::read(c, principal);
     }
+    if kind == "task.getMany" {
+        c.check_cancel()?;
+        if principal.is_empty() {
+            return Err(ApiError::new(
+                401,
+                "UNAUTHORIZED",
+                "Desktop principal is required",
+            ));
+        }
+        let ids = command
+            .get("taskIds")
+            .and_then(Value::as_array)
+            .ok_or_else(|| invalid("taskIds must be an array"))?;
+        if ids.len() > 256 {
+            return Err(invalid("taskIds exceeds batch limit"));
+        }
+        let task_ids = ids
+            .iter()
+            .map(|item| {
+                item.as_str()
+                    .ok_or_else(|| invalid("taskIds entries must be strings"))
+            })
+            .collect::<Result<Vec<_>>>()?;
+        return listing::read_summaries(c, principal, &task_ids);
+    }
     let command =
         TaskCommand::deserialize(command).map_err(|_| invalid("Invalid task command fields"))?;
     execute_command(c, principal, command)

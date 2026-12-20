@@ -7,6 +7,7 @@ use crate::{
 };
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
+use std::time::UNIX_EPOCH;
 use tokio_util::sync::CancellationToken;
 const REFERENCE_PRODUCTS: &[&str] = &[
     "character-reference-standards.json",
@@ -128,13 +129,97 @@ fn current(plan: &Plan) -> Result<bool> {
     }
     Ok(true)
 }
+#[derive(serde::Serialize, serde::Deserialize, PartialEq, Eq)]
+struct ReferencesStamp {
+    version: u32,
+    root: String,
+    dir_hash: String,
+    standards: (u64, u64, u32),
+    view: (u64, u64, u32),
+}
+
+fn file_stamp(file: &Path) -> Option<(u64, u64, u32)> {
+    let meta = fs::safe(file, false, true).ok()??;
+    if !meta.is_file() {
+        return None;
+    }
+    let modified = meta
+        .modified()
+        .ok()
+        .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+        .map(|d| (d.as_secs(), d.subsec_nanos()))
+        .unwrap_or((0, 0));
+    Some((meta.len(), modified.0, modified.1))
+}
+
+fn references_stamp(root: &Path, cancel: &CancellationToken) -> Option<ReferencesStamp> {
+    let dir_hash = crate::reference::dir_fingerprint_checked(root, cancel)?;
+    let standards = file_stamp(&root.join("data/character-reference-standards.json"))?;
+    let view = file_stamp(&root.join("data/character-reference-view.json"))?;
+    Some(ReferencesStamp {
+        version: 1,
+        root: root.to_string_lossy().into_owned(),
+        dir_hash,
+        standards,
+        view,
+    })
+}
+
+fn references_stamp_path(options: &Options) -> PathBuf {
+    options.runtime.join("cache/references-bootstrap-v1.json")
+}
+
+fn references_stamp_matches(options: &Options, stamp: &ReferencesStamp) -> bool {
+    let path = references_stamp_path(options);
+    let Ok(bytes) = std::fs::read(path) else {
+        return false;
+    };
+    serde_json::from_slice::<ReferencesStamp>(&bytes)
+        .is_ok_and(|stored| &stored == stamp)
+}
+
+fn save_references_stamp(options: &Options, stamp: &ReferencesStamp) {
+    let path = references_stamp_path(options);
+    let Some(parent) = path.parent() else {
+        return;
+    };
+    let Ok(bytes) = serde_json::to_vec(stamp) else {
+        return;
+    };
+    if std::fs::create_dir_all(parent).is_err() {
+        return;
+    }
+    let tmp = parent.join(format!("references-bootstrap-v1.{}.tmp", std::process::id()));
+    if std::fs::write(&tmp, &bytes).is_ok() {
+        let _ = std::fs::rename(&tmp, &path).or_else(|_| {
+            let _ = std::fs::remove_file(&path);
+            std::fs::rename(&tmp, &path)
+        });
+        let _ = std::fs::remove_file(&tmp);
+    }
+}
+
 fn face(options: &Options, name: &str, cancel: &CancellationToken) -> Result<Value> {
     cancelled(cancel)?;
     let token = maintenance::journal::read_token(options)?;
+    let ref_stamp = if name == "references" {
+        references_stamp(&options.root, cancel)
+    } else {
+        None
+    };
+    if let Some(stamp) = ref_stamp.as_ref()
+        && references_stamp_matches(options, stamp)
+    {
+        maintenance::journal::assert_token(options, &token)?;
+        return Ok(json!({"rebuilt":false}));
+    }
     let candidate = plan(&options.root, name)?;
     let is_current = current(&candidate)?;
     maintenance::journal::assert_token(options, &token)?;
     if is_current {
+        if let Some(stamp) = ref_stamp.as_ref() {
+            save_references_stamp(options, stamp);
+        }
         return Ok(json!({"rebuilt":false}));
     }
     drop(candidate);
@@ -184,6 +269,11 @@ fn face(options: &Options, name: &str, cancel: &CancellationToken) -> Result<Val
         }
         cancelled(cancel)?;
         transaction.commit()?;
+        if name == "references"
+            && let Some(stamp) = references_stamp(&options.root, cancel)
+        {
+            save_references_stamp(options, &stamp);
+        }
         Ok(json!({"rebuilt":true,"count":candidate.count}))
     })();
     result.map_err(|error| {

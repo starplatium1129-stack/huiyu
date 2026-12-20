@@ -2,7 +2,7 @@ mod assets;
 mod io;
 mod release;
 mod shards;
-pub(crate) use shards::source_products;
+pub(crate) use shards::{dir_fingerprint_checked, source_products};
 use crate::config::reference_root;
 
 use crate::{AppState, error::ApiError, security};
@@ -94,6 +94,10 @@ async fn respond(
     } else if id.as_ref().is_some_and(|id| !valid_id(id)) {
         Err(ApiError::new(400, "REFERENCE_ID", "角色 ID 无效"))
     } else {
+        let if_none_match = headers
+            .get("if-none-match")
+            .and_then(|value| value.to_str().ok())
+            .map(str::to_owned);
         with_reader(
             readers,
             state.config.content_root(),
@@ -101,7 +105,7 @@ async fn respond(
             &state.shutdown,
             // Encode the potentially multi-megabyte view in the same
             // blocking job as its read, not on a Tokio request worker.
-            move |reader, cancel| reader.read(id.as_deref(), cancel),
+            move |reader, cancel| reader.read(id.as_deref(), if_none_match.as_deref(), cancel),
         )
         .await
     };
@@ -178,11 +182,40 @@ async fn with_reader<T: Send + 'static>(
     }
 }
 
+fn etag_matches(condition: Option<&str>, etag: &str) -> bool {
+    condition.is_some_and(|value| {
+        value.split(',').any(|part| {
+            let part = part.trim();
+            part == "*" || part.trim_start_matches("W/") == etag.trim_start_matches("W/")
+        })
+    })
+}
+
+fn payload_response(payload: shards::CachedPayload, if_none_match: Option<&str>) -> Response {
+    if etag_matches(if_none_match, &payload.etag) {
+        let mut response = axum::http::StatusCode::NOT_MODIFIED.into_response();
+        if let Ok(value) = payload.etag.parse() {
+            response.headers_mut().insert("etag", value);
+        }
+        return response;
+    }
+    let mut response = (
+        [(axum::http::header::CONTENT_TYPE, "application/json")],
+        payload.bytes,
+    )
+        .into_response();
+    if let Ok(value) = payload.etag.parse() {
+        response.headers_mut().insert("etag", value);
+    }
+    response
+}
+
 struct Reader {
     app_root: PathBuf,
     reference_root: Option<PathBuf>,
     release: Option<release::Release>,
     blocked: AtomicBool,
+    cache: shards::ShardCache,
 }
 
 impl Reader {
@@ -202,17 +235,24 @@ impl Reader {
                 reference_root,
                 release: release.flatten(),
                 blocked: AtomicBool::new(false),
+                cache: shards::ShardCache::default(),
             },
             Err(_) => Self {
                 app_root,
                 reference_root,
                 release: None,
                 blocked: AtomicBool::new(true),
+                cache: shards::ShardCache::default(),
             },
         })
     }
 
-    fn read(&self, id: Option<&str>, cancel: &CancellationToken) -> Result<Option<Response>> {
+    fn read(
+        &self,
+        id: Option<&str>,
+        if_none_match: Option<&str>,
+        cancel: &CancellationToken,
+    ) -> Result<Option<Response>> {
         check_cancel(cancel)?;
         if self.blocked.load(Ordering::Acquire) {
             return Err(invalid_release());
@@ -222,7 +262,13 @@ impl Reader {
             // Cancellation is not evidence that the cached release is corrupt.
             check_cancel(cancel)?;
             return match result {
-                Ok(value) => Ok(value.map(|profile| Json(profile).into_response())),
+                Ok(value) => match value {
+                    Some(profile) => {
+                        let payload = shards::CachedPayload::from_value(&profile)?;
+                        Ok(Some(payload_response(payload, if_none_match)))
+                    }
+                    None => Ok(None),
+                },
                 Err(_) => {
                     self.blocked.store(true, Ordering::Release);
                     Err(invalid_release())
@@ -230,9 +276,9 @@ impl Reader {
             };
         }
         match id {
-            Some(id) => shards::profile(&self.app_root, id, cancel),
-            None => shards::view(&self.app_root, cancel).map(Some),
+            Some(id) => self.cache.profile(&self.app_root, id, cancel),
+            None => self.cache.view(&self.app_root, cancel).map(Some),
         }
-        .map(|value| value.map(|profile| Json(profile).into_response()))
+        .map(|value| value.map(|payload| payload_response(payload, if_none_match)))
     }
 }

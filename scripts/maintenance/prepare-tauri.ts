@@ -84,8 +84,8 @@ async function prepareTauri(options: PrepareOptions = {}) {
       if (options.refreshDataSidecars) await timeDesktopBuild('data precompression', () =>
         runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/precompress.ts'), '--data-only'], root, true, webEnvironment));
     } else {
-      if (options.buildWeb) await renderUi('dist');
-      await renderUi('desktop-tauri/web');
+      if (options.buildWeb) await Promise.all([renderUi('dist'), renderUi('desktop-tauri/web')]);
+      else await renderUi('desktop-tauri/web');
     }
     if (options.onUiReady) await options.onUiReady();
   };

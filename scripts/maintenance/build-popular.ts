@@ -12,10 +12,10 @@ const { characters, sources } = loadPopularShards();
 const counts = sources.map(({ entry, characters: items }: any) => entry.file + '=' + items.length).join(', ');
 
 if (check) {
-  if (!aggregateIsCurrent()) {
+  if (!aggregateIsCurrent(characters)) {
     if (!fs.existsSync(aggregatePath)) {
       // 产物从未构建（fresh clone；产物自 2026-08-28 起不入库）：自愈构建而非报错
-      writePopularAggregate();
+      writePopularAggregate(characters);
       refreshPrecompressed([aggregatePath]);
       console.log('Popular products missing: rebuilt ' + characters.length + ' characters (' + counts + ')');
     } else {
@@ -27,7 +27,7 @@ if (check) {
     console.log('Popular build current: ' + characters.length + ' characters (' + counts + ')');
   }
 } else {
-  writePopularAggregate();
+  writePopularAggregate(characters);
   refreshPrecompressed([aggregatePath]);
   console.log('Built ' + aggregatePath + ': ' + characters.length + ' characters (' + counts + ')');
   // 同步 DATA_VERSION（与 build-scenes 共用哈希口径）

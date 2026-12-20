@@ -5,12 +5,18 @@ from huiyu_worker_lifecycle import open_still_image, publish_file
 
 
 def input_image(path, error):
-    return open_still_image(
+    image = open_still_image(
         path, error, code="INVALID_IMAGE", mode="RGBA",
         format_message="Expected a still PNG/JPEG/WebP of at most 16 megapixels",
         size_message="Expected a still PNG/JPEG/WebP of at most 16 megapixels",
         decode_message="Cannot decode edit input",
     )
+    try:
+        stat = os.stat(path)
+        image._huiyu_source_stamp = (os.path.abspath(path), stat.st_size, stat.st_mtime_ns, image.mode, image.size)
+    except OSError:
+        pass
+    return image
 
 
 def pixels(value, data, channels, error, *, truncate=False):
@@ -22,6 +28,15 @@ def pixels(value, data, channels, error, *, truncate=False):
         raise error("INVALID_MODEL_OUTPUT", "Model returned invalid dimensions/channels/non-finite pixels")
     scaled = value.clip(0, 1) * 255
     return np.ascontiguousarray((scaled if truncate else scaled.round()).astype(np.uint8))
+
+
+def png_bytes(value, data, error):
+    import io
+    from PIL import Image
+    image = Image.fromarray(pixels(value, data, (3, 4), error))
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG", compress_level=2)
+    return buffer.getvalue()
 
 
 def png(value, path, data, error):
@@ -92,10 +107,24 @@ def encode_h264(args, frames, data, control, error):
         try:
             watcher.start()
             try:
+                import numpy as np
                 with process.stdin:
-                    for frame in frames:
-                        control.check()
-                        process.stdin.write(pixels(frame, data, (3,), error))
+                    arr = frames if isinstance(frames, np.ndarray) and frames.ndim == 4 else None
+                    if arr is not None:
+                        if arr.shape[1:3] != (data["height"], data["width"]) or arr.shape[3] != 3:
+                            raise error("INVALID_MODEL_OUTPUT", "Model returned invalid dimensions/channels")
+                        batch_size = 16
+                        for start in range(0, arr.shape[0], batch_size):
+                            control.check()
+                            chunk = arr[start:start + batch_size]
+                            if not np.isfinite(chunk).all():
+                                raise error("INVALID_MODEL_OUTPUT", "Model returned invalid dimensions/channels/non-finite pixels")
+                            packed = np.ascontiguousarray((chunk.clip(0, 1) * 255).round().astype(np.uint8))
+                            process.stdin.write(memoryview(packed))
+                    else:
+                        for frame in frames:
+                            control.check()
+                            process.stdin.write(pixels(frame, data, (3,), error))
             except OSError as exc:
                 pipe_error = exc
             status = process.wait()

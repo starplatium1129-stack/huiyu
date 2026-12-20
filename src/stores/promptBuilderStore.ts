@@ -15,7 +15,7 @@ import { activeRandomVariation, randomVariationContext, sceneStyleBaseline, with
 import { inferBlueprintDecisions } from '@/utils/popularScenePresentation'
 import { DIRECTOR_CONTROL_KEYS, restoreDirectorSources, sceneDirectorSources } from '@/utils/promptPrimitives'
 import { defineStore } from 'pinia'
-import { ref, reactive, computed, watch, nextTick, type Ref } from 'vue'
+import { ref, reactive, computed, watch, nextTick, onScopeDispose, type Ref } from 'vue'
 import { useSceneStore } from '@/stores/sceneStore'
 import { usePromptTags } from '@/composables/prompt/usePromptTagTools'
 import { parsePromptScenes, parsePromptCharacters, parsePromptLoras, parsePromptTags } from '@/utils/promptCatalog'
@@ -70,10 +70,32 @@ export { CHAR_PROMPT } from '@/config/promptConstants'
 
 export type { CharKey, HistoryEntry } from '@/types/prompt'
 
+const sceneSearchCache = new WeakMap<Scene, string[]>()
+function sceneSearchTokens(scene: Scene): string[] {
+  let cached = sceneSearchCache.get(scene)
+  if (!cached) {
+    cached = [scene.title || '', scene.story || '', ...(scene.tags || [])].map(text => text.toLowerCase())
+    sceneSearchCache.set(scene, cached)
+  }
+  return cached
+}
+
 function usePromptSceneFilters(scenes: Readonly<Ref<Scene[]>>, char: Readonly<Ref<CharKey>>) {
   const focusMode = ref(false)
   const directorMode = ref<'basic' | 'pro'>('basic')
   const sceneSearch = ref('')
+  const settledSceneSearch = ref('')
+  let sceneSearchTimer: ReturnType<typeof setTimeout> | undefined
+  watch(sceneSearch, value => {
+    clearTimeout(sceneSearchTimer)
+    sceneSearchTimer = undefined
+    if (!value.trim()) { settledSceneSearch.value = ''; return }
+    sceneSearchTimer = setTimeout(() => {
+      sceneSearchTimer = undefined
+      settledSceneSearch.value = value
+    }, 100)
+  }, { flush: 'sync' })
+  onScopeDispose(() => { clearTimeout(sceneSearchTimer); sceneSearchTimer = undefined })
   const sceneTheme = ref('all')
 
   const scopedScenes = computed(() => {
@@ -87,17 +109,10 @@ function usePromptSceneFilters(scenes: Readonly<Ref<Scene[]>>, char: Readonly<Re
     return list
   })
 
-  const searching = computed(() => !!sceneSearch.value.trim())
-  const searchDocuments = computed(() => searching.value ? new Map(scenes.value.map(scene => [scene,
-    [scene.title || '', scene.story || '', ...(scene.tags || [])].map(text => text.toLowerCase()),
-  ])) : null)
-  watch(searching, active => { if (!active) void searchDocuments.value }, { flush: 'sync' })
-
   const filteredScenes = computed(() => {
-    const list = scopedScenes.value, keyword = sceneSearch.value.trim().toLowerCase()
+    const list = scopedScenes.value, keyword = settledSceneSearch.value.trim().toLowerCase()
     if (!keyword) return list
-    const documents = searchDocuments.value
-    return list.filter(scene => documents?.get(scene)?.some(text => text.includes(keyword)))
+    return list.filter(scene => sceneSearchTokens(scene).some(text => text.includes(keyword)))
   })
 
   return { focusMode, directorMode, sceneSearch, sceneTheme, filteredScenes }

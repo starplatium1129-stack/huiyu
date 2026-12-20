@@ -62,16 +62,16 @@ function loadBlueprintShards() {
 }
 
 /** 聚合分片 -> data/scene-blueprints.json（版本保持 2）。 */
-function writeBlueprintAggregate() {
-  const { blueprints } = loadBlueprintShards();
+function writeBlueprintAggregate(preloaded?: Blueprint[]) {
+  const blueprints = preloaded ?? loadBlueprintShards().blueprints;
   writeTextAtomic(aggregatePath, jsonText({ version: 2, blueprints }));
   return blueprints.length;
 }
 
 /** --check 用：聚合与分片合并结果逐字节一致才视为最新。 */
-function aggregateIsCurrent() {
+function aggregateIsCurrent(preloaded?: Blueprint[]) {
   if (!fs.existsSync(aggregatePath)) return false;
-  const { blueprints } = loadBlueprintShards();
+  const blueprints = preloaded ?? loadBlueprintShards().blueprints;
   return fs.readFileSync(aggregatePath, 'utf8') === jsonText({ version: 2, blueprints });
 }
 

@@ -241,7 +241,11 @@ impl Context {
         if kind.starts_with("task.") {
             if !matches!(
                 kind,
-                "task.list" | "task.get" | "task.legacy-history" | "task.input.get"
+                "task.list"
+                    | "task.get"
+                    | "task.getMany"
+                    | "task.legacy-history"
+                    | "task.input.get"
             ) {
                 self.writer()?;
             }
@@ -470,6 +474,7 @@ fn is_read(kind: &str) -> bool {
             | "profile.readDrafts"
             | "task.list"
             | "task.get"
+            | "task.getMany"
             | "task.legacy-history"
             | "task.input.get"
             | "migration.status"

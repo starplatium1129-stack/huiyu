@@ -21,7 +21,7 @@ import os from 'os';
 import path from 'path';
 import zlib from 'zlib';
 import { promisify } from 'util';
-import { COMPRESSIBLE, MIN_BYTES, compressAsync, distCompressionCache } from '../lib/precompressed-artifacts.ts';
+import { COMPRESSIBLE, MIN_BYTES, compressAsync, distCompressionCache, verifiedSidecarCache } from '../lib/precompressed-artifacts.ts';
 
 const brotliDecompress = promisify(zlib.brotliDecompress);
 const gunzip = promisify(zlib.gunzip);
@@ -51,25 +51,25 @@ export function purgeWoffFonts(root = ROOT, outputDirectory = 'dist') {
   let cssRewritten = 0;
   let removed = 0;
   let bytes = 0;
+  const outputFiles = walk(path.join(root, outputDirectory));
   // 1) 产物 CSS 去掉 woff 源：`,url(x.woff) format("woff")`（woff2 恒在前）
-  for (const file of walk(path.join(root, outputDirectory))) {
-    if (!/\.css$/i.test(file)) continue;
-    const src = fs.readFileSync(file, 'utf8');
-    if (!/\.woff\)/.test(src)) continue;
-    const next = src
-      .replace(/,?url\([^)]*\.woff\)\s*format\("woff"\)/g, '')
-      .replace(/,?url\([^)]*\.woff\)\s*format\('woff'\)/g, '');
-    if (next !== src) {
-      fs.writeFileSync(file, next);
-      cssRewritten++;
-    }
-  }
   // 2) 删除前端产物下全部 .woff（woff2 保留）
-  for (const file of walk(path.join(root, outputDirectory))) {
-    if (!/\.woff$/i.test(file)) continue;
-    bytes += fs.statSync(file).size;
-    fs.unlinkSync(file);
-    removed++;
+  for (const file of outputFiles) {
+    if (/\.css$/i.test(file)) {
+      const src = fs.readFileSync(file, 'utf8');
+      if (!/\.woff\)/.test(src)) continue;
+      const next = src
+        .replace(/,?url\([^)]*\.woff\)\s*format\("woff"\)/g, '')
+        .replace(/,?url\([^)]*\.woff\)\s*format\('woff'\)/g, '');
+      if (next !== src) {
+        fs.writeFileSync(file, next);
+        cssRewritten++;
+      }
+    } else if (/\.woff$/i.test(file)) {
+      bytes += fs.statSync(file).size;
+      fs.unlinkSync(file);
+      removed++;
+    }
   }
   if (removed || cssRewritten) {
     console.log(`Purged ${removed} redundant .woff files (${(bytes / 1024 / 1024).toFixed(1)} MB)，重写 ${cssRewritten} 个 CSS——浏览器只取 woff2`);
@@ -134,7 +134,8 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
   const checkOnly = argv.includes('--check');
   const fast = !checkOnly && (argv.includes('--fast') || process.env.AICS_PRECOMPRESS_FAST === '1');
   const maxJobs = fast ? 8 : 4;
-  const configured = process.env.PRECOMPRESS_JOBS ?? String(fast ? Math.min(maxJobs, os.availableParallelism()) : 2);
+  const defaultJobs = Math.min(maxJobs, Math.max(2, os.availableParallelism()));
+  const configured = process.env.PRECOMPRESS_JOBS ?? String(defaultJobs);
   const jobs = Number(configured);
   if (!checkOnly && (!/^[1-8]$/.test(configured) || jobs > maxJobs)) {
     throw Error('PRECOMPRESS_JOBS must be an integer from 1 to ' + maxJobs);
@@ -150,31 +151,48 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
   const missing: string[] = [];
   const pending: string[] = [];
 
-  if (!checkOnly) {
-    const stale = listStaleArtifacts(root, targetDirs);
-    if (fast) {
-      // Quality-4 Brotli must never be paired with old gzip and mistaken for
-      // reusable release output. Release mode recreates both sidecars.
-      const knownStale = new Set(stale);
-      for (const dir of targetDirs) {
-        for (const file of walk(path.join(root, dir))) {
-          if (/\.gz$/i.test(file) && COMPRESSIBLE.test(file.slice(0, -3)) && !knownStale.has(file)) stale.push(file);
-        }
-      }
+  const allFiles: string[] = [];
+  for (const dir of targetDirs) {
+    for (const file of walk(path.join(root, dir))) allFiles.push(file);
+  }
+  const existingFiles = new Set(allFiles);
+  const catalogPrefix = path.join(root, 'data', 'catalog') + path.sep;
+  const sourceStats = new Map<string, fs.BigIntStats>();
+  const getSourceStat = (file: string) => {
+    let stat = sourceStats.get(file);
+    if (!stat) {
+      stat = fs.statSync(file, { bigint: true });
+      sourceStats.set(file, stat);
     }
-    for (const file of stale) fs.unlinkSync(file);
+    return stat;
+  };
+
+  if (!checkOnly) {
+    const stale: string[] = [];
+    for (const file of allFiles) {
+      if (!/\.(?:br|gz)$/i.test(file)) continue;
+      const source = file.replace(/\.(?:br|gz)$/i, '');
+      // SQLite is seeded from raw catalog JSON. The gateway never serves these sidecars.
+      if (file.startsWith(catalogPrefix) && source.endsWith('.json')) { stale.push(file); continue; }
+      if (fast && /\.gz$/i.test(file) && COMPRESSIBLE.test(source)) { stale.push(file); continue; }
+      if (!existingFiles.has(source)) { stale.push(file); continue; }
+      if (!COMPRESSIBLE.test(source) || getSourceStat(source).size < BigInt(MIN_BYTES)) stale.push(file);
+    }
+    for (const file of stale) {
+      fs.unlinkSync(file);
+      existingFiles.delete(file);
+    }
     if (stale.length) {
       console.log(`Pruned ${stale.length} unused precompress artifacts`);
     }
   }
 
-  for (const dir of targetDirs) {
-    for (const file of walk(path.join(root, dir), path.join(root, 'data', 'catalog'))) {
-      if (!COMPRESSIBLE.test(file)) continue;
-      if (/\.(?:br|gz)$/i.test(file)) continue;
-      if (fs.statSync(file).size < MIN_BYTES) continue;
-      pending.push(file);
-    }
+  for (const file of allFiles) {
+    if (file.startsWith(catalogPrefix)) continue;
+    if (!COMPRESSIBLE.test(file)) continue;
+    if (/\.(?:br|gz)$/i.test(file)) continue;
+    if (getSourceStat(file).size < BigInt(MIN_BYTES)) continue;
+    pending.push(file);
   }
 
   if (checkOnly) {
@@ -207,12 +225,38 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
 
   const dist = path.join(root, outputDirectory) + path.sep;
   const cache = fast || dataOnly ? undefined : distCompressionCache(root);
+  const verified = fast ? undefined : verifiedSidecarCache(root);
+  const encodeQueue: string[] = [];
+  if (verified) {
+    // Concurrently verify stat stamps before invoking CPU-bound encoders.
+    const statJobs = Math.min(16, pending.length || 1);
+    let statCursor = 0;
+    await Promise.all(Array.from({ length: statJobs }, async () => {
+      while (statCursor < pending.length) {
+        const file = pending[statCursor++];
+        const fastReused = existingFiles.has(file + '.br') && existingFiles.has(file + '.gz')
+          ? await verified.tryReuseAsync(file, sourceStats.get(file))
+          : null;
+        if (fastReused) {
+          reused++;
+          files++;
+          rawTotal += fastReused.raw;
+          brTotal += fastReused.brotli;
+          gzTotal += fastReused.gzip;
+        } else {
+          encodeQueue.push(file);
+        }
+      }
+    }));
+  } else {
+    encodeQueue.push(...pending);
+  }
   let cursor = 0, failed = false;
   async function worker() {
-    while (cursor < pending.length && !failed) {
+    while (cursor < encodeQueue.length && !failed) {
       try {
-        const file = pending[cursor++];
-        const result = await compressAsync(file, fast, file.startsWith(dist) ? cache : undefined);
+        const file = encodeQueue[cursor++];
+        const result = await compressAsync(file, fast, file.startsWith(dist) ? cache : undefined, verified);
         if (!result) continue;
         if (result.reused) reused++;
         files++; rawTotal += result.raw; brTotal += result.brotli; gzTotal += result.gzip;
@@ -220,10 +264,11 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
     }
   }
   // Await active writes even on failure; no background mutation after the CLI returns.
-  const completed = await Promise.allSettled(Array.from({ length: Math.min(jobs, pending.length) }, worker));
+  const completed = await Promise.allSettled(Array.from({ length: Math.min(jobs, encodeQueue.length) }, worker));
   for (const result of completed) if (result.status === 'rejected') throw result.reason;
 
   cache?.commit();
+  verified?.commit();
   const kb = (n: number) => (n / 1024).toFixed(1) + ' KB';
   const encoding = fast ? kb(brTotal) + ' brotli (desktop-local)' :
     kb(gzTotal) + ' gzip → ' + kb(brTotal) + ' brotli';

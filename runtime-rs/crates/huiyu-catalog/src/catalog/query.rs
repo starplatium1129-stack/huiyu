@@ -55,12 +55,12 @@ fn page_item(r: &rusqlite::Row<'_>) -> rusqlite::Result<Value> {
 }
 
 fn add_search(
-    connection: &Connection,
+    indexes_ready: bool,
     filter: &mut String,
     values: &mut Vec<SqlValue>,
     search: &str,
     semantic: Option<&[TermGroup]>,
-) -> Result<()> {
+) -> Result<bool> {
     let candidates = if let Some(groups) = semantic {
         if groups.is_empty() {
             filter.push_str(" AND 0");
@@ -93,14 +93,15 @@ fn add_search(
     };
     // Read-only snapshots can predate the derived FTS table or its triggers.
     if let Some(candidates) = candidates
-        && super::indexes::ready(connection)?
+        && indexes_ready
     {
         filter.push_str(
             " AND rowid IN (SELECT rowid FROM catalog_search WHERE catalog_search MATCH ?)",
         );
         values.push(candidates.into());
+        return Ok(true);
     }
-    Ok(())
+    Ok(false)
 }
 
 #[derive(PartialOrd, Ord, PartialEq, Eq)]
@@ -284,9 +285,36 @@ impl Catalog {
         let cached = cache
             .map(|cache| cache.select(self, &query.kind))
             .transpose()?;
+        let search_generation = cached.as_ref().map(|(generation, _, _)| generation.clone());
         let version = match &cached {
             Some((_, _, version)) => *version,
             None => self.version()?,
+        };
+        let can_use_search_index = cache.is_some()
+            && search_generation.is_some()
+            && !search.is_empty()
+            && query.created_from.is_empty()
+            && query.created_to.is_empty();
+        let resolve_search_index = || -> Result<Option<Arc<facet_cache::SearchIndex>>> {
+            let (Some(cache), Some(generation)) = (cache, search_generation.as_ref()) else {
+                return Ok(None);
+            };
+            if let Some(cached) = cache.search_index(generation, &query.kind) {
+                return Ok(cached);
+            }
+            let built =
+                facet_cache::SearchIndex::build(&self.connection, first_kind, second_kind)?
+                    .map(Arc::new);
+            cache.publish_search_index(generation, &query.kind, built.clone());
+            Ok(built)
+        };
+        let indexed_semantic = if can_use_search_index
+            && query.sort == "relevance"
+            && groups.is_some()
+        {
+            resolve_search_index()?
+        } else {
+            None
         };
         // Omitted filters must not hide indexed predicates behind optional ORs.
         // Bind every supplied value; only the fixed SQL fragments are assembled.
@@ -304,14 +332,49 @@ impl Catalog {
             )
         };
         let mut narrowed = !search.is_empty();
-        if narrowed {
-            add_search(
-                &self.connection,
+        if narrowed && indexed_semantic.is_none() {
+            let indexes_ready = self.is_indexes_ready()?;
+            let used_fts = add_search(
+                indexes_ready,
                 &mut filter,
                 &mut values,
                 &search,
                 groups.as_deref(),
             )?;
+            if !used_fts
+                && can_use_search_index
+                && let Some(index) = resolve_search_index()?
+            {
+                let candidate_docs = match groups.as_deref() {
+                    Some(groups) => index.candidates_for_groups(groups),
+                    None => index.candidates_for_literal(&search),
+                };
+                if let Some(doc_ids) = candidate_docs {
+                    let rowids: Vec<i64> = doc_ids
+                        .into_iter()
+                        .filter_map(|idx| {
+                            let doc = &index.docs[idx as usize];
+                            if (!query.character.is_empty()
+                                && doc.character_id.as_ref() != query.character)
+                                || (!query.category.is_empty()
+                                    && doc.category.as_ref() != query.category)
+                                || (!query.rating.is_empty()
+                                    && doc.rating.as_ref() != query.rating)
+                            {
+                                return None;
+                            }
+                            Some(doc.rowid)
+                        })
+                        .collect();
+                    if rowids.is_empty() {
+                        filter.push_str(" AND 0");
+                    } else if rowids.len() <= 512 {
+                        let placeholders = vec!["?"; rowids.len()].join(",");
+                        filter.push_str(&format!(" AND rowid IN ({placeholders})"));
+                        values.extend(rowids.into_iter().map(SqlValue::Integer));
+                    }
+                }
+            }
         }
         for (predicate, value) in [
             ("character_id=?", query.character.as_str()),
@@ -345,7 +408,11 @@ impl Catalog {
         let (items, total, selected_page) = if let Some(groups) =
             groups.as_deref().filter(|_| query.sort == "relevance")
         {
-            self.ranked_page(&filter, &values, groups, additional, page, size)?
+            if let Some(index) = indexed_semantic.as_deref() {
+                self.ranked_page_indexed(index, query, groups, additional, page, size)?
+            } else {
+                self.ranked_page(&filter, &values, groups, additional, page, size)?
+            }
         } else {
             let indexed_count = if search.is_empty() && query.created_from.is_empty() && query.created_to.is_empty() {
                 counts.count([&query.character,&query.category,&query.rating])
@@ -404,6 +471,114 @@ impl Catalog {
             )?;
         }
         Ok(value)
+    }
+
+    fn is_indexes_ready(&self) -> Result<bool> {
+        if self.indexes_ready.get() {
+            return Ok(true);
+        }
+        let ready = super::indexes::ready(&self.connection)?;
+        if ready {
+            self.indexes_ready.set(true);
+        }
+        Ok(ready)
+    }
+
+    fn ranked_page_indexed(
+        &self,
+        index: &facet_cache::SearchIndex,
+        query: &Query,
+        groups: &[TermGroup],
+        additional: &[Value],
+        page: i64,
+        size: i64,
+    ) -> Result<(Vec<Value>, i64, i64)> {
+        use std::{cmp::Reverse, collections::BinaryHeap};
+        let end = usize::try_from(page.saturating_mul(size)).unwrap_or(usize::MAX);
+        let mut best = BinaryHeap::new();
+        let mut total = 0;
+        let mut consider = |score: f64, order: i64, id: &str, row: PageRow| {
+            total += 1;
+            let rank = (Reverse(score.to_bits()), order, id.to_owned(), row);
+            if best.len() < end {
+                best.push(rank);
+            } else if let Some(mut worst) = best.peek_mut()
+                && rank < *worst
+            {
+                *worst = rank;
+            }
+        };
+        let mut eval_doc = |doc: &facet_cache::SearchDoc| {
+            if (!query.character.is_empty() && doc.character_id.as_ref() != query.character)
+                || (!query.category.is_empty() && doc.category.as_ref() != query.category)
+                || (!query.rating.is_empty() && doc.rating.as_ref() != query.rating)
+            {
+                return;
+            }
+            if !groups.iter().all(|group| {
+                group
+                    .variants
+                    .iter()
+                    .any(|variant| doc.search_text.contains(variant.as_str()))
+            }) {
+                return;
+            }
+            if let Some(score) = score_text(&doc.search_text, Some(&doc.title_lower), groups) {
+                consider(score, doc.sort_order, &doc.id, PageRow::Catalog(doc.rowid));
+            }
+        };
+        match index.candidates_for_groups(groups) {
+            Some(candidates) => {
+                for idx in candidates {
+                    eval_doc(&index.docs[idx as usize]);
+                }
+            }
+            None => {
+                for doc in &index.docs {
+                    eval_doc(doc);
+                }
+            }
+        }
+        for (index, item) in additional.iter().enumerate() {
+            let id = item["id"].as_str().unwrap_or_default();
+            let title = item["title"].as_str().unwrap_or_default().to_lowercase();
+            let text = [
+                "id",
+                "title",
+                "characterId",
+                "category",
+                "rating",
+                "terms",
+                "searchText",
+            ]
+            .iter()
+            .filter_map(|key| item[*key].as_str())
+            .collect::<Vec<_>>()
+            .join(" ")
+            .to_lowercase();
+            consider(
+                score_text(&text, Some(&title), groups).unwrap_or_default(),
+                item["sortOrder"].as_i64().unwrap_or_default(),
+                id,
+                PageRow::Additional(index),
+            );
+        }
+        let mut lookup = self.connection.prepare_cached(&format!(
+            "SELECT {PAGE_COLUMNS} FROM content_records WHERE rowid=?"
+        ))?;
+        let selected_page = page_for_total(page, size, total);
+        let offset = ((selected_page - 1) * size) as usize;
+        let items = best
+            .into_sorted_vec()
+            .into_iter()
+            .skip(offset)
+            .take(size as usize)
+            .map(|(_, _, _, row)| match row {
+                PageRow::Additional(index) => Ok(additional[index].clone()),
+                PageRow::Catalog(rowid) => Ok(lookup.query_row([rowid], page_item)?),
+            })
+            .collect::<Result<Vec<_>>>()?;
+        Ok((items, total, selected_page))
     }
 
     fn ranked_page(

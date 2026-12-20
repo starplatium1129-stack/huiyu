@@ -79,8 +79,19 @@ pub(super) async fn read(
             }
             let mut list = request(state, storage, session, command).await?;
             let items = list["items"].as_array_mut().ok_or_else(invalid_record)?;
+            let owned: Option<std::collections::HashSet<String>> = state.tasks.as_ref().map(|runtime| {
+                let unsettled = items
+                    .iter()
+                    .filter(|task| task["upstreamSettled"] != true)
+                    .filter_map(|task| task["taskId"].as_str());
+                runtime
+                    .owns_many(storage, unsettled)
+                    .into_iter()
+                    .map(str::to_owned)
+                    .collect()
+            });
             for task in items {
-                project_task(task, session, state, storage)?;
+                project_task_with_owned(task, session, state, owned.as_ref(), storage)?;
                 if live && let Some(progress) = list_events::live(state, storage, session, task).await {
                     task["liveProgress"] = progress;
                 }

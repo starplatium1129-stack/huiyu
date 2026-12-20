@@ -202,6 +202,26 @@ impl TaskRuntime {
                 .get(&identity(storage, id))
                 .is_some_and(|job| job.dispatching || job.watching)
     }
+    pub fn owns_many<'a>(
+        &self,
+        storage: &Storage,
+        ids: impl IntoIterator<Item = &'a str>,
+    ) -> std::collections::HashSet<&'a str> {
+        let mut owned = std::collections::HashSet::new();
+        if self.closed.load(Ordering::Acquire) {
+            return owned;
+        }
+        let jobs = self.jobs.lock().unwrap();
+        for id in ids {
+            if jobs
+                .get(&identity(storage, id))
+                .is_some_and(|job| job.dispatching || job.watching)
+            {
+                owned.insert(id);
+            }
+        }
+        owned
+    }
     pub async fn get(storage: &Storage, principal: &str, id: &str) -> Result<TaskRecord> {
         storage
             .task_record(id, principal)

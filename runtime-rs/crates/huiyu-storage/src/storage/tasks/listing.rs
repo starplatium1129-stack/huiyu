@@ -31,6 +31,18 @@ pub(super) fn read_summary(c: &Context, principal: &str, id: &str) -> Result<Val
     Ok(task)
 }
 
+pub(super) fn read_summaries(c: &Context, principal: &str, ids: &[&str]) -> Result<Value> {
+    let mut items = Vec::with_capacity(ids.len());
+    for id in ids {
+        c.check_cancel()?;
+        let item = read_summary(c, principal, id)?;
+        if !item.is_null() {
+            items.push(item);
+        }
+    }
+    Ok(json!({ "items": items }))
+}
+
 // Revisions are unique and monotonic across durable writes. A fixed upper bound
 // prevents new writes moving the page boundary; updates above it are returned
 // by the next incremental refresh, including updates to not-yet-read records.

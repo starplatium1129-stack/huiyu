@@ -75,6 +75,7 @@ impl Record {
 pub struct Catalog {
     connection: Connection,
     options: Options,
+    indexes_ready: std::cell::Cell<bool>,
 }
 fn now() -> String {
     chrono::DateTime::<chrono::Utc>::from(std::time::SystemTime::now()).to_rfc3339()
@@ -159,6 +160,7 @@ impl Catalog {
         Ok(Self {
             connection,
             options,
+            indexes_ready: std::cell::Cell::new(false),
         })
     }
 
@@ -239,6 +241,7 @@ impl Catalog {
         Ok(Self {
             connection,
             options,
+            indexes_ready: std::cell::Cell::new(false),
         })
     }
     fn ensure_schema(&mut self, marker: &Path, initialize: bool) -> Result<()> {

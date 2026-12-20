@@ -69,56 +69,7 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     });
     let prepare_config = config.clone();
     let prepare_cancel = shutdown.clone();
-    let prepared = tokio::task::spawn_blocking(move || {
-        crate::bootstrap::ensure(&prepare_config, &prepare_cancel)
-    })
-    .await?;
-    let aggregate_ok = prepared.is_ok();
-    timing.mark("aggregate");
-    if let Err(error) = prepared {
-        // Source-mode startup retains the Node warning/degraded behavior. An
-        // unresolved maintenance journal still blocks data reads in the router.
-        eprintln!(
-            "Data preparation incomplete ({}): {}",
-            error.code, error.message
-        );
-    }
-    if shutdown.is_cancelled() {
-        signal_task.abort();
-        return Ok(());
-    }
     let catalog_options = crate::catalog::Options::from_config(&config);
-    tokio::task::spawn_blocking(move || crate::catalog::Catalog::open(catalog_options).map(|_| ()))
-        .await??;
-    timing.mark("catalogOpen");
-    let listener = tokio::net::TcpListener::bind(config.bind).await?;
-    config.bind = listener.local_addr()?;
-    config.gateway_origin = format!("http://{}", config.bind);
-    timing.mark("bind");
-    let storage = match (&config.workspace_root, &config.workspace_id) {
-        (Some(root), Some(id)) => {
-            Some(Storage::open(root.clone(), id.clone(), config.create_workspace).await?)
-        }
-        _ => match config.config_root.as_deref() {
-            Some(root) => match crate::host::open_task_workspace(root).await {
-                Ok((storage, pointer)) => {
-                    config.workspace_candidate = Some(pointer);
-                    Some(storage)
-                }
-                Err(error) => {
-                    eprintln!("Desktop task workspace unavailable ({})", error.code);
-                    None
-                }
-            },
-            None => None,
-        },
-    };
-    timing.mark("workspaceOpen");
-    let host = Arc::new(HostAuthority::new(
-        storage.map(|storage| storage.with_native_images(crate::native_images::library_path(&config))),
-        config.workspace_pointer.clone(),
-        config.workspace_candidate.clone(),
-    ));
     let model_config = crate::generation::Config {
         legacy_sd_host: config.sd_host.clone(),
         comfy_host: config.comfy_host.clone(),
@@ -126,11 +77,81 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         runtime_root: config.runtime_root.clone(),
     };
     let transport = crate::upstream::LocalUpstream::new();
-    let images = crate::images::ImageBootstrap::open(
-        model_config.clone(),
-        transport.clone(),
-        shutdown.clone(),
-    )?;
+    let workspace_root = config.workspace_root.clone();
+    let workspace_id = config.workspace_id.clone();
+    let create_workspace = config.create_workspace;
+    let config_root = config.config_root.clone();
+    let image_model_config = model_config.clone();
+    let image_transport = transport.clone();
+    let image_shutdown = shutdown.clone();
+
+    type StartupError = Box<dyn std::error::Error + Send + Sync>;
+
+    // Overlap independent cold-start I/O: data preparation + catalog open,
+    // task workspace open, and native image bootstrap.
+    let catalog_task = tokio::task::spawn_blocking(move || -> Result<bool, StartupError> {
+        let prepared = crate::bootstrap::ensure(&prepare_config, &prepare_cancel);
+        let aggregate_ok = prepared.is_ok();
+        if let Err(error) = prepared {
+            // Source-mode startup retains the Node warning/degraded behavior. An
+            // unresolved maintenance journal still blocks data reads in the router.
+            eprintln!(
+                "Data preparation incomplete ({}): {}",
+                error.code, error.message
+            );
+        }
+        if prepare_cancel.is_cancelled() {
+            return Ok(aggregate_ok);
+        }
+        crate::catalog::Catalog::open(catalog_options)?;
+        Ok(aggregate_ok)
+    });
+    let workspace_task = async move {
+        match (workspace_root, workspace_id) {
+            (Some(root), Some(id)) => Ok::<_, StartupError>((
+                Some(Storage::open(root, id, create_workspace).await?),
+                None,
+            )),
+            _ => match config_root.as_deref() {
+                Some(root) => match crate::host::open_task_workspace(root).await {
+                    Ok((storage, pointer)) => Ok((Some(storage), Some(pointer))),
+                    Err(error) => {
+                        eprintln!("Desktop task workspace unavailable ({})", error.code);
+                        Ok((None, None))
+                    }
+                },
+                None => Ok((None, None)),
+            },
+        }
+    };
+    let images_task = tokio::task::spawn_blocking(move || {
+        crate::images::ImageBootstrap::open(image_model_config, image_transport, image_shutdown)
+    });
+    let (catalog_res, workspace_res, images_res) =
+        tokio::join!(catalog_task, workspace_task, images_task);
+    let aggregate_ok = catalog_res?.map_err(|e| -> Box<dyn std::error::Error> { e })?;
+    timing.mark("aggregate");
+    if shutdown.is_cancelled() {
+        signal_task.abort();
+        return Ok(());
+    }
+    timing.mark("catalogOpen");
+    let listener = tokio::net::TcpListener::bind(config.bind).await?;
+    config.bind = listener.local_addr()?;
+    config.gateway_origin = format!("http://{}", config.bind);
+    timing.mark("bind");
+    let (storage, workspace_candidate) =
+        workspace_res.map_err(|e| -> Box<dyn std::error::Error> { e })?;
+    if let Some(pointer) = workspace_candidate {
+        config.workspace_candidate = Some(pointer);
+    }
+    timing.mark("workspaceOpen");
+    let host = Arc::new(HostAuthority::new(
+        storage.map(|storage| storage.with_native_images(crate::native_images::library_path(&config))),
+        config.workspace_pointer.clone(),
+        config.workspace_candidate.clone(),
+    ));
+    let images = images_res??;
     timing.mark("hostAndImageBootstrap");
     let mut state = AppState::new(Arc::new(config), host, shutdown.clone());
     let chat = Arc::new(crate::chat::ChatService::new());
@@ -152,21 +173,27 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     // All three scopes start from the same verified settings and engine;
     // only the video scope projects its separately selected provider.
     let native = images.native_bootstrap();
-    let generation = Arc::new(crate::generation::GenerationService::with_ports(
-        model_config.clone(),
-        transport.clone(),
-        shutdown.clone(),
-        native.clone(),
-        ports.clone(),
-    )?);
-    let video = Arc::new(crate::video::VideoService::new(
-        model_config,
-        transport,
-        shutdown.clone(),
-        native,
-        // Video never speculates: keep only its process-admission port.
-        crate::generation::RuntimePorts { speculative: None, ..ports },
-    )?);
+    let gen_shutdown = shutdown.clone();
+    let (generation, video) = tokio::task::spawn_blocking(move || -> Result<_, StartupError> {
+        let generation = Arc::new(crate::generation::GenerationService::with_ports(
+            model_config.clone(),
+            transport.clone(),
+            gen_shutdown.clone(),
+            native.clone(),
+            ports.clone(),
+        )?);
+        let video = Arc::new(crate::video::VideoService::new(
+            model_config,
+            transport,
+            gen_shutdown,
+            native,
+            // Video never speculates: keep only its process-admission port.
+            crate::generation::RuntimePorts { speculative: None, ..ports },
+        )?);
+        Ok((generation, video))
+    })
+    .await?
+    .map_err(|e| -> Box<dyn std::error::Error> { e })?;
     timing.mark("modelServices");
     let tasks = Arc::new(crate::task_runtime::TaskRuntime::new(
         generation.clone(),

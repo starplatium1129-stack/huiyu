@@ -20,10 +20,18 @@ export function sameArtworkMedia(left: ArtworkMediaIdentity | undefined, right: 
 /** Snapshot media ownership separately from mutable metadata and revoke only changed sources. */
 export function watchArtworkMedia(history: Ref<ArtworkRecord[]>, invalidate: (id: string | number) => void) {
   let sources = new Map<string | number, ArtworkMediaIdentity>()
-  watch(() => history.value.map(({ id, image_id, image_url, image_data }) => ({ id, image_id, image_url, image_data })), records => {
+  watch(history, records => {
     const previous = sources
-    sources = new Map(records.map(record => [record.id, record]))
-    for (const [id, record] of previous) if (!sameArtworkMedia(record, sources.get(id))) invalidate(id)
+    const next = new Map<string | number, ArtworkMediaIdentity>()
+    for (let index = 0; index < records.length; index++) {
+      const record = records[index]
+      const prior = previous.get(record.id)
+      next.set(record.id, prior && sameArtworkMedia(prior, record)
+        ? prior
+        : { id: record.id, image_id: record.image_id, image_url: record.image_url, image_data: record.image_data })
+    }
+    sources = next
+    for (const [id, record] of previous) if (!sameArtworkMedia(record, next.get(id))) invalidate(id)
   }, { immediate: true, flush: 'sync' })
   return (record: ArtworkRecord) => sameArtworkMedia(record, sources.get(record.id))
 }

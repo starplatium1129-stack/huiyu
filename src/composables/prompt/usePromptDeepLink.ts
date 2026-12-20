@@ -7,7 +7,7 @@ import type { usePromptBuilderStore, Scene } from '@/stores/promptBuilderStore'
 import type { CharKey } from '@/types/prompt'
 import { normalizeArtistStyleIds } from '@/config/artistStyles'
 import { COLOR_MOODS } from '@/config/promptConstants'
-import { type ScenarioCharacter, scenarioCastPrompt } from '@/config/scenarios'
+import type { ScenarioCharacter } from '@/config/scenarios'
 import { isCompanionDrawingPath, parseCompanionDrawingDraft } from '@/utils/chatStorageSchema'
 import { defaultOutfit, findBlueprint as findPopularBlueprint, findCharacter as findPopularCharacter, findOutfit, type SceneBlueprint } from '@/utils/popularContent'
 import type { PromptDraftRecovery } from './usePromptDraftRecovery'
@@ -109,7 +109,7 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
   let handled = false, historyApplied = false
   const scenarioId = typeof q.scenario === 'string' ? q.scenario : ''
   if (scenarioId) {
-    const { findScenario, SCENARIO_RES_MAP } = await import('@/config/scenarios')
+    const { findScenario, SCENARIO_RES_MAP, scenarioCastPrompt } = await import('@/config/scenarios')
     if (!isCurrent()) return { handled: false, historyApplied: false }
     // 剧本模式分幕 → 导演台：选中幕的语义词条落成手动词条，
     // 质量行不搬（质量前缀由模型 profile 决定，剧本里的六连质量词

@@ -97,16 +97,16 @@ function loadPopularShards() {
 }
 
 /** 聚合分片 -> data/popular-characters.json（版本字段保持 1）。 */
-function writePopularAggregate() {
-  const { characters } = loadPopularShards();
+function writePopularAggregate(preloaded?: PopularCharacter[]) {
+  const characters = preloaded ?? loadPopularShards().characters;
   writeTextAtomic(aggregatePath, jsonText({ version: 1, characters }));
   return characters.length;
 }
 
 /** --check 用：聚合与分片合并结果逐字节一致才视为最新。 */
-function aggregateIsCurrent() {
+function aggregateIsCurrent(preloaded?: PopularCharacter[]) {
   if (!fs.existsSync(aggregatePath)) return false;
-  const { characters } = loadPopularShards();
+  const characters = preloaded ?? loadPopularShards().characters;
   return fs.readFileSync(aggregatePath, 'utf8') === jsonText({ version: 1, characters });
 }
 

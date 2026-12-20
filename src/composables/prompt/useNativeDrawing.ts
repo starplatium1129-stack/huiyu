@@ -78,6 +78,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
     return { width, height }
   }
   const mossDescription = computed(() => {
+    if (mode.value !== 'moss') return pb.visualDescription
     const plan = workspace.mossPlan.value
     const lead = pb.leadCast, primary = pb.castLead
     const projected = plan?.mossLayout?.castLayout || !pb.isUnbound && pb.referenceInput?.subjectMode === 'free'

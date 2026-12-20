@@ -64,15 +64,15 @@ pub(super) fn stream(state: &AppState, storage: &Storage, session: &Session) -> 
         }
         let (revision, reset, ids) = r.events.take();
         let mut updates = Vec::new();
-        for id in ids {
-            let task = match get(&r.state, &r.storage, &r.session, &id, true).await {
-                Ok(task) => task,
-                Err(e) if e.status == StatusCode::NOT_FOUND => continue,
-                Err(_) => return None,
-            };
+        let tasks = match get_many_summaries(&r.state, &r.storage, &r.session, &ids).await {
+            Ok(tasks) => tasks,
+            Err(_) => return None,
+        };
+        for task in tasks {
             if task["status"] == "running"
                 && task["recoveryState"] == "normal"
                 && task["upstreamSettled"] == false
+                && let Some(id) = task["taskId"].as_str()
             {
                 let progress = live(&r.state, &r.storage, &r.session, &task).await;
                 updates.push(

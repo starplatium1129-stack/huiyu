@@ -91,7 +91,7 @@ impl Worker {
         } else {
             (settings.worker_command(), None)
         };
-        let allow_png = matches!(family, "anima" | "moss-image");
+        let allow_png = matches!(family, "anima" | "moss-image" | "krea2" | "qwen-image");
         command.env_remove("HUIYU_PRIVATE_FRAME_SLOT");
         let shared = (allow_png && std::env::var_os("HUIYU_EXPERIMENTAL_SHARED_FRAMES").as_deref() == Some(std::ffi::OsStr::new("1")))
             .then(super::shared_frames::Slot::open).and_then(std::result::Result::ok).map(Arc::new);

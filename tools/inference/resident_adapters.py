@@ -288,8 +288,12 @@ class PipelineCache:
             images = values.pop("image", None) or []
             digest = hashlib.sha256(json.dumps(values, sort_keys=True, ensure_ascii=False).encode())
             for image in images:
-                digest.update(f"{image.mode}:{image.size}".encode())
-                digest.update(image.tobytes())
+                stamp = getattr(image, "_huiyu_source_stamp", None)
+                if stamp is not None and len(stamp) == 5 and stamp[3] == image.mode and stamp[4] == image.size:
+                    digest.update(f"stamp:{stamp[0]}:{stamp[1]}:{stamp[2]}:{stamp[3]}:{stamp[4]}".encode())
+                else:
+                    digest.update(f"{image.mode}:{image.size}".encode())
+                    digest.update(image.tobytes())
             key = (type(pipeline).__name__, attention, digest.digest())
             if key in self.conditioning:
                 if counts is not None:

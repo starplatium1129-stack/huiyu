@@ -18,10 +18,10 @@ const { blueprints, sources } = loadBlueprintShards();
 const counts = sources.map(({ entry, blueprints: items }: any) => entry.file + '=' + items.length).join(', ');
 
 if (check) {
-  if (!aggregateIsCurrent()) {
+  if (!aggregateIsCurrent(blueprints)) {
     if (!fs.existsSync(aggregatePath)) {
       // 产物从未构建（fresh clone / 产物退出版本库）：自愈构建而非报错
-      writeBlueprintAggregate();
+      writeBlueprintAggregate(blueprints);
       refreshPrecompressed([aggregatePath]);
       console.log('Blueprint products missing: rebuilt ' + blueprints.length + ' blueprints (' + counts + ')');
     } else {
@@ -33,7 +33,7 @@ if (check) {
     console.log('Blueprint build current: ' + blueprints.length + ' blueprints (' + counts + ')');
   }
 } else {
-  writeBlueprintAggregate();
+  writeBlueprintAggregate(blueprints);
   refreshPrecompressed([aggregatePath]);
   console.log('Built ' + aggregatePath + ': ' + blueprints.length + ' blueprints (' + counts + ')');
   // 同步 DATA_VERSION

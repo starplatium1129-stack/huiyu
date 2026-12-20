@@ -4,26 +4,53 @@ use std::{
     fs::{self, File},
     io::{Read, Take},
     path::Path,
+    time::SystemTime,
 };
 use tokio_util::sync::CancellationToken;
 
 const MAX_FILE: u64 = 64 * 1024 * 1024;
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) struct FileStamp {
+    pub(super) len: u64,
+    pub(super) modified: Option<SystemTime>,
+}
+
+fn check_entry_no_link(meta: &fs::Metadata) -> Result<()> {
+    if meta.file_type().is_symlink() {
+        return Err(unavailable());
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        if meta.file_attributes() & 0x400 != 0 {
+            return Err(unavailable());
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn no_link_entry(path: &Path) -> Result<fs::Metadata> {
+    let meta = fs::symlink_metadata(path).map_err(|_| unavailable())?;
+    check_entry_no_link(&meta)?;
+    Ok(meta)
+}
+
+pub(super) fn file_stamp_in_checked_dir(path: &Path) -> Result<FileStamp> {
+    let meta = no_link_entry(path)?;
+    if !meta.is_file() || meta.len() > MAX_FILE {
+        return Err(unavailable());
+    }
+    Ok(FileStamp {
+        len: meta.len(),
+        modified: meta.modified().ok(),
+    })
+}
+
 pub(super) fn no_links(path: &Path) -> Result<()> {
     for parent in path.ancestors() {
         match fs::symlink_metadata(parent) {
-            Ok(meta) => {
-                if meta.file_type().is_symlink() {
-                    return Err(unavailable());
-                }
-                #[cfg(windows)]
-                {
-                    use std::os::windows::fs::MetadataExt;
-                    if meta.file_attributes() & 0x400 != 0 {
-                        return Err(unavailable());
-                    }
-                }
-            }
+            Ok(meta) => check_entry_no_link(&meta)?,
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
             Err(_) => return Err(unavailable()),
         }
@@ -31,12 +58,19 @@ pub(super) fn no_links(path: &Path) -> Result<()> {
     Ok(())
 }
 
-fn open(path: &Path) -> Result<(Take<File>, u64)> {
-    no_links(path)?;
-    // Reject existing FIFOs/devices before open can block. The opened handle is
-    // still checked below; this preflight does not exclude concurrent replacement.
-    if !fs::metadata(path).map_err(|_| unavailable())?.is_file() {
-        return Err(unavailable());
+fn open_checked(path: &Path, ancestors_checked: bool) -> Result<(Take<File>, u64)> {
+    if ancestors_checked {
+        let meta = no_link_entry(path)?;
+        if !meta.is_file() {
+            return Err(unavailable());
+        }
+    } else {
+        no_links(path)?;
+        // Reject existing FIFOs/devices before open can block. The opened handle is
+        // still checked below; this preflight does not exclude concurrent replacement.
+        if !fs::metadata(path).map_err(|_| unavailable())?.is_file() {
+            return Err(unavailable());
+        }
     }
     let file = File::open(path).map_err(|_| unavailable())?;
     let meta = file.metadata().map_err(|_| unavailable())?;
@@ -49,9 +83,13 @@ fn open(path: &Path) -> Result<(Take<File>, u64)> {
     Ok((file.take(MAX_FILE + 1), meta.len()))
 }
 
-pub(super) fn bytes(path: &Path, cancel: &CancellationToken) -> Result<Vec<u8>> {
+fn open(path: &Path) -> Result<(Take<File>, u64)> {
+    open_checked(path, false)
+}
+
+fn read_bytes(path: &Path, ancestors_checked: bool, cancel: &CancellationToken) -> Result<Vec<u8>> {
     check_cancel(cancel)?;
-    let (mut file, size) = open(path)?;
+    let (mut file, size) = open_checked(path, ancestors_checked)?;
     let mut data = Vec::with_capacity(size as usize);
     loop {
         check_cancel(cancel)?;
@@ -69,6 +107,14 @@ pub(super) fn bytes(path: &Path, cancel: &CancellationToken) -> Result<Vec<u8>> 
         return Err(unavailable());
     }
     Ok(data)
+}
+
+pub(super) fn bytes(path: &Path, cancel: &CancellationToken) -> Result<Vec<u8>> {
+    read_bytes(path, false, cancel)
+}
+
+pub(super) fn bytes_in_checked_dir(path: &Path, cancel: &CancellationToken) -> Result<Vec<u8>> {
+    read_bytes(path, true, cancel)
 }
 
 pub(super) fn digest(bytes: impl AsRef<[u8]>) -> String {
@@ -99,6 +145,16 @@ pub(super) fn file_digest(path: &Path, cancel: &CancellationToken) -> Result<(u6
 
 pub(super) fn json(path: &Path, cancel: &CancellationToken) -> Result<serde_json::Value> {
     let value = serde_json::from_slice(&bytes(path, cancel)?).map_err(|_| unavailable())?;
+    check_cancel(cancel)?;
+    Ok(value)
+}
+
+pub(super) fn json_in_checked_dir(
+    path: &Path,
+    cancel: &CancellationToken,
+) -> Result<serde_json::Value> {
+    let value =
+        serde_json::from_slice(&bytes_in_checked_dir(path, cancel)?).map_err(|_| unavailable())?;
     check_cancel(cancel)?;
     Ok(value)
 }
