@@ -1,4 +1,6 @@
 <script lang="ts">
+import { promptPreviewDetailsText } from '@/i18n/promptPreviewDetails'
+
 import { computed, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, watch, type Ref, toRef } from 'vue'
 import { catalogApi, type CatalogChange, type CatalogRecord } from '@/api/catalogApi'
 import { useSceneStore } from '@/stores/sceneStore'
@@ -44,7 +46,7 @@ function changed(base: unknown, change?: CatalogChange): unknown {
   if (change.remove) return null
   if (change.data !== undefined) return clone(change.data)
   if (change.patch) {
-    if (!object(base)) throw new Error('关联内容尚未创建，无法应用局部修改。请先补全这份内容。')
+    if (!object(base)) throw new Error(promptPreviewDetailsText('missingRecord'))
     return merge(base, change.patch)
   }
   return base
@@ -137,7 +139,7 @@ function useCatalogPromptPreview(
       if (!current()) return
       cache.set(key, loaded); context.value = loaded; profiles.value = modelProfiles
     } catch (error) {
-      if (current()) readError.value = `预览资料暂时无法读取：${(error as Error).message}`
+      if (current()) readError.value = promptPreviewDetailsText('loadFailed', { value: (error as Error).message })
       signalController.abort()
     } finally { if (seq === sequence) { loading.value = false; controller = undefined } }
   }
@@ -153,8 +155,8 @@ function useCatalogPromptPreview(
       const id = characterId.value
       let characterData = changed({ popular: context.value.character, profile: context.value.profile }, characterChange.value)
       if (record.value.kind === 'character') characterData = clone(sourceData.value)
-      if (!object(characterData)) throw new Error('所属角色已准备归档。请先恢复角色或调整绑定。')
-      if (!object(characterData.popular)) throw new Error('这份档案还没有绘制身份。请先补全“绘制时使用的人物描述”。')
+      if (!object(characterData)) throw new Error(promptPreviewDetailsText('archivedCharacter'))
+      if (!object(characterData.popular)) throw new Error(promptPreviewDetailsText('missingIdentity'))
       const outfits = new Map(context.value.outfits.map(item => [text((item.data.outfit as Data).id), clone(item)]))
       for (const change of pending.value.filter(item => item.kind === 'outfit' && item.id.startsWith(`${id}/`))) {
         const outfitKey = change.id.slice(id.length + 1)
@@ -165,29 +167,29 @@ function useCatalogPromptPreview(
       }
       if (record.value.kind === 'outfit') {
         const outfit = sourceData.value.outfit
-        if (!object(outfit)) throw new Error('请先填写这套服装。')
+        if (!object(outfit)) throw new Error(promptPreviewDetailsText('missingOutfit'))
         outfits.set(text(outfit.id), { data: clone(sourceData.value),
           order: !dirty.value ? currentChange.value?.sortOrder ?? record.value.sortOrder : record.value.sortOrder })
       }
       const ordered = [...outfits.values()].sort((a, b) => a.order - b.order
         || text((a.data.outfit as Data)?.id).localeCompare(text((b.data.outfit as Data)?.id)))
-      if (!ordered.length) throw new Error('这个角色还没有可用衣装，请先补全并暂存一套服装方案。')
+      if (!ordered.length) throw new Error(promptPreviewDetailsText('noOutfits'))
       const character = parsePopularCharacter({ ...characterData.popular, id, outfits: ordered.map(item => item.data.outfit) })
-      if (!character) throw new Error('所属角色的绘制资料不完整。')
+      if (!character) throw new Error(promptPreviewDetailsText('incomplete'))
       return { character, error: '' }
     } catch (error) { return { character: null, error: (error as Error).message } }
   })
-  const outfitOptions = computed(() => [{ value: '', label: '仅人物身份' },
+  const outfitOptions = computed(() => [{ value: '', label: promptPreviewDetailsText('identityOnly') },
     ...(merged.value.character?.outfits || []).map(outfit => ({ value: outfit.id, label: outfit.name }))])
   const provenance = computed(() => {
     const recipe = generated.value.recipe
     if (!recipe) return ''
     const model = recipe.parameters.model || recipe.parameters.checkpoint
-    return `来自已生成画面 · ${model || recipe.engine}。${model ? '' : '原记录未保存底模，使用下方选择的预览模型。'}沿用保存的画面参数，按当前规则重新编译，可能与原提示词不同。`
+    return promptPreviewDetailsText('provenance', { value: model || recipe.engine, value2: model ? '' : promptPreviewDetailsText('baseMissing') })
   })
   function sourceLabel(kind: CatalogRecord['kind'], id: string) {
-    return record.value.kind === kind && record.value.id === id ? '当前编辑'
-      : pending.value.some(change => change.kind === kind && change.id === id) ? '已暂存修改' : '已保存内容'
+    return record.value.kind === kind && record.value.id === id ? promptPreviewDetailsText('editing')
+      : pending.value.some(change => change.kind === kind && change.id === id) ? promptPreviewDetailsText('staged') : promptPreviewDetailsText('saved')
   }
   function commonParameters() {
     const recipe = generated.value.recipe
@@ -207,29 +209,29 @@ function useCatalogPromptPreview(
     const sources: Source[] = []
     try {
       if (!opened.value || !active.value || loading.value || readError.value) return { result: null, sources, error: '' }
-      if (!dirty.value && currentChange.value?.remove) throw new Error('这份内容已准备归档。撤回归档后可以继续预览。')
+      if (!dirty.value && currentChange.value?.remove) throw new Error(promptPreviewDetailsText('archived'))
       if (generated.value.error) throw new Error(generated.value.error)
-      if (generated.value.recipe?.engine === 'sd') throw new Error('这份画面使用 SD 保存，请在绘图工作台载入并核对原配方。')
-      if (!characterId.value) throw new Error('先为这份内容选择所属角色，即可查看提示词。')
+      if (generated.value.recipe?.engine === 'sd') throw new Error(promptPreviewDetailsText('sdRecipe'))
+      if (!characterId.value) throw new Error(promptPreviewDetailsText('selectCharacter'))
       if (!context.value) return { result: null, sources, error: '' }
       const profile = resolveModelProfile(profiles.value, modelId.value, engine.value)
-      if (!profile) throw new Error(`找不到预览模型 ${modelId.value} 的配置。请选择已有模型，或在绘图工作台载入原配方。`)
-      sources.push({ label: '模型', value: `${profile.name || modelId.value} · ${engine.value === 'anima' ? 'Anima' : 'Krea 2'}` })
+      if (!profile) throw new Error(promptPreviewDetailsText('unknownModel', { modelId: modelId.value }))
+      sources.push({ label: promptPreviewDetailsText('sourceModel'), value: `${profile.name || modelId.value} · ${engine.value === 'anima' ? 'Anima' : 'Krea 2'}` })
       const id = characterId.value
       if (isStudio.value) {
-        if (!studioIds.has(id)) throw new Error('这份场景的工作室角色无法识别，请检查所属角色。')
+        if (!studioIds.has(id)) throw new Error(promptPreviewDetailsText('unknownCharacter'))
         const scene = record.value.kind === 'scene' ? parsePromptScenes([{ ...sourceData.value, id: record.value.id }])[0] : null
         const recipe = generated.value.recipe
         const savedCharacter = recipe?.parameters.characterId || recipe?.parameters.character
-        if (savedCharacter && savedCharacter !== id) throw new Error('保存配方的角色与当前场景绑定不同，请在绘图工作台载入核对。')
+        if (savedCharacter && savedCharacter !== id) throw new Error(promptPreviewDetailsText('differentCharacter'))
         const loras = changed(context.value.loras, pending.value.find(change => change.kind === 'document' && change.id === 'loras'))
         const loraMeta = parsePromptLoras(loras)
         const activeLoras = id === 'nene' || id === 'natsume'
           ? { [id]: recipe ? recipe.parameters.loraId || '' : ANIMA_LORA_BY_CHARACTER[id] } : {}
-        sources.push({ label: '人物', value: id === 'nene' ? '绫地宁宁 · 工作室身份' : id === 'natsume' ? '四季夏目 · 工作室身份' : id === 'triad' ? '宁宁与夏目' : '不指定人物' })
-        sources.push({ label: '画面与穿着', value: scene ? `${scene.title} · 当前编辑` : '仅人物身份，不指定衣装' })
+        sources.push({ label: promptPreviewDetailsText('person'), value: id === 'nene' ? promptPreviewDetailsText('neneIdentity') : id === 'natsume' ? promptPreviewDetailsText('natsumeIdentity') : id === 'triad' ? promptPreviewDetailsText('both') : promptPreviewDetailsText('unspecified') })
+        sources.push({ label: promptPreviewDetailsText('appearance'), value: scene ? promptPreviewDetailsText('editingTitle', { title: scene.title }) : promptPreviewDetailsText('noOutfit') })
         if (engine.value === 'anima' && Object.values(activeLoras).some(Boolean))
-          sources.push({ label: '角色 LoRA', value: Object.values(activeLoras).filter(Boolean).join('、') })
+          sources.push({ label: promptPreviewDetailsText('characterLora'), value: Object.values(activeLoras).filter(Boolean).join('、') })
         const result = compilePromptRecipe({ kind: 'studio', character: id, scene, engine: engine.value, profile, activeLoras, loraMeta, ...commonParameters() })
         return { result, sources, error: '' }
       }
@@ -239,16 +241,16 @@ function useCatalogPromptPreview(
       const selectedOutfit = record.value.kind === 'outfit' ? text((sourceData.value.outfit as Data)?.id)
         : blueprint?.outfitId || outfitId.value
       const outfit = selectedOutfit ? character.outfits.find(item => item.id === selectedOutfit) : defaultOutfit(character)
-      if (!outfit) throw new Error('绑定的服装不存在或已准备归档，请先调整服装绑定。')
-      sources.push({ label: '人物', value: `${character.displayName} · ${sourceLabel('character', id)}` })
-      sources.push({ label: '衣装', value: blueprint?.adult ? '由蓝图的画面描述决定；不套用绑定衣装'
-        : record.value.kind === 'character' && !outfitId.value ? '仅人物身份，不指定衣装'
-          : `${outfit.name} · ${sourceLabel('outfit', `${id}/${outfit.id}`)}${!selectedOutfit ? '（默认）' : ''}` })
-      if (blueprint) sources.push({ label: '画面', value: `${blueprint.title} · 当前编辑` })
+      if (!outfit) throw new Error(promptPreviewDetailsText('invalidOutfit'))
+      sources.push({ label: promptPreviewDetailsText('person'), value: `${character.displayName} · ${sourceLabel('character', id)}` })
+      sources.push({ label: promptPreviewDetailsText('sourceOutfit'), value: blueprint?.adult ? promptPreviewDetailsText('blueprintOutfit')
+        : record.value.kind === 'character' && !outfitId.value ? promptPreviewDetailsText('noOutfit')
+          : `${outfit.name} · ${sourceLabel('outfit', `${id}/${outfit.id}`)}${!selectedOutfit ? promptPreviewDetailsText('defaultOutfit') : ''}` })
+      if (blueprint) sources.push({ label: promptPreviewDetailsText('image'), value: promptPreviewDetailsText('editingTitle', { title: blueprint.title }) })
       const result = compilePromptRecipe({ kind: 'popular', character, outfit, blueprint, engine: engine.value, profile,
         outfitExplicit: record.value.kind === 'outfit' || !!outfitId.value, ...commonParameters() })
       return { result, sources, error: '' }
-    } catch (error) { return { result: null, sources, error: `暂时无法编译：${(error as Error).message}` } }
+    } catch (error) { return { result: null, sources, error: promptPreviewDetailsText('compileError', { value: (error as Error).message }) } }
   })
   return { modelId, modelGroups, engine, outfitId, outfitOptions, isStudio, loading, readError, preview, provenance,
     reload: () => load(true) }
@@ -283,38 +285,38 @@ const negativeCount = computed(() => tokenize(result.value?.negative || '').leng
 
 <template>
     <div v-if="opened" data-disclosure-content class="catalog-prompt-body" :aria-busy="loading">
-      <p class="catalog-note">随当前编辑与关联的暂存修改更新。这里只编译文字，不生成图片。</p>
+      <p class="catalog-note">{{ promptPreviewDetailsText('intro') }}</p>
       <div class="catalog-prompt-controls">
         <label class="form-group">
-          <span class="field-label">预览模型</span>
-          <StudioSelect v-model="modelId" label="预览模型" :groups="modelGroups" :disabled="loading || !modelGroups.some(group => group.options.length)" />
+          <span class="field-label">{{ promptPreviewDetailsText('model') }}</span>
+          <StudioSelect v-model="modelId" :label="promptPreviewDetailsText('model')" :groups="modelGroups" :disabled="loading || !modelGroups.some(group => group.options.length)" />
         </label>
         <label v-if="record.kind === 'character' && !isStudio && outfitOptions.length > 1" class="form-group">
-          <span class="field-label">搭配衣装</span>
-          <StudioSelect v-model="outfitId" label="搭配衣装" :options="outfitOptions" :disabled="loading" />
+          <span class="field-label">{{ promptPreviewDetailsText('outfit') }}</span>
+          <StudioSelect v-model="outfitId" :label="promptPreviewDetailsText('outfit')" :options="outfitOptions" :disabled="loading" />
         </label>
       </div>
       <p v-if="provenance" class="catalog-note">{{ provenance }}</p>
-      <p v-if="record.kind === 'character' && isStudio" class="catalog-note">档案中的故事与外观说明不直接进入绘制身份；下方使用当前工作室的角色设定。</p>
-      <p v-if="loading" class="catalog-note" role="status">正在读取预览所需的资料…</p>
+      <p v-if="record.kind === 'character' && isStudio" class="catalog-note">{{ promptPreviewDetailsText('identityNote') }}</p>
+      <p v-if="loading" class="catalog-note" role="status">{{ promptPreviewDetailsText('loading') }}</p>
       <p v-else-if="readError" class="catalog-error" role="alert">{{ readError }}</p>
       <p v-else-if="preview.error" class="catalog-error" role="alert">{{ preview.error }}</p>
       <div class="catalog-actions">
-        <button class="btn btn-quiet btn-sm" type="button" :disabled="loading" @click="reload">{{ readError ? '重新读取' : '重读关联资料' }}</button>
+        <button class="btn btn-quiet btn-sm" type="button" :disabled="loading" @click="reload">{{ readError ? promptPreviewDetailsText('reload') : promptPreviewDetailsText('reloadRelated') }}</button>
       </div>
       <template v-if="result">
-        <dl class="catalog-prompt-sources" aria-label="本次使用的内容">
+        <dl class="catalog-prompt-sources" :aria-label="promptPreviewDetailsText('sources')">
           <div v-for="source in preview.sources" :key="source.label"><dt>{{ source.label }}</dt><dd>{{ source.value }}</dd></div>
         </dl>
         <div class="catalog-actions">
-          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制正向提示词" :action="() => copyText(result?.prompt || '')" :content-key="result.prompt" />
-          <StudioCopyButton v-if="result.negative" class="btn btn-ghost btn-sm" label="复制负向提示词" :action="() => copyText(result?.negative || '')" :content-key="result.negative" />
+          <StudioCopyButton class="btn btn-ghost btn-sm" :label="promptPreviewDetailsText('copyPositive')" :action="() => copyText(result?.prompt || '')" :content-key="result.prompt" />
+          <StudioCopyButton v-if="result.negative" class="btn btn-ghost btn-sm" :label="promptPreviewDetailsText('copyNegative')" :action="() => copyText(result?.negative || '')" :content-key="result.negative" />
         </div>
         <PromptPreviewContent :prompt="result.prompt" :scopes="scopes" :negative-text="result.negative" :positive-count="positiveCount" :negative-count="negativeCount" />
-        <p v-if="!capabilities.negative" class="catalog-note">此模型不使用负向提示词。</p>
+        <p v-if="!capabilities.negative" class="catalog-note">{{ promptPreviewDetailsText('noNegative') }}</p>
         <details class="catalog-prompt-raw">
-          <StudioDisclosureSummary>完整正向文本</StudioDisclosureSummary>
-          <textarea class="input" rows="8" readonly :value="result.prompt" aria-label="编译后的完整正向提示词" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+          <StudioDisclosureSummary>{{ promptPreviewDetailsText('fullText') }}</StudioDisclosureSummary>
+          <textarea class="input" rows="8" readonly :value="result.prompt" :aria-label="promptPreviewDetailsText('compiled')" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
         </details>
       </template>
     </div>

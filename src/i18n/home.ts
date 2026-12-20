@@ -73,6 +73,9 @@ const messages = {
   polaroidList: "角色 Q 版拍立得手帖",
   openPolaroid: "翻看{name}的拍立得手帖：{caption}",
   campNote: "听{name}的营地台词",
+  recentSourceChanged: "作品来源已变化，请重新读取最近创作。",
+  libraryReadFailed: "作品库暂时无法读取，请重试。",
+  pageUpdateFailed: "画页暂时无法更新，请再试一次。",
 } as const
 
 export type HomeMessageKey = keyof typeof messages

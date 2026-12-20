@@ -104,4 +104,9 @@ export default {
   modelSettingsHint: 'View the model and its recommended settings.',
   findScene: 'Find character scenes',
   findSceneHint: 'This sample’s character isn’t in the current directory.',
+  sampleSourceChanged: "The sample image source changed.",
+  invalidStoryIndex: "Invalid sample story index.",
+  manifestReadTimeout: "Loading the sample catalog timed out. Check the connection and try again.",
+  manifestReadFailed: "The sample catalog is unavailable.",
+  blueprintReadFailed: "Could not load character blueprints.",
 } satisfies Readonly<Record<ShowcaseMessageKey, string>>

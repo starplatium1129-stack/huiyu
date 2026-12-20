@@ -68,11 +68,6 @@ async function reconcileReceipt(receipt: Receipt, action: 'query' | 'cancel' | T
   return task.cancelRequestedAt ? 'stopUnconfirmed' : 'originalTask'
 }
 
-// Keep the plain-text receipt used by existing callers in its original language.
-export async function resolveCompanionImageReceipt(receipt: Receipt, action: 'query' | 'cancel' | TaskSummary) {
-  return sourceTaskReceiptText(await reconcileReceipt(receipt, action))
-}
-
 export function useCompanionImageReceipt() {
   const info = ref<string | (() => string)>(''), feedback = computed(() => toValue(info.value)), action = ref<'query' | 'cancel' | ''>('')
   const known = computed(() => {

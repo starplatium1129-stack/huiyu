@@ -1,3 +1,4 @@
+import { drawingDraftStatusText as draftText } from '@/i18n/drawingDraftStatus'
 import { buildDirectImageRequest, directImageEngines } from '@/application/engines/directImageRequest'
 import { computed, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import { qwenStatus, uploadQwenImage, readQwenTaskInput, mossStatusWithRuntime, releaseVoiceForMoss } from '@/api/directModelApi'
@@ -33,7 +34,16 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   const randomSeed = ref(true), resize = ref(false), source = shallowRef<DrawingImage | null>(null), sourceUrl = ref('')
   const references = shallowRef<{ id: string; image: DrawingImage; url: string }[]>([])
   const restoredInputMissing = ref(false), parentId = ref<string | number | null>(null)
-  const draftStatus = ref(''), draftFailed = ref(false), draftRecoveryNeeded = ref(false), draftRecoveryError = ref('')
+  const draftState = shallowRef<
+    | { key: 'savingDraft' | 'savedDraft' | 'pendingDraft' | 'restoredDraft' | 'savedRecovery' | 'pendingRecovery' }
+    | { key: 'failedDraft'; reason: string }
+  >()
+  const draftSaved = computed(() => draftState.value?.key === 'savedDraft')
+  const draftStatus = computed(() => {
+    const state = draftState.value
+    return !state ? '' : state.key === 'failedDraft' ? draftText(state.key, { reason: state.reason }) : draftText(state.key)
+  })
+  const draftFailed = ref(false), draftRecoveryNeeded = ref(false), draftRecoveryError = ref('')
   const draftStorage = createQwenDraftStorage(mode, editor)
   const memoryCache = new Map<string, DirectModelMemory>()
   let draftTimer: ReturnType<typeof setTimeout> | undefined, draftActive = false, draftVersion = 0, reconcilingMemory = false
@@ -172,15 +182,15 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     // Concurrent saves of unchanged inputs confirm the same revision.
     // Only the input watcher invalidates an in-flight snapshot.
     const version = draftVersion
-    draftStatus.value = '正在保存草稿…'
+    draftState.value = { key: 'savingDraft' }
     try {
       await draftStorage.save({ form: { ...form }, randomSeed: randomSeed.value, resize: resize.value, parentId: parentId.value,
         resultTaskId: draftResultTaskId(), source: source.value, references: references.value.map(value => ({ id: value.id, image: value.image })) })
       rememberDirectSlot(form.modelId, form.mossSampler, true)
-      if (version === draftVersion) { draftFailed.value = false; draftStatus.value = '草稿已保存，重新打开可继续' }
+      if (version === draftVersion) { draftFailed.value = false; draftState.value = { key: 'savedDraft' } }
       return version === draftVersion && !lifetime.signal.aborted
     } catch (cause) {
-      if (version === draftVersion) { draftFailed.value = true; draftStatus.value = '草稿尚未保存：' + message(cause) }
+      if (version === draftVersion) { draftFailed.value = true; draftState.value = { key: 'failedDraft', reason: message(cause) } }
       return false
     }
   }
@@ -212,7 +222,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   watch([form, randomSeed, resize, source, references, parentId, result], () => {
     if (!draftActive) return
     if (ready.value && !reconcilingMemory && form.modelId === trackedModelId) rememberDirectSlot(form.modelId, form.mossSampler, false)
-    clearTimeout(draftTimer); draftVersion++; draftStatus.value = '草稿待保存…'
+    clearTimeout(draftTimer); draftVersion++; draftState.value = { key: 'pendingDraft' }
     draftTimer = setTimeout(() => { void persistDraft() }, 400)
   }, { deep: true, flush: 'sync' })
   const selected = computed(() => models.value.find(model => model.id === form.modelId))
@@ -234,17 +244,17 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   const locked = computed(() => !ready.value || busy.value || importing.value || observing.value || saving.value || cancelling.value || unresolved.value)
   const inputSize = computed(() => source.value ? drawingInputSize(source.value) : null)
   const needsResize = computed(() => inputSize.value?.resized || references.value.some(value => drawingInputSize(value.image).resized))
-  const issue = computed(() => sourceChanged.value ? '请重新打开页面以连接当前工作区'
-    : !selected.value?.available ? selected.value?.unavailableReason || statusError.value || `请先准备所选 ${label} 模型`
-      : restoredInputMissing.value ? '原任务输入未恢复，请重新读取输入，或移除输入改为文生图'
-        : !form.prompt.trim() ? '填写画面描述或编辑指令' : needsResize.value && !resize.value ? '请勾选缩小输入图片副本' : '')
+  const issue = computed(() => sourceChanged.value ? draftText('reopenWorkspace')
+    : !selected.value?.available ? selected.value?.unavailableReason || statusError.value || draftText('prepareSelected', { model: label })
+      : restoredInputMissing.value ? draftText('inputNotRestored')
+        : !form.prompt.trim() ? draftText('enterPrompt') : needsResize.value && !resize.value ? draftText('enableResize') : '')
   const canRun = computed(() => !locked.value && !issue.value)
   const canUpscale = computed(() => moss && !locked.value && selected.value?.mossRemacri === true && !!resultBlob.value && !!result.value && !result.value.input.mossUpscaleScale)
   const progress = computed(() => {
     const value = imageTaskProgress(task.value)
     return value === null ? null : Math.round(value * 100)
   })
-  const taskText = computed(() => task.value ? imageTaskMessage(task.value) : request.value ? '接收状态待确认，请查询原操作或请求取消' : '')
+  const taskText = computed(() => task.value ? imageTaskMessage(task.value) : request.value ? draftText('pendingReceipt') : '')
   function setUrl(target: typeof sourceUrl, blob: Blob | null) {
     if (target.value) URL.revokeObjectURL(target.value)
     target.value = blob ? URL.createObjectURL(blob) : ''
@@ -571,7 +581,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     source.value = draft.source; setUrl(sourceUrl, draft.source?.blob ?? null)
     for (const value of references.value) URL.revokeObjectURL(value.url)
     references.value = draft.references.map(value => ({ ...value, url: URL.createObjectURL(value.image.blob) }))
-    restoredInputMissing.value = false; draftStatus.value = '已恢复上次创作草稿'
+    restoredInputMissing.value = false; draftState.value = { key: 'restoredDraft' }
   }
   async function recoverDraft() {
     if (locked.value) return
@@ -595,7 +605,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         resultTaskId: draftResultTaskId(), source: source.value,
         references: references.value.map(value => ({ id: value.id, image: value.image })) }, true)
       check(); draftRecoveryNeeded.value = false; draftRecoveryError.value = ''; draftFailed.value = false; draftActive = true
-      draftStatus.value = '当前创作已保存，旧草稿保留在恢复槽'
+      draftState.value = { key: 'savedRecovery' }
     } catch (cause) { if (!lifetime.signal.aborted) draftRecoveryError.value = message(cause) }
     finally { importing.value = false }
   }
@@ -608,7 +618,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       try { draft = await draftStorage.restore(lifetime.signal); check() }
       catch (cause) {
         check(); draftRecoveryNeeded.value = true; draftRecoveryError.value = message(cause)
-        draftStatus.value = '旧草稿仍保留，当前创作尚未自动保存'
+        draftState.value = { key: 'pendingRecovery' }
       }
       if (draft) applyDraft(draft)
       const preparedModel = modelOptions.find(model => model.value === modelId)?.value
@@ -725,6 +735,6 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   onScopeDispose(() => { stopRuntime(); clearTimeout(draftTimer); void persistDraft(); lifetime.abort(); setUrl(sourceUrl, null); setUrl(resultUrl, null); for (const value of references.value) URL.revokeObjectURL(value.url) })
   return { modelOptions, models, mossRuntime, releasingVoice, releaseVoiceForSpeed, alignment, maxSize, form, selectMossSampler, resetModelDefaults, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, modelsChecked, statusError, task, request, result, resultUrl, resultBlob,
     busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, canUpscale, upscaleResult, inputSize, progress, taskText, resultReadFailed, pendingDraftResult,
-    ready, initializing, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftFailed, persistDraft,
+    ready, initializing, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftSaved, draftFailed, persistDraft,
     continueResult, retryInputs, moveReference, refresh, loadSource, removeSource, addReferences, removeReference, run, cancel, observe, exportResult, archiveSnapshot, clearResult, initialize }
 }

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { chatRoomPortraitText } from '@/i18n/chatRoomPortrait'
+
 import { computed, onScopeDispose, ref, watch } from 'vue'
 import RuntimeImage from './visual/RuntimeImage.vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
@@ -8,7 +10,7 @@ import { fetchRuntimeResult } from '@/api/runtimeTasks'
 import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
 import { CHAT_CARD_SPRITES_KEY } from '@/utils/storageKeys'
 import {
-  cardEmotionLabel, getCardSpriteRecord, type CardSpriteEmotion, type CardSpriteRecord,
+  CARD_SPRITE_EMOTIONS, getCardSpriteRecord, type CardSpriteEmotion, type CardSpriteRecord,
   onChatCardSpritesChanged,
 } from '@/utils/chatCardSprites'
 
@@ -105,7 +107,10 @@ onScopeDispose(() => {
 })
 
 const displaySrc = computed(() => resolvedUrl.value || props.character.image)
-const emotionBadge = computed(() => (emotion.value !== 'neutral' ? cardEmotionLabel(emotion.value) : ''))
+const emotionBadge = computed(() => {
+  const id = emotion.value !== 'neutral' && CARD_SPRITE_EMOTIONS.find(item => item.id === emotion.value)?.id
+  return id ? chatRoomPortraitText(id) : ''
+})
 const spriteCount = computed(() => Object.keys(record.value.sprites).length)
 
 defineExpose({
@@ -142,7 +147,7 @@ defineExpose({
         @click="emit('open-sprites')"
       >
         <ArchiveIcon name="spark" />
-        <span>{{ spriteCount ? `表情差分 (${spriteCount}/6)` : '生成表情差分' }}</span>
+        <span>{{ spriteCount ? chatRoomPortraitText('variants', { spriteCount }) : chatRoomPortraitText('generate') }}</span>
       </button>
     </div>
   </aside>

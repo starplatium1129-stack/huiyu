@@ -2,17 +2,15 @@
   <article class="studio-projects page">
     <header class="studio-title" data-route-arrive>
       <div>
-        <h1 class="page-title">创作项目</h1>
-        <p v-if="snapshot" class="studio-caption">{{ snapshot.project.title }} · {{ snapshot.shots.length }} 个镜头</p>
+        <h1 class="page-title">{{ projectsPageText('title') }}</h1>
+        <p v-if="snapshot" class="studio-caption">{{ projectsPageText('shotCount', { title: snapshot.project.title, length: snapshot.shots.length }) }}</p>
       </div>
-      <RouterLink to="/video-studio" class="btn btn-ghost btn-sm"><ArchiveIcon name="clap" />故事短片</RouterLink>
+      <RouterLink to="/video-studio" class="btn btn-ghost btn-sm"><ArchiveIcon name="clap" />{{ projectsPageText('films') }}</RouterLink>
     </header>
-    <p v-if="route.query.import === 'storyboard'" class="studio-caption studio-import-note">
-      选好项目后，点击分镜时间线的「导入旧分镜草稿」。
-    </p>
+    <p v-if="route.query.import === 'storyboard'" class="studio-caption studio-import-note">{{ projectsPageText('importHelp') }}</p>
     <div class="studio-project-bar" data-route-arrive>
       <div v-if="projects.length">
-        <label for="studio-project-selector">当前项目</label
+        <label for="studio-project-selector">{{ projectsPageText('current') }}</label
         ><StudioSelect
           id="studio-project-selector"
           :model-value="snapshot?.project.id || ''"
@@ -21,36 +19,33 @@
           @update:model-value="switchProject(String($event))"
         />
       </div>
-      <form aria-label="新建创作项目" @submit.prevent="create">
+      <form :aria-label="projectsPageText('newProject')" @submit.prevent="create">
         <div>
-          <label for="studio-new-project">新项目名称</label
+          <label for="studio-new-project">{{ projectsPageText('name') }}</label
           ><input
             id="studio-new-project"
             v-model="newTitle"
             class="input"
             maxlength="120"
             required
-            placeholder="例如，雨后的车站"
+            :placeholder="projectsPageText('nameHint')"
           />
         </div>
         <button type="submit" class="btn btn-ghost" :disabled="creating || !repo || !newTitle.trim()">
-          <ArchiveIcon name="plus" />新建项目
-        </button>
+          <ArchiveIcon name="plus" />{{ projectsPageText('create') }}</button>
       </form>
     </div>
-    <p v-if="created" class="studio-feedback" role="status">
-      已创建「{{ created }}」。处理完当前镜头后，可在「当前项目」中切换。
-    </p>
+    <p v-if="created" class="studio-feedback" role="status">{{ projectsPageText('created', { created }) }}</p>
     <p v-if="error" class="studio-feedback" role="alert">
-      {{ error }} <button class="btn btn-ghost btn-sm" type="button" @click="load">重新读取项目</button>
+      {{ error }} <button class="btn btn-ghost btn-sm" type="button" @click="load">{{ projectsPageText('reload') }}</button>
     </p>
-    <p v-if="loading" class="studio-caption" role="status">正在读取创作项目…</p>
+    <p v-if="loading" class="studio-caption" role="status">{{ projectsPageText('loading') }}</p>
     <ArchiveStatePanel
       v-else-if="!error && !projects.length"
       kind="empty"
       heading-level="h2"
-      title="在画桌上开启你的第一个分镜项目"
-      message="创建项目后，就可以统一管理角色设定、参考素材、首尾关键帧与短片镜头。"
+      :title="projectsPageText('emptyTitle')"
+      :message="projectsPageText('emptyHint')"
     >
       <template #illustration>
         <img class="studio-empty-art" :src="projectsSpot" width="768" height="525" alt="" aria-hidden="true" draggable="false" />
@@ -77,10 +72,10 @@
           :refresh="refresh"
           @target="selectShot"
         />
-        <div class="studio-segments studio-segments--compact" role="group" aria-label="镜头工作台">
+        <div class="studio-segments studio-segments--compact" role="group" :aria-label="projectsPageText('workbench')">
           <AnimatedSelection />
-          <button type="button" :aria-pressed="!videoOpen" @click="setVideoOpen(false)"><ArchiveIcon name="image" />关键帧工坊</button>
-          <button type="button" :aria-pressed="videoOpen" @pointerenter="prewarmVideoPanel" @focus="prewarmVideoPanel" @click="setVideoOpen(true)"><ArchiveIcon name="clap" />分镜视频</button>
+          <button type="button" :aria-pressed="!videoOpen" @click="setVideoOpen(false)"><ArchiveIcon name="image" />{{ projectsPageText('keyframes') }}</button>
+          <button type="button" :aria-pressed="videoOpen" @pointerenter="prewarmVideoPanel" @focus="prewarmVideoPanel" @click="setVideoOpen(true)"><ArchiveIcon name="clap" />{{ projectsPageText('storyboard') }}</button>
         </div>
         <KeyframeWorkbench
           :active="!videoOpen"
@@ -106,6 +101,8 @@
   </article>
 </template>
 <script setup lang="ts">
+import { projectsPageText } from '@/i18n/projectsPage'
+
 import { computed, defineAsyncComponent, nextTick, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
 import {
@@ -165,7 +162,7 @@ let epoch = '',
   refreshSerial = 0,
   disposed = false
 function text(e: unknown) {
-  return e instanceof Error ? e.message : '读取失败，请重试'
+  return e instanceof Error ? e.message : projectsPageText('retry')
 }
 function apply(value: StudioProjectSnapshot) {
   snapshot.value = value
@@ -191,7 +188,7 @@ async function load() {
       snapshot.value = undefined
       return
     }
-    if (!entries.some((p) => p.id === id)) throw new Error('选中的创作项目不在当前资料库中')
+    if (!entries.some((p) => p.id === id)) throw new Error(projectsPageText('notFound'))
     let value = await captured.getProject(id)
     if (captured.selectBrowserClip && value.shots.some(shot => shot.currentClipVersionId === undefined)) {
       const { recoverStoredStudioClips } = await import('@/platform/web/legacyStudioClips')
@@ -308,7 +305,7 @@ async function create() {
   }
 }
 async function importReferences(files: File[], kind: StudioAssetKind = 'keyframe') {
-  if (!hub.value) throw new Error('素材库尚未就绪')
+  if (!hub.value) throw new Error(projectsPageText('assetsNotReady'))
   const ids = await hub.value.importFiles(files, kind)
   await nextTick()
   return ids

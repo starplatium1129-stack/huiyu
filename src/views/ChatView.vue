@@ -337,6 +337,8 @@
 <script setup lang="ts">
 import { voiceEngineLabels } from '@/application/voice/enginePolicy'
 import { chatRoomText as c, chatRoomStatus as cs } from '@/i18n/chatRoom'
+import { chatViewFeedbackText as feedback } from '@/i18n/chatViewFeedback'
+import { drawingConversationStarter } from '@/application/chat/drawingConversationStarter'
 import { supportsRoomTools } from '@/config/chatApi'
 import { StudioSlider, ToggleSwitch } from '@/components/chatSettingsControls'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -508,17 +510,17 @@ function onVoiceConfigChanged() {
   void refreshVoiceStatus()
 }
 
-async function applyCurrentRoomBackground(image: CompanionChatImage, successText = '已设为当前角色聊天室背景，可在「聊天设置」或图片预览随时恢复默认。') {
+async function applyCurrentRoomBackground(image: CompanionChatImage, successKey: 'backgroundApplied' | 'newArtBackground' = 'backgroundApplied') {
   const ok = await roomBackground.setBackground(image, activeChar.value)
-  setError(ok ? successText : '聊天室背景保存失败，请检查存储后重试。', ok ? 'info' : 'warning', ok ? 3500 : 6000)
+  setError(ok ? feedback(successKey) : feedback('backgroundSaveFailed'), ok ? 'info' : 'warning', ok ? 3500 : 6000)
 }
 async function toggleCurrentRoomBackground(enabled: boolean) {
   const ok = await roomBackground.setEnabled(enabled, activeChar.value)
-  if (!ok) setError('背景显示状态保存失败，已恢复上次设置。', 'warning', 5000)
+  if (!ok) setError(feedback('backgroundVisibilityFailed'), 'warning', 5000)
 }
 async function clearCurrentRoomBackground() {
   const ok = await roomBackground.clearBackground(activeChar.value)
-  setError(ok ? '已恢复当前角色默认背景（原始图片与作品已保留）。' : '恢复默认背景保存失败，请重试。', ok ? 'info' : 'warning', ok ? 3000 : 6000)
+  setError(ok ? feedback('defaultRestored') : feedback('defaultRestoreFailed'), ok ? 'info' : 'warning', ok ? 3000 : 6000)
 }
 
 provide('huiyu-set-room-bg', (image: CompanionChatImage) => {
@@ -544,7 +546,7 @@ function clearStudioHandoff() {
 function applyStudioHandoffBackground() {
   const item = studioHandoff.value
   if (!item) return
-  void applyCurrentRoomBackground(item.image, '已将画室新作设为当前角色背景，可在「聊天设置」随时恢复默认。')
+  void applyCurrentRoomBackground(item.image, 'newArtBackground')
 }
 async function resolveStudioHandoffThumb(item: StudioRoomHandoff) {
   const id = item.image.imageId || (/^(?:image-|img_|task-)/.test(item.image.path) ? item.image.path : '')
@@ -571,8 +573,7 @@ watch(() => [route.query.from, activeChar.value], ([from, char]) => {
   clearStudioHandoff()
   studioHandoff.value = item
   if (!inputText.value.trim()) {
-    const topic = item.sceneTitle ? `「${item.sceneTitle}」` : '这张新画'
-    inputText.value = `我刚在画室画好了${topic}，你觉得这次的氛围和细节怎么样？`
+    inputText.value = drawingConversationStarter(item.sceneTitle)
   }
   void resolveStudioHandoffThumb(item)
 }, { immediate: true })
@@ -617,11 +618,11 @@ function onHistoryEnd(event: KeyboardEvent) {
 function quoteMessage(text: string) {
   const input = inputRef.value
   if (!input) return
-  if (!text) { setError('这条消息没有可引用的正文。', 'info'); return }
+  if (!text) { setError(feedback('noQuoteBody'), 'info'); return }
   const chars = Array.from(text)
   const excerpt = chars.length > 140 ? chars.slice(0, 140).join('') + '…' : text
   const next = `> ${excerpt}\n\n${inputText.value}`
-  if (next.length > input.maxLength) { setError('输入内容已接近上限，未添加引用。', 'info'); return }
+  if (next.length > input.maxLength) { setError(feedback('quoteLimit'), 'info'); return }
   inputText.value = next
   onInputChange()
   void nextTick(() => {
@@ -631,8 +632,8 @@ function quoteMessage(text: string) {
   })
 }
 async function copyMessage(content: string) {
-  if (await copyText(content)) setError('已复制', 'info', 1800)
-  else setError('复制失败，可以选中文字后复制。', 'warning')
+  if (await copyText(content)) setError(feedback('copied'), 'info', 1800)
+  else setError(feedback('copyFailed'), 'warning')
 }
 
 const {

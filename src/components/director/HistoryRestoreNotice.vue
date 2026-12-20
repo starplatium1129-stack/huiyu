@@ -1,28 +1,29 @@
 <template>
   <div v-if="pb.historyRestoreReport" class="restore-notice">
-    <button class="btn btn-ghost btn-sm" type="button" aria-label="查看配方变化" @click="motion.open()"><ArchiveIcon name="compare" />配方检查<span v-if="changedCount"> · {{ changedCount }}</span></button>
+    <button class="btn btn-ghost btn-sm" type="button" :aria-label="panelText('viewChanges')" @click="motion.open()"><ArchiveIcon name="compare" />{{ panelText('checkRecipe') }}<span v-if="changedCount"> · {{ changedCount }}</span></button>
   </div>
   <Teleport v-if="pb.historyRestoreReport" to="body">
     <dialog ref="dialog" class="recipe-review-dialog" aria-labelledby="recipe-review-title" @cancel.prevent="motion.close()" @click="backdropClose">
-      <header><div><h2 id="recipe-review-title">{{ pb.historyRestoreReport.title }}</h2><p>核对原作与当前参数；关闭后继续在画布创作。</p></div><button class="btn btn-ghost btn-icon" type="button" aria-label="关闭配方对比" @click="motion.close()"><ArchiveIcon name="close" /></button></header>
+      <header><div><h2 id="recipe-review-title">{{ pb.historyRestoreReport.title }}</h2><p>{{ panelText('hint') }}</p></div><button class="btn btn-ghost btn-icon" type="button" :aria-label="panelText('close')" @click="motion.close()"><ArchiveIcon name="close" /></button></header>
       <div class="recipe-review-body">
         <ul class="recipe-restore-notes"><li v-for="note in pb.historyRestoreReport.notes" :key="note">{{ note }}</li></ul>
         <template v-if="rows.length">
-          <div class="recipe-diff-heading"><strong>{{ mode === 'pro' ? '原作记录与当前提交参数' : '原作记录与当前编译草稿' }}</strong><label><input v-model="differencesOnly" type="checkbox">仅看变化与缺失</label></div>
-          <p v-if="mode !== 'pro'" class="recipe-diff-note">场景模式在提交时会采用推荐设置。<button type="button" class="btn btn-ghost btn-sm" @click="useCurrentParams">按当前参数进入专家模式</button></p>
-          <p v-if="!current" class="recipe-diff-note" role="status">当前请求尚未就绪，请先核对底模与角色设置。</p>
-          <div class="recipe-diff-table"><table><thead><tr><th scope="col">参数</th><th scope="col">原作记录</th><th scope="col">{{ mode === 'pro' ? '当前提交' : '当前编译草稿' }}</th></tr></thead><tbody>
+          <div class="recipe-diff-heading"><strong>{{ mode === 'pro' ? panelText('currentSubmission') : panelText('currentDraft') }}</strong><label><input v-model="differencesOnly" type="checkbox">{{ panelText('differences') }}</label></div>
+          <p v-if="mode !== 'pro'" class="recipe-diff-note">{{ panelText('sceneHint') }}<button type="button" class="btn btn-ghost btn-sm" @click="useCurrentParams">{{ panelText('expert') }}</button></p>
+          <p v-if="!current" class="recipe-diff-note" role="status">{{ panelText('notReady') }}</p>
+          <div class="recipe-diff-table"><table><thead><tr><th scope="col">{{ panelText('parameter') }}</th><th scope="col">{{ panelText('original') }}</th><th scope="col">{{ mode === 'pro' ? panelText('submission') : panelText('compiled') }}</th></tr></thead><tbody>
             <tr v-for="row in shownRows" :key="row.key" :data-parameter="row.key" :data-status="row.status"><th scope="row">{{ row.label }}<small>{{ statusText[row.status] }}</small></th><td><pre>{{ row.before }}</pre></td><td><pre>{{ row.after }}</pre></td></tr>
           </tbody></table></div>
-          <p v-if="!shownRows.length" class="recipe-diff-note">已记录参数一致。仍可展开完整参数核对。</p>
-          <p class="recipe-diff-note">未记录的信息保持未知；随机种子与底模默认项在生成完成后才能核实。提示词继续按当前角色和分级规则编译。</p>
+          <p v-if="!shownRows.length" class="recipe-diff-note">{{ panelText('matchHint') }}</p>
+          <p class="recipe-diff-note">{{ panelText('unknownHint') }}</p>
         </template>
       </div>
-      <footer><button class="btn btn-ghost" type="button" @click="dismiss">收起配方检查</button><button class="btn btn-primary" type="button" @click="motion.close()">返回画布</button></footer>
+      <footer><button class="btn btn-ghost" type="button" @click="dismiss">{{ panelText('collapse') }}</button><button class="btn btn-primary" type="button" @click="motion.close()">{{ panelText('back') }}</button></footer>
     </dialog>
   </Teleport>
 </template>
 <script setup lang="ts">
+import { drawingHistoryText as panelText } from '@/i18n/drawingHistory'
 import { computed, onDeactivated, ref, type Ref } from 'vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -60,7 +61,7 @@ const current = computed(() => previewRecipeSubmission(props.context))
 const rows = computed(() => pb.historyRestoreReport?.original ? compareRecipes(pb.historyRestoreReport.original, current.value) : [])
 const shownRows = computed(() => differencesOnly.value ? rows.value.filter(row => row.status !== 'same') : rows.value)
 const changedCount = computed(() => rows.value.filter(row => row.status !== 'same').length)
-const statusText = { same: '一致', changed: '已变化', missing: '原作未记录', unavailable: '当前未就绪' }
+const statusText = computed(() => ({ same: panelText('same'), changed: panelText('changed'), missing: panelText('missing'), unavailable: panelText('unavailable') }))
 function backdropClose(event: MouseEvent) { if (isBackdropClick(event, dialog.value)) motion.close() }
 function dismiss() { motion.close(() => { pb.historyRestoreReport = null }) }
 function useCurrentParams() { motion.close(() => emit('expert')) }

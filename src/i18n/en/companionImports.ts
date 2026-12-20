@@ -1,0 +1,27 @@
+import type { CompanionImportsMessageKey } from '../companionImports'
+
+export default {
+  clipboardPreview: "Clipboard image preview",
+  copiedImage: "Copied image detected",
+  copiedText: "Copied text detected",
+  inspectClipboard: "Show {characterName}",
+  processing: "Processing…",
+  saveToAlbum: "Save to album",
+  fillComposer: "Insert into message",
+  ignore: "Dismiss",
+  importRecovery: "Image import recovery",
+  importResult: "Image import: {value}",
+  pendingImages: "Awaiting confirmation · {length}",
+  processed: "Processed",
+  recoverImportHint: "Continuing checks the original ID without importing twice. If the original image is missing after you reopen the app, select the original file to continue.",
+  verifying: "Checking…",
+  continueOriginalImport: "Continue original import",
+  pickOriginal: "Choose original file",
+  endPending: "End pending import",
+  reload: "Reload",
+  pendingImports: "Pending imports · {length}",
+  pendingImport: "Import awaiting confirmation",
+  importOutcome: "Import result",
+  closeImportRecovery: "Close image import recovery",
+  noPendingImports: "No image imports await confirmation.",
+} satisfies Readonly<Record<CompanionImportsMessageKey, string>>

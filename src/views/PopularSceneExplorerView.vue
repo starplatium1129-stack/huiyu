@@ -2,15 +2,15 @@
   <article class="page library-page popular-scene-library" :style="[characterAtmosphereStyle, { '--character-ornament': portraitPalette.accent }]">
     <header class="library-header" data-route-arrive>
       <div class="library-heading-copy">
-        <h1 class="page-title" data-screentone-furniture>角色场景</h1>
-        <p class="popular-invitation">走进每一位角色的世界，重绘属于她的那一幕。</p>
+        <h1 class="page-title" data-screentone-furniture>{{ popularScenesText('title') }}</h1>
+        <p class="popular-invitation">{{ popularScenesText('invitation') }}</p>
       </div>
       <CharacterContextNav :character-id="selectedId" active="scenes" />
     </header>
     <div class="library-layout">
       <BrowsingCharacterDirectory :items="directoryItems" :selected-id="selectedId" @select="selectCharacter" />
-      <div ref="sceneContent" class="library-detail" tabindex="-1" role="region" :aria-label="`${selectedCharacter?.displayName || '当前角色'}的场景`" :aria-busy="loading">
-    <section class="pop-hero" data-route-arrive v-content-motion:fade="selectedId" aria-label="当前角色场景">
+      <div ref="sceneContent" class="library-detail" tabindex="-1" role="region" :aria-label="popularScenesText('scenesOf', { value: selectedCharacter?.displayName || popularScenesText('current') })" :aria-busy="loading">
+    <section class="pop-hero" data-route-arrive v-content-motion:fade="selectedId" :aria-label="popularScenesText('currentScenes')">
       <figure v-if="selectedCharacter" class="pop-character-art">
         <RuntimeImage :src="portraitSrc(selectedId)" v-slot="{ image, loaded, failed }">
           <img v-if="image.src && !failed" v-bind="image" :alt="selectedCharacter.displayName" decoding="async" :class="{ 'pop-character-ready': loaded }" />
@@ -19,51 +19,51 @@
       </figure>
       <div class="pop-hero-copy">
         <div class="page-kicker">{{ franchiseLabel(franchiseKey(selectedCharacter?.franchise || '')) }}</div>
-        <h2>{{ selectedCharacter?.displayName || '选择一个角色' }}</h2>
+        <h2>{{ selectedCharacter?.displayName || popularScenesText('choose') }}</h2>
         <p v-if="characterJpOrnament" class="pop-hero-jp" :lang="characterJpLang">{{ characterJpOrnament }}</p>
         <p v-if="selectedCharacter" class="pop-hero-note">{{ characterChapterQuote }}</p>
       </div>
-      <p class="pop-hero-stat" aria-label="场景统计"><strong v-if="!loading && !loadError">{{ totalScenes }}</strong><span>{{ loading ? '正在整理场景' : loadError ? '场景暂不可用' : '幕可选场景' }}</span></p>
+      <p class="pop-hero-stat" :aria-label="popularScenesText('stats')"><strong v-if="!loading && !loadError">{{ totalScenes }}</strong><span>{{ loading ? popularScenesText('organizing') : loadError ? popularScenesText('unavailable') : popularScenesText('available') }}</span></p>
     </section>
 
-    <ArchiveStatePanel v-if="loading || (samplesPending && ratingFilter !== 'all')" kind="loading" heading-level="h3" :character="selectedId" title="正在加载角色场景…" />
-    <ArchiveStatePanel v-else-if="loadError" kind="error" heading-level="h3" :character="selectedId" title="角色场景加载失败" :message="loadError">
-      <button class="btn btn-primary" type="button" @click="retryScenes">重新加载</button>
+    <ArchiveStatePanel v-if="loading || (samplesPending && ratingFilter !== 'all')" kind="loading" heading-level="h3" :character="selectedId" :title="popularScenesText('loading')" />
+    <ArchiveStatePanel v-else-if="loadError" kind="error" heading-level="h3" :character="selectedId" :title="popularScenesText('failed')" :message="loadError">
+      <button class="btn btn-primary" type="button" @click="retryScenes">{{ popularScenesText('reload') }}</button>
     </ArchiveStatePanel>
 
     <div v-else class="pop-content" data-route-arrive v-content-motion:up="true">
       <div class="browse-toolbar pop-toolbar" data-fluid-glass="regular" data-liquid-only v-glass-optics>
         <div class="pop-toolbar-row">
-          <StudioSearch v-model="query" class="pop-search-field" id="popularSceneSearch" label="搜索场景" placeholder="搜索场景、地点或氛围…" />
-          <div class="pop-rating-filters studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="分级筛选">
+          <StudioSearch v-model="query" class="pop-search-field" id="popularSceneSearch" :label="popularScenesText('search')" :placeholder="popularScenesText('searchHint')" />
+          <div class="pop-rating-filters studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="popularScenesText('rating')">
             <AnimatedSelection />
             <button v-for="r in RATING_OPTS" :key="r.v" type="button" class="pop-rating-pill"
               :aria-pressed="ratingFilter === r.v"
-              @click="ratingFilter = r.v">{{ r.l }}</button>
+              @click="ratingFilter = r.v">{{ r.v === 'all' ? popularScenesText('allRatings') : r.v === 'All' ? popularScenesText('allAges') : r.l }}</button>
           </div>
         </div>
-        <div class="pop-cats studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="场景分类">
+        <div class="pop-cats studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="popularScenesText('category')">
           <AnimatedSelection />
           <button v-for="cat in categories" :key="cat.id" type="button" class="pop-cat"
             :aria-pressed="category === cat.id"
-            @click="category = cat.id">{{ cat.label }}<em>{{ cat.count }}</em></button>
+            @click="category = cat.id">{{ cat.id === 'all' ? popularScenesText('allCategories') : cat.id === adultCategoryId ? popularScenesText('adult') : cat.label }}<em>{{ cat.count }}</em></button>
         </div>
       </div>
       <div class="pop-results-bar">
-        <span class="pop-count" role="status"><strong>{{ paged.length }}</strong> / {{ filtered.length }} 幕</span>
-        <button v-if="query.trim() || category !== 'all' || ratingFilter !== 'all'" class="btn btn-quiet btn-sm" type="button" @click="resetFilters">清除筛选</button>
-        <StudioTooltip content="成人场景可浏览，R18 样张保留模糊遮罩">
-          <span class="pop-count mature-hint" tabindex="0">成人 {{ adultCount }}</span>
+        <span class="pop-count" role="status"><strong>{{ paged.length }}</strong>{{ popularScenesText('count', { length: filtered.length }) }}</span>
+        <button v-if="query.trim() || category !== 'all' || ratingFilter !== 'all'" class="btn btn-quiet btn-sm" type="button" @click="resetFilters">{{ popularScenesText('clear') }}</button>
+        <StudioTooltip :content="popularScenesText('adultHint')">
+          <span class="pop-count mature-hint" tabindex="0">{{ popularScenesText('adultCount', { adultCount }) }}</span>
         </StudioTooltip>
       </div>
 
       <ArchiveStatePanel v-if="filtered.length === 0" compact heading-level="h3" :character="selectedId" :kind="pool.length ? 'filtered' : 'empty'"
-        :title="pool.length ? '没有符合当前条件的场景' : '该角色暂未收录场景'">
-        <button v-if="pool.length" class="btn btn-ghost" type="button" @click="resetFilters">重置筛选</button>
+        :title="pool.length ? popularScenesText('noMatches') : popularScenesText('empty')">
+        <button v-if="pool.length" class="btn btn-ghost" type="button" @click="resetFilters">{{ popularScenesText('reset') }}</button>
       </ArchiveStatePanel>
 
-      <ArchiveStatePanel v-if="assetsError" compact heading-level="h3" :character="selectedId" kind="error" title="样张清单暂不可用" :message="assetsError">
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="assetsLoading" @click="retryAssets">重新加载样张</button>
+      <ArchiveStatePanel v-if="assetsError" compact heading-level="h3" :character="selectedId" kind="error" :title="popularScenesText('samplesUnavailable')" :message="assetsError">
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="assetsLoading" @click="retryAssets">{{ popularScenesText('reloadSamples') }}</button>
       </ArchiveStatePanel>
       <!-- 场景卡片网格 -->
       <div ref="listRoot" class="pop-grid">
@@ -73,7 +73,7 @@
           <!-- 样张缩略图：与灵感场景一致的真实样张预览；仅角色专属蓝图有样张 -->
           <ShowcasePreviewSource v-if="thumbSrc(blueprint)" :src="thumbSrc(blueprint)" :full-src="imageUrl(showcaseId(blueprint))" responsive-landscape v-slot="{ image, loaded, failed, preview, previewReady }" @load="measurePreview(blueprint, $event)">
           <button class="pop-thumb" :class="{ 'is-missing': failed, 'is-r18': visibleSampleRating(blueprint) === 'R18' }" type="button"
-            :aria-label="`欣赏场景：${blueprint.title}`" @click="openPreview(blueprint, $event)">
+            :aria-label="popularScenesText('viewScene', { title: blueprint.title })" @click="openPreview(blueprint, $event)">
             <span class="pop-thumb-skeleton" :class="{ visible: !loaded && !failed }" aria-hidden="true"></span>
             <img v-if="image.src" v-bind="image" alt="" :loading="index < 6 ? 'eager' : 'lazy'" :fetchpriority="index < 6 ? undefined : 'low'" decoding="async"
               :class="{
@@ -85,30 +85,30 @@
               :class="{ 'pop-thumb-r18': visibleSampleRating(blueprint) === 'R18', 'pop-thumb-ready': previewReady }" />
             <SensitivePreviewVeil v-if="visibleSampleRating(blueprint) === 'R18' && image.src && !failed"
               :src="image.src" :crossorigin="image.crossorigin" />
-            <span v-if="failed" class="pop-preview-missing"><ArchiveIcon name="gallery" /><strong>样张暂不可用</strong></span>
-            <span v-else-if="visibleSampleRating(blueprint) === 'R18'" class="pop-thumb-hint"><strong>R18</strong><span>悬停预览</span></span>
+            <span v-if="failed" class="pop-preview-missing"><ArchiveIcon name="gallery" /><strong>{{ popularScenesText('imageUnavailable') }}</strong></span>
+            <span v-else-if="visibleSampleRating(blueprint) === 'R18'" class="pop-thumb-hint"><strong>R18</strong><span>{{ popularScenesText('hover') }}</span></span>
           </button>
           </ShowcasePreviewSource>
-          <div v-else class="pop-thumb is-missing"><span class="pop-preview-missing"><ArchiveIcon name="gallery" /><strong>{{ assetsLoading ? '正在读取样张' : assetsError ? '样张暂不可用' : '样张待补充' }}</strong></span></div>
+          <div v-else class="pop-thumb is-missing"><span class="pop-preview-missing"><ArchiveIcon name="gallery" /><strong>{{ assetsLoading ? popularScenesText('loadingImage') : assetsError ? popularScenesText('imageUnavailable') : popularScenesText('noSample') }}</strong></span></div>
           <div class="pop-card-body">
             <div class="pop-card-category"><span>{{ blueprint.category }}</span><span v-if="visibleSampleRating(blueprint) !== 'All'" class="pop-rating" :class="'rating-' + visibleSampleRating(blueprint)">{{ visibleSampleRating(blueprint) }}</span></div>
             <header class="pop-card-head"><h3>{{ blueprint.title }}</h3></header>
             <p v-if="blueprint.description" class="pop-card-excerpt">{{ displayBlueprintDescription(blueprint) }}</p>
             <div class="pop-meta"><span>{{ blueprintContext(blueprint).text }}</span><span>{{ timeLabel(blueprint.timeOfDay) }}</span><span v-if="outfitLabel(blueprint)">{{ outfitLabel(blueprint) }}</span></div>
             <footer>
-              <RouterLink class="btn btn-primary pop-draw-action" :to="drawUrl(blueprint)"><ArchiveIcon name="spark" />绘制这一幕</RouterLink>
+              <RouterLink class="btn btn-primary pop-draw-action" :to="drawUrl(blueprint)"><ArchiveIcon name="spark" />{{ popularScenesText('draw') }}</RouterLink>
             </footer>
             <details class="pop-scene-details" :open="openDetails.has(blueprint.id)" @toggle="setDetailsOpen(blueprint.id, $event)">
-              <StudioDisclosureSummary>完整设定与镜头</StudioDisclosureSummary>
+              <StudioDisclosureSummary>{{ popularScenesText('details') }}</StudioDisclosureSummary>
               <div v-if="openDetails.has(blueprint.id)" data-disclosure-content>
               <p v-if="blueprint.description" class="pop-full-description">{{ displayBlueprintDescription(blueprint) }}</p>
               <dl class="pop-decision">
-                <div v-if="outfitLabel(blueprint)"><dt>服装</dt><dd>{{ outfitLabel(blueprint) }}</dd></div>
-                <div><dt>镜头</dt><dd>{{ shotLabel(blueprint) }}</dd></div>
-                <div><dt>光线</dt><dd>{{ lightLabel(blueprint) }}</dd></div>
-                <div><dt>色调</dt><dd>{{ moodLabel(blueprint) }}</dd></div>
-                <div><dt>画幅</dt><dd>{{ blueprint.recommendedSize.replace('x', '×') }}</dd></div>
-                <div v-if="blueprint.adult && artistLabel(blueprint)" class="pop-artist"><dt>画师</dt><dd>{{ artistLabel(blueprint) }}</dd></div>
+                <div v-if="outfitLabel(blueprint)"><dt>{{ popularScenesText('outfit') }}</dt><dd>{{ outfitLabel(blueprint) }}</dd></div>
+                <div><dt>{{ popularScenesText('camera') }}</dt><dd>{{ shotLabel(blueprint) }}</dd></div>
+                <div><dt>{{ popularScenesText('light') }}</dt><dd>{{ lightLabel(blueprint) }}</dd></div>
+                <div><dt>{{ popularScenesText('color') }}</dt><dd>{{ moodLabel(blueprint) }}</dd></div>
+                <div><dt>{{ popularScenesText('canvas') }}</dt><dd>{{ blueprint.recommendedSize.replace('x', '×') }}</dd></div>
+                <div v-if="blueprint.adult && artistLabel(blueprint)" class="pop-artist"><dt>{{ popularScenesText('artist') }}</dt><dd>{{ artistLabel(blueprint) }}</dd></div>
               </dl>
               </div>
             </details>
@@ -117,7 +117,7 @@
         </article>
       </div>
       <div v-if="paged.length < filtered.length" ref="loadSentinel" class="tw:mt-s-5 tw:text-center">
-        <button class="btn btn-ghost" type="button" @click="loadMore">加载更多</button>
+        <button class="btn btn-ghost" type="button" @click="loadMore">{{ popularScenesText('more') }}</button>
       </div>
     </div>
       </div>
@@ -125,23 +125,26 @@
     <SceneArtworkViewer ref="previewViewer" v-model="previewId" :items="previewId ? previewItems : []" :source-image="previewSource" @after-close="previewBlueprint = null">
       <template v-if="previewBlueprint" #info>
         <div class="viewer-meta">{{ selectedCharacter?.displayName }} · {{ previewBlueprint.category }} · {{ timeLabel(previewBlueprint.timeOfDay) }}</div>
-        <section class="viewer-section"><h3>场景设定</h3><p class="viewer-story">{{ displayBlueprintDescription(previewBlueprint) }}</p></section>
+        <section class="viewer-section"><h3>{{ popularScenesText('setting') }}</h3><p class="viewer-story">{{ displayBlueprintDescription(previewBlueprint) }}</p></section>
         <dl class="viewer-record">
-          <div v-if="blueprintContext(previewBlueprint).source === 'location'"><dt>地点</dt><dd>{{ blueprintContext(previewBlueprint).text || '未指定' }}</dd></div>
-          <div v-if="outfitLabel(previewBlueprint)"><dt>服装</dt><dd>{{ outfitLabel(previewBlueprint) }}</dd></div>
-          <div><dt>镜头</dt><dd>{{ shotLabel(previewBlueprint) }}</dd></div>
-          <div><dt>光线</dt><dd>{{ lightLabel(previewBlueprint) }}</dd></div>
-          <div><dt>色调</dt><dd>{{ moodLabel(previewBlueprint) }}</dd></div>
-          <div><dt>画幅</dt><dd>{{ previewBlueprint.recommendedSize.replace('x', '×') }}</dd></div>
-          <div v-if="previewBlueprint.adult && artistLabel(previewBlueprint)"><dt>画师</dt><dd>{{ artistLabel(previewBlueprint) }}</dd></div>
+          <div v-if="blueprintContext(previewBlueprint).source === 'location'"><dt>{{ popularScenesText('place') }}</dt><dd>{{ blueprintContext(previewBlueprint).text || popularScenesText('unspecified') }}</dd></div>
+          <div v-if="outfitLabel(previewBlueprint)"><dt>{{ popularScenesText('outfit') }}</dt><dd>{{ outfitLabel(previewBlueprint) }}</dd></div>
+          <div><dt>{{ popularScenesText('camera') }}</dt><dd>{{ shotLabel(previewBlueprint) }}</dd></div>
+          <div><dt>{{ popularScenesText('light') }}</dt><dd>{{ lightLabel(previewBlueprint) }}</dd></div>
+          <div><dt>{{ popularScenesText('color') }}</dt><dd>{{ moodLabel(previewBlueprint) }}</dd></div>
+          <div><dt>{{ popularScenesText('canvas') }}</dt><dd>{{ previewBlueprint.recommendedSize.replace('x', '×') }}</dd></div>
+          <div v-if="previewBlueprint.adult && artistLabel(previewBlueprint)"><dt>{{ popularScenesText('artist') }}</dt><dd>{{ artistLabel(previewBlueprint) }}</dd></div>
         </dl>
-        <div class="viewer-actions" :style="characterAtmosphereStyle"><RouterLink class="btn btn-primary pop-viewer-draw" :to="drawUrl(previewBlueprint)"><ArchiveIcon name="spark" />绘制这一幕</RouterLink></div>
+        <div class="viewer-actions" :style="characterAtmosphereStyle"><RouterLink class="btn btn-primary pop-viewer-draw" :to="drawUrl(previewBlueprint)"><ArchiveIcon name="spark" />{{ popularScenesText('draw') }}</RouterLink></div>
       </template>
     </SceneArtworkViewer>
   </article>
 </template>
 
 <script setup lang="ts">
+import { shotLabel, lightLabel, moodLabel, timeLabel } from '@/components/scene/popularSceneLabels'
+import { popularScenesText } from '@/i18n/popularScenes'
+
 import CharacterContextNav from '@/components/library/CharacterContextNav.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.vue'
@@ -161,16 +164,12 @@ import { useSceneStore } from '@/stores/sceneStore'
 import BrowsingCharacterDirectory from '@/components/library/BrowsingCharacterDirectory.vue'
 import type { SceneBlueprint } from '@/utils/popularContent'
 import {
-  RATING_OPTS,
+  adultCategoryId, popularCategoryId, RATING_OPTS,
   artistLabel,
   blueprintContext,
   buildPopularCategories,
   displayBlueprintDescription,
-  lightLabel,
-  moodLabel,
   sampleRatingOf,
-  shotLabel,
-  timeLabel,
 } from '@/utils/popularScenePresentation'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -282,7 +281,7 @@ const characterChapterQuote = computed(() => {
     if (firstSentence) return `「${firstSentence}。」`
   }
   const work = franchiseLabel(franchiseKey(character.franchise || ''))
-  return work ? `「在《${work}》的光影里，为${character.displayName}留下一幕。」` : `${character.displayName}专属场景与蓝图。`
+  return work ? popularScenesText('quote', { work, displayName: character.displayName }) : popularScenesText('characterBlueprints', { displayName: character.displayName })
 })
 
 // 统计口径统一为「当前角色的可浏览池」，与成人数量同源（header 不再显示全局 336 与
@@ -306,7 +305,7 @@ const filtered = computed(() => {
       const r = visibleSampleRating(bp)
       if (r !== ratingFilter.value) return false
     }
-    if (category.value !== 'all' && (bp.adult ? '成人' : bp.category) !== category.value) return false
+    if (category.value !== 'all' && popularCategoryId(bp) !== category.value) return false
     if (!q) return true
     return searchIndex.value.get(bp.id)?.some(text => text.includes(q))
   })

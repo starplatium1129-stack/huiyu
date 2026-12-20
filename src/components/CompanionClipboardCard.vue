@@ -1,21 +1,22 @@
 <template>
   <FluidTransition panel=".companion-clipboard-card">
     <div v-if="card" class="companion-clipboard-card" role="status" aria-live="polite">
-      <img v-if="card.kind === 'image'" :src="card.previewUrl" alt="剪贴板图片预览" />
+      <img v-if="card.kind === 'image'" :src="card.previewUrl" :alt="companionImportsText('clipboardPreview')" />
       <div>
-        <strong>{{ card.kind === 'image' ? '检测到复制的图片' : '检测到复制的文本' }}</strong>
+        <strong>{{ card.kind === 'image' ? companionImportsText('copiedImage') : companionImportsText('copiedText') }}</strong>
         <p v-if="card.kind === 'text'" class="companion-clipboard-preview">{{ card.text }}</p>
         <p v-if="card.error" class="tw:m-0 tw:text-warning-text tw:text-label tw:leading-body" role="alert">{{ card.error }}</p>
       </div>
       <div class="companion-clipboard-actions">
-        <button v-if="card.kind === 'image'" type="button" class="btn btn-secondary btn-sm" :disabled="card.saving" @click="emit('inspect')">让{{ characterName }}看看</button>
-        <button type="button" class="btn btn-primary btn-sm" :disabled="card.saving" :aria-busy="card.saving || false" @click="emit('accept')">{{ card.saving ? '处理中…' : card.kind === 'image' ? '存入作品册' : '填入输入框' }}</button>
-        <button type="button" class="btn btn-ghost btn-sm" @click="emit('dismiss')">忽略</button>
+        <button v-if="card.kind === 'image'" type="button" class="btn btn-secondary btn-sm" :disabled="card.saving" @click="emit('inspect')">{{ companionImportsText('inspectClipboard', { characterName }) }}</button>
+        <button type="button" class="btn btn-primary btn-sm" :disabled="card.saving" :aria-busy="card.saving || false" @click="emit('accept')">{{ card.saving ? companionImportsText('processing') : card.kind === 'image' ? companionImportsText('saveToAlbum') : companionImportsText('fillComposer') }}</button>
+        <button type="button" class="btn btn-ghost btn-sm" @click="emit('dismiss')">{{ companionImportsText('ignore') }}</button>
       </div>
     </div>
   </FluidTransition>
 </template>
 <script setup lang="ts">
+import { companionImportsText } from '@/i18n/companionImports'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
 defineProps<{ card: { kind: 'image' | 'text'; previewUrl?: string; text?: string; saving?: boolean; error?: string } | null; characterName: string }>()
 const emit = defineEmits<{ inspect: []; accept: []; dismiss: [] }>()

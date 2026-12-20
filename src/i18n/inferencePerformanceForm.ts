@@ -1,0 +1,46 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  title: "性能与加速",
+  probing: "探测中…",
+  reprobe: "重测硬件",
+  detect: "探测显卡",
+  animaMemory: "Anima 显存",
+  animaPolicy: "Anima 显存策略",
+  otherMemory: "MOSS / Qwen / 视频显存",
+  otherPolicy: "其他模型显存策略",
+  recommendation: "Python Anima 推荐：{value}",
+  pythonTiers: "Python 版 Anima 加速档位",
+  animaAcceleration: "Anima 加速",
+  animaTiers: "Anima 加速档位",
+  scope: "这些 PyTorch 档位用于 Python 版 Anima。零 Python 模型用 sd.cpp 原生运行，支持 CUDA SageAttention、MOSS Spectrum 与 Anima EasyCache。",
+  legacy: "当前沿用旧档位：",
+  switchAuto: "切到自动优选",
+  auto: "自动",
+  recommended: "推荐",
+  autoHint: "自动检测显卡与内核，匹配本机最快档位",
+  fast: "极速",
+  fastTag: "40系 · ~2×",
+  fastHint: "编译 + SageAttention + LoRA 融合（需 RTX 40 系）",
+  compiled: "编译",
+  general: "通用加速",
+  compileHint: "编译 + LoRA 融合（30/40/50 系 CUDA + Triton）",
+  compatible: "兼容",
+  sketch: "构图/草图",
+  nativeHint: "原生计算；使用草图控制或 AMD/Intel 显卡时选择",
+  notSm89: "当前显卡非 RTX 40 系（SM89）",
+  missingSage: "当前运行库未安装 SageAttention / Triton",
+  missingTriton: "当前运行库未安装 Triton",
+  ampereRequired: "需要 Ampere（SM80）及以上 NVIDIA 显卡",
+  autoFast: "自动 · 极速",
+  autoCompiled: "自动 · 编译",
+  autoCompatible: "自动 · 兼容",
+  resident: "常驻",
+  offload: "分阶段",
+} as const
+
+export type InferencePerformanceFormMessageKey = keyof typeof messages
+export const inferencePerformanceFormText = createLocaleBook('inferencePerformanceForm', messages, {
+  en: () => import('./en/inferencePerformanceForm'),
+  ja: () => import('./ja/inferencePerformanceForm'),
+})

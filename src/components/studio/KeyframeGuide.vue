@@ -1,7 +1,7 @@
 <template>
   <fieldset ref="section" class="studio-keyframe-guide" tabindex="-1" :disabled="locked">
-    <legend class="sr-only">点选创作</legend>
-    <div class="studio-guide-modes" role="group" aria-label="创作方式">
+    <legend class="sr-only">{{ guidedFramesText('title') }}</legend>
+    <div class="studio-guide-modes" role="group" :aria-label="guidedFramesText('mode')">
       <button
         v-for="mode in modes"
         :key="mode.value"
@@ -19,25 +19,23 @@
     <div class="studio-guide-selection">
       <StudioAssetThumb v-if="character" :version="character" />
       <div>
-        <label :for="prefix + '-character'">角色</label>
+        <label :for="prefix + '-character'">{{ guidedFramesText('character') }}</label>
         <StudioSelect
           :id="prefix + '-character'"
           :model-value="guide.characterVersionId"
           :options="characters"
           :disabled="locked || !characters.length"
-          placeholder="选一张角色立绘"
+          :placeholder="guidedFramesText('selectPortrait')"
           searchable
           @update:model-value="tools.update({ characterVersionId: String($event) })"
         />
       </div>
-      <button v-if="!characters.length" type="button" class="btn btn-ghost btn-sm" :disabled="importing" @click="$emit('import', 'character')">
-        导入角色立绘
-      </button>
+      <button v-if="!characters.length" type="button" class="btn btn-ghost btn-sm" :disabled="importing" @click="$emit('import', 'character')">{{ guidedFramesText('importPortrait') }}</button>
     </div>
     <template v-if="character && guide.mode === 'outfit'">
       <KeyframeTagChoices
         v-if="characterOutfits.length"
-        label="角色衣柜"
+        :label="guidedFramesText('wardrobe')"
         :tags="characterOutfits"
         :selected="guide.outfitIds"
         :limit="4"
@@ -46,20 +44,20 @@
       />
       <div v-if="wardrobeError" class="studio-actions">
         <p class="studio-caption" role="status">{{ wardrobeError }}</p>
-        <button type="button" class="btn btn-ghost btn-sm" :disabled="wardrobeLoading" @click="tools.loadWardrobe">重读角色衣柜</button>
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="wardrobeLoading" @click="tools.loadWardrobe">{{ guidedFramesText('reloadWardrobe') }}</button>
       </div>
-      <KeyframeTagChoices label="通用衣柜" :tags="universal" :selected="guide.outfitIds" :limit="4" :disabled="locked" @toggle="toggle('outfitIds', $event)" />
+      <KeyframeTagChoices :label="guidedFramesText('generalWardrobe')" :tags="universal" :selected="guide.outfitIds" :limit="4" :disabled="locked" @toggle="toggle('outfitIds', $event)" />
       <details class="studio-guide-parts">
-        <StudioDisclosureSummary>搭配服装部件</StudioDisclosureSummary>
+        <StudioDisclosureSummary>{{ guidedFramesText('combine') }}</StudioDisclosureSummary>
         <div data-disclosure-content>
-          <KeyframeTagChoices label="服装部件" :tags="clothingParts" :selected="guide.partIds" :limit="4" :disabled="locked" @toggle="toggle('partIds', $event)" />
+          <KeyframeTagChoices :label="guidedFramesText('pieces')" :tags="clothingParts" :selected="guide.partIds" :limit="4" :disabled="locked" @toggle="toggle('partIds', $event)" />
         </div>
       </details>
     </template>
     <div v-if="character && (guide.mode === 'difference' || guide.mode === 'scene')" class="studio-guide-selection">
       <StudioAssetThumb v-if="look" :version="look" />
       <div>
-        <label :for="prefix + '-look'">当前造型</label>
+        <label :for="prefix + '-look'">{{ guidedFramesText('look') }}</label>
         <StudioSelect
           :id="prefix + '-look'"
           :model-value="guide.lookVersionId"
@@ -71,33 +69,35 @@
       </div>
     </div>
     <template v-if="character && guide.mode === 'difference'">
-      <div class="studio-segments studio-segments--compact" role="group" aria-label="差分类型">
+      <div class="studio-segments studio-segments--compact" role="group" :aria-label="guidedFramesText('variation')">
         <AnimatedSelection />
-        <button type="button" :aria-pressed="guide.difference === 'expression'" @click="setDifference('expression')">表情</button>
-        <button type="button" :aria-pressed="guide.difference === 'pose'" @click="setDifference('pose')">动作</button>
+        <button type="button" :aria-pressed="guide.difference === 'expression'" @click="setDifference('expression')">{{ guidedFramesText('expression') }}</button>
+        <button type="button" :aria-pressed="guide.difference === 'pose'" @click="setDifference('pose')">{{ guidedFramesText('action') }}</button>
       </div>
-      <KeyframeTagChoices :label="guide.difference === 'expression' ? '表情' : '动作'" :tags="differences"
+      <KeyframeTagChoices :label="guide.difference === 'expression' ? guidedFramesText('expression') : guidedFramesText('action')" :tags="differences"
         :selected="guide.differenceIds" :limit="4" :disabled="locked" @toggle="toggle('differenceIds', $event)" />
     </template>
     <template v-if="character && guide.mode === 'scene'">
       <div class="studio-guide-selection">
         <div>
-          <label :for="prefix + '-scene'">场景</label>
+          <label :for="prefix + '-scene'">{{ guidedFramesText('scene') }}</label>
           <StudioSelect :id="prefix + '-scene'" :model-value="guide.scene" :groups="sceneGroups" :disabled="locked"
-            placeholder="选场景预设或项目空镜" searchable @update:model-value="tools.update({ scene: String($event) })" />
+            :placeholder="guidedFramesText('selectScene')" searchable @update:model-value="tools.update({ scene: String($event) })" />
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" :disabled="importing" @click="$emit('import', 'scene')">导入空镜</button>
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="importing" @click="$emit('import', 'scene')">{{ guidedFramesText('importScene') }}</button>
       </div>
-      <KeyframeTagChoices label="构图与氛围" :tags="framingTags" :selected="guide.framingIds" :limit="4" :disabled="locked" @toggle="toggle('framingIds', $event)" />
+      <KeyframeTagChoices :label="guidedFramesText('composition')" :tags="framingTags" :selected="guide.framingIds" :limit="4" :disabled="locked" @toggle="toggle('framingIds', $event)" />
     </template>
     <div v-if="character && guide.mode === 'neutral' && anchor" class="studio-guide-selection">
       <StudioAssetThumb :version="anchor" />
-      <button type="button" class="btn btn-ghost btn-sm" @click="tools.update({ mode: 'outfit' })">开始换装</button>
+      <button type="button" class="btn btn-ghost btn-sm" @click="tools.update({ mode: 'outfit' })">{{ guidedFramesText('start') }}</button>
     </div>
   </fieldset>
 </template>
 
 <script setup lang="ts">
+import { guidedFramesText } from '@/i18n/guidedFrames'
+
 import { ref, useId } from 'vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
@@ -119,10 +119,10 @@ const { guide, characters, character, anchor, looks, look, sceneGroups, differen
 const prefix = useId()
 const section = ref<HTMLFieldSetElement>()
 const modes = [
-  { value: 'outfit', label: '换装', icon: 'wardrobe' },
-  { value: 'difference', label: '表情 / 动作', icon: 'happy' },
-  { value: 'scene', label: '拍场景套图', icon: 'scene' },
-  { value: 'neutral', label: '整理立绘', icon: 'broom' },
+  { value: 'outfit', get label() { return guidedFramesText('change') }, icon: 'wardrobe' },
+  { value: 'difference', get label() { return guidedFramesText('expressionAction') }, icon: 'happy' },
+  { value: 'scene', get label() { return guidedFramesText('shoot') }, icon: 'scene' },
+  { value: 'neutral', get label() { return guidedFramesText('clean') }, icon: 'broom' },
 ] as const
 
 function setDifference(difference: KeyframeGuideDraft['difference']) {

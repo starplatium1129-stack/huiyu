@@ -1,20 +1,18 @@
 <template>
   <section class="studio-panel studio-video-panel" aria-labelledby="studio-video-title">
     <header class="studio-heading">
-      <h2 id="studio-video-title" ref="director" tabindex="-1">分镜视频</h2>
-      <span v-if="api" class="studio-caption">{{ dialogue ? '音频驱动 · 25 fps' : 'Wan 2.2 · 本机 GPU' }}</span>
+      <h2 id="studio-video-title" ref="director" tabindex="-1">{{ shotVideoText('title') }}</h2>
+      <span v-if="api" class="studio-caption">{{ dialogue ? shotVideoText('audioDriven') : shotVideoText('local') }}</span>
     </header>
     <template v-if="!api">
-      <p role="status">当前工作区尚未连接。连接恢复后，重新打开项目即可继续查看镜头任务。</p>
+      <p role="status">{{ shotVideoText('offline') }}</p>
     </template>
     <template v-else>
-      <p v-if="api.kind === 'browser'" class="studio-caption">
-        浏览器可逐镜生成动态或对白镜头，回到此项目会继续取回片段。批量补帧与整片导出在桌面工作区执行。
-        <RouterLink to="/gallery?panel=backup">桌面资料迁移</RouterLink>
+      <p v-if="api.kind === 'browser'" class="studio-caption">{{ shotVideoText('browserHint') }}<RouterLink to="/gallery?panel=backup">{{ shotVideoText('migration') }}</RouterLink>
       </p>
       <details v-if="board?.templateWarnings?.length" class="studio-video-source">
         <StudioDisclosureSummary
-          >有 {{ board.templateWarnings.length }} 个工作流模板无法读取</StudioDisclosureSummary
+          >{{ shotVideoText('invalidTemplates', { length: board.templateWarnings.length }) }}</StudioDisclosureSummary
         >
         <ul data-disclosure-content>
           <li v-for="warning in board.templateWarnings" :key="warning">{{ warning }}</li>
@@ -23,29 +21,25 @@
       <form
         v-if="data.shots.length"
         class="studio-video-form"
-        aria-label="分镜视频导演设置"
+        :aria-label="shotVideoText('settings')"
         @submit.prevent="generate"
       >
         <div class="studio-heading">
-          <strong>{{ multiple ? '批量选镜' : currentShot?.title }}</strong>
+          <strong>{{ multiple ? shotVideoText('batch') : currentShot?.title }}</strong>
           <label v-if="api.kind === 'desktop'" class="studio-video-check"
-            ><input v-model="multiple" type="checkbox" :disabled="busy" />批量选择镜头</label
+            ><input v-model="multiple" type="checkbox" :disabled="busy" />{{ shotVideoText('multiSelect') }}</label
           >
         </div>
         <fieldset v-if="multiple" class="studio-video-selection">
-          <legend>要生成的镜头</legend>
+          <legend>{{ shotVideoText('shots') }}</legend>
           <div class="studio-actions">
-            <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="chooseReady">
-              选中可生成镜头
-            </button>
+            <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="chooseReady">{{ shotVideoText('eligible') }}</button>
             <button
               type="button"
               class="btn btn-ghost btn-sm"
               :disabled="busy || !selectedIds.length"
               @click="selectedIds = []"
-            >
-              清空选择
-            </button>
+            >{{ shotVideoText('clear') }}</button>
           </div>
           <div class="studio-video-shot-options">
             <label v-for="(shot, index) in data.shots" :key="shot.id" class="studio-video-check">
@@ -55,15 +49,15 @@
               >
             </label>
           </div>
-          <small>使用下方导演设置，每个镜头沿用自己的描述和关键帧。</small>
+          <small>{{ shotVideoText('directorHint') }}</small>
         </fieldset>
         <div class="studio-video-fields">
           <div>
-            <label for="studio-video-mode">画面输入</label
+            <label for="studio-video-mode">{{ shotVideoText('inputs') }}</label
             ><StudioSelect id="studio-video-mode" v-model="form.mode" :options="modeOptions" :disabled="busy" />
           </div>
           <div v-if="!dialogue">
-            <label for="studio-video-camera">运镜</label
+            <label for="studio-video-camera">{{ shotVideoText('camera') }}</label
             ><StudioSelect
               id="studio-video-camera"
               v-model="form.camera"
@@ -72,7 +66,7 @@
             />
           </div>
           <div v-if="!dialogue">
-            <label for="studio-video-motion">动态幅度</label
+            <label for="studio-video-motion">{{ shotVideoText('motion') }}</label
             ><StudioSelect
               id="studio-video-motion"
               v-model="form.motion"
@@ -81,7 +75,7 @@
             />
           </div>
           <div v-if="!dialogue">
-            <label for="studio-video-quality">速度与画质</label
+            <label for="studio-video-quality">{{ shotVideoText('quality') }}</label
             ><StudioSelect
               id="studio-video-quality"
               v-model="form.quality"
@@ -90,7 +84,7 @@
             />
           </div>
           <div v-if="!dialogue">
-            <label for="studio-video-resolution">分辨率</label
+            <label for="studio-video-resolution">{{ shotVideoText('resolution') }}</label
             ><StudioSelect
               id="studio-video-resolution"
               v-model="form.resolution"
@@ -99,11 +93,11 @@
             />
           </div>
           <div v-if="!dialogue">
-            <label for="studio-video-seconds">时长</label
+            <label for="studio-video-seconds">{{ shotVideoText('duration') }}</label
             ><StudioSelect id="studio-video-seconds" v-model="form.seconds" :options="durations" :disabled="busy" />
           </div>
           <div v-if="templates.length > 1">
-            <label for="studio-video-template">工作流模板</label>
+            <label for="studio-video-template">{{ shotVideoText('template') }}</label>
             <StudioSelect
               id="studio-video-template"
               v-model="templateId"
@@ -114,21 +108,19 @@
         </div>
         <p v-if="!dialogue && form.resolution === 720" class="studio-caption" role="status">{{ WAN_720_DURATION_LIMIT }}</p>
         <div v-if="dialogue" class="studio-actions">
-          <span class="studio-caption">按各镜头绑定的角色首帧与配音生成口型和微表情。</span>
-          <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || !inputShot" @click="editInputs">
-            选择角色画面与配音
-          </button>
+          <span class="studio-caption">{{ shotVideoText('dialogueHint') }}</span>
+          <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || !inputShot" @click="editInputs">{{ shotVideoText('chooseInputs') }}</button>
         </div>
         <fieldset
           v-else-if="api.kind === 'desktop' && (missingFirst || missingLast)"
           class="studio-video-selection"
         >
-          <legend>关键帧准备</legend>
+          <legend>{{ shotVideoText('prepare') }}</legend>
           <label class="studio-video-check"
-            ><input v-model="fillFrames" type="checkbox" :disabled="busy" />先补齐缺帧</label
+            ><input v-model="fillFrames" type="checkbox" :disabled="busy" />{{ shotVideoText('fill') }}</label
           >
           <template v-if="fillFrames">
-            <small>先生成所选镜头缺少的关键帧，再切换到视频模型。已绑定的版本继续用于本次生成。</small>
+            <small>{{ shotVideoText('fillHint') }}</small>
             <StudioVideoFramePlan
               v-model="framePlan"
               :data="data"
@@ -141,10 +133,10 @@
         </fieldset>
         <div v-if="!dialogue" class="studio-actions">
           <label class="studio-video-check"
-            ><input v-model="locked" type="checkbox" :disabled="busy" />锁定种子</label
+            ><input v-model="locked" type="checkbox" :disabled="busy" />{{ shotVideoText('lock') }}</label
           >
           <template v-if="locked">
-            <label for="studio-video-seed">种子值</label>
+            <label for="studio-video-seed">{{ shotVideoText('seed') }}</label>
             <input
               id="studio-video-seed"
               v-model="seedText"
@@ -169,43 +161,39 @@
           >
             <ArchiveIcon name="clap" />{{
               multiple
-                ? '生成所选 ' + selectedShots.length + ' 镜'
+                ? shotVideoText('generateSelected', { length: selectedShots.length })
                 : currentShot?.currentClipVersionId
-                  ? '重新生成此镜'
-                  : '生成当前镜头'
+                  ? shotVideoText('regenerate')
+                  : shotVideoText('generate')
             }}
           </button>
           <small v-if="chosenTemplate">{{ chosenTemplate.label }} · v{{ chosenTemplate.version }}</small>
         </div>
       </form>
-      <p v-else class="studio-caption">先在分镜时间线添加镜头并绑定关键帧。</p>
+      <p v-else class="studio-caption">{{ shotVideoText('addShots') }}</p>
       <div class="studio-video-queue">
         <div>
-          <strong>本机 GPU 队列</strong>
+          <strong>{{ shotVideoText('gpuQueue') }}</strong>
           <p v-if="queue" class="studio-caption">
-            {{ queue.blocked ? '等待核对上一个 GPU 任务' : queue.paused ? '已暂停接续任务' : '单项优先，按模型轮换' }} ·
-            等待 {{ queue.waiting }} 项<span v-if="queue.activeModel"> · {{ queue.activeRunMs === null ? '准备中' : '正在运行' }} {{ queue.activeModel }}</span>
-            <span v-if="queue.nextModel"> · 预计下一项 {{ queue.nextModel }}</span>
+            {{ shotVideoText('waiting', { value: queue.blocked ? shotVideoText('blocked') : queue.paused ? shotVideoText('paused') : shotVideoText('rotation'), waiting: queue.waiting }) }}<span v-if="queue.activeModel"> · {{ queue.activeRunMs === null ? shotVideoText('preparing') : shotVideoText('running') }} {{ queue.activeModel }}</span>
+            <span v-if="queue.nextModel">{{ shotVideoText('next', { nextModel: queue.nextModel }) }}</span>
           </p>
-          <p v-else class="studio-caption">{{ queueError || '正在读取队列…' }}</p>
+          <p v-else class="studio-caption">{{ queueError || shotVideoText('readingQueue') }}</p>
         </div>
         <div class="studio-actions">
           <button v-if="queue" type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="pause">
             <ArchiveIcon :name="queue.paused ? 'play' : 'pause'" />{{
-              queue.paused ? '继续本机队列' : '暂停本机队列'
+              queue.paused ? shotVideoText('resume') : shotVideoText('pause')
             }}
           </button>
           <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || reading" @click="refreshBoard">
-            <ArchiveIcon name="refresh" />刷新
-          </button>
+            <ArchiveIcon name="refresh" />{{ shotVideoText('refresh') }}</button>
         </div>
       </div>
       <p v-if="readError" class="studio-feedback" role="alert">{{ readError }}</p>
       <p v-if="journalError" class="studio-feedback" role="alert">{{ journalError }}</p>
       <p v-if="error" class="studio-feedback" role="alert">{{ error }}</p>
-      <p v-if="pending" class="studio-feedback" role="status">
-        正在核对上次提交的{{ 'options' in pending ? '整片导出' : pending.shots.length + ' 个镜头' }}。
-        <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="retry">核对并重送原批次</button>
+      <p v-if="pending" class="studio-feedback" role="status">{{ shotVideoText('checking', { value: 'options' in pending ? shotVideoText('export') : shotVideoText('shotCount', { length: pending.shots.length }) }) }}<button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="retry">{{ shotVideoText('retry') }}</button>
       </p>
       <p v-if="notice" class="studio-feedback" role="status">{{ notice }}</p>
       <StudioVideoHistory
@@ -237,13 +225,12 @@
   </section>
 </template>
 <script setup lang="ts">
+import { shotVideoText } from '@/i18n/shotVideo'
+
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { WAN_720_DURATION_LIMIT, WAN_720_MAX_SECONDS } from '@/api/videoApi'
+import { videoModes, videoCameras, videoMotions, videoQualities } from './videoPresentation'
 import {
-  videoModes,
-  videoCameras,
-  videoMotions,
-  videoQualities,
   type StudioFramePlan,
   type StudioVideoRun,
   type StudioVideoSettings,
@@ -308,12 +295,12 @@ const modeOptions = computed(() =>
       (option) => option.value !== 'dialogue' || board.value?.templates.some((t) => t.mode === 'dialogue')
     )
   ),
-  cameraOptions = options(videoCameras),
-  motionOptions = options(videoMotions)
+  cameraOptions = computed(() => options(videoCameras)),
+  motionOptions = computed(() => options(videoMotions))
 const resolutions = [480, 720].map((value) => ({ value, label: value + 'p' }))
 const durations = computed(() => [2, 3, 5]
   .filter(value => form.resolution !== 720 || value <= WAN_720_MAX_SECONDS)
-  .map(value => ({ value, label: value + ' 秒' })))
+  .map(value => ({ value, label: shotVideoText('seconds', { value }) })))
 watch(() => form.resolution, (resolution) => {
   if (resolution === 720 && form.seconds > WAN_720_MAX_SECONDS) form.seconds = WAN_720_MAX_SECONDS
 })
@@ -361,7 +348,7 @@ const qualityOptions = computed(() => {
     const steps =
       template?.steps?.[item.value as StudioVideoSettings['quality']] ??
       (builtin ? (item.value === 'quality' ? 8 : 4) : null)
-    return { ...item, label: steps ? item.label + ' · ' + steps + ' 步' : item.label }
+    return { ...item, label: steps ? shotVideoText('steps', { label: item.label, steps }) : item.label }
   })
 })
 watch(chosenTemplate, (template) => {
@@ -375,12 +362,12 @@ watch(multiple, (value) => {
   if (value && !selectedIds.value.length && props.target) selectedIds.value = [props.target]
 })
 function shotIssue(shot: StudioShot) {
-  if (activeShots.value.has(shot.id)) return '已有一条任务在队列中'
+  if (activeShots.value.has(shot.id)) return shotVideoText('queued')
   if (dialogue.value) {
-    if (!shot.firstVersionId) return '待绑定角色首帧'
-    if (!shot.audioVersionId) return '待绑定配音'
+    if (!shot.firstVersionId) return shotVideoText('needCharacter')
+    if (!shot.audioVersionId) return shotVideoText('needVoice')
     const audio = byId.value.get(shot.audioVersionId)
-    if (audio?.mime !== 'audio/wav' || audio.bytes > 20 * 1024 * 1024) return '需要 20 MiB 以内的 PCM WAV 配音'
+    if (audio?.mime !== 'audio/wav' || audio.bytes > 20 * 1024 * 1024) return shotVideoText('wavLimit')
   }
   const slots = form.mode === 'first-last' ? [shot.firstVersionId, shot.lastVersionId] : [shot.firstVersionId]
   if (
@@ -394,28 +381,28 @@ function shotIssue(shot: StudioShot) {
       )
     })
   )
-    return '视频帧需要 20 MiB 以内的 PNG、JPEG 或 WebP'
-  if (!fillFrames.value && !shot.firstVersionId) return '待绑定首帧'
-  if (!fillFrames.value && form.mode === 'first-last' && !shot.lastVersionId) return '待绑定尾帧'
+    return shotVideoText('frameLimit')
+  if (!fillFrames.value && !shot.firstVersionId) return shotVideoText('needFirst')
+  if (!fillFrames.value && form.mode === 'first-last' && !shot.lastVersionId) return shotVideoText('needLast')
   return ''
 }
 function chooseReady() {
   selectedIds.value = props.data.shots.filter((shot) => !shotIssue(shot)).map((shot) => shot.id)
 }
 const issue = computed(() => {
-  if (!board.value || readError.value) return '请先读取本项目的视频队列。'
-  if (journalError.value || pending.value) return '请先核对上次提交的批次。'
+  if (!board.value || readError.value) return shotVideoText('readQueue')
+  if (journalError.value || pending.value) return shotVideoText('verifyBatch')
   if (board.value.unavailable) return board.value.unavailable
   if (board.value.modelIssues?.[form.mode]) return board.value.modelIssues[form.mode]
-  if (!chosenTemplate.value) return '这个模式的原生工作流尚未就绪。'
-  if (!selectedShots.value.length) return '请先选择要生成的镜头。'
-  if (selectedShots.value.length > 64) return '一个批次最多可提交 64 个镜头。'
+  if (!chosenTemplate.value) return shotVideoText('workflowMissing')
+  if (!selectedShots.value.length) return shotVideoText('selectShots')
+  if (selectedShots.value.length > 64) return shotVideoText('batchLimit')
   if (!dialogue.value && fillFrames.value && (missingFirst.value || missingLast.value)) {
     const refs = framePlan.value.referenceVersionIds
     if (!refs.length || refs.length > 4 || refs.some((id) => referenceIssue(byId.value.get(id))))
-      return '补帧需要 1 至 4 张参考图，每张为 16 MiB 以内的 PNG、JPEG 或 WebP。'
+      return shotVideoText('referenceLimit')
   }
-  if (!dialogue.value && locked.value && !validSeed.value) return '种子范围为 0 至 2147483647。'
+  if (!dialogue.value && locked.value && !validSeed.value) return shotVideoText('seedRange')
   const incomplete = selectedShots.value.find((shot) => shotIssue(shot))
   return incomplete ? `「${incomplete.title}」${shotIssue(incomplete)}。` : ''
 })
@@ -439,23 +426,23 @@ function generate() {
     ? { ...framePlan.value, referenceVersionIds: [...framePlan.value.referenceVersionIds] }
     : null
   void submit(async () => {
-    if (!(await props.saveShot())) throw new Error('请先保存分镜时间线里的镜头信息。')
+    if (!(await props.saveShot())) throw new Error(shotVideoText('saveFirst'))
     await nextTick()
     return ids.map((id) => {
       const shot = props.data.shots.find((s) => s.id === id)
-      if (!shot || activeShots.value.has(id)) throw new Error('镜头资料已变化，请重新核对首尾帧后提交。')
+      if (!shot || activeShots.value.has(id)) throw new Error(shotVideoText('changed'))
       const first = !shot.firstVersionId,
         last = settings.mode === 'first-last' && !shot.lastVersionId
       const input = { ...settings, shotId: shot.id, expectedRevision: shot.revision }
       if (settings.mode === 'dialogue') {
-        if (!shot.firstVersionId || !shot.audioVersionId) throw new Error('请先为对白镜头绑定角色首帧与配音。')
+        if (!shot.firstVersionId || !shot.audioVersionId) throw new Error(shotVideoText('bindDialogue'))
         return input
       }
       if (!first && !last) return input
-      if (!plan?.referenceVersionIds.length) throw new Error('请先选择参考图或绑定缺少的关键帧。')
+      if (!plan?.referenceVersionIds.length) throw new Error(shotVideoText('chooseRefs'))
       const prompt = (change: string) => {
         const value = [shot.prompt.trim() || shot.title, change.trim()].join('\n')
-        if (value.length > 4000) throw new Error(`「${shot.title}」的镜头描述与补帧变化合计超过 4000 字符。`)
+        if (value.length > 4000) throw new Error(shotVideoText('textLimit', { title: shot.title }))
         return value
       }
       return {
@@ -477,7 +464,7 @@ function reuse(run: StudioVideoRun) {
   templateId.value = run.templateId
   locked.value = seed !== null
   seedText.value = seed === null ? '' : String(seed)
-  notice.value = `已载入「${run.shotTitle}」的导演设置。`
+  notice.value = shotVideoText('loaded', { shotTitle: run.shotTitle })
 }
 async function rework(run: StudioVideoRun) {
   if (busy.value || !(await props.chooseShot(run.shotId))) return
@@ -486,7 +473,7 @@ async function rework(run: StudioVideoRun) {
   reuse(run)
   await nextTick()
   director.value?.focus()
-  notice.value = `已选中「${run.shotTitle}」。可更换关键帧或配音，再生成此镜。`
+  notice.value = shotVideoText('selected', { shotTitle: run.shotTitle })
 }
 </script>
 <style>

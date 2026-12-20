@@ -3,7 +3,7 @@ import { drawingText as t } from '@/i18n/drawing'
 import { computed, nextTick, onDeactivated, onScopeDispose, provide, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { drawingNavigationKey, useDeferredToolLauncher, type DrawingEngine } from '../composables/prompt/promptPanelBindings'
-import { readDrawingSource } from '@/utils/drawingImage'
+import { canvasSourceFile, readDrawingSource } from '@/utils/drawingImage'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { pendingDesktopFileAction, takeDesktopFiles } from '@/composables/useDesktopFileDrop'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
@@ -86,7 +86,7 @@ function useDrawingWorkspace() {
       const blob = await readDrawingSource(url, undefined, controller.signal)
       controller.signal.throwIfAborted()
       if (imageMediaSession() !== owner || route.fullPath !== location) throw new Error(t('canvasChanged'))
-      sourceImage.value = new File([blob], '画布图片', { type: blob.type })
+      sourceImage.value = canvasSourceFile(blob)
       await showEditor()
     } catch (cause) {
       if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : t('canvasImageFailed')

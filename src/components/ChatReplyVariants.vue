@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { chatRoomMessageRowText } from '@/i18n/chatRoomMessageRow'
+
 import { computed } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { ChatMessage } from '@/composables/chat/chatStorageState'
@@ -15,10 +17,10 @@ function select(offset: number) {
 </script>
 
 <template>
-  <div v-if="variants.length > 1 || variants.length && index < 0" class="chat-reply-variants" role="group" aria-label="回复备选">
-    <button type="button" aria-label="上一个回复备选" :aria-disabled="disabled || index <= 0" @click="select(-1)"><ArchiveIcon name="chevron-down" /></button>
-    <span role="status" aria-live="polite">{{ index < 0 ? '生成中' : `${index + 1} / ${variants.length}` }}</span>
-    <button type="button" aria-label="下一个回复备选" :aria-disabled="disabled || index < 0 || index >= variants.length - 1" @click="select(1)"><ArchiveIcon name="chevron-down" /></button>
+  <div v-if="variants.length > 1 || variants.length && index < 0" class="chat-reply-variants" role="group" :aria-label="chatRoomMessageRowText('variantChoices')">
+    <button type="button" :aria-label="chatRoomMessageRowText('variantPrevious')" :aria-disabled="disabled || index <= 0" @click="select(-1)"><ArchiveIcon name="chevron-down" /></button>
+    <span role="status" aria-live="polite">{{ index < 0 ? chatRoomMessageRowText('variantGenerating') : `${index + 1} / ${variants.length}` }}</span>
+    <button type="button" :aria-label="chatRoomMessageRowText('variantNext')" :aria-disabled="disabled || index < 0 || index >= variants.length - 1" @click="select(1)"><ArchiveIcon name="chevron-down" /></button>
   </div>
 </template>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawingImageToolsText as panelText } from '@/i18n/drawingImageTools'
 import { onMounted, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import QwenEditorContent from './QwenEditorContent.vue'
@@ -18,7 +19,7 @@ onMounted(() => fluid.open(props.opener))
 </script>
 <template>
   <Teleport to="body"><dialog ref="dialog" class="qwen-editor-dialog" aria-labelledby="qwen-editor-title" aria-describedby="qwen-editor-description" @cancel.prevent="close" @keydown.stop>
-    <header><div><h2 id="qwen-editor-title"><ArchiveIcon name="inpaint" />Qwen 图片编辑</h2><p id="qwen-editor-description">按指令修改原图，可添加参考图。绘图画室的内容和参数保留在原处。</p></div><button class="btn btn-quiet btn-icon" type="button" aria-label="关闭图片编辑窗口" @click="close"><ArchiveIcon name="close" /></button></header>
+    <header><div><h2 id="qwen-editor-title"><ArchiveIcon name="inpaint" />{{ panelText('qwenTitle') }}</h2><p id="qwen-editor-description">{{ panelText('qwenHelp') }}</p></div><button class="btn btn-quiet btn-icon" type="button" :aria-label="panelText('closeEditor')" @click="close"><ArchiveIcon name="close" /></button></header>
     <div class="qwen-editor-body"><QwenEditorContent ref="content" :source-image="sourceImage" @source-consumed="emit('sourceConsumed')" /></div>
   </dialog></Teleport>
 </template>

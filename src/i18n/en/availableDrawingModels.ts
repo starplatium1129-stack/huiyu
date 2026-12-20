@@ -1,0 +1,27 @@
+import type { AvailableDrawingModelsMessageKey } from '../availableDrawingModels'
+
+export default {
+  remoteModels: "Remote drawing models",
+  comfyModels: "Available ComfyUI models",
+  readyModels: "Ready models",
+  checking: "Checking…",
+  refresh: "Refresh",
+  setupLocal: "Set up this computer",
+  manage: "Manage models",
+  openStudio: "Open studio",
+  choose: "Choose a drawing model",
+  native: "Python-free",
+  retryLists: "Retry unread lists only",
+  localProvider: "Local drawing engine",
+  remoteProvider: "Remote HUIYU",
+  comfyProvider: "Local ComfyUI",
+  stillChecking: "Still checking: {value}",
+  checkingModels: "Checking models on {label}…",
+  remoteUnavailable: "Remote status is unavailable. Check that remote HUIYU is running and the key is correct.",
+  statusUnavailable: "Status unavailable for {label}. Check that the service is running, then refresh.",
+  listUnavailable: "Could not read the following lists from {label}: {value}.",
+  retryModel: " The selected model is unavailable. Retry or choose another model.",
+  refreshModel: "The selected model is unavailable. Refresh or choose another model.",
+  noModels: "No drawing models are available on {label}.",
+  keyframe: "Keyframe",
+} satisfies Readonly<Record<AvailableDrawingModelsMessageKey, string>>

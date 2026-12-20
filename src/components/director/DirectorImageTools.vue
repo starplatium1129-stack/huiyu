@@ -1,68 +1,68 @@
 <template>
-  <div class="image-tools" aria-label="参考图与图像编辑">
+  <div class="image-tools" :aria-label="panelText('region')">
     <section class="image-tools-section" aria-labelledby="image-reference-heading">
-      <h4 id="image-reference-heading">参考与构图</h4>
+      <h4 id="image-reference-heading">{{ panelText('referenceComposition') }}</h4>
       <div class="image-tool-list">
         <details class="reference-interrogate" @toggle="onReferenceToggle">
-          <StudioDisclosureSummary class="image-tool-action"><ArchiveIcon name="search" /><span>图片反推</span><small>{{ interrogateMode === 'caption' ? '描述' : '词条' }}</small></StudioDisclosureSummary>
+          <StudioDisclosureSummary class="image-tool-action"><ArchiveIcon name="search" /><span>{{ panelText('imageAnalysis') }}</span><small>{{ interrogateMode === 'caption' ? panelText('description') : panelText('tags') }}</small></StudioDisclosureSummary>
           <div data-disclosure-content class="reference-interrogate-body">
             <div class="image-tool-assist">
-              <ToggleSwitch :model-value="interrogateAssist" :disabled="interrogateBusy" @update:model-value="$emit('update:interrogateAssist', $event)">智能精读</ToggleSwitch>
-              <small v-if="interrogateAssist" class="image-tool-status">跟随房间当前 AI；不支持看图时仅保留本地 PixAI。</small>
+              <ToggleSwitch :model-value="interrogateAssist" :disabled="interrogateBusy" @update:model-value="$emit('update:interrogateAssist', $event)">{{ panelText('detailedAnalysis') }}</ToggleSwitch>
+              <small v-if="interrogateAssist" class="image-tool-status">{{ panelText('analysisHelp') }}</small>
             </div>
             <div class="image-tool-subactions">
-              <StudioTooltip anchor content="上传图片，提取画面词条或描述"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateUpload')"><ArchiveIcon name="upload" />上传图片</button></StudioTooltip>
-              <StudioTooltip anchor content="读取剪贴板图片，也可按 Ctrl+V 粘贴"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateClipboard')" @paste="readiness.available.value && $emit('interrogatePaste', $event)"><ArchiveIcon name="copy" />粘贴图片</button></StudioTooltip>
-              <StudioTooltip v-if="displayResultUrl" anchor content="提取当前画布的参考词条，保留手写画面描述"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateCurrent')"><ArchiveIcon name="image" />使用当前图</button></StudioTooltip>
-              <button v-if="interrogateBusy" class="btn btn-ghost btn-sm" type="button" @click="$emit('interrogateCancel')"><ArchiveIcon name="close" />停止反推</button>
+              <StudioTooltip anchor :content="panelText('uploadAnalysis')"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateUpload')"><ArchiveIcon name="upload" />{{ panelText('upload') }}</button></StudioTooltip>
+              <StudioTooltip anchor :content="panelText('clipboardHint')"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateClipboard')" @paste="readiness.available.value && $emit('interrogatePaste', $event)"><ArchiveIcon name="copy" />{{ panelText('paste') }}</button></StudioTooltip>
+              <StudioTooltip v-if="displayResultUrl" anchor :content="panelText('canvasAnalysis')"><button class="btn btn-ghost btn-sm" type="button" :disabled="interrogateBusy || !readiness.available.value" @click="$emit('interrogateCurrent')"><ArchiveIcon name="image" />{{ panelText('useCurrent') }}</button></StudioTooltip>
+              <button v-if="interrogateBusy" class="btn btn-ghost btn-sm" type="button" @click="$emit('interrogateCancel')"><ArchiveIcon name="close" />{{ panelText('stopAnalysis') }}</button>
             </div>
-            <p v-if="interrogateBusy || !readiness.available.value" class="image-tool-status" role="status">{{ interrogateBusy ? '正在反推…' : readiness.status.value.message }}</p>
+            <p v-if="interrogateBusy || !readiness.available.value" class="image-tool-status" role="status">{{ interrogateBusy ? panelText('analyzing') : readiness.status.value.message }}</p>
             <div v-if="interrogateReview" class="image-tool-assist">
-              <p class="image-tool-status" role="status">草稿有新修改，本次结果未套用。</p>
-              <textarea aria-label="未套用的反推结果" readonly rows="4" :value="interrogateReview" />
-              <StudioCopyButton class="btn btn-ghost btn-sm" label="复制反推结果" :content-key="interrogateReview" :action="() => copyText(interrogateReview)" />
+              <p class="image-tool-status" role="status">{{ panelText('changedDraft') }}</p>
+              <textarea :aria-label="panelText('unapplied')" readonly rows="4" :value="interrogateReview" />
+              <StudioCopyButton class="btn btn-ghost btn-sm" :label="panelText('copyAnalysis')" :content-key="interrogateReview" :action="() => copyText(interrogateReview)" />
             </div>
-            <button class="btn btn-quiet btn-sm" type="button" :disabled="interrogateBusy" :aria-disabled="readiness.checking.value || undefined" :aria-busy="readiness.checking.value" @click="!readiness.checking.value && readiness.refresh()">重新检查</button>
+            <button class="btn btn-quiet btn-sm" type="button" :disabled="interrogateBusy" :aria-disabled="readiness.checking.value || undefined" :aria-busy="readiness.checking.value" @click="!readiness.checking.value && readiness.refresh()">{{ panelText('recheck') }}</button>
           </div>
         </details>
         <div v-if="drawEngine === 'anima'" :ref="el => { compositionLauncher.host.value = el as HTMLElement | null }" class="deferred-tool-launcher image-tool-entry">
           <component :is="compositionLauncher.panel.value" v-if="compositionLauncher.panel.value" :bindings="composition" :open="compositionLauncher.open.value" @update:open="compositionLauncher.update" />
           <button v-else class="btn btn-quiet image-tool-action" type="button" data-control-motion
-            aria-label="构图控制" aria-haspopup="dialog" :aria-expanded="compositionLauncher.requested.value" :aria-busy="compositionLauncher.loading.value" :disabled="generationBusy" @click="compositionLauncher.toggle">
+            :aria-label="panelText('composition')" aria-haspopup="dialog" :aria-expanded="compositionLauncher.requested.value" :aria-busy="compositionLauncher.loading.value" :disabled="generationBusy" @click="compositionLauncher.toggle">
             <span v-if="compositionLauncher.loading.value && compositionLauncher.requested.value" class="tool-launcher-spinner"><StudioOrbitSpinner /></span><ArchiveIcon v-else name="rule3" />
-            <span class="studio-control-label">构图控制</span>
+            <span class="studio-control-label">{{ panelText('composition') }}</span>
             <ArchiveIcon name="chevron-down" class="image-tool-chevron" />
           </button>
-          <span v-if="compositionLauncher.loading.value && compositionLauncher.requested.value" class="sr-only" role="status">正在准备构图控制…</span>
+          <span v-if="compositionLauncher.loading.value && compositionLauncher.requested.value" class="sr-only" role="status">{{ panelText('loadingComposition') }}</span>
         </div>
       </div>
       <p v-if="interrogateError" class="image-tools-error" role="alert">{{ interrogateError }}</p>
     </section>
 
     <section class="image-tools-section" aria-labelledby="image-edit-heading">
-      <h4 id="image-edit-heading">编辑与处理</h4>
+      <h4 id="image-edit-heading">{{ panelText('editTools') }}</h4>
       <div class="image-tool-list">
-        <StudioTooltip anchor :content="displayResultUrl ? '在独立窗口中按指令编辑当前画布' : '导入图片，在独立窗口中按指令编辑'">
-          <button class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || drawing.importing.value || drawing.openingEditor.value" :aria-busy="drawing.importing.value || drawing.openingEditor.value" @click="drawing.editImage(displayResultUrl)"><ArchiveIcon name="inpaint" /><span>{{ drawing.openingEditor.value ? '打开中…' : drawing.importing.value ? '读取画布中…' : 'Qwen 编辑' }}</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <StudioTooltip anchor :content="displayResultUrl ? panelText('editCanvas') : panelText('editImport')">
+          <button class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || drawing.importing.value || drawing.openingEditor.value" :aria-busy="drawing.importing.value || drawing.openingEditor.value" @click="drawing.editImage(displayResultUrl)"><ArchiveIcon name="inpaint" /><span>{{ drawing.openingEditor.value ? panelText('opening') : drawing.importing.value ? panelText('readingCanvas') : panelText('qwen') }}</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
         </StudioTooltip>
-        <StudioTooltip v-if="drawEngine === 'anima'" anchor :content="generationBusy ? BUSY_HINT : displayResultUrl ? '锁定角色与背景，对当前画布局部换装' : '导入图片，进行智能局部换装'">
-          <button class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy" @click="$emit('openInpaint')"><ArchiveIcon name="wardrobe" /><span>局部换装</span><small v-if="!displayResultUrl">导入图片</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <StudioTooltip v-if="drawEngine === 'anima'" anchor :content="generationBusy ? panelText('busyHelp') : displayResultUrl ? panelText('changeOutfit') : panelText('importOutfit')">
+          <button class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy" @click="$emit('openInpaint')"><ArchiveIcon name="wardrobe" /><span>{{ panelText('outfitEdit') }}</span><small v-if="!displayResultUrl">{{ panelText('importImage') }}</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
         </StudioTooltip>
-        <StudioTooltip v-if="inpaintOriginalUrl && displayResultUrl" anchor content="左右滑动，对比换装前后的画面">
-          <button class="btn btn-quiet image-tool-action" type="button" :aria-pressed="inpaintCompareActive" @click="$emit('update:inpaintCompareActive', !inpaintCompareActive)"><ArchiveIcon name="compare" /><span>换装前后对比</span><small v-if="inpaintCompareActive">对比中</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <StudioTooltip v-if="inpaintOriginalUrl && displayResultUrl" anchor :content="panelText('sliderHint')">
+          <button class="btn btn-quiet image-tool-action" type="button" :aria-pressed="inpaintCompareActive" @click="$emit('update:inpaintCompareActive', !inpaintCompareActive)"><ArchiveIcon name="compare" /><span>{{ panelText('compareOutfits') }}</span><small v-if="inpaintCompareActive">{{ panelText('comparing') }}</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
         </StudioTooltip>
         <MangaScreenLauncher class="image-tool-entry" variant="row" :source-url="displayResultUrl" :disabled="generationBusy || drawing.importing.value" />
         <template v-if="resultUpscalers">
           <template v-for="(method, id) in ANIMA_PIXEL_UPSCALERS" :key="id">
             <StudioTooltip v-if="resultUpscalers.includes(id)" anchor
-              :content="nativeUltraSharp && id === '4x-UltraSharp' ? '支持 CUDA 加速时默认使用快速版。按住 Shift 点击可用原算法放大这张图。' : null">
+              :content="nativeUltraSharp && id === '4x-UltraSharp' ? panelText('cudaHint') : null">
               <button class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy"
                 @click="$emit('upscale', id, nativeUltraSharp && id === '4x-UltraSharp' && $event.shiftKey)">
                 <ArchiveIcon name="spark" /><span>{{ method.label }}</span><small>1.5×</small>
               </button>
             </StudioTooltip>
             <RouterLink v-else class="btn btn-quiet image-tool-action" :to="{ path: '/control', query: { resource: method.resource }, hash: '#control-image-resources' }">
-              <ArchiveIcon name="download" /><span>{{ method.label }}</span><small>准备权重</small>
+              <ArchiveIcon name="download" /><span>{{ method.label }}</span><small>{{ panelText('prepareWeights') }}</small>
             </RouterLink>
           </template>
         </template>
@@ -71,19 +71,20 @@
     </section>
 
     <section v-if="displayResultUrl || shotsPending > 0" class="image-tools-section" aria-labelledby="image-continuation-heading">
-      <h4 id="image-continuation-heading">延续创作</h4>
+      <h4 id="image-continuation-heading">{{ panelText('continueCreating') }}</h4>
       <div class="image-tool-list">
-        <button v-if="displayResultUrl && supportsContinuation" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" :aria-busy="transferBusy" @click="$emit('goVideo')"><ArchiveIcon name="play" /><span>生成短片</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
-        <button v-if="displayResultUrl && supportsContinuation" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" :aria-busy="transferBusy" @click="$emit('addToShots')"><ArchiveIcon name="gallery" /><span>加入分镜</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
-        <button v-if="shotsPending > 0" class="btn btn-quiet image-tool-action" type="button" :disabled="transferBusy" @click="$emit('goShots')"><ArchiveIcon name="play" /><span>查看分镜短片</span><small>{{ shotsPending }} 个分镜</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
-        <button v-if="displayResultUrl && canSetRoomBackground" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" @click="$emit('setRoomBackground')"><ArchiveIcon name="image" /><span>设为房间背景</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
-        <button v-if="displayResultUrl" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" @click="$emit('goChatWithResult')"><ArchiveIcon name="chat" /><span>带图去角色房间</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <button v-if="displayResultUrl && supportsContinuation" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" :aria-busy="transferBusy" @click="$emit('goVideo')"><ArchiveIcon name="play" /><span>{{ panelText('generateFilm') }}</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <button v-if="displayResultUrl && supportsContinuation" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" :aria-busy="transferBusy" @click="$emit('addToShots')"><ArchiveIcon name="gallery" /><span>{{ panelText('addStoryboard') }}</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <button v-if="shotsPending > 0" class="btn btn-quiet image-tool-action" type="button" :disabled="transferBusy" @click="$emit('goShots')"><ArchiveIcon name="play" /><span>{{ panelText('viewFilm') }}</span><small>{{ panelText('shots', { shotsPending }) }}</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <button v-if="displayResultUrl && canSetRoomBackground" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" @click="$emit('setRoomBackground')"><ArchiveIcon name="image" /><span>{{ panelText('roomBackground') }}</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+        <button v-if="displayResultUrl" class="btn btn-quiet image-tool-action" type="button" :disabled="generationBusy || transferBusy" @click="$emit('goChatWithResult')"><ArchiveIcon name="chat" /><span>{{ panelText('sendToRoom') }}</span><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
       </div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { drawingImageToolsText as panelText } from '@/i18n/drawingImageTools'
 import { computed, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useInterrogateReadiness } from '@/composables/useInterrogateReadiness'
@@ -125,7 +126,7 @@ const loadComposition = () => import('@/components/AnimaCompositionLauncher.vue'
 const compositionLauncher = useDeferredToolLauncher(
   loadComposition,
   () => props.generationBusy || props.drawEngine !== 'anima',
-  () => props.composition.flash('构图控制暂未加载，请刷新页面后重试。'),
+  () => props.composition.flash(panelText('compositionFailed')),
 )
 watch(() => props.drawEngine, engine => {
   if (engine !== 'anima') compositionLauncher.update(false)
@@ -138,7 +139,6 @@ function onReferenceToggle(event: Event) {
     }
   }
 }
-const BUSY_HINT = '生成中，等这一张出完就能用'
 defineEmits<{
   interrogateCurrent: []
   interrogateUpload: []

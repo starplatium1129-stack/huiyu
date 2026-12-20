@@ -73,4 +73,7 @@ export default {
   polaroidList: "ちびキャラ写真手帖",
   openPolaroid: "{name}の写真手帖を見る：{caption}",
   campNote: "{name}のキャンプでのセリフを聞く",
+  recentSourceChanged: "作品の取得元が変わりました。最近の作品を読み込み直してください。",
+  libraryReadFailed: "作品庫を読み込めません。もう一度お試しください。",
+  pageUpdateFailed: "作品ページを更新できませんでした。もう一度お試しください。",
 } satisfies Readonly<Record<HomeMessageKey, string>>

@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import { loadRoom, type RoomPage } from '@/router/roomResources'
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { companionWindow, getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { provideCompanionInput } from '@/composables/chat/useCompanionInput'
 import { useRoute } from 'vue-router'
+import { shellText } from '@/i18n/shell'
+import { roomStartupText as t } from '@/i18n/roomStartup'
 
 const props = defineProps<{ page: RoomPage; label: string }>()
 const route = useRoute()
+const loadingLabel = computed(() => shellText(props.page === 'chat' ? 'room' : props.page === 'companion' ? 'companion' : 'companionChat'))
 const load = () => loadRoom(props.page, typeof route.query.character === 'string' ? route.query.character : '')
 const input = props.page === 'companion' ? provideCompanionInput() : undefined
 const desktopPet = Boolean(input)
@@ -34,17 +37,17 @@ onUnmounted(() => { startupRevision++; stop.forEach(remove => remove()) })
 
 <template>
   <div v-if="desktopPet" class="companion-route-panel">
-    <AsyncPanel :loader="loadDesktopPet" :label="label">
+    <AsyncPanel :loader="loadDesktopPet" :label="loadingLabel">
       <template #default="{ component }"><component :is="component" /></template>
       <template #feedback="{ failed, retried, retry, reload }">
         <button v-if="failed" class="btn companion-startup-retry" data-companion-interactive type="button" @click="retried ? reload() : retry()">
-          {{ retried ? '重新打开桌宠' : '桌宠暂未加载，重试' }}
+          {{ t(retried ? 'reopen' : 'retry') }}
         </button>
       </template>
     </AsyncPanel>
-    <button v-if="timedOut && !panelFailed" class="btn companion-startup-retry" data-companion-interactive type="button" @click="retryDocument">桌宠未就绪，重新打开</button>
+    <button v-if="timedOut && !panelFailed" class="btn companion-startup-retry" data-companion-interactive type="button" @click="retryDocument">{{ t('timeout') }}</button>
   </div>
-  <AsyncPanel v-else :key="page" :loader="load" :label="label">
+  <AsyncPanel v-else :key="page" :loader="load" :label="loadingLabel">
     <template #default="{ component }"><component :is="component" /></template>
   </AsyncPanel>
 </template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { chatRoomStoryPickerText } from '@/i18n/chatRoomStoryPicker'
+
 import { computed } from 'vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -17,10 +19,10 @@ const parent = computed(() => props.branches.find(branch => branch.id === props.
 
 <template>
   <div class="chat-story-picker">
-    <span class="chat-story-label"><ArchiveIcon name="chat" />{{ label ?? '当前剧情' }}</span>
-    <StudioSelect class="chat-story-select" size="sm" :label="label ?? '当前剧情'" :model-value="branchId" :options="options" :disabled="disabled"
+    <span class="chat-story-label"><ArchiveIcon name="chat" />{{ label ?? chatRoomStoryPickerText('current') }}</span>
+    <StudioSelect class="chat-story-select" size="sm" :label="label ?? chatRoomStoryPickerText('current')" :model-value="branchId" :options="options" :disabled="disabled"
       @update:model-value="emit('select', String($event))" />
-    <button v-if="parent" class="btn btn-ghost btn-sm" type="button" :disabled="disabled" @click="emit('select', parent!)">{{ backLabel ?? '返回原剧情' }}</button>
+    <button v-if="parent" class="btn btn-ghost btn-sm" type="button" :disabled="disabled" @click="emit('select', parent!)">{{ backLabel ?? chatRoomStoryPickerText('back') }}</button>
   </div>
 </template>
 

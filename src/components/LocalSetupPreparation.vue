@@ -1,70 +1,70 @@
 <template>
   <details class="preparation">
-    <StudioDisclosureSummary>手动管理已有环境与逐项下载<span>{{ models.length - matched }} 项待核对</span></StudioDisclosureSummary>
+    <StudioDisclosureSummary>{{ t('manualManagement') }}<span>{{ t('toCheck', { value: models.length - matched }) }}</span></StudioDisclosureSummary>
     <div data-disclosure-content class="preparation-body">
-      <label class="route-label" for="setup-comfy-route">ComfyUI 运行方式</label>
-      <StudioSelect id="setup-comfy-route" v-model="route" class="route-select" label="ComfyUI 运行方式" :options="[
-        { value: 'desktop', label: '官方 Desktop' },
-        { value: 'portable', label: 'Windows Portable 便携包' },
-        { value: 'manual', label: '已有 Python / Conda 环境' },
+      <label class="route-label" for="setup-comfy-route">{{ t('route') }}</label>
+      <StudioSelect id="setup-comfy-route" v-model="route" class="route-select" :label="t('route')" :options="[
+        { value: 'desktop', label: t('desktop') },
+        { value: 'portable', label: t('portable') },
+        { value: 'manual', label: t('manual') },
       ]" />
       <ol v-content-motion:fade="route" class="preparation-steps">
         <li>
-          <h3>准备运行环境</h3>
+          <h3>{{ t('prepare') }}</h3>
           <template v-if="route === 'desktop'">
-            <p>确认 Desktop 实际模型目录（Python 由 Desktop 维护）。</p>
-            <a href="https://docs.comfy.org/installation/desktop/windows" target="_blank" rel="noopener noreferrer">Desktop 文档</a>
+            <p>{{ t('desktopHint') }}</p>
+            <a href="https://docs.comfy.org/installation/desktop/windows" target="_blank" rel="noopener noreferrer">{{ t('desktopDocs') }}</a>
           </template>
           <template v-else-if="route === 'portable'">
-            <p>解压便携包并保留 <code>python_embeded</code> 原名。</p>
-            <a href="https://docs.comfy.org/installation/comfyui_portable_windows" target="_blank" rel="noopener noreferrer">Portable 文档</a>
+            <p>{{ t('portablePrefix') }}<code>python_embeded</code>{{ t('portableSuffix') }}</p>
+            <a href="https://docs.comfy.org/installation/comfyui_portable_windows" target="_blank" rel="noopener noreferrer">{{ t('portableDocs') }}</a>
           </template>
           <template v-else>
-            <p>受管启动识别 <code>ComfyUI/main.py</code> 与 <code>venv</code>。</p>
-            <a href="https://docs.comfy.org/installation/manual_install" target="_blank" rel="noopener noreferrer">手动安装说明</a>
+            <p>{{ t('manualPrefix') }}<code>ComfyUI/main.py</code>{{ t('manualBetween') }}<code>venv</code>{{ t('manualSuffix') }}</p>
+            <a href="https://docs.comfy.org/installation/manual_install" target="_blank" rel="noopener noreferrer">{{ t('manualDocs') }}</a>
           </template>
-          <div class="preparation-links"><a href="https://docs.comfy.org/installation/system_requirements" target="_blank" rel="noopener noreferrer">系统与硬件要求</a></div>
+          <div class="preparation-links"><a href="https://docs.comfy.org/installation/system_requirements" target="_blank" rel="noopener noreferrer">{{ t('requirements') }}</a></div>
         </li>
         <li>
-          <h3>工作区目录</h3>
+          <h3>{{ t('workspaceDirectory') }}</h3>
           <code>{{ snapshot.comfy.path }}</code>
-          <p>服务地址 {{ snapshot.comfy.host }} · 更改目录需重启生效</p>
-          <button v-if="desktop" class="btn btn-ghost btn-sm" type="button" :disabled="blocked || !!activeId || !!downloadId" @click="$emit('workspace')">选择 AI 工作区</button>
+          <p>{{ t('hostRestart', { host: snapshot.comfy.host }) }}</p>
+          <button v-if="desktop" class="btn btn-ghost btn-sm" type="button" :disabled="blocked || !!activeId || !!downloadId" @click="$emit('workspace')">{{ t('chooseWorkspace') }}</button>
         </li>
         <li>
-          <h3>依赖节点 · KJNodes</h3>
+          <h3>{{ t('kjDependency') }}</h3>
           <div class="preparation-links">
-            <a href="https://github.com/kijai/ComfyUI-KJNodes" target="_blank" rel="noopener noreferrer">KJNodes 仓库</a>
-            <span>{{ snapshot.nodes.state === 'checked' ? (snapshot.nodes.missing.length ? '缺少：' + snapshot.nodes.missing.join(' · ') : '已就绪') : '启动 ComfyUI 后检查' }}</span>
+            <a href="https://github.com/kijai/ComfyUI-KJNodes" target="_blank" rel="noopener noreferrer">{{ t('kjRepo') }}</a>
+            <span>{{ snapshot.nodes.state === 'checked' ? (snapshot.nodes.missing.length ? t('missingNodes', { value: snapshot.nodes.missing.join(' · ') }) : t('ready')) : t('checkComfy') }}</span>
           </div>
         </li>
         <li>
-          <h3>模型文件</h3>
-          <p>基础模型共 {{ formatBytes(totalBytes) }}；待下载/校验 {{ formatBytes(pendingBytes) }}。</p>
+          <h3>{{ t('file') }}</h3>
+          <p>{{ t('modelTotals', { value: formatBytes(totalBytes), value2: formatBytes(pendingBytes) }) }}</p>
           <div v-if="models[0]?.preparation" class="preparation-links">
-            <a :href="models[0].preparation.modelCardUrl" target="_blank" rel="noopener noreferrer">模型说明</a>
-            <a :href="models[0].preparation.licenseUrl" target="_blank" rel="noopener noreferrer">许可协议</a>
+            <a :href="models[0].preparation.modelCardUrl" target="_blank" rel="noopener noreferrer">{{ t('modelInfo') }}</a>
+            <a :href="models[0].preparation.licenseUrl" target="_blank" rel="noopener noreferrer">{{ t('license') }}</a>
           </div>
           <ul class="preparation-models">
             <li v-for="model in models" :key="model.id">
               <div class="model-heading"><strong>{{ model.label }}</strong><span :data-state="state(model)">{{ stateLabel(model) }}</span></div>
               <code>{{ model.path }}</code>
-              <a v-if="model.preparation?.upstreamLicenseUrl" :href="model.preparation.upstreamLicenseUrl" target="_blank" rel="noopener noreferrer">组件上游许可</a>
-              <p v-if="model.preparation">应为 {{ formatBytes(model.preparation.expectedBytes) }}<span v-if="model.bytes !== null">；发现 {{ formatBytes(model.bytes) }}</span></p>
+              <a v-if="model.preparation?.upstreamLicenseUrl" :href="model.preparation.upstreamLicenseUrl" target="_blank" rel="noopener noreferrer">{{ t('upstreamLicense') }}</a>
+              <p v-if="model.preparation">{{ t('expectedSize', { value: formatBytes(model.preparation.expectedBytes) }) }}<span v-if="model.bytes !== null">{{ t('actualSize', { value: formatBytes(model.bytes) }) }}</span></p>
               <div class="verification-actions">
-                <button class="btn btn-ghost btn-sm" type="button" :disabled="blocked || !!activeId || !!downloadId || state(model) !== 'bytes-match'" @click="verify(model)">校验 SHA-256</button>
-                <button v-if="activeId === model.id" class="btn btn-ghost btn-sm" type="button" @click="cancel">取消校验</button>
+                <button class="btn btn-ghost btn-sm" type="button" :disabled="blocked || !!activeId || !!downloadId || state(model) !== 'bytes-match'" @click="verify(model)">{{ t('verifyHash') }}</button>
+                <button v-if="activeId === model.id" class="btn btn-ghost btn-sm" type="button" @click="cancel">{{ t('cancelVerification') }}</button>
               </div>
-              <p v-if="activeId === model.id" role="status">正在校验 {{ formatBytes(bytesRead) }} / {{ formatBytes(expectedBytes) }}（{{ Math.floor(bytesRead / expectedBytes * 100) }}%）</p>
+              <p v-if="activeId === model.id" role="status">{{ t('verificationProgress', { value: formatBytes(bytesRead), value2: formatBytes(expectedBytes), value3: Math.floor(bytesRead / expectedBytes * 100) }) }}</p>
               <p v-if="results[model.id]" :data-verification="results[model.id].state" role="status">{{ results[model.id].message }}</p>
               <p v-if="notices[model.id]" role="status">{{ notices[model.id] }}</p>
             </li>
           </ul>
-          <label class="preparation-ack"><input v-model="reviewed" type="checkbox">已核对运行方式、目录与来源许可</label>
-          <p v-if="workspacePending" role="status">工作区修改尚未生效，重启绘遇后继续。</p>
-          <p v-else-if="workspaceUnconfirmed" role="status">桌面工作区未确认，请先选择工作区。</p>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="!reviewed || workspaceBlocked" @click="confirmed = true">查看准备清单</button>
-          <div v-if="confirmed && reviewed && !workspaceBlocked" class="download-checklist" role="region" aria-label="模型下载与校验清单">
+          <label class="preparation-ack"><input v-model="reviewed" type="checkbox">{{ t('reviewed') }}</label>
+          <p v-if="workspacePending" role="status">{{ t('restartWorkspace') }}</p>
+          <p v-else-if="workspaceUnconfirmed" role="status">{{ t('workspaceUnconfirmed') }}</p>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="!reviewed || workspaceBlocked" @click="confirmed = true">{{ t('showChecklist') }}</button>
+          <div v-if="confirmed && reviewed && !workspaceBlocked" class="download-checklist" role="region" :aria-label="t('modelChecklist')">
             <ol>
               <li v-for="model in models" :key="model.id">
                 <template v-if="model.preparation">
@@ -85,16 +85,16 @@
                   </div>
                   <p v-if="downloadId === model.id" role="status">{{ downloadPhaseLabel }} {{ formatBytes(downloadBytes) }} / {{ formatBytes(downloadExpected) }}（{{ Math.floor(downloadBytes / downloadExpected * 100) }}%）</p>
                   <p v-if="downloadNotices[model.id]" role="status">{{ downloadNotices[model.id] }}</p>
-                  <a :href="model.preparation.url" target="_blank" rel="noopener noreferrer">手动下载（{{ formatBytes(model.preparation.expectedBytes) }}）</a>
+                  <a :href="model.preparation.url" target="_blank" rel="noopener noreferrer">{{ t('manualDownload', { value: formatBytes(model.preparation.expectedBytes) }) }}</a>
                   <code>{{ model.path }}</code>
                   <code>SHA-256: {{ model.preparation.sha256 }}</code>
-                  <details><StudioDisclosureSummary>PowerShell 校验命令</StudioDisclosureSummary><code>{{ hashCommand(model.path) }}</code></details>
+                  <details><StudioDisclosureSummary>{{ t('powershell') }}</StudioDisclosureSummary><code>{{ hashCommand(model.path) }}</code></details>
                 </template>
               </li>
             </ol>
             <div class="verification-actions">
-              <button class="btn btn-ghost btn-sm" type="button" @click="copyPlan">复制清单</button>
-              <button class="btn btn-ghost btn-sm" type="button" @click="$emit('refresh')">重新检查</button>
+              <button class="btn btn-ghost btn-sm" type="button" @click="copyPlan">{{ t('copyChecklist') }}</button>
+              <button class="btn btn-ghost btn-sm" type="button" @click="$emit('refresh')">{{ t('recheck') }}</button>
               <span v-if="copyNotice" role="status">{{ copyNotice }}</span>
             </div>
           </div>
@@ -105,6 +105,7 @@
 </template>
 
 <script setup lang="ts">
+import { localSetupPreparationText as t } from '@/i18n/localSetupPreparation'
 import { localSetupApi } from '../api/localSetupApi.ts'
 import { computed, ref, watch, onUnmounted, type Ref } from 'vue'
 import StudioSelect from './ui/StudioSelect.vue'
@@ -125,7 +126,7 @@ function useLocalSetupVerification(models: Ref<LocalSetupModel[]>) {
   function cancel() {
     const id = activeId.value
     controller?.abort(); controller = null; activeId.value = ''
-    if (id) notices.value = { ...notices.value, [id]: '已取消校验，结果仍待确认' }
+    if (id) notices.value = { ...notices.value, [id]: t('verificationCancelled') }
   }
   function reset() { cancel(); results.value = {}; notices.value = {}; bytesRead.value = 0; expectedBytes.value = 0 }
   async function verify(model: LocalSetupModel) {
@@ -142,11 +143,11 @@ function useLocalSetupVerification(models: Ref<LocalSetupModel[]>) {
         if (!disposed && controller === request && !request.signal.aborted) { bytesRead.value = event.bytesRead; expectedBytes.value = event.expectedBytes }
       } })
       if (!disposed && controller === request && !request.signal.aborted) {
-        if (result.path !== model.path || (result.state === 'sha256-match' && (result.bytes !== model.preparation.expectedBytes || result.sha256 !== model.preparation.sha256))) throw new Error('校验结果与当前文件清单不一致，请重新检查')
+        if (result.path !== model.path || (result.state === 'sha256-match' && (result.bytes !== model.preparation.expectedBytes || result.sha256 !== model.preparation.sha256))) throw new Error(t('verificationMismatch'))
         results.value = { ...results.value, [model.id]: result }
       }
     } catch (cause) {
-      if (!disposed && controller === request && !request.signal.aborted) notices.value = { ...notices.value, [model.id]: cause instanceof Error ? cause.message : '校验未完成，请重试' }
+      if (!disposed && controller === request && !request.signal.aborted) notices.value = { ...notices.value, [model.id]: cause instanceof Error ? cause.message : t('verificationFailed') }
     } finally { if (controller === request) { controller = null; activeId.value = '' } }
   }
   watch(models, reset)
@@ -162,7 +163,7 @@ function useLocalSetupDownload(workspace: Ref<string>, ready: Ref<boolean>, onRe
   function cancel() {
     const id = activeId.value
     controller?.abort(); controller = null; activeId.value = ''; progressMessage.value = ''
-    if (id) { notices.value = { ...notices.value, [id]: '已取消下载，已有模型保留；已接收的部分可在重试时续传' }; failed.value = { ...failed.value, [id]: true } }
+    if (id) { notices.value = { ...notices.value, [id]: t('downloadCancelled') }; failed.value = { ...failed.value, [id]: true } }
   }
   async function download(model: LocalSetupModel) {
     if (disposed || activeId.value || !ready.value || !model.preparation) return
@@ -174,15 +175,15 @@ function useLocalSetupDownload(workspace: Ref<string>, ready: Ref<boolean>, onRe
         if (!disposed && controller === request && !request.signal.aborted) { bytesRead.value = event.bytesRead; expectedBytes.value = event.expectedBytes; phase.value = event.phase; progressMessage.value = event.message ?? '' }
       } })
       if (disposed || controller !== request || request.signal.aborted) return
-      if (result.path !== model.path || workspace.value !== confirmedWorkspace) throw new Error('下载结果与当前工作区清单不一致，请重新检查')
+      if (result.path !== model.path || workspace.value !== confirmedWorkspace) throw new Error(t('workspaceMismatch'))
       if (result.state === 'failed') { onResult(result); throw new Error(result.message) }
-      if (result.bytes !== model.preparation.expectedBytes || result.sha256 !== model.preparation.sha256) throw new Error('下载完整性结果与固定清单不一致，请重新检查')
+      if (result.bytes !== model.preparation.expectedBytes || result.sha256 !== model.preparation.sha256) throw new Error(t('integrityMismatch'))
       notices.value = { ...notices.value, [model.id]: result.message }; failed.value = { ...failed.value, [model.id]: false }
       controller = null; activeId.value = ''
       onResult(result)
     } catch (cause) {
       if (!disposed && controller === request && !request.signal.aborted) {
-        notices.value = { ...notices.value, [model.id]: cause instanceof Error ? cause.message : '下载未完成，请重试' }
+        notices.value = { ...notices.value, [model.id]: cause instanceof Error ? cause.message : t('downloadFailed') }
         failed.value = { ...failed.value, [model.id]: true }
       }
     } finally { if (controller === request) { controller = null; activeId.value = '' } }
@@ -205,9 +206,9 @@ const { activeId: downloadId, bytesRead: downloadBytes, expectedBytes: downloadE
   notices: downloadNotices, failed: downloadFailed, download, cancel: cancelDownload } = useLocalSetupDownload(
   computed(() => props.snapshot.workspace.path), downloadReady, result => emit('download-result', result))
 const downloadPhaseLabel = computed(() => ({
-  checking: '正在核对已有文件', connecting: '正在连接下载源', downloading: '正在下载',
-  retrying: '正在重试下载', verifying: '正在验证并发布',
-})[downloadPhase.value] ?? '正在处理')
+  checking: t('checkingFiles'), connecting: t('connecting'), downloading: t('download'),
+  retrying: t('retrying'), verifying: t('verifying'),
+})[downloadPhase.value] ?? t('processing'))
 watch([activeId, downloadId], values => emit('busy', values.some(Boolean)), { immediate: true })
 const downloadPercent = computed(() => Math.max(0, Math.min(100, Math.floor(downloadBytes.value / (downloadExpected.value || 1) * 100))))
 watch(results, values => { for (const result of Object.values(values)) emit('verification-result', result) })
@@ -215,9 +216,9 @@ const matched = computed(() => models.value.filter(model => state(model) === 'by
 const totalBytes = computed(() => models.value.reduce((sum, model) => sum + (model.preparation?.expectedBytes ?? 0), 0))
 const pendingBytes = computed(() => models.value.filter(model => state(model) !== 'bytes-match').reduce((sum, model) => sum + (model.preparation?.expectedBytes ?? 0), 0))
 function stateLabel(model: LocalSetupModel): string {
-  if (results.value[model.id]?.state === 'sha256-match') return 'SHA-256 相符（本次读取）'
-  if (results.value[model.id]) return '完整性未通过，请核对'
-  return ({ missing: '未发现', unknown: '状态未知', 'size-mismatch': '大小不符，待核对', 'bytes-match': '大小相符，未校验 SHA-256' })[state(model)]
+  if (results.value[model.id]?.state === 'sha256-match') return t('hashMatched')
+  if (results.value[model.id]) return t('integrityFailed')
+  return ({ missing: t('missing'), unknown: t('unknown'), 'size-mismatch': t('sizeMismatch'), 'bytes-match': t('sizeMatched') })[state(model)]
 }
 function hashCommand(path: string): string { return `Get-FileHash -LiteralPath '${path.replaceAll("'", "''")}' -Algorithm SHA256` }
 const planIdentity = computed(() => JSON.stringify([route.value, props.snapshot.workspace.path,
@@ -232,8 +233,8 @@ watch(planIdentity, () => {
 watch(reviewed, () => { confirmed.value = false; copyNotice.value = '' })
 watch(workspaceBlocked, () => { reviewed.value = false; confirmed.value = false })
 async function copyPlan() {
-  const plan = ['绘遇手动准备清单（不自动安装或接受许可）', `运行方式：${route.value}`, `工作区：${props.snapshot.workspace.path}`, `ComfyUI：${props.snapshot.comfy.path}`, `服务地址：${props.snapshot.comfy.host}`, '确认此实例实际读取同一 models 目录；需要当前 ComfyUI 环境与 KJNodes。', ...models.value.map(model => `${model.label}\n保存到：${model.path}\n字节：${model.preparation?.expectedBytes}\n来源：${model.preparation?.url}\n许可与上游说明：${model.preparation?.licenseUrl}\n${model.preparation?.modelCardUrl}\n组件上游许可：${model.preparation?.upstreamLicenseUrl ?? '见作者许可'}\nSHA-256：${model.preparation?.sha256}\n只读校验：${hashCommand(model.path)}`), '放置并核对 SHA-256 后重启 ComfyUI、重新检查，再真实出图；文件或节点检查不等于出图通过。'].join('\n\n')
-  copyNotice.value = await copyText(plan) ? '清单已复制' : '复制失败，请手动选中清单文字'
+  const plan = [t('planTitle'), t('planRoute', { route: route.value }), t('planWorkspace', { path: props.snapshot.workspace.path }), t('planComfy', { path: props.snapshot.comfy.path }), t('planHost', { host: props.snapshot.comfy.host }), t('planInstance'), ...models.value.map(model => t('planModel', { label: model.label, path: model.path, expectedBytes: model.preparation?.expectedBytes ?? 0, url: model.preparation?.url ?? '', licenseUrl: model.preparation?.licenseUrl ?? '', modelCardUrl: model.preparation?.modelCardUrl ?? '', value: model.preparation?.upstreamLicenseUrl ?? t('authorLicense'), sha256: model.preparation?.sha256 ?? '', value2: hashCommand(model.path) })), t('planTest')].join('\n\n')
+  copyNotice.value = await copyText(plan) ? t('copiedPlan') : t('copyFailed')
 }
 </script>
 

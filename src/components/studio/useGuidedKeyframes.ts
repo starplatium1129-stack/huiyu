@@ -1,3 +1,4 @@
+import { guideFeedbackText } from '@/i18n/guideFeedback'
 import { computed, ref, watch, type Ref } from 'vue'
 import type { KeyframeModel } from '@/api/directModelApi'
 import { useSceneStore } from '@/stores/sceneStore'
@@ -61,9 +62,9 @@ export function useGuidedKeyframes(
     try {
       await sceneStore.loadCharacterShell()
       if (sceneStore.metaFailedFiles.has('characters.json') || sceneStore.metaFailedFiles.has('popular-characters.json'))
-        wardrobeError.value = '角色衣柜暂时没有读到。'
+        wardrobeError.value = guideFeedbackText('wardrobeFailed')
     } catch {
-      wardrobeError.value = '角色衣柜暂时没有读到。'
+      wardrobeError.value = guideFeedbackText('wardrobeFailed')
     } finally {
       wardrobeLoading.value = false
     }
@@ -86,14 +87,14 @@ export function useGuidedKeyframes(
     return lookKinds.has(kindOf(version) ?? '') && (!origin || origin.characterVersionId === character.value?.id)
   }))
   const look = computed(() => lookVersions.value.find(version => version.id === guide.value.lookVersionId))
-  const looks = computed(() => [{ value: '', label: '角色原造型' }, ...lookVersions.value.map(optionFor)])
+  const looks = computed(() => [{ value: '', label: guideFeedbackText('originalLook') }, ...lookVersions.value.map(optionFor)])
   const sceneGroups = computed(() => {
     const images = imageVersions.value.filter(version => kindOf(version) === 'scene').map(version => ({
       ...optionFor(version), value: scenePrefix + version.id,
     }))
     return [
-      ...(images.length ? [{ label: '项目空镜', options: images }] : []),
-      { label: '场景预设', options: settingTags.map(tag => ({ value: presetPrefix + tag.id, label: tag.label })) },
+      ...(images.length ? [{ label: guideFeedbackText('background'), options: images }] : []),
+      { label: guideFeedbackText('scenePresets'), options: settingTags.map(tag => ({ value: presetPrefix + tag.id, label: tag.displayLabel ?? tag.label })) },
     ]
   })
   const scene = computed(() => {
@@ -104,8 +105,8 @@ export function useGuidedKeyframes(
   })
   const setting = computed(() => settingTags.find(tag => presetPrefix + tag.id === guide.value.scene))
   const faceOptions = computed(() => [
-    { value: '', label: '自动找同角色特写' },
-    { value: 'none', label: '不附带特写' },
+    { value: '', label: guideFeedbackText('autoFace') },
+    { value: 'none', label: guideFeedbackText('noFace') },
     ...imageVersions.value.filter(version =>
       (kindOf(version) === 'character' || kindOf(version) === 'expression') &&
       version.id !== character.value?.id && version.id !== anchor.value?.id &&
@@ -115,7 +116,7 @@ export function useGuidedKeyframes(
     ).map(optionFor),
   ])
   const garmentOptions = computed(() => [
-    { value: '', label: '只用点选标签' },
+    { value: '', label: guideFeedbackText('tagsOnly') },
     ...imageVersions.value.filter(version => version.sha256 !== character.value?.sha256 &&
       version.sha256 !== anchor.value?.sha256 && (kindOf(version) === 'outfit' || kindOf(version) === 'keyframe')).map(optionFor),
   ])
@@ -187,15 +188,15 @@ export function useGuidedKeyframes(
     return { form, prepare }
   })
   const issue = computed(() => {
-    if (!plan.value) return '请先选一张角色立绘。'
+    if (!plan.value) return guideFeedbackText('needPortrait')
     const { form } = plan.value
-    if (form.kind === 'outfit' && !form.variations && form.references.length < 2) return '选一至四套衣装，或搭配服装部件。'
-    if ((form.kind === 'expression' || form.kind === 'pose') && !form.variations) return '选一至四个变化。'
-    if (form.kind === 'keyframe' && !scene.value && !setting.value) return '请选择一个场景。'
-    if (form.kind === 'keyframe' && !form.variations) return '请至少选一种构图。'
-    if (form.kind === 'character' && anchor.value) return '这张角色立绘已经整理好了。'
+    if (form.kind === 'outfit' && !form.variations && form.references.length < 2) return guideFeedbackText('needOutfit')
+    if ((form.kind === 'expression' || form.kind === 'pose') && !form.variations) return guideFeedbackText('needVariation')
+    if (form.kind === 'keyframe' && !scene.value && !setting.value) return guideFeedbackText('needScene')
+    if (form.kind === 'keyframe' && !form.variations) return guideFeedbackText('needComposition')
+    if (form.kind === 'character' && anchor.value) return guideFeedbackText('alreadyClean')
     if (model.value && (!canvasSupported(model.value, form.canvas) || form.references.length > model.value.maxReferences))
-      return '本地模型暂不支持这组参考图或画幅。'
+      return guideFeedbackText('unsupported')
     return ''
   })
   function update(patch: Partial<KeyframeGuideDraft>) {

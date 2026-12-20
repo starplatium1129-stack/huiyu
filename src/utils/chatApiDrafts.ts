@@ -2,7 +2,7 @@ import { getDesktopCapabilities } from '../platform/desktop/capabilities.ts'
 import { registerMaintenanceParticipant } from '../platform/maintenanceParticipants'
 import { profileLocalStorage as localStorage, flushProfileWrites } from '../platform/web/profileStorage.ts'
 import { ref } from 'vue'
-import { CHAT_API_PRESETS } from '../config/chatApi.ts'
+import { CHAT_API_VENDOR_IDS } from '../config/chatProviderIdentity.ts'
 
 const session = new Map<string, string>()
 const writes = new Map<string, Promise<void>>()
@@ -65,7 +65,7 @@ export function createChatCredentials() {
 
 const CHAT_API_DRAFTS_KEY = 'aics_chat_api_drafts'
 interface ChatApiDraft { baseUrl: string; model: string; apiKey: string; keyCleared?: true }
-const vendors = new Set<string>(CHAT_API_PRESETS.map(preset => preset.value))
+const vendors = new Set<string>(CHAT_API_VENDOR_IDS)
 const sessionDrafts: Record<string, ChatApiDraft> = {}
 const deferredDrafts = new Map<string, ChatApiDraft>()
 

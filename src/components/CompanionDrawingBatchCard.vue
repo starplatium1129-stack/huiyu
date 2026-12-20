@@ -1,45 +1,45 @@
 <template>
-  <section ref="root" class="chat-drawing-batch" aria-label="出图卡">
+  <section ref="root" class="chat-drawing-batch" :aria-label="companionDrawingText('batchCard')">
     <header class="drawing-heading">
-      <strong><ArchiveIcon name="palette" />{{ batch?.state === 'draft' ? '出图方案' : '对话出图' }}</strong>
+      <strong><ArchiveIcon name="palette" />{{ batch?.state === 'draft' ? companionDrawingText('batchPlan') : companionDrawingText('chatGeneration') }}</strong>
       <span class="drawing-status" role="status">{{ status }}</span>
     </header>
     <div v-if="error" class="drawing-error" role="alert">
       <span>{{ error }}</span>
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="reload">刷新出图卡</button>
+      <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="reload">{{ companionDrawingText('refreshBatch') }}</button>
     </div>
     <template v-if="batch">
-      <progress v-if="active && batch.jobs.length" :value="processed" :max="batch.jobs.length" aria-label="批次处理进度" />
+      <progress v-if="active && batch.jobs.length" :value="processed" :max="batch.jobs.length" :aria-label="companionDrawingText('batchProgress')" />
       <ul v-if="batch.jobs.length" class="drawing-items">
         <li v-for="(job, index) in batch.jobs" :key="job.id" class="drawing-item">
           <div class="drawing-item-summary">
             <div class="drawing-item-copy">
               <span>{{ index + 1 }}. {{ job.sceneTitle }}</span>
               <small v-if="job.modelId || (job.width && job.height) || job.seed !== undefined" class="drawing-meta">
-                {{ [job.modelId, job.width && job.height ? `${job.width} × ${job.height}` : null, job.seed !== undefined ? `种子 ${job.seed}` : null].filter(Boolean).join(' · ') }}
+                {{ [job.modelId, job.width && job.height ? `${job.width} × ${job.height}` : null, job.seed !== undefined ? companionDrawingText('seed', { seed: job.seed }) : null].filter(Boolean).join(' · ') }}
               </small>
             </div>
             <small class="drawing-item-status" :class="{ 'is-failed': job.status === 'failed' }">
-              {{ batch.state === 'draft' ? '待开始' : jobStatus[job.status] }}
+              {{ batch.state === 'draft' ? companionDrawingText('notStarted') : jobStatus[job.status] }}
             </small>
           </div>
           <div v-if="job.error" class="drawing-error">{{ job.error }}</div>
           <div v-if="canEdit(job)" class="drawing-actions">
             <button v-if="editor?.index !== index" class="btn btn-ghost btn-sm" type="button" :disabled="busy"
-              :aria-label="`调整第 ${index + 1} 张的提示词`" @click="openEditor(index)">调整提示词</button>
+              :aria-label="companionDrawingText('editPromptNumber', { value: index + 1 })" @click="openEditor(index)">{{ companionDrawingText('editPrompt') }}</button>
             <button v-if="canRerun(job) && editor?.index !== index" class="btn btn-secondary btn-sm" type="button" :disabled="busy"
-              :aria-label="`${job.status === 'succeeded' ? '重绘' : '重试'}第 ${index + 1} 张`" @click="update(index, 'rerun')">
-              {{ job.status === 'succeeded' ? '重绘这张' : '重试这张' }}
+              :aria-label="companionDrawingText('rerunNumber', { value: job.status === 'succeeded' ? companionDrawingText('rerender') : companionDrawingText('retry'), value2: index + 1 })" @click="update(index, 'rerun')">
+              {{ job.status === 'succeeded' ? companionDrawingText('rerenderThis') : companionDrawingText('retryThis') }}
             </button>
           </div>
           <form v-if="editor?.index === index" class="drawing-editor" @submit.prevent="saveItem(index)">
-            <label :for="promptId">第 {{ index + 1 }} 张的提示词</label>
+            <label :for="promptId">{{ companionDrawingText('promptNumber', { value: index + 1 }) }}</label>
             <textarea :id="promptId" ref="promptField" v-model="prompt" class="input" rows="4" :disabled="busy" required />
             <div class="drawing-actions">
               <button class="btn btn-primary btn-sm" type="submit" :disabled="busy || !prompt.trim()">
-                {{ batch.state === 'draft' ? '保存修改' : '按修改重绘' }}
+                {{ batch.state === 'draft' ? companionDrawingText('saveChanges') : companionDrawingText('rerenderEdited') }}
               </button>
-              <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="closeEditor">取消编辑</button>
+              <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="closeEditor">{{ companionDrawingText('cancelEdit') }}</button>
             </div>
           </form>
         </li>
@@ -48,21 +48,22 @@
       <div v-if="batch.state === 'draft' || batch.state === 'running' || batch.state === 'paused'" class="drawing-actions drawing-controls">
         <button v-if="batch.state !== 'running'" class="btn btn-primary btn-sm" type="button"
           :disabled="busy || editor !== null" @click="control('PATCH')">
-          {{ batch.state === 'draft' ? '开始绘图' : '继续绘图' }}
+          {{ batch.state === 'draft' ? companionDrawingText('startDrawing') : companionDrawingText('resumeDrawing') }}
         </button>
         <button v-if="batch.state !== 'draft'" class="btn btn-ghost btn-sm" type="button"
-          :disabled="busy" @click="control('DELETE')">停止这批</button>
+          :disabled="busy" @click="control('DELETE')">{{ companionDrawingText('stopBatch') }}</button>
       </div>
     </template>
-    <CompanionChatImages v-if="shownImages.length" :images="shownImages" />
+    <CompanionChatImages v-if="shownImages.length" :images="shownImages" :display-names="displayNames" />
   </section>
 </template>
 
 <script setup lang="ts">
+import { companionDrawingText } from '@/i18n/companionDrawing'
 import { computed, defineAsyncComponent, nextTick, ref, useId } from 'vue'
 import type { CompanionBatchJob } from '@/api/companionDrawingApi'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import { drawingBatchActive, useCompanionDrawingCard } from '@/composables/chat/companionDrawingBatch'
+import { batchResultImageName, drawingBatchActive, useCompanionDrawingCard } from '@/composables/chat/companionDrawingBatch'
 import { parseCompanionChatImages } from '@/utils/chatStorageSchema'
 import type { CompanionChatImage } from '@/types/companion'
 
@@ -74,30 +75,33 @@ const prompt = ref('')
 const promptField = ref<HTMLTextAreaElement[]>([])
 let editorTrigger: HTMLElement | null = null
 const active = computed(() => drawingBatchActive(batch.value))
-const jobStatus: Record<string, string> = {
-  pending: '排队中', running: '绘制中', accepted: '已提交', unknown: '待核对',
-  cancelled: '已停止', failed: '生成失败', succeeded: '已出图',
-}
+const jobStatus = computed<Record<string, string>>(() => ({
+  pending: companionDrawingText('queued'), running: companionDrawingText('drawing'), accepted: companionDrawingText('submitted'), unknown: companionDrawingText('unconfirmed'),
+  cancelled: companionDrawingText('stopped'), failed: companionDrawingText('generationFailed'), succeeded: companionDrawingText('generated'),
+}))
 const processed = computed(() => batch.value?.jobs.filter(job => ['succeeded', 'failed', 'cancelled'].includes(job.status)).length ?? 0)
 const status = computed(() => {
   const current = batch.value
-  if (!current) return loading.value ? '正在读取…' : ''
-  if (current.state === 'draft') return `${current.jobs.length} 张待确认`
-  if (current.state === 'cancelling') return '正在停止…'
-  if (current.state === 'paused') return '已暂停'
-  if (current.state === 'cancelled') return '已停止'
+  if (!current) return loading.value ? companionDrawingText('loading') : ''
+  if (current.state === 'draft') return companionDrawingText('imagesToConfirm', { length: current.jobs.length })
+  if (current.state === 'cancelling') return companionDrawingText('stopping')
+  if (current.state === 'paused') return companionDrawingText('paused')
+  if (current.state === 'cancelled') return companionDrawingText('stopped')
   const done = current.jobs.filter(job => job.status === 'succeeded').length
-  return active.value ? `已处理 ${processed.value}/${current.jobs.length} 张` : `已完成 ${done}/${current.jobs.length} 张`
+  return active.value ? companionDrawingText('imagesProcessed', { processed: processed.value, length: current.jobs.length }) : companionDrawingText('imagesCompleted', { done, length: current.jobs.length })
 })
-const shownImages = computed(() => {
+const imagePresentation = computed(() => {
+  const names = new Map<string, string>()
   const saved = parseCompanionChatImages(props.savedImages ?? [])
-  if (!batch.value) return saved
+  if (!batch.value) return { images: saved, names }
   const batchImages = parseCompanionChatImages(batch.value.jobs.map((job, index) => {
     const result = job.status === 'succeeded' ? job : job.previousResult
-    return result?.taskId && {
+    if (!result?.taskId) return undefined
+    names.set(result.taskId, companionDrawingText(result === job ? 'batchImageName' : 'previousBatchImageName', { number: index + 1, sceneTitle: job.sceneTitle }))
+    return {
       path: `/api/tasks/v1/${result.taskId}/results/0`, taskId: result.taskId,
       imageId: result.imageId, artworkId: result.historyId,
-      name: `第 ${index + 1} 张 · ${job.sceneTitle}${result === job ? '' : ' · 原图'}`.slice(0, 240),
+      name: batchResultImageName(index + 1, job.sceneTitle, result !== job),
     }
   }))
   const knownTasks = new Set(batchImages.map(image => image.taskId).filter(Boolean))
@@ -108,8 +112,10 @@ const shownImages = computed(() => {
     && (!image.imageId || !knownIds.has(image.imageId))
     && !knownPaths.has(image.path),
   )
-  return extras.length ? [...batchImages, ...extras] : batchImages
+  return { images: extras.length ? [...batchImages, ...extras] : batchImages, names }
 })
+const shownImages = computed(() => imagePresentation.value.images)
+const displayNames = computed(() => imagePresentation.value.names)
 
 function canRerun(job: CompanionBatchJob) {
   return batch.value && ['succeeded', 'failed', 'cancelled'].includes(batch.value.state)

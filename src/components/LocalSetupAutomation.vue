@@ -2,39 +2,39 @@
   <div ref="automationRoot" class="setup-automation">
     <p v-if="automation.error.value" ref="errorEl" tabindex="-1" class="setup-error" role="alert">{{ automation.error.value }}</p>
     <p v-else-if="automation.recoveryNotice.value && !automation.busy.value" class="setup-note" role="status">{{ automation.recoveryNotice.value }}</p>
-    <div v-if="automation.operationUncertain.value" class="setup-blocker" role="status"><ArchiveIcon name="info" /><span>后台进度尚未确认</span><button class="btn btn-primary btn-sm" type="button" @click="automation.retryOperation">继续核对进度</button></div>
+    <div v-if="automation.operationUncertain.value" class="setup-blocker" role="status"><ArchiveIcon name="info" /><span>{{ t('unconfirmedProgress') }}</span><button class="btn btn-primary btn-sm" type="button" @click="automation.retryOperation">{{ t('resumeCheck') }}</button></div>
     <template v-if="automation.completed.value">
       <div class="setup-finished" role="status">
         <span class="setup-finished-mark"><ArchiveIcon name="success" /></span>
-        <h3>{{ automation.engineRestartRequired.value ? '重启后就可以开始了' : '资源已准备好' }}</h3>
+        <h3>{{ automation.engineRestartRequired.value ? t('readyOnRestart') : t('resourcesReady') }}</h3>
         <div class="setup-finished-items"><span v-if="automation.drawing.value"><ArchiveIcon name="model" />{{ selectedImage?.label }}</span><span v-if="selectedChat"><ArchiveIcon name="chat" />{{ selectedChat.label }}</span></div>
         <div class="setup-buttons">
-          <button v-if="automation.engineRestartRequired.value && canRestart" class="btn btn-primary" type="button" :disabled="restarting || blocked" @click="emit('restart')"><ArchiveIcon name="refresh" />{{ restarting ? '正在重启…' : '重启以启用绘图' }}</button>
-          <span v-else-if="automation.engineRestartRequired.value">重启绘遇后生效。</span>
-          <RouterLink v-else-if="automation.drawing.value" class="btn btn-primary" :to="firstDrawingRoute(automation.modelId.value, 'anima')"><ArchiveIcon name="spark" />去画室生成第一张图</RouterLink>
-          <RouterLink v-if="automation.chatId.value && !automation.engineRestartRequired.value" class="btn btn-ghost" to="/chat"><ArchiveIcon name="chat" />开始聊天</RouterLink>
+          <button v-if="automation.engineRestartRequired.value && canRestart" class="btn btn-primary" type="button" :disabled="restarting || blocked" @click="emit('restart')"><ArchiveIcon name="refresh" />{{ restarting ? t('restarting') : t('restartDrawing') }}</button>
+          <span v-else-if="automation.engineRestartRequired.value">{{ t('restartRequired') }}</span>
+          <RouterLink v-else-if="automation.drawing.value" class="btn btn-primary" :to="firstDrawingRoute(automation.modelId.value, 'anima')"><ArchiveIcon name="spark" />{{ t('firstImage') }}</RouterLink>
+          <RouterLink v-if="automation.chatId.value && !automation.engineRestartRequired.value" class="btn btn-ghost" to="/chat"><ArchiveIcon name="chat" />{{ t('openChat') }}</RouterLink>
         </div>
-        <small v-if="automation.engineRestartRequired.value && canRestart">重启后回到绘图配置，确认就绪即可进入画室。</small>
+        <small v-if="automation.engineRestartRequired.value && canRestart">{{ t('restartHelp') }}</small>
       </div>
     </template>
     <template v-else-if="automation.busy.value">
-      <ol class="setup-pipeline" aria-label="自动配置进度">
+      <ol class="setup-pipeline" :aria-label="t('setupProgress')">
         <li v-for="(item, index) in progressSteps" :key="item.id" :data-current="automation.stage.value === item.id" :data-done="index < stageIndex" :aria-current="automation.stage.value === item.id ? 'step' : undefined"><span><ArchiveIcon v-if="index < stageIndex" name="success" /><template v-else>{{ index + 1 }}</template></span><strong>{{ item.label }}</strong></li>
       </ol>
       <section v-if="downloadRows.length" class="setup-downloads" :aria-labelledby="downloadHeading">
         <div class="setup-manifest-heading">
-          <h3 :id="downloadHeading">{{ automation.stage.value === 'environment' ? '运行环境文件' : '模型下载' }}</h3>
-          <span role="status">{{ downloadedFiles }} / {{ downloadRows.length }} 个文件就绪</span>
+          <h3 :id="downloadHeading">{{ automation.stage.value === 'environment' ? t('runtimeFiles') : t('modelDownloads') }}</h3>
+          <span role="status">{{ t('filesReady', { downloadedFiles, length: downloadRows.length }) }}</span>
         </div>
         <div class="setup-transfer-total">
           <div class="setup-transfer-file">
-            <strong :id="downloadTotalLabel">本批下载进度</strong>
+            <strong :id="downloadTotalLabel">{{ t('batchProgress') }}</strong>
             <strong aria-hidden="true">{{ batchProgress.percent }}%</strong>
           </div>
           <progress :max="batchProgress.total" :value="batchProgress.received" :aria-labelledby="downloadTotalLabel" />
           <div class="setup-transfer-metrics">
             <span>{{ formatBytes(batchProgress.received) }} / {{ formatBytes(batchProgress.total) }}</span>
-            <span v-if="batchProgress.speed">{{ formatBytes(Math.round(batchProgress.speed)) }}/秒<span v-if="batchProgress.eta"> · 约剩 {{ batchProgress.eta }}</span></span>
+            <span v-if="batchProgress.speed">{{ t('speed', { value: formatBytes(Math.round(batchProgress.speed)) }) }}<span v-if="batchProgress.eta"> {{ t('remainingTime', { eta: batchProgress.eta }) }}</span></span>
           </div>
         </div>
         <ul class="setup-transfer-list">
@@ -47,14 +47,14 @@
               <progress :max="row.expectedBytes" :value="row.bytesRead" :aria-label="`${packageName(row.model)} · ${downloadPhases[row.phase]}`" />
               <div class="setup-transfer-metrics">
                 <span>{{ formatBytes(row.bytesRead) }} / {{ formatBytes(row.expectedBytes) }}</span>
-                <span v-if="row.phase === 'downloading' && row.bytesPerSecond">{{ formatBytes(Math.round(row.bytesPerSecond)) }}/秒</span>
+                <span v-if="row.phase === 'downloading' && row.bytesPerSecond">{{ t('speed', { value: formatBytes(Math.round(row.bytesPerSecond)) }) }}</span>
               </div>
             </template>
             <small v-if="row.source || row.message" class="setup-transfer-detail">{{ [row.source, row.message].filter(Boolean).join(' · ') }}</small>
           </li>
         </ul>
       </section>
-      <SetupTransferProgress v-else :title="progressSteps[stageIndex]?.label || '正在核对准备进度'"
+      <SetupTransferProgress v-else :title="progressSteps[stageIndex]?.label || t('checkingSetup')"
         :phase="automation.stage.value ?? 'preparing'" :completed-files="automation.workProgress.value?.done"
         :total-files="automation.workProgress.value?.total" :message="automation.message.value" />
       <div class="setup-buttons">
@@ -65,32 +65,32 @@
       <div class="setup-choice-grid">
         <div class="setup-choices">
           <div v-if="automation.chatModels.value.length" class="setup-quick-chat-bar">
-            <span>只需本地文字聊天？</span>
-            <button class="btn btn-quiet btn-sm" type="button" @click="automation.enterChatSetup">仅准备本地聊天</button>
+            <span>{{ t('chatOnlyPrompt') }}</span>
+            <button class="btn btn-quiet btn-sm" type="button" @click="automation.enterChatSetup">{{ t('chatOnly') }}</button>
           </div>
           <article class="setup-choice" :data-selected="automation.drawing.value">
-            <label class="setup-choice-toggle"><input v-model="automation.drawing.value" type="checkbox" /><ArchiveIcon name="image" /><strong>AI 绘图</strong><span class="setup-optional">推荐</span></label>
+            <label class="setup-choice-toggle"><input v-model="automation.drawing.value" type="checkbox" /><ArchiveIcon name="image" /><strong>{{ t('aiDrawing') }}</strong><span class="setup-optional">{{ t('recommended') }}</span></label>
             <div class="setup-choice-body">
-              <label for="setup-image-model" class="setup-field-label">绘图模型</label>
-              <StudioSelect id="setup-image-model" v-model="automation.modelId.value" label="绘图模型" :options="imageOptions" :disabled="!automation.drawing.value" />
+              <label for="setup-image-model" class="setup-field-label">{{ t('drawingModel') }}</label>
+              <StudioSelect id="setup-image-model" v-model="automation.modelId.value" :label="t('drawingModel')" :options="imageOptions" :disabled="!automation.drawing.value" />
               <small v-if="selectedImage">{{ formatBytes(selectedImage.preparation!.expectedBytes) }} · ComfyUI</small>
-              <label v-if="automation.drawing.value" class="setup-addon"><input v-model="automation.loras.value" type="checkbox" /><span><strong>宁宁 / 夏目角色包</strong></span></label>
+              <label v-if="automation.drawing.value" class="setup-addon"><input v-model="automation.loras.value" type="checkbox" /><span><strong>{{ t('characterPack') }}</strong></span></label>
             </div>
           </article>
           <article id="setup-chat-options" class="setup-choice" :data-selected="chatEnabled">
-            <label class="setup-choice-toggle"><input v-model="chatEnabled" type="checkbox" /><ArchiveIcon name="chat" /><strong>本地聊天</strong><span class="setup-optional">可选</span></label>
+            <label class="setup-choice-toggle"><input v-model="chatEnabled" type="checkbox" /><ArchiveIcon name="chat" /><strong>{{ t('localChat') }}</strong><span class="setup-optional">{{ t('optional') }}</span></label>
             <div v-if="chatEnabled" class="setup-choice-body">
-              <StudioSelect id="setup-chat-model" v-model="automation.chatId.value" label="聊天模型" :options="chatOptions" />
+              <StudioSelect id="setup-chat-model" v-model="automation.chatId.value" :label="t('chatModel')" :options="chatOptions" />
               <small>{{ automation.recommendation.value.label }}</small>
             </div>
           </article>
-          <details v-if="automation.drawing.value && snapshot.comfy.installation === 'present'"><StudioDisclosureSummary>修复环境</StudioDisclosureSummary><div data-disclosure-content><label class="setup-addon"><input v-model="automation.rebuildComfy.value" type="checkbox" /><span><strong>重新解压运行包</strong><small>保留已有模型</small></span></label></div></details>
+          <details v-if="automation.drawing.value && snapshot.comfy.installation === 'present'"><StudioDisclosureSummary>{{ t('repairRuntime') }}</StudioDisclosureSummary><div data-disclosure-content><label class="setup-addon"><input v-model="automation.rebuildComfy.value" type="checkbox" /><span><strong>{{ t('extractAgain') }}</strong><small>{{ t('keepModels') }}</small></span></label></div></details>
           <div v-if="automation.drawing.value && automation.externalEnvironment.value" class="setup-existing">
-            <ArchiveIcon name="info" /><strong>已检测到 ComfyUI</strong>
-            <div class="setup-buttons"><button class="btn btn-ghost btn-sm" type="button" @click="emit('refresh')">重新检查</button><button v-if="canChooseWorkspace" class="btn btn-quiet btn-sm" type="button" @click="emit('workspace')">更换工作区</button></div>
+            <ArchiveIcon name="info" /><strong>{{ t('comfyFound') }}</strong>
+            <div class="setup-buttons"><button class="btn btn-ghost btn-sm" type="button" @click="emit('refresh')">{{ t('recheck') }}</button><button v-if="canChooseWorkspace" class="btn btn-quiet btn-sm" type="button" @click="emit('workspace')">{{ t('changeWorkspace') }}</button></div>
           </div>
           <div v-else-if="automation.drawing.value && (snapshot.comfy.installation !== 'present' || automation.rebuildComfy.value)" class="setup-runtime">
-            <span :id="comfyRuntimeLabel" class="setup-field-label">Windows · 绘图运行环境</span>
+            <span :id="comfyRuntimeLabel" class="setup-field-label">{{ t('windowsRuntime') }}</span>
             <div class="setup-runtime-segments studio-segments studio-segments--compact" role="group" :aria-labelledby="comfyRuntimeLabel">
               <AnimatedSelection />
               <button v-for="opt in comfyRuntimeOptions" :key="opt.value" type="button" :aria-pressed="automation.environment.value === opt.value" @click="automation.environment.value = opt.value">
@@ -99,15 +99,15 @@
               </button>
             </div>
             <small v-if="automation.comfyDriverNote.value" class="setup-driver-note" role="status">{{ automation.comfyDriverNote.value }}</small>
-            <small v-else-if="automation.environment.value === 'comfy-amd'">需适配驱动 · 原生生成推荐 NVIDIA</small>
-            <small v-else>Intel 暂不支持自动安装</small>
+            <small v-else-if="automation.environment.value === 'comfy-amd'">{{ t('amdDriver') }}</small>
+            <small v-else>{{ t('intelUnsupported') }}</small>
           </div>
           <div v-if="automation.chatId.value && snapshot.chat?.runtimePresent" class="setup-existing" role="status">
-            <ArchiveIcon name="info" /><strong>沿用已有 llama-server.exe</strong>
-            <small>仅准备所选模型，不替换运行环境</small>
+            <ArchiveIcon name="info" /><strong>{{ t('reuseLlama') }}</strong>
+            <small>{{ t('keepRuntime') }}</small>
           </div>
           <div v-else-if="automation.chatId.value" class="setup-runtime">
-            <span :id="llamaRuntimeLabel" class="setup-field-label">聊天运行环境</span>
+            <span :id="llamaRuntimeLabel" class="setup-field-label">{{ t('chatRuntime') }}</span>
             <div class="setup-runtime-segments setup-runtime-segments--2 studio-segments studio-segments--compact" role="group" :aria-labelledby="llamaRuntimeLabel">
               <AnimatedSelection />
               <button v-for="opt in llamaRuntimeOptions" :key="opt.value" type="button" :aria-pressed="automation.llamaEnvironment.value === opt.value" @click="automation.llamaEnvironment.value = opt.value">
@@ -118,10 +118,10 @@
           </div>
         </div>
         <div class="setup-manifest">
-          <div class="setup-manifest-heading"><h3>本次下载</h3><strong>{{ formatBytes(automation.downloadBytes.value) }}</strong></div>
-          <p v-if="!automation.hasSelection.value" class="setup-manifest-intro">请选择绘图或聊天</p>
+          <div class="setup-manifest-heading"><h3>{{ t('downloads') }}</h3><strong>{{ formatBytes(automation.downloadBytes.value) }}</strong></div>
+          <p v-if="!automation.hasSelection.value" class="setup-manifest-intro">{{ t('chooseDrawingChat') }}</p>
           <ul class="setup-packages">
-            <li v-for="model in automation.plan.value" :key="model.id"><ArchiveIcon :name="packagePresent(model) ? 'success' : model.kind === 'runtime' ? 'gear' : model.kind === 'chat' ? 'chat' : 'model'" /><div><strong>{{ packageName(model) }}</strong><span>{{ packagePresent(model) ? '已有文件 · 将校验' : formatBytes(model.preparation!.expectedBytes) }}</span></div><a :href="model.preparation!.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="`${model.label}的使用许可，在新窗口打开`">许可</a></li>
+            <li v-for="model in automation.plan.value" :key="model.id"><ArchiveIcon :name="packagePresent(model) ? 'success' : model.kind === 'runtime' ? 'gear' : model.kind === 'chat' ? 'chat' : 'model'" /><div><strong>{{ packageName(model) }}</strong><span>{{ packagePresent(model) ? t('verifyExisting') : formatBytes(model.preparation!.expectedBytes) }}</span></div><a :href="model.preparation!.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="t('licenseNewWindow', { label: model.label })">{{ t('license') }}</a></li>
           </ul>
           <div v-if="automation.hasSelection.value && automation.workspaceFreeBytes.value != null && automation.workspaceFreeBytes.value > 0" class="setup-capacity">
             <meter
@@ -130,28 +130,28 @@
               min="0"
               :max="automation.workspaceFreeBytes.value"
               :value="Math.min(automation.estimatedRequiredBytes.value, automation.workspaceFreeBytes.value)"
-              :aria-label="`磁盘空间占用：需 ${formatBytes(automation.estimatedRequiredBytes.value)}，可用 ${formatBytes(automation.workspaceFreeBytes.value)}`"
+              :aria-label="t('spaceDetails', { value: formatBytes(automation.estimatedRequiredBytes.value), value2: formatBytes(automation.workspaceFreeBytes.value) })"
             />
           </div>
           <div class="setup-manifest-note">
             <ArchiveIcon name="folder" />
             <span>
               <template v-if="automation.hasSelection.value">
-                预计需空间 {{ formatBytes(automation.estimatedRequiredBytes.value) }}
-                <template v-if="automation.workspaceFreeBytes.value != null"> · 磁盘可用 {{ formatBytes(automation.workspaceFreeBytes.value) }}</template>
+                {{ t('spaceRequired', { value: formatBytes(automation.estimatedRequiredBytes.value) }) }}
+                <template v-if="automation.workspaceFreeBytes.value != null"> {{ t('spaceFree', { value: formatBytes(automation.workspaceFreeBytes.value) }) }}</template>
                 ·
               </template>
-              中断可续传
+              {{ t('resumable') }}
             </span>
           </div>
         </div>
       </div>
       <div class="setup-submit">
-        <p v-if="blocked" class="setup-submit-blocker" role="status">已有配置任务正在执行。</p>
-        <div v-if="automation.serviceMustStop.value" class="setup-submit-blocker" role="status"><ArchiveIcon name="warning" /><span>重建环境前请先停止 ComfyUI。</span><RouterLink class="btn btn-ghost btn-sm" :to="{ query: $route.query, hash: '#control-service-comfy' }">去停止服务</RouterLink><button class="btn btn-ghost btn-sm" type="button" @click="emit('refresh')">已停止，重新检查</button></div>
-        <div v-if="workspaceBlocked || !statusConfirmed || automation.environmentRequired.value || !automation.hasSelection.value || !automation.spaceEnough.value" class="setup-submit-blocker" role="status"><ArchiveIcon name="info" /><span>{{ workspaceBlocked ? '请先选择工作区。' : !statusConfirmed ? '配置检查中…' : !automation.hasSelection.value ? '请勾选绘图或聊天。' : !automation.spaceEnough.value ? '当前工作区磁盘可用空间不足，请更换目录或减少勾选项。' : '请选择绘图运行环境。' }}</span><button v-if="!statusConfirmed && !workspaceBlocked" class="btn btn-ghost btn-sm" type="button" @click="emit('refresh')">重新检查</button></div>
-        <label class="setup-review"><input v-model="automation.reviewed.value" type="checkbox" :disabled="!automation.hasSelection.value" /><span>同意下载并启用所选组件及<a v-if="automation.hasSelection.value" :href="automation.drawing.value ? selectedImage?.preparation?.licenseUrl : selectedChat?.preparation?.licenseUrl" target="_blank" rel="noopener noreferrer">使用许可</a></span></label>
-        <div class="setup-buttons"><button class="btn btn-primary" type="button" :disabled="!canRun" :aria-describedby="runBlockerHint ? runBlockerId : undefined" @click="automation.run"><ArchiveIcon name="download" />{{ automation.error.value ? '继续下载并配置' : '下载并自动配置' }}</button><button v-if="automation.canStartExisting.value" class="btn btn-ghost" type="button" :disabled="blocked || !statusConfirmed || workspaceBlocked" @click="automation.startExisting">使用已有环境</button></div>
+        <p v-if="blocked" class="setup-submit-blocker" role="status">{{ t('operationRunning') }}</p>
+        <div v-if="automation.serviceMustStop.value" class="setup-submit-blocker" role="status"><ArchiveIcon name="warning" /><span>{{ t('stopComfy') }}</span><RouterLink class="btn btn-ghost btn-sm" :to="{ query: $route.query, hash: '#control-service-comfy' }">{{ t('openService') }}</RouterLink><button class="btn btn-ghost btn-sm" type="button" @click="emit('refresh')">{{ t('stoppedRecheck') }}</button></div>
+        <div v-if="workspaceBlocked || !statusConfirmed || automation.environmentRequired.value || !automation.hasSelection.value || !automation.spaceEnough.value" class="setup-submit-blocker" role="status"><ArchiveIcon name="info" /><span>{{ workspaceBlocked ? t('pickWorkspace') : !statusConfirmed ? t('checkingSetupStatus') : !automation.hasSelection.value ? t('selectFeature') : !automation.spaceEnough.value ? t('workspaceSpace') : t('selectDrawingRuntime') }}</span><button v-if="!statusConfirmed && !workspaceBlocked" class="btn btn-ghost btn-sm" type="button" @click="emit('refresh')">{{ t('recheck') }}</button></div>
+        <label class="setup-review"><input v-model="automation.reviewed.value" type="checkbox" :disabled="!automation.hasSelection.value" /><span>{{ t('agreeDownload') }}<a v-if="automation.hasSelection.value" :href="automation.drawing.value ? selectedImage?.preparation?.licenseUrl : selectedChat?.preparation?.licenseUrl" target="_blank" rel="noopener noreferrer">{{ t('usageLicense') }}</a></span></label>
+        <div class="setup-buttons"><button class="btn btn-primary" type="button" :disabled="!canRun" :aria-describedby="runBlockerHint ? runBlockerId : undefined" @click="automation.run"><ArchiveIcon name="download" />{{ automation.error.value ? t('resumeSetup') : t('downloadSetup') }}</button><button v-if="automation.canStartExisting.value" class="btn btn-ghost" type="button" :disabled="blocked || !statusConfirmed || workspaceBlocked" @click="automation.startExisting">{{ t('useExisting') }}</button></div>
         <p v-if="runBlockerHint" :id="runBlockerId" class="setup-submit-hint" role="status">{{ runBlockerHint }}</p>
       </div>
     </template>
@@ -159,6 +159,7 @@
 </template>
 
 <script setup lang="ts">
+import { localSetupAutomationText as t } from '@/i18n/localSetupAutomation'
 import { computed, nextTick, ref, toRef, useId, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import type { LocalSetupResponse, LocalSetupDownloadResult, LocalSetupModel } from '../../types/local-setup'
@@ -196,23 +197,24 @@ watch(automation.error, async value => {
 })
 watch(automation.modelId, model => emit('model-selected', model), { immediate: true })
 watch([automation.busy, automation.completed], () => emit('phase', automation.busy.value ? 'preparing' : automation.completed.value ? 'ready' : 'selection'), { immediate: true })
+const recommendationMarker = '\u63a8\u8350'
 const imageOptions = computed(() => automation.imageModels.value.toSorted((a, b) => Number(b.id === props.snapshot.recommendedModel) - Number(a.id === props.snapshot.recommendedModel))
-  .map(model => ({ value: model.id, label: model.label + (model.id === props.snapshot.recommendedModel && !model.label.includes('推荐') ? ' · 推荐' : '') })))
+  .map(model => ({ value: model.id, label: model.id === props.snapshot.recommendedModel && !model.label.includes(recommendationMarker) ? t('recommendedModel', { label: model.label }) : model.label })))
 const selectedImage = computed(() => automation.imageModels.value.find(model => model.id === automation.modelId.value))
 const selectedChat = computed(() => automation.chatModels.value.find(model => model.id === automation.chatId.value))
 const chatOptions = computed(() => automation.chatModels.value.map(model => ({ value: model.id, label: model.label + ' · ' + formatBytes(model.preparation!.expectedBytes) })))
 const chatEnabled = computed({ get: () => !!automation.chatId.value, set: (enabled: boolean) => { automation.chatId.value = enabled ? automation.recommendation.value.modelId || automation.chatModels.value[0]?.id || '' : '' } })
 const comfyRuntimeLabel = useId()
 const llamaRuntimeLabel = useId()
-const comfyRuntimeOptions = [
+const comfyRuntimeOptions = computed(() => [
   { value: 'comfy-nvidia', label: 'NVIDIA', sub: 'CUDA 13.0' },
-  { value: 'comfy-cu126', label: '旧款 NVIDIA', sub: 'CUDA 12.6' },
-  { value: 'comfy-amd', label: 'AMD', sub: '实验性' },
-] as const
-const llamaRuntimeOptions = [
-  { value: 'llama-cuda', label: 'NVIDIA CUDA', sub: '默认' },
-  { value: 'llama-vulkan', label: 'Vulkan', sub: '进阶' },
-] as const
+  { value: 'comfy-cu126', label: t('olderNvidia'), sub: 'CUDA 12.6' },
+  { value: 'comfy-amd', label: 'AMD', sub: t('experimental') },
+] as const)
+const llamaRuntimeOptions = computed(() => [
+  { value: 'llama-cuda', label: 'NVIDIA CUDA', sub: t('defaultValue') },
+  { value: 'llama-vulkan', label: 'Vulkan', sub: t('advanced') },
+] as const)
 const capacityRatio = computed(() => {
   const free = automation.workspaceFreeBytes.value ?? 0
   return free > 0 ? automation.estimatedRequiredBytes.value / free : 1
@@ -221,17 +223,17 @@ const canRun = computed(() => !props.blocked && props.statusConfirmed && !props.
 const runBlockerId = useId()
 const runBlockerHint = computed(() => {
   if (canRun.value) return ''
-  if (props.blocked) return '请等待当前配置操作完成后再开始。'
-  if (props.workspaceBlocked) return '请先选择有效的 AI 工作区目录。'
-  if (!props.statusConfirmed) return '正在确认环境状态，请稍候。'
-  if (!automation.hasSelection.value) return '请先勾选 AI 绘图或本地聊天。'
-  if (!automation.spaceEnough.value) return '可用磁盘空间不足，请更换目录或减少勾选项。'
-  if (automation.environmentRequired.value) return '请先在上方选择适合当前显卡的绘图运行环境。'
-  if (automation.serviceMustStop.value) return '重建环境前请先停止正在运行的 ComfyUI。'
-  if (!automation.reviewed.value) return '请先勾选上方许可同意框后再开始。'
+  if (props.blocked) return t('waitForSetup')
+  if (props.workspaceBlocked) return t('validWorkspace')
+  if (!props.statusConfirmed) return t('checkingStatus')
+  if (!automation.hasSelection.value) return t('chooseFeature')
+  if (!automation.spaceEnough.value) return t('freeSpaceHint')
+  if (automation.environmentRequired.value) return t('chooseCompatible')
+  if (automation.serviceMustStop.value) return t('stopComfyHint')
+  if (!automation.reviewed.value) return t('licenseHint')
   return ''
 })
-const progressSteps = computed(() => [{ id: 'environment', label: '安装环境' }, { id: 'models', label: '下载模型' }, { id: 'service', label: automation.drawing.value ? '启动服务' : '启动聊天' }, { id: 'validation', label: '检查配置' }])
+const progressSteps = computed(() => [{ id: 'environment', label: t('installRuntime') }, { id: 'models', label: t('downloadModels') }, { id: 'service', label: automation.drawing.value ? t('startService') : t('startChat') }, { id: 'validation', label: t('settings') }])
 const stageIndex = computed(() => progressSteps.value.findIndex(item => item.id === automation.stage.value))
 const downloadHeading = useId()
 const downloadTotalLabel = useId()
@@ -239,10 +241,10 @@ const downloadRows = automation.download.rows
 const downloadedFiles = computed(() => downloadRows.value.filter(row => row.phase === 'ready').length)
 function formatRemainingTime(seconds: number) {
   if (seconds <= 0) return ''
-  if (seconds < 60) return `${Math.ceil(seconds)} 秒`
+  if (seconds < 60) return t('seconds', { value: Math.ceil(seconds) })
   const minutes = Math.ceil(seconds / 60)
-  if (minutes < 60) return `${minutes} 分`
-  return `${Math.floor(minutes / 60)} 小时 ${minutes % 60} 分`
+  if (minutes < 60) return t('durationMinutes', { minutes })
+  return t('durationHours', { value: Math.floor(minutes / 60), value2: minutes % 60 })
 }
 const batchProgress = computed(() => {
   let total = 0
@@ -258,15 +260,15 @@ const batchProgress = computed(() => {
   return { total, received, speed, eta: formatRemainingTime(seconds), percent: Math.floor(received / (total || 1) * 100) }
 })
 const cancelLabel = computed(() => ({
-  idle: downloadRows.value.length ? '停止下载' : '取消准备',
-  pending: '取消中…', accepted: '等待步骤结束…', failed: '重试取消',
+  idle: downloadRows.value.length ? t('stopDownload') : t('cancel'),
+  pending: t('cancelPending'), accepted: t('waitingStep'), failed: t('retryCancellation'),
 })[automation.cancelState.value])
-const downloadPhases = {
-  queued: '排队中', checking: '检查已有文件', connecting: '连接下载源', downloading: '下载中',
-  retrying: '正在重试', verifying: '校验 SHA-256', ready: '已就绪', failed: '准备失败',
-}
+const downloadPhases = computed(() => ({
+  queued: t('queued'), checking: t('checkExisting'), connecting: t('connect'), downloading: t('downloading'),
+  retrying: t('retry'), verifying: t('verifyHash'), ready: t('ready'), failed: t('preparationFailed'),
+}))
 const packagePresent = (model: LocalSetupModel) => modelPreparationState(model) === 'bytes-match'
-function packageName(model: LocalSetupModel) { return model.id === 'qwen-encoder' ? '文字编码器' : model.id === 'qwen-vae' ? '图像解码器' : model.id.startsWith('runtime-comfy') ? 'ComfyUI 绘图环境' : model.id === 'runtime-kjnodes' ? '绘图必需节点' : model.id === 'runtime-anima-teacache' ? '绘图加速节点' : model.label }
+function packageName(model: LocalSetupModel) { return model.id === 'qwen-encoder' ? t('textEncoder') : model.id === 'qwen-vae' ? t('imageDecoder') : model.id.startsWith('runtime-comfy') ? t('comfyRuntime') : model.id === 'runtime-kjnodes' ? t('requiredNodes') : model.id === 'runtime-anima-teacache' ? t('accelerationNodes') : model.label }
 </script>
 
 <style scoped>

@@ -3,13 +3,13 @@
     <header class="room-tool-heading">
       <div>
         <span>USER PERSONAS</span>
-        <h2 id="chatUserProfileTitle">我的马甲与用户档案</h2>
+        <h2 id="chatUserProfileTitle">{{ chatRoomPersonasText('title') }}</h2>
       </div>
-      <button type="button" class="btn btn-quiet btn-icon" aria-label="关闭用户档案" @click="close"><ArchiveIcon name="close" /></button>
+      <button type="button" class="btn btn-quiet btn-icon" :aria-label="chatRoomPersonasText('close')" @click="close"><ArchiveIcon name="close" /></button>
     </header>
     <div class="room-tool-body">
-      <div class="persona-switcher" role="region" aria-label="多用户马甲切换">
-        <div class="persona-chips" role="tablist" aria-label="已保存的用户马甲">
+      <div class="persona-switcher" role="region" :aria-label="chatRoomPersonasText('switcher')">
+        <div class="persona-chips" role="tablist" :aria-label="chatRoomPersonasText('saved')">
           <button
             v-for="persona in store.personas"
             :key="persona.id"
@@ -25,69 +25,62 @@
             @click="selectPersona(persona.id)"
           >
             <span>{{ persona.label }}</span>
-            <small v-if="characterId && store.characterBindings[characterId] === persona.id">专属</small>
-            <small v-else-if="persona.id === store.activeId">当前</small>
+            <small v-if="characterId && store.characterBindings[characterId] === persona.id">{{ chatRoomPersonasText('exclusive') }}</small>
+            <small v-else-if="persona.id === store.activeId">{{ chatRoomPersonasText('active') }}</small>
           </button>
         </div>
         <div class="persona-chip-actions">
-          <button type="button" class="btn btn-ghost btn-sm" @click="addPersona">+ 新建马甲</button>
-          <button type="button" class="btn btn-ghost btn-sm" @click="duplicatePersona">复制</button>
-          <button v-if="store.personas.length > 1" type="button" class="btn btn-quiet btn-sm" @click="removeSelectedPersona">删除</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="addPersona">{{ chatRoomPersonasText('newPersona') }}</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="duplicatePersona">{{ chatRoomPersonasText('copy') }}</button>
+          <button v-if="store.personas.length > 1" type="button" class="btn btn-quiet btn-sm" @click="removeSelectedPersona">{{ chatRoomPersonasText('deleteAction') }}</button>
         </div>
       </div>
 
       <div v-if="characterId" class="persona-binding-bar">
         <span>
-          <template v-if="boundPersonaName">
-            「{{ characterName || characterId }}」当前使用专属马甲：<strong>{{ boundPersonaName }}</strong>
+          <template v-if="boundPersonaName">{{ chatRoomPersonasText('bound', { value: characterName || characterId || '' }) }}<strong>{{ boundPersonaName }}</strong>
           </template>
-          <template v-else>
-            「{{ characterName || characterId }}」当前跟随全局默认马甲
-          </template>
+          <template v-else>{{ chatRoomPersonasText('globalPersona', { value: characterName || characterId || '' }) }}</template>
         </span>
         <button
           v-if="store.characterBindings[characterId] !== editingPersonaId"
           type="button"
           class="btn btn-ghost btn-sm"
           @click="bindCurrentToCharacter"
-        >
-          设为{{ characterName || '此角色' }}专属
-        </button>
+        >{{ chatRoomPersonasText('bind', { value: characterName || chatRoomPersonasText('thisCharacter') }) }}</button>
         <button
           v-else
           type="button"
           class="btn btn-quiet btn-sm"
           @click="unbindCharacter"
-        >
-          解除专属绑定
-        </button>
+        >{{ chatRoomPersonasText('unbind') }}</button>
       </div>
 
       <div class="profile-grid">
         <label>
-          <span>马甲名称</span>
-          <input v-model="draft.label" class="input" maxlength="32" placeholder="例如：工坊主人 / 旅人" />
+          <span>{{ chatRoomPersonasText('name') }}</span>
+          <input v-model="draft.label" class="input" maxlength="32" :placeholder="chatRoomPersonasText('nameHint')" />
         </label>
         <label>
-          <span>角色对你的称呼</span>
-          <input v-model="draft.callName" class="input" maxlength="40" placeholder="留空时仍称呼“你”" />
+          <span>{{ chatRoomPersonasText('callName') }}</span>
+          <input v-model="draft.callName" class="input" maxlength="40" :placeholder="chatRoomPersonasText('callNameHint')" />
         </label>
         <label>
-          <span>关系定位</span>
+          <span>{{ chatRoomPersonasText('relationship') }}</span>
           <StudioSelect
             v-model="draft.relationship"
-            label="关系定位"
-            :options="CHAT_RELATIONSHIPS.map(option => ({ value: option.id, label: option.label }))"
+            :label="chatRoomPersonasText('relationship')"
+            :options="CHAT_RELATIONSHIPS.map(option => ({ value: option.id, label: chatRoomPersonasText(option.id) }))"
           />
         </label>
         <label class="profile-note">
-          <span>身份设定与背景偏好</span>
+          <span>{{ chatRoomPersonasText('background') }}</span>
           <textarea
             v-model="draft.note"
             class="textarea profile-note-textarea"
             maxlength="500"
             rows="3"
-            placeholder="例如：我是刚来镇上的炼金术士，习惯夜间工作，说话时喜欢略带吐槽口吻。"
+            :placeholder="chatRoomPersonasText('backgroundHint')"
             @focus="revealProfileField"
           ></textarea>
           <small>{{ draft.note.length }} / 500</small>
@@ -96,13 +89,16 @@
     </div>
     <footer class="profile-actions">
       <p v-if="saveMessage" role="status">{{ saveMessage }}</p>
-      <button type="button" class="btn btn-ghost" @click="reset">清空当前表单</button>
-      <button type="button" class="btn btn-primary" :aria-disabled="saving || undefined" :aria-busy="saving" @click="save">{{ saving ? '保存中…' : '保存并设为当前马甲' }}</button>
+      <button type="button" class="btn btn-ghost" @click="reset">{{ chatRoomPersonasText('clear') }}</button>
+      <button type="button" class="btn btn-primary" :aria-disabled="saving || undefined" :aria-busy="saving" @click="save">{{ saving ? chatRoomPersonasText('saving') : chatRoomPersonasText('save') }}</button>
     </footer>
   </section>
 </template>
 
 <script setup lang="ts">
+import { deferredChatText, useChatUiFeedback } from '@/composables/chat/chatUiFeedback'
+import { chatRoomPersonasText } from '@/i18n/chatRoomPersonas'
+
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
@@ -113,12 +109,14 @@ import {
   type ChatUserProfile,
 } from '@/storage/chatPreferences'
 import {
-  createBlankPersona,
+  createNumberedPersona, copyPersona, personaRecordLabel,
   loadUserPersonaStore,
   saveUserPersonaStore,
   toChatUserProfile,
   type UserPersona,
 } from '@/utils/chatUserPersonas'
+
+const feedbackText = deferredChatText(chatRoomPersonasText)
 
 const props = defineProps<{
   profile: ChatUserProfile
@@ -149,7 +147,7 @@ const boundPersonaName = computed(() => {
 let baseline = { ...draft }
 let submittedDraft: UserPersona | null = null
 const saving = ref(false)
-const saveMessage = ref('')
+const saveMessage = useChatUiFeedback()
 let disposed = false
 onBeforeUnmount(() => { disposed = true })
 
@@ -166,7 +164,7 @@ function syncDraftIntoStore() {
   const normalized = normalizeChatUserProfile(draft)
   store.personas[index] = {
     id: editingPersonaId.value,
-    label: draft.label.trim().slice(0, 32) || normalized.callName || '未命名马甲',
+    label: personaRecordLabel(draft.label, normalized.callName),
     ...normalized,
   }
 }
@@ -180,7 +178,7 @@ function selectPersona(id: string) {
 
 function addPersona() {
   syncDraftIntoStore()
-  const next = createBlankPersona(`马甲 ${store.personas.length + 1}`)
+  const next = createNumberedPersona(store.personas.length + 1)
   store.personas.push(next)
   editingPersonaId.value = next.id
   loadDraftFromSelected()
@@ -189,11 +187,7 @@ function addPersona() {
 function duplicatePersona() {
   syncDraftIntoStore()
   const current = currentEditingPersona()
-  const copy: UserPersona = {
-    ...current,
-    id: createBlankPersona().id,
-    label: `${current.label.slice(0, 26)} 副本`,
-  }
+  const copy = copyPersona(current)
   store.personas.push(copy)
   editingPersonaId.value = copy.id
   loadDraftFromSelected()
@@ -217,7 +211,7 @@ function bindCurrentToCharacter() {
   const saved = saveUserPersonaStore(store)
   Object.assign(store, saved)
   props.onPersonaChanged?.()
-  saveMessage.value = `已将「${draft.label || '当前马甲'}」绑定为 ${props.characterName || '该角色'} 的专属马甲。`
+  saveMessage.value = feedbackText('assigned', { value: draft.label || chatRoomPersonasText('currentPersona'), value2: props.characterName || chatRoomPersonasText('character') })
 }
 
 function unbindCharacter() {
@@ -226,7 +220,7 @@ function unbindCharacter() {
   const saved = saveUserPersonaStore(store)
   Object.assign(store, saved)
   props.onPersonaChanged?.()
-  saveMessage.value = `已取消 ${props.characterName || '该角色'} 的专属马甲绑定。`
+  saveMessage.value = feedbackText('unassigned', { value: props.characterName || chatRoomPersonasText('character') })
 }
 
 watch(() => props.profile, profile => {
@@ -261,14 +255,14 @@ async function save() {
     const saved = await props.saveProfile(toChatUserProfile(activePersona))
     props.onPersonaChanged?.()
     if (disposed) return
-    if (!saved) { saveMessage.value = '用户档案保存尚未确认，当前修改已保留，请重试。'; return }
+    if (!saved) { saveMessage.value = feedbackText('unconfirmed'); return }
     if (JSON.stringify(toChatUserProfile(draft)) !== submitted) {
-      saveMessage.value = '提交时的档案已保存；当前修改尚未保存，请再次保存。'
+      saveMessage.value = feedbackText('newEdits')
       return
     }
     emit('close')
   } catch {
-    if (!disposed) saveMessage.value = '用户档案保存尚未确认，当前修改已保留，请重试。'
+    if (!disposed) saveMessage.value = feedbackText('unconfirmed')
   } finally { saving.value = false; submittedDraft = null }
 }
 </script>

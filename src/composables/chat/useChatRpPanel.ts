@@ -1,3 +1,4 @@
+import { chatRoomRoleplayText } from '@/i18n/chatRoomRoleplay'
 import { computed, reactive, ref } from 'vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { downloadBlob } from '@/utils/artworkDownload'
@@ -98,29 +99,29 @@ export function useChatRpPanel(props: ChatRpPanelProps, emit: ChatRpPanelEmit) {
     }
     props.rp.upsertCustomPreset(preset)
     presetEditorOpen.value = false
-    emit('notice', `已保存预设「${name}」。`, 'info')
+    emit('notice', chatRoomRoleplayText('presetSaved', { name }), 'info')
   }
 
   async function removeCustomPreset() {
     const current = activePreset.value
     if (current.builtin) return
     const ok = await confirmAction({
-      title: `删除预设「${current.name}」？`,
-      message: '删除后将自动切换回默认预设。',
-      confirmLabel: '删除预设',
+      title: chatRoomRoleplayText('presetDeleteTitle', { name: current.name }),
+      message: chatRoomRoleplayText('presetDeleteBody'),
+      confirmLabel: chatRoomRoleplayText('presetDeleteAction'),
       danger: true,
     })
     if (!ok) return
     props.rp.deleteCustomPreset(current.id)
     presetEditorOpen.value = false
-    emit('notice', '已删除自定义预设。', 'info')
+    emit('notice', chatRoomRoleplayText('presetDeleted'), 'info')
   }
 
   function exportCurrentPreset() {
     const current = activePreset.value
     const json = exportChatRpPresetJson(current)
     downloadBlob(new Blob([json], { type: 'application/json;charset=utf-8' }), `huiyu-preset-${current.id}.json`)
-    emit('notice', `已导出预设「${current.name}」。`, 'info')
+    emit('notice', chatRoomRoleplayText('presetExported', { name: current.name }), 'info')
   }
 
   async function onImportPreset(event: Event) {
@@ -132,9 +133,9 @@ export function useChatRpPanel(props: ChatRpPanelProps, emit: ChatRpPanelEmit) {
       const text = await file.text()
       const preset = importChatRpPresetJson(text)
       props.rp.upsertCustomPreset(preset)
-      emit('notice', `已导入并启用预设「${preset.name}」。`, 'info')
+      emit('notice', chatRoomRoleplayText('presetImported', { name: preset.name }), 'info')
     } catch (error) {
-      emit('notice', error instanceof Error ? error.message : '预设导入失败', 'error')
+      emit('notice', error instanceof Error ? error.message : chatRoomRoleplayText('presetImportError'), 'error')
     }
   }
 

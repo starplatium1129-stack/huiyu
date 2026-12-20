@@ -1,9 +1,9 @@
 <template>
-  <div :class="dock ? 'pb-compare-dock-actions' : 'pb-compare-actions'" :role="dock ? undefined : 'group'" :aria-label="dock ? undefined : `${item.label}操作`">
+  <div :class="dock ? 'pb-compare-dock-actions' : 'pb-compare-actions'" :role="dock ? undefined : 'group'" :aria-label="dock ? undefined : panelText('actions', { label: item.label })">
     <div class="pb-compare-actions-primary">
       <span v-if="item.snap.archived" class="pb-compare-saved-state" role="status">
         <ArchiveIcon name="success" />
-        <span>{{ dock ? '已入册' : '已存入作品册' }}</span>
+        <span>{{ dock ? panelText('added') : panelText('saved') }}</span>
       </span>
       <button
         v-else
@@ -14,7 +14,7 @@
         @click="save(item.side)"
       >
         <ArchiveIcon :name="isSaving(item.side) ? 'refresh' : 'gallery'" />
-        <span>{{ isSaving(item.side) ? '入册中…' : '存入作品' }}</span>
+        <span>{{ isSaving(item.side) ? panelText('saving') : panelText('save') }}</span>
       </button>
     </div>
 
@@ -23,27 +23,28 @@
         v-if="item.snap.seed !== null"
         class="btn btn-ghost btn-sm pb-compare-util-btn"
         type="button"
-        :aria-label="dock ? undefined : `锁定${item.label}种子 ${item.snap.seed}`"
+        :aria-label="dock ? undefined : panelText('lockNamed', { label: item.label, seed: item.snap.seed })"
         @click="onApplySeed(item.snap.seed, item.side)"
       >
         <ArchiveIcon :name="lockedSeedSide === item.side ? 'success' : 'lock'" />
-        <span>{{ lockedSeedSide === item.side ? '已锁种子' : '锁定种子' }}</span>
+        <span>{{ lockedSeedSide === item.side ? panelText('locked') : panelText('lock') }}</span>
       </button>
       <button
         class="btn btn-ghost btn-sm pb-compare-util-btn"
         type="button"
         :disabled="downloading[item.side]"
-        :aria-label="dock ? undefined : `下载${item.label}原图`"
+        :aria-label="dock ? undefined : panelText('downloadNamed', { label: item.label })"
         @click="onDownload(item.snap, item.side)"
       >
         <ArchiveIcon :name="downloadedSide === item.side ? 'success' : 'download'" />
-        <span>{{ downloadedSide === item.side ? '已导出' : '下载' }}</span>
+        <span>{{ downloadedSide === item.side ? panelText('exported') : panelText('download') }}</span>
       </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { drawingComparisonText as panelText } from '@/i18n/drawingComparison'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { CompareEntry } from './promptCompareFacts'
 import type { PromptCompareActions } from './usePromptCompareActions'

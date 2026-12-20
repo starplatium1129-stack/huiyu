@@ -1,27 +1,28 @@
 <template>
-  <section class="panel-card" aria-label="本机生成队列">
+  <section class="panel-card" :aria-label="gpuQueueStatusText('title')">
     <div class="overview-heading">
       <div>
-        <h2>本机生成队列</h2>
+        <h2>{{ gpuQueueStatusText('title') }}</h2>
         <p role="status">{{ status }}</p>
       </div>
       <button type="button" class="btn btn-ghost btn-sm" :disabled="reading" @click="refresh">
-        <ArchiveIcon name="refresh" />刷新
-      </button>
+        <ArchiveIcon name="refresh" />{{ gpuQueueStatusText('refresh') }}</button>
     </div>
     <dl v-if="queue" class="queue-readings">
-      <div v-if="queue.slotWaitMs != null"><dt>正在等待显卡</dt><dd>{{ queue.activeModel }}{{ duration(queue.slotWaitMs) }}</dd></div>
-      <div v-else><dt>正在处理</dt><dd>{{ queue.activeModel || (queue.comfyLeased ? 'ComfyUI' : queue.prewarming ? '预热中' : '空闲') }}{{ duration(queue.activeRunMs) }}</dd></div>
-      <div><dt>预计下一项</dt><dd>{{ queue.nextModel || '—' }}</dd></div>
-      <div><dt>等待中</dt><dd>{{ queue.waiting }} 项{{ duration(queue.oldestWaitMs, '最久 ') }}</dd></div>
-      <div><dt>已驻留模型</dt><dd>{{ queue.residentModel || '无' }}</dd></div>
-      <div><dt>最近一次排队</dt><dd>{{ duration(queue.lastWaitMs, '', '') || '—' }}</dd></div>
-      <div><dt>上一次执行</dt><dd>{{ duration(queue.lastRunMs, '', '') || '—' }}</dd></div>
+      <div v-if="queue.slotWaitMs != null"><dt>{{ gpuQueueStatusText('waitingGpu') }}</dt><dd>{{ queue.activeModel }}{{ duration(queue.slotWaitMs) }}</dd></div>
+      <div v-else><dt>{{ gpuQueueStatusText('processing') }}</dt><dd>{{ queue.activeModel || (queue.comfyLeased ? 'ComfyUI' : queue.prewarming ? gpuQueueStatusText('warming') : gpuQueueStatusText('idle')) }}{{ duration(queue.activeRunMs) }}</dd></div>
+      <div><dt>{{ gpuQueueStatusText('next') }}</dt><dd>{{ queue.nextModel || '—' }}</dd></div>
+      <div><dt>{{ gpuQueueStatusText('waiting') }}</dt><dd>{{ gpuQueueStatusText('count', { waiting: queue.waiting, value: duration(queue.oldestWaitMs, gpuQueueStatusText('longest')) }) }}</dd></div>
+      <div><dt>{{ gpuQueueStatusText('resident') }}</dt><dd>{{ queue.residentModel || gpuQueueStatusText('none') }}</dd></div>
+      <div><dt>{{ gpuQueueStatusText('lastQueue') }}</dt><dd>{{ duration(queue.lastWaitMs, '', '') || '—' }}</dd></div>
+      <div><dt>{{ gpuQueueStatusText('lastRun') }}</dt><dd>{{ duration(queue.lastRunMs, '', '') || '—' }}</dd></div>
     </dl>
   </section>
 </template>
 
 <script setup lang="ts">
+import { gpuQueueStatusText } from '@/i18n/gpuQueueStatus'
+
 import { computed, onActivated, onDeactivated, ref, shallowRef, watch } from 'vue'
 import { useDocumentVisibility } from '@vueuse/core'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -34,20 +35,20 @@ const reading = ref(false)
 const revision = ref(0)
 const status = computed(() => {
   const current = queue.value
-  if (!current) return reading.value ? '正在读取队列…' : '暂时无法读取本机队列，请检查服务连接。'
-  if (current.blocked) return '等待确认上一个任务已释放显卡。'
+  if (!current) return reading.value ? gpuQueueStatusText('reading') : gpuQueueStatusText('unavailable')
+  if (current.blocked) return gpuQueueStatusText('checkingRelease')
   if (current.slotWaitMs != null) {
-    const owner = current.comfyLeased ? 'ComfyUI 正在使用显卡' : current.prewarming ? '模型正在预热' : '正在等待上一个任务释放显卡'
-    return current.slotWaitMs >= 60_000 ? owner + '，已等待至少 1 分钟。请在任务中心核对进度，避免重复提交。' : owner + '，释放后开始执行。'
+    const owner = current.comfyLeased ? gpuQueueStatusText('comfy') : current.prewarming ? gpuQueueStatusText('warmingModel') : gpuQueueStatusText('waitingPrevious')
+    return current.slotWaitMs >= 60_000 ? owner + gpuQueueStatusText('longWait') : owner + gpuQueueStatusText('afterRelease')
   }
-  if (current.comfyLeased) return 'ComfyUI 正在使用显卡，释放后可接续本机任务。'
-  if (current.paused) return '队列已暂停，正在执行的任务会继续。'
-  return '本机图片与视频共用一个执行位置。优先处理手动任务，等待过久的任务会提前。'
+  if (current.comfyLeased) return gpuQueueStatusText('comfyRelease')
+  if (current.paused) return gpuQueueStatusText('paused')
+  return gpuQueueStatusText('policy')
 })
 function duration(ms?: number | null, label = '', separator = ' · ') {
   if (ms == null) return ''
   const seconds = Math.floor(ms / 1000)
-  const time = seconds < 1 ? '不足 1 秒' : seconds < 60 ? seconds + ' 秒' : Math.floor(seconds / 60) + ' 分 ' + (seconds % 60) + ' 秒'
+  const time = seconds < 1 ? gpuQueueStatusText('subSecond') : seconds < 60 ? seconds + gpuQueueStatusText('seconds') : Math.floor(seconds / 60) + gpuQueueStatusText('minutes') + (seconds % 60) + gpuQueueStatusText('seconds')
   return separator + label + time
 }
 function refresh() {

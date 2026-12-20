@@ -1,22 +1,25 @@
 <script setup lang="ts">
+import { chatRoomToolsText } from '@/i18n/chatRoomTools'
+
+import { computed } from 'vue'
 import { useCompanionToolPermissions, type CompanionToolPermissions } from '@/composables/chat/executeCompanionTool'
 const { permissions, saving, error, update } = useCompanionToolPermissions()
-const choices: Array<{ key: keyof CompanionToolPermissions; label: string }> = [
-  { key: 'readFiles', label: '读取文件与图片' }, { key: 'writeFiles', label: '写入创作文件' },
-  { key: 'captureScreen', label: '屏幕截图（逐次确认）' }, { key: 'commands', label: '执行命令（还需主机授权）' },
-]
+const choices = computed<Array<{ key: keyof CompanionToolPermissions; label: string }>>(() => [
+  { key: 'readFiles', label: chatRoomToolsText('readFiles') }, { key: 'writeFiles', label: chatRoomToolsText('writeFiles') },
+  { key: 'captureScreen', label: chatRoomToolsText('screen') }, { key: 'commands', label: chatRoomToolsText('commands') },
+])
 </script>
 
 <template>
   <fieldset class="tool-permissions">
-    <legend>本机工具权限 · 全窗口共享</legend>
+    <legend>{{ chatRoomToolsText('permissions') }}</legend>
     <div class="tool-permission-options">
       <button v-for="choice in choices" :key="choice.key" class="btn btn-ghost btn-sm" type="button"
         :aria-pressed="permissions[choice.key]" :disabled="saving" @click="update(choice.key, !permissions[choice.key])">
-        {{ choice.label }}：{{ permissions[choice.key] ? '允许' : '关闭' }}
+        {{ choice.label }}：{{ permissions[choice.key] ? chatRoomToolsText('allow') : chatRoomToolsText('off') }}
       </button>
     </div>
-    <p>允许读取的文件内容会发送给本次聊天 API；截图需每次确认截取并发送。写入仅限 creations/ 创作目录。</p>
+    <p>{{ chatRoomToolsText('disclosure') }}</p>
     <p v-if="error" role="alert">{{ error }}</p>
   </fieldset>
 </template>

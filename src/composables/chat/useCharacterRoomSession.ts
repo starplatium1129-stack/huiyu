@@ -1,3 +1,4 @@
+import { chatRoomConnectionText } from '@/i18n/chatRoomConnection'
 import { computed, nextTick, ref, watch, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
@@ -161,7 +162,7 @@ export function useCharacterRoomSession(
 
   async function clearHostConfigAndRefresh() {
     const cleared = await clearHostConfig()
-    setError(cleared ? '站主配置已清除' : '站主配置清除尚未确认，请检查连接后重试；请勿视为已停止托管。', cleared ? 'info' : 'error', 4000)
+    setError(cleared ? chatRoomConnectionText('hostCleared') : chatRoomConnectionText('hostClearUnconfirmed'), cleared ? 'info' : 'error', 4000)
   }
 
   activeChar.value = storage.state.active

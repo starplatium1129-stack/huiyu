@@ -1,0 +1,25 @@
+import type { VideoBoardFeedbackMessageKey } from '../videoBoardFeedback'
+
+export default {
+  unavailable: "Could not load storyboard video.",
+  journalUnreadable: "Could not read the previous submission record. Check the project’s generation history first.",
+  generated: "“{value}” generated. Its video is in the asset library.",
+  finished: "Shot tasks finished: {length}. See generation history for details.",
+  exported: "Full film exported. Play or save the video file.",
+  exportEnded: "Full-film export ended. See export history.",
+  exportOffline: "Full-film export is not connected in this workspace.",
+  noReceipt: "Submission receipt not yet received.",
+  exportSent: "Submitted full-film export with {length} shots.",
+  submitted: "Submitted shots: {length}.",
+  canVerify: "{value} You can verify or resend the original batch.",
+  verifyPrevious: "Verify the previous batch first.",
+  checkInputs: "Check selected shots, versions and settings.",
+  otherWindow: "Another window changed the pending batch. Check project history first.",
+  found: "Original batch found.",
+  cancelled: "Shot task canceled.",
+  cancelRequested: "Cancellation requested. Checking shot status.",
+  paused: "Local queue paused for later tasks. The running shot will continue.",
+  resumed: "Local queue resumed.",
+  replaced: "Replaced the timeline clip for “{title}”.",
+  cancelExport: "Cancellation requested for this full-film export.",
+} satisfies Readonly<Record<VideoBoardFeedbackMessageKey, string>>

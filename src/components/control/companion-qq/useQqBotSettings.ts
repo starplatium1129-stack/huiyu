@@ -1,3 +1,5 @@
+import { useQqBotSettingsText } from '@/i18n/useQqBotSettings'
+import { companionChatCommands } from '@/api/companionChatCommands'
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import {
   chatApi, companionQqApi, type QqBotsResponse, type QqChannelStatus, type QqCharacterId,
@@ -58,17 +60,17 @@ export function useQqBotSettings(isActive: () => boolean) {
   const voiceProfileOptions = useQqVoiceProfileOptions(voiceStatus)
 
   const savedSecret = computed(() => Boolean(activeBot.value?.configured && activeBot.value.appId === appId.value))
-  const idError = computed(() => attempted.value && !/^\d{1,24}$/.test(appId.value) ? '请输入 QQ 开放平台里的数字 AppID。' : '')
-  const secretError = computed(() => attempted.value && (!savedSecret.value || secret.value) && !/^[\x21-\x7E]{8,512}$/.test(secret.value) ? '请检查 AppSecret 是否复制完整。' : '')
-  const pairCommand = computed(() => activeBot.value?.pairCode ? `/绑定 ${activeBot.value.pairCode}` : '')
-  const groupPairCommand = computed(() => activeBot.value?.groupPairCode ? `/绑定群 ${activeBot.value.groupPairCode}` : '')
-  const friendPairCommand = computed(() => activeBot.value?.friendPairCode ? `/绑定好友 ${activeBot.value.friendPairCode}` : '')
+  const idError = computed(() => attempted.value && !/^\d{1,24}$/.test(appId.value) ? useQqBotSettingsText('invalidAppId') : '')
+  const secretError = computed(() => attempted.value && (!savedSecret.value || secret.value) && !/^[\x21-\x7E]{8,512}$/.test(secret.value) ? useQqBotSettingsText('invalidSecret') : '')
+  const pairCommand = computed(() => activeBot.value?.pairCode ? `${companionChatCommands.pairOwner} ${activeBot.value.pairCode}` : '')
+  const groupPairCommand = computed(() => activeBot.value?.groupPairCode ? `${companionChatCommands.pairGroup} ${activeBot.value.groupPairCode}` : '')
+  const friendPairCommand = computed(() => activeBot.value?.friendPairCode ? `${companionChatCommands.pairFriend} ${activeBot.value.friendPairCode}` : '')
   const showMuseDisclosure = computed(() => Boolean(activeBot.value && (activeBot.value.groupMuse || activeBot.value.privateMuse || !bots.value.some(bot => bot.id !== activeBot.value?.id && (bot.groupMuse || bot.privateMuse)))))
 
   const summaryLabel = computed(() => {
-    if (!bots.value.length) return '未配置'
+    if (!bots.value.length) return useQqBotSettingsText('unconfigured')
     const online = bots.value.filter(bot => bot.phase === 'online').length
-    return `已配置 ${bots.value.length} 个 · ${online} 个在线`
+    return useQqBotSettingsText('botSummary', { length: bots.value.length, online })
   })
 
   const serviceStatus = useQqServiceStatus({ chatProvider, chatGptStatus, groupDrawing, voiceStatus })
@@ -251,7 +253,7 @@ export function useQqBotSettings(isActive: () => boolean) {
       }
     } catch (error) {
       if (!signal.aborted && !loaded.value) {
-        feedback.value = error instanceof Error ? error.message : '无法读取 QQ 机器人设置。'
+        feedback.value = error instanceof Error ? error.message : useQqBotSettingsText('readFailed')
       }
     } finally {
       if (!signal.aborted) { refreshing = false; schedule() }
@@ -270,7 +272,7 @@ export function useQqBotSettings(isActive: () => boolean) {
         applyResponse(result, restoreFields)
       }
     } catch (error) {
-      if (!signal.aborted) feedback.value = error instanceof Error ? error.message : '连接设置暂时无法保存。'
+      if (!signal.aborted) feedback.value = error instanceof Error ? error.message : useQqBotSettingsText('saveFailed')
     } finally {
       if (!signal.aborted) { busy.value = false; schedule() }
     }

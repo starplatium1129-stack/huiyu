@@ -2,21 +2,19 @@
   <section class="chat-sprites-panel room-tool-panel" aria-labelledby="chatSpritesTitle">
     <header class="room-tool-heading">
       <div>
-        <h2 id="chatSpritesTitle">情绪差分立绘 · {{ character.name }}</h2>
+        <h2 id="chatSpritesTitle">{{ chatRoomSpritesText('title', { name: character.name }) }}</h2>
       </div>
-      <button type="button" class="btn btn-quiet btn-icon" aria-label="关闭表情差分面板" @click="emit('close')">
+      <button type="button" class="btn btn-quiet btn-icon" :aria-label="chatRoomSpritesText('close')" @click="emit('close')">
         <ArchiveIcon name="close" />
       </button>
     </header>
     <div class="room-tool-body sprites-panel-body">
-      <p class="sprites-help">
-        为导入的角色卡生成 6 种情绪立绘；对话情绪变化时将自动切换舞台立绘。
-        <template v-if="catalogId">已关联素材库角色「{{ catalogId }}」，将沿用其角色外观配方。</template>
+      <p class="sprites-help">{{ chatRoomSpritesText('help') }}<template v-if="catalogId">{{ chatRoomSpritesText('linked', { catalogId }) }}</template>
       </p>
 
       <section v-if="!catalogId" class="sprites-appearance-box">
         <div class="sprites-appearance-head">
-          <label class="studio-field-label" for="card-appearance-tags">英文外观特征（用于未绑定卡片生图）</label>
+          <label class="studio-field-label" for="card-appearance-tags">{{ chatRoomSpritesText('appearance') }}</label>
           <button
             type="button"
             class="btn btn-ghost btn-sm"
@@ -24,7 +22,7 @@
             @click="inferFromAvatar"
           >
             <ArchiveIcon name="eye" />
-            <span>{{ inferring ? '反推中…' : '自动反推头像外观' }}</span>
+            <span>{{ inferring ? chatRoomSpritesText('analyzing') : chatRoomSpritesText('analyze') }}</span>
           </button>
         </div>
         <textarea
@@ -33,7 +31,7 @@
           class="textarea sprites-tags-input"
           maxlength="1200"
           rows="2"
-          placeholder="例如：1girl, silver hair, twin tails, violet eyes, black hair ribbon"
+          :placeholder="chatRoomSpritesText('example')"
           @change="persistAppearanceTags"
         ></textarea>
       </section>
@@ -46,39 +44,37 @@
           @click="generateMissing"
         >
           <ArchiveIcon name="spark" />
-          <span>{{ missingEmotions.length ? `一键补齐缺失（${missingEmotions.length} 张）` : '6 种表情已全部就绪' }}</span>
+          <span>{{ missingEmotions.length ? chatRoomSpritesText('fill', { length: missingEmotions.length }) : chatRoomSpritesText('ready') }}</span>
         </button>
-        <button v-if="busy" type="button" class="btn btn-ghost btn-sm" @click="cancelGeneration">停止生成</button>
+        <button v-if="busy" type="button" class="btn btn-ghost btn-sm" @click="cancelGeneration">{{ chatRoomSpritesText('stop') }}</button>
         <span v-if="statusText" class="sprites-status" role="status">{{ statusText }}</span>
       </div>
 
       <div class="sprites-grid">
         <article v-for="meta in CARD_SPRITE_EMOTIONS" :key="meta.id" class="sprite-slot-card">
           <div class="sprite-slot-preview">
-            <img v-if="previews[meta.id]" :src="previews[meta.id]" :alt="`${character.name} ${meta.label}立绘`" />
+            <img v-if="previews[meta.id]" :src="previews[meta.id]" :alt="chatRoomSpritesText('portrait', { name: character.name, label: chatRoomPortraitText(meta.id) })" />
             <div v-else class="sprite-slot-empty">
               <ArchiveIcon name="image" />
-              <span>未生成</span>
+              <span>{{ chatRoomSpritesText('notGenerated') }}</span>
             </div>
           </div>
           <div class="sprite-slot-foot">
-            <strong>{{ meta.label }}</strong>
+            <strong>{{ chatRoomPortraitText(meta.id) }}</strong>
             <div class="sprite-slot-actions">
               <button
                 v-if="record.sprites[meta.id]"
                 type="button"
                 class="btn btn-quiet btn-sm"
                 @click="emit('preview-emotion', meta.id)"
-              >
-                预览
-              </button>
+              >{{ chatRoomSpritesText('preview') }}</button>
               <button
                 type="button"
                 class="btn btn-ghost btn-sm"
                 :disabled="busy"
                 @click="generateSingle(meta.id)"
               >
-                {{ record.sprites[meta.id] ? '重绘' : '生成' }}
+                {{ record.sprites[meta.id] ? chatRoomSpritesText('redraw') : chatRoomSpritesText('generate') }}
               </button>
               <button
                 v-if="record.sprites[meta.id]"
@@ -86,9 +82,7 @@
                 class="btn btn-quiet btn-sm"
                 :disabled="busy"
                 @click="deleteSlot(meta.id)"
-              >
-                移除
-              </button>
+              >{{ chatRoomSpritesText('remove') }}</button>
             </div>
           </div>
         </article>
@@ -98,6 +92,10 @@
 </template>
 
 <script setup lang="ts">
+import { chatRoomPortraitText } from '@/i18n/chatRoomPortrait'
+import { deferredChatText, useChatUiFeedback } from '@/composables/chat/chatUiFeedback'
+import { chatRoomSpritesText } from '@/i18n/chatRoomSprites'
+
 import { computed, onScopeDispose, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { CharacterConfig } from '@/config/characters'
@@ -109,6 +107,8 @@ import {
   CARD_SPRITE_EMOTIONS, getCardSpriteRecord, removeCardSpriteSlot, saveCardSpriteSlot,
   setCardAppearanceTags, type CardSpriteEmotion, dispatchChatCardSpritesChanged,
 } from '@/utils/chatCardSprites'
+
+const feedbackText = deferredChatText(chatRoomSpritesText)
 
 const props = defineProps<{
   character: CharacterConfig
@@ -126,7 +126,7 @@ const appearanceTags = ref(record.value.appearanceTags)
 const previews = ref<Partial<Record<CardSpriteEmotion, string>>>({})
 const busy = ref(false)
 const inferring = ref(false)
-const statusText = ref('')
+const statusText = useChatUiFeedback()
 
 let activeController: AbortController | null = null
 let previewController: AbortController | null = null
@@ -201,7 +201,7 @@ async function inferFromAvatar() {
   const controller = new AbortController()
   activeController = controller
   inferring.value = true
-  statusText.value = '正在识别角色头像特征…'
+  statusText.value = feedbackText('analyzingStatus')
   try {
     const { inferCardAppearanceTags } = await import('@/composables/chat/companionImageGeneration')
     if (!isCurrentOperation(controller, targetCharId)) return
@@ -209,12 +209,12 @@ async function inferFromAvatar() {
     if (!isCurrentOperation(controller, targetCharId)) return
     appearanceTags.value = tags
     record.value = setCardAppearanceTags(targetCharId, tags)
-    statusText.value = '已提取外观特征词条，可按需微调后生成差分。'
+    statusText.value = feedbackText('analyzed')
   } catch (error) {
     if (isCurrentOperation(controller, targetCharId)) {
-      const msg = error instanceof Error ? error.message : '外观反推失败'
+      const msg = error instanceof Error ? error.message : feedbackText('analysisError')
       statusText.value = msg
-      emit('notice', msg, 'warning')
+      emit('notice', typeof msg === 'function' ? msg() : msg, 'warning')
     }
   } finally {
     if (activeController === controller) stopActiveOperation()
@@ -250,13 +250,13 @@ async function generateSingle(emotion: CardSpriteEmotion) {
     dispatchChatCardSpritesChanged()
     await loadSlotPreviews()
     if (!isCurrentOperation(controller, targetCharId)) return
-    statusText.value = '立绘已保存。'
+    statusText.value = feedbackText('saved')
     emit('preview-emotion', emotion)
   } catch (error) {
     if (isCurrentOperation(controller, targetCharId)) {
-      const msg = error instanceof Error ? error.message : '生成失败'
+      const msg = error instanceof Error ? error.message : feedbackText('generateError')
       statusText.value = msg
-      emit('notice', msg, 'error')
+      emit('notice', typeof msg === 'function' ? msg() : msg, 'error')
     }
   } finally {
     if (activeController === controller) stopActiveOperation()
@@ -289,12 +289,12 @@ async function generateMissing() {
         void loadSlotPreviews()
       },
     })
-    if (isCurrentOperation(controller, targetCharId)) statusText.value = `已完成 ${count} 张情绪差分立绘。`
+    if (isCurrentOperation(controller, targetCharId)) statusText.value = feedbackText('done', { count })
   } catch (error) {
     if (isCurrentOperation(controller, targetCharId)) {
-      const msg = error instanceof Error ? error.message : '批量生成未完成'
+      const msg = error instanceof Error ? error.message : feedbackText('batchError')
       statusText.value = msg
-      emit('notice', msg, 'warning')
+      emit('notice', typeof msg === 'function' ? msg() : msg, 'warning')
     }
   } finally {
     if (activeController === controller) stopActiveOperation()
@@ -303,7 +303,7 @@ async function generateMissing() {
 
 function cancelGeneration() {
   activeController?.abort('user-cancel')
-  statusText.value = '已停止生成。'
+  statusText.value = feedbackText('stopped')
 }
 
 function deleteSlot(emotion: CardSpriteEmotion) {

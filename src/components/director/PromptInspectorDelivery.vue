@@ -17,13 +17,13 @@
 
           <!-- 批量出图入口（多场景 / 多角色） -->
           <div class="batch-entry-row">
-            <StudioTooltip anchor :content="generationBusy ? BUSY_HINT : (batchRunning ? '查看批量进度' : '批量生成多场景或多角色')">
+            <StudioTooltip anchor :content="generationBusy ? BUSY_HINT : (batchRunning ? panelText('checkBatch') : panelText('batchHint'))">
               <button
                 class="btn btn-ghost"
                 type="button"
                 :disabled="generationBusy"
                 @click="openBatch"
-              >{{ batchRunning ? '批量进度' : '批量出图' }}</button>
+              >{{ batchRunning ? panelText('batchProgress') : panelText('batchGenerate') }}</button>
             </StudioTooltip>
           </div>
 
@@ -32,8 +32,8 @@
 
           <!-- 出图自动入册偏好（2026-08-31 用户偏好：默认关；开则直出成片自动进作品册，
                批量/队列不受此开关影响，它们按收集语义始终入册） -->
-          <ToggleSwitch v-model="autoSaveToGallery" class="auto-save-gallery-row" label="出图自动入册">
-            <span class="auto-save-gallery-label">出图自动入册</span>
+          <ToggleSwitch v-model="autoSaveToGallery" class="auto-save-gallery-row" :label="panelText('autoSave')">
+            <span class="auto-save-gallery-label">{{ panelText('autoSave') }}</span>
           </ToggleSwitch>
 
           <VoiceStudio
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingInspectorText as panelText } from '@/i18n/drawingInspector'
 import { defineAsyncComponent } from 'vue'
 import type { PromptDeliveryBindings } from '@/composables/prompt/promptPanelBindings'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
@@ -70,7 +71,7 @@ const props = defineProps<{ bindings: PromptDeliveryBindings }>()
 const { voiceStudioRef, pb, generationBusy, legacyProgress, animaOnline, sdQueue, BUSY_HINT, autoSaveToGallery, batchRunning, batchOpen, queuePausedReason, scenes, batchPanelDeps } = props.bindings
 async function openBatch() {
   try { await batchPanelDeps.pb.loadPopularCatalog(); batchOpen.value = true }
-  catch { batchPanelDeps.pb.flash('批量绘制的角色资料暂时无法读取，请重试。') }
+  catch { batchPanelDeps.pb.flash(panelText('characterReadFailed')) }
 }
 </script>
 

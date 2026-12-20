@@ -3,20 +3,21 @@
     <div class="creative-library-heading" data-route-arrive>
       <img class="creative-library-mark" :src="current.art.value" alt="" width="96" height="96" decoding="async" draggable="false" />
       <div>
-        <h1 data-screentone-furniture>{{ current.title }}</h1>
+        <h1 data-screentone-furniture>{{ shellText('models') }}</h1>
       </div>
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
+import { shellText } from '@/i18n/shell'
 import { computed } from 'vue'
 import { useThemeIllustration } from '@/composables/useThemeIllustration'
 import model from '@/assets/illustrations/atelier-model-spot.webp'
 
 const props = defineProps<{ chapter: 'lora' }>()
 const chapters = {
-  lora: { title: '模型资料', art: useThemeIllustration(model, 'model') },
+  lora: { art: useThemeIllustration(model, 'model') },
 } as const
 const current = computed(() => chapters[props.chapter])
 </script>

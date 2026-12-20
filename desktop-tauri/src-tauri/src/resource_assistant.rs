@@ -24,7 +24,9 @@ pub fn trusted(window: &tauri::Webview<tauri::Wry>) -> bool {
     window.label() == "resource-assistant" && window.url().is_ok_and(|url|
         crate::ui_entry::native_origin(&url) && url.path() == "/resource-assistant.html")
 }
-pub fn open(app: &AppHandle) -> Result<(), String> {
+pub fn open(app: &AppHandle) -> Result<(), String> { open_with_locale(app, None) }
+
+fn open_with_locale(app: &AppHandle, opener: Option<&str>) -> Result<(), String> {
     // Opening can arrive from the UI and the single-instance launcher at once.
     let host = app.state::<ResourceAssistant>();
     let _opening = host.1.lock().map_err(|_| "无法打开资源安装助手，请重新启动绘遇。".to_string())?;
@@ -33,8 +35,24 @@ pub fn open(app: &AppHandle) -> Result<(), String> {
     }
     let mut builder = tauri::WebviewWindowBuilder::new(app, "resource-assistant",
         tauri::WebviewUrl::App("resource-assistant.html".into()))
-        .title("绘遇 · 资源安装助手").inner_size(1000.0, 760.0).min_inner_size(680.0, 560.0)
+        .inner_size(1000.0, 760.0).min_inner_size(680.0, 560.0)
         .center().on_navigation(|url| crate::ui_entry::native_origin(url) && url.path() == "/resource-assistant.html");
+    // Prefer the launching UI's validated presentation preference, including an
+    // unflushed selection. Direct launch/recovery can use the bounded committed
+    // local snapshot. Never consult this machine's snapshot for an external host.
+    let state = app.state::<AppState>();
+    let managed = app.try_state::<crate::gateway::GatewaySupervisor>().is_some_and(|g| g.owns_gateway());
+    let locale = opener.filter(|s| matches!(*s, "zh-CN" | "en" | "ja")).or_else(|| {
+        if state.bundled_ui || managed {
+            crate::atelier_boot::offline_ui_locale(&state.paths.config_root, &state.paths.source_profile_id, state.bundled_ui)
+        } else { None }
+    });
+    let (title, script) = match locale {
+        Some("en") => ("HUIYU · Resource installer", "window.__HUIYU_RESOURCE_LOCALE__='en'"),
+        Some("ja") => ("HUIYU · リソースインストーラー", "window.__HUIYU_RESOURCE_LOCALE__='ja'"),
+        _ => ("绘遇 · 资源安装助手", "window.__HUIYU_RESOURCE_LOCALE__='zh-CN'"),
+    };
+    builder = builder.title(title).initialization_script(script);
     if let Some(profile) = crate::ui_entry::isolated_profile() { builder = builder.data_directory(profile); }
     let window = builder.build().map_err(|error| error.to_string())?;
     let handle = app.clone();
@@ -60,7 +78,9 @@ pub fn open_in_background(app: &AppHandle) {
 }
 
 #[tauri::command]
-pub async fn open_resource_assistant(app: AppHandle) -> Result<(), String> { open(&app) }
+pub async fn open_resource_assistant(app: AppHandle, ui_locale: Option<String>) -> Result<(), String> {
+    open_with_locale(&app, ui_locale.as_deref())
+}
 
 fn snapshot(job: &Job) -> Value {
     let mut value = json!({"stage":"idle","phase":"","done":0,"total":0,"preview":null,"result":null,"error":null});

@@ -1,3 +1,4 @@
+import { homeText as t } from '@/i18n/home'
 import { useDevicePixelRatio, useIntersectionObserver, useResizeObserver } from '@vueuse/core'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { artworkTimestamp } from '@/application/artwork/artworkRepository'
@@ -133,7 +134,7 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>, foreground: Re
     request?.abort(); request = null; loading.value = false
     sourceRevision.value++
     clearCovers(); recentWorks.value = []
-    error.value = '作品来源已变化，请重新读取最近创作。'
+    error.value = t('recentSourceChanged')
   }
   const stopRuntime = onRuntimeChange(refreshSource)
   watch(runtimeResourceIdentity, refreshSource, { flush: 'sync' })
@@ -170,7 +171,7 @@ export function useHomeRecentWorks(grid: Ref<HTMLElement | null>, foreground: Re
       await nextTick()
       releaseUnusedCovers()
     } catch (cause) {
-      if (current()) { recentWorks.value = []; error.value = '作品库暂时无法读取，请重试。'; console.warn('读取历史失败', cause) }
+      if (current()) { recentWorks.value = []; error.value = t('libraryReadFailed'); console.warn('读取历史失败', cause) }
     } finally {
       refreshSource()
       if (request === controller) { loading.value = false; request = null; loadCovers() }
@@ -378,7 +379,7 @@ export function useHomeSceneHighlights(enabled: () => boolean) {
     } catch (cause) {
       if (!current()) return
       if (fullCatalogRequested) {
-        error.value = '画页暂时无法更新，请再试一次。'
+        error.value = t('pageUpdateFailed')
         console.warn('场景加载失败：', cause instanceof Error ? cause.message : String(cause))
         return
       }
@@ -386,7 +387,7 @@ export function useHomeSceneHighlights(enabled: () => boolean) {
       try { await fullCatalog() }
       catch (fallbackError) {
         if (current()) {
-          error.value = '画页暂时无法更新，请再试一次。'
+          error.value = t('pageUpdateFailed')
           console.warn('场景加载失败：', fallbackError instanceof Error ? fallbackError.message : String(fallbackError))
         }
       }

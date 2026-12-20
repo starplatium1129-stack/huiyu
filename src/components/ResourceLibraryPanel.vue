@@ -1,26 +1,26 @@
 <template>
   <section id="control-library" ref="libraryRegion" class="resource-library tw:p-s-5 tw:rounded-xl tw:text-primary tw:min-w-0" aria-labelledby="resource-library-title" tabindex="-1" :aria-busy="loading">
     <header class="resource-heading tw:flex tw:items-center tw:justify-between tw:gap-s-3">
-      <div><span class="resource-eyebrow">资源管理</span><h2 id="resource-library-title">资源与素材</h2></div>
-      <button v-if="isLocal" class="btn btn-ghost btn-sm" type="button" :disabled="loading || submitting" :aria-busy="loading" @click="recheck"><ArchiveIcon name="refresh" />{{ loading ? '检查中…' : '重新检查' }}</button>
+      <div><span class="resource-eyebrow">{{ resourceLibraryText('resourceManagement') }}</span><h2 id="resource-library-title">{{ resourceLibraryText('resourceLibrary') }}</h2></div>
+      <button v-if="isLocal" class="btn btn-ghost btn-sm" type="button" :disabled="loading || submitting" :aria-busy="loading" @click="recheck"><ArchiveIcon name="refresh" />{{ loading ? resourceLibraryText('checking') : resourceLibraryText('recheck') }}</button>
     </header>
-    <p v-if="!isLocal" role="status">资源管理仅在本机控制室开放。</p>
+    <p v-if="!isLocal" role="status">{{ resourceLibraryText('localOnly') }}</p>
     <template v-else>
-      <section class="media-packs-section" aria-label="在线资源包管理">
+      <section class="media-packs-section" :aria-label="resourceLibraryText('onlinePackManagement')">
         <div class="media-packs-toolbar">
           <div>
-            <h3>在线图片资源包</h3>
-            <p class="media-packs-lead">安装包默认仅保留角色缩略图，可在此按需下载高清立绘或样张库，完成后自动生效无需重启。</p>
+            <h3>{{ resourceLibraryText('onlineImagePacks') }}</h3>
+            <p class="media-packs-lead">{{ resourceLibraryText('packIntro') }}</p>
           </div>
           <div class="media-packs-toolbar-actions">
             <button v-if="hasMissingMediaPack" class="btn btn-primary btn-sm" type="button" :disabled="!mediaPacks.canInstall.value" @click="mediaPacks.installPreset('missing')">
-              <ArchiveIcon name="download" />一键补齐缺失
+              <ArchiveIcon name="download" />{{ resourceLibraryText('installMissing') }}
             </button>
             <button class="btn btn-ghost btn-sm" type="button" :disabled="mediaPacks.loading.value || mediaPacks.submitting.value" @click="mediaPacks.refresh(true)">
-              <ArchiveIcon name="refresh" />{{ mediaPacks.loading.value ? '检查中…' : '检查更新' }}
+              <ArchiveIcon name="refresh" />{{ mediaPacks.loading.value ? resourceLibraryText('checking') : resourceLibraryText('checkUpdates') }}
             </button>
             <button class="btn btn-ghost btn-sm" type="button" @click="mediaPacks.openOnboarding()">
-              <ArchiveIcon name="info" />下载引导
+              <ArchiveIcon name="info" />{{ resourceLibraryText('downloadGuide') }}
             </button>
           </div>
         </div>
@@ -38,11 +38,11 @@
             class="media-panel-progress"
             max="100"
             :value="mediaProgressPct"
-            aria-label="资源包下载与安装进度"
+            :aria-label="resourceLibraryText('packProgress')"
           />
           <div v-if="downloadActive" class="media-task-meta">
             <span v-if="mediaPacks.task.value.phase === 'extracting' && mediaPacks.task.value.filesTotal > 0">
-              正在解压：{{ mediaPacks.task.value.filesDone }} / {{ mediaPacks.task.value.filesTotal }} 个文件
+              {{ resourceLibraryText('extractingFiles', { filesDone: mediaPacks.task.value.filesDone, filesTotal: mediaPacks.task.value.filesTotal }) }}
             </span>
             <span v-else-if="mediaPacks.task.value.total > 0">
               {{ formatPackBytes(mediaPacks.task.value.bytes) }} / {{ formatPackBytes(mediaPacks.task.value.total) }}
@@ -55,7 +55,7 @@
           <p v-if="mediaPacks.task.value.error" class="resource-task-error" role="alert">{{ mediaPacks.task.value.error }}</p>
         </div>
         <p v-else-if="mediaPacks.completedDownload.value" class="media-task-ok" role="status">
-          <ArchiveIcon name="success" />已下载：{{ mediaPacks.completedDownload.value }}
+          <ArchiveIcon name="success" />{{ resourceLibraryText('downloadedItem', { completedDownload: mediaPacks.completedDownload.value }) }}
         </p>
         <p v-if="mediaPacks.error.value" class="resource-notice" role="alert">{{ mediaPacks.error.value }}</p>
 
@@ -72,13 +72,13 @@
             </div>
             <p class="media-pack-desc">{{ pack.description }}</p>
             <div class="media-pack-stats">
-              <span v-if="pack.installed && pack.installedBytes > 0">已占用 {{ formatPackBytes(pack.installedBytes) }}</span>
-              <span v-else-if="pack.remote.bytes > 0">包大小约 {{ formatPackBytes(pack.remote.downloadBytes || pack.remote.bytes) }}</span>
+              <span v-if="pack.installed && pack.installedBytes > 0">{{ resourceLibraryText('diskUsed', { value: formatPackBytes(pack.installedBytes) }) }}</span>
+              <span v-else-if="pack.remote.bytes > 0">{{ resourceLibraryText('packSize', { value: formatPackBytes(pack.remote.downloadBytes || pack.remote.bytes) }) }}</span>
               <span v-if="pack.remote.updateAvailable && pack.remote.isDeltaUpdate && (pack.remote.downloadBytes || 0) > 0">
-                增量更新约 {{ formatPackBytes(pack.remote.downloadBytes!) }}
+                {{ resourceLibraryText('deltaSize', { value: formatPackBytes(pack.remote.downloadBytes!) }) }}
               </span>
-              <span v-if="pack.partialBytes > 0 && !pack.installed">已缓存 {{ formatPackBytes(pack.partialBytes) }}（可续传）</span>
-              <span v-else-if="pack.installedVersion && !['bundled', 'local', 'offline'].includes(pack.installedVersion)">版本 {{ pack.installedVersion }}</span>
+              <span v-if="pack.partialBytes > 0 && !pack.installed">{{ resourceLibraryText('cachedBytes', { value: formatPackBytes(pack.partialBytes) }) }}</span>
+              <span v-else-if="pack.installedVersion && !['bundled', 'local', 'offline'].includes(pack.installedVersion)">{{ resourceLibraryText('installedVersion', { installedVersion: pack.installedVersion }) }}</span>
             </div>
             <div class="media-pack-actions">
               <button
@@ -90,7 +90,7 @@
                 @click="mediaPacks.startInstall([pack.id])"
               >
                 <ArchiveIcon name="download" />
-                {{ pack.remote.updateAvailable ? (pack.remote.isDeltaUpdate ? '增量更新' : '更新到新版') : pack.partialBytes > 0 ? '继续下载' : '在线下载' }}
+                {{ pack.remote.updateAvailable ? (pack.remote.isDeltaUpdate ? resourceLibraryText('deltaUpdate') : resourceLibraryText('updatePack')) : pack.partialBytes > 0 ? resourceLibraryText('resumeDownload') : resourceLibraryText('downloadOnline') }}
               </button>
               <button
                 v-else-if="pack.source === 'downloaded'"
@@ -99,7 +99,7 @@
                 :disabled="!mediaPacks.canInstall.value"
                 @click="mediaPacks.startInstall([pack.id])"
               >
-                <ArchiveIcon name="refresh" />重新下载校验
+                <ArchiveIcon name="refresh" />{{ resourceLibraryText('redownloadVerify') }}
               </button>
               <button
                 v-if="pack.canUninstall"
@@ -108,16 +108,16 @@
                 :disabled="!mediaPacks.canUninstall(pack.id)"
                 @click="mediaPacks.uninstall(pack.id)"
               >
-                <ArchiveIcon name="trash" />卸载释放空间
+                <ArchiveIcon name="trash" />{{ resourceLibraryText('uninstallFreeSpace') }}
               </button>
             </div>
           </article>
         </div>
 
         <details class="media-mirror-details">
-          <summary><ArchiveIcon name="gear" />下载源与镜像加速设置</summary>
+          <summary><ArchiveIcon name="gear" />{{ resourceLibraryText('mirrorSettings') }}</summary>
           <div class="media-mirror-form">
-            <label for="media-mirror-input">自定义 GitHub 镜像加速前缀（留空自动优选内置镜像与直连）</label>
+            <label for="media-mirror-input">{{ resourceLibraryText('mirrorPrefix') }}</label>
             <div class="media-mirror-row">
               <input
                 id="media-mirror-input"
@@ -125,42 +125,42 @@
                 @input="editMirror"
                 type="url"
                 class="studio-input"
-                placeholder="例如：https://gh-proxy.org"
+                :placeholder="resourceLibraryText('mirrorExample')"
               />
               <button class="btn btn-ghost btn-sm" type="button" :disabled="!canSaveMirror" :aria-busy="savingMirror" @click="applyMirrorSettings">
-                {{ savingMirror ? mediaPacks.loading.value ? '检查中…' : '保存中…' : '保存并检查' }}
+                {{ savingMirror ? mediaPacks.loading.value ? resourceLibraryText('checking') : resourceLibraryText('saving') : resourceLibraryText('saveAndCheck') }}
               </button>
             </div>
             <p v-if="mirrorIssue" class="resource-notice" role="alert">{{ mirrorIssue }}</p>
             <p v-else-if="mirrorNotice" class="media-mirror-note" role="status">{{ mirrorNotice }}</p>
             <p v-if="mediaPacks.status.value?.remoteError" class="media-mirror-note" role="status">
-              最近索引检查：{{ mediaPacks.status.value.remoteError }}
+              {{ resourceLibraryText('indexCheck', { remoteError: mediaPacks.status.value.remoteError }) }}
             </p>
           </div>
         </details>
       </section>
 
       <ResourceInstallEntry v-if="desktop" />
-      <div class="resource-version"><span class="resource-label">当前使用</span><strong>{{ !status ? '状态待确认' : status.mounted ? status.directoryRoot ? '直接使用素材目录' : '已安装资源' : '随包基础资源' }}</strong>
+      <div class="resource-version"><span class="resource-label">{{ resourceLibraryText('currentResources') }}</span><strong>{{ !status ? resourceLibraryText('statusPending') : status.mounted ? status.directoryRoot ? resourceLibraryText('directoryLinked') : resourceLibraryText('installedAssets') : resourceLibraryText('bundledAssets') }}</strong>
         <StudioTooltip v-if="status?.mounted && status.current" :content="status.current.identity">
           <code tabindex="0">{{ status.current.releaseId }} · {{ status.current.identity.slice(0, 12) }}</code>
         </StudioTooltip>
         <code v-if="status?.directoryRoot">{{ status.directoryRoot }}</code>
       </div>
-      <p v-if="!status && loading && !error" role="status">正在读取资源库…</p>
+      <p v-if="!status && loading && !error" role="status">{{ resourceLibraryText('loadingLibrary') }}</p>
       <p v-if="error" class="resource-notice" role="alert">{{ error }}</p>
       <p v-if="status?.issue" class="resource-notice" role="alert">{{ status.issue.message }}</p>
-      <p v-if="!desktop && status && !status.configured" class="resource-description">在绘遇桌面端打开资源安装助手，即可导入官方素材 ZIP。</p>
-      <p v-else-if="!desktop && status && !status.managementEnabled" class="resource-description">已配置资源库的管理操作需在本机启用。</p>
+      <p v-if="!desktop && status && !status.configured" class="resource-description">{{ resourceLibraryText('openDesktopForZip') }}</p>
+      <p v-else-if="!desktop && status && !status.managementEnabled" class="resource-description">{{ resourceLibraryText('localManagementRequired') }}</p>
       <div v-if="!desktop && status?.releases.length && !status.directoryRoot" class="resource-selection tw:grid tw:gap-s-2">
-        <label for="resource-release">选择资源版本</label>
+        <label for="resource-release">{{ resourceLibraryText('chooseRelease') }}</label>
         <StudioSelect id="resource-release" :model-value="selectedId" :disabled="busy || loading" @update:model-value="selectRelease"
-          :options="status?.releases.map(release => ({ value: release.id, label: `${release.label} · ${release.kind === 'delta' ? '增量更新' : '完整资源'}` }))" />
-        <p v-if="selected" class="resource-description">{{ selected.source === 'offline' ? '本地资源包 · 安装时校验' : selected.downloaded ? '下载缓存已就绪 · 安装时重新校验' : '在线资源 · 先下载，再安装' }}</p>
-        <p v-else class="resource-description" role="status">请核对当前目录，重新选择要使用的资源版本。</p>
+          :options="status?.releases.map(release => ({ value: release.id, label: `${release.label} · ${release.kind === 'delta' ? resourceLibraryText('deltaUpdate') : resourceLibraryText('fullResources')}` }))" />
+        <p v-if="selected" class="resource-description">{{ selected.source === 'offline' ? resourceLibraryText('offlineReleaseHint') : selected.downloaded ? resourceLibraryText('cachedReleaseHint') : resourceLibraryText('onlineReleaseHint') }}</p>
+        <p v-else class="resource-description" role="status">{{ resourceLibraryText('reselectVersion') }}</p>
       </div>
       <div v-if="status?.task" class="resource-task" :data-state="status.task.state" :aria-busy="status.busy">
-        <span class="resource-label">{{ status.busy ? '当前任务' : '上次任务' }}</span>
+        <span class="resource-label">{{ status.busy ? resourceLibraryText('currentTask') : resourceLibraryText('lastTask') }}</span>
         <SetupTransferProgress v-if="status.busy" :title="taskMessage" :phase="status.task.phase"
           :received="status.task.bytes" :total="status.task.total" :message="taskDetail" scope="file" />
         <template v-else>
@@ -173,26 +173,27 @@
         <!-- 按下到松开之间，轮询可能替换所选版本、待恢复任务或当前版本。 -->
         <div class="resource-primary-actions">
           <button v-if="selected?.source === 'http'" :key="'download:' + selected.id"
-            class="btn" :class="selected.downloaded || status?.recoveryRequired ? 'btn-ghost' : 'btn-primary'" type="button" :disabled="!canDownload" @click="run('download')"><ArchiveIcon name="download" />下载资源</button>
+            class="btn" :class="selected.downloaded || status?.recoveryRequired ? 'btn-ghost' : 'btn-primary'" type="button" :disabled="!canDownload" @click="run('download')"><ArchiveIcon name="download" />{{ resourceLibraryText('downloadResources') }}</button>
           <button v-if="selected" :key="'import:' + selected.id"
-            class="btn" :class="canImport && !status?.recoveryRequired ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="!canImport" @click="run('import')"><ArchiveIcon name="image" />安装所选版本</button>
+            class="btn" :class="canImport && !status?.recoveryRequired ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="!canImport" @click="run('import')"><ArchiveIcon name="image" />{{ resourceLibraryText('installRelease') }}</button>
           <button v-if="status?.recoveryRequired" :key="'recover:' + status.task?.id"
-            class="btn btn-primary" type="button" :disabled="!enabled" @click="run('recover')">继续恢复</button>
-          <button v-if="status?.busy" :key="status.task?.id" class="btn btn-ghost" type="button" :disabled="!canCancel" @click="cancel">{{ status.task?.state === 'cancelling' ? '正在取消…' : '取消操作' }}</button>
+            class="btn btn-primary" type="button" :disabled="!enabled" @click="run('recover')">{{ resourceLibraryText('resumeRecovery') }}</button>
+          <button v-if="status?.busy" :key="status.task?.id" class="btn btn-ghost" type="button" :disabled="!canCancel" @click="cancel">{{ status.task?.state === 'cancelling' ? resourceLibraryText('cancelling') : resourceLibraryText('cancelOperation') }}</button>
         </div>
         <button v-if="status?.canRollback" :key="'rollback:' + (status.current?.identity ?? status.task?.id)"
-          class="btn btn-ghost btn-sm" type="button" :disabled="!enabled" @click="run('rollback')">回退上一版本</button>
+          class="btn btn-ghost btn-sm" type="button" :disabled="!enabled" @click="run('rollback')">{{ resourceLibraryText('rollBack') }}</button>
       </div>
-      <p class="resource-footnote tw:mb-0">取消可恢复 · 更新不覆盖作品</p>
+      <p class="resource-footnote tw:mb-0">{{ resourceLibraryText('recoveryFootnote') }}</p>
     </template>
   </section>
 </template>
 
 <script setup lang="ts">
+import { resourceLibraryText } from '@/i18n/resourceLibrary'
 import { ApiClientError } from '../api/client'
 import { isLocalStudioHost } from '../platform/desktop/hostApi'
 import type { ResourceAction, ResourceStatus } from '../../types/resources'
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -202,10 +203,16 @@ import { hasResourceAssistant } from '@/platform/desktop/resourceAssistant'
 import { formatPackBytes, formatPackSpeed, useMediaPacks } from '@/composables/useMediaPacks'
 import { type MediaPackItem, resourceApi } from '@/api/resourceApi'
 
+// Keep server messages literal; render this window's own notices in the active UI language.
+function useDisplayNotice() {
+  const source = shallowRef<string | (() => string)>('')
+  const message = computed(() => typeof source.value === 'string' ? source.value : source.value())
+  return { source, message }
+}
 function useResourceLibrary(active: () => boolean) {
   const isLocal = isLocalStudioHost()
   const status = ref<ResourceStatus | null>(null)
-  const error = ref('')
+  const { source: issue, message: error } = useDisplayNotice()
   const loading = ref(false)
   const submitting = ref(false)
   const selectedId = ref('')
@@ -223,7 +230,7 @@ function useResourceLibrary(active: () => boolean) {
   // A status read may still describe the previous job. Keep an uncertain
   // submission blocked until a matching task appears or the user rechecks.
   const pendingStart = ref<{ action: ResourceAction; releaseId: string; previousId?: string; id?: string } | null>(null)
-  const pendingNotice = '操作结果尚未确认。请点页面顶部的「重新检查」核对任务，暂勿重复提交。'
+  const pendingNotice = () => resourceLibraryText('operationUnconfirmed')
   function checkStart(task: ResourceStatus['task'], fresh: boolean) {
     const expected = pendingStart.value
     if (!expected) return ''
@@ -235,7 +242,7 @@ function useResourceLibrary(active: () => boolean) {
     return ''
   }
   let unconfirmedCancel = ''
-  const cancelNotice = '取消尚未确认，请检查任务状态或重试取消。'
+  const cancelNotice = () => resourceLibraryText('cancelUnconfirmed')
   function cancellationNotice(task: ResourceStatus['task']) {
     if (unconfirmedCancel && (!task || task.id !== unconfirmedCancel || task.state !== 'running')) unconfirmedCancel = ''
     return unconfirmedCancel ? cancelNotice : ''
@@ -258,43 +265,43 @@ function useResourceLibrary(active: () => boolean) {
     && status.value?.busy === true && status.value.task?.state === 'running')
   const canImport = computed(() => enabled.value && !!selected.value && (selected.value.source === 'offline' || selected.value.downloaded))
   const canDownload = computed(() => enabled.value && selected.value?.source === 'http')
-  const messages: Record<string, string> = { cancelling: '正在安全取消', completed: '资源操作已完成',
-    failed: '资源操作失败', cancelled: '已取消，可继续恢复', interrupted: '上次操作被中断，可继续恢复' }
+  const messages = computed<Record<string, string>>(() => ({ cancelling: resourceLibraryText('cancellingSafely'), completed: resourceLibraryText('operationComplete'),
+    failed: resourceLibraryText('operationFailed'), cancelled: resourceLibraryText('cancelledResumable'), interrupted: resourceLibraryText('interruptedResumable') }))
   const taskMessage = computed(() => {
     const task = status.value?.task
     if (!task) return ''
     const action = task.resumeAction || task.action
-    if (task.state === 'completed' && task.result?.action === 'rolled-back') return '已恢复上一版本'
+    if (task.state === 'completed' && task.result?.action === 'rolled-back') return resourceLibraryText('rollbackComplete')
     if (completedDownload.value) {
       const release = downloadRelease.value
-      if (!release) return '上次下载的版本与当前资源目录不匹配，请重新确认版本。'
+      if (!release) return resourceLibraryText('releaseMismatch')
       const name = `「${release.label}」（${release.id}）`
-      if (!release.downloaded) return `${name} 的下载缓存未就绪，请重新检查或下载。`
+      if (!release.downloaded) return resourceLibraryText('cacheNotReady', { name })
       return selectedId.value === release.id
-        ? `${name} 已下载，安装时会重新校验。`
-        : `${name} 已下载，安装前请确认所选版本。`
+        ? resourceLibraryText('downloadVerifiedLater', { name })
+        : resourceLibraryText('verifySelection', { name })
     }
-    if (task.state !== 'running') return messages[task.state]
-    if (action === 'download') return '正在下载资源'
-    if (action === 'import') return '正在安装资源'
-    if (action === 'rollback') return '正在回退资源版本'
-    return '正在恢复资源'
+    if (task.state !== 'running') return messages.value[task.state]
+    if (action === 'download') return resourceLibraryText('downloading')
+    if (action === 'import') return resourceLibraryText('installing')
+    if (action === 'rollback') return resourceLibraryText('rollingBack')
+    return resourceLibraryText('recovering')
   })
   const taskDetail = computed(() => {
     const task = status.value?.task
     if (task?.state === 'completed') return task.result?.warning?.message || ''
     if (!task || task.state !== 'running') return ''
     // The backend reports bytes for one file, not the entire resource release.
-    const stages: Record<string, string> = { checking: '正在检查资源', journal: '正在准备安装',
-      'download-progress': '下载当前文件', 'copy-progress': '安装当前文件',
-      downloaded: '文件已下载，正在处理后续资源', 'download-reused': '正在复用已校验的下载缓存',
-      copied: '文件已复制，正在处理后续资源', 'copy-reused': '正在复用已校验的资源',
-      staged: '正在校验并准备切换版本', prepared: '正在校验并准备切换版本', switched: '正在校验已切换的版本' }
-    const stage = stages[task.phase] || '正在处理资源，请稍候'
+    const stages: Record<string, string> = { checking: resourceLibraryText('checkingResources'), journal: resourceLibraryText('preparingInstall'),
+      'download-progress': resourceLibraryText('downloadFile'), 'copy-progress': resourceLibraryText('installFile'),
+      downloaded: resourceLibraryText('downloadedNext'), 'download-reused': resourceLibraryText('reuseDownload'),
+      copied: resourceLibraryText('copiedNext'), 'copy-reused': resourceLibraryText('reuseResources'),
+      staged: resourceLibraryText('staging'), prepared: resourceLibraryText('staging'), switched: resourceLibraryText('verifyingSwitch') }
+    const stage = stages[task.phase] || resourceLibraryText('processing')
     if (!['download-progress', 'copy-progress'].includes(task.phase) || !task.total) return stage
     const format = (bytes: number) => bytes < 1024 ? `${bytes} B`
       : bytes < 1024 ** 2 ? `${(bytes / 1024).toFixed(1)} KiB` : `${(bytes / 1024 ** 2).toFixed(1)} MiB`
-    return `${stage}：${format(task.bytes)} / ${format(task.total)}（单文件进度）`
+    return resourceLibraryText('fileProgress', { stage, value: format(task.bytes), value2: format(task.total) })
   })
 
   const hidden = () => !active() || (typeof document !== 'undefined' && document.hidden)
@@ -325,7 +332,7 @@ function useResourceLibrary(active: () => boolean) {
       status.value = result
       if (fresh) rejectedStart = ''
       const startNotice = checkStart(result.task, fresh)
-      error.value = cancellationNotice(result.task) || rejectedStart || startNotice
+      issue.value = cancellationNotice(result.task) || rejectedStart || startNotice
       const current = selected.value
       // A changed catalogue must not silently redirect an install to another package.
       if (previous && (!current || previous.identity !== current.identity || previous.source !== current.source || previous.kind !== current.kind)) {
@@ -337,7 +344,8 @@ function useResourceLibrary(active: () => boolean) {
       }
     } catch {
       if (ticket === generation && !stopped) {
-        error.value = pendingStart.value ? pendingNotice : (unconfirmedCancel ? cancelNotice + ' ' : '') + '资源状态暂时无法读取，请重新检查。'
+        issue.value = pendingStart.value ? pendingNotice : unconfirmedCancel
+          ? () => cancelNotice() + ' ' + resourceLibraryText('statusReadFailed') : () => resourceLibraryText('statusReadFailed')
       }
     } finally {
       if (ticket === generation) { loading.value = false; request = null; schedule() }
@@ -358,13 +366,13 @@ function useResourceLibrary(active: () => boolean) {
       if (stopped) return
       pendingStart.value = { ...expected, id: result.task.id }
       if (status.value) status.value = { ...status.value, busy: true, mounted: false, task: result.task }
-      error.value = ''
+      issue.value = ''
     } catch (cause) {
       if (!stopped) {
         rejectedStart = cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500 && cause.status !== 408
           ? cause.message : ''
         if (!rejectedStart) pendingStart.value = expected
-        error.value = rejectedStart || '操作结果尚未确认，正在重新读取任务状态。请勿重复提交。'
+        issue.value = rejectedStart || (() => resourceLibraryText('checkingOutcome'))
       }
     } finally {
       submitting.value = false; command = null
@@ -384,9 +392,9 @@ function useResourceLibrary(active: () => boolean) {
       const result = await resourceApi.cancel(task.id, command.signal)
       if (!stopped && status.value) {
         status.value = { ...status.value, task: result.task }
-        error.value = cancellationNotice(result.task) || rejectedStart
+        issue.value = cancellationNotice(result.task) || rejectedStart
       }
-    } catch { if (!stopped) { unconfirmedCancel = task.id; error.value = cancelNotice } }
+    } catch { if (!stopped) { unconfirmedCancel = task.id; issue.value = cancelNotice } }
     finally { submitting.value = false; command = null; if (!stopped) await refresh() }
   }
   function stop() {
@@ -410,8 +418,8 @@ const libraryRegion = ref<HTMLElement | null>(null)
 const downloadActive = computed(() => mediaPacks.task.value?.state === 'running' || mediaPacks.task.value?.state === 'cancelling')
 const mirrorDraft = ref('')
 const savingMirror = ref(false)
-const mirrorIssue = ref('')
-const mirrorNotice = ref('')
+const { source: mirrorProblem, message: mirrorIssue } = useDisplayNotice()
+const { source: mirrorFeedback, message: mirrorNotice } = useDisplayNotice()
 const mirrorRevision = ref(0)
 const savedRevision = ref(0)
 // A blank input before the first read is not an instruction to clear the mirror.
@@ -420,13 +428,13 @@ const canSaveMirror = computed(() => !mediaPacks.loading.value && !mediaPacks.bu
   && (mirrorRevision.value !== savedRevision.value || typeof mediaPacks.status.value?.settings?.mirrorOrigin === 'string'))
 function editMirror() {
   mirrorRevision.value++
-  mirrorIssue.value = ''
-  mirrorNotice.value = '有修改尚未保存'
+  mirrorProblem.value = ''
+  mirrorFeedback.value = () => resourceLibraryText('unsavedMirror')
 }
 watch(mediaPacks.status, next => {
   if (typeof next?.settings?.mirrorOrigin !== 'string' || savingMirror.value || mirrorRevision.value !== savedRevision.value) return
   mirrorDraft.value = next.settings.mirrorOrigin
-  mirrorNotice.value = ''
+  mirrorFeedback.value = ''
 }, { immediate: true })
 const hasMissingMediaPack = computed(() => Boolean(mediaPacks.presetPlan('missing')?.length))
 const mediaProgressPct = computed<number | undefined>(() => {
@@ -437,31 +445,34 @@ const mediaProgressPct = computed<number | undefined>(() => {
   return undefined
 })
 function packSourceLabel(pack: MediaPackItem): string {
-  if (!pack.installed) return '未下载'
-  if (pack.remote.updateAvailable) return '有新版可用'
-  if (pack.source === 'bundled') return '随程序内置'
-  if (pack.source === 'downloaded') return '已下载启用'
-  if (pack.source === 'offline') return '已接入离线包'
-  if (pack.source === 'local') return '本地样张目录'
-  return '已就绪'
+  if (!pack.installed) return resourceLibraryText('notDownloaded')
+  if (pack.remote.updateAvailable) return resourceLibraryText('updateAvailable')
+  if (pack.source === 'bundled') return resourceLibraryText('bundled')
+  if (pack.source === 'downloaded') return resourceLibraryText('downloadedActive')
+  if (pack.source === 'offline') return resourceLibraryText('offlineConnected')
+  if (pack.source === 'local') return resourceLibraryText('localSamples')
+  return resourceLibraryText('ready')
 }
 async function applyMirrorSettings() {
   if (savingMirror.value || !canSaveMirror.value) return
   const revision = mirrorRevision.value
   savingMirror.value = true
-  mirrorIssue.value = ''
-  mirrorNotice.value = ''
+  mirrorProblem.value = ''
+  mirrorFeedback.value = ''
   try {
     const result = await mediaPacks.saveSettings({ mirrorOrigin: mirrorDraft.value })
     if (!result?.saved) {
-      mirrorIssue.value = result?.message ?? '工作区已切换，请重新检查下载源设置。'
+      mirrorProblem.value = result?.message ?? (() => resourceLibraryText('workspaceChanged'))
       return
     }
     savedRevision.value = revision
     if (mirrorRevision.value === revision) mirrorDraft.value = result.mirrorOrigin
-    mirrorNotice.value = (result.matchedOnRead ? '已核对，当前下载源与提交内容一致' : '下载源已保存')
-      + (result.checked ? '' : '，索引检查未完成，请重试「检查更新」')
-      + (mirrorRevision.value === revision ? '。' : '；后续修改尚未保存。')
+    const editedAfterSave = mirrorRevision.value !== revision
+    mirrorFeedback.value = () => [
+      resourceLibraryText(result.matchedOnRead ? 'mirrorVerified' : 'mirrorSaved'),
+      result.checked ? '' : resourceLibraryText('indexIncomplete'),
+      editedAfterSave ? resourceLibraryText('laterChangesUnsaved') : '',
+    ].filter(Boolean).join(' ')
   } finally { savingMirror.value = false }
 }
 function recheck() {

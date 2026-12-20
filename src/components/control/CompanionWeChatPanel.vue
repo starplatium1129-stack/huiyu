@@ -2,22 +2,21 @@
   <section class="panel-card wechat-settings" aria-labelledby="wechat-settings-title">
     <header class="wechat-header">
       <div class="wechat-title-row">
-        <h2 id="wechat-settings-title" class="panel-heading"><ArchiveIcon name="chat" />手机聊天 · 微信</h2>
+        <h2 id="wechat-settings-title" class="panel-heading"><ArchiveIcon name="chat" />{{ companionWeChatPanelText('title') }}</h2>
         <span v-if="status" class="wechat-status-pill" :data-paired="status.paired" role="status">
-          {{ !status.enabled ? '已停用' : status.paired ? '已绑定' : status.keyCreated ? '待绑定' : '待生成密钥' }}
+          {{ !status.enabled ? companionWeChatPanelText('disabled') : status.paired ? companionWeChatPanelText('paired') : status.keyCreated ? companionWeChatPanelText('unpaired') : companionWeChatPanelText('noKey') }}
         </span>
       </div>
       <button v-if="available" class="btn btn-quiet btn-sm" type="button" :disabled="busy" @click="refresh">
-        <ArchiveIcon name="refresh" />刷新
-      </button>
+        <ArchiveIcon name="refresh" />{{ companionWeChatPanelText('refresh') }}</button>
     </header>
 
-    <p v-if="!available" class="field-help">连接微信前，请在绘遇桌面版启用本机工作区。</p>
+    <p v-if="!available" class="field-help">{{ companionWeChatPanelText('workspace') }}</p>
     <template v-else>
       <div class="wechat-controls-grid">
         <fieldset class="wechat-group" :disabled="busy">
-          <legend class="wechat-legend">陪伴角色</legend>
-          <div class="studio-segments studio-segments--compact wechat-char-segments" role="radiogroup" aria-label="微信陪伴角色">
+          <legend class="wechat-legend">{{ companionWeChatPanelText('character') }}</legend>
+          <div class="studio-segments studio-segments--compact wechat-char-segments" role="radiogroup" :aria-label="companionWeChatPanelText('wechatCharacter')">
             <AnimatedSelection target="[aria-checked='true']" />
             <button
               v-for="item in characters"
@@ -33,44 +32,46 @@
         </fieldset>
 
         <div class="wechat-toggle-card">
-          <ToggleSwitch v-model="enabled" label="启用微信桥接">启用微信桥接</ToggleSwitch>
-          <ToggleSwitch v-model="drawing" label="允许在微信请求本机绘图">
-            <span>允许微信绘图<code v-if="drawing" class="wechat-cmd-tag">/取图</code></span>
+          <ToggleSwitch v-model="enabled" :label="companionWeChatPanelText('enable')">{{ companionWeChatPanelText('enable') }}</ToggleSwitch>
+          <ToggleSwitch v-model="drawing" :label="companionWeChatPanelText('allowDrawing')">
+            <span>{{ companionWeChatPanelText('drawing') }}<code v-if="drawing" class="wechat-cmd-tag">{{ companionChatCommands.requestImage }}</code></span>
           </ToggleSwitch>
         </div>
       </div>
 
       <div class="wechat-actions">
-        <button class="btn btn-primary btn-sm" type="button" :disabled="busy || !status" @click="save">保存连接</button>
+        <button class="btn btn-primary btn-sm" type="button" :disabled="busy || !status" @click="save">{{ companionWeChatPanelText('save') }}</button>
         <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !status?.enabled" @click="createKey">
-          {{ status?.keyCreated ? '重置桥接密钥与绑定' : '生成桥接密钥' }}
+          {{ status?.keyCreated ? companionWeChatPanelText('reset') : companionWeChatPanelText('generate') }}
         </button>
       </div>
 
       <p v-if="feedback" class="wechat-error field-help" role="alert">{{ feedback }}</p>
 
       <div v-if="credentials" class="wechat-credentials">
-        <p class="field-help">填入 OpenClaw 插件并替换账号 ID，再在微信发绑定命令（15 分钟有效）。</p>
+        <p class="field-help">{{ companionWeChatPanelText('instructions') }}</p>
         <div class="wechat-actions">
-          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制桥接配置" content-key="wechat-bridge" :action="() => showCopyResult(copyText(bridgeConfig))" />
-          <StudioCopyButton class="btn btn-ghost btn-sm" label="复制微信绑定命令" content-key="wechat-pair" :action="() => showCopyResult(copyText(pairCommand))" />
+          <StudioCopyButton class="btn btn-ghost btn-sm" :label="companionWeChatPanelText('copyConfig')" content-key="wechat-bridge" :action="() => showCopyResult(copyText(bridgeConfig))" />
+          <StudioCopyButton class="btn btn-ghost btn-sm" :label="companionWeChatPanelText('copyCommand')" content-key="wechat-pair" :action="() => showCopyResult(copyText(pairCommand))" />
         </div>
       </div>
 
       <details class="wechat-guide" :open="status ? !status.paired : undefined">
         <StudioDisclosureSummary>
-          <span>接入步骤</span>
-          <span class="wechat-guide-meta">OpenClaw 桥接</span>
+          <span>{{ companionWeChatPanelText('setup') }}</span>
+          <span class="wechat-guide-meta">{{ companionWeChatPanelText('bridge') }}</span>
         </StudioDisclosureSummary>
-        <p class="field-help wechat-guide-body" data-disclosure-content>
-          先在同一台电脑上的 OpenClaw 安装腾讯微信插件并扫码，再用绘遇微信桥接插件接管该私聊。
-        </p>
+        <p class="field-help wechat-guide-body" data-disclosure-content>{{ companionWeChatPanelText('guide') }}</p>
       </details>
     </template>
   </section>
 </template>
 
 <script setup lang="ts">
+import { companionWeChatPanelText } from '@/i18n/companionWeChatPanel'
+
+import { companionChatCommands } from '@/api/companionChatCommands'
+
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -83,16 +84,16 @@ import { companionWeChatApi, type ChannelCharacter, type WeChatChannelStatus } f
 import { desktopRuntimeIdentity, onDesktopRuntime } from '@/platform/desktop/runtime'
 
 const props = defineProps<{ active: boolean }>()
-const characters: readonly { value: ChannelCharacter; label: string }[] = [
-  { value: 'nene', label: '绫地宁宁' },
-  { value: 'natsume', label: '四季夏目' },
-]
+const characters = computed<readonly { value: ChannelCharacter; label: string }[]>(() => [
+  { value: 'nene', label: companionWeChatPanelText('nene') },
+  { value: 'natsume', label: companionWeChatPanelText('natsume') },
+])
 const available = ref(false), enabled = ref(false), drawing = ref(false), busy = ref(false), feedback = ref('')
 const character = ref<ChannelCharacter>('nene')
 const status = shallowRef<WeChatChannelStatus | null>(null)
 const credentials = shallowRef<WeChatChannelStatus['credentials']>(null)
-const bridgeConfig = computed(() => JSON.stringify({ origin: status.value?.origin, token: credentials.value?.token, accountId: '替换为微信通道账号 ID' }, null, 2))
-const pairCommand = computed(() => credentials.value ? `/绑定 ${credentials.value.pairCode}` : '')
+const bridgeConfig = computed(() => JSON.stringify({ origin: status.value?.origin, token: credentials.value?.token, accountId: companionWeChatPanelText('accountHint') }, null, 2))
+const pairCommand = computed(() => credentials.value ? `${companionChatCommands.pairOwner} ${credentials.value.pairCode}` : '')
 let controller = new AbortController()
 let identity = ''
 let unsubscribe = () => {}
@@ -113,7 +114,7 @@ async function request(action: (signal: AbortSignal) => Promise<WeChatChannelSta
     if (value.credentials || value.paired || !value.enabled) credentials.value = value.credentials
     status.value = { ...value, credentials: null }
   } catch (error) {
-    if (!signal.aborted) feedback.value = error instanceof Error ? error.message : '暂时无法读取微信连接。'
+    if (!signal.aborted) feedback.value = error instanceof Error ? error.message : companionWeChatPanelText('readFailed')
   } finally {
     if (!signal.aborted) busy.value = false
   }

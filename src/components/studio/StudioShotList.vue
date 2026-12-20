@@ -1,19 +1,16 @@
 <template>
   <section class="studio-panel studio-timeline" aria-labelledby="studio-shot-list">
     <header class="studio-heading">
-      <h2 id="studio-shot-list">分镜时间线</h2>
-      <span class="studio-caption">{{ data.shots.length }} 镜</span>
+      <h2 id="studio-shot-list">{{ shotTimelineText('title') }}</h2>
+      <span class="studio-caption">{{ shotTimelineText('count', { length: data.shots.length }) }}</span>
     </header>
     <div class="studio-actions">
       <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || needsRead" @click="add()">
-        <ArchiveIcon name="plus" />添加镜头
-      </button>
-      <button v-if="legacyCount" type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="copyDraft">
-        导入旧分镜草稿（{{ legacyCount }} 镜）
-      </button>
+        <ArchiveIcon name="plus" />{{ shotTimelineText('add') }}</button>
+      <button v-if="legacyCount" type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="copyDraft">{{ shotTimelineText('importOld', { legacyCount }) }}</button>
     </div>
-    <p v-if="!data.shots.length" class="studio-caption">添加镜头后，就能在这里绑定首帧和尾帧。</p>
-    <div v-else class="studio-shot-strip" role="group" aria-label="选择目标镜头">
+    <p v-if="!data.shots.length" class="studio-caption">{{ shotTimelineText('empty') }}</p>
+    <div v-else class="studio-shot-strip" role="group" :aria-label="shotTimelineText('select')">
       <button
         v-for="(item, i) in data.shots"
         :key="item.id"
@@ -24,25 +21,21 @@
         @click="choose(item.id)"
       >
         <span>{{ String(i + 1).padStart(2, '0') }}</span> {{ item.title }}
-        <small v-if="item.currentClipVersionId"> · 有成片</small>
+        <small v-if="item.currentClipVersionId">{{ shotTimelineText('hasFilm') }}</small>
       </button>
     </div>
     <template v-if="shot">
-      <form class="studio-shot-form" aria-label="镜头信息" @submit.prevent="saveShot">
+      <form class="studio-shot-form" :aria-label="shotTimelineText('details')" @submit.prevent="saveShot">
         <div>
-          <label for="studio-shot-title">镜头名称</label
+          <label for="studio-shot-title">{{ shotTimelineText('name') }}</label
           ><input id="studio-shot-title" v-model="title" class="input" maxlength="120" required />
         </div>
         <div>
-          <label for="studio-shot-prompt">镜头描述</label
+          <label for="studio-shot-prompt">{{ shotTimelineText('description') }}</label
           ><textarea id="studio-shot-prompt" v-model="prompt" class="textarea" maxlength="4000" rows="2" />
         </div>
-        <button class="btn btn-ghost btn-sm" :disabled="busy || !edited || !title.trim()" type="submit">
-          保存镜头
-        </button>
-        <button v-if="conflicted" class="btn btn-ghost btn-sm" type="button" @click="adopt(shot)">
-          采用最新镜头资料
-        </button>
+        <button class="btn btn-ghost btn-sm" :disabled="busy || !edited || !title.trim()" type="submit">{{ shotTimelineText('save') }}</button>
+        <button v-if="conflicted" class="btn btn-ghost btn-sm" type="button" @click="adopt(shot)">{{ shotTimelineText('useLatest') }}</button>
       </form>
       <div class="studio-frame-slots">
         <div
@@ -55,7 +48,7 @@
           <StudioAssetThumb :version="versionAt(slot.id)" />
           <div>
             <strong>{{ slot.name }}</strong
-            ><small>{{ versionAt(slot.id) ? versionLabel(data, versionAt(slot.id)!.id) : '待绑定' }}</small>
+            ><small>{{ versionAt(slot.id) ? versionLabel(data, versionAt(slot.id)!.id) : shotTimelineText('unbound') }}</small>
           </div>
           <div class="studio-actions">
             <button
@@ -63,24 +56,21 @@
               type="button"
               :disabled="busy || !validSelection || versionAt(slot.id)?.id === selected"
               @click="bind(selected, slot.id)"
-            >
-              绑定选中素材
-            </button>
+            >{{ shotTimelineText('bind') }}</button>
             <button
               v-if="versionAt(slot.id)"
               class="btn btn-ghost btn-sm"
               type="button"
               :disabled="busy"
               @click="bind(null, slot.id)"
-            >
-              清空{{ slot.name }}
+            >{{ shotTimelineText('clear', { name: slot.name }) }}
             </button>
           </div>
         </div>
       </div>
       <StudioShotInputs ref="inputs" :data="data" :shot="shot" :repo="repo" :busy="busy" @bind="changeInput" />
       <section class="studio-video-group" aria-labelledby="studio-timeline-current">
-        <h3 id="studio-timeline-current">当前成片</h3>
+        <h3 id="studio-timeline-current">{{ shotTimelineText('current') }}</h3>
         <template v-if="shot.currentClipVersionId">
           <p class="studio-caption">{{ versionLabel(data, shot.currentClipVersionId) }}</p>
           <StudioVersionMedia
@@ -92,24 +82,24 @@
             save
           />
         </template>
-        <p v-else class="studio-caption">生成这个镜头，或从生成历史中选用一个版本。</p>
+        <p v-else class="studio-caption">{{ shotTimelineText('generateHint') }}</p>
       </section>
     </template>
-    <p v-if="needsRead" class="studio-feedback" role="status">
-      新镜头已添加，列表还未更新。
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="act()">重新读取镜头</button>
+    <p v-if="needsRead" class="studio-feedback" role="status">{{ shotTimelineText('addedStale') }}<button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="act()">{{ shotTimelineText('reload') }}</button>
     </p>
     <p v-if="message" class="studio-feedback" role="status">{{ message }}</p>
   </section>
 </template>
 <script setup lang="ts">
+import { shotTimelineText } from '@/i18n/shotTimeline'
+
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { useVideoStore } from '@/stores/videoStore'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioAssetThumb from './StudioAssetThumb.vue'
 import StudioShotInputs from './StudioShotInputs.vue'
 import StudioVersionMedia from './StudioVersionMedia.vue'
-import { importStoryboard } from './importStoryboard'
+import { freshShotTitle, importStoryboard } from './importStoryboard'
 import { frameDragType, imageVersion, versionLabel } from './projectAssets'
 import type {
   captureStudioProjectRepository,
@@ -129,8 +119,8 @@ const validSelection = computed(() => imageVersion(props.data.versions.find((ite
 const videoStore = useVideoStore()
 const legacyCount = computed(() => videoStore.shotsDraft?.shots.length || 0)
 const slots = [
-  { id: 'first', name: '首帧' },
-  { id: 'last', name: '尾帧' },
+  { id: 'first', get name() { return shotTimelineText('first') } },
+  { id: 'last', get name() { return shotTimelineText('last') } },
 ] as const
 const title = ref(''),
   prompt = ref(''),
@@ -172,13 +162,13 @@ async function act(work?: () => Promise<string>) {
     if (work) message.value = await work()
     return true
   } catch (e) {
-    if (!life.signal.aborted) message.value = e instanceof Error ? e.message : '镜头更新失败'
+    if (!life.signal.aborted) message.value = e instanceof Error ? e.message : shotTimelineText('updateFailed')
     return false
   } finally {
     try {
       if (!life.signal.aborted) await props.refresh()
     } catch (e) {
-      if (!life.signal.aborted) message.value = e instanceof Error ? e.message : '镜头读取失败'
+      if (!life.signal.aborted) message.value = e instanceof Error ? e.message : shotTimelineText('loadFailed')
     } finally {
       busy.value = false
     }
@@ -188,13 +178,13 @@ async function saveShot() {
   // A pending receipt may still commit, even if the user has since typed
   // the old baseline again. Don't leave before we know which draft is saved.
   if (busy.value) {
-    message.value = '正在更新镜头，请等待回执后再继续。'
+    message.value = shotTimelineText('wait')
     return false
   }
   const original = baseline.value
   if (!original || !edited.value) return true
   if (!title.value.trim()) {
-    message.value = '请先填写镜头名称'
+    message.value = shotTimelineText('enterName')
     return false
   }
   const submitted = { title: title.value, prompt: prompt.value }
@@ -207,11 +197,11 @@ async function saveShot() {
       if (title.value === submitted.title) title.value = saved.title
       if (prompt.value === submitted.prompt) prompt.value = saved.prompt
     }
-    return '已保存镜头。'
+    return shotTimelineText('saved')
   })
   if (!ok || life.signal.aborted || props.target !== original.id) return false
   if (edited.value) {
-    message.value = '已保存先前修改，当前修改尚未保存。'
+    message.value = shotTimelineText('previousSaved')
     return false
   }
   return true
@@ -224,9 +214,9 @@ async function add(firstVersionId?: string) {
   let id = ''
   const added = await act(async () => {
     const initial = firstVersionId ? { id: crypto.randomUUID(), firstVersionId } : undefined
-    const value = await props.repo.createShot(props.data.project.id, `镜头 ${props.data.shots.length + 1}`, initial)
+    const value = await props.repo.createShot(props.data.project.id, freshShotTitle(props.data.shots.length + 1), initial)
     id = value.id
-    return firstVersionId ? '已用这张图作为新镜头的首帧。' : '已添加镜头。'
+    return firstVersionId ? shotTimelineText('newFirst') : shotTimelineText('added')
   })
   if (!added || life.signal.aborted) return
   // Creation is already committed. A failed refresh can only be retried as a read.
@@ -235,7 +225,7 @@ async function add(firstVersionId?: string) {
     return
   }
   if (edited.value) {
-    message.value += '当前镜头还有未保存的修改，已留在原镜头。'
+    message.value += shotTimelineText('unsaved')
     return
   }
   emit('target', id)
@@ -243,22 +233,22 @@ async function add(firstVersionId?: string) {
 async function copyDraft() {
   await act(async () => {
     const count = await importStoryboard(props.repo, props.data, life.signal)
-    return count ? `已导入 ${count} 镜。` : '这份草稿中的镜头已在项目中。'
+    return count ? shotTimelineText('imported', { count }) : shotTimelineText('alreadyImported')
   })
 }
 async function bind(id: string | null, slot: 'first' | 'last') {
   const original = shot.value
   if (!original) {
-    message.value = '请先添加并选中目标镜头'
+    message.value = shotTimelineText('targetRequired')
     return false
   }
   if (id && !imageVersion(props.data.versions.find((v) => v.id === id))) {
-    message.value = '请选择当前素材库中的图片版本'
+    message.value = shotTimelineText('imageRequired')
     return false
   }
   return act(async () => {
     await props.repo.bindFrame(original, slot, id)
-    return `「${original.title}」的${slot === 'first' ? '首帧' : '尾帧'}已${id ? '绑定' : '清空'}。`
+    return shotTimelineText('updated', { title: original.title, value: slot === 'first' ? shotTimelineText('first') : shotTimelineText('last'), value2: id ? shotTimelineText('bound') : shotTimelineText('cleared') })
   })
 }
 async function changeInput(slot: 'firstVersionId' | 'audioVersionId', id: string | null) {
@@ -266,7 +256,7 @@ async function changeInput(slot: 'firstVersionId' | 'audioVersionId', id: string
   if (!original) return
   await act(async () => {
     await props.repo.updateShot(original, { [slot]: id })
-    return `「${original.title}」的${slot === 'firstVersionId' ? '首帧' : '配音'}已${id ? '绑定' : '清空'}。`
+    return shotTimelineText('updated', { title: original.title, value: slot === 'firstVersionId' ? shotTimelineText('first') : shotTimelineText('voice'), value2: id ? shotTimelineText('bound') : shotTimelineText('cleared') })
   })
 }
 function allowDrop(event: DragEvent) {
@@ -281,7 +271,7 @@ function dropFrame(event: DragEvent, slot: 'first' | 'last') {
 }
 async function prepareVideo() {
   if (!busy.value) return saveShot()
-  message.value = '正在更新分镜，请等这次保存完成后再提交。'
+  message.value = shotTimelineText('waitForSave')
   return false
 }
 defineExpose({

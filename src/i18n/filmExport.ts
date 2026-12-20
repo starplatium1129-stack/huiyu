@@ -1,0 +1,56 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  title: "整片导出",
+  update: "当前工作区服务尚未提供整片导出，请更新后重新打开项目。",
+  desktop: "整片导出使用桌面工作区。浏览器项目可以在镜头历史中保存单个片段。",
+  timeline: "时间线导出",
+  shots: "导出镜头 · 按时间线顺序",
+  all: "全选",
+  clear: "清空选择",
+  missing: "待选用成片",
+  tracks: "画面与声音",
+  upscale: "画幅放大 2 倍",
+  interpolate: "镜内插帧，帧率提升 2 倍",
+  voice: "使用各镜头绑定的配音",
+  settingsHint: "分辨率和帧率以所选第一镜为基准。没有绑定配音的镜头保留原声。",
+  nvidia: "优先用 NVIDIA 显卡加速编码",
+  nvidiaHint: "能直接拼接时保留原画面。显卡编码可能改变细节和文件大小，不可用时自动改用 CPU。",
+  exportCount: "导出 {length} 镜",
+  history: "整片导出记录",
+  summary: "{length} 镜 · {value}",
+  elapsed: "· 合成用时 {value} 秒",
+  progress: "整片导出进度",
+  cancelling: "正在取消",
+  cancel: "取消此次导出",
+  film: "{title} · 整片",
+  versions: "本次导出的镜头版本",
+  keepSize: "保留首镜画幅",
+  doubleRate: "镜内插帧 2 倍",
+  keepRate: "保留首镜帧率",
+  useVoice: "使用绑定配音",
+  keepAudio: "保留片段音轨",
+  shot: "镜头",
+  more: "更多导出记录",
+  backup: "完整工作区备份",
+  data: "数据与备份",
+  streamCopy: "直接拼接画面",
+  nvenc: "NVIDIA 硬件编码",
+  cpuFallback: "显卡编码不可用，已改用 CPU",
+  cpu: "CPU 编码",
+  verify: "请先核对上次提交的任务。",
+  updating: "正在更新项目。",
+  limit: "请选择 1 至 64 个镜头。",
+  missingClip: "「{title}」尚未选用成片，可在这个镜头的生成历史中选择。",
+  save: "请先保存当前镜头。",
+  clipChanged: "镜头的当前成片已改变，请刷新后重新导出。",
+  voiceChanged: "镜头绑定的配音已改变，请刷新后重新导出。",
+} as const
+
+export type FilmExportMessageKey = keyof typeof messages
+// Keep the established local filename independent of the viewing language.
+export const originalFilmTitle = (title: string) => messages.film.replace('{title}', () => title)
+export const filmExportText = createLocaleBook('filmExport', messages, {
+  en: () => import('./en/filmExport'),
+  ja: () => import('./ja/filmExport'),
+})

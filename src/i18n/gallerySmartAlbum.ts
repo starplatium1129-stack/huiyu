@@ -1,0 +1,46 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  edit: "编辑智能画册",
+  create: "新建智能画册",
+  subtitle: "按角色和标签持续收集作品，符合条件的新作品会自动出现。",
+  close: "关闭智能画册窗口",
+  name: "画册名称",
+  example: "例如：夏目的春日精选",
+  character: "角色",
+  role: "智能画册角色",
+  scope: "作品范围",
+  scopeAria: "智能画册作品范围",
+  tags: "整理与生成标签",
+  addTag: "添加画册标签",
+  matchMode: "标签匹配方式",
+  matchAll: "同时符合全部标签",
+  matchAny: "符合任一标签",
+  selectedTags: "已选画册标签",
+  removeTag: "移除标签：{tag}",
+  keyword: "搜索关键词",
+  keywordHint: "可沿用作品搜索条件",
+  favoritesOnly: "仅收录收藏的作品",
+  preview: "符合条件的作品预览",
+  countUnknown: "匹配数量待确认",
+  finding: "正在整理匹配作品…",
+  matches: "当前匹配 {count} 幅作品",
+  retryFromWall: "作品读取未完成，请返回展墙重新读取。",
+  autoAdd: "后续匹配作品自动加入",
+  cancel: "取消",
+  saving: "正在保存…",
+  update: "更新智能画册",
+  save: "保存智能画册",
+  nameRequired: "请填写画册名称（不能为空）。",
+  nameLimit: "画册名称不能超过 {ARTWORK_PROJECT_TITLE_LIMIT} 个字（当前 {count} 字），请缩减名称。",
+  allCharacters: "全部角色",
+  all: "全部作品",
+  gone: "原画册已不存在",
+  chooseTag: "选择已有标签…",
+} as const
+
+export type GallerySmartAlbumMessageKey = keyof typeof messages
+export const gallerySmartAlbumText = createLocaleBook('gallerySmartAlbum', messages, {
+  en: () => import('./en/gallerySmartAlbum'),
+  ja: () => import('./ja/gallerySmartAlbum'),
+})

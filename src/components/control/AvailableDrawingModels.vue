@@ -2,25 +2,23 @@
   <section class="available-models" :aria-labelledby="titleId" :aria-busy="loading && !available.length">
     <header class="available-models-head">
       <div class="available-models-title">
-        <h3 :id="titleId" ref="title" tabindex="-1">{{ remote ? '远程绘图模型' : provider === 'comfy' ? 'ComfyUI 可用模型' : '已就绪模型' }}</h3>
+        <h3 :id="titleId" ref="title" tabindex="-1">{{ remote ? availableDrawingModelsText('remoteModels') : provider === 'comfy' ? availableDrawingModelsText('comfyModels') : availableDrawingModelsText('readyModels') }}</h3>
         <span v-if="readyCount" class="available-models-count">{{ readyCount }}</span>
       </div>
       <div class="available-model-actions">
         <button class="btn btn-quiet btn-sm" type="button" :disabled="loading" @click="requestRefresh($event)">
           <ArchiveIcon name="refresh" />
-          {{ loading ? '检查中…' : '刷新' }}
+          {{ loading ? availableDrawingModelsText('checking') : availableDrawingModelsText('refresh') }}
         </button>
-        <button v-if="remote" class="btn btn-quiet btn-sm" type="button" @click="emit('local')">准备本机</button>
-        <button v-if="provider !== 'comfy'" class="btn btn-quiet btn-sm" type="button" @click="emit('manage')">管理模型</button>
+        <button v-if="remote" class="btn btn-quiet btn-sm" type="button" @click="emit('local')">{{ availableDrawingModelsText('setupLocal') }}</button>
+        <button v-if="provider !== 'comfy'" class="btn btn-quiet btn-sm" type="button" @click="emit('manage')">{{ availableDrawingModelsText('manage') }}</button>
         <RouterLink v-if="selected" class="btn btn-primary btn-sm" :to="firstDrawingRoute(selected.value, selected.family)">
-          <ArchiveIcon name="spark" />
-          去画室
-        </RouterLink>
+          <ArchiveIcon name="spark" />{{ availableDrawingModelsText('openStudio') }}</RouterLink>
       </div>
     </header>
 
     <fieldset v-if="groupedModels.length" class="available-model-fieldset">
-      <legend class="sr-only">选择绘图模型</legend>
+      <legend class="sr-only">{{ availableDrawingModelsText('choose') }}</legend>
       <div class="available-model-grid">
         <div
           v-for="(group, index) in groupedModels"
@@ -45,9 +43,7 @@
                   :aria-describedby="titleId + '-' + index"
                   :disabled="group.checking"
                   @click="selectVariant(group.sdcpp.value)"
-                >
-                  零 Python
-                </button>
+                >{{ availableDrawingModelsText('native') }}</button>
                 <button
                   type="button"
                   class="available-model-mode available-model-mode-btn"
@@ -60,7 +56,7 @@
                   Python
                 </button>
               </template>
-              <span v-else class="available-model-mode">{{ group.sdcpp ? '零 Python' : 'Python' }}</span>
+              <span v-else class="available-model-mode">{{ group.sdcpp ? availableDrawingModelsText('native') : 'Python' }}</span>
             </span>
             <ArchiveIcon name="success" class="available-model-check" />
           </span>
@@ -70,12 +66,14 @@
 
     <div v-if="statusNote" class="available-models-note">
       <span role="status">{{ statusNote }}</span>
-      <button v-if="!loading && failures.length && failures.length < lists.length" type="button" class="btn btn-quiet btn-sm" @click="requestRefresh($event, true)">只重试未读取的清单</button>
+      <button v-if="!loading && failures.length && failures.length < lists.length" type="button" class="btn btn-quiet btn-sm" @click="requestRefresh($event, true)">{{ availableDrawingModelsText('retryLists') }}</button>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { availableDrawingModelsText } from '@/i18n/availableDrawingModels'
+
 import { computed, onScopeDispose, ref, shallowRef, useId, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -102,7 +100,7 @@ interface GroupedReadyModel {
 }
 const props = defineProps<{ active: boolean; provider: 'native' | 'remote' | 'comfy'; revision?: number }>()
 const remote = computed(() => props.provider === 'remote')
-const providerLabel = { native: '本机绘图引擎', remote: '远端绘遇', comfy: '本机 ComfyUI' } as const
+const providerLabel = computed(() => ({ native: availableDrawingModelsText('localProvider'), remote: availableDrawingModelsText('remoteProvider'), comfy: availableDrawingModelsText('comfyProvider') } as const))
 const titleId = useId()
 const title = ref<HTMLElement | null>(null)
 const emit = defineEmits<{ local: []; manage: [] }>()
@@ -134,17 +132,17 @@ const selected = computed(() => {
 })
 const modelId = computed(() => selected.value?.value ?? '')
 const statusNote = computed(() => {
-  const label = providerLabel[props.provider]
+  const label = providerLabel.value[props.provider]
   if (loading.value) return available.value.length
-    ? '仍在检查：' + checking.value.map(list => list.label).join('、') : '正在检查' + label + '的模型…'
+    ? availableDrawingModelsText('stillChecking', { value: checking.value.map(list => list.label).join('、') }) : availableDrawingModelsText('checkingModels', { label })
   if (failures.value.length === lists.value.length) return remote.value
-    ? '暂未读取到远端状态，请确认远端绘遇运行中且密钥正确。'
-    : '暂未读取到' + label + '的状态，请确认服务已启动后刷新。'
+    ? availableDrawingModelsText('remoteUnavailable')
+    : availableDrawingModelsText('statusUnavailable', { label })
   const missing = explicitModel.value && !selected.value
-  if (failures.value.length) return '暂未读到' + label + '的 ' + failures.value.map(list => list.label).join('、') + ' 清单。'
-    + (missing ? '所选模型暂不可用，请重试或另选模型。' : '')
-  if (missing) return '所选模型暂不可用，请刷新或另选模型。'
-  return available.value.length ? '' : label + '尚无可用的绘图模型。'
+  if (failures.value.length) return availableDrawingModelsText('listUnavailable', { label, value: failures.value.map(list => list.label).join('、') })
+    + (missing ? availableDrawingModelsText('retryModel') : '')
+  if (missing) return availableDrawingModelsText('refreshModel')
+  return available.value.length ? '' : availableDrawingModelsText('noModels', { label })
 })
 const groupedModels = computed<GroupedReadyModel[]>(() => {
   const byBase = new Map<string, GroupedReadyModel>()
@@ -199,7 +197,7 @@ function familyLabel(family: SetupDrawingFamily): string {
     case 'moss-image': return 'MOSS'
     case 'qwen-image': return 'Qwen'
     case 'krea2': return 'Krea 2'
-    case 'keyframe': return '关键帧'
+    case 'keyframe': return availableDrawingModelsText('keyframe')
     default: return family
   }
 }

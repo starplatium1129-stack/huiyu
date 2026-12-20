@@ -1,0 +1,25 @@
+import type { FramePlanMessageKey } from '../framePlan'
+
+export default {
+  model: "Model for missing frames",
+  canvas: "Keyframe size",
+  images: "Reference images",
+  version: "Choose asset version",
+  add: "Add reference",
+  reuse: "Reuse keyframe studio references",
+  order: "Reference order for frame generation",
+  raise: "Move reference {value} up",
+  up: "Move up",
+  lower: "Move reference {value} down",
+  down: "Move down",
+  removeRef: "Remove reference {value}",
+  remove: "Remove",
+  first: "First-frame variation",
+  firstHint: "For example, the character has just reached the window. Leave blank to use each shot’s description.",
+  last: "Last-frame variation",
+  lastHint: "For example, the character turns toward the camera. Leave blank to use each shot’s description.",
+  asset: "Asset",
+  select: "Choose 1–4 available PNG, JPEG or WebP references in the keyframe studio.",
+  reused: "Used the studio’s reference order.",
+  moved: "Moved reference to position {value}.",
+} satisfies Readonly<Record<FramePlanMessageKey, string>>

@@ -8,13 +8,13 @@
     <span v-if="visible && !covers.length"
       class="gallery-album-placeholder tw:flex tw:items-center tw:justify-center tw:flex-col tw:gap-s-2 tw:text-secondary">
       <ArchiveIcon name="gallery" />
-      <span>{{ album.countPending ? '数量待确认' : album.count ? '打开画册' : '空画册' }}</span>
+      <span>{{ album.countPending ? t('countUnknown') : album.count ? t('openAlbum') : t('emptyAlbum') }}</span>
     </span>
   </span>
   <span class="gallery-album-caption artwork-album-caption">
     <span>
       <strong>{{ album.title }}</strong>
-      <small>{{ label }} · {{ album.kind === 'smart' ? '智能画册' : album.kind === 'character' ? '角色归集' : '精选画册' }}</small>
+      <small>{{ label }} · {{ album.kind === 'smart' ? t('smartAlbum') : album.kind === 'character' ? t('characterCollection') : t('curated') }}</small>
     </span>
     <span class="artwork-album-mark" aria-hidden="true">
       <template v-if="visible"><ArchiveIcon name="chevron-down" /><ArchiveIcon name="success" /></template>
@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import { galleryAlbumsText as t } from '@/i18n/galleryAlbums'
 import { computed } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'

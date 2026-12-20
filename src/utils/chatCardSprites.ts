@@ -140,10 +140,6 @@ export function removeCardSpriteSlot(cardId: string, emotion: CardSpriteEmotion)
   return next
 }
 
-export function cardEmotionLabel(emotion: string): string {
-  return CARD_SPRITE_EMOTIONS.find(item => item.id === emotion)?.label || ''
-}
-
 const SPRITE_CHANGE_EVENT = 'huiyu-card-sprites-changed'
 export function dispatchChatCardSpritesChanged(): void {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(SPRITE_CHANGE_EVENT))

@@ -1,27 +1,27 @@
 <template>
   <article class="page catalog-studio" style="--page-max:1660px">
-    <nav ref="navigation" class="catalog-sidebar" aria-label="内容维护导航">
+    <nav ref="navigation" class="catalog-sidebar" :aria-label="managerPageText('navigation')">
       <template v-if="compact">
-        <label for="catalog-destination">资料目录</label>
+        <label for="catalog-destination">{{ managerPageText('directory') }}</label>
         <StudioSelect id="catalog-destination" :model-value="section === 'records' ? kind : section"
-          :groups="destinations" label="资料目录" :disabled="busy || switchingSection" @update:model-value="navigateTo(String($event))" />
+          :groups="destinations" :label="managerPageText('directory')" :disabled="busy || switchingSection" @update:model-value="navigateTo(String($event))" />
       </template>
       <template v-else>
       <div class="catalog-sidebar-head">
         <span class="catalog-sidebar-mark" aria-hidden="true"><ArchiveIcon name="manager" /></span>
         <div class="catalog-sidebar-copy">
-          <strong>内容维护</strong>
-          <span>整理资料与备份</span>
+          <strong>{{ managerPageText('title') }}</strong>
+          <span>{{ managerPageText('organizeBackUp') }}</span>
         </div>
       </div>
       <div class="catalog-nav-group">
-        <span class="catalog-nav-caption">创作资料</span>
+        <span class="catalog-nav-caption">{{ managerPageText('materials') }}</span>
         <button v-for="entry in kinds" :key="entry.value" type="button" :aria-current="section === 'records' && kind === entry.value ? 'page' : undefined" :disabled="busy || switchingSection" @click="switchKind(entry.value)">
           <ArchiveIcon :name="entry.icon" /><span>{{ entry.label }}</span><small>{{ counts[entry.value] ?? '—' }}</small>
         </button>
       </div>
       <div class="catalog-nav-group catalog-nav-secondary">
-        <span class="catalog-nav-caption">整理与备份</span>
+        <span class="catalog-nav-caption">{{ managerPageText('tools') }}</span>
         <button v-for="tool in supportSections" :key="tool.value" type="button" :aria-current="section === tool.value ? 'page' : undefined"
           :disabled="busy || switchingSection" @pointerenter="prewarmSupportSection(tool.value)" @focus="prewarmSupportSection(tool.value)" @click="switchSection(tool.value)"><ArchiveIcon :name="tool.icon" /><span>{{ tool.label }}</span></button>
       </div>
@@ -30,64 +30,64 @@
     <div class="catalog-main" data-route-arrive>
       <header class="catalog-page-head" :class="{ 'has-changes': dirty }" data-fluid-glass>
         <div class="catalog-heading">
-          <p class="catalog-kicker">{{ section === 'records' ? '创作资料' : '整理与备份' }}</p>
+          <p class="catalog-kicker">{{ section === 'records' ? managerPageText('materials') : managerPageText('tools') }}</p>
           <h1 ref="pageTitle" tabindex="-1" data-screentone-furniture>{{ sectionTitle }}</h1>
         </div>
         <div v-if="section === 'records' || dirty" class="catalog-head-actions">
           <span v-if="selected || dirty" class="catalog-save-status" :class="{ 'has-changes': dirty }" role="status" aria-atomic="true"><span class="catalog-status-dot" aria-hidden="true" /><span v-content-motion:down="saveStatus" class="catalog-save-status-content">{{ saveStatus }}</span></span>
-          <button v-if="dirty" class="btn btn-ghost" type="button" :disabled="busy || detailLoading" @click="reviewEdits">查看修改</button>
-          <button v-if="selected || dirty" class="btn btn-primary" type="button" :disabled="busy || detailLoading || !dirty" :data-loading="busy || undefined" :aria-busy="busy" @click="saveEdits">{{ busy ? '正在处理…' : '保存更改' }}</button>
-          <StudioPopover label="更多整理操作">
-            <template #trigger><button class="btn btn-ghost" type="button"><ArchiveIcon name="manager" />整理操作</button></template>
+          <button v-if="dirty" class="btn btn-ghost" type="button" :disabled="busy || detailLoading" @click="reviewEdits">{{ managerPageText('review') }}</button>
+          <button v-if="selected || dirty" class="btn btn-primary" type="button" :disabled="busy || detailLoading || !dirty" :data-loading="busy || undefined" :aria-busy="busy" @click="saveEdits">{{ busy ? managerPageText('busy') : managerPageText('save') }}</button>
+          <StudioPopover :label="managerPageText('more')">
+            <template #trigger><button class="btn btn-ghost" type="button"><ArchiveIcon name="manager" />{{ managerPageText('actions') }}</button></template>
             <div class="catalog-more-menu">
-              <button type="button" :disabled="busy" @click="refreshContent"><ArchiveIcon name="refresh" />刷新内容</button>
-              <button type="button" @click="exportDraft"><ArchiveIcon name="download" />备份未保存的修改</button>
-              <button type="button" :disabled="busy" @click="exportSnapshot"><ArchiveIcon name="download" />下载内容库备份</button>
+              <button type="button" :disabled="busy" @click="refreshContent"><ArchiveIcon name="refresh" />{{ managerPageText('refresh') }}</button>
+              <button type="button" @click="exportDraft"><ArchiveIcon name="download" />{{ managerPageText('backUpEdits') }}</button>
+              <button type="button" :disabled="busy" @click="exportSnapshot"><ArchiveIcon name="download" />{{ managerPageText('downloadBackup') }}</button>
             </div>
           </StudioPopover>
         </div>
       </header>
       <p v-if="hint" class="catalog-feedback" role="status" aria-live="polite">{{ hint }}</p>
-      <div v-if="lastOnboardedCharacter" class="catalog-feedback catalog-onboarding-next" role="status"><span>{{ characterNames[lastOnboardedCharacter] || lastOnboardedCharacter }}与首套服装已保存。</span><button class="btn btn-primary btn-sm" type="button" :disabled="busy || dirty" @click="addBlueprintFor(lastOnboardedCharacter)">继续创建蓝图</button><button class="btn btn-quiet btn-sm" type="button" @click="lastOnboardedCharacter = ''">稍后再说</button></div>
-      <div v-if="section === 'portraits'" v-content-motion="section" class="catalog-support-surface"><AsyncPanel :loader="loadCharacterArt" label="角色立绘维护" v-slot="{ component }"><component :is="component" ref="artManager" :initial-character-id="typeof route.query.character === 'string' ? route.query.character : undefined" /></AsyncPanel></div>
-      <div v-else-if="section === 'media'" v-content-motion="section" class="catalog-support-surface"><AsyncPanel :loader="loadCatalogMedia" label="样张与封面维护" v-slot="{ component }"><component :is="component" :record="selected" :character-names="characterNames" /></AsyncPanel></div>
+      <div v-if="lastOnboardedCharacter" class="catalog-feedback catalog-onboarding-next" role="status"><span>{{ managerPageText('characterSaved', { value: characterNames[lastOnboardedCharacter] || lastOnboardedCharacter }) }}</span><button class="btn btn-primary btn-sm" type="button" :disabled="busy || dirty" @click="addBlueprintFor(lastOnboardedCharacter)">{{ managerPageText('createBlueprint') }}</button><button class="btn btn-quiet btn-sm" type="button" @click="lastOnboardedCharacter = ''">{{ managerPageText('later') }}</button></div>
+      <div v-if="section === 'portraits'" v-content-motion="section" class="catalog-support-surface"><AsyncPanel :loader="loadCharacterArt" :label="managerPageText('portraitsPanel')" v-slot="{ component }"><component :is="component" ref="artManager" :initial-character-id="typeof route.query.character === 'string' ? route.query.character : undefined" /></AsyncPanel></div>
+      <div v-else-if="section === 'media'" v-content-motion="section" class="catalog-support-surface"><AsyncPanel :loader="loadCatalogMedia" :label="managerPageText('samplePanel')" v-slot="{ component }"><component :is="component" :record="selected" :character-names="characterNames" /></AsyncPanel></div>
       <section v-else-if="section === 'tools'" v-content-motion="section" class="catalog-support-surface" :aria-busy="checking">
         <div class="catalog-tool-options">
-          <button type="button" class="catalog-tool-card card-glint" :disabled="busy" @click="exportSnapshot"><span class="catalog-tool-icon" aria-hidden="true"><ArchiveIcon name="download" /></span><strong>下载内容库备份</strong><small>导出完整资料快照，随时可恢复</small></button>
-          <button type="button" class="catalog-tool-card card-glint" :disabled="checking" :data-loading="checking || undefined" @click="listBackups"><span class="catalog-tool-icon" aria-hidden="true"><ArchiveIcon name="image" /></span><strong>查看图片备份</strong><small>浏览已存档的样张与立绘备份记录</small></button>
-          <button type="button" class="catalog-tool-card card-glint" :disabled="checking" :data-loading="checking || undefined" @click="checkContent"><span class="catalog-tool-icon" aria-hidden="true"><ArchiveIcon name="manager" /></span><strong>检查资料关联</strong><small>核对角色、服装与场景之间的引用完整性</small></button>
+          <button type="button" class="catalog-tool-card card-glint" :disabled="busy" @click="exportSnapshot"><span class="catalog-tool-icon" aria-hidden="true"><ArchiveIcon name="download" /></span><strong>{{ managerPageText('downloadBackup') }}</strong><small>{{ managerPageText('snapshotHint') }}</small></button>
+          <button type="button" class="catalog-tool-card card-glint" :disabled="checking" :data-loading="checking || undefined" @click="listBackups"><span class="catalog-tool-icon" aria-hidden="true"><ArchiveIcon name="image" /></span><strong>{{ managerPageText('viewBackups') }}</strong><small>{{ managerPageText('backupsHint') }}</small></button>
+          <button type="button" class="catalog-tool-card card-glint" :disabled="checking" :data-loading="checking || undefined" @click="checkContent"><span class="catalog-tool-icon" aria-hidden="true"><ArchiveIcon name="manager" /></span><strong>{{ managerPageText('checkRefs') }}</strong><small>{{ managerPageText('refsHint') }}</small></button>
         </div>
-        <p class="catalog-feedback" role="status" aria-live="polite">{{ toolHint }}</p>
-        <div v-for="entry in backups" :key="entry.id" class="catalog-history-row"><span>{{ entry.label }} · {{ catalogDate(entry.createdAt) }}</span><small>{{ entry.fileCount }} 个文件</small></div>
+        <p class="catalog-feedback" role="status" aria-live="polite">{{ toolHint() }}</p>
+        <div v-for="entry in backups" :key="entry.id" class="catalog-history-row"><span>{{ entry.label }} · {{ catalogDate(entry.createdAt) }}</span><small>{{ managerPageText('fileCount', { fileCount: entry.fileCount }) }}</small></div>
       </section>
       <section v-else-if="section === 'bulk'" v-content-motion="section" class="catalog-support-surface">
-        <label class="catalog-file-picker"><ArchiveIcon name="upload" /><strong>选择整理文件</strong><span>JSON · 修改文件 / 完整备份</span><input type="file" accept="application/json,.json" aria-label="选择整理文件" @change="readBulkFile" /></label>
-        <details class="catalog-advanced"><StudioDisclosureSummary>直接填写修改数据</StudioDisclosureSummary><div data-disclosure-content><textarea v-model="bulkInput" class="input catalog-bulk-input" rows="10" aria-label="修改数据"></textarea><button class="btn btn-ghost" type="button" :disabled="busy" @click="loadBulk">读取这些修改</button></div></details>
+        <label class="catalog-file-picker"><ArchiveIcon name="upload" /><strong>{{ managerPageText('chooseFile') }}</strong><span>{{ managerPageText('acceptedFiles') }}</span><input type="file" accept="application/json,.json" :aria-label="managerPageText('chooseFile')" @change="readBulkFile" /></label>
+        <details class="catalog-advanced"><StudioDisclosureSummary>{{ managerPageText('enterChanges') }}</StudioDisclosureSummary><div data-disclosure-content><textarea v-model="bulkInput" class="input catalog-bulk-input" rows="10" :aria-label="managerPageText('changeData')"></textarea><button class="btn btn-ghost" type="button" :disabled="busy" @click="loadBulk">{{ managerPageText('loadChanges') }}</button></div></details>
         <p v-if="bulkError" role="alert" class="catalog-error">{{ bulkError }}</p>
-        <button v-if="selected && dirtyEditor" class="btn btn-ghost" type="button" @click="resumeEditor">继续编辑草稿</button>
-        <div v-if="importSnapshot" class="catalog-actions"><span>已读取 {{ importSnapshot.records.length }} 项</span><button class="btn btn-ghost" type="button" :disabled="busy || dirty" @click="importContent(true)">预览导入</button><button class="btn btn-primary" type="button" :disabled="busy || dirty || !importPreview" @click="importContent(false)">确认导入</button></div>
+        <button v-if="selected && dirtyEditor" class="btn btn-ghost" type="button" @click="resumeEditor">{{ managerPageText('resumeDraft') }}</button>
+        <div v-if="importSnapshot" class="catalog-actions"><span>{{ managerPageText('readCount', { length: importSnapshot.records.length }) }}</span><button class="btn btn-ghost" type="button" :disabled="busy || dirty" @click="importContent(true)">{{ managerPageText('previewImport') }}</button><button class="btn btn-primary" type="button" :disabled="busy || dirty || !importPreview" @click="importContent(false)">{{ managerPageText('confirmImport') }}</button></div>
       </section>
       <template v-else>
         <div v-content-motion="`${section}:${kind}`" class="catalog-workspace" :class="{ 'is-editing': showEditor }">
-          <section v-show="libraryVisible" ref="libraryPane" class="catalog-library" aria-label="内容列表" :aria-busy="loading">
+          <section v-show="libraryVisible" ref="libraryPane" class="catalog-library" :aria-label="managerPageText('contentList')" :aria-busy="loading">
             <header class="catalog-library-head">
-              <div><h2>资料列表</h2><span role="status">{{ listStatus }}</span></div>
+              <div><h2>{{ managerPageText('records') }}</h2><span role="status">{{ listStatus }}</span></div>
               <div class="catalog-library-actions">
-                <button v-if="selected && !showEditor" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="resumeEditor">继续编辑</button>
-                <button v-if="kind === 'character'" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="newRecord(true)">接入绘图角色</button>
-                <button v-if="kind !== 'document'" class="btn btn-primary btn-sm" type="button" :disabled="busy" @click="newRecord()"><ArchiveIcon name="plus" />新建{{ sectionTitle }}</button>
+                <button v-if="selected && !showEditor" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="resumeEditor">{{ managerPageText('resume') }}</button>
+                <button v-if="kind === 'character'" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="newRecord(true)">{{ managerPageText('addCharacter') }}</button>
+                <button v-if="kind !== 'document'" class="btn btn-primary btn-sm" type="button" :disabled="busy" @click="newRecord()"><ArchiveIcon name="plus" />{{ managerPageText('newRecord', { sectionTitle }) }}</button>
               </div>
             </header>
             <CatalogListFilters ref="listFilters" v-model:search="search" v-model:sort="sort" v-model:character="character"
               v-model:category="category" v-model:rating="rating" :facets="listMatchesKind ? result?.facets : undefined"
               :character-names="characterNames" :visible="libraryVisible" />
-            <ArchiveStatePanel v-if="error" compact kind="error" title="内容读取失败" :message="error"><button class="btn btn-ghost btn-sm" type="button" @click="load">重新读取</button></ArchiveStatePanel>
+            <ArchiveStatePanel v-if="error" compact kind="error" :title="managerPageText('loadFailed')" :message="error"><button class="btn btn-ghost btn-sm" type="button" @click="load">{{ managerPageText('retry') }}</button></ArchiveStatePanel>
             <div v-else-if="!loading && characterNamesUnavailable" class="catalog-actions" role="alert">
-              <span>角色名称暂未读全，筛选先显示角色编号。</span>
-              <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="retryCharacterNames">重新读取角色名称</button>
+              <span>{{ managerPageText('namesPending') }}</span>
+              <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="retryCharacterNames">{{ managerPageText('reloadNames') }}</button>
             </div>
             <div ref="recordList" v-content-motion:right="loading ? false : listScope" class="catalog-record-list">
-              <ArchiveStatePanel v-if="loading && !listMatchesKind" compact kind="loading" title="正在读取资料" />
+              <ArchiveStatePanel v-if="loading && !listMatchesKind" compact kind="loading" :title="managerPageText('loading')" />
               <StudioTooltip
                 v-for="item in listMatchesKind ? result?.items : []"
                 :key="item.kind + ':' + item.id"
@@ -97,18 +97,18 @@
                 <button class="catalog-record-row card-glint" type="button" :aria-pressed="selected?.id === item.id && selected.kind === item.kind" :disabled="busy" @click="openContent(item, $event)">
                   <span class="catalog-row-art"><RuntimeImage v-if="rowImage(item)" :src="rowImage(item)" v-slot="{ image, failed }"><img v-if="image.src && !failed" v-bind="image" loading="lazy" alt="" :class="{ 'is-mature': rowSampleRating(item) === 'R18' }" /><ArchiveIcon v-else :name="kindIcon(item.kind)" /></RuntimeImage><ArchiveIcon v-else :name="kindIcon(item.kind)" /></span>
                   <span class="catalog-row-copy"><strong>{{ catalogTitle(item.kind, item.id, item.title) }}</strong><small>{{ rowSubtitle(item) }}</small></span>
-                  <span v-if="pendingIds.has(item.id) || selected?.id === item.id && selected.kind === item.kind" class="catalog-row-state"><ArchiveIcon v-if="selected?.id === item.id && selected.kind === item.kind" name="success" /><small v-if="pendingIds.has(item.id)">暂存</small></span>
+                  <span v-if="pendingIds.has(item.id) || selected?.id === item.id && selected.kind === item.kind" class="catalog-row-state"><ArchiveIcon v-if="selected?.id === item.id && selected.kind === item.kind" name="success" /><small v-if="pendingIds.has(item.id)">{{ managerPageText('staged') }}</small></span>
                 </button>
               </StudioTooltip>
-              <ArchiveStatePanel v-if="!loading && !error && listMatchesKind && !result?.items.length" compact :kind="filtered ? 'filtered' : 'empty'" :title="filtered ? '未找到匹配内容' : '暂无' + sectionTitle"><button v-if="filtered" class="btn btn-ghost btn-sm" type="button" @click="listFilters?.clearAll()">清除搜索与筛选</button></ArchiveStatePanel>
+              <ArchiveStatePanel v-if="!loading && !error && listMatchesKind && !result?.items.length" compact :kind="filtered ? 'filtered' : 'empty'" :title="filtered ? managerPageText('noMatches') : managerPageText('emptySection', { sectionTitle })"><button v-if="filtered" class="btn btn-ghost btn-sm" type="button" @click="listFilters?.clearAll()">{{ managerPageText('clear') }}</button></ArchiveStatePanel>
             </div>
-            <StudioPagination v-if="totalPages > 1" v-model="page" :pages="totalPages" :disabled="loading" label="内容分页" />
+            <StudioPagination v-if="totalPages > 1" v-model="page" :pages="totalPages" :disabled="loading" :label="managerPageText('pagination')" />
           </section>
-          <section v-show="showEditor" ref="editorPane" v-content-motion:fade="detailLoading ? false : editorSession" class="catalog-editor-pane" tabindex="-1" aria-label="内容编辑" :aria-busy="detailLoading">
-            <button class="btn btn-quiet btn-sm catalog-back" type="button" @click="returnToList"><ArchiveIcon name="chevron-down" />返回资料列表</button>
-            <ArchiveStatePanel v-if="detailLoading" compact kind="loading" title="正在打开资料" />
+          <section v-show="showEditor" ref="editorPane" v-content-motion:fade="detailLoading ? false : editorSession" class="catalog-editor-pane" tabindex="-1" :aria-label="managerPageText('editor')" :aria-busy="detailLoading">
+            <button class="btn btn-quiet btn-sm catalog-back" type="button" @click="returnToList"><ArchiveIcon name="chevron-down" />{{ managerPageText('back') }}</button>
+            <ArchiveStatePanel v-if="detailLoading" compact kind="loading" :title="managerPageText('opening')" />
             <template v-else-if="selected">
-              <div class="catalog-editor-preview-strip" aria-label="当前资料角色与样张预览">
+              <div class="catalog-editor-preview-strip" :aria-label="managerPageText('recordPreview')">
                 <span class="catalog-preview-strip-thumb">
                   <RuntimeImage v-if="selectedPreviewImage" :src="selectedPreviewImage" v-slot="{ image, failed }">
                     <img v-if="image.src && !failed" v-bind="image" alt="" :class="{ 'is-mature': selectedPreviewAdult }" />
@@ -118,10 +118,10 @@
                 </span>
                 <div class="catalog-preview-strip-copy">
                   <div class="catalog-preview-strip-badges">
-                    <span class="catalog-preview-badge">{{ CATALOG_LABELS[selected.kind] }}</span>
+                    <span class="catalog-preview-badge">{{ kindLabel(selected.kind) }}</span>
                     <span v-if="selectedCharacterLabel" class="catalog-preview-badge is-character">{{ selectedCharacterLabel }}</span>
                     <span v-if="selectedCategoryLabel" class="catalog-preview-badge">{{ selectedCategoryLabel }}</span>
-                    <span v-if="selectedPreviewAdult" class="catalog-preview-badge is-adult">成人分级</span>
+                    <span v-if="selectedPreviewAdult" class="catalog-preview-badge is-adult">{{ managerPageText('adultRating') }}</span>
                   </div>
                   <strong class="catalog-preview-strip-title">{{ recordTitle(selected) }}</strong>
                 </div>
@@ -129,26 +129,28 @@
               <p v-if="editorPendingNotice" class="catalog-feedback" role="status">{{ editorPendingNotice }}</p>
               <CatalogRecordEditor :key="editorSession" v-model:record="selected" :advanced="advanced" :advanced-error="advancedError" :field-error="fieldError" :editor-session="editorSession" @advanced="updateAdvanced" @apply-advanced="applyAdvanced" @discard-advanced="discardAdvanced" @field-input="clearFieldError" :disabled="busy || !!editorPendingNotice" :character-names="characterNames" :pending="pending" :dirty="dirtyEditor" @stage="stage" @duplicate="add(true)" @remove="archiveContent" />
               <details v-if="selected.revision" class="catalog-history" :aria-busy="historyLoading">
-                <StudioDisclosureSummary>历史版本</StudioDisclosureSummary>
-                <p v-if="historyLoading" role="status">正在读取版本…</p>
-                <div v-else-if="historyError" class="catalog-error" role="alert"><p>历史版本读取失败：{{ historyError }}</p><button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="retryHistory">重读版本</button></div>
-                <p v-else-if="!history.length" class="catalog-note">暂无历史版本</p>
-                <div v-for="entry in history" :key="entry.revision" class="catalog-history-row"><span>{{ catalogDate(entry.at) }}</span><button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!editorPendingNotice" @click="restore(entry.revision)">恢复此版本</button></div>
-                <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="compareCurrent">查看最新保存</button>
+                <StudioDisclosureSummary>{{ managerPageText('history') }}</StudioDisclosureSummary>
+                <p v-if="historyLoading" role="status">{{ managerPageText('historyLoading') }}</p>
+                <div v-else-if="historyError" class="catalog-error" role="alert"><p>{{ managerPageText('historyFailed', { historyError }) }}</p><button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="retryHistory">{{ managerPageText('reloadHistory') }}</button></div>
+                <p v-else-if="!history.length" class="catalog-note">{{ managerPageText('noHistory') }}</p>
+                <div v-for="entry in history" :key="entry.revision" class="catalog-history-row"><span>{{ catalogDate(entry.at) }}</span><button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!editorPendingNotice" @click="restore(entry.revision)">{{ managerPageText('restore') }}</button></div>
+                <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="compareCurrent">{{ managerPageText('viewLatest') }}</button>
               </details>
-              <section v-if="currentServer" class="catalog-conflict"><h3>{{ currentServer.revision === selected.revision ? '最新保存的版本' : '内容版本冲突' }}</h3><p>当前编辑基于第 {{ selected.revision }} 版，内容库已保存第 {{ currentServer.revision }} 版。</p><details><StudioDisclosureSummary>查看已保存内容</StudioDisclosureSummary><pre>{{ JSON.stringify(currentServer.data, null, 2) }}</pre></details><button v-if="currentServer.revision !== selected.revision" class="btn btn-ghost" type="button" :disabled="busy || !!editorPendingNotice" @click="adoptRevision">已核对，继续编辑</button></section>
+              <section v-if="currentServer" class="catalog-conflict"><h3>{{ currentServer.revision === selected.revision ? managerPageText('latest') : managerPageText('conflict') }}</h3><p>{{ managerPageText('versions', { revision: selected.revision, revision2: currentServer.revision }) }}</p><details><StudioDisclosureSummary>{{ managerPageText('viewSaved') }}</StudioDisclosureSummary><pre>{{ JSON.stringify(currentServer.data, null, 2) }}</pre></details><button v-if="currentServer.revision !== selected.revision" class="btn btn-ghost" type="button" :disabled="busy || !!editorPendingNotice" @click="adoptRevision">{{ managerPageText('continue') }}</button></section>
             </template>
           </section>
         </div>
       </template>
       <section v-if="pending.length" ref="pendingArea" class="catalog-review-area">
-        <details :open="pendingOpen" @toggle="pendingOpen = ($event.target as HTMLDetailsElement).open"><StudioDisclosureSummary>{{ pending.length }} 项修改还没有保存</StudioDisclosureSummary><div data-disclosure-content><div v-for="(change, index) in pending" :key="change.kind + ':' + change.id" class="catalog-history-row"><span>{{ CATALOG_LABELS[change.kind] }} · {{ pendingTitle(change) }} <small>{{ change.remove ? '准备归档' : change.expectedRevision ? '已编辑' : '新建' }}</small></span><button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="withdrawPending(change, index)">撤回这项</button></div></div></details>
+        <details :open="pendingOpen" @toggle="pendingOpen = ($event.target as HTMLDetailsElement).open"><StudioDisclosureSummary>{{ managerPageText('pending', { length: pending.length }) }}</StudioDisclosureSummary><div data-disclosure-content><div v-for="(change, index) in pending" :key="change.kind + ':' + change.id" class="catalog-history-row"><span>{{ kindLabel(change.kind) }} · {{ pendingTitle(change) }} <small>{{ change.remove ? managerPageText('archiving') : change.expectedRevision ? managerPageText('edited') : managerPageText('newItem') }}</small></span><button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="withdrawPending(change, index)">{{ managerPageText('undo') }}</button></div></div></details>
       </section>
-      <div v-if="preview" ref="reviewArea" tabindex="-1" aria-label="修改预览" role="region"><CatalogChangePreview :preview="preview" /></div>
+      <div v-if="preview" ref="reviewArea" tabindex="-1" :aria-label="managerPageText('preview')" role="region"><CatalogChangePreview :preview="preview" /></div>
     </div>
   </article>
 </template>
 <script setup lang="ts">
+import { managerPageText } from '@/i18n/managerPage'
+
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { useRoute } from 'vue-router'
@@ -165,7 +167,7 @@ import CatalogRecordEditor from '@/components/maintenance/CatalogRecordEditor.vu
 import CatalogListFilters from '@/components/maintenance/CatalogListFilters.vue'
 const CatalogChangePreview = defineAsyncComponent(() => import('@/components/maintenance/CatalogChangePreview.vue'))
 import { useCatalogMaintenance } from '@/composables/scene/useCatalogMaintenance'
-import { CATALOG_LABELS, catalogTitle, catalogRating, catalogCategory, catalogDate, recordTitle } from '@/composables/scene/catalogFields'
+import { catalogTitle, catalogRating, catalogCategory, catalogDate, recordTitle } from '@/composables/scene/catalogFields'
 import type { CatalogChange, CatalogKind, CatalogSummary } from '@/api/catalogApi'
 import { catalogApi } from '@/api/catalogApi'
 import type { BackupEntry } from '@/api/maintenanceApi'
@@ -192,37 +194,38 @@ function prewarmSupportSection(value: string) {
   if (value === 'portraits') prefetchAsyncPanel(loadCharacterArt)
   else if (value === 'media') prefetchAsyncPanel(loadCatalogMedia)
 }
-const checking = ref(false), toolHint = ref(''), backups = ref<BackupEntry[]>([])
-const kinds: Array<{ value: CatalogKind; label: string; icon: ArchiveIconName }> = [
-  { value: 'character', label: '角色档案', icon: 'character' }, { value: 'outfit', label: '服装方案', icon: 'wardrobe' },
-  { value: 'scene', label: '场景故事', icon: 'scene' }, { value: 'blueprint', label: '场景蓝图', icon: 'spark' }, { value: 'document', label: '标签与推荐', icon: 'manager' },
-]
-const supportSections = [
-  { value: 'portraits', label: '角色立绘', icon: 'character' }, { value: 'media', label: '样张与封面', icon: 'gallery' },
-  { value: 'bulk', label: '批量整理', icon: 'upload' }, { value: 'tools', label: '文件与备份', icon: 'download' },
-] as const
+const checking = ref(false), toolHint = ref<() => string>(() => ''), backups = ref<BackupEntry[]>([])
+const kinds = computed<Array<{ value: CatalogKind; label: string; icon: ArchiveIconName }>>(() => [
+  { value: 'character', label: managerPageText('characters'), icon: 'character' }, { value: 'outfit', label: managerPageText('outfits'), icon: 'wardrobe' },
+  { value: 'scene', label: managerPageText('scenes'), icon: 'scene' }, { value: 'blueprint', label: managerPageText('blueprints'), icon: 'spark' }, { value: 'document', label: managerPageText('tags'), icon: 'manager' },
+])
+const supportSections = computed(() => [
+  { value: 'portraits', label: managerPageText('portraits'), icon: 'character' }, { value: 'media', label: managerPageText('samples'), icon: 'gallery' },
+  { value: 'bulk', label: managerPageText('bulk'), icon: 'upload' }, { value: 'tools', label: managerPageText('files'), icon: 'download' },
+] as const)
+function kindLabel(key: CatalogKind) { return kinds.value.find(item => item.value === key)!.label }
 const { kind, changeKind, search, character, category, rating, sort, page, result, listScope, listMatchesKind, counts, loading, error, hint, selected, currentServer, detailLoading, pending, busy, preview, history, historyLoading, historyError, loadHistory, advanced, advancedError, fieldError, editorSession, updateAdvanced, applyAdvanced, discardAdvanced, dirtyEditor, dirty, editorPendingNotice, totalPages, bulkInput, bulkError, importSnapshot, importPreview, importContent, load, select, add, stage, remove, withdrawPending: withdrawChange, submit, compareCurrent, adoptRevision, lastOnboardedCharacter, restore, loadBulk, readBulkFile: readBulkSource, exportDraft, exportSnapshot, characterNames, characterNamesUnavailable } = useCatalogMaintenance(editorPane)
 watch(listScope, () => { recordList.value?.scrollTo(0, 0) }, { flush: 'post' })
 const needsSamples = computed(() => section.value === 'records' && (kind.value === 'scene' || kind.value === 'blueprint'))
 const { entryFor, thumbUrl, reload: reloadAssets } = useShowcaseAssets(undefined, () => needsSamples.value)
 watch(preview, value => { if (value) pendingOpen.value = true })
-const sectionTitle = computed(() => section.value === 'records' ? CATALOG_LABELS[kind.value] : supportSections.find(tool => tool.value === section.value)?.label)
+const sectionTitle = computed(() => section.value === 'records' ? kindLabel(kind.value) : supportSections.value.find(tool => tool.value === section.value)?.label || '')
 const destinations = computed(() => [
-  { label: '创作资料', options: kinds.map(item => ({ value: item.value, label: item.label + (counts.value[item.value] === undefined ? '' : ' · ' + counts.value[item.value]) })) },
-  { label: '整理与备份', options: supportSections },
+  { label: managerPageText('materials'), options: kinds.value.map(item => ({ value: item.value, label: item.label + (counts.value[item.value] === undefined ? '' : ' · ' + counts.value[item.value]) })) },
+  { label: managerPageText('tools'), options: supportSections.value },
 ])
 const showEditor = computed(() => !!selected.value && !browsing.value)
 const libraryVisible = computed(() => !compact.value || !showEditor.value)
 const filtered = computed(() => !!(search.value || character.value || category.value || rating.value))
 const pendingIds = computed(() => new Set(pending.value.filter(change => change.kind === kind.value).map(change => change.id)))
 const listStatus = computed(() => {
-  if (loading.value) return '正在读取…'
-  if (detailLoading.value && !showEditor.value) return '正在打开资料…'
+  if (loading.value) return managerPageText('loadingEllipsis')
+  if (detailLoading.value && !showEditor.value) return managerPageText('openingEllipsis')
   if (!listMatchesKind.value || !result.value) return ''
-  return (filtered.value ? '匹配 ' : '共 ') + result.value.total + ' 项'
+  return managerPageText(filtered.value ? 'matched' : 'total', { count: result.value.total })
 })
-const saveStatus = computed(() => busy.value ? '正在处理…' : dirtyEditor.value ? '编辑未保存' : pending.value.length ? pending.value.length + ' 项待保存' : selected.value?.revision ? '已保存' : '新建草稿')
-function kindIcon(value: CatalogKind): ArchiveIconName { return kinds.find(entry => entry.value === value)!.icon }
+const saveStatus = computed(() => busy.value ? managerPageText('busy') : dirtyEditor.value ? managerPageText('unsaved') : pending.value.length ? managerPageText('awaitingSave', { count: pending.value.length }) : selected.value?.revision ? managerPageText('saved') : managerPageText('draft'))
+function kindIcon(value: CatalogKind): ArchiveIconName { return kinds.value.find(entry => entry.value === value)!.icon }
 function refreshContent() { void load(); if (needsSamples.value) void reloadAssets().catch(() => {}) }
 async function focusEditor() {
   await nextTick()
@@ -291,9 +294,9 @@ const selectedPreviewAdult = computed(() => {
   return (sampleRating ?? selectedDataRecord.value?.rating) === 'R18'
 })
 function rowSubtitle(item: CatalogSummary) {
-  if (item.kind === 'document') return ({ tags: '常用关键词与显示名称', curation: '精选故事与展示顺序', 'tag-dictionary-policy': '让同义词指向正确的内容', 'prompt-pinned-scenes': '已确认的内容，在此查看', loras: '绘图资源，在此查看', 'retired-scenes': '保留已经归档的故事' } as Record<string, string>)[item.id] || '创作资料'
+  if (item.kind === 'document') return ({ tags: managerPageText('keywords'), curation: managerPageText('featured'), 'tag-dictionary-policy': managerPageText('synonyms'), 'prompt-pinned-scenes': managerPageText('verified'), loras: managerPageText('resources'), 'retired-scenes': managerPageText('archived') } as Record<string, string>)[item.id] || managerPageText('materials')
   const role = item.kind !== 'character' ? characterNames.value[item.characterId] : ''
-  return [role, catalogCategory(item.category), item.rating === 'R18' ? catalogRating(item.rating) : ''].filter(Boolean).join(' · ') || CATALOG_LABELS[item.kind]
+  return [role, catalogCategory(item.category), item.rating === 'R18' ? catalogRating(item.rating) : ''].filter(Boolean).join(' · ') || kindLabel(item.kind)
 }
 function retryCharacterNames(event: MouseEvent) {
   if (document.activeElement === event.currentTarget) listFilters.value?.focusSearch()
@@ -385,9 +388,9 @@ async function checkContent() {
   checking.value = true
   try {
     await toolQueue.enqueue(() => catalogApi.check(), { timeoutMs: TOOL_ACTION_TIMEOUT_MS })
-    token.commit(() => { toolHint.value = '检查完成，资料关联完整' })
+    token.commit(() => { toolHint.value = () => managerPageText('refsOk') })
   } catch (e) {
-    token.commit(() => { toolHint.value = (e as Error).message })
+    token.commit(() => { toolHint.value = () => (e as Error).message })
   } finally {
     token.commit(() => { checking.value = false })
   }
@@ -403,10 +406,10 @@ async function listBackups() {
     }, { timeoutMs: TOOL_ACTION_TIMEOUT_MS })
     token.commit(() => {
       backups.value = entries
-      toolHint.value = '找到 ' + entries.length + ' 份图片备份'
+      toolHint.value = () => managerPageText('found', { count: entries.length })
     })
   } catch (e) {
-    token.commit(() => { toolHint.value = (e as Error).message })
+    token.commit(() => { toolHint.value = () => (e as Error).message })
   } finally {
     token.commit(() => { checking.value = false })
   }
@@ -432,7 +435,7 @@ async function switchKind(value: CatalogKind) {
   } finally { switchingSection.value = false }
 }
 function navigateTo(value: string) {
-  const entry = kinds.find(item => item.value === value)
+  const entry = kinds.value.find(item => item.value === value)
   if (entry) void switchKind(entry.value)
   else void switchSection(value)
 }

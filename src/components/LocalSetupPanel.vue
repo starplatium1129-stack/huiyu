@@ -1,40 +1,40 @@
 <template>
   <section ref="setupRoot" class="local-setup" aria-labelledby="local-setup-title">
     <div class="setup-heading">
-      <div><h2 id="local-setup-title" ref="setupTitle" tabindex="-1">模型与运行环境</h2></div>
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="loading || setupBusy || workspaceSaving" @click="refresh"><ArchiveIcon name="refresh" />{{ loading ? '检查中…' : '重新检查' }}</button>
+      <div><h2 id="local-setup-title" ref="setupTitle" tabindex="-1">{{ t('heading') }}</h2></div>
+      <button class="btn btn-ghost btn-sm" type="button" :disabled="loading || setupBusy || workspaceSaving" @click="refresh"><ArchiveIcon name="refresh" />{{ loading ? t('checking') : t('recheck') }}</button>
     </div>
-    <p v-if="!isLocal" class="setup-note">请在运行绘遇的电脑上完成配置。</p>
+    <p v-if="!isLocal" class="setup-note">{{ t('localRequired') }}</p>
     <template v-else>
       <p v-if="error" class="setup-error" role="alert">{{ error }}</p>
       <p v-if="workspaceError && !workspaceOpen" class="setup-error" role="alert">{{ workspaceError }}</p>
       <div v-if="workspacePending" class="setup-restart" role="status">
-        <ArchiveIcon name="refresh" /><div><h3>路径已保存，重启生效</h3><code>{{ workspaceSavedRoot }}</code></div>
-        <button v-if="desktop?.restartForSetup" class="btn btn-primary" type="button" :disabled="blocked || setupBusy || manualBusy || workspaceSaving || restarting" @click="restartForSetup">{{ restarting ? '正在重启…' : '重启并继续' }}</button>
-        <span v-else>请重启绘遇。</span>
+        <ArchiveIcon name="refresh" /><div><h3>{{ t('pathSaved') }}</h3><code>{{ workspaceSavedRoot }}</code></div>
+        <button v-if="desktop?.restartForSetup" class="btn btn-primary" type="button" :disabled="blocked || setupBusy || manualBusy || workspaceSaving || restarting" @click="restartForSetup">{{ restarting ? t('restarting') : t('restartContinue') }}</button>
+        <span v-else>{{ t('restartHuiyu') }}</span>
       </div>
       <div class="setup-location-card">
         <span class="setup-folder"><ArchiveIcon name="folder" /></span>
         <div>
-          <strong>存放位置</strong>
-          <code>{{ snapshot?.workspace.path || (loading ? '读取中…' : '未设置') }}</code>
-          <span v-if="snapshot?.workspace.freeBytes != null">磁盘可用 {{ formatSetupBytes(snapshot.workspace.freeBytes) }}</span>
-          <span v-if="workspaceOnCDrive && snapshot?.comfy.installation === 'missing'">当前位于 C 盘，完整环境与模型约需 15 GB 以上空间，建议优先更换到空间更大的磁盘。</span>
+          <strong>{{ t('location') }}</strong>
+          <code>{{ snapshot?.workspace.path || (loading ? t('reading') : t('unset')) }}</code>
+          <span v-if="snapshot?.workspace.freeBytes != null">{{ t('freeSpace', { value: formatSetupBytes(snapshot.workspace.freeBytes) }) }}</span>
+          <span v-if="workspaceOnCDrive && snapshot?.comfy.installation === 'missing'">{{ t('cDrive') }}</span>
         </div>
-        <button v-if="desktop" ref="workspaceButton" class="btn btn-ghost btn-sm" type="button" :disabled="blocked || loading || workspaceLoading || workspaceSaving || setupBusy || manualBusy" @click="chooseWorkspace">{{ workspaceLoading ? '选择中…' : '更换位置' }}</button>
+        <button v-if="desktop" ref="workspaceButton" class="btn btn-ghost btn-sm" type="button" :disabled="blocked || loading || workspaceLoading || workspaceSaving || setupBusy || manualBusy" @click="chooseWorkspace">{{ workspaceLoading ? t('choosingFolder') : t('changeLocation') }}</button>
       </div>
-      <p v-if="!desktop" class="setup-note">请在桌面端设置中更换存储目录。</p>
-      <p v-if="!snapshot && loading" role="status" class="setup-note">读取模型清单中… <button class="btn btn-quiet btn-sm" type="button" @click="cancelCheck">取消检查</button></p>
+      <p v-if="!desktop" class="setup-note">{{ t('desktopSettings') }}</p>
+      <p v-if="!snapshot && loading" role="status" class="setup-note">{{ t('loadingModels') }} <button class="btn btn-quiet btn-sm" type="button" @click="cancelCheck">{{ t('cancelCheck') }}</button></p>
       <template v-if="snapshot">
         <div v-show="!workspacePending" class="setup-download-step">
           <LocalSetupAutomation :snapshot="snapshot" :status-confirmed="currentCheck" :workspace-blocked="workspacePending || workspaceUnconfirmed" :blocked="blocked || manualBusy || workspaceLoading || workspaceSaving || restarting" :settings-revision="settingsRevision" :can-restart="!!desktop?.restartForSetup" :can-choose-workspace="!!desktop" :restarting="restarting" @refresh="refresh" @download-result="recordDownload($event, false)" @model-selected="selectSetupModel" @phase="setupPhase = $event" @configured="emit('configured')" @restart="restartForSetup" @workspace="chooseWorkspace" />
         </div>
         <details v-if="!setupBusy" class="setup-details">
-          <StudioDisclosureSummary>手动配置与已有环境</StudioDisclosureSummary>
+          <StudioDisclosureSummary>{{ t('manualTitle') }}</StudioDisclosureSummary>
           <div data-disclosure-content>
-            <p class="setup-note">{{ basicComplete ? '已确认环境、模型和服务连接。' : nextStep }}</p>
+            <p class="setup-note">{{ basicComplete ? t('basicReady') : nextStep }}</p>
             <LocalSetupPreparation :snapshot="snapshot" :desktop="!!desktop" :blocked="blocked || workspaceLoading || workspaceSaving || restarting" :workspace-pending="workspacePending" :workspace-unconfirmed="workspaceUnconfirmed" @busy="manualBusy = $event" @workspace="openWorkspace" @refresh="refresh" @verification-result="recordVerification" @download-result="recordDownload" />
-            <dl class="setup-paths"><dt>存放位置</dt><dd>{{ snapshot.workspace.path }}</dd><dt>ComfyUI</dt><dd>{{ snapshot.comfy.path }}</dd><dt>服务地址</dt><dd>{{ snapshot.comfy.host }}</dd></dl>
+            <dl class="setup-paths"><dt>{{ t('location') }}</dt><dd>{{ snapshot.workspace.path }}</dd><dt>ComfyUI</dt><dd>{{ snapshot.comfy.path }}</dd><dt>{{ t('serviceAddress') }}</dt><dd>{{ snapshot.comfy.host }}</dd></dl>
           </div>
         </details>
       </template>
@@ -44,6 +44,7 @@
 </template>
 
 <script setup lang="ts">
+import { localSetupPanelText as t } from '@/i18n/localSetupPanel'
 import { localSetupApi } from '../api/localSetupApi.ts'
 import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { getDesktopCapabilities } from '../platform/desktop/capabilities.ts'
@@ -80,7 +81,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
       await flushProfileWrites()
       if (!disposed && !blocked.value) await desktop.restartForSetup()
     } catch (cause) {
-      if (!disposed) workspaceError.value = cause instanceof Error ? cause.message : '重启未完成，请完全退出后重新打开绘遇'
+      if (!disposed) workspaceError.value = cause instanceof Error ? cause.message : t('restartFailed')
     } finally { restarting.value = false }
   }
   const verificationFailures = ref<Record<string, string>>({})
@@ -113,12 +114,12 @@ function useLocalSetup(blocked: Ref<boolean>) {
   const basicComplete = computed(() => currentCheck.value && failedModels.value.length === 0 && readiness.value?.complete === true)
   const nextStep = computed(() => {
     const value = snapshot.value
-    if (loading.value) return '等待本次只读检查，或取消后稍后再试。'
-    if (error.value || cancelled.value) return '本次检查尚未确认；保留的路径来自上次结果，请重新检查后再判断准备状态。'
-    if (!value) return '重新检查以读取当前配置；此操作不会安装文件或启动服务。'
-    if (workspacePending.value) return '完全退出并重启绘遇，让已保存的 AI 工作区生效后重新检查。也可以先在绘图画室准备创作草稿。'
-    if (workspaceUnconfirmed.value) return '选择 AI 工作区或重新检查以确认当前目录，再准备环境与模型。'
-    if (failedModels.value.length) return `${failedModels.value.map(model => model.label).join('、')} 的完整性校验未通过。重新检查不会清除此问题；请核对文件并重新校验 SHA-256 后再尝试出图。`
+    if (loading.value) return t('checkingHint')
+    if (error.value || cancelled.value) return t('unconfirmedHint')
+    if (!value) return t('checkHint')
+    if (workspacePending.value) return t('restartHint')
+    if (workspaceUnconfirmed.value) return t('confirmHint')
+    if (failedModels.value.length) return t('failedModels', { value: failedModels.value.map(model => model.label).join('、') })
     return readiness.value!.nextStep
   })
   async function refresh() {
@@ -133,7 +134,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
       const result = await localSetupApi.getStatus({ signal: request.signal, modelId: selectedModel.value })
       if (!disposed && controller === request && !request.signal.aborted) snapshot.value = result
     } catch (cause) {
-      if (!disposed && controller === request && !request.signal.aborted) error.value = cause instanceof Error ? cause.message : '读取配置失败，请重新检查。'
+      if (!disposed && controller === request && !request.signal.aborted) error.value = cause instanceof Error ? cause.message : t('readFailed')
     } finally {
       if (!disposed && controller === request) { loading.value = false; controller = null }
     }
@@ -154,7 +155,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
       const result = await desktop.getWorkspace()
       if (!disposed && read === workspaceRead) { workspaceSavedRoot.value = result.root; workspaceActiveRoot.value = result.activeRoot; workspacePending.value = result.restartRequired }
     } catch (cause) {
-      if (!disposed && read === workspaceRead) { workspaceActiveRoot.value = null; workspaceError.value = cause instanceof Error ? cause.message : '当前工作区尚未确认，请重新读取。' }
+      if (!disposed && read === workspaceRead) { workspaceActiveRoot.value = null; workspaceError.value = cause instanceof Error ? cause.message : t('readWorkspace') }
     }
   }
   async function openWorkspace() {
@@ -171,7 +172,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
         workspaceOpen.value = true
       }
     } catch (cause) {
-      if (!disposed) workspaceError.value = cause instanceof Error ? cause.message : '读取 AI 工作区失败。'
+      if (!disposed) workspaceError.value = cause instanceof Error ? cause.message : t('workspaceFailed')
     } finally { if (!disposed) workspaceLoading.value = false }
   }
   function closeWorkspace() { if (!workspaceSaving.value) workspaceOpen.value = false }
@@ -187,7 +188,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
       workspaceSaving.value = true
       await applyWorkspace(root)
     } catch (cause) {
-      if (!disposed) workspaceError.value = cause instanceof Error ? cause.message : '选择文件夹失败，请重试。'
+      if (!disposed) workspaceError.value = cause instanceof Error ? cause.message : t('chooseFailed')
     } finally { if (!disposed) { workspaceLoading.value = false; workspaceSaving.value = false } }
   }
   async function applyWorkspace(root: string) {
@@ -207,7 +208,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
     try {
       await applyWorkspace(workspaceDraft.value)
     } catch (cause) {
-      if (!disposed) workspaceError.value = cause instanceof Error ? cause.message : '保存失败，工作区尚未确认变更。'
+      if (!disposed) workspaceError.value = cause instanceof Error ? cause.message : t('saveFailed')
     } finally { if (!disposed) workspaceSaving.value = false }
   }
   function workspaceChanged() {

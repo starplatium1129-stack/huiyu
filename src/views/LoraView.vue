@@ -1,65 +1,65 @@
 <template>
   <article class="page lora-page creative-library-page">
     <CreativeLibraryHeader chapter="lora" />
-    <div ref="catalogRoot" class="model-catalog" role="region" aria-label="模型目录" :aria-busy="loading" tabindex="-1">
+    <div ref="catalogRoot" class="model-catalog" role="region" :aria-label="modelCatalogText('title')" :aria-busy="loading" tabindex="-1">
     <ArchiveStatePanel
       v-if="loading"
       kind="loading"
-      title="正在读取模型目录"
+      :title="modelCatalogText('loading')"
     />
     <ArchiveStatePanel
       v-else-if="loadError && !loras.length"
       kind="error"
-      title="模型目录读取失败"
-      message="本地模型档案暂时无法读取，请稍后重试。"
+      :title="modelCatalogText('failed')"
+      :message="modelCatalogText('failedHint')"
     >
-      <button class="btn btn-primary" type="button" @click="retryCatalog">重新读取</button>
+      <button class="btn btn-primary" type="button" @click="retryCatalog">{{ modelCatalogText('retry') }}</button>
     </ArchiveStatePanel>
     <ArchiveStatePanel
       v-else-if="!loras.length"
       kind="empty"
-      title="模型目录暂未收录"
+      :title="modelCatalogText('empty')"
     >
     </ArchiveStatePanel>
     <template v-else>
     <div v-if="loadError" class="model-catalog-note">
-      <span role="status">更新失败，展示缓存资料</span>
-      <button class="btn btn-ghost btn-sm" type="button" @click="retryCatalog">重新读取</button>
+      <span role="status">{{ modelCatalogText('cached') }}</span>
+      <button class="btn btn-ghost btn-sm" type="button" @click="retryCatalog">{{ modelCatalogText('retry') }}</button>
     </div>
     <div class="model-search-row" :class="{ 'is-compact': loras.length <= 6 }">
-      <StudioSearch ref="searchInput" v-model="modelQuery" class="model-search-field" label="搜索模型" placeholder="搜索模型、角色或触发词…" />
-      <div v-if="engineOptions.length > 1" class="model-engine-filters studio-segments" role="group" aria-label="按绘图引擎筛选模型">
+      <StudioSearch ref="searchInput" v-model="modelQuery" class="model-search-field" :label="modelCatalogText('search')" :placeholder="modelCatalogText('searchHint')" />
+      <div v-if="engineOptions.length > 1" class="model-engine-filters studio-segments" role="group" :aria-label="modelCatalogText('filterEngine')">
         <AnimatedSelection stretch />
         <button v-for="option in engineOptions" :key="option.value" type="button" :aria-pressed="engine === option.value" @click="engine = option.value">{{ option.label }}<span>{{ option.count }}</span></button>
       </div>
-      <span class="model-result-count" role="status">显示 {{ visibleLoras.length }} / {{ loras.length }} 个模型</span>
+      <span class="model-result-count" role="status">{{ modelCatalogText('count', { length: visibleLoras.length, length2: loras.length }) }}</span>
     </div>
-    <ArchiveStatePanel v-if="!visibleLoras.length" compact kind="filtered" title="没有匹配的模型">
-      <button class="btn btn-ghost btn-sm" type="button" @click="resetFilters">重置筛选</button>
+    <ArchiveStatePanel v-if="!visibleLoras.length" compact kind="filtered" :title="modelCatalogText('noMatch')">
+      <button class="btn btn-ghost btn-sm" type="button" @click="resetFilters">{{ modelCatalogText('reset') }}</button>
     </ArchiveStatePanel>
     <div ref="listRoot" v-content-motion:up="true" class="lora-grid" data-route-arrive>
       <article v-for="l in visibleLoras" :key="l.id" class="lora-card" :data-list-key="l.id" :data-character="modelGuide(l).icon">
         <header class="model-identity">
           <figure v-if="modelAvatar(l.id)" class="model-portrait">
             <span class="model-portrait-art">
-              <img v-if="!failedAvatars.has(l.id)" :src="modelAvatar(l.id)" :alt="`${modelGuide(l).name}的角色示意`" width="104" height="104" decoding="async" @error="failedAvatars.add(l.id)" />
+              <img v-if="!failedAvatars.has(l.id)" :src="modelAvatar(l.id)" :alt="modelCatalogText('portraitOf', { value: modelGuide(l).name })" width="104" height="104" decoding="async" @error="failedAvatars.add(l.id)" />
               <ArchiveIcon v-else :name="modelGuide(l).icon" />
             </span>
-            <figcaption>角色示意</figcaption>
+            <figcaption>{{ modelCatalogText('portrait') }}</figcaption>
           </figure>
           <ArchiveIcon v-else :name="modelGuide(l).icon" />
           <div class="model-identity-copy">
             <h2 class="lora-name">{{ modelGuide(l).name }}</h2>
             <p class="model-purpose">{{ modelGuide(l).purpose }}</p>
-            <div class="model-edition"><span class="model-engine">{{ modelGuide(l).engine }}</span><span v-if="l.version">v{{ l.version }}</span><span v-if="l.experimental" class="badge badge-warning">实验预览</span></div>
+            <div class="model-edition"><span class="model-engine">{{ engineLabel(modelGuide(l).engine) }}</span><span v-if="l.version">v{{ l.version }}</span><span v-if="l.experimental" class="badge badge-warning">{{ modelCatalogText('experimental') }}</span></div>
           </div>
         </header>
         <div class="model-actions">
-          <RouterLink v-if="modelCharacter(l.id)" class="btn btn-primary" :to="{ path: '/prompt-builder', query: { char: modelCharacter(l.id) } }"><ArchiveIcon name="spark" />以此角色绘制</RouterLink>
-          <StudioCopyButton v-if="l.triggerWords.length" class="btn btn-ghost" label="复制触发词" :content-key="l.triggerWords.join(', ')" :action="() => copyText(l.triggerWords.join(', '))" />
+          <RouterLink v-if="modelCharacter(l.id)" class="btn btn-primary" :to="{ path: '/prompt-builder', query: { char: modelCharacter(l.id) } }"><ArchiveIcon name="spark" />{{ modelCatalogText('draw') }}</RouterLink>
+          <StudioCopyButton v-if="l.triggerWords.length" class="btn btn-ghost" :label="modelCatalogText('copyTrigger')" :content-key="l.triggerWords.join(', ')" :action="() => copyText(l.triggerWords.join(', '))" />
         </div>
-        <div v-if="modelSamples(l).length" class="lora-sample-strip" aria-label="代表样张">
-          <span class="lora-sample-label">代表样张</span>
+        <div v-if="modelSamples(l).length" class="lora-sample-strip" :aria-label="modelCatalogText('samples')">
+          <span class="lora-sample-label">{{ modelCatalogText('samples') }}</span>
           <div class="lora-sample-list">
             <RouterLink
               v-for="sample in modelSamples(l)"
@@ -67,7 +67,7 @@
               :to="`/showcase?scene=${sample.id}`"
               class="lora-sample-thumb"
               :class="{ 'sample-r18': entryFor(sample.id)?.rating === 'R18' }"
-              :aria-label="`查看样张：${sample.title}`"
+              :aria-label="modelCatalogText('viewSample', { title: sample.title })"
             >
               <RuntimeImage :src="thumbUrl(sample.id)" v-slot="{ image, failed }">
                 <span v-if="image.src && !failed" class="lora-sample-art">
@@ -80,40 +80,40 @@
             </RouterLink>
           </div>
         </div>
-        <p v-if="!modelCharacter(l.id)" class="model-availability">旧版模型资料</p>
+        <p v-if="!modelCharacter(l.id)" class="model-availability">{{ modelCatalogText('legacy') }}</p>
         <details class="model-details">
-          <StudioDisclosureSummary>触发词与模型资料</StudioDisclosureSummary>
+          <StudioDisclosureSummary>{{ modelCatalogText('details') }}</StudioDisclosureSummary>
           <div class="model-details-body" data-disclosure-content>
             <p v-if="l.description" class="lora-desc">{{ l.description }}</p>
             <dl class="model-facts">
-              <div><dt>模型文件</dt><dd><code class="model-file">{{ l.name }}</code></dd></div>
-              <div v-if="l.baseModel"><dt>适用底模</dt><dd>{{ l.baseModel }}</dd></div>
-              <div v-if="l.recommendedWeight"><dt>推荐权重</dt><dd>{{ formatLoraWeight(l.recommendedWeight) }}</dd></div>
-              <div v-if="l.character"><dt>角色标识</dt><dd>{{ l.character }}</dd></div>
+              <div><dt>{{ modelCatalogText('file') }}</dt><dd><code class="model-file">{{ l.name }}</code></dd></div>
+              <div v-if="l.baseModel"><dt>{{ modelCatalogText('base') }}</dt><dd>{{ l.baseModel }}</dd></div>
+              <div v-if="l.recommendedWeight"><dt>{{ modelCatalogText('weight') }}</dt><dd>{{ formatLoraWeight(l.recommendedWeight) }}</dd></div>
+              <div v-if="l.character"><dt>{{ modelCatalogText('characterId') }}</dt><dd>{{ l.character }}</dd></div>
             </dl>
             <div v-if="l.triggerWords.length" class="lora-triggers">
-              <span class="lora-label">触发词</span>
+              <span class="lora-label">{{ modelCatalogText('triggers') }}</span>
               <span v-for="word in l.triggerWords" :key="word" class="lora-tag">{{ word }}</span>
             </div>
           </div>
         </details>
-        <section v-if="l.evaluation" class="evaluation-panel" aria-label="模型评测结果">
+        <section v-if="l.evaluation" class="evaluation-panel" :aria-label="modelCatalogText('evaluation')">
           <details>
-            <StudioDisclosureSummary>历史评测</StudioDisclosureSummary>
+            <StudioDisclosureSummary>{{ modelCatalogText('pastEvaluations') }}</StudioDisclosureSummary>
             <div data-disclosure-content>
-            <p class="evaluation-summary">{{ l.evaluation.status === 'passed' ? '已通过' : l.evaluation.status || '已记录' }}<span v-if="l.evaluation.evaluatedAt"> · {{ l.evaluation.evaluatedAt }}</span></p>
+            <p class="evaluation-summary">{{ l.evaluation.status === 'passed' ? modelCatalogText('passed') : l.evaluation.status || modelCatalogText('recorded') }}<span v-if="l.evaluation.evaluatedAt"> · {{ l.evaluation.evaluatedAt }}</span></p>
             <div class="evaluation-metrics">
               <div v-for="metric in l.evaluation.metrics" :key="metric[0]">
                 <span>{{ metric[0] }}</span>
                 <strong>{{ metric[1] }}</strong>
               </div>
             </div>
-            <p v-if="l.evaluation.knownLimitation" class="evaluation-limit"><strong>已知限制：</strong>{{ l.evaluation.knownLimitation }}</p>
+            <p v-if="l.evaluation.knownLimitation" class="evaluation-limit"><strong>{{ modelCatalogText('limits') }}</strong>{{ l.evaluation.knownLimitation }}</p>
             <dl>
-              <div v-if="l.evaluation.matrix"><dt>对照矩阵</dt><dd>{{ l.evaluation.matrix }}</dd></div>
-              <div v-if="l.evaluation.method"><dt>方法</dt><dd>{{ l.evaluation.method }}</dd></div>
-              <div v-if="l.evaluation.selectionReason"><dt>晋升理由</dt><dd>{{ l.evaluation.selectionReason }}</dd></div>
-              <div v-if="l.evaluation.evidence"><dt>报告路径</dt><dd><code>{{ l.evaluation.evidence }}</code></dd></div>
+              <div v-if="l.evaluation.matrix"><dt>{{ modelCatalogText('matrix') }}</dt><dd>{{ l.evaluation.matrix }}</dd></div>
+              <div v-if="l.evaluation.method"><dt>{{ modelCatalogText('method') }}</dt><dd>{{ l.evaluation.method }}</dd></div>
+              <div v-if="l.evaluation.selectionReason"><dt>{{ modelCatalogText('reason') }}</dt><dd>{{ l.evaluation.selectionReason }}</dd></div>
+              <div v-if="l.evaluation.evidence"><dt>{{ modelCatalogText('report') }}</dt><dd><code>{{ l.evaluation.evidence }}</code></dd></div>
             </dl>
             </div>
           </details>
@@ -127,6 +127,9 @@
 </template>
 
 <script setup lang="ts">
+import { modelCatalogText } from '@/i18n/modelCatalog'
+
+import { sampleTitles, portraitNames, unspecifiedEngineId } from '@/utils/curatedCatalogExamples'
 import CreativeLibraryHeader from '@/components/library/CreativeLibraryHeader.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
@@ -179,14 +182,14 @@ watch([settledQuery, engine], ([q, selectedEngine]) => {
 const failedAvatars = ref(new Set<string>())
 const MODEL_SAMPLE_SETS: Record<string, ReadonlyArray<{ id: string; title: string }>> = {
   nene: [
-    { id: 'sc002', title: '樱花树下的约定' },
-    { id: 'sc004', title: '书架间的偶遇' },
-    { id: 'sc215', title: '月光书页里的小小勇气' },
+    { id: 'sc002', title: sampleTitles.sc002 },
+    { id: 'sc004', title: sampleTitles.sc004 },
+    { id: 'sc215', title: sampleTitles.sc215 },
   ],
   natsume: [
-    { id: 'sc003', title: '只告诉你的天台秘密' },
-    { id: 'sc007', title: '雨声里的正式回答' },
-    { id: 'sc006', title: '平安夜的手作礼物' },
+    { id: 'sc003', title: sampleTitles.sc003 },
+    { id: 'sc007', title: sampleTitles.sc007 },
+    { id: 'sc006', title: sampleTitles.sc006 },
   ],
 }
 function modelSamples(model: LoraCatalogEntry) {
@@ -211,7 +214,7 @@ const engineOptions = computed(() => {
     const value = modelGuide(model).engine
     counts.set(value, (counts.get(value) ?? 0) + 1)
   }
-  return [{ value:'', label:'全部引擎', count:loras.value.length }, ...[...counts].map(([value, count]) => ({ value, label:value, count }))]
+  return [{ value:'', label:modelCatalogText('allEngines'), count:loras.value.length }, ...[...counts].map(([value, count]) => ({ value, label:engineLabel(value), count }))]
 })
 const visibleLoras = computed(() => {
   const term = settledQuery.value.trim().toLocaleLowerCase()
@@ -224,15 +227,16 @@ const loadError = ref('')
 // Presentation labels describe the four catalog records. Only the previously
 // curated v21 identities get a character link; none of these labels load a model.
 const MODEL_GUIDES: Record<string, { name: string; engine: string; purpose: string; icon: ArchiveIconName; character?: string; avatar?: string }> = {
-  L_NENE_V18_WD14: { name: '绫地宁宁', engine: 'SD / Illustrious', purpose: '角色身份 · 脸部还原优先', icon: 'nene' },
-  L_NAT_V18_WD14: { name: '四季夏目', engine: 'SD / Illustrious', purpose: '角色身份 · 脸部还原优先', icon: 'natsume' },
-  L_NENE_V21_ANIMA: { name: '绫地宁宁', engine: 'Anima', purpose: '角色身份 · 服装与场景塑造', icon: 'nene', character: 'nene', avatar: neneAvatar },
-  L_NAT_V21_ANIMA: { name: '四季夏目', engine: 'Anima', purpose: '角色身份 · 服装与场景塑造', icon: 'natsume', character: 'natsume', avatar: natsumeAvatar },
+  L_NENE_V18_WD14: { name: portraitNames.nene, engine: 'SD / Illustrious', get purpose() { return modelCatalogText('faceIdentity') }, icon: 'nene' },
+  L_NAT_V18_WD14: { name: portraitNames.natsume, engine: 'SD / Illustrious', get purpose() { return modelCatalogText('faceIdentity') }, icon: 'natsume' },
+  L_NENE_V21_ANIMA: { name: portraitNames.nene, engine: 'Anima', get purpose() { return modelCatalogText('outfitIdentity') }, icon: 'nene', character: 'nene', avatar: neneAvatar },
+  L_NAT_V21_ANIMA: { name: portraitNames.natsume, engine: 'Anima', get purpose() { return modelCatalogText('outfitIdentity') }, icon: 'natsume', character: 'natsume', avatar: natsumeAvatar },
 }
+function engineLabel(value: string) { return value === unspecifiedEngineId ? modelCatalogText('unknownEngine') : value }
 function modelCharacter(id: string) { return MODEL_GUIDES[id]?.character }
 function modelAvatar(id: string) { return MODEL_GUIDES[id]?.avatar }
 function modelGuide(model: LoraCatalogEntry) {
-  return MODEL_GUIDES[model.id] ?? { name: model.character || '角色模型', engine: '引擎未标注', purpose: '角色模型资料', icon: 'model' as const }
+  return MODEL_GUIDES[model.id] ?? { name: model.character || modelCatalogText('characterModel'), engine: unspecifiedEngineId, purpose: modelCatalogText('profile'), icon: 'model' as const }
 }
 const { entryFor, thumbUrl } = useShowcaseAssets(undefined, () => visibleLoras.value.some(model => modelSamples(model).length > 0))
 useListTransition(listRoot, () => visibleLoras.value.map(model => model.id))

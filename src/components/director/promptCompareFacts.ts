@@ -1,3 +1,4 @@
+import { drawingComparisonText as panelText } from '@/i18n/drawingComparison'
 import type { CompareSide, ResultSnapshot } from '@/composables/prompt/usePromptResultActions'
 import type { useRuntimeImage } from '@/composables/useRuntimeImage'
 import { readKreaStyles, describeKreaStyles } from '@/utils/kreaStyleSelection'
@@ -44,31 +45,31 @@ type Differences = ReturnType<typeof compareDifferences>
 export function compareSummary(diffs: Differences, currentSize: string): string {
   const changed: string[] = []
   if (diffs.seed) changed.push('Seed')
-  if (diffs.size) changed.push('尺寸')
-  if (diffs.sampler) changed.push('采样器')
+  if (diffs.size) changed.push(panelText('size'))
+  if (diffs.sampler) changed.push(panelText('sampler'))
   if (diffs.cfg) changed.push('CFG')
-  if (diffs.steps) changed.push('步数')
-  if (diffs.hires) changed.push('高清')
-  if (diffs.style) changed.push('风格 LoRA')
-  if (!changed.length) return `参数一致 · ${currentSize}`
-  if (changed.length === 1 && changed[0] === 'Seed') return `仅 Seed 不同 · ${currentSize}`
-  return `${changed.slice(0, 3).join(' · ')}${changed.length > 3 ? ` 等 ${changed.length} 项` : ''}变化`
+  if (diffs.steps) changed.push(panelText('steps'))
+  if (diffs.hires) changed.push(panelText('hires'))
+  if (diffs.style) changed.push(panelText('styleLora'))
+  if (!changed.length) return panelText('identical', { currentSize })
+  if (changed.length === 1 && changed[0] === 'Seed') return panelText('onlySeed', { currentSize })
+  return panelText('changes', { value1: changed.slice(0, 3).join(' · '), value2: changed.length > 3 ? panelText('total', { count: changed.length }) : '' })
 }
 
 export function compareFacts(snap: ResultSnapshot, diffs: Differences) {
   const list: Array<{ key: string; text: string; diff: boolean }> = [
-    { key: 'seed', text: `Seed ${snap.seed ?? '随机'}`, diff: diffs.seed },
+    { key: 'seed', text: `Seed ${snap.seed ?? panelText('random')}`, diff: diffs.seed },
     { key: 'size', text: snap.size, diff: diffs.size },
     { key: 'sampler', text: snap.sampler, diff: diffs.sampler },
     { key: 'cfg', text: `CFG ${snap.cfg}`, diff: diffs.cfg },
-    { key: 'steps', text: `${snap.steps} 步`, diff: diffs.steps },
+    { key: 'steps', text: panelText('stepsValue', { steps: snap.steps }), diff: diffs.steps },
   ]
   if (diffs.hires || (snap.hires && snap.hires !== '关' && snap.hires !== '—')) {
     list.push({ key: 'hires', text: `Hires ${snap.hires}`, diff: diffs.hires })
   }
   const styleText = styleDescription(snap)
   if (styleText) {
-    list.push({ key: 'style', text: `风格 · ${styleText}`, diff: diffs.style })
+    list.push({ key: 'style', text: panelText('styleValue', { styleText }), diff: diffs.style })
   }
   return list
 }

@@ -1,0 +1,47 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  importedSketch: "已导入草图",
+  regionCount: "{length} 个区域",
+  summary: "草图引导与区域提示词",
+  composition: "构图控制",
+  openSummary: "构图控制，{summary}",
+  configured: "已设置",
+  closeEditor: "关闭构图编辑",
+  preview: "构图范围预览",
+  selectRegionHint: "点击选区编辑",
+  dropOrAdd: "拖拽草图或添加区域",
+  sketchAlt: "草图预览：{name}",
+  emptyHint: "拖入草图或添加区域",
+  selectRegion: "选择区域 {value}",
+  currentRegion: "区域 {value} · 当前",
+  namedRegion: "区域 {value}",
+  stretched: "草图比例与输出不同，将按输出画幅拉伸。",
+  sketchLineArt: "草图 / 线稿",
+  pythonRequired: "LLLite 草图和区域提示词使用 Python 版 Anima。",
+  setupPython: "准备 Python 版 Anima",
+  modelPath: "模型位置：{file}",
+  viewWeights: "查看指定草图权重",
+  setupSketch: "准备草图控制模型",
+  loading: "正在读取…",
+  replaceSketch: "替换草图",
+  importSketch: "导入草图",
+  removeSketch: "移除草图",
+  pickSketch: "选择草图或线稿",
+  sketchSettings: "草图引导参数",
+  controlStrength: "控制强度",
+  startFraction: "开始比例",
+  endFraction: "结束比例",
+  fractionHint: "范围 0–1，开始须小于结束",
+  samplingNote: "完整采样 · 不含特征缓存与高清修复",
+  preparingSketch: "正在准备草图与本次构图…",
+  cancel: "取消准备",
+  preparing: "准备中…",
+  generateComposition: "按构图生成",
+} as const
+
+export type AnimaCompositionControlsMessageKey = keyof typeof messages
+export const animaCompositionControlsText = createLocaleBook('animaCompositionControls', messages, {
+  en: () => import('./en/animaCompositionControls'),
+  ja: () => import('./ja/animaCompositionControls'),
+})

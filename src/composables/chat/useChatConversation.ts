@@ -1,6 +1,6 @@
 import { reactive, ref, watch } from 'vue'
 import { createMessageId } from '../../config/characters.ts'
-import { textOnlyChatProvider } from '@/config/chatApi'
+import { textOnlyChatProvider } from '@/config/chatProviderIdentity'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { chatResetRevision } from '@/storage/chatMaintenance'
 import { createChatDraftPersistence } from './chatWindowHelpers'

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { chatRoomMessageRowText } from '@/i18n/chatRoomMessageRow'
+
 import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from 'reka-ui'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
@@ -9,52 +11,52 @@ const emit = defineEmits<{ quote: []; copy: []; remember: []; play: []; regenera
 </script>
 
 <template>
-  <StudioDropdownMenu label="消息操作" :side-offset="6">
+  <StudioDropdownMenu :label="chatRoomMessageRowText('actionActions')" :side-offset="6">
     <template #trigger>
-      <button class="message-actions-trigger" type="button" aria-label="消息操作"><ArchiveIcon name="chevron-down" /></button>
+      <button class="message-actions-trigger" type="button" :aria-label="chatRoomMessageRowText('actionActions')"><ArchiveIcon name="chevron-down" /></button>
     </template>
     <template #default="{ run }">
-      <DropdownMenuItem v-if="canQuote" class="chat-more-item" @select="run(() => emit('quote'))"><ArchiveIcon name="history-back" /><span>引用到输入框</span></DropdownMenuItem>
-      <DropdownMenuItem v-if="canCopy" class="chat-more-item" @select="run(() => emit('copy'))"><ArchiveIcon name="copy" /><span>复制</span></DropdownMenuItem>
+      <DropdownMenuItem v-if="canQuote" class="chat-more-item" @select="run(() => emit('quote'))"><ArchiveIcon name="history-back" /><span>{{ chatRoomMessageRowText('actionQuote') }}</span></DropdownMenuItem>
+      <DropdownMenuItem v-if="canCopy" class="chat-more-item" @select="run(() => emit('copy'))"><ArchiveIcon name="copy" /><span>{{ chatRoomMessageRowText('actionCopy') }}</span></DropdownMenuItem>
       <DropdownMenuItem v-if="canRemember" class="chat-more-item" :disabled="remembered" @select="run(() => emit('remember'))">
-        <ArchiveIcon :name="remembered ? 'success' : 'pin'" /><span>{{ remembered ? '已记住' : '记住这句话' }}</span>
+        <ArchiveIcon :name="remembered ? 'success' : 'pin'" /><span>{{ remembered ? chatRoomMessageRowText('actionRemembered') : chatRoomMessageRowText('actionRemember') }}</span>
       </DropdownMenuItem>
-      <DropdownMenuItem v-if="canPlay" class="chat-more-item" @select="run(() => emit('play'))"><ArchiveIcon name="sound" /><span>{{ playing ? '重新播放' : '播放语音' }}</span></DropdownMenuItem>
+      <DropdownMenuItem v-if="canPlay" class="chat-more-item" @select="run(() => emit('play'))"><ArchiveIcon name="sound" /><span>{{ playing ? chatRoomMessageRowText('actionReplay') : chatRoomMessageRowText('actionPlay') }}</span></DropdownMenuItem>
       <template v-if="canRegenerate || canContinue || canEdit || canIllustrate || canFork">
         <DropdownMenuSeparator class="chat-more-separator" />
         <DropdownMenuItem v-if="canRegenerate" class="chat-more-item" :disabled="storyDisabled" @select="run(() => emit('regenerate'))">
-          <ArchiveIcon name="refresh" /><span>{{ replyMissing ? '生成回复' : '重新生成回复' }}</span>
+          <ArchiveIcon name="refresh" /><span>{{ replyMissing ? chatRoomMessageRowText('actionGenerate') : chatRoomMessageRowText('actionRegenerate') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem v-if="canContinue" class="chat-more-item" :disabled="storyDisabled" @select="run(() => emit('continue'))">
-          <ArchiveIcon name="wand" /><span>继续生成</span>
+          <ArchiveIcon name="wand" /><span>{{ chatRoomMessageRowText('actionContinueReply') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem v-if="canIllustrate" class="chat-more-item" :disabled="storyDisabled || illustrating" @select="run(() => emit('illustrate'))">
-          <ArchiveIcon name="palette" /><span>{{ illustrating ? '正在绘制插画…' : '为此段剧情画张插画' }}</span>
+          <ArchiveIcon name="palette" /><span>{{ illustrating ? chatRoomMessageRowText('actionDrawing') : chatRoomMessageRowText('actionIllustrate') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem v-if="canEdit" class="chat-more-item" :disabled="storyDisabled" @select="run(() => emit('edit'))">
-          <ArchiveIcon name="inpaint" /><span>编辑消息</span>
+          <ArchiveIcon name="inpaint" /><span>{{ chatRoomMessageRowText('actionEdit') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem v-if="canFork" class="chat-more-item" :disabled="storyDisabled" @select="run(() => emit('fork'))">
-          <ArchiveIcon name="chat" /><span>从这里另开剧情</span>
+          <ArchiveIcon name="chat" /><span>{{ chatRoomMessageRowText('actionFork') }}</span>
         </DropdownMenuItem>
       </template>
       <template v-if="canDelete || canTruncate">
         <DropdownMenuSeparator class="chat-more-separator" />
         <DropdownMenuItem v-if="canTruncate" class="chat-more-item is-danger" :disabled="storyDisabled" @select="run(() => emit('truncate'))">
-          <ArchiveIcon name="broom" /><span>从此条起回退</span>
+          <ArchiveIcon name="broom" /><span>{{ chatRoomMessageRowText('actionRewind') }}</span>
         </DropdownMenuItem>
         <DropdownMenuItem v-if="canDelete" class="chat-more-item is-danger" :disabled="storyDisabled" @select="run(() => emit('delete'))">
-          <ArchiveIcon name="trash" /><span>删除此条</span>
+          <ArchiveIcon name="trash" /><span>{{ chatRoomMessageRowText('actionRemove') }}</span>
         </DropdownMenuItem>
       </template>
       <template v-if="memories?.length">
         <DropdownMenuSeparator class="chat-more-separator" />
-        <DropdownMenuLabel class="chat-more-label">相关记忆</DropdownMenuLabel>
+        <DropdownMenuLabel class="chat-more-label">{{ chatRoomMessageRowText('actionMemories') }}</DropdownMenuLabel>
         <p v-for="memory in memories" :key="memory" class="message-action-memory">{{ memory }}</p>
       </template>
       <template v-if="matchedLore?.length">
         <DropdownMenuSeparator class="chat-more-separator" />
-        <DropdownMenuLabel class="chat-more-label">命中世界书</DropdownMenuLabel>
+        <DropdownMenuLabel class="chat-more-label">{{ chatRoomMessageRowText('actionLore') }}</DropdownMenuLabel>
         <p v-for="title in matchedLore" :key="title" class="message-action-memory">{{ title }}</p>
       </template>
     </template>

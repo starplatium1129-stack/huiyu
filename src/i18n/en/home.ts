@@ -73,4 +73,7 @@ export default {
   polaroidList: "Chibi character snapshots",
   openPolaroid: "Open {name}'s snapshot notes: {caption}",
   campNote: "Hear {name}'s camp line",
+  recentSourceChanged: "The artwork source changed. Reload your recent works.",
+  libraryReadFailed: "The gallery is unavailable. Try again.",
+  pageUpdateFailed: "Could not update the art page. Try again.",
 } satisfies Readonly<Record<HomeMessageKey, string>>

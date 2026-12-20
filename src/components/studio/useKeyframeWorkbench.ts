@@ -1,9 +1,11 @@
+import { keyframeJobsText } from '@/i18n/keyframeJobs'
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { cancelKeyframe, generateKeyframe, listKeyframeModels } from '@/api/directModelApi'
 import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
 import { DirectRequestRejected } from '@/api/directImageApi'
 import type { captureStudioProjectRepository, StudioAssetVersion, StudioProjectSnapshot } from '@/storage/studioProjectRepository'
-import { assetLabels, projectAssetIndex, referenceIssue } from './projectAssets'
+import { originalAssetName } from '@/i18n/projectAssetsUi'
+import { projectAssetIndex, referenceIssue } from './projectAssets'
 import {
   batchJobs,
   candidatePrompt,
@@ -64,7 +66,7 @@ export function useKeyframeWorkbench(props: Options) {
     dirty = false,
     disposed = false
   function message(e: unknown) {
-    return e instanceof Error ? e.message : '操作未完成，请重试'
+    return e instanceof Error ? e.message : keyframeJobsText('failed')
   }
   function persist(): Promise<void> {
     clearTimeout(timeout)
@@ -126,7 +128,7 @@ export function useKeyframeWorkbench(props: Options) {
   }
   function addReferences(ids: string[]) {
     if (locked.value) {
-      notice.value = '完成或取消当前批次后可更改参考图。'
+      notice.value = keyframeJobsText('finishBatch')
       return
     }
     const form = draft.value.form,
@@ -142,7 +144,7 @@ export function useKeyframeWorkbench(props: Options) {
     }
     const limit = model.value?.maxReferences ?? 4
     if (next.length > limit) {
-      notice.value = `这个模型最多使用 ${limit} 张参考图。`
+      notice.value = keyframeJobsText('refLimit', { limit })
       return
     }
     form.references = next
@@ -171,12 +173,12 @@ export function useKeyframeWorkbench(props: Options) {
     const canvas = canvases[form.canvas]
     const images: Blob[] = []
     const resume = job.state === 'sent'
-    const stage = form.keyframe?.neutralAnchor ? '正在整理干净立绘' : `候选 ${index + 1}/${count}`
-    notice.value = `${stage} · ${resume ? '正在接回原任务' : '准备参考图'}`
+    const stage = form.keyframe?.neutralAnchor ? keyframeJobsText('preparing') : keyframeJobsText('candidate', { value: index + 1, count })
+    notice.value = `${stage} · ${resume ? keyframeJobsText('reconnecting') : keyframeJobsText('prepareRefs')}`
     if (!resume) {
       for (const id of form.references) {
         const version = prepared?.id === id ? prepared : byId(id)
-        if (!version) throw new Error('有一张参考图已无法读取')
+        if (!version) throw new Error(keyframeJobsText('refMissing'))
         images.push(await props.repo.readOriginal(version, signal))
         signal.throwIfAborted()
       }
@@ -221,7 +223,7 @@ export function useKeyframeWorkbench(props: Options) {
     images.length = 0
     signal.throwIfAborted()
     props.repo.assertCurrent()
-    const title = form.variationTitles?.[index] || form.title || assetLabels[form.kind]
+    const title = form.variationTitles?.[index] || form.title || originalAssetName(form.kind)
     const version = await props.repo.importAsset({
       title: count > 1 ? `${title.slice(0, 150)} · ${index + 1}` : title.slice(0, 160),
       kind: form.kind,
@@ -269,7 +271,7 @@ export function useKeyframeWorkbench(props: Options) {
         await nextTick()
         prepared = byId(prep.job.versionId)
       }
-      if (!prepared && needsPrepared) throw new Error('找不到已整理的立绘，请取消剩余候选后重试')
+      if (!prepared && needsPrepared) throw new Error(keyframeJobsText('portraitMissing'))
       const current = draft.value.form
       if (prepared && current.references[0] === prep.form.references[0] && current.prompt === batch.form.prompt
         && current.variations === batch.form.variations) current.references[0] = prepared.id
@@ -278,9 +280,9 @@ export function useKeyframeWorkbench(props: Options) {
       await executeCandidate(job, batch.form, index, batch.jobs.length, signal, prepared)
     }
     const incomplete = batch.jobs.filter(job => job.state !== 'done').length
-    notice.value = batch.form.kind === 'character' ? '干净立绘已准备好。'
-      : incomplete === batch.jobs.length && prep?.job.state === 'done' ? '已保存干净立绘，剩余候选已取消。'
-      : incomplete ? `已收入生成成功的候选，有 ${incomplete} 张未完成。` : '候选已收入素材库。'
+    notice.value = batch.form.kind === 'character' ? keyframeJobsText('portraitReady')
+      : incomplete === batch.jobs.length && prep?.job.state === 'done' ? keyframeJobsText('portraitSaved')
+      : incomplete ? keyframeJobsText('partial', { incomplete }) : keyframeJobsText('collected')
   }
   function run(): Promise<void> {
     if (flight) return flight
@@ -308,24 +310,24 @@ export function useKeyframeWorkbench(props: Options) {
   function jobsFor(form: WorkbenchForm, pendingVersionId?: string): Candidate[] {
     const capabilities = models.value.find(item => item.id === form.modelId)
     if (!form.prompt.trim() || !form.references.length || !capabilities?.available)
-      throw new Error('请选择已就绪的模型、参考图和编辑指令。')
+      throw new Error(keyframeJobsText('selectInputs'))
     const digests = new Set<string>()
     for (const id of form.references) {
       if (id === pendingVersionId) continue
       const version = byId(id)
       const issue = referenceIssue(version)
       if (issue || !version) throw new Error(issue)
-      if (digests.has(version.sha256)) throw new Error('参考图中有相同的原件，请去掉重复图片。')
+      if (digests.has(version.sha256)) throw new Error(keyframeJobsText('duplicate'))
       digests.add(version.sha256)
     }
     if (form.references.length > capabilities.maxReferences || !canvasSupported(capabilities, form.canvas))
-      throw new Error('这个模型不支持当前画幅或参考图数量，请调整后生成')
+      throw new Error(keyframeJobsText('unsupported'))
     if (form.steps !== undefined && (!Number.isInteger(form.steps) || form.steps < 1 || form.steps > 100
         || (form.modelId === keyframeModelId && form.steps !== capabilities.defaultSteps)))
-      throw new Error('当前模型不支持这个采样步数')
+      throw new Error(keyframeJobsText('steps'))
     const count = variationLines(form).length || form.count
     if (count > 4 || Array.from({ length: count }, (_, index) => candidatePrompt(form, index)).some(prompt => prompt.length > 4000))
-      throw new Error('每批最多四条变化指令，每张合并后的指令最多 4000 字')
+      throw new Error(keyframeJobsText('variationLimit'))
     const initial = editableSeed(form.seedText, count)
     return Array.from({ length: count }, (_, i) => ({
       requestKey: `keyframe-${crypto.randomUUID()}`,
@@ -378,7 +380,7 @@ export function useKeyframeWorkbench(props: Options) {
         job.state = 'cancelled'
         await persist()
       }
-      notice.value = '已取消未完成的候选。已收入素材库的结果已保留。'
+      notice.value = keyframeJobsText('cancelled')
     } catch (e) {
       if (!disposed) notice.value = message(e)
     } finally {

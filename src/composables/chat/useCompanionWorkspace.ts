@@ -1,6 +1,6 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { companionWindow, getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
-import { textOnlyChatProvider } from '@/config/chatApi'
+import { textOnlyChatProvider } from '@/config/chatProviderIdentity'
 import { useCompanionInput } from './useCompanionInput'
 import { readLive2dOverride, saveLive2dOverride } from '@/storage/companionPreferences'
 import { useCharacterRoomSession } from './useCharacterRoomSession.ts'

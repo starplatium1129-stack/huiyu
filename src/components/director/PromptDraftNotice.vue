@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawingHistoryText as panelText } from '@/i18n/drawingHistory'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { exportDirectorBlueprint } from '@/utils/artworkDownload'
@@ -10,17 +11,17 @@ const desktop = Boolean(getDesktopCapabilities())
 </script>
 
 <template>
-  <section v-if="linkError" class="draft-save-notice" data-state="failed" aria-label="链接场景载入状态">
+  <section v-if="linkError" class="draft-save-notice" data-state="failed" :aria-label="panelText('sceneLoad')">
     <p role="alert">{{ linkError }}</p>
-    <button class="btn btn-ghost btn-sm" type="button" :disabled="linkRetrying || generationBusy" :aria-busy="linkRetrying" @click="$emit('retryLink')">{{ linkRetrying ? '重新载入中…' : '重新载入场景' }}</button>
-    <span>重试前将确认是否替换。</span>
+    <button class="btn btn-ghost btn-sm" type="button" :disabled="linkRetrying || generationBusy" :aria-busy="linkRetrying" @click="$emit('retryLink')">{{ linkRetrying ? panelText('reloading') : panelText('reload') }}</button>
+    <span>{{ panelText('replaceHint') }}</span>
   </section>
-  <section v-if="pb.draftSaveState === 'failed' || !desktop && pb.draftSaveState !== 'idle'" class="draft-save-notice" :data-state="pb.draftSaveState" aria-label="草稿保存状态">
-    <p role="status" aria-live="polite">{{ pb.draftSaveState === 'failed' ? pb.draftSaveError : pb.draftSaveState === 'pending' ? '保存草稿中…' : '草稿已保存' }}</p>
+  <section v-if="pb.draftSaveState === 'failed' || !desktop && pb.draftSaveState !== 'idle'" class="draft-save-notice" :data-state="pb.draftSaveState" :aria-label="panelText('draftStatus')">
+    <p role="status" aria-live="polite">{{ pb.draftSaveState === 'failed' ? pb.draftSaveError : pb.draftSaveState === 'pending' ? panelText('saving') : panelText('draftSaved') }}</p>
     <template v-if="pb.draftSaveState === 'failed'">
-      <button class="btn btn-ghost btn-sm" type="button" @click="pb.retryDraftSave()">重试保存</button>
-      <button class="btn btn-ghost btn-sm" type="button" @click="exportDirectorBlueprint(getBlueprint())">导出当前草稿</button>
-      <span>可在数据工具中重新导入。</span>
+      <button class="btn btn-ghost btn-sm" type="button" @click="pb.retryDraftSave()">{{ panelText('retrySave') }}</button>
+      <button class="btn btn-ghost btn-sm" type="button" @click="exportDirectorBlueprint(getBlueprint())">{{ panelText('export') }}</button>
+      <span>{{ panelText('importHint') }}</span>
     </template>
   </section>
 </template>

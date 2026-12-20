@@ -2,28 +2,26 @@
   <section class="chat-memory-panel room-tool-panel" aria-labelledby="chatMemoryTitle">
     <header class="room-tool-heading">
       <div>
-        <h2 id="chatMemoryTitle">剧情记忆与摘要 · {{ characterName }}</h2>
+        <h2 id="chatMemoryTitle">{{ chatRoomMemoryText('title', { characterName }) }}</h2>
       </div>
-      <button type="button" class="btn btn-quiet btn-icon" aria-label="关闭长期记忆" @click="close"><ArchiveIcon name="close" /></button>
+      <button type="button" class="btn btn-quiet btn-icon" :aria-label="chatRoomMemoryText('close')" @click="close"><ArchiveIcon name="close" /></button>
     </header>
     <div class="room-tool-body">
       <section v-if="characterId" class="story-summary-card" aria-labelledby="storySummaryHeading">
         <div class="story-summary-head">
-          <h3 id="storySummaryHeading">长剧情前情提要（滚动摘要）</h3>
-          <span v-if="summaryState.updatedAt" class="story-summary-time">更新于 {{ new Date(summaryState.updatedAt).toLocaleString() }}</span>
+          <h3 id="storySummaryHeading">{{ chatRoomMemoryText('recap') }}</h3>
+          <span v-if="summaryState.updatedAt" class="story-summary-time">{{ chatRoomMemoryText('updated', { value: new Date(summaryState.updatedAt).toLocaleString(uiLocale) }) }}</span>
         </div>
-        <p class="story-summary-desc">超长对话裁切前自动注入上下文，保障主线事件、约定与关系连续性。</p>
-        <ToggleSwitch :model-value="summaryState.autoEnabled" :disabled="!!summaryWrite" label="自动滚动摘要" @update:model-value="toggleAutoSummary">
-          消息超出上下文预算后自动在后台滚动归纳摘要
-        </ToggleSwitch>
-        <label class="sr-only" for="story-summary-editor">编辑当前分支前情提要</label>
+        <p class="story-summary-desc">{{ chatRoomMemoryText('recapHelp') }}</p>
+        <ToggleSwitch :model-value="summaryState.autoEnabled" :disabled="!!summaryWrite" :label="chatRoomMemoryText('auto')" @update:model-value="toggleAutoSummary">{{ chatRoomMemoryText('autoHelp') }}</ToggleSwitch>
+        <label class="sr-only" for="story-summary-editor">{{ chatRoomMemoryText('editRecap') }}</label>
         <textarea
           id="story-summary-editor"
           v-model="summaryDraft"
           class="textarea story-summary-textarea"
           maxlength="3000"
           rows="4"
-          placeholder="当前分支暂无前情提要。你可以直接填写重点剧情，或点击下方「立即生成摘要」由模型归纳。"
+          :placeholder="chatRoomMemoryText('recapHint')"
         />
         <div class="story-summary-actions">
           <span class="story-summary-count">{{ summaryDraft.length }} / 3000</span>
@@ -33,31 +31,31 @@
             :disabled="summaryBusy || !canGenerateSummary"
             @click="generateSummaryNow"
           >
-            {{ summaryGenerating ? '生成中…' : summaryDraft.trim() ? '更新摘要' : '立即生成摘要' }}
+            {{ summaryGenerating ? chatRoomMemoryText('generating') : summaryDraft.trim() ? chatRoomMemoryText('update') : chatRoomMemoryText('generate') }}
           </button>
-          <button type="button" class="btn btn-ghost btn-sm" :disabled="summaryBusy" @click="submitSummary('manual', { text: summaryDraft })">保存提要</button>
-          <button v-if="summaryDraft.trim() || summaryState.text" type="button" class="btn btn-quiet btn-sm" :disabled="summaryBusy" @click="submitSummary('clear', null)">清空</button>
-          <button v-if="summaryWrite && !confirming" type="button" class="btn btn-ghost btn-sm" @click="confirmSummary">重新确认</button>
+          <button type="button" class="btn btn-ghost btn-sm" :disabled="summaryBusy" @click="submitSummary('manual', { text: summaryDraft })">{{ chatRoomMemoryText('saveRecap') }}</button>
+          <button v-if="summaryDraft.trim() || summaryState.text" type="button" class="btn btn-quiet btn-sm" :disabled="summaryBusy" @click="submitSummary('clear', null)">{{ chatRoomMemoryText('clear') }}</button>
+          <button v-if="summaryWrite && !confirming" type="button" class="btn btn-ghost btn-sm" @click="confirmSummary">{{ chatRoomMemoryText('reconfirm') }}</button>
         </div>
-        <p v-if="summaryMessage || autoSummaryError" class="story-summary-status" role="status">{{ summaryMessage || `上次自动摘要未完成：${autoSummaryError}` }}</p>
+        <p v-if="summaryMessage || rawSummaryError || autoSummaryError" class="story-summary-status" role="status">{{ (summaryMessage && chatRoomMemoryText(summaryMessage)) || rawSummaryError || chatRoomMemoryText('lastError', { autoSummaryError: autoSummaryError ?? '' }) }}</p>
       </section>
 
-      <p>同主题召回最新 1 条 · 每次最多 4 条</p>
-      <label class="studio-field-label" for="memory-recall-query">检索测试</label>
-      <input id="memory-recall-query" v-model="query" class="input" placeholder="输入你想说的话" maxlength="1200" />
-      <p v-if="query.trim()" role="status">{{ recalled.length ? `匹配 ${recalled.length} 条` : '未匹配到相关记忆' }}</p>
-      <div v-if="!items.length" class="memory-empty">暂无记忆。在消息气泡下点击“记住”添加。</div>
+      <p>{{ chatRoomMemoryText('recallHelp') }}</p>
+      <label class="studio-field-label" for="memory-recall-query">{{ chatRoomMemoryText('test') }}</label>
+      <input id="memory-recall-query" v-model="query" class="input" :placeholder="chatRoomMemoryText('query')" maxlength="1200" />
+      <p v-if="query.trim()" role="status">{{ recalled.length ? chatRoomMemoryText('matchCount', { length: recalled.length }) : chatRoomMemoryText('noMatches') }}</p>
+      <div v-if="!items.length" class="memory-empty">{{ chatRoomMemoryText('empty') }}</div>
       <div v-else class="memory-list">
         <article v-for="{ item, row } in editableItems" :key="item.id" class="memory-item">
-          <input v-model="row.topic" @input="markEdited(item.id, 'topicDirty')" class="input" maxlength="40" :aria-label="`记忆主题：${item.topic || '未分类'}`" placeholder="主题（可选，例如：饮食偏好）" />
-          <textarea v-model="row.text" @input="markEdited(item.id, 'textDirty')" class="textarea" maxlength="240" rows="2" :aria-label="`编辑记忆：${item.text}`"></textarea>
-          <small>{{ new Date(item.updatedAt).toLocaleString() }} · {{ item.sourceMid ? '来源：你固定的聊天消息' : '来源：手动记录' }}{{ recalled.includes(item.id) ? ' · 本次召回' : '' }}</small>
+          <input v-model="row.topic" @input="markEdited(item.id, 'topicDirty')" class="input" maxlength="40" :aria-label="chatRoomMemoryText('topic', { value: item.topic || chatRoomMemoryText('uncategorized') })" :placeholder="chatRoomMemoryText('topicHint')" />
+          <textarea v-model="row.text" @input="markEdited(item.id, 'textDirty')" class="textarea" maxlength="240" rows="2" :aria-label="chatRoomMemoryText('edit', { text: item.text })"></textarea>
+          <small>{{ new Date(item.updatedAt).toLocaleString(uiLocale) }} · {{ item.sourceMid ? chatRoomMemoryText('pinnedSource') : chatRoomMemoryText('manualSource') }}{{ recalled.includes(item.id) ? chatRoomMemoryText('recalled') : '' }}</small>
           <div>
             <span>{{ row.text.length }} / 240</span>
-            <button type="button" class="btn btn-ghost btn-sm" :aria-disabled="row.saving || row.deleting || undefined" :aria-busy="row.saving" @click="save(item.id)">{{ row.saving ? '保存中…' : '保存' }}</button>
-            <button type="button" class="btn btn-quiet btn-sm" :aria-disabled="row.saving || row.deleting || undefined" :aria-busy="row.deleting" @click="requestDelete(item.id)">删除</button>
+            <button type="button" class="btn btn-ghost btn-sm" :aria-disabled="row.saving || row.deleting || undefined" :aria-busy="row.saving" @click="save(item.id)">{{ row.saving ? chatRoomMemoryText('saving') : chatRoomMemoryText('save') }}</button>
+            <button type="button" class="btn btn-quiet btn-sm" :aria-disabled="row.saving || row.deleting || undefined" :aria-busy="row.deleting" @click="requestDelete(item.id)">{{ chatRoomMemoryText('deleteAction') }}</button>
           </div>
-          <p v-if="row.message" role="status">{{ row.message }}</p>
+          <p v-if="row.message" role="status">{{ chatRoomMemoryText(row.message) }}</p>
         </article>
       </div>
     </div>
@@ -65,6 +63,9 @@
 </template>
 
 <script setup lang="ts">
+import { uiLocale } from '@/i18n/runtime'
+import { chatRoomMemoryText, type ChatRoomMemoryMessageKey } from '@/i18n/chatRoomMemory'
+
 import { computed, nextTick, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
@@ -115,13 +116,14 @@ const summaryState = ref(props.characterId ? getStorySummary(props.characterId, 
 })
 const summaryDraft = ref(summaryState.value.text)
 const summaryGenerating = ref(false)
-const summaryMessage = ref('')
+const summaryMessage = ref<ChatRoomMemoryMessageKey | ''>('')
+const rawSummaryError = ref('')
 const successMessage = {
-  manual: '前情提要已保存。',
-  clear: '前情提要已清空。',
-  generated: '前情提要已更新并保存。',
-  toggle: '自动摘要设置已保存。',
-}
+  manual: 'savedRecap',
+  clear: 'clearedRecap',
+  generated: 'updatedRecap',
+  toggle: 'savedToggle',
+} as const
 type SummaryAction = keyof typeof successMessage
 const summaryWrite = shallowRef<{ kind: SummaryAction; revision: number; write: ReturnType<typeof queueStorySummary> }>()
 const confirming = ref(false)
@@ -137,7 +139,7 @@ const canGenerateSummary = computed(() => Boolean(
 
 watch(summaryDraft, () => {
   summaryDraftRevision++
-  if (!summaryWrite.value) summaryMessage.value = ''
+  if (!summaryWrite.value) { summaryMessage.value = ''; rawSummaryError.value = '' }
 }, { flush: 'sync' })
 watch([() => props.characterId, branch], ([charId, activeBranch]) => {
   summaryDraftRevision++
@@ -151,7 +153,7 @@ watch([() => props.characterId, branch], ([charId, activeBranch]) => {
   }
   summaryState.value = next
   summaryDraft.value = next.text
-  summaryMessage.value = ''
+  summaryMessage.value = ''; rawSummaryError.value = ''
 }, { flush: 'sync' })
 
 const unsubscribeSummary = subscribeStorySummary(() => {
@@ -162,7 +164,7 @@ const unsubscribeSummary = subscribeStorySummary(() => {
   if (next.text === previous.text && next.autoEnabled === previous.autoEnabled
     && next.summarizedThroughMid === previous.summarizedThroughMid && next.updatedAt === previous.updatedAt) return
   if (summaryDraft.value === previous.text) summaryDraft.value = next.text
-  summaryMessage.value = ''
+  summaryMessage.value = ''; rawSummaryError.value = ''
   summaryState.value = next
   if (summaryAbort) { summaryAbort.abort(); summaryAbort = null; summaryGenerating.value = false }
 })
@@ -182,7 +184,7 @@ function submitSummary(kind: SummaryAction, patch: Parameters<typeof queueStoryS
     summaryWrite.value = { kind, revision: summaryDraftRevision, write }
     void confirmSummary()
   } catch {
-    summaryMessage.value = '尚未保存，当前内容已保留，请重试。'
+    summaryMessage.value = 'notSaved'
   }
 }
 
@@ -200,7 +202,7 @@ async function confirmSummary() {
   const { kind, write, revision } = pending
   const current = () => !disposed && summaryWrite.value === pending
   confirming.value = true
-  summaryMessage.value = '正在保存…'
+  summaryMessage.value = 'savingStatus'
   try {
     await write.receipt.confirm()
     if (!current()) return
@@ -211,22 +213,22 @@ async function confirmSummary() {
     const matches = kind === 'toggle' ? next.autoEnabled === write.entry.autoEnabled
       : next.text === write.entry.text && next.summarizedThroughMid === write.entry.summarizedThroughMid
     if (!matches) {
-      summaryMessage.value = '前情提要已有其他修改，已保留当前内容，请核对。'
+      summaryMessage.value = 'recapConflict'
       return
     }
     if ((kind !== 'toggle' || cleanDraft) && revision === summaryDraftRevision) summaryDraft.value = next.text
     summaryMessage.value = summaryDraft.value === next.text ? successMessage[kind]
-      : kind === 'toggle' ? '自动摘要设置已保存，正文修改尚未保存。'
-        : kind === 'clear' ? '原提要已清空，当前修改尚未保存。' : '提交时的提要已保存，之后的修改尚未保存。'
+      : kind === 'toggle' ? 'toggleNotText'
+        : kind === 'clear' ? 'clearedNotText' : 'recapNewEdits'
   } catch {
     if (!current()) return
     if (write.receipt.retired) {
       summaryState.value = getStorySummary(props.characterId, branch.value)
       summaryWrite.value = undefined
-      summaryMessage.value = '本机未保存，当前内容已保留，请重试。'
+      summaryMessage.value = 'notSavedLocal'
     } else {
       // Unknown delivery: retry this receipt, never enqueue a second write or run the model again.
-      summaryMessage.value = '保存尚未确认，请恢复连接后重新确认。'
+      summaryMessage.value = 'unconfirmed'
     }
   } finally {
     if (!disposed && (!summaryWrite.value || current())) confirming.value = false
@@ -245,7 +247,7 @@ async function generateSummaryNow() {
     batch = { messages: storySummaryBatch(recent, '').messages, throughMid: cursor }
   }
   if (!batch.messages.length) {
-    summaryMessage.value = '暂无可归纳的文字消息。'
+    summaryMessage.value = 'noMessages'
     return
   }
   const requestRevision = summaryDraftRevision
@@ -255,7 +257,7 @@ async function generateSummaryNow() {
     && branch.value === targetBranch && summaryDraftRevision === requestRevision
   summaryAbort = controller
   summaryGenerating.value = true
-  summaryMessage.value = ''
+  summaryMessage.value = ''; rawSummaryError.value = ''
   try {
     const generated = await requestStorySummary({
       ...context,
@@ -268,7 +270,7 @@ async function generateSummaryNow() {
     if (!isCurrent()) return
     const latest = getStorySummary(targetCharId, targetBranch)
     if (latest.text !== saved.text || latest.summarizedThroughMid !== saved.summarizedThroughMid) {
-      summaryMessage.value = '已有更新的摘要，已保留原记录。'
+      summaryMessage.value = 'newerRecap'
       return
     }
     summaryGenerating.value = false
@@ -276,7 +278,8 @@ async function generateSummaryNow() {
     submitSummary('generated', { text: generated, summarizedThroughMid: batch.throughMid, coverageVerified: true })
   } catch (error) {
     if (isCurrent()) {
-      summaryMessage.value = error instanceof Error ? error.message : '生成摘要失败，请重试。'
+      if (error instanceof Error) rawSummaryError.value = error.message
+      else summaryMessage.value = 'generateError'
     }
   } finally {
     if (summaryAbort === controller) {
@@ -293,7 +296,7 @@ interface MemoryDraft {
   topicDirty: boolean
   saving: boolean
   deleting: boolean
-  message: string
+  message: ChatRoomMemoryMessageKey | ''
 }
 const rows = reactive(new Map<string, MemoryDraft>())
 const editableItems = computed(() => props.items.map(item => ({ item, row: rows.get(item.id)! })))
@@ -332,7 +335,7 @@ async function save(id: string) {
   const row = rows.get(id)
   if (!row || disposed || row.saving || row.deleting) return
   const text = normalizeChatMemoryText(row.text)
-  if (!text) { row.message = '请填写记忆内容后再保存。'; return }
+  if (!text) { row.message = 'emptyMemory'; return }
   const topic = normalizeChatMemoryText(row.topic).slice(0, 40)
   row.text = text; row.topic = topic
   row.saving = true; row.message = ''
@@ -341,17 +344,17 @@ async function save(id: string) {
     const saved = await props.saveMemory(id, text, topic)
     await nextTick()
     if (!ownsRow(id, row)) return
-    if (!saved) { row.message = '保存尚未确认，当前修改已保留，请重试。'; return }
+    if (!saved) { row.message = 'saveUnconfirmed'; return }
     const incoming = props.items.find(item => item.id === id)
     if (!incoming || incoming.text !== text || (incoming.topic || '') !== topic) {
-      row.message = '记忆已发生变化，当前修改已保留，请确认后重试。'
+      row.message = 'memoryConflict'
       return
     }
     if (row.text === text) row.textDirty = false
     if (row.topic === topic) row.topicDirty = false
-    row.message = row.textDirty || row.topicDirty ? '提交时的记忆已保存；当前修改尚未保存，请再次保存。' : '记忆已保存。'
+    row.message = row.textDirty || row.topicDirty ? 'memoryNewEdits' : 'savedMemory'
   } catch {
-    if (ownsRow(id, row)) row.message = '保存尚未确认，当前修改已保留，请重试。'
+    if (ownsRow(id, row)) row.message = 'saveUnconfirmed'
   } finally {
     if (ownsRow(id, row)) row.saving = false
   }
@@ -366,9 +369,9 @@ async function requestDelete(id: string) {
   row.deleting = true
   try {
     const confirmed = await confirmAction({
-      title: '删除这条长期记忆？',
+      title: chatRoomMemoryText('confirmDelete'),
       message: fact.text,
-      confirmLabel: '删除记忆',
+      confirmLabel: chatRoomMemoryText('deleteMemory'),
       danger: true,
       signal: controller.signal,
     })
@@ -377,9 +380,9 @@ async function requestDelete(id: string) {
     row.message = ''
     const deleted = await props.deleteMemory(id)
     await nextTick()
-    if (ownsRow(id, row)) row.message = deleted ? '记忆已发生变化，请确认后重试删除。' : '删除尚未确认，请稍后重试。'
+    if (ownsRow(id, row)) row.message = deleted ? 'deleteConflict' : 'deleteUnconfirmed'
   } catch {
-    if (ownsRow(id, row)) row.message = '删除尚未确认，请稍后重试。'
+    if (ownsRow(id, row)) row.message = 'deleteUnconfirmed'
   } finally {
     if (confirmation === controller) confirmation = null
     if (ownsRow(id, row)) row.deleting = false

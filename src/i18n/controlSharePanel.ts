@@ -1,0 +1,45 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  guestAccess: "好友试玩",
+  localAddress: "本机地址",
+  copyAddress: "复制地址",
+  open: "打开",
+  fixedInvite: "固定域名邀请",
+  temporaryInvite: "临时邀请",
+  copyLink: "复制链接",
+  manualStop: "手动停止后旧邀请失效",
+  temporaryChanges: "重连可能更换临时链接",
+  security: "本机出图 · 需保持运行并联网 · {value}",
+  webBuild: "分享页面构建",
+  building: "构建中…",
+  rebuild: "重新构建前端",
+  starting: "正在开启…",
+  stopping: "正在停止…",
+  stop: "停止好友试玩",
+  start: "开启好友试玩",
+  unconfirmed: "待确认",
+  connecting: "连接中…",
+  public: "公网可访问",
+  inactive: "未开启",
+  unavailable: "连接状态待确认，暂时无法复制邀请链接",
+  stoppingLink: "正在停止好友试玩，暂时无法复制邀请链接",
+  missingLink: "暂未读到邀请链接，将自动重试",
+  waitPublic: "通过公网检查后即可复制",
+  startToInvite: "开启后生成邀请链接",
+  unknown: "状态未知",
+  notBuilt: "尚未构建",
+  stale: "构建已过期",
+  fresh: "已是最新",
+  install: "请更新桌面端或构建网页，以安装好友试玩页面。",
+  staleSince: "于 {date} 构建，之后源码有更新。重新构建并开启试玩即可使用新版。",
+  staleNoDate: "源码有更新。重新构建并开启试玩即可使用新版。",
+  freshSince: "于 {date} 构建。进行中的分享继续使用开启时的版本。",
+  freshNoDate: "进行中的分享继续使用开启时的版本。",
+} as const
+
+export type ControlSharePanelMessageKey = keyof typeof messages
+export const controlSharePanelText = createLocaleBook('controlSharePanel', messages, {
+  en: () => import('./en/controlSharePanel'),
+  ja: () => import('./ja/controlSharePanel'),
+})

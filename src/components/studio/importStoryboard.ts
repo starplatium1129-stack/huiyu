@@ -1,6 +1,10 @@
+import { shotTimelineText } from '@/i18n/shotTimeline'
 import { useVideoStore } from '@/stores/videoStore'
 import { VIDEO_SHOTS_DRAFT_KEY } from '@/utils/storageKeys'
 import type { captureStudioProjectRepository, StudioProjectSnapshot } from '@/storage/studioProjectRepository'
+
+// New shot titles become editable project content; preserve the established default in every UI language.
+export const freshShotTitle = (index: number): string => `镜头 ${index}`
 
 async function importId(parts: unknown[]): Promise<string> {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(parts)))
@@ -22,7 +26,7 @@ export async function importStoryboard(
   signal.throwIfAborted()
   repo.assertCurrent()
   const draft = store.shotsDraft
-  if (!draft?.shots.length) throw new Error('当前资料库没有已保存的分镜草稿')
+  if (!draft?.shots.length) throw new Error(shotTimelineText('noDraft'))
   const existing = new Set(data.shots.map((shot) => shot.id)),
     versions = new Set(data.versions.map((version) => version.id))
   const occurrences = new Map<string, number>()

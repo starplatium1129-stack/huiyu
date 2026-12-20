@@ -11,6 +11,12 @@ import { archiveTaskResult } from '@/composables/tasks/taskArtwork'
 import type { CompanionToolContext } from './companionChatTools'
 import type { CompanionToolResult } from './executeCompanionTool'
 
+// This name is carried into saved room backgrounds. Locale changes must not
+// change image metadata; the drawing card formats a separate display caption.
+export function batchResultImageName(number: number, sceneTitle: string, original: boolean): string {
+  return `第 ${number} 张 · ${sceneTitle}${original ? ' · 原图' : ''}`.slice(0, 240)
+}
+
 interface BatchDraft extends RequestDraft {
   character: string
   branch: string

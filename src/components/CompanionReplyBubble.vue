@@ -2,12 +2,13 @@
   <div v-if="visible && text && !dialogueVisible" class="companion-float-reminder companion-reply-preview" data-companion-interactive @pointerenter="hold" @pointerleave="release" @focusin="hold" @focusout="release">
     <span>{{ name }}</span><p>{{ text }}</p>
     <div class="reply-actions">
-      <button type="button" aria-label="展开完整回复" @click="$emit('open')"><ArchiveIcon name="chat" /><span>展开</span></button>
-      <button type="button" aria-label="收起回复气泡" @click="dismiss"><ArchiveIcon name="close" /></button>
+      <button type="button" :aria-label="companionFloatText('expandFullReply')" @click="$emit('open')"><ArchiveIcon name="chat" /><span>{{ companionFloatText('expand') }}</span></button>
+      <button type="button" :aria-label="companionFloatText('collapseBubble')" @click="dismiss"><ArchiveIcon name="close" /></button>
     </div>
   </div>
 </template>
 <script setup lang="ts">
+import { companionFloatText } from '@/i18n/companionFloat'
 import { ref, watch, onBeforeUnmount } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useCompanionDialogueVisibility } from '@/composables/chat/useCompanionDialogueSurface'

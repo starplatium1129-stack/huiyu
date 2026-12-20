@@ -1,12 +1,13 @@
 <template>
-  <div class="collection-filters" role="group" aria-label="作品角色与标签筛选">
-    <label class="collection-field"><span>角色</span><StudioSelect v-model="character" label="按角色筛选" :options="characterOptions" /></label>
-    <label v-if="tags.length" class="collection-field"><span>标签</span><StudioSelect v-model="tag" label="按标签筛选" :options="[{value:'',label:'全部标签'}, ...tags]" /></label>
-    <button class="btn btn-quiet btn-sm collection-save" type="button" :disabled="disabled" @click="smartRule ? emit('edit') : emit('save')"><ArchiveIcon :name="smartRule ? 'book' : 'pin'" />{{ smartRule ? '编辑智能画册' : '保存为智能画册' }}</button>
-    <p v-if="smartRule" class="collection-rule"><ArchiveIcon name="refresh" /><span>{{ smartAlbumSummary(smartRule, characterName) }} · 自动更新</span></p>
+  <div class="collection-filters" role="group" :aria-label="t('filters')">
+    <label class="collection-field"><span>{{ t('character') }}</span><StudioSelect v-model="character" :label="t('byCharacter')" :options="characterOptions" /></label>
+    <label v-if="tags.length" class="collection-field"><span>{{ t('tags') }}</span><StudioSelect v-model="tag" :label="t('filterTags')" :options="[{value:'',label:t('allTags')}, ...tags]" /></label>
+    <button class="btn btn-quiet btn-sm collection-save" type="button" :disabled="disabled" @click="smartRule ? emit('edit') : emit('save')"><ArchiveIcon :name="smartRule ? 'book' : 'pin'" />{{ smartRule ? t('editSmart') : t('saveSmart') }}</button>
+    <p v-if="smartRule" class="collection-rule"><ArchiveIcon name="refresh" /><span>{{ t('automatic', { value1: smartAlbumSummary(smartRule, characterName) }) }}</span></p>
   </div>
 </template>
 <script setup lang="ts">
+import { galleryAlbumsText as t } from '@/i18n/galleryAlbums'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { computed } from 'vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
@@ -16,7 +17,7 @@ const props = defineProps<{ characters: { value: string; label: string }[]; tags
 const emit = defineEmits<{ save: []; edit: [] }>()
 const character = defineModel<string>('character', { required: true })
 const tag = defineModel<string>('tag', { required: true })
-const characterOptions = computed(() => [{value:'',label:'全部角色'}, ...props.characters,
+const characterOptions = computed(() => [{value:'',label:t('allCharacters')}, ...props.characters,
   ...(character.value && !props.characters.some(item => item.value === character.value) ? [{value:character.value,label:`${props.characterName(character.value)} · 0`}] : [])])
 </script>
 <style scoped>

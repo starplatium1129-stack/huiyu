@@ -10,11 +10,11 @@
       @cancel.prevent.stop="close"
     >
       <div>
-        <h2 id="companion-workspace-title">AI 工作区</h2>
-        <span id="companion-workspace-description">存放运行库、模型、训练与配音资源。重启后生效，已有文件保留。</span>
+        <h2 id="companion-workspace-title">{{ companionPreferencesText('aiWorkspace') }}</h2>
+        <span id="companion-workspace-description">{{ companionPreferencesText('workspaceHint') }}</span>
       </div>
       <div class="workspace-path">
-        <label for="companion-workspace-path">目录路径</label>
+        <label for="companion-workspace-path">{{ companionPreferencesText('directoryPath') }}</label>
         <input
           id="companion-workspace-path"
           ref="inputEl"
@@ -32,19 +32,20 @@
       <span v-if="error || pickerError" id="companion-workspace-error" role="alert">{{ error || pickerError }}</span>
       <div class="companion-workspace-actions">
         <button v-if="desktopBridge" type="button" class="btn btn-ghost" :disabled="saving || picking" @click="pickDirectory">
-          {{ picking ? '选择中…' : '选择文件夹' }}
+          {{ picking ? companionPreferencesText('choosingFolder') : companionPreferencesText('chooseFolder') }}
         </button>
         <button type="button" class="btn btn-primary" :disabled="saving || picking || !modelValue.trim()" @click="save">
-          {{ saving ? '保存中…' : '保存目录' }}
+          {{ saving ? companionPreferencesText('saving') : companionPreferencesText('saveDirectory') }}
         </button>
-        <button type="button" class="btn btn-ghost" :disabled="saving" @click="close">关闭</button>
+        <button type="button" class="btn btn-ghost" :disabled="saving" @click="close">{{ companionPreferencesText('close') }}</button>
       </div>
     </dialog>
   </Teleport>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onUnmounted } from 'vue'
+import { companionPreferencesText } from '@/i18n/companionPreferences'
+import { computed, ref, shallowRef, watch, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { useFluidDialog } from '@/composables/useFluidDialog'
@@ -66,7 +67,8 @@ const emit = defineEmits<{
 
 const desktopBridge = getDesktopCapabilities()
 const picking = ref(false)
-const pickerError = ref('')
+const pickerIssue = shallowRef<string | (() => string)>('')
+const pickerError = computed(() => typeof pickerIssue.value === 'string' ? pickerIssue.value : pickerIssue.value())
 let pickerRevision = 0
 const dialogEl = ref<HTMLDialogElement | null>(null)
 onUnmounted(registerMaintenanceParticipant(() => { if (props.open || props.saving || picking.value) throw new Error('OPEN_WORKSPACE_SETTINGS') }))
@@ -84,7 +86,7 @@ watch(() => route.fullPath, () => {
 watch(() => props.saving, saving => { if (!saving && dismissedByNavigation && props.open) emit('close') })
 watch(() => props.open, (open) => {
   pickerRevision++
-  pickerError.value = ''
+  pickerIssue.value = ''
   if (open && !dismissedByNavigation) { fluid.open(props.returnFocusEl); inputEl.value?.focus() }
   else { fluid.close(); if (!open) dismissedByNavigation = false }
 }, { flush: 'post' })
@@ -107,12 +109,12 @@ async function pickDirectory() {
   if (!desktopBridge || picking.value || props.saving) return
   const revision = ++pickerRevision
   picking.value = true
-  pickerError.value = ''
+  pickerIssue.value = ''
   try {
     const root = await desktopBridge.pickWorkspace(props.modelValue.trim())
     if (props.open && revision === pickerRevision && root !== null) emit('update:modelValue', root)
   } catch (error) {
-    if (props.open && revision === pickerRevision) pickerError.value = error instanceof Error ? error.message : '目录选择失败，请重试或手动输入路径'
+    if (props.open && revision === pickerRevision) pickerIssue.value = error instanceof Error ? error.message : () => companionPreferencesText('directoryFailed')
   } finally { picking.value = false }
 }
 

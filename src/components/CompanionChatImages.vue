@@ -1,19 +1,19 @@
 <template>
-  <div v-if="images?.length" ref="root" class="companion-chat-images" role="group" aria-label="对话图片" tabindex="-1">
+  <div v-if="images?.length" ref="root" class="companion-chat-images" role="group" :aria-label="companionImagesText('chatImages')" tabindex="-1">
     <figure v-for="item in displayedImages" :key="identity(item)">
-      <button class="companion-chat-image-open" type="button" :aria-label="`查看原图：${item.name}`" @click="openImage(item)">
+      <button class="companion-chat-image-open" type="button" :aria-label="companionImagesText('openOriginalNamed', { name: displayName(item) })" @click="openImage(item)">
         <RuntimeImage v-if="sources[identity(item)]" :src="sources[identity(item)]" v-slot="{ image, loaded }" @error="thumbnailFailed(item, $event)">
           <span class="companion-chat-image-frame" :class="{ 'is-ready': loaded }">
-            <img v-bind="image" :alt="item.name" loading="lazy" decoding="async" :class="{ 'is-ready': loaded }" />
-            <span v-if="!loaded" class="companion-chat-image-placeholder" aria-hidden="true"><ArchiveIcon name="image" />正在读取预览…</span>
+            <img v-bind="image" :alt="displayName(item)" loading="lazy" decoding="async" :class="{ 'is-ready': loaded }" />
+            <span v-if="!loaded" class="companion-chat-image-placeholder" aria-hidden="true"><ArchiveIcon name="image" />{{ companionImagesText('loadingPreview') }}</span>
           </span>
         </RuntimeImage>
         <span v-else class="companion-chat-image-frame">
-          <span class="companion-chat-image-placeholder"><ArchiveIcon name="image" />{{ failures[identity(item)] ? '暂无缩略图 · 查看原图' : thumbnailsLoading ? '正在读取预览…' : '查看原图' }}</span>
+          <span class="companion-chat-image-placeholder"><ArchiveIcon name="image" />{{ failures[identity(item)] ? companionImagesText('noThumbnail') : thumbnailsLoading ? companionImagesText('loadingPreview') : companionImagesText('openOriginal') }}</span>
         </span>
       </button>
-      <figcaption :title="item.name">{{ item.name }}</figcaption>
-      <button v-if="failures[identity(item)]" class="companion-chat-image-retry btn btn-ghost btn-sm" type="button" :disabled="thumbnailsLoading" @click="loadImages(true)">重读缩略图</button>
+      <figcaption :title="displayName(item)">{{ displayName(item) }}</figcaption>
+      <button v-if="failures[identity(item)]" class="companion-chat-image-retry btn btn-ghost btn-sm" type="button" :disabled="thumbnailsLoading" @click="loadImages(true)">{{ companionImagesText('retryThumbnail') }}</button>
     </figure>
     <Teleport to="body">
       <dialog
@@ -23,7 +23,7 @@
         :style="drag.dialogStyle.value"
         closedby="any"
         :aria-labelledby="opened ? dialogTitleId : undefined"
-        :aria-label="opened ? undefined : '对话图片预览'"
+        :aria-label="opened ? undefined : companionImagesText('chatImagePreview')"
         @close="onDialogClose"
         @cancel.prevent="closePreview"
         @click="onBackdropClick"
@@ -45,23 +45,23 @@
               ref="dragHandle"
               class="companion-chat-image-drag-handle"
               type="button"
-              aria-label="拖动标题栏或使用方向键移动预览窗口，按 Home 键居中"
-              title="拖动标题栏或使用方向键移动，双击居中"
+              :aria-label="companionImagesText('movePreviewKeys')"
+              :title="companionImagesText('movePreviewMouse')"
               @keydown="drag.onHandleKeydown"
             >
               <ArchiveIcon name="move" />
             </button>
-            <h1 :id="dialogTitleId" class="companion-chat-image-title" :title="opened.name">{{ opened.name }}</h1>
+            <h1 :id="dialogTitleId" class="companion-chat-image-title" :title="displayName(opened)">{{ displayName(opened) }}</h1>
             <div class="companion-chat-image-actions">
-              <span v-if="originalLoading" class="companion-chat-image-pill" role="status">读取原图中…</span>
+              <span v-if="originalLoading" class="companion-chat-image-pill" role="status">{{ companionImagesText('loadingOriginal') }}</span>
               <button
                 v-if="(roomBackgroundControls || setRoomBackground) && opened"
                 class="companion-chat-image-action"
                 :class="{ 'is-active': openedIsRoomBackground }"
                 type="button"
                 :aria-pressed="openedIsRoomBackground"
-                :aria-label="openedIsRoomBackground ? '取消设为当前角色聊天室背景（恢复默认）' : '设为当前角色聊天室背景'"
-                :title="openedIsRoomBackground ? '已设为当前角色背景 · 点击恢复默认' : '设为当前角色聊天室背景'"
+                :aria-label="openedIsRoomBackground ? companionImagesText('resetRoomBackground') : companionImagesText('setRoomBackground')"
+                :title="openedIsRoomBackground ? companionImagesText('backgroundSelected') : companionImagesText('setRoomBackground')"
                 @click="toggleRoomBackground(opened)"
               >
                 <ArchiveIcon name="scene" />
@@ -70,8 +70,8 @@
                 v-if="drag.position.value"
                 class="companion-chat-image-action"
                 type="button"
-                aria-label="窗口归位居中"
-                title="归位居中"
+                :aria-label="companionImagesText('centerPreviewWindow')"
+                :title="companionImagesText('centerWindow')"
                 @click="drag.recenter"
               >
                 <ArchiveIcon name="compress" />
@@ -79,8 +79,8 @@
               <button
                 class="companion-chat-image-action"
                 type="button"
-                aria-label="关闭图片预览"
-                title="关闭 (Esc)"
+                :aria-label="companionImagesText('closeImagePreview')"
+                :title="companionImagesText('closeWithEsc')"
                 @click="closePreview"
               >
                 <ArchiveIcon name="close" />
@@ -88,12 +88,12 @@
             </div>
           </header>
           <span class="companion-chat-image-sr" aria-live="polite">{{ drag.announcement.value }}</span>
-          <div ref="originalRegion" class="companion-chat-image-body" tabindex="-1" role="region" aria-label="图片阅读区">
+          <div ref="originalRegion" class="companion-chat-image-body" tabindex="-1" role="region" :aria-label="companionImagesText('imageRegion')">
             <div v-if="originalError" class="companion-chat-image-error" role="alert">
               <span>{{ originalError }}</span>
-              <button class="btn btn-ghost btn-sm" type="button" @click="retryOriginal">重新读取原图</button>
+              <button class="btn btn-ghost btn-sm" type="button" @click="retryOriginal">{{ companionImagesText('retryOriginal') }}</button>
             </div>
-            <ZoomableImageViewer v-if="originalUrl || sources[identity(opened)]" :key="identity(opened)" :src="originalUrl || sources[identity(opened)]" :preview-src="sources[identity(opened)]" :alt="opened.name" @error="originalFailed" />
+            <ZoomableImageViewer v-if="originalUrl || sources[identity(opened)]" :key="identity(opened)" :src="originalUrl || sources[identity(opened)]" :preview-src="sources[identity(opened)]" :alt="displayName(opened)" @error="originalFailed" />
           </div>
         </template>
       </dialog>
@@ -102,6 +102,7 @@
 </template>
 
 <script setup lang="ts">
+import { companionImagesText } from '@/i18n/companionImages'
 import { computed, inject, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, useId, watch } from 'vue'
 import type { CompanionChatImage } from '@/types/companion'
 import {
@@ -114,7 +115,8 @@ import { isBackdropClick, useFluidDialog } from '@/composables/useFluidDialog'
 
 const dialogTitleId = useId()
 
-const props = defineProps<{ images?: CompanionChatImage[] }>()
+const props = defineProps<{ images?: CompanionChatImage[]; displayNames?: ReadonlyMap<string, string> }>()
+const displayName = (item: CompanionChatImage) => (item.taskId && props.displayNames?.get(item.taskId)) || item.name
 const setRoomBackground = inject<((image: CompanionChatImage) => void) | null>('huiyu-set-room-bg', null)
 const roomBackgroundControls = inject<{
   isCurrent: (image: CompanionChatImage | null | undefined) => boolean

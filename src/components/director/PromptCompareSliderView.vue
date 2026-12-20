@@ -11,8 +11,8 @@
         <ImageCompareSlider
           :before-src="beforeSrc"
           :after-src="afterSrc"
-          before-label="上一张"
-          after-label="当前"
+          :before-label="panelText('previous')"
+          :after-label="panelText('current')"
         />
       </div>
     </div>
@@ -29,7 +29,7 @@
             {{ item.label }}
           </span>
           <span class="pb-compare-dock-seed" :class="{ 'is-diff': seedDiffers }">
-            Seed {{ item.snap.seed ?? '随机' }}
+            Seed {{ item.snap.seed ?? panelText('random') }}
           </span>
           <span class="pb-compare-dock-dim">{{ item.snap.size }}</span>
           <span class="pb-compare-time">{{ item.snap.at }}</span>
@@ -41,6 +41,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingComparisonText as panelText } from '@/i18n/drawingComparison'
 import ImageCompareSlider from '@/components/visual/ImageCompareSlider.vue'
 import PromptCompareEntryActions from './PromptCompareEntryActions.vue'
 import type { CompareEntry } from './promptCompareFacts'

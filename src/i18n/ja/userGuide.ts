@@ -1,0 +1,28 @@
+import type { UserGuideMessageKey } from '../userGuide'
+
+export default {
+  home: "ホームに戻る",
+  title: "最初のCGイラストを作ろう",
+  lead: "シーンとキャラクターを選び、画像を生成してアルバムに保存しましょう。",
+  checkEngine: "イラスト生成サービスを確認",
+  checkHint: "生成前にコントロールパネルを開き、イラスト生成環境の準備ができていることを確認してください。",
+  configure: "イラスト生成を設定",
+  steps: "アイデアを作品にする4ステップ",
+  chooseScene: "アイデアになるシーンを選ぶ",
+  lighting: "構図と桜色の柔らかな光",
+  chooseHint: "物語の設定、構図、光の演出を選びます。",
+  inspiration: "シーンのアイデア",
+  lookbook: "参考画集",
+  loadScene: "シーンとキャラクターを読み込む",
+  sync: "キャラクター・衣装・シーン説明を同期",
+  loadHint: "ワンクリックで作業台に読み込むと、キャラクター、衣装、説明も自動で反映されます。",
+  characterScenes: "キャラクターシーン",
+  generate: "画像を生成する",
+  preview: "制作中の画像をリアルタイムで表示",
+  generateHint: "「画像を生成」を押すと、キャンバスで仕上がっていく様子を確認できます。",
+  openStudio: "作業台を開く",
+  archive: "作品をアルバムに保存",
+  organize: "キャラクターごとに整理してローカルに保存",
+  archiveHint: "完成した画像はワンクリックでアルバムに保存でき、キャラクター別の整理やローカルへの書き出しもできます。",
+  works: "作品",
+} satisfies Readonly<Record<UserGuideMessageKey, string>>

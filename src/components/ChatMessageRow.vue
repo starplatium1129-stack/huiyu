@@ -5,7 +5,7 @@
     </div>
     <div class="message-body">
       <form v-if="editing" class="message-edit-form" @submit.prevent="submitEdit">
-        <label class="sr-only" :for="`edit-msg-${message.mid}`">编辑消息内容</label>
+        <label class="sr-only" :for="`edit-msg-${message.mid}`">{{ chatRoomMessageRowText('edit') }}</label>
         <textarea
           :id="`edit-msg-${message.mid}`"
           ref="editInputRef"
@@ -18,9 +18,9 @@
           @keydown.meta.enter.prevent="submitEdit"
         ></textarea>
         <div class="message-edit-actions">
-          <span class="message-edit-hint">Ctrl/Cmd + Enter 保存 · Esc 取消</span>
-          <button type="button" class="btn btn-ghost btn-sm" @click="closeEdit">取消</button>
-          <button type="submit" class="btn btn-primary btn-sm" :disabled="!editDraft.trim() || storyDisabled">保存</button>
+          <span class="message-edit-hint">{{ chatRoomMessageRowText('shortcuts') }}</span>
+          <button type="button" class="btn btn-ghost btn-sm" @click="closeEdit">{{ chatRoomMessageRowText('cancel') }}</button>
+          <button type="submit" class="btn btn-primary btn-sm" :disabled="!editDraft.trim() || storyDisabled">{{ chatRoomMessageRowText('save') }}</button>
         </div>
       </form>
       <div v-else ref="bubbleList" class="message-bubbles">
@@ -30,12 +30,12 @@
           <template v-if="index === bubbles.length - 1">
             <ChatMessageAttachments :message="message" />
             <ChatTurnIndicator v-if="!message.content && !message.drawingBatchId && streaming"
-              :label="activity || '正在回复…'" animated />
+              :label="activity || chatRoomMessageRowText('replying')" animated />
           </template>
         </div>
       </div>
-      <span v-if="message.stopped || playing" class="message-note">{{ message.stopped ? '已停止' : '播放中' }}</span>
-      <span v-if="message.matchedLore?.length" class="message-note">命中世界书：{{ message.matchedLore.join(' · ') }}</span>
+      <span v-if="message.stopped || playing" class="message-note">{{ message.stopped ? chatRoomMessageRowText('stopped') : chatRoomMessageRowText('playing') }}</span>
+      <span v-if="message.matchedLore?.length" class="message-note">{{ chatRoomMessageRowText('matches', { value: message.matchedLore.join(' · ') }) }}</span>
       <ChatReplyVariants v-if="message.variants?.length" :message="message" :disabled="storyDisabled" @select="emit('select-variant', $event)" />
     </div>
     <ChatMessageActions :can-quote="!editing && Boolean(message.content)" @quote="quoteVisibleText"
@@ -53,6 +53,8 @@
 </template>
 
 <script lang="ts">
+import { chatRoomMessageRowText } from '@/i18n/chatRoomMessageRow'
+
 import { defineAsyncComponent } from 'vue'
 
 const ChatReplyVariants = defineAsyncComponent(() => import('@/components/ChatReplyVariants.vue'))
@@ -170,9 +172,9 @@ function submitEdit() {
 async function requestDelete() {
   if (props.storyDisabled) return
   const ok = await confirmAction({
-    title: '删除这条消息？',
-    message: '仅移除当前这一条消息，后续对话保持不变。此操作无法撤销。',
-    confirmLabel: '删除',
+    title: chatRoomMessageRowText('deleteTitle'),
+    message: chatRoomMessageRowText('deleteHint'),
+    confirmLabel: chatRoomMessageRowText('deleteAction'),
     danger: true,
   })
   if (ok) emit('delete')
@@ -181,9 +183,9 @@ async function requestDelete() {
 async function requestTruncate() {
   if (props.storyDisabled) return
   const ok = await confirmAction({
-    title: '从此条消息起回退？',
-    message: '将移除这条消息及其后的所有对话，方便重新推进剧情。可先通过“从这里另开剧情”保留分支。',
-    confirmLabel: '确认回退',
+    title: chatRoomMessageRowText('rewindTitle'),
+    message: chatRoomMessageRowText('rewindHint'),
+    confirmLabel: chatRoomMessageRowText('confirmRewind'),
     danger: true,
   })
   if (ok) emit('truncate')

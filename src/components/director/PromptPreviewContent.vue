@@ -1,25 +1,25 @@
 <template>
   <div class="prompt-preview-content">
-    <p v-if="!prompt" class="prompt-preview-empty">选择场景或添加词条后，提示词会在这里实时更新。</p>
+    <p v-if="!prompt" class="prompt-preview-empty">{{ panelText('empty') }}</p>
     <template v-else>
-      <section class="prompt-positive" :aria-label="label">
-        <h4 class="prompt-content-label">{{ label }} <span v-if="positiveCount !== undefined">{{ positiveCount }}</span></h4>
+      <section class="prompt-positive" :aria-label="label ?? panelText('positive')">
+        <h4 class="prompt-content-label">{{ label ?? panelText('positive') }} <span v-if="positiveCount !== undefined">{{ positiveCount }}</span></h4>
         <div v-for="(layers, scopeIndex) in scopes" :key="scopeIndex" class="prompt-layer-list">
-          <p v-if="scopes.length > 1" class="prompt-scope-label">分段 {{ scopeIndex + 1 }} · BREAK</p>
+          <p v-if="scopes.length > 1" class="prompt-scope-label">{{ panelText('segment', { value1: scopeIndex + 1 }) }}</p>
           <section v-for="layer in layers" :key="layer.id" class="prompt-layer" :data-layer="layer.id"
-            :class="{ 'is-empty': !layer.prose && !layer.groups.some(group => group.tokens.length) }" :aria-label="layer.label">
-            <header class="prompt-layer-heading"><span class="prompt-layer-number">{{ layer.number }}</span><h5>{{ layer.label }}</h5></header>
+            :class="{ 'is-empty': !layer.prose && !layer.groups.some(group => group.tokens.length) }" :aria-label="layerCopy(layer, 0)">
+            <header class="prompt-layer-heading"><span class="prompt-layer-number">{{ layer.number }}</span><h5>{{ layerCopy(layer, 0) }}</h5></header>
             <div v-for="(group, groupIndex) in layer.groups" v-show="group.tokens.length" :key="groupIndex" class="prompt-layer-group">
-              <span v-if="group.label" class="prompt-sub-label">{{ group.label }}</span>
+              <span v-if="group.label" class="prompt-sub-label">{{ group.kind ? panelText(group.kind === 'character' ? 'groupCharacter' : 'groupCopyright') : group.label }}</span>
               <div class="prompt-token-flow"><slot v-for="(token, index) in group.tokens" :key="index" name="token" :token="token" token-class="prompt-reading-token"><span class="prompt-reading-token">{{ token }}</span></slot></div>
             </div>
             <p v-if="layer.prose" class="prompt-prose">{{ layer.prose }}</p>
-            <span v-else-if="!layer.groups.some(group => group.tokens.length)" class="prompt-layer-empty">{{ layer.empty }}</span>
+            <span v-else-if="!layer.groups.some(group => group.tokens.length)" class="prompt-layer-empty">{{ layerCopy(layer, 1) }}</span>
           </section>
         </div>
       </section>
       <details v-if="negativeText" class="prompt-preview-details prompt-negative-section">
-        <StudioDisclosureSummary>负向提示词 <span v-if="negativeCount !== undefined" class="prompt-detail-count">{{ negativeCount }}</span></StudioDisclosureSummary>
+        <StudioDisclosureSummary>{{ panelText('negative') }} <span v-if="negativeCount !== undefined" class="prompt-detail-count">{{ negativeCount }}</span></StudioDisclosureSummary>
         <p class="prompt-reading-text prompt-negative">{{ negativeText }}</p>
       </details>
     </template>
@@ -27,10 +27,24 @@
 </template>
 
 <script setup lang="ts">
+import { drawingNativePromptText as panelText, type DrawingNativePromptMessageKey } from '@/i18n/drawingNativePrompt'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import type { PromptPreviewLayer } from '@/utils/animaPromptOrder'
 
-withDefaults(defineProps<{ prompt: string; positiveCount?: number; negativeCount?: number; scopes: PromptPreviewLayer[][]; negativeText: string; label?: string }>(), { label: '正向提示词' })
+// IDs classify the compiled prompt; locale changes affect headings, never tokens or prose.
+const layerKeys = {
+  quality: ['layerQuality', 'layerQualityEmpty'],
+  identity: ['layerIdentity', 'layerIdentityEmpty'],
+  artist: ['layerArtist', 'layerArtistEmpty'],
+  visual: ['layerVisual', 'layerVisualEmpty'],
+  prose: ['layerProse', 'layerProseEmpty'],
+} as const satisfies Record<PromptPreviewLayer['id'], readonly [DrawingNativePromptMessageKey, DrawingNativePromptMessageKey]>
+function layerCopy(layer: PromptPreviewLayer, field: 0 | 1) {
+  // In natural-language mode the description is layer 01; tag mode has an optional prose appendix (05).
+  if (layer.id === 'prose' && layer.number === '01') return panelText(field ? 'layerDescriptionEmpty' : 'layerDescription')
+  return panelText(layerKeys[layer.id][field])
+}
+defineProps<{ prompt: string; positiveCount?: number; negativeCount?: number; scopes: PromptPreviewLayer[][]; negativeText: string; label?: string }>()
 </script>
 
 <style scoped>

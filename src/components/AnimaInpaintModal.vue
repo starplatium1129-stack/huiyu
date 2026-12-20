@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { animaInpaintModalText as t } from '@/i18n/animaInpaintModal'
 import { LIVE_ANIMA_MODEL } from '@/config/animaPreview'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -176,7 +177,7 @@ const liveLoraCandidate = computed(() => {
   return id
 })
 const activeLiveLoraId = computed(() => (liveLoraEnabled.value ? liveLoraCandidate.value : ''))
-const liveLoraLabel = computed(() => (liveEffectiveChar.value === 'nene' ? '宁宁 LoRA' : liveEffectiveChar.value === 'natsume' ? '夏目 LoRA' : '角色 LoRA'))
+const liveLoraLabel = computed(() => (liveEffectiveChar.value === 'nene' ? t('neneLora') : liveEffectiveChar.value === 'natsume' ? t('natsumeLora') : t('characterLora')))
 
 function handlePromotePreview(previewBlob: Blob) {
   const draft = captureDraft()
@@ -246,7 +247,7 @@ function captureDraft() {
   }
   const newPrompt = customPrompt.value.trim()
   if (!newPrompt) {
-    toast.error('请输入或选择目标服装描述')
+    toast.error(() => t('outfitRequired'))
     return null
   }
 
@@ -299,7 +300,7 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
       />
 
       <div class="inpaint-body">
-      <p v-if="wholeImage" class="modal-intro">整图重绘：将重新生成全图，不保留遮罩外画面。</p>
+      <p v-if="wholeImage" class="modal-intro">{{ t('wholeWarning') }}</p>
 
       <div class="inpaint-layout">
         <!-- 左侧：原图预览与智能遮罩提示 -->
@@ -314,36 +315,36 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
             <template v-if="activeImageUrl">
               <div class="preview-card-head">
                 <span class="preview-label">
-                  {{ uploadedBlob ? '已导入外部图片' : '原图基准' }}
+                  {{ uploadedBlob ? t('imported') : t('original') }}
                 </span>
                 <span class="preview-guidance">
                   <ArchiveIcon name="spark" />
-                  <span>{{ wholeImage ? '整张图片都会参与重绘' : live && sketchMode ? '勾画草图，Shift/右键擦除' : maskMode === 'paint' ? '涂白重绘，Shift/右键保护' : '自动识别服装区域' }}</span>
+                  <span>{{ wholeImage ? t('wholeMode') : live && sketchMode ? t('sketchGuide') : maskMode === 'paint' ? t('maskGuide') : t('detectClothing') }}</span>
                 </span>
-                <StudioTooltip content="选择或拖入其他本地图片">
+                <StudioTooltip :content="t('replaceHint')">
                   <button class="btn btn-quiet btn-sm" type="button" @click="triggerUpload">
                     <ArchiveIcon name="upload" />
-                    <span>换图</span>
+                    <span>{{ t('replaceImage') }}</span>
                   </button>
                 </StudioTooltip>
               </div>
               <div
                 class="preview-surface"
                 :style="previewSurfaceStyle"
-                tabindex="-1" role="group" aria-label="原图预览" :aria-busy="!imageReady && !previewFailed"
+                tabindex="-1" role="group" :aria-label="t('originalPreview')" :aria-busy="!imageReady && !previewFailed"
               >
-                <img decoding="async" :key="`${sourceRevision}:${previewAttempt}`" :data-source-revision="sourceRevision" :data-preview-attempt="previewAttempt" :crossorigin="runtimeResourceCors()" ref="previewImageEl" class="preview-thumb" :class="{ 'is-ready': imageReady }" :src="resolveRuntimeUrl(activeImageUrl)" alt="换装基准图" @load="onPreviewLoad" @error="onPreviewError" />
+                <img decoding="async" :key="`${sourceRevision}:${previewAttempt}`" :data-source-revision="sourceRevision" :data-preview-attempt="previewAttempt" :crossorigin="runtimeResourceCors()" ref="previewImageEl" class="preview-thumb" :class="{ 'is-ready': imageReady }" :src="resolveRuntimeUrl(activeImageUrl)" :alt="t('outfitSource')" @load="onPreviewLoad" @error="onPreviewError" />
                 <div v-if="!imageReady" class="preview-feedback" :role="previewFailed ? 'alert' : 'status'">
                   <ArchiveIcon :name="previewFailed ? 'warning' : 'image'" />
-                  <span>{{ previewFailed ? '原图未能载入，可以重试或更换图片。' : '正在准备原图…' }}</span>
-                  <button v-if="previewFailed" class="btn btn-ghost btn-sm" type="button" @click="previewImageEl?.parentElement?.focus({ preventScroll: true }); retryPreview()">重试原图</button>
+                  <span>{{ previewFailed ? t('originalFailed') : t('loadingOriginal') }}</span>
+                  <button v-if="previewFailed" class="btn btn-ghost btn-sm" type="button" @click="previewImageEl?.parentElement?.focus({ preventScroll: true }); retryPreview()">{{ t('retryOriginal') }}</button>
                 </div>
-                <img v-if="previewUrl && !showOriginal" class="live-preview" :src="previewUrl" alt="8 步试画预览" />
+                <img v-if="previewUrl && !showOriginal" class="live-preview" :src="previewUrl" :alt="t('previewAlt')" />
                 <canvas
                   ref="maskCanvasEl"
                   class="mask-canvas"
                   :class="{ 'native-mask': native, 'preview-visible': !!previewUrl && !showOriginal, 'sketch-ink': sketchMode, hidden: wholeImage || maskMode !== 'paint' || !imageReady }"
-                  aria-label="换装区域遮罩画布"
+                  :aria-label="t('maskCanvas')"
                   tabindex="0"
                   @contextmenu.prevent
                   @pointerenter="enterMaskCanvas"
@@ -364,27 +365,27 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
               </div>
               <div v-if="canPreview" class="live-tools" :class="{ 'is-active': live }">
                 <div class="live-tools-row">
-                  <ToggleSwitch v-model="live" label="松笔试画">松笔试画 · 8 步</ToggleSwitch>
+                  <ToggleSwitch v-model="live" :label="t('onRelease')">{{ t('onReleaseSteps') }}</ToggleSwitch>
                   <template v-if="live">
-                    <div class="studio-segments studio-segments--compact" role="group" aria-label="试画方式">
+                    <div class="studio-segments studio-segments--compact" role="group" :aria-label="t('previewMode')">
                       <AnimatedSelection />
-                      <button type="button" :aria-pressed="!sketchMode" @click="sketchMode = false">局部重绘</button>
-                      <button type="button" :aria-pressed="sketchMode" @click="sketchMode = true">草图引导</button>
+                      <button type="button" :aria-pressed="!sketchMode" @click="sketchMode = false">{{ t('inpaint') }}</button>
+                      <button type="button" :aria-pressed="sketchMode" @click="sketchMode = true">{{ t('sketch') }}</button>
                     </div>
-                    <ToggleSwitch v-if="liveLoraCandidate" v-model="liveLoraEnabled" :label="`试画挂载${liveLoraLabel}`">{{ liveLoraLabel }}</ToggleSwitch>
+                    <ToggleSwitch v-if="liveLoraCandidate" v-model="liveLoraEnabled" :label="t('previewLora', { liveLoraLabel })">{{ liveLoraLabel }}</ToggleSwitch>
                   </template>
-                  <span v-if="live" class="live-status" role="status">{{ previewStatus || '涂抹后松笔即可预览' }}</span>
+                  <span v-if="live" class="live-status" role="status">{{ previewStatus || t('releaseHint') }}</span>
                 </div>
                 <details v-if="live && previewFailure" class="live-issue">
-                  <summary>查看试画失败原因</summary>
+                  <summary>{{ t('previewError') }}</summary>
                   <p>{{ previewFailure }}</p>
                 </details>
                 <div v-if="live && previewUrl" class="live-tools-actions">
-                  <button class="btn btn-quiet btn-sm" type="button" :aria-pressed="showOriginal" @click="showOriginal = !showOriginal">{{ showOriginal ? '看试画' : '看原图' }}</button>
-                  <button class="btn btn-ghost btn-sm" type="button" @click="applyPreview">用作底图继续画</button>
-                  <StudioTooltip content="以当前 8 步试画作为底图，自动使用高画质主底模做低幅整图精修">
+                  <button class="btn btn-quiet btn-sm" type="button" :aria-pressed="showOriginal" @click="showOriginal = !showOriginal">{{ showOriginal ? t('showPreview') : t('showOriginal') }}</button>
+                  <button class="btn btn-ghost btn-sm" type="button" @click="applyPreview">{{ t('usePreview') }}</button>
+                  <StudioTooltip :content="t('refineHint')">
                     <button class="btn btn-primary btn-sm" type="button" :disabled="previewBusy || submitting || preparing" @click="promotePreview">
-                      <ArchiveIcon name="spark" />一键精修升格
+                      <ArchiveIcon name="spark" />{{ t('refine') }}
                     </button>
                   </StudioTooltip>
                 </div>
@@ -392,10 +393,10 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
             </template>
 
             <template v-else>
-              <button class="dropzone-empty" data-control-motion type="button" aria-label="选择本地图片换装" @click="triggerUpload">
+              <button class="dropzone-empty" data-control-motion type="button" :aria-label="t('selectSource')" @click="triggerUpload">
                 <ArchiveIcon name="upload" class="dropzone-icon" />
-                <span class="dropzone-title">点击或拖拽上传本地图片</span>
-                <span class="dropzone-hint">支持 PNG / JPG / WebP 任意动漫图像</span>
+                <span class="dropzone-title">{{ t('uploadHint') }}</span>
+                <span class="dropzone-hint">{{ t('supportedImages') }}</span>
               </button>
             </template>
           </div>
@@ -405,18 +406,18 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
             <label class="field-label" for="charModeSelect">
               <span class="field-label-text">
                 <ArchiveIcon name="character" />
-                <span>角色模型辅助 (LoRA)</span>
+                <span>{{ t('loraAssist') }}</span>
               </span>
             </label>
             <StudioSelect
               id="charModeSelect"
               v-model="characterMode"
-              label="角色模型辅助 (LoRA)"
+              :label="t('loraAssist')"
               :options="[
-                { value: 'auto', label: `自动跟随当前角色 (${character === 'nene' ? '宁宁' : character === 'natsume' ? '夏目' : character === 'triad' ? '宁宁与夏目' : '通用'})` },
-                { value: 'none', label: '通用模式 (无 LoRA / 任意第三方动漫图)' },
-                { value: 'nene', label: '绫地宁宁专属 LoRA (Ayachi Nene)' },
-                { value: 'natsume', label: '四季夏目专属 LoRA (Shiki Natsume)' },
+                { value: 'auto', label: t('followCharacter', { value: character === 'nene' ? t('neneShort') : character === 'natsume' ? t('natsumeShort') : character === 'triad' ? t('both') : t('generic') }) },
+                { value: 'none', label: t('genericMode') },
+                { value: 'nene', label: t('neneOption') },
+                { value: 'natsume', label: t('natsumeOption') },
               ]"
             />
           </div>
@@ -425,29 +426,29 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
             <label class="field-label">
               <span class="field-label-text">
                 <ArchiveIcon name="wand" />
-                <span>重绘区域</span>
+                <span>{{ t('region') }}</span>
               </span>
             </label>
-            <p v-if="native && !wholeImage && !automaticMaskAllowed" class="field-hint">自动识别缺少本地 CLIPSeg，可先使用手绘遮罩。</p>
-            <p v-else-if="!native && !wholeImage && (maskUnavailable || !automaticMaskAvailable)" class="field-hint" role="status">{{ maskUnavailable || '自动识别节点将在提交时检查。' }}</p>
-            <RouterLink v-if="!wholeImage && maskUnavailable" class="btn btn-ghost" :to="native ? { path: '/control', query: { resource: 'clipseg-rd64-refined' }, hash: '#control-setup' } : { path: '/control', query: { engine: 'anima' } }" @click="emit('close')">{{ native ? '准备 CLIPSeg 自动蒙版' : '查看控制面板' }}</RouterLink>
-            <button v-if="native || wholeImage" type="button" class="btn btn-ghost" :aria-pressed="wholeImage" @click="editMode = 'whole'">整图重绘</button>
-            <button v-if="wholeImage" type="button" class="btn btn-ghost" @click="returnToMask">返回局部遮罩</button>
-            <div v-if="!wholeImage" class="mask-mode-switch studio-segments studio-segments--compact" role="group" aria-label="遮罩模式">
+            <p v-if="native && !wholeImage && !automaticMaskAllowed" class="field-hint">{{ t('clipsegMissing') }}</p>
+            <p v-else-if="!native && !wholeImage && (maskUnavailable || !automaticMaskAvailable)" class="field-hint" role="status">{{ maskUnavailable || t('checkNodes') }}</p>
+            <RouterLink v-if="!wholeImage && maskUnavailable" class="btn btn-ghost" :to="native ? { path: '/control', query: { resource: 'clipseg-rd64-refined' }, hash: '#control-setup' } : { path: '/control', query: { engine: 'anima' } }" @click="emit('close')">{{ native ? t('prepareClipseg') : t('openControl') }}</RouterLink>
+            <button v-if="native || wholeImage" type="button" class="btn btn-ghost" :aria-pressed="wholeImage" @click="editMode = 'whole'">{{ t('wholeImage') }}</button>
+            <button v-if="wholeImage" type="button" class="btn btn-ghost" @click="returnToMask">{{ t('backMask') }}</button>
+            <div v-if="!wholeImage" class="mask-mode-switch studio-segments studio-segments--compact" role="group" :aria-label="t('maskMode')">
               <AnimatedSelection />
               <button type="button" :aria-pressed="maskMode === 'paint'"
-                @click="maskMode = 'paint'">手绘遮罩</button>
+                @click="maskMode = 'paint'">{{ t('paintMask') }}</button>
               <button type="button" :disabled="!automaticMaskAllowed" :aria-pressed="maskMode === 'auto'"
-                @click="maskMode = 'auto'">自动识别</button>
+                @click="maskMode = 'auto'">{{ t('autoDetect') }}</button>
             </div>
             <template v-if="!wholeImage && maskMode === 'paint'">
               <div class="brush-size-header">
-                <label class="field-label" for="brushSizeInput">画笔大小 <span class="param-value">{{ brushSize }} px</span></label>
-                <span class="wheel-shortcut-hint">Alt+滚轮</span>
+                <label class="field-label" for="brushSizeInput">{{ t('brushSize') }} <span class="param-value">{{ brushSize }} px</span></label>
+                <span class="wheel-shortcut-hint">{{ t('wheelHint') }}</span>
               </div>
-              <StudioSlider id="brushSizeInput" v-model="brushSize" class="slider" compact :show-value="false" :min="8" :max="96" :step="4" aria-label="画笔大小" :value-text="`${brushSize} px`" />
+              <StudioSlider id="brushSizeInput" v-model="brushSize" class="slider" compact :show-value="false" :min="8" :max="96" :step="4" :aria-label="t('brushSize')" :value-text="`${brushSize} px`" />
               <div class="mask-action-btns">
-                <StudioTooltip anchor content="撤销上一步笔画 (Ctrl+Z)">
+                <StudioTooltip anchor :content="t('undoHint')">
                   <button
                     type="button"
                     class="btn btn-ghost btn-sm"
@@ -455,18 +456,18 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
                     @click="undoMask"
                   >
                     <ArchiveIcon name="refresh" />
-                    <span>撤销 <kbd>Ctrl+Z</kbd></span>
+                    <span>{{ t('undo') }} <kbd>Ctrl+Z</kbd></span>
                   </button>
                 </StudioTooltip>
-                <button type="button" class="btn btn-quiet btn-sm" @click="clearMask">清空遮罩</button>
+                <button type="button" class="btn btn-quiet btn-sm" @click="clearMask">{{ t('clearMask') }}</button>
               </div>
             </template>
             <template v-else-if="automaticMaskAllowed && !wholeImage">
-              <label class="field-label" for="maskPromptInput">识别词</label>
+              <label class="field-label" for="maskPromptInput">{{ t('maskPrompt') }}</label>
               <input id="maskPromptInput" v-model="maskPrompt" class="input" placeholder="clothing | clothes | outfit | dress | shirt..." />
               <div class="param-slider-group">
                 <div class="param-header">
-                  <span>识别灵敏度</span>
+                  <span>{{ t('sensitivity') }}</span>
                   <span class="param-value">{{ maskThreshold.toFixed(2) }}</span>
                 </div>
                 <input
@@ -476,9 +477,9 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
                   max="0.80"
                   step="0.05"
                   class="slider"
-                  aria-label="自动识别阈值，越低识别区域越大"
+                  :aria-label="t('thresholdLabel')"
                 />
-                <span class="slider-hint">推荐 0.45–0.60 · 越低范围越大</span>
+                <span class="slider-hint">{{ t('thresholdHint') }}</span>
               </div>
             </template>
           </div>
@@ -489,10 +490,10 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
           <div class="presets-section">
             <span class="section-title">
               <ArchiveIcon name="wardrobe" />
-              <span>选择目标服装形态</span>
+              <span>{{ t('chooseOutfit') }}</span>
             </span>
 
-            <div class="preset-grid" role="group" aria-label="目标服装形态">
+            <div class="preset-grid" role="group" :aria-label="t('targetOutfit')">
               <button
                 v-for="p in presets"
                 :key="p.id"
@@ -515,7 +516,7 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
                 @click="selectedPresetId = 'custom'"
               >
                 <ArchiveIcon name="palette" class="preset-icon" />
-                <span class="preset-title">自由定制</span>
+                <span class="preset-title">{{ t('custom') }}</span>
                 <ArchiveIcon v-if="selectedPresetId === 'custom'" name="success" class="preset-check" />
               </button>
             </div>
@@ -523,7 +524,7 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
 
           <div class="field-block">
             <label class="field-label" for="promptDesc">
-              <span>新服装描述词 (Prompt)</span>
+              <span>{{ t('outfitPrompt') }}</span>
               <small v-if="currentPreset" class="preset-desc-badge">{{ currentPreset.description }}</small>
             </label>
             <textarea
@@ -531,7 +532,7 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
               v-model="customPrompt"
               class="textarea"
               rows="3"
-              placeholder="例如：wearing white frilled bikini, swimsuit..."
+              :placeholder="t('promptPlaceholder')"
               spellcheck="false"
               autocorrect="off"
               autocapitalize="off"
@@ -541,41 +542,41 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
           <div class="params-row">
             <div class="param-slider-group">
               <div class="param-header">
-                <span>重绘去噪幅度 (Denoise)</span>
+                <span>{{ t('denoiseField') }}</span>
                 <span class="param-value">{{ denoisingStrength.toFixed(2) }}</span>
               </div>
               <input
                 v-model.number="denoisingStrength"
                 type="range"
-                aria-label="重绘去噪幅度"
+                :aria-label="t('denoise')"
                 min="0.50"
                 max="0.98"
                 step="0.01"
                 class="slider"
               />
-              <span class="slider-hint">推荐 0.85–0.95</span>
+              <span class="slider-hint">{{ t('denoiseHint') }}</span>
             </div>
 
             <div v-if="!wholeImage" class="param-slider-group">
               <div class="param-header">
-                <span>遮罩外扩 (Grow)</span>
+                <span>{{ t('maskGrowField') }}</span>
                 <span class="param-value">{{ growMaskBy }} px</span>
               </div>
               <input
                 v-model.number="growMaskBy"
                 type="range"
-                aria-label="遮罩外扩"
+                :aria-label="t('maskGrow')"
                 min="0"
                 max="24"
                 step="2"
                 class="slider"
               />
-              <span class="slider-hint">{{ native ? '按输出像素外扩重绘区' : '柔化服装边缘衔接' }}</span>
+              <span class="slider-hint">{{ native ? t('growPixels') : t('softenEdges') }}</span>
             </div>
           </div>
 
-            <ToggleSwitch v-model="preserveSeed" label="锁定原图 Seed" class="seed-toggle">
-              <span>锁定原图 Seed（{{ seed ?? '随机' }}）</span>
+            <ToggleSwitch v-model="preserveSeed" :label="t('lockSeed')" class="seed-toggle">
+              <span>{{ t('lockSeedValue', { value: seed ?? t('random') }) }}</span>
             </ToggleSwitch>
         </div>
       </div>
@@ -583,11 +584,11 @@ const { preparing: readingSource, start: handleStart } = useInpaintPreparation({
 
       <footer class="modal-footer">
         <button class="btn btn-ghost" type="button" :disabled="submitting && !preparing" @click="emit('close')">
-          取消
+          {{ t('cancel') }}
         </button>
         <button class="btn btn-primary" type="button" :disabled="submitting || readingSource || !imageReady || sketchMode" @click="live = false; handleStart()">
           <ArchiveIcon name="lightning" />
-          <span>{{ preparing || readingSource ? '正在准备图片…' : submitting ? '正在生成…' : wholeImage ? '开始整图重绘' : native ? '开始局部重绘' : '开始智能换装' }}</span>
+          <span>{{ preparing || readingSource ? t('preparingImage') : submitting ? t('generating') : wholeImage ? t('redrawAll') : native ? t('redrawMask') : t('startOutfit') }}</span>
         </button>
       </footer>
     </div>

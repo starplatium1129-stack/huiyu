@@ -1,0 +1,25 @@
+import type { MediaFeedbackMessageKey } from '../mediaFeedback'
+
+export default {
+  decode: "この画像を解析できません",
+  read: "この画像を読み込めません",
+  formats: "PNG、JPEG、WebP、最大15 MB。置き換えはローカルでのみ行えます。",
+  changed: "接続先が変わりました。対象と画像を選び直してください。送信済みの保存結果は元の接続先で確認してください",
+  noSample: "このシーンにはサンプルがありません。画像をアップロードして追加できます。",
+  original: "{message}（元の接続先）。接続先が変わったため、元の接続先で確認してください",
+  openLocal: "ローカルのコントロールパネルからサイトを開いてください",
+  unconfirmed: "元の接続先での画像の保存結果は未確認です。元の接続先で確認してください。自動再試行は行いません",
+  reopen: "ページを開き直してください",
+  previewFailed: "{message}。ただしプレビューを更新できませんでした：{value}",
+  restore: "{selectedHeroTitle}のホーム画像を内蔵版に戻しますか？",
+  restored: "内蔵画像を復元しました",
+  restoreFailed: "復元に失敗しました：",
+  compress: "画像が15 MBを超えています。先に圧縮してください。",
+  savingSample: "サンプルを保存中…",
+  pixels: "画像が大きすぎます。6000万画素以下の画像を使ってください",
+  sampleSaved: "サンプルを保存しました",
+  saveFailed: "保存に失敗しました：",
+  savingCover: "ホーム画像を保存中…",
+  compressHint: "画像が15 MBを超えています。先に圧縮してください",
+  coverSaved: "ホーム画像を保存しました",
+} satisfies Readonly<Record<MediaFeedbackMessageKey, string>>

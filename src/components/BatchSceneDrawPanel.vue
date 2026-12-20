@@ -2,43 +2,43 @@
   <Teleport to="body">
     <FluidTransition>
     <div v-if="open" class="batch-overlay" @click.self="emit('close')">
-      <section ref="panel" class="batch-panel" role="dialog" aria-modal="true" aria-label="批量出图">
+      <section ref="panel" class="batch-panel" role="dialog" aria-modal="true" :aria-label="t('batchGenerate')">
         <header class="batch-head">
           <div>
-            <span class="batch-step">{{ batchMode === 'scene' ? '多场景蓝图' : '多角色漫游' }}</span>
-            <h2>批量出图</h2>
+            <span class="batch-step">{{ batchMode === 'scene' ? t('sceneBatch') : t('characterBatch') }}</span>
+            <h2>{{ t('batchGenerate') }}</h2>
           </div>
-          <button ref="closeButton" class="btn btn-ghost btn-icon" type="button" aria-label="关闭批量出图" @click="emit('close')"><ArchiveIcon name="close" /></button>
+          <button ref="closeButton" class="btn btn-ghost btn-icon" type="button" :aria-label="t('closeBatch')" @click="emit('close')"><ArchiveIcon name="close" /></button>
         </header>
 
         <!-- ── 配置态 ── -->
         <template v-if="phase === 'config'">
           <div v-content-motion="contentMotionKey" class="batch-body">
           <p v-if="startError" class="batch-card-error" role="alert">{{ startError }}</p>
-          <p v-if="batchDraw.storageError.value" class="batch-card-error" role="alert">读取失败：{{ batchDraw.storageError.value }}</p>
+          <p v-if="batchDraw.storageError.value" class="batch-card-error" role="alert">{{ t('readError', { storageError: batchDraw.storageError.value }) }}</p>
           <div class="batch-config-row">
             <div class="batch-field">
-              <span class="field-label">模式</span>
-              <div class="batch-seg studio-segments studio-segments--compact" role="group" aria-label="选择批量模式">
+              <span class="field-label">{{ t('mode') }}</span>
+              <div class="batch-seg studio-segments studio-segments--compact" role="group" :aria-label="t('pickMode')">
                 <AnimatedSelection />
                 <button type="button" :aria-pressed="batchMode === 'scene'"
-                  @click="batchMode = 'scene'">按场景蓝图</button>
+                  @click="batchMode = 'scene'">{{ t('byScene') }}</button>
                 <button type="button" :aria-pressed="batchMode === 'character'"
-                  @click="batchMode = 'character'">按多角色漫游</button>
+                  @click="batchMode = 'character'">{{ t('byCharacter') }}</button>
               </div>
             </div>
             <div class="batch-field">
-              <span class="field-label">引擎</span>
+              <span class="field-label">{{ t('engine') }}</span>
               <strong>{{ props.deps.animaState.value.family === 'krea2' ? 'Krea 2' : 'Anima' }}</strong>
             </div>
             <div class="batch-field">
-              <span class="field-label">每项张数</span>
-              <div class="batch-seg studio-segments studio-segments--compact" role="group" aria-label="每项出几张">
+              <span class="field-label">{{ t('perItem') }}</span>
+              <div class="batch-seg studio-segments studio-segments--compact" role="group" :aria-label="t('pickCount')">
                 <AnimatedSelection />
                 <button type="button" :aria-pressed="count === 1"
-                  @click="count = 1">1 张</button>
+                  @click="count = 1">{{ t('oneImage') }}</button>
                 <button type="button" :aria-pressed="count === 3"
-                  @click="count = 3">3 张候选</button>
+                  @click="count = 3">{{ t('threeOptions') }}</button>
               </div>
             </div>
           </div>
@@ -46,17 +46,17 @@
           <!-- 场景蓝图选择视图 -->
           <template v-if="batchMode === 'scene'">
             <div class="batch-scene-toolbar">
-              <StudioSearch v-model="filter" size="sm" label="搜索批量场景" placeholder="搜索场景 / 角色 / 地点…" :clear-on-escape="false" />
-              <StudioSelect v-model="categoryFilter" size="sm" label="按分类过滤" :options="categoryOptions" />
-              <button class="btn btn-ghost btn-sm" type="button" @click="toggleAllScenes">{{ allFilteredScenesSelected ? '取消全选' : '全选匹配项' }}</button>
-              <button class="btn btn-ghost btn-sm" type="button" @click="clearSceneSelection">清空</button>
+              <StudioSearch v-model="filter" size="sm" :label="t('searchScenes')" :placeholder="t('scenePlaceholder')" :clear-on-escape="false" />
+              <StudioSelect v-model="categoryFilter" size="sm" :label="t('filterCategory')" :options="categoryOptions" />
+              <button class="btn btn-ghost btn-sm" type="button" @click="toggleAllScenes">{{ allFilteredScenesSelected ? t('deselectAll') : t('selectMatches') }}</button>
+              <button class="btn btn-ghost btn-sm" type="button" @click="clearSceneSelection">{{ t('clear') }}</button>
             </div>
 
             <div class="batch-scene-grid">
               <StudioTooltip
                 v-for="scene in filteredScenes.slice(0, sceneLimit)"
                 :key="scene.id"
-                :content="scene.adult ? '包含成人分级内容' : null"
+                :content="scene.adult ? t('adultContent') : null"
               >
                 <button
                   type="button"
@@ -69,15 +69,15 @@
                   <strong class="batch-scene-title">{{ scene.title }}</strong>
                   <small class="batch-scene-meta">
                     <span>{{ sceneOwners.get(scene.characterId ?? '') }} · {{ scene.category }}<template v-if="scene.location"> · {{ scene.location }}</template></span>
-                    <span v-if="scene.adult" class="batch-scene-adult-badge" aria-label="成人场景"><ArchiveIcon name="lock" class="batch-scene-adult" />成人</span>
+                    <span v-if="scene.adult" class="batch-scene-adult-badge" :aria-label="t('adultScene')"><ArchiveIcon name="lock" class="batch-scene-adult" />{{ t('mature') }}</span>
                   </small>
                 </button>
               </StudioTooltip>
               <p v-if="!filteredScenes.length" class="batch-empty">
-                未找到匹配场景
+                {{ t('noMatches') }}
               </p>
             </div>
-            <button v-if="filteredScenes.length > sceneLimit" class="btn btn-ghost" type="button" @click="sceneLimit += 30">加载更多 (+30)</button>
+            <button v-if="filteredScenes.length > sceneLimit" class="btn btn-ghost" type="button" @click="sceneLimit += 30">{{ t('loadMore') }}</button>
           </template>
 
           <!-- 多角色漫游选择视图 -->
@@ -86,25 +86,25 @@
             <div class="batch-prompt-preview-card">
               <div class="batch-prompt-preview-head">
                 <span class="batch-prompt-preview-title">
-                  <ArchiveIcon name="spark" /> 工作台当前画面参考
+                  <ArchiveIcon name="spark" /> {{ t('currentSceneReference') }}
                 </span>
-                <span class="batch-prompt-preview-badge">核对画面描述</span>
+                <span class="batch-prompt-preview-badge">{{ t('checkDescription') }}</span>
               </div>
-              <p class="batch-prompt-preview-text" tabindex="0" role="region" aria-label="工作台当前画面参考">
-                {{ currentPromptPreview || '（无当前画面描述）' }}
+              <p class="batch-prompt-preview-text" tabindex="0" role="region" :aria-label="t('currentSceneReference')">
+                {{ currentPromptPreview || t('emptyDescription') }}
               </p>
             </div>
             <div class="batch-field">
-              <label class="field-label" :for="descriptionId">通用画面描述（英文，可选，留空沿用原文）</label>
+              <label class="field-label" :for="descriptionId">{{ t('sharedDescription') }}</label>
               <textarea :id="descriptionId" v-model="universalDescription" class="input" rows="4" lang="en"
                 placeholder="Describe the shared action, composition and lighting…" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
             </div>
 
             <div class="batch-scene-toolbar">
-              <StudioSearch v-model="charFilter" size="sm" label="搜索批量角色" placeholder="搜索角色名 / 原作…" :clear-on-escape="false" />
-              <StudioSelect v-model="franchiseFilter" size="sm" label="按作品过滤" :options="franchiseOptions" />
-              <button class="btn btn-ghost btn-sm" type="button" @click="toggleAllCharacters">{{ allFilteredCharsSelected ? '取消全选' : '全选匹配项' }}</button>
-              <button class="btn btn-ghost btn-sm" type="button" @click="clearCharSelection">清空</button>
+              <StudioSearch v-model="charFilter" size="sm" :label="t('searchCharacters')" :placeholder="t('characterPlaceholder')" :clear-on-escape="false" />
+              <StudioSelect v-model="franchiseFilter" size="sm" :label="t('filterSeries')" :options="franchiseOptions" />
+              <button class="btn btn-ghost btn-sm" type="button" @click="toggleAllCharacters">{{ allFilteredCharsSelected ? t('deselectAll') : t('selectMatches') }}</button>
+              <button class="btn btn-ghost btn-sm" type="button" @click="clearCharSelection">{{ t('clear') }}</button>
             </div>
 
             <div class="batch-char-grid">
@@ -123,24 +123,24 @@
                 </div>
                 <div class="batch-char-info">
                   <strong class="batch-char-name">{{ char.displayName }}</strong>
-                  <small class="batch-char-franchise">{{ char.franchise }}</small>
+                  <small class="batch-char-franchise">{{ char.franchise || t('otherGroup') }}</small>
                 </div>
               </button>
               <p v-if="!filteredCharacters.length" class="batch-empty">
-                没有匹配的角色（换个关键词试试）。
+                {{ t('noCharacters') }}
               </p>
             </div>
-            <button v-if="filteredCharacters.length > charLimit" class="btn btn-ghost" type="button" @click="charLimit += 30">再显示 30 位角色（共 {{ filteredCharacters.length }} 位匹配）</button>
+            <button v-if="filteredCharacters.length > charLimit" class="btn btn-ghost" type="button" @click="charLimit += 30">{{ t('moreCharacters', { length: filteredCharacters.length }) }}</button>
           </template>
 
           </div>
           <footer class="batch-foot">
             <span class="batch-hint">
               <template v-if="batchMode === 'scene'">
-                已选 {{ selectedSceneCount }} 个场景 × {{ count }} 张 = {{ selectedSceneCount * count }} 张 · 串行执行
+                {{ t('sceneCount', { selectedSceneCount, count, value: selectedSceneCount * count }) }}
               </template>
               <template v-else>
-                已选 {{ selectedCharCount }} 位角色 × {{ count }} 张 = {{ selectedCharCount * count }} 张 · 串行漫游
+                {{ t('characterCount', { selectedCharCount, count, value: selectedCharCount * count }) }}
               </template>
             </span>
             <button
@@ -150,7 +150,7 @@
               :aria-busy="submitting || undefined"
               @click="submit"
             >
-              <ArchiveIcon name="spark" /> {{ submitting ? '正在启动批量…' : engineReady ? '开始批量出图' : '请选择可用的 Anima / Krea 2 引擎' }}
+              <ArchiveIcon name="spark" /> {{ submitting ? t('starting') : engineReady ? t('startBatch') : t('pickEngine') }}
             </button>
           </footer>
         </template>
@@ -158,35 +158,35 @@
         <!-- ── 结果态（进行中与完成后统一，完成后不自动弹回配置）── -->
         <template v-else>
           <div v-content-motion="contentMotionKey" class="batch-body">
-          <p v-if="batchDraw.storageError.value" class="batch-card-error" role="alert">批次计划保存或读取失败，请检查资料连接：{{ batchDraw.storageError.value }}</p>
+          <p v-if="batchDraw.storageError.value" class="batch-card-error" role="alert">{{ t('planError', { storageError: batchDraw.storageError.value }) }}</p>
           <p v-else-if="batchDraw.pauseReason.value" class="batch-card-error" role="alert">{{ batchDraw.pauseReason.value }}</p>
           <div class="batch-progress-head">
-            <strong>{{ isRunning ? (batchDraw.pendingRemotePause.value ? '正在请求停止…' : batchDraw.cancelRequested.value ? '当前张完成后停止…' : '正在逐张出图…') : (batchDraw.remoteUnverified.value && batchDraw.storageError.value ? '本批待核对（连接中断）' : progress.unresolved ? '本批待核对' : progress.remaining ? '本批已暂停' : resultTitle) }}</strong>
+            <strong>{{ isRunning ? (batchDraw.pendingRemotePause.value ? t('requestStop') : batchDraw.cancelRequested.value ? t('stopAfterCurrent') : t('generatingAlt')) : (batchDraw.remoteUnverified.value && batchDraw.storageError.value ? t('disconnected') : progress.unresolved ? t('unresolved') : progress.remaining ? t('paused') : resultTitle) }}</strong>
             <span v-if="progress.total" class="batch-count-label">
-              <template v-if="batchDraw.remoteUnverified.value">上次确认 {{ progress.succeeded }} / {{ progress.total }} 张成功</template>
+              <template v-if="batchDraw.remoteUnverified.value">{{ t('lastResult', { succeeded: progress.succeeded, total: progress.total }) }}</template>
               <template v-else>
-                {{ progress.succeeded }} / {{ progress.total }} 张成功<template v-if="progress.failed"> · {{ progress.failed }} 失败</template><template v-if="progress.cancelled"> · {{ progress.cancelled }} 已取消</template><template v-if="progress.remaining"> · {{ progress.remaining }} 未执行</template><template v-if="progress.unresolved"> · {{ progress.unresolved }} 待核对</template>
+                {{ t('progressCount', { succeeded: progress.succeeded, total: progress.total }) }}<template v-if="progress.failed"> {{ t('failedCount', { failed: progress.failed }) }}</template><template v-if="progress.cancelled"> {{ t('cancelledCount', { cancelled: progress.cancelled }) }}</template><template v-if="progress.remaining"> {{ t('notRunCount', { remaining: progress.remaining }) }}</template><template v-if="progress.unresolved"> {{ t('unresolvedCount', { unresolved: progress.unresolved }) }}</template>
               </template>
             </span>
-            <span v-else class="batch-count-label">尚未取得任务明细</span>
+            <span v-else class="batch-count-label">{{ t('awaitingDetails') }}</span>
           </div>
           <div class="batch-progress"><i :style="{ '--progress': progressPercent + '%' }"></i></div>
-          <p v-if="batchDraw.restored.value" class="batch-hint">已恢复上次计划与原参数；本次尚未自动生成。核对原请求时，未查到的项会先保存取消意图，确认结算后才允许重试。</p>
+          <p v-if="batchDraw.restored.value" class="batch-hint">{{ t('restoredPlan') }}</p>
 
           <div class="batch-result-grid">
             <figure v-for="job in jobs" :key="job.id" :ref="element => batchMedia.bindCard(job.id, element as Element | null)" class="batch-card" :data-state="job.status" :data-preview-id="job.id">
-              <StudioTooltip v-if="hasBatchArtwork(job)" :content="`查看大图：${job.sceneTitle}`">
+              <StudioTooltip v-if="hasBatchArtwork(job)" :content="t('viewImage', { sceneTitle: job.sceneTitle })">
                 <button
                   type="button"
                   class="batch-thumb-btn"
                   :class="{ 'is-mature': job.snapshot?.adult === true }"
                   :data-preview-id="job.id"
-                  :aria-label="`查看大图：${job.sceneTitle}`"
+                  :aria-label="t('viewImage', { sceneTitle: job.sceneTitle })"
                   @click="previewSource = ($event.currentTarget as HTMLElement).querySelector('img'); previewJob = job"
                 >
                   <img v-if="batchMedia.urls.get(String(job.id))" :crossorigin="runtimeResourceCors()" class="batch-thumb" :src="batchMedia.urls.get(String(job.id))" :alt="job.sceneTitle" loading="lazy" decoding="async" />
                   <SensitivePreviewVeil v-if="job.snapshot?.adult && batchMedia.urls.get(String(job.id))" :src="batchMedia.urls.get(String(job.id))" :crossorigin="runtimeResourceCors()" />
-                  <span v-if="!batchMedia.urls.get(String(job.id))" class="batch-thumb batch-thumb-placeholder"><ArchiveIcon name="image" /><span>查看作品</span></span>
+                  <span v-if="!batchMedia.urls.get(String(job.id))" class="batch-thumb batch-thumb-placeholder"><ArchiveIcon name="image" /><span>{{ t('viewWork') }}</span></span>
                 </button>
               </StudioTooltip>
               <div v-else class="batch-thumb batch-thumb-placeholder" :data-state="job.status">
@@ -198,8 +198,8 @@
                   <img :crossorigin="runtimeResourceCors()" v-if="job.avatarUrl" :src="resolveRuntimeUrl(job.avatarUrl)" :alt="job.sceneTitle" class="batch-card-avatar" />
                   <span class="batch-card-title">{{ job.sceneTitle }}<em v-if="job.variant > 0"> · {{ job.variant + 1 }}</em></span>
                 </div>
-                <span class="batch-card-seed">{{ job.subtitle ? job.subtitle + ' · ' : '' }}{{ job.seed >= 0 ? 'seed ' + job.seed : '随机' }}</span>
-                <button v-if="hasBatchArtwork(job) && !batchMedia.urls.get(String(job.id))" class="btn btn-quiet btn-sm" type="button" @click="batchMedia.retry(job.id)">重新读取预览</button>
+                <span class="batch-card-seed">{{ job.subtitle ? job.subtitle + ' · ' : '' }}{{ job.seed >= 0 ? 'seed ' + job.seed : t('random') }}</span>
+                <button v-if="hasBatchArtwork(job) && !batchMedia.urls.get(String(job.id))" class="btn btn-quiet btn-sm" type="button" @click="batchMedia.retry(job.id)">{{ t('reloadPreview') }}</button>
                 <p v-if="job.error" class="batch-card-error">{{ job.error }}</p>
               </figcaption>
             </figure>
@@ -208,23 +208,23 @@
           </div>
           <footer class="batch-foot">
             <template v-if="isRunning">
-              <span class="batch-hint">后台生成中，离页保留进度</span>
-              <button class="btn btn-danger" type="button" :disabled="batchDraw.cancelRequested.value" @click="batchDraw.cancel">停止</button>
+              <span class="batch-hint">{{ t('background') }}</span>
+              <button class="btn btn-danger" type="button" :disabled="batchDraw.cancelRequested.value" @click="batchDraw.cancel">{{ t('stop') }}</button>
             </template>
             <template v-else>
-              <span class="batch-hint">{{ progress.unresolved ? '任务状态待确认，核对后继续。' : progress.remaining ? '继续时沿用原参数与种子。' : resultHint }}</span>
+              <span class="batch-hint">{{ progress.unresolved ? t('verifyBeforeContinuing') : progress.remaining ? t('resumeSettings') : resultHint }}</span>
               <div class="batch-foot-actions">
                 <button v-if="progress.remaining || progress.unresolved" class="btn btn-primary" type="button" :disabled="batchDraw.resetting.value" @click="batchDraw.resume">
-                  <ArchiveIcon name="spark" /> {{ batchDraw.remoteUnverified.value ? '重新核对' : batchDraw.engine.value === 'sd' ? '核对任务' : progress.unresolved ? '核对并继续' : `继续剩余 ${progress.remaining} 张` }}
+                  <ArchiveIcon name="spark" /> {{ batchDraw.remoteUnverified.value ? t('recheck') : batchDraw.engine.value === 'sd' ? t('verifyTasks') : progress.unresolved ? t('verifyResume') : t('resumeCount', { remaining: progress.remaining }) }}
                 </button>
-                <RouterLink v-if="comparisonIds.length >= 2" class="btn btn-primary" :to="`/gallery?compare=${comparisonIds.join(',')}`" @click="emit('close')">{{ progress.succeeded > 4 ? '对比前 4 张' : '对比候选' }}</RouterLink>
+                <RouterLink v-if="comparisonIds.length >= 2" class="btn btn-primary" :to="`/gallery?compare=${comparisonIds.join(',')}`" @click="emit('close')">{{ progress.succeeded > 4 ? t('compareFour') : t('compareOptions') }}</RouterLink>
                 <button v-if="batchDraw.engine.value !== 'sd' && retryableCount && !progress.unresolved" class="btn btn-ghost" type="button" :disabled="batchDraw.resetting.value" @click="onRetryFailed">
-                  <ArchiveIcon name="spark" /> {{ progress.cancelled ? '重试' : '重试失败' }} {{ retryableCount }} 张
+                  <ArchiveIcon name="spark" /> {{ progress.cancelled ? t('retryCount', { retryableCount }) : t('retryFailed', { retryableCount }) }}
                 </button>
-                <StudioTooltip anchor :content="progress.unresolved ? '先核对原任务，再开启新计划' : undefined">
-                  <button class="btn btn-ghost" type="button" :disabled="Boolean(progress.unresolved) || batchDraw.resetting.value" @click="resetToConfig">{{ batchDraw.resetting.value ? '清除中…' : '再来一批' }}</button>
+                <StudioTooltip anchor :content="progress.unresolved ? t('checkBeforeNew') : undefined">
+                  <button class="btn btn-ghost" type="button" :disabled="Boolean(progress.unresolved) || batchDraw.resetting.value" @click="resetToConfig">{{ batchDraw.resetting.value ? t('clearing') : t('newBatch') }}</button>
                 </StudioTooltip>
-                <button class="btn btn-primary" type="button" @click="emit('close')">完成</button>
+                <button class="btn btn-primary" type="button" @click="emit('close')">{{ t('completed') }}</button>
               </div>
             </template>
           </footer>
@@ -240,10 +240,13 @@
 </template>
 
 <script setup lang="ts">
+import { batchSceneDrawPanelText as t } from '@/i18n/batchSceneDrawPanel'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 
 import FluidTransition from "@/components/visual/FluidTransition.vue"
 import BatchArtworkPreview from '@/components/gallery/BatchArtworkPreview.vue'
+import { portraitNames } from '@/utils/curatedCatalogExamples'
+import { franchiseLabel } from '@/utils/franchiseLabel'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
@@ -312,15 +315,15 @@ const comparisonIds = computed(() => jobs.value.filter(job => job.historyId != n
 const progress = computed(() => batchDraw.progress.value)
 const resultTitle = computed(() => {
   const { total, succeeded, cancelled } = progress.value
-  if (!total) return '等待批次回执'
-  if (cancelled === total) return '本批已取消'
-  return succeeded === total ? '本批完成' : '本批已结束'
+  if (!total) return t('waitingReceipt')
+  if (cancelled === total) return t('batchCancelled')
+  return succeeded === total ? t('batchComplete') : t('batchEnded')
 })
 const resultHint = computed(() => {
   const { total, succeeded } = progress.value
-  if (!total) return '正在读取原计划。'
-  if (!succeeded) return '本批没有新作品入册。'
-  return succeeded === total ? '成片已入册。' : `已入册 ${succeeded} 张。`
+  if (!total) return t('loadingPlan')
+  if (!succeeded) return t('noNewWorks')
+  return succeeded === total ? t('worksSaved') : t('savedCount', { succeeded })
 })
 const retryableCount = computed(() => progress.value.failed + progress.value.cancelled)
 const progressPercent = computed(() => {
@@ -380,15 +383,15 @@ interface CharacterOption {
 const allCharacters = computed<CharacterOption[]>(() => {
   const populars = props.deps.popularCharacters?.() || props.deps.pb.popularCharacters || []
   const list: CharacterOption[] = [
-    { id: 'nene', displayName: '绫地宁宁', franchise: '星光咖啡馆与死神之蝶', avatarUrl: '/assets/characters/thumbs/popular-nene.webp' },
-    { id: 'natsume', displayName: '四季夏目', franchise: '星光咖啡馆与死神之蝶', avatarUrl: '/assets/characters/thumbs/popular-natsume.webp' },
+    { id: 'nene', displayName: portraitNames.nene, franchise: franchiseLabel("Cafe Stella and the Reapers' Butterflies"), avatarUrl: '/assets/characters/thumbs/popular-nene.webp' },
+    { id: 'natsume', displayName: portraitNames.natsume, franchise: franchiseLabel("Cafe Stella and the Reapers' Butterflies"), avatarUrl: '/assets/characters/thumbs/popular-natsume.webp' },
   ]
   populars.forEach(pop => {
     if (pop.id !== 'nene' && pop.id !== 'natsume') {
       list.push({
         id: pop.id,
         displayName: pop.displayName,
-        franchise: pop.franchise || '其他',
+        franchise: pop.franchise || '',
         avatarUrl: popularPortraitSrc(pop.id),
       })
     }
@@ -396,20 +399,21 @@ const allCharacters = computed<CharacterOption[]>(() => {
   return list
 })
 
+const UNLISTED_FRANCHISE = '\u0000' // Distinguish missing catalog data from the unfiltered option.
 const franchises = computed(() =>
-  [...new Set(allCharacters.value.map(c => c.franchise).filter(Boolean))].sort())
+  [...new Set(allCharacters.value.map(c => c.franchise || UNLISTED_FRANCHISE))].sort())
 
 const characterSearchIndex = computed(() => allCharacters.value.map(char => ({
   char,
-  terms: [char.displayName, char.franchise, char.id].map(text => String(text || '').toLowerCase()),
+  terms: [char.displayName, char.franchise || t('otherGroup'), char.id].map(text => String(text || '').toLowerCase()),
 })))
 const filteredCharacters = computed(() => {
   const keyword = charFilter.value.trim().toLowerCase()
   const franchise = franchiseFilter.value
-  if (!keyword) return allCharacters.value.filter(char => !franchise || char.franchise === franchise)
+  if (!keyword) return allCharacters.value.filter(char => !franchise || (char.franchise || UNLISTED_FRANCHISE) === franchise)
   const matches: CharacterOption[] = []
   for (const { char, terms } of characterSearchIndex.value) {
-    if (franchise && char.franchise !== franchise) continue
+    if (franchise && (char.franchise || UNLISTED_FRANCHISE) !== franchise) continue
     if (terms.some(text => text.includes(keyword))) matches.push(char)
   }
   return matches
@@ -466,22 +470,22 @@ async function resetToConfig() {
 
 // —— 原生 <select> → StudioSelect 选项构造（2026-09-22 去原生化）——
 const categoryOptions = computed<StudioSelectOption[]>(() => [
-  { value: '', label: '全部分类' },
+  { value: '', label: t('allCategories') },
   ...categories.value.map(name => ({ value: name, label: name })),
 ])
 const franchiseOptions = computed<StudioSelectOption[]>(() => [
-  { value: '', label: '全部作品' },
-  ...franchises.value.map(name => ({ value: name, label: name })),
+  { value: '', label: t('allSeries') },
+  ...franchises.value.map(name => ({ value: name, label: name === UNLISTED_FRANCHISE ? t('otherGroup') : name })),
 ])
 
 function placeholderText(job: DeepReadonly<BatchDrawJob>): string {
-  if (job.status === 'failed') return job.error || '生成失败'
-  if (job.status === 'running') return job.message || '生成中…'
-  if (job.status === 'accepted') return job.message || '已接收，等待结果…'
-  if (job.status === 'unknown') return '待核对原任务'
-  if (job.status === 'pending') return '排队中'
-  if (job.status === 'cancelled') return job.taskId || job.submitted !== false ? '原请求已安全取消' : '未执行（已停止）'
-  return '已入册'
+  if (job.status === 'failed') return job.error || t('generateError')
+  if (job.status === 'running') return job.message || t('generating')
+  if (job.status === 'accepted') return job.message || t('accepted')
+  if (job.status === 'unknown') return t('verifyOriginal')
+  if (job.status === 'pending') return t('queued')
+  if (job.status === 'cancelled') return job.taskId || job.submitted !== false ? t('cancelConfirmed') : t('notRun')
+  return t('added')
 }
 
 watch([filter, categoryFilter], () => { sceneLimit.value = 30 })

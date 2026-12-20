@@ -13,22 +13,23 @@
   </StudioTooltip>
   <StudioDialog
     v-model:open="open"
-    title="图片导入恢复"
+    :title="companionImportsText('importRecovery')"
     size="sm"
     :character="characterId"
-    close-label="关闭图片导入恢复"
+    :close-label="companionImportsText('closeImportRecovery')"
     close-autofocus
     dialog-class="companion-import-dialog"
     @close="onClosed"
   >
     <div class="companion-import-body">
       <CompanionImportRecovery :recovery="recovery" />
-      <p v-if="!status.items.length && !status.error && !recovery.feedback.value" class="companion-import-empty">当前没有待确认的图片导入。</p>
+      <p v-if="!status.items.length && !status.error && !recovery.feedback.value" class="companion-import-empty">{{ companionImportsText('noPendingImports') }}</p>
     </div>
   </StudioDialog>
 </template>
 
 <script setup lang="ts">
+import { companionImportsText } from '@/i18n/companionImports'
 import { computed, onBeforeUnmount, onDeactivated, ref } from 'vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
@@ -40,7 +41,7 @@ const props = defineProps<{ recovery: LocalImageImportRecovery; characterId: str
 const open = ref(false), revealed = ref(false)
 const status = computed(() => props.recovery.status.value)
 const visible = computed(() => Boolean(revealed.value || status.value.items.length || status.value.error || props.recovery.feedback.value))
-const label = computed(() => status.value.items.length ? `导入待确认 · ${status.value.items.length}` : status.value.error ? '导入待确认' : '导入结果')
+const label = computed(() => status.value.items.length ? companionImportsText('pendingImports', { length: status.value.items.length }) : status.value.error ? companionImportsText('pendingImport') : companionImportsText('importOutcome'))
 
 function openDialog() {
   revealed.value = true

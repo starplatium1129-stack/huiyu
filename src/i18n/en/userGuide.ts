@@ -1,0 +1,28 @@
+import type { UserGuideMessageKey } from '../userGuide'
+
+export default {
+  home: "Back to home",
+  title: "Create your first CG illustration",
+  lead: "Pick a scene and character, generate an image, then save it to your album.",
+  checkEngine: "Check your drawing service",
+  checkHint: "Before generating, open the Control panel and make sure your drawing environment is ready.",
+  configure: "Configure drawing",
+  steps: "Four steps from inspiration to artwork",
+  chooseScene: "Choose a scene for inspiration",
+  lighting: "Composition and soft cherry-blossom lighting",
+  chooseHint: "Choose a story setting, composition and lighting style.",
+  inspiration: "Scene inspiration",
+  lookbook: "Lookbook",
+  loadScene: "Load a scene and character",
+  sync: "Character, outfit and scene description in sync",
+  loadHint: "Load the scene into the studio in one click. The character, outfit and description come with it.",
+  characterScenes: "Character scenes",
+  generate: "Generate the image",
+  preview: "Live studio preview",
+  generateHint: "Choose Generate image and watch the image take shape on the canvas.",
+  openStudio: "Open studio",
+  archive: "Save to your album",
+  organize: "Organize by character and keep a local copy",
+  archiveHint: "Save the finished image to your album, organize it by character or export a local copy.",
+  works: "My works",
+} satisfies Readonly<Record<UserGuideMessageKey, string>>

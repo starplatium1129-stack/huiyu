@@ -1,61 +1,56 @@
 <template>
-  <section class="chatgpt-settings" aria-label="ChatGPT 订阅额度设置">
+  <section class="chatgpt-settings" :aria-label="chatRoomPlanText('settings')">
     <div class="chatgpt-head">
       <div class="chatgpt-title">
-        <strong>ChatGPT 订阅额度</strong>
+        <strong>{{ chatRoomPlanText('title') }}</strong>
       </div>
-      <span class="chatgpt-storage-note" role="note" aria-label="令牌加密保存在本机，不写入浏览器存储">
-        <ArchiveIcon name="lock" aria-hidden="true" />本机加密
-      </span>
+      <span class="chatgpt-storage-note" role="note" :aria-label="chatRoomPlanText('storageHelp')">
+        <ArchiveIcon name="lock" aria-hidden="true" />{{ chatRoomPlanText('encrypted') }}</span>
     </div>
 
     <div v-if="auth.authPending.value" class="chatgpt-pending">
-      <p role="status">请在系统浏览器完成 ChatGPT 登录和授权。</p>
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || auth.acting.value" @click="auth.cancelAuth()">取消登录</button>
+      <p role="status">{{ chatRoomPlanText('signInHint') }}</p>
+      <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || auth.acting.value" @click="auth.cancelAuth()">{{ chatRoomPlanText('cancelSignIn') }}</button>
     </div>
 
     <div v-else-if="auth.signedIn.value && !auth.planEnabled.value" class="chatgpt-callout" data-state="warning">
-      <p><strong>已登录账号，但未开启 ChatGPT 订阅额度权限</strong></p>
+      <p><strong>{{ chatRoomPlanText('noConsent') }}</strong></p>
       <div class="chatgpt-actions">
-        <button class="btn btn-primary btn-sm" type="button" data-oai-siwc-button :disabled="locked" @click="auth.requestPlanConsent()">
-          开启 ChatGPT 订阅额度
-        </button>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="emit('switch-api')">改用 API 服务</button>
+        <button class="btn btn-primary btn-sm" type="button" data-oai-siwc-button :disabled="locked" @click="auth.requestPlanConsent()">{{ chatRoomPlanText('enable') }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="emit('switch-api')">{{ chatRoomPlanText('switchApi') }}</button>
       </div>
     </div>
 
     <template v-else-if="auth.signedIn.value && auth.planEnabled.value">
       <div class="chatgpt-plan-bar">
         <div class="chatgpt-plan-meta">
-          <span class="chatgpt-plan-badge">使用 ChatGPT 订阅额度</span>
+          <span class="chatgpt-plan-badge">{{ chatRoomPlanText('using') }}</span>
           <span v-if="auth.activeAccount.value" class="chatgpt-account-name">{{ auth.activeAccount.value.label }}</span>
         </div>
-        <a v-if="!auth.usagePaused.value" class="chatgpt-usage-link" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer" aria-label="前往 ChatGPT 用量设置管理额度，在新窗口打开">
-          管理用量
-        </a>
+        <a v-if="!auth.usagePaused.value" class="chatgpt-usage-link" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer" :aria-label="chatRoomPlanText('usageNewWindow')">{{ chatRoomPlanText('manage') }}</a>
       </div>
       <div v-if="auth.usagePaused.value" class="chatgpt-callout" data-state="warning">
-        <p>ChatGPT 订阅额度已达上限，发送已暂停。</p>
+        <p>{{ chatRoomPlanText('paused') }}</p>
         <div class="chatgpt-actions">
-          <a class="btn btn-primary btn-sm" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer">管理用量</a>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="auth.resumeUsage()">恢复发送</button>
+          <a class="btn btn-primary btn-sm" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer">{{ chatRoomPlanText('manage') }}</a>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="auth.resumeUsage()">{{ chatRoomPlanText('resume') }}</button>
         </div>
       </div>
 
       <div class="chatgpt-model-row">
         <div class="chatgpt-field">
-          <span>聊天模型</span>
+          <span>{{ chatRoomPlanText('model') }}</span>
           <ChatModelPicker
             :model-value="auth.selectedModel.value"
             :options="modelOptions"
-            label="选择 ChatGPT 模型"
-            :placeholder="auth.loadingModels.value ? '正在获取可用模型…' : '搜索或选择模型'"
+            :label="chatRoomPlanText('selectModel')"
+            :placeholder="auth.loadingModels.value ? chatRoomPlanText('fetchingModels') : chatRoomPlanText('searchModel')"
             :disabled="locked || auth.loadingModels.value || !modelOptions.length"
             @update:model-value="auth.selectModel(String($event))"
           />
         </div>
         <button class="btn btn-ghost chatgpt-refresh-btn" type="button" :disabled="locked || auth.loadingModels.value" @click="auth.refreshModels(true)">
-          <ArchiveIcon name="refresh" />{{ auth.loadingModels.value ? '获取中…' : '刷新模型' }}
+          <ArchiveIcon name="refresh" />{{ auth.loadingModels.value ? chatRoomPlanText('fetching') : chatRoomPlanText('refresh') }}
         </button>
       </div>
     </template>
@@ -71,22 +66,22 @@
       >
         <span lang="en">Continue with ChatGPT</span>
       </button>
-      <p v-if="auth.activeAccount.value" class="chatgpt-signin-hint">继续使用 {{ auth.activeAccount.value.label }}</p>
-      <p v-else class="chatgpt-signin-hint">需支持额度共享的 ChatGPT 计划</p>
+      <p v-if="auth.activeAccount.value" class="chatgpt-signin-hint">{{ chatRoomPlanText('continueAs', { label: auth.activeAccount.value.label }) }}</p>
+      <p v-else class="chatgpt-signin-hint">{{ chatRoomPlanText('planRequired') }}</p>
     </div>
 
     <p class="chatgpt-feedback" :class="{ 'sr-only': !feedback }" :data-state="auth.errorText.value ? 'error' : 'info'" role="status">{{ feedback }}</p>
-    <button v-if="auth.canRetryRegistration.value" class="btn btn-ghost btn-sm chatgpt-retry" type="button" data-oai-siwc-button :disabled="locked" @click="auth.retryRegistration()">重试本次注册</button>
+    <button v-if="auth.canRetryRegistration.value" class="btn btn-ghost btn-sm chatgpt-retry" type="button" data-oai-siwc-button :disabled="locked" @click="auth.retryRegistration()">{{ chatRoomPlanText('retry') }}</button>
 
     <details v-if="accounts.length" class="chatgpt-accounts">
-      <StudioDisclosureSummary>账号管理（{{ accounts.length }}）</StudioDisclosureSummary>
+      <StudioDisclosureSummary>{{ chatRoomPlanText('accounts', { length: accounts.length }) }}</StudioDisclosureSummary>
       <div class="chatgpt-accounts-body" data-disclosure-content>
         <ul class="chatgpt-account-list">
           <li v-for="account in accounts" :key="account.clientId" class="chatgpt-account-item" :data-active="account.active || undefined">
             <div class="chatgpt-account-info">
               <strong>{{ account.label }}</strong>
               <small>
-                {{ account.active ? '当前使用 · ' : '' }}{{ account.planEnabled ? '订阅额度已授权' : account.hasSession ? '未开启额度权限' : '已退出登录' }}
+                {{ account.active ? chatRoomPlanText('current') : '' }}{{ account.planEnabled ? chatRoomPlanText('authorized') : account.hasSession ? chatRoomPlanText('notAuthorized') : chatRoomPlanText('signedOut') }}
               </small>
             </div>
             <div class="chatgpt-account-actions">
@@ -96,7 +91,7 @@
                 type="button"
                 :disabled="locked"
                 @click="auth.selectAccount(account.clientId)"
-              >切换</button>
+              >{{ chatRoomPlanText('switchAccount') }}</button>
               <button
                 v-if="!account.hasSession"
                 class="btn btn-ghost btn-sm"
@@ -105,7 +100,7 @@
                 :data-oai-siwc-button-client="account.clientId"
                 :disabled="locked"
                 @click="auth.reauthorizeAccount(account.clientId)"
-              >继续登录</button>
+              >{{ chatRoomPlanText('continueSignIn') }}</button>
               <button
                 v-else
                 class="btn btn-ghost btn-sm"
@@ -114,38 +109,33 @@
                 :data-oai-siwc-button-client="account.clientId"
                 :disabled="locked"
                 @click="auth.requestPlanConsent(account.clientId)"
-              >{{ account.planEnabled ? '重新授权' : '开启额度' }}</button>
+              >{{ account.planEnabled ? chatRoomPlanText('reauthorize') : chatRoomPlanText('enableUsage') }}</button>
               <button
                 v-if="account.hasSession"
                 class="btn btn-quiet btn-sm"
                 type="button"
                 :disabled="locked"
                 @click="auth.signOut(account.clientId)"
-              >退出</button>
+              >{{ chatRoomPlanText('signOut') }}</button>
               <button
                 class="btn btn-quiet btn-sm"
                 type="button"
-                :aria-label="`移除账号 ${account.label}`"
+                :aria-label="chatRoomPlanText('removeAccount', { label: account.label })"
                 :disabled="locked"
                 @click="auth.removeAccount(account.clientId)"
-              >移除</button>
+              >{{ chatRoomPlanText('remove') }}</button>
             </div>
           </li>
         </ul>
         <div class="chatgpt-account-footer">
           <button class="btn btn-ghost btn-sm" type="button" data-oai-siwc-button :disabled="locked" @click="auth.startSignIn()">
-            <ArchiveIcon name="plus" />添加其他 ChatGPT 账号
-          </button>
-          <a class="chatgpt-usage-link" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer" aria-label="在 ChatGPT 设置中管理应用限额，在新窗口打开">
-            ChatGPT 用量与限额设置
-          </a>
+            <ArchiveIcon name="plus" />{{ chatRoomPlanText('add') }}</button>
+          <a class="chatgpt-usage-link" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer" :aria-label="chatRoomPlanText('appLimits')">{{ chatRoomPlanText('usageSettings') }}</a>
         </div>
       </div>
     </details>
 
-    <p class="chatgpt-policy-note">
-      额度与 ChatGPT 网页端等应用共享，且受 OpenAI 使用条款与内容策略约束；仅限本机自用，不会共享给远程访客。
-    </p>
+    <p class="chatgpt-policy-note">{{ chatRoomPlanText('policy') }}</p>
 
     <Teleport to="body">
       <dialog
@@ -157,11 +147,11 @@
         @click="onWelcomeBackdrop"
       >
         <div class="chatgpt-welcome-card">
-          <h3 :id="welcomeTitleId">正在使用你的 ChatGPT 订阅额度</h3>
-          <p>绘遇中符合条件的对话请求将使用你现有的 ChatGPT 订阅计划额度，不会产生额外 API Key 费用。你可以随时在 ChatGPT 设置中查看或调整本应用的用量限额。</p>
+          <h3 :id="welcomeTitleId">{{ chatRoomPlanText('activeNotice') }}</h3>
+          <p>{{ chatRoomPlanText('usageHelp') }}</p>
           <form method="dialog" class="chatgpt-welcome-actions" @submit.prevent="closeWelcome">
-            <a class="btn btn-ghost btn-sm" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer">管理用量</a>
-            <button class="btn btn-primary" type="submit" value="confirm" autofocus>知道了</button>
+            <a class="btn btn-ghost btn-sm" :href="CHATGPT_USAGE_SETTINGS_URL" target="_blank" rel="noopener noreferrer">{{ chatRoomPlanText('manage') }}</a>
+            <button class="btn btn-primary" type="submit" value="confirm" autofocus>{{ chatRoomPlanText('dismiss') }}</button>
           </form>
         </div>
       </dialog>
@@ -170,6 +160,8 @@
 </template>
 
 <script setup lang="ts">
+import { chatRoomPlanText } from '@/i18n/chatRoomPlan'
+
 import { computed, nextTick, onMounted, ref, useId, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ChatModelPicker from '@/components/ChatModelPicker.vue'

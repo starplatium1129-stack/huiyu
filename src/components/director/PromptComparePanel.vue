@@ -1,20 +1,20 @@
 <template>
   <div class="pb-compare-overlay" @click.self="$emit('close')">
-    <div ref="dialog" class="pb-compare" role="dialog" aria-modal="true" aria-label="画面对比">
+    <div ref="dialog" class="pb-compare" role="dialog" aria-modal="true" :aria-label="panelText('title')">
       <header class="pb-compare-head">
         <div class="pb-compare-heading">
-          <h3>画面对比</h3>
+          <h3>{{ panelText('title') }}</h3>
           <span v-if="diffSummary" class="pb-compare-summary">{{ diffSummary }}</span>
         </div>
         <div class="pb-compare-toolbar">
-          <div class="pb-compare-modes" role="group" aria-label="对比视图模式">
+          <div class="pb-compare-modes" role="group" :aria-label="panelText('viewMode')">
             <button
               class="pb-compare-mode-btn"
               type="button"
               :aria-pressed="viewMode === 'side'"
               @click="viewMode = 'side'"
             >
-              并排对比
+              {{ panelText('sideBySide') }}
             </button>
             <button
               class="pb-compare-mode-btn"
@@ -22,18 +22,18 @@
               :aria-pressed="viewMode === 'slider'"
               @click="viewMode = 'slider'"
             >
-              滑动对比
+              {{ panelText('slider') }}
             </button>
           </div>
           <button
             ref="closeButton"
             class="btn btn-ghost btn-sm btn-compare-close"
             type="button"
-            aria-label="关闭画面对比"
+            :aria-label="panelText('close')"
             @click="$emit('close')"
           >
             <ArchiveIcon name="close" />
-            <span>关闭</span>
+            <span>{{ panelText('closeAction') }}</span>
           </button>
         </div>
       </header>
@@ -43,7 +43,7 @@
         v-if="viewMode === 'side'"
         class="pb-compare-grid"
         role="region"
-        aria-label="并排对比画面与操作"
+        :aria-label="panelText('sideActions')"
         tabindex="0"
       >
         <PromptCompareCard v-for="item in entries" :key="item.side" :item="item" :actions="actions" @measured="onImageLoad" />
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingComparisonText as panelText } from '@/i18n/drawingComparison'
 import { computed, reactive, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useFocusTrap } from '@/composables/useFocusTrap'
@@ -114,8 +115,8 @@ const sliderRatioStyle = computed(() => {
 const diffs = computed(() => compareDifferences(props.previous, props.current))
 const diffSummary = computed(() => compareSummary(diffs.value, props.current.size))
 const entries = computed<CompareEntry[]>(() => [
-  { side: 'previous', label: '上一张', snap: props.previous, preview: previousPreview, facts: compareFacts(props.previous, diffs.value) },
-  { side: 'current', label: '当前', snap: props.current, preview: currentPreview, facts: compareFacts(props.current, diffs.value) },
+  { side: 'previous', label: panelText('previous'), snap: props.previous, preview: previousPreview, facts: compareFacts(props.previous, diffs.value) },
+  { side: 'current', label: panelText('current'), snap: props.current, preview: currentPreview, facts: compareFacts(props.current, diffs.value) },
 ])
 const actions = usePromptCompareActions(
   side => Boolean(props.saving?.[side]),

@@ -1,3 +1,4 @@
+import { catalogWorkflowText } from '@/i18n/catalogWorkflow'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import { catalogApi, isCatalogRecord, type CatalogChange, type CatalogKind, type CatalogPage, type CatalogReceipt, type CatalogRecord, type CatalogSummary, type CatalogSnapshot } from '@/api/catalogApi'
@@ -53,7 +54,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     async function readPage(page: number) {
       const result = await catalogApi.query({ kind: 'character', page, pageSize }, controller.signal)
       controller.signal.throwIfAborted()
-      if ((result.characterVersion ?? result.version) !== version) throw new Error('角色目录已更新')
+      if ((result.characterVersion ?? result.version) !== version) throw new Error(catalogWorkflowText('directoryChanged'))
       return result
     }
     try {
@@ -61,7 +62,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
       const remaining = await Promise.all(Array.from({ length: Math.ceil(first.total / pageSize) - 1 }, (_, i) => readPage(i + 2)))
       if (controller.signal.aborted) return
       const names = Object.fromEntries([first, ...remaining].flatMap(result => result.items).map(item => [item.id, item.title]))
-      if (Object.keys(names).length !== first.total) throw new Error('角色目录读取不完整')
+      if (Object.keys(names).length !== first.total) throw new Error(catalogWorkflowText('directoryPartial'))
       characterNames.value = names
       namesVersion = version
     } catch {
@@ -81,8 +82,8 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     const record = selected.value
     if (!record || !needsBatchReview(pending.value.find(change => key(change.kind, change.id) === key(record.kind, record.id)))) return ''
     return dirtyEditor.value
-      ? '这项还有局部修改或归档待保存，当前编辑已保留。请先备份草稿或撤回这项暂存，核对后继续编辑。'
-      : '这项还有局部修改或归档待保存，请先保存或撤回这项，再打开编辑。'
+      ? catalogWorkflowText('editRetained')
+      : catalogWorkflowText('stagedConflict')
   })
   let disposed = false, requestedPage = 1, bulkReadSeq = 0
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -120,23 +121,23 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
   function discardAdvanced(owner: number) {
     if (disposed || busy.value || owner !== editorSession.value) return
     advanced.value = null; advancedError.value = ''
-    hint.value = '已放弃未应用的完整数据，其他编辑仍保留。'
+    hint.value = catalogWorkflowText('discarded')
   }
   function applyAdvanced(owner = editorSession.value): boolean {
     const record = selected.value
     if (disposed || busy.value || owner !== editorSession.value || !record || editorPendingNotice.value) return false
     if (advanced.value === null) return true
     try {
-      if (!allowsAdvanced(record)) throw new Error('这份系统资料不支持完整数据编辑')
+      if (!allowsAdvanced(record)) throw new Error(catalogWorkflowText('readOnly'))
       const value: unknown = JSON.parse(advanced.value)
-      if (!value || typeof value !== 'object' || (Array.isArray(value) && record.kind !== 'document')) throw new Error('请填写有效的内容数据')
+      if (!value || typeof value !== 'object' || (Array.isArray(value) && record.kind !== 'document')) throw new Error(catalogWorkflowText('invalidData'))
       record.data = value as Record<string, unknown> | unknown[]
       advanced.value = null; advancedError.value = ''
-      hint.value = '完整数据已应用，可继续编辑或暂存修改。'
+      hint.value = catalogWorkflowText('applied')
       return true
     } catch (e) {
       advancedError.value = (e as Error).message
-      hint.value = '完整数据尚未应用，原文已保留。请修正格式或放弃这部分修改后再暂存。'
+      hint.value = catalogWorkflowText('invalidBuffer')
       void focusInvalidField('advanced')
       return false
     }
@@ -184,7 +185,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     finally { if (seq === listSeq) loading.value = false }
   }
   async function canSwitch() {
-    return !dirtyEditor.value || await confirmAction({ title: '放下这次修改？', message: '当前内容还没有暂存，离开后这些修改会丢失。', confirmLabel: '放弃修改', danger: true })
+    return !dirtyEditor.value || await confirmAction({ title: catalogWorkflowText('leaveEdit'), message: catalogWorkflowText('leaveEditHint'), confirmLabel: catalogWorkflowText('discard'), danger: true })
   }
   async function changeKind(value: CatalogKind) {
     if (busy.value || disposed) return false
@@ -209,7 +210,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
       // Pending may have been replaced or withdrawn while the detail request was running.
       const draft = pending.value.find(c => key(c.kind, c.id) === key(item.kind, item.id))
       if (needsBatchReview(draft)) {
-        hint.value = '这项还有局部修改或归档待保存，请先保存或撤回这项，再打开编辑。'
+        hint.value = catalogWorkflowText('stagedConflict')
         return false
       }
       renewEditorSession()
@@ -243,42 +244,42 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     if (editorPendingNotice.value) { hint.value = editorPendingNotice.value; return false }
     if (!applyAdvanced()) return false
     fieldError.value = null
-    if (!record.id.trim() || record.id.trim() !== record.id) return rejectField('id', '请在管理信息中填写编号，首尾不要留空白')
-    if (!Number.isSafeInteger(record.sortOrder)) return rejectField('sortOrder', '展示顺序需要一个整数')
+    if (!record.id.trim() || record.id.trim() !== record.id) return rejectField('id', catalogWorkflowText('id'))
+    if (!Number.isSafeInteger(record.sortOrder)) return rejectField('sortOrder', catalogWorkflowText('order'))
     const newPopular = record.kind === 'character' && !record.revision && !!fieldValue(record.data, 'popular')
     const onboarding = newPopular && !!fieldValue(record.data, 'draftDefaultOutfit')
     if (newPopular && !onboarding && !pending.value.some(item => item.kind === 'outfit' && item.expectedRevision === 0
       && item.id === `${record.id}/${fieldValue(record.data, 'popular.defaultOutfitId')}` && fieldValue(item.data ?? {}, 'outfit.default') === true))
-      return rejectField('advanced', '新绘图角色需要同时创建首套服装，请从“接入绘图角色”开始')
+      return rejectField('advanced', catalogWorkflowText('needOutfit'))
     if (newPopular) {
-      if (!/^[a-z][a-z0-9_]*$/.test(record.id)) return rejectField('id', '绘图角色编号请使用小写英文字母、数字和下划线，并以字母开头')
+      if (!/^[a-z][a-z0-9_]*$/.test(record.id)) return rejectField('id', catalogWorkflowText('idFormat'))
       for (const [path, label] of [
-        ['profile.name', '角色名称'], ['profile.source', '资料来源'], ['profile.speech', '开场台词'],
-        ['profile.visual_dna.signature', '识别特征'], ['popular.displayName', '绘图显示名称'], ['popular.originalName', '原名'],
-        ['popular.franchise', '作品系列'], ['popular.identityProse', '人物描述'],
-        ...(onboarding ? [['draftDefaultOutfit.id', '首套服装代号'], ['draftDefaultOutfit.name', '首套服装名称'], ['draftDefaultOutfit.prose', '首套服装描述']] : []),
-      ]) if (!String(fieldValue(record.data, path) ?? '').trim()) return rejectField(path, `请填写${label}`)
+        ['profile.name', catalogWorkflowText('characterName')], ['profile.source', catalogWorkflowText('source')], ['profile.speech', catalogWorkflowText('opening')],
+        ['profile.visual_dna.signature', catalogWorkflowText('signature')], ['popular.displayName', catalogWorkflowText('displayName')], ['popular.originalName', catalogWorkflowText('originalName')],
+        ['popular.franchise', catalogWorkflowText('series')], ['popular.identityProse', catalogWorkflowText('description')],
+        ...(onboarding ? [['draftDefaultOutfit.id', catalogWorkflowText('outfitId')], ['draftDefaultOutfit.name', catalogWorkflowText('outfitName')], ['draftDefaultOutfit.prose', catalogWorkflowText('outfitDescription')]] : []),
+      ]) if (!String(fieldValue(record.data, path) ?? '').trim()) return rejectField(path, catalogWorkflowText('required', { label }))
       if (onboarding && !/^[a-z][a-z0-9_-]*$/.test(String(fieldValue(record.data, 'draftDefaultOutfit.id'))))
-        return rejectField('draftDefaultOutfit.id', '服装代号请使用小写英文字母、数字、下划线或短横线，并以字母开头')
+        return rejectField('draftDefaultOutfit.id', catalogWorkflowText('outfitFormat'))
       if (!Array.isArray(fieldValue(record.data, 'profile.traits')) || (fieldValue(record.data, 'profile.traits') as unknown[]).length < 3)
-        return rejectField('profile.traits', '请填写至少三项人物识别词条')
-      for (const [path, label] of [['popular.identityTokens', '人物特征关键词'], ...(onboarding ? [['draftDefaultOutfit.tokens', '首套服装词条']] : [])])
+        return rejectField('profile.traits', catalogWorkflowText('needTraits'))
+      for (const [path, label] of [['popular.identityTokens', catalogWorkflowText('tokens')], ...(onboarding ? [['draftDefaultOutfit.tokens', catalogWorkflowText('outfitTokens')]] : [])])
         if (!Array.isArray(fieldValue(record.data, path)) || !(fieldValue(record.data, path) as unknown[]).length)
-          return rejectField(path, `请填写至少一项${label}`)
+          return rejectField(path, catalogWorkflowText('oneRequired', { label }))
     }
     if (record.kind === 'scene' && !fieldValue(record.data, 'generatedRecipe')) {
-      for (const [path, label] of [['title', '标题'], ['story', '故事'], ['prompt', '画面关键词']])
-        if (!String(fieldValue(record.data, path) ?? '').trim()) return rejectField(path, `请填写${label}`)
+      for (const [path, label] of [['title', catalogWorkflowText('title')], ['story', catalogWorkflowText('story')], ['prompt', catalogWorkflowText('imageTerms')]])
+        if (!String(fieldValue(record.data, path) ?? '').trim()) return rejectField(path, catalogWorkflowText('required', { label }))
     }
     if (record.kind === 'blueprint' && !fieldValue(record.data, 'generatedRecipe')) {
       for (const [path, label] of [
-        ['title', '标题'], ['characterId', '所属角色'], ['outfitId', '服装'], ['category', '分类'],
-        ['description', '说明'], ['location', '地点'], ['action', '动作'], ['timeOfDay', '时段'],
-        ['lighting', '光照'], ['camera', '镜头'], ['mood', '情绪'], ['recommendedSize', '尺寸'],
-        ['promptProse', 'Krea 画面描述'],
-      ]) if (!String(fieldValue(record.data, path) ?? '').trim()) return rejectField(path, `请填写${label}`)
+        ['title', catalogWorkflowText('title')], ['characterId', catalogWorkflowText('character')], ['outfitId', catalogWorkflowText('outfit')], ['category', catalogWorkflowText('category')],
+        ['description', catalogWorkflowText('notes')], ['location', catalogWorkflowText('location')], ['action', catalogWorkflowText('action')], ['timeOfDay', catalogWorkflowText('time')],
+        ['lighting', catalogWorkflowText('lighting')], ['camera', catalogWorkflowText('camera')], ['mood', catalogWorkflowText('mood')], ['recommendedSize', catalogWorkflowText('size')],
+        ['promptProse', catalogWorkflowText('krea')],
+      ]) if (!String(fieldValue(record.data, path) ?? '').trim()) return rejectField(path, catalogWorkflowText('required', { label }))
       if (!Array.isArray(fieldValue(record.data, 'promptTokens')) || !(fieldValue(record.data, 'promptTokens') as unknown[]).length)
-        return rejectField('promptTokens', '请填写至少一项画面关键词')
+        return rejectField('promptTokens', catalogWorkflowText('needKeyword'))
     }
     const data = clone(record.data) as Record<string, unknown>
     if (record.kind === 'character') {
@@ -286,7 +287,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
       for (const field of ['profile', 'popular']) if (data[field] && typeof data[field] === 'object') (data[field] as Record<string, unknown>).id = record.id
     } else if (record.kind === 'outfit') {
       const outfit = data.outfit as Record<string, unknown>
-      if (!outfit || typeof outfit !== 'object' || Array.isArray(outfit) || record.id !== `${data.characterId}/${outfit.id}`) return rejectField('advanced', '服装记录 ID 必须为「角色ID/服装ID」')
+      if (!outfit || typeof outfit !== 'object' || Array.isArray(outfit) || record.id !== `${data.characterId}/${outfit.id}`) return rejectField('advanced', catalogWorkflowText('pathFormat'))
     } else if (record.kind !== 'document') data.id = record.id
     const defaultOutfit = onboarding ? data.draftDefaultOutfit as { id: string; name: string; prose: string; tokens: string[] } : null
     if (defaultOutfit) {
@@ -305,16 +306,16 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     pending.value = [...pending.value.filter(c => key(c.kind, c.id) !== key(change.kind, change.id)
       && !(outfitChange && c.kind === 'outfit' && c.expectedRevision === 0 && c.id.startsWith(record.id + '/') && fieldValue(c.data ?? {}, 'outfit.default') === true)), change, ...(outfitChange ? [outfitChange] : [])]
     selected.value = { ...record, data: clone(data) }; baseline.value = JSON.stringify(selected.value); preview.value = null
-    hint.value = outfitChange ? '角色和首套服装已一起暂存，请查看修改后保存' : '这项修改已暂存，可以继续整理其他内容'
+    hint.value = outfitChange ? catalogWorkflowText('stagedPair') : catalogWorkflowText('staged')
     return true
   }
   async function remove() {
     const record = selected.value
     if (!record || busy.value || !record.revision || record.kind === 'document' || editorPendingNotice.value) return
-    if (advanced.value !== null) { hint.value = '请先应用或放弃完整数据修改，再归档这项内容'; return }
+    if (advanced.value !== null) { hint.value = catalogWorkflowText('beforeArchive'); return }
     const recordKey = key(record.kind, record.id)
     const staged = pending.value.find(change => key(change.kind, change.id) === recordKey)
-    if (!await confirmAction({ title: '归档「' + recordTitle(record) + '」？', message: '保存后会从内容列表移出，历史仍会保留。正在被使用的内容不能直接归档。', confirmLabel: '归档', danger: true })) return
+    if (!await confirmAction({ title: catalogWorkflowText('archiveTitle', { value: recordTitle(record) }), message: catalogWorkflowText('archiveHint'), confirmLabel: catalogWorkflowText('archive'), danger: true })) return
     if (busy.value || disposed) return
     if (advanced.value !== null || selected.value !== record || key(record.kind, record.id) !== recordKey
       || pending.value.find(change => key(change.kind, change.id) === recordKey) !== staged) return
@@ -346,14 +347,14 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     }
     pending.value = pending.value.filter(item => item !== change && item !== characterChange && item !== outfitChange)
     preview.value = null
-    hint.value = outfitChange ? '角色与首套服装已一起撤回，当前输入仍保留' : current ? '已撤回这项暂存，当前输入仍保留；再次暂存会把上方内容重新加入待保存修改。' : '已撤回这项暂存'
+    hint.value = outfitChange ? catalogWorkflowText('unstagedPair') : current ? catalogWorkflowText('unstagedCurrent') : catalogWorkflowText('unstaged')
     return true
   }
   async function submit(previewOnly = false) {
     if (busy.value || !pending.value.length || dirtyEditor.value) return
     const missingOutfit = pending.value.find(change => change.kind === 'character' && change.expectedRevision === 0 && fieldValue(change.data ?? {}, 'popular')
       && !pending.value.some(item => item.kind === 'outfit' && item.expectedRevision === 0 && item.id.startsWith(change.id + '/') && fieldValue(item.data ?? {}, 'outfit.default') === true))
-    if (missingOutfit) { hint.value = `新角色 ${missingOutfit.id} 缺少首套默认服装，请撤回后从“接入绘图角色”重新整理`; return }
+    if (missingOutfit) { hint.value = catalogWorkflowText('missingFirst', { id: missingOutfit.id }); return }
     const submission = clone(pending.value)
     const record = selected.value
     const editor = record ? { record, kind: record.kind, id: record.id, seq: detailSeq } : null
@@ -376,7 +377,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
         useSceneStore().invalidateCatalog(receipt)
         const warnings = receipt.promptReview?.issues.length ?? 0
         if (warnings) preview.value = receipt
-        hint.value = '已保存 ' + receipt.items.length + ' 项修改' + (warnings ? `；有 ${warnings} 项提示词建议，请查看下方需复核内容` : ''); await load()
+        hint.value = catalogWorkflowText('saved', { length: receipt.items.length, value: (warnings ? catalogWorkflowText('warnings', { warnings }) : '') }); await load()
       }
     } catch (e) {
       hint.value = (e as Error).message
@@ -406,7 +407,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     if (!selected.value || !currentServer.value || editorPendingNotice.value) return
     if (selected.value.kind !== currentServer.value.kind || selected.value.id !== currentServer.value.id) return
     selected.value.revision = currentServer.value.revision; currentServer.value = null; preview.value = null
-    hint.value = '已对齐最新版本，请确认合并后的内容再保存'
+    hint.value = catalogWorkflowText('merged')
   }
   async function restore(revision: number) {
     const target = selected.value
@@ -418,7 +419,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
       if (disposed || seq !== detailSeq || !selected.value || selected.value.kind !== targetKind || selected.value.id !== targetId) return
       renewEditorSession()
       selected.value.data = clone(old.data); selected.value.sortOrder = old.sortOrder
-      hint.value = '已找回这版内容，确认后保存即可'
+      hint.value = catalogWorkflowText('restored')
     } catch (e) { if (!disposed && seq === detailSeq) hint.value = (e as Error).message }
     finally { busy.value = false }
   }
@@ -427,37 +428,37 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     try {
       const value: unknown = JSON.parse(raw)
       if (value && typeof value === 'object' && Array.isArray((value as CatalogSnapshot).records)) {
-        if ('editor' in value || 'advanced' in value || 'format' in value && value.format === 'huiyu-content-draft') throw new Error('草稿与完整快照不能混用，完整数据原文未导入')
+        if ('editor' in value || 'advanced' in value || 'format' in value && value.format === 'huiyu-content-draft') throw new Error(catalogWorkflowText('mixed'))
         const snapshot = value as CatalogSnapshot
-        if (snapshot.version !== 1 || !everyNonEmpty(snapshot.records, isCatalogRecord) || !Array.isArray(snapshot.retired)) throw new Error('快照格式无效')
+        if (snapshot.version !== 1 || !everyNonEmpty(snapshot.records, isCatalogRecord) || !Array.isArray(snapshot.retired)) throw new Error(catalogWorkflowText('invalidSnapshot'))
         importSnapshot.value = clone(snapshot); importPreview.value = false; return true
       }
-      if (!value || typeof value !== 'object' || !Array.isArray((value as { changes?: unknown }).changes)) throw new Error('需要包含 changes 数组的变更文件')
+      if (!value || typeof value !== 'object' || !Array.isArray((value as { changes?: unknown }).changes)) throw new Error(catalogWorkflowText('missingChanges'))
       const file = value as { changes: CatalogChange[]; format?: unknown; version?: unknown; editor?: unknown; baseline?: unknown; advanced?: unknown }
       const draft = 'editor' in file || 'advanced' in file || file.format === 'huiyu-content-draft'
       // Legacy exports had no format/version; v2 preserves even invalid JSON text.
       if (draft && (file.format !== undefined || file.version !== undefined)
-        && (file.format !== 'huiyu-content-draft' || (file.version !== 1 && file.version !== 2))) throw new Error('不支持这份草稿的格式或版本')
-      if (draft && file.version === 2 && file.advanced !== null && typeof file.advanced !== 'string') throw new Error('草稿完整数据缓冲格式无效')
-      if (draft && file.version !== 2 && 'advanced' in file) throw new Error('完整数据缓冲需要第 2 版草稿格式')
+        && (file.format !== 'huiyu-content-draft' || (file.version !== 1 && file.version !== 2))) throw new Error(catalogWorkflowText('draftVersion'))
+      if (draft && file.version === 2 && file.advanced !== null && typeof file.advanced !== 'string') throw new Error(catalogWorkflowText('bufferFormat'))
+      if (draft && file.version !== 2 && 'advanced' in file) throw new Error(catalogWorkflowText('bufferVersion'))
       if (draft && (file.editor !== null && !isDraftRecord(file.editor)
-        || file.baseline != null && !isDraftRecord(file.baseline))) throw new Error('草稿编辑内容格式无效')
-      if (draft && typeof file.advanced === 'string' && (!isDraftRecord(file.editor) || !allowsAdvanced(file.editor))) throw new Error('完整数据原文缺少可编辑的内容记录')
-      if (draft && dirtyEditor.value) throw new Error('请先保存或备份当前编辑，再恢复其他草稿')
+        || file.baseline != null && !isDraftRecord(file.baseline))) throw new Error(catalogWorkflowText('editorFormat'))
+      if (draft && typeof file.advanced === 'string' && (!isDraftRecord(file.editor) || !allowsAdvanced(file.editor))) throw new Error(catalogWorkflowText('missingEditor'))
+      if (draft && dirtyEditor.value) throw new Error(catalogWorkflowText('backupFirst'))
       const changes = file.changes
-      if ((!changes.length && !draft) || changes.some(c => !c || !['character', 'outfit', 'scene', 'blueprint', 'document'].includes(c.kind) || typeof c.id !== 'string' || !Number.isSafeInteger(c.expectedRevision))) throw new Error('每条修改需要 kind、id、expectedRevision')
-      const keys = changes.map(c => key(c.kind, c.id)); if (new Set(keys).size !== keys.length) throw new Error('批量文件包含重复记录')
+      if ((!changes.length && !draft) || changes.some(c => !c || !['character', 'outfit', 'scene', 'blueprint', 'document'].includes(c.kind) || typeof c.id !== 'string' || !Number.isSafeInteger(c.expectedRevision))) throw new Error(catalogWorkflowText('changeFormat'))
+      const keys = changes.map(c => key(c.kind, c.id)); if (new Set(keys).size !== keys.length) throw new Error(catalogWorkflowText('duplicate'))
       const replacesEditor = !!selected.value && keys.includes(key(selected.value.kind, selected.value.id))
-      if (!draft && replacesEditor && dirtyEditor.value) throw new Error('这些修改包含当前正在编辑的内容，请先暂存或备份当前编辑，再读取这份文件')
+      if (!draft && replacesEditor && dirtyEditor.value) throw new Error(catalogWorkflowText('overlap'))
       if (draft) {
         resetEditor(clone(file.editor as CatalogRecord | null))
         baseline.value = file.baseline ? JSON.stringify(file.baseline) : ''
         advanced.value = file.version === 2 ? file.advanced as string | null : null
         if (selected.value) kind.value = selected.value.kind
-        hint.value = '草稿已恢复，尚未写入内容库。请继续编辑并核对版本后保存。'
+        hint.value = catalogWorkflowText('draftRestored')
       } else if (replacesEditor) {
         resetEditor()
-        hint.value = '已读取这些修改，请重新打开对应内容核对；局部修改或归档须先保存或撤回。'
+        hint.value = catalogWorkflowText('loaded')
       }
       pending.value = [...pending.value.filter(c => !keys.includes(key(c.kind, c.id))), ...clone(changes)]; preview.value = null
       if (draft && selected.value && !dirtyEditor.value) {
@@ -492,7 +493,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
     try {
       const receipt = await catalogApi.importSnapshot(clone(importSnapshot.value), previewOnly)
       preview.value = receipt; importPreview.value = previewOnly
-      if (!previewOnly) { resetEditor(); useSceneStore().invalidateCatalog(receipt); hint.value = '快照已导入；本地修改与冲突按记录核对'; await load() }
+      if (!previewOnly) { resetEditor(); useSceneStore().invalidateCatalog(receipt); hint.value = catalogWorkflowText('imported'); await load() }
     } catch (e) { importPreview.value = false; hint.value = (e as Error).message }
     finally { busy.value = false }
   }
@@ -501,7 +502,7 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
   }
   const exportDraft = () => download({ format: 'huiyu-content-draft', version: 2, changes: pending.value,
     editor: selected.value, advanced: advanced.value, baseline: baseline.value ? JSON.parse(baseline.value) : null }, 'content-draft.json')
-  async function exportSnapshot() { try { download(await catalogApi.snapshot(), 'content-snapshot.json'); hint.value = '已下载本机内容库备份。项目快照仍需通过维护命令定向导出；未保存的修改请另行备份。' } catch (e) { hint.value = (e as Error).message } }
+  async function exportSnapshot() { try { download(await catalogApi.snapshot(), 'content-snapshot.json'); hint.value = catalogWorkflowText('downloaded') } catch (e) { hint.value = (e as Error).message } }
   watch(kind, () => {
     invalidateDetail()
     search.value = ''; character.value = ''; category.value = ''; rating.value = ''
@@ -522,6 +523,6 @@ export function useCatalogMaintenance(editorPane: Ref<HTMLElement | null>) {
   const beforeUnload = (event: BeforeUnloadEvent) => { if (dirty.value || busy.value) event.preventDefault() }
   onMounted(() => { window.addEventListener('beforeunload', beforeUnload); void load() })
   onBeforeUnmount(() => { disposed = true; ++bulkReadSeq; ++listSeq; invalidateDetail(); clearHistory(); listController?.abort(); detailController?.abort(); namesController?.abort(); clearTimeout(timer); release(); window.removeEventListener('beforeunload', beforeUnload) })
-  onBeforeRouteLeave(async () => !busy.value && (!dirty.value || await confirmAction({ title: '离开内容维护？', message: '未保存修改将丢失，可先导出草稿。', confirmLabel: '离开', danger: true })))
+  onBeforeRouteLeave(async () => !busy.value && (!dirty.value || await confirmAction({ title: catalogWorkflowText('leave'), message: catalogWorkflowText('unsaved'), confirmLabel: catalogWorkflowText('leaveAction'), danger: true })))
   return { kind, changeKind, search, character, category, rating, sort, page, result, listScope, listMatchesKind, counts, loading, error, hint, selected, currentServer, detailLoading, pending, busy, preview, history, historyLoading, historyError, loadHistory, advanced, advancedError, fieldError, editorSession, updateAdvanced, applyAdvanced, discardAdvanced, dirtyEditor, dirty, editorPendingNotice, totalPages, bulkInput, bulkError, importSnapshot, importPreview, importContent, load, select, add, stage, remove, withdrawPending, submit, compareCurrent, adoptRevision, lastOnboardedCharacter, restore, loadBulk, readBulkFile, exportDraft, exportSnapshot, characterNames, characterNamesUnavailable }
 }

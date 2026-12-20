@@ -1,26 +1,27 @@
 <template>
   <Teleport to="body">
-    <dialog ref="dialog" class="art-viewer" :class="{ 'info-open': infoOpen }" data-image-transition aria-label="批量作品预览"
+    <dialog ref="dialog" class="art-viewer" :class="{ 'info-open': infoOpen }" data-image-transition :aria-label="t('batchPreview')"
       @cancel.prevent="infoOpen ? closeInfo() : close()" @keydown="onKey">
       <ArtworkViewerStage :items="items" :index="index" :active="!closing" :original="original" :src="originalUrl"
         :load-failed="!!imageError" :reload="retryImage"
         :preview-src="surface.previewSrc.value || thumbUrls.get(String(current?.id || '')) || ''" :thumb-urls="neighborThumbs" :title="job => job.sceneTitle" @select="select" @close="close"
         @toggle-original="toggleOriginal" @dismiss-info="closeInfo" @close-button="viewerClose = $event">
-        <template #tools><button ref="infoTrigger" class="viewer-info-toggle" data-fluid-glass="clear" data-liquid-only v-glass-optics type="button" aria-label="作品信息" :aria-controls="infoId" :aria-expanded="infoOpen" @click="openInfo"><ArchiveIcon name="info" /></button></template>
+        <template #tools><button ref="infoTrigger" class="viewer-info-toggle" data-fluid-glass="clear" data-liquid-only v-glass-optics type="button" :aria-label="t('artworkInfo')" :aria-controls="infoId" :aria-expanded="infoOpen" @click="openInfo"><ArchiveIcon name="info" /></button></template>
       </ArtworkViewerStage>
       <aside :id="infoId" ref="infoPanel" class="viewer-info" :inert="infoHidden" :aria-hidden="infoHidden ? true : undefined" :aria-labelledby="`${infoId}-title`">
-        <header class="viewer-info-header"><span class="viewer-kicker">批量作品</span><button ref="infoClose" class="viewer-info-close" type="button" @click="closeInfo"><ArchiveIcon name="close" />关闭信息</button></header>
+        <header class="viewer-info-header"><span class="viewer-kicker">{{ t('batchWorks') }}</span><button ref="infoClose" class="viewer-info-close" type="button" @click="closeInfo"><ArchiveIcon name="close" />{{ t('closeInfo') }}</button></header>
         <div class="viewer-info-body">
         <h2 :id="`${infoId}-title`" class="viewer-title">{{ current?.sceneTitle }}</h2>
         <p class="viewer-meta">{{ current?.subtitle }}</p>
         <p v-if="imageError" class="viewer-meta" role="status">{{ imageError }}</p>
-        <dl v-if="current" class="viewer-record"><div><dt>候选</dt><dd>{{ current.variant + 1 }}</dd></div><div><dt>Seed</dt><dd>{{ current.seed >= 0 ? current.seed : '随机' }}</dd></div></dl>
+        <dl v-if="current" class="viewer-record"><div><dt>{{ t('candidate') }}</dt><dd>{{ current.variant + 1 }}</dd></div><div><dt>Seed</dt><dd>{{ current.seed >= 0 ? current.seed : t('random') }}</dd></div></dl>
         </div>
       </aside>
     </dialog>
   </Teleport>
 </template>
 <script setup lang="ts">
+import { galleryPreviewsText as t } from '@/i18n/galleryPreviews'
 import { computed, nextTick, onMounted, ref, useId, watch } from 'vue'
 import { hasBatchArtwork, useBatchArtworkOriginal, type BatchArtworkJob } from '@/composables/generation/useBatchArtworkMedia'
 import { useFluidDialog } from '@/composables/useFluidDialog'

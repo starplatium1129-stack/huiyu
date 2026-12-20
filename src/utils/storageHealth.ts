@@ -1,3 +1,4 @@
+import { galleryBackupsText as t } from '@/i18n/galleryBackups'
 interface StorageQuota {
   usage: number
   quota: number
@@ -104,13 +105,13 @@ function formatBytes(bytes: unknown): string {
 }
 
 export function summarizeStorageHealth(report: StorageHealthReport): string {
-  const parts = [`${report.historyCount} 条历史`, `${report.imageCount} 张图片`]
-  if (report.quarantineCount) parts.push(`${report.quarantineCount} 条待隔离`)
-  if (report.missingImageIds.length) parts.push(`${report.missingImageIds.length} 条缺图`)
-  if (report.orphanImageIds.length) parts.push(`${report.orphanImageIds.length} 张待核对图片`)
+  const parts = [t('healthRecords', { count: report.historyCount }), t('healthImages', { count: report.imageCount })]
+  if (report.quarantineCount) parts.push(t('healthQuarantine', { count: report.quarantineCount }))
+  if (report.missingImageIds.length) parts.push(t('healthMissing', { count: report.missingImageIds.length }))
+  if (report.orphanImageIds.length) parts.push(t('healthReview', { count: report.orphanImageIds.length }))
   if (report.quota && report.quota.quota > 0) {
     const percent = report.quota.ratio == null ? '?' : Math.round(report.quota.ratio * 100)
-    parts.push(`容量 ${percent}% (${formatBytes(report.quota.usage)}/${formatBytes(report.quota.quota)})`)
+    parts.push(t('healthCapacity', { percent, used: formatBytes(report.quota.usage), quota: formatBytes(report.quota.quota) }))
   }
   return parts.join(' · ')
 }

@@ -4,12 +4,12 @@
       <div>
         <span class="ccm-kicker">CHARACTER CARDS</span>
         <h2 id="chatCardManagerTitle">
-          {{ mode === 'list' ? '角色卡工作台' : editingId ? `编辑角色卡 · ${draft.data.name || '未命名'}` : '新建空白角色卡' }}
+          {{ mode === 'list' ? chatRoomCardsText('title') : editingId ? chatRoomCardsText('editTitle', { value: draft.data.name || chatRoomCardsText('untitled') }) : chatRoomCardsText('newBlank') }}
         </h2>
       </div>
       <div class="ccm-head-actions">
-        <button v-if="mode === 'edit'" type="button" class="btn btn-ghost btn-sm" @click="backToList">返回列表</button>
-        <button type="button" class="btn btn-quiet btn-icon" aria-label="关闭角色卡工作台" @click="emit('close')">
+        <button v-if="mode === 'edit'" type="button" class="btn btn-ghost btn-sm" @click="backToList">{{ chatRoomCardsText('back') }}</button>
+        <button type="button" class="btn btn-quiet btn-icon" :aria-label="chatRoomCardsText('close')" @click="emit('close')">
           <ArchiveIcon name="close" />
         </button>
       </div>
@@ -21,17 +21,17 @@
           v-model="search"
           type="search"
           class="input ccm-search"
-          placeholder="搜索角色卡名称、绑定ID…"
-          aria-label="搜索角色卡"
+          :placeholder="chatRoomCardsText('searchHint')"
+          :aria-label="chatRoomCardsText('search')"
         />
-        <button v-if="canEditCards" type="button" class="btn btn-primary btn-sm" :disabled="Boolean(openingId)" @click="startCreate">新建角色卡</button>
-        <button v-if="canEditCards" type="button" class="btn btn-ghost btn-sm" @click="emit('import-file')">导入 PNG/JSON</button>
+        <button v-if="canEditCards" type="button" class="btn btn-primary btn-sm" :disabled="Boolean(openingId)" @click="startCreate">{{ chatRoomCardsText('newCard') }}</button>
+        <button v-if="canEditCards" type="button" class="btn btn-ghost btn-sm" @click="emit('import-file')">{{ chatRoomCardsText('importFile') }}</button>
       </div>
 
-      <p v-if="loading" class="ccm-status" role="status">正在读取本机角色卡目录…</p>
+      <p v-if="loading" class="ccm-status" role="status">{{ chatRoomCardsText('loadingList') }}</p>
       <p v-else-if="loadError" class="ccm-status is-error" role="alert">{{ loadError }}</p>
       <div v-else-if="!filteredCards.length" class="ccm-empty">
-        {{ search.trim() ? '未找到匹配的角色卡。' : '还没有导入或自建的角色卡，点击右上角「新建角色卡」开始创作。' }}
+        {{ search.trim() ? chatRoomCardsText('noMatches') : chatRoomCardsText('empty') }}
       </div>
 
       <div v-else class="ccm-card-list">
@@ -48,24 +48,24 @@
           <div class="ccm-card-info">
             <div class="ccm-card-title-row">
               <strong>{{ card.name }}</strong>
-              <span v-if="card.id === activeChar" class="ccm-badge is-accent">当前对话</span>
-              <span class="ccm-badge">{{ card.source === 'catalog' ? '目录内置' : '用户卡' }}</span>
-              <span v-if="card.overridden" class="ccm-badge is-accent">已定制</span>
+              <span v-if="card.id === activeChar" class="ccm-badge is-accent">{{ chatRoomCardsText('currentChat') }}</span>
+              <span class="ccm-badge">{{ card.source === 'catalog' ? chatRoomCardsText('builtIn') : chatRoomCardsText('customCard') }}</span>
+              <span v-if="card.overridden" class="ccm-badge is-accent">{{ chatRoomCardsText('customized') }}</span>
             </div>
-            <p class="ccm-card-desc">{{ card.description || '暂无描述' }}</p>
+            <p class="ccm-card-desc">{{ card.description || chatRoomCardsText('noDescription') }}</p>
             <div class="ccm-card-meta">
-              <span v-if="card.catalogId">绘图素材：{{ catalogNameOf(card.catalogId) }}</span>
-              <span v-if="card.voiceId">语音音色：{{ voiceNameOf(card.voiceId) }}</span>
-              <span v-if="card.loreCount">内置世界书：{{ card.loreCount }} 条</span>
+              <span v-if="card.catalogId">{{ chatRoomCardsText('artBinding', { value: catalogNameOf(card.catalogId) }) }}</span>
+              <span v-if="card.voiceId">{{ chatRoomCardsText('voiceBinding', { value: voiceNameOf(card.voiceId) }) }}</span>
+              <span v-if="card.loreCount">{{ chatRoomCardsText('loreCount', { loreCount: card.loreCount }) }}</span>
             </div>
           </div>
           <div class="ccm-card-actions">
-            <button type="button" class="btn btn-primary btn-sm" @click="selectAndClose(card.id)">对话</button>
+            <button type="button" class="btn btn-primary btn-sm" @click="selectAndClose(card.id)">{{ chatRoomCardsText('chat') }}</button>
             <button v-if="canEditCards" type="button" class="btn btn-ghost btn-sm" :disabled="Boolean(openingId)" @click="startEdit(card.id)">
-              {{ openingId === card.id ? '载入中…' : '编辑/绑定' }}
+              {{ openingId === card.id ? chatRoomCardsText('loading') : chatRoomCardsText('editLink') }}
             </button>
-            <button type="button" class="btn btn-quiet btn-sm" :disabled="Boolean(exporting)" @click="exportCard(card, 'json')">导出 JSON</button>
-            <button type="button" class="btn btn-quiet btn-sm" :disabled="Boolean(exporting)" @click="exportCard(card, 'png')">导出 PNG</button>
+            <button type="button" class="btn btn-quiet btn-sm" :disabled="Boolean(exporting)" @click="exportCard(card, 'json')">{{ chatRoomCardsText('exportJson') }}</button>
+            <button type="button" class="btn btn-quiet btn-sm" :disabled="Boolean(exporting)" @click="exportCard(card, 'png')">{{ chatRoomCardsText('exportPng') }}</button>
             <button
               v-if="canEditCards && (card.source !== 'catalog' || card.overridden)"
               type="button"
@@ -73,7 +73,7 @@
               :disabled="deletingId === card.id"
               @click="requestDelete(card)"
             >
-              {{ card.source === 'catalog' ? '恢复默认' : '删除' }}
+              {{ card.source === 'catalog' ? chatRoomCardsText('reset') : chatRoomCardsText('deleteAction') }}
             </button>
           </div>
         </article>
@@ -83,55 +83,55 @@
     <form v-else class="room-tool-body ccm-body" @submit.prevent="saveCard">
       <div class="ccm-editor-top">
         <div class="ccm-avatar-preview">
-          <img v-if="avatarPreviewUrl.startsWith('blob:')" :src="avatarPreviewUrl" alt="角色卡头像预览" />
-          <RuntimeImage v-else-if="avatarPreviewUrl" :src="avatarPreviewUrl" alt="角色卡头像预览">
+          <img v-if="avatarPreviewUrl.startsWith('blob:')" :src="avatarPreviewUrl" :alt="chatRoomCardsText('avatarPreview')" />
+          <RuntimeImage v-else-if="avatarPreviewUrl" :src="avatarPreviewUrl" :alt="chatRoomCardsText('avatarPreview')">
             <template #fallback><ArchiveIcon name="character" /></template>
           </RuntimeImage>
           <ArchiveIcon v-else name="character" />
         </div>
         <div class="ccm-avatar-controls">
           <input ref="avatarInputRef" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden @change="onPickAvatar" />
-          <button type="button" class="btn btn-ghost btn-sm" @click="avatarInputRef?.click()">上传头像 / 封面</button>
-          <button v-if="avatarPreviewUrl" type="button" class="btn btn-quiet btn-sm" @click="clearAvatar">清除头像</button>
-          <small>支持 PNG / JPEG / WebP；导出 PNG 时将把酒馆 V2 数据写入该图片</small>
+          <button type="button" class="btn btn-ghost btn-sm" @click="avatarInputRef?.click()">{{ chatRoomCardsText('uploadAvatar') }}</button>
+          <button v-if="avatarPreviewUrl" type="button" class="btn btn-quiet btn-sm" @click="clearAvatar">{{ chatRoomCardsText('clearAvatar') }}</button>
+          <small>{{ chatRoomCardsText('formats') }}</small>
         </div>
       </div>
 
-      <section class="ccm-section" aria-label="基础人设">
-        <label class="studio-field-label" for="ccm-name">角色名称 *</label>
-        <input id="ccm-name" v-model="draft.data.name" class="input" maxlength="80" required placeholder="输入角色名" />
+      <section class="ccm-section" :aria-label="chatRoomCardsText('characterBasics')">
+        <label class="studio-field-label" for="ccm-name">{{ chatRoomCardsText('name') }}</label>
+        <input id="ccm-name" v-model="draft.data.name" class="input" maxlength="80" required :placeholder="chatRoomCardsText('nameHint')" />
 
-        <label class="studio-field-label" for="ccm-personality">性格关键词（Personality）</label>
-        <input id="ccm-personality" v-model="draft.data.personality" class="input" maxlength="2000" placeholder="例如：温柔体贴、偶尔害羞、嘴硬心软" />
+        <label class="studio-field-label" for="ccm-personality">{{ chatRoomCardsText('personality') }}</label>
+        <input id="ccm-personality" v-model="draft.data.personality" class="input" maxlength="2000" :placeholder="chatRoomCardsText('personalityHint')" />
 
-        <label class="studio-field-label" for="ccm-desc">角色详细设定（Description）</label>
-        <textarea id="ccm-desc" v-model="draft.data.description" class="textarea ccm-autosize" rows="4" maxlength="16000" placeholder="角色外貌、背景故事、行为习惯、隐藏秘密…" />
+        <label class="studio-field-label" for="ccm-desc">{{ chatRoomCardsText('description') }}</label>
+        <textarea id="ccm-desc" v-model="draft.data.description" class="textarea ccm-autosize" rows="4" maxlength="16000" :placeholder="chatRoomCardsText('descriptionHint')" />
 
-        <label class="studio-field-label" for="ccm-scenario">当前场景（Scenario）</label>
-        <textarea id="ccm-scenario" v-model="draft.data.scenario" class="textarea ccm-autosize" rows="2" maxlength="8000" placeholder="对话所处的环境与关系背景" />
+        <label class="studio-field-label" for="ccm-scenario">{{ chatRoomCardsText('scenario') }}</label>
+        <textarea id="ccm-scenario" v-model="draft.data.scenario" class="textarea ccm-autosize" rows="2" maxlength="8000" :placeholder="chatRoomCardsText('scenarioHint')" />
 
-        <label class="studio-field-label" for="ccm-first-mes">主开场白（First Message）</label>
-        <textarea id="ccm-first-mes" v-model="draft.data.first_mes" class="textarea ccm-autosize" rows="3" maxlength="16000" placeholder="新建对话时的第一句问候（支持 {{user}} / {{char}}）" />
+        <label class="studio-field-label" for="ccm-first-mes">{{ chatRoomCardsText('greeting') }}</label>
+        <textarea id="ccm-first-mes" v-model="draft.data.first_mes" class="textarea ccm-autosize" rows="3" maxlength="16000" :placeholder="chatRoomCardsText('greetingHint')" />
       </section>
 
-      <section class="ccm-section ccm-binding-box" aria-label="绘遇专属视觉与语音绑定">
-        <h3>绘遇独家绑定（立绘 / 生图 / 语音）</h3>
+      <section class="ccm-section ccm-binding-box" :aria-label="chatRoomCardsText('bindings')">
+        <h3>{{ chatRoomCardsText('bindingDetails') }}</h3>
         <div class="ccm-two-col">
           <label class="ccm-field">
-            <span>绑定绘图素材库角色（{{ catalogBindingLabel }}）</span>
-            <StudioSelect v-model="huiyuCatalogId" label="绑定绘图素材角色" :options="catalogSelectOptions" />
-            <small>绑定后可直接使用对应角色的画风、服饰配方与 CG 插画一致化生成。</small>
+            <span>{{ chatRoomCardsText('linkCatalog', { catalogBindingLabel }) }}</span>
+            <StudioSelect v-model="huiyuCatalogId" :label="chatRoomCardsText('catalog')" :options="catalogSelectOptions" />
+            <small>{{ chatRoomCardsText('catalogHelp') }}</small>
           </label>
           <label class="ccm-field">
-            <span>绑定语音音色（{{ voiceBindingLabel }}）</span>
-            <StudioSelect v-model="huiyuVoiceId" label="绑定语音音色" :options="voiceSelectOptions" />
-            <small>绑定后在聊天中开启语音朗读时将使用该音色配音。</small>
+            <span>{{ chatRoomCardsText('linkVoice', { voiceBindingLabel }) }}</span>
+            <StudioSelect v-model="huiyuVoiceId" :label="chatRoomCardsText('voice')" :options="voiceSelectOptions" />
+            <small>{{ chatRoomCardsText('voiceHelp') }}</small>
           </label>
         </div>
       </section>
 
       <details class="ccm-accordion">
-        <summary>备用开场白（{{ draft.data.alternate_greetings.length }} 条）</summary>
+        <summary>{{ chatRoomCardsText('greetings', { length: draft.data.alternate_greetings.length }) }}</summary>
         <div class="ccm-accordion-body">
           <div v-for="(_, index) in draft.data.alternate_greetings" :key="index" class="ccm-alt-row">
             <textarea
@@ -139,69 +139,69 @@
               class="textarea ccm-autosize"
               rows="2"
               maxlength="16000"
-              :placeholder="`备用开场白 #${index + 1}`"
+              :placeholder="chatRoomCardsText('greetingNumber', { value: index + 1 })"
             />
-            <button type="button" class="btn btn-quiet btn-sm" @click="draft.data.alternate_greetings.splice(index, 1)">删除</button>
+            <button type="button" class="btn btn-quiet btn-sm" @click="draft.data.alternate_greetings.splice(index, 1)">{{ chatRoomCardsText('deleteAction') }}</button>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" @click="draft.data.alternate_greetings.push('')">+ 添加备用开场白</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="draft.data.alternate_greetings.push('')">{{ chatRoomCardsText('addGreeting') }}</button>
         </div>
       </details>
 
       <details class="ccm-accordion">
-        <summary>高级酒馆提示词（System / Post-History / Depth Prompt / 对话示例）</summary>
+        <summary>{{ chatRoomCardsText('advanced') }}</summary>
         <div class="ccm-accordion-body">
-          <label class="studio-field-label" for="ccm-system-prompt" v-pre>System Prompt（支持 {{original}} 与 {{char}}/{{user}}）</label>
+          <label class="studio-field-label" for="ccm-system-prompt">{{ chatRoomCardsText('systemPrompt') }}</label>
           <textarea id="ccm-system-prompt" v-model="draft.data.system_prompt" class="textarea ccm-autosize" rows="2" maxlength="8000" />
 
-          <label class="studio-field-label" for="ccm-post-history">Post-History Instructions（对话末尾加固指令）</label>
+          <label class="studio-field-label" for="ccm-post-history">{{ chatRoomCardsText('postHistory') }}</label>
           <textarea id="ccm-post-history" v-model="draft.data.post_history_instructions" class="textarea ccm-autosize" rows="2" maxlength="4000" />
 
           <div class="ccm-two-col">
             <label class="ccm-field">
-              <span>深度提示词（Depth Prompt）</span>
+              <span>{{ chatRoomCardsText('depthPrompt') }}</span>
               <textarea v-model="depthPromptText" class="textarea ccm-autosize" rows="2" maxlength="2000" />
             </label>
             <label class="ccm-field">
-              <span>插入深度（0 = 最新回复前）</span>
+              <span>{{ chatRoomCardsText('depth') }}</span>
               <input v-model.number="depthPromptDepth" type="number" class="input" min="0" max="16" />
             </label>
           </div>
 
-          <label class="studio-field-label" for="ccm-mes-example">对话示例（&lt;START&gt; 分隔）</label>
+          <label class="studio-field-label" for="ccm-mes-example">{{ chatRoomCardsText('examples') }}</label>
           <textarea id="ccm-mes-example" v-model="draft.data.mes_example" class="textarea ccm-autosize" rows="3" maxlength="12000" />
         </div>
       </details>
 
       <details class="ccm-accordion">
-        <summary>卡片内置世界书（{{ cardLoreEntries.length }} 条）</summary>
+        <summary>{{ chatRoomCardsText('embeddedLore', { length: cardLoreEntries.length }) }}</summary>
         <div class="ccm-accordion-body">
           <div v-for="(entry, index) in cardLoreEntries" :key="cardLoreKey(entry)" class="ccm-lore-entry">
             <div class="ccm-lore-head">
-              <input v-model="entry.comment" class="input" maxlength="48" aria-label="条目标题" placeholder="条目标题（可选）" />
-              <StudioSelect v-model="entry.position" class="ccm-pos-select" label="注入位置" :options="positionOptions" />
-              <ToggleSwitch :model-value="entry.enabled !== false" label="启用条目" @update:model-value="entry.enabled = $event">启用</ToggleSwitch>
-              <ToggleSwitch :model-value="entry.constant === true" label="常驻激活" @update:model-value="entry.constant = $event">常驻激活</ToggleSwitch>
-              <button type="button" class="btn btn-quiet btn-sm" @click="removeCardLore(index)">删除</button>
+              <input v-model="entry.comment" class="input" maxlength="48" :aria-label="chatRoomCardsText('entryTitle')" :placeholder="chatRoomCardsText('titleHint')" />
+              <StudioSelect v-model="entry.position" class="ccm-pos-select" :label="chatRoomCardsText('position')" :options="positionOptions" />
+              <ToggleSwitch :model-value="entry.enabled !== false" :label="chatRoomCardsText('enableEntry')" @update:model-value="entry.enabled = $event">{{ chatRoomCardsText('enable') }}</ToggleSwitch>
+              <ToggleSwitch :model-value="entry.constant === true" :label="chatRoomCardsText('constant')" @update:model-value="entry.constant = $event">{{ chatRoomCardsText('constant') }}</ToggleSwitch>
+              <button type="button" class="btn btn-quiet btn-sm" @click="removeCardLore(index)">{{ chatRoomCardsText('deleteAction') }}</button>
             </div>
             <label v-if="entry.position === 'at_depth'" class="ccm-field">
-              <span>插入深度（0–16）</span>
+              <span>{{ chatRoomCardsText('entryDepth') }}</span>
               <input v-model.number="entry.depth" class="input" type="number" min="0" max="16" />
             </label>
             <label class="ccm-field">
-              <span>触发关键词（用逗号分隔）</span>
+              <span>{{ chatRoomCardsText('keywords') }}</span>
               <ChatLoreKeywordsInput v-model="entry.keys" />
             </label>
-            <textarea v-model="entry.content" class="textarea ccm-autosize" rows="2" maxlength="4000" aria-label="条目内容" placeholder="命中关键词后注入的设定内容" />
+            <textarea v-model="entry.content" class="textarea ccm-autosize" rows="2" maxlength="4000" :aria-label="chatRoomCardsText('entryBody')" :placeholder="chatRoomCardsText('entryHint')" />
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" @click="addCardLore">+ 添加内置世界书条目</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="addCardLore">{{ chatRoomCardsText('addEntry') }}</button>
         </div>
       </details>
 
       <footer class="ccm-footer">
         <p v-if="saveError" class="ccm-status is-error" role="alert">{{ saveError }}</p>
-        <button type="button" class="btn btn-ghost" @click="backToList">取消</button>
+        <button type="button" class="btn btn-ghost" @click="backToList">{{ chatRoomCardsText('cancel') }}</button>
         <button type="submit" class="btn btn-primary" :disabled="saving || !draft.data.name.trim()">
-          {{ saving ? '保存中…' : editingId ? '保存修改' : '创建角色卡' }}
+          {{ saving ? chatRoomCardsText('saving') : editingId ? chatRoomCardsText('save') : chatRoomCardsText('create') }}
         </button>
       </footer>
     </form>
@@ -209,6 +209,9 @@
 </template>
 
 <script setup lang="ts">
+import { chatRoomCardsText } from '@/i18n/chatRoomCards'
+
+import { computed } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
@@ -221,11 +224,11 @@ const props = defineProps<{
   canEditCards?: boolean
 }>()
 
-const positionOptions = [
-  { value: 'before_char', label: '设定前' },
-  { value: 'after_char', label: '设定后' },
-  { value: 'at_depth', label: '指定深度' },
-]
+const positionOptions = computed(() => [
+  { value: 'before_char', label: chatRoomCardsText('before') },
+  { value: 'after_char', label: chatRoomCardsText('after') },
+  { value: 'at_depth', label: chatRoomCardsText('atDepth') },
+])
 
 const emit = defineEmits<{
   close: []

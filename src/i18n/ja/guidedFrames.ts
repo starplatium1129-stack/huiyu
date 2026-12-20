@@ -1,0 +1,27 @@
+import type { GuidedFramesMessageKey } from '../guidedFrames'
+
+export default {
+  title: "選んで作成",
+  mode: "作成方法",
+  character: "キャラクター",
+  selectPortrait: "キャラクターの立ち絵を選ぶ",
+  importPortrait: "キャラクターの立ち絵を読み込む",
+  wardrobe: "キャラクターの衣装",
+  reloadWardrobe: "キャラクターの衣装を再読み込み",
+  generalWardrobe: "共通の衣装",
+  combine: "衣装パーツを組み合わせる",
+  pieces: "衣装パーツ",
+  look: "現在のスタイル",
+  variation: "差分の種類",
+  expression: "表情",
+  action: "ポーズ",
+  scene: "シーン",
+  selectScene: "シーンプリセットまたはプロジェクトの背景ショットを選択",
+  importScene: "背景ショットを読み込む",
+  composition: "構図と雰囲気",
+  start: "着せ替えを開始",
+  change: "着せ替え",
+  expressionAction: "表情／ポーズ",
+  shoot: "シーンセットを撮る",
+  clean: "立ち絵を整える",
+} satisfies Readonly<Record<GuidedFramesMessageKey, string>>

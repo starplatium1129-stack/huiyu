@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { animaCompositionControlsText as t } from '@/i18n/animaCompositionControls'
 import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -13,7 +14,7 @@ const { sketch, sketchSettings, regions, selectedId, editorOpen, reading, error,
 const dialog = ref<HTMLDialogElement | null>(null), opener = ref<HTMLButtonElement | null>(null)
 const fileInput = ref<HTMLInputElement | null>(null)
 const modal = useFluidDialog(dialog)
-const summary = computed(() => [sketch.value ? '已导入草图' : '', regions.value.length ? `${regions.value.length} 个区域` : ''].filter(Boolean).join(' · ') || '草图引导与区域提示词')
+const summary = computed(() => [sketch.value ? t('importedSketch') : '', regions.value.length ? t('regionCount', { length: regions.value.length }) : ''].filter(Boolean).join(' · ') || t('summary'))
 const colors = ['var(--accent)', 'var(--info-text)', 'var(--warning-text)', 'var(--success-text)']
 let attached = true
 watch(editorOpen, async value => {
@@ -39,61 +40,61 @@ onBeforeUnmount(() => { attached = false; close() })
 </script>
 
 <template>
-  <section class="anima-composition-controls" aria-label="构图控制">
-    <button ref="opener" class="btn btn-quiet image-tool-action" type="button" aria-haspopup="dialog" :aria-expanded="editorOpen" :aria-label="'构图控制，' + summary" :disabled="locked" @click="session.openEditor()"><ArchiveIcon name="rule3" /><span>构图控制</span><small v-if="sketch || regions.length">已设置</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
+  <section class="anima-composition-controls" :aria-label="t('composition')">
+    <button ref="opener" class="btn btn-quiet image-tool-action" type="button" aria-haspopup="dialog" :aria-expanded="editorOpen" :aria-label="t('openSummary', { summary })" :disabled="locked" @click="session.openEditor()"><ArchiveIcon name="rule3" /><span>{{ t('composition') }}</span><small v-if="sketch || regions.length">{{ t('configured') }}</small><ArchiveIcon name="chevron-down" class="image-tool-chevron" /></button>
     <p v-if="baseIssue" class="composition-help">{{ baseIssue }}</p>
     <Teleport to="body">
       <dialog ref="dialog" class="anima-composition-dialog" aria-labelledby="anima-composition-title" @cancel.prevent="close" @close="onNativeClose" @click="backdrop">
-        <header class="composition-dialog-heading"><div><h2 id="anima-composition-title"><ArchiveIcon name="rule3" />构图控制</h2></div>
-          <button class="btn btn-quiet btn-icon" type="button" aria-label="关闭构图编辑" autofocus @click="close"><ArchiveIcon name="close" /></button>
+        <header class="composition-dialog-heading"><div><h2 id="anima-composition-title"><ArchiveIcon name="rule3" />{{ t('composition') }}</h2></div>
+          <button class="btn btn-quiet btn-icon" type="button" :aria-label="t('closeEditor')" autofocus @click="close"><ArchiveIcon name="close" /></button>
         </header>
         <div class="composition-editor-body">
-          <section class="composition-preview-column" aria-label="构图范围预览">
-            <div class="composition-preview-meta"><strong>{{ state.width }} × {{ state.height }}</strong><span>{{ regions.length ? '点击选区编辑' : '拖拽草图或添加区域' }}</span></div>
+          <section class="composition-preview-column" :aria-label="t('preview')">
+            <div class="composition-preview-meta"><strong>{{ state.width }} × {{ state.height }}</strong><span>{{ regions.length ? t('selectRegionHint') : t('dropOrAdd') }}</span></div>
             <div class="composition-preview-fit"><div class="composition-preview" :style="{ aspectRatio, '--composition-ratio': state.width / state.height }" @dragover.prevent @drop.prevent="drop">
-              <img v-if="sketch" :src="sketch.url" :alt="`草图预览：${sketch.name}`" />
-              <span v-else class="composition-empty-preview"><ArchiveIcon name="image" />拖入草图或添加区域</span>
+              <img v-if="sketch" :src="sketch.url" :alt="t('sketchAlt', { name: sketch.name })" />
+              <span v-else class="composition-empty-preview"><ArchiveIcon name="image" />{{ t('emptyHint') }}</span>
               <button v-for="(region, index) in regions" :key="region.id" class="composition-region-outline" type="button"
-                :aria-label="`选择区域 ${index + 1}`" :aria-pressed="selectedId === region.id" :disabled="locked"
+                :aria-label="t('selectRegion', { value: index + 1 })" :aria-pressed="selectedId === region.id" :disabled="locked"
                 :style="{ left: `${region.x * 100}%`, top: `${region.y * 100}%`, width: `${region.width * 100}%`, height: `${region.height * 100}%`, '--region-color': colors[index] }"
-                @click="selectedId = region.id"><span>区域 {{ index + 1 }}{{ selectedId === region.id ? ' · 当前' : '' }}</span></button>
+                @click="selectedId = region.id"><span>{{ selectedId === region.id ? t('currentRegion', { value: index + 1 }) : t('namedRegion', { value: index + 1 }) }}</span></button>
             </div></div>
-            <p v-if="stretched" class="composition-help">草图比例与输出不同，将按输出画幅拉伸。</p>
+            <p v-if="stretched" class="composition-help">{{ t('stretched') }}</p>
           </section>
           <div class="composition-editor-fields">
             <section class="composition-sketch" aria-labelledby="composition-sketch-title">
-              <h3 id="composition-sketch-title">草图 / 线稿</h3>
+              <h3 id="composition-sketch-title">{{ t('sketchLineArt') }}</h3>
               <div v-if="state.modelId.endsWith('-sdcpp')">
-                <p class="composition-help">LLLite 草图和区域提示词使用 Python 版 Anima。</p>
-                <RouterLink class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { model: 'anima-base-v1.0' } }" @click="editorOpen = false">准备 Python 版 Anima</RouterLink>
+                <p class="composition-help">{{ t('pythonRequired') }}</p>
+                <RouterLink class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { model: 'anima-base-v1.0' } }" @click="editorOpen = false">{{ t('setupPython') }}</RouterLink>
               </div>
               <p v-else-if="sketchIssue" class="composition-help" role="status">{{ sketchIssue }}</p>
-              <p v-if="sketchIssue && capabilities?.sketchControlStatus?.file" class="composition-help composition-weight-path">模型位置：{{ capabilities.sketchControlStatus.file }}<br /><a v-if="capabilities.sketchControlStatus.source" :href="capabilities.sketchControlStatus.source" target="_blank" rel="noopener noreferrer">查看指定草图权重</a></p>
-              <RouterLink v-if="sketchIssue && capabilities?.sketchControlStatus?.file" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'anima-sketch' }, hash: '#control-setup' }" @click="editorOpen = false">准备草图控制模型</RouterLink>
+              <p v-if="sketchIssue && capabilities?.sketchControlStatus?.file" class="composition-help composition-weight-path">{{ t('modelPath', { file: capabilities.sketchControlStatus.file }) }}<br /><a v-if="capabilities.sketchControlStatus.source" :href="capabilities.sketchControlStatus.source" target="_blank" rel="noopener noreferrer">{{ t('viewWeights') }}</a></p>
+              <RouterLink v-if="sketchIssue && capabilities?.sketchControlStatus?.file" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: 'anima-sketch' }, hash: '#control-setup' }" @click="editorOpen = false">{{ t('setupSketch') }}</RouterLink>
               <p v-if="sketch" class="composition-sketch-name">{{ sketch.name }} · {{ sketch.width }} × {{ sketch.height }}</p>
               <div class="composition-sketch-actions">
-                <button class="btn btn-ghost btn-sm" type="button" :disabled="locked || !!sketchIssue" @click="fileInput?.click()"><ArchiveIcon name="upload" />{{ reading ? '正在读取…' : sketch ? '替换草图' : '导入草图' }}</button>
-                <button v-if="sketch" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="session.removeSketch()">移除草图</button>
+                <button class="btn btn-ghost btn-sm" type="button" :disabled="locked || !!sketchIssue" @click="fileInput?.click()"><ArchiveIcon name="upload" />{{ reading ? t('loading') : sketch ? t('replaceSketch') : t('importSketch') }}</button>
+                <button v-if="sketch" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="session.removeSketch()">{{ t('removeSketch') }}</button>
               </div>
-              <input ref="fileInput" class="sr-only" type="file" tabindex="-1" accept="image/png,image/jpeg,image/webp" aria-label="选择草图或线稿" @change="pick" />
+              <input ref="fileInput" class="sr-only" type="file" tabindex="-1" accept="image/png,image/jpeg,image/webp" :aria-label="t('pickSketch')" @change="pick" />
               <p class="composition-help">PNG / JPEG / WebP · ≤ 16 MiB</p>
               <fieldset v-if="sketch" class="composition-sketch-settings" :disabled="locked || !!sketchIssue">
-                <legend class="sr-only">草图引导参数</legend>
-                <StudioSlider v-model="sketchSettings.strength" compact label="控制强度" :min="0" :max="2" :step="0.05" :format-value="v => v.toFixed(2)" />
+                <legend class="sr-only">{{ t('sketchSettings') }}</legend>
+                <StudioSlider v-model="sketchSettings.strength" compact :label="t('controlStrength')" :min="0" :max="2" :step="0.05" :format-value="v => v.toFixed(2)" />
                 <div class="composition-proportions">
-                  <label class="composition-field"><span>开始比例</span><input v-model.number="sketchSettings.start" type="number" min="0" max="1" step="0.05" /></label>
-                  <label class="composition-field"><span>结束比例</span><input v-model.number="sketchSettings.end" type="number" min="0" max="1" step="0.05" /></label>
+                  <label class="composition-field"><span>{{ t('startFraction') }}</span><input v-model.number="sketchSettings.start" type="number" min="0" max="1" step="0.05" /></label>
+                  <label class="composition-field"><span>{{ t('endFraction') }}</span><input v-model.number="sketchSettings.end" type="number" min="0" max="1" step="0.05" /></label>
                 </div>
-                <p class="composition-help">范围 0–1，开始须小于结束</p>
+                <p class="composition-help">{{ t('fractionHint') }}</p>
               </fieldset>
             </section>
             <AnimaCompositionRegions :session="session" />
           </div>
         </div>
         <footer class="composition-dialog-footer">
-          <div class="composition-footer-copy"><p>完整采样 · 不含特征缓存与高清修复</p><p v-if="error || draftIssue" :role="error ? 'alert' : 'status'">{{ error || draftIssue }}</p><p v-else-if="preparing" role="status">正在准备草图与本次构图…</p></div>
-          <button v-if="preparing" class="btn btn-ghost" type="button" @click="session.cancelPreparation()">取消准备</button>
-          <button class="btn btn-primary" type="button" :disabled="!canGenerate && !preparing" :aria-disabled="!canGenerate || undefined" :aria-busy="preparing" @click="session.generate()"><ArchiveIcon name="palette" />{{ preparing ? '准备中…' : '按构图生成' }}</button>
+          <div class="composition-footer-copy"><p>{{ t('samplingNote') }}</p><p v-if="error || draftIssue" :role="error ? 'alert' : 'status'">{{ error || draftIssue }}</p><p v-else-if="preparing" role="status">{{ t('preparingSketch') }}</p></div>
+          <button v-if="preparing" class="btn btn-ghost" type="button" @click="session.cancelPreparation()">{{ t('cancel') }}</button>
+          <button class="btn btn-primary" type="button" :disabled="!canGenerate && !preparing" :aria-disabled="!canGenerate || undefined" :aria-busy="preparing" @click="session.generate()"><ArchiveIcon name="palette" />{{ preparing ? t('preparing') : t('generateComposition') }}</button>
         </footer>
       </dialog>
     </Teleport>

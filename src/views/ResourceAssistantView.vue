@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import FirstRunPanel from '@/components/FirstRunPanel.vue'
+import { uiNumber } from '@/i18n/uiNumbers'
+import { resourceAssistantText } from '@/i18n/resourceAssistant'
 import { readResourceAssistant, pickResourceArchive, installResourceArchive, cancelResourceInstall, finishResourceInstall,
   hasResourceAssistant, type OfflineInstallState } from '@/platform/desktop/resourceAssistant'
 import { computed, ref, watch, onMounted, onUnmounted, shallowRef } from 'vue'
@@ -16,7 +18,7 @@ const REFRESH_TIMEOUT_MS = 8000
 function useOfflineResourceAssistant() {
   const state = shallowRef<OfflineInstallState | null>(null)
   const error = ref(''), actionError = ref(''), submitting = ref(false), now = ref(Date.now())
-  const stopRequested = ref(false)
+  const stopRequested = ref(false), stopUnconfirmed = ref(false)
   const available = hasResourceAssistant()
   const refreshLinearizer = createLinearizer()
   const refreshQueue = createDeadlockFreeQueue()
@@ -30,42 +32,44 @@ function useOfflineResourceAssistant() {
     ? Math.min(100, Math.floor(state.value.done / state.value.total * 100)) : null)
   const elapsed = computed(() => {
     const seconds = Math.max(0, Math.floor((now.value - (state.value?.startedAt ?? now.value)) / 1000))
-    return seconds < 60 ? `${seconds} 秒` : `${Math.floor(seconds / 60)} 分 ${seconds % 60} 秒`
+    return seconds < 60 ? resourceAssistantText('elapsedSeconds', { seconds }) : resourceAssistantText('elapsedMinutes', { value: Math.floor(seconds / 60), value2: seconds % 60 })
   })
   const heading = computed(() => {
     const value = state.value
-    if (stopping.value) return '正在停止安装…'
-    return ({ idle: '把喜欢的故事，收进画室', checking: '正在识别资源包', ready: '资源包已就绪', preparing: '正在保存并暂停画室',
-      installing: '正在接入素材', completed: '素材已接入画室', cancelled: '安装已取消', failed: '这次安装未能完成' })[value?.stage ?? 'idle']
+    if (stopping.value) return resourceAssistantText('stoppingInstall')
+    return ({ idle: resourceAssistantText('welcome'), checking: resourceAssistantText('checkingPackage'), ready: resourceAssistantText('packageReady'), preparing: resourceAssistantText('pausingStudio'),
+      installing: resourceAssistantText('connectingAssets'), completed: resourceAssistantText('assetsConnected'), cancelled: resourceAssistantText('cancelled'), failed: resourceAssistantText('failed') })[value?.stage ?? 'idle']
   })
   const detail = computed(() => {
     const value = state.value
-    if (stopping.value) return '正在收尾并保留可恢复的内容。'
-    if (value?.stage === 'installing' && value.phase === 'connecting') return '登记素材位置并同步人物内容，图片保留在原目录，按需加载。'
+    if (stopping.value) return resourceAssistantText('stoppingDetail')
+    if (value?.stage === 'installing' && value.phase === 'connecting') return resourceAssistantText('connectingDetail')
     if (value?.stage === 'installing') return value.phase === 'extracting'
-      ? '正在解压文件，此处显示整包解压进度。' : '正在合并资源与人物内容，请稍候。'
-    if (value?.stage === 'preparing') return '保存当前编辑后，自动暂停桌宠与画室服务。请保持窗口打开。'
-    if (complete.value) return value?.result?.directoryRoot ? '文件夹已接入。请保留在原位置，重启后即可使用。' : '角色图片、场景卡片与素材画册将在重启后可用。'
-    if (value?.stage === 'ready' && value.preview?.recoveryRequired) return '已匹配上次中断的资源包。将重新校验文件并继续导入，不会改为直接挂载。'
-    if (value?.stage === 'ready' && value.preview?.packageMode === 'delta') return '将校验已安装的基础版本，再合并增量素材。'
-    if (value?.stage === 'ready') return value.preview?.sourceType === 'directory' ? '直接使用此文件夹，不复制图片，也不扫描整库。' : '解压到固定资源目录后直接使用，无需再次复制整包素材。'
-    if (value?.stage === 'checking') return '读取官方发行清单，自动识别版本与安装位置。'
-    if (value?.stage === 'cancelled') return value.canResume ? '已保留完整暂存，继续安装时可复用。' : '重新安装时会再次解压并校验资源包。'
-    return '选择官方 ZIP 自动解压，或直接接入已解压的素材文件夹。'
+      ? resourceAssistantText('extractingDetail') : resourceAssistantText('mergingDetail')
+    if (value?.stage === 'preparing') return resourceAssistantText('preparingDetail')
+    if (complete.value) return value?.result?.directoryRoot ? resourceAssistantText('folderConnected') : resourceAssistantText('installedDetail')
+    if (value?.stage === 'ready' && value.preview?.recoveryRequired) return resourceAssistantText('resumeDetail')
+    if (value?.stage === 'ready' && value.preview?.packageMode === 'delta') return resourceAssistantText('deltaDetail')
+    if (value?.stage === 'ready') return value.preview?.sourceType === 'directory' ? resourceAssistantText('directoryDetail') : resourceAssistantText('archiveDetail')
+    if (value?.stage === 'checking') return resourceAssistantText('checkingDetail')
+    if (value?.stage === 'cancelled') return value.canResume ? resourceAssistantText('resumeCached') : resourceAssistantText('restartExtraction')
+    return resourceAssistantText('chooseSourceHint')
   })
+  const rawError = computed(() => actionError.value || error.value || state.value?.error || '')
   const issue = computed(() => {
-    const raw = actionError.value || error.value || state.value?.error || ''
+    if (stopUnconfirmed.value) return resourceAssistantText('stopUnconfirmed')
+    const raw = rawError.value
     if (!raw || state.value?.stage === 'cancelled' && !error.value) return ''
-    if (/UNTRUSTED_RELEASE|approval|identity mismatch/i.test(raw)) return '此包尚未获得当前助手批准，请更新绘遇或选择匹配的官方资源包。'
-    if (/space|ENOSPC|磁盘/i.test(raw)) return '磁盘空间不足，请腾出临时目录及资源目录所在盘的空间后重试。'
-    if (/CATALOG_SNAPSHOT_STALE/.test(raw)) return '当前人物与场景内容比资源包更新，请保留当前内容并更新绘遇后重新安装素材。'
-    if (/DIRECTORY_FULL_REQUIRED/.test(raw)) return '此目录是增量包。请选择完整素材目录，或通过 ZIP 安装增量包。'
-    if (/BASELINE_REQUIRED|BASELINE_MISMATCH/.test(raw)) return '此增量包与已安装版本不匹配。首次安装请选择完整资源包。'
-    if (/WINDOW_BUSY|OPEN_EDITOR|UNSAVED|COMPOSING|FLUSH/i.test(raw)) return '仍有未保存的编辑或进行中的任务，请先完成它们，再点击安装。'
-    if (/hash mismatch|ZIP|inventory|Metadata|Unsafe|Linked/i.test(raw)) return '资源包内容不完整、已损坏或路径不可用，请重新取得官方 ZIP 后安装。'
-    if (/PENDING_TRANSACTION/i.test(raw)) return '上次安装尚待恢复，请选择同一资源包继续安装。'
-    if (/MAINTENANCE|HOST_IDENTITY|HOST_PROFILE/i.test(raw)) return '画室暂停未确认，请返回画室重启后再试。'
-    return raw.length > 240 ? '安装未能完成，可展开详细信息查看原因并重试。' : raw
+    if (/UNTRUSTED_RELEASE|approval|identity mismatch/i.test(raw)) return resourceAssistantText('untrustedPack')
+    if (/space|ENOSPC|磁盘/i.test(raw)) return resourceAssistantText('diskSpace')
+    if (/CATALOG_SNAPSHOT_STALE/.test(raw)) return resourceAssistantText('staleCatalog')
+    if (/DIRECTORY_FULL_REQUIRED/.test(raw)) return resourceAssistantText('deltaDirectory')
+    if (/BASELINE_REQUIRED|BASELINE_MISMATCH/.test(raw)) return resourceAssistantText('baseMismatch')
+    if (/WINDOW_BUSY|OPEN_EDITOR|UNSAVED|COMPOSING|FLUSH/i.test(raw)) return resourceAssistantText('unfinishedWork')
+    if (/hash mismatch|ZIP|inventory|Metadata|Unsafe|Linked/i.test(raw)) return resourceAssistantText('invalidArchive')
+    if (/PENDING_TRANSACTION/i.test(raw)) return resourceAssistantText('pendingTransaction')
+    if (/MAINTENANCE|HOST_IDENTITY|HOST_PROFILE/i.test(raw)) return resourceAssistantText('pauseUnconfirmed')
+    return raw.length > 240 ? resourceAssistantText('showFailureDetails') : raw
   })
   async function refresh() {
     clearTimeout(poll)
@@ -80,7 +84,7 @@ function useOfflineResourceAssistant() {
           if (!state.value?.busy && next.busy) busyStartedAt = Date.now()
           if (!next.busy) busyStartedAt = 0
           state.value = next
-          if (!next.busy || next.cancelRequested) stopRequested.value = false
+          if (!next.busy || next.cancelRequested) { stopRequested.value = false; stopUnconfirmed.value = false }
           now.value = Date.now()
           error.value = ''
         })
@@ -98,7 +102,7 @@ function useOfflineResourceAssistant() {
   }
   async function act(action: () => Promise<void>) {
     if (submitting.value) return
-    submitting.value = true; error.value = ''; actionError.value = ''
+    submitting.value = true; error.value = ''; actionError.value = ''; stopUnconfirmed.value = false
     try {
       const command = action()
       void refresh()
@@ -109,10 +113,10 @@ function useOfflineResourceAssistant() {
   async function stopInstall(event?: MouseEvent) {
     if (!state.value?.busy || state.value.phase === 'choosing' || stopping.value) return
     if (event && busyStartedAt > 0 && suppressAccidentalStop(event.detail, Date.now() - busyStartedAt)) return
-    stopRequested.value = true
+    stopRequested.value = true; stopUnconfirmed.value = false
     actionError.value = ''
     try { await cancelResourceInstall() }
-    catch { if (!disposed) { stopRequested.value = false; actionError.value = '停止尚未确认，可再次请求停止。' } }
+    catch { if (!disposed) { stopRequested.value = false; stopUnconfirmed.value = true } }
     finally { await refresh() }
   }
   function syncVisibility() { if (document.hidden) clearTimeout(poll); else void refresh() }
@@ -126,63 +130,62 @@ function useOfflineResourceAssistant() {
     clearTimeout(poll)
     document.removeEventListener('visibilitychange', syncVisibility)
   })
-  return { state, error, available, busy, complete, canInstall, percent, elapsed, heading, detail, issue, refresh, stopping,
+  return { state, error, rawError, available, busy, complete, canInstall, percent, elapsed, heading, detail, issue, refresh, stopping,
     pick: () => act(() => pickResourceArchive()), pickDirectory: () => act(() => pickResourceArchive(true)), install: () => act(installResourceArchive),
     cancel: stopInstall, finish: () => act(finishResourceInstall) }
 }
 
-const { state, available, busy, complete, canInstall, percent, elapsed, heading, detail, issue, refresh, pick, pickDirectory, install, cancel, finish, stopping } = useOfflineResourceAssistant()
+const { state, rawError, available, busy, complete, canInstall, percent, elapsed, heading, detail, issue, refresh, pick, pickDirectory, install, cancel, finish, stopping } = useOfflineResourceAssistant()
 const light = ref(window.matchMedia('(prefers-color-scheme: light)').matches)
 watch(light, value => { document.documentElement.dataset.theme = value ? 'light' : 'dark'; document.documentElement.style.colorScheme = value ? 'light' : 'dark' }, { immediate: true })
 const step = computed(() => complete.value ? 3 : state.value?.paused || ['preparing', 'installing'].includes(state.value?.stage ?? '') ? 2 : 1)
-const steps = ['选择素材', '接入画室', '回到画室']
-const rawError = computed(() => state.value?.error || '')
+const steps = ['selectAssets', 'connectStudio', 'returnStudioStep'] as const
 </script>
 
 <template>
   <main class="installer">
     <header class="installer-topbar">
-      <span class="installer-brand"><BrandLogo class="installer-brand-logo" /><i /><span>资源安装助手</span></span>
-      <button class="btn btn-ghost btn-sm" type="button" :aria-label="light ? '切换深色主题' : '切换浅色主题'" @click="light = !light"><ArchiveIcon :name="light ? 'moon' : 'sun'" /><span>{{ light ? '深色' : '浅色' }}</span></button>
+      <span class="installer-brand"><BrandLogo class="installer-brand-logo" /><i /><span>{{ resourceAssistantText('installer') }}</span></span>
+      <button class="btn btn-ghost btn-sm" type="button" :aria-label="light ? resourceAssistantText('switchDark') : resourceAssistantText('switchLight')" @click="light = !light"><ArchiveIcon :name="light ? 'moon' : 'sun'" /><span>{{ light ? resourceAssistantText('dark') : resourceAssistantText('light') }}</span></button>
     </header>
     <div class="installer-layout">
       <aside class="installer-story">
         <img :src="collectionArt" alt="" class="installer-art" />
-        <div class="installer-story-copy"><span class="installer-eyebrow">素材画册</span><p class="installer-story-title">故事与画面</p><p>角色与场景素材，随时翻阅。</p></div>
-        <div class="installer-includes"><span><ArchiveIcon name="character" />角色图片</span><span><ArchiveIcon name="image" />场景卡片</span><span><ArchiveIcon name="book" />素材画册</span></div>
+        <div class="installer-story-copy"><span class="installer-eyebrow">{{ resourceAssistantText('assetAlbum') }}</span><p class="installer-story-title">{{ resourceAssistantText('storyAndArt') }}</p><p>{{ resourceAssistantText('browseAssets') }}</p></div>
+        <div class="installer-includes"><span><ArchiveIcon name="character" />{{ resourceAssistantText('characterImages') }}</span><span><ArchiveIcon name="image" />{{ resourceAssistantText('sceneCards') }}</span><span><ArchiveIcon name="book" />{{ resourceAssistantText('assetAlbum') }}</span></div>
       </aside>
       <section class="installer-content" aria-labelledby="install-title">
         <FirstRunPanel v-if="available && state && !state.paused && !state.busy" assistant />
-        <ol class="installer-steps" aria-label="安装步骤"><li v-for="(label, index) in steps" :key="label" :data-active="step === index + 1" :data-done="step > index + 1" :aria-current="step === index + 1 ? 'step' : undefined"><span><ArchiveIcon v-if="step > index + 1" name="success" /><template v-else>{{ index + 1 }}</template></span>{{ label }}</li></ol>
-        <div class="installer-title"><span class="installer-eyebrow">{{ complete ? '准备完成' : '离线素材' }}</span><h1 id="install-title">{{ heading }}</h1><p>{{ detail }}</p></div>
-        <p v-if="!available" class="installer-notice" role="status">请从绘遇桌面端的「资源与素材」打开此助手。</p>
-        <button v-if="!state?.preview && !state?.busy" class="installer-picker" type="button" :disabled="busy || !available" @click="pick"><span class="installer-picker-icon"><ArchiveIcon name="folder" /></span><strong>选择素材 ZIP</strong><span>选择离线素材包</span><span class="installer-picker-link">浏览本地文件 <ArchiveIcon name="send" /></span></button>
-        <button v-if="!state?.paused && !state?.busy && !complete" class="btn btn-ghost installer-directory" type="button" :disabled="busy || !available" @click="state?.preview?.sourceType === 'directory' ? pick() : pickDirectory()"><ArchiveIcon name="folder" />{{ state?.preview?.sourceType === 'directory' ? '改用 ZIP 自动解压' : '使用已解压的文件夹' }}<ArchiveIcon name="send" /></button>
+        <ol class="installer-steps" :aria-label="resourceAssistantText('installationSteps')"><li v-for="(label, index) in steps" :key="label" :data-active="step === index + 1" :data-done="step > index + 1" :aria-current="step === index + 1 ? 'step' : undefined"><span><ArchiveIcon v-if="step > index + 1" name="success" /><template v-else>{{ index + 1 }}</template></span>{{ resourceAssistantText(label) }}</li></ol>
+        <div class="installer-title"><span class="installer-eyebrow">{{ complete ? resourceAssistantText('setupComplete') : resourceAssistantText('offlineAssets') }}</span><h1 id="install-title">{{ heading }}</h1><p>{{ detail }}</p></div>
+        <p v-if="!available" class="installer-notice" role="status">{{ resourceAssistantText('desktopOnly') }}</p>
+        <button v-if="!state?.preview && !state?.busy" class="installer-picker" type="button" :disabled="busy || !available" @click="pick"><span class="installer-picker-icon"><ArchiveIcon name="folder" /></span><strong>{{ resourceAssistantText('selectZip') }}</strong><span>{{ resourceAssistantText('offlinePack') }}</span><span class="installer-picker-link">{{ resourceAssistantText('browseFiles') }} <ArchiveIcon name="send" /></span></button>
+        <button v-if="!state?.paused && !state?.busy && !complete" class="btn btn-ghost installer-directory" type="button" :disabled="busy || !available" @click="state?.preview?.sourceType === 'directory' ? pick() : pickDirectory()"><ArchiveIcon name="folder" />{{ state?.preview?.sourceType === 'directory' ? resourceAssistantText('switchZip') : resourceAssistantText('useFolder') }}<ArchiveIcon name="send" /></button>
         <Transition name="installer-reveal" mode="out-in">
           <div v-if="state?.preview" :key="state.preview.releaseId" class="installer-package" :data-complete="complete">
-            <div class="installer-package-heading"><span class="installer-package-icon"><ArchiveIcon :name="complete ? 'success' : 'folder'" /></span><div><span class="installer-tag">{{ state.preview.packageMode === 'delta' ? '增量素材包' : '完整素材包' }}</span><strong>{{ state.preview.releaseId }}</strong></div><button v-if="!state.paused && !complete" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="state.preview.sourceType === 'directory' ? pickDirectory() : pick()">更换</button></div>
+            <div class="installer-package-heading"><span class="installer-package-icon"><ArchiveIcon :name="complete ? 'success' : 'folder'" /></span><div><span class="installer-tag">{{ state.preview.packageMode === 'delta' ? resourceAssistantText('deltaPack') : resourceAssistantText('fullPack') }}</span><strong>{{ state.preview.releaseId }}</strong></div><button v-if="!state.paused && !complete" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="state.preview.sourceType === 'directory' ? pickDirectory() : pick()">{{ resourceAssistantText('change') }}</button></div>
             <p class="installer-filename">{{ state.fileName }}</p>
-            <dl class="installer-metrics"><div><dt>资源文件</dt><dd>{{ state.preview.files.toLocaleString() }}<small> 项</small></dd></div><div><dt>解压后大小</dt><dd>{{ formatSetupBytes(state.preview.bytes) }}</dd></div><div><dt>使用方式</dt><dd>{{ state.preview.recoveryRequired ? '恢复上次导入' : state.preview.sourceType === 'directory' || state.result?.directoryRoot ? '直接使用目录' : state.canResume ? '复用解压内容' : '自动解压' }}</dd></div></dl>
-            <p v-if="state.preview.packageMode === 'delta'" class="installer-baseline">需要基础版本 {{ state.preview.baseReleaseId }}</p>
+            <dl class="installer-metrics"><div><dt>{{ resourceAssistantText('resourceFiles') }}</dt><dd>{{ uiNumber(state.preview.files) }}<small> {{ resourceAssistantText('itemUnit') }}</small></dd></div><div><dt>{{ resourceAssistantText('unpackedSize') }}</dt><dd>{{ formatSetupBytes(state.preview.bytes) }}</dd></div><div><dt>{{ resourceAssistantText('usageMethod') }}</dt><dd>{{ state.preview.recoveryRequired ? resourceAssistantText('recoverImport') : state.preview.sourceType === 'directory' || state.result?.directoryRoot ? resourceAssistantText('directDirectory') : state.canResume ? resourceAssistantText('reuseExtracted') : resourceAssistantText('autoExtract') }}</dd></div></dl>
+            <p v-if="state.preview.packageMode === 'delta'" class="installer-baseline">{{ resourceAssistantText('requiresBase', { baseReleaseId: state.preview.baseReleaseId ?? '' }) }}</p>
           </div>
         </Transition>
         <div v-if="state?.busy && state.phase !== 'choosing' && !stopping" class="installer-progress" :aria-busy="true">
-          <div class="installer-progress-heading"><StudioOrbitSpinner /><strong>{{ state.phase === 'extracting' ? '解压素材' : state.phase === 'connecting' ? '连接素材目录' : state.stage === 'preparing' ? '保存当前工作' : state.stage === 'checking' ? '识别发行清单' : '接入素材' }}</strong><span>{{ percent === null ? elapsed : `${percent}%` }}</span></div>
-          <div class="installer-track" role="progressbar" aria-label="整包解压进度" :aria-valuenow="percent ?? undefined" :aria-valuemin="0" :aria-valuemax="100" :aria-valuetext="percent === null ? '正在处理，请稍候' : `${percent}%`"><span v-if="percent !== null" :style="{ transform: `scaleX(${percent / 100})` }" /></div>
-          <div v-if="percent !== null" class="installer-volume"><span>{{ formatSetupBytes(state.done) }} / {{ formatSetupBytes(state.total) }}</span><span>已用 {{ elapsed }}</span></div>
+          <div class="installer-progress-heading"><StudioOrbitSpinner /><strong>{{ state.phase === 'extracting' ? resourceAssistantText('extractAssets') : state.phase === 'connecting' ? resourceAssistantText('connectFolder') : state.stage === 'preparing' ? resourceAssistantText('saveWork') : state.stage === 'checking' ? resourceAssistantText('identifyManifest') : resourceAssistantText('attachAssets') }}</strong><span>{{ percent === null ? elapsed : `${percent}%` }}</span></div>
+          <div class="installer-track" role="progressbar" :aria-label="resourceAssistantText('extractProgress')" :aria-valuenow="percent ?? undefined" :aria-valuemin="0" :aria-valuemax="100" :aria-valuetext="percent === null ? resourceAssistantText('processing') : `${percent}%`"><span v-if="percent !== null" :style="{ transform: `scaleX(${percent / 100})` }" /></div>
+          <div v-if="percent !== null" class="installer-volume"><span>{{ formatSetupBytes(state.done) }} / {{ formatSetupBytes(state.total) }}</span><span>{{ resourceAssistantText('elapsed', { elapsed }) }}</span></div>
         </div>
-        <div v-if="issue" class="installer-notice" role="alert"><ArchiveIcon name="warning" /><div><strong>{{ issue }}</strong><details v-if="rawError && rawError !== issue"><summary>详细信息</summary><p>{{ rawError }}</p></details><button v-if="!state" class="btn btn-ghost btn-sm" type="button" @click="refresh">重新检查</button></div></div>
-        <p v-if="complete && state?.result?.catalog?.included" class="installer-success" role="status"><ArchiveIcon name="success" /><span v-if="state.result.catalog.preservedNewer">素材已可用，人物与场景内容较新，已保留当前版本。</span><span v-else>人物与场景内容已同步{{ state.result.catalog.changed === undefined ? '' : `，更新 ${state.result.catalog.changed} 条记录` }}。</span></p>
-        <p v-if="state?.result?.directoryRoot || (state?.preview?.directoryRoot && !state.preview.recoveryRequired)" class="installer-source">素材位置：{{ state.result?.directoryRoot || state.preview?.directoryRoot }}（请保留原文件夹）</p>
-        <details v-if="state?.preview" class="installer-location"><summary>安装位置与来源</summary><dl><dt>个人资源目录</dt><dd>{{ state.preview.runtimeRoot }}</dd><dt>发行来源</dt><dd>{{ state.preview.trustedSource }}</dd></dl></details>
+        <div v-if="issue" class="installer-notice" role="alert"><ArchiveIcon name="warning" /><div><strong>{{ issue }}</strong><details v-if="rawError && rawError !== issue"><summary>{{ resourceAssistantText('details') }}</summary><p>{{ rawError }}</p></details><button v-if="!state" class="btn btn-ghost btn-sm" type="button" @click="refresh">{{ resourceAssistantText('recheck') }}</button></div></div>
+        <p v-if="complete && state?.result?.catalog?.included" class="installer-success" role="status"><ArchiveIcon name="success" /><span v-if="state.result.catalog.preservedNewer">{{ resourceAssistantText('keptNewer') }}</span><span v-else>{{ resourceAssistantText('catalogSynced', { value: state.result.catalog.changed === undefined ? '' : resourceAssistantText('updatedCount', { changed: state.result.catalog.changed }) }) }}</span></p>
+        <p v-if="state?.result?.directoryRoot || (state?.preview?.directoryRoot && !state.preview.recoveryRequired)" class="installer-source">{{ resourceAssistantText('assetLocation', { value: state.result?.directoryRoot || state.preview?.directoryRoot || '' }) }}</p>
+        <details v-if="state?.preview" class="installer-location"><summary>{{ resourceAssistantText('sourceAndLocation') }}</summary><dl><dt>{{ resourceAssistantText('personalResources') }}</dt><dd>{{ state.preview.runtimeRoot }}</dd><dt>{{ resourceAssistantText('releaseSource') }}</dt><dd>{{ state.preview.trustedSource }}</dd></dl></details>
         <footer class="installer-footer">
-          <p><ArchiveIcon name="lock" />保留自定义作品与内容</p>
+          <p><ArchiveIcon name="lock" />{{ resourceAssistantText('preserveWorks') }}</p>
           <div class="installer-actions">
-            <button v-if="state?.busy" v-show="state.phase !== 'choosing'" class="btn" :class="stopping ? 'btn-ghost' : 'btn-danger'" type="button" :aria-disabled="stopping || undefined" :aria-busy="stopping || undefined" @click="cancel">{{ stopping ? '正在停止…' : '停止安装' }}</button>
-            <template v-else><button v-if="state?.paused || complete" class="btn" :class="complete ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="busy" @click="finish"><ArchiveIcon name="send" />返回画室</button><button v-if="state?.preview && !complete" class="btn btn-primary" type="button" :disabled="!canInstall" @click="install"><ArchiveIcon name="download" />{{ state.preview.recoveryRequired ? '继续导入' : state.preview.sourceType === 'directory' ? '直接使用此文件夹' : state.canResume || state.paused ? '继续安装' : '一键安装' }}</button></template>
+            <button v-if="state?.busy" v-show="state.phase !== 'choosing'" class="btn" :class="stopping ? 'btn-ghost' : 'btn-danger'" type="button" :aria-disabled="stopping || undefined" :aria-busy="stopping || undefined" @click="cancel">{{ stopping ? resourceAssistantText('stopping') : resourceAssistantText('stopInstall') }}</button>
+            <template v-else><button v-if="state?.paused || complete" class="btn" :class="complete ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="busy" @click="finish"><ArchiveIcon name="send" />{{ resourceAssistantText('returnStudio') }}</button><button v-if="state?.preview && !complete" class="btn btn-primary" type="button" :disabled="!canInstall" @click="install"><ArchiveIcon name="download" />{{ state.preview.recoveryRequired ? resourceAssistantText('continueImport') : state.preview.sourceType === 'directory' ? resourceAssistantText('useSelectedFolder') : state.canResume || state.paused ? resourceAssistantText('continueInstall') : resourceAssistantText('oneClickInstall') }}</button></template>
           </div>
-          <span v-if="state?.paused" class="installer-restart-note">返回画室将重启以生效。</span>
-          <span v-else class="installer-restart-note">安装时自动保存，无需手动退出。</span>
+          <span v-if="state?.paused" class="installer-restart-note">{{ resourceAssistantText('restartOnReturn') }}</span>
+          <span v-else class="installer-restart-note">{{ resourceAssistantText('autoSave') }}</span>
         </footer>
       </section>
     </div>

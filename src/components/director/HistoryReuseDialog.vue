@@ -1,32 +1,33 @@
 <template>
   <Teleport to="body">
     <dialog ref="dialog" class="history-reuse-dialog" aria-labelledby="history-reuse-title" :aria-busy="busy || loading" @cancel.prevent="cancel" @click="backdropClose">
-      <header><div><h2 id="history-reuse-title">沿用配方</h2><p>{{ record.sceneTitle || record.id }}</p></div><button ref="closeButton" class="btn btn-ghost btn-icon" type="button" aria-label="取消沿用配方" :disabled="busy" @click="cancel"><ArchiveIcon name="close" /></button></header>
+      <header><div><h2 id="history-reuse-title">{{ panelText('remix') }}</h2><p>{{ record.sceneTitle || record.id }}</p></div><button ref="closeButton" class="btn btn-ghost btn-icon" type="button" :aria-label="panelText('cancelReuse')" :disabled="busy" @click="cancel"><ArchiveIcon name="close" /></button></header>
       <div class="reuse-body">
         <div v-if="loading || error" class="reuse-feedback" :role="error ? 'alert' : 'status'">
           <ArchiveIcon :name="error ? 'warning' : 'gallery'" />
-          <p>{{ error || '读取配方中…' }}</p>
-          <button v-if="error" class="btn btn-ghost" type="button" @click="retry">重试</button>
+          <p>{{ error || panelText('loadingRecipe') }}</p>
+          <button v-if="error" class="btn btn-ghost" type="button" @click="retry">{{ panelText('retry') }}</button>
         </div>
         <template v-else>
-        <fieldset><legend>沿用范围</legend>
-          <label><input v-model="mode" type="radio" value="full" name="recipe-reuse-mode" :disabled="busy">完整配方 <small>恢复角色、服装、场景与参数</small></label>
-          <label><input v-model="mode" type="radio" value="parts" name="recipe-reuse-mode" :disabled="busy">选择沿用 <small>保留当前角色与引擎</small></label>
+        <fieldset><legend>{{ panelText('reuseScope') }}</legend>
+          <label><input v-model="mode" type="radio" value="full" name="recipe-reuse-mode" :disabled="busy">{{ panelText('fullRecipe') }} <small>{{ panelText('restoreAll') }}</small></label>
+          <label><input v-model="mode" type="radio" value="parts" name="recipe-reuse-mode" :disabled="busy">{{ panelText('selective') }} <small>{{ panelText('keepCurrent') }}</small></label>
         </fieldset>
-        <fieldset v-show="mode === 'parts'" v-content-motion:down="mode === 'parts'"><legend>替换内容</legend>
-          <label><input v-model="parts.style" type="checkbox" :disabled="busy">画风与光色 <small>画师、光照、色调及风格 LoRA</small></label>
-          <label><input v-model="parts.camera" type="checkbox" :disabled="busy">镜头与构图</label>
-          <label><input v-model="parts.prompts" type="checkbox" :disabled="busy">提示词与场景 <small>按当前规则重新编译</small></label>
-          <label><input v-model="parts.parameters" type="checkbox" :disabled="busy">生成参数 <small>底模、Seed、尺寸与采样</small></label>
+        <fieldset v-show="mode === 'parts'" v-content-motion:down="mode === 'parts'"><legend>{{ panelText('replace') }}</legend>
+          <label><input v-model="parts.style" type="checkbox" :disabled="busy">{{ panelText('styleLighting') }} <small>{{ panelText('styleHelp') }}</small></label>
+          <label><input v-model="parts.camera" type="checkbox" :disabled="busy">{{ panelText('camera') }}</label>
+          <label><input v-model="parts.prompts" type="checkbox" :disabled="busy">{{ panelText('promptScene') }} <small>{{ panelText('recompile') }}</small></label>
+          <label><input v-model="parts.parameters" type="checkbox" :disabled="busy">{{ panelText('parameters') }} <small>{{ panelText('parameterHelp') }}</small></label>
         </fieldset>
-        <p id="history-reuse-help">载入后进入专业模式，不会自动触发生成。</p>
+        <p id="history-reuse-help">{{ panelText('loadHint') }}</p>
         </template>
       </div>
-      <footer><button class="btn btn-ghost" type="button" :disabled="busy" @click="cancel">取消</button><button v-if="!loading && !error" class="btn btn-primary" type="button" :disabled="busy || mode === 'parts' && !Object.values(parts).some(Boolean)" aria-describedby="history-reuse-help" @click="apply">{{ busy ? '载入中…' : '载入配方' }}</button></footer>
+      <footer><button class="btn btn-ghost" type="button" :disabled="busy" @click="cancel">{{ panelText('cancel') }}</button><button v-if="!loading && !error" class="btn btn-primary" type="button" :disabled="busy || mode === 'parts' && !Object.values(parts).some(Boolean)" aria-describedby="history-reuse-help" @click="apply">{{ busy ? panelText('loading') : panelText('load') }}</button></footer>
     </dialog>
   </Teleport>
 </template>
 <script setup lang="ts">
+import { drawingHistoryText as panelText } from '@/i18n/drawingHistory'
 import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { contentMotion as vContentMotion } from '@/directives/contentMotion'

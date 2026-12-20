@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawingInspectorText as panelText } from '@/i18n/drawingInspector'
 import { computed } from 'vue'
 import { findRunnerCounterpart, isSdCppModelId, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
 
@@ -19,16 +20,16 @@ function selectCounterpart() {
 </script>
 
 <template>
-  <div class="drawing-runner-settings" role="group" aria-label="模型运行核心">
-    <span>当前核心：{{ label[currentMode] }}</span>
+  <div class="drawing-runner-settings" role="group" :aria-label="panelText('runner')">
+    <span>{{ panelText('currentRunner', { value1: label[currentMode] }) }}</span>
     <button v-if="alternate?.available === true" type="button" class="btn btn-quiet btn-sm" :disabled="busy" @click="selectCounterpart">
-      用 {{ label[alternateMode] }} 运行同款模型
+      {{ panelText('useRunner', { value1: label[alternateMode] }) }}
     </button>
     <RouterLink v-else-if="alternate?.available === false" class="btn btn-quiet btn-sm"
       :to="{ path: '/control', query: { engine: 'native', model: alternate.id } }">
-      准备同款 {{ label[alternateMode] }} 模型
+      {{ panelText('prepareRunner', { value1: label[alternateMode] }) }}
     </RouterLink>
-    <small v-else>{{ alternate ? '同款模型的就绪状态尚未确认。' : '没有另一核心的同款模型，可在基础模型中另选。' }}</small>
+    <small v-else>{{ alternate ? panelText('unconfirmed') : panelText('notAvailable') }}</small>
   </div>
 </template>
 

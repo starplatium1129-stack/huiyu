@@ -1,3 +1,4 @@
+import { showcaseText as t } from '@/i18n/showcase'
 import { computed, ref, shallowReactive, watch } from 'vue'
 import { catalogApi } from '@/api/catalogApi'
 import { useSceneStore } from '@/stores/sceneStore'
@@ -6,18 +7,19 @@ import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 /** Each view owns its selection and retry state; the store shares the character read. */
 export function useCharacterBlueprints(characterId: () => string) {
   const store = useSceneStore()
-  const error = ref('')
+  const failed = ref(false)
+  const error = computed(() => failed.value ? t('blueprintReadFailed') : '')
   const attempt = ref(0)
   const ready = computed(() => store.hasBlueprintCharacter(characterId()))
   const items = computed(() => store.blueprintsForCharacter(characterId()))
 
   watch([characterId, () => store.version, attempt], async ([id], _, onCleanup) => {
-    error.value = ''
+    failed.value = false
     if (!id || store.hasBlueprintCharacter(id)) return
     let current = true
     onCleanup(() => { current = false })
     try { await store.loadBlueprintCharacter(id) }
-    catch { if (current) error.value = '角色蓝图读取失败' }
+    catch { if (current) failed.value = true }
   }, { immediate: true })
   return { items, ready, error, retry: () => { attempt.value++ } }
 }

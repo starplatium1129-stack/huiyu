@@ -1,6 +1,6 @@
 <template>
-  <div ref="host" class="inspector-artist-entry" :class="{ 'is-pro': pb.directorMode === 'pro' }" role="region" aria-label="画师风格" tabindex="-1">
-    <AsyncPanel v-if="pb.directorMode === 'pro'" :loader="loadArtistStyles" label="画师风格" v-slot="{ component }">
+  <div ref="host" class="inspector-artist-entry" :class="{ 'is-pro': pb.directorMode === 'pro' }" role="region" :aria-label="panelText('artistStyle')" tabindex="-1">
+    <AsyncPanel v-if="pb.directorMode === 'pro'" :loader="loadArtistStyles" :label="panelText('artistStyle')" v-slot="{ component }">
         <component :is="component"
           :selected="pb.artistStyleIds"
           :engine="engine || drawEngine"
@@ -10,18 +10,18 @@
         />
     </AsyncPanel>
     <button v-else class="inspector-artist-basic-trigger" type="button" data-control-motion @click="enterExpert">
-      <span class="inspector-artist-basic-title"><ArchiveIcon name="palette" /><span>画师风格</span></span>
-      <span class="inspector-artist-basic-action"><span>{{ pb.artistStyleIds.length ? `已选 ${pb.artistStyleIds.length} 位` : '进入专家模式挑选' }}</span><ArchiveIcon name="chevron-down" /></span>
+      <span class="inspector-artist-basic-title"><ArchiveIcon name="palette" /><span>{{ panelText('artistStyle') }}</span></span>
+      <span class="inspector-artist-basic-action"><span>{{ pb.artistStyleIds.length ? panelText('artistsSelected', { count: pb.artistStyleIds.length }) : panelText('chooseExpert') }}</span><ArchiveIcon name="chevron-down" /></span>
     </button>
     <div class="inspector-era-field">
       <div class="inspector-era-row">
-        <label :for="eraId" class="inspector-era-label">年代质感</label>
-        <StudioSelect :id="eraId" size="sm" label="年代质感" :model-value="drawingStyleEra"
+        <label :for="eraId" class="inspector-era-label">{{ panelText('era') }}</label>
+        <StudioSelect :id="eraId" size="sm" :label="panelText('era')" :model-value="drawingStyleEra"
           :options="eraOptions" @update:model-value="onEraChange" />
       </div>
-      <small v-if="activeEra.stripNegative?.length" class="inspector-era-hint">已自动放行复古画风（移除负向词中的 oldest / early）</small>
-      <div class="inspector-atmosphere-row" role="group" aria-label="画面氛围增强">
-        <span class="inspector-era-label">画面氛围</span>
+      <small v-if="activeEra.stripNegative?.length" class="inspector-era-hint">{{ panelText('retroHelp') }}</small>
+      <div class="inspector-atmosphere-row" role="group" :aria-label="panelText('enhance')">
+        <span class="inspector-era-label">{{ panelText('atmosphere') }}</span>
         <div class="inspector-atmosphere-chips">
           <StudioTooltip v-for="boost in ATMOSPHERE_BOOSTS" :key="boost.id" :content="boost.tip" anchor>
             <button
@@ -41,6 +41,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingInspectorText as panelText } from '@/i18n/drawingInspector'
 import { computed, ref, useId } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'

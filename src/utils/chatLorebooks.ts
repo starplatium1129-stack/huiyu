@@ -91,6 +91,11 @@ export function createBlankLorebook(name = '新建世界书', characterId?: stri
   }
 }
 
+/** Record names are persisted and exported, independently of the interface language. */
+export function createNumberedLorebook(number: number): Lorebook {
+  return createBlankLorebook(`世界书 ${number}`)
+}
+
 function normalizeEntry(raw: unknown, fallbackOrder = 100): LorebookEntry | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
   const r = raw as Record<string, unknown>

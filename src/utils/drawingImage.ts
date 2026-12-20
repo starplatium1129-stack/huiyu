@@ -62,3 +62,8 @@ export async function downloadDrawingPng(blob: Blob, name: string): Promise<bool
   downloadBlob(blob, name)
   return true
 }
+
+/** The historical source filename is file metadata, not localized interface text. */
+export function canvasSourceFile(blob: Blob): File {
+  return new File([blob], '画布图片', { type: blob.type })
+}

@@ -1,8 +1,8 @@
 <template>
-  <form class="inference-form" aria-label="引擎与远程连接" data-disclosure-content @submit.prevent="emit('save')">
+  <form class="inference-form" :aria-label="inferenceEngineFieldsText('title')" data-disclosure-content @submit.prevent="emit('save')">
     <fieldset class="inference-group inference-paths" :disabled="controlsLocked || engineOverridden">
-      <legend class="inference-legend">绘图引擎</legend>
-      <div class="studio-segments studio-segments--compact" role="radiogroup" aria-label="绘图引擎">
+      <legend class="inference-legend">{{ inferenceEngineFieldsText('drawingEngine') }}</legend>
+      <div class="studio-segments studio-segments--compact" role="radiogroup" :aria-label="inferenceEngineFieldsText('drawingEngine')">
         <AnimatedSelection target="[aria-checked='true']" />
         <button
           v-for="opt in engineOptions"
@@ -18,8 +18,8 @@
     </fieldset>
 
     <fieldset class="inference-group inference-paths" :disabled="controlsLocked">
-      <legend class="inference-legend">故事短片视频引擎</legend>
-      <div class="studio-segments studio-segments--compact" role="radiogroup" aria-label="视频引擎">
+      <legend class="inference-legend">{{ inferenceEngineFieldsText('filmEngine') }}</legend>
+      <div class="studio-segments studio-segments--compact" role="radiogroup" :aria-label="inferenceEngineFieldsText('videoEngine')">
         <AnimatedSelection target="[aria-checked='true']" />
         <button
           v-for="opt in videoEngineOptions"
@@ -35,7 +35,7 @@
     </fieldset>
 
     <div v-if="draft.engine === 'remote'" class="inference-field inference-paths">
-      <label for="inference-remote-url">远程绘遇地址</label>
+      <label for="inference-remote-url">{{ inferenceEngineFieldsText('remoteAddress') }}</label>
       <input id="inference-remote-url" v-model.trim="remoteUrl" class="input input-mono" type="url" name="remoteUrl" required
         placeholder="http://100.x.x.x:3211" autocomplete="off" autocapitalize="off" spellcheck="false"
         :disabled="controlsLocked" />
@@ -43,34 +43,36 @@
 
     <label v-if="draft.engine === 'native'" class="inference-remote-toggle inference-paths">
       <input v-model="remoteServe" type="checkbox" :disabled="controlsLocked" />
-      <span>允许其他绘遇连接本机出图</span>
+      <span>{{ inferenceEngineFieldsText('acceptRemote') }}</span>
     </label>
 
     <div v-if="draft.engine === 'native' && draft.remoteServe" class="inference-field">
-      <label for="inference-remote-port">监听端口</label>
+      <label for="inference-remote-port">{{ inferenceEngineFieldsText('port') }}</label>
       <input id="inference-remote-port" v-model.number="remotePort" class="input input-mono" type="number" min="1" max="65535" :disabled="controlsLocked" />
     </div>
 
     <div v-if="draft.engine === 'remote' || draft.remoteServe" class="inference-field inference-paths">
-      <label for="inference-remote-key">连接密钥（64 位十六进制）</label>
+      <label for="inference-remote-key">{{ inferenceEngineFieldsText('key') }}</label>
       <div class="inference-key-row">
         <input id="inference-remote-key" v-model.trim="remoteKey" class="input input-mono" :type="showRemoteKey ? 'text' : 'password'"
           name="remoteKey" required minlength="64" maxlength="64" pattern="[0-9A-Fa-f]{64}"
           autocomplete="off" autocapitalize="off" spellcheck="false" :disabled="controlsLocked" />
-        <button class="btn btn-quiet btn-sm" type="button" @click="showRemoteKey = !showRemoteKey">{{ showRemoteKey ? '隐藏' : '显示' }}</button>
-        <button v-if="draft.remoteServe" class="btn btn-quiet btn-sm" type="button" :disabled="controlsLocked" @click="generateRemoteKey">生成</button>
+        <button class="btn btn-quiet btn-sm" type="button" @click="showRemoteKey = !showRemoteKey">{{ showRemoteKey ? inferenceEngineFieldsText('hide') : inferenceEngineFieldsText('show') }}</button>
+        <button v-if="draft.remoteServe" class="btn btn-quiet btn-sm" type="button" :disabled="controlsLocked" @click="generateRemoteKey">{{ inferenceEngineFieldsText('generate') }}</button>
       </div>
     </div>
 
     <div v-if="videoSetupRequested || draft.engine === 'remote'" class="inference-actions">
-      <button v-if="videoSetupRequested" class="btn btn-quiet btn-sm" type="button" :disabled="videoPathsLocked" @click="emit('videoPaths')">配置模型路径</button>
-      <RouterLink v-if="videoSetupRequested" class="btn btn-quiet btn-sm" :to="videoReturnTarget">返回故事短片</RouterLink>
-      <button v-if="draft.engine === 'remote' && !showLocalPreparation" class="btn btn-quiet btn-sm" type="button" :disabled="localPreparationLocked" @click="emit('localPreparation')">准备本机模型</button>
+      <button v-if="videoSetupRequested" class="btn btn-quiet btn-sm" type="button" :disabled="videoPathsLocked" @click="emit('videoPaths')">{{ inferenceEngineFieldsText('modelPaths') }}</button>
+      <RouterLink v-if="videoSetupRequested" class="btn btn-quiet btn-sm" :to="videoReturnTarget">{{ inferenceEngineFieldsText('backToVideo') }}</RouterLink>
+      <button v-if="draft.engine === 'remote' && !showLocalPreparation" class="btn btn-quiet btn-sm" type="button" :disabled="localPreparationLocked" @click="emit('localPreparation')">{{ inferenceEngineFieldsText('prepareLocal') }}</button>
     </div>
   </form>
 </template>
 
 <script setup lang="ts">
+import { inferenceEngineFieldsText } from '@/i18n/inferenceEngineFields'
+
 import { computed, ref } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import type { InferenceSettings } from '@/types/generation'
@@ -103,15 +105,15 @@ function generateRemoteKey() {
   showRemoteKey.value = true
 }
 
-const engineOptions = [
-  { value: 'native', label: '本机原生' },
-  { value: 'remote', label: '远程绘遇' },
+const engineOptions = computed(() => [
+  { value: 'native', label: inferenceEngineFieldsText('native') },
+  { value: 'remote', label: inferenceEngineFieldsText('remote') },
   { value: 'comfy', label: 'ComfyUI' },
-] as const
-const videoEngineOptions = [
-  { value: 'native', label: '本机原生' },
+] as const)
+const videoEngineOptions = computed(() => [
+  { value: 'native', label: inferenceEngineFieldsText('native') },
   { value: 'comfy', label: 'ComfyUI' },
-] as const
+] as const)
 </script>
 
 <style scoped>

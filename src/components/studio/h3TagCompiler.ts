@@ -3,6 +3,8 @@ import type { WorkbenchForm } from './keyframeDraft'
 export interface KeyframeTag {
   id: string
   label: string
+  /** Optional localized chip label; never used for persisted variation titles. */
+  readonly displayLabel?: string
   directive: string
 }
 

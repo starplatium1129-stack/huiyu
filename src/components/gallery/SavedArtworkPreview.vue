@@ -2,7 +2,7 @@
   <Teleport to="body">
     <FluidTransition :surface="surface" @after-leave="finishClose">
     <div v-show="!closing" ref="dialog" class="art-viewer saved-artwork-preview" :class="{ open: !closing }" data-image-transition
-      role="dialog" aria-modal="true" aria-label="最近作品预览" :aria-hidden="closing" :inert="closing" @keydown="onKey">
+      role="dialog" aria-modal="true" :aria-label="t('recentPreview')" :aria-hidden="closing" :inert="closing" @keydown="onKey">
       <ArtworkViewerStage :items="items" :index="index" :active="!closing" :original="original" :src="viewerUrl"
         :preview-src="surface.previewSrc.value || thumbnail(current)" :card-urls="previews" :request-covers="requestCovers" :neighbor-urls="neighborPreviews" :load-failed="viewerLoadFailed" :reload="retryViewerImage" :title="title"
         @select="select" @close="close" @toggle-original="toggleOriginal" @close-button="closeButton = $event">
@@ -17,6 +17,7 @@
   </Teleport>
 </template>
 <script setup lang="ts">
+import { galleryPreviewsText as t } from '@/i18n/galleryPreviews'
 import '@/assets/css/viewer.css'
 import '@/assets/css/gallery-viewer.css'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
@@ -36,7 +37,7 @@ const items = computed(() => props.items)
 const selectedId = ref(props.item.id)
 const index = computed(() => Math.max(0, items.value.findIndex(item => item.id === selectedId.value)))
 const previews = computed(() => new Map(items.value.map(item => [String(item.id), props.thumbnail(item)])))
-const title = (item: ArtworkRecord) => item.sceneTitle || item.story || '未命名作品'
+const title = (item: ArtworkRecord) => item.sceneTitle || item.story || t('untitled')
 const original = ref(false), closing = ref(false), dialog = ref<HTMLElement | null>(null), closeButton = ref<HTMLElement | null>(null)
 const { viewerUrl, viewerLoadFailed, retryViewerImage, neighborPreviews, current: viewerCurrent, openViewer, closeViewer, onViewerClosed } = useGalleryViewer({
   history: items, visible: items, resetControls: () => {},

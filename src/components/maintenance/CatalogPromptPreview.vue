@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { previewPanelText } from '@/i18n/previewPanel'
+
 import { ref } from 'vue'
 import type { CatalogChange, CatalogRecord } from '@/api/catalogApi'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
@@ -15,8 +17,8 @@ function toggle(event: Event) {
 
 <template>
   <details class="catalog-writing-section catalog-prompt-preview" @toggle="toggle">
-    <StudioDisclosureSummary>绘制提示词预览</StudioDisclosureSummary>
-    <AsyncPanel v-if="revealed" :loader="loadPreview" label="绘制提示词预览" v-slot="{ component }">
+    <StudioDisclosureSummary>{{ previewPanelText('title') }}</StudioDisclosureSummary>
+    <AsyncPanel v-if="revealed" :loader="loadPreview" :label="previewPanelText('title')" v-slot="{ component }">
       <component :is="component" :record="record" :pending="pending" :dirty="dirty" :opened="opened" />
     </AsyncPanel>
   </details>

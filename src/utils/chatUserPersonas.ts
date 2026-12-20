@@ -24,7 +24,10 @@ function makePersonaId(): string {
   return `persona-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
 }
 
-function normalizePersona(raw: unknown, fallbackLabel = '未命名马甲'): UserPersona | null {
+const UNTITLED_PERSONA = '未命名马甲'
+const numberedPersonaLabel = (number: number) => `马甲 ${number}`
+
+function normalizePersona(raw: unknown, fallbackLabel = UNTITLED_PERSONA): UserPersona | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
   const r = raw as Record<string, unknown>
   const base = normalizeChatUserProfile(r)
@@ -42,7 +45,7 @@ export function loadUserPersonaStore(): UserPersonaStore {
     const raw = JSON.parse(localStorage.getItem(CHAT_USER_PERSONAS_KEY) || 'null') as Record<string, unknown> | null
     if (raw && typeof raw === 'object' && Array.isArray(raw.personas) && raw.personas.length) {
       const personas = raw.personas
-        .map((item, idx) => normalizePersona(item, idx === 0 ? '默认马甲' : `马甲 ${idx + 1}`))
+        .map((item, idx) => normalizePersona(item, idx === 0 ? '默认马甲' : numberedPersonaLabel(idx + 1)))
         .filter((item): item is UserPersona => Boolean(item))
         .slice(0, 30)
       if (personas.length) {
@@ -84,7 +87,7 @@ export function saveUserPersonaStore(store: UserPersonaStore): UserPersonaStore 
     ...EMPTY_CHAT_USER_PROFILE,
   }]).slice(0, 30).map((item, idx) => ({
     id: item.id || makePersonaId(),
-    label: (item.label || item.callName || `马甲 ${idx + 1}`).trim().slice(0, 32),
+    label: (item.label || item.callName || numberedPersonaLabel(idx + 1)).trim().slice(0, 32),
     ...normalizeChatUserProfile(item),
   }))
   const activeId = personas.some(p => p.id === store.activeId) ? store.activeId : personas[0]!.id
@@ -112,6 +115,17 @@ export function createBlankPersona(label = '新马甲'): UserPersona {
     label: label.trim().slice(0, 32) || '新马甲',
     ...EMPTY_CHAT_USER_PROFILE,
   }
+}
+
+// These names become part of the saved persona, never localized UI labels.
+export function personaRecordLabel(label: string, callName: string): string {
+  return label.trim().slice(0, 32) || callName || UNTITLED_PERSONA
+}
+export function createNumberedPersona(number: number): UserPersona {
+  return createBlankPersona(numberedPersonaLabel(number))
+}
+export function copyPersona(current: UserPersona): UserPersona {
+  return { ...current, id: makePersonaId(), label: `${current.label.slice(0, 26)} 副本` }
 }
 
 export function resolvePersonaForCharacter(characterId: string): UserPersona {

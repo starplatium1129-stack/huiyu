@@ -195,6 +195,40 @@ fn preferences(root: &Path, profile: &str, bundled: bool) -> Option<Value> {
     }))
 }
 
+fn bounded_preferences(root: &Path, profile: &str, bundled: bool) -> Option<Value> {
+    // A slow filesystem can leave at most one reader outstanding across window reopens.
+    if READING.swap(true, Ordering::AcqRel) {
+        return None;
+    }
+    let (send, recv) = std::sync::mpsc::sync_channel(1);
+    let (root, profile) = (root.to_owned(), profile.to_owned());
+    if std::thread::Builder::new()
+        .name("atelier-visual-seed".into())
+        .spawn(move || {
+            struct Release;
+            impl Drop for Release {
+                fn drop(&mut self) {
+                    READING.store(false, Ordering::Release);
+                }
+            }
+            let _release = Release;
+            let _ = send.send(preferences(&root, &profile, bundled));
+        })
+        .is_err()
+    {
+        READING.store(false, Ordering::Release);
+        return None;
+    }
+    recv.recv_timeout(Duration::from_millis(24)).ok()?
+}
+
+/// The offline install window needs only a language, even while the gateway is paused.
+/// The renderer receives none of the database, workspace, profile or endpoint fields.
+pub fn offline_ui_locale(root: &Path, profile: &str, bundled: bool) -> Option<&'static str> {
+    let prefs = bounded_preferences(root, profile, bundled)?;
+    known(&prefs["uiLocale"], &["zh-CN", "en", "ja"])
+}
+
 /// Called only for the atelier builder. Slow/unavailable files never stall window creation.
 pub fn script(
     root: &Path,
@@ -223,30 +257,7 @@ pub fn script(
     ) {
         return None;
     }
-    // A slow filesystem can leave at most one reader outstanding across window reopens.
-    if READING.swap(true, Ordering::AcqRel) {
-        return None;
-    }
-    let (send, recv) = std::sync::mpsc::sync_channel(1);
-    let (root, profile) = (root.to_owned(), profile.to_owned());
-    if std::thread::Builder::new()
-        .name("atelier-visual-seed".into())
-        .spawn(move || {
-            struct Release;
-            impl Drop for Release {
-                fn drop(&mut self) {
-                    READING.store(false, Ordering::Release);
-                }
-            }
-            let _release = Release;
-            let _ = send.send(preferences(&root, &profile, bundled));
-        })
-        .is_err()
-    {
-        READING.store(false, Ordering::Release);
-        return None;
-    }
-    let prefs = recv.recv_timeout(Duration::from_millis(24)).ok()??;
+    let prefs = bounded_preferences(root, profile, bundled)?;
     let now = SystemTime::now().duration_since(UNIX_EPOCH).ok()?;
     let seed = json!({"bundled": bundled, "gatewayOrigin": port.map(|p| format!("http://127.0.0.1:{p}")),
         "path": path, "prefs":prefs, "issued":now.as_millis() as u64, "loadId":format!("{}-{}",std::process::id(),now.as_nanos())});

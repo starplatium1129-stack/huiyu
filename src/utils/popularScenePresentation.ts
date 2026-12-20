@@ -81,11 +81,14 @@ export const RATING_OPTS = [
 
 const CATEGORY_ORDER = ['全部', '现代日常', '温馨日常', '和风奇幻', '奇幻', '泰拉日常', '泰拉都市', '泰拉自然']
 
+export const adultCategoryId = '成人'
+export function popularCategoryId(blueprint: SceneBlueprint) { return blueprint.adult ? adultCategoryId : blueprint.category }
+
 export function buildPopularCategories(pool: SceneBlueprint[]) {
   const counts = new Map<string, number>()
   counts.set('all', pool.length)
   for (const blueprint of pool) {
-    const key = blueprint.adult ? '成人' : blueprint.category
+    const key = popularCategoryId(blueprint)
     counts.set(key, (counts.get(key) || 0) + 1)
   }
   return [...counts.entries()]
@@ -103,33 +106,6 @@ export function buildPopularCategories(pool: SceneBlueprint[]) {
       if (a.count !== b.count) return b.count - a.count
       return a.label.localeCompare(b.label, 'zh-CN')
     })
-}
-
-const SHOT_LABELS: Record<string, string> = {
-  close: '特写', medium: '半身', wide: '全景', pov: '第一人称',
-  high: '俯视', low: '仰视', side: '侧面', turn: '回眸', over: '自拍', detail: '细节',
-}
-const LIGHT_LABELS: Record<string, string> = {
-  golden: '黄金光', window: '窗光', back: '逆光', moon: '月光',
-  lantern: '暖光', overcast: '阴天光',
-}
-const MOOD_LABELS: Record<string, string> = {
-  warmth: '暖色', calm: '平静', tension: '张力', sad: '忧郁', joy: '欢快',
-}
-
-export function shotLabel(blueprint: SceneBlueprint): string {
-  const shot = inferBlueprintDecisions(blueprint).shot
-  return shot ? SHOT_LABELS[shot] || shot : '自动'
-}
-
-export function lightLabel(blueprint: SceneBlueprint): string {
-  const lighting = inferBlueprintDecisions(blueprint).lighting
-  return lighting ? LIGHT_LABELS[lighting] || lighting : '自动'
-}
-
-export function moodLabel(blueprint: SceneBlueprint): string {
-  const mood = inferBlueprintDecisions(blueprint).colorMood
-  return mood ? MOOD_LABELS[mood] || mood : '自动'
 }
 
 export function artistLabel(blueprint: SceneBlueprint): string {
@@ -152,10 +128,6 @@ export function blueprintContext(blueprint: SceneBlueprint): { source: 'location
   const firstClause = clauses[0] || ''
   const cue = firstClause.length >= 6 ? firstClause : clauses.join('，')
   return hasChinese(cue) ? { source: 'description', text: cue } : { source: 'location', text: location }
-}
-
-export function timeLabel(value: string): string {
-  return ({ morning: '清晨', afternoon: '午后', sunset: '黄昏', evening: '傍晚', night: '夜晚', late_night: '深夜', day: '白天', noon: '中午' } as Record<string, string>)[value] || value || ''
 }
 
 export function sampleRatingOf(blueprint: SceneBlueprint): string {

@@ -1,33 +1,33 @@
 <template>
   <details class="inference-drawer inference-resource-drawer" :open="open" @toggle="open = ($event.target as HTMLDetailsElement).open">
     <StudioDisclosureSummary>
-      <span>本机资源与路径</span>
+      <span>{{ inferenceResourceDrawerText('title') }}</span>
       <span v-if="resourceSummaryMeta" class="inference-summary-meta">{{ resourceSummaryMeta }}</span>
     </StudioDisclosureSummary>
     <div class="inference-drawer-body" data-disclosure-content>
       <section v-if="discovery" class="inference-scan" aria-labelledby="inference-reuse-title">
         <div class="inference-scan-copy">
-          <h4 id="inference-reuse-title">本机扫描</h4>
-          <span class="inference-chip">{{ discovery.modelCount }} 底模</span>
+          <h4 id="inference-reuse-title">{{ inferenceResourceDrawerText('localScan') }}</h4>
+          <span class="inference-chip">{{ inferenceResourceDrawerText('modelCount', { modelCount: discovery.modelCount }) }}</span>
           <span class="inference-chip">{{ discovery.loraCount }} LoRA</span>
         </div>
         <div class="inference-inline-actions">
-          <button class="btn btn-quiet btn-sm" type="button" :disabled="busy" @click="emit('refresh')">重新扫描</button>
+          <button class="btn btn-quiet btn-sm" type="button" :disabled="busy" @click="emit('refresh')">{{ inferenceResourceDrawerText('scan') }}</button>
           <button class="btn btn-primary btn-sm" type="button" :disabled="busy || dirty || !discovery.canAdopt || !adoptionChanges" @click="emit('adopt')">
-            {{ saving ? '保存中…' : !discovery.canAdopt ? '待补齐' : adoptionChanges ? '采用路径' : '已采用' }}
+            {{ saving ? inferenceResourceDrawerText('saving') : !discovery.canAdopt ? inferenceResourceDrawerText('incomplete') : adoptionChanges ? inferenceResourceDrawerText('usePath') : inferenceResourceDrawerText('inUse') }}
           </button>
         </div>
-        <p v-if="discovery.missing.length" class="inference-missing">尚缺：{{ discovery.missing.join(' · ') }}</p>
+        <p v-if="discovery.missing.length" class="inference-missing">{{ inferenceResourceDrawerText('missingList', { value: discovery.missing.join(' · ') }) }}</p>
       </section>
 
-      <form class="inference-path-grid" aria-label="本机绝对路径" @submit.prevent="emit('save')">
-        <fieldset v-for="group in pathGroups" :key="group.title" class="inference-path-card">
+      <form class="inference-path-grid" :aria-label="inferenceResourceDrawerText('absolutePath')" @submit.prevent="emit('save')">
+        <fieldset v-for="group in pathGroups" :key="group.fields[0].key" class="inference-path-card">
           <legend>{{ group.title }}</legend>
           <div v-for="field in group.fields" :key="field.key" class="inference-field">
             <label :for="field.id">
               <span>{{ field.label }}</span>
               <span v-if="diagnostics && field.key !== 'adapterPython'" class="inference-dot" :data-ok="diagnostics.files[field.key]">
-                {{ diagnostics.files[field.key] ? '就绪' : '缺失' }}
+                {{ diagnostics.files[field.key] ? inferenceResourceDrawerText('ready') : inferenceResourceDrawerText('missing') }}
               </span>
             </label>
             <input :id="field.id" v-model="field.model.value" class="input input-mono" type="text"
@@ -35,23 +35,21 @@
           </div>
         </fieldset>
         <button v-if="pathDirty" class="inference-path-save btn btn-primary btn-sm" type="submit" :disabled="controlsLocked">
-          {{ saving ? '保存中…' : '保存设置' }}
+          {{ saving ? inferenceResourceDrawerText('saving') : inferenceResourceDrawerText('save') }}
         </button>
       </form>
 
       <details v-if="discovery?.pythonCandidates?.length" class="inference-python-reuse">
-        <StudioDisclosureSummary>使用已有 Python 环境</StudioDisclosureSummary>
+        <StudioDisclosureSummary>{{ inferenceResourceDrawerText('existingPython') }}</StudioDisclosureSummary>
         <div class="inference-python-list" data-disclosure-content>
-          <p class="inference-missing">仅采用信任的环境。采用后重启运行时。</p>
+          <p class="inference-missing">{{ inferenceResourceDrawerText('trust') }}</p>
           <div v-for="candidate in discovery.pythonCandidates" :key="candidate.python" class="inference-python-row">
             <div class="inference-address">
-              <strong>{{ candidate.anima && candidate.adapters ? 'Anima · 图像与视频适配器' : candidate.anima ? 'Anima' : candidate.adapters ? '图像与视频适配器' : 'CUDA PyTorch · 缺少扩展依赖' }}</strong>
+              <strong>{{ candidate.anima && candidate.adapters ? inferenceResourceDrawerText('animaAdapters') : candidate.anima ? 'Anima' : candidate.adapters ? inferenceResourceDrawerText('adapters') : inferenceResourceDrawerText('depsMissing') }}</strong>
               <code>{{ candidate.python }}</code>
             </div>
             <button v-if="candidate.anima || candidate.adapters" class="btn btn-quiet btn-sm" type="button"
-              :disabled="busy || dirty || !canAdoptPython(candidate)" @click="emit('adoptPython', candidate)">
-              采用此 Python
-            </button>
+              :disabled="busy || dirty || !canAdoptPython(candidate)" @click="emit('adoptPython', candidate)">{{ inferenceResourceDrawerText('usePython') }}</button>
           </div>
         </div>
       </details>
@@ -60,6 +58,8 @@
 </template>
 
 <script setup lang="ts">
+import { inferenceResourceDrawerText } from '@/i18n/inferenceResourceDrawer'
+
 import { computed } from 'vue'
 import type { InferenceDiagnostics, InferenceDiscovery, InferenceSettings, LocalPythonCandidate } from '@/types/generation'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
@@ -90,8 +90,8 @@ const emit = defineEmits<{
 const resourceSummaryMeta = computed(() => {
   if (props.discovery) {
     return props.discovery.missing.length
-      ? `${props.discovery.modelCount} 底模 · 尚缺 ${props.discovery.missing.length} 项`
-      : `${props.discovery.modelCount} 底模 · ${props.discovery.loraCount} LoRA`
+      ? inferenceResourceDrawerText('scanMissing', { modelCount: props.discovery.modelCount, length: props.discovery.missing.length })
+      : inferenceResourceDrawerText('scanComplete', { modelCount: props.discovery.modelCount, loraCount: props.discovery.loraCount })
   }
   return ''
 })
@@ -103,17 +103,17 @@ function path(key: PathKey, id: string, label: string) {
   }
 }
 
-const pathGroups = [
-  { title: '模型目录', fields: [
-    path('modelsRoot', 'inference-modelsRoot', '模型根目录'),
-    path('lorasRoot', 'inference-lorasRoot', 'LoRA 目录'),
+const pathGroups = computed(() => [
+  { title: inferenceResourceDrawerText('modelDir'), fields: [
+    path('modelsRoot', 'inference-modelsRoot', inferenceResourceDrawerText('modelRoot')),
+    path('lorasRoot', 'inference-lorasRoot', inferenceResourceDrawerText('loraDir')),
   ] },
-  { title: '推理环境', fields: [
+  { title: inferenceResourceDrawerText('environment'), fields: [
     path('python', 'inference-python', 'Anima Python'),
-    path('adapterPython', 'inference-adapter-python', '适配器 Python（MOSS / Krea / Qwen / 视频）'),
-    path('worker', 'inference-worker', '推理 Worker'),
+    path('adapterPython', 'inference-adapter-python', inferenceResourceDrawerText('adapterPython')),
+    path('worker', 'inference-worker', inferenceResourceDrawerText('worker')),
   ] },
-]
+])
 </script>
 
 <style scoped>

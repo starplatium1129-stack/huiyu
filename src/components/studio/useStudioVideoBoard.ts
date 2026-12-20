@@ -1,3 +1,4 @@
+import { videoBoardFeedbackText } from '@/i18n/videoBoardFeedback'
 import { computed, onActivated, onDeactivated, onMounted, onScopeDispose, ref, shallowRef } from 'vue'
 import { ApiClientError } from '@/api/client'
 import { captureBrowserStudioVideoApi } from '@/api/browserStudioVideoApi'
@@ -33,7 +34,7 @@ function accepted(board: StudioVideoBoard, submission: Submission) {
     : board.runs.some((run) => run.batchId === submission.id)
 }
 export const activeRun = (run: StudioVideoRun) => run.status === 'queued' || run.status === 'running'
-export const videoError = (error: unknown) => (error instanceof Error ? error.message : '分镜视频暂时无法读取。')
+export const videoError = (error: unknown) => (error instanceof Error ? error.message : videoBoardFeedbackText('unavailable'))
 
 export function useStudioVideoBoard(props: BoardProps) {
   const api =
@@ -70,7 +71,7 @@ export function useStudioVideoBoard(props: BoardProps) {
     } catch {
       /* A damaged receipt must not hide the project history. */
     }
-    throw new Error('上次提交的批次记录无法读取，请先核对项目生成历史。')
+    throw new Error(videoBoardFeedbackText('journalUnreadable'))
   }
   async function clearPending(id: string) {
     check()
@@ -125,12 +126,12 @@ export function useStudioVideoBoard(props: BoardProps) {
     if (ended.length)
       notice.value =
         ended.length === 1 && ended[0]!.status === 'succeeded'
-          ? `「${ended[0]!.shotTitle}」已生成，视频已存入素材库。`
-          : `${ended.length} 个镜头任务已结束，可在生成历史中查看。`
+          ? videoBoardFeedbackText('generated', { value: ended[0]!.shotTitle })
+          : videoBoardFeedbackText('finished', { length: ended.length })
     if (endedExports.length)
       notice.value = endedExports.some((item) => item.status === 'succeeded')
-        ? '整片导出已完成，可以播放或保存视频文件。'
-        : '整片导出已结束，可查看导出记录。'
+        ? videoBoardFeedbackText('exported')
+        : videoBoardFeedbackText('exportEnded')
   }
   function schedule() {
     clearTimeout(timer)
@@ -241,15 +242,15 @@ export function useStudioVideoBoard(props: BoardProps) {
     try {
       let next: StudioVideoBoard
       if ('options' in batch) {
-        if (!api.submitExport) throw new Error('当前工作区未连接整片导出。')
+        if (!api.submitExport) throw new Error(videoBoardFeedbackText('exportOffline'))
         next = await api.submitExport(batch, life.signal)
       } else next = await api.submit(batch, life.signal)
-      if (!accepted(next, batch)) throw new Error('尚未取得提交回执。')
+      if (!accepted(next, batch)) throw new Error(videoBoardFeedbackText('noReceipt'))
       await accept(next)
       notice.value =
         'options' in batch
-          ? `已提交 ${batch.shots.length} 个镜头的整片导出。`
-          : `已提交 ${batch.shots.length} 个镜头。`
+          ? videoBoardFeedbackText('exportSent', { length: batch.shots.length })
+          : videoBoardFeedbackText('submitted', { length: batch.shots.length })
     } catch (e) {
       check()
       if (e instanceof ApiClientError && e.kind === 'http' && e.responseBody?.submissionNotAccepted === true) {
@@ -257,21 +258,21 @@ export function useStudioVideoBoard(props: BoardProps) {
         await props.refresh()
         throw e
       }
-      throw new Error(`${videoError(e)} 可以继续核对或重送原批次。`)
+      throw new Error(videoBoardFeedbackText('canVerify', { value: videoError(e) }))
     }
   }
   const enqueue = (prepare: () => Promise<Submission>) =>
     change(async () => {
       if (!api) return
       pending.value = readPending()
-      if (pending.value) throw new Error('请先核对上次提交的批次。')
+      if (pending.value) throw new Error(videoBoardFeedbackText('verifyPrevious'))
       const batch = await prepare()
       check()
-      if (!validVideoBatch(batch) && !validStudioExportInput(batch)) throw new Error('请检查所选镜头、版本与设置。')
+      if (!validVideoBatch(batch) && !validStudioExportInput(batch)) throw new Error(videoBoardFeedbackText('checkInputs'))
       await writeJournal(api.journalKey, JSON.stringify(batch)).confirm()
       check()
       pending.value = readPending()
-      if (pending.value?.id !== batch.id) throw new Error('另一窗口已更改待提交的批次，请先核对项目历史。')
+      if (pending.value?.id !== batch.id) throw new Error(videoBoardFeedbackText('otherWindow'))
       await send(batch)
     })
   const submit = (prepare: () => Promise<StudioVideoInput[]>) =>
@@ -286,7 +287,7 @@ export function useStudioVideoBoard(props: BoardProps) {
       const next = await api.list(life.signal)
       await accept(next)
       if (accepted(next, saved)) {
-        notice.value = '已找到原批次。'
+        notice.value = videoBoardFeedbackText('found')
         return
       }
       await send(saved)
@@ -298,15 +299,15 @@ export function useStudioVideoBoard(props: BoardProps) {
       await accept(next)
       notice.value =
         next.runs.find((item) => item.id === run.id)?.status === 'cancelled'
-          ? '这条镜头任务已取消。'
-          : '已请求取消，正在核对镜头状态。'
+          ? videoBoardFeedbackText('cancelled')
+          : videoBoardFeedbackText('cancelRequested')
     })
   const pause = () =>
     change(async () => {
       if (!api || !queue.value) return
       queue.value = await api.queue(life.signal, !queue.value.paused)
       queueError.value = ''
-      notice.value = queue.value.paused ? '本机队列已暂停接续任务，正在执行的镜头会继续生成。' : '本机队列已继续。'
+      notice.value = queue.value.paused ? videoBoardFeedbackText('paused') : videoBoardFeedbackText('resumed')
     })
   const selectCurrent = (run: StudioVideoRun) =>
     change(async () => {
@@ -320,7 +321,7 @@ export function useStudioVideoBoard(props: BoardProps) {
         check()
         await props.refresh()
       }
-      notice.value = `已替换「${shot.title}」在时间线上的成片。`
+      notice.value = videoBoardFeedbackText('replaced', { title: shot.title })
     })
   const cancelExport = (record: StudioExportRecord) =>
     change(async () => {
@@ -331,7 +332,7 @@ export function useStudioVideoBoard(props: BoardProps) {
       )
         return
       await accept(await api.cancelExport(record.id, life.signal))
-      notice.value = '已请求取消这次整片导出。'
+      notice.value = videoBoardFeedbackText('cancelExport')
     })
   const refreshBoard = () =>
     change(async () => {

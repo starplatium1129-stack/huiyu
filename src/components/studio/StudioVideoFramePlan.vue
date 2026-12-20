@@ -2,11 +2,11 @@
   <div class="studio-video-form">
     <div class="studio-video-fields">
       <div>
-        <label for="studio-frameplan-model">补帧模型</label>
+        <label for="studio-frameplan-model">{{ framePlanText('model') }}</label>
         <StudioSelect id="studio-frameplan-model" v-model="plan.modelId" :options="models" :disabled="busy" />
       </div>
       <div>
-        <label for="studio-frameplan-canvas">关键帧画幅</label>
+        <label for="studio-frameplan-canvas">{{ framePlanText('canvas') }}</label>
         <StudioSelect
           id="studio-frameplan-canvas"
           v-model="plan.canvas"
@@ -15,13 +15,13 @@
         />
       </div>
       <div>
-        <label for="studio-frameplan-asset">图片参考</label>
+        <label for="studio-frameplan-asset">{{ framePlanText('images') }}</label>
         <StudioSelect
           id="studio-frameplan-asset"
           v-model="picked"
           :options="versions"
           searchable
-          placeholder="选择素材版本"
+          :placeholder="framePlanText('version')"
           :disabled="busy || !versions.length || plan.referenceVersionIds.length >= 4"
         />
       </div>
@@ -33,18 +33,15 @@
         :disabled="busy || !picked || full || plan.referenceVersionIds.includes(picked)"
         @click="add"
       >
-        <ArchiveIcon name="plus" />加入参考
-      </button>
+        <ArchiveIcon name="plus" />{{ framePlanText('add') }}</button>
       <button
         type="button"
         class="btn btn-ghost btn-sm"
         :disabled="busy || !workbenchReferences().length"
         @click="useWorkbench"
-      >
-        沿用关键帧工坊参考
-      </button>
+      >{{ framePlanText('reuse') }}</button>
     </div>
-    <ol v-if="plan.referenceVersionIds.length" class="studio-ref-list" aria-label="补帧参考图顺序">
+    <ol v-if="plan.referenceVersionIds.length" class="studio-ref-list" :aria-label="framePlanText('order')">
       <li v-for="(id, index) in plan.referenceVersionIds" :key="id">
         <StudioAssetThumb :version="data.versions.find((v) => v.id === id)" />
         <span class="studio-ref-name">{{ index + 1 }}. {{ versionLabel(data, id) }}</span>
@@ -52,33 +49,27 @@
           type="button"
           class="btn btn-ghost btn-sm"
           :disabled="busy || index === 0"
-          :aria-label="'上移参考图 ' + (index + 1)"
+          :aria-label="framePlanText('raise', { value: (index + 1) })"
           @click="move(index, -1)"
-        >
-          上移
-        </button>
+        >{{ framePlanText('up') }}</button>
         <button
           type="button"
           class="btn btn-ghost btn-sm"
           :disabled="busy || index === plan.referenceVersionIds.length - 1"
-          :aria-label="'下移参考图 ' + (index + 1)"
+          :aria-label="framePlanText('lower', { value: (index + 1) })"
           @click="move(index, 1)"
-        >
-          下移
-        </button>
+        >{{ framePlanText('down') }}</button>
         <button
           type="button"
           class="btn btn-ghost btn-sm"
           :disabled="busy"
-          :aria-label="'移除参考图 ' + (index + 1)"
+          :aria-label="framePlanText('removeRef', { value: (index + 1) })"
           @click="plan.referenceVersionIds.splice(index, 1)"
-        >
-          移除
-        </button>
+        >{{ framePlanText('remove') }}</button>
       </li>
     </ol>
     <div v-if="missingFirst">
-      <label for="studio-frameplan-first">首帧画面变化</label>
+      <label for="studio-frameplan-first">{{ framePlanText('first') }}</label>
       <textarea
         id="studio-frameplan-first"
         v-model="plan.firstPrompt"
@@ -86,11 +77,11 @@
         rows="2"
         maxlength="2000"
         :disabled="busy"
-        placeholder="例如，角色刚走到窗前。留空时使用各镜头的描述。"
+        :placeholder="framePlanText('firstHint')"
       />
     </div>
     <div v-if="missingLast">
-      <label for="studio-frameplan-last">尾帧画面变化</label>
+      <label for="studio-frameplan-last">{{ framePlanText('last') }}</label>
       <textarea
         id="studio-frameplan-last"
         v-model="plan.lastPrompt"
@@ -98,13 +89,15 @@
         rows="2"
         maxlength="2000"
         :disabled="busy"
-        placeholder="例如，角色转身望向镜头。留空时使用各镜头的描述。"
+        :placeholder="framePlanText('lastHint')"
       />
     </div>
     <p v-if="feedback" role="status" class="studio-caption">{{ feedback }}</p>
   </div>
 </template>
 <script setup lang="ts">
+import { framePlanText } from '@/i18n/framePlan'
+
 import { computed, ref } from 'vue'
 import type { StudioFramePlan } from '@/api/studioVideoApi'
 import type { StudioProjectSnapshot } from '@/storage/studioProjectRepository'
@@ -127,12 +120,12 @@ const models = [
   { value: 'flux-kontext-dev', label: 'FLUX.1 Kontext' },
   { value: 'minimax-h3-image-q4', label: 'MiniMax H3 Image Q4' },
 ]
-const canvasOptions = Object.entries(canvases).map(([value, item]) => ({ value, label: item.label }))
+const canvasOptions = computed(() => Object.entries(canvases).map(([value, item]) => ({ value, label: item.label })))
 const versions = computed(() => {
   const titles = new Map(props.data.assets.map((asset) => [asset.id, asset.title]))
   return props.data.versions
     .filter((v) => imageVersion(v) && !referenceIssue(v))
-    .map((v) => ({ value: v.id, label: (titles.get(v.assetId) || '素材') + ' · v' + v.number }))
+    .map((v) => ({ value: v.id, label: (titles.get(v.assetId) || framePlanText('asset')) + ' · v' + v.number }))
 })
 const full = computed(() => plan.value.referenceVersionIds.length >= 4)
 function add() {
@@ -149,16 +142,16 @@ function add() {
 function useWorkbench() {
   const ids = props.workbenchReferences()
   if (ids.length < 1 || ids.length > 4 || ids.some((id) => !versions.value.some((v) => v.value === id))) {
-    feedback.value = '请在关键帧工坊选择 1 至 4 张可用的 PNG、JPEG 或 WebP 参考图。'
+    feedback.value = framePlanText('select')
     return
   }
   plan.value.referenceVersionIds = [...ids]
-  feedback.value = '已沿用工坊中的参考顺序。'
+  feedback.value = framePlanText('reused')
 }
 function move(index: number, direction: number) {
   const refs = plan.value.referenceVersionIds
   const [item] = refs.splice(index, 1)
   if (item) refs.splice(index + direction, 0, item)
-  feedback.value = `参考图已移至第 ${index + direction + 1} 位。`
+  feedback.value = framePlanText('moved', { value: index + direction + 1 })
 }
 </script>

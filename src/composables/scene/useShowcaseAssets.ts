@@ -1,3 +1,4 @@
+import { showcaseText as t } from '@/i18n/showcase'
 import { computed, markRaw, onActivated, onDeactivated, onScopeDispose, readonly, ref, shallowRef, watch } from 'vue'
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { readResponse } from '@/api/client'
@@ -88,17 +89,17 @@ async function readCatalogue(signal: AbortSignal, fresh: boolean, refreshImages:
     })
     if (head?.ok && head.headers.get('etag') === previous.etag) {
       signal.throwIfAborted()
-      if (source !== identity || !snapshot) throw new DOMException('样张来源已更改', 'AbortError')
+      if (source !== identity || !snapshot) throw new DOMException(t('sampleSourceChanged'), 'AbortError')
       publishedRequest = Math.max(publishedRequest, revision)
       return snapshot.entries
     }
   }
   const response = await runtimeFetch(fresh ? path + '&refresh=1' : path, { signal, cache: 'no-cache' })
   const raw = await readResponse(response, signal)
-  if (source !== identity) throw new DOMException('样张来源已更改', 'AbortError')
+  if (source !== identity) throw new DOMException(t('sampleSourceChanged'), 'AbortError')
   if (revision < publishedRequest) {
     if (snapshot) return snapshot.entries
-    throw new DOMException('样张来源已更改', 'AbortError')
+    throw new DOMException(t('sampleSourceChanged'), 'AbortError')
   }
   const entries = parseShowcaseManifest(raw).entries
   // Asset lookup rejects ambiguous IDs. The journal retains the manifest parser's first valid row.
@@ -153,7 +154,7 @@ export async function readShowcaseDetails(ids: readonly string[], signal: AbortS
 export async function readShowcaseStories(signal: AbortSignal): Promise<Map<string, string>> {
   const response = await runtimeFetch('/scene-showcase/manifest.json?view=stories', { signal, cache: 'no-cache' })
   const raw = await readResponse(response, signal)
-  if (!Array.isArray(raw.entries)) throw new Error('样张故事索引格式无效')
+  if (!Array.isArray(raw.entries)) throw new Error(t('invalidStoryIndex'))
   const stories = new Map<string, string>()
   for (const row of raw.entries) {
     if (typeof row?.id === 'string' && typeof row.story === 'string') stories.set(row.id, row.story)
@@ -165,12 +166,12 @@ export async function readShowcaseStories(signal: AbortSignal): Promise<Map<stri
 export function useShowcaseAssets(
   errorMessage = (error: unknown, fallback: string) => error instanceof Error ? error.message : fallback,
   enabled: () => boolean = () => true,
-  timeoutMessage = () => '读取样张清单超时，请检查连接后重试',
+  timeoutMessage = () => t('manifestReadTimeout'),
 ) {
   const loading = ref(false)
   const failure = shallowRef<{ kind: 'timeout' } | { kind: 'read'; cause: unknown }>()
   const error = computed(() => !failure.value ? '' : failure.value.kind === 'timeout' ? timeoutMessage()
-    : errorMessage(failure.value.cause, '样张清单暂时无法读取'))
+    : errorMessage(failure.value.cause, t('manifestReadFailed')))
   let alive = true, request: AbortController | undefined
   let activated = false, active = true
   onScopeDispose(() => { alive = false; request?.abort() })

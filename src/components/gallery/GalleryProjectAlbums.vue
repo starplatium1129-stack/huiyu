@@ -1,21 +1,22 @@
 <template>
-  <section v-if="albums.length" ref="root" class="gallery-albums tw:mb-s-4" :aria-label="characters ? '角色画册' : '我的画册'">
+  <section v-if="albums.length" ref="root" class="gallery-albums tw:mb-s-4" :aria-label="characters ? t('characterAlbums') : t('myAlbums')">
     <header class="gallery-albums-heading tw:mb-s-3">
-      <h2>{{ characters ? '角色画册' : '我的画册' }} <span>{{ countsPending ? '已显示 ' : '' }}{{ albums.length }} {{ characters ? '位角色' : '本' }}</span></h2>
+      <h2>{{ characters ? t('characterAlbums') : t('myAlbums') }} <span>{{ characters ? (countsPending ? t('shownCharacters', { count: albums.length }) : t('characterCount', { count: albums.length })) : (countsPending ? t('shownAlbums', { count: albums.length }) : t('groupCount', { count: albums.length })) }}</span></h2>
     </header>
-    <div ref="listRoot" class="gallery-albums-track artwork-albums-track" role="group" :aria-label="characters ? '按角色翻阅作品' : '按画册翻阅作品'">
+    <div ref="listRoot" class="gallery-albums-track artwork-albums-track" role="group" :aria-label="characters ? t('browseCharacters') : t('browseAlbums')">
       <div v-for="album in albums" :key="album.id" class="gallery-album-entry" :data-list-key="album.id">
       <button class="gallery-album artwork-album tw:rounded-lg" type="button" :aria-pressed="selectedId === album.id"
         :data-album-id="album.id" :aria-label="`${album.title}，${countLabel(album)}`" @click="emit('select', album.id)">
         <GalleryAlbumFace :album="album" :label="countLabel(album)" :visible-ids="visibleIds" />
       </button>
-      <template v-if="album.kind === 'smart'"><p class="gallery-album-rule">{{ album.ruleSummary }}</p><div class="gallery-album-actions"><button type="button" :disabled="busy" :aria-label="`编辑智能画册：${album.title}`" @click="emit('edit',album.id)">编辑条件</button><button type="button" :disabled="busy" :aria-label="`移除智能画册：${album.title}`" @click="emit('remove',album.id)">移除画册</button></div></template>
+      <template v-if="album.kind === 'smart'"><p class="gallery-album-rule">{{ album.ruleSummary }}</p><div class="gallery-album-actions"><button type="button" :disabled="busy" :aria-label="t('editNamed', { title: album.title })" @click="emit('edit',album.id)">{{ t('editRule') }}</button><button type="button" :disabled="busy" :aria-label="t('removeNamed', { title: album.title })" @click="emit('remove',album.id)">{{ t('removeAlbum') }}</button></div></template>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { galleryAlbumsText as t } from '@/i18n/galleryAlbums'
 import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import GalleryAlbumFace from './GalleryAlbumFace.vue'
 import { useListTransition } from '@/composables/useListTransition'
@@ -25,7 +26,7 @@ import '@/assets/css/album-cards.css'
 const props = withDefaults(defineProps<{ albums: readonly GalleryProjectAlbum[]; selectedId: string; characters?: boolean; busy?: boolean }>(), { characters: false, busy: false })
 const emit = defineEmits<{ select: [id: string]; edit: [id: string]; remove: [id: string]; visible: [ids: string[]] }>()
 const countsPending = computed(() => props.albums.some(album => album.countPending))
-function countLabel(album: GalleryProjectAlbum) { return album.countPending ? '数量待确认' : `${album.count} 幅作品` }
+function countLabel(album: GalleryProjectAlbum) { return album.countPending ? t('countUnknown') : t('workCount', { count: album.count }) }
 const root = ref<HTMLElement | null>(null)
 const listRoot = ref<HTMLElement | null>(null)
 useListTransition(listRoot, () => props.albums.map(album => album.id))

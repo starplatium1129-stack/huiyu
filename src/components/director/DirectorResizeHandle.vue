@@ -1,12 +1,13 @@
 <template>
   <div class="director-resize-handle" :class="side" role="separator" tabindex="0" aria-orientation="vertical"
-    :aria-label="side === 'materials' ? '调整素材栏宽度' : '调整参数栏宽度'" :aria-valuemin="side === 'materials' ? 240 : 280"
-    :aria-valuemax="560" :aria-valuenow="Math.round(width)" :aria-valuetext="`${Math.round(width)} 像素`"
+    :aria-label="side === 'materials' ? panelText('resizeAssets') : panelText('resizeInspector')" :aria-valuemin="side === 'materials' ? 240 : 280"
+    :aria-valuemax="560" :aria-valuenow="Math.round(width)" :aria-valuetext="panelText('pixels', { value1: Math.round(width) })"
     @pointerdown="emit('start', $event)" @pointermove="emit('move', $event)" @pointerup="emit('finish', $event)"
     @pointercancel="emit('finish', $event)" @lostpointercapture="emit('finish', $event)" @keydown="emit('key', $event)"
     @click="emit('click', $event)" @dblclick="emit('reset', $event)" />
 </template>
 <script setup lang="ts">
+import { drawingCanvasActionsText as panelText } from '@/i18n/drawingCanvasActions'
 import { onBeforeUnmount } from 'vue'
 defineProps<{ side: 'materials' | 'inspector'; width: number }>()
 const emit = defineEmits<{ start: [event: PointerEvent]; move: [event: PointerEvent]; finish: [event?: PointerEvent]; click: [event: MouseEvent]; key: [event: KeyboardEvent]; reset: [event: MouseEvent] }>()

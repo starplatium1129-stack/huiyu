@@ -62,7 +62,7 @@ export interface PromptPreviewContext {
 }
 
 type LayerId = 'quality' | 'identity' | 'artist' | 'visual' | 'prose'
-interface PreviewGroup { label?: string; tokens: string[] }
+interface PreviewGroup { label?: string; kind?: 'character' | 'copyright'; tokens: string[] }
 export interface PromptPreviewLayer {
   id: LayerId
   number: string
@@ -100,7 +100,7 @@ export function promptPreviewScopes(positive: string, context: PromptPreviewCont
     return [
       { id:'quality', number:'01', label:'质量 / 分级', empty:'未使用', groups:[{ tokens:qualityTags }] },
       { id:'identity', number:'02', label:'角色与作品', empty:'未指定', groups:[
-        { label:'角色', tokens:characterTags }, { label:'作品', tokens:copyrightTags },
+        { label:'角色', kind:'character', tokens:characterTags }, { label:'作品', kind:'copyright', tokens:copyrightTags },
       ] },
       { id:'artist', number:'03', label:'画师', empty:'未选择画师', groups:[{ tokens:artistTags }] },
       { id:'visual', number:'04', label:'画面标签', empty:'待添加', groups:[{ tokens:visualTags }] },

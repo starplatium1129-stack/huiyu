@@ -1,16 +1,17 @@
 <template>
   <Teleport to="body">
     <dialog ref="dialog" class="deferred-dialog" :aria-labelledby="headingId" @cancel.prevent="cancel()" @close="onClosed" @click="backdropClose">
-      <header><h2 :id="headingId"><ArchiveIcon :name="icon" />{{ title }}</h2><button class="btn btn-ghost btn-icon" type="button" :aria-label="'取消' + title" autofocus @click="cancel()"><ArchiveIcon name="close" /></button></header>
+      <header><h2 :id="headingId"><ArchiveIcon :name="icon" />{{ title }}</h2><button class="btn btn-ghost btn-icon" type="button" :aria-label="panelText('cancelNamed', { title })" autofocus @click="cancel()"><ArchiveIcon name="close" /></button></header>
       <AsyncPanel class="deferred-dialog-body" :loader="loadDialog" :label="title" v-slot="{ component }">
         <slot v-if="handedOff && !closed && route.path === initialPath" :component="component" />
       </AsyncPanel>
-      <footer><button class="btn btn-ghost" type="button" @click="cancel()">取消</button></footer>
+      <footer><button class="btn btn-ghost" type="button" @click="cancel()">{{ panelText('cancel') }}</button></footer>
     </dialog>
   </Teleport>
 </template>
 
 <script setup lang="ts">
+import { drawingCanvasActionsText as panelText } from '@/i18n/drawingCanvasActions'
 import { onBeforeUnmount, onDeactivated, onMounted, ref, useId, watch, type Component } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'

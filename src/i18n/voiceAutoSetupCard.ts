@@ -1,0 +1,47 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  title: "一键准备本机语音",
+  vox: "VoxCPM2 原生语音",
+  gsv: "GPT-SoVITS 零 Python 日语语音",
+  setup: "一键准备 · {value}",
+  downloading: "正在自动下载并配置原生语音…",
+  checking: "正在检查可自动准备的语音组件…",
+  components: "将自动补齐：{value}。全程免 Python，完成后自动启用，保留已有自定义声线。",
+  download: "预计下载 {value}",
+  local: "组件已在本地，可直接启用",
+  space: "{value}， 需预留约 {value2} 空间。",
+  preparing: "准备中…",
+  enable: "一键下载并启用",
+  cancelling: "取消中…",
+  cancel: "取消准备",
+  recheck: "重新检查",
+  unknown: "语音状态尚未确认，请先刷新检查。",
+  unsupported: "当前设备暂不支持此原生语音引擎。",
+  lowSpace: "工作区可用空间不足，至少需要 {value}。",
+  workspaceChanged: "工作区已变化，请回到原目录核对。",
+  recordChanged: "语音准备记录已变化，请重新核对进度。",
+  recordMismatch: "返回的记录与原语音操作不符。",
+  restart: "工作区已变更，请重启绘遇后重新检查。",
+  awaitingResult: "尚未收到语音准备结果。",
+  cancelled: "已取消语音准备，已下载文件已保留。",
+  incomplete: "语音准备未完成",
+  missingAfterRestart: "重启后未查到原编号。请核对已安装的组件，再决定是否重新提交。",
+  missingId: "尚未查到原编号。仍无记录时请完全退出并重启绘遇后再检查。",
+  restarted: "后台已重启，尚未收到原任务的结束记录。",
+  readFailed: "无法读取语音准备状态。",
+  checkOriginal: "语音准备结果待确认，请点「重新检查」核对原编号，不会重复下载。",
+  otherWorkspace: "其他工作区正在准备语音，请到原工作区查看进度。",
+  submitting: "正在提交语音自动准备任务…",
+  controlBusy: "控制室另有操作进行中，请等待结束后再试。",
+  pendingReceipt: "另有原生安装回执待核对，请先在原安装入口重新检查。",
+  changed: "语音方式或工作区已变化，未提交请求。请重新检查。",
+  cancelPending: "正在取消语音准备…",
+  cancelFailed: "发送取消请求失败",
+} as const
+
+export type VoiceAutoSetupCardMessageKey = keyof typeof messages
+export const voiceAutoSetupCardText = createLocaleBook('voiceAutoSetupCard', messages, {
+  en: () => import('./en/voiceAutoSetupCard'),
+  ja: () => import('./ja/voiceAutoSetupCard'),
+})

@@ -1,64 +1,65 @@
 <template>
   <article class="qwen-studio">
     <div class="qwen-layout">
-      <section class="qwen-canvas" aria-label="图像预览">
-        <div class="qwen-toolbar"><div class="studio-segments" role="group" aria-label="预览图片"><AnimatedSelection />
-          <button type="button" :class="{ active: preview === 'result' }" :aria-pressed="preview === 'result'" @click="preview = 'result'">生成结果</button>
-          <button type="button" :class="{ active: preview === 'source' }" :aria-pressed="preview === 'source'" :disabled="!sourceUrl" @click="referencePreview = ''; preview = 'source'">输入图片</button>
+      <section class="qwen-canvas" :aria-label="t('imagePreview')">
+        <div class="qwen-toolbar"><div class="studio-segments" role="group" :aria-label="t('previewSelector')"><AnimatedSelection />
+          <button type="button" :class="{ active: preview === 'result' }" :aria-pressed="preview === 'result'" @click="preview = 'result'">{{ t('result') }}</button>
+          <button type="button" :class="{ active: preview === 'source' }" :aria-pressed="preview === 'source'" :disabled="!sourceUrl" @click="referencePreview = ''; preview = 'source'">{{ t('input') }}</button>
         </div><span v-if="result && preview === 'result'">{{ result.input.width }} × {{ result.input.height }}</span>
-          <button ref="sourceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="picker?.click()"><ArchiveIcon name="upload" />{{ source ? '更换原图' : '导入编辑原图' }}</button>
-          <button v-if="source || restoredInputMissing" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="clearSources">移除原图</button>
+          <button ref="sourceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="picker?.click()"><ArchiveIcon name="upload" />{{ source ? t('replace') : t('import') }}</button>
+          <button v-if="source || restoredInputMissing" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="clearSources">{{ t('removeOriginal') }}</button>
           <input ref="picker" type="file" hidden accept="image/png,image/jpeg,image/webp" @change="pick" />
         </div>
         <div class="qwen-stage">
-          <AsyncPanel v-if="preview === 'source' ? previewInputUrl : resultUrl" :loader="loadImageViewer" label="图片预览" v-slot="{ component }"><component :is="component" :src="preview === 'source' ? previewInputUrl : resultUrl" :alt="preview === 'source' ? '编辑输入图片' : title + '生成结果'" /></AsyncPanel>
-          <div v-else class="qwen-empty"><ArchiveIcon name="image" /><h3>{{ result ? '结果已保存在任务中' : '从一张图片开始' }}</h3><p>{{ result ? '可直接存入作品册，或刷新预览。' : '导入原图，再描述要改变的部分与需要保留的内容。' }}</p></div>
+          <AsyncPanel v-if="preview === 'source' ? previewInputUrl : resultUrl" :loader="loadImageViewer" :label="t('viewer')" v-slot="{ component }"><component :is="component" :src="preview === 'source' ? previewInputUrl : resultUrl" :alt="preview === 'source' ? t('inputAlt') : t('resultAlt')" /></AsyncPanel>
+          <div v-else class="qwen-empty"><ArchiveIcon name="image" /><h3>{{ result ? t('savedInTask') : t('start') }}</h3><p>{{ result ? t('savedHint') : t('startHint') }}</p></div>
         </div>
-        <p v-if="result && task?.taskId !== result.taskId">这里保留的是上一次结果，新任务不会覆盖已保存的图片。</p>
-        <div class="qwen-toolbar"><button class="btn btn-primary" type="button" :disabled="!resultBlob || locked" @click="editResult"><ArchiveIcon name="inpaint" />用当前结果继续编辑</button><button class="btn btn-ghost" type="button" :disabled="!result || saving || busy || importing || saved" @click="exportResult('save')"><ArchiveIcon name="gallery" />{{ saved ? '已存入我的作品' : '存入我的作品' }}</button><button class="btn btn-ghost" type="button" :disabled="!resultBlob || saving || busy || importing" @click="exportResult('download')"><ArchiveIcon name="download" />导出 PNG</button></div>
-        <div class="qwen-toolbar" role="group" aria-label="图片处理">
+        <p v-if="result && task?.taskId !== result.taskId">{{ t('previousResult') }}</p>
+        <div class="qwen-toolbar"><button class="btn btn-primary" type="button" :disabled="!resultBlob || locked" @click="editResult"><ArchiveIcon name="inpaint" />{{ t('editResult') }}</button><button class="btn btn-ghost" type="button" :disabled="!result || saving || busy || importing || saved" @click="exportResult('save')"><ArchiveIcon name="gallery" />{{ saved ? t('saved') : t('save') }}</button><button class="btn btn-ghost" type="button" :disabled="!resultBlob || saving || busy || importing" @click="exportResult('download')"><ArchiveIcon name="download" />{{ t('exportPng') }}</button></div>
+        <div class="qwen-toolbar" role="group" :aria-label="t('imageTools')">
           <MangaScreenLauncher :source-url="resultUrl || sourceUrl" :disabled="locked" />
         </div>
       </section>
       <form class="qwen-controls" @submit.prevent="runEdit">
-        <div class="qwen-field"><label for="qwen-model">基础模型</label><StudioSelect id="qwen-model" v-model="form.modelId" :label="title + '模型'" :options="modelOptions" :disabled="locked" /></div>
-        <section class="qwen-readiness" aria-label="模型准备状态">
-          <div class="qwen-toolbar"><strong>{{ selected?.available ? '模型文件已就绪' : '准备 Qwen 模型' }}</strong><button class="btn btn-quiet btn-sm" type="button" :disabled="checking || busy" @click="refresh">{{ checking ? '检查中…' : '重新检查' }}</button></div>
-          <p>{{ statusError || selected?.unavailableReason || '可导入原图及最多三张参考图，按指令编辑图片。' }}</p>
-          <RouterLink v-if="!selected?.available" class="btn btn-ghost btn-sm" :to="{ path: '/control', query: { engine: 'native', model: form.modelId } }">前往控制室准备</RouterLink>
+        <div class="qwen-field"><label for="qwen-model">{{ t('baseModel') }}</label><StudioSelect id="qwen-model" v-model="form.modelId" :label="t('model')" :options="modelOptions" :disabled="locked" /></div>
+        <section class="qwen-readiness" :aria-label="t('readiness')">
+          <div class="qwen-toolbar"><strong>{{ selected?.available ? t('filesReady') : t('prepare') }}</strong><button class="btn btn-quiet btn-sm" type="button" :disabled="checking || busy" @click="refresh">{{ checking ? t('checking') : t('recheck') }}</button></div>
+          <p>{{ statusError || selected?.unavailableReason || t('referenceHint') }}</p>
+          <RouterLink v-if="!selected?.available" class="btn btn-ghost btn-sm" :to="{ path: '/control', query: { engine: 'native', model: form.modelId } }">{{ t('openControl') }}</RouterLink>
         </section>
-        <div class="qwen-field"><label for="qwen-prompt">编辑指令</label><textarea class="textarea" id="qwen-prompt" v-model="form.prompt" rows="5" maxlength="12000" :disabled="locked" placeholder="描述要改变的部分，以及需要保留的内容" spellcheck="false" autocorrect="off" autocapitalize="off" /></div>
-        <section v-if="props.sourceImage || source || needsResize" class="qwen-source" aria-label="编辑原图">
-          <div v-if="props.sourceImage" class="qwen-draft-recovery"><p role="status">画布图片等待导入；当前任务结束或草稿恢复后可继续。</p><button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="importCanvas">继续导入画布图片</button></div>
-          <p v-if="source">图 1 · {{ source.name }} · {{ source.width }} × {{ source.height }}</p>
+        <div class="qwen-field"><label for="qwen-prompt">{{ t('instruction') }}</label><textarea class="textarea" id="qwen-prompt" v-model="form.prompt" rows="5" maxlength="12000" :disabled="locked" :placeholder="t('instructionHint')" spellcheck="false" autocorrect="off" autocapitalize="off" /></div>
+        <section v-if="props.sourceImage || source || needsResize" class="qwen-source" :aria-label="t('source')">
+          <div v-if="props.sourceImage" class="qwen-draft-recovery"><p role="status">{{ t('canvasWaiting') }}</p><button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="importCanvas">{{ t('resumeImport') }}</button></div>
+          <p v-if="source">{{ t('firstImage', { name: source.name, width: source.width, height: source.height }) }}</p>
           <template v-if="source">
-            <button ref="referenceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked || references.length >= 3" @click="referencePicker?.click()"><ArchiveIcon name="upload" />添加参考图（{{ references.length }} / 3）</button>
+            <button ref="referenceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked || references.length >= 3" @click="referencePicker?.click()"><ArchiveIcon name="upload" />{{ t('addReference', { count: references.length }) }}</button>
             <input ref="referencePicker" type="file" hidden multiple accept="image/png,image/jpeg,image/webp" @change="pickReferences" />
-            <TransitionGroup v-if="references.length" tag="ol" name="qwen-reference" class="qwen-references" aria-label="参考图顺序" start="2" @before-leave="retireReference">
-              <li v-for="(value, index) in references" :key="value.id"><button class="btn btn-quiet btn-sm" type="button" :aria-label="`预览图 ${index + 2}：${value.image.name}`" @click="referencePreview = value.id; preview = 'source'">图 {{ index + 2 }} · {{ value.image.name }}</button><span class="qwen-reference-actions"><button class="btn btn-quiet btn-sm" type="button" :disabled="locked || index === 0" :aria-label="`前移图 ${index + 2}`" @click="reorderReference(value.id, -1, $event)">前移</button><button class="btn btn-quiet btn-sm" type="button" :disabled="locked || index === references.length - 1" :aria-label="`后移图 ${index + 2}`" @click="reorderReference(value.id, 1, $event)">后移</button><button class="btn btn-quiet btn-sm" type="button" :disabled="locked" :aria-label="`移除图 ${index + 2}：${value.image.name}`" @click="dropReference(value.id)">移除</button></span></li>
+            <TransitionGroup v-if="references.length" tag="ol" name="qwen-reference" class="qwen-references" :aria-label="t('referenceOrder')" start="2" @before-leave="retireReference">
+              <li v-for="(value, index) in references" :key="value.id"><button class="btn btn-quiet btn-sm" type="button" :aria-label="t('previewRef', { value1: index + 2, name: value.image.name })" @click="referencePreview = value.id; preview = 'source'">{{ t('referenceName', { value1: index + 2, name: value.image.name }) }}</button><span class="qwen-reference-actions"><button class="btn btn-quiet btn-sm" type="button" :disabled="locked || index === 0" :aria-label="t('moveEarlier', { value1: index + 2 })" @click="reorderReference(value.id, -1, $event)">{{ t('earlier') }}</button><button class="btn btn-quiet btn-sm" type="button" :disabled="locked || index === references.length - 1" :aria-label="t('moveLater', { value1: index + 2 })" @click="reorderReference(value.id, 1, $event)">{{ t('later') }}</button><button class="btn btn-quiet btn-sm" type="button" :disabled="locked" :aria-label="t('removeRef', { value1: index + 2, name: value.image.name })" @click="dropReference(value.id)">{{ t('remove') }}</button></span></li>
             </TransitionGroup>
-            <p>按显示顺序提供图片；可在指令中用「图 1」「图 2」指定用途。</p>
+            <p>{{ t('orderHelp') }}</p>
           </template>
-          <StudioCheckbox v-if="needsResize" v-model:checked="resize" :disabled="locked" label="缩小超限输入图片副本">按处理上限缩小超限图片的副本，保留本地原文件</StudioCheckbox>
+          <StudioCheckbox v-if="needsResize" v-model:checked="resize" :disabled="locked" :label="t('resize')">{{ t('resizeHint') }}</StudioCheckbox>
         </section>
-        <div class="qwen-pair"><div class="qwen-field"><label for="qwen-width">宽度（px）</label><input class="input" id="qwen-width" v-model.number="form.width" type="number" min="512" :max="maxSize" :step="alignment" :disabled="locked" aria-describedby="qwen-size-help" /></div><div class="qwen-field"><label for="qwen-height">高度（px）</label><input class="input" id="qwen-height" v-model.number="form.height" type="number" min="512" :max="maxSize" :step="alignment" :disabled="locked" aria-describedby="qwen-size-help" /></div></div>
-        <p id="qwen-size-help" class="qwen-hint">每边 512–{{ maxSize }} px，为 {{ alignment }} 的倍数。大画幅会增加显存与内存占用。</p>
-        <details class="qwen-advanced"><StudioDisclosureSummary>高级参数 · {{ turbo ? '8 步 · CFG 1' : `${form.steps} 步` }} · {{ randomSeed ? '随机种子' : '固定种子' }}</StudioDisclosureSummary><div class="qwen-advanced-body"><template v-if="!turbo">
-          <div class="qwen-field"><label for="qwen-negative">负向描述（可选）</label><textarea class="textarea" id="qwen-negative" v-model="form.negative" rows="2" maxlength="8000" :disabled="locked" spellcheck="false" autocorrect="off" autocapitalize="off" /></div>
-          <div class="qwen-pair"><div class="qwen-field"><label for="qwen-steps">步数</label><input class="input" id="qwen-steps" v-model.number="form.steps" type="number" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :disabled="locked" /></div><div v-if="form.negative.trim()" class="qwen-field"><label for="qwen-cfg">CFG</label><input class="input" id="qwen-cfg" v-model.number="form.cfg" type="number" :min="engineLimits.controls.qwenNegativeCfgMin" :max="engineLimits.cfg.max" step="0.1" :disabled="locked" /></div></div>
+        <div class="qwen-pair"><div class="qwen-field"><label for="qwen-width">{{ t('width') }}</label><input class="input" id="qwen-width" v-model.number="form.width" type="number" min="512" :max="maxSize" :step="alignment" :disabled="locked" aria-describedby="qwen-size-help" /></div><div class="qwen-field"><label for="qwen-height">{{ t('height') }}</label><input class="input" id="qwen-height" v-model.number="form.height" type="number" min="512" :max="maxSize" :step="alignment" :disabled="locked" aria-describedby="qwen-size-help" /></div></div>
+        <p id="qwen-size-help" class="qwen-hint">{{ t('sizeHelp', { maxSize, alignment }) }}</p>
+        <details class="qwen-advanced"><StudioDisclosureSummary>{{ t('advanced', { value1: turbo ? t('turboSteps') : t('stepsValue', { steps: form.steps }), value2: randomSeed ? t('randomSeed') : t('fixedSeed') }) }}</StudioDisclosureSummary><div class="qwen-advanced-body"><template v-if="!turbo">
+          <div class="qwen-field"><label for="qwen-negative">{{ t('negative') }}</label><textarea class="textarea" id="qwen-negative" v-model="form.negative" rows="2" maxlength="8000" :disabled="locked" spellcheck="false" autocorrect="off" autocapitalize="off" /></div>
+          <div class="qwen-pair"><div class="qwen-field"><label for="qwen-steps">{{ t('steps') }}</label><input class="input" id="qwen-steps" v-model.number="form.steps" type="number" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :disabled="locked" /></div><div v-if="form.negative.trim()" class="qwen-field"><label for="qwen-cfg">CFG</label><input class="input" id="qwen-cfg" v-model.number="form.cfg" type="number" :min="engineLimits.controls.qwenNegativeCfgMin" :max="engineLimits.cfg.max" step="0.1" :disabled="locked" /></div></div>
         </template>
-        <p v-else class="qwen-hint">Turbo 使用固定 8 步、CFG 1，无负向描述。</p>
-        <StudioCheckbox v-model:checked="randomSeed" :disabled="locked" label="每次随机种子">每次随机种子</StudioCheckbox>
-        <div v-if="!randomSeed" class="qwen-field"><label for="qwen-seed">种子</label><input class="input" id="qwen-seed" v-model.number="form.seed" type="number" min="0" max="2147483647" step="1" :disabled="locked" spellcheck="false" autocorrect="off" /></div>
-        </div></details><p v-if="selected?.licenseUrl" class="qwen-hint"><a :href="selected.licenseUrl" target="_blank" rel="noopener noreferrer">查看当前模型使用许可</a></p>
-        <div class="qwen-feedback" aria-live="polite"><p v-if="!ready">{{ initializing ? '正在恢复创作草稿…' : '创作草稿尚未恢复' }}</p><button v-if="!ready && !initializing" class="btn btn-ghost btn-sm" type="button" @click="restore">重试恢复草稿</button><div v-if="draftRecoveryNeeded" class="qwen-draft-recovery"><p role="alert">旧草稿未能恢复：{{ draftRecoveryError }}</p><p>旧草稿已保留；保存当前创作将替换恢复副本。</p><div class="qwen-toolbar"><button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="recoverDraft">重试恢复旧草稿</button><button class="btn btn-ghost btn-sm" type="button" :disabled="locked || restoredInputMissing" @click="saveRecoveredDraft">保留本次旧草稿，保存当前创作</button></div></div><p>{{ draftStatus }}</p><button v-if="draftFailed" class="btn btn-ghost btn-sm" type="button" @click="persistDraft">重试保存草稿</button><button v-if="restoredInputMissing && task" class="btn btn-ghost btn-sm" type="button" :disabled="importing || busy" @click="retrySourceInputs">重新读取原任务输入</button><p v-if="importing">正在读取输入图片…</p><p v-if="taskText">{{ taskText }}{{ progress === null || !unresolved ? '' : ` · ${progress}%` }}</p><p v-if="notice">{{ notice }}</p><p v-if="error" class="qwen-error" role="alert">{{ error }}</p><p v-if="!locked && issue">{{ issue }}</p></div>
-        <div class="qwen-actions"><button v-if="task || request || pendingDraftResult" class="btn btn-ghost" type="button" :disabled="observing || busy || importing || cancelling" @click="observe">查询原任务</button><button v-if="busy || unresolved" class="btn btn-ghost" type="button" :disabled="cancelling" @click="cancel">{{ cancelling ? '请求取消…' : '取消' }}</button><button class="btn btn-primary" type="submit" :disabled="!source || !canRun"><ArchiveIcon name="spark" />{{ busy || unresolved ? '编辑中…' : '按指令编辑' }}</button></div>
+        <p v-else class="qwen-hint">{{ t('turboHelp') }}</p>
+        <StudioCheckbox v-model:checked="randomSeed" :disabled="locked" :label="t('randomize')">{{ t('randomize') }}</StudioCheckbox>
+        <div v-if="!randomSeed" class="qwen-field"><label for="qwen-seed">{{ t('seed') }}</label><input class="input" id="qwen-seed" v-model.number="form.seed" type="number" min="0" max="2147483647" step="1" :disabled="locked" spellcheck="false" autocorrect="off" /></div>
+        </div></details><p v-if="selected?.licenseUrl" class="qwen-hint"><a :href="selected.licenseUrl" target="_blank" rel="noopener noreferrer">{{ t('license') }}</a></p>
+        <div class="qwen-feedback" aria-live="polite"><p v-if="!ready">{{ initializing ? t('restoring') : t('notRestored') }}</p><button v-if="!ready && !initializing" class="btn btn-ghost btn-sm" type="button" @click="restore">{{ t('retryRestore') }}</button><div v-if="draftRecoveryNeeded" class="qwen-draft-recovery"><p role="alert">{{ t('restoreFailed', { draftRecoveryError }) }}</p><p>{{ t('recoveryHint') }}</p><div class="qwen-toolbar"><button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="recoverDraft">{{ t('retryPrevious') }}</button><button class="btn btn-ghost btn-sm" type="button" :disabled="locked || restoredInputMissing" @click="saveRecoveredDraft">{{ t('keepPrevious') }}</button></div></div><p>{{ draftStatus }}</p><button v-if="draftFailed" class="btn btn-ghost btn-sm" type="button" @click="persistDraft">{{ t('retrySave') }}</button><button v-if="restoredInputMissing && task" class="btn btn-ghost btn-sm" type="button" :disabled="importing || busy" @click="retrySourceInputs">{{ t('reloadInputs') }}</button><p v-if="importing">{{ t('reading') }}</p><p v-if="taskText">{{ taskText }}{{ progress === null || !unresolved ? '' : ` · ${progress}%` }}</p><p v-if="notice">{{ notice }}</p><p v-if="error" class="qwen-error" role="alert">{{ error }}</p><p v-if="!locked && issue">{{ issue }}</p></div>
+        <div class="qwen-actions"><button v-if="task || request || pendingDraftResult" class="btn btn-ghost" type="button" :disabled="observing || busy || importing || cancelling" @click="observe">{{ t('checkOriginal') }}</button><button v-if="busy || unresolved" class="btn btn-ghost" type="button" :disabled="cancelling" @click="cancel">{{ cancelling ? t('cancelling') : t('cancel') }}</button><button class="btn btn-primary" type="submit" :disabled="!source || !canRun"><ArchiveIcon name="spark" />{{ busy || unresolved ? t('editing') : t('run') }}</button></div>
 
       </form>
     </div>
   </article>
 </template>
 <script setup lang="ts">
+import { drawingQwenText as t } from '@/i18n/drawingQwen'
 import { engineParameters } from '../../../types/engine-manifest.mts'
 const engineLimits = engineParameters.nativeImage
 import { computed, nextTick, onMounted, onScopeDispose, ref, watch } from 'vue'
@@ -74,10 +75,9 @@ import MangaScreenLauncher from '@/components/manga/MangaScreenLauncher.vue'
 const props = defineProps<{ sourceImage?: File | null }>()
 const emit = defineEmits<{ sourceConsumed: [] }>()
 const loadImageViewer = () => import('@/components/visual/ZoomableImageViewer.vue')
-const title = 'Qwen 图片编辑'
 const { modelOptions, alignment, maxSize, form, randomSeed, resize, source, sourceUrl, references, needsResize, restoredInputMissing, selected, turbo, checking, statusError, task, request, result, resultUrl, resultBlob,
   busy, importing, observing, cancelling, saving, saved, error, notice, locked, unresolved, issue, canRun, progress, taskText,
-  ready, initializing, pendingDraftResult, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftFailed, persistDraft,
+  ready, initializing, pendingDraftResult, draftRecoveryNeeded, draftRecoveryError, recoverDraft, preserveAndSaveDraft, draftStatus, draftSaved, draftFailed, persistDraft,
   continueResult, retryInputs, moveReference, refresh, loadSource, removeSource, addReferences, removeReference, run, cancel, observe, exportResult, initialize } = useQwenStudio('qwen', true)
 const route = useRoute(), router = useRouter(), picker = ref<HTMLInputElement | null>(null), preview = ref<'result' | 'source'>('result')
 const referencePicker = ref<HTMLInputElement | null>(null), referenceButton = ref<HTMLButtonElement | null>(null), sourceButton = ref<HTMLButtonElement | null>(null), referencePreview = ref('')
@@ -100,12 +100,12 @@ const stopAfterNavigation = router.afterEach((to, _from, failure) => {
 const stopNavigationError = router.onError((_error, to) => { if (leaving === to) leaving = null })
 onScopeDispose(() => { disposed = true; stopAfterNavigation(); stopNavigationError() })
 async function mayClose() {
-  if (busy.value || saving.value || importing.value || initializing.value) { error.value = '正在准备或保存图片，请完成或取消后再关闭'; return false }
+  if (busy.value || saving.value || importing.value || initializing.value) { error.value = t('busyClose'); return false }
   if (!ready.value) return true
-  if (draftRecoveryNeeded.value) { error.value = '请先恢复旧草稿，或保留旧草稿并保存当前创作，再关闭窗口'; return false }
+  if (draftRecoveryNeeded.value) { error.value = t('recoverClose'); return false }
   return persistDraft()
 }
-async function runEdit() { if (!source.value) { error.value = '请先导入要编辑的原图'; return }; await run() }
+async function runEdit() { if (!source.value) { error.value = t('needSource'); return }; await run() }
 defineExpose({ mayClose })
 function retireReference(element: Element) { if (element instanceof HTMLElement) { element.inert = true; element.setAttribute('aria-hidden', 'true') } }
 async function reorderReference(id: string, offset: -1 | 1, event: Event) {
@@ -122,7 +122,7 @@ async function dropReference(id: string) { removeReference(id); await nextTick()
 async function clearSources() { removeSource(); await consumeEntry(); preview.value = 'result'; referencePreview.value = ''; await nextTick(); sourceButton.value?.focus() }
 watch(resultUrl, value => { if (value) preview.value = 'result' })
 watch(sourceUrl, value => { if (value) preview.value = 'source' })
-watch(draftStatus, value => { if (value.startsWith('草稿已保存')) void consumeEntry() })
+watch(draftSaved, saved => { if (saved) void consumeEntry() })
 async function restore() {
   await initialize(typeof route.query.preparedModel === 'string' ? route.query.preparedModel : undefined,
     typeof route.query.job === 'string' ? route.query.job : undefined, typeof route.query.artwork === 'string' ? route.query.artwork : undefined)

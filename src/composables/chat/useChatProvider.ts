@@ -1,3 +1,5 @@
+import { deferredChatText, useChatUiFeedback, type ChatUiFeedback } from './chatUiFeedback'
+import { chatRoomConnectionText } from '@/i18n/chatRoomConnection'
 import { loadSavedStrataProfile, observeStrataProfile, saveStrataProfile } from '@/storage/chatWindowState'
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { computed, getCurrentScope, onScopeDispose, ref, watch, type Ref } from 'vue'
@@ -16,7 +18,7 @@ function parseChatStatus(value: unknown): ChatStatus {
     : []
   return { online: status.online === true, model: typeof status.model === 'string' ? status.model : '', models }
 }
-import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL, chatApiPreset, chatApiVendorFor, chatApiAddressError, type ApiVendor } from '../../config/chatApi.ts'
+import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL, chatApiPreset, chatApiVendorFor, chatApiAddressIssue, type ApiVendor } from '../../config/chatApi.ts'
 import { CHAT_PREFERENCES_KEY } from '@/utils/storageKeys'
 import { STORAGE_KEY } from '../../config/characters.ts'
 import { chatApi, type StrataAction, type StrataProfileInfo, type StrataStatus } from '../../api/chatApi.ts'
@@ -34,16 +36,18 @@ interface ChatProviderOptions {
   isBusy: Ref<boolean>
 }
 
+const feedbackText = deferredChatText(chatRoomConnectionText)
+
 export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   const ollamaOnline = ref(false)
-  const localStatusText = ref('正在检测绘遇后端电脑上的 Ollama…')
+  const localStatusText = useChatUiFeedback(feedbackText('detectOllama'))
   const checkingChatStatus = ref(false)
   const models = ref<ChatModel[]>([])
   const currentModel = ref('')
   const chatProvider = ref<ChatProvider>('local')
   const strataReady = ref<boolean | null>(null)
   const strataAction = ref<StrataAction | null>(null)
-  const strataError = ref('')
+  const strataError = useChatUiFeedback()
   const strataProfile = ref<string>(loadSavedStrataProfile())
   const strataProfiles = ref<StrataProfileInfo[]>([])
   const strataStatus = ref<StrataStatus | null>(null)
@@ -53,38 +57,38 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   const strataSwitching = computed(() => Boolean(strataStatus.value?.running && strataReady.value === false))
   let strataRevision = 0
   const strataStatusText = computed(() => {
-    if (strataAction.value === 'start') return strataSwitching.value ? '正在切换本地千问模型…' : '正在启动本地千问…'
-    if (strataAction.value === 'stop') return '正在停止本地千问…'
-    if (strataReady.value === null) return strataError.value ? '本地千问状态未知' : '正在检查本地千问…'
+    if (strataAction.value === 'start') return strataSwitching.value ? chatRoomConnectionText('switchQwen') : chatRoomConnectionText('startQwen')
+    if (strataAction.value === 'stop') return chatRoomConnectionText('stopQwen')
+    if (strataReady.value === null) return strataError.value ? chatRoomConnectionText('unknownQwen') : chatRoomConnectionText('checkingQwen')
     if (strataReady.value) {
       const label = strataRunningLabel.value || strataProfiles.value.find(p => p.id === strataStatus.value?.profile)?.label
-      return label ? `${label} · 已就绪` : '本地千问已就绪'
+      return label ? chatRoomConnectionText('modelReady', { label }) : chatRoomConnectionText('qwenReady')
     }
     if (strataStatus.value?.running) {
-      const runningName = strataRunningLabel.value || strataRunningProfile.value || '其他模型'
-      return `当前运行 ${runningName}（点击切换）`
+      const runningName = strataRunningLabel.value || strataRunningProfile.value || chatRoomConnectionText('otherModel')
+      return chatRoomConnectionText('running', { runningName })
     }
-    return '本地千问尚未启动'
+    return chatRoomConnectionText('qwenInactive')
   })
   const museStatus = ref<MuseChatStatus | null>(null)
   const checkingMuse = ref(false)
   const museStatusText = computed(() => {
-    if (!isLocalStudioHost()) return '请在绘遇桌面端打开 Muse 聊天。'
-    if (!museStatus.value) return checkingMuse.value ? '正在检查 Muse 收件箱…' : '未能读取 Muse 收件箱，请重新检测。'
-    if (!museStatus.value.available) return '请在控制室开启 Muse 远程连接，或连接 Muse 的 Tailscale 虚拟机。'
-    return museStatus.value.receiving ? 'Muse 最近已来收信。' : '桌面收件箱已开启，正在等 Muse 来收信。'
+    if (!isLocalStudioHost()) return chatRoomConnectionText('museDesktop')
+    if (!museStatus.value) return checkingMuse.value ? chatRoomConnectionText('checkMuse') : chatRoomConnectionText('readMuseError')
+    if (!museStatus.value.available) return chatRoomConnectionText('connectMuse')
+    return museStatus.value.receiving ? chatRoomConnectionText('museReceived') : chatRoomConnectionText('museWaiting')
   })
   const apiBaseUrl = ref(DEFAULT_CHAT_API_BASE_URL)
   const apiModel = ref(DEFAULT_CHAT_API_MODEL)
   const apiKey = ref('')
   const apiVendor = ref<ApiVendor>('custom')
   const apiSettingsOpen = ref(false)
-  const apiConfigHint = ref('')
+  const apiConfigHint = useChatUiFeedback()
   /** 站主托管配置（公网访客可直接使用，密钥留在服务端） */
   const hostApiConfigured = ref(false)
   const hostApiModel = ref('')
   const hostApiBaseUrl = ref('')
-  const chatStatusText = ref('正在检查本地聊天模型…')
+  const chatStatusText = useChatUiFeedback(feedbackText('checkLocal'))
   const statusKind = ref('')
 
   function restoreSettings(state: ChatState, resetEditor = true) {
@@ -145,8 +149,8 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
 
   /** 本机：把当前本地配置保存为站主托管配置（访客直接可用） */
   async function saveHostConfig(): Promise<string> {
-    if (!apiConfigured.value) return '请先完善本地 API 配置'
-    if (hostMutationPending) return '站主配置正在更新，请稍候'
+    if (!apiConfigured.value) return chatRoomConnectionText('configureFirst')
+    if (hostMutationPending) return chatRoomConnectionText('hostBusy')
     hostMutationPending = true
     hostRevision++
     try {
@@ -156,15 +160,15 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
           apiKey: apiKey.value,
       })
       await refreshHostConfig()
-      return '已保存为站主配置，公网访客可直接使用（密钥不会暴露）'
+      return chatRoomConnectionText('hostSaved')
     } catch (error) {
       if (error instanceof ApiClientError) {
-        if (error.kind === 'timeout') return '保存失败，请求超时'
-        if (error.kind === 'network') return '保存失败，请检查网络'
-        if (error.kind === 'aborted') return '保存失败，请求已取消'
-        return error.status ? `保存失败：HTTP ${error.status}` : '保存失败，请检查网络'
+        if (error.kind === 'timeout') return chatRoomConnectionText('saveTimeout')
+        if (error.kind === 'network') return chatRoomConnectionText('saveNetwork')
+        if (error.kind === 'aborted') return chatRoomConnectionText('saveCanceled')
+        return error.status ? chatRoomConnectionText('saveHttp', { status: error.status }) : chatRoomConnectionText('saveNetwork')
       }
-      return '保存失败，请检查网络'
+      return chatRoomConnectionText('saveNetwork')
     } finally { hostMutationPending = false }
   }
 
@@ -187,7 +191,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   }
 
   const apiConfigured = computed(() =>
-    Boolean(!chatApiAddressError(apiBaseUrl.value) && apiModel.value.trim()
+    Boolean(!chatApiAddressIssue(apiBaseUrl.value) && apiModel.value.trim()
       && (!chatApiPreset(apiVendor.value).keyRequired || apiKey.value.trim())),
   )
   /** 用户真实保存过自己的 API 配置（而非开箱即用的兜底默认值） */
@@ -198,7 +202,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   )
   const chatGpt = useChatGptAuth(() => {
     if (!disposed && !isBusy.value && chatProvider.value === 'chatgpt') {
-      setChatStatus(chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
+      setChatStatus(() => chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
     }
   })
   const chatReady = computed(() => {
@@ -211,7 +215,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     return ollamaOnline.value
   })
 
-  function setChatStatus(text: string, kind = '') {
+  function setChatStatus(text: ChatUiFeedback, kind = '') {
     chatStatusText.value = text
     statusKind.value = kind
   }
@@ -234,7 +238,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
         museStatusRequest = null
         checkingMuse.value = false
         if (!isBusy.value && chatProvider.value === 'muse') {
-          setChatStatus(museStatusText.value, museStatus.value?.receiving ? 'online' : '')
+          setChatStatus(() => museStatusText.value, museStatus.value?.receiving ? 'online' : '')
         }
       }
     }
@@ -244,10 +248,10 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     if (provider === 'strata') {
       void refreshStrataStatus()
     } else if (provider === 'muse') {
-      if (!isBusy.value) setChatStatus(museStatusText.value)
+      if (!isBusy.value) setChatStatus(() => museStatusText.value)
       void refreshMuseStatus()
     } else if (provider === 'chatgpt') {
-      if (!isBusy.value) setChatStatus(chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
+      if (!isBusy.value) setChatStatus(() => chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
       void chatGpt.refreshStatus(true)
     }
   }, { immediate: true })
@@ -270,11 +274,11 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       if (!isCurrent()) return
       ollamaOnline.value = data.online && Boolean(data.models.length)
       localStatusText.value = data.online
-        ? (data.models.length ? `Ollama 已连接，发现 ${data.models.length} 个聊天模型。` : 'Ollama 已启动，但没有可用聊天模型；请先下载模型，再重新检测。')
-        : '未连接到 Ollama；请在绘遇后端电脑启动 Ollama，再重新检测。'
+        ? (data.models.length ? feedbackText('ollamaOnline', { length: data.models.length }) : feedbackText('ollamaNoModels'))
+        : feedbackText('ollamaOffline')
       models.value = data.models
       if (!isBusy.value && chatProvider.value === 'local') {
-        setChatStatus(localStatusText.value, ollamaOnline.value ? 'online' : '')
+        setChatStatus(() => localStatusText.value, ollamaOnline.value ? 'online' : '')
       }
       if (chatProvider.value !== 'local' || selection !== modelSelectionRevision) return
       const saved = storage.state.settings.model
@@ -290,8 +294,8 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       if (!isCurrent()) return
       ollamaOnline.value = false
       models.value = []
-      localStatusText.value = 'Ollama 检测未完成，请确认绘遇后端和 Ollama 已启动后重试。'
-      if (!isBusy.value && chatProvider.value === 'local') setChatStatus(localStatusText.value)
+      localStatusText.value = feedbackText('ollamaCheckFailed')
+      if (!isBusy.value && chatProvider.value === 'local') setChatStatus(() => localStatusText.value)
     } finally {
       if (isCurrent()) {
         chatStatusRequest = null
@@ -301,13 +305,13 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
   }
 
   function apiStatusText(): string {
-    if (useHostConfig.value) return `站主配置 · ${hostApiModel.value || 'API'}`
-    return apiConfigured.value ? `自定义 API · ${apiModel.value}` : '等待配置自定义 API'
+    if (useHostConfig.value) return chatRoomConnectionText('hostConfig', { value: hostApiModel.value || 'API' })
+    return apiConfigured.value ? chatRoomConnectionText('customApi', { apiModel: apiModel.value }) : chatRoomConnectionText('awaitingApi')
   }
 
   function showStrataStatus() {
     if (!isBusy.value && chatProvider.value === 'strata') {
-      setChatStatus(strataStatusText.value, strataReady.value && !strataAction.value ? 'online' : '')
+      setChatStatus(() => strataStatusText.value, strataReady.value && !strataAction.value ? 'online' : '')
     }
   }
 
@@ -316,7 +320,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     strataProfiles.value = result.profiles
     if (strataProfile.value && result.profiles.length > 0 && !result.profiles.some(p => p.id === strataProfile.value)) {
       try { saveStrataProfile(''); strataProfile.value = '' } catch (cause) {
-        strataError.value = cause instanceof Error ? cause.message : '本机千问档位未保存，请重试。'
+        strataError.value = cause instanceof Error ? cause.message : feedbackText('profileSaveError')
       }
     }
     strataReady.value = result.ready
@@ -327,7 +331,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     const next = profileId.trim()
     if (strataProfile.value === next) return
     try { saveStrataProfile(next) } catch (cause) {
-      strataError.value = cause instanceof Error ? cause.message : '本机千问档位未保存，请重试。'
+      strataError.value = cause instanceof Error ? cause.message : feedbackText('profileSaveError')
       return
     }
     strataProfile.value = next
@@ -349,7 +353,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     } catch (error) {
       if (disposed || revision !== strataRevision) return
       strataReady.value = null
-      strataError.value = error instanceof Error ? error.message : '无法读取本地千问状态。'
+      strataError.value = error instanceof Error ? error.message : feedbackText('qwenReadError')
     }
     showStrataStatus()
   }
@@ -370,7 +374,7 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       })
       if (!disposed) applyStrataStatus(status)
     } catch (error) {
-      if (!disposed) strataError.value = error instanceof Error ? error.message : '本地千问操作失败，请重试。'
+      if (!disposed) strataError.value = error instanceof Error ? error.message : feedbackText('qwenActionError')
     } finally {
       if (!disposed) {
         strataAction.value = null
@@ -389,13 +393,13 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     apiConfigHint.value = ''
     if (provider === 'api') {
       apiSettingsOpen.value = !apiConfigured.value && !useHostConfig.value
-      setChatStatus(apiStatusText(), (apiConfigured.value || useHostConfig.value) ? 'online' : '')
+      setChatStatus(apiStatusText, (apiConfigured.value || useHostConfig.value) ? 'online' : '')
     } else if (provider === 'chatgpt') {
       apiSettingsOpen.value = false
-      setChatStatus(chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
+      setChatStatus(() => chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
       void chatGpt.refreshStatus(true)
     } else if (provider === 'local') {
-      setChatStatus(localStatusText.value, ollamaOnline.value ? 'online' : '')
+      setChatStatus(() => localStatusText.value, ollamaOnline.value ? 'online' : '')
       void refreshChatStatus()
     } else {
       apiSettingsOpen.value = false
@@ -404,8 +408,8 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
 
   async function saveApiSettings() {
     if (!apiConfigured.value) {
-      apiConfigHint.value = chatApiAddressError(apiBaseUrl.value)
-        || (!apiModel.value.trim() ? '请填写模型 ID，或先测试连接再选择模型。' : `请填写 ${chatApiPreset(apiVendor.value).label} API Key。`)
+      const issue = chatApiAddressIssue(apiBaseUrl.value)
+      apiConfigHint.value = issue ? feedbackText(issue, { length: apiBaseUrl.value.length }) : (!apiModel.value.trim() ? feedbackText('enterModel') : feedbackText('enterKey', { value: chatApiPreset(apiVendor.value).label }))
       return
     }
     const { latest, current } = settingsOwner()
@@ -421,12 +425,12 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       let remembered = true
       try { await rememberSavedChatApiDraft(vendor, draft) } catch { remembered = false }
       if (!current()) return
-      apiConfigHint.value = getDesktopCapabilities() ? '配置已保存，密钥由 Windows 凭据管理器保护。' : '配置已保存，密钥仅用于当前页面会话。'
-      if (!remembered) apiConfigHint.value += ' 服务商切换记录未能保存，请重试。'
+      const savedMessage = getDesktopCapabilities() ? 'keySaved' : 'sessionSaved'
+      apiConfigHint.value = () => chatRoomConnectionText(savedMessage) + (remembered ? '' : chatRoomConnectionText('draftUnsaved'))
       apiSettingsOpen.value = false
-      setChatStatus(`自定义 API · ${draft.model}`, 'online')
+      setChatStatus(feedbackText('savedModel', { model: draft.model }), 'online')
     } catch {
-      if (current()) apiConfigHint.value = '配置保存未完成，请检查当前配置后重试。'
+      if (current()) apiConfigHint.value = feedbackText('saveFailed')
     } finally { settingsWrites-- }
   }
 
@@ -440,24 +444,24 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
       if (latest()) savedConnection = [...storedConnection(), vendor]
       if (!current()) return
       apiKey.value = ''
-      apiConfigHint.value = '个人密钥已清除。'
-    } catch { if (current()) apiConfigHint.value = '个人密钥清除尚未确认，请检查当前配置后重试。' }
+      apiConfigHint.value = feedbackText('cleared')
+    } catch { if (current()) apiConfigHint.value = feedbackText('clearUnconfirmed') }
     finally { settingsWrites-- }
   }
 
   function setBusyStatus(value: boolean) {
     isBusy.value = value
-    if (value) setChatStatus(chatProvider.value === 'muse' ? '正在等 Muse 回复…' : '正在生成回复…', 'busy')
+    if (value) setChatStatus(chatProvider.value === 'muse' ? feedbackText('museReply') : feedbackText('generating'), 'busy')
     else if (chatProvider.value === 'strata') {
       showStrataStatus()
       void refreshStrataStatus()
     }
-    else if (chatProvider.value === 'muse') setChatStatus(museStatusText.value, museStatus.value?.receiving ? 'online' : '')
-    else if (chatProvider.value === 'chatgpt') setChatStatus(chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
+    else if (chatProvider.value === 'muse') setChatStatus(() => museStatusText.value, museStatus.value?.receiving ? 'online' : '')
+    else if (chatProvider.value === 'chatgpt') setChatStatus(() => chatGpt.statusText.value, chatGpt.ready.value ? 'online' : '')
     else if (chatProvider.value === 'api') {
-      setChatStatus(apiStatusText(), (apiConfigured.value || useHostConfig.value) ? 'online' : '')
+      setChatStatus(apiStatusText, (apiConfigured.value || useHostConfig.value) ? 'online' : '')
     } else {
-      setChatStatus(ollamaOnline.value ? '本地聊天模型已连接' : '聊天模型未连接', ollamaOnline.value ? 'online' : '')
+      setChatStatus(ollamaOnline.value ? feedbackText('connected') : feedbackText('disconnected'), ollamaOnline.value ? 'online' : '')
     }
   }
 
@@ -470,10 +474,10 @@ export function useChatProvider({ storage, isBusy }: ChatProviderOptions) {
     try {
       if (!await storage.reloadConnectionSettings() || disposed) return
       if (!isBusy.value) setBusyStatus(false)
-      if (!getDesktopCapabilities() && !apiKey.value && cleanConnection()) apiConfigHint.value = '配置已同步；密钥不跨网页共享，请在本页重新提供。'
+      if (!getDesktopCapabilities() && !apiKey.value && cleanConnection()) apiConfigHint.value = feedbackText('synced')
       void refreshHostConfig()
       if (chatProvider.value === 'chatgpt') void chatGpt.refreshStatus(true)
-    } catch { if (!disposed && cleanConnection()) apiConfigHint.value = '另一窗口的配置尚未同步，请稍后重试。' }
+    } catch { if (!disposed && cleanConnection()) apiConfigHint.value = feedbackText('syncFailed') }
   }
   const stopStrata = observeStrataProfile(() => {
     const next = loadSavedStrataProfile()

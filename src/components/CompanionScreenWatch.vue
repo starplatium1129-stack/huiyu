@@ -1,61 +1,61 @@
 <template>
   <section v-if="showEntry || state !== 'idle' || notice || open || capturing" class="companion-watch"
-    :data-dock="docked || undefined" :data-state="state" aria-label="看屏">
+    :data-dock="docked || undefined" :data-state="state" :aria-label="companionCommonText('screenWatch')">
     <div class="companion-watch-controls" data-companion-interactive>
-      <StudioPopover v-model:open="open" label="看屏设置" :side="docked ? 'top' : 'bottom'" :align="docked ? 'start' : 'end'" content-class="companion-watch-popover">
+      <StudioPopover v-model:open="open" :label="companionWatchText('watchSettings')" :side="docked ? 'top' : 'bottom'" :align="docked ? 'start' : 'end'" content-class="companion-watch-popover">
         <template #trigger>
           <button class="btn btn-quiet btn-sm companion-watch-trigger" type="button" :disabled="capturing || state === 'choosing'">
-            <ArchiveIcon name="eye" /><span>{{ capturing ? '正在看屏' : active ? status : state === 'choosing' ? '正在选画面' : '看屏' }}</span>
-            <span class="sr-only">设置</span>
+            <ArchiveIcon name="eye" /><span>{{ capturing ? companionWatchText('watchingScreen') : active ? status : state === 'choosing' ? companionWatchText('choosingScreen') : companionCommonText('screenWatch') }}</span>
+            <span class="sr-only">{{ companionCommonText('settings') }}</span>
           </button>
         </template>
         <div class="companion-watch-settings">
           <div class="companion-watch-heading">
-            <strong>实时看屏</strong>
-            <button class="btn btn-quiet btn-sm" type="button" @click="open = false; emit('room')">角色房间</button>
+            <strong>{{ companionWatchText('liveWatch') }}</strong>
+            <button class="btn btn-quiet btn-sm" type="button" @click="open = false; emit('room')">{{ companionWatchText('characterRoom') }}</button>
           </div>
-          <p v-if="!supported">当前窗口不支持实时看屏。{{ desktop ? '可改用单次截图。' : '请使用支持共享屏幕的浏览器。' }}</p>
-          <p v-else-if="!origin">请先在角色房间连接支持图片的聊天模型。</p>
+          <p v-if="!supported">{{ companionWatchText('unsupportedWatch', { value: desktop ? companionWatchText('useSingleCapture') : companionWatchText('useSharingBrowser') }) }}</p>
+          <p v-else-if="!origin">{{ companionWatchText('connectVisionFirst') }}</p>
           <template v-else>
             <div v-if="nativeMode" class="companion-watch-source-row">
-              <StudioSelect class="companion-watch-source-select" :model-value="selectedSourceId" label="观看目标"
+              <StudioSelect class="companion-watch-source-select" :model-value="selectedSourceId" :label="companionWatchText('watchSource')"
                 :options="sourceOptions" size="sm" @update:model-value="onSelectSource" />
               <button class="btn btn-quiet btn-sm companion-watch-refresh" type="button" :disabled="loadingSources"
-                @click="refreshSources">{{ loadingSources ? '刷新中' : '刷新' }}</button>
+                @click="refreshSources">{{ loadingSources ? companionWatchText('refreshing') : companionWatchText('refresh') }}</button>
             </div>
-            <p>开启后桌宠会持续留意画面变化，自动发一帧给 <span class="watch-origin">{{ origin }}</span> 并回应。结束后立即停止抓取。</p>
+            <p>{{ companionWatchText('watchConsentLead') }} <span class="watch-origin">{{ origin }}</span> {{ companionWatchText('watchConsentEnd') }}</p>
             <div v-if="state === 'idle'" class="companion-watch-actions">
               <button class="btn btn-primary btn-sm" type="button" :disabled="busy || capturing" @click="beginWatch">
-                <ArchiveIcon name="eye" />{{ nativeMode ? '开始实时看屏' : '选择共享画面' }}
+                <ArchiveIcon name="eye" />{{ nativeMode ? companionWatchText('startWatch') : companionWatchText('chooseSharedScreen') }}
               </button>
               <button v-if="desktop" class="btn btn-ghost btn-sm" type="button" :disabled="!singleReady || busy || capturing"
-                @click="open = false; emit('capture')">{{ busy ? '等待对话完成' : '只看一次' }}</button>
+                @click="open = false; emit('capture')">{{ busy ? companionWatchText('waitForChat') : companionWatchText('captureOnce') }}</button>
             </div>
-            <StudioSelect :model-value="pace" label="互动频率" :options="paceOptions" size="sm"
+            <StudioSelect :model-value="pace" :label="companionWatchText('interactionFrequency')" :options="paceOptions" size="sm"
               @update:model-value="setPace" />
-            <ToggleSwitch v-if="!nativeMode && state === 'idle'" v-model="listenForGaps" class="companion-watch-audio" label="等共享声音停下再开口">
-              <span>等共享声音停下再开口</span>
+            <ToggleSwitch v-if="!nativeMode && state === 'idle'" v-model="listenForGaps" class="companion-watch-audio" :label="companionWatchText('waitForSilence')">
+              <span>{{ companionWatchText('waitForSilence') }}</span>
             </ToggleSwitch>
-            <small v-if="!nativeMode && state === 'idle' && listenForGaps">在共享选择器中开启声音。声音只在本机用来判断空档。</small>
-            <small v-if="!nativeMode && active && listenForGaps">{{ audioAvailable ? '正在本机检测共享声音' : '此来源暂未提供可检测的共享声音' }}</small>
-            <small v-if="nativeMode && active && activeSourceTitle">当前画面：{{ activeSourceTitle }}</small>
+            <small v-if="!nativeMode && state === 'idle' && listenForGaps">{{ companionWatchText('sharedAudioLocal') }}</small>
+            <small v-if="!nativeMode && active && listenForGaps">{{ audioAvailable ? companionWatchText('detectingSharedAudio') : companionWatchText('sharedAudioMissing') }}</small>
+            <small v-if="nativeMode && active && activeSourceTitle">{{ companionWatchText('currentScreen', { activeSourceTitle }) }}</small>
           </template>
           <div v-if="desktop && state === 'idle' && (!supported || !origin)" class="companion-watch-once">
             <button class="btn btn-ghost btn-sm" type="button" :disabled="!singleReady || busy || capturing"
-              @click="open = false; emit('capture')"><ArchiveIcon name="eye" />{{ busy ? '等待对话完成' : '只看一次' }}</button>
+              @click="open = false; emit('capture')"><ArchiveIcon name="eye" />{{ busy ? companionWatchText('waitForChat') : companionWatchText('captureOnce') }}</button>
           </div>
         </div>
       </StudioPopover>
-      <button v-if="capturing" class="btn btn-quiet btn-sm" type="button" @click="emit('cancel')">取消看屏</button>
-      <button v-else-if="state === 'choosing'" class="btn btn-quiet btn-sm" type="button" @click="stop">取消选择</button>
+      <button v-if="capturing" class="btn btn-quiet btn-sm" type="button" @click="emit('cancel')">{{ companionCommonText('cancelWatch') }}</button>
+      <button v-else-if="state === 'choosing'" class="btn btn-quiet btn-sm" type="button" @click="stop">{{ companionWatchText('cancelSelection') }}</button>
       <template v-else-if="active">
-        <button v-if="state === 'watching'" class="btn btn-quiet btn-sm" type="button" :disabled="!canInspect" @click="inspectNow">看现在</button>
+        <button v-if="state === 'watching'" class="btn btn-quiet btn-sm" type="button" :disabled="!canInspect" @click="inspectNow">{{ companionWatchText('inspectNow') }}</button>
         <button class="btn btn-quiet btn-sm" type="button" @click="state === 'paused' ? resume() : pause()">
-          {{ state === 'paused' ? '继续' : '暂停' }}
+          {{ state === 'paused' ? companionWatchText('resume') : companionWatchText('pause') }}
         </button>
-        <button class="btn btn-quiet btn-sm companion-watch-stop" type="button" @click="open = false; stop()">结束看屏</button>
+        <button class="btn btn-quiet btn-sm companion-watch-stop" type="button" @click="open = false; stop()">{{ companionWatchText('endWatch') }}</button>
       </template>
-      <button v-else-if="notice" class="btn btn-quiet btn-sm" type="button" @click="notice = ''; open = false">收起</button>
+      <button v-else-if="notice" class="btn btn-quiet btn-sm" type="button" @click="notice = ''; open = false">{{ companionWatchText('collapse') }}</button>
     </div>
     <span v-if="active" class="sr-only" role="status">{{ status }}</span>
     <p v-if="notice" class="companion-watch-feedback" role="status">{{ notice }}</p>
@@ -64,6 +64,8 @@
 </template>
 
 <script setup lang="ts">
+import { companionCommonText } from '@/i18n/companionCommon'
+import { companionWatchText } from '@/i18n/companionWatch'
 import { computed, defineAsyncComponent, watch } from 'vue'
 import { ToggleSwitch } from '@/components/chatSettingsControls'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
@@ -83,16 +85,16 @@ const {
   refreshSources, selectSource, start, pause, resume, inspectNow, stop,
 } = props.controller
 const active = computed(() => state.value === 'watching' || state.value === 'paused')
-const paceOptions = [
-  { value: 'live', label: '实时积极（约 12 秒）' },
-  { value: 'balanced', label: '适中（约 24 秒）' },
-  { value: 'quiet', label: '安静（约 45 秒）' },
-]
+const paceOptions = computed(() => [
+  { value: 'live', label: companionWatchText('paceLive') },
+  { value: 'balanced', label: companionWatchText('paceBalanced') },
+  { value: 'quiet', label: companionWatchText('paceQuiet') },
+])
 const sourceOptions = computed(() => {
-  if (!sources.value.length) return [{ value: 'monitor:0', label: '主屏幕' }]
+  if (!sources.value.length) return [{ value: 'monitor:0', label: companionWatchText('mainScreen') }]
   return sources.value.map(item => ({
     value: item.id,
-    label: item.kind === 'monitor' ? item.title : `窗口 · ${item.title}`,
+    label: item.kind === 'monitor' ? item.title : companionWatchText('windowTitle', { title: item.title }),
   }))
 })
 function setPace(value: unknown) {

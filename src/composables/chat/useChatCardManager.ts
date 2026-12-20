@@ -1,3 +1,5 @@
+import { deferredChatText, useChatUiFeedback } from '@/composables/chat/chatUiFeedback'
+import { chatRoomCardsText } from '@/i18n/chatRoomCards'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { confirmAction } from '@/composables/useConfirm'
 import { loadChatCards, announceChatCardsChanged, onChatCardsChanged, type ChatCard } from '@/utils/chatCards'
@@ -61,12 +63,14 @@ function normalizeDraftDocument(doc: CardV2Document): CardV2Document {
   }
 }
 
+const feedbackText = deferredChatText(chatRoomCardsText)
+
 /** Owns SillyTavern Card v2/v3 listing, editing draft state, avatar previews, and CRUD mutations. */
 export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boolean) {
   const mode = ref<'list' | 'edit'>('list')
   const search = ref('')
   const loading = ref(true)
-  const loadError = ref('')
+  const loadError = useChatUiFeedback()
   const cards = ref<ChatCard[]>([])
   const catalogOptions = ref<CatalogCharacterOption[]>([])
   const voiceOptions = ref<VoiceOption[]>([])
@@ -77,7 +81,7 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
   const draft = ref<CardV2Document>(createEmptyCardDocument())
   const saving = ref(false)
   const exporting = ref('')
-  const saveError = ref('')
+  const saveError = useChatUiFeedback()
   let originalDraft = ''
   let refreshVersion = 0
 
@@ -111,7 +115,7 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
   })
 
   const catalogSelectOptions = computed(() => [
-    { value: '', label: '不绑定绘图素材角色' },
+    { value: '', label: chatRoomCardsText('cardNoArt') },
     ...catalogOptions.value.map(item => ({
       value: item.id,
       label: item.franchise ? `${item.name} · ${item.franchise}` : item.name,
@@ -119,7 +123,7 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
   ])
 
   const voiceSelectOptions = computed(() => [
-    { value: '', label: '不绑定语音音色' },
+    { value: '', label: chatRoomCardsText('cardNoVoice') },
     ...voiceOptions.value.map(item => ({ value: item.id, label: `${item.label} (${item.id})` })),
   ])
 
@@ -141,8 +145,8 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
     },
   })
 
-  const catalogBindingLabel = computed(() => huiyuCatalogId.value ? catalogNameOf(huiyuCatalogId.value) : '未绑定')
-  const voiceBindingLabel = computed(() => huiyuVoiceId.value ? voiceNameOf(huiyuVoiceId.value) : '未绑定')
+  const catalogBindingLabel = computed(() => huiyuCatalogId.value ? catalogNameOf(huiyuCatalogId.value) : chatRoomCardsText('cardNotLinked'))
+  const voiceBindingLabel = computed(() => huiyuVoiceId.value ? voiceNameOf(huiyuVoiceId.value) : chatRoomCardsText('cardNotLinked'))
 
   const depthPromptText = computed({
     get: () => draft.value.data.extensions.depth_prompt?.prompt || '',
@@ -239,7 +243,7 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
       cards.value = cardList
     } catch (error) {
       if (!controller.signal.aborted && version === refreshVersion) {
-        loadError.value = error instanceof Error ? error.message : '读取角色卡列表失败'
+        loadError.value = error instanceof Error ? error.message : feedbackText('cardListError')
       }
     } finally {
       if (version === refreshVersion) loading.value = false
@@ -252,7 +256,7 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
     void fetchCatalogCharacterOptions(controller.signal).then(options => {
       if (!controller.signal.aborted) catalogOptions.value = options
     }).catch(error => {
-      if (!controller.signal.aborted) emit('notice', error instanceof Error ? error.message : '读取角色目录失败', 'warning')
+      if (!controller.signal.aborted) emit('notice', error instanceof Error ? error.message : chatRoomCardsText('cardCatalogError'), 'warning')
     })
     void fetchVoiceOptions(controller.signal).then(options => {
       if (!controller.signal.aborted) voiceOptions.value = options
@@ -283,7 +287,7 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
       mode.value = 'edit'
     } catch (error) {
       if (!controller.signal.aborted) {
-        emit('notice', error instanceof Error ? error.message : '读取角色卡详情失败', 'warning')
+        emit('notice', error instanceof Error ? error.message : chatRoomCardsText('cardDetailsError'), 'warning')
       }
     } finally {
       openingId.value = ''
@@ -301,9 +305,9 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
     if (saving.value) return false
     if (mode.value !== 'edit' || (!pendingAvatarFile.value && !removeAvatarFlag.value && originalDraft === JSON.stringify(draft.value))) return true
     return confirmAction({
-      title: '放弃未保存的角色卡修改？',
-      message: '返回后，这次编辑的内容和头像修改将丢失。',
-      confirmLabel: '放弃修改',
+      title: chatRoomCardsText('cardDiscardTitle'),
+      message: chatRoomCardsText('cardDiscardBody'),
+      confirmLabel: chatRoomCardsText('cardDiscard'),
       danger: true,
       signal: controller.signal,
     })
@@ -321,7 +325,7 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
       const blob = await fetchChatCardExport(card.id, format, controller.signal)
       if (!controller.signal.aborted) downloadBlob(blob, `card-${card.id.slice(5, 17)}.${format}`)
     } catch (error) {
-      if (!controller.signal.aborted) emit('notice', error instanceof Error ? error.message : '导出角色卡失败', 'warning')
+      if (!controller.signal.aborted) emit('notice', error instanceof Error ? error.message : chatRoomCardsText('cardExportError'), 'warning')
     } finally {
       exporting.value = ''
     }
@@ -354,7 +358,7 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
         refreshVersion++
         loading.value = false
         cards.value = index < 0 ? [...cards.value, saved] : cards.value.toSpliced(index, 1, saved)
-        emit('notice', editingId.value ? `已更新角色卡「${saved.name}」` : `已创建角色卡「${saved.name}」`, 'info')
+        emit('notice', editingId.value ? chatRoomCardsText('cardUpdated', { name: saved.name }) : chatRoomCardsText('cardCreated', { name: saved.name }), 'info')
         showList()
       }
       await loadChatCards().catch(() => {})
@@ -362,7 +366,7 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
       emit('cards-changed')
     } catch (error) {
       if (!controller.signal.aborted) {
-        saveError.value = error instanceof Error ? error.message : '保存角色卡失败'
+        saveError.value = error instanceof Error ? error.message : feedbackText('cardSaveError')
       }
     } finally {
       saving.value = false
@@ -373,11 +377,11 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
     if (!canEdit() || deletingId.value) return
     const isCatalog = card.source === 'catalog'
     const confirmed = await confirmAction({
-      title: isCatalog ? `恢复「${card.name}」为默认角色卡？` : `删除角色卡「${card.name}」？`,
+      title: isCatalog ? chatRoomCardsText('cardResetTitle', { name: card.name }) : chatRoomCardsText('cardDeleteTitle', { name: card.name }),
       message: isCatalog
-        ? '将移除你对该目录卡片的本地修改与自定义头像，恢复项目默认配置。'
-        : '删除后不可恢复。已有聊天记录仍保留在本地存档中，但角色卡定义将被移除。',
-      confirmLabel: isCatalog ? '恢复默认' : '删除角色卡',
+        ? chatRoomCardsText('cardResetBody')
+        : chatRoomCardsText('cardDeleteBody'),
+      confirmLabel: isCatalog ? chatRoomCardsText('cardReset') : chatRoomCardsText('cardDeleteAction'),
       danger: true,
     })
     if (!confirmed || !canEdit() || controller.signal.aborted || deletingId.value) return
@@ -392,10 +396,10 @@ export function useChatCardManager(emit: ChatCardManagerEmit, canEdit: () => boo
       await loadChatCards().catch(() => {})
       announceChatCardsChanged()
       emit('cards-changed')
-      emit('notice', res.restoredCatalog ? `已恢复「${card.name}」为默认设定` : `已删除角色卡「${card.name}」`, 'info')
+      emit('notice', res.restoredCatalog ? chatRoomCardsText('cardRestored', { name: card.name }) : chatRoomCardsText('cardDeleted', { name: card.name }), 'info')
     } catch (error) {
       if (!controller.signal.aborted) {
-        emit('notice', error instanceof Error ? error.message : '操作失败', 'warning')
+        emit('notice', error instanceof Error ? error.message : chatRoomCardsText('cardFailed'), 'warning')
       }
     } finally {
       deletingId.value = ''

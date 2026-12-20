@@ -11,7 +11,7 @@
       data-mouth-level="0.000"
       data-audio-peak="0.000"
       role="region" tabindex="-1"
-      :aria-label="`${character.name}的角色舞台`"
+      :aria-label="chatRoomStageText('stage', { name: character.name })"
     >
       <div class="room-signal">
         <span>{{ character.roomCode }}</span>
@@ -19,25 +19,25 @@
       </div>
       <img v-if="portraitImage.src && !portraitFailed" v-bind="portraitImage" class="portrait-main" :class="{ 'portrait-decoded': portraitLoaded }" :alt="character.name" />
       <div v-if="!portraitLoaded && !portraitFailed && !paintedModel" class="stage-portrait-feedback stage-portrait-loading" role="status">
-        <ArchiveIcon name="image" /><div><strong>{{ character.name }}</strong><span>{{ portraitImage.src ? '正在加载立绘…' : '暂无静态立绘，可加载动态立绘' }}</span></div>
+        <ArchiveIcon name="image" /><div><strong>{{ character.name }}</strong><span>{{ portraitImage.src ? chatRoomStageText('loadingPortrait') : chatRoomStageText('noPortrait') }}</span></div>
       </div>
       <div v-if="portraitFailed && !paintedModel" class="stage-portrait-feedback stage-portrait-missing" data-companion-interactive role="status">
         <ArchiveIcon name="image" /><strong>{{ character.name }}</strong>
-        <span>立绘暂未加载，对话仍可继续</span>
-        <button type="button" class="btn btn-ghost btn-sm" @click="retryPortrait">重新加载立绘</button>
+        <span>{{ chatRoomStageText('unavailable') }}</span>
+        <button type="button" class="btn btn-ghost btn-sm" @click="retryPortrait">{{ chatRoomStageText('reload') }}</button>
       </div>
       <div ref="animeHostRef" class="anime25d-host" :hidden="!anime.active.value || stageSuspended" aria-hidden="true"></div>
       <div ref="live2dHostRef" class="live2d-host" aria-hidden="true"></div>
       <div v-if="live2d.interactionHint.value" class="live2d-interaction-hint" aria-live="polite">
         {{ live2d.interactionHint.value }}
       </div>
-      <StudioTooltip v-if="anime.error.value || anime.recovering.value" anchor :content="anime.error.value || '正在恢复 2.5D 图形连接…'">
+      <StudioTooltip v-if="anime.error.value || anime.recovering.value" anchor :content="anime.error.value || chatRoomStageText('recovering')">
         <button
           class="avatar-status"
           type="button"
           data-companion-interactive
           :data-state="anime.recovering.value || anime.active.value ? 'degraded' : 'fallback'"
-          :aria-label="anime.recovering.value ? '正在恢复 2.5D 图形连接' : `重试 2.5D。${anime.error.value}`"
+          :aria-label="anime.recovering.value ? chatRoomStageText('recoverLabel') : chatRoomStageText('retry', { error: anime.error.value })"
           :disabled="anime.busy.value || anime.recovering.value || anime.restoring.value"
           @click="retryAnime"
         >{{ animeBadgeText }}</button>
@@ -58,8 +58,8 @@
         type="button"
         @click.stop="handleAvatarAction"
       >
-        <strong>加载{{ character.name }}动态立绘</strong>
-        <small>按需下载模型</small>
+        <strong>{{ chatRoomStageText('load', { name: character.name }) }}</strong>
+        <small>{{ chatRoomStageText('onDemand') }}</small>
       </button>
     </div>
 
@@ -72,10 +72,10 @@
         </div>
       </div>
       <CharacterStageSettings ref="controlsRef" :companion="surface === 'companion'" :character-id="activeId">
-      <button v-if="localStudio" type="button" class="btn btn-ghost" @click="openModelStudio">外置 Live2D 工作室</button>
+      <button v-if="localStudio" type="button" class="btn btn-ghost" @click="openModelStudio">{{ chatRoomStageText('studio') }}</button>
       <Anime25DSettings :runtime="anime" />
       <details class="character-about">
-        <StudioDisclosureSummary>关于{{ character.name }}</StudioDisclosureSummary>
+        <StudioDisclosureSummary>{{ chatRoomStageText('about', { name: character.name }) }}</StudioDisclosureSummary>
         <p class="character-caption">{{ character.caption }}</p>
         <p class="character-description">{{ character.description }}</p>
       </details>
@@ -90,7 +90,7 @@
           v-if="outfitOptions.length <= 1"
           class="wardrobe-trigger wardrobe-static"
           role="status"
-          :aria-label="`${character.name}当前只有${activeOutfitLabel}`"
+          :aria-label="chatRoomStageText('singleOutfit', { name: character.name, activeOutfitLabel })"
         >
           <span class="wardrobe-symbol" aria-hidden="true"><ArchiveIcon name="wardrobe" /></span>
           <span class="wardrobe-copy">
@@ -117,9 +117,9 @@
           :id="`${activeId}-wardrobe-menu`"
           class="wardrobe-menu" data-fluid-glass v-glass-optics v-content-motion:down="wardrobeOpen"
           role="group"
-          :aria-label="`${character.name}服装`"
+          :aria-label="chatRoomStageText('outfits', { name: character.name })"
         >
-          <span class="wardrobe-menu-title">选择服装</span>
+          <span class="wardrobe-menu-title">{{ chatRoomStageText('chooseOutfit') }}</span>
           <button
             v-for="option in outfitOptions"
             :key="option.id"
@@ -137,31 +137,33 @@
       </div>
       <Live2DExtensionNotice v-if="live2d.extension.value && live2d.extension.value.state !== 'ready'" :extension="live2d.extension.value" />
       <Live2DQualityControl />
-      <button v-if="live2d.ready.value" type="button" class="btn btn-ghost" @click="handleAvatarAction">切换为静态立绘</button>
+      <button v-if="live2d.ready.value" type="button" class="btn btn-ghost" @click="handleAvatarAction">{{ chatRoomStageText('switchStatic') }}</button>
       <fieldset v-if="live2d.ready.value || anime.active.value" class="stage-framing">
-        <legend>角色取景</legend>
-        <div class="stage-framing-row"><span>大小</span><StudioSlider compact :show-value="false" :min="0.65" :max="2.2" :step="0.05" :model-value="framing.zoom" aria-label="角色大小" @update:model-value="updateFraming('zoom', $event)" /></div>
-        <div class="stage-framing-row"><span>左右</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.x" aria-label="角色左右位置" @update:model-value="updateFraming('x', $event)" /></div>
-        <div class="stage-framing-row"><span>高低</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.y" aria-label="角色高低位置" @update:model-value="updateFraming('y', $event)" /></div>
-        <button class="btn btn-ghost" type="button" @click="resetFraming">恢复默认取景</button>
+        <legend>{{ chatRoomStageText('framing') }}</legend>
+        <div class="stage-framing-row"><span>{{ chatRoomStageText('size') }}</span><StudioSlider compact :show-value="false" :min="0.65" :max="2.2" :step="0.05" :model-value="framing.zoom" :aria-label="chatRoomStageText('characterSize')" @update:model-value="updateFraming('zoom', $event)" /></div>
+        <div class="stage-framing-row"><span>{{ chatRoomStageText('horizontal') }}</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.x" :aria-label="chatRoomStageText('horizontalPos')" @update:model-value="updateFraming('x', $event)" /></div>
+        <div class="stage-framing-row"><span>{{ chatRoomStageText('vertical') }}</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.y" :aria-label="chatRoomStageText('verticalPos')" @update:model-value="updateFraming('y', $event)" /></div>
+        <button class="btn btn-ghost" type="button" @click="resetFraming">{{ chatRoomStageText('reset') }}</button>
       </fieldset>
       <Live2DCapabilityReport v-if="live2d.adapterReport.value" :report="live2d.adapterReport.value" />
       </CharacterStageSettings>
     </div>
   </aside>
   <Teleport to="body">
-    <dialog ref="modelStudioDialog" class="model-studio stage-model-studio" aria-label="外置 Live2D 工作室"
+    <dialog ref="modelStudioDialog" class="model-studio stage-model-studio" :aria-label="chatRoomStageText('studio')"
       @cancel.prevent.stop="closeModelStudio" @close="!modelStudioDialog?.open && closeModelStudio()" @click="isBackdropClick($event, modelStudioDialog) && closeModelStudio()">
-      <header class="model-studio-heading"><div><small>LIVE2D</small><h2>外置 Live2D 工作室</h2></div><button class="btn btn-ghost" type="button" aria-label="关闭模型工作室" autofocus @click="closeModelStudio"><ArchiveIcon name="close" /></button></header>
+      <header class="model-studio-heading"><div><small>LIVE2D</small><h2>{{ chatRoomStageText('studio') }}</h2></div><button class="btn btn-ghost" type="button" :aria-label="chatRoomStageText('closeStudio')" autofocus @click="closeModelStudio"><ArchiveIcon name="close" /></button></header>
       <!-- Keep the conditional body separate from its Reka portals in this dialog. -->
       <div class="stage-model-studio-body">
-        <AsyncPanel v-if="modelStudioOpen" class="stage-model-studio-panel" :loader="loadModelStudio" label="模型工作室" v-slot="{ component }"><component :is="component" /></AsyncPanel>
+        <AsyncPanel v-if="modelStudioOpen" class="stage-model-studio-panel" :loader="loadModelStudio" :label="chatRoomStageText('modelStudio')" v-slot="{ component }"><component :is="component" /></AsyncPanel>
       </div>
     </dialog>
   </Teleport>
 </template>
 
 <script setup lang="ts">
+import { chatRoomStageText } from '@/i18n/chatRoomStage'
+
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
 import { computed, defineAsyncComponent, ref } from 'vue'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
@@ -285,8 +287,8 @@ const {
 })
 
 const animeBadgeText = computed(() => {
-  if (anime.recovering.value) return '2.5D 恢复中…'
-  return anime.active.value ? '2.5D · 重新加载' : '2.5D 暂不可用 · 重试'
+  if (anime.recovering.value) return chatRoomStageText('recoveringBadge')
+  return anime.active.value ? chatRoomStageText('reloadBadge') : chatRoomStageText('retryBadge')
 })
 function retryAnime() {
   stageRef.value?.focus({ preventScroll: true })

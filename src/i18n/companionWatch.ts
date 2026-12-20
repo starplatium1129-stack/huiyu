@@ -1,0 +1,45 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  paceLive: "实时积极（约 12 秒）",
+  paceBalanced: "适中（约 24 秒）",
+  paceQuiet: "安静（约 45 秒）",
+  mainScreen: "主屏幕",
+  windowTitle: "窗口 · {title}",
+  watchSettings: "看屏设置",
+  watchingScreen: "正在看屏",
+  choosingScreen: "正在选画面",
+  liveWatch: "实时看屏",
+  characterRoom: "角色房间",
+  unsupportedWatch: "当前窗口不支持实时看屏。{value}",
+  useSingleCapture: "可改用单次截图。",
+  useSharingBrowser: "请使用支持共享屏幕的浏览器。",
+  connectVisionFirst: "请先在角色房间连接支持图片的聊天模型。",
+  watchSource: "观看目标",
+  refreshing: "刷新中",
+  refresh: "刷新",
+  watchConsentLead: "开启后桌宠会持续留意画面变化，自动发一帧给",
+  watchConsentEnd: "并回应。结束后立即停止抓取。",
+  startWatch: "开始实时看屏",
+  chooseSharedScreen: "选择共享画面",
+  waitForChat: "等待对话完成",
+  captureOnce: "只看一次",
+  interactionFrequency: "互动频率",
+  waitForSilence: "等共享声音停下再开口",
+  sharedAudioLocal: "在共享选择器中开启声音。声音只在本机用来判断空档。",
+  detectingSharedAudio: "正在本机检测共享声音",
+  sharedAudioMissing: "此来源暂未提供可检测的共享声音",
+  currentScreen: "当前画面：{activeSourceTitle}",
+  cancelSelection: "取消选择",
+  inspectNow: "看现在",
+  resume: "继续",
+  pause: "暂停",
+  endWatch: "结束看屏",
+  collapse: "收起",
+} as const
+
+export type CompanionWatchMessageKey = keyof typeof messages
+export const companionWatchText = createLocaleBook('companionWatch', messages, {
+  en: () => import('./en/companionWatch'),
+  ja: () => import('./ja/companionWatch'),
+})

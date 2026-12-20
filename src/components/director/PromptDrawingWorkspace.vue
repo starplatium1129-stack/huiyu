@@ -332,6 +332,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingCanvasActionsText as panelText } from '@/i18n/drawingCanvasActions'
 import { drawingText as t } from '@/i18n/drawing'
 import { localModelIssue } from '@/application/engines/localModelIssue'
 import '@/assets/css/director.css'
@@ -470,7 +471,7 @@ watch(canvasUrls, urls => {
 })
 function captureInterrogateTarget(url?: string) {
   if (url && (displayResultUrl.value !== url || canvasSessions.get(url) !== imageMediaSession())) {
-    throw new Error('画布来源已切换，请从当前工作区重新选择图片')
+    throw new Error(panelText('sourceChanged'))
   }
   return workspace.captureInterrogateTarget()
 }
@@ -543,13 +544,13 @@ function handleInspirationApplied() {
 const router = useRouter()
 async function transferToRoom(kind: 'chat' | 'background') {
   if (generationBusy.value || transferBusy.value || !displayResultUrl.value) return
-  if (savingResult.value) { pb.flash('成片正在保存，请稍后再试'); return }
+  if (savingResult.value) { pb.flash(panelText('saving')); return }
   const target = activeCharacterId.value
   if (kind === 'background' && target !== 'nene' && target !== 'natsume') return
   const character = target === 'natsume' ? target : 'nene'
   const owner = workspace.getRestoreOwner(), repository = artworkRepository
   if (!owner.current() || canvasSessions.get(displayResultUrl.value) !== imageMediaSession()) {
-    pb.flash('画布来源已切换，请从当前工作区重新选择图片')
+    pb.flash(panelText('sourceChanged'))
     return
   }
 
@@ -559,7 +560,7 @@ async function transferToRoom(kind: 'chat' | 'background') {
   const signal = AbortSignal.any([owner.signal, selection.signal])
   const current = () => !signal.aborted && owner.current() && repository === artworkRepository
   transferBusy.value = true
-  let failure = '当前成片尚未保存成功，请先入册后重试'
+  let failure = panelText('notSaved')
   try {
     if (!resultArchived.value) await saveResult()
     if (!current()) return
@@ -570,7 +571,7 @@ async function transferToRoom(kind: 'chat' | 'background') {
     if (historyId == null) { pb.flash(failure); return }
     // Artwork keys (including numeric legacy ids) are not media aliases. A copied
     // task may use a different alias even when its artwork id starts with "task-".
-    failure = '无法读取当前成片的入册记录，请在作品册中核对'
+    failure = panelText('checkRecord')
     const entry = await repository.readArtwork(historyId, signal)
     if (!current() || workspace.displayedResultHistoryId.value !== historyId) return
     const sceneTitle = typeof entry?.sceneTitle === 'string' ? entry.sceneTitle.trim() || undefined : undefined
@@ -579,12 +580,12 @@ async function transferToRoom(kind: 'chat' | 'background') {
     if (!entry || String(entry.id) !== String(historyId) || !image?.imageId) { pb.flash(failure); return }
 
     if (kind === 'background') {
-      failure = '房间背景尚未保存成功，请重试'
+      failure = panelText('backgroundFailed')
       const confirmed = await setConfirmedChatRoomBackground(character, image)
-      if (current()) pb.flash(confirmed ? '已设为' + (character === 'nene' ? '宁宁' : '夏目') + '的房间背景，打开角色房间即可查看' : failure)
+      if (current()) pb.flash(confirmed ? panelText('backgroundSet', { value1: character === 'nene' ? '宁宁' : '夏目' }) : failure)
       return
     }
-    failure = '成片未能带入角色房间，请重试'
+    failure = panelText('roomFailed')
     const rollback = stageStudioRoomHandoff({ character, image, sceneTitle })
     if (!rollback) { pb.flash(failure); return }
     try {

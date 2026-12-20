@@ -1,5 +1,5 @@
 import { watch } from 'vue'
-import { textOnlyChatProvider } from '@/config/chatApi'
+import { textOnlyChatProvider } from '@/config/chatProviderIdentity'
 import { publishCompanionLiveState } from '@/storage/companionLiveState'
 import { isChatRelayCancelled, publishChatReceipt, screenRelayAuthority } from '../../utils/companionChatRelay.ts'
 import { parseCompanionChatImage } from '@/utils/chatStorageSchema'

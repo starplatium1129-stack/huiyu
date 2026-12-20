@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawingNativeText as t } from '@/i18n/drawingNative'
 import { engineParameters } from '../../../types/engine-manifest.mts'
 const engineLimits = engineParameters.nativeImage
 import { computed, useId } from 'vue'
@@ -37,7 +38,7 @@ const visibleModelOptions = computed(() => (state.value?.modelOptions ?? []).map
   ...option,
   available: runnerModels.value.find(model => model.id === option.value)?.available,
 })).sort((a, b) => Number(a.available === false) - Number(b.available === false))
-  .map(option => ({ value: option.value, label: option.label + (option.available === false ? ' · 未就绪' : '') })))
+  .map(option => ({ value: option.value, label: option.available === false ? t('unreadyModel', { label: option.label }) : option.label })))
 function chooseRunnerModel(id: string, mode: NativeRunnerMode) {
   const current = state.value
   if (!current || props.drawing.locked.value || !current.models.value.some(model => model.id === id && model.available)) return
@@ -54,28 +55,28 @@ interface SegmentOption<T extends string> {
 }
 
 const mossSamplerOptions = computed<SegmentOption<'euler' | 'er-sde'>[]>(() => [
-  { value: 'euler', label: 'Euler', sub: '标准 50 步', tip: '标准 50 步推荐起步（30 步同样稳定快速）；切换时自动记住各配方已调参数' },
-  { value: 'er-sde', label: 'ER-SDE', sub: '预览 25 步', tip: '预览 25 步推荐起步；切换时自动记住各配方已调参数', disabled: !state.value?.selected.value?.mossErSde },
+  { value: 'euler', label: 'Euler', sub: t('standardSteps'), tip: t('standardHint') },
+  { value: 'er-sde', label: 'ER-SDE', sub: t('previewSteps'), tip: t('previewHint'), disabled: !state.value?.selected.value?.mossErSde },
 ])
 
-const mossMemoryOptions: SegmentOption<MossMemoryMode>[] = [
-  { value: 'auto', label: '自动', sub: '共存语音', tip: '按系统显存策略运行，16 GB 及以上显卡保留本地语音共存' },
-  { value: 'max', label: '满速', sub: '退让语音', tip: '出图前自动退让本地语音显存，并优先申请全常驻或最高分阶段预算以保持 Ada 加速核开启' },
-  { value: 'eco', label: '省显存', sub: '保语音', tip: '不申请全常驻，为语音、游戏或其他显卡程序留出更多空闲显存' },
-]
+const mossMemoryOptions = computed<SegmentOption<MossMemoryMode>[]>(() => [
+  { value: 'auto', label: t('auto'), sub: t('voiceCoexist'), tip: t('autoHint') },
+  { value: 'max', label: t('fullSpeed'), sub: t('yieldVoice'), tip: t('maxHint') },
+  { value: 'eco', label: t('lowVram'), sub: t('keepVoice'), tip: t('ecoHint') },
+])
 
 function tierDisplay(tier: MossMemoryTierId, budgetGiB?: number, adaKernels?: boolean) {
   if (tier === 'resident') {
-    return { label: adaKernels === false ? '极速常驻' : '极速常驻 · Ada', tone: 'fast' as const }
+    return { label: adaKernels === false ? t('resident') : t('residentAda'), tone: 'fast' as const }
   }
   if (tier === 'staged') {
     const budget = budgetGiB ? ` ${budgetGiB}G` : ''
-    return { label: `高速分阶段${budget}${adaKernels === false ? '' : ' · Ada'}`, tone: 'fast' as const }
+    return { label: t('staged', { budget, value2: adaKernels === false ? '' : ' · Ada' }), tone: 'fast' as const }
   }
   if (tier === 'compact') {
-    return { label: '慢速降档 · 6G · 已关加速核', tone: 'slow' as const }
+    return { label: t('compact'), tone: 'slow' as const }
   }
-  return { label: '流式兜底 · 最慢', tone: 'disk' as const }
+  return { label: t('streaming'), tone: 'disk' as const }
 }
 
 const mossVramBusy = computed(() => {
@@ -100,8 +101,8 @@ const mossPredictedTier = computed(() => {
   const freeGiB = rt.freeVramMiB !== null ? (rt.freeVramMiB / 1024).toFixed(1) : null
   const totalGiB = rt.totalVramMiB !== null ? (rt.totalVramMiB / 1024).toFixed(1) : null
   const vramText = rt.mossWarm
-    ? (totalGiB ? `MOSS 已热驻留 · ${totalGiB} GB` : 'MOSS 已热驻留')
-    : (freeGiB && totalGiB ? `空闲 ${freeGiB} / ${totalGiB} GB` : '')
+    ? (totalGiB ? t('warmSize', { totalGiB }) : t('warm'))
+    : (freeGiB && totalGiB ? t('vramFree', { freeGiB, totalGiB }) : '')
   return {
     ...snap,
     ...display,
@@ -123,11 +124,11 @@ const mossLastRunTier = computed(() => {
 
 const mossAccelerationOptions = computed<SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[]>(() => {
   const base: SegmentOption<'off' | 'spectrum' | 'spectrum-adaptive'>[] = [
-    { value: 'off', label: '完整', sub: '无预测', tip: '每一步都完整计算，画质完全忠实原始轨迹' },
-    { value: 'spectrum', label: 'Spectrum', sub: '提速', tip: '用前几步结果预测后续步骤，显著提速，局部细节可能微调', disabled: !state.value?.selected.value?.mossSpectrum },
+    { value: 'off', label: t('full'), sub: t('noPredict'), tip: t('fullHint') },
+    { value: 'spectrum', label: 'Spectrum', sub: t('faster'), tip: t('spectrumHint'), disabled: !state.value?.selected.value?.mossSpectrum },
   ]
   if (!state.value?.selected.value?.zeroPython) {
-    base.push({ value: 'spectrum-adaptive', label: '自适应', sub: '实验', tip: '绘制中抽查局部偏差，偏差较大时自动增加完整计算', disabled: !state.value?.selected.value?.mossAdaptiveSpectrum })
+    base.push({ value: 'spectrum-adaptive', label: t('adaptive'), sub: t('experimental'), tip: t('adaptiveHint'), disabled: !state.value?.selected.value?.mossAdaptiveSpectrum })
   }
   return base
 })
@@ -136,19 +137,19 @@ const mossWeightOptions = computed<SegmentOption<'auto' | 'fp16' | 'int8'>[]>(()
   const int8Ready = Boolean(state.value?.selected.value?.mossInt8Ready)
   const fp16Ready = Boolean(state.value?.selected.value?.mossFp16Ready)
   return [
-    { value: 'auto', label: '自动', sub: int8Ready ? 'INT8' : 'FP16', tip: int8Ready ? '已导入作者 INT8，自动优先使用' : '尚未导入 INT8，自动使用 FP16' },
-    { value: 'fp16', label: 'FP16', sub: '原始', tip: '作者 FP16 主模型权重；切换后需重新准备', disabled: !fp16Ready },
-    { value: 'int8', label: 'INT8', sub: '省显存', tip: '作者 INT8 主模型权重，显存占用更低；切换后需重新准备', disabled: !int8Ready },
+    { value: 'auto', label: t('auto'), sub: int8Ready ? 'INT8' : 'FP16', tip: int8Ready ? t('autoInt8') : t('autoFp16') },
+    { value: 'fp16', label: 'FP16', sub: t('original'), tip: t('fp16Hint'), disabled: !fp16Ready },
+    { value: 'int8', label: 'INT8', sub: t('lowVram'), tip: t('int8Hint'), disabled: !int8Ready },
   ]
 })
 
 const mossTextOptions = computed<SegmentOption<'auto' | 'bf16' | 'fp8' | 'int8'>[]>(() => {
   const s = state.value?.selected.value
   return [
-    { value: 'auto', label: '自动', sub: s?.mossTextInt8Ready ? 'INT8' : 'BF16', tip: '自动选择最省显存的可用文本编码精度' },
-    { value: 'bf16', label: 'BF16', sub: '原始', tip: '原始文本编码精度，切换后会重新准备模型', disabled: s?.mossTextBf16Ready === false },
-    { value: 'fp8', label: 'FP8', sub: '实验', tip: '降低文本编码器显存占用，可能微调画面细节', disabled: !s?.mossFp8 },
-    { value: 'int8', label: 'INT8', sub: '省显存', tip: '使用独立量化文本编码器，切换后会重新准备模型', disabled: !s?.mossTextInt8Ready },
+    { value: 'auto', label: t('auto'), sub: s?.mossTextInt8Ready ? 'INT8' : 'BF16', tip: t('autoEncoder') },
+    { value: 'bf16', label: 'BF16', sub: t('original'), tip: t('bf16Hint'), disabled: s?.mossTextBf16Ready === false },
+    { value: 'fp8', label: 'FP8', sub: t('experimental'), tip: t('fp8Hint'), disabled: !s?.mossFp8 },
+    { value: 'int8', label: 'INT8', sub: t('lowVram'), tip: t('int8Encoder'), disabled: !s?.mossTextInt8Ready },
   ]
 })
 
@@ -160,10 +161,10 @@ const readinessState = computed<'checking' | 'ready' | 'error' | 'unavailable'>(
 
 const mossSpeedSummary = computed(() => {
   if (!state.value) return ''
-  if (state.value.turbo.value) return 'Turbo · 8 步'
-  if (!isMoss.value) return `${state.value.form.steps} 步 · CFG ${state.value.form.cfg}`
-  const acc = state.value.form.mossAcceleration === 'off' ? '完整计算' : state.value.form.mossAcceleration === 'spectrum-adaptive' ? '自适应加速' : 'Spectrum'
-  return `${acc} · ${state.value.form.steps} 步`
+  if (state.value.turbo.value) return t('turbo')
+  if (!isMoss.value) return t('stepsCfg', { steps: state.value.form.steps, cfg: state.value.form.cfg })
+  const acc = state.value.form.mossAcceleration === 'off' ? t('fullCompute') : state.value.form.mossAcceleration === 'spectrum-adaptive' ? t('adaptiveAccel') : 'Spectrum'
+  return t('accelSteps', { acc, steps: state.value.form.steps })
 })
 
 function onRadioKeydown<T extends string>(event: KeyboardEvent, options: SegmentOption<T>[], current: T, apply: (value: T) => void) {
@@ -200,22 +201,22 @@ function editOriginal() {
     <template v-if="state">
       <div class="native-field">
         <div class="native-model-header">
-          <label :for="idOf('model')">基础模型</label>
+          <label :for="idOf('model')">{{ t('baseModel') }}</label>
         </div>
-        <StudioSelect :id="idOf('model')" v-model="state.form.modelId" label="基础模型" size="sm" :options="visibleModelOptions" :disabled="drawing.locked.value" />
+        <StudioSelect :id="idOf('model')" v-model="state.form.modelId" :label="t('baseModel')" size="sm" :options="visibleModelOptions" :disabled="drawing.locked.value" />
       </div>
 
-      <section class="native-readiness" :data-state="readinessState" aria-label="模型准备状态">
+      <section class="native-readiness" :data-state="readinessState" :aria-label="t('readiness')">
         <div class="native-readiness-head">
           <span class="native-status-pill" :data-state="readinessState" role="status">
             <span class="native-status-dot" aria-hidden="true"></span>
-            {{ readinessState === 'ready' ? (drawing.prewarming.value ? '预热中' : '已就绪') : readinessState === 'checking' ? '正在检查…' : readinessState === 'error' ? '检查异常' : '未就绪' }}
+            {{ readinessState === 'ready' ? (drawing.prewarming.value ? t('warming') : t('ready')) : readinessState === 'checking' ? t('checking') : readinessState === 'error' ? t('checkFailed') : t('notReady') }}
           </span>
-          <span v-if="readinessState === 'ready'" class="native-speed-tag">{{ drawing.prewarming.value ? '可直接生成' : mossSpeedSummary }}</span>
+          <span v-if="readinessState === 'ready'" class="native-speed-tag">{{ drawing.prewarming.value ? t('canGenerate') : mossSpeedSummary }}</span>
           <div class="native-readiness-actions">
-            <RouterLink v-if="readinessState === 'unavailable'" class="btn btn-ghost btn-sm" :to="{ path: '/control', query: { engine: 'native', model: state.form.modelId } }">准备模型</RouterLink>
-            <StudioTooltip content="重新检查模型状态" anchor>
-              <button class="btn btn-quiet btn-icon btn-sm" type="button" aria-label="重新检查模型状态" :disabled="state.checking.value || busy" @click="state.refresh()"><ArchiveIcon name="refresh" /></button>
+            <RouterLink v-if="readinessState === 'unavailable'" class="btn btn-ghost btn-sm" :to="{ path: '/control', query: { engine: 'native', model: state.form.modelId } }">{{ t('prepare') }}</RouterLink>
+            <StudioTooltip :content="t('recheck')" anchor>
+              <button class="btn btn-quiet btn-icon btn-sm" type="button" :aria-label="t('recheck')" :disabled="state.checking.value || busy" @click="state.refresh()"><ArchiveIcon name="refresh" /></button>
             </StudioTooltip>
           </div>
         </div>
@@ -229,14 +230,14 @@ function editOriginal() {
             <span v-if="mossPredictedTier.vramText" class="native-micro-hint">{{ mossPredictedTier.vramText }}</span>
             <button v-if="mossPredictedTier.voiceActive" class="btn btn-quiet btn-sm native-release-voice" type="button"
               :disabled="drawing.locked.value || state.releasingVoice.value" @click="state.releaseVoiceForSpeed()">
-              {{ state.releasingVoice.value ? '释放中…' : '释放语音' }}
+              {{ state.releasingVoice.value ? t('releasing') : t('releaseVoice') }}
             </button>
           </div>
           <p v-if="mossPredictedTier.voiceActive || mossLastRunTier" class="native-micro-hint">
-            <template v-if="mossPredictedTier.willYieldVoice">语音占显存中 · 出图时自动退让以争取最高档</template>
-            <template v-else-if="mossPredictedTier.voiceActive">语音占显存中 · 切到「满速」或点释放可腾出约 2 GB 显存</template>
+            <template v-if="mossPredictedTier.willYieldVoice">{{ t('voiceAutoYield') }}</template>
+            <template v-else-if="mossPredictedTier.voiceActive">{{ t('voiceManualYield') }}</template>
             <template v-if="mossPredictedTier.voiceActive && mossLastRunTier"> · </template>
-            <template v-if="mossLastRunTier">上张实跑：{{ mossLastRunTier.label }}</template>
+            <template v-if="mossLastRunTier">{{ t('lastRun', { label: mossLastRunTier.label }) }}</template>
           </p>
         </div>
       </section>
@@ -245,7 +246,7 @@ function editOriginal() {
 
       <div v-if="isMoss && !state.turbo.value" class="native-moss-quick">
         <div class="native-segment-block">
-          <span :id="idOf('sampler-label')" class="native-field-label">采样配方</span>
+          <span :id="idOf('sampler-label')" class="native-field-label">{{ t('samplerRecipe') }}</span>
           <div class="native-segments studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('sampler-label')" @keydown="onRadioKeydown($event, mossSamplerOptions, state.form.mossSampler, v => state?.selectMossSampler(v))">
             <AnimatedSelection target="button[aria-checked='true']" />
             <StudioTooltip v-for="option in mossSamplerOptions" :key="option.value" :content="option.tip" anchor>
@@ -258,7 +259,7 @@ function editOriginal() {
         </div>
 
         <div class="native-segment-block">
-          <span :id="idOf('cache-label')" class="native-field-label">缓存加速</span>
+          <span :id="idOf('cache-label')" class="native-field-label">{{ t('cacheAcceleration') }}</span>
           <div class="native-segments studio-segments studio-segments--compact" :class="{ 'native-segments--3': mossAccelerationOptions.length === 3 }" role="radiogroup" :aria-labelledby="idOf('cache-label')" @keydown="onRadioKeydown($event, mossAccelerationOptions, state.form.mossAcceleration, v => { if (state) state.form.mossAcceleration = v })">
             <AnimatedSelection target="button[aria-checked='true']" />
             <StudioTooltip v-for="option in mossAccelerationOptions" :key="option.value" :content="option.tip" anchor>
@@ -270,7 +271,7 @@ function editOriginal() {
           </div>
         </div>
         <div v-if="state.selected.value?.zeroPython" class="native-segment-block">
-          <span :id="idOf('memory-mode-label')" class="native-field-label">显存档位</span>
+          <span :id="idOf('memory-mode-label')" class="native-field-label">{{ t('vramMode') }}</span>
           <div class="native-segments native-segments--3 studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('memory-mode-label')" @keydown="onRadioKeydown($event, mossMemoryOptions, state.form.mossMemoryMode, v => { if (state) state.form.mossMemoryMode = v })">
             <AnimatedSelection target="button[aria-checked='true']" />
             <StudioTooltip v-for="option in mossMemoryOptions" :key="option.value" :content="option.tip" anchor>
@@ -285,64 +286,64 @@ function editOriginal() {
 
       <slot v-if="isMoss" name="style" />
 
-      <section v-if="isMoss && state.result.value" class="native-upscale-card" aria-label="Remacri 结果放大">
+      <section v-if="isMoss && state.result.value" class="native-upscale-card" :aria-label="t('upscaleRegion')">
         <div class="native-upscale-head">
-          <strong>Remacri 放大</strong>
-          <span class="native-micro-badge">{{ state.result.value.input.mossUpscaleScale ? `${state.result.value.input.mossUpscaleScale}× 副本` : !state.selected.value?.mossRemacri ? '缺少权重' : '保留原图' }}</span>
+          <strong>{{ t('upscale') }}</strong>
+          <span class="native-micro-badge">{{ state.result.value.input.mossUpscaleScale ? t('scaledCopy', { mossUpscaleScale: String(state.result.value.input.mossUpscaleScale) }) : !state.selected.value?.mossRemacri ? t('missingWeights') : t('keepOriginal') }}</span>
         </div>
         <div class="native-buttons">
-          <RouterLink v-if="!state.selected.value?.mossRemacri && !state.result.value.input.mossUpscaleScale" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS.Remacri.resource }, hash: '#control-image-resources' }">准备 Remacri 权重</RouterLink>
+          <RouterLink v-if="!state.selected.value?.mossRemacri && !state.result.value.input.mossUpscaleScale" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS.Remacri.resource }, hash: '#control-image-resources' }">{{ t('prepareWeights') }}</RouterLink>
           <template v-else-if="!state.result.value.input.mossUpscaleScale">
-            <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(1.5)">1.5× 纯放大</button>
-            <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(2)">2× 纯放大</button>
+            <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(1.5)">{{ t('upscaleHalf') }}</button>
+            <button class="btn btn-quiet btn-sm" type="button" :disabled="!state.canUpscale.value" @click="state.upscaleResult(2)">{{ t('upscaleDouble') }}</button>
           </template>
-          <button v-if="typeof state.result.value.input.mossUpscaleSourceTaskId === 'string'" class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="router.push({ path: '/prompt-builder', query: { ...route.query, job: state.result.value.input.mossUpscaleSourceTaskId } })">查看原图</button>
+          <button v-if="typeof state.result.value.input.mossUpscaleSourceTaskId === 'string'" class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="router.push({ path: '/prompt-builder', query: { ...route.query, job: state.result.value.input.mossUpscaleSourceTaskId } })">{{ t('viewOriginal') }}</button>
         </div>
       </section>
 
       <div v-if="state.source.value || state.restoredInputMissing.value" class="native-buttons">
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="editOriginal">继续编辑原图</button>
-        <button class="btn btn-quiet btn-sm" type="button" :disabled="drawing.locked.value" @click="state.removeSource()">转为文生图</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="editOriginal">{{ t('editOriginal') }}</button>
+        <button class="btn btn-quiet btn-sm" type="button" :disabled="drawing.locked.value" @click="state.removeSource()">{{ t('textToImage') }}</button>
       </div>
 
       <details class="inspector-route">
         <StudioDisclosureSummary>
-          <span>{{ state.turbo.value ? '尺寸与种子' : '尺寸与采样' }}</span>
-          <span class="native-summary-meta">{{ state.turbo.value ? '固定 ' + state.form.steps + ' 步' : `${state.form.steps} 步 · CFG ${state.form.cfg}` }} · {{ state.randomSeed.value ? '随机' : '固定' }}</span>
+          <span>{{ state.turbo.value ? t('sizeSeed') : t('sizeSampler') }}</span>
+          <span class="native-summary-meta">{{ state.turbo.value ? t('fixedSteps', { steps: state.form.steps }) : t('stepsCfg', { steps: state.form.steps, cfg: state.form.cfg }) }} · {{ state.randomSeed.value ? t('random') : t('fixed') }}</span>
         </StudioDisclosureSummary>
         <div class="native-advanced" data-disclosure-content>
           <DrawingRunnerSwitch v-if="hasDualRunnerModes" :model-id="state.form.modelId" :models="runnerModels"
             :busy="drawing.locked.value" @select="chooseRunnerModel" />
           <div class="native-pair">
-            <div class="native-field"><label :for="idOf('width')">宽度</label><input :id="idOf('width')" v-model.number="state.form.width" class="input input-sm native-num" type="number" min="512" :max="state.maxSize" :step="state.alignment" :disabled="drawing.locked.value" :aria-describedby="idOf('size-help')" @input="emit('sizeTouched')" /></div>
-            <div class="native-field"><label :for="idOf('height')">高度</label><input :id="idOf('height')" v-model.number="state.form.height" class="input input-sm native-num" type="number" min="512" :max="state.maxSize" :step="state.alignment" :disabled="drawing.locked.value" :aria-describedby="idOf('size-help')" @input="emit('sizeTouched')" /></div>
+            <div class="native-field"><label :for="idOf('width')">{{ t('width') }}</label><input :id="idOf('width')" v-model.number="state.form.width" class="input input-sm native-num" type="number" min="512" :max="state.maxSize" :step="state.alignment" :disabled="drawing.locked.value" :aria-describedby="idOf('size-help')" @input="emit('sizeTouched')" /></div>
+            <div class="native-field"><label :for="idOf('height')">{{ t('height') }}</label><input :id="idOf('height')" v-model.number="state.form.height" class="input input-sm native-num" type="number" min="512" :max="state.maxSize" :step="state.alignment" :disabled="drawing.locked.value" :aria-describedby="idOf('size-help')" @input="emit('sizeTouched')" /></div>
           </div>
-          <p :id="idOf('size-help')" class="native-micro-hint">512–{{ state.maxSize }} px · {{ state.alignment }} 倍数</p>
+          <p :id="idOf('size-help')" class="native-micro-hint">{{ t('sizeHelp', { maxSize: state.maxSize, alignment: state.alignment }) }}</p>
 
           <template v-if="!state.turbo.value">
             <div class="native-slider-field">
-              <label :for="idOf('steps')">采样步数</label>
-              <StudioSlider v-model="state.form.steps" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :step="1" compact :show-value="false" aria-label="采样步数滑块" :disabled="drawing.locked.value" />
+              <label :for="idOf('steps')">{{ t('samplingSteps') }}</label>
+              <StudioSlider v-model="state.form.steps" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :step="1" compact :show-value="false" :aria-label="t('stepsSlider')" :disabled="drawing.locked.value" />
               <input :id="idOf('steps')" v-model.number="state.form.steps" class="input input-sm native-num" type="number" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :disabled="drawing.locked.value" />
             </div>
 
             <div class="native-slider-field">
               <label :for="idOf('cfg')">CFG</label>
-              <StudioSlider v-model="state.form.cfg" :min="isMoss ? engineLimits.cfg.min : engineLimits.controls.qwenNegativeCfgMin" :max="engineLimits.cfg.max" :step="0.1" compact :show-value="false" aria-label="CFG 引导强度滑块" :disabled="drawing.locked.value" />
+              <StudioSlider v-model="state.form.cfg" :min="isMoss ? engineLimits.cfg.min : engineLimits.controls.qwenNegativeCfgMin" :max="engineLimits.cfg.max" :step="0.1" compact :show-value="false" :aria-label="t('cfgSlider')" :disabled="drawing.locked.value" />
               <input :id="idOf('cfg')" v-model.number="state.form.cfg" class="input input-sm native-num" type="number" :min="isMoss ? engineLimits.cfg.min : engineLimits.controls.qwenNegativeCfgMin" :max="engineLimits.cfg.max" step="0.1" :disabled="drawing.locked.value" />
             </div>
 
             <div v-if="isMoss && state.form.mossAcceleration !== 'off'" class="native-slider-field">
-              <StudioTooltip content="默认 0（隔步预测，高保真提速）；调大到 0.25–0.5 会逐步增加连续跳步以进一步提速，但细节会略柔和" anchor>
-                <label :for="idOf('spectrum-flex')">跳步增量</label>
+              <StudioTooltip :content="t('skipHint')" anchor>
+                <label :for="idOf('spectrum-flex')">{{ t('skipIncrement') }}</label>
               </StudioTooltip>
-              <StudioSlider v-model="state.form.mossSpectrumFlexWindow" :min="0" :max="2" :step="0.05" compact :show-value="false" aria-label="Spectrum 跳步增量滑块" :disabled="drawing.locked.value || !state.selected.value?.mossFlexWindow" />
+              <StudioSlider v-model="state.form.mossSpectrumFlexWindow" :min="0" :max="2" :step="0.05" compact :show-value="false" :aria-label="t('skipSlider')" :disabled="drawing.locked.value || !state.selected.value?.mossFlexWindow" />
               <input :id="idOf('spectrum-flex')" v-model.number="state.form.mossSpectrumFlexWindow" class="input input-sm native-num" type="number" min="0" max="2" step="0.05" :disabled="drawing.locked.value || !state.selected.value?.mossFlexWindow" />
             </div>
 
             <template v-if="isMoss && !state.selected.value?.zeroPython">
               <div class="native-segment-block">
-                <span :id="idOf('weight-label')" class="native-field-label">主模型权重</span>
+                <span :id="idOf('weight-label')" class="native-field-label">{{ t('mainWeights') }}</span>
                 <div class="native-segments native-segments--3 studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('weight-label')" @keydown="onRadioKeydown($event, mossWeightOptions, state.form.mossWeightPrecision, v => { if (state) state.form.mossWeightPrecision = v })">
                   <AnimatedSelection target="button[aria-checked='true']" />
                   <StudioTooltip v-for="option in mossWeightOptions" :key="option.value" :content="option.tip" anchor>
@@ -355,7 +356,7 @@ function editOriginal() {
               </div>
 
               <div class="native-segment-block">
-                <span :id="idOf('text-label')" class="native-field-label">文本编码精度</span>
+                <span :id="idOf('text-label')" class="native-field-label">{{ t('encoderPrecision') }}</span>
                 <div class="native-segments native-segments--4 studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('text-label')" @keydown="onRadioKeydown($event, mossTextOptions, state.form.mossTextPrecision, v => { if (state) state.form.mossTextPrecision = v })">
                   <AnimatedSelection target="button[aria-checked='true']" />
                   <StudioTooltip v-for="option in mossTextOptions" :key="option.value" :content="option.tip" anchor>
@@ -368,50 +369,50 @@ function editOriginal() {
               </div>
 
               <div class="native-switch-row">
-                <ToggleSwitch v-model="state.form.mossCompile" :disabled="drawing.locked.value || !state.selected.value?.mossCompile && !state.form.mossCompile" label="编译推理内核">
-                  <span>编译推理内核</span>
+                <ToggleSwitch v-model="state.form.mossCompile" :disabled="drawing.locked.value || !state.selected.value?.mossCompile && !state.form.mossCompile" :label="t('compileKernels')">
+                  <span>{{ t('compileKernels') }}</span>
                 </ToggleSwitch>
-                <span class="native-micro-badge">首次较慢 · 后续复用</span>
+                <span class="native-micro-badge">{{ t('compileHint') }}</span>
               </div>
             </template>
 
             <div class="native-field">
-              <label :for="idOf('negative')">模型负向描述</label>
+              <label :for="idOf('negative')">{{ t('negative') }}</label>
               <textarea :id="idOf('negative')" v-model="state.form.negative" class="textarea" rows="3" maxlength="8000" :disabled="drawing.locked.value" spellcheck="false" autocorrect="off" autocapitalize="off" />
             </div>
           </template>
-          <p v-else class="native-micro-hint">Turbo 固定 8 步 · CFG 1 · 无负向描述</p>
+          <p v-else class="native-micro-hint">{{ t('turboHint') }}</p>
 
           <div class="native-switch-row">
-            <ToggleSwitch v-model="state.randomSeed.value" :disabled="drawing.locked.value" label="每次随机种子">
-              <span>每次随机种子</span>
+            <ToggleSwitch v-model="state.randomSeed.value" :disabled="drawing.locked.value" :label="t('randomSeed')">
+              <span>{{ t('randomSeed') }}</span>
             </ToggleSwitch>
           </div>
           <div v-if="!state.randomSeed.value" class="native-field">
-            <label :for="idOf('seed')">固定种子</label>
+            <label :for="idOf('seed')">{{ t('fixedSeed') }}</label>
             <input :id="idOf('seed')" v-model.number="state.form.seed" class="input input-sm native-num native-mono" type="number" min="0" max="2147483647" step="1" :disabled="drawing.locked.value" spellcheck="false" autocorrect="off" />
           </div>
           <div class="native-memory-bar">
-            <span class="native-micro-hint">{{ isMoss ? '已按模型与采样配方自动记忆' : '已按当前模型自动记忆' }}</span>
+            <span class="native-micro-hint">{{ isMoss ? t('savedPerRecipe') : t('savedPerModel') }}</span>
             <button type="button" class="btn btn-quiet btn-sm" :disabled="drawing.locked.value" @click="state.resetModelDefaults()">
-              <ArchiveIcon name="refresh" />恢复推荐
+              <ArchiveIcon name="refresh" />{{ t('restoreDefaults') }}
             </button>
           </div>
         </div>
       </details>
 
       <div class="native-feedback" aria-live="polite">
-        <p v-if="!state.ready.value">{{ state.initializing.value ? '参数恢复中…' : state.error.value }}</p>
-        <button v-if="!state.ready.value && !state.initializing.value" class="btn btn-ghost btn-sm" type="button" @click="drawing.initialize()">恢复参数</button>
+        <p v-if="!state.ready.value">{{ state.initializing.value ? t('restoring') : state.error.value }}</p>
+        <button v-if="!state.ready.value && !state.initializing.value" class="btn btn-ghost btn-sm" type="button" @click="drawing.initialize()">{{ t('restoreSettings') }}</button>
         <template v-if="state.draftRecoveryNeeded.value">
           <p role="alert">{{ state.draftRecoveryError.value }}</p>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="state.recoverDraft()">重试恢复</button>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="state.preserveAndSaveDraft()">保存当前参数</button>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="state.recoverDraft()">{{ t('retryRestore') }}</button>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="state.preserveAndSaveDraft()">{{ t('saveCurrent') }}</button>
         </template>
         <p v-if="state.notice.value">{{ state.notice.value }}</p>
-        <button v-if="state.pendingDraftResult.value && !state.observing.value" class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="state.observe()">重新读取上次成片</button>
+        <button v-if="state.pendingDraftResult.value && !state.observing.value" class="btn btn-ghost btn-sm" type="button" :disabled="drawing.locked.value" @click="state.observe()">{{ t('reloadResult') }}</button>
         <p v-if="state.draftFailed.value" role="alert">{{ state.draftStatus.value }}</p>
-        <button v-if="state.draftFailed.value" class="btn btn-ghost btn-sm" type="button" @click="state.persistDraft()">重试保存</button>
+        <button v-if="state.draftFailed.value" class="btn btn-ghost btn-sm" type="button" @click="state.persistDraft()">{{ t('retrySave') }}</button>
       </div>
     </template>
   </div>

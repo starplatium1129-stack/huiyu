@@ -7,7 +7,7 @@
       class="pb-compare-stage"
       tabindex="-1"
       role="group"
-      :aria-label="item.side === 'previous' ? '上一张画面' : '当前画面'"
+      :aria-label="item.side === 'previous' ? panelText('previousFrame') : panelText('currentFrame')"
       :aria-busy="!!item.preview.src.value && !item.preview.loaded.value && !item.preview.failed.value"
     >
       <div
@@ -19,21 +19,21 @@
           v-if="item.preview.src.value && !item.preview.failed.value"
           v-bind="item.preview.image.value"
           class="pb-compare-img"
-          :alt="item.side === 'previous' ? '上一张生成结果' : '当前生成结果'"
+          :alt="item.side === 'previous' ? panelText('previousResult') : panelText('currentResult')"
           decoding="async"
           :class="{ 'is-ready': item.preview.loaded.value }"
           @load="emit('measured', item.side, $event)"
         />
         <div v-if="!item.preview.loaded.value" class="pb-compare-feedback" role="status">
           <ArchiveIcon :name="item.preview.failed.value ? 'warning' : 'image'" />
-          <span>{{ item.preview.failed.value ? '加载失败' : item.preview.src.value ? '加载中…' : '无画面' }}</span>
+          <span>{{ item.preview.failed.value ? panelText('failed') : item.preview.src.value ? panelText('journalLoading') : panelText('noImage') }}</span>
           <button
             v-if="item.preview.failed.value"
             class="btn btn-ghost btn-sm"
             type="button"
             @click="retryImage($event)"
           >
-            重新读取
+            {{ panelText('reload') }}
           </button>
         </div>
         <span class="pb-compare-tag" :class="{ current: item.side === 'current' }">
@@ -41,13 +41,13 @@
         </span>
         <span v-if="item.snap.archived" class="pb-compare-corner-saved" role="status">
           <ArchiveIcon name="success" />
-          <span>已入册</span>
+          <span>{{ panelText('added') }}</span>
         </span>
       </div>
     </div>
 
     <figcaption class="pb-compare-footer">
-      <div class="pb-compare-facts" aria-label="生成参数">
+      <div class="pb-compare-facts" :aria-label="panelText('params')">
         <span
           v-for="fact in item.facts"
           :key="fact.key"
@@ -65,6 +65,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingComparisonText as panelText } from '@/i18n/drawingComparison'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { CompareSide } from '@/composables/prompt/usePromptResultActions'
 import PromptCompareEntryActions from './PromptCompareEntryActions.vue'

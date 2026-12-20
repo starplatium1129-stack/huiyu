@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { chatRoomModelPickerText } from '@/i18n/chatRoomModelPicker'
+
 import { computed, onDeactivated, ref, watch } from 'vue'
 import { ComboboxAnchor, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxItemIndicator,
   ComboboxPortal, ComboboxRoot, ComboboxTrigger, ComboboxViewport } from 'reka-ui'
@@ -15,7 +17,7 @@ const props = withDefaults(defineProps<{
   placeholder?: string
   disabled?: boolean
   allowCustom?: boolean
-}>(), { placeholder: '搜索并选择模型', disabled: false, allowCustom: false })
+}>(), { disabled: false, allowCustom: false })
 const value = defineModel<string>({ required: true })
 const open = ref(false)
 const pointerOpened = ref(false)
@@ -48,8 +50,8 @@ watch(() => props.disabled, disabled => { if (disabled) open.value = false })
         :data-state="open ? 'open' : 'closed'" :data-pointer-open="pointerOpened"
         @pointerdown="pointerOpened = true" @keydown="pointerOpened = false">
         <ComboboxInput class="chat-model-picker-input" :display-value="displayValue" :aria-label="label"
-          :placeholder="placeholder" :disabled="disabled" maxlength="200" spellcheck="false" @input="onInput" />
-        <ComboboxTrigger class="chat-model-picker-trigger" :aria-label="`展开${label}`" :disabled="disabled">
+          :placeholder="placeholder ?? chatRoomModelPickerText('placeholder')" :disabled="disabled" maxlength="200" spellcheck="false" @input="onInput" />
+        <ComboboxTrigger class="chat-model-picker-trigger" :aria-label="chatRoomModelPickerText('expand', { label })" :disabled="disabled">
           <StudioToggleIcon :active="open" class="studio-select-icon" />
         </ComboboxTrigger>
       </ComboboxAnchor>
@@ -58,13 +60,13 @@ watch(() => props.disabled, disabled => { if (disabled) open.value = false })
         <ComboboxContent v-if="open" force-mount class="studio-select-content chat-model-picker-content" position="popper" align="start" :side-offset="6" :collision-padding="12" :collision-boundary="collisionBoundary" data-fluid-glass v-glass-optics
           :data-pointer-open="pointerOpened" @keydown.capture="pointerOpened = false" @keydown.esc.capture="onEscape" @escape-key-down="onDismissEscape">
           <ComboboxViewport class="studio-select-viewport">
-            <ComboboxEmpty class="chat-model-picker-empty">{{ allowCustom ? '可直接输入模型名' : '没有匹配的模型' }}</ComboboxEmpty>
+            <ComboboxEmpty class="chat-model-picker-empty">{{ allowCustom ? chatRoomModelPickerText('customHint') : chatRoomModelPickerText('noMatches') }}</ComboboxEmpty>
             <ComboboxItem v-for="option in options" :key="option.value" :value="option.value" class="studio-select-item">
               <span class="studio-select-item-text">{{ option.label }}</span>
               <ComboboxItemIndicator class="studio-select-check"><ArchiveIcon name="success" /></ComboboxItemIndicator>
             </ComboboxItem>
             <ComboboxItem v-if="customValue" :value="customValue" class="studio-select-item">
-              <span class="studio-select-item-text">使用「{{ customValue }}」</span>
+              <span class="studio-select-item-text">{{ chatRoomModelPickerText('use', { customValue }) }}</span>
               <ComboboxItemIndicator class="studio-select-check"><ArchiveIcon name="success" /></ComboboxItemIndicator>
             </ComboboxItem>
           </ComboboxViewport>

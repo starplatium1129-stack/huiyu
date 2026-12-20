@@ -1,0 +1,27 @@
+import type { CompanionImportsMessageKey } from '../companionImports'
+
+export default {
+  clipboardPreview: "クリップボード画像のプレビュー",
+  copiedImage: "コピーした画像を検出しました",
+  copiedText: "コピーしたテキストを検出しました",
+  inspectClipboard: "{characterName}に見せる",
+  processing: "処理中…",
+  saveToAlbum: "アルバムに保存",
+  fillComposer: "入力欄に挿入",
+  ignore: "無視",
+  importRecovery: "画像インポートの復旧",
+  importResult: "画像インポート：{value}",
+  pendingImages: "確認待ち · {length} 枚",
+  processed: "処理済み",
+  recoverImportHint: "続行時は元の ID のみを確認し、重複して取り込みません。再起動後に元画像が見つからない場合は、元のファイルを選択してください。",
+  verifying: "確認中…",
+  continueOriginalImport: "元のインポートを続行",
+  pickOriginal: "元のファイルを選択",
+  endPending: "保留中のインポートを終了",
+  reload: "再読み込み",
+  pendingImports: "確認待ちのインポート · {length} 件",
+  pendingImport: "インポートの確認待ち",
+  importOutcome: "インポート結果",
+  closeImportRecovery: "画像インポートの復旧を閉じる",
+  noPendingImports: "確認待ちの画像インポートはありません。",
+} satisfies Readonly<Record<CompanionImportsMessageKey, string>>

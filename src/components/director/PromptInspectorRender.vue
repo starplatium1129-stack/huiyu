@@ -1,43 +1,43 @@
 <template>
   <div class="result-frame step-panel">
-    <section v-if="drawEngine !== 'sd' && (animaState.errorReport || animaState.errorMsg)" class="inspector-generation-error" role="alert" aria-label="绘制恢复">
-      <strong>{{ generationPresentation.needsReview ? '任务与结果待核对' : generationPresentation.phase === 'cancelling' ? '取消尚未确认' : animaState.errorReport?.title || '绘制未完成' }}</strong>
+    <section v-if="drawEngine !== 'sd' && (animaState.errorReport || animaState.errorMsg)" class="inspector-generation-error" role="alert" :aria-label="panelText('recovery')">
+      <strong>{{ generationPresentation.needsReview ? panelText('checkTask') : generationPresentation.phase === 'cancelling' ? panelText('cancelUnknown') : animaState.errorReport?.title || panelText('unfinished') }}</strong>
       <p>{{ generationPresentation.needsReview || generationPresentation.phase === 'cancelling' ? generationPresentation.message : animaState.errorReport?.message || animaState.errorMsg }}</p>
-      <button v-if="generationPresentation.needsReview" class="btn btn-ghost btn-sm" type="button" @click="generationPresentation.review">重新查询原请求</button>
-      <button v-else-if="generationPresentation.phase !== 'cancelling'" class="btn btn-ghost btn-sm anima-retry" type="button" :disabled="generationBusy" @click="retryAnima">按当前设置重试</button>
-      <details v-if="animaState.errorReport?.details"><StudioDisclosureSummary>技术细节</StudioDisclosureSummary><code>{{ animaState.errorReport.details }}</code></details>
+      <button v-if="generationPresentation.needsReview" class="btn btn-ghost btn-sm" type="button" @click="generationPresentation.review">{{ panelText('query') }}</button>
+      <button v-else-if="generationPresentation.phase !== 'cancelling'" class="btn btn-ghost btn-sm anima-retry" type="button" :disabled="generationBusy" @click="retryAnima">{{ panelText('retry') }}</button>
+      <details v-if="animaState.errorReport?.details"><StudioDisclosureSummary>{{ panelText('details') }}</StudioDisclosureSummary><code>{{ animaState.errorReport.details }}</code></details>
     </section>
-    <div class="inspector-engine-settings" role="group" aria-label="模型与引擎">
+    <div class="inspector-engine-settings" role="group" :aria-label="panelText('modelEngine')">
     <div v-content-motion:fade="drawEngine" class="base-model-picker">
       <div class="base-model-header">
-        <label for="baseModel">基础模型</label>
+        <label for="baseModel">{{ panelText('baseModel') }}</label>
       </div>
-      <StudioSelect id="baseModel" size="sm" label="基础模型" :model-value="animaState.modelId"
+      <StudioSelect id="baseModel" size="sm" :label="panelText('baseModel')" :model-value="animaState.modelId"
         :disabled="generationBusy" :hint="generationBusy ? BUSY_HINT : undefined"
         :options="animaModelOptions" @update:model-value="onAnimaModelSelected" />
     </div>
     <div v-if="drawEngine === 'anima' && currentCapabilities.lora && !pb.castRequiresNoLora && !pb.isPopular && (pb.char === 'nene' || pb.char === 'natsume')" class="character-lora-setting">
       <ToggleSwitch :model-value="animaState.characterLoraEnabled !== false"
         :disabled="generationBusy || (!supportsNoLora && animaState.characterLoraEnabled !== false)"
-        label="使用角色 LoRA" @update:model-value="setCharacterLoraEnabled">
-        <span>使用角色 LoRA</span>
+        :label="panelText('useLora')" @update:model-value="setCharacterLoraEnabled">
+        <span>{{ panelText('useLora') }}</span>
       </ToggleSwitch>
-      <small v-if="!supportsNoLora">当前底模尚未确认支持无角色 LoRA</small>
+      <small v-if="!supportsNoLora">{{ panelText('loraUnknown') }}</small>
     </div>
     </div>
     <section class="inspector-size-section"><slot name="size" /></section>
     <section class="inspector-style-section"><slot name="style" /></section>
     <details class="inspector-route inspector-advanced" @toggle="onAdvancedToggle">
-      <StudioDisclosureSummary data-spring-button><span data-press-content class="inspector-detail-label"><span><ArchiveIcon name="gear" />{{ pb.directorMode === 'pro' ? '采样与细节' : '画面微调' }}</span><small>{{ generationPresetSummary || `${animaState.steps} 步 · CFG ${animaState.cfg}` }}</small></span></StudioDisclosureSummary>
+      <StudioDisclosureSummary data-spring-button><span data-press-content class="inspector-detail-label"><span><ArchiveIcon name="gear" />{{ pb.directorMode === 'pro' ? panelText('sampling') : panelText('tuning') }}</span><small>{{ generationPresetSummary || panelText('stepsCfg', { steps: animaState.steps, cfg: animaState.cfg }) }}</small></span></StudioDisclosureSummary>
       <div data-disclosure-content class="inspector-advanced-body">
         <DrawingRunnerSwitch v-if="hasDualRunnerModes" :model-id="animaState.modelId" :models="animaState.models"
           :busy="generationBusy" @select="chooseRunnerModel" />
         <template v-if="advancedLoaded">
-          <AsyncPanel v-if="pb.directorMode !== 'pro'" :loader="loadCreativeSliders" label="画面采样微调" v-slot="{ component }">
+          <AsyncPanel v-if="pb.directorMode !== 'pro'" :loader="loadCreativeSliders" :label="panelText('samplingTuning')" v-slot="{ component }">
             <component :is="component" :draw-engine="drawEngine" :disabled="generationBusy"
               v-model:sd-params="pb.sdParams" :anima-state="animaState" @touch-sd="pb.markParamTouched" @patch-anima="patchAnimaState" @reset-anima="resetAnimaDefaults" />
           </AsyncPanel>
-          <AsyncPanel v-else :loader="loadAnimaQuickPanel" label="引擎采样参数" v-slot="{ component }">
+          <AsyncPanel v-else :loader="loadAnimaQuickPanel" :label="panelText('engineParams')" v-slot="{ component }">
             <component :is="component" :state="animaState" :no-lora="animaNoLoraMode" :studio-lora-disabled="!pb.isPopular && animaState.characterLoraEnabled === false" @update:state="patchAnimaState" @reset-defaults="resetAnimaDefaults" />
           </AsyncPanel>
         </template>
@@ -49,6 +49,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingInspectorText as panelText } from '@/i18n/drawingInspector'
 import { computed, defineAsyncComponent, ref } from 'vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -78,7 +79,7 @@ const animaModelOptions = computed<StudioSelectOption[]>(() => [...animaState.va
   .sort((a, b) => Number(a.available === false) - Number(b.available === false))
   .map(model => ({
     value: model.id,
-    label: (model.label || model.id) + (model.available === false ? animaState.value.provider === 'native' ? ' · 原生未就绪' : ' · 暂不可用' : ''),
+    label: model.available === false ? animaState.value.provider === 'native' ? panelText('nativeUnready', { value1: model.label || model.id }) : panelText('unavailable', { value1: model.label || model.id }) : model.label || model.id,
     disabled: model.available === false,
   })))
 function chooseRunnerModel(id: string, mode: NativeRunnerMode) {

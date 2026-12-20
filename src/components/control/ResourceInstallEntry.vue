@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent, ref } from 'vue'
 import { firstRunText } from '@/i18n/firstRun'
+import { resourceInstallEntryText as t } from '@/i18n/resourceInstallEntry'
 const FirstRunPanel = defineAsyncComponent(() => import('@/components/FirstRunPanel.vue'))
 const showFirstRun = ref(false)
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -11,7 +12,7 @@ async function open() {
   if (opening.value) return
   opening.value = true; error.value = ''
   try { await openResourceAssistant() }
-  catch { error.value = '安装助手未能打开，请重新启动绘遇后再试。' }
+  catch { error.value = t('failed') }
   finally { opening.value = false }
 }
 </script>
@@ -19,7 +20,7 @@ async function open() {
   <button class="btn btn-ghost" type="button" :aria-expanded="showFirstRun" @click="showFirstRun = !showFirstRun">{{ firstRunText('title') }} · {{ firstRunText('optional') }}</button>
   <FirstRunPanel v-if="showFirstRun" />
   <div class="resource-install-entry">
-    <div class="resource-install-copy"><span>离线素材</span><h3>导入离线素材</h3><p>支持 ZIP 压缩包或已解压目录，按需加载。</p><button class="btn btn-primary" type="button" :disabled="opening" @click="open"><ArchiveIcon name="download" />{{ opening ? '打开中…' : '资源安装助手' }}</button><p v-if="error" role="alert" class="resource-install-error">{{ error }}</p></div>
+    <div class="resource-install-copy"><span>{{ t('assets') }}</span><h3>{{ t('import') }}</h3><p>{{ t('hint') }}</p><button class="btn btn-primary" type="button" :disabled="opening" @click="open"><ArchiveIcon name="download" />{{ t(opening ? 'opening' : 'assistant') }}</button><p v-if="error" role="alert" class="resource-install-error">{{ error }}</p></div>
     <img :src="collectionArt" alt="" />
   </div>
 </template>

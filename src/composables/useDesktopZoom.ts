@@ -1,9 +1,11 @@
-import { readonly, ref } from 'vue'
+import { noticesText as t } from '@/i18n/notices'
+import { computed, readonly, ref } from 'vue'
 import { hostApi } from '@/platform/desktop/hostApi'
 import { onDesktopRuntime } from '@/platform/desktop/connection'
 
 interface ZoomBridge { getWindowZoom(): Promise<number>; setWindowZoom(value: number): Promise<number> }
-const available = ref(false), zoom = ref(1), error = ref('')
+const available = ref(false), zoom = ref(1), zoomFailed = ref(false)
+const error = computed(() => zoomFailed.value ? t('zoomNotSaved') : '')
 let bridge: ZoomBridge | undefined, requested = 1, saving = false, disposed = false
 let installation = 0
 const bounded = (value: number) => Math.max(.75, Math.min(2, Math.round(value * 100) / 100))
@@ -17,11 +19,11 @@ async function flush() {
       const target = requested
       const actual = await activeBridge.setWindowZoom(target)
       if (disposed || generation !== installation) break
-      zoom.value = bounded(actual); error.value = ''
+      zoom.value = bounded(actual); zoomFailed.value = false
       if (target === requested) break
     }
   } catch {
-    if (!disposed && generation === installation) { requested = zoom.value; error.value = '缩放未保存，请重试。' }
+    if (!disposed && generation === installation) { requested = zoom.value; zoomFailed.value = true }
   } finally {
     saving = false
     // A replacement installation may have queued its target while this write was pending.

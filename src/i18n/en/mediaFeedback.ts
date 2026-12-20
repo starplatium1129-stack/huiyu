@@ -1,0 +1,25 @@
+import type { MediaFeedbackMessageKey } from '../mediaFeedback'
+
+export default {
+  decode: "Could not decode this image",
+  read: "Could not read this image",
+  formats: "PNG / JPEG / WebP, up to 15 MB. Replacements are local only.",
+  changed: "Connection changed. Reselect the target and image. Check submitted saves at the original source.",
+  noSample: "This scene has no sample yet. Upload one to add it.",
+  original: "{message} (original source). The connection changed; check the original source.",
+  openLocal: "Open the site from the local Control panel",
+  unconfirmed: "Image save unconfirmed at the original source. Check there; no automatic retry will occur.",
+  reopen: "Reopen the page",
+  previewFailed: "{message}, but the preview could not refresh: {value}",
+  restore: "Restore the built-in home image for {selectedHeroTitle}?",
+  restored: "Built-in image restored",
+  restoreFailed: "Could not restore: ",
+  compress: "Image exceeds 15 MB. Compress it first.",
+  savingSample: "Saving sample…",
+  pixels: "Image too large. Use a version no larger than 60 megapixels.",
+  sampleSaved: "Sample saved",
+  saveFailed: "Could not save: ",
+  savingCover: "Saving home artwork…",
+  compressHint: "Image exceeds 15 MB. Compress it first.",
+  coverSaved: "Home artwork saved",
+} satisfies Readonly<Record<MediaFeedbackMessageKey, string>>

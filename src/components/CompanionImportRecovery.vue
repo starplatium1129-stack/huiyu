@@ -1,9 +1,9 @@
 <template>
   <input ref="input" type="file" class="sr-only" tabindex="-1" aria-hidden="true" accept="image/*" @change="recovery.selectedOriginal" />
   <FluidTransition panel=".companion-import-recovery">
-    <section v-if="status.items.length || status.error || recovery.feedback.value" class="companion-import-recovery" aria-label="图片导入恢复">
-      <strong ref="heading" tabindex="-1">图片导入{{ status.items.length ? `待确认 · ${status.items.length} 张` : '已处理' }}</strong>
-      <p v-if="status.items.length">继续时只核对原编号，不会重复导入。重新打开应用后如缺少原图，可选择原文件继续。</p>
+    <section v-if="status.items.length || status.error || recovery.feedback.value" class="companion-import-recovery" :aria-label="companionImportsText('importRecovery')">
+      <strong ref="heading" tabindex="-1">{{ companionImportsText('importResult', { value: status.items.length ? companionImportsText('pendingImages', { length: status.items.length }) : companionImportsText('processed') }) }}</strong>
+      <p v-if="status.items.length">{{ companionImportsText('recoverImportHint') }}</p>
       <p v-if="status.error" role="alert">{{ status.error }}</p>
       <p v-if="recovery.feedback.value" role="status">{{ recovery.feedback.value }}</p>
       <ul v-if="status.items.length" class="companion-import-list">
@@ -12,17 +12,18 @@
           <p v-if="item.error" class="companion-import-error" role="alert">{{ item.error }}</p>
           <div class="companion-import-actions">
             <button type="button" class="btn btn-secondary btn-sm" :disabled="blocked(item)" :aria-busy="item.busy || recovery.workingId.value === item.id"
-              @click="resolve(item.id, 'save')">{{ item.busy || recovery.workingId.value === item.id ? '正在核对…' : '继续原导入' }}</button>
-            <button type="button" class="btn btn-ghost btn-sm" :disabled="blocked(item) || !item.canSelectOriginal" @click="recovery.selectOriginal(item.id)">选择原文件</button>
-            <button type="button" class="btn btn-ghost btn-sm" :disabled="blocked(item)" @click="resolve(item.id, 'abort')">结束待办</button>
+              @click="resolve(item.id, 'save')">{{ item.busy || recovery.workingId.value === item.id ? companionImportsText('verifying') : companionImportsText('continueOriginalImport') }}</button>
+            <button type="button" class="btn btn-ghost btn-sm" :disabled="blocked(item) || !item.canSelectOriginal" @click="recovery.selectOriginal(item.id)">{{ companionImportsText('pickOriginal') }}</button>
+            <button type="button" class="btn btn-ghost btn-sm" :disabled="blocked(item)" @click="resolve(item.id, 'abort')">{{ companionImportsText('endPending') }}</button>
           </div>
         </li>
       </ul>
-      <button v-if="status.error" type="button" class="btn btn-ghost btn-sm" @click="recovery.refresh">重新读取</button>
+      <button v-if="status.error" type="button" class="btn btn-ghost btn-sm" @click="recovery.refresh">{{ companionImportsText('reload') }}</button>
     </section>
   </FluidTransition>
 </template>
 <script setup lang="ts">
+import { companionImportsText } from '@/i18n/companionImports'
 import { computed, nextTick, ref, watch } from 'vue'
 import FluidTransition from './visual/FluidTransition.vue'
 import type { LocalImageImportRecovery } from '../composables/useCompanionClipboardImport'

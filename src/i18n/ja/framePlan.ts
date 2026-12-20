@@ -1,0 +1,25 @@
+import type { FramePlanMessageKey } from '../framePlan'
+
+export default {
+  model: "不足フレームの生成モデル",
+  canvas: "キーフレームの画像サイズ",
+  images: "参照画像",
+  version: "素材バージョンを選択",
+  add: "参照画像を追加",
+  reuse: "キーフレーム工房の参照画像を使用",
+  order: "フレーム生成時の参照画像の順序",
+  raise: "参照画像 {value} を上へ",
+  up: "上へ",
+  lower: "参照画像 {value} を下へ",
+  down: "下へ",
+  removeRef: "参照画像 {value} を削除",
+  remove: "削除",
+  first: "開始フレームの変更点",
+  firstHint: "例：人物が窓辺に着いたところ。空欄の場合は各ショットの説明を使います。",
+  last: "終了フレームの変更点",
+  lastHint: "例：人物が振り返ってカメラを見る。空欄の場合は各ショットの説明を使います。",
+  asset: "素材",
+  select: "キーフレーム工房で使用可能なPNG、JPEG、WebPの参照画像を1〜4枚選択してください。",
+  reused: "工房の参照順を使用しました。",
+  moved: "参照画像を {value} 番目に移動しました。",
+} satisfies Readonly<Record<FramePlanMessageKey, string>>

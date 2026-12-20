@@ -1,17 +1,21 @@
+import { deferredChatText, useChatUiFeedback, type ChatUiFeedback } from '@/composables/chat/chatUiFeedback'
+import { chatRoomAuthText } from '@/i18n/chatRoomAuth'
 import { computed, getCurrentScope, onScopeDispose, ref } from 'vue'
 import { chatApi } from '@/api/chatApi'
 import type { ChatGptModel, ChatGptStatus } from '@/types/companion'
 import { ApiClientError } from '@/api/client'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 
+const feedbackText = deferredChatText(chatRoomAuthText)
+
 export const CHATGPT_USAGE_SETTINGS_URL = 'https://chatgpt.com/settings/usage'
 const SYNC_CHANNEL = 'huiyu-chatgpt-auth'
 
-function errorMessage(error: unknown, fallback: string): string {
+function errorMessage(error: unknown, fallback: ChatUiFeedback): ChatUiFeedback {
   if (error instanceof ApiClientError) {
-    if (error.code === 'LOCAL_ONLY') return 'ChatGPT 订阅额度仅支持在运行绘遇的本机使用。'
-    if (error.kind === 'timeout') return '连接 OpenAI 超时，请检查网络或代理后重试。'
-    if (error.kind === 'network') return '无法连接绘遇后端或 OpenAI，请检查网络和代理设置。'
+    if (error.code === 'LOCAL_ONLY') return feedbackText('hostOnly')
+    if (error.kind === 'timeout') return feedbackText('timeout')
+    if (error.kind === 'network') return feedbackText('network')
     if (error.message) return error.message
   }
   return error instanceof Error && error.message ? error.message : fallback
@@ -23,8 +27,8 @@ export function useChatGptAuth(onStatusChange?: () => void) {
   const loadingStatus = ref(false)
   const loadingModels = ref(false)
   const acting = ref(false)
-  const errorText = ref('')
-  const noticeText = ref('')
+  const errorText = useChatUiFeedback()
+  const noticeText = useChatUiFeedback()
   const welcomeOpen = ref(false)
   const modelsLoaded = ref(false)
 
@@ -61,19 +65,19 @@ export function useChatGptAuth(onStatusChange?: () => void) {
   })
 
   const statusText = computed(() => {
-    if (!isLocalStudioHost()) return 'ChatGPT 订阅额度仅支持在本机使用。'
-    if (!status.value) return loadingStatus.value ? '正在检查 ChatGPT 登录状态…' : '尚未连接 ChatGPT 订阅。'
-    if (authPending.value) return '正在等待浏览器完成 ChatGPT 登录与授权…'
-    if (!signedIn.value) return '请在聊天设置中登录 ChatGPT。'
-    if (!planEnabled.value) return '已登录 ChatGPT 账号，但尚未开启订阅额度授权。'
-    if (usagePaused.value) return 'ChatGPT 订阅额度已达上限，发送已暂停。'
+    if (!isLocalStudioHost()) return chatRoomAuthText('localOnly')
+    if (!status.value) return loadingStatus.value ? chatRoomAuthText('checking') : chatRoomAuthText('disconnected')
+    if (authPending.value) return chatRoomAuthText('waiting')
+    if (!signedIn.value) return chatRoomAuthText('signIn')
+    if (!planEnabled.value) return chatRoomAuthText('needsConsent')
+    if (usagePaused.value) return chatRoomAuthText('paused')
     if (selectedModel.value && (!modelsLoaded.value || models.value.some(model => model.slug === selectedModel.value))) {
-      return `ChatGPT 订阅 · ${selectedModelName.value}`
+      return chatRoomAuthText('active', { selectedModelName: selectedModelName.value })
     }
-    if (loadingModels.value) return '正在获取 ChatGPT 可用模型…'
-    if (!modelsLoaded.value) return '请在聊天设置中获取 ChatGPT 可用模型。'
-    if (!selectedModel.value) return '当前 ChatGPT 账号没有可用模型。'
-    return `ChatGPT 订阅 · ${selectedModelName.value}`
+    if (loadingModels.value) return chatRoomAuthText('fetching')
+    if (!modelsLoaded.value) return chatRoomAuthText('fetchFirst')
+    if (!selectedModel.value) return chatRoomAuthText('noModels')
+    return chatRoomAuthText('active', { selectedModelName: selectedModelName.value })
   })
 
   function schedulePoll() {
@@ -107,7 +111,7 @@ export function useChatGptAuth(onStatusChange?: () => void) {
       noticeText.value = ''
     } else if (justCompleted && previousFlow?.status === 'pending') {
       errorText.value = ''
-      noticeText.value = next.planEnabled ? '已连接 ChatGPT 订阅额度。' : '已登录 ChatGPT 账号，订阅额度权限待开启。'
+      noticeText.value = next.planEnabled ? feedbackText('connected') : feedbackText('pending')
       broadcastChange()
     }
     welcomeOpen.value = next.planEnabled && !next.welcomeConfirmed && !welcomeDismissed
@@ -175,12 +179,12 @@ export function useChatGptAuth(onStatusChange?: () => void) {
         broadcastChange()
       }
       if (!result.models.length) {
-        noticeText.value = '当前 ChatGPT 账号没有返回可选模型列表，请稍后重试。'
+        noticeText.value = feedbackText('emptyList')
       }
       onStatusChange?.()
     } catch (error) {
       if (disposed || modelsController !== current || current.signal.aborted) return
-      errorText.value = errorMessage(error, '无法获取 ChatGPT 可用模型列表。')
+      errorText.value = errorMessage(error, feedbackText('fetchError'))
       if (error instanceof ApiClientError && ['CHATGPT_REAUTH_REQUIRED', 'CHATGPT_PLAN_NOT_ENABLED', 'CHATGPT_SELECTION_CHANGED', 'CHATGPT_USAGE_LIMIT'].includes(error.code ?? '')) {
         broadcastChange()
         void refreshStatus()
@@ -205,7 +209,7 @@ export function useChatGptAuth(onStatusChange?: () => void) {
       broadcastChange()
     } catch (error) {
       if (!disposed) {
-        errorText.value = errorMessage(error, '无法启动 ChatGPT 登录流程。')
+        errorText.value = errorMessage(error, feedbackText('startError'))
         void refreshStatus(true)
       }
     } finally {
@@ -220,11 +224,11 @@ export function useChatGptAuth(onStatusChange?: () => void) {
       const next = await chatApi.cancelChatGptAuth({ signal: controller.signal })
       if (disposed) return
       applyStatus(next)
-      if (next.authFlow.status === 'idle') noticeText.value = '已取消本次 ChatGPT 登录。'
+      if (next.authFlow.status === 'idle') noticeText.value = feedbackText('canceled')
       if (next.planEnabled && !modelsLoaded.value && !loadingModels.value) void refreshModels()
       broadcastChange()
     } catch (error) {
-      if (!disposed) errorText.value = errorMessage(error, '取消登录失败。')
+      if (!disposed) errorText.value = errorMessage(error, feedbackText('cancelError'))
     } finally {
       acting.value = false
     }
@@ -244,7 +248,7 @@ export function useChatGptAuth(onStatusChange?: () => void) {
         void refreshModels()
       }
     } catch (error) {
-      if (!disposed) errorText.value = errorMessage(error, '切换 ChatGPT 账号失败。')
+      if (!disposed) errorText.value = errorMessage(error, feedbackText('switchError'))
     } finally {
       acting.value = false
     }
@@ -262,7 +266,7 @@ export function useChatGptAuth(onStatusChange?: () => void) {
       broadcastChange()
     } catch (error) {
       if (!disposed) {
-        errorText.value = errorMessage(error, '保存 ChatGPT 模型失败。')
+        errorText.value = errorMessage(error, feedbackText('modelError'))
         if (error instanceof ApiClientError && error.code === 'CHATGPT_MODEL_UNAVAILABLE') clearModels()
         void refreshStatus(true)
       }
@@ -280,12 +284,12 @@ export function useChatGptAuth(onStatusChange?: () => void) {
       const next = await chatApi.resumeChatGptUsage(clientId, { signal: controller.signal })
       if (disposed) return false
       applyStatus(next)
-      noticeText.value = '已恢复发送 ChatGPT 对话。'
+      noticeText.value = feedbackText('resumed')
       broadcastChange()
       return true
     } catch (error) {
       if (!disposed) {
-        errorText.value = errorMessage(error, '无法恢复发送，请稍后重试。')
+        errorText.value = errorMessage(error, feedbackText('resumeError'))
         void refreshStatus(true)
       }
       return false
@@ -304,11 +308,11 @@ export function useChatGptAuth(onStatusChange?: () => void) {
       if (disposed) return
       applyStatus(result.status)
       noticeText.value = result.remoteRevoked
-        ? '已退出当前 ChatGPT 会话，账号映射已保留便于下次快捷登录。'
-        : '本地凭据已清除，但未能确认远程撤销；建议前往 ChatGPT 设置断开本应用。'
+        ? feedbackText('signedOut')
+        : feedbackText('revokeUnconfirmed')
       broadcastChange()
     } catch (error) {
-      if (!disposed) errorText.value = errorMessage(error, '退出 ChatGPT 登录失败。')
+      if (!disposed) errorText.value = errorMessage(error, feedbackText('signOutError'))
     } finally {
       acting.value = false
     }
@@ -325,11 +329,11 @@ export function useChatGptAuth(onStatusChange?: () => void) {
       applyStatus(result.status)
       if (result.status.planEnabled && !modelsLoaded.value) void refreshModels()
       noticeText.value = result.remoteRevoked
-        ? '已移除该 ChatGPT 账号记录。'
-        : '已移除本地账号记录，但未能确认远程撤销；可在 ChatGPT 设置中断开连接。'
+        ? feedbackText('removed')
+        : feedbackText('removeUnconfirmed')
       broadcastChange()
     } catch (error) {
-      if (!disposed) errorText.value = errorMessage(error, '移除 ChatGPT 账号失败。')
+      if (!disposed) errorText.value = errorMessage(error, feedbackText('removeError'))
     } finally {
       acting.value = false
     }

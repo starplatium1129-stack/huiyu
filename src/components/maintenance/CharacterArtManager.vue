@@ -1,47 +1,49 @@
 <template>
   <section class="character-art-manager" aria-labelledby="character-art-title">
     <header class="character-art-heading">
-      <h2 id="character-art-title">角色图片维护</h2>
-      <button class="btn btn-ghost" type="button" :disabled="loading || saving" @click="load">重新读取</button>
+      <h2 id="character-art-title">{{ portraitManagerText('title') }}</h2>
+      <button class="btn btn-ghost" type="button" :disabled="loading || saving" @click="load">{{ portraitManagerText('reload') }}</button>
     </header>
-    <p v-if="loading" class="character-art-note" role="status">正在读取角色和当前形象…</p>
+    <p v-if="loading" class="character-art-note" role="status">{{ portraitManagerText('loading') }}</p>
     <p v-if="error" class="character-art-error" role="alert">{{ error }}</p>
     <p v-if="feedback" class="character-art-success" role="status">{{ feedback }}</p>
     <template v-if="profiles.length">
-      <StudioSelect :model-value="selectedId" label="选择要维护的角色" :options="profiles.map(item => ({ value: item.id, label: item.name }))" :disabled="saving || reading" @update:model-value="value => selectCharacter(String(value))" />
+      <StudioSelect :model-value="selectedId" :label="portraitManagerText('select')" :options="profiles.map(item => ({ value: item.id, label: item.name }))" :disabled="saving || reading" @update:model-value="value => selectCharacter(String(value))" />
       <div v-content-motion:fade="selectedId" class="character-art-grid">
         <section class="character-art-card">
-          <h3>当前形象 <span>{{ custom ? '自定义' : '内置' }}</span></h3>
-          <RuntimeImage v-if="originalUrl" :src="originalUrl" v-slot="{ image, failed }"><img v-if="image.src && !failed" v-bind="image" class="character-art-image" :alt="`${current?.name || ''}当前立绘`" /><ArchiveStatePanel v-else compact :kind="failed ? 'error' : 'loading'" :title="failed ? '当前立绘未能加载' : '正在读取当前立绘…'" :message="failed ? '可重新读取角色图片，或选择新图片替换。' : ''" /></RuntimeImage>
-          <ArchiveStatePanel v-else compact kind="empty" title="尚未登记立绘" />
-          <p class="character-art-note" v-if="custom">{{ custom.width }} × {{ custom.height }} · {{ custom.hasTransparency ? '透明背景' : '不透明背景' }}</p>
-          <button class="btn btn-ghost" type="button" @click="showParticles = !showParticles">{{ showParticles ? '收起粒子预览' : '查看当前粒子形象' }}</button>
+          <h3>{{ portraitManagerText('current') }}<span>{{ custom ? portraitManagerText('custom') : portraitManagerText('builtin') }}</span></h3>
+          <RuntimeImage v-if="originalUrl" :src="originalUrl" v-slot="{ image, failed }"><img v-if="image.src && !failed" v-bind="image" class="character-art-image" :alt="portraitManagerText('portrait', { value: current?.name || '' })" /><ArchiveStatePanel v-else compact :kind="failed ? 'error' : 'loading'" :title="failed ? portraitManagerText('unavailable') : portraitManagerText('loadingCurrent')" :message="failed ? portraitManagerText('retryHint') : ''" /></RuntimeImage>
+          <ArchiveStatePanel v-else compact kind="empty" :title="portraitManagerText('empty')" />
+          <p class="character-art-note" v-if="custom">{{ custom.width }} × {{ custom.height }} · {{ custom.hasTransparency ? portraitManagerText('transparent') : portraitManagerText('opaque') }}</p>
+          <button class="btn btn-ghost" type="button" @click="showParticles = !showParticles">{{ showParticles ? portraitManagerText('collapse') : portraitManagerText('previewCurrent') }}</button>
         </section>
         <section class="character-art-card">
-          <h3 ref="replacementHeading" tabindex="-1">替换预览 <span v-if="file">{{ fileReady ? '本窗口候选' : '原来源待核对' }}</span></h3>
-          <RuntimeImage v-if="previewUrl" :src="previewUrl" v-slot="{ image, failed }"><img v-if="image.src && !failed" v-bind="image" class="character-art-image" alt="准备替换的新立绘" /><ArchiveStatePanel v-else compact :kind="failed ? 'error' : 'loading'" :title="failed ? '替换预览未能加载' : '正在读取替换预览…'" :message="failed ? '请重新选择图片，确认预览后再应用。' : ''" /></RuntimeImage>
-          <ArchiveStatePanel v-else compact kind="empty" title="尚未选择图片" />
-          <p class="character-art-note">PNG / JPEG / WebP · ≤15 MB · 边长 ≤8192 px · ≤3200 万像素</p>
-          <p class="character-art-note">建议透明背景 · 仅替换展示立绘</p>
+          <h3 ref="replacementHeading" tabindex="-1">{{ portraitManagerText('replacement') }}<span v-if="file">{{ fileReady ? portraitManagerText('candidate') : portraitManagerText('checkOrigin') }}</span></h3>
+          <RuntimeImage v-if="previewUrl" :src="previewUrl" v-slot="{ image, failed }"><img v-if="image.src && !failed" v-bind="image" class="character-art-image" :alt="portraitManagerText('newPortrait')" /><ArchiveStatePanel v-else compact :kind="failed ? 'error' : 'loading'" :title="failed ? portraitManagerText('previewFailed') : portraitManagerText('loadingPreview')" :message="failed ? portraitManagerText('reselect') : ''" /></RuntimeImage>
+          <ArchiveStatePanel v-else compact kind="empty" :title="portraitManagerText('noImage')" />
+          <p class="character-art-note">{{ portraitManagerText('limits') }}</p>
+          <p class="character-art-note">{{ portraitManagerText('transparentHint') }}</p>
           <input ref="fileInput" hidden type="file" accept="image/png,image/jpeg,image/webp" @change="onFile" />
           <div class="character-art-actions">
-            <button class="btn btn-ghost" type="button" :disabled="!ready || saving || reading || !local" @click="chooseFile"><ArchiveIcon name="image" />{{ reading ? '正在检查图片…' : '选择图片' }}</button>
-            <button v-if="file" class="btn btn-ghost" type="button" :disabled="saving" @click="cancelReplacement">取消替换</button>
+            <button class="btn btn-ghost" type="button" :disabled="!ready || saving || reading || !local" @click="chooseFile"><ArchiveIcon name="image" />{{ reading ? portraitManagerText('checking') : portraitManagerText('choose') }}</button>
+            <button v-if="file" class="btn btn-ghost" type="button" :disabled="saving" @click="cancelReplacement">{{ portraitManagerText('cancel') }}</button>
           </div>
         </section>
       </div>
       <div v-if="showParticles" v-content-motion:fade="showParticles" class="character-art-particles">
-        <AsyncPanel :loader="loadParticleField" label="粒子形象预览" v-slot="{ component }"><component :is="component" :shape="particleTheme.shape" :portrait-id="selectedId" :label="`${current?.name || ''}已保存的粒子形象`" density="ambient" /></AsyncPanel>
+        <AsyncPanel :loader="loadParticleField" :label="portraitManagerText('particles')" v-slot="{ component }"><component :is="component" :shape="particleTheme.shape" :portrait-id="selectedId" :label="portraitManagerText('savedParticles', { value: current?.name || '' })" density="ambient" /></AsyncPanel>
       </div>
       <footer class="character-art-actions">
-        <button class="btn btn-primary" type="button" :disabled="!fileReady || !ready || saving || reading" @click="save">{{ saving ? '正在同步形象…' : '应用立绘并同步粒子' }}</button>
-        <button class="btn btn-ghost" type="button" :disabled="!custom || !ready || saving || reading" @click="reset">恢复内置形象</button>
+        <button class="btn btn-primary" type="button" :disabled="!fileReady || !ready || saving || reading" @click="save">{{ saving ? portraitManagerText('syncing') : portraitManagerText('apply') }}</button>
+        <button class="btn btn-ghost" type="button" :disabled="!custom || !ready || saving || reading" @click="reset">{{ portraitManagerText('restore') }}</button>
       </footer>
     </template>
   </section>
 </template>
 
 <script lang="ts">
+import { portraitManagerText } from '@/i18n/portraitManager'
+
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import { useSceneStore } from '@/stores/sceneStore'
@@ -88,7 +90,7 @@ function useCharacterArtManager(initialId: () => string | undefined) {
     source.controller.abort(); source = newSource()
     readRevision++; picker = undefined; reader?.abort()
     ready.value = false; fileReady.value = false; feedback.value = ''
-    error.value = '连接已变化，请重新读取并重新选择图片；原候选仍保留，已发出的保存需回到原来源核对'
+    error.value = portraitManagerText('sourceChanged')
   }
   const stopRuntime = onRuntimeChange(syncSource)
   const stopResource = watch(runtimeResourceIdentity, syncSource, { flush: 'sync' })
@@ -106,10 +108,10 @@ function useCharacterArtManager(initialId: () => string | undefined) {
   async function canLeave() {
     const unapplied = fileReady.value && !saveAttempted
     return !saving.value && (!file.value || await confirmAction({
-      title: unapplied ? '放弃尚未保存的立绘？' : '丢弃本窗口保留的候选图片？',
-      message: unapplied ? '当前候选图片尚未提交，离开只放弃这次选择，不会提交这张图片。'
-        : '离开只丢弃本窗口的候选图片，不会撤销已提交的修改；保存结果未确认时，请回到原来源核对。',
-      confirmLabel: unapplied ? '放弃替换' : '丢弃候选并离开',
+      title: unapplied ? portraitManagerText('discardTitle') : portraitManagerText('discardCandidate'),
+      message: unapplied ? portraitManagerText('leaveUnsent')
+        : portraitManagerText('leaveSubmitted'),
+      confirmLabel: unapplied ? portraitManagerText('discard') : portraitManagerText('discardLeave'),
     }))
   }
   onBeforeRouteLeave(canLeave)
@@ -117,9 +119,9 @@ function useCharacterArtManager(initialId: () => string | undefined) {
   async function selectCharacter(id: string) {
     if (saving.value || reading.value || id === selectedId.value || !profiles.value.some(item => item.id === id)) return
     const expected = source, previousId = selectedId.value, previousFile = file.value
-    if (file.value && !await confirmAction({ title: '切换角色并放弃当前图片？',
-      message: fileReady.value && !saveAttempted ? undefined : '切换只丢弃本窗口的候选图片，不会撤销已提交的修改；保存结果未确认时，请回到原来源核对。',
-      confirmLabel: '切换角色', signal: expected.controller.signal })) return
+    if (file.value && !await confirmAction({ title: portraitManagerText('switchTitle'),
+      message: fileReady.value && !saveAttempted ? undefined : portraitManagerText('switchHint'),
+      confirmLabel: portraitManagerText('switchCharacter'), signal: expected.controller.signal })) return
     if (!ownsSource(expected) || previousId !== selectedId.value || previousFile !== file.value || saving.value || reading.value) return
     discard(); selectedId.value = id; feedback.value = ''; error.value = ''
   }
@@ -130,16 +132,16 @@ function useCharacterArtManager(initialId: () => string | undefined) {
     const expected = source, signal = AbortSignal.any([abort.signal, expected.controller.signal])
     loading.value = true; error.value = ''
     try {
-      if (!local) throw new Error('角色图片维护仅允许在本机使用')
+      if (!local) throw new Error(portraitManagerText('localOnly'))
       await Promise.all([
         store.loadCharacterShell(), characterArtApi.get({ signal }),
       ])
       if (!ownsSource(expected)) return
       ready.value = true
-      if (file.value && !fileReady.value) error.value = '已读取当前来源；原候选尚未绑定，请重新选择图片后再应用'
+      if (file.value && !fileReady.value) error.value = portraitManagerText('rebind')
       if (!selectedId.value) selectedId.value = profiles.value.some(item => item.id === initialId())
         ? initialId()! : profiles.value[0]?.id || ''
-    } catch (cause) { if (ownsSource(expected)) { ready.value = false; error.value = cause instanceof Error ? cause.message : '读取角色图片失败' } }
+    } catch (cause) { if (ownsSource(expected)) { ready.value = false; error.value = cause instanceof Error ? cause.message : portraitManagerText('readFailed') } }
     finally { loading.value = false }
   }
   onMounted(load)
@@ -155,13 +157,13 @@ function useCharacterArtManager(initialId: () => string | undefined) {
     if (!current() || saving.value || reading.value) return
     error.value = ''; feedback.value = ''; reading.value = true
     try {
-      if (!['image/png', 'image/jpeg', 'image/webp'].includes(candidate.type)) throw new Error('请选择 PNG、JPEG 或 WebP 静态图片')
-      if (candidate.size > 15 * 1024 * 1024) throw new Error('图片不能超过 15 MB')
-      if (!await withinImageDecodeBudget(candidate)) throw new Error('图片无法读取，或超过 8192 像素边长 / 3200 万像素上限')
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(candidate.type)) throw new Error(portraitManagerText('formats'))
+      if (candidate.size > 15 * 1024 * 1024) throw new Error(portraitManagerText('sizeLimit'))
+      if (!await withinImageDecodeBudget(candidate)) throw new Error(portraitManagerText('invalidDimensions'))
       if (!current()) return
       discard()
       file.value = candidate; fileReady.value = true; previewUrl.value = URL.createObjectURL(candidate)
-    } catch (cause) { if (current()) error.value = cause instanceof Error ? cause.message : '图片读取失败' }
+    } catch (cause) { if (current()) error.value = cause instanceof Error ? cause.message : portraitManagerText('imageFailed') }
     finally { reading.value = false }
   }
   function dataUrl(image: Blob, signal: AbortSignal): Promise<string> {
@@ -176,10 +178,10 @@ function useCharacterArtManager(initialId: () => string | undefined) {
         if (error) reject(error); else resolve(String(selected.result || ''))
       }
       selected.onload = () => finish()
-      selected.onerror = () => finish(new Error('图片读取失败'))
-      selected.onabort = () => finish(new Error('已取消图片读取'))
+      selected.onerror = () => finish(new Error(portraitManagerText('imageFailed')))
+      selected.onabort = () => finish(new Error(portraitManagerText('readCancelled')))
       signal.addEventListener('abort', cancel, { once: true })
-      try { selected.readAsDataURL(image) } catch { finish(new Error('图片读取失败')) }
+      try { selected.readAsDataURL(image) } catch { finish(new Error(portraitManagerText('imageFailed'))) }
     })
   }
   async function commit(reset = false) {
@@ -189,8 +191,8 @@ function useCharacterArtManager(initialId: () => string | undefined) {
     let posted = false
     saving.value = true
     try {
-      if (reset && !await confirmAction({ title: `恢复${current.value?.name || '该角色'}的内置形象？`,
-        message: '立绘、缩略图和粒子会一起恢复为内置资源。', confirmLabel: '恢复内置', signal: expected.controller.signal })) return
+      if (reset && !await confirmAction({ title: portraitManagerText('confirmRestore', { value: current.value?.name || portraitManagerText('thisCharacter') }),
+        message: portraitManagerText('restoreHint'), confirmLabel: portraitManagerText('restoreBuiltin'), signal: expected.controller.signal })) return
       if (!ownsIntent()) return
       error.value = ''; feedback.value = ''
       const payload = reset ? { id, baseVersion, reset: true as const } : { id, baseVersion, image: await dataUrl(candidate!, expected.controller.signal) }
@@ -200,16 +202,16 @@ function useCharacterArtManager(initialId: () => string | undefined) {
       saveAttempted = true
       await characterArtApi.save(payload, { signal: abort.signal })
       if (!alive) return
-      if (!ownsIntent()) { error.value = ''; feedback.value = '原来源的形象保存已完成；连接已变化，请回到原来源核对'; return }
+      if (!ownsIntent()) { error.value = ''; feedback.value = portraitManagerText('savedElsewhere'); return }
       discard()
-      feedback.value = reset ? '已恢复内置立绘、缩略图与粒子形象' : '已替换立绘，关联缩略图和粒子已同步更新'
+      feedback.value = reset ? portraitManagerText('restored') : portraitManagerText('replaced')
     } catch (cause) {
       if (!alive) return
       if (!ownsIntent()) {
-        if (posted) error.value = '原来源的形象保存结果尚未确认，请回到原来源核对；不会自动重试或绑定当前来源'
+        if (posted) error.value = portraitManagerText('unconfirmed')
         return
       }
-      error.value = cause instanceof Error ? cause.message : '保存失败，请重试'
+      error.value = cause instanceof Error ? cause.message : portraitManagerText('saveFailed')
       // Re-read the authority after conflicts or a lost acknowledgement; keep the candidate.
       try { await characterArtApi.get({ signal: AbortSignal.any([abort.signal, expected.controller.signal]) }) }
       catch { ready.value = false }

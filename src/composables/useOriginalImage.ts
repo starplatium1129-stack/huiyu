@@ -1,4 +1,5 @@
-import { onActivated, onDeactivated, onScopeDispose, ref, shallowRef, watch } from 'vue'
+import { galleryPreviewsText as t } from '@/i18n/galleryPreviews'
+import { computed, onActivated, onDeactivated, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
@@ -13,7 +14,14 @@ interface OriginalRead {
 /** Owns one original and one actual read, with only the latest selection queued.
  * Strings are borrowed gallery fallbacks; only URLs created from Blobs are revoked. */
 export function useOriginalImage() {
-  const url = shallowRef(''), error = ref(''), loading = ref(false), session = shallowRef(imageMediaSession())
+  const url = shallowRef(''), errorKey = ref<'originalReadTimeout' | 'originalReadFailed' | 'originalSourceChanged'>(), customError = ref(''), loading = ref(false), session = shallowRef(imageMediaSession())
+  const error = computed({
+    get: () => customError.value || (errorKey.value ? t(errorKey.value) : ''),
+    set(message: string) {
+      customError.value = message
+      if (!message) errorKey.value = undefined
+    },
+  })
   const reads = createImageReadSlot()
   let objectUrl = '', active: AbortController | null = null, attached = true, disposed = false
 
@@ -24,7 +32,7 @@ export function useOriginalImage() {
     if (objectUrl) URL.revokeObjectURL(objectUrl)
     objectUrl = ''; url.value = ''
   }
-  function release() { stop(); clearImage(); error.value = '' }
+  function release() { stop(); clearImage(); errorKey.value = undefined; customError.value = '' }
   function adopt(nextUrl: string, owned = true) {
     stop()
     if (disposed || !attached || !nextUrl) {
@@ -32,7 +40,7 @@ export function useOriginalImage() {
       return
     }
     clearImage()
-    error.value = ''
+    errorKey.value = undefined; customError.value = ''
     objectUrl = owned && nextUrl.startsWith('blob:') ? nextUrl : ''
     url.value = nextUrl
   }
@@ -40,14 +48,14 @@ export function useOriginalImage() {
     stop()
     if (disposed || !attached || !input.current()) return
     if (!input.preserve) clearImage()
-    error.value = ''; loading.value = true
+    errorKey.value = undefined; customError.value = ''; loading.value = true
     const controller = new AbortController(), repository = artworkRepository, mediaSession = imageMediaSession()
     active = controller
     const current = () => !disposed && attached && active === controller && !controller.signal.aborted && input.current()
       && repository === artworkRepository && mediaSession === imageMediaSession()
     const timer = setTimeout(() => {
       if (active !== controller) return
-      if (current()) error.value = '原图读取超时，请重试。'
+      if (current()) errorKey.value = 'originalReadTimeout'
       controller.abort(new DOMException('原图读取超时', 'TimeoutError'))
       reads.stop(); active = null; loading.value = false
     }, 35_000)
@@ -62,7 +70,7 @@ export function useOriginalImage() {
       objectUrl = typeof result === 'string' ? '' : next
       url.value = next
     } catch {
-      if (current()) error.value = '原图暂时无法读取，请重试。'
+      if (current()) errorKey.value = 'originalReadFailed'
     } finally {
       clearTimeout(timer)
       if (active === controller) { active = null; loading.value = false }
@@ -73,7 +81,7 @@ export function useOriginalImage() {
     if (next === session.value) return
     const hadOriginal = Boolean(url.value || loading.value)
     release(); session.value = next
-    if (hadOriginal) error.value = '图片连接已变化，请重新读取原图。'
+    if (hadOriginal) errorKey.value = 'originalSourceChanged'
   }
   const stopRuntime = onRuntimeChange(refreshSession)
   watch(runtimeResourceIdentity, refreshSession, { flush: 'sync' })

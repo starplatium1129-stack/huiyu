@@ -46,19 +46,20 @@ export function irodoriRuntimeReady(value: unknown): boolean {
 export function irodoriSynthesisIssue(
   status: Pick<TtsStatus, 'engineId' | 'online' | 'available' | 'voiceRevision' | 'irodori'> & { voices?: TtsStatus['voices'] },
   voice: string, language: 'ja' | 'zh',
+  describe?: (issue: 'japaneseOnly' | 'unverifiedRuntime' | 'unconfiguredIrodori') => string,
 ): string {
   if (status.engineId !== IRODORI_ENGINE) return ''
-  if (language !== 'ja') return IRODORI_JAPANESE_ONLY
+  if (language !== 'ja') return describe?.('japaneseOnly') ?? IRODORI_JAPANESE_ONLY
   const runtime = readIrodoriRuntime(status.irodori)
   // The already selected engine releases its process when idle. "Cold" can
   // admit an explicit request; it must never be rendered as a live worker.
   const admitted = runtime?.runnerPresent && runtime.modelPresent && (status.online === true
     ? runtime.phase === 'ready' : runtime.phase === 'cold' || runtime.phase === 'starting')
   if (!admitted || status.available !== true || !status.voiceRevision?.trim()) {
-    return 'Irodori-TTS 尚未通过本机运行检查，请到「语音配置」核对。'
+    return describe?.('unverifiedRuntime') ?? 'Irodori-TTS 尚未通过本机运行检查，请到「语音配置」核对。'
   }
   if (!voice || !Object.hasOwn(status.voices ?? {}, voice) || status.voices?.[voice] !== true) {
-    return '这个角色尚未启用 Irodori 声线。可前往「语音配置」选择它的日语参考音频。'
+    return describe?.('unconfiguredIrodori') ?? '这个角色尚未启用 Irodori 声线。可前往「语音配置」选择它的日语参考音频。'
   }
   return ''
 }

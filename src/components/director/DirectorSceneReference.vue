@@ -1,26 +1,27 @@
 <template>
-  <figure v-if="scene" class="scene-reference" aria-label="当前场景参考">
+  <figure v-if="scene" class="scene-reference" :aria-label="panelText('reference')">
     <div class="scene-reference-picture tw:relative tw:overflow-hidden tw:grid tw:rounded-lg" :class="{ 'is-restricted': restricted }"
       @pointerenter="tilt.enter" @pointermove="tilt.move" @pointerleave="tilt.reset" @pointercancel="tilt.reset">
-      <img v-if="image.src && !failed" ref="art" v-bind="image" :alt="restricted ? '' : `${scene.title}的场景参考样张`" decoding="async" />
-      <div v-else class="scene-reference-empty tw:grid tw:gap-s-3 tw:p-s-4 tw:text-body tw:text-center"><ArchiveIcon name="image" /><span>{{ loading ? '核对样张中…' : !entry || failed ? '暂无参考样张' : '已遮挡' }}</span></div>
-      <span v-if="restricted && imageUrl && !failed" class="scene-reference-mask tw:absolute tw:grid tw:text-primary tw:text-label">分级参考 · 已模糊</span>
+      <img v-if="image.src && !failed" ref="art" v-bind="image" :alt="restricted ? '' : panelText('referenceAlt', { title: scene.title })" decoding="async" />
+      <div v-else class="scene-reference-empty tw:grid tw:gap-s-3 tw:p-s-4 tw:text-body tw:text-center"><ArchiveIcon name="image" /><span>{{ loading ? panelText('checking') : !entry || failed ? panelText('noSample') : panelText('obscured') }}</span></div>
+      <span v-if="restricted && imageUrl && !failed" class="scene-reference-mask tw:absolute tw:grid tw:text-primary tw:text-label">{{ panelText('blurred') }}</span>
     </div>
     <figcaption>
-      <span class="scene-reference-label">SCENE REFERENCE · 场景参考</span>
+      <span class="scene-reference-label">{{ panelText('referenceTitle') }}</span>
       <strong class="scene-reference-title">{{ scene.title }}</strong>
-      <p class="scene-reference-quote">{{ scene.story || '观察场景氛围，出图以当前设置为准。' }}</p>
-      <dl class="scene-reference-settings scene-reference-filmbar" aria-label="当前镜头与画幅参数">
-        <div><dt>镜头</dt><dd>{{ shot }}</dd></div>
-        <div><dt>构图</dt><dd>{{ composition }}</dd></div>
-        <div><dt>光照</dt><dd>{{ lighting }}</dd></div>
-        <div v-if="size"><dt>画幅</dt><dd>{{ size }}</dd></div>
+      <p class="scene-reference-quote">{{ scene.story || panelText('hint') }}</p>
+      <dl class="scene-reference-settings scene-reference-filmbar" :aria-label="panelText('cameraSize')">
+        <div><dt>{{ panelText('camera') }}</dt><dd>{{ shot }}</dd></div>
+        <div><dt>{{ panelText('composition') }}</dt><dd>{{ composition }}</dd></div>
+        <div><dt>{{ panelText('lighting') }}</dt><dd>{{ lighting }}</dd></div>
+        <div v-if="size"><dt>{{ panelText('canvasSize') }}</dt><dd>{{ size }}</dd></div>
       </dl>
     </figcaption>
   </figure>
 </template>
 
 <script setup lang="ts">
+import { drawingScenePanelsText as panelText } from '@/i18n/drawingScenePanels'
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
 import { useArtworkTilt } from '@/composables/useArtworkTilt'
 import { computed, onActivated, onDeactivated, ref } from 'vue'
@@ -68,9 +69,9 @@ const imageUrl = computed(() => {
 const { image, failed } = useRuntimeImage(() => attached.value ? imageUrl.value : '')
 const art = ref<HTMLImageElement | null>(null)
 const tilt = useArtworkTilt(art, () => !restricted.value && !!image.value.src && !failed.value)
-const shot = computed(() => SHOT.find(item => item.id === pb.selections.shot)?.name ?? '跟随场景')
-const composition = computed(() => COMPOSITION.find(item => item.id === pb.selections.composition)?.name ?? '跟随场景')
-const lighting = computed(() => LIGHTING.find(item => item.id === pb.selections.lighting)?.name ?? '跟随场景')
+const shot = computed(() => SHOT.find(item => item.id === pb.selections.shot)?.name ?? panelText('useScene'))
+const composition = computed(() => COMPOSITION.find(item => item.id === pb.selections.composition)?.name ?? panelText('useScene'))
+const lighting = computed(() => LIGHTING.find(item => item.id === pb.selections.lighting)?.name ?? panelText('useScene'))
 </script>
 
 <style scoped>

@@ -1,22 +1,22 @@
 <template>
-  <div ref="actions" class="result-image-actions" role="group" aria-label="画布操作">
-    <span v-if="hasResult && generationBusy" class="stage-result-status sr-only" role="status">下一张正在显影 · 当前成片保留</span>
-    <RouterLink v-if="hasResult && resultArchived" class="btn btn-quiet result-archive-action" aria-label="查看作品" to="/gallery"><span v-content-motion:up="archivePhase" class="archive-action-content"><ArchiveIcon name="gallery" /><span>查看作品</span></span></RouterLink>
-    <button v-else class="btn result-archive-action" :class="hasResult ? 'btn-primary' : 'btn-quiet'" type="button" :disabled="savingResult || !hasResult" :aria-busy="savingResult" :aria-label="savingResult ? '入册中…' : '存入作品'" @click="requestSave"><span v-content-motion:up="archivePhase" class="archive-action-content"><ArchiveIcon :name="savingResult ? 'refresh' : 'gallery'" /><span>{{ savingResult ? '入册中…' : '存入作品' }}</span></span></button>
-    <component :is="placeholder ? 'span' : StudioTooltip" :class="{ 'result-action-placeholder': placeholder }" v-bind="placeholder ? {} : { anchor: true, content: canSaveScene === false ? '当前引擎暂不支持存为场景' : '保存为场景' }">
-      <button class="btn btn-quiet canvas-secondary-action" type="button" :aria-label="capturingScene ? '保存中…' : '存为场景'" :disabled="!hasResult || generationBusy || capturingScene || canSaveScene === false" @click="$emit('saveScene')"><ArchiveIcon name="scene" /><span>{{ capturingScene ? '保存中…' : '存为场景' }}</span></button>
+  <div ref="actions" class="result-image-actions" role="group" :aria-label="panelText('canvasActions')">
+    <span v-if="hasResult && generationBusy" class="stage-result-status sr-only" role="status">{{ panelText('developing') }}</span>
+    <RouterLink v-if="hasResult && resultArchived" class="btn btn-quiet result-archive-action" :aria-label="panelText('viewWork')" to="/gallery"><span v-content-motion:up="archivePhase" class="archive-action-content"><ArchiveIcon name="gallery" /><span>{{ panelText('viewWork') }}</span></span></RouterLink>
+    <button v-else class="btn result-archive-action" :class="hasResult ? 'btn-primary' : 'btn-quiet'" type="button" :disabled="savingResult || !hasResult" :aria-busy="savingResult" :aria-label="savingResult ? panelText('archiving') : panelText('archive')" @click="requestSave"><span v-content-motion:up="archivePhase" class="archive-action-content"><ArchiveIcon :name="savingResult ? 'refresh' : 'gallery'" /><span>{{ savingResult ? panelText('archiving') : panelText('archive') }}</span></span></button>
+    <component :is="placeholder ? 'span' : StudioTooltip" :class="{ 'result-action-placeholder': placeholder }" v-bind="placeholder ? {} : { anchor: true, content: canSaveScene === false ? panelText('sceneUnsupported') : panelText('saveScene') }">
+      <button class="btn btn-quiet canvas-secondary-action" type="button" :aria-label="capturingScene ? panelText('saving') : panelText('saveSceneShort')" :disabled="!hasResult || generationBusy || capturingScene || canSaveScene === false" @click="$emit('saveScene')"><ArchiveIcon name="scene" /><span>{{ capturingScene ? panelText('saving') : panelText('saveSceneShort') }}</span></button>
     </component>
-    <component :is="placeholder ? 'span' : StudioTooltip" :class="{ 'result-action-placeholder': placeholder }" v-bind="placeholder ? {} : { anchor: true, content: hasPrevResult ? '对比上一张' : '无历史成片' }">
-      <button class="btn btn-quiet canvas-secondary-action" type="button" aria-label="对比上张" :disabled="!hasResult || !hasPrevResult" @click="$emit('openCompare')"><ArchiveIcon name="compare" /><span>对比上张</span></button>
+    <component :is="placeholder ? 'span' : StudioTooltip" :class="{ 'result-action-placeholder': placeholder }" v-bind="placeholder ? {} : { anchor: true, content: hasPrevResult ? panelText('comparePrevious') : panelText('noPrevious') }">
+      <button class="btn btn-quiet canvas-secondary-action" type="button" :aria-label="panelText('compareLast')" :disabled="!hasResult || !hasPrevResult" @click="$emit('openCompare')"><ArchiveIcon name="compare" /><span>{{ panelText('compareLast') }}</span></button>
     </component>
-    <StudioTooltip v-if="tiltAvailable" content="立体观画">
-      <button class="btn btn-quiet canvas-secondary-action" type="button" aria-label="立体观画" :aria-pressed="tiltEnabled" @click="$emit('toggleTilt')"><ArchiveIcon name="eye" /><span>立体观画</span></button>
+    <StudioTooltip v-if="tiltAvailable" :content="panelText('orbitView')">
+      <button class="btn btn-quiet canvas-secondary-action" type="button" :aria-label="panelText('orbitView')" :aria-pressed="tiltEnabled" @click="$emit('toggleTilt')"><ArchiveIcon name="eye" /><span>{{ panelText('orbitView') }}</span></button>
     </StudioTooltip>
-    <button class="btn btn-quiet canvas-clear-action" type="button" aria-label="清除成片" :disabled="!hasResult || generationBusy || savingResult" @click="$emit('clearResult')"><ArchiveIcon name="close" /><span>清除</span></button>
+    <button class="btn btn-quiet canvas-clear-action" type="button" :aria-label="panelText('clearResult')" :disabled="!hasResult || generationBusy || savingResult" @click="$emit('clearResult')"><ArchiveIcon name="close" /><span>{{ panelText('clear') }}</span></button>
     <div v-if="(hasResult && resultArchived !== null) || size" class="result-image-details">
       <span v-if="hasResult && resultArchived !== null" class="stage-archive-badge" :data-archived="resultArchived" :data-saving="savingResult || undefined" role="status" aria-live="polite" aria-atomic="true">
         <ArchiveIcon :name="resultArchived ? 'success' : 'gallery'" />
-        <span>{{ savingResult ? '入册中…' : resultArchived ? '已入册' : resultTemporary ? '已暂存' : '未入册' }}</span>
+        <span>{{ savingResult ? panelText('archiving') : resultArchived ? panelText('added') : resultTemporary ? panelText('temporary') : panelText('notArchived') }}</span>
       </span>
       <span v-if="size" class="canvas-size">{{ size }}</span>
     </div>
@@ -24,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingImageToolsText as panelText } from '@/i18n/drawingImageTools'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { RouterLink } from 'vue-router'
 import { computed, defineAsyncComponent, nextTick, ref, watch } from 'vue'

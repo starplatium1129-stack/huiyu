@@ -11,47 +11,47 @@
     @dblclick="petGestures.doubleClick"
   >
     <button v-if="desktopBridge" type="button" class="skip-link" :aria-expanded="petGestures.controlsOpen.value"
-      @click="petGestures.controlsOpen.value = !petGestures.controlsOpen.value">桌宠菜单</button>
+      @click="petGestures.controlsOpen.value = !petGestures.controlsOpen.value">{{ companionWindowText('companionMenu') }}</button>
     <header class="companion-toolbar" :class="{ 'companion-orbit-preferences-host': desktopBridge }" data-fluid-glass="clear" v-glass-optics>
       <div class="companion-identity" aria-live="polite">
-        <span>陪伴模式</span>
-        <h1>与{{ currentCharacter.name }}相伴</h1>
+        <span>{{ companionWindowText('companionMode') }}</span>
+        <h1>{{ companionWindowText('withCharacter', { name: currentCharacter.name }) }}</h1>
       </div>
-      <AsyncPanel v-if="!desktopBridge" class="companion-picker-host" :loader="loadCharacterPicker" label="角色选择">
-        <template #default="{ component }"><component :is="component" :model-value="activeChar" label="切换陪伴角色" @update:model-value="switchPetCharacter" /></template>
-        <template #feedback="{ failed, retry }"><button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retry">重新加载</button><span v-else role="status">正在加载角色列表…</span></template>
+      <AsyncPanel v-if="!desktopBridge" class="companion-picker-host" :loader="loadCharacterPicker" :label="companionWindowText('characterSelection')">
+        <template #default="{ component }"><component :is="component" :model-value="activeChar" :label="companionCommonText('switchCompanion')" @update:model-value="switchPetCharacter" /></template>
+        <template #feedback="{ failed, retry }"><button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retry">{{ companionWindowText('reloadPage') }}</button><span v-else role="status">{{ companionWindowText('loadingCharacterList') }}</span></template>
       </AsyncPanel>
       <div class="companion-toolbar-actions">
         <CompanionPreferences v-if="!desktopBridge || settingsVisited" v-model:open="settingsOpen" :desktop="Boolean(desktopBridge)" :character-id="activeChar" :character-name="currentCharacter.name">
         <template #trigger><button
           type="button"
           class="companion-settings-btn"
-          aria-label="设置"
+          :aria-label="companionCommonText('settings')"
           :aria-expanded="settingsOpen"
           @click="desktopBridge && (settingsOpen = !settingsOpen)"
-        ><ArchiveIcon name="gear" /><span>设置</span></button></template>
+        ><ArchiveIcon name="gear" /><span>{{ companionCommonText('settings') }}</span></button></template>
           <div class="companion-pop-group" data-preference-pane="character">
-            <strong>角色外观</strong>
-            <button type="button" class="companion-pop-item" @click="openAppearance"><ArchiveIcon name="wardrobe" /><span>角色取景与外观</span><ArchiveIcon class="preference-chevron" name="chevron-down" /></button>
+            <strong>{{ companionCommonText('characterAppearance') }}</strong>
+            <button type="button" class="companion-pop-item" @click="openAppearance"><ArchiveIcon name="wardrobe" /><span>{{ companionWindowText('framingAndAppearance') }}</span><ArchiveIcon class="preference-chevron" name="chevron-down" /></button>
             <ToggleSwitch v-if="desktopBridge && !activeChar.startsWith('card-')" class="companion-pop-item companion-pop-switch"
-              :model-value="companionAutoLoad" label="Live2D 动态立绘" @update:model-value="handleLive2dPreference">
-              <span>Live2D 动态立绘</span>
+              :model-value="companionAutoLoad" :label="companionWindowText('live2dPortrait')" @update:model-value="handleLive2dPreference">
+              <span>{{ companionWindowText('live2dPortrait') }}</span>
             </ToggleSwitch>
             <Live2DQualityControl />
           </div>
           <div class="companion-pop-group" data-preference-pane="companion">
-            <strong>声音与问候</strong>
+            <strong>{{ companionWindowText('soundAndGreetings') }}</strong>
             <span class="companion-pop-item">{{ affectionInfo.title }} · {{ affectionScore }}</span>
-            <ToggleSwitch class="companion-pop-item companion-pop-switch" :model-value="autoVoice" label="实时配音" @update:model-value="setAutoVoice">
-              <StudioTooltip content="播放聊天回复和新问候；勿扰时暂停主动问候">
-                <span>实时配音：{{ autoVoice ? '开' : '关' }}</span>
+            <ToggleSwitch class="companion-pop-item companion-pop-switch" :model-value="autoVoice" :label="companionWindowText('liveVoice')" @update:model-value="setAutoVoice">
+              <StudioTooltip :content="companionWindowText('voiceGreetingHint')">
+                <span>{{ companionWindowText('liveVoiceState', { value: autoVoice ? companionWindowText('on') : companionWindowText('off') }) }}</span>
               </StudioTooltip>
             </ToggleSwitch>
-            <ToggleSwitch v-if="behaviorEnabled" class="companion-pop-item companion-pop-switch" :model-value="dnd" label="勿扰模式" @update:model-value="toggleDnd">
-              <span>勿扰模式<small>暂停主动问候</small></span>
+            <ToggleSwitch v-if="behaviorEnabled" class="companion-pop-item companion-pop-switch" :model-value="dnd" :label="companionWindowText('doNotDisturb')" @update:model-value="toggleDnd">
+              <span>{{ companionWindowText('doNotDisturb') }}<small>{{ companionWindowText('pauseGreetings') }}</small></span>
             </ToggleSwitch>
-            <div class="companion-pop-item companion-pop-volume"><span>音量 <small>{{ volume }}%</small></span>
-              <StudioSlider class="companion-pop-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" aria-label="桌宠音量" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" />
+            <div class="companion-pop-item companion-pop-volume"><span>{{ companionWindowText('volume') }} <small>{{ volume }}%</small></span>
+              <StudioSlider class="companion-pop-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" :aria-label="companionWindowText('companionVolume')" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" />
             </div>
           </div>
           <input
@@ -61,27 +61,27 @@
             hidden
             accept="image/*"
             multiple
-            aria-label="导入本地图片到作品册"
+            :aria-label="companionWindowText('importLocalToAlbum')"
             @change="onImportInputChange"
           />
           <div class="companion-pop-group" data-preference-pane="more">
-            <strong>界面偏好</strong>
+            <strong>{{ companionWindowText('interfacePreferences') }}</strong>
             <AppearanceLaunchers @open="settingsOpen = false" />
           </div>
           <div class="companion-pop-group" data-preference-pane="more">
-            <strong>工作台</strong>
+            <strong>{{ companionWindowText('workbench') }}</strong>
             <CompanionImageRecovery compact />
-            <StudioTooltip content="打开绘图画室（Ctrl+Shift+A）">
-              <button type="button" class="companion-pop-item" @click="desktopBridge ? desktopBridge.openAtelier() : $router.push('/prompt-builder')"><ArchiveIcon name="palette" /><span>打开绘图画室</span></button>
+            <StudioTooltip :content="companionWindowText('openStudioShortcut')">
+              <button type="button" class="companion-pop-item" @click="desktopBridge ? desktopBridge.openAtelier() : $router.push('/prompt-builder')"><ArchiveIcon name="palette" /><span>{{ companionCommonText('openStudio') }}</span></button>
             </StudioTooltip>
-            <button v-if="desktopBridge" type="button" class="companion-pop-item" @click="desktopBridge.openAtelier(`/chat?character=${encodeURIComponent(activeChar)}`)"><ArchiveIcon name="chat" /><span>进入角色房间</span></button>
-            <button v-if="desktopBridge" type="button" class="companion-pop-item" @click="desktopBridge.openAtelier('/control#control-companion-channels')"><ArchiveIcon name="chat" /><span>手机聊天连接</span></button>
-            <RouterLink v-else class="companion-pop-item" :to="{ path: '/chat', query: { character: activeChar } }">进入角色房间</RouterLink>
-            <button type="button" class="companion-pop-item" @click="openImportPicker"><ArchiveIcon name="image" /><span>导入图片到作品册</span></button>
+            <button v-if="desktopBridge" type="button" class="companion-pop-item" @click="desktopBridge.openAtelier(`/chat?character=${encodeURIComponent(activeChar)}`)"><ArchiveIcon name="chat" /><span>{{ companionWindowText('enterRoom') }}</span></button>
+            <button v-if="desktopBridge" type="button" class="companion-pop-item" @click="desktopBridge.openAtelier('/control#control-companion-channels')"><ArchiveIcon name="chat" /><span>{{ companionWindowText('mobileChat') }}</span></button>
+            <RouterLink v-else class="companion-pop-item" :to="{ path: '/chat', query: { character: activeChar } }">{{ companionWindowText('enterRoom') }}</RouterLink>
+            <button type="button" class="companion-pop-item" @click="openImportPicker"><ArchiveIcon name="image" /><span>{{ companionWindowText('importToAlbum') }}</span></button>
             <CompanionImportRecoveryDialog v-if="desktopBridge" :recovery="importRecovery" :character-id="activeChar" compact />
           </div>
           <div v-if="desktopBridge" class="companion-pop-group" data-preference-pane="more">
-            <strong>本机资源</strong>
+            <strong>{{ companionWindowText('localResources') }}</strong>
             <StudioTooltip :content="workspaceTooltip">
               <button
                 ref="workspaceTriggerEl"
@@ -94,7 +94,7 @@
                 @click="toggleWorkspace"
               >
                 <ArchiveIcon :name="workspaceExists ? 'success' : 'error'" />
-                <span>{{ workspaceRestartRequired ? '工作区待重启生效' : workspaceExists ? 'AI 工作区已配置' : 'AI 工作区缺失' }}</span>
+                <span>{{ workspaceRestartRequired ? companionWindowText('restartWorkspace') : workspaceExists ? companionWindowText('workspaceConfigured') : companionWindowText('workspaceMissing') }}</span>
               </button>
             </StudioTooltip>
           </div>
@@ -102,7 +102,7 @@
       </div>
     </header>
 
-    <main class="companion-stage" aria-label="桌面陪伴模式">
+    <main class="companion-stage" :aria-label="companionWindowText('desktopMode')">
       <ChatCardPortrait v-if="activeChar.startsWith('card-')" :character="currentCharacter"
         @load="cardReady = 'static'" @error="cardReady = 'failed'" />
       <ChatCharacterStage v-else
@@ -134,14 +134,14 @@
         <span>{{ presence.label }}</span>
       </div>
 
-      <section v-if="!desktopBridge" v-content-motion:fade="activeChar" class="companion-conversation" aria-label="简洁对话">
+      <section v-if="!desktopBridge" v-content-motion:fade="activeChar" class="companion-conversation" :aria-label="companionWindowText('compactChat')">
         <TransitionGroup
           v-if="behaviorEnabled && pendingReminders.length"
           name="reminder-pop"
           tag="div"
           class="companion-reminders"
           role="log"
-          aria-label="角色主动问候"
+          :aria-label="companionWindowText('proactiveGreeting')"
         >
           <div
             v-for="reminder in pendingReminders"
@@ -156,14 +156,14 @@
             <div v-if="reminder.kind === 'event' && reminder.eventKind && desktopBridge" class="companion-reminder-actions">
               <button type="button" class="companion-reminder-action" @click="openReminderRoute(reminder)">{{ reminderActionLabel(reminder) }}</button>
             </div>
-            <button type="button" class="companion-reminder-dismiss" aria-label="关闭这条问候" @click="dismissReminder(reminder.id)"><ArchiveIcon name="close" /></button>
+            <button type="button" class="companion-reminder-dismiss" :aria-label="companionWindowText('dismissGreeting')" @click="dismissReminder(reminder.id)"><ArchiveIcon name="close" /></button>
           </div>
         </TransitionGroup>
         <CompanionClipboardCard :card="clipboardCard" :character-name="currentCharacter.name"
           @inspect="inspectClipboardImage" @accept="acceptClipboardCard" @dismiss="dismissClipboardCard" />
         <CompanionImportRecovery v-if="!desktopBridge" :recovery="importRecovery" />
         <div ref="chatListRef" class="companion-bubbles" :class="{ 'is-following': !hasNewMessages }"
-          role="log" :tabindex="recentMessages.length ? 0 : undefined" aria-live="off" :aria-busy="busy" aria-label="最近对话">
+          role="log" :tabindex="recentMessages.length ? 0 : undefined" aria-live="off" :aria-busy="busy" :aria-label="companionCommonText('recentChat')">
           <div v-if="!companionMessages.length" class="companion-empty">
             <span>{{ currentCharacter.name }}</span>
             <p>{{ currentCharacter.greeting }}</p>
@@ -175,16 +175,16 @@
               class="companion-bubble"
               :class="msg.role"
             >
-              <span>{{ msg.role === 'user' ? '你' : currentCharacter.name }}</span>
+              <span>{{ msg.role === 'user' ? companionCommonText('you') : currentCharacter.name }}</span>
               <p v-if="msg.content">{{ msg.content }}</p>
               <ChatMessageAttachments :message="msg" />
             </div>
           </template>
         </div>
-        <button v-if="hasNewMessages" class="btn btn-ghost btn-sm companion-back-latest" type="button" @click="chatListRef?.focus({ preventScroll: true }); latestMessages()">回到最新</button>
+        <button v-if="hasNewMessages" class="btn btn-ghost btn-sm companion-back-latest" type="button" @click="chatListRef?.focus({ preventScroll: true }); latestMessages()">{{ companionWindowText('backLatest') }}</button>
 
         <ChatTurnIndicator v-if="toolActivity || thinkingActivity || busy" class="companion-tool-indicator"
-          :label="toolActivity || (thinkingActivity ? '思考中…' : '正在回复…')" animated />
+          :label="toolActivity || (thinkingActivity ? companionCommonText('thinking') : companionCommonText('replying'))" animated />
 
         <div class="companion-composer">
           <VoiceGlow v-if="glowMounted"
@@ -206,25 +206,25 @@
               type="button"
               :disabled="preparingRoom"
               @click="prepareRoom"
-            >{{ preparingRoom ? '准备中…' : '准备环境' }}</button>
-            <RouterLink v-else class="companion-setup-action" to="/chat">前往配置</RouterLink>
+            >{{ preparingRoom ? companionWindowText('preparing') : companionWindowText('prepareEnvironment') }}</button>
+            <RouterLink v-else class="companion-setup-action" to="/chat">{{ companionWindowText('goToSetup') }}</RouterLink>
           </div>
           <ConversationComposer density="room" has-tools>
-            <label class="sr-only" for="companion-chat-input">桌宠聊天输入</label>
+            <label class="sr-only" for="companion-chat-input">{{ companionCommonText('chatInput') }}</label>
             <textarea id="companion-chat-input"
               v-model="inputText" class="companion-input" rows="2" maxlength="1200"
-              :placeholder="`对${currentCharacter.name}说…`"
+              :placeholder="companionCommonText('messageCharacter', { name: currentCharacter.name })"
               @focus="composerFocused = true" @blur="composerFocused = false"
               @keydown.enter.exact="submitChatOnEnter($event, handleSend)" @input="onInputChange"
             ></textarea>
             <template #tools>
-              <StudioTooltip v-if="chatProvider !== 'muse'" anchor :content="capturingScreen ? '取消本次看屏' : `选择一帧画面，确认后发给${currentCharacter.name}`">
+              <StudioTooltip v-if="chatProvider !== 'muse'" anchor :content="capturingScreen ? companionWindowText('cancelThisCapture') : companionWindowText('selectFrameConsent', { name: currentCharacter.name })">
                 <button class="companion-vision-btn" type="button" :disabled="!capturingScreen && (busy || !chatReady)"
-                  :aria-label="capturingScreen ? '取消看屏' : '看屏幕'" @click="capturingScreen ? cancelCapture() : onCaptureAndInspectScreen()">
+                  :aria-label="capturingScreen ? companionCommonText('cancelWatch') : companionCommonText('inspectScreen')" @click="capturingScreen ? cancelCapture() : onCaptureAndInspectScreen()">
                   <ArchiveIcon :name="capturingScreen ? 'stop' : 'eye'" />
                 </button>
               </StudioTooltip>
-              <StudioTooltip v-if="speechReady" anchor :content="speechError || '按住说话，松开识别；也可按住 Space'">
+              <StudioTooltip v-if="speechReady" anchor :content="speechError || companionWindowText('pushToTalk')">
                 <button
                   class="companion-speech-btn"
                   type="button"
@@ -239,24 +239,24 @@
                   @blur="speechHold.cancelHeld"
                 ><ArchiveIcon name="sound" /></button>
               </StudioTooltip>
-              <StudioPopover v-model:open="speechSettingsOpen" label="语音输入设置" side="top" prioritize-position content-class="companion-speech-settings speech-settings-popover" @open-auto-focus="focusSpeechPopover">
-                <template #trigger><button class="btn btn-ghost btn-sm" type="button" aria-label="语音输入设置">语音设置</button></template>
-                <AsyncPanel v-if="speechSettingsOpen" :loader="loadSpeechInputSettings" label="语音输入设置" v-slot="{ component }"><component :is="component" :data-character="activeChar" @vue:mounted="focusSpeechSettings" @save="onSpeechSettingsSaved" @close="speechSettingsOpen = false" /></AsyncPanel>
+              <StudioPopover v-model:open="speechSettingsOpen" :label="companionWindowText('speechInputSettings')" side="top" prioritize-position content-class="companion-speech-settings speech-settings-popover" @open-auto-focus="focusSpeechPopover">
+                <template #trigger><button class="btn btn-ghost btn-sm" type="button" :aria-label="companionWindowText('speechInputSettings')">{{ companionWindowText('voiceSettings') }}</button></template>
+                <AsyncPanel v-if="speechSettingsOpen" :loader="loadSpeechInputSettings" :label="companionWindowText('speechInputSettings')" v-slot="{ component }"><component :is="component" :data-character="activeChar" @vue:mounted="focusSpeechSettings" @save="onSpeechSettingsSaved" @close="speechSettingsOpen = false" /></AsyncPanel>
               </StudioPopover>
             </template>
             <template #commit>
               <button :class="busy || voiceActive ? 'companion-stop' : 'companion-send'" type="button"
                 :disabled="!(busy || voiceActive) && (!chatReady || !inputText.trim())"
-                @click="handleCompanionSubmitClick($event)">{{ busy || voiceActive ? '停止' : '发送' }}</button>
+                @click="handleCompanionSubmitClick($event)">{{ busy || voiceActive ? companionWindowText('stop') : companionWindowText('send') }}</button>
             </template>
           </ConversationComposer>
            <div v-if="chatReady || voiceStatusText || speechStateText || speechAutoListening || speechSessionActive || inQuietHours" class="companion-composer-meta" aria-live="polite">
              <span v-if="chatReady" class="companion-chat-status">{{ chatStatusText }}</span>
              <span v-if="voiceStatusText" class="companion-voice-status">{{ voiceStatusText }}</span>
-             <span v-if="speechReady && speechState !== 'error' && (speechStateText || speechAutoListening)" class="companion-speech-state">{{ speechStateText || '听候唤醒' }}</span>
-             <button v-if="speechSessionActive" class="btn btn-ghost btn-sm" type="button" @click="onSpeechSessionEnd">结束连续对话<ArchiveIcon name="close" /></button>
+             <span v-if="speechReady && speechState !== 'error' && (speechStateText || speechAutoListening)" class="companion-speech-state">{{ speechStateText || companionWindowText('awaitingWake') }}</span>
+             <button v-if="speechSessionActive" class="btn btn-ghost btn-sm" type="button" @click="onSpeechSessionEnd">{{ companionCommonText('endContinuous') }}<ArchiveIcon name="close" /></button>
              <StudioTooltip v-if="inQuietHours" :content="quietHoursText">
-               <span class="companion-quiet-hours-hint"><ArchiveIcon name="moon" /> 安静时段</span>
+               <span class="companion-quiet-hours-hint"><ArchiveIcon name="moon" /> {{ companionCommonText('quietHours') }}</span>
              </StudioTooltip>
            </div>
          </div>
@@ -309,6 +309,8 @@
 </template>
 
 <script setup lang="ts">
+import { companionCommonText } from '@/i18n/companionCommon'
+import { companionWindowText } from '@/i18n/companionWindow'
 
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
@@ -511,7 +513,7 @@ function focusSpeechSettings() {
     panel?.querySelector<HTMLElement>('button:not(:disabled), input:not(:disabled)')?.focus({ preventScroll:true })
 }
 
-function reminderActionLabel(reminder: { eventKind?: string }) { return reminder.eventKind === 'image-ready' ? '打开任务中心' : '查看控制面板' }
+function reminderActionLabel(reminder: { eventKind?: string }) { return reminder.eventKind === 'image-ready' ? companionWindowText('openTasks') : companionWindowText('openControl') }
 
 let companionBusySince = 0
 watch(() => busy.value || voiceActive.value, (active, prev) => {

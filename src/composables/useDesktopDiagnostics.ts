@@ -1,3 +1,4 @@
+import { noticesText as t } from '@/i18n/notices'
 import { ref } from 'vue'
 import { getDesktopRecovery } from '@/platform/desktop/hostApi'
 import { useToast } from '@/composables/useToast'
@@ -11,9 +12,9 @@ export function useDesktopDiagnostics() {
     if (!recovery || exporting.value) return
     exporting.value = true
     try {
-      if (await recovery.exportDiagnostics()) toast.success('脱敏诊断包已保存')
+      if (await recovery.exportDiagnostics()) toast.success(() => t('diagnosticsSaved'))
     } catch {
-      toast.error('诊断包未保存，请检查保存位置后重试')
+      toast.error(() => t('diagnosticsFailed'))
     } finally {
       exporting.value = false
     }

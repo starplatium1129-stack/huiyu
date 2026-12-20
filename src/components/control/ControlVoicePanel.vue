@@ -3,14 +3,14 @@
     <section class="panel-card voice-primary-card" aria-labelledby="voice-mode-heading">
       <header class="voice-summary-head">
         <div class="voice-summary-title">
-          <h2 id="voice-mode-heading" class="panel-heading">语音方式</h2>
+          <h2 id="voice-mode-heading" class="panel-heading">{{ controlVoicePanelText('mode') }}</h2>
           <span class="voice-active-chip" role="status">
             <ArchiveIcon :name="currentEngine === 'off' ? 'mute' : 'sound'" />
-            {{ engineUnconfirmed ? '待确认' : currentEngineLabel }}
+            {{ engineUnconfirmed ? controlVoicePanelText('unknown') : currentEngineLabel }}
           </span>
         </div>
         <button class="btn btn-quiet btn-sm" type="button" :disabled="refreshBlocked" @click="refreshVoice">
-          <ArchiveIcon name="refresh" />{{ setupLoading ? '检查中…' : '刷新' }}
+          <ArchiveIcon name="refresh" />{{ setupLoading ? controlVoicePanelText('checking') : controlVoicePanelText('refresh') }}
         </button>
       </header>
 
@@ -18,7 +18,7 @@
       <p v-if="localError || setupError" class="voice-error" role="alert">{{ localError || setupError }}</p>
 
       <fieldset class="voice-mode-fieldset" :disabled="voiceSetupLocked || saving || packBusy || !!removingProfileId">
-        <legend class="sr-only">选择语音方案</legend>
+        <legend class="sr-only">{{ controlVoicePanelText('selectMode') }}</legend>
         <div class="voice-mode-grid">
           <label v-for="mode in voiceModes" :key="mode.id" class="voice-mode-card" :data-active="!engineUnconfirmed && activeModeGroup === mode.id">
             <input
@@ -34,7 +34,7 @@
               <ArchiveIcon :name="mode.icon" />
               <strong>{{ mode.title }}</strong>
               <span class="voice-badge" :data-live="!engineUnconfirmed && activeModeGroup === mode.id">
-                {{ !engineUnconfirmed && activeModeGroup === mode.id ? (currentEngine === IRODORI_ENGINE ? '已选择' : '使用中') : mode.tag }}
+                {{ !engineUnconfirmed && activeModeGroup === mode.id ? (currentEngine === IRODORI_ENGINE ? controlVoicePanelText('selected') : controlVoicePanelText('active')) : mode.tag }}
               </span>
             </div>
             <span class="voice-mode-meta">{{ mode.meta }}</span>
@@ -43,35 +43,31 @@
       </fieldset>
 
       <!-- Inline quick strip for zero-config modes (system / off) -->
-      <p v-if="saving && (shownSection === 'off' || shownSection === 'system')" class="voice-feedback" role="status">正在切换语音方式…</p>
-      <div v-else-if="shownSection === 'system'" class="voice-inline-strip" aria-label="系统朗读试听">
-        <span v-if="!speechSupported" class="voice-warn-inline" role="status">未检测到系统语音合成接口，建议改用云端语音接口。</span>
+      <p v-if="saving && (shownSection === 'off' || shownSection === 'system')" class="voice-feedback" role="status">{{ controlVoicePanelText('switching') }}</p>
+      <div v-else-if="shownSection === 'system'" class="voice-inline-strip" :aria-label="controlVoicePanelText('systemPreview')">
+        <span v-if="!speechSupported" class="voice-warn-inline" role="status">{{ controlVoicePanelText('systemMissing') }}</span>
         <div class="voice-action-row">
           <button class="btn btn-ghost btn-sm" type="button" :disabled="!speechSupported || systemPreviewBusy === 'nene'" @click="previewSystemCharacter('nene')">
-            <ArchiveIcon name="nene" />试听宁宁
-          </button>
+            <ArchiveIcon name="nene" />{{ controlVoicePanelText('previewNene') }}</button>
           <button class="btn btn-ghost btn-sm" type="button" :disabled="!speechSupported || systemPreviewBusy === 'natsume'" @click="previewSystemCharacter('natsume')">
-            <ArchiveIcon name="natsume" />试听夏目
-          </button>
-          <button v-if="currentEngine !== 'system'" class="btn btn-primary btn-sm" type="button" :disabled="saving" @click="applyEngine('system')">
-            启用系统朗读
-          </button>
+            <ArchiveIcon name="natsume" />{{ controlVoicePanelText('previewNatsume') }}</button>
+          <button v-if="currentEngine !== 'system'" class="btn btn-primary btn-sm" type="button" :disabled="saving" @click="applyEngine('system')">{{ controlVoicePanelText('enableSystem') }}</button>
         </div>
       </div>
 
-      <div v-else-if="shownSection === 'off' && currentEngine === 'off' && !engineUnconfirmed" class="voice-inline-strip" aria-label="语音已关闭">
-        <span class="voice-muted-inline">当前仅文字回复，不占用显存</span>
-        <button class="btn btn-primary btn-sm" type="button" :disabled="saving" @click="applyEngine('system')">开启系统朗读</button>
+      <div v-else-if="shownSection === 'off' && currentEngine === 'off' && !engineUnconfirmed" class="voice-inline-strip" :aria-label="controlVoicePanelText('voiceOff')">
+        <span class="voice-muted-inline">{{ controlVoicePanelText('textOnlyNote') }}</span>
+        <button class="btn btn-primary btn-sm" type="button" :disabled="saving" @click="applyEngine('system')">{{ controlVoicePanelText('turnOnSystem') }}</button>
       </div>
     </section>
 
-    <section v-if="shownSection === 'openai-tts'" class="panel-card voice-detail-card" aria-label="云端语音接口设置">
+    <section v-if="shownSection === 'openai-tts'" class="panel-card voice-detail-card" :aria-label="controlVoicePanelText('cloudSettings')">
       <div class="voice-card-head">
-        <h3 class="panel-heading">云端接口 · /audio/speech</h3>
-        <div class="voice-presets" role="group" aria-label="快速填入常用接口">
-          <button class="btn btn-quiet btn-sm" type="button" @click="applyApiPreset('siliconflow')">硅基流动</button>
+        <h3 class="panel-heading">{{ controlVoicePanelText('cloudEndpoint') }}</h3>
+        <div class="voice-presets" role="group" :aria-label="controlVoicePanelText('presets')">
+          <button class="btn btn-quiet btn-sm" type="button" @click="applyApiPreset('siliconflow')">{{ controlVoicePanelText('siliconflow') }}</button>
           <button class="btn btn-quiet btn-sm" type="button" @click="applyApiPreset('openai')">OpenAI</button>
-          <button class="btn btn-quiet btn-sm" type="button" @click="applyApiPreset('custom')">清空</button>
+          <button class="btn btn-quiet btn-sm" type="button" @click="applyApiPreset('custom')">{{ controlVoicePanelText('clear') }}</button>
         </div>
       </div>
 
@@ -82,36 +78,36 @@
             <input :id="ids.baseUrl" v-model.trim="apiBaseUrl" class="input input-mono" type="url" placeholder="https://api.siliconflow.cn/v1" spellcheck="false" required />
           </div>
           <div class="voice-field">
-            <label :for="ids.model">模型名称</label>
+            <label :for="ids.model">{{ controlVoicePanelText('modelName') }}</label>
             <input :id="ids.model" v-model.trim="apiModel" class="input input-mono" type="text" placeholder="FunAudioLLM/CosyVoice2-0.5B" spellcheck="false" required />
           </div>
           <div class="voice-field voice-field-span">
             <label :for="ids.apiKey">API Key</label>
             <div class="voice-key-row">
               <input :id="ids.apiKey" v-model.trim="apiKey" class="input input-mono" :type="showApiKey ? 'text' : 'password'"
-                :placeholder="hasSavedApiKey && !clearApiKey ? '已安全保存（留空沿用）' : 'Bearer 密钥（本机网关可留空）'"
+                :placeholder="hasSavedApiKey && !clearApiKey ? controlVoicePanelText('savedKey') : controlVoicePanelText('bearerKey')"
                 autocomplete="off" spellcheck="false" />
-              <button class="btn btn-quiet btn-sm" type="button" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? '隐藏' : '显示' }}</button>
+              <button class="btn btn-quiet btn-sm" type="button" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? controlVoicePanelText('hide') : controlVoicePanelText('show') }}</button>
             </div>
             <label v-if="hasSavedApiKey" class="voice-inline-check">
-              <input v-model="clearApiKey" type="checkbox" /><span>清除已保存密钥</span>
+              <input v-model="clearApiKey" type="checkbox" /><span>{{ controlVoicePanelText('clearKey') }}</span>
             </label>
           </div>
           <div class="voice-field">
-            <label :for="ids.voiceNene">绫地宁宁 · Voice ID</label>
+            <label :for="ids.voiceNene">{{ controlVoicePanelText('neneId') }}</label>
             <input :id="ids.voiceNene" v-model.trim="apiVoiceNene" class="input input-mono" type="text" placeholder="FunAudioLLM/CosyVoice2-0.5B:anna" spellcheck="false" />
           </div>
           <div class="voice-field">
-            <label :for="ids.voiceNatsume">四季夏目 · Voice ID</label>
+            <label :for="ids.voiceNatsume">{{ controlVoicePanelText('natsumeId') }}</label>
             <input :id="ids.voiceNatsume" v-model.trim="apiVoiceNatsume" class="input input-mono" type="text" placeholder="FunAudioLLM/CosyVoice2-0.5B:bella" spellcheck="false" />
           </div>
           <div class="voice-field">
-            <label :for="ids.defaultVoice">默认备用音色</label>
+            <label :for="ids.defaultVoice">{{ controlVoicePanelText('fallbackVoice') }}</label>
             <input :id="ids.defaultVoice" v-model.trim="apiDefaultVoice" class="input input-mono" type="text" placeholder="alloy" spellcheck="false" />
           </div>
           <fieldset class="voice-field voice-fieldset">
-            <legend class="voice-legend">音频格式</legend>
-            <div class="studio-segments studio-segments--compact voice-format-segments" role="radiogroup" aria-label="音频格式">
+            <legend class="voice-legend">{{ controlVoicePanelText('format') }}</legend>
+            <div class="studio-segments studio-segments--compact voice-format-segments" role="radiogroup" :aria-label="controlVoicePanelText('format')">
               <AnimatedSelection target="[aria-checked='true']" />
               <button
                 v-for="fmt in audioFormatOptions"
@@ -128,33 +124,32 @@
 
         <div class="voice-action-row">
           <button class="btn btn-primary btn-sm" type="submit" :disabled="saving || apiTesting">
-            {{ saving ? '保存中…' : '保存并生效' }}
+            {{ saving ? controlVoicePanelText('saving') : controlVoicePanelText('save') }}
           </button>
           <button class="btn btn-ghost btn-sm" type="button" :disabled="saving || apiTesting" @click="testOpenAiTts">
-            {{ apiTesting ? '试听中…' : '试听接口' }}
+            {{ apiTesting ? controlVoicePanelText('testing') : controlVoicePanelText('testApi') }}
           </button>
         </div>
       </form>
 
       <p v-if="apiTestError" class="voice-error" role="alert">{{ apiTestError }}</p>
       <div v-if="apiTestAudio" class="voice-preview-player">
-        <p class="voice-feedback" role="status">试听音频生成成功（{{ apiTestAudio.kb }} KB），请点击下方播放器试听。</p>
-        <StudioMediaPlayer kind="audio" :src="apiTestAudio.url" label="语音接口试听回放" />
+        <p class="voice-feedback" role="status">{{ controlVoicePanelText('testReady', { kb: apiTestAudio.kb }) }}</p>
+        <StudioMediaPlayer kind="audio" :src="apiTestAudio.url" :label="controlVoicePanelText('testPlayer')" />
       </div>
     </section>
 
-    <section v-else-if="shownSection === 'local'" class="panel-card voice-detail-card" aria-label="本机角色语音设置">
+    <section v-else-if="shownSection === 'local'" class="panel-card voice-detail-card" :aria-label="controlVoicePanelText('localSettings')">
       <div class="voice-card-head">
-        <h3 class="panel-heading">本机角色语音</h3>
-        <button v-if="currentEngine !== localEngine && localEngine !== IRODORI_ENGINE" class="btn btn-quiet btn-sm" type="button" :disabled="voiceSetupLocked || saving || packBusy || !!removingProfileId" @click="applyEngine(localEngine)">
-          直接切到{{ localEngineLabel }}
+        <h3 class="panel-heading">{{ controlVoicePanelText('localVoices') }}</h3>
+        <button v-if="currentEngine !== localEngine && localEngine !== IRODORI_ENGINE" class="btn btn-quiet btn-sm" type="button" :disabled="voiceSetupLocked || saving || packBusy || !!removingProfileId" @click="applyEngine(localEngine)">{{ controlVoicePanelText('switchDirect', { localEngineLabel }) }}
         </button>
       </div>
 
       <div class="voice-form-grid">
         <fieldset class="voice-field voice-fieldset voice-field-span" :disabled="voiceSetupLocked || packBusy || saving">
-          <legend class="voice-legend">本机引擎</legend>
-          <div class="studio-segments studio-segments--compact voice-engine-segments" role="radiogroup" aria-label="本机引擎类型">
+          <legend class="voice-legend">{{ controlVoicePanelText('localEngine') }}</legend>
+          <div class="studio-segments studio-segments--compact voice-engine-segments" role="radiogroup" :aria-label="controlVoicePanelText('localType')">
             <AnimatedSelection target="[aria-checked='true']" />
             <button
               v-for="opt in localEngineOptions"
@@ -181,7 +176,7 @@
           @activate="applyEngine(IRODORI_ENGINE)"
           @change="syncAfterVoiceMutation"
         />
-        <p v-else-if="localEngine === IRODORI_ENGINE" class="voice-field-span" role="status">尚未确认本机 Irodori 能力，原语音方式及声线保留。</p>
+        <p v-else-if="localEngine === IRODORI_ENGINE" class="voice-field-span" role="status">{{ controlVoicePanelText('irodoriUnknown') }}</p>
 
         <template v-else>
         <VoiceAutoSetupCard
@@ -212,26 +207,25 @@
         />
 
         <div class="voice-field">
-          <label :for="ids.targetChar">归属角色</label>
+          <label :for="ids.targetChar">{{ controlVoicePanelText('owner') }}</label>
           <StudioSelect
             :id="ids.targetChar"
             v-model="packTargetChar"
-            label="目录归属角色"
+            :label="controlVoicePanelText('folderOwner')"
             :groups="packTargetGroups"
             :disabled="voiceSetupLocked || packBusy || saving"
             searchable
-            search-placeholder="搜索角色名或角色 ID…"
-            empty-text="没有找到匹配的角色"
+            :search-placeholder="controlVoicePanelText('search')"
+            :empty-text="controlVoicePanelText('noMatches')"
           />
         </div>
 
         <div class="voice-field">
-          <label :for="ids.packPath">语音包目录（{{ localEngine === 'voxcpm2' ? 'LoRA / 参考音频' : '.ckpt / .pth / 参考音频' }}）</label>
+          <label :for="ids.packPath">{{ controlVoicePanelText('packFolder', { value: localEngine === 'voxcpm2' ? controlVoicePanelText('loraReference') : controlVoicePanelText('weightsReference') }) }}</label>
           <div class="voice-key-row">
-            <input :id="ids.packPath" v-model.trim="packFolderPath" :disabled="voiceSetupLocked || packBusy || saving" class="input input-mono" type="text" placeholder="选择包含权重与参考音频的目录" spellcheck="false" />
+            <input :id="ids.packPath" v-model.trim="packFolderPath" :disabled="voiceSetupLocked || packBusy || saving" class="input input-mono" type="text" :placeholder="controlVoicePanelText('chooseFolder')" spellcheck="false" />
             <button v-if="desktop" class="btn btn-ghost btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving" @click="pickPackFolder">
-              <ArchiveIcon name="folder" />选择
-            </button>
+              <ArchiveIcon name="folder" />{{ controlVoicePanelText('choose') }}</button>
           </div>
         </div>
         </template>
@@ -240,30 +234,30 @@
       <template v-if="localEngine !== IRODORI_ENGINE">
       <div class="voice-action-row">
         <button class="btn btn-primary btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(true)">
-          {{ packBusy || saving ? '处理中…' : '导入并启用' }}
+          {{ packBusy || saving ? controlVoicePanelText('processing') : controlVoicePanelText('import') }}
         </button>
         <button class="btn btn-ghost btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(false)">
-          {{ packBusy ? '扫描中…' : '预览目录文件' }}
+          {{ packBusy ? controlVoicePanelText('scanning') : controlVoicePanelText('previewFiles') }}
         </button>
       </div>
 
       <div v-if="packPreview" class="voice-pack-preview" role="status">
-        <strong>已识别 {{ packPreview.detectedFiles.length }} 个文件</strong>
+        <strong>{{ controlVoicePanelText('detected', { length: packPreview.detectedFiles.length }) }}</strong>
         <ul>
           <li v-for="file in packPreview.detectedFiles" :key="file"><code>{{ file }}</code></li>
         </ul>
         <p v-for="warn in packPreview.warnings" :key="warn" class="voice-warn">{{ warn }}</p>
         <div v-for="prompt in packPrompts" :key="prompt.id" class="voice-field voice-prompt-override">
-          <label :for="`${ids.packPrompt}-${prompt.id}`">参考音频台词 · <code>{{ prompt.id }}</code>（包内缺失时补填）</label>
+          <label :for="`${ids.packPrompt}-${prompt.id}`">{{ controlVoicePanelText('referenceLine') }}<code>{{ prompt.id }}</code>{{ controlVoicePanelText('missingLine') }}</label>
           <input :id="`${ids.packPrompt}-${prompt.id}`" v-model.trim="prompt.text" :disabled="voiceSetupLocked || packBusy || saving"
-            class="input" type="text" placeholder="填入参考音频对应的原台词" spellcheck="false" />
+            class="input" type="text" :placeholder="controlVoicePanelText('enterTranscript')" spellcheck="false" />
         </div>
       </div>
 
       <div v-if="missingAppFiles.length" class="voice-env-guide" role="status">
         <div class="voice-env-guide-copy">
-          <strong>绘遇安装缺少随包语音文件</strong>
-          <p>请重新部署绘遇应用，保留原 AI 工作区。无需重装语音环境或模型。</p>
+          <strong>{{ controlVoicePanelText('missingBundled') }}</strong>
+          <p>{{ controlVoicePanelText('redeploy') }}</p>
           <ul class="voice-env-missing-list">
             <li v-for="file in missingAppFiles" :key="file"><code>{{ file }}</code></li>
           </ul>
@@ -272,9 +266,9 @@
 
       <div v-if="missingRuntimeItems.length" class="voice-env-guide" role="status">
         <div class="voice-env-guide-copy">
-          <strong>当前引擎（{{ localEngineLabel }}）缺少运行环境</strong>
-          <p v-if="localEngine === 'voxcpm2'">请从原生模型包补齐以下文件。基座可用 BF16 或带清单的 Q4，修复运行库不会重装模型。</p>
-          <p v-else>请确认以下组件位于工作区目录内：</p>
+          <strong>{{ controlVoicePanelText('runtimeMissing', { localEngineLabel }) }}</strong>
+          <p v-if="localEngine === 'voxcpm2'">{{ controlVoicePanelText('voxRepair') }}</p>
+          <p v-else>{{ controlVoicePanelText('checkComponents') }}</p>
           <ul class="voice-env-missing-list">
             <li v-for="item in missingRuntimeItems" :key="item"><code>{{ item }}</code></li>
           </ul>
@@ -284,8 +278,8 @@
 
       <details class="voice-diagnostics">
         <StudioDisclosureSummary>
-          <span>声线与环境状态</span>
-          <span class="voice-summary-meta">{{ readyProfileCount }} / {{ profileEntries.length }} 就绪</span>
+          <span>{{ controlVoicePanelText('voiceStatus') }}</span>
+          <span class="voice-summary-meta">{{ controlVoicePanelText('readyCount', { readyProfileCount, length: profileEntries.length }) }}</span>
         </StudioDisclosureSummary>
         <div class="voice-diag-body" data-disclosure-content>
           <ul v-if="profileEntries.length" class="voice-check-list">
@@ -295,26 +289,26 @@
                 <span>
                   <strong>{{ entry.displayName }}</strong>
                   <code class="voice-profile-id">{{ entry.id }}</code>
-                  <small v-if="entry.missing" class="voice-profile-missing">缺少{{ entry.missing }}</small>
+                  <small v-if="entry.missing" class="voice-profile-missing">{{ controlVoicePanelText('missingItem', { missing: entry.missing }) }}</small>
                   <span v-if="entry.catalogId" class="voice-profile-meta"> · {{ entry.catalogId }}</span>
                 </span>
               </div>
               <div class="voice-profile-end">
-                <span class="voice-status-tag" :data-ok="entry.ready">{{ entry.ready ? '就绪' : entry.configured ? '缺文件' : '未配置' }}</span>
+                <span class="voice-status-tag" :data-ok="entry.ready">{{ entry.ready ? controlVoicePanelText('ready') : entry.configured ? controlVoicePanelText('missingFiles') : controlVoicePanelText('notConfigured') }}</span>
                 <button
                   v-if="!entry.builtin"
                   class="btn btn-quiet btn-sm"
                   type="button"
                   :disabled="voiceSetupLocked || !!removingProfileId || saving || packBusy"
                   @click="removeVoiceProfile(entry.id)"
-                >{{ removingProfileId === entry.id ? '移除中…' : '移除' }}</button>
+                >{{ removingProfileId === entry.id ? controlVoicePanelText('removing') : controlVoicePanelText('remove') }}</button>
               </div>
             </li>
           </ul>
           <div v-if="envChecks.length" class="voice-env-grid">
             <div v-for="item in envChecks" :key="item.label" class="voice-env-item">
               <span class="voice-env-name">{{ item.label }}</span>
-              <span class="voice-status-tag" :data-ok="item.ok">{{ item.ok ? '就绪' : item.optional ? '可选' : '缺失' }}</span>
+              <span class="voice-status-tag" :data-ok="item.ok">{{ item.ok ? controlVoicePanelText('ready') : item.optional ? controlVoicePanelText('optional') : controlVoicePanelText('missing') }}</span>
             </div>
           </div>
         </div>
@@ -325,6 +319,8 @@
 </template>
 
 <script setup lang="ts">
+import { controlVoicePanelText } from '@/i18n/controlVoicePanel'
+
 import { computed, defineAsyncComponent, onDeactivated, ref, useId, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { IRODORI_ENGINE, readIrodoriVoiceSetup } from '@/application/voice/enginePolicy'
@@ -385,12 +381,12 @@ function refreshVoice() {
 }
 
 type VoiceModeId = 'system' | 'openai-tts' | 'local' | 'off'
-const voiceModes: readonly { id: VoiceModeId; icon: ArchiveIconName; title: string; tag: string; meta: string }[] = [
-  { id: 'system', icon: 'sound', title: '系统朗读', tag: '默认', meta: '本机 · 零显存' },
-  { id: 'openai-tts', icon: 'spark', title: '云端接口', tag: 'OpenAI 兼容', meta: '硅基流动 · 零显存' },
-  { id: 'local', icon: 'folder', title: '本机语音包', tag: '专属声线', meta: 'GPT-SoVITS · VoxCPM2' },
-  { id: 'off', icon: 'mute', title: '关闭语音', tag: '纯文字', meta: '仅文字回复' },
-]
+const voiceModes = computed<readonly { id: VoiceModeId; icon: ArchiveIconName; title: string; tag: string; meta: string }[]>(() => [
+  { id: 'system', icon: 'sound', title: controlVoicePanelText('system'), tag: controlVoicePanelText('default'), meta: controlVoicePanelText('localNoVram') },
+  { id: 'openai-tts', icon: 'spark', title: controlVoicePanelText('cloud'), tag: controlVoicePanelText('compatible'), meta: controlVoicePanelText('cloudNoVram') },
+  { id: 'local', icon: 'folder', title: controlVoicePanelText('localPack'), tag: controlVoicePanelText('dedicated'), meta: 'GPT-SoVITS · VoxCPM2' },
+  { id: 'off', icon: 'mute', title: controlVoicePanelText('disableVoice'), tag: controlVoicePanelText('textOnly'), meta: controlVoicePanelText('textReplies') },
+])
 
 const audioFormatOptions = [
   { value: 'mp3', label: 'MP3' },
@@ -400,10 +396,10 @@ const audioFormatOptions = [
 ] as const
 
 const localEngineOptions = computed<readonly { value: typeof localEngine.value; label: string }[]>(() => [
-  { value: 'gpt-sovits-native', label: 'GPT-SoVITS 本机' },
-  { value: 'gpt-sovits', label: 'GPT-SoVITS 外部' },
+  { value: 'gpt-sovits-native', label: controlVoicePanelText('gsvLocal') },
+  { value: 'gpt-sovits', label: controlVoicePanelText('gsvExternal') },
   { value: 'voxcpm2', label: 'VoxCPM2' },
-  ...(irodoriSupported.value || currentEngine.value === IRODORI_ENGINE ? [{ value: IRODORI_ENGINE, label: 'Irodori-TTS（日语）' }] as const : []),
+  ...(irodoriSupported.value || currentEngine.value === IRODORI_ENGINE ? [{ value: IRODORI_ENGINE, label: controlVoicePanelText('irodoriJapanese') }] as const : []),
 ])
 
 const localEngineLabel = computed(() =>
@@ -422,7 +418,7 @@ watch(setupStatus, (next, previous) => {
       selectedView.value = 'local'
     }
   } catch {
-    localError.value = '无法读取原语音准备编号，请在本机语音包中核对。'
+    localError.value = controlVoicePanelText('recoveryUnknown')
   }
 }, { flush: 'post' })
 // Control sections use v-show: leaving the panel does not unmount its player.
@@ -468,17 +464,17 @@ const envChecks = computed(() => {
   const checks = setupStatus.value?.checks
   if (!checks) return []
   if (localEngine.value === 'voxcpm2') return [
-    { label: 'VoxCPM2 原生执行器', ok: checks.voxcpmNativeBin, optional: false },
-    { label: '共享 CUDA（可复用系统库）', ok: checks.sharedCudaRuntime, optional: true },
-    { label: checks.voxcpmNativeQuantModel ? 'VoxCPM2 基座 · Q4' : 'VoxCPM2 基座', ok: checks.voxcpmBaseModel, optional: false },
-    { label: 'AudioVAE 与清单', ok: checks.voxcpmAudioVaeSafetensors, optional: false },
-    ...(checks.voxcpmMissingModelFiles ? [{ label: '模型配置与分词器', ok: !checks.voxcpmMissingModelFiles.some(file => file === 'config.json' || file === 'tokenizer.json'), optional: false }] : []),
+    { label: controlVoicePanelText('voxRunner'), ok: checks.voxcpmNativeBin, optional: false },
+    { label: controlVoicePanelText('sharedCuda'), ok: checks.sharedCudaRuntime, optional: true },
+    { label: checks.voxcpmNativeQuantModel ? controlVoicePanelText('voxBaseQ4') : controlVoicePanelText('voxBase'), ok: checks.voxcpmBaseModel, optional: false },
+    { label: controlVoicePanelText('audioVae'), ok: checks.voxcpmAudioVaeSafetensors, optional: false },
+    ...(checks.voxcpmMissingModelFiles ? [{ label: controlVoicePanelText('tokenizer'), ok: !checks.voxcpmMissingModelFiles.some(file => file === 'config.json' || file === 'tokenizer.json'), optional: false }] : []),
   ]
-  if (localEngine.value === 'gpt-sovits') return [{ label: '本机启停脚本', ok: checks.voiceScript, optional: true }]
+  if (localEngine.value === 'gpt-sovits') return [{ label: controlVoicePanelText('scripts'), ok: checks.voiceScript, optional: true }]
   return [
-    { label: 'GPT-SoVITS 原生执行器', ok: checks.gsvNativeBin, optional: false },
-    { label: 'ONNX Runtime 运行库', ok: checks.gsvOrtRuntime, optional: false },
-    { label: '基础声学模型（免 Python）', ok: checks.gsvBaseModels, optional: false },
+    { label: controlVoicePanelText('gsvRunner'), ok: checks.gsvNativeBin, optional: false },
+    { label: controlVoicePanelText('ort'), ok: checks.gsvOrtRuntime, optional: false },
+    { label: controlVoicePanelText('acoustic'), ok: checks.gsvBaseModels, optional: false },
   ]
 })
 

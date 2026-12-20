@@ -1,7 +1,7 @@
 <template>
   <div ref="surface" class="studio-thumb">
     <img v-if="preview.url.value" :src="preview.url.value" alt="" decoding="async" draggable="false" />
-    <span v-else-if="preview.error.value" class="studio-caption">预览未就绪</span>
+    <span v-else-if="preview.error.value" class="studio-caption">{{ assetThumbText('notReady') }}</span>
     <ArchiveIcon
       v-else
       :name="version?.mime.startsWith('audio/') ? 'speaker' : version?.mime.startsWith('video/') ? 'clap' : 'image'"
@@ -9,6 +9,8 @@
   </div>
 </template>
 <script setup lang="ts">
+import { assetThumbText } from '@/i18n/assetThumb'
+
 import { onActivated, onDeactivated, ref, watch } from 'vue'
 import { useElementVisibility } from '@vueuse/core'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'

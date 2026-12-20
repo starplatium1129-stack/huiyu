@@ -174,6 +174,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingImageToolsText as panelText } from '@/i18n/drawingImageTools'
 import { drawingText as t } from '@/i18n/drawing'
 import { computed, nextTick, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -500,7 +501,7 @@ watch([() => pb.projectId, () => props.drawEngine, () => props.interrogateMode, 
   if (pickedTarget) pickedTarget = null
   if (queuedDrop && pendingInterrogateFile.value === queuedDrop.file) {
     discardDesktopFiles()
-    emit('interrogateError', '画室或反推选项已切换，请重新拖入图片')
+    emit('interrogateError', panelText('dropAgain'))
   }
   cancel()
 }, { flush: 'sync' })
@@ -520,7 +521,7 @@ async function onInterrogateFile(e: Event) {
   const target = pickedTarget
   pickedTarget = undefined
   if (!file) return
-  if (target === null) { emit('interrogateError', '画室或反推选项已切换，请重新选择图片'); return }
+  if (target === null) { emit('interrogateError', panelText('selectAgain')); return }
   await runInterrogateFile(file, target)
 }
 
@@ -534,7 +535,7 @@ function onInterrogatePaste(e: ClipboardEvent) {
 
 async function interrogateClipboardImage() {
   await runInterrogateFile(async () => {
-    if (!navigator.clipboard?.read) throw new Error('当前环境无法点击读取剪贴板，请上传图片或在此按钮按 Ctrl+V 粘贴')
+    if (!navigator.clipboard?.read) throw new Error(panelText('pasteAlternative'))
     try {
       const items = await navigator.clipboard.read()
       for (const item of items) {
@@ -543,10 +544,10 @@ async function interrogateClipboardImage() {
         const blob = await item.getType(type)
         return new File([blob], 'clipboard-image', { type: blob.type || type })
       }
-      throw new Error('剪贴板中没有图片，请先复制图片再点击粘贴反推')
+      throw new Error(panelText('emptyClipboard'))
     } catch (error) {
       if (error instanceof DOMException && (error.name === 'NotAllowedError' || error.name === 'SecurityError')) {
-        throw new Error('未获准读取剪贴板，请允许剪贴板访问后重试，或上传图片')
+        throw new Error(panelText('clipboardDenied'))
       }
       throw error
     }

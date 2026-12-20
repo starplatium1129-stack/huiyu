@@ -1,23 +1,9 @@
 <script setup lang="ts">
-import { createTranslator } from '@/i18n/runtime'
+import { chatRoomMenuText as c } from '@/i18n/chatRoomMenu'
 import { DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from 'reka-ui'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
 
-const c = createTranslator({
-  replay: ['回放 / 成册', 'Replay / story album', '再生 / ストーリーアルバム'],
-  moreRoomActions: ['更多房间操作', 'More room actions', 'その他のルーム操作'],
-  moreChatActions: ['更多聊天操作', 'More chat actions', 'その他のチャット操作'],
-  roomAndMemory: ['房间与记忆', 'Room and memory', 'ルームと記憶'],
-  importCardMenu: ['导入角色卡（PNG / JSON）', 'Import character card (PNG / JSON)', 'キャラクターカードを読み込む（PNG / JSON）'],
-  manageCards: ['角色卡工作台（新建/编辑/导出）', 'Character cards (create, edit, export)', 'キャラクターカード（作成・編集・書き出し）'],
-  manageLorebooks: ['世界书管理', 'Manage lorebooks', '世界観ブックを管理'],
-  roleplayDirection: ['RP 预设与导演指令', 'Roleplay presets and direction', 'RP プリセットと演出指示'],
-  chatArchive: ['对话归档', 'Chat archive', '会話アーカイブ'],
-  chatMemory: ['记忆与前情摘要', 'Memory and recap', '記憶とあらすじ'],
-  myProfile: ['我的马甲与档案', 'My personas and profile', '自分のペルソナとプロフィール'],
-  clearProfile: ['清空聊天内容与个人档案', 'Clear chat history and profile', 'チャット履歴とプロフィールを消去'],
-})
 
 defineProps<{ canImport?: boolean; importDisabled?: boolean; compact?: boolean; clearLabel: string; mutationDisabled: boolean }>()
 const emit = defineEmits<{

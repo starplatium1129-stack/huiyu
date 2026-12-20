@@ -1,4 +1,5 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
+import { controlVoiceEngineName } from '@/i18n/controlStatus'
 import { IRODORI_ENGINE, isTtsEngine, irodoriRuntimeReady, readIrodoriVoiceSetup, voiceEngineLabels as ENGINE_LABELS } from '@/application/voice/enginePolicy'
 import { ApiClientError } from '@/api/client'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -76,7 +77,7 @@ export function useVoiceConfigPanel(options?: {
   const systemPreviewBusy = ref<'nene' | 'natsume' | null>(null)
 
   const currentEngine = computed<TtsEngine>(() => status ? status.ttsEngine.value : standaloneEngine.value)
-  const currentEngineLabel = computed(() => ENGINE_LABELS[currentEngine.value] ?? currentEngine.value)
+  const currentEngineLabel = computed(() => controlVoiceEngineName(currentEngine.value))
   const activeModeGroup = computed<'system' | 'openai-tts' | 'local' | 'off'>(() => {
     if (currentEngine.value === 'off' || currentEngine.value === 'system' || currentEngine.value === 'openai-tts') {
       return currentEngine.value

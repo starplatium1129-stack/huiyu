@@ -1,0 +1,27 @@
+import type { AvailableDrawingModelsMessageKey } from '../availableDrawingModels'
+
+export default {
+  remoteModels: "リモートのイラスト用モデル",
+  comfyModels: "利用可能な ComfyUI モデル",
+  readyModels: "準備済みモデル",
+  checking: "確認中…",
+  refresh: "更新",
+  setupLocal: "この端末をセットアップ",
+  manage: "モデルを管理",
+  openStudio: "スタジオを開く",
+  choose: "イラスト用モデルを選択",
+  native: "Python 不要",
+  retryLists: "取得できなかった一覧のみ再試行",
+  localProvider: "ローカルのイラスト生成エンジン",
+  remoteProvider: "リモート HUIYU",
+  comfyProvider: "ローカル ComfyUI",
+  stillChecking: "確認中：{value}",
+  checkingModels: "{label} のモデルを確認中…",
+  remoteUnavailable: "リモートの状態を取得できません。リモート HUIYU の起動状態とキーを確認してください。",
+  statusUnavailable: "{label} の状態を取得できません。サービスの起動を確認して更新してください。",
+  listUnavailable: "{label} から次の一覧を取得できませんでした：{value}。",
+  retryModel: "選択中のモデルは利用できません。再試行するか、別のモデルを選択してください。",
+  refreshModel: "選択中のモデルは利用できません。更新するか、別のモデルを選択してください。",
+  noModels: "{label} に利用可能なイラスト用モデルがありません。",
+  keyframe: "キーフレーム",
+} satisfies Readonly<Record<AvailableDrawingModelsMessageKey, string>>

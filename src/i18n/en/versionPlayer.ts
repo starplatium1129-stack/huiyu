@@ -1,0 +1,26 @@
+import type { VersionPlayerMessageKey } from '../versionPlayer'
+
+export default {
+  close: "Hide player",
+  listen: "Preview voiceover",
+  play: "Play finished clip",
+  reading: "Loading original…",
+  save: "Save video file",
+  cancel: "Cancel save",
+  playError: "Playback failed: ",
+  retry: "Reload original",
+  loading: "Loading original asset…",
+  saveError: "Save failed: {saveError}",
+  missing: "Could not load the original for this asset version.",
+  openFailed: "Could not open the player.",
+  interrupted: "Loading interrupted.",
+  loadError: "Could not load the original asset.",
+  cancelling: "Canceling…",
+  destination: "Choose a save location…",
+  progress: "Saving: {value}%…",
+  verifying: "Verifying finished video…",
+  saved: "Video saved.",
+  cancelled: "Save canceled.",
+  download: "File handed off for local download.",
+  cannotSave: "Could not save original.",
+} satisfies Readonly<Record<VersionPlayerMessageKey, string>>

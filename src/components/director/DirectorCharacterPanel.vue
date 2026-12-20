@@ -1,12 +1,12 @@
 <template>
   <div class="panel step-panel" id="stepChar">
-    <div class="panel-title">角色</div>
-    <div class="char-source studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="角色来源">
+    <div class="panel-title">{{ panelText('character') }}</div>
+    <div class="char-source studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="panelText('source')">
       <AnimatedSelection />
       <button type="button" class="char-source-btn"
         :aria-pressed="!pb.isPopular && !pb.isUnbound && pb.castLead?.source !== 'custom'" @click="selectStudio">
         <ArchiveIcon name="character" class="char-source-icon" />
-        <span class="char-source-label studio-control-label">工作室角色</span>
+        <span class="char-source-label studio-control-label">{{ panelText('studio') }}</span>
       </button>
       <button type="button" class="char-source-btn"
         :aria-pressed="pb.isPopular"
@@ -16,25 +16,25 @@
         @focus="warmPopularSource"
         @click="$emit('selectSource', 'popular')">
         <ArchiveIcon name="spark" class="char-source-icon" />
-        <span class="studio-control-label"><span class="char-source-label">热门角色</span></span>
+        <span class="studio-control-label"><span class="char-source-label">{{ panelText('popular') }}</span></span>
       </button>
       <button type="button" class="char-source-btn"
         :aria-pressed="pb.isUnbound" @click="$emit('selectSource', 'none')">
         <ArchiveIcon name="image" class="char-source-icon" />
-        <span class="char-source-label studio-control-label">无角色</span>
+        <span class="char-source-label studio-control-label">{{ panelText('unbound') }}</span>
       </button>
     </div>
 
     <p v-if="popularSourceState !== 'idle'" class="tw:text-secondary tw:text-body-sm" role="status">
-      <template v-if="popularSourceState === 'loading'">正在读取热门角色…</template>
-      <template v-else-if="popularSourceState === 'failed'">读取失败。再次选择「热门角色」可重试。</template>
-      <template v-else>暂无可选的热门角色，已保留当前创作。</template>
+      <template v-if="popularSourceState === 'loading'">{{ panelText('loading') }}</template>
+      <template v-else-if="popularSourceState === 'failed'">{{ panelText('loadFailed') }}</template>
+      <template v-else>{{ panelText('noneAvailable') }}</template>
     </p>
     <div v-if="pb.isUnbound" class="character-source-content">
-      <p class="tw:text-secondary tw:text-body-sm">自由创作，不绑定角色。</p>
+      <p class="tw:text-secondary tw:text-body-sm">{{ panelText('freeCreation') }}</p>
     </div>
     <div v-else-if="!pb.isPopular && pb.cast.length <= 1 && pb.castLead?.source !== 'custom'" v-content-motion:right="!pb.isPopular" class="character-source-content">
-      <div class="char-row studio-character-gallery" role="group" aria-label="工作室角色">
+      <div class="char-row studio-character-gallery" role="group" :aria-label="panelText('studio')">
         <button v-for="c in charOptions" :key="c.id"
           class="char-btn studio-character-choice" type="button"
           :class="{ active: pb.char === c.id, 'studio-character-natsume': c.id === 'natsume' }"
@@ -51,7 +51,7 @@
           </Transition>
         </button>
       </div>
-      <p class="studio-traits-label">角色特征</p>
+      <p class="studio-traits-label">{{ panelText('traits') }}</p>
       <div class="traits-row">
         <button v-for="t in currentTraits" :key="t.tag"
           class="trait-chip"
@@ -63,7 +63,7 @@
     </div>
 
     <div v-else-if="pb.isPopular && pb.cast.length <= 1" v-content-motion:right="pb.isPopular" class="character-source-content">
-      <AsyncPanel :loader="loadPopularCharacterPicker" label="热门角色" v-slot="{ component }">
+      <AsyncPanel :loader="loadPopularCharacterPicker" :label="panelText('popular')" v-slot="{ component }">
       <component :is="component"
         v-model:search="popularSearch"
         :characters="pb.popularCharacters"
@@ -79,6 +79,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingCastEditorText as panelText } from '@/i18n/drawingCastEditor'
 import DirectorCastRoster from '@/components/director/DirectorCastRoster.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import neneShelfPortrait from '@/assets/illustrations/nene-portrait-384.webp'

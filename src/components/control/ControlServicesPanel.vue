@@ -1,36 +1,36 @@
 <template>
 <div class="control-panel-stack">
-      <section id="control-service-status" class="control-overview" aria-label="连接状态" tabindex="-1" :aria-busy="serviceChecking || (!statusLoaded && !statusError)">
-        <div class="overview-heading"><div><h2>{{ overviewFeedback.title }}</h2><p>{{ overviewFeedback.note }}</p></div><button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" :aria-busy="serviceChecking" @click="recheckStatus"><ArchiveIcon name="refresh" />{{ serviceChecking ? '检测中…' : '重新检测' }}</button></div>
-        <p v-if="requestedService" class="service-context">{{ requestedEngineLabel }}需要 ComfyUI。</p>
-        <RouterLink v-if="route.query.engine === 'video'" class="btn btn-quiet btn-sm" :to="videoReturnLocation(route.query)">返回故事短片</RouterLink>
+      <section id="control-service-status" class="control-overview" :aria-label="controlServicesPanelText('connection')" tabindex="-1" :aria-busy="serviceChecking || (!statusLoaded && !statusError)">
+        <div class="overview-heading"><div><h2>{{ overviewFeedback.title }}</h2><p>{{ overviewFeedback.note }}</p></div><button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" :aria-busy="serviceChecking" @click="recheckStatus"><ArchiveIcon name="refresh" />{{ serviceChecking ? controlServicesPanelText('checking') : controlServicesPanelText('recheck') }}</button></div>
+        <p v-if="requestedService" class="service-context">{{ controlServicesPanelText('requiresComfy', { requestedEngineLabel }) }}</p>
+        <RouterLink v-if="route.query.engine === 'video'" class="btn btn-quiet btn-sm" :to="videoReturnLocation(route.query)">{{ controlServicesPanelText('returnVideo') }}</RouterLink>
         <div class="status-wall service-rows">
           <article v-for="service in serviceCards" :key="service.key" :id="`control-service-${service.key}`" class="status-tile service-row" tabindex="-1" :aria-label="service.name"
             :class="{ 'service-required': requestedService === service.key }" :data-state="!statusUsable ? 'checking' : service.online ? 'on' : 'off'">
             <div class="service-row-copy"><h3 class="status-tile-head service-row-name"><ArchiveIcon :name="service.icon" />{{ service.name }}</h3><p class="status-tile-detail">{{ service.detail }}</p></div>
             <strong>{{ serviceState(service.key, service.online) }}</strong>
             <div class="service-row-actions">
-              <button v-if="startingService === service.key && canCancelOperation" :key="operation?.id" class="btn btn-ghost btn-sm" type="button" :disabled="operationCancelling" @click="cancelOperation">{{ operationCancelling ? '正在取消…' : '取消启动' }}</button>
+              <button v-if="startingService === service.key && canCancelOperation" :key="operation?.id" class="btn btn-ghost btn-sm" type="button" :disabled="operationCancelling" @click="cancelOperation">{{ operationCancelling ? controlServicesPanelText('cancelling') : controlServicesPanelText('cancelStart') }}</button>
               <template v-if="service.key === 'llama'">
-                <RouterLink :to="{ query: route.query, hash: '#setup-chat-options' }" class="btn btn-ghost btn-sm">准备模型</RouterLink>
-                <button v-if="llamaManaged" class="btn btn-danger btn-sm" type="button" :disabled="!canReleaseLlama" @click="releaseLlama">释放显存</button>
+                <RouterLink :to="{ query: route.query, hash: '#setup-chat-options' }" class="btn btn-ghost btn-sm">{{ controlServicesPanelText('prepare') }}</RouterLink>
+                <button v-if="llamaManaged" class="btn btn-danger btn-sm" type="button" :disabled="!canReleaseLlama" @click="releaseLlama">{{ controlServicesPanelText('freeMemory') }}</button>
               </template>
               <template v-else-if="service.key === 'voice' && (irodoriMode || virtualVoiceMode || (!['gpt-sovits-native', 'voxcpm2'].includes(ttsEngine) && !scripts.voiceStart))">
-                <RouterLink to="/control?section=control-voice" class="btn btn-ghost btn-sm">语音配置</RouterLink>
+                <RouterLink to="/control?section=control-voice" class="btn btn-ghost btn-sm">{{ controlServicesPanelText('voiceSetup') }}</RouterLink>
               </template>
               <template v-else-if="service.key !== 'ollama' && startingService !== service.key">
-                <RouterLink v-if="service.key === 'voice' && !service.online" to="/control?section=control-voice" class="btn btn-quiet btn-sm">环境与配置</RouterLink>
-                <StudioTooltip v-if="!service.online" anchor content="启动服务">
+                <RouterLink v-if="service.key === 'voice' && !service.online" to="/control?section=control-voice" class="btn btn-quiet btn-sm">{{ controlServicesPanelText('environment') }}</RouterLink>
+                <StudioTooltip v-if="!service.online" anchor :content="controlServicesPanelText('startService')">
                   <button class="btn btn-sm" :class="requestedService === service.key ? 'btn-primary' : 'btn-ghost'" type="button"
-                    :disabled="!canSubmitService || service.online || recovering(service.key) || confirmingStart(service.key)" @click="serviceAction(service.key, 'start')">启动</button>
+                    :disabled="!canSubmitService || service.online || recovering(service.key) || confirmingStart(service.key)" @click="serviceAction(service.key, 'start')">{{ controlServicesPanelText('start') }}</button>
                 </StudioTooltip>
-                <StudioTooltip v-else-if="service.key !== 'comfy' || canStopComfy" anchor content="停止服务">
+                <StudioTooltip v-else-if="service.key !== 'comfy' || canStopComfy" anchor :content="controlServicesPanelText('stopService')">
                   <button class="btn btn-danger btn-sm" type="button" :disabled="!canSubmitService || !service.online"
-                    @click="confirmServiceAction(service.key, 'stop')">停止</button>
+                    @click="confirmServiceAction(service.key, 'stop')">{{ controlServicesPanelText('stop') }}</button>
                 </StudioTooltip>
               </template>
               <button v-else-if="service.key === 'ollama' && ollamaModels.length" class="btn btn-danger btn-sm" type="button" :disabled="!canSubmitService"
-                @click="serviceAction('ollama', 'unload')">释放显存</button>
+                @click="serviceAction('ollama', 'unload')">{{ controlServicesPanelText('freeMemory') }}</button>
             </div>
           </article>
         </div>
@@ -40,48 +40,46 @@
       <CompanionQqPanel v-if="desktop" :active="active" />
       <CompanionWeChatPanel v-if="desktop" :active="active" />
 
-      <section id="control-resources" class="panel-card resource-panel" tabindex="-1" aria-label="显存与运行偏好">
-        <div class="panel-kicker">常用操作</div>
-        <h2 class="panel-heading">显存与运行偏好</h2>
+      <section id="control-resources" class="panel-card resource-panel" tabindex="-1" :aria-label="controlServicesPanelText('runtimePrefs')">
+        <div class="panel-kicker">{{ controlServicesPanelText('quickActions') }}</div>
+        <h2 class="panel-heading">{{ controlServicesPanelText('runtimePrefs') }}</h2>
         <div class="mode-grid">
           <button class="mode-card" type="button" :disabled="!canSubmitService" @click="switchMode('draw')">
-            <span class="mode-title"><ArchiveIcon name="spark" /> 绘图优先<ArchiveIcon class="mode-arrow" name="chevron-down" /></span>
-            <span class="mode-desc">{{ imageProvider === 'remote' ? '连接远程原生绘图' : imageProvider === 'native' ? '释放聊天与语音显存' : '释放显存，启动 ComfyUI' }}</span>
+            <span class="mode-title"><ArchiveIcon name="spark" />{{ controlServicesPanelText('drawFirst') }}<ArchiveIcon class="mode-arrow" name="chevron-down" /></span>
+            <span class="mode-desc">{{ imageProvider === 'remote' ? controlServicesPanelText('connectRemote') : imageProvider === 'native' ? controlServicesPanelText('freeChatVoice') : controlServicesPanelText('freeStartComfy') }}</span>
           </button>
           <button class="mode-card" type="button" :disabled="!canSubmitService" @click="switchMode('chat')">
-            <span class="mode-title"><ArchiveIcon name="coffee" /> 聊天与语音优先<ArchiveIcon class="mode-arrow" name="chevron-down" /></span>
-            <span class="mode-desc">释放绘图显存，启动语音</span>
+            <span class="mode-title"><ArchiveIcon name="coffee" />{{ controlServicesPanelText('chatFirst') }}<ArchiveIcon class="mode-arrow" name="chevron-down" /></span>
+            <span class="mode-desc">{{ controlServicesPanelText('freeDrawing') }}</span>
           </button>
         </div>
 
         <template v-if="ttsEngine === 'voxcpm2' || (localScriptVoiceMode && scripts.voiceStart)">
           <ToggleSwitch :model-value="autoStartVoice" :disabled="!canSaveAutoStartVoice" :aria-busy="savingAutoStartVoice"
             class="autostart-row" @change="saveAutoStartVoice">
-            <span>语音自动启动偏好<span class="autostart-hint">{{ savingAutoStartVoice ? '正在保存…' : '显存不足建议关闭' }}</span></span>
+            <span>{{ controlServicesPanelText('voiceAutoStart') }}<span class="autostart-hint">{{ savingAutoStartVoice ? controlServicesPanelText('saving') : controlServicesPanelText('disableIfLow') }}</span></span>
           </ToggleSwitch>
           <p v-if="autoStartVoiceIssue" class="field-help" role="alert">{{ autoStartVoiceIssue }}</p>
           <p v-else-if="pendingAutoStartVoice !== null" class="field-help" role="status">
-            {{ serviceChecking ? '保存结果尚未确认，正在核对设置…' : '保存结果尚未确认，暂时显示上次设置。请重新检测。' }}
+            {{ serviceChecking ? controlServicesPanelText('verifying') : controlServicesPanelText('saveUnknown') }}
           </p>
         </template>
-        <p v-if="localScriptVoiceMode && !scripts.voiceStart" class="script-hint">
-          未检测到快捷启停脚本（服务仍可手动运行后连接）：
-          <span>语音启动脚本 </span>
-          <span v-if="!scripts.voiceStop">语音停止脚本 </span>
+        <p v-if="localScriptVoiceMode && !scripts.voiceStart" class="script-hint">{{ controlServicesPanelText('noScripts') }}<span>{{ controlServicesPanelText('startScript') }}</span>
+          <span v-if="!scripts.voiceStop">{{ controlServicesPanelText('stopScript') }}</span>
         </p>
       </section>
 
       <details id="control-connection-settings" class="panel-card service-config-panel">
         <StudioDisclosureSummary>
-          <span>服务地址与声线</span>
-          <span class="voice-count">{{ activeVoiceEngine }}<template v-if="!irodoriMode"> · {{ voiceConfiguredCount }} 套声线</template></span>
+          <span>{{ controlServicesPanelText('addresses') }}</span>
+          <span class="voice-count">{{ activeVoiceEngine }}<template v-if="!irodoriMode">{{ controlServicesPanelText('voiceCount', { voiceConfiguredCount }) }}</template></span>
         </StudioDisclosureSummary>
         <div data-disclosure-content>
         <div class="tw:flex tw:items-center tw:justify-between tw:flex-wrap tw:gap-s-2 tw:mb-s-3">
-          <span class="field-help">语音引擎：{{ activeVoiceEngine }}</span>
-          <RouterLink class="btn btn-ghost btn-sm" to="/control?section=control-voice"><ArchiveIcon name="sound" />语音与朗读</RouterLink>
+          <span class="field-help">{{ controlServicesPanelText('voiceEngine', { activeVoiceEngine }) }}</span>
+          <RouterLink class="btn btn-ghost btn-sm" to="/control?section=control-voice"><ArchiveIcon name="sound" />{{ controlServicesPanelText('voiceReading') }}</RouterLink>
         </div>
-        <label class="field-label" for="comfy-host">ComfyUI 地址（本机 HTTP，原生绘图无需修改）</label>
+        <label class="field-label" for="comfy-host">{{ controlServicesPanelText('comfyAddress') }}</label>
         <div class="field-row tw:flex tw:gap-s-2">
           <StudioTooltip :content="comfyHost">
             <input id="comfy-host" v-model="comfyHost" class="input input-mono" type="text" placeholder="http://127.0.0.1:8188" spellcheck="false" @keydown.enter="saveConfig" />
@@ -89,7 +87,7 @@
         </div>
 
         <template v-if="localScriptVoiceMode">
-        <label class="field-label" for="tts-host">本地语音服务地址（GPT-SoVITS）</label>
+        <label class="field-label" for="tts-host">{{ controlServicesPanelText('ttsAddress') }}</label>
         <div class="field-row tw:flex tw:gap-s-2">
           <StudioTooltip :content="ttsHost">
             <input id="tts-host" v-model="ttsHost" class="input input-mono" type="text" placeholder="http://127.0.0.1:9880" spellcheck="false" @keydown.enter="saveConfig" />
@@ -98,17 +96,17 @@
         </template>
 
         <details v-if="!irodoriMode" class="voice-config">
-          <StudioDisclosureSummary><ArchiveIcon name="sound" /> 角色声线配置 <span class="voice-count">{{ voiceConfiguredCount }} 套已配置</span></StudioDisclosureSummary>
+          <StudioDisclosureSummary><ArchiveIcon name="sound" />{{ controlServicesPanelText('voiceProfiles') }}<span class="voice-count">{{ controlServicesPanelText('configuredCount', { voiceConfiguredCount }) }}</span></StudioDisclosureSummary>
           <div data-disclosure-content>
-          <button v-if="ttsEngine === 'gpt-sovits-native' || ttsEngine === 'voxcpm2'" class="btn btn-quiet btn-sm voice-import" type="button" :disabled="readingVoices || opBusy" @click="readExistingVoices">{{ readingVoices ? '读取中…' : '读取已有声线' }}</button>
+          <button v-if="ttsEngine === 'gpt-sovits-native' || ttsEngine === 'voxcpm2'" class="btn btn-quiet btn-sm voice-import" type="button" :disabled="readingVoices || opBusy" @click="readExistingVoices">{{ readingVoices ? controlServicesPanelText('reading') : controlServicesPanelText('readProfiles') }}</button>
           <div class="voice-grid">
             <div class="voice-card tw:grid tw:gap-s-2 tw:min-w-0" data-character="nene">
-              <div class="voice-card-title"><ArchiveIcon name="nene" /><span>绫地宁宁</span><small>魔女之夜 · 专属声线</small></div>
+              <div class="voice-card-title"><ArchiveIcon name="nene" /><span>{{ controlServicesPanelText('nene') }}</span><small>{{ controlServicesPanelText('neneNote') }}</small></div>
               <SchemaFormRenderer v-model="voiceNeneFields" :schema="neneVoiceSchema" :context="{ engine: ttsEngine }"
                 group-class="voice-weights-details" group-content-class="voice-weights-body" />
             </div>
             <div class="voice-card tw:grid tw:gap-s-2 tw:min-w-0" data-character="natsume">
-              <div class="voice-card-title"><ArchiveIcon name="natsume" /><span>四季夏目</span><small>琥珀夕照 · 专属声线</small></div>
+              <div class="voice-card-title"><ArchiveIcon name="natsume" /><span>{{ controlServicesPanelText('natsume') }}</span><small>{{ controlServicesPanelText('natsumeNote') }}</small></div>
               <SchemaFormRenderer v-model="voiceNatsumeFields" :schema="natsumeVoiceSchema" :context="{ engine: ttsEngine }"
                 group-class="voice-weights-details" group-content-class="voice-weights-body" />
             </div>
@@ -118,7 +116,7 @@
         <div class="config-save-row" :aria-busy="savingConfig">
           <p v-if="configIssue" class="field-help" role="alert">{{ configIssue }}</p>
           <p v-else-if="configNotice" class="field-help" role="status">{{ configNotice }}</p>
-          <StudioLiquidButton :label="irodoriMode ? '保存连接设置' : '保存连接与声线'" :busy="savingConfig" :complete="configSaved" :disabled="opBusy || !statusLoaded" @click="saveConfig" />
+          <StudioLiquidButton :label="irodoriMode ? controlServicesPanelText('saveConnection') : controlServicesPanelText('saveVoices')" :busy="savingConfig" :complete="configSaved" :disabled="opBusy || !statusLoaded" @click="saveConfig" />
         </div>
         </div>
       </details>
@@ -126,6 +124,8 @@
 </template>
 
 <script setup lang="ts">
+import { controlServicesPanelText } from '@/i18n/controlServicesPanel'
+
 import { computed, type Ref } from 'vue'
 import { IRODORI_ENGINE } from '@/application/voice/enginePolicy'
 import SchemaFormRenderer from '@/components/schema-ui/SchemaFormRenderer.vue'
@@ -159,8 +159,8 @@ const { comfyOnline, ttsOnline, ollamaOnline, comfyManaged, ollamaModels, canSub
   pendingAutoStartVoice, autoStartVoiceIssue, canSaveAutoStartVoice,
   opBusy, operation, ollamaMeta, voiceConfiguredCount, canRecheckStatus, recheckStatus } = status
 const canReleaseLlama = computed(() => canSubmitService.value && llamaManaged.value)
-const neneVoiceSchema = voiceProfileFieldSchema('nene')
-const natsumeVoiceSchema = voiceProfileFieldSchema('natsume')
+const neneVoiceSchema = computed(() => voiceProfileFieldSchema('nene'))
+const natsumeVoiceSchema = computed(() => voiceProfileFieldSchema('natsume'))
 function voiceFields(fields: Record<'reference' | 'prompt' | 'lora' | 'gpt' | 'sovits', Ref<string>>) {
   const bindings = Object.entries(fields)
   return computed<UiFormValues>({
@@ -196,41 +196,41 @@ function confirmingStart(key: ControlService) {
 }
 
 function serviceState(key: ControlService, online: boolean) {
-  if (startingService.value === key) return operationCancelling.value ? '取消中…' : '启动中…'
-  if (!statusUsable.value) return statusError.value ? '状态待确认' : '检测中…'
-  if (confirmingStart(key)) return '确认连接中…'
+  if (startingService.value === key) return operationCancelling.value ? controlServicesPanelText('cancelPending') : controlServicesPanelText('starting')
+  if (!statusUsable.value) return statusError.value ? controlServicesPanelText('unconfirmed') : controlServicesPanelText('checking')
+  if (confirmingStart(key)) return controlServicesPanelText('confirming')
   if (key === 'voice' && virtualVoiceMode.value) {
-    if (ttsEngine.value === 'off') return '已关闭'
-    if (ttsEngine.value === 'openai-tts') return online ? '已配置' : '待配置'
-    return online ? '可用' : '待检查'
+    if (ttsEngine.value === 'off') return controlServicesPanelText('off')
+    if (ttsEngine.value === 'openai-tts') return online ? controlServicesPanelText('configured') : controlServicesPanelText('needsConfig')
+    return online ? controlServicesPanelText('available') : controlServicesPanelText('needsCheck')
   }
-  if (online) return '已连接'
-  if (recovering(key)) return '自动恢复中'
-  if (key === 'llama') return llamaManaged.value ? '暂不可用' : '按需加载'
-  if (key === 'comfy') return '未连接'
-  if (key === 'voice' && localScriptVoiceMode.value && !scripts.value.voiceStart) return '待配置'
-  return key === 'ollama' ? '未连接' : '未启动或未连接'
+  if (online) return controlServicesPanelText('connected')
+  if (recovering(key)) return controlServicesPanelText('recovering')
+  if (key === 'llama') return llamaManaged.value ? controlServicesPanelText('unavailable') : controlServicesPanelText('onDemand')
+  if (key === 'comfy') return controlServicesPanelText('disconnected')
+  if (key === 'voice' && localScriptVoiceMode.value && !scripts.value.voiceStart) return controlServicesPanelText('needsConfig')
+  return key === 'ollama' ? controlServicesPanelText('disconnected') : controlServicesPanelText('inactive')
 }
 // The runtime launches ComfyUI directly and can only stop its own process.
 const canStopComfy = computed(() => statusUsable.value && comfyOnline.value && comfyManaged.value)
 const comfyDetail = computed(() => {
-  const usage = imageProvider.value === 'comfy' ? 'Anima · Krea 2 · 视频' : '兼容引擎 · 视频'
+  const usage = imageProvider.value === 'comfy' ? controlServicesPanelText('comfyUsage') : controlServicesPanelText('compatibility')
   if (!statusUsable.value || !comfyOnline.value) return usage
-  return usage + (comfyManaged.value ? ' · 受控' : ' · 手动接入，请在原启动窗口停止')
+  return usage + (comfyManaged.value ? controlServicesPanelText('managed') : controlServicesPanelText('manual'))
 })
-const SERVICE_STOP_LABELS: Record<string, string> = {
-  comfy: 'ComfyUI 绘图服务',
-  voice: '角色语音服务',
-}
+const serviceStopLabels = computed<Record<string, string>>(() => ({
+  comfy: controlServicesPanelText('comfyService'),
+  voice: controlServicesPanelText('voiceService'),
+}))
 
 async function confirmServiceAction(service: ControlService, action: ControlServiceAction): Promise<void> {
   if (action !== 'stop') { serviceAction(service, action); return }
   const owner = runtimeResourceIdentity()
-  const label = SERVICE_STOP_LABELS[service] || service
+  const label = serviceStopLabels.value[service] || service
   const confirmed = await confirmAction({
-    title: `停止${label}？`,
-    message: '正在进行的任务将会中断。',
-    confirmLabel: '停止服务',
+    title: controlServicesPanelText('confirmStop', { label }),
+    message: controlServicesPanelText('interrupt'),
+    confirmLabel: controlServicesPanelText('stopService'),
     danger: true,
   })
   if (!confirmed) return
@@ -242,24 +242,24 @@ async function confirmServiceAction(service: ControlService, action: ControlServ
 }
 
 const requestedService = computed(() => route.query.engine === 'video' || imageProvider.value === 'comfy' && ['anima', 'krea2'].includes(String(route.query.engine)) ? 'comfy' : '')
-const requestedEngineLabel = computed(() => ({ anima: 'Anima 绘图', krea2: 'Krea 2 绘图', video: '故事短片' } as Record<string, string>)[String(route.query.engine)] || '当前创作')
+const requestedEngineLabel = computed(() => ({ anima: controlServicesPanelText('anima'), krea2: controlServicesPanelText('krea'), video: controlServicesPanelText('video') } as Record<string, string>)[String(route.query.engine)] || controlServicesPanelText('current'))
 const serviceCards = computed<Array<{ key: ControlService; name: string; icon: ArchiveIconName; online: boolean; detail: string }>>(() => [
-  { key: 'llama', name: 'llama.cpp 本地聊天', icon: 'chat', online: llamaOnline.value, detail: llamaLabel.value || '按需加载' },
+  { key: 'llama', name: controlServicesPanelText('llama'), icon: 'chat', online: llamaOnline.value, detail: llamaLabel.value || controlServicesPanelText('onDemand') },
   { key: 'comfy', name: 'ComfyUI', icon: 'model', online: comfyOnline.value, detail: comfyDetail.value },
   {
     key: 'voice',
-    name: `${activeVoiceEngine.value} 语音`,
+    name: controlServicesPanelText('voiceName', { activeVoiceEngine: activeVoiceEngine.value }),
     icon: 'sound',
     online: ttsOnline.value,
     detail: ttsEngine.value === 'system'
-      ? '开箱即用 · 无需启动本地服务'
+      ? controlServicesPanelText('noLocalService')
       : ttsEngine.value === 'openai-tts'
-        ? (ttsOnline.value ? '云端接口已配置' : '待填写接口地址与模型')
+        ? (ttsOnline.value ? controlServicesPanelText('cloudReady') : controlServicesPanelText('cloudNeedsConfig'))
         : ttsEngine.value === 'off'
-          ? '已关闭语音朗读'
-          : irodoriMode.value ? (ttsOnline.value ? 'Irodori 日语本机已连接' : '请在语音配置核对 Irodori 本机状态')
-            : `${voiceConfiguredCount.value} / 2 声线已配置`,
+          ? controlServicesPanelText('voiceOff')
+          : irodoriMode.value ? (ttsOnline.value ? controlServicesPanelText('irodoriConnected') : controlServicesPanelText('irodoriUnknown'))
+            : controlServicesPanelText('configuredRatio', { voiceConfiguredCount: voiceConfiguredCount.value }),
   },
-  { key: 'ollama', name: 'Ollama 本地对话', icon: 'chat', online: ollamaOnline.value, detail: ollamaOnline.value ? ollamaMeta.value : '按需加载' },
+  { key: 'ollama', name: controlServicesPanelText('ollama'), icon: 'chat', online: ollamaOnline.value, detail: ollamaOnline.value ? ollamaMeta.value : controlServicesPanelText('onDemand') },
 ])
 </script>

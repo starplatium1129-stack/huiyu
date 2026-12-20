@@ -2,7 +2,7 @@
   <div v-content-motion:fade="pb.isPopular" class="panel step-panel" id="stepScene">
     <template v-if="pb.isPopular">
       <!-- Blueprint 是内部数据结构的名字，不该出现在用户看得见的标题上 -->
-      <div class="panel-title scene-panel-head"><span>场景建议</span><span v-if="pb.popularBlueprintReady && !pb.popularBlueprintLoading" class="scene-count-badge">{{ popularBlueprintPool.length }}</span></div>
+      <div class="panel-title scene-panel-head"><span>{{ panelText('suggest') }}</span><span v-if="pb.popularBlueprintReady && !pb.popularBlueprintLoading" class="scene-count-badge">{{ popularBlueprintPool.length }}</span></div>
       <PopularBlueprintPicker
         :pool="popularBlueprintPool"
         :categories="blueprintCategories"
@@ -24,29 +24,29 @@
       />
     </template>
     <template v-else>
-      <div class="scene-scope studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="场景库范围">
+      <div class="scene-scope studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="panelText('scope')">
         <AnimatedSelection />
         <button type="button"
           :aria-pressed="sceneCollection === 'core'"
-          @click="$emit('update:sceneCollection', 'core')">人设核心 {{ pb.dataReady ? personaCoreCount : '—' }}</button>
+          @click="$emit('update:sceneCollection', 'core')">{{ panelText('characterCore', { value1: pb.dataReady ? personaCoreCount : '—' }) }}</button>
         <button type="button"
           :aria-pressed="sceneCollection === 'curated'"
-          @click="$emit('update:sceneCollection', 'curated')">精选 {{ pb.dataReady ? curatedCount : '—' }}</button>
+          @click="$emit('update:sceneCollection', 'curated')">{{ panelText('curated', { value1: pb.dataReady ? curatedCount : '—' }) }}</button>
         <button type="button"
           :aria-pressed="sceneCollection === 'all'"
-          @click="$emit('update:sceneCollection', 'all')">完整库</button>
+          @click="$emit('update:sceneCollection', 'all')">{{ panelText('fullLibrary') }}</button>
       </div>
-      <StudioSearch v-model="pb.sceneSearch" class="scene-search-wrap" label="搜索场景" placeholder="搜索场景名或关键词…" />
+      <StudioSearch v-model="pb.sceneSearch" class="scene-search-wrap" :label="panelText('search')" :placeholder="panelText('searchHint')" />
       <div class="scene-filter-summary">
         <span class="scene-result-count" role="status" aria-live="polite">
-          {{ pb.dataLoading ? '正在读取…' : pb.dataError ? '读取失败' : pb.dataReady ? `${availableScenes.length} 个场景` : '尚未读取' }}
+          {{ pb.dataLoading ? panelText('loading') : pb.dataError ? panelText('readFailed') : pb.dataReady ? panelText('sceneCount', { count: availableScenes.length }) : panelText('notRead') }}
         </span>
-        <button class="btn btn-quiet btn-sm" type="button" @click="pb.sceneSearch = ''; pb.sceneTheme = 'all'">重置筛选</button>
+        <button class="btn btn-quiet btn-sm" type="button" @click="pb.sceneSearch = ''; pb.sceneTheme = 'all'">{{ panelText('resetFilters') }}</button>
       </div>
       <details class="scene-theme-filter">
-        <StudioDisclosureSummary>主题 · {{ currentThemeLabel }}</StudioDisclosureSummary>
+        <StudioDisclosureSummary>{{ panelText('theme', { currentThemeLabel }) }}</StudioDisclosureSummary>
         <div data-disclosure-content>
-          <div class="scene-cats studio-segments studio-segments--compact" role="group" aria-label="场景主题">
+          <div class="scene-cats studio-segments studio-segments--compact" role="group" :aria-label="panelText('themeGroup')">
             <AnimatedSelection />
             <button v-for="t in SCENE_THEMES" :key="t.id"
               class="scene-cat-btn" type="button"
@@ -55,12 +55,12 @@
           </div>
         </div>
       </details>
-      <div ref="results" v-content-motion:right="pb.dataReady ? `${sceneCollection}:${pb.sceneTheme}` : false" class="scene-list" role="region" aria-label="工作室场景" tabindex="-1" :aria-busy="pb.dataLoading">
-        <ArchiveStatePanel v-if="pb.dataError" compact kind="error" title="创作资料读取失败" :message="pb.dataError">
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="pb.dataLoading" :aria-busy="pb.dataLoading" @click="retryData">{{ pb.dataLoading ? '重试中…' : '重新读取' }}</button>
+      <div ref="results" v-content-motion:right="pb.dataReady ? `${sceneCollection}:${pb.sceneTheme}` : false" class="scene-list" role="region" :aria-label="panelText('studioScenes')" tabindex="-1" :aria-busy="pb.dataLoading">
+        <ArchiveStatePanel v-if="pb.dataError" compact kind="error" :title="panelText('loadFailed')" :message="pb.dataError">
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="pb.dataLoading" :aria-busy="pb.dataLoading" @click="retryData">{{ pb.dataLoading ? panelText('retrying') : panelText('reload') }}</button>
         </ArchiveStatePanel>
-        <div v-else-if="!pb.dataReady" class="scene-loading" role="status">{{ pb.dataLoading ? '加载场景库…' : '场景库未就绪' }}</div>
-        <div v-else-if="!availableScenes.length" class="scene-empty" role="status">未找到匹配场景</div>
+        <div v-else-if="!pb.dataReady" class="scene-loading" role="status">{{ pb.dataLoading ? panelText('loadingLibrary') : panelText('notReady') }}</div>
+        <div v-else-if="!availableScenes.length" class="scene-empty" role="status">{{ panelText('noMatches') }}</div>
         <button v-for="scene in visibleScenes" :key="scene.id"
           class="scene-card"
           :class="{ 'is-mature': isAdultScene(scene) }"
@@ -96,7 +96,7 @@
             </span>
             <span v-if="scene.story" class="scene-card-story">{{ scene.story }}</span>
             <span class="scene-card-meta">
-              <span v-if="personaCoreIds.has(scene.id)" class="scene-core-mark">人设核心</span>
+              <span v-if="personaCoreIds.has(scene.id)" class="scene-core-mark">{{ panelText('core') }}</span>
               <span v-if="scene.category" class="scene-cat-tag">{{ scene.category }}</span>
               <span v-if="scene.rating && scene.rating !== 'All'" class="scene-rating-tag">{{ scene.rating }}</span>
             </span>
@@ -104,7 +104,7 @@
         </button>
         <button v-if="availableScenes.length > sceneLimit" class="btn btn-ghost scene-more"
           type="button" @click="$emit('update:sceneLimit', sceneLimit + 20)">
-          加载更多 (+{{ availableScenes.length - sceneLimit }})
+          {{ panelText('loadMore', { value1: availableScenes.length - sceneLimit }) }}
         </button>
       </div>
     </template>
@@ -112,6 +112,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingScenePanelsText as panelText } from '@/i18n/drawingScenePanels'
 import { computed, reactive, ref } from 'vue'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -137,7 +138,7 @@ function sceneThumbSrc(id: string): string {
 function isAdultScene(scene: Scene): boolean {
   return scene.rating === 'R18' || entryFor(scene.id)?.rating === 'R18'
 }
-const currentThemeLabel = computed(() => SCENE_THEMES.find(theme => theme.id === pb.sceneTheme)?.label ?? '全部')
+const currentThemeLabel = computed(() => SCENE_THEMES.find(theme => theme.id === pb.sceneTheme)?.label ?? panelText('all'))
 const popularOutfitNames = computed<Record<string, string>>(() => {
   const subject = pb.subject
   if (subject.kind !== 'popular') return {}

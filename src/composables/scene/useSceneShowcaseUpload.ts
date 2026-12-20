@@ -1,3 +1,4 @@
+import { mediaFeedbackText } from '@/i18n/mediaFeedback'
 /**
  * 场景管理 · 样张与首页主视觉上传（从 SceneManagerView.vue 拆出）。
  *
@@ -123,10 +124,10 @@ function readFileAsImage(file: File, signal: AbortSignal): Promise<HTMLImageElem
     signal.addEventListener('abort', abort, { once: true })
     reader.onload = () => {
       image.onload = () => { cleanup(); resolve(image) }
-      image.onerror = () => fail(new Error('无法解析这张图片'))
+      image.onerror = () => fail(new Error(mediaFeedbackText('decode')))
       image.src = String(reader.result || '')
     }
-    reader.onerror = () => fail(new Error('无法读取这张图片'))
+    reader.onerror = () => fail(new Error(mediaFeedbackText('read')))
     try { reader.readAsDataURL(file) } catch (error) { fail(error) }
   })
 }
@@ -158,7 +159,7 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
     samplePicker = undefined; heroPicker = undefined
     feedbackRevision++
     showcaseError.value = false
-    showcaseFeedback.value = '支持 PNG / JPEG / WebP，最大 15MB；仅本机可替换。'
+    showcaseFeedback.value = mediaFeedbackText('formats')
   }, { flush: 'sync' })
   function captureIntent(targetMode: 'samples' | 'covers') {
     const expected = source, revision = feedbackRevision
@@ -176,7 +177,7 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
     selectedHeroId.value = ''; selectedHeroTitle.value = ''
     previous.retiredFeedback = feedbackRevision
     showcaseError.value = true
-    showcaseFeedback.value = '连接已变化，请重新选择目标和图片；已发出的保存需回到原来源核对'
+    showcaseFeedback.value = mediaFeedbackText('changed')
   }
   const stopRuntime = onRuntimeChange(syncSource)
   const stopResource = watch(runtimeResourceIdentity, syncSource, { flush: 'sync' })
@@ -202,7 +203,7 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
   function onShowcaseMissing() {
     if (!alive || mode() !== 'samples' || !selectedImageId.value) return
     showcaseError.value = true
-    showcaseFeedback.value = '该场景还没有样张，可直接上传一张。'
+    showcaseFeedback.value = mediaFeedbackText('noSample')
   }
   function pickShowcase() {
     if (!alive || mode() !== 'samples' || !selectedImageId.value || uploadBusy.value || !showcaseFileEl.value) return
@@ -233,7 +234,7 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
     if (!ownsSource(intent.source)) {
       if (intent.source.retiredFeedback === feedbackRevision) {
         showcaseError.value = false
-        showcaseFeedback.value = `${message}（原来源）；连接已变化，请回到原来源核对`
+        showcaseFeedback.value = mediaFeedbackText('original', { message })
       }
       return false
     }
@@ -242,10 +243,10 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
   }
   function failedFeedback(cause: unknown, fallback: string, intent: ReturnType<typeof captureIntent>, posted: boolean) {
     if (intent.current()) {
-      showcaseError.value = true; showcaseFeedback.value = fallback + uploadErrorMessage(cause, '请确认通过本机控制面板打开网站')
+      showcaseError.value = true; showcaseFeedback.value = fallback + uploadErrorMessage(cause, mediaFeedbackText('openLocal'))
     } else if (alive && posted && !ownsSource(intent.source) && intent.source.retiredFeedback === feedbackRevision) {
       showcaseError.value = true
-      showcaseFeedback.value = '原来源的图片保存结果尚未确认，请回到原来源核对；不会自动重试'
+      showcaseFeedback.value = mediaFeedbackText('unconfirmed')
     }
   }
   async function refreshSavedHero(message: string, intent: ReturnType<typeof captureIntent>) {
@@ -253,23 +254,23 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
     try { await loadHomeHeroes() } catch (error) {
       if (!intent.current()) return
       showcaseError.value = true
-      showcaseFeedback.value = `${message}，但预览未能刷新：${uploadErrorMessage(error, '请重新打开页面')}`
+      showcaseFeedback.value = mediaFeedbackText('previewFailed', { message, value: uploadErrorMessage(error, mediaFeedbackText('reopen')) })
     }
   }
 
   async function resetHero() {
     if (!alive || mode() !== 'covers' || !selectedHeroId.value || uploadBusy.value) return
     const intent = captureIntent('covers'), character = selectedHeroId.value
-    if (!(await confirmAction({ title: `恢复${selectedHeroTitle.value}的内置首页图？`, danger: false, signal: intent.signal }))) return
+    if (!(await confirmAction({ title: mediaFeedbackText('restore', { selectedHeroTitle: selectedHeroTitle.value }), danger: false, signal: intent.signal }))) return
     if (!intent.current() || uploadBusy.value) return
     uploadBusy.value = true
     showcaseError.value = false
     heroRequest = new AbortController()
     try {
       const data = await maintenanceApi.resetHomeHero(character, { signal: heroRequest.signal })
-      await refreshSavedHero(data.message || '已恢复内置图', intent)
+      await refreshSavedHero(data.message || mediaFeedbackText('restored'), intent)
     } catch (err) {
-      failedFeedback(err, '未能恢复：', intent, true)
+      failedFeedback(err, mediaFeedbackText('restoreFailed'), intent, true)
     } finally { uploadBusy.value = false; heroRequest = undefined }
   }
 
@@ -283,20 +284,20 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
     showcaseError.value = false
     if (file.size > 15 * 1024 * 1024) {
       showcaseError.value = true
-      showcaseFeedback.value = '图片超过 15MB，请先压缩。'
+      showcaseFeedback.value = mediaFeedbackText('compress')
       input.value = ''
       return
     }
     uploadBusy.value = true
     uploadRequest = new AbortController()
-    showcaseFeedback.value = '正在保存样张…'
+    showcaseFeedback.value = mediaFeedbackText('savingSample')
     try {
       const image = await readFileAsImage(file, AbortSignal.any([intent.signal, uploadRequest.signal]))
       let normalized: string, thumbnail: string
       try {
         if (!intent.current()) return
         if (image.naturalWidth * image.naturalHeight > 60_000_000) {
-          throw new Error('图片像素过大，请使用不超过 6000 万像素的版本')
+          throw new Error(mediaFeedbackText('pixels'))
         }
         normalized = jpegAtWidth(image, 4096, 0.94)
         thumbnail = jpegAtWidth(image, 560, 0.86)
@@ -310,16 +311,16 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
         image: normalized,
         thumbnail,
       }, { signal: uploadRequest.signal })
-      const message = data.message || '样张已保存'
+      const message = data.message || mediaFeedbackText('sampleSaved')
       if (!savedFeedback(message, intent)) return
       invalidateAsset(id)
       try { await loadShowcaseManifest(true) } catch (error) {
         if (!intent.current()) return
         showcaseError.value = true
-        showcaseFeedback.value = `${message}，但预览未能刷新：${uploadErrorMessage(error, '请重新打开页面')}`
+        showcaseFeedback.value = mediaFeedbackText('previewFailed', { message, value: uploadErrorMessage(error, mediaFeedbackText('reopen')) })
       }
     } catch (err) {
-      failedFeedback(err, '未能保存：', intent, posted)
+      failedFeedback(err, mediaFeedbackText('saveFailed'), intent, posted)
     } finally {
       uploadBusy.value = false
       uploadRequest = undefined
@@ -337,22 +338,22 @@ export function useSceneShowcaseUpload({ errorMessage, mode }: UploadHooks) {
     showcaseError.value = false
     uploadBusy.value = true
     heroRequest = new AbortController()
-    showcaseFeedback.value = '正在保存首页主视觉…'
+    showcaseFeedback.value = mediaFeedbackText('savingCover')
     try {
-      if (file.size > 15 * 1024 * 1024) throw new Error('图片超过 15MB，请先压缩')
+      if (file.size > 15 * 1024 * 1024) throw new Error(mediaFeedbackText('compressHint'))
       const image = await readFileAsImage(file, AbortSignal.any([intent.signal, heroRequest.signal]))
       let normalized: string
       try {
         if (!intent.current()) return
-        if (image.naturalWidth * image.naturalHeight > 60_000_000) throw new Error('图片像素过大，请使用不超过 6000 万像素的版本')
+        if (image.naturalWidth * image.naturalHeight > 60_000_000) throw new Error(mediaFeedbackText('pixels'))
         normalized = jpegAtWidth(image, 4096, 0.94)
       } finally { image.removeAttribute('src') }
       if (!intent.current()) return
       posted = true
       const data = await maintenanceApi.saveHomeHero(character, normalized, { signal: heroRequest.signal })
-      await refreshSavedHero(data.message || '首页主视觉已保存', intent)
+      await refreshSavedHero(data.message || mediaFeedbackText('coverSaved'), intent)
     } catch (err) {
-      failedFeedback(err, '未能保存：', intent, posted)
+      failedFeedback(err, mediaFeedbackText('saveFailed'), intent, posted)
     } finally { uploadBusy.value = false; heroRequest = undefined; input.value = '' }
   }
 

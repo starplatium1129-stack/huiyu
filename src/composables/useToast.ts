@@ -1,9 +1,10 @@
+import { noticesText as t } from '@/i18n/notices'
 import { ref, readonly, toValue } from 'vue'
 import { playInterfaceTone, type InterfaceTone } from '@/composables/useInterfaceFeedback'
 
-export async function showCopyResult(operation: Promise<boolean>, success = '已复制到剪贴板'): Promise<boolean> {
+export async function showCopyResult(operation: Promise<boolean>, success?: string): Promise<boolean> {
   const copied = await operation
-  useToast().show(copied ? success : '复制未完成，请选中内容后按 Ctrl/Cmd+C 手动复制', copied ? 'success' : 'warning')
+  useToast().show(() => copied ? success ?? t('copied') : t('manualCopy'), copied ? 'success' : 'warning')
   return copied
 }
 

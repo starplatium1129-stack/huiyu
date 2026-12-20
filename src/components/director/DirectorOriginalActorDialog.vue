@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, ref, useId } from 'vue'
+import { drawingCastEditorText as panelText } from '@/i18n/drawingCastEditor'
+import { computed, nextTick, ref, useId } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import { useFluidDialog } from '@/composables/useFluidDialog'
@@ -16,7 +17,7 @@ const name = ref('')
 const appearance = ref('')
 const gender = ref<CastGender>('girl')
 const showError = ref(false)
-const genders = [{ value: 'girl', label: '女' }, { value: 'boy', label: '男' }, { value: 'other', label: '其他' }]
+const genders = computed(() => [{ value: 'girl', label: panelText('female') }, { value: 'boy', label: panelText('male') }, { value: 'other', label: panelText('other') }])
 
 function open(source: HTMLElement, member?: CastMember) {
   actorId.value = member?.characterId ?? null
@@ -51,31 +52,31 @@ defineExpose({ open })
     <dialog ref="dialog" class="original-actor-dialog" :aria-labelledby="id + '-title'" @cancel.prevent="motion.close()">
       <form class="original-actor-form" @submit.prevent="save">
         <header>
-          <h2 :id="id + '-title'">{{ actorId ? '编辑原创角色' : '添加原创角色' }}</h2>
-          <button class="btn btn-quiet btn-icon btn-sm" type="button" aria-label="关闭原创角色编辑" @click="motion.close()">
+          <h2 :id="id + '-title'">{{ actorId ? panelText('editOriginal') : panelText('addOriginal') }}</h2>
+          <button class="btn btn-quiet btn-icon btn-sm" type="button" :aria-label="panelText('closeOriginal')" @click="motion.close()">
             <ArchiveIcon name="close" />
           </button>
         </header>
-        <p :id="id + '-help'">称呼和外貌特征至少填写一项。</p>
+        <p :id="id + '-help'">{{ panelText('atLeastOne') }}</p>
         <div class="original-actor-field">
-          <label :for="id + '-name'">角色称呼</label>
+          <label :for="id + '-name'">{{ panelText('name') }}</label>
           <input :id="id + '-name'" ref="nameField" v-model="name" autofocus class="input" type="text" maxlength="80"
             :aria-describedby="id + '-help'" :aria-invalid="showError && !name.trim() && !appearance.trim() || undefined"
-            placeholder="例如小树" />
+            :placeholder="panelText('nameExample')" />
         </div>
         <div class="original-actor-field">
-          <label :for="id + '-appearance'">外貌特征</label>
+          <label :for="id + '-appearance'">{{ panelText('appearance') }}</label>
           <textarea :id="id + '-appearance'" v-model="appearance" class="textarea" rows="3" maxlength="400"
-            :aria-describedby="id + '-help'" placeholder="例如黑色短发、绿色眼睛、雀斑" />
+            :aria-describedby="id + '-help'" :placeholder="panelText('appearanceExample')" />
         </div>
         <div class="original-actor-field">
-          <label :for="id + '-gender'">性别</label>
-          <StudioSelect :id="id + '-gender'" :model-value="gender" :options="genders" label="性别" @update:model-value="setGender" />
+          <label :for="id + '-gender'">{{ panelText('gender') }}</label>
+          <StudioSelect :id="id + '-gender'" :model-value="gender" :options="genders" :label="panelText('gender')" @update:model-value="setGender" />
         </div>
-        <p v-if="showError && !name.trim() && !appearance.trim()" class="original-actor-error" role="alert">请填写角色称呼或外貌特征。</p>
+        <p v-if="showError && !name.trim() && !appearance.trim()" class="original-actor-error" role="alert">{{ panelText('nameRequired') }}</p>
         <footer>
-          <button class="btn btn-quiet" type="button" @click="motion.close()">取消</button>
-          <button class="btn btn-primary" type="submit">{{ actorId ? '保存修改' : '添加角色' }}</button>
+          <button class="btn btn-quiet" type="button" @click="motion.close()">{{ panelText('cancel') }}</button>
+          <button class="btn btn-primary" type="submit">{{ actorId ? panelText('saveChanges') : panelText('add') }}</button>
         </footer>
       </form>
     </dialog>

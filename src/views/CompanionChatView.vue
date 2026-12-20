@@ -2,60 +2,60 @@
   <article ref="surfaceRef" class="companion-dialogue-window" :data-character="activeChar" :data-desktop="Boolean(bridge) || undefined"
     :data-dock-side="docked ? dockSide : undefined" @keydown.esc="onEscape"
     @dragover.prevent @drop="attachments.onImageDrop" @paste="attachments.onImagePaste">
-    <section class="companion-dialogue" aria-label="角色对白">
+    <section class="companion-dialogue" :aria-label="companionDialogueText('dialogue')">
       <header class="companion-dialogue-heading" @pointerdown="startWindowDrag">
         <div class="companion-dialogue-identity">
           <CompanionCharacterPicker :model-value="activeChar" @update:model-value="switchCharacter" />
         </div>
         <div class="companion-dialogue-controls">
           <CompanionImportRecoveryDialog :recovery="attachments.importRecovery" :character-id="activeChar" compact />
-          <StudioTooltip :content="historyOpen ? '回到最近消息' : '回看对话'">
-            <button type="button" :aria-label="historyOpen ? '回到最近消息' : '回看对话'"
+          <StudioTooltip :content="historyOpen ? companionDialogueText('backRecent') : companionDialogueText('reviewDialogue')">
+            <button type="button" :aria-label="historyOpen ? companionDialogueText('backRecent') : companionDialogueText('reviewDialogue')"
               :aria-expanded="historyOpen" aria-controls="companion-dialogue-history"
               @click="historyOpen = !historyOpen; speechSettingsOpen = false"><ArchiveIcon name="chat" /></button>
           </StudioTooltip>
-          <StudioTooltip content="对白设置">
-            <button ref="speechSettingsTrigger" type="button" aria-label="对白设置" :aria-expanded="speechSettingsOpen"
+          <StudioTooltip :content="companionDialogueText('dialogueSettings')">
+            <button ref="speechSettingsTrigger" type="button" :aria-label="companionDialogueText('dialogueSettings')" :aria-expanded="speechSettingsOpen"
               aria-controls="companion-dialogue-preferences" @click="speechSettingsOpen = !speechSettingsOpen"><ArchiveIcon name="gear" /></button>
           </StudioTooltip>
-          <StudioTooltip v-if="bridge?.setChatDocked" anchor :content="docking ? '正在调整贴靠…' : docked ? '解除贴靠' : '贴靠桌宠'">
-            <button type="button" :disabled="docking" :aria-pressed="docked" :aria-label="docked ? '解除贴靠' : '贴靠桌宠'"
+          <StudioTooltip v-if="bridge?.setChatDocked" anchor :content="docking ? companionDialogueText('adjustingDock') : docked ? companionDialogueText('undock') : companionDialogueText('dockCompanion')">
+            <button type="button" :disabled="docking" :aria-pressed="docked" :aria-label="docked ? companionDialogueText('undock') : companionDialogueText('dockCompanion')"
               @click="toggleDock"><ArchiveIcon name="pin" /></button>
           </StudioTooltip>
-          <StudioTooltip content="收起对白（Esc）">
-            <button type="button" aria-label="收起对白" @click="closeWindow"><ArchiveIcon name="close" /></button>
+          <StudioTooltip :content="companionDialogueText('hideDialogueEsc')">
+            <button type="button" :aria-label="companionDialogueText('hideDialogue')" @click="closeWindow"><ArchiveIcon name="close" /></button>
           </StudioTooltip>
         </div>
       </header>
       <ChatStoryPicker v-if="storyBranches.length > 1" :branch-id="branchId" :branches="storyBranches" :disabled="!bridge || replyPending || storyBusy || attachments.sendingImage.value"
         @select="handleStoryAction({ kind: 'switch-branch', branchId: $event })" />
 
-      <section v-if="speechSettingsOpen" ref="speechSettingsPanel" tabindex="-1" id="companion-dialogue-preferences" class="companion-dialogue-preferences" aria-label="对白设置">
+      <section v-if="speechSettingsOpen" ref="speechSettingsPanel" tabindex="-1" id="companion-dialogue-preferences" class="companion-dialogue-preferences" :aria-label="companionDialogueText('dialogueSettings')">
         <div class="companion-dialogue-preference-actions">
-          <button type="button" @click="openFullRoom"><ArchiveIcon name="gear" />聊天连接与记忆</button>
+          <button type="button" @click="openFullRoom"><ArchiveIcon name="gear" />{{ companionDialogueText('connectionAndMemory') }}</button>
           <AppearanceButton compact />
         </div>
         <Suspense>
           <SpeechInputSettings :data-character="activeChar" @save="onSpeechSettingsSaved" @close="speechSettingsOpen = false" />
-          <template #fallback><p role="status">正在读取语音设置…</p></template>
+          <template #fallback><p role="status">{{ companionDialogueText('loadingSpeechSettings') }}</p></template>
         </Suspense>
       </section>
 
-      <section v-show="!speechSettingsOpen" :inert="speechSettingsOpen || undefined" :aria-hidden="speechSettingsOpen || undefined" id="companion-dialogue-history" class="companion-dialogue-history" aria-label="最近对话">
+      <section v-show="!speechSettingsOpen" :inert="speechSettingsOpen || undefined" :aria-hidden="speechSettingsOpen || undefined" id="companion-dialogue-history" class="companion-dialogue-history" :aria-label="companionCommonText('recentChat')">
         <div ref="listRef" v-content-motion:up="activeChar" class="companion-dialogue-history-list" :class="{ 'is-following': !showLatest }"
-          :aria-busy="replyPending" role="log" tabindex="0" aria-label="对话记录" aria-live="off" @scroll.capture="speechSettingsOpen && $event.stopImmediatePropagation()">
+          :aria-busy="replyPending" role="log" tabindex="0" :aria-label="companionDialogueText('chatLog')" aria-live="off" @scroll.capture="speechSettingsOpen && $event.stopImmediatePropagation()">
           <div v-if="!displayedMessages.length" class="companion-dialogue-message" data-role="assistant">
             <div class="companion-dialogue-avatar" :data-chibi="Boolean(chibiAvatars[activeChar]) || undefined" aria-hidden="true"><RuntimeImage :src="avatar" alt=""><template #fallback>{{ currentCharacter.name.slice(0, 1) }}</template></RuntimeImage></div>
             <div class="companion-dialogue-bubble"><p class="companion-dialogue-line">{{ currentCharacter.greeting }}</p></div>
           </div>
           <div v-for="{ message: msg, bubbles } in displayedMessages" :key="msg.replyId || msg.mid" class="companion-dialogue-message" :data-role="msg.role" :data-message-id="msg.mid"
-            role="group" :aria-label="msg.role === 'user' ? '你的消息' : `${currentCharacter.name}的回复`">
+            role="group" :aria-label="msg.role === 'user' ? companionDialogueText('yourMessage') : companionDialogueText('characterReply', { name: currentCharacter.name })">
             <div v-if="msg.role === 'assistant'" class="companion-dialogue-avatar" :data-chibi="Boolean(chibiAvatars[activeChar]) || undefined" aria-hidden="true"><RuntimeImage :src="avatar" alt=""><template #fallback>{{ currentCharacter.name.slice(0, 1) }}</template></RuntimeImage></div>
             <div class="companion-dialogue-bubbles">
               <div v-for="(text, index) in bubbles" :key="index" class="companion-dialogue-bubble"
                 v-content-motion:up="(index === 0 ? arrivingMessages.has(msg.mid) : liveState.busy && msg.mid === latestReply?.mid) ? `${msg.mid}:${index}` : false">
                 <div v-if="index === 0" class="companion-dialogue-speaker">
-                  <span aria-hidden="true">{{ msg.role === 'user' ? '你' : currentCharacter.name }}</span>
+                  <span aria-hidden="true">{{ msg.role === 'user' ? companionCommonText('you') : currentCharacter.name }}</span>
                   <ChatMessageActions :can-copy="Boolean(msg.content)" :can-remember="false" :remembered="false" :can-play="false" :playing="false"
                     :can-regenerate="Boolean(bridge && liveState.chatReady && canRegenerateMessage(msg.mid))" :reply-missing="msg.role === 'user'"
                     :can-fork="Boolean(bridge && msg.content)" :story-disabled="replyPending || storyBusy || attachments.sendingImage.value"
@@ -69,8 +69,8 @@
                 <template v-if="index === bubbles.length - 1">
                   <ChatMessageAttachments :message="msg" />
                   <ChatTurnIndicator v-if="!msg.content && !msg.drawingBatchId && msg.mid === latestReply?.mid && replyPending"
-                    class="companion-dialogue-waiting" :label="liveState.toolActivity || (liveState.thinking ? '思考中…' : '正在回复…')" animated />
-                  <small v-if="msg.stopped">回复已停止</small>
+                    class="companion-dialogue-waiting" :label="liveState.toolActivity || (liveState.thinking ? companionCommonText('thinking') : companionCommonText('replying'))" animated />
+                  <small v-if="msg.stopped">{{ companionDialogueText('replyStopped') }}</small>
                   <ChatReplyVariants :message="msg" :disabled="!bridge || replyPending || storyBusy || attachments.sendingImage.value"
                     @select="handleStoryAction({ kind: 'select-variant', messageId: msg.mid, variantId: $event })" />
                 </template>
@@ -78,40 +78,40 @@
             </div>
           </div>
         </div>
-        <button v-if="showLatest" class="companion-dialogue-latest" type="button" @click="listRef?.focus({ preventScroll: true }); latest()">回到最新消息<ArchiveIcon name="chevron-down" /></button>
+        <button v-if="showLatest" class="companion-dialogue-latest" type="button" @click="listRef?.focus({ preventScroll: true }); latest()">{{ companionDialogueText('backToNewest') }}<ArchiveIcon name="chevron-down" /></button>
         <div v-if="liveState.speaking || speechSessionActive || quietHint" class="companion-dialogue-presence" role="status">
-          <span v-if="liveState.speaking"><ArchiveIcon name="sound" />正在说话</span>
-          <span v-if="quietHint"><ArchiveIcon name="moon" />安静时段</span>
-          <button v-if="speechSessionActive" type="button" @click="onSpeechSessionEnd">结束连续对话<ArchiveIcon name="close" /></button>
+          <span v-if="liveState.speaking"><ArchiveIcon name="sound" />{{ companionDialogueText('speaking') }}</span>
+          <span v-if="quietHint"><ArchiveIcon name="moon" />{{ companionCommonText('quietHours') }}</span>
+          <button v-if="speechSessionActive" type="button" @click="onSpeechSessionEnd">{{ companionCommonText('endContinuous') }}<ArchiveIcon name="close" /></button>
         </div>
       </section>
     </section>
 
     <div v-if="!liveState.chatReady" class="companion-dialogue-connection" role="status">
-      <span>聊天还未连接</span><button type="button" @click="openFullRoom">连接设置<ArchiveIcon name="chevron-down" /></button>
+      <span>{{ companionDialogueText('disconnected') }}</span><button type="button" @click="openFullRoom">{{ companionDialogueText('connectionSettings') }}<ArchiveIcon name="chevron-down" /></button>
     </div>
-    <section v-if="selectedImage" class="companion-dialogue-attachment" aria-label="待发送的图片">
-      <img :src="selectedImage.previewUrl" :alt="`待发送：${selectedImage.name}`" />
+    <section v-if="selectedImage" class="companion-dialogue-attachment" :aria-label="companionDialogueText('pendingImage')">
+      <img :src="selectedImage.previewUrl" :alt="companionDialogueText('pendingImageName', { name: selectedImage.name })" />
       <div><strong>{{ selectedImage.name }}</strong></div>
-      <button type="button" aria-label="移除待发送的图片" @click="attachments.cancelImageInput"><ArchiveIcon name="close" /></button>
+      <button type="button" :aria-label="companionDialogueText('removePendingImage')" @click="attachments.cancelImageInput"><ArchiveIcon name="close" /></button>
       <button class="companion-dialogue-image-generate" type="button" :disabled="!attachments.canGenerateImage.value"
-        @click="attachments.sendPendingImage('generate-from-image')"><ArchiveIcon name="palette" />反推并生成</button>
+        @click="attachments.sendPendingImage('generate-from-image')"><ArchiveIcon name="palette" />{{ companionDialogueText('analyzeAndGenerate') }}</button>
     </section>
     <input ref="imageInputRef" class="sr-only" type="file" tabindex="-1" aria-hidden="true" accept="image/png,image/jpeg,image/webp" @change="attachments.onImageInputChange" />
     <ConversationComposer class="companion-dialogue-composer" density="compact" :has-tools="Boolean(bridge) || speechReady">
       <template #tools>
-      <StudioTooltip v-if="bridge" anchor :content="attachments.preparingImage.value ? '正在准备图片…' : liveState.textOnly ? '添加图片用于反推并生成' : '发送图片，也可粘贴或拖入图片'">
-        <button class="companion-dialogue-microphone" type="button" aria-label="添加图片" :disabled="attachments.preparingImage.value"
+      <StudioTooltip v-if="bridge" anchor :content="attachments.preparingImage.value ? companionDialogueText('preparingImage') : liveState.textOnly ? companionDialogueText('addAnalysisImage') : companionDialogueText('sendPasteDrop')">
+        <button class="companion-dialogue-microphone" type="button" :aria-label="companionDialogueText('addImage')" :disabled="attachments.preparingImage.value"
           @click="attachments.pickImage"><ArchiveIcon name="image" /></button>
       </StudioTooltip>
-      <StudioTooltip v-if="bridge && !liveState.textOnly" anchor :content="!liveState.chatReady ? '请先连接聊天模型' : attachments.capturingScreen.value ? '可按停止取消看屏' : replyPending || attachments.sendingImage.value ? '请等待当前回复或图片发送完成' : '确认后截取一次主屏幕，交给当前模型识别'">
-        <button class="companion-dialogue-microphone companion-dialogue-screen" type="button" aria-label="看屏幕"
+      <StudioTooltip v-if="bridge && !liveState.textOnly" anchor :content="!liveState.chatReady ? companionDialogueText('connectChatFirst') : attachments.capturingScreen.value ? companionDialogueText('stopCancelsCapture') : replyPending || attachments.sendingImage.value ? companionDialogueText('waitForImage') : companionDialogueText('captureOnceConsent')">
+        <button class="companion-dialogue-microphone companion-dialogue-screen" type="button" :aria-label="companionCommonText('inspectScreen')"
           :aria-busy="attachments.capturingScreen.value" :disabled="!liveState.chatReady || replyPending || attachments.sendingImage.value"
           @click="attachments.onCaptureAndInspectScreen">
-          <ArchiveIcon name="eye" />{{ attachments.capturingScreen.value ? '看屏中…' : '看屏幕' }}
+          <ArchiveIcon name="eye" />{{ attachments.capturingScreen.value ? companionDialogueText('inspectingScreen') : companionCommonText('inspectScreen') }}
         </button>
       </StudioTooltip>
-      <StudioTooltip v-if="speechReady" anchor :content="speechError || (replyPending ? '请等待当前回复完成' : speechSettingsOpen ? '关闭对白设置后可按住说话' : speechButtonText)">
+      <StudioTooltip v-if="speechReady" anchor :content="speechError || (replyPending ? companionDialogueText('waitForReply') : speechSettingsOpen ? companionDialogueText('closeSettingsToTalk') : speechButtonText)">
         <button class="companion-dialogue-microphone" type="button" :data-state="speechState"
           :aria-label="speechButtonText" :disabled="speechButtonDisabled"
           @pointerdown.prevent="speechHold.pointerDown" @pointerup="speechHold.pointerUp" @pointercancel="speechHold.pointerCancel" @lostpointercapture="speechHold.pointerCancel"
@@ -119,13 +119,13 @@
           @blur="speechHold.cancelHeld"><ArchiveIcon name="sound" /></button>
       </StudioTooltip>
       </template>
-      <label class="sr-only" for="dialogue-chat-input">桌宠聊天输入</label>
+      <label class="sr-only" for="dialogue-chat-input">{{ companionCommonText('chatInput') }}</label>
       <textarea id="dialogue-chat-input" ref="inputRef" v-model="inputText" rows="1" maxlength="16000" class="companion-dialogue-input"
-        :placeholder="`对${currentCharacter.name}说…`"
+        :placeholder="companionCommonText('messageCharacter', { name: currentCharacter.name })"
         @input="onInput" @keydown.enter.exact="submitChatOnEnter($event, sendChat)"></textarea>
       <template #commit>
-        <StudioTooltip anchor :content="attachments.capturingScreen.value ? '取消看屏' : interruptible ? '停止回复或语音' : !bridge ? '请在桌面客户端中发送消息' : !liveState.chatReady ? '请先连接聊天模型' : selectedImage && liveState.textOnly ? '当前模型支持文字聊天，移除图片即可发文字' : selectedImage ? '发送图片' : !inputText.trim() ? '先写一条消息' : '发送 · Enter（Shift+Enter 换行）'">
-          <button id="dialogue-chat-submit" class="companion-dialogue-send" type="button" :aria-label="attachments.capturingScreen.value ? '取消看屏' : interruptible ? '停止回复或语音' : selectedImage ? '发送图片' : '发送消息'"
+        <StudioTooltip anchor :content="attachments.capturingScreen.value ? companionCommonText('cancelWatch') : interruptible ? companionDialogueText('stopReplyVoice') : !bridge ? companionDialogueText('desktopSendOnly') : !liveState.chatReady ? companionDialogueText('connectChatFirst') : selectedImage && liveState.textOnly ? companionDialogueText('removeImageForText') : selectedImage ? companionDialogueText('sendImage') : !inputText.trim() ? companionDialogueText('writeMessageFirst') : companionDialogueText('enterToSend')">
+          <button id="dialogue-chat-submit" class="companion-dialogue-send" type="button" :aria-label="attachments.capturingScreen.value ? companionCommonText('cancelWatch') : interruptible ? companionDialogueText('stopReplyVoice') : selectedImage ? companionDialogueText('sendImage') : companionDialogueText('sendMessage')"
             :data-interrupt="interruptible || undefined" :disabled="!interruptible && (selectedImage ? !attachments.canSendImage.value : !canSend)"
             @click="handleSubmitClick($event)">
             <ArchiveIcon class="dialogue-send-icon" name="send" /><ArchiveIcon class="dialogue-stop-icon" name="stop" />
@@ -138,12 +138,14 @@
       :data-error="Boolean(errorText || liveState.chatError || speechState === 'error' && speechError)" role="status">{{ errorText || liveState.chatError || (speechState === 'error' ? speechError : '') || noticeText }}</p>
     <p v-else-if="speechState === 'acquiring' || speechState === 'capturing' || speechState === 'recognizing'"
       class="companion-dialogue-feedback" role="status">{{ speechButtonText }}</p>
-    <p v-else-if="attachments.preparingImage.value" class="companion-dialogue-feedback" role="status">正在准备图片…</p>
+    <p v-else-if="attachments.preparingImage.value" class="companion-dialogue-feedback" role="status">{{ companionDialogueText('preparingImage') }}</p>
     <p class="sr-only" role="status" aria-live="polite">{{ !replyPending ? latestReply?.content : '' }}</p>
   </article>
 </template>
 
 <script setup lang="ts">
+import { companionCommonText } from '@/i18n/companionCommon'
+import { companionDialogueText } from '@/i18n/companionDialogue'
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import AppearanceButton from '@/components/AppearanceButton.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'

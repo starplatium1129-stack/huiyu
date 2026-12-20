@@ -104,6 +104,11 @@ const messages = {
   modelSettingsHint: '查看模型和推荐设置。',
   findScene: '查找角色场景',
   findSceneHint: '当前角色目录中未找到这张样图的角色。',
+  sampleSourceChanged: "样张来源已更改",
+  invalidStoryIndex: "样张故事索引格式无效",
+  manifestReadTimeout: "读取样张清单超时，请检查连接后重试",
+  manifestReadFailed: "样张清单暂时无法读取",
+  blueprintReadFailed: "角色蓝图读取失败",
 } as const
 
 export type ShowcaseMessageKey = keyof typeof messages

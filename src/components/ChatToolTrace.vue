@@ -22,6 +22,8 @@
 </template>
 
 <script setup lang="ts">
+import { chatRoomMessageRowText } from '@/i18n/chatRoomMessageRow'
+
 import { computed } from 'vue'
 import type { ChatToolTraceEntry } from '@/types/chatState'
 
@@ -34,11 +36,11 @@ const summaryState = computed(() => hasRunning.value ? 'is-running' : errorCount
 const summaryTitle = computed(() => {
   const running = props.entries.find(entry => entry.status === 'running')
   if (running) {
-    return running.detail ? `正在调用 · ${running.label}（${running.detail}）` : `正在调用 · ${running.label}`
+    return running.detail ? chatRoomMessageRowText('traceRunningDetail', { label: running.label, detail: running.detail }) : chatRoomMessageRowText('traceRunning', { label: running.label })
   }
   const total = props.entries.length
-  if (errorCount.value) return `工具调用 · ${total} 步（${errorCount.value} 步失败）`
-  return total === 1 ? `已调用工具 · ${props.entries[0]!.label}` : `已调用 ${total} 步工具`
+  if (errorCount.value) return chatRoomMessageRowText('traceErrors', { total, errorCount: errorCount.value })
+  return total === 1 ? chatRoomMessageRowText('traceSingle', { value: props.entries[0]!.label }) : chatRoomMessageRowText('traceTotal', { total })
 })
 
 const totalDuration = computed(() => {

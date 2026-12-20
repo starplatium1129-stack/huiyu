@@ -1,0 +1,27 @@
+import type { GuidedFramesMessageKey } from '../guidedFrames'
+
+export default {
+  title: "Guided creation",
+  mode: "Creation mode",
+  character: "Character",
+  selectPortrait: "Choose a character portrait",
+  importPortrait: "Import character portrait",
+  wardrobe: "Character wardrobe",
+  reloadWardrobe: "Reload character wardrobe",
+  generalWardrobe: "Shared wardrobe",
+  combine: "Combine outfit pieces",
+  pieces: "Outfit pieces",
+  look: "Current look",
+  variation: "Variation type",
+  expression: "Expression",
+  action: "Action",
+  scene: "Scene",
+  selectScene: "Choose a scene preset or project background shot",
+  importScene: "Import background shot",
+  composition: "Composition and mood",
+  start: "Start outfit change",
+  change: "Change outfit",
+  expressionAction: "Expression / action",
+  shoot: "Shoot a scene set",
+  clean: "Prepare portrait",
+} satisfies Readonly<Record<GuidedFramesMessageKey, string>>

@@ -1,12 +1,13 @@
 <template>
-  <section class="companion-drawing-draft" aria-label="绘画草稿">
-    <div><strong>绘画草稿已准备</strong><small>尚未生成图片</small></div>
+  <section class="companion-drawing-draft" :aria-label="companionDrawingText('drawingDraft')">
+    <div><strong>{{ companionDrawingText('draftReady') }}</strong><small>{{ companionDrawingText('noImagesYet') }}</small></div>
     <p>{{ draft.description }}</p>
-    <button class="btn btn-ghost btn-sm" type="button" @click="open"><ArchiveIcon name="palette" />到工作台编辑并生成</button>
+    <button class="btn btn-ghost btn-sm" type="button" @click="open"><ArchiveIcon name="palette" />{{ companionDrawingText('editInStudio') }}</button>
   </section>
 </template>
 
 <script setup lang="ts">
+import { companionDrawingText } from '@/i18n/companionDrawing'
 import { useRouter } from 'vue-router'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'

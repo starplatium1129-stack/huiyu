@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { companionCharactersText } from '@/i18n/companionCharacters'
 import { computed, onMounted, ref, useId } from 'vue'
 import CharacterDirectory from './library/CharacterDirectory.vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
@@ -17,7 +18,7 @@ const items = computed(() => listCompanionUiCharacters().map(character => {
   // Keep the artwork embedded in an imported PNG ahead of the catalog portrait.
   const thumbnail = image?.startsWith('/api/chat/cards/') ? image : characterArtEntry(catalogId)?.thumbnailUrl
     || image?.replace(/\/characters\/popular-([\w-]+)\.png(?=[?#]|$)/, '/characters/thumbs/popular-$1.webp')
-  return { id: character.id, name: character.name, source: character.source || '本地导入',
+  return { id: character.id, name: character.name, source: character.source || companionCharactersText('localImport'),
     aliases: [character.shortName, catalogId, ...(character.aliases || [])], image: thumbnail }
 }))
 onMounted(() => { motion.open(props.opener) })
@@ -32,9 +33,9 @@ function select(id: string) {
     <dialog ref="dialog" class="companion-character-dialog" :aria-labelledby="title"
       @cancel.prevent="motion.close()" @close="emit('dismiss')" @click="isBackdropClick($event, dialog) && motion.close()">
       <header>
-        <h2 :id="title">选择聊天角色</h2>
+        <h2 :id="title">{{ companionCharactersText('chooseChatCharacter') }}</h2>
         <span class="character-dialog-actions"><slot name="actions" :close="motion.close" />
-          <button class="btn btn-quiet btn-icon" type="button" aria-label="关闭角色选择" @click="motion.close()"><ArchiveIcon name="close" /></button>
+          <button class="btn btn-quiet btn-icon" type="button" :aria-label="companionCharactersText('closeCharacterPicker')" @click="motion.close()"><ArchiveIcon name="close" /></button>
         </span>
       </header>
       <CharacterDirectory :items="items" :selected-id="selectedId" catalog

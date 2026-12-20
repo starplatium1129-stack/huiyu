@@ -1,0 +1,26 @@
+import type { VersionPlayerMessageKey } from '../versionPlayer'
+
+export default {
+  close: "プレーヤーを閉じる",
+  listen: "音声を試聴",
+  play: "完成した動画を再生",
+  reading: "元ファイルを読み込み中…",
+  save: "動画ファイルを保存",
+  cancel: "保存をキャンセル",
+  playError: "再生に失敗しました：",
+  retry: "元ファイルを再読み込み",
+  loading: "元の素材を読み込み中…",
+  saveError: "保存に失敗しました：{saveError}",
+  missing: "この素材バージョンの元ファイルを読み込めませんでした。",
+  openFailed: "プレーヤーを開けませんでした。",
+  interrupted: "読み込みが中断されました。",
+  loadError: "元の素材を読み込めませんでした。",
+  cancelling: "キャンセル中…",
+  destination: "保存先を選択…",
+  progress: "保存中：{value}%…",
+  verifying: "完成した動画を確認中…",
+  saved: "動画を保存しました。",
+  cancelled: "保存をキャンセルしました。",
+  download: "ファイルをローカルのダウンロードに渡しました。",
+  cannotSave: "元ファイルを保存できませんでした。",
+} satisfies Readonly<Record<VersionPlayerMessageKey, string>>

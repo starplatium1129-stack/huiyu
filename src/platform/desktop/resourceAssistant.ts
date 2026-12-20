@@ -1,3 +1,4 @@
+import { uiLocale } from '../../i18n/runtime'
 import { invokeHost, hostApi } from './hostApi'
 
 interface OfflinePreview {
@@ -16,7 +17,7 @@ export interface OfflineInstallState {
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 const count = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 0
 export function hasResourceAssistant() { return !!hostApi() }
-export function openResourceAssistant() { return invokeHost<void>('open_resource_assistant') }
+export function openResourceAssistant() { return invokeHost<void>('open_resource_assistant', { uiLocale: uiLocale.value }) }
 export async function readResourceAssistant(): Promise<OfflineInstallState> {
   const value = await invokeHost<unknown>('resource_assistant_status')
   if (!object(value) || !['idle', 'checking', 'ready', 'preparing', 'installing', 'completed', 'cancelled', 'failed'].includes(String(value.stage))

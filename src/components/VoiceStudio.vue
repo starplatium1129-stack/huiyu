@@ -1,15 +1,15 @@
 <template>
-  <section class="voice-studio" aria-label="成片配音">
+  <section class="voice-studio" :aria-label="voiceStudioText('title')">
     <div class="voice-head">
       <div class="voice-headline">
-        <h3 class="voice-title">成片配音</h3>
+        <h3 class="voice-title">{{ voiceStudioText('title') }}</h3>
         <span class="voice-state" :class="voiceStateKind" aria-live="polite">{{ voiceStateLabel }}</span>
       </div>
-      <StudioTooltip :content="collapsed ? '展开配音面板' : '收起配音面板'">
+      <StudioTooltip :content="collapsed ? voiceStudioText('expand') : voiceStudioText('collapse')">
         <button class="btn btn-quiet btn-icon btn-sm" type="button"
           :aria-controls="bodyId"
           :aria-expanded="!collapsed"
-          :aria-label="collapsed ? '展开配音面板' : '收起配音面板'"
+          :aria-label="collapsed ? voiceStudioText('expand') : voiceStudioText('collapse')"
           @click="collapsed = !collapsed">
           <ArchiveIcon :name="collapsed ? 'expand' : 'compress'" />
         </button>
@@ -18,22 +18,20 @@
     <div :id="bodyId" v-show="!collapsed" v-content-motion="!collapsed" class="voice-body">
       <DeferredPanel :active="!collapsed">
         <div class="voice-controls">
-          <label class="voice-field">角色
-            <StudioSelect :model-value="voiceChar" label="角色" placeholder="自动匹配声线" :options="voiceCharOptions" @update:model-value="selectVoice" />
+          <label class="voice-field">{{ voiceStudioText('character') }}<StudioSelect :model-value="voiceChar" :label="voiceStudioText('character')" :placeholder="voiceStudioText('autoVoice')" :options="voiceCharOptions" @update:model-value="selectVoice" />
           </label>
-          <label class="voice-field">情绪
-            <StudioSelect v-model="voiceEmotion" label="情绪" :options="VOICE_EMOTIONS.map(e => ({ value: e.id, label: e.label }))" />
+          <label class="voice-field">{{ voiceStudioText('emotion') }}<StudioSelect v-model="voiceEmotion" :label="voiceStudioText('emotion')" :options="voiceEmotions.map(e => ({ value: e.id, label: e.label }))" />
           </label>
           <div class="voice-field voice-field--segments">
-            <span>语言</span>
-            <div class="voice-segments studio-segments studio-segments--compact" role="group" aria-label="配音语言">
+            <span>{{ voiceStudioText('language') }}</span>
+            <div class="voice-segments studio-segments studio-segments--compact" role="group" :aria-label="voiceStudioText('voiceLanguage')">
               <AnimatedSelection />
               <button v-for="opt in voiceLangOptions" :key="opt.value" type="button" :aria-pressed="voiceLang === opt.value" @click="voiceLang = opt.value">{{ opt.label }}</button>
             </div>
           </div>
           <div class="voice-field voice-field--segments">
-            <span>语速</span>
-            <div class="voice-segments voice-segments--3 studio-segments studio-segments--compact" role="group" aria-label="配音语速">
+            <span>{{ voiceStudioText('speed') }}</span>
+            <div class="voice-segments voice-segments--3 studio-segments studio-segments--compact" role="group" :aria-label="voiceStudioText('voiceSpeed')">
               <AnimatedSelection />
               <button v-for="opt in voiceSpeedOptions" :key="opt.value" type="button" :aria-pressed="voiceSpeed === opt.value" @click="voiceSpeed = opt.value">{{ opt.label }}</button>
             </div>
@@ -41,29 +39,29 @@
         </div>
         <div>
           <div class="voice-copy-head">
-            <label class="voice-copy-title" :for="captionId">中文字幕</label>
-            <span class="voice-copy-note">旁白 / 台词</span>
+            <label class="voice-copy-title" :for="captionId">{{ voiceStudioText('captions') }}</label>
+            <span class="voice-copy-note">{{ voiceStudioText('narration') }}</span>
           </div>
-          <textarea :id="captionId" class="textarea voice-text" v-model="voiceCaption" aria-label="中文字幕" rows="3" placeholder="输入台词或旁白…" @focus="revealVoiceField"></textarea>
+          <textarea :id="captionId" class="textarea voice-text" v-model="voiceCaption" :aria-label="voiceStudioText('captions')" rows="3" :placeholder="voiceStudioText('input')" @focus="revealVoiceField"></textarea>
         </div>
         <details class="voice-script-details" :open="voiceLang === 'ja'">
-          <StudioDisclosureSummary>日文配音稿</StudioDisclosureSummary>
+          <StudioDisclosureSummary>{{ voiceStudioText('script') }}</StudioDisclosureSummary>
           <div data-disclosure-content class="voice-script-body">
-            <textarea class="textarea voice-text" v-model="voiceScript" aria-label="日文配音稿" rows="3" placeholder="日文配音稿…" @focus="focusVoiceScript"></textarea>
+            <textarea class="textarea voice-text" v-model="voiceScript" :aria-label="voiceStudioText('script')" rows="3" :placeholder="voiceStudioText('scriptPlaceholder')" @focus="focusVoiceScript"></textarea>
           </div>
         </details>
         <div class="voice-actions">
-          <button v-if="voiceEngineId !== IRODORI_ENGINE" ref="translateButton" class="btn btn-ghost" type="button" :disabled="voiceBusy || !voiceCaption.trim() || voiceLang !== 'ja'" @click="translateVoice">{{ operationKind === 'translate' ? '翻译中…' : '翻译日文' }}</button>
-          <button class="btn btn-ghost" type="button" :disabled="voiceBusy || !voicePlayText" @click="previewVoice">系统试听</button>
+          <button v-if="voiceEngineId !== IRODORI_ENGINE" ref="translateButton" class="btn btn-ghost" type="button" :disabled="voiceBusy || !voiceCaption.trim() || voiceLang !== 'ja'" @click="translateVoice">{{ operationKind === 'translate' ? voiceStudioText('translating') : voiceStudioText('translate') }}</button>
+          <button class="btn btn-ghost" type="button" :disabled="voiceBusy || !voicePlayText" @click="previewVoice">{{ voiceStudioText('preview') }}</button>
           <button ref="generateButton" class="btn btn-primary" type="button" :disabled="voiceBusy || !voicePlayText || !!irodoriBlock" @click="generateVoice">
-            {{ operationKind === 'generate' ? '生成中…' : '生成配音' }}
+            {{ operationKind === 'generate' ? voiceStudioText('generating') : voiceStudioText('generate') }}
           </button>
-          <button v-if="voiceBusy" class="btn btn-ghost" type="button" @click="cancelVoice">取消</button>
-          <button class="btn btn-ghost" type="button" :disabled="voiceBusy" @click="refreshVoiceStatus">刷新状态</button>
+          <button v-if="voiceBusy" class="btn btn-ghost" type="button" @click="cancelVoice">{{ voiceStudioText('cancel') }}</button>
+          <button class="btn btn-ghost" type="button" :disabled="voiceBusy" @click="refreshVoiceStatus">{{ voiceStudioText('refresh') }}</button>
         </div>
         <div class="voice-status" role="status">{{ irodoriBlock || voiceStatus || voiceAvailability }}</div>
-        <RouterLink v-if="!!irodoriBlock || !voiceOnline || voiceEngineId === 'system' || voiceEngineId === 'off'" class="btn btn-quiet btn-sm voice-recovery" to="/control?section=control-voice"><ArchiveIcon name="gear" />{{ voiceOnline && voiceEngineId === 'system' ? '切换 AI 语音配置' : '前往语音配置' }}</RouterLink>
-        <StudioMediaPlayer v-if="voiceAudioUrl" ref="voicePlayer" @play="stopOwnedSpeech" class="voice-audio" kind="audio" :src="resolveRuntimeUrl(voiceAudioUrl)" label="AI 声线试听" :transcript="voiceAudioTranscript" />
+        <RouterLink v-if="!!irodoriBlock || !voiceOnline || voiceEngineId === 'system' || voiceEngineId === 'off'" class="btn btn-quiet btn-sm voice-recovery" to="/control?section=control-voice"><ArchiveIcon name="gear" />{{ voiceOnline && voiceEngineId === 'system' ? voiceStudioText('switchVoice') : voiceStudioText('openVoice') }}</RouterLink>
+        <StudioMediaPlayer v-if="voiceAudioUrl" ref="voicePlayer" @play="stopOwnedSpeech" class="voice-audio" kind="audio" :src="resolveRuntimeUrl(voiceAudioUrl)" :label="voiceStudioText('audioPreview')" :transcript="voiceAudioTranscript" />
         <a v-if="voiceAudioUrl" class="btn btn-ghost voice-download" :href="voiceAudioUrl" :download="voiceDownload.name">{{ voiceDownload.label }}</a>
       </DeferredPanel>
     </div>
@@ -71,6 +69,8 @@
 </template>
 
 <script setup lang="ts">
+import { voiceStudioText } from '@/i18n/voiceStudio'
+
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 
@@ -84,7 +84,7 @@ import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import DeferredPanel from '@/components/director/DeferredPanel.vue'
 import type { TtsStatus } from '@/types/api'
-import { IRODORI_ENGINE, IRODORI_LOCAL_ONLY, irodoriSynthesisIssue } from '@/application/voice/enginePolicy'
+import { IRODORI_ENGINE, irodoriSynthesisIssue } from '@/application/voice/enginePolicy'
 import { useToast } from '@/composables/useToast'
 import { isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSpeechSynthesis'
 import { ApiClientError } from '@/api/client'
@@ -134,13 +134,13 @@ const voiceCharOptions = computed(() => {
   const ids = new Set(['nene', 'natsume', ...Object.keys(catalog?.voices ?? {})])
   const options = Array.from(ids).map(id => ({
     value: id,
-    label: catalog?.voiceLabels?.[id] || (id === 'nene' ? '宁宁' : id === 'natsume' ? '夏目' : id),
+    label: catalog?.voiceLabels?.[id] || (id === 'nene' ? voiceStudioText('nene') : id === 'natsume' ? voiceStudioText('natsume') : id),
   }))
   // A removed selection must not silently redirect the next request to a different character.
-  if (voiceChar.value && !ids.has(voiceChar.value)) options.push({ value: voiceChar.value, label: `${voiceChar.value}（未配置）` })
+  if (voiceChar.value && !ids.has(voiceChar.value)) options.push({ value: voiceChar.value, label: voiceStudioText('unconfiguredVoice', { voiceChar: voiceChar.value }) })
   return options
 })
-const voiceLangOptions = [{ value: 'ja', label: '日语' }, { value: 'zh', label: '中文' }] as const
+const voiceLangOptions = computed(() => [{ value: 'ja', label: voiceStudioText('japanese') }, { value: 'zh', label: voiceStudioText('chinese') }] as const)
 const voiceSpeedOptions = [{ value: 0.85, label: '0.85×' }, { value: 1, label: '1.0×' }, { value: 1.15, label: '1.15×' }] as const
 const voiceLang = ref<'ja' | 'zh'>('ja')
 const voiceCaption = ref('')
@@ -159,8 +159,8 @@ const voiceEngineId = computed(() => voiceService.value?.engineId)
 const irodoriBlock = computed(() => {
   const status = voiceCatalog.value
   if (status?.engineId !== IRODORI_ENGINE) return ''
-  if (!isLocalStudioHost()) return IRODORI_LOCAL_ONLY
-  return statusFailed.value ? 'Irodori-TTS 状态尚未确认，请刷新。' : irodoriSynthesisIssue(status, voiceChar.value, voiceLang.value)
+  if (!isLocalStudioHost()) return voiceStudioText('irodoriLocal')
+  return statusFailed.value ? voiceStudioText('irodoriUnknown') : irodoriSynthesisIssue(status, voiceChar.value, voiceLang.value, voiceStudioText)
 })
 const voiceAudioUrl = ref('')
 const voiceAudioTranscript = ref('')
@@ -176,7 +176,7 @@ function stopOwnedSpeech() {
   ownedSpeech = null
   if (!playback) return
   playback.cancel()
-  voiceStatus.value = '系统试听已停止。'
+  voiceStatus.value = voiceStudioText('previewStopped')
 }
 function cancelOperation(message: string) {
   operationRevision++
@@ -187,7 +187,7 @@ function cancelOperation(message: string) {
 }
 function cancelVoice() {
   const trigger = operationKind.value === 'translate' ? translateButton.value : generateButton.value
-  cancelOperation('已取消本页请求，输入和已有音频已保留；后台处理可能仍在继续。')
+  cancelOperation(voiceStudioText('cancelled'))
   void nextTick(() => trigger?.focus())
 }
 function beginOperation(kind: typeof operationKind.value = null) {
@@ -207,11 +207,11 @@ function beginOperation(kind: typeof operationKind.value = null) {
 
 const voiceEmotion = ref('neutral')
 const voiceSpeed = ref(1)
-const VOICE_EMOTIONS = [
-  { id: 'neutral', label: '平静' }, { id: 'gentle', label: '温柔' },
-  { id: 'happy', label: '开心' }, { id: 'shy', label: '害羞' },
-  { id: 'serious', label: '认真' }, { id: 'sad', label: '难过' },
-]
+const voiceEmotions = computed(() => [
+  { id: 'neutral', label: voiceStudioText('neutral') }, { id: 'gentle', label: voiceStudioText('gentle') },
+  { id: 'happy', label: voiceStudioText('happy') }, { id: 'shy', label: voiceStudioText('shy') },
+  { id: 'serious', label: voiceStudioText('serious') }, { id: 'sad', label: voiceStudioText('sad') },
+])
 
 const voicePlayText = computed(() => (voiceLang.value === 'ja' ? voiceScript.value : voiceCaption.value).trim())
 const voiceStateKind = computed(() => {
@@ -220,18 +220,18 @@ const voiceStateKind = computed(() => {
   return voiceOnline.value && voiceConfigured.value && voiceLoaded.value ? 'ready' : 'warn'
 })
 const voiceStateLabel = computed(() => {
-  if (voiceBusy.value) return operationKind.value === 'translate' ? '翻译中' : '生成中'
-  if (statusFailed.value) return '语音状态未知'
-  if (!voiceCatalog.value) return '声线待确认'
-  if (voiceEngineId.value === 'off') return '语音已关闭'
+  if (voiceBusy.value) return operationKind.value === 'translate' ? voiceStudioText('translatingState') : voiceStudioText('generatingState')
+  if (statusFailed.value) return voiceStudioText('unknownState')
+  if (!voiceCatalog.value) return voiceStudioText('verifyVoice')
+  if (voiceEngineId.value === 'off') return voiceStudioText('off')
   if (voiceEngineId.value === IRODORI_ENGINE) {
-    return irodoriBlock.value ? '日语配音暂不可用' : voiceLoaded.value ? 'Irodori 日语就绪' : 'Irodori 日语按需加载'
+    return irodoriBlock.value ? voiceStudioText('japaneseUnavailable') : voiceLoaded.value ? voiceStudioText('irodoriReady') : voiceStudioText('irodoriOnDemand')
   }
-  if (voiceEngineId.value === 'system') return systemAvailable.value ? '系统朗读就绪' : '系统朗读不可用'
-  if (voiceEngineId.value === 'openai-tts') return voiceOnline.value ? '云端语音就绪' : '云端语音未配置'
-  if (voiceOnline.value && voiceConfigured.value) return voiceLoaded.value ? 'AI 声线就绪' : 'AI 声线待加载'
-  if (voiceOnline.value) return '声线未配置'
-  return '语音未启动'
+  if (voiceEngineId.value === 'system') return systemAvailable.value ? voiceStudioText('systemReady') : voiceStudioText('systemUnavailable')
+  if (voiceEngineId.value === 'openai-tts') return voiceOnline.value ? voiceStudioText('cloudReady') : voiceStudioText('cloudUnconfigured')
+  if (voiceOnline.value && voiceConfigured.value) return voiceLoaded.value ? voiceStudioText('aiReady') : voiceStudioText('aiPending')
+  if (voiceOnline.value) return voiceStudioText('unconfigured')
+  return voiceStudioText('notStarted')
 })
 const voiceDownload = ref({ name: '', label: '' })
 
@@ -242,18 +242,18 @@ function errorMessage(error: unknown, fallback: string) {
 
 const voiceAvailability = computed(() => {
   const data = voiceService.value
-  if (statusFailed.value) return '无法读取语音状态。'
-  if (!data) return '选择角色并写下中文字幕后，可翻译或直接生成声线。'
-  if (data.engineId === 'system' && !systemAvailable.value) return '本机系统朗读不可用，请切换语音方式。'
-  if (data.engineId === 'system') return '当前使用系统朗读；可点击「系统试听」，或前往「语音配置」接入云端/本地角色声线。'
-  if (data.engineId === 'off') return '语音已关闭；可点击「前往语音配置」启用系统朗读或 AI 语音。'
+  if (statusFailed.value) return voiceStudioText('unreadable')
+  if (!data) return voiceStudioText('chooseAndWrite')
+  if (data.engineId === 'system' && !systemAvailable.value) return voiceStudioText('noSystem')
+  if (data.engineId === 'system') return voiceStudioText('systemHint')
+  if (data.engineId === 'off') return voiceStudioText('offHint')
   if (data.engineId === 'openai-tts') {
-    return data.online ? '云端语音接口已配置；可直接输入台词点击生成配音。' : '尚未填写云端语音接口，请先到「语音配置」设置。'
+    return data.online ? voiceStudioText('cloudHint') : voiceStudioText('cloudMissing')
   }
-  if (data.engineId === IRODORI_ENGINE) return 'Irodori 仅朗读日文配音稿。请填写或粘贴日文，中文字幕会保留。'
-  if (!voiceOnline.value) return '本地语音未启动；可在「语音配置」切换系统朗读或导入本地语音包。'
-  if (!voiceConfigured.value) return '当前角色声线尚未配置，请到「语音配置」导入声线。'
-  return data.online ? `${data.engine || '语音服务'} 已连接；可翻译或生成角色声线。` : '角色声线将在使用时加载。'
+  if (data.engineId === IRODORI_ENGINE) return voiceStudioText('irodoriScript')
+  if (!voiceOnline.value) return voiceStudioText('localMissing')
+  if (!voiceConfigured.value) return voiceStudioText('profileMissing')
+  return data.online ? voiceStudioText('serviceReady', { value: data.engine || voiceStudioText('service') }) : voiceStudioText('onDemand')
 })
 
 let preparingScript = false
@@ -271,7 +271,7 @@ async function focusVoiceScript(event: FocusEvent) {
     }, { signal })
     if (!signal.aborted && !voiceBusy.value && result.prepared !== false) await refreshVoiceStatus()
   } catch (error) {
-    if (!signal.aborted && !voiceBusy.value) voiceStatus.value = errorMessage(error, '声线预加载未完成，生成时将重新核对。')
+    if (!signal.aborted && !voiceBusy.value) voiceStatus.value = errorMessage(error, voiceStudioText('preloadFailed'))
   } finally { preparingScript = false }
 }
 
@@ -301,42 +301,42 @@ function clearVoiceAudio() {
 async function translateVoice() {
   if (!viewActive || voiceBusy.value || voiceEngineId.value === IRODORI_ENGINE) return
   const text = voiceCaption.value.trim()
-  if (!text) { toast.warning('请先写下中文字幕'); return }
+  if (!text) { toast.warning(voiceStudioText('enterCaptions')); return }
   const { callOptions, current, finish } = beginOperation('translate')
-  voiceStatus.value = '正在使用当前聊天 AI 翻译成日语…'
+  voiceStatus.value = voiceStudioText('translationRequest')
   try {
     const request = await buildChatTranslateRequest(text)
     if (!current()) return
     const data = await voiceApi.translate(request, callOptions)
     if (!current()) return
     const translation = data.translation.trim()
-    if (!translation) throw new Error('没有得到可用的日语译文')
+    if (!translation) throw new Error(voiceStudioText('noTranslation'))
     finish()
     voiceScript.value = translation
-    voiceStatus.value = '已生成日语配音稿；可直接生成角色语音，也可以先微调。'
+    voiceStatus.value = voiceStudioText('translated')
   } catch (error) {
     if (!current()) return
-    voiceStatus.value = errorMessage(error, '翻译失败')
+    voiceStatus.value = errorMessage(error, voiceStudioText('translationFailed'))
     toast.error(voiceStatus.value)
   } finally { finish() }
 }
 
 function previewVoice() {
   if (!viewActive || voiceBusy.value) return
-  if (!voicePlayText.value) { toast.warning('请先准备配音文本'); return }
+  if (!voicePlayText.value) { toast.warning(voiceStudioText('enterScript')); return }
   const { current, finish } = beginOperation()
   systemAvailable.value = isSystemSpeechSupported()
   if (!systemAvailable.value) {
-    voiceStatus.value = '本机系统朗读不可用，请切换语音方式。'
+    voiceStatus.value = voiceStudioText('noSystem')
     finish()
     return
   }
   voicePlayer.value?.pause()
-  voiceStatus.value = '正在准备系统试听…'
+  voiceStatus.value = voiceStudioText('preparingPreview')
   const playback = playSystemSpeech({
     text: voicePlayText.value, language: voiceLang.value, volume: 1,
     rate: voiceSpeed.value, pitch: (voiceChar.value || props.initialVoice) === 'nene' ? 1.08 : 0.95,
-    onStarted: () => { if (current()) voiceStatus.value = '正在用本机系统声音试听（仅检查语速与文本）' },
+    onStarted: () => { if (current()) voiceStatus.value = voiceStudioText('previewStarted') },
   })
   ownedSpeech = playback
   void playback.result.then(reason => {
@@ -344,20 +344,20 @@ function previewVoice() {
     finish()
     if (ownedSpeech !== playback) return
     ownedSpeech = null
-    if (reason === 'ended') voiceStatus.value = '试听结束。满意后可生成 AI 角色声线。'
-    else if (reason === 'cancelled') voiceStatus.value = '系统试听已停止。'
-    else if (reason === 'load-timeout') voiceStatus.value = '系统试听未能开始，请重试。'
-    else if (reason === 'play-timeout') voiceStatus.value = '系统试听超时，已停止，请重试。'
-    else voiceStatus.value = '系统试听未完成，请重试。'
+    if (reason === 'ended') voiceStatus.value = voiceStudioText('previewDone')
+    else if (reason === 'cancelled') voiceStatus.value = voiceStudioText('previewStopped')
+    else if (reason === 'load-timeout') voiceStatus.value = voiceStudioText('previewNotStarted')
+    else if (reason === 'play-timeout') voiceStatus.value = voiceStudioText('previewTimedOut')
+    else voiceStatus.value = voiceStudioText('previewFailed')
   })
 }
 
 async function generateVoice() {
   if (!viewActive || voiceBusy.value || irodoriBlock.value) return
   const text = voicePlayText.value
-  if (!text) { toast.warning('请先准备配音文本'); return }
+  if (!text) { toast.warning(voiceStudioText('enterScript')); return }
   const { callOptions, current, finish } = beginOperation('generate')
-  voiceStatus.value = '正在生成 AI 角色声线…'
+  voiceStatus.value = voiceStudioText('generatingVoice')
   const expectedVoice = voiceChar.value
   const expectedEngine = voiceCatalog.value?.engineId
   const expectedRevision = voiceCatalog.value?.voiceRevision
@@ -369,19 +369,19 @@ async function generateVoice() {
     statusChecked = true
     voiceCatalog.value = status
     statusFailed.value = false
-    if (status.engineId === 'off') throw new Error('语音朗读已关闭，请先在控制室「语音配置」选择语音引擎。')
+    if (status.engineId === 'off') throw new Error(voiceStudioText('selectEngine'))
     if ((expectedEngine && status.engineId && status.engineId !== expectedEngine)
       || (expectedRevision && status.voiceRevision !== expectedRevision)) {
-      throw new Error('语音方式或声线配置已变化，请核对后再生成。')
+      throw new Error(voiceStudioText('engineChanged'))
     }
     if (status.engineId === 'system') {
       finish()
       previewVoice()
       return
     }
-    if (expectedVoice && expectedVoice !== voiceChar.value) throw new Error('角色声线配置已变化，请核对声线后重新生成。')
+    if (expectedVoice && expectedVoice !== voiceChar.value) throw new Error(voiceStudioText('voiceChanged'))
     const blocked = status.engineId === IRODORI_ENGINE && !isLocalStudioHost()
-      ? IRODORI_LOCAL_ONLY : irodoriSynthesisIssue(status, voiceChar.value, voiceLang.value)
+      ? voiceStudioText('irodoriLocal') : irodoriSynthesisIssue(status, voiceChar.value, voiceLang.value, voiceStudioText)
     if (blocked) throw new Error(blocked)
     const payload: VoiceSynthesisPayload = {
       expectedEngineId: status.engineId, expectedVoiceRevision: status.voiceRevision,
@@ -389,7 +389,7 @@ async function generateVoice() {
       // 平静使用当前角色主参考音频；不静默替换为温柔声线。
       referenceEmotion: voiceEmotion.value, consistency: 'locked', speed: voiceSpeed.value,
     }
-    if (!status.voices[payload.voice]) throw new Error('当前角色还没配置声线，请到控制室「语音配置」完成设置。')
+    if (!status.voices[payload.voice]) throw new Error(voiceStudioText('setupRequired'))
     // 台词已就绪。直接合成可命中音频缓存，也不会为已有日语台词启动翻译。
     const { blob, extension, queueWaitMs } = await voiceApi.synthesize(payload, callOptions)
     if (!current()) return
@@ -401,12 +401,12 @@ async function generateVoice() {
     voiceAudioTranscript.value = text
     voiceDownload.value = {
       name: `aics_voice_${payload.voice}_${payload.language}_${Date.now()}.${extension}`,
-      label: extension === 'bin' ? '下载原文件' : `下载 ${extension.toUpperCase()}`,
+      label: extension === 'bin' ? voiceStudioText('downloadOriginal') : voiceStudioText('download', { value: extension.toUpperCase() }),
     }
-    voiceStatus.value = extension === 'bin' ? '未识别配音格式，可下载原文件。' : 'AI 声线已生成，可试听或下载音频。'
-    if (queueWaitMs > 0) voiceStatus.value += `（排队 ${Math.round(queueWaitMs / 100) / 10}s）`
-    if (extension === 'bin') toast.show('已收到配音文件，格式未知')
-    else toast.success('配音已生成')
+    voiceStatus.value = extension === 'bin' ? voiceStudioText('unknownFormat') : voiceStudioText('voiceReady')
+    if (queueWaitMs > 0) voiceStatus.value += voiceStudioText('queueWait', { value: Math.round(queueWaitMs / 100) / 10 })
+    if (extension === 'bin') toast.show(voiceStudioText('receivedUnknown'))
+    else toast.success(voiceStudioText('generated'))
   } catch (error) {
     if (!current()) return
     if (!statusChecked) statusFailed.value = true
@@ -414,15 +414,15 @@ async function generateVoice() {
       await refreshVoiceStatus()
       if (!current()) return
     }
-    voiceStatus.value = errorMessage(error, '语音生成失败')
-    if (voiceAudioUrl.value) voiceStatus.value += '（下方保留的是上一次的配音。）'
+    voiceStatus.value = errorMessage(error, voiceStudioText('generationFailed'))
+    if (voiceAudioUrl.value) voiceStatus.value += voiceStudioText('previousKept')
     toast.error(voiceStatus.value)
   } finally { finish() }
 }
 
 // Invalidate on user intent, not when the first catalog resolves a provisional default.
 function invalidateInput() {
-  if (voiceBusy.value) cancelOperation('配音内容或设置已修改，已取消本页请求；后台处理可能仍在继续。')
+  if (voiceBusy.value) cancelOperation(voiceStudioText('contentChanged'))
   stopOwnedSpeech()
 }
 function selectVoice(value: string | number) {
@@ -447,7 +447,7 @@ watch(runtimeResourceIdentity, () => {
   voicePlayer.value?.pause()
   voiceCatalog.value = undefined
   statusFailed.value = false
-  voiceStatus.value = '语音连接已变化，请刷新核对声线。'
+  voiceStatus.value = voiceStudioText('connectionChanged')
 }, { flush: 'sync' })
 watch(() => props.suggestedCaption, caption => {
   const nextCaption = caption?.trim() || ''
@@ -464,7 +464,7 @@ watch(() => props.suggestedCaption, caption => {
 onMounted(() => { void refreshVoiceStatus() })
 function leaveVoiceStudio() {
   viewActive = false; statusRequest++; lifecycle.abort()
-  cancelOperation('已停止本页配音请求；后台处理可能仍在继续，可重新生成。')
+  cancelOperation(voiceStudioText('stopped'))
   stopOwnedSpeech()
   voicePlayer.value?.pause()
 }
@@ -477,7 +477,7 @@ onActivated(() => {
 onUnmounted(() => { leaveVoiceStudio(); clearVoiceAudio() })
 
 function setSuggestedCaption(caption: string) {
-  cancelOperation('字幕已替换，已取消本页请求；后台处理可能仍在继续。')
+  cancelOperation(voiceStudioText('captionsChanged'))
   stopOwnedSpeech()
   const nextCaption = caption.trim()
   voiceCaption.value = nextCaption

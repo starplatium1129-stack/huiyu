@@ -1,14 +1,14 @@
 <template>
   <div class="control-panel-stack">
-    <div class="setup-engine-switch studio-segments" role="group" aria-label="配置入口">
+    <div class="setup-engine-switch studio-segments" role="group" :aria-label="controlSetupPanelText('entry')">
       <AnimatedSelection />
-      <button type="button" :aria-pressed="mode === 'native'" @click="choose('native')">一键绘图（推荐新手）</button>
-      <button type="button" :aria-pressed="mode === 'comfy'" @click="choose('comfy')">ComfyUI · 本地聊天（进阶）</button>
+      <button type="button" :aria-pressed="mode === 'native'" @click="choose('native')">{{ controlSetupPanelText('quick') }}</button>
+      <button type="button" :aria-pressed="mode === 'comfy'" @click="choose('comfy')">{{ controlSetupPanelText('advanced') }}</button>
     </div>
-    <p v-if="!mode" class="tw:text-label-sm tw:text-secondary" role="status">正在确认当前绘图引擎，也可直接选择上方入口。</p>
+    <p v-if="!mode" class="tw:text-label-sm tw:text-secondary" role="status">{{ controlSetupPanelText('checking') }}</p>
     <div v-if="localVisited || recoverLocal" v-show="mode === 'comfy'" class="panel-card">
       <AvailableDrawingModels v-if="mode === 'comfy' && status.imageProvider.value === 'comfy' && !localBusy" provider="comfy" :active="active" />
-      <AsyncPanel :loader="loadLocalSetup" label="绘图与本地聊天" v-slot="{ component }"><component :is="component" :blocked="nativeBusy" :settings-revision="nativeRevision" @busy="localBusy = $event" @configured="localRevision++" /></AsyncPanel>
+      <AsyncPanel :loader="loadLocalSetup" :label="controlSetupPanelText('local')" v-slot="{ component }"><component :is="component" :blocked="nativeBusy" :settings-revision="nativeRevision" @busy="localBusy = $event" @configured="localRevision++" /></AsyncPanel>
     </div>
     <div v-if="nativeVisited" v-show="mode === 'native'" ref="nativePanel" class="panel-card control-native-options">
       <InferenceSettingsPanel :active="active && mode === 'native'" :blocked="localBusy" :settings-revision="localRevision" @busy="nativeBusy = $event" @configured="nativeRevision++" @ready="nativeReady = true" />
@@ -17,6 +17,8 @@
 </template>
 
 <script setup lang="ts">
+import { controlSetupPanelText } from '@/i18n/controlSetupPanel'
+
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { galleryFiltersText as t } from '@/i18n/galleryFilters'
 import { computed, onActivated, ref } from 'vue'
 import { useEventListener } from '@vueuse/core'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -19,11 +20,11 @@ const props = defineProps<{
 const emit = defineEmits<{ apply: [filters: GalleryFilterSnapshot]; clear: [] }>()
 const presetName = ref('')
 const conditionsRevealed = ref(false), presetsRevealed = ref(false)
-const fields: { key: Exclude<GenerationFilterField, 'seed'>; label: string; all: string }[] = [
-  { key: 'engine', label: '引擎', all: '全部引擎' }, { key: 'model', label: '模型 / Checkpoint', all: '全部模型' },
-  { key: 'outfit', label: '角色 · 服装', all: '全部服装' }, { key: 'size', label: '生成尺寸', all: '全部尺寸' },
-  { key: 'reviewState', label: '候选状态', all: '全部状态' },
-]
+const fields = computed<{ key: Exclude<GenerationFilterField, 'seed'>; label: string; all: string }[]>(() => [
+  { key: 'engine', label: t('engine'), all: t('allEngines') }, { key: 'model', label: t('model'), all: t('allModels') },
+  { key: 'outfit', label: t('outfit'), all: t('allOutfits') }, { key: 'size', label: t('imageSize'), all: t('allSizes') },
+  { key: 'reviewState', label: t('review'), all: t('allStates') },
+])
 const seedInput = computed({
   get: () => conditionText(conditions.value.seed),
   set: (value: string) => { conditions.value = { ...conditions.value, seed: value.trim() ? recordedCondition(recordedSeed(value) || value.trim()) : '' } },
@@ -56,7 +57,7 @@ const matchedPresetId = computed(() => {
 })
 function applyPreset(id: string) {
   const preset = presets.value.find(value => value.id === id)
-  if (preset) { emit('apply', preset.filters); message.value = `已沿用组合：${preset.name}` }
+  if (preset) { emit('apply', preset.filters); message.value = t('applied', { name: preset.name }) }
 }
 async function mutatePreset(action: () => Promise<GalleryFilterPreset[]>, success: string) {
   if (busy.value) return false
@@ -67,38 +68,38 @@ async function mutatePreset(action: () => Promise<GalleryFilterPreset[]>, succes
 }
 const savePreset = (name: string) => {
   const snapshot = normalizeGalleryFilterSnapshot(props.snapshot)
-  return mutatePreset(() => galleryFilterPreferences.save(name, snapshot), '筛选组合已保存，同名组合会更新为当前条件。')
+  return mutatePreset(() => galleryFilterPreferences.save(name, snapshot), t('saved'))
 }
-const removePreset = (id: string) => mutatePreset(() => galleryFilterPreferences.remove(id), '筛选组合已移除。')
-const presetOptions = computed(() => [{ value: '', label: '选择常用组合' }, ...presets.value.map(preset => ({ value: preset.id, label: preset.name }))])
+const removePreset = (id: string) => mutatePreset(() => galleryFilterPreferences.remove(id), t('removed'))
+const presetOptions = computed(() => [{ value: '', label: t('choose') }, ...presets.value.map(preset => ({ value: preset.id, label: preset.name }))])
 async function save() { if (await savePreset(presetName.value)) presetName.value = '' }
 </script>
 
 <template>
-  <section class="gallery-generation-filters" aria-label="生成条件与常用组合">
+  <section class="gallery-generation-filters" :aria-label="t('region')">
     <details class="generation-conditions" @toggle="($event.target as HTMLDetailsElement).open && (conditionsRevealed = true)">
-      <StudioDisclosureSummary><span>按生成条件细选</span><span class="generation-summary">{{ filterCount ? `已选 ${filterCount} 项` : '引擎、服装、尺寸与 Seed' }}</span></StudioDisclosureSummary>
+      <StudioDisclosureSummary><span>{{ t('generationFilters') }}</span><span class="generation-summary">{{ filterCount ? t('selected', { filterCount }) : t('summary') }}</span></StudioDisclosureSummary>
       <div data-disclosure-content>
       <template v-if="conditionsRevealed">
-      <div class="generation-heading"><button class="btn btn-quiet btn-sm" type="button" :disabled="!filterCount" @click="emit('clear')">清除生成条件</button></div>
+      <div class="generation-heading"><button class="btn btn-quiet btn-sm" type="button" :disabled="!filterCount" @click="emit('clear')">{{ t('clear') }}</button></div>
       <div class="generation-fields">
         <template v-for="field in fields" :key="field.key">
           <div v-if="options[field.key].length > 0 && options[field.key].length <= 4" class="generation-field generation-field--pills">
             <span>{{ field.label }}</span>
-            <div class="generation-segments studio-segments studio-segments--compact" role="group" :aria-label="`按${field.label}筛选`">
+            <div class="generation-segments studio-segments studio-segments--compact" role="group" :aria-label="t('byField', { label: field.label })">
               <AnimatedSelection />
-              <button type="button" :aria-pressed="conditions[field.key] === ''" @click="updateCondition(field.key, '')">全部</button>
+              <button type="button" :aria-pressed="conditions[field.key] === ''" @click="updateCondition(field.key, '')">{{ t('all') }}</button>
               <button v-for="opt in options[field.key]" :key="opt.value" type="button" :aria-pressed="conditions[field.key] === opt.value" @click="updateCondition(field.key, opt.value)">{{ opt.label }}</button>
             </div>
           </div>
           <label v-else class="generation-field"><span>{{ field.label }}</span>
-            <StudioSelect :model-value="conditions[field.key]" :label="`按${field.label}筛选`" :options="[{ value: '', label: field.all }, ...options[field.key]]" @update:model-value="updateCondition(field.key, $event)" />
+            <StudioSelect :model-value="conditions[field.key]" :label="t('byField', { label: field.label })" :options="[{ value: '', label: field.all }, ...options[field.key]]" @update:model-value="updateCondition(field.key, $event)" />
           </label>
         </template>
         <div class="generation-field">
-          <label for="gallery-seed-filter">Seed（精确匹配）</label>
-          <div class="generation-seed"><input id="gallery-seed-filter" v-model="seedInput" class="input input-mono" inputmode="numeric" autocomplete="off" placeholder="输入 Seed" :disabled="conditions.seed === UNRECORDED_CONDITION" />
-            <button class="btn btn-ghost" type="button" :aria-pressed="conditions.seed === UNRECORDED_CONDITION" @click="toggleMissingSeed">{{ conditions.seed === UNRECORDED_CONDITION ? '取消未记录' : '未记录' }}</button>
+          <label for="gallery-seed-filter">{{ t('seed') }}</label>
+          <div class="generation-seed"><input id="gallery-seed-filter" v-model="seedInput" class="input input-mono" inputmode="numeric" autocomplete="off" :placeholder="t('enterSeed')" :disabled="conditions.seed === UNRECORDED_CONDITION" />
+            <button class="btn btn-ghost" type="button" :aria-pressed="conditions.seed === UNRECORDED_CONDITION" @click="toggleMissingSeed">{{ conditions.seed === UNRECORDED_CONDITION ? t('clearUnrecorded') : t('unrecorded') }}</button>
           </div>
         </div>
       </div>
@@ -106,19 +107,19 @@ async function save() { if (await savePreset(presetName.value)) presetName.value
       </div>
     </details>
     <details class="generation-presets" @toggle="($event.target as HTMLDetailsElement).open && (presetsRevealed = true)">
-      <StudioDisclosureSummary><ArchiveIcon name="book" /><span>常用筛选组合</span><span v-if="presets.length" class="generation-summary">{{ presets.length }} 组</span></StudioDisclosureSummary>
+      <StudioDisclosureSummary><ArchiveIcon name="book" /><span>{{ t('presets') }}</span><span v-if="presets.length" class="generation-summary">{{ t('presetsCount', { count: presets.length }) }}</span></StudioDisclosureSummary>
       <div data-disclosure-content>
       <template v-if="presetsRevealed">
       <div class="generation-actions">
-        <StudioSelect v-if="presets.length" :model-value="matchedPresetId" label="沿用常用筛选组合" :options="presetOptions" :disabled="busy" @update:model-value="applyPreset(String($event))" />
-        <button v-if="matchedPresetId" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="removePreset(matchedPresetId)">移除此组合</button>
+        <StudioSelect v-if="presets.length" :model-value="matchedPresetId" :label="t('applyPreset')" :options="presetOptions" :disabled="busy" @update:model-value="applyPreset(String($event))" />
+        <button v-if="matchedPresetId" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="removePreset(matchedPresetId)">{{ t('removePreset') }}</button>
       </div>
       <form class="generation-save" @submit.prevent="save">
-        <label for="gallery-filter-name">组合名称</label>
-        <input id="gallery-filter-name" v-model="presetName" class="input" :maxlength="GALLERY_FILTER_NAME_LIMIT" :disabled="busy" autocomplete="off" placeholder="例如：Anima 收藏竖图" required />
-        <button class="btn btn-ghost" type="submit" :disabled="busy || !hasActive || !presetName.trim()">{{ busy ? '正在保存…' : '保存当前组合' }}</button>
+        <label for="gallery-filter-name">{{ t('presetName') }}</label>
+        <input id="gallery-filter-name" v-model="presetName" class="input" :maxlength="GALLERY_FILTER_NAME_LIMIT" :disabled="busy" autocomplete="off" :placeholder="t('presetExample')" required />
+        <button class="btn btn-ghost" type="submit" :disabled="busy || !hasActive || !presetName.trim()">{{ busy ? t('saving') : t('save') }}</button>
       </form>
-      <p v-if="skipped" class="generation-note" role="status">有 {{ skipped }} 条组合暂时无法读取，原始记录已保留。</p>
+      <p v-if="skipped" class="generation-note" role="status">{{ t('unreadable', { skipped }) }}</p>
       <p v-if="message" class="generation-note" role="status">{{ message }}</p>
       <p v-if="error" class="generation-error" role="alert">{{ error }}</p>
       </template>

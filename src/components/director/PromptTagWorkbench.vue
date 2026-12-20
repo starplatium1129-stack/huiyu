@@ -1,17 +1,18 @@
 <template>
   <button class="prompt-workbench-entry" data-control-motion type="button" @click="openWorkbench">
     <span class="prompt-workbench-mark studio-control-icon"><ArchiveIcon name="palette" /></span>
-    <span class="prompt-workbench-copy studio-control-label"><strong>词条工作台</strong><small v-if="pb.manualTags.size">已选 {{ pb.manualTags.size }} 个词条</small></span>
+    <span class="prompt-workbench-copy studio-control-label"><strong>{{ panelText('tagWorkbench') }}</strong><small v-if="pb.manualTags.size">{{ panelText('selected', { count: pb.manualTags.size }) }}</small></span>
     <ArchiveIcon class="prompt-workbench-arrow" name="chevron-down" />
   </button>
   <dialog ref="workbenchDialog" class="prompt-workbench-dialog" :aria-labelledby="headingId"
     @cancel.prevent="motion.close()" @click="onBackdropClick">
-    <header class="prompt-reader-heading"><h2 :id="headingId">词条工作台</h2><button class="btn btn-quiet btn-icon" type="button" aria-label="关闭词条工作台" @click="motion.close()"><ArchiveIcon name="close" /></button></header>
-    <div class="prompt-workbench-body"><DeferredPanel :active="loaded"><AsyncPanel :loader="loadWorkbench" label="词条工作台" v-slot="{ component }"><component :is="component" :prompt-format="promptFormat" :model-profile="modelProfile" /></AsyncPanel></DeferredPanel></div>
+    <header class="prompt-reader-heading"><h2 :id="headingId">{{ panelText('tagWorkbench') }}</h2><button class="btn btn-quiet btn-icon" type="button" :aria-label="panelText('closeTags')" @click="motion.close()"><ArchiveIcon name="close" /></button></header>
+    <div class="prompt-workbench-body"><DeferredPanel :active="loaded"><AsyncPanel :loader="loadWorkbench" :label="panelText('tagWorkbench')" v-slot="{ component }"><component :is="component" :prompt-format="promptFormat" :model-profile="modelProfile" /></AsyncPanel></DeferredPanel></div>
   </dialog>
 </template>
 
 <script setup lang="ts">
+import { drawingNativePromptText as panelText } from '@/i18n/drawingNativePrompt'
 import { nextTick, ref, useId } from 'vue'
 import type { DrawCapabilities, ModelProfile } from '@/utils/promptPolicy'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'

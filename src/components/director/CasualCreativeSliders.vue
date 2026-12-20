@@ -1,19 +1,19 @@
 <template>
-  <div class="casual-creative-sliders" :class="{ 'is-disabled': disabled }" role="region" aria-label="画面采样微调">
+  <div class="casual-creative-sliders" :class="{ 'is-disabled': disabled }" role="region" :aria-label="panelText('samplingTuning')">
     <div class="casual-sliders-header">
       <span class="casual-sliders-title">
         <ArchiveIcon name="spark" />
-        <span>画面微调</span>
+        <span>{{ panelText('tuning') }}</span>
       </span>
       <div class="casual-sliders-actions">
         <button v-if="drawEngine !== 'sd' && !fixedSampling" type="button" class="btn btn-quiet btn-sm casual-reset-btn" :disabled="disabled || !selectedModel" @click="emit('reset-anima')">
-          <ArchiveIcon name="refresh" />恢复推荐
+          <ArchiveIcon name="refresh" />{{ panelText('restoreDefaults') }}
         </button>
-        <span class="casual-sliders-badge">{{ fixedSampling ? '固定参数' : '按模型记忆' }}</span>
+        <span class="casual-sliders-badge">{{ fixedSampling ? panelText('fixedParams') : panelText('savedPerModel') }}</span>
       </div>
     </div>
 
-    <p v-if="fixedSampling" class="casual-slider-hint">固定采样参数：CFG {{ currentCfg }} · {{ currentSteps }} 步</p>
+    <p v-if="fixedSampling" class="casual-slider-hint">{{ panelText('fixedSampling', { currentCfg, currentSteps }) }}</p>
     <template v-else>
     <StudioSlider
       :id="cfgSliderId"
@@ -26,7 +26,7 @@
       class="casual-range-input"
       @update:model-value="onCfgChange"
     >
-      <template #label>画面遵循强度 <small>CFG</small></template>
+      <template #label>{{ panelText('guidance') }} <small>CFG</small></template>
     </StudioSlider>
 
     <StudioSlider
@@ -35,19 +35,20 @@
       :min="1"
       :max="stepsMax"
       :step="1"
-      unit=" 步"
+      :unit="panelText('stepsSuffix')"
       :disabled="disabled"
       compact
       class="casual-range-input"
       @update:model-value="onStepsChange"
     >
-      <template #label>采样精细度 <small>Steps</small></template>
+      <template #label>{{ panelText('samplingDetail') }} <small>Steps</small></template>
     </StudioSlider>
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import { drawingInspectorText as panelText } from '@/i18n/drawingInspector'
 import { computed, useId } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'

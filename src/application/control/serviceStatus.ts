@@ -5,12 +5,6 @@ export function sameOperation(op: ControlOperationView, other: ControlOperationV
     && other.startedAt === op.startedAt && other.workspacePath === op.workspacePath
 }
 
-export function formatControlUptime(seconds: number) {
-  const v = Math.max(0, Number(seconds) || 0)
-  if (v < 60) return v + ' 秒'
-  const m = Math.floor(v / 60)
-  return m < 60 ? m + ' 分钟' : Math.floor(m / 60) + ' 小时 ' + (m % 60) + ' 分钟'
-}
 export function formatControlVram(bytes: number) {
   const n = Number(bytes) || 0
   if (n <= 0) return ''

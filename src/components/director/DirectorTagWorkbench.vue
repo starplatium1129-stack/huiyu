@@ -1,21 +1,21 @@
 <template>
   <div ref="workbench" class="panel step-panel advanced-decision expert-tag-panel" id="stepTags">
     <TagListTooltip :root="workbench" />
-    <section class="tag-browser" :aria-label="isOutfitLibrary ? '搜索与选择服装' : '搜索与选择词条'">
+    <section class="tag-browser" :aria-label="isOutfitLibrary ? t('selectOutfit') : t('selectTag')">
       <div class="tag-dictionary-heading">
-        <strong v-if="isOutfitLibrary">服装库</strong>
-        <strong v-else>{{ gelbooruDictionary ? 'Gelbooru 词库' : '本地词条' }}<small v-if="gelbooruDictionary" class="expert-tag-count">已核验 {{ verifiedTagCount }} 条</small></strong>
-        <a v-if="!isOutfitLibrary && usesTagSyntax" class="tag-dictionary-link" href="https://gelbooru.com/index.php?page=tags&amp;s=list" target="_blank" rel="noopener noreferrer" aria-label="打开 Gelbooru 词典，在新窗口打开"><ArchiveIcon name="search" />Gelbooru 查词</a>
+        <strong v-if="isOutfitLibrary">{{ t('outfitLibrary') }}</strong>
+        <strong v-else>{{ gelbooruDictionary ? t('gelbooruTags') : t('localTags') }}<small v-if="gelbooruDictionary" class="expert-tag-count">{{ t('verified', { verifiedTagCount }) }}</small></strong>
+        <a v-if="!isOutfitLibrary && usesTagSyntax" class="tag-dictionary-link" href="https://gelbooru.com/index.php?page=tags&amp;s=list" target="_blank" rel="noopener noreferrer" :aria-label="t('lookupAria')"><ArchiveIcon name="search" />{{ t('lookup') }}</a>
       </div>
-      <p v-if="!isOutfitLibrary && isAnima" class="tag-dictionary-note">词条 Gelbooru · 画师 Danbooru</p>
-      <p v-else-if="!isOutfitLibrary && isMoss" class="tag-dictionary-note">词条 + 自然语言 · 括号权重不生效</p>
-      <p v-else-if="!isOutfitLibrary && promptFormat === 'natural-language'" class="tag-dictionary-note">自动编译为自然语言</p>
+      <p v-if="!isOutfitLibrary && isAnima" class="tag-dictionary-note">{{ t('sources') }}</p>
+      <p v-else-if="!isOutfitLibrary && isMoss" class="tag-dictionary-note">{{ t('mossSyntax') }}</p>
+      <p v-else-if="!isOutfitLibrary && promptFormat === 'natural-language'" class="tag-dictionary-note">{{ t('naturalSyntax') }}</p>
       <div class="tag-search-row">
-        <StudioSearch v-model="tagSearch" class="tag-search" :label="isOutfitLibrary ? '搜索服装' : '搜索词条'"
-          :placeholder="isOutfitLibrary ? '搜索服装、角色或词条…' : '搜索中文含义、英文词条或别名…'" />
-        <button class="btn btn-quiet btn-sm" type="button" aria-controls="manual-tag-entry" @click="focusTagInput">自选词条</button>
+        <StudioSearch v-model="tagSearch" class="tag-search" :label="isOutfitLibrary ? t('searchOutfits') : t('searchTags')"
+          :placeholder="isOutfitLibrary ? t('outfitPlaceholder') : t('tagPlaceholder')" />
+        <button class="btn btn-quiet btn-sm" type="button" aria-controls="manual-tag-entry" @click="focusTagInput">{{ t('manualTags') }}</button>
       </div>
-      <div class="tag-categories studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="词条与服装分类">
+      <div class="tag-categories studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="t('categories')">
         <AnimatedSelection />
         <button v-for="cat in tagCategories" :key="cat.id" type="button" :aria-pressed="tagCategory === cat.id" @click="tagCategory = cat.id">{{ cat.label }}</button>
       </div>
@@ -32,23 +32,23 @@
           </button>
         <div v-if="hiddenTagCount" :key="visibleTags.length" ref="tagLoadSentinel" class="workbench-load-sentinel" aria-hidden="true"></div>
         <div v-if="!visibleTags.length" class="tag-results-empty" role="status">
-          <span>没有匹配的词条，试试其他关键词或分类。</span>
-          <button v-if="tagSearch || tagCategory !== 'all'" class="btn btn-ghost btn-sm tw:mt-s-2" type="button" @click="tagSearch = ''; tagCategory = 'all'">重置词条筛选</button>
+          <span>{{ t('noMatches') }}</span>
+          <button v-if="tagSearch || tagCategory !== 'all'" class="btn btn-ghost btn-sm tw:mt-s-2" type="button" @click="tagSearch = ''; tagCategory = 'all'">{{ t('resetFilters') }}</button>
         </div>
       </div>
       <div v-if="!isOutfitLibrary && matchedTags.length" class="tag-more-hint">
-        <span>已显示 {{ visibleTags.length }} / {{ matchedTags.length }} 个词条</span>
+        <span>{{ t('shown', { count: visibleTags.length, value2: matchedTags.length }) }}</span>
         <button v-if="matchedTags.length > TAG_RENDER_LIMIT" class="btn btn-quiet btn-sm" type="button"
-          :aria-disabled="!hiddenTagCount" @click="tagLimit += hiddenTagCount ? TAG_RENDER_LIMIT : 0">{{ hiddenTagCount ? '显示更多' : '已显示全部' }}</button>
+          :aria-disabled="!hiddenTagCount" @click="tagLimit += hiddenTagCount ? TAG_RENDER_LIMIT : 0">{{ hiddenTagCount ? t('more') : t('allShown') }}</button>
       </div>
     </section>
-    <section class="tag-editor" aria-label="自选词条">
+    <section class="tag-editor" :aria-label="t('manualTags')">
     <div class="tag-editor-entry">
     <div class="panel-title expert-tags-header">
-      <label for="manual-tag-entry">自选词条 <small class="expert-tag-count" v-if="pb.manualTags.size">已选 {{ pb.manualTags.size }} 个</small></label>
+      <label for="manual-tag-entry">{{ t('manualTags') }} <small class="expert-tag-count" v-if="pb.manualTags.size">{{ t('selected', { count: pb.manualTags.size }) }}</small></label>
       <div v-if="pb.manualTags.size || pb.randomVariation" class="expert-tags-actions">
-        <button v-if="pb.randomVariation?.generated && pb.inspirationInputs().keepManualTags.length" type="button" class="btn btn-quiet btn-sm" @click="clearInspiration">仅清空灵感</button>
-        <button type="button" class="btn btn-quiet btn-sm clear-tags-btn" @click="clearTags">{{ pb.manualTags.size ? '清空词条' : '清空灵感' }}</button>
+        <button v-if="pb.randomVariation?.generated && pb.inspirationInputs().keepManualTags.length" type="button" class="btn btn-quiet btn-sm" @click="clearInspiration">{{ t('clearOnlyInspiration') }}</button>
+        <button type="button" class="btn btn-quiet btn-sm clear-tags-btn" @click="clearTags">{{ pb.manualTags.size ? t('clearTags') : t('clearInspiration') }}</button>
       </div>
     </div>
     <div class="tag-suggest-wrap">
@@ -60,12 +60,12 @@
         type="text"
         role="combobox"
         autocomplete="off"
-        aria-label="添加词条"
+        :aria-label="t('addTags')"
         aria-autocomplete="list"
         :aria-expanded="suggestionsVisible"
         :aria-controls="suggestionsVisible ? suggestListboxId : undefined"
         :aria-activedescendant="activeSuggestionId"
-        placeholder="输入或批量粘贴词条，按回车添加…"
+        :placeholder="t('entryPlaceholder')"
         spellcheck="false"
         autocorrect="off"
         autocapitalize="off"
@@ -78,7 +78,7 @@
         :id="suggestListboxId"
         class="tag-suggest-list"
         role="listbox"
-        aria-label="词条建议"
+        :aria-label="t('suggestions')"
       >
         <li
           v-for="(tag, index) in inputSuggestions"
@@ -102,28 +102,29 @@
     <div role="status" class="tag-entry-hint" v-if="feedback.length">
       {{ feedback.at(-1) }}
       <details v-if="feedback.length > 1">
-        <summary>查看替换记录</summary>
+        <summary>{{ t('replacements') }}</summary>
         <div v-for="(line, index) in feedback.slice(0, -1)" :key="index">{{ line }}</div>
       </details>
     </div>
-    <small v-else class="tag-entry-hint">支持逗号、顿号或换行分隔，按回车添加；方向键可挑选词库建议。</small>
+    <small v-else class="tag-entry-hint">{{ t('entryHelp') }}</small>
     </div>
     <div v-if="pb.manualTags.size" class="manual-tags" :class="{ 'manual-tags-long': manualRows.length > 48 }">
         <span v-for="{ tag, meaning, label } in manualRows" :key="tag" :data-tag-hint="meaning" class="manual-tag" :data-weight-tier="isMoss ? 'normal' : tagWeightTier(tag)">
           <span class="manual-tag-text">
             <span class="manual-tag-en">{{ displayTag(tag) }}</span>
             <span v-if="label" class="manual-tag-cn">{{ label }}</span>
-            <span v-if="isSuppressed(tag)" class="manual-tag-cn">暂不生效</span>
+            <span v-if="isSuppressed(tag)" class="manual-tag-cn">{{ t('inactive') }}</span>
           </span>
-          <button type="button" class="btn btn-quiet btn-sm btn-icon" :aria-label="'移除词条 ' + tag" @click="removeTag(tag, $event)"><ArchiveIcon name="close" /></button>
+          <button type="button" class="btn btn-quiet btn-sm btn-icon" :aria-label="t('removeTag', { tag })" @click="removeTag(tag, $event)"><ArchiveIcon name="close" /></button>
         </span>
     </div>
-    <p v-if="pb.isPopular" class="popular-tags-note">热门角色不加载宁宁/夏目 LoRA 控制词；词库中的词条可用于专家模式微调。</p>
+    <p v-if="pb.isPopular" class="popular-tags-note">{{ t('popularHelp') }}</p>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { drawingTagsText as t } from '@/i18n/drawingTags'
 import { ref, computed, useId, watch } from 'vue'
 import { useBrowseSearch } from '@/composables/useBrowseSearch'
 import { useIntersectionObserver } from '@vueuse/core'
@@ -139,7 +140,6 @@ import DirectorOutfitLibrary from '@/components/director/DirectorOutfitLibrary.v
 import { confirmAction } from '@/composables/useConfirm'
 import {
   R18_CONTROLS,
-  TAG_CATEGORY_LABELS,
   NON_MANUAL_TAGS,
   normalizeCatalogKey,
 } from '@/composables/scene/useDirectorCatalog'
@@ -178,7 +178,7 @@ function tagDescription(tag: TagEntry): string {
   const meaning = tagMeaning(tag.en, tag.cn)
   return tag.source === 'gelbooru' && tag.verification?.canonicalTag === tag.en
     ? `${meaning}\nGelbooru · ${tag.verification.canonicalTag} · ${tag.verification.checkedAt.slice(0, 10)}`
-    : tag.source === 'huiyu/lora' ? `${meaning}\n项目 LoRA 控制词` : meaning
+    : tag.source === 'huiyu/lora' ? t('loraControl', { meaning }) : meaning
 }
 
 const { query: tagSearch, settledQuery: debouncedTagSearch } = useBrowseSearch('', 100)
@@ -237,7 +237,7 @@ const tagCategory = ref('all')
 const isOutfitLibrary = computed(() => tagCategory.value === 'Clothing')
 
 function applySuggestion(tag: IndexedTag) {
-  if (pb.addManualTag(tag.en) === 'duplicate') pb.flash(`词条「${tag.cn || tag.label.value}」已存在`)
+  if (pb.addManualTag(tag.en) === 'duplicate') pb.flash(t('alreadyPresent', { value1: tag.cn || tag.label.value }))
   tagInputText.value = ''
   activeSuggestionIndex.value = -1
   suggestDismissed.value = false
@@ -281,7 +281,7 @@ function clearInspiration() {
   if (!pb.randomVariation?.generated) return
   pb.clearRandomVariation()
   focusTagInput()
-  pb.flash('已清空灵感，保留手选内容')
+  pb.flash(t('clearedInspiration'))
 }
 
 // A confirmed full clear must retire every layer created by the roll, even
@@ -292,23 +292,23 @@ async function clearTags() {
   if (!count && !variation) return
   const before = JSON.stringify(pb.snapshotStyleLayers())
   const ok = await confirmAction({
-    title: count ? `清空已激活的 ${count} 个词条？` : '清空本次灵感？',
-    message: !variation ? '将移除当前全部自选词条与反推标签，此操作无法撤销。'
+    title: () => count ? t('confirmTags', { count }) : t('confirmInspiration'),
+    message: () => !variation ? t('clearManualWarning')
       : variation.generated
-        ? '将移除全部自选词条、反推标签和随机灵感。手选画师和场景设置会保留。'
-        : '旧版灵感未区分手选来源。将清空全部词条和画师，重置情绪、镜头、光照、构图和色调。',
-    confirmLabel: count ? '清空词条' : '清空灵感',
+        ? t('clearGeneratedWarning')
+        : t('clearLegacyWarning'),
+    confirmLabel: () => count ? t('clearTags') : t('clearInspiration'),
     danger: true,
   })
   if (!ok) return
   if (JSON.stringify(pb.snapshotStyleLayers()) !== before) {
-    pb.flash('提示词已更新，请重新确认清空范围')
+    pb.flash(t('promptChanged'))
     return
   }
   pb.clearRandomVariation(true)
   pb.manualTags = new Set()
   focusTagInput()
-  pb.flash(variation ? '已清空词条和随机灵感' : '已清空词条')
+  pb.flash(variation ? t('clearedBoth') : t('clearedTags'))
 }
 
 // The catalog is the only vocabulary authority, including registered LoRA
@@ -322,10 +322,23 @@ const categoryForTag = (tag: TagEntry) => r18Tags.has(tag.en) ? 'Mature' : tag.c
 const clothingTags = computed(() => tagCatalog.value.filter(tag => categoryForTag(tag) === 'Clothing'))
 const categoryOrder = ['Character', 'Clothing', 'Action', 'Emotion', 'Scene', 'Lighting', 'Appearance', 'Body', 'Camera', 'Style', 'Mature']
 const tagCategories = computed(() => {
+  const labels: Record<string, string> = {
+    Character: t('character'),
+    Clothing: t('clothing'),
+    Action: t('action'),
+    Emotion: t('emotion'),
+    Scene: t('scene'),
+    Lighting: t('lighting'),
+    Appearance: t('appearance'),
+    Body: t('body'),
+    Camera: t('camera'),
+    Style: t('style'),
+    Mature: t('mature'),
+  }
   const found = new Set(tagCatalog.value.map(categoryForTag).filter(Boolean))
   found.add('Clothing')
   const ordered = categoryOrder.filter(id => found.delete(id))
-  return ['all', ...ordered, ...found].map(id => ({ id, label: id === 'all' ? '全部词条' : TAG_CATEGORY_LABELS[id] || id }))
+  return ['all', ...ordered, ...found].map(id => ({ id, label: id === 'all' ? t('allTags') : labels[id] || id }))
 })
 
 /** 一次最多渲染多少条：目录基数远大于此，硬截断必须如实告知（见 hiddenTagCount）。 */

@@ -1,14 +1,15 @@
 <template>
   <div class="outfit-override-note" role="status">
     <ArchiveIcon name="wardrobe" class="outfit-override-icon" />
-    <span class="outfit-override-text">已换装为「{{ outfitOverrideLabel }}」</span>
+    <span class="outfit-override-text">{{ panelText('outfit', { outfitOverrideLabel }) }}</span>
     <button type="button" class="outfit-override-restore" @click="pb.clearOutfitOverride()">
-      恢复原服装
+      {{ panelText('restoreOutfit') }}
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
+import { drawingCanvasActionsText as panelText } from '@/i18n/drawingCanvasActions'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { usePromptTagTools } from '@/composables/prompt/usePromptTagTools'

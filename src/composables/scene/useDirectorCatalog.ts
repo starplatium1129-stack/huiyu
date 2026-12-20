@@ -8,22 +8,6 @@ interface OutfitBundle {
   tags: string[]
 }
 
-export const TAG_CATEGORY_LABELS: Record<string, string> = {
-  all: '全部',
-  Clothing: '服装',
-  Action: '动作',
-  Emotion: '情绪',
-  Scene: '场景',
-  Lighting: '光照',
-  Appearance: '外观',
-  Camera: '镜头',
-  Style: '画风',
-  Body: '身体',
-  Mature: '成人',
-  Character: '角色',
-  'Official Outfit': '官方服装',
-}
-
 /**
  * UI catalog key normalization only. Prompt token policy stays inside
  * usePromptAssembly/promptPolicy so this view remains a consumer.

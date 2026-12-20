@@ -1,13 +1,13 @@
 <template>
   <div ref="stage" class="candidate-viewport" role="group" tabindex="0"
-    :aria-label="`${title}对比画面，加减键缩放、方向键移动、Home 复位`"
+    :aria-label="t('viewport', { title })"
     @wheel="wheel" @keydown="keydown" @dblclick="doubleClick" @blur="stopPan()"
     @pointerdown="startPan" @pointermove="pan" @pointerup="stopPan" @pointercancel="stopPan" @lostpointercapture="stopPan">
     <img v-if="imageRequest.src" v-show="imageState !== 'error'" :key="imageRequest.token" ref="image" :src="imageRequest.src" :data-attempt="imageRequest.token"
       :crossorigin="runtimeResourceCors()" :alt="title" draggable="false" @load="onLoad" @error="onError" />
     <div v-if="imageState !== 'ready' || error || loading" class="candidate-image-feedback">
-      <p :role="loading || imageState === 'loading' ? 'status' : 'alert'">{{ loading || imageState === 'loading' ? '正在读取原图…' : error || '原图暂不可用，作品记录仍保留。' }}</p>
-      <button v-if="!loading && imageState !== 'loading'" class="btn btn-ghost btn-sm" type="button" @pointerdown.stop @click.stop="retry">重新读取原图</button>
+      <p :role="loading || imageState === 'loading' ? 'status' : 'alert'">{{ loading || imageState === 'loading' ? t('loadingOriginal') : error || t('originalUnavailable') }}</p>
+      <button v-if="!loading && imageState !== 'loading'" class="btn btn-ghost btn-sm" type="button" @pointerdown.stop @click.stop="retry">{{ t('reloadOriginal') }}</button>
     </div>
   </div>
 </template>
@@ -58,6 +58,7 @@ export type CandidateViewportState = ReturnType<typeof useCandidateViewport>
 </script>
 
 <script setup lang="ts">
+import { galleryCompareText as t } from '@/i18n/galleryCompare'
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 const props = defineProps<{ id: string | number; src: string; title: string; viewport: CandidateViewportState; loading: boolean; error: string; revision: number; active: boolean }>()
 const emit = defineEmits<{ retry: [] }>()

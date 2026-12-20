@@ -1,10 +1,10 @@
 <template>
-  <aside class="artist-reference" aria-label="画师画风与代表作预览">
+  <aside class="artist-reference" :aria-label="t('region')">
     <div class="reference-topbar">
-      <strong class="reference-heading">画风档案</strong>
-      <div class="reference-mode-tabs studio-segments studio-segments--compact" role="group" aria-label="预览模式">
+      <strong class="reference-heading">{{ t('profile') }}</strong>
+      <div class="reference-mode-tabs studio-segments studio-segments--compact" role="group" :aria-label="t('mode')">
         <button type="button" :aria-pressed="panelMode === 'inspect'" @click="panelMode = 'inspect'">
-          当前浏览
+          {{ t('browsing') }}
         </button>
         <button
           type="button"
@@ -12,26 +12,26 @@
           :aria-disabled="!selectedItems.length ? 'true' : undefined"
           @click="selectedItems.length && (panelMode = 'compare')"
         >
-          已选对比 <span class="reference-count">{{ selectedItems.length }}</span>
+          {{ t('compareSelected') }} <span class="reference-count">{{ selectedItems.length }}</span>
         </button>
       </div>
     </div>
 
     <p v-if="assets.initialLoading.value && !assets.entries.value.length" class="reference-message" role="status">
-      正在读取画师样张…
+      {{ t('loading') }}
     </p>
     <div v-else-if="assets.error.value && !assets.entries.value.length" class="reference-message" role="status">
-      <span>参考样张暂时无法读取。</span>
-      <button class="btn btn-quiet btn-sm" type="button" @click="reload">重新读取</button>
+      <span>{{ t('loadFailed') }}</span>
+      <button class="btn btn-quiet btn-sm" type="button" @click="reload">{{ t('reload') }}</button>
     </div>
 
     <!-- 已选画师并排对照视图 -->
     <div v-else-if="panelMode === 'compare' && selectedItems.length" class="reference-compare-view">
       <div class="compare-toolbar">
-        <span class="compare-hint">同屏对照 {{ selectedItems.length }} 位已选画师的笔触与色调</span>
-        <div v-if="anySelectedHasDual" class="compare-role-switch" role="group" aria-label="对照样张类型">
-          <button type="button" class="role-pill" :aria-pressed="compareRole === 'benchmark'" @click="compareRole = 'benchmark'">同题对照</button>
-          <button type="button" class="role-pill" :aria-pressed="compareRole === 'signature'" @click="compareRole = 'signature'">招牌效果</button>
+        <span class="compare-hint">{{ t('compareHint', { count: selectedItems.length }) }}</span>
+        <div v-if="anySelectedHasDual" class="compare-role-switch" role="group" :aria-label="t('sampleType')">
+          <button type="button" class="role-pill" :aria-pressed="compareRole === 'benchmark'" @click="compareRole = 'benchmark'">{{ t('benchmark') }}</button>
+          <button type="button" class="role-pill" :aria-pressed="compareRole === 'signature'" @click="compareRole = 'signature'">{{ t('signatureEffect') }}</button>
         </div>
       </div>
 
@@ -45,7 +45,7 @@
             v-if="compareSampleFor(item.id)"
             class="compare-image-link"
             :to="{ path: '/showcase', query: { scene: compareSampleFor(item.id)!.id } }"
-            :aria-label="`在参考画册查看${item.option.cnName || item.option.name}的样张`"
+            :aria-label="t('openArtist', { value1: item.option.cnName || item.option.name })"
             @click="$emit('view')"
           >
             <ShowcasePreviewSource :src="assets.imageUrl(compareSampleFor(item.id)!.id)" v-slot="{ image, loaded, failed }">
@@ -53,14 +53,14 @@
                 v-if="image.src && !failed"
                 v-bind="image"
                 :class="{ ready: loaded }"
-                :alt="`${item.option.cnName || item.option.name}画风对照样张`"
+                :alt="t('comparisonAlt', { value1: item.option.cnName || item.option.name })"
                 loading="lazy"
                 decoding="async"
               />
-              <span v-else class="reference-fallback">预览暂不可用</span>
+              <span v-else class="reference-fallback">{{ t('unavailable') }}</span>
             </ShowcasePreviewSource>
           </RouterLink>
-          <div v-else class="reference-fallback">暂无样张</div>
+          <div v-else class="reference-fallback">{{ t('noSample') }}</div>
           <p class="compare-desc">{{ item.option.bestFor || item.option.description }}</p>
         </article>
       </div>
@@ -83,21 +83,21 @@
           @click="$emit('toggle', focusedArtist.id)"
         >
           <ArchiveIcon :name="isFocusedSelected ? 'close' : 'plus'" />
-          <span>{{ isFocusedSelected ? '移出已选' : '选用画风' }}</span>
+          <span>{{ isFocusedSelected ? t('deselect') : t('select') }}</span>
         </button>
       </div>
 
       <!-- 样张画框（支持招牌 / 同题切换 + 按住对比无画师原版） -->
       <div class="inspect-stage">
         <div class="stage-bar">
-          <div v-if="hasBothRoles" class="stage-role-tabs" role="group" aria-label="切换样张视角">
+          <div v-if="hasBothRoles" class="stage-role-tabs" role="group" :aria-label="t('switchView')">
             <button
               type="button"
               class="role-pill"
               :aria-pressed="activeRole === 'signature'"
               @click="selectRole('signature')"
             >
-              招牌风格
+              {{ t('signature') }}
             </button>
             <button
               type="button"
@@ -105,13 +105,13 @@
               :aria-pressed="activeRole === 'benchmark'"
               @click="selectRole('benchmark')"
             >
-              同题对照
+              {{ t('benchmark') }}
             </button>
           </div>
           <span v-else-if="displayedSample" class="stage-role-badge">
-            {{ showingBaseline ? '无画师原版' : activeRole === 'signature' ? '招牌风格样张' : '同题对照样张' }}
+            {{ showingBaseline ? t('baseline') : activeRole === 'signature' ? t('signatureSample') : t('benchmarkSample') }}
           </span>
-          <span v-else class="stage-role-badge">待补基准样张</span>
+          <span v-else class="stage-role-badge">{{ t('baselinePending') }}</span>
 
           <button
             v-if="canCompareBaseline"
@@ -125,7 +125,7 @@
             @click="onBaselineClick"
           >
             <ArchiveIcon name="compare" />
-            <span>{{ showingBaseline ? '原版对照中' : '对比无画师原版' }}</span>
+            <span>{{ showingBaseline ? t('viewingBaseline') : t('compareOriginal') }}</span>
           </button>
         </div>
 
@@ -133,7 +133,7 @@
           v-if="displayedSample"
           class="reference-image"
           :to="{ path: '/showcase', query: { scene: displayedSample.id } }"
-          :aria-label="`在参考画册查看${focusedArtist.cnName || focusedArtist.name}的${showingBaseline ? '无画师原版对照' : activeRole === 'signature' ? '招牌风格' : '同题对照'}样张`"
+          :aria-label="t('openSample', { value1: focusedArtist.cnName || focusedArtist.name, value2: showingBaseline ? t('baselineComparison') : activeRole === 'signature' ? t('signature') : t('benchmark') })"
           @click="$emit('view')"
         >
           <ShowcasePreviewSource :src="assets.imageUrl(displayedSample.id)" v-slot="{ image, loaded, failed }">
@@ -141,60 +141,71 @@
               v-if="image.src && !failed"
               v-bind="image"
               :class="{ ready: loaded }"
-              :alt="showingBaseline ? '无画师基准原版对照样张' : `${focusedArtist.cnName || focusedArtist.name}${activeRole === 'signature' ? '招牌风格' : '同题对照'}样张`"
+              :alt="showingBaseline ? t('baselineAlt') : t('sampleAlt', { value1: focusedArtist.cnName || focusedArtist.name, value2: activeRole === 'signature' ? t('signature') : t('benchmark') })"
               decoding="async"
             />
-            <span v-else class="reference-fallback">预览暂不可用</span>
+            <span v-else class="reference-fallback">{{ t('unavailable') }}</span>
           </ShowcasePreviewSource>
-          <span v-if="showingBaseline" class="stage-baseline-tag">当前显示：无画师原版</span>
+          <span v-if="showingBaseline" class="stage-baseline-tag">{{ t('currentOriginal') }}</span>
         </RouterLink>
         <div v-else class="reference-fallback reference-fallback--tall">
           <ArchiveIcon name="image" class="fallback-icon" />
-          <span>该画师暂未发布参考样张</span>
+          <span>{{ t('notPublished') }}</span>
         </div>
       </div>
 
       <!-- 画师风味档案 -->
       <div class="inspect-dossier">
-        <div v-if="focusedArtist.traits?.length" class="dossier-traits" aria-label="画风特征">
+        <div v-if="focusedArtist.traits?.length" class="dossier-traits" :aria-label="t('traits')">
           <span v-for="trait in focusedArtist.traits" :key="trait" class="trait-chip">
-            {{ ARTIST_TRAIT_LABELS[trait] }}
+            {{ t(traitLabels[trait]) }}
           </span>
         </div>
 
         <p class="dossier-summary">{{ focusedArtist.description }}</p>
 
         <section v-if="focusedWorks.length" class="dossier-block">
-          <h4 class="dossier-label">代表作 / 知名领域</h4>
+          <h4 class="dossier-label">{{ t('works') }}</h4>
           <ul class="dossier-works" role="list">
             <li v-for="work in focusedWorks" :key="work" class="work-pill">{{ work }}</li>
           </ul>
         </section>
 
         <section v-if="focusedArtist.bestFor" class="dossier-block dossier-block--best">
-          <h4 class="dossier-label">最适合用来画</h4>
+          <h4 class="dossier-label">{{ t('subjects') }}</h4>
           <p class="dossier-best">{{ focusedArtist.bestFor }}</p>
         </section>
 
         <div class="dossier-meta">
           <span>Anima：<code>{{ focusedArtist.animaTag }}</code></span>
-          <span v-if="displayedSample?.meta?.model">样张底模：<code>{{ displayedSample.meta.model }}</code></span>
+          <span v-if="displayedSample?.meta?.model">{{ t('baseModel') }}<code>{{ displayedSample.meta.model }}</code></span>
         </div>
       </div>
     </div>
 
-    <p v-else class="reference-message">将鼠标移到或聚焦任意画师卡片，即可查看画风样张与代表作档案。</p>
+    <p v-else class="reference-message">{{ t('browseHelp') }}</p>
   </aside>
 </template>
 
 <script setup lang="ts">
+import { drawingArtistText as t, type DrawingArtistMessageKey } from '@/i18n/drawingArtist'
 import { computed, ref, watch } from 'vue'
 import type { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import type { ArtistStyleEngine, ArtistStyleOption } from '@/config/artistStyles'
-import { ARTIST_TRAIT_LABELS } from '@/config/artistStyleCatalog'
+import type { ArtistStyleEngine, ArtistStyleOption, ArtistTraitId } from '@/config/artistStyles'
 import type { ArtistSampleIndex, ShowcaseEntry } from '@/utils/showcaseManifest'
+
+const traitLabels = {
+  'cel': 'traitCel',
+  'semi-impasto': 'traitSemiImpasto',
+  'impasto': 'traitImpasto',
+  'watercolor': 'traitWatercolor',
+  'luminous': 'traitLuminous',
+  'dramatic': 'traitDramatic',
+  'vivid': 'traitVivid',
+  'crisp-line': 'traitCrispLine',
+} as const satisfies Record<ArtistTraitId, DrawingArtistMessageKey>
 
 interface SelectedArtistView {
   id: string
@@ -296,9 +307,9 @@ function onBaselineClick() {
 }
 
 function weightLabel(weight: number): string {
-  if (weight >= 1.1) return `${weight} 主`
-  if (weight <= 0.8) return `${weight} 辅`
-  return `${weight} 标`
+  if (weight >= 1.1) return t('primary', { weight })
+  if (weight <= 0.8) return t('secondary', { weight })
+  return t('standard', { weight })
 }
 
 function reload() {

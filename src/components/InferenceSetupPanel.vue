@@ -2,77 +2,77 @@
   <section ref="panel" class="inference-setup" aria-labelledby="native-setup-title">
     <div class="setup-intro">
       <span class="setup-mark"><ArchiveIcon name="spark" /></span>
-      <div><h3 id="native-setup-title" ref="title" tabindex="-1">{{ videoRequested || isVideo ? '准备本机视频' : '准备本机模型' }}</h3></div>
+      <div><h3 id="native-setup-title" ref="title" tabindex="-1">{{ videoRequested || isVideo ? inferenceSetupPanelText('prepareVideo') : inferenceSetupPanelText('prepareLocal') }}</h3></div>
     </div>
-    <ol class="setup-route" aria-label="配置流程">
-      <li :aria-current="!workspacePending && !pendingRestart && !nativeEnabled ? 'step' : undefined"><span>1</span>准备模型</li>
-      <li :aria-current="pendingRestart || workspacePending ? 'step' : undefined"><span>2</span>启用引擎</li>
-      <li :aria-current="nativeEnabled ? 'step' : undefined"><span>3</span>{{ isVideo || videoRequested ? '进入故事短片' : '进入画室' }}</li>
+    <ol class="setup-route" :aria-label="inferenceSetupPanelText('setupSteps')">
+      <li :aria-current="!workspacePending && !pendingRestart && !nativeEnabled ? 'step' : undefined"><span>1</span>{{ inferenceSetupPanelText('prepareModels') }}</li>
+      <li :aria-current="pendingRestart || workspacePending ? 'step' : undefined"><span>2</span>{{ inferenceSetupPanelText('enableEngine') }}</li>
+      <li :aria-current="nativeEnabled ? 'step' : undefined"><span>3</span>{{ isVideo || videoRequested ? inferenceSetupPanelText('openVideo') : inferenceSetupPanelText('openStudio') }}</li>
     </ol>
     <div class="setup-location">
       <ArchiveIcon name="folder" />
       <div>
-        <span class="setup-label">存放位置</span>
-        <code>{{ workspaceDraft || plan?.workspacePath || '正在读取…' }}</code>
-        <small v-if="!workspacePending && plan?.freeBytes !== null && plan?.freeBytes !== undefined">可用 {{ formatSetupBytes(plan.freeBytes) }}</small>
-        <small v-if="workspaceOnCDrive && !nativeEnabled && setupRequiredBytes > 0">当前位于 C 盘，本次准备需 {{ formatSetupBytes(setupRequiredBytes) }} 可用空间。</small>
+        <span class="setup-label">{{ inferenceSetupPanelText('location') }}</span>
+        <code>{{ workspaceDraft || plan?.workspacePath || inferenceSetupPanelText('reading') }}</code>
+        <small v-if="!workspacePending && plan?.freeBytes !== null && plan?.freeBytes !== undefined">{{ inferenceSetupPanelText('available', { value: formatSetupBytes(plan.freeBytes) }) }}</small>
+        <small v-if="workspaceOnCDrive && !nativeEnabled && setupRequiredBytes > 0">{{ inferenceSetupPanelText('systemDrive', { value: formatSetupBytes(setupRequiredBytes) }) }}</small>
       </div>
-      <div class="setup-actions"><button v-if="desktop" ref="workspaceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="openWorkspace">更换位置</button><button v-if="desktop && plan && !workspacePending" class="btn btn-quiet btn-sm" type="button" @click="openFolder">打开文件夹</button></div>
+      <div class="setup-actions"><button v-if="desktop" ref="workspaceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="openWorkspace">{{ inferenceSetupPanelText('changeLocation') }}</button><button v-if="desktop && plan && !workspacePending" class="btn btn-quiet btn-sm" type="button" @click="openFolder">{{ inferenceSetupPanelText('openFolder') }}</button></div>
     </div>
     <p v-if="workspaceError" class="setup-error" role="alert">{{ workspaceError }}</p>
-    <div v-if="workspacePending" class="setup-status" role="status"><ArchiveIcon name="info" /><div><strong>存放位置已更改</strong><p>重启绘遇后，在新目录继续准备。已有文件会保留。</p></div></div>
+    <div v-if="workspacePending" class="setup-status" role="status"><ArchiveIcon name="info" /><div><strong>{{ inferenceSetupPanelText('locationChanged') }}</strong><p>{{ inferenceSetupPanelText('restartLocation') }}</p></div></div>
     <template v-else-if="plan">
       <div class="setup-field setup-model-choice">
-        <div v-if="showModelModes" class="studio-segments setup-model-modes" role="group" aria-label="模型运行方式">
+        <div v-if="showModelModes" class="studio-segments setup-model-modes" role="group" :aria-label="inferenceSetupPanelText('runtimeMode')">
           <AnimatedSelection />
-          <button type="button" :aria-pressed="zeroPythonMode" :disabled="locked" @click="selectModelMode(true)">零 Python 原生（推荐）</button>
-          <button type="button" :aria-pressed="!zeroPythonMode" :disabled="locked" @click="selectModelMode(false)">Python 扩展（高阶）</button>
+          <button type="button" :aria-pressed="zeroPythonMode" :disabled="locked" @click="selectModelMode(true)">{{ inferenceSetupPanelText('nativeMode') }}</button>
+          <button type="button" :aria-pressed="!zeroPythonMode" :disabled="locked" @click="selectModelMode(false)">{{ inferenceSetupPanelText('pythonMode') }}</button>
         </div>
-        <small v-if="showModelModes && !zeroPythonMode">用于 Anima LLLite / 区域控制 / pi-H3 2 步 DWD / Krea 2</small>
+        <small v-if="showModelModes && !zeroPythonMode">{{ inferenceSetupPanelText('extensionUse') }}</small>
         <label for="native-model-download">{{ modelLabel }}</label>
         <StudioSelect id="native-model-download" :model-value="modelId" :label="modelLabel" :options="modelOptions" :disabled="locked" @update:model-value="chooseModel" />
-        <small v-if="modelVramRecommendation">建议显存 {{ modelVramRecommendation }} GiB（非启动限制，实际占用随画幅与运行方式变化）</small>
-        <small v-if="plan.supported && selectedModel?.zeroPython">{{ modelId === 'anima-base-v1.0-sdcpp' ? '入门推荐 · ' : '' }}零 Python 原生核心 · {{ plan.runtime.installed ? '运行库已就绪' : `运行库下载 ${formatSetupBytes(plan.runtime.downloadBytes)}` }}</small>
+        <small v-if="modelVramRecommendation">{{ inferenceSetupPanelText('vramHint', { modelVramRecommendation }) }}</small>
+        <small v-if="plan.supported && selectedModel?.zeroPython">{{ inferenceSetupPanelText('runtimeSummary', { value: modelId === 'anima-base-v1.0-sdcpp' ? inferenceSetupPanelText('recommended') : '', value2: plan.runtime.installed ? inferenceSetupPanelText('runtimeReady') : inferenceSetupPanelText('runtimeDownload', { value: formatSetupBytes(plan.runtime.downloadBytes) }) }) }}</small>
         <small v-if="selectedModel?.reusesExistingWeights && !selectedModel.installed" role="status">{{ zeroPythonMode
-          ? '已检测到本机旧版主权重，准备时将原地零拷贝复用，仅补齐共享组件。'
-          : '已检测到本机旧版主权重，准备时将直接复用，并按模型要求补齐组件或转换格式。' }}</small>
+          ? inferenceSetupPanelText('reuseZeroCopy')
+          : inferenceSetupPanelText('reuseWeights') }}</small>
         <div v-if="selectedModel?.zeroPython && (!plan.runtime.installed || sdCppCore?.acceleration?.installed === false)" class="setup-actions">
           <button class="btn btn-ghost btn-sm" type="button" :disabled="!canInstallSdCppCore" :aria-describedby="coreConsentId" @click="installSdCppCore">
-            {{ plan.runtime.installed && sdCppCore?.acceleration ? `准备 ${sdCppCore.acceleration.architecture} 加速包` : sdCppCore?.outdated ? '更新 sd.cpp 核心' : '准备 sd.cpp 核心' }}
+            {{ plan.runtime.installed && sdCppCore?.acceleration ? inferenceSetupPanelText('architecturePack', { architecture: sdCppCore.acceleration.architecture }) : sdCppCore?.outdated ? inferenceSetupPanelText('updateCore') : inferenceSetupPanelText('prepareCore') }}
           </button>
-          <small :id="coreConsentId">点击即同意下载并接受 <a v-if="runtimeLicense" :href="runtimeLicense" target="_blank" rel="noopener noreferrer">sd.cpp 许可</a><span v-else>sd.cpp 许可</span>。</small>
+          <small :id="coreConsentId">{{ inferenceSetupPanelText('downloadConsent') }}<a v-if="runtimeLicense" :href="runtimeLicense" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('coreLicense') }}</a><span v-else>{{ inferenceSetupPanelText('coreLicense') }}</span>。</small>
         </div>
       </div>
       <div class="setup-status" :data-state="nativeEnabled ? 'ready' : plan.supported ? 'available' : 'unavailable'" role="status">
         <ArchiveIcon :name="plan.supported ? 'success' : 'info'" />
-        <div><strong>{{ nativeEnabled ? '原生引擎和模型已就绪' : plan.supported ? '可以自动准备' : unavailableTitle }}</strong><p>{{ deviceName }}</p><p v-if="!plan.supported && !extensionNeeded">{{ unavailableHint }}</p></div>
-        <button v-if="plan.supported || extensionNeeded" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="recheck">{{ extensionNeeded ? '检查并修复' : '重新检查' }}</button>
+        <div><strong>{{ nativeEnabled ? inferenceSetupPanelText('engineReady') : plan.supported ? inferenceSetupPanelText('autoSetup') : unavailableTitle }}</strong><p>{{ deviceName }}</p><p v-if="!plan.supported && !extensionNeeded">{{ unavailableHint }}</p></div>
+        <button v-if="plan.supported || extensionNeeded" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="recheck">{{ extensionNeeded ? inferenceSetupPanelText('checkRepair') : inferenceSetupPanelText('recheck') }}</button>
       </div>
       <div v-if="extensionNeeded && plan.pythonExtension" class="setup-status">
         <ArchiveIcon name="download" />
         <div>
-          <p>{{ plan.pythonExtension.state === 'invalid' ? '扩展校验未通过，已保留原文件。请下载匹配的扩展，再点击「检查并修复」。' : plan.pythonExtension.versionMismatch ? '找到其他版本，已保留。请下载匹配的扩展，然后点击「检查并修复」。' : '请下载扩展，保留在下载文件夹或放入下方目录，点击「检查并修复」，无需解压。' }}</p>
+          <p>{{ plan.pythonExtension.state === 'invalid' ? inferenceSetupPanelText('invalidExtension') : plan.pythonExtension.versionMismatch ? inferenceSetupPanelText('otherExtension') : inferenceSetupPanelText('extensionHint') }}</p>
           <code>{{ plan.pythonExtension.directory }}</code>
         </div>
-        <a class="btn btn-quiet btn-sm" :href="plan.pythonExtension.downloadUrl" target="_blank" rel="noopener noreferrer">下载扩展 {{ plan.pythonExtension.version }}</a>
+        <a class="btn btn-quiet btn-sm" :href="plan.pythonExtension.downloadUrl" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('downloadExtension', { version: plan.pythonExtension.version }) }}</a>
       </div>
       <template v-if="selectedModel && (plan.supported || videoDownloadOnly && !selectedModel.installed) && !nativeEnabled && !pendingRestart">
-        <p v-if="selectedModel.preparation === 'moss-checkpoint' && !selectedModel.installed && !running" class="setup-hint">自动下载作者权重并补齐编码器/VAE；若 Civitai 需登录，可从下方导入本地权重。</p>
+        <p v-if="selectedModel.preparation === 'moss-checkpoint' && !selectedModel.installed && !running" class="setup-hint">{{ inferenceSetupPanelText('authorHint') }}</p>
         <details v-if="selectedModel.checkpointFilename && !selectedModel.installed && !running" class="setup-details" :open="!selectedModel.checkpointOptional">
-          <StudioDisclosureSummary>使用已下载的权重{{ selectedModel.checkpointOptional ? '（可选）' : '' }}</StudioDisclosureSummary>
+          <StudioDisclosureSummary>{{ inferenceSetupPanelText('useDownloaded', { value: selectedModel.checkpointOptional ? inferenceSetupPanelText('optional') : '' }) }}</StudioDisclosureSummary>
           <div class="setup-field" data-disclosure-content>
-          <label for="author-checkpoint-path">已下载的作者权重{{ selectedModel.checkpointOptional ? '（可选）' : '' }}</label>
-          <input id="author-checkpoint-path" v-model="checkpointPath" class="input" :disabled="locked" :placeholder="`例如 D:\\Models\\${selectedModel.checkpointFilename}`" spellcheck="false" aria-describedby="author-checkpoint-hint" />
-          <small id="author-checkpoint-hint"><a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer">作者发布页</a> · {{ selectedModel.checkpointFilename }}</small>
+          <label for="author-checkpoint-path">{{ inferenceSetupPanelText('authorWeights', { value: selectedModel.checkpointOptional ? inferenceSetupPanelText('optional') : '' }) }}</label>
+          <input id="author-checkpoint-path" v-model="checkpointPath" class="input" :disabled="locked" :placeholder="inferenceSetupPanelText('checkpointExample', { checkpointFilename: selectedModel.checkpointFilename })" spellcheck="false" aria-describedby="author-checkpoint-hint" />
+          <small id="author-checkpoint-hint"><a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('authorPage') }}</a> · {{ selectedModel.checkpointFilename }}</small>
           </div>
         </details>
         <div class="setup-model">
           <div class="setup-model-copy"><ArchiveIcon name="model" /><div><span class="setup-label">{{ modelLabel }}</span><strong>{{ modelName }}</strong><small>{{ modelPreparationLabel }}</small></div></div>
-          <div class="setup-budget"><span>最多下载<strong>{{ formatSetupBytes(videoDownloadOnly ? selectedModel.downloadBytes : downloadBytes) }}</strong></span><span>所需空间<strong>{{ formatSetupBytes(videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes) }}</strong></span></div>
+          <div class="setup-budget"><span>{{ inferenceSetupPanelText('maxDownload') }}<strong>{{ formatSetupBytes(videoDownloadOnly ? selectedModel.downloadBytes : downloadBytes) }}</strong></span><span>{{ inferenceSetupPanelText('spaceRequired') }}<strong>{{ formatSetupBytes(videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes) }}</strong></span></div>
           <small v-if="selectedModel.family === 'anima' && !selectedModel.installed" class="setup-hint">
             {{ plan.models.some(model => model.family === 'anima' && model.installed)
-              ? 'Anima 家族共用 Text Encoder 与 VAE（已就绪），本次仅增量下载该底模权重。'
-              : 'Anima 家族共用 Text Encoder 与 VAE；首次准备后，再装 1.6 / 8-Step 等同家族底模只需增量下载底模本体。' }}
+              ? inferenceSetupPanelText('animaSharedReady')
+              : inferenceSetupPanelText('animaShared') }}
           </small>
           <meter
             v-if="plan.freeBytes != null && plan.freeBytes > 0"
@@ -81,65 +81,64 @@
             min="0"
             :max="plan.freeBytes"
             :value="Math.min(videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes, plan.freeBytes)"
-            :aria-label="`所需空间 ${formatSetupBytes(videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes)}，当前可用 ${formatSetupBytes(plan.freeBytes)}`"
+            :aria-label="inferenceSetupPanelText('spaceSummary', { value: formatSetupBytes(videoDownloadOnly ? modelRequiredBytes : setupRequiredBytes), value2: formatSetupBytes(plan.freeBytes) })"
           />
         </div>
-        <p v-if="!(videoDownloadOnly ? modelSpaceEnough : setupSpaceEnough)" class="setup-error" role="status">空间不足，请更换存放位置或释放空间后重新检查。</p>
+        <p v-if="!(videoDownloadOnly ? modelSpaceEnough : setupSpaceEnough)" class="setup-error" role="status">{{ inferenceSetupPanelText('spaceInsufficient') }}</p>
         <div v-if="selectedModel.requiresAccess && !selectedModel.installed && !running" class="setup-field">
-          <label for="native-hf-token">Hugging Face 只读访问令牌</label>
+          <label for="native-hf-token">{{ inferenceSetupPanelText('hfToken') }}</label>
           <input id="native-hf-token" v-model="hfToken" class="input" type="password" :disabled="locked" autocomplete="off" spellcheck="false" maxlength="512" aria-describedby="native-hf-token-hint" />
-          <small id="native-hf-token-hint">先在 <a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer">模型页面</a>接受许可 · 仅用于本次下载，不保存</small>
+          <small id="native-hf-token-hint">{{ inferenceSetupPanelText('licenseAt') }}<a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('modelPage') }}</a>{{ inferenceSetupPanelText('tokenUsage') }}</small>
         </div>
-        <p v-if="!running && selectedModel.zeroPython && !videoDownloadOnly" :id="modelConsentId" class="setup-hint">
-          点击「准备并启用」或「启用」即同意接受<a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer">模型许可</a><template v-if="!plan.runtime.installed && runtimeLicense">与 <a :href="runtimeLicense" target="_blank" rel="noopener noreferrer">sd.cpp 许可</a></template>。
+        <p v-if="!running && selectedModel.zeroPython && !videoDownloadOnly" :id="modelConsentId" class="setup-hint">{{ inferenceSetupPanelText('enableConsent') }}<a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('modelLicense') }}</a><template v-if="!plan.runtime.installed && runtimeLicense">{{ inferenceSetupPanelText('and') }}<a :href="runtimeLicense" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('coreLicense') }}</a></template>。
         </p>
-        <label v-else-if="!running" class="setup-consent"><input v-model="reviewed" type="checkbox" :disabled="locked || !currentPlan" /><span>{{ selectedModel.localVideoImport ? '同意导入本机权重并接受' : videoDownloadOnly ? '同意下载模型并接受' : '同意安装并接受' }}<a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" aria-label="所选模型许可，在新窗口打开">模型许可</a></span></label>
-        <small v-if="!running" class="setup-hint">{{ selectedModel.license }} · 已有文件保留</small>
+        <label v-else-if="!running" class="setup-consent"><input v-model="reviewed" type="checkbox" :disabled="locked || !currentPlan" /><span>{{ selectedModel.localVideoImport ? inferenceSetupPanelText('importConsent') : videoDownloadOnly ? inferenceSetupPanelText('modelConsent') : inferenceSetupPanelText('installConsent') }}<a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="inferenceSetupPanelText('selectedLicense')">{{ inferenceSetupPanelText('modelLicense') }}</a></span></label>
+        <small v-if="!running" class="setup-hint">{{ inferenceSetupPanelText('existingKept', { license: selectedModel.license }) }}</small>
       </template>
-      <p v-if="selectedModel?.localWeights" role="status">已识别由本机权重准备的原生模型。</p>
-      <p v-if="videoDownloadOnly && selectedModel?.installed" role="status">模型已就绪 · 在高级路径填写适配器 Python 与模型目录 <code>{{ plan.paths.modelsRoot }}</code></p>
-      <p v-if="isVideo" class="setup-hint">MP4 导出需 ffmpeg（libx264，音轨需 AAC）· 加入 PATH 或设置 <code>HUIYU_NATIVE_FFMPEG</code></p>
-      <p v-if="isVideo && plan.supported && !plan.workspaceMatches" class="setup-hint">{{ plan.runtime.zeroPython ? '启用后仅使用此工作区的零 Python 原生核心与模型目录，无需安装 Python。' : '启用后与图像适配器共用此工作区模型目录和 Python。' }}</p>
-      <p v-if="pendingRestart" role="status">模型与运行库已准备好，重启绘遇后生效。</p>
+      <p v-if="selectedModel?.localWeights" role="status">{{ inferenceSetupPanelText('detectedLocal') }}</p>
+      <p v-if="videoDownloadOnly && selectedModel?.installed" role="status">{{ inferenceSetupPanelText('videoPaths') }}<code>{{ plan.paths.modelsRoot }}</code></p>
+      <p v-if="isVideo" class="setup-hint">{{ inferenceSetupPanelText('ffmpeg') }}<code>HUIYU_NATIVE_FFMPEG</code></p>
+      <p v-if="isVideo && plan.supported && !plan.workspaceMatches" class="setup-hint">{{ plan.runtime.zeroPython ? inferenceSetupPanelText('isolatedNative') : inferenceSetupPanelText('sharedPython') }}</p>
+      <p v-if="pendingRestart" role="status">{{ inferenceSetupPanelText('restartReady') }}</p>
     </template>
-    <p v-else role="status">{{ checking ? '正在检查设备与配置…' : '暂时无法读取配置，请重新检查。' }}</p>
+    <p v-else role="status">{{ checking ? inferenceSetupPanelText('checkingDevice') : inferenceSetupPanelText('configUnavailable') }}</p>
     <SetupTransferProgress v-if="running && !coreProgressShown" :title="operationTitle" :phase="operationPhase"
       :scope="operationPhase === 'converting' ? 'conversion' : 'manifest'"
       :received="operationPhase === 'converting' ? operation?.workDone : operation?.downloadedBytes"
       :total="operationPhase === 'converting' ? operation?.workTotal : operation?.totalBytes" :current-file="operation?.currentFile"
       :message="operation?.message">
-      <small v-if="operation?.cancelAllowed === false">{{ operation.phase === 'activating' ? '正在启用配置，请等待完成。' : '系统安装步骤请在 Windows 安装器中继续或取消。' }}</small>
+      <small v-if="operation?.cancelAllowed === false">{{ operation.phase === 'activating' ? inferenceSetupPanelText('activating') : inferenceSetupPanelText('installer') }}</small>
     </SetupTransferProgress>
     <p v-if="error" class="setup-error" role="alert">{{ error }}</p>
     <p v-else-if="message && !running && !pendingRestart && !nativeEnabled" role="status">{{ message }}</p>
-    <div ref="actions" class="setup-primary" tabindex="-1" role="group" aria-label="原生引擎操作">
-      <RouterLink v-if="nativeEnabled && selectedModel?.family === 'video' && !locked" class="btn btn-primary" :to="videoDestination"><ArchiveIcon name="spark" />进入故事短片</RouterLink>
-      <RouterLink v-else-if="nativeEnabled && selectedModel && selectedModel.family !== 'video' && !locked" class="btn btn-primary" :to="firstDrawingRoute(modelId, selectedModel.family)"><ArchiveIcon name="spark" />{{ selectedModel.family === 'keyframe' ? '进入故事短片' : '去画室生成第一张图' }}</RouterLink>
-      <button v-else-if="desktop?.restartForSetup && !operationUncertain && (workspacePending || pendingRestart)" class="btn btn-primary" type="button" :disabled="locked" :aria-busy="restarting" @click="restart">{{ restarting ? '正在重启…' : '重启并继续' }}</button>
-      <button v-else-if="operationUncertain" class="btn btn-primary" type="button" :disabled="checking" @click="reconcile">{{ checking ? '核对中…' : '继续核对进度' }}</button>
+    <div ref="actions" class="setup-primary" tabindex="-1" role="group" :aria-label="inferenceSetupPanelText('engineActions')">
+      <RouterLink v-if="nativeEnabled && selectedModel?.family === 'video' && !locked" class="btn btn-primary" :to="videoDestination"><ArchiveIcon name="spark" />{{ inferenceSetupPanelText('openVideo') }}</RouterLink>
+      <RouterLink v-else-if="nativeEnabled && selectedModel && selectedModel.family !== 'video' && !locked" class="btn btn-primary" :to="firstDrawingRoute(modelId, selectedModel.family)"><ArchiveIcon name="spark" />{{ selectedModel.family === 'keyframe' ? inferenceSetupPanelText('openVideo') : inferenceSetupPanelText('firstImage') }}</RouterLink>
+      <button v-else-if="desktop?.restartForSetup && !operationUncertain && (workspacePending || pendingRestart)" class="btn btn-primary" type="button" :disabled="locked" :aria-busy="restarting" @click="restart">{{ restarting ? inferenceSetupPanelText('restarting') : inferenceSetupPanelText('restartContinue') }}</button>
+      <button v-else-if="operationUncertain" class="btn btn-primary" type="button" :disabled="checking" @click="reconcile">{{ checking ? inferenceSetupPanelText('verifying') : inferenceSetupPanelText('resume') }}</button>
       <button v-else-if="plan?.supported && !workspacePending && !pendingRestart" class="btn btn-primary" type="button" :disabled="!canSetup" :aria-describedby="setupBlockerReason ? setupBlockerId : selectedModel?.zeroPython && !running ? modelConsentId : undefined" @click="prepareEngine"><ArchiveIcon name="download" />{{ prepareLabel }}</button>
-      <button v-else-if="videoDownloadOnly && !workspacePending && !selectedModel?.installed" class="btn btn-primary" type="button" :disabled="!canDownload" @click="downloadModel"><ArchiveIcon name="download" />{{ selectedModel?.localVideoImport ? '导入本机视频权重' : '仅下载视频模型' }}</button>
-      <button v-else class="btn btn-primary" type="button" :disabled="locked" @click="recheck">{{ checking ? '检查中…' : '重新检查' }}</button>
-      <button v-if="running && !coreProgressShown" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelState === 'pending' || cancelState === 'accepted' ? '正在取消…' : '取消准备' }}</button>
+      <button v-else-if="videoDownloadOnly && !workspacePending && !selectedModel?.installed" class="btn btn-primary" type="button" :disabled="!canDownload" @click="downloadModel"><ArchiveIcon name="download" />{{ selectedModel?.localVideoImport ? inferenceSetupPanelText('importVideo') : inferenceSetupPanelText('downloadVideoOnly') }}</button>
+      <button v-else class="btn btn-primary" type="button" :disabled="locked" @click="recheck">{{ checking ? inferenceSetupPanelText('checking') : inferenceSetupPanelText('recheck') }}</button>
+      <button v-if="running && !coreProgressShown" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelState === 'pending' || cancelState === 'accepted' ? inferenceSetupPanelText('cancelling') : inferenceSetupPanelText('cancelSetup') }}</button>
       <template v-if="!running && !workspacePending && !nativeEnabled">
-        <RouterLink v-if="!isVideo" class="btn btn-quiet" to="/control#control-remote">连接另一台绘遇</RouterLink>
-        <RouterLink v-if="plan && !plan.supported" class="btn btn-quiet" to="/control#control-comfy">使用 ComfyUI</RouterLink>
+        <RouterLink v-if="!isVideo" class="btn btn-quiet" to="/control#control-remote">{{ inferenceSetupPanelText('connectOther') }}</RouterLink>
+        <RouterLink v-if="plan && !plan.supported" class="btn btn-quiet" to="/control#control-comfy">{{ inferenceSetupPanelText('useComfy') }}</RouterLink>
       </template>
     </div>
     <p v-if="setupBlockerReason" :id="setupBlockerId" class="setup-hint" role="status">{{ setupBlockerReason }}</p>
     <details v-if="plan && !workspacePending && !isVideo" id="control-image-resources" class="setup-details" :open="typeof route.query.resource === 'string' || route.hash === '#control-image-resources'">
-      <StudioDisclosureSummary><span>辅助模型与 LoRA</span><small class="setup-disclosure-hint">线稿 · 蒙版 · 放大 · 草图</small></StudioDisclosureSummary>
+      <StudioDisclosureSummary><span>{{ inferenceSetupPanelText('resources') }}</span><small class="setup-disclosure-hint">{{ inferenceSetupPanelText('resourceTypes') }}</small></StudioDisclosureSummary>
       <div class="setup-detail-content setup-resource-grid" data-disclosure-content>
         <div class="setup-card setup-resource-picker">
           <div class="setup-field">
             <div class="setup-card-heading">
-              <label for="native-resource">选择资源</label>
-              <span v-if="selectedResource" class="setup-chip" :data-ready="selectedResource.present">{{ selectedResource.present ? '文件已就绪' : '待准备' }}</span>
+              <label for="native-resource">{{ inferenceSetupPanelText('chooseResource') }}</label>
+              <span v-if="selectedResource" class="setup-chip" :data-ready="selectedResource.present">{{ selectedResource.present ? inferenceSetupPanelText('filesReady') : inferenceSetupPanelText('needsSetup') }}</span>
             </div>
-            <StudioSelect id="native-resource" v-model="resourceId" label="辅助模型与 LoRA" :options="resourceOptions" :disabled="locked" />
+            <StudioSelect id="native-resource" v-model="resourceId" :label="inferenceSetupPanelText('resources')" :options="resourceOptions" :disabled="locked" />
           </div>
           <details v-if="selectedResource" class="setup-extra">
-            <StudioDisclosureSummary>资源说明与保存路径</StudioDisclosureSummary>
+            <StudioDisclosureSummary>{{ inferenceSetupPanelText('resourcePaths') }}</StudioDisclosureSummary>
             <div class="setup-resource-info" data-disclosure-content>
               <p>{{ selectedResource.description }}</p>
               <code class="setup-resource-path">{{ selectedResource.path }}</code>
@@ -148,35 +147,35 @@
         </div>
         <div v-if="selectedResource" class="setup-card setup-resource-prep">
           <dl class="setup-resource-stats">
-            <div v-if="!selectedResource.present"><dt>待下载</dt><dd>{{ formatSetupBytes(selectedResource.downloadBytes) }} <small v-if="selectedResource.ortPending">· 含 ONNX Runtime</small></dd></div>
-            <div><dt>所需空间</dt><dd>{{ formatSetupBytes(selectedResource.requiredBytes) }}</dd></div>
-            <div v-if="selectedResource.freeBytes !== null"><dt>本机可用</dt><dd>{{ formatSetupBytes(selectedResource.freeBytes) }}</dd></div>
+            <div v-if="!selectedResource.present"><dt>{{ inferenceSetupPanelText('pendingDownload') }}</dt><dd>{{ formatSetupBytes(selectedResource.downloadBytes) }} <small v-if="selectedResource.ortPending">{{ inferenceSetupPanelText('onnx') }}</small></dd></div>
+            <div><dt>{{ inferenceSetupPanelText('spaceRequired') }}</dt><dd>{{ formatSetupBytes(selectedResource.requiredBytes) }}</dd></div>
+            <div v-if="selectedResource.freeBytes !== null"><dt>{{ inferenceSetupPanelText('localAvailable') }}</dt><dd>{{ formatSetupBytes(selectedResource.freeBytes) }}</dd></div>
           </dl>
           <div class="setup-resource-controls">
-            <label class="setup-consent"><input v-model="resourceReviewed" type="checkbox" :disabled="locked" /><span>同意<a :href="selectedResource.sourceUrl" target="_blank" rel="noopener noreferrer">来源</a>与<a :href="selectedResource.licenseUrl" target="_blank" rel="noopener noreferrer">许可</a></span></label>
-            <button class="btn btn-primary btn-sm" type="button" :disabled="!canDownloadResource" @click="downloadResource">{{ selectedResource.present ? '校验并补齐' : '一键准备' }}</button>
+            <label class="setup-consent"><input v-model="resourceReviewed" type="checkbox" :disabled="locked" /><span>{{ inferenceSetupPanelText('agree') }}<a :href="selectedResource.sourceUrl" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('source') }}</a>{{ inferenceSetupPanelText('and') }}<a :href="selectedResource.licenseUrl" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('license') }}</a></span></label>
+            <button class="btn btn-primary btn-sm" type="button" :disabled="!canDownloadResource" @click="downloadResource">{{ selectedResource.present ? inferenceSetupPanelText('verifyComplete') : inferenceSetupPanelText('prepareNow') }}</button>
           </div>
           <p v-if="selectedResource.prepareError" class="setup-error" role="status">{{ selectedResource.prepareError }}</p>
-          <p v-else-if="selectedResource.freeBytes !== null && selectedResource.freeBytes < selectedResource.requiredBytes" class="setup-error" role="status">下载和校验所需空间不足。</p>
-          <small v-else>保留已有文件，下载可续传</small>
+          <p v-else-if="selectedResource.freeBytes !== null && selectedResource.freeBytes < selectedResource.requiredBytes" class="setup-error" role="status">{{ inferenceSetupPanelText('notEnoughSpace') }}</p>
+          <small v-else>{{ inferenceSetupPanelText('resumeDownloads') }}</small>
         </div>
-        <RouterLink class="btn btn-quiet btn-sm" :to="{ path: '/control', hash: '#control-interrogate' }">图片反推 · PixAI</RouterLink>
+        <RouterLink class="btn btn-quiet btn-sm" :to="{ path: '/control', hash: '#control-interrogate' }">{{ inferenceSetupPanelText('pixai') }}</RouterLink>
         <div v-if="selectedResource?.directory === 'loras' && configured.lorasRoot !== plan.paths.lorasRoot" class="setup-resource-notice">
-          <p>当前使用其他 LoRA 目录。采用后需保存并重启。</p>
-          <button class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="fillResourcePaths">采用原生 LoRA 目录</button>
+          <p>{{ inferenceSetupPanelText('otherLoraDir') }}</p>
+          <button class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="fillResourcePaths">{{ inferenceSetupPanelText('useNativeLora') }}</button>
         </div>
         <p v-if="operation?.kind === 'download-native-resource' && !running && message" class="setup-resource-notice" role="status">{{ message }}</p>
       </div>
     </details>
     <details v-if="plan && !workspacePending" class="setup-details">
-      <StudioDisclosureSummary>设备与下载详情</StudioDisclosureSummary>
+      <StudioDisclosureSummary>{{ inferenceSetupPanelText('deviceDownload') }}</StudioDisclosureSummary>
       <div class="setup-detail-content" data-disclosure-content>
         <div class="setup-detail-grid">
           <section class="setup-card">
-            <h4>设备要求</h4>
+            <h4>{{ inferenceSetupPanelText('requirements') }}</h4>
             <dl class="setup-device-facts">
-              <div><dt>系统与显卡</dt><dd>{{ runtimeHardwareRequirement }}</dd></div>
-              <div><dt>本机内存</dt><dd>{{ plan.hardware.ramBytes === null ? '未知' : formatSetupBytes(plan.hardware.ramBytes) }}</dd></div>
+              <div><dt>{{ inferenceSetupPanelText('systemGpu') }}</dt><dd>{{ runtimeHardwareRequirement }}</dd></div>
+              <div><dt>{{ inferenceSetupPanelText('ram') }}</dt><dd>{{ plan.hardware.ramBytes === null ? inferenceSetupPanelText('unknown') : formatSetupBytes(plan.hardware.ramBytes) }}</dd></div>
             </dl>
             <ul v-if="plan.reasons.length || plan.warnings?.length" class="setup-device-notes">
               <li v-for="reason in plan.reasons" :key="reason">{{ reason }}</li>
@@ -184,38 +183,38 @@
             </ul>
           </section>
           <section class="setup-card">
-            <h4>下载内容</h4>
+            <h4>{{ inferenceSetupPanelText('downloads') }}</h4>
             <div class="setup-package">
-              <strong>{{ plan.runtime.zeroPython ? '零 Python 原生核心' : 'Python 扩展运行库' }}</strong>
-              <span class="setup-chip" :data-ready="plan.runtime.installed">{{ plan.runtime.installed ? '已就绪' : formatSetupBytes(plan.runtime.downloadBytes) }}</span>
+              <strong>{{ plan.runtime.zeroPython ? inferenceSetupPanelText('nativeCore') : inferenceSetupPanelText('pythonRuntime') }}</strong>
+              <span class="setup-chip" :data-ready="plan.runtime.installed">{{ plan.runtime.installed ? inferenceSetupPanelText('ready') : formatSetupBytes(plan.runtime.downloadBytes) }}</span>
               <small>{{ plan.runtime.label.replace(/^零 Python 原生核心 · /, '') }}</small>
             </div>
             <div v-if="selectedModel" class="setup-package">
               <strong>{{ modelName }}</strong>
-              <span class="setup-chip" :data-ready="selectedModel.installed">{{ selectedModel.installed ? '已就绪' : formatSetupBytes(selectedModel.downloadBytes) }}</span>
-              <small>{{ selectedModel.zeroPython ? 'GGUF 权重 · 共享编码器 · VAE' : 'transformer · 编码器 · VAE · tokenizer' }}</small>
+              <span class="setup-chip" :data-ready="selectedModel.installed">{{ selectedModel.installed ? inferenceSetupPanelText('ready') : formatSetupBytes(selectedModel.downloadBytes) }}</span>
+              <small>{{ selectedModel.zeroPython ? inferenceSetupPanelText('gguf') : inferenceSetupPanelText('transformer') }}</small>
             </div>
-            <small v-if="!plan.supported && !videoDownloadOnly">首次下载 ≤ {{ formatSetupBytes(downloadBytes) }} · 需空间 {{ formatSetupBytes(setupRequiredBytes) }}</small>
-            <small v-if="plan.runtime.recoveryReady">已发现完整候选，继续准备将直接采用。</small>
+            <small v-if="!plan.supported && !videoDownloadOnly">{{ inferenceSetupPanelText('initialSize', { value: formatSetupBytes(downloadBytes), value2: formatSetupBytes(setupRequiredBytes) }) }}</small>
+            <small v-if="plan.runtime.recoveryReady">{{ inferenceSetupPanelText('candidateReady') }}</small>
           </section>
         </div>
         <details class="setup-extra setup-technical-details">
-          <StudioDisclosureSummary>来源、许可与文件位置</StudioDisclosureSummary>
+          <StudioDisclosureSummary>{{ inferenceSetupPanelText('sourcesPaths') }}</StudioDisclosureSummary>
           <div class="setup-detail-grid" data-disclosure-content>
             <section class="setup-card">
-              <h4>来源与许可</h4>
+              <h4>{{ inferenceSetupPanelText('sourcesLicenses') }}</h4>
               <ul class="setup-sources">
                 <li v-for="source in plan.runtime.sources" :key="source.url">
-                  <a :href="source.url" target="_blank" rel="noopener noreferrer" :aria-label="`${source.label}来源，在新窗口打开`">{{ sourceName(source.label) }}</a>
-                  <a :href="source.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="`${source.label}许可，在新窗口打开`">许可</a>
+                  <a :href="source.url" target="_blank" rel="noopener noreferrer" :aria-label="inferenceSetupPanelText('openSource', { label: source.label })">{{ sourceName(source.label) }}</a>
+                  <a :href="source.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="inferenceSetupPanelText('openLicense', { label: source.label })">{{ inferenceSetupPanelText('license') }}</a>
                 </li>
-                <li v-if="selectedModel"><a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer" aria-label="模型来源，在新窗口打开">模型来源</a><a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" aria-label="模型许可，在新窗口打开">许可</a></li>
+                <li v-if="selectedModel"><a :href="selectedModel.sourceUrl" target="_blank" rel="noopener noreferrer" :aria-label="inferenceSetupPanelText('openModelSource')">{{ inferenceSetupPanelText('modelSource') }}</a><a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="inferenceSetupPanelText('openModelLicense')">{{ inferenceSetupPanelText('license') }}</a></li>
               </ul>
-              <small v-if="selectedModel">模型版本 <code>{{ selectedModel.revision }}</code></small>
-              <small>SHA-256 校验 · 支持续传</small>
+              <small v-if="selectedModel">{{ inferenceSetupPanelText('modelVersion') }}<code>{{ selectedModel.revision }}</code></small>
+              <small>{{ inferenceSetupPanelText('checksum') }}</small>
             </section>
             <section class="setup-card">
-              <h4>存放位置</h4>
+              <h4>{{ inferenceSetupPanelText('location') }}</h4>
               <dl class="setup-paths"><template v-for="item in resourcePaths" :key="item.label"><dt>{{ item.label }}</dt><dd><code>{{ item.value }}</code></dd></template></dl>
             </section>
           </div>
@@ -223,11 +222,11 @@
       </div>
     </details>
     <details v-if="!videoDownloadOnly" class="setup-details">
-      <StudioDisclosureSummary>{{ isVideo ? '单独准备或启用' : '离线配置与模型导入' }}</StudioDisclosureSummary>
+      <StudioDisclosureSummary>{{ isVideo ? inferenceSetupPanelText('separateSetup') : inferenceSetupPanelText('offlineImport') }}</StudioDisclosureSummary>
       <div class="setup-detail-content">
-        <section v-if="plan && !workspacePending"><h4>单项管理</h4><label class="setup-consent"><input v-model="reviewed" type="checkbox" :disabled="locked || !plan.supported" /><span>同意当前清单的下载、安装与许可。</span></label><div class="setup-actions"><button class="btn btn-ghost btn-sm" type="button" :disabled="!canInstall" @click="installRuntime">仅准备运行库</button><button class="btn btn-ghost btn-sm" type="button" :disabled="!canDownload" @click="downloadModel">仅准备模型</button><button class="btn btn-ghost btn-sm" type="button" :disabled="!canActivate || nativeEnabled" @click="activate">仅启用引擎</button></div></section>
-        <section v-if="!isVideo"><h4>离线运行库</h4><div class="setup-fields"><div class="setup-field"><label for="native-base-python">Python 文件</label><input id="native-base-python" class="input" v-model="basePython" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div><div class="setup-field"><label for="native-wheelhouse">wheelhouse 目录</label><input id="native-wheelhouse" class="input" v-model="wheelhouse" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div></div><label class="setup-consent"><input v-model="runtimeReviewed" type="checkbox" :disabled="locked" />信任此 Python 与依赖的来源和许可。</label><div class="setup-actions"><button class="btn btn-ghost btn-sm" type="button" :disabled="!canPrepare" @click="prepare">准备离线运行库</button><button v-if="preparedPaths" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="fillSettings">填入高级设置</button></div></section>
-        <section v-if="!isVideo"><h4>已有模型（Anima Diffusers 目录）</h4><div class="setup-fields"><div class="setup-field"><label for="native-import-model">对应型号</label><StudioSelect id="native-import-model" v-model="importModelId" label="对应型号" :options="inferenceImportModels" :disabled="locked" /></div><div class="setup-field"><label for="native-import-source">来源目录</label><input id="native-import-source" class="input" v-model="sourceDir" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div></div><button class="btn btn-ghost btn-sm" type="button" :disabled="!canInspect" @click="inspect">{{ inspecting ? '检查中…' : '查看导入计划' }}</button><div v-if="inspection" class="setup-import"><dl class="setup-paths"><dt>来源</dt><dd><code>{{ inspection.sourceDir }}</code></dd><dt>目标</dt><dd><code>{{ inspection.targetDir }}</code></dd><dt>规模</dt><dd>{{ inspection.fileCount }} 个文件 · {{ formatSetupBytes(inspection.totalBytes) }} · 复制保留来源</dd></dl><label class="setup-consent"><input v-model="importReviewed" type="checkbox" :disabled="locked" />同意此模型的许可与复制计划。</label><button class="btn btn-ghost btn-sm" type="button" :disabled="!canImport" @click="importModel">导入模型</button></div></section>
+        <section v-if="plan && !workspacePending"><h4>{{ inferenceSetupPanelText('individual') }}</h4><label class="setup-consent"><input v-model="reviewed" type="checkbox" :disabled="locked || !plan.supported" /><span>{{ inferenceSetupPanelText('manifestTerms') }}</span></label><div class="setup-actions"><button class="btn btn-ghost btn-sm" type="button" :disabled="!canInstall" @click="installRuntime">{{ inferenceSetupPanelText('runtimeOnly') }}</button><button class="btn btn-ghost btn-sm" type="button" :disabled="!canDownload" @click="downloadModel">{{ inferenceSetupPanelText('modelOnly') }}</button><button class="btn btn-ghost btn-sm" type="button" :disabled="!canActivate || nativeEnabled" @click="activate">{{ inferenceSetupPanelText('engineOnly') }}</button></div></section>
+        <section v-if="!isVideo"><h4>{{ inferenceSetupPanelText('offlineRuntime') }}</h4><div class="setup-fields"><div class="setup-field"><label for="native-base-python">{{ inferenceSetupPanelText('pythonFile') }}</label><input id="native-base-python" class="input" v-model="basePython" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div><div class="setup-field"><label for="native-wheelhouse">{{ inferenceSetupPanelText('wheelhouse') }}</label><input id="native-wheelhouse" class="input" v-model="wheelhouse" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div></div><label class="setup-consent"><input v-model="runtimeReviewed" type="checkbox" :disabled="locked" />{{ inferenceSetupPanelText('offlineTrust') }}</label><div class="setup-actions"><button class="btn btn-ghost btn-sm" type="button" :disabled="!canPrepare" @click="prepare">{{ inferenceSetupPanelText('prepareOffline') }}</button><button v-if="preparedPaths" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="fillSettings">{{ inferenceSetupPanelText('fillAdvanced') }}</button></div></section>
+        <section v-if="!isVideo"><h4>{{ inferenceSetupPanelText('existingModel') }}</h4><div class="setup-fields"><div class="setup-field"><label for="native-import-model">{{ inferenceSetupPanelText('modelVariant') }}</label><StudioSelect id="native-import-model" v-model="importModelId" :label="inferenceSetupPanelText('modelVariant')" :options="inferenceImportModels" :disabled="locked" /></div><div class="setup-field"><label for="native-import-source">{{ inferenceSetupPanelText('sourceDir') }}</label><input id="native-import-source" class="input" v-model="sourceDir" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div></div><button class="btn btn-ghost btn-sm" type="button" :disabled="!canInspect" @click="inspect">{{ inspecting ? inferenceSetupPanelText('checking') : inferenceSetupPanelText('importPlan') }}</button><div v-if="inspection" class="setup-import"><dl class="setup-paths"><dt>{{ inferenceSetupPanelText('source') }}</dt><dd><code>{{ inspection.sourceDir }}</code></dd><dt>{{ inferenceSetupPanelText('destination') }}</dt><dd><code>{{ inspection.targetDir }}</code></dd><dt>{{ inferenceSetupPanelText('size') }}</dt><dd>{{ inferenceSetupPanelText('fileSummary', { fileCount: inspection.fileCount, value: formatSetupBytes(inspection.totalBytes) }) }}</dd></dl><label class="setup-consent"><input v-model="importReviewed" type="checkbox" :disabled="locked" />{{ inferenceSetupPanelText('importTerms') }}</label><button class="btn btn-ghost btn-sm" type="button" :disabled="!canImport" @click="importModel">{{ inferenceSetupPanelText('importModel') }}</button></div></section>
       </div>
     </details>
     <CompanionWorkspaceSettings v-if="desktop" :open="workspaceOpen" v-model="workspaceDraft" :saving="workspaceSaving" :error="workspaceError" :return-focus-el="workspaceButton" @close="closeWorkspace" @save="saveWorkspace" />
@@ -235,6 +234,8 @@
 </template>
 
 <script setup lang="ts">
+import { inferenceSetupPanelText } from '@/i18n/inferenceSetupPanel'
+
 import { engineSpec } from '../../types/engine-manifest.mts'
 import { computed, nextTick, onBeforeUpdate, onUpdated, ref, useId, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
@@ -255,7 +256,7 @@ const props = defineProps<{ configured: InferenceSettings; setup: ReturnType<typ
 const emit = defineEmits<{ prepared: [paths: PreparedInferencePaths] }>()
 const route = useRoute()
 const videoRequested = computed(() => route.query.videoSetup === '1')
-const modelLabel = computed(() => videoRequested.value ? '视频模型' : '本机模型')
+const modelLabel = computed(() => videoRequested.value ? inferenceSetupPanelText('videoModel') : inferenceSetupPanelText('localModel'))
 const { resourceId, resourceReviewed, selectedResource, canDownloadResource, downloadResource, checkpointPath, hfToken, selectModel, selectModelMode, desktop, plan, selectedModel, currentPlan, nativeEnabled, reviewed, setupRequiredBytes, setupSpaceEnough, modelRequiredBytes, modelSpaceEnough, canSetup, canInstall, canDownload, canActivate,
   basePython, wheelhouse, runtimeReviewed, modelId, importModelId, sourceDir, importReviewed, inspection, inspecting, preparedPaths,
   operation, busy, checking, activating, restarting, locked, canPrepare, canInspect, canImport, canCancel, message, error, cancelState, operationUncertain, sdCppCore, coreOperation, canInstallSdCppCore, installSdCppCore,
@@ -268,11 +269,11 @@ const runtimeLicense = computed(() => plan.value?.runtime.sources.find(source =>
 const coreProgressShown = computed(() => props.coreProgressAtTop && !!coreOperation.value)
 const setupBlockerReason = computed(() => {
   if (!plan.value?.supported || workspacePending.value || pendingRestart.value || canSetup.value || running.value) return ''
-  if (locked.value) return '正在处理配置或等待其他操作完成。'
-  if (selectedModel.value?.requiresAccess && !selectedModel.value?.installed && !hfToken.value.trim()) return '请先在上方填写 Hugging Face 只读访问令牌。'
-  if (!(videoDownloadOnly.value ? modelSpaceEnough.value : setupSpaceEnough.value)) return '当前磁盘可用空间不足，请更换存放位置或清理磁盘空间。'
-  if (!reviewed.value && !selectedModel.value?.zeroPython) return '请先勾选上方「同意安装并接受模型许可」复选框后再开始。'
-  return '当前条件尚未满足，请检查上方配置后点击「重新检查」。'
+  if (locked.value) return inferenceSetupPanelText('otherOperation')
+  if (selectedModel.value?.requiresAccess && !selectedModel.value?.installed && !hfToken.value.trim()) return inferenceSetupPanelText('tokenNeeded')
+  if (!(videoDownloadOnly.value ? modelSpaceEnough.value : setupSpaceEnough.value)) return inferenceSetupPanelText('diskFull')
+  if (!reviewed.value && !selectedModel.value?.zeroPython) return inferenceSetupPanelText('termsNeeded')
+  return inferenceSetupPanelText('checkSettings')
 })
 const isVideo = computed(() => selectedModel.value?.family === 'video')
 const videoDownloadOnly = computed(() => isVideo.value && !!plan.value && !plan.value.supported && plan.value.freeBytes !== null)
@@ -291,7 +292,7 @@ const modelOptions = computed(() => {
   return [...filtered]
     .sort((a, b) => rank(a) - rank(b))
     .map(model => {
-      const state = model.installed ? '权重已就绪' : model.reusesExistingWeights ? '复用现有权重' : '待准备'
+      const state = model.installed ? inferenceSetupPanelText('weightsReady') : model.reusesExistingWeights ? inferenceSetupPanelText('reuseExisting') : inferenceSetupPanelText('needsSetup')
       return { value: model.id, label: `${model.label} · ${state}` }
     })
 })
@@ -303,40 +304,40 @@ function fillResourcePaths() {
 const modelVramRecommendation = computed(() => engineSpec(modelId.value)?.vram.recommendedGiB)
 const modelName = computed(() => selectedModel.value?.label.split(' · ')[0] ?? 'Anima')
 const runtimeHardwareRequirement = computed(() => {
-  if (plan.value?.runtime.backend === 'vulkan') return 'Windows x64 · 支持 Vulkan 的显卡（AMD / Intel / NVIDIA，免装 Python）'
-  if (plan.value?.runtime.backend === 'cuda') return 'Windows x64 · NVIDIA 驱动 ≥ 528.33（免装 Python）'
-  return 'Windows x64 · NVIDIA Ampere–Blackwell · 驱动 ≥ 572.61（可选高阶 Python 扩展）'
+  if (plan.value?.runtime.backend === 'vulkan') return inferenceSetupPanelText('vulkanHardware')
+  if (plan.value?.runtime.backend === 'cuda') return inferenceSetupPanelText('cudaHardware')
+  return inferenceSetupPanelText('extensionHardware')
 })
 const modelPreparationLabel = computed(() => {
   if (selectedModel.value?.preparation === 'sd-cpp-native') return selectedModel.value.family === 'qwen-image'
-    ? '零 Python 原生执行 · 复用已准备的 Qwen 权重' : '零 Python 原生执行 · 共享编码器与 VAE 自动复用'
+    ? inferenceSetupPanelText('qwenReuse') : inferenceSetupPanelText('sharedReuse')
   if (selectedModel.value?.localVideoImport) return selectedModel.value.downloadBytes
-    ? '复用本机 ComfyUI 权重，补齐分词器与配置' : '从本机 ComfyUI 权重转换，支持离线准备'
-  return selectedModel.value?.preparation === 'checkpoint-conversion' ? '下载原始权重，自动转换为原生模型' : '完整原生模型'
+    ? inferenceSetupPanelText('comfyReuse') : inferenceSetupPanelText('comfyConvert')
+  return selectedModel.value?.preparation === 'checkpoint-conversion' ? inferenceSetupPanelText('convertWeights') : inferenceSetupPanelText('completeModel')
 })
 const running = computed(() => operation.value?.status === 'running')
 const pendingRestart = computed(() => plan.value?.supported && plan.value.workspaceMatches && plan.value.configuredEngine === 'native' && plan.value.restartRequired && plan.value.runtime.installed && selectedModel.value?.installed)
-const deviceName = computed(() => [...(plan.value?.hardware.devices ?? []), ...(plan.value?.hardware.otherDevices ?? [])].map(device => device.name).join('、') || '未检测到可用显卡')
+const deviceName = computed(() => [...(plan.value?.hardware.devices ?? []), ...(plan.value?.hardware.otherDevices ?? [])].map(device => device.name).join('、') || inferenceSetupPanelText('noGpu'))
 const extensionNeeded = computed(() => plan.value?.runtime.backend === 'python' && !!plan.value.pythonExtension && plan.value.pythonExtension.state !== 'ready')
-const unavailableTitle = computed(() => extensionNeeded.value ? '此模型需要配套扩展' : plan.value?.freeBytes === null ? '先选择可用的存放位置' : '当前无法一键安装本机环境')
+const unavailableTitle = computed(() => extensionNeeded.value ? inferenceSetupPanelText('requiresExtension') : plan.value?.freeBytes === null ? inferenceSetupPanelText('selectLocation') : inferenceSetupPanelText('autoUnavailable'))
 const unavailableHint = computed(() => {
-  if (plan.value?.freeBytes === null) return '请选择可写且空间充足的文件夹。'
+  if (plan.value?.freeBytes === null) return inferenceSetupPanelText('writableLocation')
   if (selectedModel.value?.id === 'longcat-avatar-1.6') return plan.value?.reasons[0]
-  if (videoDownloadOnly.value) return selectedModel.value?.localVideoImport ? '可先从本机权重导入模型，再在高级设置中选择兼容的运行环境。' : '可单独下载视频模型，再在高级路径设置中选择兼容的适配器 Python。'
-  if (!zeroPythonMode.value && /AMD|Intel|Radeon/i.test(deviceName.value) && !plan.value?.hardware.devices.length) return '自动安装使用受支持的 NVIDIA 显卡。可连接另一台绘遇，或在高级设置复用配好的 Anima 环境。'
-  return plan.value?.reasons[0] ?? '请查看设备要求，再重新检查。'
+  if (videoDownloadOnly.value) return selectedModel.value?.localVideoImport ? inferenceSetupPanelText('importThenChoose') : inferenceSetupPanelText('videoThenPython')
+  if (!zeroPythonMode.value && /AMD|Intel|Radeon/i.test(deviceName.value) && !plan.value?.hardware.devices.length) return inferenceSetupPanelText('autoHardware')
+  return plan.value?.reasons[0] ?? inferenceSetupPanelText('reviewHardware')
 })
 const downloadBytes = computed(() => (plan.value?.runtime.installed ? 0 : plan.value?.runtime.downloadBytes ?? 0) + (selectedModel.value?.installed ? 0 : selectedModel.value?.downloadBytes ?? 0))
-const operationTitle = computed(() => operation.value?.flowStep === 'activate' || activating.value ? '校验并启用引擎' : operation.value?.flowStep === 'model' ? '准备模型' : operation.value?.flowStep === 'runtime' ? '准备运行库' : operation.value?.stages[operation.value.stageIndex] ?? '正在准备')
+const operationTitle = computed(() => operation.value?.flowStep === 'activate' || activating.value ? inferenceSetupPanelText('verifyEnable') : operation.value?.flowStep === 'model' ? inferenceSetupPanelText('prepareModels') : operation.value?.flowStep === 'runtime' ? inferenceSetupPanelText('prepareRuntime') : operation.value?.stages[operation.value.stageIndex] ?? inferenceSetupPanelText('preparingState'))
 const operationPhase = computed(() => setupTransferPhase(operation.value))
 const prepareLabel = computed(() => {
-  if (busy.value) return '正在准备…'
-  if (plan.value?.runtime.installed && selectedModel.value?.installed) return isVideo.value ? '启用原生视频' : '启用原生绘图'
-  return operation.value?.status === 'failed' ? '继续准备并启用' : '一键准备并启用'
+  if (busy.value) return inferenceSetupPanelText('preparing')
+  if (plan.value?.runtime.installed && selectedModel.value?.installed) return isVideo.value ? inferenceSetupPanelText('enableVideo') : inferenceSetupPanelText('enableDrawing')
+  return operation.value?.status === 'failed' ? inferenceSetupPanelText('continueEnable') : inferenceSetupPanelText('prepareEnable')
 })
 const resourcePaths = computed(() => plan.value ? [
-  { label: '运行库', value: plan.value.paths.runtimeRoot }, { label: '底模', value: plan.value.paths.modelsRoot },
-  { label: 'LoRA', value: plan.value.paths.lorasRoot }, { label: '下载缓存', value: plan.value.paths.cacheRoot }, { label: '临时文件', value: plan.value.paths.tempRoot },
+  { label: inferenceSetupPanelText('runtime'), value: plan.value.paths.runtimeRoot }, { label: inferenceSetupPanelText('baseModel'), value: plan.value.paths.modelsRoot },
+  { label: 'LoRA', value: plan.value.paths.lorasRoot }, { label: inferenceSetupPanelText('cache'), value: plan.value.paths.cacheRoot }, { label: inferenceSetupPanelText('temp'), value: plan.value.paths.tempRoot },
 ] : [])
 function sourceName(label: string) { return label.startsWith('stable-diffusion.cpp') ? 'stable-diffusion.cpp' : label.startsWith('Python') ? 'Python.org' : label.startsWith('PyTorch') ? 'PyTorch' : label.startsWith('PyPI') ? 'PyPI' : label.startsWith('Microsoft') ? 'Microsoft VC++' : label.startsWith('NVIDIA') ? 'NVIDIA CUDA' : label }
 function fillSettings() { if (preparedPaths.value && !locked.value) emit('prepared', { ...preparedPaths.value }) }

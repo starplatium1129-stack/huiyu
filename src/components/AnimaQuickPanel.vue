@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { animaQuickPanelText as t } from '@/i18n/animaQuickPanel'
 import { engineParameters } from '../../types/engine-manifest.mts'
 const engineLimits = engineParameters.anima
 import { computed, useId } from 'vue'
@@ -57,10 +58,10 @@ const secondaryStyleLoraId = computed({
 const styleLoraStrength = computed({ get: () => props.state.styleLoraStrength, set: value => patch({ styleLoraStrength: value }) })
 const secondaryStyleLoraStrength = computed({ get: () => props.state.secondaryStyleLoraStrength, set: value => patch({ secondaryStyleLoraStrength: value }) })
 const styleOptions = computed(() => props.state.styleLoras.map(style => ({
-  value: style.id, label: `${kreaStyleLoraLabel(style.id, style.label)}${style.available ? '' : ' · 未安装'}`, disabled: !style.available,
+  value: style.id, label: style.available ? kreaStyleLoraLabel(style.id, style.label) : t('notInstalled', { value: kreaStyleLoraLabel(style.id, style.label) }), disabled: !style.available,
 })))
 const styleRecipeId = computed({ get: () => props.state.kreaStyleRecipeId, set: value => patch({ kreaStyleRecipeId: value }) })
-const recipeOptions = [{ value: '', label: '跟随场景' }, ...KREA_STYLE_RECIPES.map(recipe => ({ value: recipe.id, label: recipe.name }))]
+const recipeOptions = computed(() => [{ value: '', label: t('useScene') }, ...KREA_STYLE_RECIPES.map(recipe => ({ value: recipe.id, label: recipe.name }))])
 const loraStrength = computed({ get: () => props.state.loraStrength, set: value => patch({ loraStrength: value }) })
 const maxSeed = computed(() => (native.value || isSdCppModel.value) ? 2_147_483_647 : 9_007_199_254_740_991)
 const seed = computed({
@@ -131,10 +132,10 @@ const comfyHiresPath = computed(() => {
   return props.state.autoHiresModel ? 'pixel' : 'latent'
 })
 const hiresModes = computed(() => [
-  { value: '', label: '关闭' },
-  { value: '4x-UltraSharp', label: 'UltraSharp · 放大后重绘', disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp') },
-  { value: 'Remacri', label: 'Remacri · 纯放大', disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('Remacri') },
-  { value: 'Auto', label: '自动' }, { value: 'Latent', label: 'Latent · 二次重绘' },
+  { value: '', label: t('offLevel') },
+  { value: '4x-UltraSharp', label: t('ultraSharp'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp') },
+  { value: 'Remacri', label: t('remacri'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('Remacri') },
+  { value: 'Auto', label: t('auto') }, { value: 'Latent', label: t('latent') },
 ])
 const busy = computed(() => props.state.phase === 'submitting' || props.state.phase === 'running')
 const outputSize = computed(() => {
@@ -161,82 +162,82 @@ function onHiresScaleKeydown(event: KeyboardEvent) {
 }
 const cacheSummaryPill = computed(() => {
   if (teaCache.value) return `${cacheName.value} · ${cacheThreshold.value}`
-  return isSdCppModel.value && props.state.family === 'anima' ? '关闭 · 零损全步' : '关闭'
+  return isSdCppModel.value && props.state.family === 'anima' ? t('fullSteps') : t('offLevel')
 })
 const promptSummaryPill = computed(() => {
   const pos = props.state.prompt.trim().length
   const neg = capabilities.value.negative ? props.state.negative.trim().length : 0
-  if (pos === 0 && neg === 0) return '未填写'
-  if (capabilities.value.negative && neg > 0) return `正 ${pos} / 负 ${neg} 字`
-  return `正向 ${pos} 字`
+  if (pos === 0 && neg === 0) return t('emptyPrompt')
+  if (capabilities.value.negative && neg > 0) return t('bothLengths', { pos, neg })
+  return t('positiveLength', { pos })
 })
 const hasLoraOptions = computed(() => props.state.loras.length > 0)
 function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) }) }
 </script>
 
 <template>
-  <section class="panel step-panel anima-quick-panel" aria-label="引擎采样参数">
+  <section class="panel step-panel anima-quick-panel" :aria-label="t('engineParams')">
     <div class="anima-body">
-       <RouterLink v-if="state.family === 'krea2' && !state.online" class="btn btn-ghost anima-setup-link" :to="{ path: '/control', query: { engine: 'krea2' } }">查看 Krea 环境与准备范围</RouterLink>
-       <p v-if="capabilities.promptFormat === 'natural-language'" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>Krea 2</strong> · 自然语言生成，无角色 LoRA</p>
-        <p v-else-if="selectedLora?.preview" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>实验预览</strong> · 此 LoRA 为实验版</p>
+       <RouterLink v-if="state.family === 'krea2' && !state.online" class="btn btn-ghost anima-setup-link" :to="{ path: '/control', query: { engine: 'krea2' } }">{{ t('kreaSetup') }}</RouterLink>
+       <p v-if="capabilities.promptFormat === 'natural-language'" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>Krea 2</strong> {{ t('naturalLanguage') }}</p>
+        <p v-else-if="selectedLora?.preview" class="anima-preview-note tw:m-0 tw:text-warning-text tw:text-label-xs tw:leading-label"><strong>{{ t('experimental') }}</strong> {{ t('experimentalLora') }}</p>
 
        <div v-if="capabilities.lora && !noLoraMode && !studioLoraDisabled && hasLoraOptions" class="anima-lora-group">
         <div class="anima-field anima-form-field">
-          <label :for="idOf('lora')">角色 LoRA</label>
-          <StudioSelect :id="idOf('lora')" v-model="loraId" label="角色 LoRA" :disabled="busy"
+          <label :for="idOf('lora')">{{ t('characterLora') }}</label>
+          <StudioSelect :id="idOf('lora')" v-model="loraId" :label="t('characterLora')" :disabled="busy"
             :options="state.loras.map(l => ({ value: l.id, label: l.name || l.id }))" />
         </div>
         <div class="anima-field anima-field--slider">
-          <label :for="idOf('strength')">LoRA 强度</label>
+          <label :for="idOf('strength')">{{ t('loraStrength') }}</label>
           <StudioSlider v-model="loraStrength" :min="0.65" :max="1" :step="0.05" compact :show-value="false"
-            class="anima-slider" aria-label="LoRA 强度滑块" :disabled="busy" />
+            class="anima-slider" :aria-label="t('loraSlider')" :disabled="busy" />
           <input :id="idOf('strength')" v-model.number="loraStrength" type="number" min="0.65" max="1" step="0.05" class="input input-sm anima-num" :disabled="busy" />
         </div>
        </div>
        <template v-if="state.family === 'krea2'">
          <div class="anima-field">
-           <label :for="idOf('recipe')">画风配方</label>
-           <StudioSelect :id="idOf('recipe')" v-model="styleRecipeId" label="画风配方" :options="recipeOptions" :disabled="busy" />
+           <label :for="idOf('recipe')">{{ t('styleRecipe') }}</label>
+           <StudioSelect :id="idOf('recipe')" v-model="styleRecipeId" :label="t('styleRecipe')" :options="recipeOptions" :disabled="busy" />
          </div>
          <div v-if="styleOptions.length" class="anima-field">
-           <label :for="idOf('style')">风格 LoRA</label>
-           <StudioSelect :id="idOf('style')" v-model="styleLoraId" label="风格 LoRA" :disabled="busy"
-             :options="[{ value: '', label: '不使用风格 LoRA' }, ...styleOptions]" />
-           <span v-if="!styleLoraId" class="anima-field-hint">本地风格文件放入 LoRA 目录下的 <code>krea2/</code>，可附同名 <code>.json</code> 设置中文名、触发词与推荐强度。</span>
+           <label :for="idOf('style')">{{ t('styleLora') }}</label>
+           <StudioSelect :id="idOf('style')" v-model="styleLoraId" :label="t('styleLora')" :disabled="busy"
+             :options="[{ value: '', label: t('noStyle') }, ...styleOptions]" />
+           <span v-if="!styleLoraId" class="anima-field-hint">{{ t('styleFilesPrefix') }}<code>krea2/</code>{{ t('styleFilesMiddle') }}<code>.json</code>{{ t('styleFilesSuffix') }}</span>
            <template v-if="styleLoraId">
-             <StudioSlider v-model="styleLoraStrength" label="风格强度" :min="-2" :max="2" :step="0.05" compact :disabled="busy" />
-             <label :for="idOf('second-style')">叠加 LoRA</label>
-             <StudioSelect :id="idOf('second-style')" v-model="secondaryStyleLoraId" label="叠加 LoRA" :disabled="busy"
-               :options="[{ value: '', label: '不叠加' }, ...styleOptions.filter(option => option.value !== styleLoraId)]" />
-             <StudioSlider v-if="secondaryStyleLoraId" v-model="secondaryStyleLoraStrength" label="叠加强度" :min="-2" :max="2" :step="0.05" compact :disabled="busy" />
+             <StudioSlider v-model="styleLoraStrength" :label="t('styleStrength')" :min="-2" :max="2" :step="0.05" compact :disabled="busy" />
+             <label :for="idOf('second-style')">{{ t('secondLora') }}</label>
+             <StudioSelect :id="idOf('second-style')" v-model="secondaryStyleLoraId" :label="t('secondLora')" :disabled="busy"
+               :options="[{ value: '', label: t('noSecond') }, ...styleOptions.filter(option => option.value !== styleLoraId)]" />
+             <StudioSlider v-if="secondaryStyleLoraId" v-model="secondaryStyleLoraStrength" :label="t('secondStrength')" :min="-2" :max="2" :step="0.05" compact :disabled="busy" />
            </template>
          </div>
        </template>
       <div class="anima-parameter-grid">
         <div class="anima-field anima-seed-field">
-          <label :for="idOf('seed')">随机种子</label>
+          <label :for="idOf('seed')">{{ t('randomSeed') }}</label>
           <div class="anima-seed-control">
-            <input :id="idOf('seed')" v-model.number="seed" type="number" min="0" :max="maxSeed" step="1" placeholder="随机" class="input input-sm anima-num" :disabled="busy" spellcheck="false" autocorrect="off" />
-            <StudioTooltip content="生成随机种子" anchor><button type="button" class="btn btn-ghost btn-icon btn-sm" aria-label="生成随机种子" :disabled="busy" @click="randomSeed"><ArchiveIcon name="refresh" /></button></StudioTooltip>
+            <input :id="idOf('seed')" v-model.number="seed" type="number" min="0" :max="maxSeed" step="1" :placeholder="t('random')" class="input input-sm anima-num" :disabled="busy" spellcheck="false" autocorrect="off" />
+            <StudioTooltip :content="t('randomizeSeed')" anchor><button type="button" class="btn btn-ghost btn-icon btn-sm" :aria-label="t('randomizeSeed')" :disabled="busy" @click="randomSeed"><ArchiveIcon name="refresh" /></button></StudioTooltip>
           </div>
         </div>
         <p v-if="fixedSampling" class="anima-fixed-recipe">
-          <strong>模型固定采样</strong>
-          <span>{{ steps }} 步 · CFG {{ cfg }}</span>
+          <strong>{{ t('fixedSampling') }}</strong>
+          <span>{{ t('stepsCfg', { steps, cfg }) }}</span>
           <span v-if="isSdCppModel && state.family === 'anima'">{{ samplerLabel }} · {{ schedulerLabel }}</span>
         </p>
         <template v-else>
           <div class="anima-field anima-field--slider">
-            <label :for="idOf('steps')">采样步数</label>
+            <label :for="idOf('steps')">{{ t('samplingSteps') }}</label>
             <StudioSlider v-model="steps" :min="engineLimits.steps.min" :max="engineLimits.steps.max" :step="1" compact :show-value="false"
-              class="anima-slider" aria-label="采样步数滑块" :disabled="busy" />
+              class="anima-slider" :aria-label="t('stepsSlider')" :disabled="busy" />
             <input :id="idOf('steps')" v-model.number="steps" type="number" :min="engineLimits.steps.min" :max="engineLimits.steps.max" class="input input-sm anima-num" :disabled="busy" />
           </div>
           <div class="anima-field anima-field--slider">
-            <label :for="idOf('cfg')">引导强度 <small>CFG</small></label>
+            <label :for="idOf('cfg')">{{ t('guidance') }} <small>CFG</small></label>
             <StudioSlider v-model="cfg" :min="state.family === 'krea2' ? engineLimits.controls.kreaCfgMin : engineLimits.cfg.min" :max="engineLimits.cfg.max" :step="0.5" compact :show-value="false"
-              class="anima-slider" aria-label="引导强度滑块" :disabled="busy" />
+              class="anima-slider" :aria-label="t('guidanceSlider')" :disabled="busy" />
             <input :id="idOf('cfg')" v-model.number="cfg" type="number" :min="state.family === 'krea2' ? engineLimits.controls.kreaCfgMin : engineLimits.cfg.min" :max="engineLimits.cfg.max" step="0.5" class="input input-sm anima-num" :disabled="busy" />
           </div>
         </template>
@@ -244,107 +245,107 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
 
       <details v-if="!fixedSampling && isSdCppModel && state.family === 'anima'" class="inspector-route">
         <StudioDisclosureSummary>
-          <span>采样器与调度器</span>
+          <span>{{ t('samplerScheduler') }}</span>
           <span class="anima-summary-pill">{{ samplerLabel + ' · ' + schedulerLabel }}</span>
         </StudioDisclosureSummary>
         <div class="anima-pair anima-route-controls" data-disclosure-content>
           <div class="anima-field anima-form-field">
-            <label :for="idOf('sampler')">采样器</label>
-            <StudioSelect :id="idOf('sampler')" v-model="sampler" label="采样器" :disabled="busy" :options="sdCppSamplerOptions" />
+            <label :for="idOf('sampler')">{{ t('sampler') }}</label>
+            <StudioSelect :id="idOf('sampler')" v-model="sampler" :label="t('sampler')" :disabled="busy" :options="sdCppSamplerOptions" />
           </div>
           <div class="anima-field anima-form-field">
-            <label :for="idOf('scheduler')">调度器</label>
-            <StudioSelect :id="idOf('scheduler')" v-model="scheduler" label="调度器" :disabled="busy" :options="sdCppSchedulerOptions" />
+            <label :for="idOf('scheduler')">{{ t('scheduler') }}</label>
+            <StudioSelect :id="idOf('scheduler')" v-model="scheduler" :label="t('scheduler')" :disabled="busy" :options="sdCppSchedulerOptions" />
           </div>
         </div>
       </details>
 
       <details v-if="nativeAnima || capabilities.teaCache || state.teaCache === true" class="inspector-route">
         <StudioDisclosureSummary>
-          <span>缓存加速</span>
-          <span class="anima-summary-pill">{{ teaCache ? `${cacheName} · ${cacheThreshold}` : '关闭' }}</span>
+          <span>{{ t('cacheAcceleration') }}</span>
+          <span class="anima-summary-pill">{{ teaCache ? `${cacheName} · ${cacheThreshold}` : t('offLevel') }}</span>
         </StudioDisclosureSummary>
         <div data-disclosure-content class="anima-parameter-grid anima-route-controls">
-          <ToggleSwitch v-model="teaCache" :disabled="busy || (!capabilities.teaCache && !teaCache)" :label="`${cacheName} 特征缓存加速`" class="anima-hires-toggle">
+          <ToggleSwitch v-model="teaCache" :disabled="busy || (!capabilities.teaCache && !teaCache)" :label="t('featureCacheName', { cacheName })" class="anima-hires-toggle">
             <ArchiveIcon name="lightning" class="anima-hires-icon" />
-            <span>特征缓存 <small>{{ cacheName }}</small></span>
+            <span>{{ t('featureCache') }} <small>{{ cacheName }}</small></span>
           </ToggleSwitch>
           <div v-if="teaCache && (nativeAnima || capabilities.teaCache)" class="anima-field anima-field--slider">
-            <label :for="idOf('cache-threshold')">缓存阈值</label>
-            <StudioSlider :model-value="cacheThreshold" :min="0" :max="0.25" :step="0.01" compact :show-value="false" class="anima-slider" aria-label="特征缓存阈值滑块" :aria-describedby="idOf('cache-threshold-hint')" :disabled="busy" @update:model-value="patch({ teaCacheThresh: $event })" />
+            <label :for="idOf('cache-threshold')">{{ t('cacheThreshold') }}</label>
+            <StudioSlider :model-value="cacheThreshold" :min="0" :max="0.25" :step="0.01" compact :show-value="false" class="anima-slider" :aria-label="t('thresholdSlider')" :aria-describedby="idOf('cache-threshold-hint')" :disabled="busy" @update:model-value="patch({ teaCacheThresh: $event })" />
             <input :id="idOf('cache-threshold')" type="number" min="0" max="0.25" step="0.01" :value="cacheThreshold" class="input input-sm anima-num" :disabled="busy" :aria-describedby="idOf('cache-threshold-hint')" @change="updateCacheThreshold" />
-            <span :id="idOf('cache-threshold-hint')" class="anima-field-hint">{{ isSdCppModel ? '0–0.25 · 默认 0.10（0.15 略提速，尾步完整收口）' : '0–0.25 · 默认 0.10' }}</span>
+            <span :id="idOf('cache-threshold-hint')" class="anima-field-hint">{{ isSdCppModel ? t('thresholdNative') : t('thresholdDefault') }}</span>
           </div>
         </div>
       </details>
 
       <details v-if="nativeAnima || capabilities.hires || hiresFix" class="inspector-route">
         <StudioDisclosureSummary>
-          <span>出图时高清放大</span>
-          <span class="anima-summary-pill">{{ hiresFix ? `${hiresUpscaler} · ${hiresScale}×` : '关闭' }}</span>
+          <span>{{ t('upscale') }}</span>
+          <span class="anima-summary-pill">{{ hiresFix ? `${hiresUpscaler} · ${hiresScale}×` : t('offLevel') }}</span>
         </StudioDisclosureSummary>
         <div class="anima-parameter-grid anima-route-controls" data-disclosure-content>
           <div class="anima-field anima-form-field">
-            <label :for="idOf('upscaler')">出图时高清放大</label>
-            <StudioSelect :id="idOf('upscaler')" v-model="hiresMode" label="出图时高清放大" :disabled="busy || (!(native ? selectedModel?.capabilities?.hires === true : capabilities.hires) && !hiresFix)" :options="hiresModes" />
+            <label :for="idOf('upscaler')">{{ t('upscale') }}</label>
+            <StudioSelect :id="idOf('upscaler')" v-model="hiresMode" :label="t('upscale')" :disabled="busy || (!(native ? selectedModel?.capabilities?.hires === true : capabilities.hires) && !hiresFix)" :options="hiresModes" />
           </div>
           <div v-if="hiresFix" class="anima-hires-scale-row">
-            <span :id="idOf('scale-label')" class="anima-label-inline">倍率</span>
+            <span :id="idOf('scale-label')" class="anima-label-inline">{{ t('scale') }}</span>
             <div class="anima-scale-segments studio-segments studio-segments--compact" role="radiogroup" :aria-labelledby="idOf('scale-label')" @keydown="onHiresScaleKeydown">
               <AnimatedSelection target="button[aria-checked='true']" />
               <button v-for="option in hiresScaleOptions" :key="option.value" type="button" role="radio" :data-scale="option.value" :aria-checked="hiresScale === option.value" :tabindex="hiresScale === option.value ? 0 : -1" :disabled="busy" @click="hiresScale = option.value">{{ option.label }}</button>
             </div>
-            <output class="anima-output-pill" aria-label="最终画幅">{{ outputSize }}</output>
+            <output class="anima-output-pill" :aria-label="t('outputSize')">{{ outputSize }}</output>
           </div>
           <template v-if="hiresFix && hiresUpscaler !== 'Remacri'">
             <div class="anima-field anima-field--slider">
-              <label :for="idOf('denoise')">重绘幅度</label>
+              <label :for="idOf('denoise')">{{ t('redrawStrength') }}</label>
               <StudioSlider v-model="hiresDenoise" :min="0.1" :max="1" :step="0.05" compact :show-value="false"
-                class="anima-slider" aria-label="二次重绘幅度滑块" :disabled="busy || (!native && comfyHiresPath === 'pixel')" />
+                class="anima-slider" :aria-label="t('redrawSlider')" :disabled="busy || (!native && comfyHiresPath === 'pixel')" />
               <input :id="idOf('denoise')" v-model.number="hiresDenoise" type="number" min="0.1" max="1" step="0.05" class="input input-sm anima-num" :disabled="busy || (!native && comfyHiresPath === 'pixel')" />
             </div>
             <div class="anima-pair">
               <div class="anima-field anima-form-field">
-                <label :for="idOf('hires-steps')">高清步数</label>
+                <label :for="idOf('hires-steps')">{{ t('hiresSteps') }}</label>
                 <input :id="idOf('hires-steps')" v-model.number="hiresSteps" type="number" min="1" max="60" step="1" class="input input-sm anima-num" :disabled="busy || hiresUpscaler === 'Auto'" />
               </div>
               <div class="anima-field anima-form-field">
-                <label :for="idOf('hires-cfg')">高清 CFG</label>
+                <label :for="idOf('hires-cfg')">{{ t('hiresCfg') }}</label>
                 <input :id="idOf('hires-cfg')" v-model.number="hiresCfg" type="number" min="0.5" max="10" step="0.5" class="input input-sm anima-num" :disabled="busy || hiresUpscaler === 'Auto'" />
               </div>
             </div>
           </template>
           <p v-if="!native && hiresFix" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">
-            <template v-if="comfyHiresPath === 'refine'">UltraSharp 放大后重绘 · Euler / Normal · Shift 3</template>
-            <template v-else-if="comfyHiresPath === 'unknown'">路径待确认，请刷新状态。</template>
-            <template v-else-if="comfyHiresPath === 'pixel'">像素放大{{ hiresUpscaler === 'Auto' && state.autoHiresModel ? `（${state.autoHiresModel}）` : '' }}，重绘幅度不生效。</template>
-            <template v-else>Latent 二次重绘生效中。</template>
+            <template v-if="comfyHiresPath === 'refine'">{{ t('upscaleRefine') }}</template>
+            <template v-else-if="comfyHiresPath === 'unknown'">{{ t('unknownPath') }}</template>
+            <template v-else-if="comfyHiresPath === 'pixel'">{{ hiresUpscaler === 'Auto' && state.autoHiresModel ? t('pixelModel', { autoHiresModel: state.autoHiresModel }) : t('pixel') }}</template>
+            <template v-else>{{ t('latentActive') }}</template>
           </p>
-          <p v-if="native && hiresFix && hiresUpscaler === '4x-UltraSharp'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">UltraSharp 放大后重绘 · Euler / Normal · Shift 3</p>
-          <p v-if="native && hiresFix && hiresUpscaler === 'Auto'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">优先使用 Remacri 纯放大，缺少权重时使用 Latent 重绘。</p>
-          <RouterLink v-if="hiresFix && hiresUpscaler === '4x-UltraSharp' && (!native || !selectedModel?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['4x-UltraSharp'].resource }, hash: '#control-image-resources' }">准备 UltraSharp 高清放大</RouterLink>
-          <RouterLink v-if="native && hiresFix && (hiresUpscaler === 'Auto' || hiresUpscaler === 'Remacri') && !selectedModel?.capabilities?.hiresUpscalers?.includes('Remacri')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS.Remacri.resource }, hash: '#control-image-resources' }">准备 Remacri 高清放大</RouterLink>
+          <p v-if="native && hiresFix && hiresUpscaler === '4x-UltraSharp'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">{{ t('upscaleRefine') }}</p>
+          <p v-if="native && hiresFix && hiresUpscaler === 'Auto'" class="anima-hint tw:text-label-xs tw:text-secondary tw:m-0">{{ t('autoUpscale') }}</p>
+          <RouterLink v-if="hiresFix && hiresUpscaler === '4x-UltraSharp' && (!native || !selectedModel?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS['4x-UltraSharp'].resource }, hash: '#control-image-resources' }">{{ t('setupUltra') }}</RouterLink>
+          <RouterLink v-if="native && hiresFix && (hiresUpscaler === 'Auto' || hiresUpscaler === 'Remacri') && !selectedModel?.capabilities?.hiresUpscalers?.includes('Remacri')" class="btn btn-quiet btn-sm" :to="{ path: '/control', query: { resource: ANIMA_PIXEL_UPSCALERS.Remacri.resource }, hash: '#control-image-resources' }">{{ t('setupRemacri') }}</RouterLink>
         </div>
       </details>
 
       <div class="anima-memory-bar">
-        <span class="anima-memory-note">已按当前底模自动记忆参数与画幅</span>
+        <span class="anima-memory-note">{{ t('remembered') }}</span>
         <button type="button" class="btn btn-quiet btn-sm" :disabled="busy || !selectedModel" @click="emit('reset-defaults')">
-          <ArchiveIcon name="refresh" />恢复推荐
+          <ArchiveIcon name="refresh" />{{ t('restoreDefaults') }}
         </button>
       </div>
 
       <details class="anima-prompt-details">
         <StudioDisclosureSummary>
-          <span>查看底层提示词</span>
+          <span>{{ t('rawPrompts') }}</span>
           <span class="anima-summary-pill">{{ promptSummaryPill }}</span>
         </StudioDisclosureSummary>
         <div data-disclosure-content>
-      <label :for="idOf('prompt')" class="anima-label">正向提示词</label>
+      <label :for="idOf('prompt')" class="anima-label">{{ t('positive') }}</label>
       <textarea :id="idOf('prompt')" :value="state.prompt" rows="4" class="input anima-textarea" readonly spellcheck="false" autocorrect="off"></textarea>
 
        <template v-if="capabilities.negative">
-         <label :for="idOf('negative')" class="anima-label">负向提示词</label>
+         <label :for="idOf('negative')" class="anima-label">{{ t('negative') }}</label>
          <textarea :id="idOf('negative')" :value="state.negative" rows="2" class="input anima-textarea" readonly spellcheck="false" autocorrect="off"></textarea>
        </template>
 

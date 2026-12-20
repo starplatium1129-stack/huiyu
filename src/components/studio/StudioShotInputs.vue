@@ -1,40 +1,37 @@
 <template>
   <details ref="section" class="studio-video-source">
     <StudioDisclosureSummary
-      >角色画面与配音{{ shot.audioVersionId ? ' · 已绑定配音' : '' }}</StudioDisclosureSummary
+      >{{ shotInputsText('title', { value: shot.audioVersionId ? shotInputsText('boundVoice') : '' }) }}</StudioDisclosureSummary
     >
     <div data-disclosure-content class="studio-video-form">
       <div class="studio-video-fields">
         <div>
-          <label for="studio-dialogue-portrait">角色画面 · 首帧</label>
+          <label for="studio-dialogue-portrait">{{ shotInputsText('first') }}</label>
           <StudioSelect
             id="studio-dialogue-portrait"
             :model-value="shot.firstVersionId || ''"
             :options="portraits"
             searchable
             :disabled="busy"
-            placeholder="选择角色立绘或差分版本"
+            :placeholder="shotInputsText('choosePortrait')"
             @update:model-value="bind('firstVersionId', $event)"
           />
         </div>
         <div>
-          <label for="studio-dialogue-audio">镜头配音</label>
+          <label for="studio-dialogue-audio">{{ shotInputsText('audio') }}</label>
           <StudioSelect
             id="studio-dialogue-audio"
             :model-value="shot.audioVersionId || ''"
             :options="voices"
             searchable
             :disabled="busy"
-            placeholder="选择 WAV 素材版本"
+            :placeholder="shotInputsText('chooseAudio')"
             @update:model-value="bind('audioVersionId', $event)"
           />
         </div>
       </div>
-      <p class="studio-caption">
-        对白镜头按配音长度出片，每秒 25 帧。请选择 15 秒、20 MiB 以内的单声道或双声道 PCM WAV，采样率为 8 至 192
-        kHz。
-      </p>
-      <p v-if="voices.length === 1" class="studio-caption">先在素材库选择“配音”，导入 WAV 后就可以绑定到这里。</p>
+      <p class="studio-caption">{{ shotInputsText('constraints') }}</p>
+      <p v-if="voices.length === 1" class="studio-caption">{{ shotInputsText('importHelp') }}</p>
       <StudioVersionMedia
         v-if="shot.audioVersionId"
         :key="shot.audioVersionId"
@@ -42,12 +39,14 @@
         :repo="repo"
         :version-id="shot.audioVersionId"
         kind="audio"
-        :label="shot.title + '的配音'"
+        :label="shotInputsText('namedVoice', { title: shot.title })"
       />
     </div>
   </details>
 </template>
 <script setup lang="ts">
+import { shotInputsText } from '@/i18n/shotInputs'
+
 import { computed, ref } from 'vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
@@ -72,14 +71,14 @@ const portraits = computed(() => {
           ['image/png', 'image/jpeg', 'image/webp'].includes(v.mime) &&
           v.bytes <= 20 * 1024 * 1024)
     )
-    .map((v) => ({ value: v.id, label: (assets.value.get(v.assetId)?.title || '素材') + ' · v' + v.number }))
-  return [{ value: '', label: '无首帧' }, ...result]
+    .map((v) => ({ value: v.id, label: (assets.value.get(v.assetId)?.title || shotInputsText('asset')) + ' · v' + v.number }))
+  return [{ value: '', label: shotInputsText('noFrame') }, ...result]
 })
 const voices = computed(() => [
-  { value: '', label: '无绑定配音' },
+  { value: '', label: shotInputsText('noVoice') },
   ...props.data.versions
     .filter((v) => v.mime === 'audio/wav')
-    .map((v) => ({ value: v.id, label: (assets.value.get(v.assetId)?.title || '配音') + ' · v' + v.number })),
+    .map((v) => ({ value: v.id, label: (assets.value.get(v.assetId)?.title || shotInputsText('voice')) + ' · v' + v.number })),
 ])
 function bind(slot: Slot, value: string | number | undefined) {
   const id = typeof value === 'string' && value ? value : null

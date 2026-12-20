@@ -1,6 +1,8 @@
+import { deferredChatText, type ChatUiFeedback } from './chatUiFeedback'
+import { chatRoomConnectionText } from '@/i18n/chatRoomConnection'
 import { IRODORI_ENGINE } from '@/application/voice/enginePolicy'
 import { chatProfile } from '@/storage/chatProfile'
-import { textOnlyChatProvider } from '@/config/chatApi'
+import { textOnlyChatProvider } from '@/config/chatProviderIdentity'
 import { canRegenerateChatMessage } from '@/utils/chatStorageSchema'
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch, type ComputedRef, type Ref, nextTick, onScopeDispose } from 'vue'
 import type { RouteLocationNormalizedLoaded, Router } from 'vue-router'
@@ -90,6 +92,8 @@ async function editChatStory(options: StoryActionOptions, action: ChatStoryActio
   )
   if (action.kind === 'regenerate' || action.kind === 'continue' || forked) { await nextTick(); if (current()) options.scrollBottom() }
 }
+
+const connectionMessage = deferredChatText(chatRoomConnectionText)
 
 /** Story edits share the inference writer, so a running turn keeps its context. */
 export function useChatStoryActions(options: StoryActionOptions) {
@@ -272,7 +276,7 @@ export function useCharacterRoomLifecycle(options: {
   markDisposed: () => void
   clearErrorTimer: () => void
   setError: (message: string, kind?: string, timeout?: number, code?: string) => void
-  setChatStatus: (text: string, kind: string) => void
+  setChatStatus: (text: ChatUiFeedback, kind: string) => void
   sendMessage: (customText?: string, imageUrl?: string, sendOptions?: CompanionChatSendOptions) => Promise<void>
   abortCurrentRequest: (silent?: boolean, cancelImage?: boolean) => boolean
   stopConversation: () => boolean
@@ -414,10 +418,10 @@ export function useCharacterRoomLifecycle(options: {
     document.documentElement.style.setProperty('--character-accent', currentCharacter.value.accent)
     if (chatProvider.value === 'api') {
       if (useHostConfig.value) {
-        setChatStatus(`站主配置 · ${hostApiModel.value || 'API'}`, 'online')
+        setChatStatus(connectionMessage('hostConfig', { value: hostApiModel.value || 'API' }), 'online')
       } else {
         setChatStatus(
-          apiConfigured.value ? `自定义 API · ${apiModel.value}` : '等待配置自定义 API',
+          apiConfigured.value ? connectionMessage('customApi', { apiModel: apiModel.value }) : connectionMessage('awaitingApi'),
           apiConfigured.value ? 'online' : '',
         )
       }

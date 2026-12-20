@@ -1,89 +1,83 @@
 <template>
   <details class="room-model-settings" open>
-    <StudioDisclosureSummary>聊天模型</StudioDisclosureSummary>
+    <StudioDisclosureSummary>{{ chatRoomModelsText('model') }}</StudioDisclosureSummary>
     <div data-disclosure-content class="model-controls">
-      <div class="provider-switch studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="对话模型来源">
+      <div class="provider-switch studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="chatRoomModelsText('source')">
         <AnimatedSelection />
         <button v-if="isLocalHost" type="button" :class="{ active: chatProvider === 'strata' }"
           :aria-pressed="chatProvider === 'strata'" :disabled="busy"
-          aria-label="选择本地千问 Strata 引擎" @click="emit('set-provider', 'strata')">
-          本地千问
-        </button>
+          :aria-label="chatRoomModelsText('chooseStrata')" @click="emit('set-provider', 'strata')">{{ chatRoomModelsText('qwen') }}</button>
         <button
           type="button"
           :class="{ active: chatProvider === 'local' }"
           :aria-pressed="chatProvider === 'local'"
           :disabled="busy"
           @click="emit('set-provider', 'local')"
-        >
-          本地 Ollama
-        </button>
+        >{{ chatRoomModelsText('ollama') }}</button>
         <button
           type="button"
           :class="{ active: chatProvider === 'api' }"
           :aria-pressed="chatProvider === 'api'"
           :disabled="busy"
           @click="emit('set-provider', 'api')"
-        >
-          API 服务
-        </button>
+        >{{ chatRoomModelsText('api') }}</button>
         <button v-if="isLocalHost" type="button" :class="{ active: chatProvider === 'chatgpt' }"
           :aria-pressed="chatProvider === 'chatgpt'" :disabled="busy" @click="emit('set-provider', 'chatgpt')">ChatGPT</button>
         <button v-if="isLocalHost" type="button" :class="{ active: chatProvider === 'muse' }"
           :aria-pressed="chatProvider === 'muse'" :disabled="busy" @click="emit('set-provider', 'muse')">Muse</button>
       </div>
       <div v-if="chatProvider === 'strata'" class="provider-model-controls">
-        <AsyncPanel class="model-select" :loader="loadChatModelPicker" label="本地千问 Profile 选择" v-slot="{ component }"><component :is="component"
+        <AsyncPanel class="model-select" :loader="loadChatModelPicker" :label="chatRoomModelsText('profiles')" v-slot="{ component }"><component :is="component"
           :model-value="strataPickerValue"
           :disabled="busy || !!strataAction"
-          label="选择本地千问 Strata Profile"
-          placeholder="自动识别或选择 Strata Profile"
+          :label="chatRoomModelsText('chooseProfile')"
+          :placeholder="chatRoomModelsText('detectProfile')"
           :options="strataProfileOptions"
           @update:model-value="onSelectStrataProfile(String($event))"
         /></AsyncPanel>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction" @click="emit('refresh-local')">重新检测</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction" @click="emit('refresh-local')">{{ chatRoomModelsText('redetect') }}</button>
         <p class="local-model-help" role="status">{{ strataSummaryLine }}</p>
         <button v-if="strataReady === true" class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction"
-          @click="emit('strata-action', 'stop')">停止并释放显存</button>
+          @click="emit('strata-action', 'stop')">{{ chatRoomModelsText('release') }}</button>
         <template v-else-if="strataSwitching">
           <button class="btn btn-primary btn-sm" type="button" :disabled="busy || !!strataAction"
-            @click="emit('strata-action', 'start')">切换并启动</button>
+            @click="emit('strata-action', 'start')">{{ chatRoomModelsText('switchStart') }}</button>
           <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction"
-            @click="emit('strata-action', 'stop')">停止当前模型</button>
+            @click="emit('strata-action', 'stop')">{{ chatRoomModelsText('stop') }}</button>
         </template>
         <button v-else-if="strataReady === false" class="btn btn-primary btn-sm" type="button" :disabled="busy || !!strataAction"
-          @click="emit('strata-action', 'start')">启动本地千问</button>
+          @click="emit('strata-action', 'start')">{{ chatRoomModelsText('start') }}</button>
         <p class="local-model-help">{{ strataFootNote }}</p>
         <p v-if="strataError" class="local-model-help" role="alert">{{ strataError }}</p>
       </div>
       <div v-else-if="chatProvider === 'local'" v-content-motion:right="chatProvider" class="provider-model-controls">
-        <AsyncPanel class="model-select" :loader="loadChatModelPicker" label="本地聊天模型选择" v-slot="{ component }"><component :is="component"
+        <AsyncPanel class="model-select" :loader="loadChatModelPicker" :label="chatRoomModelsText('localPicker')" v-slot="{ component }"><component :is="component"
           :model-value="currentModel"
           :disabled="busy || !ollamaOnline || !models.length"
-          label="选择本地聊天模型"
-          :placeholder="ollamaOnline ? (models.length ? '搜索并选择模型' : '没有可用模型') : 'Ollama 尚未连接'"
+          :label="chatRoomModelsText('chooseLocal')"
+          :placeholder="ollamaOnline ? (models.length ? chatRoomModelsText('search') : chatRoomModelsText('noModels')) : chatRoomModelsText('offline')"
           :options="models.map(m => ({ value: m.name, label: m.name + (m.parameters ? ' · ' + m.parameters : '') }))"
           @update:model-value="emit('update:currentModel', String($event))"
         /></AsyncPanel>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || checkingLocal" @click="emit('refresh-local')">{{ checkingLocal ? '检测中…' : '重新检测' }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || checkingLocal" @click="emit('refresh-local')">{{ checkingLocal ? chatRoomModelsText('checking') : chatRoomModelsText('redetect') }}</button>
         <p v-if="localStatusText" class="local-model-help" role="status">{{ localStatusText }}</p>
       </div>
       <div v-else-if="chatProvider === 'chatgpt'" v-content-motion:right="chatProvider" class="provider-model-controls chatgpt-model-controls">
-        <p v-if="!isLocalHost" class="local-model-help" role="status">ChatGPT 订阅额度仅支持在运行绘遇的本机使用。</p>
-        <AsyncPanel v-else-if="chatGpt" class="chatgpt-settings-loader" :loader="loadChatGptPlanSettings" label="ChatGPT 订阅额度设置" v-slot="{ component }">
+        <p v-if="!isLocalHost" class="local-model-help" role="status">{{ chatRoomModelsText('hostOnly') }}</p>
+        <AsyncPanel v-else-if="chatGpt" class="chatgpt-settings-loader" :loader="loadChatGptPlanSettings" :label="chatRoomModelsText('planSettings')" v-slot="{ component }">
           <component :is="component" :auth="chatGpt" :busy="busy" @switch-api="emit('set-provider', 'api')" />
         </AsyncPanel>
       </div>
       <div v-else-if="chatProvider === 'muse'" v-content-motion:right="chatProvider" class="provider-model-controls">
         <p class="local-model-help" role="status">{{ museStatusText }}</p>
-        <p v-if="museStatus?.available && !museStatus.receiving" class="local-model-help">首次使用时，把收信说明发给 Muse，让它定时接收这个房间的提问。</p>
-        <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || checkingMuse" @click="emit('refresh-muse')">重新检测 Muse</button>
-        <StudioCopyButton v-if="museStatus?.transport" class="btn btn-ghost btn-sm" label="复制给 Muse 的收信说明"
+        <p v-if="museStatus?.available && !museStatus.receiving" class="local-model-help">{{ chatRoomModelsText('museHelp') }}</p>
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || checkingMuse" @click="emit('refresh-muse')">{{ chatRoomModelsText('checkMuse') }}</button>
+        <StudioCopyButton v-if="museStatus?.transport" class="btn btn-ghost btn-sm" :label="chatRoomModelsText('copyInstructions')"
           :content-key="museInstructions" :action="() => copyText(museInstructions)" />
-        <RouterLink v-if="isLocalHost && !museStatus?.available" class="btn btn-ghost btn-sm" to="/control#control-inference">远程连接设置</RouterLink>
+        <RouterLink v-if="isLocalHost && !museStatus?.available" class="btn btn-ghost btn-sm" to="/control#control-inference">{{ chatRoomModelsText('remoteSettings') }}</RouterLink>
       </div>
       <div v-else v-content-motion:right="chatProvider" class="provider-model-controls api-model-controls">
-        <StudioTooltip anchor :content="busy ? '回复中不可修改' : apiConfigured || useHostConfig ? '修改配置' : '配置模型'">
+        <StudioTooltip anchor :content="busy ? chatRoomModelsText('busy') : apiConfigured || useHostConfig ? chatRoomModelsText('editConfig') : chatRoomModelsText('configure')">
         <button
           class="btn btn-ghost api-settings-toggle"
           type="button"
@@ -91,25 +85,25 @@
           :disabled="busy"
           @click="emit('toggle-api-settings')"
         >
-          <span class="studio-control-label">{{ useHostConfig ? (hostApiModel || '站主模型') : (apiConfigured ? (apiModel==='huiyu-local'?'绘遇本地聊天':apiModel) : '配置聊天模型') }}</span>
+          <span class="studio-control-label">{{ useHostConfig ? (hostApiModel || chatRoomModelsText('hostModel')) : (apiConfigured ? (apiModel==='huiyu-local'?chatRoomModelsText('localChat'):apiModel) : chatRoomModelsText('configureChat')) }}</span>
           <ArchiveIcon name="gear" />
         </button>
         </StudioTooltip>
       </div>
       <details class="model-more-settings" @toggle="onMoreToggle">
-        <StudioDisclosureSummary>更多选项</StudioDisclosureSummary>
+        <StudioDisclosureSummary>{{ chatRoomModelsText('more') }}</StudioDisclosureSummary>
         <div v-if="moreRevealed" class="model-more-body" data-disclosure-content>
           <template v-if="supportsRoomTools(chatProvider) || chatProvider === 'muse'">
-            <StudioTooltip anchor :content="chatProvider === 'muse' ? '允许 Muse 把出图任务交给当前对话。设置在所有聊天窗口共享。' : '全窗口共享，可随时关闭'">
-              <button class="btn btn-ghost btn-sm" type="button" :aria-pressed="companionTools" :disabled="toolsSaving" :aria-busy="toolsSaving" :data-loading="toolsSaving || undefined" @click="emit('update:companion-tools', !companionTools)">房间工具：{{ companionTools ? '开' : '关' }}</button>
+            <StudioTooltip anchor :content="chatProvider === 'muse' ? chatRoomModelsText('drawingHelp') : chatRoomModelsText('shared')">
+              <button class="btn btn-ghost btn-sm" type="button" :aria-pressed="companionTools" :disabled="toolsSaving" :aria-busy="toolsSaving" :data-loading="toolsSaving || undefined" @click="emit('update:companion-tools', !companionTools)">{{ chatRoomModelsText('roomTools', { value: companionTools ? chatRoomModelsText('on') : chatRoomModelsText('off') }) }}</button>
             </StudioTooltip>
           </template>
           <template v-if="supportsRoomTools(chatProvider)">
             <ChatToolPermissions />
             <StudioTooltip :content="reasoningHint">
-              <div class="thinking-group" :tabindex="reasoningHint ? 0 : undefined" :aria-label="reasoningHint ? '思考档位说明' : undefined">
-                <span class="thinking-title">思考</span>
-                <div class="thinking-segments studio-segments studio-segments--compact" role="radiogroup" aria-label="模型思考强度">
+              <div class="thinking-group" :tabindex="reasoningHint ? 0 : undefined" :aria-label="reasoningHint ? chatRoomModelsText('reasoningHelp') : undefined">
+                <span class="thinking-title">{{ chatRoomModelsText('reasoning') }}</span>
+                <div class="thinking-segments studio-segments studio-segments--compact" role="radiogroup" :aria-label="chatRoomModelsText('effort')">
                   <AnimatedSelection />
                   <button v-for="opt in reasoningOptions" :key="opt.value" type="button" role="radio"
                     :aria-checked="reasoning === opt.value" :class="{ active: reasoning === opt.value }" :disabled="busy"
@@ -126,12 +120,15 @@
 </template>
 
 <script setup lang="ts">
+import { chatRoomModelsText } from '@/i18n/chatRoomModels'
+
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ChatToolPermissions from '@/components/ChatToolPermissions.vue'
 import { useCompanionToolPermissions } from '@/composables/chat/executeCompanionTool'
 const { saving: toolsSaving } = useCompanionToolPermissions()
 import { computed, ref } from 'vue'
+import { museInboxInstructions } from '@/utils/museInboxInstructions'
 import { chatApiVendorFor, supportsRoomTools } from '@/config/chatApi'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
@@ -149,12 +146,12 @@ function onMoreToggle(event: Event) {
   if ((event.currentTarget as HTMLDetailsElement).open) moreRevealed.value = true
 }
 
-const reasoningOptions = [
-  { value: 'off', label: '关闭' },
-  { value: 'low', label: '轻量' },
-  { value: 'medium', label: '适中' },
-  { value: 'high', label: '深入' },
-] as const
+const reasoningOptions = computed(() => [
+  { value: 'off', label: chatRoomModelsText('offLevel') },
+  { value: 'low', label: chatRoomModelsText('low') },
+  { value: 'medium', label: chatRoomModelsText('medium') },
+  { value: 'high', label: chatRoomModelsText('high') },
+] as const)
 
 const props = defineProps<{
   chatProvider: ChatProvider
@@ -190,30 +187,19 @@ const props = defineProps<{
   apiBaseUrl?: string
 }>()
 
-const museInstructions = computed(() => {
-  const tailscale = props.museStatus?.transport === 'tailscale'
-  const inbox = tailscale ? '/desktop/pending' : '/api/muse/desktop/inbox'
-  const reply = tailscale ? '/desktop/replies' : '/api/muse/desktop/reply'
-  const connection = tailscale ? '使用绘遇的 Tailscale 地址和端口' : '沿用绘遇远程出图的地址和 X-Token'
-  return [
-    `${connection}，建立独立的绘遇桌面收信循环。`,
-    `1. 持续 GET ${inbox}?wait=25（HTTP 超时 ≥40s），空收件箱立即续接（若缺少 inboxWaitSeconds 则等 2s），失败按 Retry-After 退避。`,
-    `2. 按 conversationId、角色设定与 messages 回答，在 expiresAt 前用 POST ${reply} 提交 {"requestKey":"来信编号","text":"角色回复"}。`,
-    `3. 用户要出图且来信 drawingAllowed 为 true 时，在上述回复里附带 drawing。它沿用远程批次的 ids 或 items 参数，省略 requestKey。文字先回复，绘遇会提交这批图并在原对话展示。每个 requestKey 只回复一次，重试沿用原编号和完整回复。`,
-  ].join('\n')
-})
+const museInstructions = computed(() => museInboxInstructions(props.museStatus?.transport === 'tailscale'))
 
 const reasoningHint = computed(() => {
   if (props.chatProvider === 'strata') return undefined
-  if (props.chatProvider === 'chatgpt') return '默认关闭以沿用模型默认设置；选择轻量、适中或深入将向 Responses API 传递推理强度。'
+  if (props.chatProvider === 'chatgpt') return chatRoomModelsText('defaultReasoning')
   const model = props.useHostConfig ? props.hostApiModel : props.apiModel
   const vendor = chatApiVendorFor((props.useHostConfig ? props.hostApiBaseUrl : props.apiBaseUrl) || '', model)
   const tools = props.companionTools || props.webSearchEnabled
-  if (vendor === 'groq') return 'Groq 当前使用模型默认推理设置。'
-  if (vendor === 'deepseek' && tools) return '使用房间工具或联网检索时请关闭推理。'
-  if (vendor === 'gemini' && (model.startsWith('gemini-3') || model.startsWith('gemini-2.5-pro'))) return '此模型不能关闭思考；“关闭”使用最低档。'
-  if ((vendor === 'kimi' && model.startsWith('kimi-k2.6')) || (vendor === 'qwen' && model.startsWith('qwen'))) return '轻量、适中、深入均为开启思考。'
-  if (vendor === 'openai' && tools && (model.startsWith('gpt-6-luna') || model.startsWith('gpt-6-sol'))) return '启用房间工具或联网检索时不使用推理。'
+  if (vendor === 'groq') return chatRoomModelsText('groqDefault')
+  if (vendor === 'deepseek' && tools) return chatRoomModelsText('disableForTools')
+  if (vendor === 'gemini' && (model.startsWith('gemini-3') || model.startsWith('gemini-2.5-pro'))) return chatRoomModelsText('minimum')
+  if ((vendor === 'kimi' && model.startsWith('kimi-k2.6')) || (vendor === 'qwen' && model.startsWith('qwen'))) return chatRoomModelsText('levelsOn')
+  if (vendor === 'openai' && tools && (model.startsWith('gpt-6-luna') || model.startsWith('gpt-6-sol'))) return chatRoomModelsText('toolsNoReasoning')
   return undefined
 })
 
@@ -230,16 +216,16 @@ const strataPickerValue = computed(() => props.strataProfile || STRATA_AUTO_VALU
 const strataProfileOptions = computed(() => {
   const runningId = props.strataStatus?.runningProfile ?? null
   const autoLabel = props.strataStatus?.running && props.strataRunningLabel
-    ? `自动识别 · 当前运行：${props.strataRunningLabel}`
-    : '自动识别（优先当前运行 / 默认 Profile）'
+    ? chatRoomModelsText('detectRunning', { strataRunningLabel: props.strataRunningLabel })
+    : chatRoomModelsText('auto')
   const items: Array<{ value: string; label: string }> = [{ value: STRATA_AUTO_VALUE, label: autoLabel }]
   for (const profile of props.strataProfiles) {
     const tags: string[] = []
     const ctx = formatContextK(profile.context)
     if (ctx) tags.push(ctx)
-    if (profile.vision) tags.push('识图')
-    if (profile.id === runningId) tags.push('运行中')
-    else if (!profile.available) tags.push('缺少权重')
+    if (profile.vision) tags.push(chatRoomModelsText('vision'))
+    if (profile.id === runningId) tags.push(chatRoomModelsText('running'))
+    else if (!profile.available) tags.push(chatRoomModelsText('missingWeights'))
     items.push({
       value: profile.id,
       label: tags.length ? `${profile.label} · ${tags.join(' · ')}` : profile.label,
@@ -259,7 +245,7 @@ const strataSummaryLine = computed(() => {
   const ctx = formatContextK(props.strataReady ? props.strataStatus?.context : info?.context ?? props.strataStatus?.context)
   if (ctx) parts.push(ctx)
   if (info?.kv) parts.push(`KV ${info.kv}`)
-  if (props.strataReady ? props.strataStatus?.vision : info?.vision) parts.push('支持识图')
+  if (props.strataReady ? props.strataStatus?.vision : info?.vision) parts.push(chatRoomModelsText('visionSupported'))
   parts.push(props.strataStatusText)
   return parts.join(' · ')
 })
@@ -267,12 +253,12 @@ const strataSummaryLine = computed(() => {
 const strataFootNote = computed(() => {
   const info = selectedStrataProfileInfo.value
   const scope = info?.sharedHarness
-    ? '与 DeepSeek Harness 共用此 Profile。'
+    ? chatRoomModelsText('sharedProfile')
     : info
-      ? `独立 Profile（${info.id}），不影响 DeepSeek Harness。`
-      : '自动扫描本机 Strata 已保存 Profile。'
-  if (props.strataSwitching) return `${scope}切换时会先安全停止当前运行中的模型再加载。`
-  return `${scope}${props.strataReady ? '停止后可把显存留给本地生图。' : '点启动后才会加载模型。'}`
+      ? chatRoomModelsText('independent', { id: info.id })
+      : chatRoomModelsText('localScan')
+  if (props.strataSwitching) return chatRoomModelsText('switchHelp', { scope })
+  return `${scope}${props.strataReady ? chatRoomModelsText('stopHelp') : chatRoomModelsText('loadHelp')}`
 })
 
 function onSelectStrataProfile(value: string) {

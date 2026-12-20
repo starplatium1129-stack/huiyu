@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { voiceAutoSetupCardText } from '@/i18n/voiceAutoSetupCard'
+
 import { computed, onMounted, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import {
   isVoiceSetupOperation,
@@ -42,12 +44,12 @@ const visible = computed(() => isLocalStudioHost() && (locked.value || !!error.v
 
 const blockReason = computed(() => {
   if (locked.value || checking.value) return ''
-  if (props.statusUnconfirmed) return '语音状态尚未确认，请先刷新检查。'
+  if (props.statusUnconfirmed) return voiceAutoSetupCardText('unknown')
   if (!plan.value || !enginePlan.value) return ''
-  if (!enginePlan.value.supported) return enginePlan.value.unsupportedReason || '当前设备暂不支持此原生语音引擎。'
+  if (!enginePlan.value.supported) return enginePlan.value.unsupportedReason || voiceAutoSetupCardText('unsupported')
   if (enginePlan.value.profileConflict) return enginePlan.value.profileConflict
   if (plan.value.freeBytes === null || plan.value.freeBytes < enginePlan.value.requiredBytes) {
-    return `工作区可用空间不足，至少需要 ${formatSetupBytes(enginePlan.value.requiredBytes)}。`
+    return voiceAutoSetupCardText('lowSpace', { value: formatSetupBytes(enginePlan.value.requiredBytes) })
   }
   return ''
 })
@@ -61,12 +63,12 @@ const progressText = computed(() => {
 
 function assertCurrent(expected?: VoiceSetupRecovery) {
   controller.signal.throwIfAborted()
-  if (owner !== runtimeResourceIdentity()) throw new Error('工作区已变化，请回到原目录核对。')
+  if (owner !== runtimeResourceIdentity()) throw new Error(voiceAutoSetupCardText('workspaceChanged'))
   if (!expected) return
   const saved = readVoiceSetupRecovery(props.workspace)
   if (!saved || saved.id !== expected.id || saved.runtimeId !== expected.runtimeId
     || saved.planId !== expected.planId || saved.engine !== expected.engine || saved.startedAt !== expected.startedAt) {
-    throw new Error('语音准备记录已变化，请重新核对进度。')
+    throw new Error(voiceAutoSetupCardText('recordChanged'))
   }
 }
 
@@ -75,7 +77,7 @@ function accept(value: unknown, expected: VoiceSetupRecovery): VoiceSetupOperati
   if (!isVoiceSetupOperation(value) || value.id !== expected.id || value.workspacePath !== expected.workspace
     || value.planId !== expected.planId || value.voiceEngine !== expected.engine
     || (expected.startedAt !== undefined && value.startedAt !== expected.startedAt)) {
-    throw new Error('返回的记录与原语音操作不符。')
+    throw new Error(voiceAutoSetupCardText('recordMismatch'))
   }
   operation.value = value
   message.value = value.message
@@ -86,7 +88,7 @@ async function refreshPlan() {
   plan.value = null
   const next = await voiceSetupApi.getPlan(controller.signal)
   assertCurrent()
-  if (next.workspacePath !== props.workspace) throw new Error('工作区已变更，请重启绘遇后重新检查。')
+  if (next.workspacePath !== props.workspace) throw new Error(voiceAutoSetupCardText('restart'))
   plan.value = next
 }
 
@@ -118,7 +120,7 @@ async function follow(initial: VoiceSetupOperation, record: VoiceSetupRecovery) 
     }
   }
   const final = accept(operation.value, record)
-  if (final.status === 'running') throw new Error('尚未收到语音准备结果。')
+  if (final.status === 'running') throw new Error(voiceAutoSetupCardText('awaitingResult'))
   await release(record)
   assertCurrent()
   if (final.status === 'completed') {
@@ -135,7 +137,7 @@ async function follow(initial: VoiceSetupOperation, record: VoiceSetupRecovery) 
       emit('prepared', final, verified)
     }
   } else {
-    error.value = final.cancelled ? '已取消语音准备，已下载文件已保留。' : final.error || final.message || '语音准备未完成'
+    error.value = final.cancelled ? voiceAutoSetupCardText('cancelled') : final.error || final.message || voiceAutoSetupCardText('incomplete')
     emit('refresh')
     await refreshPlan()
   }
@@ -146,20 +148,20 @@ async function recover(record: VoiceSetupRecovery) {
   assertCurrent(record)
   if (!value && runtimeId !== record.runtimeId) {
     await release(record)
-    error.value = '重启后未查到原编号。请核对已安装的组件，再决定是否重新提交。'
+    error.value = voiceAutoSetupCardText('missingAfterRestart')
     emit('refresh')
     await refreshPlan()
     return
   }
-  if (!value) throw new Error('尚未查到原编号。仍无记录时请完全退出并重启绘遇后再检查。')
-  if (runtimeId !== record.runtimeId && value.status === 'running') throw new Error('后台已重启，尚未收到原任务的结束记录。')
+  if (!value) throw new Error(voiceAutoSetupCardText('missingId'))
+  if (runtimeId !== record.runtimeId && value.status === 'running') throw new Error(voiceAutoSetupCardText('restarted'))
   await follow(accept(value, record), record)
 }
 
 function report(cause: unknown) {
   if (controller.signal.aborted) return
-  const detail = cause instanceof Error ? cause.message : '无法读取语音准备状态。'
-  error.value = recovery.value ? '语音准备结果待确认，请点「重新检查」核对原编号，不会重复下载。' + detail : detail
+  const detail = cause instanceof Error ? cause.message : voiceAutoSetupCardText('readFailed')
+  error.value = recovery.value ? voiceAutoSetupCardText('checkOriginal') + detail : detail
 }
 
 async function loadPlan(refreshStatus = false) {
@@ -178,7 +180,7 @@ async function loadPlan(refreshStatus = false) {
     assertCurrent()
     if (current?.kind === 'prepare-voice-engine' && current.status === 'running') {
       if (!isVoiceSetupOperation(current) || current.workspacePath !== props.workspace) {
-        throw new Error('其他工作区正在准备语音，请到原工作区查看进度。')
+        throw new Error(voiceAutoSetupCardText('otherWorkspace'))
       }
       const record = { id: current.id, workspace: current.workspacePath, runtimeId, planId: current.planId,
         engine: current.voiceEngine, startedAt: current.startedAt }
@@ -202,12 +204,12 @@ async function startPrepare() {
   emit('started')
   error.value = ''
   busy.value = true
-  message.value = '正在提交语音自动准备任务…'
+  message.value = voiceAutoSetupCardText('submitting')
   try {
     const before = await voiceSetupApi.getOperation(controller.signal)
     assertCurrent()
-    if (before.operation?.status === 'running') throw new Error('控制室另有操作进行中，请等待结束后再试。')
-    if (readSetupRecovery(selected.workspacePath)) throw new Error('另有原生安装回执待核对，请先在原安装入口重新检查。')
+    if (before.operation?.status === 'running') throw new Error(voiceAutoSetupCardText('controlBusy'))
+    if (readSetupRecovery(selected.workspacePath)) throw new Error(voiceAutoSetupCardText('pendingReceipt'))
     const record = { id: crypto.randomUUID(), workspace: selected.workspacePath, runtimeId: before.runtimeId,
       planId: selected.planId, engine }
     await saveVoiceSetupRecovery(record.workspace, record)
@@ -219,7 +221,7 @@ async function startPrepare() {
       assertCurrent(record)
       if (props.blocked || props.statusUnconfirmed || props.engine !== engine || plan.value !== selected
         || (binding && (binding.restartRequired || binding.activeRoot !== record.workspace))) {
-        throw new Error('语音方式或工作区已变化，未提交请求。请重新检查。')
+        throw new Error(voiceAutoSetupCardText('changed'))
       }
       dispatched = true
       const result = await voiceSetupApi.prepare({ operationId: record.id, workspacePath: record.workspace,
@@ -255,10 +257,10 @@ async function cancelPrepare() {
   try {
     accept(current, record)
     await voiceSetupApi.cancel(current.id)
-    if (recovery.value?.id === record.id && operation.value?.status === 'running') message.value = '正在取消语音准备…'
+    if (recovery.value?.id === record.id && operation.value?.status === 'running') message.value = voiceAutoSetupCardText('cancelPending')
   } catch (cause) {
     if (recovery.value?.id !== record.id || !busy.value || operation.value?.status !== 'running') return
-    error.value = cause instanceof Error ? cause.message : '发送取消请求失败'
+    error.value = cause instanceof Error ? cause.message : voiceAutoSetupCardText('cancelFailed')
     cancelling.value = false
   }
 }
@@ -272,20 +274,18 @@ onScopeDispose(() => controller.abort())
 </script>
 
 <template>
-  <div v-if="visible" class="voice-auto-setup" :aria-label="enginePlan?.label || '一键准备本机语音'">
-    <strong>一键准备 · {{ enginePlan?.label || (displayedEngine === 'voxcpm2' ? 'VoxCPM2 原生语音' : 'GPT-SoVITS 零 Python 日语语音') }}</strong>
+  <div v-if="visible" class="voice-auto-setup" :aria-label="enginePlan?.label || voiceAutoSetupCardText('title')">
+    <strong>{{ voiceAutoSetupCardText('setup', { value: enginePlan?.label || (displayedEngine === 'voxcpm2' ? voiceAutoSetupCardText('vox') : voiceAutoSetupCardText('gsv')) }) }}</strong>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-else-if="blockReason">{{ blockReason }}</p>
     <p v-else-if="busy || checking" role="status">
-      {{ busy ? (message || '正在自动下载并配置原生语音…') : '正在检查可自动准备的语音组件…' }}
+      {{ busy ? (message || voiceAutoSetupCardText('downloading')) : voiceAutoSetupCardText('checking') }}
       <span v-if="progressText">（{{ progressText }}）</span>
     </p>
     <template v-if="enginePlan && !enginePlan.ready && !blockReason && !locked && !checking">
-      <p>将自动补齐：{{ enginePlan.missingSteps.join('、') }}。全程免 Python，完成后自动启用，保留已有自定义声线。</p>
+      <p>{{ voiceAutoSetupCardText('components', { value: enginePlan.missingSteps.join('、') }) }}</p>
       <p>
-        {{ enginePlan.downloadBytes ? `预计下载 ${formatSetupBytes(enginePlan.downloadBytes)}` : '组件已在本地，可直接启用' }}，
-        需预留约 {{ formatSetupBytes(enginePlan.requiredBytes) }} 空间。
-      </p>
+        {{ voiceAutoSetupCardText('space', { value: enginePlan.downloadBytes ? voiceAutoSetupCardText('download', { value: formatSetupBytes(enginePlan.downloadBytes) }) : voiceAutoSetupCardText('local'), value2: formatSetupBytes(enginePlan.requiredBytes) }) }}</p>
     </template>
     <div class="voice-auto-actions">
       <button
@@ -295,7 +295,7 @@ onScopeDispose(() => controller.abort())
         :disabled="!canStart"
         @click="startPrepare"
       >
-        {{ busy ? '准备中…' : '一键下载并启用' }}
+        {{ busy ? voiceAutoSetupCardText('preparing') : voiceAutoSetupCardText('enable') }}
       </button>
       <button
         v-if="busy && operation?.status === 'running' && operation.cancelAllowed"
@@ -304,7 +304,7 @@ onScopeDispose(() => controller.abort())
         :disabled="cancelling"
         @click="cancelPrepare"
       >
-        {{ cancelling ? '取消中…' : '取消准备' }}
+        {{ cancelling ? voiceAutoSetupCardText('cancelling') : voiceAutoSetupCardText('cancel') }}
       </button>
       <button
         v-if="operationUncertain || error || blockReason"
@@ -312,9 +312,7 @@ onScopeDispose(() => controller.abort())
         type="button"
         :disabled="checking || busy"
         @click="loadPlan(true)"
-      >
-        重新检查
-      </button>
+      >{{ voiceAutoSetupCardText('recheck') }}</button>
     </div>
   </div>
 </template>

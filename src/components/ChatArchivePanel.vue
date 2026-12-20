@@ -2,30 +2,25 @@
   <section class="chat-archive-panel room-tool-panel" aria-labelledby="chatArchiveTitle">
     <header class="room-tool-heading">
       <div>
-        <h2 id="chatArchiveTitle">对话归档</h2>
+        <h2 id="chatArchiveTitle">{{ chatRoomArchiveText('title') }}</h2>
       </div>
-      <button class="btn btn-quiet btn-icon" type="button" aria-label="关闭对话归档" @click="close"><ArchiveIcon name="close" /></button>
+      <button class="btn btn-quiet btn-icon" type="button" :aria-label="chatRoomArchiveText('close')" @click="close"><ArchiveIcon name="close" /></button>
     </header>
     <div class="room-tool-body">
-      <p>超 120 条自动归档 · 导出含全部剧情 · 并入仅恢复当前剧情</p>
+      <p>{{ chatRoomArchiveText('help') }}</p>
 
-      <div class="archive-counts" role="list" aria-label="各角色归档条数">
+      <div class="archive-counts" role="list" :aria-label="chatRoomArchiveText('counts')">
         <span v-for="id in characterIds" :key="id" role="listitem">
-          {{ characterName(id) }}：<strong>{{ counts[id] || 0 }}</strong> 条
-        </span>
+          {{ characterName(id) }}：<strong>{{ counts[id] || 0 }}</strong>{{ chatRoomArchiveText('unit') }}</span>
       </div>
 
-      <div v-if="!totalCount" class="archive-empty" role="status"><ArchiveIcon name="book" /><strong>暂无归档消息</strong></div>
-      <div class="archive-actions" role="group" aria-label="归档备份与整理">
-        <button class="btn btn-ghost btn-sm" type="button" :aria-disabled="exporting || undefined" :aria-busy="exporting" @click="exportJson">导出 JSON</button>
-        <button class="btn btn-ghost btn-sm" type="button" :aria-disabled="exporting || undefined" :aria-busy="exporting" @click="exportMarkdown">导出 Markdown</button>
-        <button class="btn btn-ghost btn-sm" type="button" @click="pickArchive">导入归档</button>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="!storage.archiveCount(activeChar)" :aria-disabled="restoring || undefined" :aria-busy="restoring" @click="restoreCurrent">
-          并入当前剧情
-        </button>
-        <button class="btn btn-danger btn-sm" type="button" :disabled="!totalCount" :aria-disabled="clearing || undefined" :aria-busy="clearing" @click="clearArchive">
-          清空归档
-        </button>
+      <div v-if="!totalCount" class="archive-empty" role="status"><ArchiveIcon name="book" /><strong>{{ chatRoomArchiveText('empty') }}</strong></div>
+      <div class="archive-actions" role="group" :aria-label="chatRoomArchiveText('manage')">
+        <button class="btn btn-ghost btn-sm" type="button" :aria-disabled="exporting || undefined" :aria-busy="exporting" @click="exportJson">{{ chatRoomArchiveText('exportJson') }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" :aria-disabled="exporting || undefined" :aria-busy="exporting" @click="exportMarkdown">{{ chatRoomArchiveText('exportMarkdown') }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" @click="pickArchive">{{ chatRoomArchiveText('importAction') }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="!storage.archiveCount(activeChar)" :aria-disabled="restoring || undefined" :aria-busy="restoring" @click="restoreCurrent">{{ chatRoomArchiveText('merge') }}</button>
+        <button class="btn btn-danger btn-sm" type="button" :disabled="!totalCount" :aria-disabled="clearing || undefined" :aria-busy="clearing" @click="clearArchive">{{ chatRoomArchiveText('clear') }}</button>
         <input ref="fileEl" class="archive-file-input" type="file" accept=".json,application/json" @change="onFile">
       </div>
     </div>
@@ -33,6 +28,8 @@
 </template>
 
 <script setup lang="ts">
+import { chatRoomArchiveText } from '@/i18n/chatRoomArchive'
+
 import { downloadBlob } from "@/utils/artworkDownload"
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { computed, onScopeDispose, ref, watch } from 'vue'
@@ -89,12 +86,12 @@ async function exportArchive(format: 'json' | 'markdown') {
   try {
     const content = await (format === 'json' ? storage.exportArchiveJson() : storage.exportArchiveMarkdown())
     if (!current()) return
-    if (!totalCount.value) { emit('notice', '归档里还没有消息。', 'info'); return }
+    if (!totalCount.value) { emit('notice', chatRoomArchiveText('emptyNotice'), 'info'); return }
     const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 16)
     download(`aics-chat-archive-${stamp}.${format === 'json' ? 'json' : 'md'}`, content,
       format === 'json' ? 'application/json;charset=utf-8' : 'text/markdown;charset=utf-8')
-    emit('notice', `已导出 ${totalCount.value} 条归档消息。`, 'info')
-  } catch (error) { if (current()) emit('notice', `无法读取归档：${error instanceof Error ? error.message : '存储暂不可用'}`, 'error') }
+    emit('notice', chatRoomArchiveText('exported', { totalCount: totalCount.value }), 'info')
+  } catch (error) { if (current()) emit('notice', chatRoomArchiveText('readError', { value: error instanceof Error ? error.message : chatRoomArchiveText('storageUnavailable') }), 'error') }
   finally { if (context === owner) exporting.value = false }
 }
 const exportJson = () => exportArchive('json')
@@ -104,7 +101,7 @@ function pickArchive() {
   const input = fileEl.value
   if (disposed || !input) return
   // Native change has no request ID; never reuse an unsettled chooser's input.
-  if (picker) { emit('notice', '请先完成或取消上一次文件选择，再重新选择归档。', 'info'); return }
+  if (picker) { emit('notice', chatRoomArchiveText('finishPicker'), 'info'); return }
   try {
     const selected: ArchivePicker = { input, owner: context, storage: props.storage,
       revision: chatResetRevision(), request: ++fileRequest,
@@ -119,7 +116,7 @@ function pickArchive() {
     input.click()
   } catch {
     picker?.release()
-    emit('notice', '文件选择未能打开，请重试。', 'error')
+    emit('notice', chatRoomArchiveText('pickerError'), 'error')
   }
 }
 
@@ -134,21 +131,21 @@ async function onFile(event: Event) {
   const current = () => !disposed && !owner.signal.aborted && input === fileEl.value
     && request === fileRequest && storage === props.storage
   if (!current()) return
-  if (revision !== chatResetRevision()) { emit('notice', '聊天内容已清空，请重新选择归档文件后导入。', 'warning'); return }
+  if (revision !== chatResetRevision()) { emit('notice', chatRoomArchiveText('chatCleared'), 'warning'); return }
   if (file.size > 8 * 1024 * 1024) {
-    emit('notice', '归档文件超过 8 MB，请确认来源后重试。', 'error')
+    emit('notice', chatRoomArchiveText('tooLarge'), 'error')
     return
   }
   try {
     const text = await file.text()
     if (!current()) return
-    if (revision !== chatResetRevision()) { emit('notice', '聊天内容已清空，请重新选择归档文件后导入。', 'warning'); return }
+    if (revision !== chatResetRevision()) { emit('notice', chatRoomArchiveText('chatCleared'), 'warning'); return }
     const added = await storage.importArchiveJson(text, () => current() && revision === chatResetRevision())
     if (!current()) return
-    if (revision !== chatResetRevision()) { emit('notice', '聊天内容已清空，请重新选择归档文件后导入。', 'warning'); return }
-    emit('notice', added ? `导入完成，新增 ${added} 条归档消息。` : '导入完成，没有新增消息（可能已存在）。', 'info')
+    if (revision !== chatResetRevision()) { emit('notice', chatRoomArchiveText('chatCleared'), 'warning'); return }
+    emit('notice', added ? chatRoomArchiveText('imported', { added }) : chatRoomArchiveText('noNew'), 'info')
   } catch (error) {
-    if (current()) emit('notice', `无法读取归档：${error instanceof Error ? error.message : '文件读取失败'}`, 'error')
+    if (current()) emit('notice', chatRoomArchiveText('readError', { value: error instanceof Error ? error.message : chatRoomArchiveText('fileError') }), 'error')
   }
 }
 
@@ -161,10 +158,10 @@ async function restoreCurrent() {
     const added = await storage.restoreFromArchive(character, current)
     if (!current()) return
     emit('notice', added
-      ? `已把 ${added} 条归档消息并回 ${characterName(character)} 的对话。`
-      : '当前角色没有可并入的归档消息。', 'info')
+      ? chatRoomArchiveText('merged', { added, value: characterName(character) })
+      : chatRoomArchiveText('nothingToMerge'), 'info')
   } catch (error) {
-    if (current()) emit('notice', `无法恢复归档：${error instanceof Error ? error.message : '存储暂不可用'}`, 'error')
+    if (current()) emit('notice', chatRoomArchiveText('restoreError', { value: error instanceof Error ? error.message : chatRoomArchiveText('storageUnavailable') }), 'error')
   } finally { if (context === owner) restoring.value = false }
 }
 
@@ -175,19 +172,19 @@ async function clearArchive() {
   clearing.value = true
   try {
     const confirmed = await confirmAction({
-      title: '清空全部对话归档？',
-      message: '本地保存的历史归档消息将被彻底清空。建议在操作前先导出 JSON 或 Markdown 备份。',
-      confirmLabel: '清空归档',
+      title: chatRoomArchiveText('clearTitle'),
+      message: chatRoomArchiveText('clearBody'),
+      confirmLabel: chatRoomArchiveText('clear'),
       danger: true,
       signal: owner.signal,
     })
     if (!confirmed || !current()) return
     const cleared = await storage.clearArchive(undefined, current)
     if (!current()) return
-    if (cleared) emit('notice', '对话归档已清空。', 'info')
-    else emit('notice', '归档清空尚未保存，请重试。', 'error')
+    if (cleared) emit('notice', chatRoomArchiveText('cleared'), 'info')
+    else emit('notice', chatRoomArchiveText('unconfirmed'), 'error')
   } catch (error) {
-    if (current()) emit('notice', `无法清空归档：${error instanceof Error ? error.message : '存储暂不可用'}`, 'error')
+    if (current()) emit('notice', chatRoomArchiveText('clearError', { value: error instanceof Error ? error.message : chatRoomArchiveText('storageUnavailable') }), 'error')
   } finally { if (context === owner) clearing.value = false }
 }
 </script>

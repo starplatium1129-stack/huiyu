@@ -1,0 +1,25 @@
+import type { VideoBoardFeedbackMessageKey } from '../videoBoardFeedback'
+
+export default {
+  unavailable: "絵コンテ動画を読み込めませんでした。",
+  journalUnreadable: "前回送信したバッチの記録を読み込めません。先にプロジェクトの生成履歴を確認してください。",
+  generated: "「{value}」を生成し、動画を素材ライブラリに保存しました。",
+  finished: "ショットタスク {length} 件が終了しました。生成履歴で確認できます。",
+  exported: "全編の書き出しが完了しました。動画を再生または保存できます。",
+  exportEnded: "全編の書き出しが終了しました。書き出し履歴を確認してください。",
+  exportOffline: "このワークスペースは全編書き出しに接続されていません。",
+  noReceipt: "送信の受領結果はまだ届いていません。",
+  exportSent: "{length} ショットの全編書き出しを送信しました。",
+  submitted: "{length} ショットを送信しました。",
+  canVerify: "{value} 元のバッチを確認または再送できます。",
+  verifyPrevious: "先に前回送信したバッチを確認してください。",
+  checkInputs: "選択したショット、バージョン、設定を確認してください。",
+  otherWindow: "別のウィンドウで送信待ちのバッチが変更されました。先にプロジェクト履歴を確認してください。",
+  found: "元のバッチが見つかりました。",
+  cancelled: "ショットのタスクをキャンセルしました。",
+  cancelRequested: "キャンセルを要求しました。ショットの状態を確認中です。",
+  paused: "ローカルキューの後続タスクを一時停止しました。実行中のショットは生成を続けます。",
+  resumed: "ローカルキューを再開しました。",
+  replaced: "「{title}」のタイムラインの動画を置き換えました。",
+  cancelExport: "全編書き出しのキャンセルを要求しました。",
+} satisfies Readonly<Record<VideoBoardFeedbackMessageKey, string>>

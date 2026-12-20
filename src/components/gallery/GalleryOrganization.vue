@@ -1,33 +1,35 @@
 <template>
-  <section v-if="active || canUndo || busy || message || error" ref="region" class="gallery-organization" aria-label="整理所选作品" tabindex="-1">
+  <section v-if="active || canUndo || busy || message || error" ref="region" class="gallery-organization" :aria-label="t('region')" tabindex="-1">
     <div class="organization-actions">
-      <button v-if="active" class="btn btn-ghost btn-sm" type="button" :disabled="!ids.length || busy" :aria-expanded="opened" @click="opened = !opened"><ArchiveIcon name="book" />整理画册与标签</button>
-      <button v-if="active" class="btn btn-ghost btn-sm" type="button" :disabled="!ids.length || busy || !!pendingProject" @click="opened = true; albumChoice = 'new'"><ArchiveIcon name="book" />新建画册</button>
-      <button v-if="canUndo" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="fromRegion(undo)"><ArchiveIcon name="refresh" />撤销本次整理</button>
-      <button v-if="busy && !stopping" class="btn btn-ghost btn-sm" type="button" @click="fromRegion(stop)">停止后续整理</button>
+      <button v-if="active" class="btn btn-ghost btn-sm" type="button" :disabled="!ids.length || busy" :aria-expanded="opened" @click="opened = !opened"><ArchiveIcon name="book" />{{ t('organize') }}</button>
+      <button v-if="active" class="btn btn-ghost btn-sm" type="button" :disabled="!ids.length || busy || !!pendingProject" @click="opened = true; albumChoice = 'new'"><ArchiveIcon name="book" />{{ t('newAlbum') }}</button>
+      <button v-if="canUndo" class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="fromRegion(undo)"><ArchiveIcon name="refresh" />{{ t('undo') }}</button>
+      <button v-if="busy && !stopping" class="btn btn-ghost btn-sm" type="button" @click="fromRegion(stop)">{{ t('stop') }}</button>
       <p v-if="message" role="status">{{ message }}</p>
-      <p v-else-if="active && opened && edited && hasChange && !tagError && !busy" role="status">当前更改尚未应用</p>
+      <p v-else-if="active && opened && edited && hasChange && !tagError && !busy" role="status">{{ t('unapplied') }}</p>
     </div>
     <p v-if="error" ref="saveError" class="organization-error" role="alert">{{ error }}</p>
     <form v-if="active && opened" v-content-motion:up="opened" class="organization-form" :class="{ 'is-creating': albumChoice === 'new' }" @submit.prevent="submit">
-      <div class="organization-field"><span>画册归属</span><StudioSelect v-model="albumChoice" label="整理到画册" :disabled="busy || !!pendingProject" :options="albumOptions" /></div>
-      <label v-if="albumChoice === 'new'" class="organization-field"><span>画册名称</span><input v-model="albumTitle" class="input" placeholder="例如：秋日手记" :maxlength="ARTWORK_PROJECT_TITLE_LIMIT" :disabled="busy || !!pendingProject" autocomplete="off" required /></label>
-      <label class="organization-field"><span>添加整理标签</span>
-        <input v-model="addText" class="input" placeholder="例如：壁纸、春日系列" :disabled="busy" autocomplete="off"
+      <div class="organization-field"><span>{{ t('membership') }}</span><StudioSelect v-model="albumChoice" :label="t('chooseAlbum')" :disabled="busy || !!pendingProject" :options="albumOptions" /></div>
+      <label v-if="albumChoice === 'new'" class="organization-field"><span>{{ t('albumName') }}</span><input v-model="albumTitle" class="input" :placeholder="t('albumExample')" :maxlength="ARTWORK_PROJECT_TITLE_LIMIT" :disabled="busy || !!pendingProject" autocomplete="off" required /></label>
+      <label class="organization-field"><span>{{ t('addTags') }}</span>
+        <input v-model="addText" class="input" :placeholder="t('tagsExample')" :disabled="busy" autocomplete="off"
           :aria-invalid="tagError?.field === 'add' || undefined" :aria-describedby="tagError?.field === 'add' ? tagErrorId : undefined" />
       </label>
-      <label class="organization-field"><span>移除整理标签</span>
-        <input v-model="removeText" class="input" placeholder="标签用逗号分隔" :disabled="busy" autocomplete="off"
+      <label class="organization-field"><span>{{ t('removeTags') }}</span>
+        <input v-model="removeText" class="input" :placeholder="t('commaHint')" :disabled="busy" autocomplete="off"
           :aria-invalid="tagError?.field === 'remove' || undefined" :aria-describedby="tagError?.field === 'remove' ? tagErrorId : undefined" />
       </label>
-      <button class="btn btn-primary" type="submit" :disabled="busy || !ids.length || !hasChange || overLimit || !!tagError">{{ busy ? '正在保存…' : albumChoice === 'new' ? `创建画册并加入 ${ids.length} 幅作品` : `整理 ${ids.length} 幅作品` }}</button>
+      <button class="btn btn-primary" type="submit" :disabled="busy || !ids.length || !hasChange || overLimit || !!tagError">{{ busy ? t('saving') : albumChoice === 'new' ? t('createAndAdd', { count: ids.length }) : t('organizeCount', { count: ids.length }) }}</button>
       <p v-if="tagError" ref="inputError" :id="tagErrorId" class="organization-error organization-note" role="alert">{{ tagError.message }}</p>
-      <p v-if="overLimit" class="organization-error organization-note" role="alert">一次最多整理 {{ ARTWORK_ORGANIZATION_SELECTION_LIMIT.toLocaleString('zh-CN') }} 幅作品，请分批选择以保留完整撤销记录。</p>
-      <p class="organization-note">加入新手动画册会移出原手动画册。</p>
+      <p v-if="overLimit" class="organization-error organization-note" role="alert">{{ t('selectionLimit', { value1: uiNumber(ARTWORK_ORGANIZATION_SELECTION_LIMIT) }) }}</p>
+      <p class="organization-note">{{ t('membershipHint') }}</p>
     </form>
   </section>
 </template>
 <script setup lang="ts">
+import { galleryOrganizationText as t } from '@/i18n/galleryOrganization'
+import { uiNumber } from '@/i18n/uiNumbers'
 import { computed, onScopeDispose, ref, shallowRef, useId, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
@@ -62,8 +64,8 @@ const tagError = computed(() => {
     if (!values.length) continue
     try { normalizeArtworkOrganization({ ids: [id], collectionTags: { [field]: values } }) }
     catch (failure) {
-      const label = field === 'add' ? '添加标签' : '移除标签'
-      return { field, message: label + '：' + (failure instanceof Error ? failure.message : '请检查整理标签') }
+      const label = field === 'add' ? t('addTagLabel') : t('removeTagLabel')
+      return { field, message: label + '：' + (failure instanceof Error ? failure.message : t('checkTags')) }
     }
   }
   return null
@@ -88,7 +90,7 @@ async function apply(input: Omit<ArtworkOrganizationRequest, 'ids'>, newProjectT
   if (busy.value) return
   const ids = props.ids.slice()
   if (!ids.length) return
-  if (ids.length > ARTWORK_ORGANIZATION_SELECTION_LIMIT) { error.value = `一次最多整理 ${ARTWORK_ORGANIZATION_SELECTION_LIMIT.toLocaleString('zh-CN')} 幅作品，请分批选择以保留完整撤销记录`; return }
+  if (ids.length > ARTWORK_ORGANIZATION_SELECTION_LIMIT) { error.value = t('tooMany', { value1: uiNumber(ARTWORK_ORGANIZATION_SELECTION_LIMIT) }); return }
   busy.value = true; stopping.value = false; error.value = ''; message.value = ''
   const source = captureGallerySource()
   let reconcile = newProjectTitle !== undefined
@@ -98,14 +100,14 @@ async function apply(input: Omit<ArtworkOrganizationRequest, 'ids'>, newProjectT
     if (newProjectTitle !== undefined) {
       const draft = pendingProject.value ?? normalizeNewArtworkProject({ id: `album-${crypto.randomUUID()}`, title: newProjectTitle })
       pendingProject.value = { id: draft.id, title: draft.title }
-      message.value = '正在新建画册…'
+      message.value = t('creating')
       const project = await source.repository.createProject(pendingProject.value)
       if (!source.isCurrent()) return
       created = true
       createdProject.value = project
       pendingProject.value = null
       albumChoice.value = `album:${project.id}`
-      message.value = '画册已创建，正在整理作品…'
+      message.value = t('createdWorking')
       organizationInput.projectId = project.id
     }
     for (let start = 0; start < ids.length && !stopping.value; start += ARTWORK_ORGANIZATION_BATCH_SIZE) {
@@ -120,16 +122,16 @@ async function apply(input: Omit<ArtworkOrganizationRequest, 'ids'>, newProjectT
         emit('changed', receipt.changes)
         reconcile ||= Boolean(source.repository.readGalleryPage)
       }
-      message.value = `已整理 ${handled} 幅作品`
+      message.value = t('organized', { handled })
     }
-    if (stopping.value && !handled) message.value = created ? '画册已创建，已停止加入作品' : '已停止整理，没有修改作品'
-    else message.value = stopping.value ? `已停止后续整理；已完成 ${handled} 幅，可撤销` : handled ? `已整理 ${handled} 幅作品，可撤销本次整理` : '所选作品已使用这些画册与标签'
+    if (stopping.value && !handled) message.value = created ? t('createdStopped') : t('stopped')
+    else message.value = stopping.value ? t('partial', { handled }) : handled ? t('done', { handled }) : t('unchanged')
   } catch (failure) {
     reconcile = true
     if (!handled) message.value = ''
-    const reason = failure instanceof Error ? failure.message : '作品整理未确认'
-    const progress = pendingProject.value ? '；请重试本次创建' : handled ? `；已完成 ${handled} 幅，可先撤销` : ''
-    error.value = (created ? '画册已创建，作品整理未确认：' : '') + reason + progress
+    const reason = failure instanceof Error ? failure.message : t('unconfirmed')
+    const progress = pendingProject.value ? t('retryCreate') : handled ? t('undoFirst', { handled }) : ''
+    error.value = (created ? t('createdUnknown') : '') + reason + progress
   } finally {
     if (reconcile && source.isCurrent()) emit('reconcile')
     source.release()
@@ -158,10 +160,10 @@ async function undo() {
       reconcile ||= result.restored !== receipt.changes.length || Boolean(source.repository.readGalleryPage)
     }
     canUndo.value = false
-    message.value = `已撤销 ${restored} 幅作品的整理${skipped ? `；${skipped} 幅已有新修改或已移出作品册，保持现状` : ''}`
+    message.value = t('undone', { restored, value2: skipped ? t('skipped', { skipped }) : '' })
   } catch (failure) {
     reconcile = true
-    error.value = failure instanceof Error ? failure.message : '撤销尚未确认，可重试本次撤销'
+    error.value = failure instanceof Error ? failure.message : t('undoUnknown')
   } finally {
     if (reconcile && source.isCurrent()) emit('reconcile')
     source.release()
@@ -173,7 +175,7 @@ const availableProjects = computed(() => {
   return !project || props.projects.some(value => value.id === String(project.id)) ? props.projects
     : [...props.projects, { id: String(project.id), recordId: project.id, title: String(project.title), history_ids: [] }]
 })
-const albumOptions = computed(() => [{ value: 'keep', label: '保留当前画册' }, { value: 'new', label: '新建画册…' }, { value: 'remove', label: '移出所有画册' },
+const albumOptions = computed(() => [{ value: 'keep', label: t('keepAlbum') }, { value: 'new', label: t('newChoice') }, { value: 'remove', label: t('removeAll') },
   ...availableProjects.value.filter(project => !project.smartRule).map(project => ({ value: `album:${project.id}`, label: project.title }))])
 const hasChange = computed(() => albumChoice.value === 'new' ? !!albumTitle.value.trim()
   : albumChoice.value !== 'keep' || !!tags.value.add.length || !!tags.value.remove.length)
@@ -185,7 +187,7 @@ async function submit() {
   if (albumChoice.value === 'remove') input.projectId = null
   else if (albumChoice.value !== 'keep' && albumChoice.value !== 'new') {
     const project = availableProjects.value.find(value => `album:${value.id}` === albumChoice.value)
-    if (!project) { error.value = '画册已不存在，请重新选择'; return }
+    if (!project) { error.value = t('missingAlbum'); return }
     input.projectId = project.recordId ?? project.id
   }
   if (add.length || remove.length) input.collectionTags = { add, remove }

@@ -1,16 +1,16 @@
 <template>
-  <section v-if="pb.cast.length || pb.isUnbound" class="director-cast" :aria-label="pb.cast.length > 1 ? '同框演员表' : '同框角色'">
+  <section v-if="pb.cast.length || pb.isUnbound" class="director-cast" :aria-label="pb.cast.length > 1 ? panelText('roster') : panelText('cast')">
     <div v-if="showRoster" v-content-motion:up="true" class="cast-roster">
-      <h3>同框演员表 <span>{{ pb.cast.length }} / 5</span></h3>
+      <h3>{{ panelText('roster') }} <span>{{ pb.cast.length }} / 5</span></h3>
       <p v-if="pb.cast.length > 1" class="cast-status" role="status">{{ placementLabel }}</p>
       <div v-if="pb.cast.length > 1" class="cast-stacked-field">
-        <label :for="interactionId">角色互动关系</label>
+        <label :for="interactionId">{{ panelText('interaction') }}</label>
         <textarea :id="interactionId" v-model="pb.castInteraction" class="textarea input-sm" rows="2" maxlength="1000"
-          placeholder="例如两人对视，共用一把伞" />
+          :placeholder="panelText('interactionExample')" />
       </div>
       <div v-if="canChooseFormation" class="cast-field">
-        <label :for="formationId">自动排布</label>
-        <StudioSelect :id="formationId" :model-value="displayedFormation" :options="formationOptions" label="自动排布" size="sm"
+        <label :for="formationId">{{ panelText('formation') }}</label>
+        <StudioSelect :id="formationId" :model-value="displayedFormation" :options="formationOptions" :label="panelText('formation')" size="sm"
           @update:model-value="setFormation" />
       </div>
       <ol ref="roster" class="cast-list" role="list">
@@ -18,49 +18,49 @@
           <div class="cast-actor-header">
             <CharacterPortrait :src="actor.image" :name="actor.name" />
             <div class="cast-actor-name">
-              <small>#{{ index + 1 }}<template v-if="actor.isLead"> · 主角</template><template v-if="staggered"> · {{ index < 2 ? '前排' : '后排' }}</template></small>
+              <small>#{{ index + 1 }}<template v-if="actor.isLead"> {{ panelText('lead') }}</template><template v-if="staggered"> · {{ index < 2 ? panelText('frontRow') : panelText('backRow') }}</template></small>
               <strong>{{ actor.name }}</strong>
             </div>
             <div class="cast-actor-actions">
-              <StudioTooltip content="前移一位">
+              <StudioTooltip :content="panelText('earlier')">
                 <button class="btn btn-quiet btn-sm cast-move-earlier" type="button" :aria-disabled="index === 0"
-                  :aria-label="`${actor.name}前移一位`" @click="moveActor(index, -1, $event)"><ArchiveIcon name="chevron-down" /></button>
+                  :aria-label="panelText('moveEarlier', { name: actor.name })" @click="moveActor(index, -1, $event)"><ArchiveIcon name="chevron-down" /></button>
               </StudioTooltip>
-              <StudioTooltip content="后移一位">
+              <StudioTooltip :content="panelText('later')">
                 <button class="btn btn-quiet btn-sm" type="button" :aria-disabled="index === actors.length - 1"
-                  :aria-label="`${actor.name}后移一位`" @click="moveActor(index, 1, $event)"><ArchiveIcon name="chevron-down" /></button>
+                  :aria-label="panelText('moveLater', { name: actor.name })" @click="moveActor(index, 1, $event)"><ArchiveIcon name="chevron-down" /></button>
               </StudioTooltip>
             </div>
           </div>
           <div class="cast-field">
-            <label :for="`${rosterId}-${index}-outfit`">服装</label>
+            <label :for="`${rosterId}-${index}-outfit`">{{ panelText('clothing') }}</label>
             <StudioSelect :id="`${rosterId}-${index}-outfit`" :model-value="actor.outfitId"
-              :options="actor.outfits" :label="`${actor.name}的服装`" size="sm"
+              :options="actor.outfits" :label="panelText('outfitFor', { name: actor.name })" size="sm"
               @update:model-value="setOutfit(index, $event)" />
             <button v-if="referenceOutfit" class="btn btn-quiet btn-sm cast-reference-outfit" type="button"
-              :aria-label="`采用参考图服装（${actor.name}）`" @click="applyReferenceOutfit(index)">
-              <ArchiveIcon name="image" />采用参考图服装
+              :aria-label="panelText('referenceFor', { name: actor.name })" @click="applyReferenceOutfit(index)">
+              <ArchiveIcon name="image" />{{ panelText('useReference') }}
             </button>
           </div>
           <div v-if="actor.outfitId === 'custom'" class="cast-stacked-field">
-            <label :for="`${rosterId}-${index}-outfit-prompt`">自定义服装</label>
+            <label :for="`${rosterId}-${index}-outfit-prompt`">{{ panelText('customOutfit') }}</label>
             <textarea :id="`${rosterId}-${index}-outfit-prompt`" class="textarea input-sm" rows="2" maxlength="400"
-              :value="actor.member.outfitPrompt ?? ''" :aria-label="`${actor.name}的自定义服装`" placeholder="例如蓝色睡衣"
+              :value="actor.member.outfitPrompt ?? ''" :aria-label="panelText('customFor', { name: actor.name })" :placeholder="panelText('outfitExample')"
               @input="updateText(index, 'outfitPrompt', $event)" @compositionend="updateText(index, 'outfitPrompt', $event)" />
           </div>
           <div class="cast-field">
-            <label :for="`${rosterId}-${index}-action`">个人动作</label>
+            <label :for="`${rosterId}-${index}-action`">{{ panelText('action') }}</label>
             <input :id="`${rosterId}-${index}-action`" class="input input-sm" type="text" :value="actor.action"
-              :aria-label="`${actor.name}的个人动作`" placeholder="选填，例如微笑挥手" maxlength="600"
+              :aria-label="panelText('actionFor', { name: actor.name })" :placeholder="panelText('actionExample')" maxlength="600"
               @input="updateText(index, 'action', $event)" @compositionend="updateText(index, 'action', $event)" />
           </div>
           <div class="cast-actor-footer">
-            <button v-if="actor.member.source === 'custom'" class="btn btn-quiet btn-sm" type="button" :aria-label="`编辑${actor.name}`"
-              @click="openOriginal($event, actor.member)">编辑角色</button>
-            <button v-if="!actor.isLead" class="btn btn-quiet btn-sm" type="button" :aria-label="`将${actor.name}设为主角`"
-              @click="setLead(index)">设为主角</button>
-            <button v-if="pb.cast.length > 1 || actor.member.source === 'custom'" class="btn btn-quiet btn-sm cast-remove" type="button" :aria-label="`移除${actor.name}`"
-              @click="removeActor(index)"><ArchiveIcon name="trash" />移除</button>
+            <button v-if="actor.member.source === 'custom'" class="btn btn-quiet btn-sm" type="button" :aria-label="panelText('editNamed', { name: actor.name })"
+              @click="openOriginal($event, actor.member)">{{ panelText('edit') }}</button>
+            <button v-if="!actor.isLead" class="btn btn-quiet btn-sm" type="button" :aria-label="panelText('leadNamed', { name: actor.name })"
+              @click="setLead(index)">{{ panelText('makeLead') }}</button>
+            <button v-if="pb.cast.length > 1 || actor.member.source === 'custom'" class="btn btn-quiet btn-sm cast-remove" type="button" :aria-label="panelText('removeNamed', { name: actor.name })"
+              @click="removeActor(index)"><ArchiveIcon name="trash" />{{ panelText('remove') }}</button>
           </div>
         </li>
       </ol>
@@ -70,20 +70,20 @@
     <div class="cast-add-actions">
       <button v-if="pb.cast.length" ref="addButton" class="btn btn-quiet btn-sm cast-add" type="button" aria-haspopup="dialog"
         :aria-disabled="pb.cast.length >= 5" @click="openDirectory">
-        <ArchiveIcon name="plus" />{{ pb.cast.length >= 5 ? '已满 5 位同框角色' : '添加同框角色' }}
+        <ArchiveIcon name="plus" />{{ pb.cast.length >= 5 ? panelText('full') : panelText('add') }}
       </button>
       <button v-if="pb.cast.length < 5" ref="originalButton" class="btn btn-quiet btn-sm" type="button" aria-haspopup="dialog"
-        @click="openOriginal($event)"><ArchiveIcon name="plus" />添加原创角色</button>
+        @click="openOriginal($event)"><ArchiveIcon name="plus" />{{ panelText('addOriginal') }}</button>
     </div>
     <DirectorOriginalActorDialog ref="original" @save="saveOriginal" />
-    <CharacterDirectoryDialog ref="directory" title="添加同框角色"
-      description="可混搭工作室角色与热门角色。点击肖像即可加入演员表。"
+    <CharacterDirectoryDialog ref="directory" :title="panelText('add')"
+      :description="panelText('chooseHint')"
       :items="availableCharacters" selected-id="" @select="addActor">
       <template #notice>
-        <p v-if="loadingCatalog" role="status">正在读取热门角色…</p>
+        <p v-if="loadingCatalog" role="status">{{ panelText('loading') }}</p>
         <div v-else-if="catalogError" class="cast-catalog-error">
-          <p role="status">热门角色暂时无法读取。</p>
-          <button type="button" class="btn btn-quiet btn-sm" @click="loadCatalog">重新读取</button>
+          <p role="status">{{ panelText('readFailed') }}</p>
+          <button type="button" class="btn btn-quiet btn-sm" @click="loadCatalog">{{ panelText('reload') }}</button>
         </div>
       </template>
     </CharacterDirectoryDialog>
@@ -91,6 +91,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingCastRosterText as panelText } from '@/i18n/drawingCastRoster'
 import { computed, nextTick, ref, useId } from 'vue'
 import DirectorOriginalActorDialog from '@/components/director/DirectorOriginalActorDialog.vue'
 import CharacterDirectoryDialog from '@/components/library/CharacterDirectoryDialog.vue'
@@ -125,8 +126,8 @@ const loadingCatalog = ref(false)
 const catalogError = ref(false)
 const announcement = ref('')
 
-const formations = { row: '横排一列', close: '亲密贴近', staggered: '前后错落合影' } as const
-const formationOptions = computed(() => Object.entries(formations)
+const formations = computed(() => ({ row: panelText('row'), close: panelText('closeTogether'), staggered: panelText('staggered') } as const))
+const formationOptions = computed(() => Object.entries(formations.value)
   .filter(([value]) => value !== 'staggered' || pb.cast.length >= 4).map(([value, label]) => ({ value, label })))
 const displayedFormation = computed(() => pb.effectiveCastFormation === 'staggered' && pb.cast.length < 4 ? 'row' : pb.effectiveCastFormation)
 const showRoster = computed(() => pb.cast.length > 1 || pb.cast.some(member => member.source === 'custom' || isCustomCastOutfit(member.outfitId)))
@@ -134,22 +135,22 @@ const studioCharacters = [
   { id: 'nene', name: '绫地宁宁', aliases: ['宁宁', 'Ayachi Nene', '綾地寧々'] },
   { id: 'natsume', name: '四季夏目', aliases: ['夏目', 'Shiki Natsume', '四季ナツメ'] },
 ] as const
-const outfitNames = {
-  neneWitch: '黑色魔女服',
-  neneSchool: '学院制服',
-  neneSailor: '深色水手服',
-  neneRedCardigan: '红开衫校服',
-  neneBluePajamas: '蓝色猫咪睡衣',
-  neneGreenSleepwear: '薄荷绿睡裙',
-  neneBatDress: '蝙蝠礼裙',
-  neneBlackDress: '黑色连衣裙',
-  natsumeQipao: '红色花纹旗袍',
-  natsumeCafe: '咖啡店制服',
-  natsumePinkCafe: '粉色咖啡店制服',
-  natsumeMaid: '咖啡店女仆服',
-  natsumeWinter: '冬季毛边外套',
-  natsumeSleepwear: '浅蓝睡衣',
-} satisfies Record<keyof typeof CANONICAL_OUTFITS, string>
+const outfitNames = computed(() => ({
+  neneWitch: panelText('witch'),
+  neneSchool: panelText('school'),
+  neneSailor: panelText('sailor'),
+  neneRedCardigan: panelText('cardigan'),
+  neneBluePajamas: panelText('catPajamas'),
+  neneGreenSleepwear: panelText('mint'),
+  neneBatDress: panelText('batDress'),
+  neneBlackDress: panelText('blackDress'),
+  natsumeQipao: panelText('qipao'),
+  natsumeCafe: panelText('cafe'),
+  natsumePinkCafe: panelText('pinkCafe'),
+  natsumeMaid: panelText('maid'),
+  natsumeWinter: panelText('winter'),
+  natsumeSleepwear: panelText('pajamas'),
+} satisfies Record<keyof typeof CANONICAL_OUTFITS, string>))
 
 type ActorDirectoryEntry = DirectoryCharacter & { characterId: string; kind: CastMember['source'] }
 function actorKey(source: CastMember['source'], id: string) { return `${source}:${id}` }
@@ -159,7 +160,7 @@ const catalog = computed<ActorDirectoryEntry[]>(() => [
     characterId: item.id,
     kind: 'studio' as const,
     name: item.name,
-    source: '工作室角色',
+    source: panelText('studio'),
     aliases: [...item.aliases],
     image: characterArtEntry(item.id)?.thumbnailUrl || (item.id === 'natsume' ? natsumeShelfPortrait : neneShelfPortrait),
   })),
@@ -181,17 +182,17 @@ const actors = computed(() => pb.cast.map((item, index) => {
   const key = actorKey(item.source, item.characterId)
   const person = catalog.value.find(entry => entry.id === key)
   const options = item.source === 'studio'
-    ? Object.entries(outfitNames).filter(([id]) => id.startsWith(item.characterId)).map(([value, label]) => ({ value, label }))
+    ? Object.entries(outfitNames.value).filter(([id]) => id.startsWith(item.characterId)).map(([value, label]) => ({ value, label }))
     : pb.popularCharacters.find(character => character.id === item.characterId)?.outfits.map(outfit => ({ value: outfit.id, label: outfit.name })) ?? []
   return {
     key,
     isLead: pb.castLead !== null && castMemberKey(pb.castLead) === key,
     member: item,
-    name: item.source === 'custom' ? item.name || '原创角色' : person?.name || item.characterId,
+    name: item.source === 'custom' ? item.name || panelText('original') : person?.name || item.characterId,
     image: resolveRuntimeUrl(person?.image),
     outfitId: isCustomCastOutfit(item.outfitId) || item.outfitExplicit && options.some(option => option.value === item.outfitId) ? item.outfitId : '',
     action: item.action ?? '',
-    outfits: [{ value: '', label: referenceCount.value >= 2 && index < referenceCount.value ? '跟随参考图服装' : '角色默认服装' }, ...options, { value: 'custom', label: '自定义服装' }, { value: 'none', label: '不穿默认服（清空）' }],
+    outfits: [{ value: '', label: referenceCount.value >= 2 && index < referenceCount.value ? panelText('followReference') : panelText('defaultOutfit') }, ...options, { value: 'custom', label: panelText('customOutfit') }, { value: 'none', label: panelText('noDefault') }],
   }
 }))
 const referenceCount = computed(() => referenceCharacterCount(pb.referenceInput?.layout))
@@ -204,19 +205,19 @@ const canChooseFormation = computed(() => props.engine === 'moss' && pb.cast.len
 const staggered = computed(() => canChooseFormation.value && displayedFormation.value === 'staggered')
 const placementLabel = computed(() => {
   const people = pb.cast.length
-  if (props.engine === 'anima') return '按演员表从左到右排列。'
-  if (props.engine !== 'moss') return '当前引擎沿用主角设置。同框构图可使用 MOSS 或 Anima。'
-  if (props.customMossLayout) return '正在使用已编辑的 MOSS 布局。'
+  if (props.engine === 'anima') return panelText('animaOrder')
+  if (props.engine !== 'moss') return panelText('engineHelp')
+  if (props.customMossLayout) return panelText('editedLayout')
   if (referenceMapping.value) {
     const remaining = referenceCount.value - people
-    return `已映射参考图 ${people} 个角色框${remaining ? `，另保留 ${remaining} 位参考配角` : ''}。`
+    return panelText('mapped', { people, value2: remaining ? panelText('remaining', { remaining }) : '' })
   }
-  const formation = formations[displayedFormation.value]
-  if (referenceCount.value >= 2) return '参考服装按演员顺序分配，自动站位为' + formation + '。'
-  return pb.referenceInput ? `参考图用于环境与氛围，自动站位为${formation}。` : `自动站位为${formation}。`
+  const formation = formations.value[displayedFormation.value]
+  if (referenceCount.value >= 2) return panelText('referencePlacement', { formation })
+  return pb.referenceInput ? panelText('referenceAtmosphere', { formation }) : panelText('placement', { formation })
 })
 const singleReferenceLabel = computed(() => props.engine === 'moss' && !props.customMossLayout && referenceCount.value >= 2
-  ? `参考图识别到 ${referenceCount.value} 位人物。添加同框角色可替换其余位置。` : '')
+  ? panelText('detected', { referenceCount: referenceCount.value }) : '')
 
 async function loadCatalog() {
   if (loadingCatalog.value || pb.popularCharacters.length) return
@@ -245,7 +246,7 @@ function addActor(id: string) {
 function recommendWideCanvas(firstPartner: boolean) {
   if (!firstPartner || pb.cast.length !== 2 || props.sizeManuallySet || pb.sdParamsTouched.has('size')) return
   const [width, height] = props.canvasSize.split(/[x×:]/).map(Number)
-  if (width < height) pb.flash('当前是竖屏。想给两位角色留出更多空间，可以在画幅中选择横屏。', 4200)
+  if (width < height) pb.flash(panelText('landscapeHint'), 4200)
 }
 
 function setFormation(value: string | number) {
@@ -263,7 +264,7 @@ function applyReferenceOutfit(index: number) {
   const outfitPrompt = referenceOutfit.value
   if (!actor || !outfitPrompt) return
   pb.updateCastMember(index, { outfitId: 'custom', outfitExplicit: true, outfitPrompt })
-  announcement.value = `${actor.name}已采用参考图服装。`
+  announcement.value = panelText('referenceApplied', { name: actor.name })
 }
 
 function updateText(index: number, field: 'outfitPrompt' | 'action', event: Event) {
@@ -292,7 +293,7 @@ async function saveOriginal(id: string | null, identity: Pick<CastMember, 'name'
 async function setLead(index: number) {
   const actor = actors.value[index]
   pb.selectCastLead(index)
-  announcement.value = `${actor.name}已设为主角。`
+  announcement.value = panelText('leadSet', { name: actor.name })
   await nextTick()
   if (document.activeElement === document.body) roster.value?.children[index]?.querySelector<HTMLElement>('.cast-remove')?.focus({ preventScroll: true })
 }
@@ -304,7 +305,7 @@ async function moveActor(index: number, step: number, event: MouseEvent) {
   const focused = document.activeElement === control
   const actor = actors.value[index]
   pb.moveCastMember(index, next)
-  announcement.value = `${actor.name}位于第 ${next + 1} 位。`
+  announcement.value = panelText('position', { name: actor.name, value2: next + 1 })
   // A keyed Vue move can detach and reinsert the same focused DOM node.
   await nextTick()
   if (focused && document.activeElement === document.body) control?.focus({ preventScroll: true })
@@ -313,7 +314,7 @@ async function moveActor(index: number, step: number, event: MouseEvent) {
 async function removeActor(index: number) {
   const actor = actors.value[index]
   pb.removeCastMember(index)
-  announcement.value = `已移除${actor.name}，剩余 ${pb.cast.length} 位角色。`
+  announcement.value = panelText('removed', { name: actor.name, count: pb.cast.length })
   await nextTick()
   if (document.activeElement === document.body) {
     const next = roster.value?.children[Math.min(index, actors.value.length - 1)]?.querySelector<HTMLElement>('.cast-remove')

@@ -1,13 +1,14 @@
 <template>
-  <div ref="host" class="photoswipe-stage tw:absolute" aria-label="手势观画">
+  <div ref="host" class="photoswipe-stage tw:absolute" :aria-label="t('gestureView')">
     <div class="photoswipe-tools tw:absolute tw:flex tw:justify-center tw:items-center tw:flex-wrap tw:gap-s-2 tw:pointer-events-none tw:text-label-xs">
-      <button class="btn btn-ghost" type="button" aria-label="缩放作品" @click="toggleZoom"><ArchiveIcon name="search" /> 缩放</button>
-      <span>双指或滚轮缩放 · 滑动切图</span>
+      <button class="btn btn-ghost" type="button" :aria-label="t('zoomArtwork')" @click="toggleZoom"><ArchiveIcon name="search" /> {{ t('zoom') }}</button>
+      <span>{{ t('zoomHint') }}</span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { galleryPreviewsText as t } from '@/i18n/galleryPreviews'
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import PhotoSwipe from 'photoswipe'
 import 'photoswipe/style.css'
@@ -78,7 +79,7 @@ function start() {
   const token = revision
   const repository = artworkRepository, session = imageMediaSession()
   const items = props.items.map(item => ({ ...item }))
-  const data = items.map(item => ({ type: 'image', src: '', width: Number(item.width) || 832, height: Number(item.height) || 1216, alt: item.sceneTitle || '作品' }))
+  const data = items.map(item => ({ type: 'image', src: '', width: Number(item.width) || 832, height: Number(item.height) || 1216, alt: item.sceneTitle || t('works') }))
   const reduced = prefersReducedMotion()
   let instance: PhotoSwipe
   try { instance = new PhotoSwipe({
@@ -91,13 +92,13 @@ function start() {
     wheelToZoom: true, loop: false, preload: [1, 1], bgOpacity: 0,
     pinchToClose: false, closeOnVerticalDrag: false, clickToCloseNonZoomable: false,
     imageClickAction: 'zoom', bgClickAction: false, tapAction: false, doubleTapAction: 'zoom',
-    errorMsg: '图片暂时无法读取，可返回原查看器重试',
+    errorMsg: t('viewerError'),
   }) } catch { dispose(); emit('error'); return }
   viewer = instance
   appendItems = () => {
     const first = items.length, additions = props.items.slice(first).map(item => ({ ...item }))
     items.push(...additions)
-    data.push(...additions.map(item => ({ type: 'image', src: '', width: Number(item.width) || 832, height: Number(item.height) || 1216, alt: item.sceneTitle || '作品' })))
+    data.push(...additions.map(item => ({ type: 'image', src: '', width: Number(item.width) || 832, height: Number(item.height) || 1216, alt: item.sceneTitle || t('works') })))
     if (instance.currIndex + 1 === first) instance.refreshSlideContent(first)
   }
   instance.on('keydown', event => event.preventDefault())

@@ -1,47 +1,47 @@
 <template>
   <div class="character-wardrobe">
     <div class="wardrobe-filters">
-      <label :for="typeId">类型</label>
-      <StudioSelect :id="typeId" v-model="type" label="服装类型" :options="OUTFIT_TYPE_OPTIONS" size="sm" />
-      <label :for="sourceId">来源</label>
-      <StudioSelect :id="sourceId" v-model="source" label="服装来源" :options="OUTFIT_SOURCE_OPTIONS" size="sm" />
+      <label :for="typeId">{{ panelText('type') }}</label>
+      <StudioSelect :id="typeId" v-model="type" :label="panelText('outfitType')" :options="OUTFIT_TYPE_OPTIONS" size="sm" />
+      <label :for="sourceId">{{ panelText('source') }}</label>
+      <StudioSelect :id="sourceId" v-model="source" :label="panelText('outfitSource')" :options="OUTFIT_SOURCE_OPTIONS" size="sm" />
     </div>
     <div ref="results" class="wardrobe-results" tabindex="-1">
       <div v-if="catalogStatus" class="wardrobe-description">
-        <span v-if="catalogStatus === 'loading'" role="status">正在读取热门角色套装…</span>
+        <span v-if="catalogStatus === 'loading'" role="status">{{ panelText('loading') }}</span>
         <template v-else-if="catalogStatus === 'failed'">
-          <span role="status">热门角色套装未能加载。</span>
-          <button class="btn btn-ghost btn-sm" type="button" @click="retryCatalog">重新读取套装</button>
+          <span role="status">{{ panelText('failed') }}</span>
+          <button class="btn btn-ghost btn-sm" type="button" @click="retryCatalog">{{ panelText('reload') }}</button>
         </template>
-        <span v-else role="status">当前目录没有热门角色套装。</span>
+        <span v-else role="status">{{ panelText('noPopular') }}</span>
       </div>
-      <p v-if="!canApply" class="wardrobe-description">角色套装需先选择单个角色。</p>
-      <p v-if="pb.outfitOverride?.label" class="wardrobe-description" role="status">已换装：{{ pb.outfitOverride.label }}</p>
+      <p v-if="!canApply" class="wardrobe-description">{{ panelText('needCharacter') }}</p>
+      <p v-if="pb.outfitOverride?.label" class="wardrobe-description" role="status">{{ panelText('equipped', { label: pb.outfitOverride.label }) }}</p>
       <MeasuredVirtualRows v-if="visible.length" class="outfit-preset-list" :items="visible" :item-key="group => group.id"
         :keep-keys="openSources ? [openSources] : []" :estimate="66" v-slot="{ item: group }">
         <div class="wardrobe-entry">
           <StudioTooltip
-            :content="group.item.kind === 'tag' ? tagDescription(group.item.tag) : group.item.kind === 'catalog' ? group.item.sourceName + ' · 角色套装' : group.item.description"
+            :content="group.item.kind === 'tag' ? tagDescription(group.item.tag) : group.item.kind === 'catalog' ? panelText('outfitSourceName', { sourceName: group.item.sourceName }) : group.item.description"
             :anchor="group.item.kind === 'catalog' && !canApply">
             <button type="button" class="outfit-preset" :class="{ selected: isSelected(group.item) }"
               :aria-pressed="isSelected(group.item)" :disabled="group.item.kind === 'catalog' && !canApply" @click="select(group.item)">
               <ArchiveIcon name="success" class="tag-option-check" />
               <strong>{{ group.item.kind === 'tag' ? tagMeaning(group.item.tag.en, group.item.tag.cn) : group.item.name }}</strong>
-              <small v-if="group.item.kind === 'tag'">词条 · {{ displayTag(group.item.tag.en) }}</small>
-              <small v-else>{{ group.item.kind === 'catalog' ? group.item.sourceName + ' · 角色套装' : group.item.sourceName }}</small>
+              <small v-if="group.item.kind === 'tag'">{{ panelText('tagValue', { value1: displayTag(group.item.tag.en) }) }}</small>
+              <small v-else>{{ group.item.kind === 'catalog' ? panelText('outfitSourceName', { sourceName: group.item.sourceName }) : group.item.sourceName }}</small>
             </button>
           </StudioTooltip>
           <StudioPopover v-if="group.variants.length > 1" :open="openSources === group.id"
-            :label="group.item.name + ' · 选择来源'" @update:open="openSources = $event ? group.id : null">
+            :label="panelText('chooseNamed', { name: group.item.name })" @update:open="openSources = $event ? group.id : null">
             <template #trigger>
-              <button class="btn btn-quiet btn-sm wardrobe-sources-toggle" type="button" :aria-label="'查看 ' + group.item.name + ' 的 ' + group.variants.length + ' 条来源记录'">
-                {{ group.variants.length }} 条来源记录 <ArchiveIcon name="chevron-down" />
+              <button class="btn btn-quiet btn-sm wardrobe-sources-toggle" type="button" :aria-label="panelText('viewSources', { name: group.item.name, count: group.variants.length })">
+                {{ panelText('sources', { count: group.variants.length }) }} <ArchiveIcon name="chevron-down" />
               </button>
             </template>
             <div class="wardrobe-source-list">
-              <strong>选择套装来源</strong>
-              <StudioSearch v-if="group.variants.length > 12" v-model="sourceSearch" label="搜索套装来源" placeholder="搜索角色或套装名称…" size="sm" />
-              <p v-if="!sourceOptions.length" role="status">没有匹配的来源。</p>
+              <strong>{{ panelText('chooseSource') }}</strong>
+              <StudioSearch v-if="group.variants.length > 12" v-model="sourceSearch" :label="panelText('searchSources')" :placeholder="panelText('searchHint')" size="sm" />
+              <p v-if="!sourceOptions.length" role="status">{{ panelText('noSources') }}</p>
               <button v-for="variant in sourceOptions" :key="variant.id" class="wardrobe-source-option" type="button" data-control-motion
                 :disabled="variant.kind === 'catalog' && !canApply" :aria-pressed="isSelected(variant)"
                 @click="select(variant); openSources = null">
@@ -52,18 +52,19 @@
           </StudioPopover>
         </div>
       </MeasuredVirtualRows>
-      <p v-else-if="!catalogStatus" class="wardrobe-description" role="status">没有找到匹配的服装，请调整关键词或筛选条件。</p>
+      <p v-else-if="!catalogStatus" class="wardrobe-description" role="status">{{ panelText('noResults') }}</p>
       <div v-if="matched.length > visible.length" :key="visible.length" ref="loadSentinel" class="workbench-load-sentinel" aria-hidden="true"></div>
       <div v-if="matched.length" class="wardrobe-more">
-        <span>已显示 {{ visible.length }} / {{ matched.length }} 项</span>
+        <span>{{ panelText('shown', { count: visible.length, value2: matched.length }) }}</span>
         <button v-if="matched.length > 48" class="btn btn-quiet btn-sm" type="button"
-          :aria-disabled="matched.length <= visible.length" @click="limit += matched.length > visible.length ? 48 : 0">{{ matched.length > visible.length ? '显示更多' : '已显示全部' }}</button>
+          :aria-disabled="matched.length <= visible.length" @click="limit += matched.length > visible.length ? 48 : 0">{{ matched.length > visible.length ? panelText('more') : panelText('allShown') }}</button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { drawingOutfitsText as panelText } from '@/i18n/drawingOutfits'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { useSceneStore } from '@/stores/sceneStore'
 import { usePromptTagTools } from '@/composables/prompt/usePromptTagTools'
@@ -83,34 +84,34 @@ import MeasuredVirtualRows from '@/components/ui/MeasuredVirtualRows.vue'
 import type { PromptTagSource } from '@/utils/promptTagDictionary'
 
 const OUTFIT_TYPES = [
-  { value: 'uniform', label: '制服', match: /uniform|serafuku|schoolwear|制服|校服|水手服/i },
-  { value: 'daily', label: '日常', match: /casual|everyday|daily|streetwear|日常|私服|便服|休闲/i },
-  { value: 'dress', label: '裙装与礼服', match: /dress|gown|skirt|wedding|bridal|裙|礼服|婚纱/i },
-  { value: 'top', label: '上衣与外套', match: /shirt|blouse|sweater|cardigan|hoodie|jacket|coat|blazer|上衣|衬衫|毛衣|针织|外套|风衣|连帽衫/i },
-  { value: 'bottom', label: '裤装', match: /pants|trousers|shorts|jeans|裤|牛仔/i },
-  { value: 'swim', label: '泳装', match: /swimsuit|swimwear|bikini|monokini|水着|泳装|泳衣|比基尼|死库水/i },
-  { value: 'sleep', label: '居家与睡衣', match: /pajamas|pyjamas|sleepwear|nightgown|nightdress|loungewear|negligee|babydoll|睡衣|睡裙|睡袍|家居|居家/i },
-  { value: 'lingerie', label: '内衣', match: /lingerie|underwear|panties|brassiere|(?:^|[\s_-])bra(?:$|[\s_-])|内衣|内裤|文胸|胸罩/i },
-  { value: 'nude', label: '裸露', match: /nude|naked|裸体|赤裸|全裸/i },
-  { value: 'traditional', label: '传统服饰', match: /kimono|yukata|qipao|china[_ -]dress|hanfu|hanbok|和服|浴衣|旗袍|汉服|韩服/i },
-  { value: 'costume', label: '职业与幻想', match: /maid|bunny[_ -]suit|witch|armor|armour|costume|女仆|兔女郎|魔女|战斗装|铠甲|职业装/i },
-  { value: 'sport', label: '运动', match: /sportswear|sports[_ -]bra|gym|athletic|tracksuit|jersey|yoga|运动|健身|瑜伽|球衣/i },
-  { value: 'accessory', label: '鞋袜与配饰', match: /shoes|boots|heels|socks|thighhighs|stockings|gloves|hat|ribbon|accessor|鞋|靴|袜|手套|帽|饰品|发饰/i },
+  { value: 'uniform', get label() { return panelText('uniform') }, match: /uniform|serafuku|schoolwear|制服|校服|水手服/i },
+  { value: 'daily', get label() { return panelText('daily') }, match: /casual|everyday|daily|streetwear|日常|私服|便服|休闲/i },
+  { value: 'dress', get label() { return panelText('dresses') }, match: /dress|gown|skirt|wedding|bridal|裙|礼服|婚纱/i },
+  { value: 'top', get label() { return panelText('tops') }, match: /shirt|blouse|sweater|cardigan|hoodie|jacket|coat|blazer|上衣|衬衫|毛衣|针织|外套|风衣|连帽衫/i },
+  { value: 'bottom', get label() { return panelText('pants') }, match: /pants|trousers|shorts|jeans|裤|牛仔/i },
+  { value: 'swim', get label() { return panelText('swim') }, match: /swimsuit|swimwear|bikini|monokini|水着|泳装|泳衣|比基尼|死库水/i },
+  { value: 'sleep', get label() { return panelText('sleep') }, match: /pajamas|pyjamas|sleepwear|nightgown|nightdress|loungewear|negligee|babydoll|睡衣|睡裙|睡袍|家居|居家/i },
+  { value: 'lingerie', get label() { return panelText('underwear') }, match: /lingerie|underwear|panties|brassiere|(?:^|[\s_-])bra(?:$|[\s_-])|内衣|内裤|文胸|胸罩/i },
+  { value: 'nude', get label() { return panelText('nude') }, match: /nude|naked|裸体|赤裸|全裸/i },
+  { value: 'traditional', get label() { return panelText('traditional') }, match: /kimono|yukata|qipao|china[_ -]dress|hanfu|hanbok|和服|浴衣|旗袍|汉服|韩服/i },
+  { value: 'costume', get label() { return panelText('costume') }, match: /maid|bunny[_ -]suit|witch|armor|armour|costume|女仆|兔女郎|魔女|战斗装|铠甲|职业装/i },
+  { value: 'sport', get label() { return panelText('sport') }, match: /sportswear|sports[_ -]bra|gym|athletic|tracksuit|jersey|yoga|运动|健身|瑜伽|球衣/i },
+  { value: 'accessory', get label() { return panelText('accessories') }, match: /shoes|boots|heels|socks|thighhighs|stockings|gloves|hat|ribbon|accessor|鞋|靴|袜|手套|帽|饰品|发饰/i },
 ] as const
 
-const OUTFIT_TYPE_OPTIONS = [
-  { value: 'all', label: '全部类型' },
+const OUTFIT_TYPE_OPTIONS = computed(() => [
+  { value: 'all', label: panelText('allTypes') },
   ...OUTFIT_TYPES.map(({ value, label }) => ({ value, label })),
-  { value: 'other', label: '其他服装' },
-]
+  { value: 'other', label: panelText('other') },
+])
 
-const OUTFIT_SOURCE_OPTIONS = [
-  { value: 'all', label: '全部来源' },
-  { value: 'character', label: '角色套装' },
-  { value: 'universal', label: '通用套装' },
-  { value: 'tag', label: '服装词条' },
-  { value: 'official', label: '官方服装词条' },
-]
+const OUTFIT_SOURCE_OPTIONS = computed(() => [
+  { value: 'all', label: panelText('allSources') },
+  { value: 'character', label: panelText('character') },
+  { value: 'universal', label: panelText('universal') },
+  { value: 'tag', label: panelText('tag') },
+  { value: 'official', label: panelText('official') },
+])
 
 interface ItemBase {
   id: string
@@ -170,7 +171,7 @@ const outfitTypes = (value: string) => {
 }
 
 const UNIVERSAL_ITEMS: BundleOutfit[] = UNIVERSAL_WARDROBE_PRESETS.map(preset => ({
-  id: `universal/${preset.id}`, kind: 'universal', name: preset.label, sourceName: '通用套装',
+  id: `universal/${preset.id}`, kind: 'universal', name: preset.label, get sourceName() { return panelText('universal') },
   description: preset.description, tokens: wardrobeTokens(preset.tags),
   search: searchText([preset.label, preset.id, preset.description, ...preset.tags].join(' ')),
   types: outfitTypes([preset.label, preset.id, ...preset.tags].join(' ')),
@@ -199,7 +200,7 @@ function useOutfitPresetLibrary(
   const clothingTagItems = computed<ClothingTag[]>(() =>
     tags.value.map(tag => {
       const meaning = tagMeaning(tag.en, tag.cn)
-      return { id: `tag/${tag.en}`, kind: 'tag', name: meaning, sourceName: '服装词条', tag,
+      return { id: `tag/${tag.en}`, kind: 'tag', name: meaning, sourceName: panelText('tag'), tag,
         search: searchText([tag.en, meaning, tag.cn || '', ...(tag.aliases || []), tag.desc || ''].join(' ')),
         types: outfitTypes([tag.en, meaning, tag.cn || '', ...(tag.aliases || [])].join(' ')) }
     }),
@@ -209,7 +210,7 @@ function useOutfitPresetLibrary(
       .filter(bundle => !pb.isPopular && (pb.char === 'triad' || bundle.character === pb.char))
       .map(bundle => ({
         id: `bundle/${bundle.id}`, kind: 'bundle', name: bundle.label.split(' · ').slice(1).join(' · '),
-        sourceName: `${bundle.label.split(' · ')[0]} · 角色词包`, description: wardrobeTokens(bundle.tags).join(', '), tokens: wardrobeTokens(bundle.tags),
+        sourceName: panelText('bundle', { value1: bundle.label.split(' · ')[0] }), description: wardrobeTokens(bundle.tags).join(', '), tokens: wardrobeTokens(bundle.tags),
         search: searchText([bundle.label, bundle.id, ...bundle.tags].join(' ')),
         types: outfitTypes([bundle.label, bundle.id, ...bundle.tags].join(' ')),
       })),
@@ -312,14 +313,14 @@ function useOutfitPresetLibrary(
     if (!pb.isPopular && (pb.isUnbound || pb.char === 'triad')) {
       const active = isPresetActive(item.tokens)
       toggleOutfitBundle(item.tokens)
-      pb.flash(active ? `已卸下「${item.name}」` : `已装配「${item.name}」`)
+      pb.flash(active ? panelText('unequipped', { name: item.name }) : panelText('equippedNamed', { name: item.name }))
     } else if (isSelected(item)) {
       if (pb.outfitOverride) pb.clearOutfitOverride()
       else toggleOutfitBundle(item.tokens)
-      pb.flash(`已卸下「${item.name}」`)
+      pb.flash(panelText('unequipped', { name: item.name }))
     } else {
       pb.setOutfitOverride(item.tokens, null, { presetId: item.id, label: item.name, suppressedTags: suppressedOutfitTags(pb.manualTags) })
-      pb.flash(`已换装「${item.name}」`)
+      pb.flash(panelText('changed', { name: item.name }))
     }
   }
   function prepareCatalogOutfit(item: CatalogOutfit) {
@@ -331,15 +332,15 @@ function useOutfitPresetLibrary(
     if (!canApply.value) return
     if (pb.outfitOverride?.presetId === item.id) {
       pb.clearOutfitOverride()
-      pb.flash('已恢复原服装')
+      pb.flash(panelText('restored'))
       return
     }
     const { tokens, prose } = prepareCatalogOutfit(item)
-    if (!tokens.length) { pb.flash('这套服装没有可独立套用的衣装词条'); return }
+    if (!tokens.length) { pb.flash(panelText('noTokens')); return }
     pb.setOutfitOverride(tokens, null, { presetId: item.id, label: item.name,
       ...(prose ? { prose } : {}),
       suppressedTags: suppressedOutfitTags(pb.manualTags) })
-    pb.flash(`已换装「${item.name}」`)
+    pb.flash(panelText('changed', { name: item.name }))
   }
 
   return { pb, limit, type, source, canApply, matched, visible, isSelected, select }

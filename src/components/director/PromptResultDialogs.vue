@@ -1,6 +1,6 @@
 <template>
   <DeferredDialogHost v-if="compareOpen && prevResult && lastResult && !comparePanel"
-    :loader="loadComparePanel" title="出图对比" icon="compare" @ready="showComparePanel" @close="closeCompare" />
+    :loader="loadComparePanel" :title="panelText('compareResults')" icon="compare" @ready="showComparePanel" @close="closeCompare" />
   <Teleport to="body">
     <FluidTransition>
       <component :is="comparePanel" v-if="comparePanel && compareOpen && prevResult && lastResult"
@@ -14,7 +14,7 @@
         <section ref="inpaintDialog" class="modal-card inpaint-modal" role="dialog" aria-modal="true" :aria-label="inpaintTitle">
           <header class="modal-header">
             <div class="header-title"><h2><ArchiveIcon name="wardrobe" /><span>{{ inpaintTitle }}</span></h2></div>
-            <button ref="closeButton" class="btn btn-quiet btn-icon" type="button" aria-label="关闭" @click="closeInpaint"><ArchiveIcon name="close" /></button>
+            <button ref="closeButton" class="btn btn-quiet btn-icon" type="button" :aria-label="panelText('closeAction')" @click="closeInpaint"><ArchiveIcon name="close" /></button>
           </header>
           <component :is="inpaintPanel" v-if="inpaintPanel"
             :open="inpaintOpen" :provider="inpaintProvider" :active-model-id="inpaintActiveModelId" :live-model-available="inpaintLiveModelAvailable"
@@ -27,8 +27,8 @@
             @whole-image="wholeImage = $event" @close="closeInpaint" @submit="handleInpaintSubmit" />
           <div v-else class="inpaint-panel-feedback" :role="panelFailed ? 'alert' : 'status'" :aria-busy="panelLoading">
             <ArchiveIcon :name="panelFailed ? 'warning' : 'wardrobe'" />
-            <p>{{ panelFailed ? '换装画室未能打开，请重试。' : '正在打开换装画室…' }}</p>
-            <button v-if="panelFailed" class="btn btn-ghost" type="button" @click="retryPanel">重新打开</button>
+            <p>{{ panelFailed ? panelText('outfitFailed') : panelText('openingOutfit') }}</p>
+            <button v-if="panelFailed" class="btn btn-ghost" type="button" @click="retryPanel">{{ panelText('reopen') }}</button>
           </div>
         </section>
       </div>
@@ -37,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingImageToolsText as panelText } from '@/i18n/drawingImageTools'
 import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, shallowRef, watch, type Component } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
@@ -52,7 +53,7 @@ const comparePanel = shallowRef<Component | null>(null)
 const loadComparePanel = () => import('./PromptComparePanel.vue')
 function showComparePanel(component: Component) { comparePanel.value = component }
 const panelLoading = ref(false), panelFailed = ref(false), wholeImage = ref(false)
-const inpaintTitle = computed(() => wholeImage.value ? '整图重绘' : inpaintProvider.value === 'native' ? '局部重绘（实验性）' : '智能局部换装')
+const inpaintTitle = computed(() => wholeImage.value ? panelText('wholeImage') : inpaintProvider.value === 'native' ? panelText('inpaint') : panelText('smartOutfit'))
 let attached = true, panelRequest = 0
 function closeInpaint() { inpaintOpen.value = false }
 useFocusTrap(inpaintDialog, () => inpaintOpen.value, { onEscape: closeInpaint, initialFocus: closeButton })

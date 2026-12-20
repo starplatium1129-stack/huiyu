@@ -1,10 +1,11 @@
 <template>
-  <PromptPreviewContent v-if="tags.length" :prompt="tags.join(', ')" :positive-count="tags.length" :scopes="scopes" negative-text="" label="作品标签">
-    <template #token="{ token, tokenClass }"><button type="button" :class="tokenClass" :aria-label="`筛选标签：${token}`" @click="$emit('filter', token)">{{ token }}</button></template>
+  <PromptPreviewContent v-if="tags.length" :prompt="tags.join(', ')" :positive-count="tags.length" :scopes="scopes" negative-text="" :label="t('artworkTags')">
+    <template #token="{ token, tokenClass }"><button type="button" :class="tokenClass" :aria-label="t('filterTag', { token })" @click="$emit('filter', token)">{{ token }}</button></template>
   </PromptPreviewContent>
 </template>
 
 <script setup lang="ts">
+import { galleryAlbumsText as t } from '@/i18n/galleryAlbums'
 import { computed } from 'vue'
 import PromptPreviewContent from '@/components/director/PromptPreviewContent.vue'
 import { promptPreviewScopes } from '@/utils/animaPromptOrder'

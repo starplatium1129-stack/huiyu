@@ -1,4 +1,4 @@
-import { voiceEngineLabels } from '@/application/voice/enginePolicy'
+import { controlStatusText, controlVoiceEngineName } from '@/i18n/controlStatus'
 import { controlText as t } from '@/i18n/control'
 /**
  * 控制面板 · 状态轮询与渲染（从 ControlView.vue 拆出）。
@@ -8,7 +8,7 @@ import { controlText as t } from '@/i18n/control'
  */
 
 import { ref, computed, nextTick, watch, getCurrentScope, onScopeDispose, type Ref } from 'vue'
-import { formatControlUptime, formatControlVram, logSeverityClass, operationProgress, sameOperation, serviceOverview } from '@/application/control/serviceStatus'
+import { formatControlVram, logSeverityClass, operationProgress, sameOperation, serviceOverview } from '@/application/control/serviceStatus'
 import { usePolling } from '../usePolling.ts'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
@@ -57,7 +57,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     set(engine: TtsEngine) { engineConfirmation++; currentEngine.value = engine },
   })
   const ttsApi = ref<TtsApiPublicConfig | null>(null)
-  const activeVoiceEngine = computed(() => voiceEngineLabels[ttsEngine.value] ?? ttsEngine.value)
+  const activeVoiceEngine = computed(() => controlVoiceEngineName(ttsEngine.value))
   const voiceNeneLora = ref('')
   const voiceNatsumeLora = ref('')
   const voiceNeneGpt = ref(''), voiceNeneSovits = ref(''), voiceNatsumeGpt = ref(''), voiceNatsumeSovits = ref('')
@@ -109,7 +109,14 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const shareLink = ref('')
   const shareLinkFailed = ref(false)
   const localLink = ref('http://127.0.0.1:3000/')
-  const uptime = ref('')
+  const uptimeSeconds = ref<number>()
+  const uptime = computed(() => {
+    if (uptimeSeconds.value === undefined) return ''
+    const seconds = Math.max(0, Number(uptimeSeconds.value) || 0), minutes = Math.floor(seconds / 60)
+    if (seconds < 60) return controlStatusText('uptimeSeconds', { seconds })
+    if (minutes < 60) return controlStatusText('uptimeMinutes', { minutes })
+    return controlStatusText('uptimeHours', { value: Math.floor(minutes / 60), value2: minutes % 60 })
+  })
   /** 前端构建信息：公网分享伺服 dist/，源码过期时提示重建 */
   const webBuild = ref<{ distReady: boolean; builtAt: string | null; stale: boolean } | null>(null)
   type StatusMessageKey = Parameters<typeof t>[0]
@@ -128,7 +135,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const logs = ref<string[]>([])
   const logsOpen = ref(false), logsLoading = ref(false)
   const logsLoaded = ref(false), logsError = ref('')
-  const logsSummary = computed(() => logsLoading.value && !logsLoaded.value ? '读取中…' : logsError.value ? '读取失败' : logsLoaded.value ? `${logs.value.length} 条` : '未读取')
+  const logsSummary = computed(() => logsLoading.value && !logsLoaded.value ? controlStatusText('reading') : logsError.value ? controlStatusText('readFailed') : logsLoaded.value ? controlStatusText('logCount', { length: logs.value.length }) : controlStatusText('unread'))
   // File tails repeat on every poll, independently of the server cursor.
   const seenLogLines = new Set<string>()
   const logBoxEl = ref<HTMLElement | null>(null)
@@ -178,19 +185,19 @@ export function useControlStatus({ showToast }: StatusHooks) {
     && operation.value?.kind === 'comfy-start' && operation.value.status === 'completed' && !comfyOnline.value
     && lastStatus?.operation?.status === 'completed' && sameOperation(operation.value, lastStatus.operation))
   const opStatusLabel = computed(() => {
-    if (opDisconnected.value) return '当前未连接'
+    if (opDisconnected.value) return controlStatusText('disconnected')
     const s = operation.value?.status
-    if (s === 'failed' && operation.value?.cancelled) return '已取消'
-    return s === 'running' ? '进行中' : s === 'completed' ? '完成' : s === 'failed' ? '失败' : ''
+    if (s === 'failed' && operation.value?.cancelled) return controlStatusText('cancelled')
+    return s === 'running' ? controlStatusText('running') : s === 'completed' ? controlStatusText('completed') : s === 'failed' ? controlStatusText('failed') : ''
   })
   const progress = computed(() => operationProgress(operation.value))
   const opCompletedStages = computed(() => progress.value.completed)
   const opProgress = computed(() => progress.value.percent)
   const ollamaMeta = computed(() => {
-    if (!ollamaOnline.value) return '未连接'
-    if (!ollamaModels.value.length) return '在线 · 无加载模型'
+    if (!ollamaOnline.value) return controlStatusText('offline')
+    if (!ollamaModels.value.length) return controlStatusText('noModels')
     const v = formatControlVram(ollamaVram.value)
-    return '占用 ' + (v || (ollamaModels.value.length + ' 模型'))
+    return v ? controlStatusText('vramUsage', { v }) : controlStatusText('modelCount', { length: ollamaModels.value.length })
   })
   const voiceConfiguredCount = computed(() => {
     let n = 0
@@ -220,7 +227,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
       data = { ...data, operation: operation.value, modeBusy: false }
     }
     statusLoaded.value = true
-    statusError.value = data.ok === false ? (data.error || '服务状态暂时不可用') : ''
+    statusError.value = data.ok === false ? (data.error || controlStatusText('serviceUnavailable')) : ''
     // A degraded probe's defaults do not confirm a stop. Keep the previous
     // stop action available; statusError still blocks starts and invitations.
     if (data.ok) {
@@ -247,7 +254,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     // The invitation is only returned by the local-only share endpoint.
     syncShareLink()
     if (data.localLink) localLink.value = data.localLink
-    if (data.uptime != null) uptime.value = '网站已运行 ' + formatControlUptime(data.uptime)
+    if (data.uptime != null) uptimeSeconds.value = data.uptime
     if (data.scripts) scripts.value = { ...scripts.value, ...data.scripts }
     if (data.webBuild) webBuild.value = {
       distReady:!!data.webBuild.distReady,
@@ -275,8 +282,8 @@ export function useControlStatus({ showToast }: StatusHooks) {
     if (data.ok && !savingAutoStartVoice.value && typeof data.autoStartVoice === 'boolean') {
       if (pendingAutoStartVoice.value !== null) {
         autoStartVoiceIssue.value = pendingAutoStartVoice.value === data.autoStartVoice
-          ? '' : '已核对，当前设置与刚才的选择不一致。如需更改，请重试。'
-        if (!autoStartVoiceIssue.value) showToast('已核对，语音自动启动偏好与刚才的选择一致')
+          ? '' : controlStatusText('preferenceMismatch')
+        if (!autoStartVoiceIssue.value) showToast(controlStatusText('preferenceVerified'))
         pendingAutoStartVoice.value = null
       } else if (autoStartVoice.value !== data.autoStartVoice) autoStartVoiceIssue.value = ''
       autoStartVoice.value = data.autoStartVoice
@@ -365,11 +372,11 @@ export function useControlStatus({ showToast }: StatusHooks) {
       // 探测失败现在是 200 + ok:false + degraded（与三个同族 *-status 一致）。
       // 之前后端回 500，这里的 `if (!r.ok) return` 会把状态墙冻在上一次的值上，
       // 用户看到的是"点了没反应"而不是"探测失败"。
-      if (data.ok === false && data.error) showToast('服务探测失败：' + data.error, true)
+      if (data.ok === false && data.error) showToast(controlStatusText('probeFailed', { error: data.error }), true)
     } catch {
       if (statusRequest === controller && !controller.signal.aborted) {
         serviceChecking.value = false
-        statusError.value = '无法连接本机控制服务'
+        statusError.value = controlStatusText('unreachable')
         clearShareLink()
       }
     } finally {
@@ -453,7 +460,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
       if (error instanceof ApiClientError && (error.status === 403 || error.status === 421)) {
         resetLogSource()
       }
-      logsError.value = '运行日志暂时无法读取，请检查连接后重试。'
+      logsError.value = controlStatusText('logsUnavailable')
     } finally {
       if (logsRequest === controller) { logsRequest = null; logsLoading.value = false }
     }

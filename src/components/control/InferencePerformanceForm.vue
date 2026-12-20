@@ -1,17 +1,17 @@
 <template>
   <form class="inference-perf-card" aria-labelledby="inference-perf-title" @submit.prevent="emit('save')">
     <div class="inference-card-head">
-      <h3 id="inference-perf-title">性能与加速</h3>
+      <h3 id="inference-perf-title">{{ inferencePerformanceFormText('title') }}</h3>
       <button class="btn btn-quiet btn-sm" type="button" :disabled="probing || loading" @click="emit('diagnose')">
         <ArchiveIcon name="health" />
-        {{ probing ? '探测中…' : probe ? '重测硬件' : '探测显卡' }}
+        {{ probing ? inferencePerformanceFormText('probing') : probe ? inferencePerformanceFormText('reprobe') : inferencePerformanceFormText('detect') }}
       </button>
     </div>
 
     <div class="inference-memory-grid">
       <fieldset class="inference-group" :disabled="controlsLocked || isOverridden('memoryPolicy')">
-        <legend class="inference-legend">Anima 显存</legend>
-        <div class="studio-segments studio-segments--compact" role="radiogroup" aria-label="Anima 显存策略">
+        <legend class="inference-legend">{{ inferencePerformanceFormText('animaMemory') }}</legend>
+        <div class="studio-segments studio-segments--compact" role="radiogroup" :aria-label="inferencePerformanceFormText('animaPolicy')">
           <AnimatedSelection target="[aria-checked='true']" />
           <button
             v-for="opt in animaMemorySegments"
@@ -27,8 +27,8 @@
       </fieldset>
 
       <fieldset class="inference-group" :disabled="controlsLocked || isOverridden('adapterMemoryPolicy')">
-        <legend class="inference-legend">MOSS / Qwen / 视频显存</legend>
-        <div class="studio-segments studio-segments--compact" role="radiogroup" aria-label="其他模型显存策略">
+        <legend class="inference-legend">{{ inferencePerformanceFormText('otherMemory') }}</legend>
+        <div class="studio-segments studio-segments--compact" role="radiogroup" :aria-label="inferencePerformanceFormText('otherPolicy')">
           <AnimatedSelection target="[aria-checked='true']" />
           <button
             v-for="opt in adapterMemorySegments"
@@ -49,20 +49,19 @@
         <ArchiveIcon name="success" />
         {{ inferenceDeviceLabel(probe) }}
       </span>
-      <span v-if="probe.probe.accelerationCapabilities" class="inference-chip">
-        Python Anima 推荐：{{ accelerationShortLabel(probe.probe.accelerationCapabilities.recommended) }}
+      <span v-if="probe.probe.accelerationCapabilities" class="inference-chip">{{ inferencePerformanceFormText('recommendation', { value: accelerationShortLabel(probe.probe.accelerationCapabilities.recommended) }) }}
       </span>
     </div>
     <p v-if="probeError" role="alert" class="inference-inline-error">{{ probeError }}</p>
 
     <details class="inference-acceleration" :open="showPythonAcceleration">
       <StudioDisclosureSummary>
-        <span>Python 版 Anima 加速档位</span>
+        <span>{{ inferencePerformanceFormText('pythonTiers') }}</span>
         <span class="inference-chip inference-summary-meta">{{ accelerationShortLabel(acceleration) }}</span>
       </StudioDisclosureSummary>
       <fieldset class="inference-group" :disabled="controlsLocked || isOverridden('acceleration')">
-        <legend class="inference-legend">Anima 加速</legend>
-        <div class="studio-segments inference-accel-grid" role="radiogroup" aria-label="Anima 加速档位">
+        <legend class="inference-legend">{{ inferencePerformanceFormText('animaAcceleration') }}</legend>
+        <div class="studio-segments inference-accel-grid" role="radiogroup" :aria-label="inferencePerformanceFormText('animaTiers')">
           <AnimatedSelection target="[aria-checked='true']" />
           <StudioTooltip v-for="tier in accelerationTiers" :key="tier.value" :content="tierDisabledReason(tier.value) || tier.tooltip" anchor>
             <button
@@ -79,12 +78,10 @@
             </button>
           </StudioTooltip>
         </div>
-        <p class="inference-core-note">这些 PyTorch 档位用于 Python 版 Anima。零 Python 模型用 sd.cpp 原生运行，支持 CUDA SageAttention、MOSS Spectrum 与 Anima EasyCache。</p>
+        <p class="inference-core-note">{{ inferencePerformanceFormText('scope') }}</p>
         <div v-if="isLegacyAcceleration" class="inference-legacy-row">
-          <span>当前沿用旧档位：<code>{{ accelerationShortLabel(acceleration) }}</code></span>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="controlsLocked || isOverridden('acceleration')" @click="acceleration = 'auto'">
-            切到自动优选
-          </button>
+          <span>{{ inferencePerformanceFormText('legacy') }}<code>{{ accelerationShortLabel(acceleration) }}</code></span>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="controlsLocked || isOverridden('acceleration')" @click="acceleration = 'auto'">{{ inferencePerformanceFormText('switchAuto') }}</button>
         </div>
       </fieldset>
     </details>
@@ -92,6 +89,8 @@
 </template>
 
 <script setup lang="ts">
+import { inferencePerformanceFormText } from '@/i18n/inferencePerformanceForm'
+
 import { computed } from 'vue'
 import type { AnimaAcceleration } from '@/types/anima'
 import type { InferenceProbeResponse, InferenceSettings } from '@/types/generation'
@@ -122,12 +121,12 @@ interface AccelerationTier {
   tag: string
   tooltip: string
 }
-const accelerationTiers: readonly AccelerationTier[] = [
-  { value: 'auto', label: '自动', tag: '推荐', tooltip: '自动检测显卡与内核，匹配本机最快档位' },
-  { value: 'compiled-fused-sage', label: '极速', tag: '40系 · ~2×', tooltip: '编译 + SageAttention + LoRA 融合（需 RTX 40 系）' },
-  { value: 'compiled-fused', label: '编译', tag: '通用加速', tooltip: '编译 + LoRA 融合（30/40/50 系 CUDA + Triton）' },
-  { value: 'native', label: '兼容', tag: '构图/草图', tooltip: '原生计算；使用草图控制或 AMD/Intel 显卡时选择' },
-]
+const accelerationTiers = computed<readonly AccelerationTier[]>(() => [
+  { value: 'auto', label: inferencePerformanceFormText('auto'), tag: inferencePerformanceFormText('recommended'), tooltip: inferencePerformanceFormText('autoHint') },
+  { value: 'compiled-fused-sage', label: inferencePerformanceFormText('fast'), tag: inferencePerformanceFormText('fastTag'), tooltip: inferencePerformanceFormText('fastHint') },
+  { value: 'compiled-fused', label: inferencePerformanceFormText('compiled'), tag: inferencePerformanceFormText('general'), tooltip: inferencePerformanceFormText('compileHint') },
+  { value: 'native', label: inferencePerformanceFormText('compatible'), tag: inferencePerformanceFormText('sketch'), tooltip: inferencePerformanceFormText('nativeHint') },
+])
 
 const isLegacyAcceleration = computed(() => acceleration.value === 'sage' || acceleration.value === 'compiled-sage')
 
@@ -142,11 +141,11 @@ function tierDisabledReason(value: AnimaAcceleration): string {
   if (!caps || value === 'auto' || value === 'native') return ''
   if (value === 'compiled-fused-sage' && !caps.sage) {
     return caps.computeCapability && (caps.computeCapability[0] !== 8 || caps.computeCapability[1] !== 9)
-      ? '当前显卡非 RTX 40 系（SM89）'
-      : '当前运行库未安装 SageAttention / Triton'
+      ? inferencePerformanceFormText('notSm89')
+      : inferencePerformanceFormText('missingSage')
   }
   if (value === 'compiled-fused' && !caps.compiledFused) {
-    return !caps.triton ? '当前运行库未安装 Triton' : '需要 Ampere（SM80）及以上 NVIDIA 显卡'
+    return !caps.triton ? inferencePerformanceFormText('missingTriton') : inferencePerformanceFormText('ampereRequired')
   }
   return ''
 }
@@ -154,22 +153,22 @@ function tierDisabledReason(value: AnimaAcceleration): string {
 function tierTag(tier: AccelerationTier): string {
   if (tier.value === 'auto') {
     const rec = props.probe?.probe.accelerationCapabilities?.recommended
-    if (rec === 'compiled-fused-sage') return '自动 · 极速'
-    if (rec === 'compiled-fused') return '自动 · 编译'
-    if (rec === 'native') return '自动 · 兼容'
+    if (rec === 'compiled-fused-sage') return inferencePerformanceFormText('autoFast')
+    if (rec === 'compiled-fused') return inferencePerformanceFormText('autoCompiled')
+    if (rec === 'native') return inferencePerformanceFormText('autoCompatible')
   }
   return tier.tag
 }
 
-const animaMemorySegments = [
-  { value: 'auto', label: '自动' },
-  { value: 'resident', label: '常驻' },
-  { value: 'offload', label: '分阶段' },
-] as const
-const adapterMemorySegments = [
-  { value: 'offload', label: '分阶段' },
-  { value: 'resident', label: '常驻' },
-] as const
+const animaMemorySegments = computed(() => [
+  { value: 'auto', label: inferencePerformanceFormText('auto') },
+  { value: 'resident', label: inferencePerformanceFormText('resident') },
+  { value: 'offload', label: inferencePerformanceFormText('offload') },
+] as const)
+const adapterMemorySegments = computed(() => [
+  { value: 'offload', label: inferencePerformanceFormText('offload') },
+  { value: 'resident', label: inferencePerformanceFormText('resident') },
+] as const)
 </script>
 
 <style scoped>

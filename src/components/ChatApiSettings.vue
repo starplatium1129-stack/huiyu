@@ -3,80 +3,80 @@
     <div class="api-settings-head">
       <div class="api-title-lockup">
         <span class="api-mark" aria-hidden="true"><ArchiveIcon name="chat" /></span>
-        <div><strong>对话模型</strong></div>
+        <div><strong>{{ chatRoomApiText('title') }}</strong></div>
       </div>
       <div class="api-head-badges">
         <span class="api-ready-pill" :data-state="readinessBadge.tone">
           <span class="api-ready-dot" aria-hidden="true"></span>
           {{ readinessBadge.label }}
         </span>
-        <span class="api-storage-note" role="note" :aria-label="desktopCredentials ? '密钥由 Windows 安全保存' : '密钥仅用于当前页面会话'">
-          <ArchiveIcon name="lock" aria-hidden="true" />{{ desktopCredentials ? '本机保存' : '仅本次会话' }}
+        <span class="api-storage-note" role="note" :aria-label="desktopCredentials ? chatRoomApiText('windowsKey') : chatRoomApiText('sessionKey')">
+          <ArchiveIcon name="lock" aria-hidden="true" />{{ desktopCredentials ? chatRoomApiText('savedLocally') : chatRoomApiText('sessionOnly') }}
         </span>
       </div>
     </div>
 
     <div class="api-provider-row">
       <div class="api-field">
-        <label :for="id + '-vendor'">服务商</label>
-        <StudioSelect :id="id + '-vendor'" :model-value="vendor" label="服务商" :groups="providerGroups" :disabled="locked"
+        <label :for="id + '-vendor'">{{ chatRoomApiText('provider') }}</label>
+        <StudioSelect :id="id + '-vendor'" :model-value="vendor" :label="chatRoomApiText('provider')" :groups="providerGroups" :disabled="locked"
           @update:model-value="selectVendor($event as ApiVendor)" />
       </div>
       <div v-if="preset.keyUrl || preset.docsUrl" class="api-provider-help api-help-links">
-        <a v-if="preset.keyUrl" :href="preset.keyUrl" target="_blank" rel="noopener noreferrer" aria-label="获取密钥，在新窗口打开">获取密钥</a>
-        <a v-if="preset.docsUrl" :href="preset.docsUrl" target="_blank" rel="noopener noreferrer" aria-label="官方说明，在新窗口打开">官方说明</a>
+        <a v-if="preset.keyUrl" :href="preset.keyUrl" target="_blank" rel="noopener noreferrer" :aria-label="chatRoomApiText('getKeyNewWindow')">{{ chatRoomApiText('getKey') }}</a>
+        <a v-if="preset.docsUrl" :href="preset.docsUrl" target="_blank" rel="noopener noreferrer" :aria-label="chatRoomApiText('docsNewWindow')">{{ chatRoomApiText('docs') }}</a>
       </div>
     </div>
 
-    <p class="api-provider-description">{{ preset.help }}</p>
+    <p class="api-provider-description">{{ chatRoomApiText(providerHelp[preset.value]) }}</p>
 
     <div v-if="needsKey" class="api-field">
-      <label :for="id + '-key'">API 密钥</label>
+      <label :for="id + '-key'">{{ chatRoomApiText('apiKey') }}</label>
       <div class="api-key-field">
         <input :id="id + '-key'" v-model.trim="apiKeyProxy" class="input" :type="showApiKey ? 'text' : 'password'" :disabled="locked"
-          maxlength="1000" placeholder="粘贴服务商的 API Key" autocomplete="off" required spellcheck="false" />
-        <button class="btn btn-quiet btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? '隐藏密钥' : '显示密钥'" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? '隐藏' : '显示' }}</button>
+          maxlength="1000" :placeholder="chatRoomApiText('pasteKey')" autocomplete="off" required spellcheck="false" />
+        <button class="btn btn-quiet btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? chatRoomApiText('hideKey') : chatRoomApiText('showKey')" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? chatRoomApiText('hide') : chatRoomApiText('show') }}</button>
       </div>
     </div>
 
-    <StudioCheckbox v-if="vendor === 'openrouter'" v-model:checked="freeModelsOnly" label="只选免费模型" :disabled="locked">只选免费模型</StudioCheckbox>
+    <StudioCheckbox v-if="vendor === 'openrouter'" v-model:checked="freeModelsOnly" :label="chatRoomApiText('freeOnly')" :disabled="locked">{{ chatRoomApiText('freeOnly') }}</StudioCheckbox>
 
-    <div class="api-model-row">
+    <div class="api-model-row" data-chat-model-field>
       <div class="api-field">
-        <span>聊天模型</span>
-        <ChatModelPicker v-model="modelProxy" :options="modelOptions" label="聊天模型"
-          :placeholder="filteringFreeModels ? '搜索免费模型' : '搜索或输入模型名'" :allow-custom="!filteringFreeModels" :disabled="locked" />
+        <span>{{ chatRoomApiText('chatModel') }}</span>
+        <ChatModelPicker v-model="modelProxy" :options="modelOptions" :label="chatRoomApiText('chatModel')"
+          :placeholder="filteringFreeModels ? chatRoomApiText('findFree') : chatRoomApiText('findModel')" :allow-custom="!filteringFreeModels" :disabled="locked" />
       </div>
       <StudioTooltip :content="fetchingModels ? undefined : connectionHint || undefined" :anchor="!canFetchModels && !fetchingModels">
         <button class="btn btn-ghost api-fetch-models" type="button" :disabled="!fetchingModels && !canFetchModels"
-          @click="fetchingModels ? cancelFetch() : fetchModels()">{{ fetchingModels ? '取消获取' : '获取模型' }}</button>
+          @click="fetchingModels ? cancelFetch() : fetchModels()">{{ fetchingModels ? chatRoomApiText('cancelFetch') : chatRoomApiText('fetch') }}</button>
       </StudioTooltip>
     </div>
 
     <details class="api-connection-settings" :open="connectionOpen" @toggle="onConnectionToggle">
       <StudioDisclosureSummary>
-        <span>连接设置</span>
-        <span class="api-disclosure-meta" :data-error="Boolean(addressError) || undefined">{{ addressError ? '地址有误' : connectionHostLabel }}</span>
+        <span>{{ chatRoomApiText('connection') }}</span>
+        <span class="api-disclosure-meta" :data-error="Boolean(addressError) || undefined">{{ addressError ? chatRoomApiText('invalidAddress') : connectionHostLabel }}</span>
       </StudioDisclosureSummary>
       <div class="api-connection-body" data-disclosure-content>
         <label class="api-field">
-          <span>API 地址</span>
+          <span>{{ chatRoomApiText('endpoint') }}</span>
           <input v-model.trim="baseUrlProxy" class="input" type="url" maxlength="500" :disabled="locked"
             placeholder="https://api.example.com/v1" autocomplete="url" required :aria-invalid="Boolean(addressError)"
             :aria-describedby="addressError ? id + '-address-help' : undefined" />
           <small v-if="addressError" :id="id + '-address-help'" class="api-address-error">{{ addressError }}</small>
         </label>
         <div v-if="!needsKey" class="api-field">
-          <label :for="id + '-key'">访问密钥 <small>可选</small></label>
+          <label :for="id + '-key'">{{ chatRoomApiText('accessKey') }}<small>{{ chatRoomApiText('optional') }}</small></label>
           <div class="api-key-field">
             <input :id="id + '-key'" v-model.trim="apiKeyProxy" class="input" :type="showApiKey ? 'text' : 'password'" :disabled="locked"
-              maxlength="1000" placeholder="服务未开启认证时留空" autocomplete="off" spellcheck="false" />
-            <button class="btn btn-quiet btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? '隐藏密钥' : '显示密钥'" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? '隐藏' : '显示' }}</button>
+              maxlength="1000" :placeholder="chatRoomApiText('optionalHint')" autocomplete="off" spellcheck="false" />
+            <button class="btn btn-quiet btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? chatRoomApiText('hideKey') : chatRoomApiText('showKey')" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? chatRoomApiText('hide') : chatRoomApiText('show') }}</button>
           </div>
         </div>
         <div class="api-connection-actions">
-          <button v-if="preset.baseUrl && baseUrl !== preset.baseUrl" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="baseUrlProxy = preset.baseUrl">恢复默认地址</button>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="clearPersonalKey">{{ clearingKey ? '清除中…' : '清除密钥' }}</button>
+          <button v-if="preset.baseUrl && baseUrl !== preset.baseUrl" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="baseUrlProxy = preset.baseUrl">{{ chatRoomApiText('resetAddress') }}</button>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="clearPersonalKey">{{ clearingKey ? chatRoomApiText('clearing') : chatRoomApiText('clearKey') }}</button>
         </div>
       </div>
     </details>
@@ -87,36 +87,43 @@
       <div class="api-settings-buttons">
         <p v-if="!preset.local" class="api-model-note">{{ usageNote }}</p>
         <StudioTooltip :content="saveHint || undefined" :anchor="!canSave">
-          <button class="btn btn-primary" type="submit" :disabled="!canSave">保存并使用</button>
+          <button class="btn btn-primary" type="submit" :disabled="!canSave">{{ chatRoomApiText('save') }}</button>
         </StudioTooltip>
       </div>
     </div>
     <details v-if="isLocalHost" class="api-host-advanced">
       <StudioDisclosureSummary>
-        <span>共享给访客</span>
-        <span class="api-disclosure-meta" :data-active="hostConfigured || undefined">{{ hostConfigured ? '已共享' : '未共享' }}</span>
+        <span>{{ chatRoomApiText('share') }}</span>
+        <span class="api-disclosure-meta" :data-active="hostConfigured || undefined">{{ hostConfigured ? chatRoomApiText('shared') : chatRoomApiText('notShared') }}</span>
       </StudioDisclosureSummary>
       <div data-disclosure-content>
-        <p>访客将使用你的模型与额度，密钥保留在后端。</p>
+        <p>{{ chatRoomApiText('guestHint') }}</p>
         <div class="api-connection-actions">
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="!canSave" @click="emit('save-host')"><ArchiveIcon name="upload" />共享当前配置</button>
-          <button v-if="hostConfigured" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="emit('clear-host')"><ArchiveIcon name="close" />停止共享</button>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="!canSave" @click="emit('save-host')"><ArchiveIcon name="upload" />{{ chatRoomApiText('shareCurrent') }}</button>
+          <button v-if="hostConfigured" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="emit('clear-host')"><ArchiveIcon name="close" />{{ chatRoomApiText('stopSharing') }}</button>
         </div>
       </div>
     </details>
-    <p v-else-if="hostConfigured" class="api-host-hint"><ArchiveIcon name="lock" />站主模型：{{ hostModel }}，可直接对话。</p>
+    <p v-else-if="hostConfigured" class="api-host-hint"><ArchiveIcon name="lock" />{{ chatRoomApiText('hostModel', { hostModel: hostModel ?? '' }) }}</p>
   </form>
 </template>
 
 <script lang="ts">
+import { deferredChatText, useChatUiFeedback, type ChatUiFeedback } from '@/composables/chat/chatUiFeedback'
+import { chatRoomConnectionText } from '@/i18n/chatRoomConnection'
+import { chatRoomApiText } from '@/i18n/chatRoomApi'
+
 import { computed, onBeforeUnmount, ref, watch, nextTick, onUnmounted, useId } from 'vue'
 import { chatApi } from '@/api/chatApi'
 import { ApiClientError } from '@/api/client'
 import {
-  CHAT_API_PRESETS, chatApiAddressError, chatApiEndpoint, chatApiPreset, isOpenRouterFreeModel,
+  chatApiAddressIssue, chatApiEndpoint, isOpenRouterFreeModel,
   type ApiVendor,
 } from '@/config/chatApi'
+import { CHAT_API_SETTINGS_PRESETS, chatApiSettingsPreset } from '@/config/chatApiSettings'
 import { createChatApiDrafts } from '@/utils/chatApiDrafts'
+
+const feedbackText = deferredChatText(chatRoomApiText)
 
 interface ChatApiEditorProps {
   readonly vendor: ApiVendor
@@ -136,12 +143,15 @@ interface EditorEmit {
 }
 
 function useChatApiEditor(props: ChatApiEditorProps, emit: EditorEmit) {
-  const preset = computed(() => chatApiPreset(props.vendor))
-  const addressError = computed(() => chatApiAddressError(props.baseUrl))
+  const preset = computed(() => chatApiSettingsPreset(props.vendor))
+  const addressError = computed(() => {
+    const issue = chatApiAddressIssue(props.baseUrl)
+    return issue ? chatRoomConnectionText(issue, { length: props.baseUrl.length }) : ''
+  })
   const fetchingModels = ref(false)
   const clearingKey = ref(false)
   const state = ref('')
-  const message = ref('')
+  const message = useChatUiFeedback()
   const authenticationRequired = ref(false)
   const credentialRejected = ref(false)
   const discoveredModels = ref<string[]>([])
@@ -175,39 +185,45 @@ function useChatApiEditor(props: ChatApiEditorProps, emit: EditorEmit) {
 
   const drafts = createChatApiDrafts(() => {
     state.value = 'warning'
-    message.value = '密钥迁移未完成，原值已保留，请重试。'
+    message.value = feedbackText('migrationFailed')
   })
   const baseUrlProxy = computed({ get: () => props.baseUrl, set: value => { invalidate(); emit('update:baseUrl', value) } })
   const modelProxy = computed({ get: () => props.model, set: value => { invalidate(false); emit('update:model', value) } })
   const apiKeyProxy = computed({ get: () => props.apiKey, set: value => { invalidate(); emit('update:apiKey', value) } })
   const needsKey = computed(() => preset.value.keyRequired || authenticationRequired.value)
   const locked = computed(() => Boolean(props.busy || props.credentialsLoading || fetchingModels.value || clearingKey.value))
-  const connectionHint = computed(() => props.busy ? '回复结束后可修改配置。'
-    : props.credentialsLoading ? '正在读取密钥…'
-      : clearingKey.value ? '正在清除密钥…'
-        : addressError.value || (credentialRejected.value ? '请重新填写有效密钥。' : needsKey.value && !props.apiKey.trim() ? '先填写 API 密钥。' : ''))
+  const connectionHint = computed(() => props.busy ? chatRoomApiText('busyHint')
+    : props.credentialsLoading ? chatRoomApiText('reading')
+      : clearingKey.value ? chatRoomApiText('clearingHint')
+        : addressError.value || (credentialRejected.value ? chatRoomApiText('replaceKey') : needsKey.value && !props.apiKey.trim() ? chatRoomApiText('enterKey') : ''))
   const canFetchModels = computed(() => !locked.value && !connectionHint.value)
-  const saveHint = computed(() => connectionHint.value || (!props.model.trim() ? '选择或填写一个模型。'
-    : filteringFreeModels.value && !isOpenRouterFreeModel(props.model.trim()) ? '请选择免费模型，或关闭“只选免费模型”。' : ''))
+  const saveHint = computed(() => connectionHint.value || (!props.model.trim() ? chatRoomApiText('selectModel')
+    : filteringFreeModels.value && !isOpenRouterFreeModel(props.model.trim()) ? chatRoomApiText('selectFree') : ''))
   const canSave = computed(() => !locked.value && !saveHint.value)
   const modelOptions = computed(() => {
+    const listed = preset.value.models.map(item => ({ ...item, label: item.value === 'openrouter/free' ? chatRoomApiText('autoRouter')
+      : props.vendor === 'strata' && item.value === 'qwen4-35b-a3b-compact' ? chatRoomApiText('strataModel') : item.label }))
     const options = discoveredModels.value.length
-      ? discoveredModels.value.map(value => ({ value, label: value })) : preset.value.models
+      ? discoveredModels.value.map(value => ({ value, label: value })) : listed
     if (props.vendor !== 'openrouter') return options
-    const choices = [...preset.value.models, ...options.filter(option => !preset.value.models.some(item => item.value === option.value))]
+    const choices = [...listed, ...options.filter(option => !listed.some(item => item.value === option.value))]
     return filteringFreeModels.value ? choices.filter(option => isOpenRouterFreeModel(option.value)) : choices
   })
   const usageNote = computed(() => props.vendor === 'openrouter'
-    ? isOpenRouterFreeModel(props.model.trim()) ? '免费模型，有使用额度限制。' : '当前模型按 OpenRouter 价格计费。'
-    : preset.value.freeTier ? '免费账户可用；已开通付费的账户按其方案计费。'
-      : props.vendor === 'openai' ? 'API 单独计费。' : '按服务商规则计费。')
-  const statusText = computed(() => props.credentialsLoading ? '正在读取密钥…' : message.value || '')
-  const providerGroups = [
-    { label: '免费模型与额度', options: CHAT_API_PRESETS.filter(item => item.freeTier) },
-    { label: '本机服务', options: CHAT_API_PRESETS.filter(item => item.local) },
-    { label: '云端服务', options: CHAT_API_PRESETS.filter(item => !item.freeTier && !item.local && item.value !== 'custom' && item.value !== 'opencode-go') },
-    { label: '其他', options: CHAT_API_PRESETS.filter(item => item.value === 'custom' || item.value === 'opencode-go') },
-  ]
+    ? isOpenRouterFreeModel(props.model.trim()) ? chatRoomApiText('freeQuota') : chatRoomApiText('routerPricing')
+    : preset.value.freeTier ? chatRoomApiText('freeAccount')
+      : props.vendor === 'openai' ? chatRoomApiText('apiPricing') : chatRoomApiText('providerPricing'))
+  const statusText = computed(() => props.credentialsLoading ? chatRoomApiText('reading') : message.value || '')
+  function providerLabel(item: ReturnType<typeof chatApiSettingsPreset>) {
+    return { value: item.value, label: item.value === 'custom' ? chatRoomApiText('customProvider')
+      : item.value === 'qwen' ? chatRoomApiText('qwenProvider') : item.value === 'siliconflow' ? chatRoomApiText('siliconflowProvider') : item.label }
+  }
+  const providerGroups = computed(() => [
+    { label: chatRoomApiText('freeGroup'), options: CHAT_API_SETTINGS_PRESETS.filter(item => item.freeTier).map(providerLabel) },
+    { label: chatRoomApiText('localGroup'), options: CHAT_API_SETTINGS_PRESETS.filter(item => item.local).map(providerLabel) },
+    { label: chatRoomApiText('cloudGroup'), options: CHAT_API_SETTINGS_PRESETS.filter(item => !item.freeTier && !item.local && item.value !== 'custom' && item.value !== 'opencode-go').map(providerLabel) },
+    { label: chatRoomApiText('otherGroup'), options: CHAT_API_SETTINGS_PRESETS.filter(item => item.value === 'custom' || item.value === 'opencode-go').map(providerLabel) },
+  ])
 
   async function selectVendor(vendor: ApiVendor) {
     const selection = ++vendorSelection
@@ -218,7 +234,7 @@ function useChatApiEditor(props: ChatApiEditorProps, emit: EditorEmit) {
     if (locked.value || selection !== vendorSelection || revision !== draftRevision) return
     drafts.set(props.vendor, { baseUrl: props.baseUrl, model: props.model, apiKey: props.apiKey })
     const saved = drafts.drafts.value[vendor]
-    const target = chatApiPreset(vendor)
+    const target = chatApiSettingsPreset(vendor)
     emit('update:vendor', vendor)
     emit('update:apiKey', saved?.apiKey || '')
     emit('update:baseUrl', saved?.baseUrl ?? target.baseUrl)
@@ -235,25 +251,25 @@ function useChatApiEditor(props: ChatApiEditorProps, emit: EditorEmit) {
       emit('update:apiKey', '')
       emit('clear-key')
     } catch {
-      if (revision === draftRevision) { state.value = 'error'; message.value = '密钥清除未完成，请重试。' }
+      if (revision === draftRevision) { state.value = 'error'; message.value = feedbackText('clearFailed') }
     } finally { clearingKey.value = false }
   }
 
-  function connectionError(error: unknown): string {
-    if (!(error instanceof ApiClientError)) return '无法获取模型，请检查服务地址和网络。'
-    if (error.code === 'LOCAL_ONLY') return '请在运行绘遇的电脑上配置；访客可使用站主配置。'
-    if (error.kind === 'timeout' || error.code === 'UPSTREAM_TIMEOUT') return '获取超时，请确认服务已启动后重试。'
+  function connectionError(error: unknown): ChatUiFeedback {
+    if (!(error instanceof ApiClientError)) return feedbackText('fetchFailed')
+    if (error.code === 'LOCAL_ONLY') return feedbackText('localOnly')
+    if (error.kind === 'timeout' || error.code === 'UPSTREAM_TIMEOUT') return feedbackText('timeout')
     if (error.code === 'UPSTREAM_UNAVAILABLE' || error.kind === 'network') return preset.value.local
-      ? '无法连接本机服务，请先启动服务，并检查端口。' : '无法连接服务，请检查地址、网络或代理。'
-    if (error.status === 401) return props.apiKey.trim() ? '密钥无效，请重新填写。' : '服务需要访问密钥，填写后再获取模型。'
-    if (error.status === 404 || error.status === 405) return '此地址未提供模型列表，可直接填写模型名，或修改连接地址。'
+      ? feedbackText('localOffline') : feedbackText('offline')
+    if (error.status === 401) return props.apiKey.trim() ? feedbackText('invalidKey') : feedbackText('authRequired')
+    if (error.status === 404 || error.status === 405) return feedbackText('noList')
     if (error.code?.startsWith('UPSTREAM_') || error.code?.startsWith('OPENCODE_')) return error.message
-    if (error.status === 403) return '服务拒绝访问，请核对模型权限、地域和服务商的使用限制。'
-    if (error.status === 402) return 'API 额度不足，请检查服务商账户。'
-    if (error.status === 429) return '请求过于频繁或额度受限，请稍后重试。'
-    if (error.code === 'INVALID_MODEL_LIST' || error.kind === 'invalid-response') return '这个地址没有返回模型列表，请确认填写的是 API 地址。'
-    if (error.status === 400) return '配置格式无效，请检查连接地址，密钥请填在专用输入框。'
-    return '获取失败，请核对服务商的接入说明后重试。'
+    if (error.status === 403) return feedbackText('forbidden')
+    if (error.status === 402) return feedbackText('quota')
+    if (error.status === 429) return feedbackText('rateLimited')
+    if (error.code === 'INVALID_MODEL_LIST' || error.kind === 'invalid-response') return feedbackText('invalidList')
+    if (error.status === 400) return feedbackText('invalidConfig')
+    return feedbackText('providerError')
   }
 
   function cancelFetch() {
@@ -261,7 +277,7 @@ function useChatApiEditor(props: ChatApiEditorProps, emit: EditorEmit) {
     controller = null
     fetchingModels.value = false
     state.value = ''
-    message.value = '已取消获取。'
+    message.value = feedbackText('canceled')
   }
 
   async function fetchModels() {
@@ -270,7 +286,7 @@ function useChatApiEditor(props: ChatApiEditorProps, emit: EditorEmit) {
     controller = request
     fetchingModels.value = true
     state.value = 'loading'
-    message.value = '正在获取模型…'
+    message.value = feedbackText('fetching')
     try {
       const data = await chatApi.testProvider({ baseUrl: props.baseUrl, model: props.model, apiKey: props.apiKey }, { signal: request.signal })
       if (controller !== request || request.signal.aborted) return
@@ -278,9 +294,9 @@ function useChatApiEditor(props: ChatApiEditorProps, emit: EditorEmit) {
       const missing = props.model.trim() && !modelOptions.value.some(option => option.value === props.model.trim())
       state.value = discoveredModels.value.length && !missing ? 'success' : 'warning'
       message.value = !discoveredModels.value.length ? (filteringFreeModels.value
-        ? '目录未列出模型，仍可选择免费自动选择；实际可用性以聊天结果为准。' : '没有可选模型，可直接填写模型名。')
-        : missing ? `发现 ${discoveredModels.value.length} 个模型，当前填写的模型未列出。`
-          : filteringFreeModels.value ? `可选 ${modelOptions.value.length} 个免费模型（含自动选择）。` : `已获取 ${discoveredModels.value.length} 个模型。`
+        ? feedbackText('emptyFree') : feedbackText('empty'))
+        : missing ? feedbackText('missingModel', { length: discoveredModels.value.length })
+          : filteringFreeModels.value ? feedbackText('freeCount', { length: modelOptions.value.length }) : feedbackText('modelCount', { length: discoveredModels.value.length })
     } catch (error) {
       if (controller !== request || request.signal.aborted) return
       state.value = 'error'
@@ -323,6 +339,23 @@ const emit = defineEmits<{
   'clear-host': []
   'clear-key': []
 }>()
+const providerHelp = {
+  'deepseek': 'helpDeepseek',
+  'openai': 'helpOpenai',
+  'gemini': 'helpGemini',
+  'openrouter': 'helpOpenrouter',
+  'groq': 'helpGroq',
+  'siliconflow': 'helpSiliconflow',
+  'qwen': 'helpQwen',
+  'kimi': 'helpKimi',
+  'cliproxy': 'helpCliproxy',
+  'strata': 'helpStrata',
+  'lmstudio': 'helpLmstudio',
+  'ollama': 'helpOllama',
+  'opencode': 'helpOpencode',
+  'opencode-go': 'helpOpencodeGo',
+  'custom': 'helpCustom',
+} as const satisfies Record<ApiVendor, Parameters<typeof chatRoomApiText>[0]>
 const id = useId()
 const showApiKey = ref(false)
 const desktopCredentials = Boolean(getDesktopCapabilities())
@@ -332,15 +365,15 @@ const { preset, needsKey, providerGroups, addressError, baseUrlProxy, modelProxy
   fetchingModels, clearingKey, state, statusText, modelOptions, freeModelsOnly, filteringFreeModels, usageNote, connectionHint, saveHint, canFetchModels, canSave,
   selectVendor, fetchModels, cancelFetch, clearPersonalKey } = useChatApiEditor(props, emit)
 const readinessBadge = computed<{ tone: 'ready' | 'warning' | 'danger'; label: string }>(() => {
-  if (addressError.value) return { tone: 'danger', label: '地址有误' }
-  if (needsKey.value && !props.apiKey.trim()) return { tone: 'warning', label: '待填密钥' }
-  if (!props.model.trim()) return { tone: 'warning', label: '待选模型' }
-  return { tone: 'ready', label: '可保存' }
+  if (addressError.value) return { tone: 'danger', label: chatRoomApiText('invalidAddress') }
+  if (needsKey.value && !props.apiKey.trim()) return { tone: 'warning', label: chatRoomApiText('needsKey') }
+  if (!props.model.trim()) return { tone: 'warning', label: chatRoomApiText('needsModel') }
+  return { tone: 'ready', label: chatRoomApiText('ready') }
 })
 const connectionHostLabel = computed(() => {
   const raw = props.baseUrl.trim()
-  if (!raw) return '未填地址'
-  try { return new URL(raw).host } catch { return '自定义地址' }
+  if (!raw) return chatRoomApiText('noAddress')
+  try { return new URL(raw).host } catch { return chatRoomApiText('customAddress') }
 })
 function onConnectionToggle(event: Event) { connectionOpen.value = (event.currentTarget as HTMLDetailsElement).open }
 
@@ -367,7 +400,7 @@ function handleSubmit(event: Event) {
     return
   }
   if (!props.model.trim()) {
-    const el = form.querySelector<HTMLElement>('[aria-label="聊天模型"], [role="combobox"]')
+    const el = form.querySelector<HTMLElement>('[data-chat-model-field] input')
     el?.scrollIntoView({ behavior: 'instant', block: 'nearest' })
     el?.focus()
   }

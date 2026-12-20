@@ -1,27 +1,28 @@
 <template>
   <Teleport to="body"><dialog ref="dialog" class="candidate-compare" aria-labelledby="candidate-title" @click="onDialogClick" @close="onNativeClose" @cancel.prevent="emit('close')">
-    <header><div><h2 id="candidate-title">对比挑选</h2></div><button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="关闭对比" @click="emit('close')"><ArchiveIcon name="close" /></button></header>
-    <p v-if="error || marksMessage" class="candidate-error" role="alert">{{ error || marksMessage }}</p>
-    <button v-if="marksMessage && !canMark()" class="btn btn-ghost btn-sm" type="button" :disabled="busy || marksReading" @click="retryMarkRead">{{ marksReading ? '正在读取作品信息…' : '重新读取作品信息' }}</button>
-    <div class="candidate-controls" role="group" aria-label="候选对比设置">
-      <button class="btn btn-ghost btn-sm" type="button" :aria-pressed="onlyDifferent" @click="onlyDifferent = !onlyDifferent">只看差异参数</button>
-      <button class="btn btn-ghost btn-sm" type="button" :aria-pressed="synchronized" @click="toggleSync(candidates.map(item => item.id))">同步缩放与移动</button>
-      <button class="btn btn-ghost btn-sm" type="button" @click="reset"><ArchiveIcon name="refresh" />复位全部画面</button>
-      <span>滚轮缩放 · 拖拽平移 · 方向键 / Home</span>
+    <header><div><h2 id="candidate-title">{{ t('title') }}</h2></div><button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('close')" @click="emit('close')"><ArchiveIcon name="close" /></button></header>
+    <p v-if="error || marksMessage" class="candidate-error" role="alert">{{ error ? t('unconfirmed') : marksMessage }}</p>
+    <button v-if="marksMessage && !canMark()" class="btn btn-ghost btn-sm" type="button" :disabled="busy || marksReading" @click="retryMarkRead">{{ marksReading ? t('readingMetadata') : t('reloadMetadata') }}</button>
+    <div class="candidate-controls" role="group" :aria-label="t('settings')">
+      <button class="btn btn-ghost btn-sm" type="button" :aria-pressed="onlyDifferent" @click="onlyDifferent = !onlyDifferent">{{ t('differences') }}</button>
+      <button class="btn btn-ghost btn-sm" type="button" :aria-pressed="synchronized" @click="toggleSync(candidates.map(item => item.id))">{{ t('sync') }}</button>
+      <button class="btn btn-ghost btn-sm" type="button" @click="reset"><ArchiveIcon name="refresh" />{{ t('reset') }}</button>
+      <span>{{ t('navigation') }}</span>
     </div>
     <div class="candidate-grid tw:grid tw:gap-s-3 tw:min-h-0 tw:overflow-auto"><article v-for="(item, index) in candidates" :key="item.id" :data-choice="item.reviewState || 'candidate'" class="candidate-card tw:min-w-0 tw:p-s-3 tw:rounded-lg">
       <CandidateViewport :id="item.id" :src="urls.get(String(item.id)) || ''" :title="title(item)" :viewport="viewport" :active="open"
-        :loading="!!reading.get(String(item.id))" :error="errors.get(String(item.id)) || ''" :revision="revisions.get(String(item.id)) || 0" @retry="retryCandidate(item)" />
-      <div class="candidate-info"><h3>{{ title(item) }}</h3><p class="candidate-meta">{{ item.model || item.checkpoint || item.engine || '未记录模型' }}<br />{{ item.size || '未记录尺寸' }} · seed {{ item.seed ?? '随机' }}</p><strong class="candidate-verdict tw:text-accent tw:text-label">{{ item.reviewState === 'preferred' ? '本组首选 · 已收藏' : item.reviewState === 'rejected' ? '暂不采用' : '候选' }}</strong>
-      <p v-if="item._gallerySummary" class="candidate-meta" role="status">{{ reading.get(String(item.id)) ? '正在读取完整参数…' : '完整参数暂未读取' }}</p>
-      <dl v-else class="candidate-parameters" aria-label="候选参数"><div v-for="row in parameterRows" :key="row.key"><dt>{{ row.label }}</dt><dd>{{ row.values[index] }}</dd></div></dl>
-      <p v-if="!parameterRows.length" class="candidate-meta">已记录参数没有差异</p>
-      <div class="candidate-actions tw:flex tw:flex-wrap tw:gap-s-2 tw:mt-s-3"><button class="btn btn-primary" type="button" :disabled="busy || !canMark()" @click="prefer(item)">选为首选</button><button class="btn btn-ghost" type="button" :disabled="busy || !canMark()" @click="setAside(item)">{{ item.reviewState === 'rejected' ? '恢复候选' : '暂不采用' }}</button><RouterLink v-if="!item._gallerySummary && item.engine !== 'manga-screen'" class="btn btn-ghost" :to="artworkContinueTarget(item, 'remix').to" @click="emit('close')">{{ artworkContinueTarget(item, 'remix').label }}</RouterLink></div></div>
+        :loading="!!reading.get(String(item.id))" :error="errors.has(String(item.id)) ? t('loadFailed') : ''" :revision="revisions.get(String(item.id)) || 0" @retry="retryCandidate(item)" />
+      <div class="candidate-info"><h3>{{ title(item) }}</h3><p class="candidate-meta">{{ item.model || item.checkpoint || item.engine || t('noModel') }}<br />{{ item.size || t('noSize') }} · seed {{ item.seed ?? t('random') }}</p><strong class="candidate-verdict tw:text-accent tw:text-label">{{ item.reviewState === 'preferred' ? t('preferred') : item.reviewState === 'rejected' ? t('setAside') : t('candidate') }}</strong>
+      <p v-if="item._gallerySummary" class="candidate-meta" role="status">{{ reading.get(String(item.id)) ? t('readingParams') : t('paramsPending') }}</p>
+      <dl v-else class="candidate-parameters" :aria-label="t('parameters')"><div v-for="row in parameterRows" :key="row.key"><dt>{{ row.label }}</dt><dd>{{ row.values[index] }}</dd></div></dl>
+      <p v-if="!parameterRows.length" class="candidate-meta">{{ t('noDifferences') }}</p>
+      <div class="candidate-actions tw:flex tw:flex-wrap tw:gap-s-2 tw:mt-s-3"><button class="btn btn-primary" type="button" :disabled="busy || !canMark()" @click="prefer(item)">{{ t('prefer') }}</button><button class="btn btn-ghost" type="button" :disabled="busy || !canMark()" @click="setAside(item)">{{ item.reviewState === 'rejected' ? t('reinstate') : t('setAside') }}</button><RouterLink v-if="!item._gallerySummary && item.engine !== 'manga-screen'" class="btn btn-ghost" :to="artworkContinueTarget(item, 'remix').to" @click="emit('close')">{{ artworkContinueTarget(item, 'remix', navText).label }}</RouterLink></div></div>
     </article></div>
-    <footer>共 {{ candidates.length }} 张 · 标记自动保存 · 暂不采用的图片保留在作品册</footer>
+    <footer>{{ t('footer', { count: candidates.length }) }}</footer>
   </dialog></Teleport>
 </template>
 <script setup lang="ts">
+import { galleryCompareText as t } from '@/i18n/galleryCompare'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
@@ -32,37 +33,46 @@ import { computed, nextTick, onDeactivated, onUnmounted, ref, watch, onScopeDisp
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CandidateViewport, { useCandidateViewport } from './CandidateViewport.vue'
 import { sameArtworkMedia, safeImageUrl } from '@/composables/gallery/galleryHelpers'
+import { galleryText as navText } from '@/i18n/gallery'
 import { artworkContinueTarget } from '@/utils/artworkNavigation'
 
 import type { ArtworkRecord } from '@/types/artwork'
 import { useFluidDialog, isBackdropClick } from '@/composables/useFluidDialog'
 
-const parameterFields: Array<{ key: string; label: string }> = [
-  { key: 'engine', label: '引擎' }, { key: 'model', label: '底模' }, { key: 'size', label: '尺寸' }, { key: 'seed', label: '种子' },
-  { key: 'steps', label: '步数' }, { key: 'cfg', label: 'CFG' }, { key: 'sampler', label: '采样器' }, { key: 'scheduler', label: '调度器' },
-  { key: 'loraId', label: '角色 LoRA' }, { key: 'loraStrength', label: 'LoRA 强度' }, { key: 'styleLoraId', label: '风格 LoRA' }, { key: 'kreaStyleRecipeId', label: '画风配方' },
-  { key: 'hiresFix', label: '高清修复' }, { key: 'hiresScale', label: '修复倍率' }, { key: 'hiresDenoise', label: '修复重绘' },
-  { key: 'prompt', label: 'Prompt' }, { key: 'negative', label: '负向' },
-]
+const parameterFields = computed(() => [
+  { key: 'engine', label: t('engine') }, { key: 'model', label: t('model') }, { key: 'size', label: t('size') }, { key: 'seed', label: t('seed') },
+  { key: 'steps', label: t('steps') }, { key: 'cfg', label: 'CFG' }, { key: 'sampler', label: t('sampler') }, { key: 'scheduler', label: t('scheduler') },
+  { key: 'loraId', label: t('characterLora') }, { key: 'loraStrength', label: t('loraStrength') }, { key: 'styleLoraId', label: t('styleLora') }, { key: 'kreaStyleRecipeId', label: t('styleRecipe') },
+  { key: 'hiresFix', label: t('hires') }, { key: 'hiresScale', label: t('hiresScale') }, { key: 'hiresDenoise', label: t('hiresDenoise') },
+  { key: 'prompt', label: 'Prompt' }, { key: 'negative', label: t('negative') },
+])
 
-function parameterValue(item: ArtworkRecord, key: string) {
-  if (key === 'styleLoraId' && ('styleLoras' in item || 'styleLoraId' in item)) return describeKreaStyles(readKreaStyles(item)) || '无'
+// Values and display text have separate identities. A localized fallback such as
+// “None” must not collide with an actual model, prompt, or custom recipe name.
+const marker = { none: Symbol(), on: Symbol(), off: Symbol(), useScene: Symbol(), empty: Symbol() }
+function parameterValue(item: ArtworkRecord, key: string): string | symbol | undefined {
+  if (key === 'styleLoraId' && ('styleLoras' in item || 'styleLoraId' in item)) return describeKreaStyles(readKreaStyles(item)) || marker.none
   const raw = key === 'model' ? item.model ?? item.checkpoint : item[key]
-  if (raw === undefined || raw === null) return '未记录'
-  if (typeof raw === 'boolean') return raw ? '开启' : '关闭'
-  if (key === 'kreaStyleRecipeId') return findStyleRecipe(KREA_STYLE_RECIPES, String(raw))?.name || '跟随场景'
-  return String(raw) || '空'
+  if (raw == null) return undefined
+  if (typeof raw === 'boolean') return raw ? marker.on : marker.off
+  if (key === 'kreaStyleRecipeId') return findStyleRecipe(KREA_STYLE_RECIPES, String(raw))?.name || marker.useScene
+  return String(raw) || marker.empty
 }
-
+const markerLabels = new Map(Object.entries(marker).map(([key, value]) => [value, key as keyof typeof marker]))
+function displayValue(value: string | symbol | undefined): string {
+  if (value === undefined) return t('unrecorded')
+  return typeof value === 'symbol' ? t(markerLabels.get(value)!) : value
+}
 function candidateParameterRows(items: readonly ArtworkRecord[], onlyDifferent: boolean) {
-  return parameterFields.map(field => ({ ...field, values: items.map(item => parameterValue(item, field.key)) }))
-    .filter(row => row.values.some(value => value !== '未记录') && (!onlyDifferent || new Set(row.values).size > 1))
+  return parameterFields.value.map(field => ({ ...field, values: items.map(item => parameterValue(item, field.key)) }))
+    .filter(row => row.values.some(value => value !== undefined) && (!onlyDifferent || new Set(row.values).size > 1))
+    .map(row => ({ ...row, values: row.values.map(displayValue) }))
 }
 
 /** At most two original reads; only the four current candidates retain URLs. */
 function useCandidateMedia() {
   const urls = reactive(new Map<string, string>()), reading = reactive(new Map<string, boolean>())
-  const errors = reactive(new Map<string, string>()), revisions = reactive(new Map<string, number>())
+  const errors = reactive(new Set<string>()), revisions = reactive(new Map<string, number>())
   const details = reactive(new Map<string, ArtworkRecord>())
   const owned = new Set<string>(), records = new Map<string, ArtworkRecord>()
   type Visit = { repository: ArtworkRepository; current: () => boolean }
@@ -115,21 +125,21 @@ function useCandidateMedia() {
         try {
           const item = job.item._gallerySummary ? await job.visit.repository.readArtwork(job.item.id, job.controller.signal) : job.item
           if (!current(job)) return
-          if (!item) throw new Error('作品已不在作品册')
+          if (!item) throw new Error('Artwork no longer in the collection')
           details.set(id, item)
           // A saved remote/data source remains a valid fallback when the local read fails.
           const blob = item.image_id ? await job.visit.repository.getImage(item.image_id, job.controller.signal).catch(() => null) : null
           if (!current(job)) return
           const fallback = String(item.image_data || item.image_url || '')
           const source = blob ? URL.createObjectURL(blob) : /^(data:image\/|blob:)/.test(fallback) ? fallback : safeImageUrl(fallback)
-          if (!source) throw new Error('原图暂时没有读出来，作品记录仍保留。')
+          if (!source) throw new Error('Original image unavailable')
           const previous = urls.get(id)
           if (previous && source !== previous && owned.delete(previous)) URL.revokeObjectURL(previous)
           if (blob) owned.add(source)
           urls.set(id, source)
           if (job.retry) revisions.set(id, Date.now())
         } catch {
-          if (current(job)) errors.set(id, '原图读取失败，请重新读取；作品记录仍保留。')
+          if (current(job)) errors.add(id)
         }
         finally {
           active--
@@ -144,7 +154,7 @@ function useCandidateMedia() {
     const id = String(item.id)
     if (!owner || reading.get(id)) return
     const job = { item: { ...item }, visit: owner, version, controller: new AbortController(), retry }
-    errors.set(id, ''); reading.set(id, true); requests.set(id, job); queue.push(job)
+    errors.delete(id); reading.set(id, true); requests.set(id, job); queue.push(job)
   }
   function load(items: readonly ArtworkRecord[], owner: Visit) {
     if (!owner.current()) return
@@ -183,7 +193,7 @@ function useCandidateMedia() {
 const props = defineProps<{ open: boolean; items: ArtworkRecord[]; canMark: () => boolean;
   mark: (write: () => Promise<void>) => Promise<void>; retryMarks: () => Promise<void>; marksMessage: string; marksReading: boolean }>()
 const emit = defineEmits<{ close: [] }>()
-const dialog = ref<HTMLDialogElement | null>(null), busy = ref(false), error = ref(''), onlyDifferent = ref(true)
+const dialog = ref<HTMLDialogElement | null>(null), busy = ref(false), error = ref(false), onlyDifferent = ref(true)
 const motion = useFluidDialog(dialog)
 const { urls, reading, errors, revisions, detailFor, beginVisit, admit, load, retry, cancel, release } = useCandidateMedia()
 const candidates = computed(() => props.items.slice(0, 4).map(detailFor))
@@ -191,7 +201,7 @@ const viewport = useCandidateViewport()
 const { synchronized, toggleSync, reset } = viewport
 const parameterRows = computed(() => candidateParameterRows(candidates.value, onlyDifferent.value))
 let version = 0
-const title = (item: ArtworkRecord) => item.sceneTitle || item.scene || '未命名作品'
+const title = (item: ArtworkRecord) => item.sceneTitle || item.scene || t('untitled')
 function onDialogClick(event: MouseEvent) {
   if (isBackdropClick(event, dialog.value)) emit('close')
 }
@@ -202,7 +212,7 @@ watch([() => props.open, () => props.items.slice(0, 4).map(({ id, image_id, imag
   const current = ++version
   if (!open) { cancel(); motion.close(release); return }
   if (!previousOpen || previousItems?.length !== items.length || items.some((item, index) => item.id !== previousItems[index]?.id)) reset()
-  error.value = ''
+  error.value = false
   const visit = beginVisit()
   await nextTick()
   if (!props.open || current !== version || !visit?.current()) return
@@ -216,14 +226,14 @@ async function save(patches: Array<{ id: string | number; patch: Partial<Artwork
   if (busy.value || !props.open || !visit || !props.canMark()) return
   const current = version
   const isCurrent = () => props.open && current === version && visit.current()
-  busy.value = true; error.value = ''
+  busy.value = true; error.value = false
   try {
     await props.mark(() => visit.repository.patchArtworks(patches))
     // The completion barrier includes the authoritative read; let its props
     // reach this retained panel before admitting the next choice.
     await nextTick()
   }
-  catch { if (isCurrent()) error.value = '标记或读取结果尚未确认，请重新读取作品信息后核对，不要重复提交。' }
+  catch { if (isCurrent()) error.value = true }
   finally { busy.value = false }
 }
 function prefer(item: ArtworkRecord) { return save(candidates.value.map(candidate => ({ id: candidate.id, patch: candidate.id === item.id ? { reviewState: 'preferred', favorite: true } : candidate.reviewState === 'preferred' ? { reviewState: 'candidate' } : {} }))) }

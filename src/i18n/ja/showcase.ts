@@ -104,4 +104,9 @@ export default {
   modelSettingsHint: 'モデルと推奨設定を確認できます。',
   findScene: 'キャラクターシーンを探す',
   findSceneHint: 'このサンプルのキャラクターは現在の一覧にありません。',
+  sampleSourceChanged: "サンプル画像の取得元が変わりました",
+  invalidStoryIndex: "サンプルのストーリー索引の形式が無効です",
+  manifestReadTimeout: "サンプル一覧の読み込みがタイムアウトしました。接続を確認して再試行してください",
+  manifestReadFailed: "サンプル一覧を読み込めません",
+  blueprintReadFailed: "キャラクターの設計図を読み込めません",
 } satisfies Readonly<Record<ShowcaseMessageKey, string>>

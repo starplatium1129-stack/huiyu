@@ -4,46 +4,46 @@
     <div class="overlay" @click.self="close">
       <section ref="dialog" class="modal-card modal-card-wide generated-scene-dialog" role="dialog" aria-modal="true" aria-labelledby="generated-scene-title" :aria-busy="saving || loading">
         <header class="modal-head">
-          <h2 id="generated-scene-title">{{ savedId ? '场景已加入你的场景库' : '把这张图保存为场景' }}</h2>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="saving" aria-label="关闭保存场景窗口" @click="close"><ArchiveIcon name="close" /></button>
+          <h2 id="generated-scene-title">{{ savedId ? saveSceneText('saved') : saveSceneText('title') }}</h2>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="saving" :aria-label="saveSceneText('closeDialog')" @click="close"><ArchiveIcon name="close" /></button>
         </header>
         <div class="generated-scene-body">
         <div class="generated-scene-layout">
-          <img class="generated-scene-preview" :src="source.previewUrl" alt="将要保存为场景的成片" />
+          <img class="generated-scene-preview" :src="source.previewUrl" :alt="saveSceneText('artwork')" />
           <div v-content-motion:fade="savedId || false" class="generated-scene-fields">
-            <p class="generated-scene-note">保留这张成片的生成记录。以后选择场景时仍会按当前规则编译，画面可能有所不同。</p>
-            <p class="generated-scene-note">角色：{{ characterName }}<span v-if="source.recipe.outfitId"> · 服装：{{ outfitName }}</span> · {{ engineName }}</p>
+            <p class="generated-scene-note">{{ saveSceneText('recipeHint') }}</p>
+            <p class="generated-scene-note">{{ saveSceneText('character', { characterName }) }}<span v-if="source.recipe.outfitId">{{ saveSceneText('outfit', { outfitName: outfitName ?? '' }) }}</span> · {{ engineName }}</p>
             <template v-if="!savedId">
-              <label class="form-group"><span class="field-label">场景名称</span><input v-model="title" class="input" maxlength="120" :disabled="saving || !!pendingId" placeholder="例如：窗边的午后" /></label>
-              <label class="form-group"><span class="field-label">画面说明</span><textarea v-model="story" class="input" rows="3" :disabled="saving || !!pendingId" placeholder="用自己的话说说这张图的场景，不需要写代码或日文。" /></label>
-              <div class="form-group"><StudioSelect v-model="rating" label="确认画面分级" :disabled="saving || !!pendingId" :options="ratingOptions" /></div>
-              <div v-if="popular" class="form-group"><StudioSelect v-model="composition" label="画面构图" :disabled="saving || !!pendingId" :options="compositionOptions" /></div>
-              <label class="generated-scene-check"><input v-model="attachImage" type="checkbox" :disabled="saving || !!pendingId" />同时把这张图保存为场景样张</label>
+              <label class="form-group"><span class="field-label">{{ saveSceneText('name') }}</span><input v-model="title" class="input" maxlength="120" :disabled="saving || !!pendingId" :placeholder="saveSceneText('nameHint')" /></label>
+              <label class="form-group"><span class="field-label">{{ saveSceneText('description') }}</span><textarea v-model="story" class="input" rows="3" :disabled="saving || !!pendingId" :placeholder="saveSceneText('descriptionHint')" /></label>
+              <div class="form-group"><StudioSelect v-model="rating" :label="saveSceneText('rating')" :disabled="saving || !!pendingId" :options="ratingOptions" /></div>
+              <div v-if="popular" class="form-group"><StudioSelect v-model="composition" :label="saveSceneText('composition')" :disabled="saving || !!pendingId" :options="compositionOptions" /></div>
+              <label class="generated-scene-check"><input v-model="attachImage" type="checkbox" :disabled="saving || !!pendingId" />{{ saveSceneText('attach') }}</label>
             </template>
-            <p v-else class="generated-scene-success" role="status">「{{ title }}」已保存。可在内容维护中继续编辑，也可回到创作页选择它。</p>
+            <p v-else class="generated-scene-success" role="status">{{ saveSceneText('success', { title }) }}</p>
           </div>
         </div>
         <details class="generated-scene-details">
-          <StudioDisclosureSummary>高级：查看这张图的生成记录</StudioDisclosureSummary><div data-disclosure-content>
-          <p class="generated-scene-note">来源提示词只读保留，不需要手动填写。</p>
-          <label class="form-group"><span class="field-label">实际正向提示词</span><textarea class="input" :value="source.recipe.prompt" rows="4" readonly spellcheck="false" autocorrect="off" autocapitalize="off" /></label>
-          <label class="form-group"><span class="field-label">实际负向提示词</span><textarea class="input" :value="source.recipe.negative" rows="2" readonly spellcheck="false" autocorrect="off" autocapitalize="off" /></label>
-          <p class="generated-scene-note">尺寸 {{ source.recipe.size || '未记录' }} · Seed {{ source.recipe.seed ?? '未记录' }} · Steps {{ source.recipe.steps ?? '未记录' }} · CFG {{ source.recipe.cfg ?? '未记录' }}</p></div>
+          <StudioDisclosureSummary>{{ saveSceneText('advanced') }}</StudioDisclosureSummary><div data-disclosure-content>
+          <p class="generated-scene-note">{{ saveSceneText('readonly') }}</p>
+          <label class="form-group"><span class="field-label">{{ saveSceneText('positive') }}</span><textarea class="input" :value="source.recipe.prompt" rows="4" readonly spellcheck="false" autocorrect="off" autocapitalize="off" /></label>
+          <label class="form-group"><span class="field-label">{{ saveSceneText('negative') }}</span><textarea class="input" :value="source.recipe.negative" rows="2" readonly spellcheck="false" autocorrect="off" autocapitalize="off" /></label>
+          <p class="generated-scene-note">{{ saveSceneText('parameters', { value: source.recipe.size || saveSceneText('unknown'), value2: source.recipe.seed ?? saveSceneText('unknown'), value3: source.recipe.steps ?? saveSceneText('unknown'), value4: source.recipe.cfg ?? saveSceneText('unknown') }) }}</p></div>
         </details>
-        <p v-if="loading" class="generated-scene-note" role="status">正在读取场景库…</p>
+        <p v-if="loading" class="generated-scene-note" role="status">{{ saveSceneText('loading') }}</p>
         <p v-if="error" class="generated-scene-error" role="alert">{{ error }}</p>
-        <p v-if="pendingId && !saving" class="generated-scene-note" role="status">保存结果待核对，原编号：{{ pendingId }}。本窗口保留原提交内容，只核对，不重新提交。</p>
+        <p v-if="pendingId && !saving" class="generated-scene-note" role="status">{{ saveSceneText('pending', { pendingId }) }}</p>
         <p v-if="imageError" class="generated-scene-error" role="alert">{{ imageError }}</p>
-        <div v-if="preview && !savedId && !pendingId" class="generated-scene-review" role="status">检查完成：新增 1 个{{ popular ? '角色场景' : '场景' }}，不会修改已有场景。保存后可在内容维护中找到。结构检查不代表已验证再次出图效果。</div>
+        <div v-if="preview && !savedId && !pendingId" class="generated-scene-review" role="status">{{ saveSceneText('checked', { value: popular ? saveSceneText('characterScene') : saveSceneText('scene') }) }}</div>
         </div>
         <footer class="modal-actions">
-          <button v-if="!baseline && !loading && !savedId" class="btn btn-ghost" type="button" @click="load">重新读取</button>
-          <button v-if="imageError" class="btn btn-ghost" type="button" :disabled="saving" @click="saveImage">重新提交样张</button>
-          <button v-if="savedId" class="btn btn-primary" type="button" :disabled="saving" @click="openMaintenance">去内容维护</button>
-          <button v-else-if="pendingId" class="btn btn-primary" type="button" :disabled="saving" @click="reconcile">{{ saving ? '正在处理…' : '核对原保存结果' }}</button>
-          <button v-else-if="preview" class="btn btn-primary" type="button" :disabled="saving" @click="save">{{ saving ? '正在保存…' : '确认保存场景' }}</button>
-          <button v-else class="btn btn-primary" type="button" :disabled="!canReview" @click="review">{{ previewing ? '正在检查…' : '检查并继续' }}</button>
-          <button class="btn btn-ghost" type="button" :disabled="saving" @click="close">{{ savedId ? '完成' : pendingId ? '关闭' : '取消' }}</button>
+          <button v-if="!baseline && !loading && !savedId" class="btn btn-ghost" type="button" @click="load">{{ saveSceneText('reload') }}</button>
+          <button v-if="imageError" class="btn btn-ghost" type="button" :disabled="saving" @click="saveImage">{{ saveSceneText('resendSample') }}</button>
+          <button v-if="savedId" class="btn btn-primary" type="button" :disabled="saving" @click="openMaintenance">{{ saveSceneText('manage') }}</button>
+          <button v-else-if="pendingId" class="btn btn-primary" type="button" :disabled="saving" @click="reconcile">{{ saving ? saveSceneText('working') : saveSceneText('verify') }}</button>
+          <button v-else-if="preview" class="btn btn-primary" type="button" :disabled="saving" @click="save">{{ saving ? saveSceneText('saving') : saveSceneText('save') }}</button>
+          <button v-else class="btn btn-primary" type="button" :disabled="!canReview" @click="review">{{ previewing ? saveSceneText('checking') : saveSceneText('next') }}</button>
+          <button class="btn btn-ghost" type="button" :disabled="saving" @click="close">{{ savedId ? saveSceneText('done') : pendingId ? saveSceneText('close') : saveSceneText('cancel') }}</button>
         </footer>
       </section>
     </div>
@@ -52,6 +52,9 @@
 </template>
 
 <script lang="ts">
+import { portraitNames } from '@/utils/curatedCatalogExamples'
+import { saveSceneText } from '@/i18n/saveScene'
+
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { catalogApi, type CatalogChange, type CatalogReceipt } from '@/api/catalogApi'
 import { maintenanceApi } from '@/api/maintenanceApi'
@@ -70,7 +73,7 @@ function useGeneratedSceneSave(source: GeneratedSceneCapture) {
   const store = useSceneStore()
   const sourceIdentity = runtimeResourceIdentity()
   function requireOriginalSource() {
-    if (runtimeResourceIdentity() !== sourceIdentity) throw new Error('运行时连接已变化，不能在新连接核对原保存或保存样张。请记下原编号，在原内容库中确认。')
+    if (runtimeResourceIdentity() !== sourceIdentity) throw new Error(saveSceneText('sourceChanged'))
   }
   const title = ref(source.recipe.sceneTitle || ''), story = ref(source.recipe.story || '')
   const rating = ref<SceneRating | ''>(''), composition = ref<BlueprintCompositionIntent>('single'), compositionEdited = ref(false)
@@ -94,7 +97,7 @@ function useGeneratedSceneSave(source: GeneratedSceneCapture) {
     loading.value = true; error.value = ''; preview.value = null; prepared = null
     try {
       requireOriginalSource()
-      if (!isLocalStudioHost()) throw new Error('请在本机工作室保存场景')
+      if (!isLocalStudioHost()) throw new Error(saveSceneText('localOnly'))
       const stats = await catalogApi.stats(abort.signal)
       requireOriginalSource()
       const originId = popular ? source.recipe.blueprintId : source.recipe.scene
@@ -115,7 +118,7 @@ function useGeneratedSceneSave(source: GeneratedSceneCapture) {
         if (!compositionEdited.value && context.blueprint?.compositionIntent) composition.value = context.blueprint.compositionIntent
         applyingComposition = false; initializedComposition = true
       }
-    } catch (cause) { if (alive) error.value = cause instanceof Error ? cause.message : '读取场景来源失败' }
+    } catch (cause) { if (alive) error.value = cause instanceof Error ? cause.message : saveSceneText('sourceFailed') }
     finally { loading.value = false }
   }
   onMounted(load)
@@ -131,7 +134,7 @@ function useGeneratedSceneSave(source: GeneratedSceneCapture) {
       if (!alive || key !== JSON.stringify([title.value, story.value, rating.value, composition.value])) return
       requireOriginalSource()
       prepared = payload; preview.value = impact
-    } catch (cause) { if (alive) error.value = cause instanceof Error ? cause.message : '场景检查失败' }
+    } catch (cause) { if (alive) error.value = cause instanceof Error ? cause.message : saveSceneText('checkFailed') }
     finally { previewing.value = false }
   }
   let imageSubmissionAttempted = false
@@ -143,15 +146,14 @@ function useGeneratedSceneSave(source: GeneratedSceneCapture) {
       const image = await blobThumbDataUrl(source.image, 4096, 0.94), thumbnail = await blobThumbDataUrl(source.image, 560, 0.84)
       if (!alive) return
       requireOriginalSource()
-      if (!image || !thumbnail) throw new Error('图片转换失败')
+      if (!image || !thumbnail) throw new Error(saveSceneText('convertFailed'))
       const id = catalogShowcaseId({ kind: popular ? 'blueprint' : 'scene', id: savedId.value, characterId: source.recipe.characterId || '' })
       imageSubmissionAttempted = true
       await maintenanceApi.saveShowcase({ id, image, thumbnail }, { signal: abort.signal })
     } catch (cause) {
       if (alive) imageError.value = imageSubmissionAttempted
-        ? '场景已保存，样张提交尚未获得成功确认：' + (cause instanceof Error ? cause.message : '请核对结果')
-          + '。样张可能已生效，请回到原来源核对；重新提交会再次写入同一场景的样张，不会撤销此前提交。'
-        : '场景已保存，本次尚未提交样张：' + (cause instanceof Error ? cause.message : '请重试')
+        ? saveSceneText('unverifiedSample', { value: (cause instanceof Error ? cause.message : saveSceneText('verifyResult')) })
+        : saveSceneText('notSubmitted', { value: (cause instanceof Error ? cause.message : saveSceneText('retry')) })
     }
     finally { saving.value = false }
   }
@@ -167,15 +169,15 @@ function useGeneratedSceneSave(source: GeneratedSceneCapture) {
       if (JSON.stringify(actual) === JSON.stringify(target.data)) {
         savedId.value = target.id; pending.value = null; store.invalidate()
       } else {
-        error.value = '原编号已有不同内容，不能认领为本次保存。请在原内容库核对；不会重新提交。'
+        error.value = saveSceneText('mismatch')
       }
     } catch (cause) {
       if (!alive) return
       error.value = runtimeResourceIdentity() !== sourceIdentity
-        ? '运行时连接已变化，不能在新连接核对原保存。请记下原编号，在原内容库中确认。'
+        ? saveSceneText('changedVerify')
         : cause instanceof ApiClientError && cause.status === 404
-          ? '暂未查到原编号，但原保存仍可能完成。请稍后核对；不会重新提交。'
-          : '暂时无法确认保存结果。恢复连接后核对原编号；不会重新提交。'
+          ? saveSceneText('pendingLookup')
+          : saveSceneText('unknownSave')
     }
   }
   async function reconcile() {
@@ -188,7 +190,7 @@ function useGeneratedSceneSave(source: GeneratedSceneCapture) {
   async function save() {
     if (!prepared || !preview.value || saving.value || savedId.value || pending.value) return
     try { requireOriginalSource() } catch (cause) {
-      error.value = cause instanceof Error ? cause.message : '运行时连接已变化'
+      error.value = cause instanceof Error ? cause.message : saveSceneText('connectionChanged')
       return
     }
     // Keep the submitted wire payload independent of later form invalidation.
@@ -208,7 +210,7 @@ function useGeneratedSceneSave(source: GeneratedSceneCapture) {
           || (cause.status === 409 && cause.code === 'CATALOG_CONFLICT'))
       if (alive && rejected) {
         pending.value = null; prepared = null; preview.value = null
-        error.value = '保存被拒绝：' + cause.message + '。可修改后重新检查。'
+        error.value = saveSceneText('rejected', { message: cause.message })
       } else if (alive) await reconcilePending()
     } finally { saving.value = false }
     if (alive && savedId.value && operation.attachImage) await saveImage()
@@ -243,10 +245,10 @@ async function canClose() {
   if (saving.value) return false
   const unresolvedId = pendingId.value
   if (unresolvedId) {
-    const accepted = await confirmAction({ title: '关闭尚未确认的保存？', message: `原编号：${unresolvedId}。关闭不会撤销可能已经完成的保存，并会丢失本窗口的核对信息。请记下编号，到原内容库确认；重新打开再保存可能产生重复场景。`, confirmLabel: '仍然关闭' })
+    const accepted = await confirmAction({ title: saveSceneText('closeUnconfirmed'), message: saveSceneText('closeWarning', { unresolvedId }), confirmLabel: saveSceneText('closeAnyway') })
     return accepted && !saving.value && pendingId.value === unresolvedId
   }
-  const accepted = !dirty() || await confirmAction({ title: '放弃这次新增场景？', message: '已填写的信息尚未保存，原来的成片不受影响。', confirmLabel: '放弃新增' })
+  const accepted = !dirty() || await confirmAction({ title: saveSceneText('discardTitle'), message: saveSceneText('discardHint'), confirmLabel: saveSceneText('discard') })
   return accepted && !saving.value && !pendingId.value
 }
 async function close() {
@@ -256,12 +258,12 @@ onBeforeRouteLeave(canClose)
 useFocusTrap(dialog, () => true, { onEscape: () => { void close() } })
 async function openMaintenance() { const id = savedId.value; emit('close'); await router.push({ path: '/scene-manager', query: { created: id } }) }
 const characterName = computed(() => store.popularCharacters.find(item => item.id === props.source.recipe.characterId)?.displayName
-  || ({ nene: '绫地宁宁', natsume: '四季夏目', triad: '宁宁与夏目' }[props.source.recipe.character || ''] || props.source.recipe.characterId || '原角色'))
+  || ((portraitNames as Readonly<Record<string, string>>)[props.source.recipe.character || ''] || props.source.recipe.characterId || saveSceneText('original')))
 const outfitName = computed(() => store.popularCharacters.find(item => item.id === props.source.recipe.characterId)?.outfits
   .find(item => item.id === props.source.recipe.outfitId)?.name || props.source.recipe.outfitId)
 const engineName = ({ anima: 'Anima', krea2: 'Krea 2', sd: 'SD' }[props.source.recipe.engine || 'sd'])
-const ratingOptions = [{ value: '', label: '请选择画面分级' }, { value: 'All', label: '全年龄' }, { value: 'R15', label: 'R15' }, { value: 'R18', label: 'R18' }]
-const compositionOptions = [{ value: 'single', label: '单人画面' }, { value: 'group', label: '多人同框' }, { value: 'triptych', label: '三格叙事' }]
+const ratingOptions = [{ value: '', get label() { return saveSceneText('selectRating') } }, { value: 'All', get label() { return saveSceneText('allAges') } }, { value: 'R15', label: 'R15' }, { value: 'R18', label: 'R18' }]
+const compositionOptions = [{ value: 'single', get label() { return saveSceneText('solo') } }, { value: 'group', get label() { return saveSceneText('group') } }, { value: 'triptych', get label() { return saveSceneText('triptych') } }]
 </script>
 
 <style scoped>

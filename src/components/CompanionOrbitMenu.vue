@@ -1,8 +1,8 @@
 <template>
   <FluidTransition small panel=".orbit-wheel">
     <section v-if="open" ref="root" class="companion-orbit" :class="{ 'is-compact': compact, 'has-category': category }"
-      :style="{ '--orbit-size': size + 'px' }" aria-label="桌宠环形菜单" @keydown="key" @contextmenu.prevent.stop="emit('close')">
-      <div v-if="!compact || !category" class="orbit-wheel" role="group" aria-label="常用操作">
+      :style="{ '--orbit-size': size + 'px' }" :aria-label="companionOrbitText('radialMenu')" @keydown="key" @contextmenu.prevent.stop="emit('close')">
+      <div v-if="!compact || !category" class="orbit-wheel" role="group" :aria-label="companionOrbitText('quickActions')">
         <div v-for="(action, index) in actions" :key="action.id" class="orbit-segment"
           :data-active="active(action) || undefined" :data-tone="action.id" @click="activate(action, $event)">
           <svg viewBox="0 0 440 440" aria-hidden="true"><path :d="orbitSector(index, actions.length)" /></svg>
@@ -26,8 +26,8 @@
       </div>
       <section v-if="category" class="orbit-selection" :class="{ 'orbit-selection-compact': compact }" data-fluid-glass="regular" data-liquid-only v-glass-optics :aria-label="categoryLabel">
         <header>
-          <button type="button" aria-label="返回常用操作" @click="category = null"><ArchiveIcon name="chevron-down" /></button>
-          <strong>{{ categoryLabel }}</strong><span>{{ options.length }} 项</span>
+          <button type="button" :aria-label="companionOrbitText('backQuickActions')" @click="category = null"><ArchiveIcon name="chevron-down" /></button>
+          <strong>{{ categoryLabel }}</strong><span>{{ companionOrbitText('optionCount', { length: options.length }) }}</span>
         </header>
         <div v-if="compact" v-content-motion:fade="`${category}:${page}`" class="orbit-option-list">
           <button v-for="option in visibleOptions" :key="option.id" type="button" :data-value="option.id" :aria-label="option.label"
@@ -35,37 +35,39 @@
             <ArchiveIcon :name="category === 'motions' ? 'spark' : 'happy'" /><span>{{ option.label }}</span>
           </button>
         </div>
-        <p v-if="!controls?.ready" role="status">{{ controls?.hint || '先在设置中加载动态立绘，再试试表情和动作。' }}</p>
-        <p v-else-if="!options.length">这个角色还没有配置{{ categoryLabel }}。</p>
-        <p v-else-if="category === 'expressions' && options.some(option => option.id.startsWith('emotion:'))">情绪表情保持约 30 秒；聊天时会跟随对话变化。</p>
+        <p v-if="!controls?.ready" role="status">{{ controls?.hint || companionOrbitText('loadPortraitFirst') }}</p>
+        <p v-else-if="!options.length">{{ companionOrbitText('noCategoryOptions', { categoryLabel }) }}</p>
+        <p v-else-if="category === 'expressions' && options.some(option => option.id.startsWith('emotion:'))">{{ companionOrbitText('emotionDuration') }}</p>
         <footer v-if="pages > 1" class="orbit-pagination">
-          <button class="btn btn-ghost btn-sm" type="button" aria-label="上一页" :disabled="page === 0" @click="page--">上一页</button>
+          <button class="btn btn-ghost btn-sm" type="button" :aria-label="companionOrbitText('previousPage')" :disabled="page === 0" @click="page--">{{ companionOrbitText('previousPage') }}</button>
           <span>{{ page + 1 }} / {{ pages }}</span>
-          <button class="btn btn-ghost btn-sm" type="button" aria-label="下一页" :disabled="page + 1 === pages" @click="page++">下一页</button>
+          <button class="btn btn-ghost btn-sm" type="button" :aria-label="companionOrbitText('nextPage')" :disabled="page + 1 === pages" @click="page++">{{ companionOrbitText('nextPage') }}</button>
         </footer>
       </section>
       <p v-if="feedback || category === 'motions' && controls?.hint" class="orbit-feedback" data-fluid-glass="regular" data-liquid-only v-glass-optics role="status">{{ feedback || controls?.hint }}</p>
     </section>
   </FluidTransition>
-  <AsyncPanel v-if="characterOpener" class="orbit-picker-loader" :loader="loadCharacterDialog" label="角色列表">
+  <AsyncPanel v-if="characterOpener" class="orbit-picker-loader" :loader="loadCharacterDialog" :label="companionOrbitText('characterList')">
     <template #default="{ component }">
       <component :is="component" :opener="characterOpener" :selected-id="characterId"
         @dismiss="characterOpener = null" @select="emit('character', $event)">
         <template #actions="{ close }">
-          <button type="button" class="btn btn-ghost btn-sm" @click="close(() => emit('appearance'))"><ArchiveIcon name="model" />角色外观</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="close(() => emit('appearance'))"><ArchiveIcon name="model" />{{ companionCommonText('characterAppearance') }}</button>
         </template>
       </component>
     </template>
     <template #feedback="{ failed, retry }">
       <div class="orbit-picker-feedback" data-companion-interactive>
-        <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retry">重读角色列表</button>
-        <span v-else role="status">正在读取角色…</span>
+        <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retry">{{ companionOrbitText('reloadCharacters') }}</button>
+        <span v-else role="status">{{ companionOrbitText('readingCharacters') }}</span>
       </div>
     </template>
   </AsyncPanel>
 </template>
 
 <script setup lang="ts">
+import { companionCommonText } from '@/i18n/companionCommon'
+import { companionOrbitText } from '@/i18n/companionOrbit'
 import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import { useWindowSize } from '@vueuse/core'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
@@ -149,26 +151,28 @@ function orbitSector(index: number, count: number) {
   const p = (point: { x: number; y: number }) => `${point.x.toFixed(2)} ${point.y.toFixed(2)}`
   return `M ${p(outerStart)} A 162 162 0 0 1 ${p(outerEnd)} Q ${p(cornerA)} ${p(edgeA)} L ${p(edgeB)} Q ${p(cornerB)} ${p(innerEnd)} A 92 92 0 0 0 ${p(innerStart)} Q ${p(cornerC)} ${p(edgeC)} L ${p(edgeD)} Q ${p(cornerD)} ${p(outerStart)} Z`
 }
-const feedback = ref(''), expressionBusy = ref(false)
+const feedbackText = shallowRef<() => string>()
+const feedback = computed(() => feedbackText.value?.() ?? '')
+const expressionBusy = ref(false)
 let expressionTurn = 0
-watch([() => props.characterId, () => props.open, category], () => { feedback.value = ''; expressionBusy.value = false; expressionTurn++ })
-const actions: Action[] = [
-  { id: 'settings', short: '设置', label: '设置', icon: 'gear' },
-  { id: 'chat', short: '聊天', label: '打开聊天', icon: 'chat' },
-  { id: 'atelier', short: '画室', label: '打开绘图画室', icon: 'palette' },
-  { id: 'characters', short: '角色', label: '切换陪伴角色', icon: 'character' },
-  { id: 'expressions', short: '表情', label: '角色表情', icon: 'happy', category: 'expressions' },
-  { id: 'motions', short: '动作', label: '互动动作', icon: 'spark', category: 'motions' },
-  { id: 'pin', short: '置顶', label: '置顶窗口', icon: 'pin', toggle: true },
-  { id: 'move', short: '移动', label: '移动桌宠，可用方向键调整，回车确定或 Esc 取消', icon: 'expand' },
-  { id: 'watch', short: '看屏', label: '看屏与陪看设置', icon: 'eye' },
-  { id: 'hide', short: '隐藏', label: '隐藏桌宠', icon: 'moon' },
-]
+watch([() => props.characterId, () => props.open, category], () => { feedbackText.value = undefined; expressionBusy.value = false; expressionTurn++ })
+const actions = computed<Action[]>(() => [
+  { id: 'settings', short: companionCommonText('settings'), label: companionCommonText('settings'), icon: 'gear' },
+  { id: 'chat', short: companionOrbitText('chat'), label: companionOrbitText('openChat'), icon: 'chat' },
+  { id: 'atelier', short: companionOrbitText('studio'), label: companionCommonText('openStudio'), icon: 'palette' },
+  { id: 'characters', short: companionCommonText('character'), label: companionCommonText('switchCompanion'), icon: 'character' },
+  { id: 'expressions', short: companionOrbitText('expressions'), label: companionOrbitText('characterExpressions'), icon: 'happy', category: 'expressions' },
+  { id: 'motions', short: companionOrbitText('motions'), label: companionOrbitText('interactiveMotions'), icon: 'spark', category: 'motions' },
+  { id: 'pin', short: companionOrbitText('pin'), label: companionOrbitText('pinWindow'), icon: 'pin', toggle: true },
+  { id: 'move', short: companionOrbitText('move'), label: companionOrbitText('moveCompanion'), icon: 'expand' },
+  { id: 'watch', short: companionCommonText('screenWatch'), label: companionOrbitText('screenWatchSettings'), icon: 'eye' },
+  { id: 'hide', short: companionOrbitText('hide'), label: companionOrbitText('hideCompanion'), icon: 'moon' },
+])
 const options = computed<Option[]>(() => category.value === 'motions' ? props.controls?.motions || []
-  : props.controls?.expressions.length ? [{ id: '', label: '恢复默认' }, ...props.controls.expressions] : [])
+  : props.controls?.expressions.length ? [{ id: '', label: companionOrbitText('restoreDefault') }, ...props.controls.expressions] : [])
 const pages = computed(() => Math.max(1, Math.ceil(options.value.length / 8)))
 const visibleOptions = computed(() => options.value.slice(page.value * 8, (page.value + 1) * 8))
-const categoryLabel = computed(() => category.value === 'motions' ? '互动动作' : '角色表情')
+const categoryLabel = computed(() => category.value === 'motions' ? companionOrbitText('interactiveMotions') : companionOrbitText('characterExpressions'))
 watch(pages, count => { page.value = Math.min(page.value, count - 1) })
 function position(angle: number, radius: number) {
   const point = orbitPoint(angle, radius)
@@ -199,14 +203,14 @@ const loadCharacterDialog = async () => {
 }
 async function choose(option: Option) {
   if (!props.controls?.ready) return
-  if (category.value === 'motions') { feedback.value = ''; emit('motion', option.id); return }
+  if (category.value === 'motions') { feedbackText.value = undefined; emit('motion', option.id); return }
   if (!props.setExpression || expressionBusy.value) return
   expressionBusy.value = true
   const turn = ++expressionTurn
   try {
     const applied = await props.setExpression(option.id)
-    if (turn === expressionTurn) feedback.value = applied ? `已切换：${option.label}` : props.controls?.hint || '表情暂时没有切换成功，请重试。'
-  } catch { if (turn === expressionTurn) feedback.value = '表情暂时不可用，请重试。' }
+    if (turn === expressionTurn) feedbackText.value = () => applied ? companionOrbitText('switchedTo', { label: option.label }) : props.controls?.hint || companionOrbitText('expressionFailed')
+  } catch { if (turn === expressionTurn) feedbackText.value = () => companionOrbitText('expressionUnavailable') }
   finally { if (turn === expressionTurn) expressionBusy.value = false }
 }
 </script>

@@ -1,5 +1,5 @@
 import { assertChatVersion } from './storageKeys.ts'
-import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL } from '../config/chatApi.ts'
+import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL } from '../config/chatProviderIdentity.ts'
 import type { ChatMessage, ChatConversation, ChatProvider } from '@/composables/chat/chatStorageState'
 import { normalizeChatMessages } from './chatStorageSchema'
 import { normalizeChatConversations } from './chatArchive'

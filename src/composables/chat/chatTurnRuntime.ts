@@ -1,6 +1,6 @@
 import { selectPromptHistory } from '@/utils/chatPromptHistory'
 import { inferEmotion, createMoodTagStream } from '@/utils/stream'
-import { supportsRoomTools } from '@/config/chatApi'
+import { supportsRoomTools } from '@/config/chatProviderIdentity'
 import { hasChatUserProfile, type ChatUserProfile } from '@/storage/chatPreferences'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { resolveActiveRpPreset, resolveEffectiveSampling, type ChatRpState } from '@/utils/chatRpSettings'

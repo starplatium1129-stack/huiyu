@@ -13,7 +13,7 @@
         @click="$emit('toggle', tag.id)"
       >
         <ArchiveIcon name="success" class="studio-guide-check" />
-        <span>{{ tag.label }}</span>
+        <span>{{ tag.displayLabel ?? tag.label }}</span>
       </button>
     </div>
     <button
@@ -23,12 +23,14 @@
       :aria-expanded="all"
       @click="all = !all"
     >
-      {{ all ? '收起选项' : '展开全部' }}
+      {{ all ? frameTagChoicesText('collapse') : frameTagChoicesText('expand') }}
     </button>
   </fieldset>
 </template>
 
 <script setup lang="ts">
+import { frameTagChoicesText } from '@/i18n/frameTagChoices'
+
 import { computed, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { KeyframeTag } from './h3TagCompiler'

@@ -1,12 +1,12 @@
 <template>
   <slot v-if="desktop" name="trigger" />
   <Teleport v-if="desktop" to="body">
-    <dialog ref="dialog" class="companion-preferences" :data-character="characterId" aria-label="桌宠设置"
+    <dialog ref="dialog" class="companion-preferences" :data-character="characterId" :aria-label="companionPreferencesText('companionSettings')"
       @cancel.prevent.stop="close" @click="backdrop" @keydown.esc.stop>
-      <header class="preferences-heading tw:flex tw:items-center tw:justify-between"><div><h2>桌宠设置</h2><small>{{ characterName }}</small></div>
-        <button type="button" aria-label="关闭桌宠设置" autofocus @click="close"><ArchiveIcon name="close" /></button>
+      <header class="preferences-heading tw:flex tw:items-center tw:justify-between"><div><h2>{{ companionPreferencesText('companionSettings') }}</h2><small>{{ characterName }}</small></div>
+        <button type="button" :aria-label="companionPreferencesText('closeCompanionSettings')" autofocus @click="close"><ArchiveIcon name="close" /></button>
       </header>
-      <nav class="preferences-tabs studio-segments" data-fluid-glass role="tablist" aria-label="设置分类" @keydown="tabKey">
+      <nav class="preferences-tabs studio-segments" data-fluid-glass role="tablist" :aria-label="companionPreferencesText('settingsCategories')" @keydown="tabKey">
         <AnimatedSelection />
         <button v-for="tab in tabs" :id="`${id}-${tab.value}`" :key="tab.value" type="button" role="tab"
           :aria-selected="pane === tab.value" :aria-controls="`${id}-panel`" :tabindex="pane === tab.value ? 0 : -1"
@@ -16,7 +16,7 @@
     </dialog>
   </Teleport>
   <div v-else ref="popoverHost" class="companion-preferences-anchor">
-    <StudioPopover v-if="popoverHost" v-model:open="popoverOpen" label="桌宠设置" content-class="companion-settings-popover companion-preferences-popover" :portal-to="popoverHost">
+    <StudioPopover v-if="popoverHost" v-model:open="popoverOpen" :label="companionPreferencesText('companionSettings')" content-class="companion-settings-popover companion-preferences-popover" :portal-to="popoverHost">
       <template #trigger><slot name="trigger" /></template>
       <slot />
     </StudioPopover>
@@ -24,6 +24,8 @@
 </template>
 
 <script setup lang="ts">
+import { companionCommonText } from '@/i18n/companionCommon'
+import { companionPreferencesText } from '@/i18n/companionPreferences'
 import { computed, onMounted, ref, useId, watch } from 'vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import AnimatedSelection from './visual/AnimatedSelection.vue'
@@ -37,12 +39,12 @@ const dialog = ref<HTMLDialogElement | null>(null)
 const revealed = ref(props.open)
 const fluid = useFluidDialog(dialog)
 const id = useId()
-const tabs = [
-  { value: 'character', label: '角色', icon: 'character' },
-  { value: 'companion', label: '陪伴', icon: 'chat' },
-  { value: 'more', label: '更多', icon: 'gear' },
-] as const
-const pane = ref<(typeof tabs)[number]['value']>('character')
+const tabs = computed(() => [
+  { value: 'character', label: companionCommonText('character'), icon: 'character' },
+  { value: 'companion', label: companionPreferencesText('companionship'), icon: 'chat' },
+  { value: 'more', label: companionPreferencesText('more'), icon: 'gear' },
+] as const)
+const pane = ref<(typeof tabs.value)[number]['value']>('character')
 onMounted(() => { if (props.desktop && props.open) fluid.open() })
 watch(() => props.open, value => {
   if (!props.desktop) return
@@ -53,9 +55,9 @@ watch(pane, () => { dialog.value?.querySelector('.companion-preferences-body')?.
 function tabKey(event: KeyboardEvent) {
   if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
   event.preventDefault(); event.stopPropagation()
-  const current = tabs.findIndex(tab => tab.value === pane.value)
+  const current = tabs.value.findIndex(tab => tab.value === pane.value)
   const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (current + (event.key === 'ArrowLeft' ? 2 : 1)) % 3
-  pane.value = tabs[next]!.value
+  pane.value = tabs.value[next]!.value
   dialog.value?.querySelector<HTMLButtonElement>(`#${id}-${pane.value}`)?.focus()
 }
 function close() { emit('update:open', false) }
