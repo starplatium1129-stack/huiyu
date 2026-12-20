@@ -1708,7 +1708,6 @@ name = "huiyu-resources"
 version = "0.1.0"
 dependencies = [
  "axum",
- "flate2",
  "futures-util",
  "hex",
  "huiyu-catalog",
@@ -1772,7 +1771,6 @@ dependencies = [
  "regex",
  "reqwest 0.13.5",
  "rusqlite",
- "rustls",
  "rustxng",
  "serde",
  "serde_json",
@@ -1782,10 +1780,8 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tower-http",
- "unicode-normalization",
  "url",
  "uuid",
- "webpki-roots 1.0.12",
  "windows-sys 0.61.2",
 ]
 
