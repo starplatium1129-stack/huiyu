@@ -31,7 +31,7 @@ import { aggregatePath as tagsAggregatePath, dictionaryPath as tagsDictionaryPat
 
 /** 复用 precompressed-artifacts 的压缩参数（质量 11 brotli / level 9 gzip / MIN_BYTES），
  *  单一事实源防漂移；缺失（如精简安装）时只跳过刷新，不阻塞重建。 */
-function refreshPrecompressed(files: string[]) {
+function refreshPrecompressed(files: string[], fast = false) {
   let compress;
   try {
     ({ compress } = (require('./precompressed-artifacts.ts') as typeof import('./precompressed-artifacts.ts')));
@@ -40,14 +40,14 @@ function refreshPrecompressed(files: string[]) {
   }
   for (const file of files) {
     try {
-      compress(file);
+      compress(file, fast);
     } catch (error) {
       // 预压失败只影响传输体积，中间件会回退明文，不阻塞自愈
     }
   }
 }
 
-function ensureScenesBuilt({ onlyIfMissing = false } = {}) {
+function ensureScenesBuilt({ onlyIfMissing = false, fast = false } = {}) {
   if (onlyIfMissing && fs.existsSync(scenesAggregatePath)) return { rebuilt: false };
   const { scenes } = loadSceneShards();
   if (scenesIsCurrent(scenes)) return { rebuilt: false };
@@ -59,33 +59,33 @@ function ensureScenesBuilt({ onlyIfMissing = false } = {}) {
     browserShardPath.shared,
     corePath,
     indexPath,
-  ]);
+  ], fast);
   return { rebuilt: true, count: scenes.length };
 }
 
-function ensurePopularBuilt({ onlyIfMissing = false } = {}) {
+function ensurePopularBuilt({ onlyIfMissing = false, fast = false } = {}) {
   if (onlyIfMissing && fs.existsSync(popularAggregatePath)) return { rebuilt: false };
   if (popularIsCurrent()) return { rebuilt: false };
   const count = writePopularAggregate();
-  refreshPrecompressed([popularAggregatePath]);
+  refreshPrecompressed([popularAggregatePath], fast);
   return { rebuilt: true, count };
 }
 
-function ensureBlueprintsBuilt({ onlyIfMissing = false } = {}) {
+function ensureBlueprintsBuilt({ onlyIfMissing = false, fast = false } = {}) {
   if (onlyIfMissing && fs.existsSync(blueprintsAggregatePath)) return { rebuilt: false };
   if (blueprintsIsCurrent()) return { rebuilt: false };
   loadBlueprintShards(); // 分片损坏会在此抛出（见下方注释）；聚合由 writeBlueprintAggregate 内部自取
   const count = writeBlueprintAggregate();
-  refreshPrecompressed([blueprintsAggregatePath]);
+  refreshPrecompressed([blueprintsAggregatePath], fast);
   return { rebuilt: true, count };
 }
 
-function ensureTagsBuilt({ onlyIfMissing = false } = {}) {
+function ensureTagsBuilt({ onlyIfMissing = false, fast = false } = {}) {
   if (onlyIfMissing && fs.existsSync(tagsAggregatePath) && fs.existsSync(tagsDictionaryPath)) return { rebuilt: false };
   if (tagsIsCurrent()) return { rebuilt: false };
   loadTagShards();
   const count = writeTagAggregate();
-  refreshPrecompressed([tagsAggregatePath, tagsDictionaryPath, tagsManifestPath]);
+  refreshPrecompressed([tagsAggregatePath, tagsDictionaryPath, tagsManifestPath], fast);
   return { rebuilt: true, count };
 }
 
@@ -103,7 +103,7 @@ function ensureReferencesBuilt({ onlyIfMissing = false } = {}) {
  *  - onlyIfMissing（门禁/测试套件）：产物缺失（fresh clone）才构建，
  *    已构建但陈旧时不动手——"改源忘重建"必须继续由 --check 门禁报红，
  *    自愈不能把守卫静默抹掉。 */
-function ensureAll({ onlyIfMissing = false } = {}) {
+function ensureAll({ onlyIfMissing = false, fast = false } = {}) {
   const catalog = require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts');
   const root = resolveContentRoot();
   return catalog.withBuildSnapshot(root, view => {
@@ -116,10 +116,10 @@ function ensureAll({ onlyIfMissing = false } = {}) {
         if ((!onlyIfMissing || !fs.existsSync(file)) && (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text)) atomic.writeTextAtomic(file, text);
       }
     }
-    const scenes = ensureScenesBuilt({ onlyIfMissing });
-    const popular = ensurePopularBuilt({ onlyIfMissing });
-    const blueprints = ensureBlueprintsBuilt({ onlyIfMissing });
-    const tags = ensureTagsBuilt({ onlyIfMissing });
+    const scenes = ensureScenesBuilt({ onlyIfMissing, fast });
+    const popular = ensurePopularBuilt({ onlyIfMissing, fast });
+    const blueprints = ensureBlueprintsBuilt({ onlyIfMissing, fast });
+    const tags = ensureTagsBuilt({ onlyIfMissing, fast });
     const references = ensureReferencesBuilt({ onlyIfMissing });
     return { scenes, popular, blueprints, tags, references };
   });

@@ -31,7 +31,7 @@ type Binding = { character: string; loraId: string; loraStrength: number };
 
 // Store exact compiler output. A scene and its alternate outfits share a
 // compression dictionary, and a request reads only the selected two rows.
-export function* compileRecipes(rows: Row[], lane = 0, lanes = 1): Generator<CompiledRecipe> {
+export function* compileRecipes(rows: Row[], lane = 0, lanes = 1, only?: ReadonlySet<string>): Generator<CompiledRecipe> {
   const profile = resolveModelProfile(parsePresetCatalog(presets).modelProfiles, ANIMA, 'anima');
   if (!profile || profile.model_id !== ANIMA) throw Error('远程场景缺少 MiaoMiao 1.6 编译配置');
   const loras = rows.find(row => row.kind === 'document' && row.id === 'loras');
@@ -78,12 +78,15 @@ export function* compileRecipes(rows: Row[], lane = 0, lanes = 1): Generator<Com
   }
   const defaultSize = profile.size || '832x1216';
   let order = -1;
-  function selected() { return ++order % lanes === lane; }
+  function selected(targetKey?: string) {
+    if (only && targetKey && !only.has(targetKey)) return false;
+    return ++order % lanes === lane;
+  }
   function record(kind: string, id: string, raw: Buffer, outfit?: string, dictionary?: Buffer): CompiledRecipe {
     return { order, kind, id, outfit, data: deflateRawSync(raw, { dictionary, chunkSize: 1024 }) };
   }
   for (const outfit of WARDROBE) {
-    if (!selected()) continue;
+    if (!selected(`outfit:${outfit.key}`)) continue;
     const recipe: PromptRecipe = { kind: 'studio', character: outfit.character, scene: null, engine: 'anima', profile,
       outfitOverride: { tokens: outfit.tags, replaced: null },
     };
@@ -94,7 +97,7 @@ export function* compileRecipes(rows: Row[], lane = 0, lanes = 1): Generator<Com
     if (!character) throw Error(`服装缺少角色 ${id}`);
     const binding = endfieldAnimaBinding(id, 'anima', ANIMA);
     for (const row of wardrobe) {
-      if (!selected()) continue;
+      if (!selected(`outfit:${row.id}`)) continue;
       const outfit = findOutfit(character, row.data.outfit.id);
       if (!outfit) throw Error(`无法编译远程服装 ${row.id}`);
       const recipe: PromptRecipe = { kind: 'popular', character, outfit, blueprint: null, outfitExplicit: true, engine: 'anima', profile };
@@ -102,7 +105,7 @@ export function* compileRecipes(rows: Row[], lane = 0, lanes = 1): Generator<Com
     }
   }
   for (const row of rows) {
-    if ((row.kind !== 'scene' && row.kind !== 'blueprint') || !selected()) continue;
+    if ((row.kind !== 'scene' && row.kind !== 'blueprint') || !selected(`${row.kind}:${row.id}`)) continue;
     if (row.kind === 'scene') {
       const [scene] = parsePromptScenes([row.data]);
       if (!scene || !['nene', 'natsume', 'triad', 'none'].includes(scene.char || '')) throw Error(`无法编译远程场景 ${row.id}`);

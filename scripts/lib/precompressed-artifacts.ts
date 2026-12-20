@@ -16,11 +16,12 @@ export const MIN_BYTES = 1024;
 
 function brotliOptions(size: number, fast = false): zlib.BrotliOptions {
   return { params: {
-    [zlib.constants.BROTLI_PARAM_QUALITY]: fast ? 4 : 11,
+    [zlib.constants.BROTLI_PARAM_QUALITY]: fast ? 5 : 11,
     [zlib.constants.BROTLI_PARAM_SIZE_HINT]: size,
   } };
 }
 const GZIP_OPTIONS: zlib.ZlibOptions = { level: 9 };
+const GZIP_FAST_OPTIONS: zlib.ZlibOptions = { level: 6 };
 
 /** Existing sidecars are reusable only when both decode to the current bytes.
  * Bound decompression by the source size; missing/corrupt/stale output rebuilds. */
@@ -35,14 +36,14 @@ function reuseArtifacts(file: string, raw: Buffer) {
   } catch { return null; }
 }
 
-export function compress(file: string) {
+export function compress(file: string, fast = false) {
   const raw = fs.readFileSync(file);
   if (raw.length < MIN_BYTES) return null;
   const reused = reuseArtifacts(file, raw);
   if (reused) return reused;
 
-  const brotli = zlib.brotliCompressSync(raw, brotliOptions(raw.length));
-  const gzip = zlib.gzipSync(raw, GZIP_OPTIONS);
+  const brotli = zlib.brotliCompressSync(raw, brotliOptions(raw.length, fast));
+  const gzip = zlib.gzipSync(raw, fast ? GZIP_FAST_OPTIONS : GZIP_OPTIONS);
 
   return writeArtifacts(file, raw, brotli, gzip);
 }

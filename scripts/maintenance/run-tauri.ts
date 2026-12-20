@@ -169,7 +169,9 @@ async function runTauri(argv: string[]): Promise<number> {
     assertDesktopBuildEnvironment(workspaceRoot);
     if (mode === 'build') {
       // Packaging must refresh stale ignored products before either UI captures DATA_VERSION.
-      const dataStatus = await timeDesktopBuild('data preparation', () => runCommand(process.execPath, ['-e', 'require(process.argv[1]).ensureAll()', path.join(workspaceRoot, 'scripts/lib/ensure-data-build.ts')], {
+      // Local iterative builds use fast Brotli Q5 (~60x faster on 8.5MB blueprints); releases keep Q11.
+      const ensureScript = localBuild ? 'require(process.argv[1]).ensureAll({ fast: true })' : 'require(process.argv[1]).ensureAll()';
+      const dataStatus = await timeDesktopBuild('data preparation', () => runCommand(process.execPath, ['-e', ensureScript, path.join(workspaceRoot, 'scripts/lib/ensure-data-build.ts')], {
         cwd: workspaceRoot, env: { ...process.env, AICS_DATA_ROOT: workspaceRoot, AICS_APP_ROOT: workspaceRoot },
       }));
       if (dataStatus !== 0) return dataStatus;

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
 import { createRequire, registerHooks } from 'node:module';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -294,6 +295,88 @@ const COMPILER = './remote-scene-recipes.ts';
 type RecipeJob = { recipeRows: SharedArrayBuffer; lane: number; lanes: number; compilerSha256: string };
 type PackedRecipes = { data: Uint8Array; entries: (Omit<CompiledRecipe, 'data'> & { start: number; end: number })[] };
 type CacheReceipt = { inputs: string; sha256: string; count: number };
+type CacheDeps = { compiler: string; loras: string; items: Record<string, string> };
+const RECIPE_DEPS = 'recipes-deps.json';
+
+function computeRecipeDeps(rows: Row[], compilerSha256: string): CacheDeps {
+  const hashOf = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const lorasRow = rows.find(row => row.kind === 'document' && row.id === 'loras');
+  const loras = hashOf(lorasRow ?? null);
+  const characters = new Map<string, string>();
+  const outfitsByChar = new Map<string, { id: string; hash: string }[]>();
+  for (const row of rows) {
+    if (row.kind === 'character') characters.set(row.id, hashOf(row));
+    else if (row.kind === 'outfit') {
+      const cid = String((row.data as any)?.characterId || '');
+      if (!outfitsByChar.has(cid)) outfitsByChar.set(cid, []);
+      outfitsByChar.get(cid)!.push({ id: row.id, hash: hashOf(row) });
+    }
+  }
+  const wardrobeHashByChar = new Map<string, string>();
+  for (const [cid, list] of outfitsByChar) {
+    list.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    wardrobeHashByChar.set(cid, hashOf(list));
+  }
+  const items: Record<string, string> = {};
+  for (const row of rows) {
+    if (row.kind === 'scene') {
+      items[`scene:${row.id}`] = hashOf([row]);
+    } else if (row.kind === 'outfit') {
+      const cid = String((row.data as any)?.characterId || '');
+      items[`outfit:${row.id}`] = hashOf([characters.get(cid) ?? null, row]);
+    } else if (row.kind === 'blueprint') {
+      const cid = String((row.data as any)?.characterId || '');
+      items[`blueprint:${row.id}`] = hashOf([characters.get(cid) ?? null, wardrobeHashByChar.get(cid) ?? null, row]);
+    }
+  }
+  return { compiler: compilerSha256, loras, items };
+}
+
+function loadValidatedRecipeCache(root: string, expectedCompiler: string, expectedLoras: string) {
+  try {
+    const receipt: CacheReceipt = JSON.parse(fs.readFileSync(safe.resolveSafe(root, `${RECIPE_CACHE}/recipes.json`), 'utf8'));
+    if (!Number.isSafeInteger(receipt.count) || receipt.count <= 0) return;
+    const deps: CacheDeps = JSON.parse(fs.readFileSync(safe.resolveSafe(root, `${RECIPE_CACHE}/${RECIPE_DEPS}`), 'utf8'));
+    if (deps.compiler !== expectedCompiler || deps.loras !== expectedLoras || !deps.items || typeof deps.items !== 'object') return;
+    const bytes = fs.readFileSync(safe.resolveSafe(root, `${RECIPE_CACHE}/${RECIPE_DATABASE}`));
+    if (safe.sha256(bytes) !== receipt.sha256) return;
+    return { bytes, deps };
+  } catch {
+    return;
+  }
+}
+
+function applyRecipeDelta(file: string, removedKeys: string[], changedKeys: string[], compiled: Iterable<CompiledRecipe>) {
+  const db = new DatabaseSync(file);
+  try {
+    db.exec('BEGIN;');
+    const delRecipe = db.prepare('DELETE FROM recipes WHERE kind = ? AND id = ?');
+    const delOverrides = db.prepare('DELETE FROM outfit_overrides WHERE kind = ? AND scene = ?');
+    const putRecipe = db.prepare('INSERT OR REPLACE INTO recipes (kind, id, recipe) VALUES (?, ?, ?)');
+    const putOverride = db.prepare('INSERT OR REPLACE INTO outfit_overrides (kind, scene, outfit, recipe) VALUES (?, ?, ?, ?)');
+    const removedSet = new Set(removedKeys);
+    for (const key of [...removedKeys, ...changedKeys]) {
+      const split = key.indexOf(':');
+      if (split <= 0) continue;
+      const kind = key.slice(0, split), id = key.slice(split + 1);
+      if (removedSet.has(key)) delRecipe.run(kind, id);
+      if (kind === 'scene' || kind === 'blueprint') delOverrides.run(kind, id);
+    }
+    for (const { kind, id, outfit, data } of compiled) {
+      if (outfit !== undefined) putOverride.run(kind, id, outfit, data);
+      else putRecipe.run(kind, id, data);
+    }
+    const row = db.prepare("SELECT COUNT(*) AS count FROM recipes WHERE kind IN ('scene', 'blueprint')").get() as { count: number };
+    if (!row.count) throw Error(`增量更新后远程场景配方为空 ${file}`);
+    db.exec('COMMIT;');
+    return Number(row.count);
+  } catch (error) {
+    try { db.exec('ROLLBACK;'); } catch { }
+    throw error;
+  } finally {
+    db.close();
+  }
+}
 let loaded: { compiler: typeof import('./remote-scene-recipes.ts'); files: string[]; digest: string } | undefined;
 
 function compilerDigest(files: string[]) {
@@ -378,21 +461,24 @@ function restoreRecipeCache(root: string, destination: string, inputs: string) {
   return receipt.count;
 }
 
-function saveRecipeCache(root: string, file: string, inputs: string, count: number) {
+function saveRecipeCache(root: string, file: string, inputs: string, count: number, deps?: CacheDeps) {
   const directory = safe.resolveSafe(root, RECIPE_CACHE, true);
   fs.mkdirSync(directory, { recursive: true });
   const suffix = `${randomUUID()}.tmp`;
   const database = safe.resolveSafe(root, `${RECIPE_CACHE}/${RECIPE_DATABASE}`, true), receipt = safe.resolveSafe(root, `${RECIPE_CACHE}/recipes.json`, true);
-  const dataTemp = `${database}.${suffix}`, receiptTemp = `${receipt}.${suffix}`;
+  const depsFile = safe.resolveSafe(root, `${RECIPE_CACHE}/${RECIPE_DEPS}`, true);
+  const dataTemp = `${database}.${suffix}`, receiptTemp = `${receipt}.${suffix}`, depsTemp = `${depsFile}.${suffix}`;
   try {
     const bytes = fs.readFileSync(file);
     fs.writeFileSync(dataTemp, bytes, { flag: 'wx' });
+    if (deps) fs.writeFileSync(depsTemp, JSON.stringify(deps), { flag: 'wx' });
     fs.writeFileSync(receiptTemp, JSON.stringify({ inputs, sha256: safe.sha256(bytes), count } satisfies CacheReceipt), { flag: 'wx' });
     fs.renameSync(dataTemp, database);
+    if (deps) fs.renameSync(depsTemp, depsFile);
     // Until this rename succeeds, the old receipt cannot validate new bytes.
     fs.renameSync(receiptTemp, receipt);
   } finally {
-    for (const temporary of [dataTemp, receiptTemp]) fs.rmSync(temporary, { force: true });
+    for (const temporary of [dataTemp, receiptTemp, depsTemp]) fs.rmSync(temporary, { force: true });
   }
 }
 
@@ -407,13 +493,35 @@ export async function stageRemoteSceneRecipes(root: string, gateway: string, row
     logger('[stage] 复用远程场景配方缓存');
     return cached;
   }
+  const deps = computeRecipeDeps(rows, digest);
+  const prevCache = loadValidatedRecipeCache(root, deps.compiler, deps.loras);
+  if (prevCache) {
+    const prevItems = prevCache.deps.items;
+    const changedKeys = Object.keys(deps.items).filter(k => prevItems[k] !== deps.items[k]);
+    const removedKeys = Object.keys(prevItems).filter(k => !(k in deps.items));
+    const total = Math.max(1, Object.keys(deps.items).length);
+    if (changedKeys.length <= Math.max(40, Math.floor(total * 0.15))) {
+      logger(`[stage] 增量更新远程场景配方（变更 ${changedKeys.length} / 删除 ${removedKeys.length}）`);
+      fs.writeFileSync(destination, prevCache.bytes, { flag: 'wx' });
+      const only = new Set(changedKeys);
+      const compiled = changedKeys.length ? [...compiler.compileRecipes(rows, 0, 1, only)] : [];
+      if (compilerDigest(files) !== digest) throw Error('编译期间场景配方编译器已变化');
+      const count = applyRecipeDelta(destination, removedKeys, changedKeys, compiled);
+      try {
+        saveRecipeCache(root, destination, inputs, count, deps);
+      } catch (error) {
+        logger(`[stage] 远程场景配方缓存未写入：${error instanceof Error ? error.message : String(error)}`);
+      }
+      return count;
+    }
+  }
   const lanes = Math.min(12, availableParallelism(), Math.max(1, Math.ceil(rows.length / 128)));
   logger(`[stage] 编译远程场景配方（${lanes} 线程）`);
   const recipes = lanes === 1 ? compiler.compileRecipes(rows) : await parallelRecipes(encoded, lanes, digest);
   if (compilerDigest(files) !== digest) throw Error('编译期间场景配方编译器已变化');
   const count = compiler.writeRecipes(destination, recipes);
   try {
-    saveRecipeCache(root, destination, inputs, count);
+    saveRecipeCache(root, destination, inputs, count, deps);
   } catch (error) {
     logger(`[stage] 远程场景配方缓存未写入：${error instanceof Error ? error.message : String(error)}`);
   }
