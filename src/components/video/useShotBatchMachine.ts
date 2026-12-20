@@ -193,8 +193,8 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       const value = await submission.submit(input, controller.signal, undefined, { tokens })
       if (!('shots' in value)) throw new Error('原分镜请求类型不符')
       // Adoption must finish even after a deep link changes the displayed batch,
-      // unless an explicit cancellation fence already took ownership.
-      if (cancelling.value && !ownsQueueCommand(operations.value, ticket)) return
+      // unless cancellation or unmount already superseded this ticket.
+      if (!ownsQueueCommand(operations.value, ticket)) return
       await adopt(value)
       rememberAdmission(value, mediaSession)
       targets.forEach((shot, shotIndex) => shotSubmissions.set(shot, { batchId: value.id, shotIndex }))

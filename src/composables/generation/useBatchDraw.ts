@@ -375,15 +375,22 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
         if (jobs.value.some(job => job.status === 'failed')) { await persist(); onFlash('部分配方无法准备，请调整后重新开始，尚未提交生成'); return }
         backendId = crypto.randomUUID()
         remoteRevision = 0; observe('running', ticket)
+        let createAttempted = false
         try {
           if (!await persist()) { observe('queued', ticket); return }
           if (!ownsQueueView(operations.value, ticket)) return
+          if (pendingRemotePause.value) {
+            observe('queued', ticket)
+            onFlash('已取消启动，尚未提交到后台')
+            return
+          }
+          createAttempted = true
           const plan = await imageBatchRequest(backendId, 'create', runtimePlan(snapshot()))
           if (ownsQueueView(operations.value, ticket) && plan) applyRemote(plan)
         } catch (error) {
           if (ownsQueueView(operations.value, ticket)) storageError.value = error instanceof Error ? error.message : '批次接收尚未确认，请核对原批次'
         } finally {
-          const deferredPause = pendingRemotePause.value && ownsQueueView(operations.value, ticket)
+          const deferredPause = createAttempted && pendingRemotePause.value && ownsQueueView(operations.value, ticket)
           dispatch({ type: 'settle', ticket })
           if (deferredPause) void controlRemote('pause')
         }
