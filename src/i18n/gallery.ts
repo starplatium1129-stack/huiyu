@@ -32,6 +32,8 @@ export const galleryText = createTranslator({
   bulkActions: ['批量操作', 'Bulk actions', '一括操作'],
   selected: ['已选', 'Selected', '選択済み'],
   compareSelected: ['对比挑选 (2–4)', 'Compare (2–4)', '比較する（2～4 点）'],
+  downloadSelected: ['下载原图 ({count})', 'Download ({count})', '原本を保存（{count} 点）'],
+  downloadingBatch: ['下载中 ({done}/{total})…', 'Downloading ({done}/{total})…', '保存中（{done}/{total}）…'],
   selectAllLabel: ['全选当前作品', 'Select all shown artwork', '表示中の作品をすべて選択'],
   selectAll: ['全选当前', 'Select all shown', '表示中を全選択'],
   loading: ['正在加载…', 'Loading…', '読み込み中…'],

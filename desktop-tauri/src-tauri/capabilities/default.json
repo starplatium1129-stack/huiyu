@@ -48,6 +48,9 @@
     "allow-webview-shm-read-catalog",
     "allow-webview-shm-read-preview",
     "allow-save-image",
+    "allow-pick-export-directory",
+    "allow-save-image-to-export-dir",
+    "allow-finish-export-directory",
     "allow-workspace-portable-backup",
     "allow-chat-credential-read",
     "allow-chat-credential-write"

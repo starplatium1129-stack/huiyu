@@ -293,6 +293,10 @@ pub fn create_companion_window(app: &AppHandle, gateway_url: &str) -> tauri::Res
     save_window_bounds(&state.paths.companion_window_file, bounds, Some(&placement.physical));
     #[cfg(windows)]
     if let Err(error) = crate::window_icon::set_window_icons(&win) { state.warn(&format!("set companion icons failed: {error}")); }
+    #[cfg(windows)]
+    if state.companion_capture_excluded() {
+        crate::companion_window::apply_window_capture_excluded(&win, true);
+    }
     if let Some(bounds) = webview_bounds(&win) {
         let _ = win.emit("aics:window-bounds", bounds);
     }
@@ -358,6 +362,10 @@ pub fn open_companion_chat(app: &AppHandle, gateway_url: &str) {
                 if let Err(error) = apply_window_placement(&win, &placement) { state.warn(&format!("restore companion-chat bounds failed: {error}")); }
                 #[cfg(windows)]
                 if let Err(error) = crate::window_icon::set_window_icons(&win) { state.warn(&format!("set companion-chat icons failed: {error}")); }
+                #[cfg(windows)]
+                if state.companion_capture_excluded() {
+                    crate::companion_window::apply_window_capture_excluded(&win, true);
+                }
                 crate::window_presentation::restore_zoom(&win);
                 show_companion_chat(&app, &win);
             }

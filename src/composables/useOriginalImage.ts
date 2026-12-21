@@ -33,6 +33,17 @@ export function useOriginalImage() {
     objectUrl = ''; url.value = ''
   }
   function release() { stop(); clearImage(); errorKey.value = undefined; customError.value = '' }
+  function detach(): { url: string; owned: boolean } | null {
+    stop()
+    if (!url.value) {
+      errorKey.value = undefined; customError.value = ''
+      return null
+    }
+    const handedOff = { url: url.value, owned: Boolean(objectUrl) }
+    objectUrl = ''; url.value = ''
+    errorKey.value = undefined; customError.value = ''
+    return handedOff
+  }
   function adopt(nextUrl: string, owned = true) {
     stop()
     if (disposed || !attached || !nextUrl) {
@@ -88,5 +99,5 @@ export function useOriginalImage() {
   onDeactivated(() => { attached = false; release() })
   onActivated(() => { attached = true })
   onScopeDispose(() => { disposed = true; stopRuntime(); release() })
-  return { url, error, loading, session, load, adopt, stop, release }
+  return { url, error, loading, session, load, adopt, detach, stop, release }
 }

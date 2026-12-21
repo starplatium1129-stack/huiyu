@@ -301,7 +301,7 @@
            controls or their native hit regions. Keep the first open lazy. -->
       <CompanionScreenWatch v-if="!desktopBridge || screenWatchOpen || screenWatch.state.value !== 'idle' || screenWatch.notice.value || capturingScreen"
         v-model:open="screenWatchOpen" :controller="screenWatch" :show-entry="!desktopBridge" :desktop="Boolean(desktopBridge)"
-        :single-ready="Boolean(screenTarget)" :busy="busy" :capturing="Boolean(desktopBridge && capturingScreen)"
+        :single-ready="Boolean(screenTarget)" :busy="busy" :capturing="Boolean(desktopBridge && capturingScreen)" :speaking="isSpeaking"
         @capture="onCaptureAndInspectScreen" @cancel="cancelCapture"
         @room="desktopBridge?.openAtelier(`/chat?character=${encodeURIComponent(activeChar)}`)" />
     </main>

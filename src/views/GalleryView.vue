@@ -52,6 +52,9 @@
       <span class="gallery-bulk-count" aria-live="polite"><ArchiveIcon name="success" />{{ g('selected') }} <strong>{{ selectedIds.size }}</strong><span>/ {{ visible.length }}</span></span>
       <span class="gallery-bulk-actions">
         <button class="btn btn-primary btn-sm" type="button" :disabled="selectedIds.size < 2 || selectedIds.size > 4" @pointerenter="prewarmCompare" @focus="prewarmCompare" @click="compareSelected">{{ g('compareSelected') }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="!selectedIds.size || bulkDownloading || downloading" :aria-busy="bulkDownloading || undefined" @click="bulkDownload">
+          <ArchiveIcon name="download" />{{ bulkDownloading && bulkDownloadProgress ? g('downloadingBatch', bulkDownloadProgress) : g('downloadSelected', { count: selectedIds.size }) }}
+        </button>
         <StudioCheckbox :checked="allVisibleSelected" :indeterminate="!allVisibleSelected && visible.some(item => selectedIds.has(item.id))"
           :disabled="!visible.length || galleryIndexLoading || !!galleryError" :label="g('selectAllLabel')" @update:checked="selectAllVisible">{{ galleryIndexLoading ? g('loading') : g('selectAll') }}</StudioCheckbox>
         <!-- Keep the confirmation opener focusable while busy; bulkDelete guards re-entry. -->
@@ -391,7 +394,7 @@ const {
   formatDate, stamp, hasMoreToRender, pagedVisible, viewerIndex, idleMediaSuspended, infoOpen, infoDrawerHidden,
   toggleInfoDrawer, closeInfoDrawer, closeViewer, compareMode, hasComparableImage, viewerUrl,
   viewerLoadFailed, retryViewerImage, neighborPreviews, parentImageUrl, parentImageLabel,
-  parentImageStatus, current, characterName, facts, downloadCurrent, downloading, copyPrompt,
+  parentImageStatus, current, characterName, facts, downloadCurrent, downloading, bulkDownload, bulkDownloading, bulkDownloadProgress, copyPrompt,
 } = workspace
 
 function applyOrganizationChanges(changes: ArtworkOrganizationChange[]) {

@@ -39,6 +39,19 @@ const capabilities: CompanionDesktopBridge = {
     if (payload.name !== undefined) headers['x-aics-image-name'] = btoa(String.fromCharCode(...new TextEncoder().encode(payload.name)))
     return host.core.invoke('save_image', payload.data, { headers })
   },
+  pickExportDirectory: () => invoke('pick_export_directory'),
+  saveImageToExportDir: payload => {
+    const host = hostApi()
+    if (!host) return Promise.reject(new Error('桌面能力不可用'))
+    const encodeHeader = (value: string) => btoa(String.fromCharCode(...new TextEncoder().encode(value)))
+    return host.core.invoke('save_image_to_export_dir', payload.data, {
+      headers: {
+        'x-aics-export-token': encodeHeader(payload.token),
+        'x-aics-image-name': encodeHeader(payload.name),
+      },
+    })
+  },
+  finishExportDirectory: token => invoke<void>('finish_export_directory', { token }),
   openWorkspace: () => invoke('open_workspace'),
   pickWorkspace: root => invoke('pick_workspace', { root }),
   getWorkspace: () => invoke('get_workspace'), setWorkspace: async root => {
@@ -81,6 +94,7 @@ export const companionWindow = {
   markReady: (ready: CompanionReadyKind) => invokeCommand('companion_mark_ready', { ready }),
   setInteractiveRegions: (regions: CompanionRect[], lock: boolean) => invokeCommand('companion_set_interactive_regions', { regions, lock }),
   setStaticMask: (mask: CompanionAlphaMask | null) => invokeCommand('companion_set_static_mask', { mask }),
+  setCaptureExcluded: (excluded: boolean) => invoke<void>('companion_set_capture_excluded', { excluded }),
   on<K extends keyof CompanionSignals>(signal: K, listener: (payload: CompanionSignals[K]) => void) {
     const subscription = on<CompanionSignals[K]>(`aics:companion-${signal}`, listener, signal === 'dismiss' ? 'current-window' : undefined)
     return () => off(subscription)
@@ -89,6 +103,31 @@ export const companionWindow = {
     const subscription = on<boolean>('aics:chat-visibility', listener)
     return () => off(subscription)
   },
+}
+
+let captureExclusionRefs = 0
+
+/** Temporarily exclude the desktop companion windows from screen capture with ref-counting. */
+export async function acquireCompanionCaptureExclusion(): Promise<() => void> {
+  const role = getDesktopWindowRole()
+  if (!hostApi() || (role !== 'companion' && role !== 'companion-chat')) return () => {}
+  captureExclusionRefs++
+  if (captureExclusionRefs === 1) {
+    try {
+      await companionWindow.setCaptureExcluded(true)
+      // Give DWM one composition frame so the immediate BitBlt sees the excluded state.
+      await new Promise(resolve => window.setTimeout(resolve, 36))
+    } catch { /* Non-fatal fallback if host command is unavailable. */ }
+  }
+  let released = false
+  return () => {
+    if (released) return
+    released = true
+    captureExclusionRefs = Math.max(0, captureExclusionRefs - 1)
+    if (captureExclusionRefs === 0) {
+      void companionWindow.setCaptureExcluded(false).catch(() => {})
+    }
+  }
 }
 export function onDesktopNavigate(listener: (path: string) => void): () => void {
   const id = on<string>('aics:navigate', path => { if (getDesktopWindowRole() === 'atelier' && /^\/(?:[a-zA-Z0-9-]+(?:\?[a-zA-Z0-9_.%=&+~-]{1,4096})?)?$/.test(path)) listener(path) })

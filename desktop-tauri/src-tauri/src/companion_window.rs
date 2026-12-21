@@ -1,4 +1,5 @@
 use crate::mutex::RecoverMutex;
+use std::sync::atomic::Ordering;
 use std::time::Duration;
 
 use serde::Deserialize;
@@ -8,9 +9,9 @@ use windows_sys::Win32::Graphics::Gdi::ClientToScreen;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, GetKeyState, ReleaseCapture, VK_ESCAPE, VK_LBUTTON, VK_RBUTTON};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     GetClientRect, GetCursorPos, GetForegroundWindow, GetSystemMetrics, GetWindowLongW, GetWindowRect, IsWindowVisible,
-    SendMessageW, SetForegroundWindow, SetWindowLongW, SetWindowPos, GWL_EXSTYLE, HTCAPTION,
+    SendMessageW, SetForegroundWindow, SetWindowDisplayAffinity, SetWindowLongW, SetWindowPos, GWL_EXSTYLE, HTCAPTION,
     SC_MOVE, SM_SWAPBUTTON, SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER,
-    WM_NCLBUTTONDOWN, WM_SYSCOMMAND, WS_EX_LAYERED, WS_EX_TRANSPARENT,
+    WDA_EXCLUDEFROMCAPTURE, WDA_NONE, WM_NCLBUTTONDOWN, WM_SYSCOMMAND, WS_EX_LAYERED, WS_EX_TRANSPARENT,
 };
 
 use crate::{live2d_overlay, live2d_renderer::{AlphaMaskSnapshot, OverlayRect}, state::AppState};
@@ -201,6 +202,37 @@ fn reveal_if_ready(app: &AppHandle) {
     crate::webview_memory::visibility(&window, true);
     if request.menu { let _ = window.emit("aics:companion-menu", ()); }
     crate::tray::refresh_tray_menu(app);
+}
+
+pub fn apply_window_capture_excluded(window: &WebviewWindow, excluded: bool) {
+    if let Ok(hwnd) = window.hwnd() {
+        let affinity = if excluded { WDA_EXCLUDEFROMCAPTURE } else { WDA_NONE };
+        unsafe {
+            let _ = SetWindowDisplayAffinity(hwnd.0, affinity);
+        }
+    }
+}
+
+pub async fn set_capture_excluded(app: &AppHandle, owner: &str, excluded: bool) {
+    let state = app.state::<AppState>();
+    if owner == "companion-chat" {
+        state.companion_capture_excluded_chat.store(excluded, Ordering::Release);
+    } else {
+        state.companion_capture_excluded_pet.store(excluded, Ordering::Release);
+    }
+    let effective = state.companion_capture_excluded();
+    live2d_overlay::set_capture_excluded(app, effective);
+    let (done_tx, done_rx) = tokio::sync::oneshot::channel::<()>();
+    dispatch(app, move |app| {
+        let effective = app.state::<AppState>().companion_capture_excluded();
+        for label in ["companion", "companion-chat"] {
+            if let Some(window) = app.get_webview_window(label) {
+                apply_window_capture_excluded(&window, effective);
+            }
+        }
+        let _ = done_tx.send(());
+    });
+    let _ = tokio::time::timeout(Duration::from_millis(250), done_rx).await;
 }
 
 pub fn hide(app: &AppHandle) {

@@ -122,7 +122,7 @@ export function useGalleryViewer(options: {
         if (prev) revokePrefetchedEntry(prev)
         prefetchedOriginals.set(id, { url: createdUrl, owned: true, mediaKey: key, decoded: true })
         createdUrl = ''
-        trimPrefetchedOriginals(4)
+        trimPrefetchedOriginals(6)
       } catch {
         if (createdUrl) URL.revokeObjectURL(createdUrl)
       } finally {
@@ -155,8 +155,8 @@ export function useGalleryViewer(options: {
     previewRevision++
     const repository = artworkRepository, session = original.session.value
     const center = artworkIndexById(options.visible.value, viewerItemId.value)
-    const behind = lastDirection === 0 ? 3 : lastDirection > 0 ? 2 : 4
-    const ahead = lastDirection === 0 ? 3 : lastDirection > 0 ? 4 : 2
+    const behind = lastDirection === 0 ? 4 : lastDirection > 0 ? 3 : 5
+    const ahead = lastDirection === 0 ? 4 : lastDirection > 0 ? 5 : 3
     const neighbors = viewerIndex.value < 0 || center < 0 ? []
       : options.visible.value.slice(Math.max(0, center - behind), center + ahead + 1)
     const wanted = new Map(neighbors.map(item => [String(item.id), item]))
@@ -165,17 +165,21 @@ export function useGalleryViewer(options: {
       controller.abort()
       previewReads.delete(id)
     }
+    const previous = neighborPreviews.value
     const retained: Record<string, string> = Object.create(null)
     for (const source of neighbors) {
       const id = String(source.id)
-      if (sameArtworkMedia(previewMedia.get(id), source) && neighborPreviews.value[id]) retained[id] = neighborPreviews.value[id]
+      if (sameArtworkMedia(previewMedia.get(id), source) && previous[id]) retained[id] = previous[id]
     }
     for (const id of previewMedia.keys()) if (!Object.hasOwn(retained, id)) {
       previewMedia.delete(id)
       previewLeases.get(id)?.release()
       previewLeases.delete(id)
     }
-    neighborPreviews.value = retained
+    const prevKeys = Object.keys(previous)
+    const nextKeys = Object.keys(retained)
+    const unchanged = prevKeys.length === nextKeys.length && nextKeys.every(key => previous[key] === retained[key])
+    if (!unchanged) neighborPreviews.value = retained
     for (const source of neighbors) {
       const id = String(source.id), imageId = source.image_id
       if (retained[id] || previewReads.has(id) || !imageId) continue
@@ -273,6 +277,22 @@ export function useGalleryViewer(options: {
     const id = String(item.id)
     const prefetched = !reuseImage ? prefetchedOriginals.get(id) : undefined
     const canAdoptPrefetched = Boolean(prefetched && prefetched.mediaKey === mediaKeyOf(item) && prefetched.url)
+    if (!reuseImage) {
+      // Preserve the outgoing decoded original in the prefetch cache so stepping back is instant.
+      const outgoing = loadedMedia
+      const detached = outgoing && String(outgoing.id) !== id && !original.loading.value ? original.detach() : null
+      if (detached && outgoing) {
+        const outId = String(outgoing.id)
+        const oldCached = prefetchedOriginals.get(outId)
+        if (oldCached && oldCached.url !== detached.url) revokePrefetchedEntry(oldCached)
+        markImageUrlDecoded(detached.url)
+        prefetchedOriginals.delete(outId)
+        prefetchedOriginals.set(outId, { url: detached.url, owned: detached.owned, mediaKey: mediaKeyOf(outgoing), decoded: true })
+        trimPrefetchedOriginals(6)
+      } else if (!canAdoptPrefetched) {
+        original.release()
+      }
+    }
     if (canAdoptPrefetched && prefetched) {
       prefetchedOriginals.delete(id)
       loadedMedia = { ...item }
@@ -285,6 +305,10 @@ export function useGalleryViewer(options: {
     if (canAdoptPrefetched) hydrateDetailsOnly(item)
     else if (!reuseImage) void hydrate(item)
     hydratePreviews()
+    // Pre-decode immediate neighbor originals in the navigation direction so left/right clicks paint sharp on frame 1.
+    const primaryStep = lastDirection < 0 ? -1 : 1
+    prefetchViewerImage(options.visible.value[index + primaryStep])
+    prefetchViewerImage(options.visible.value[index - primaryStep])
     if (index >= options.visible.value.length - 5 && options.hasMore?.value) void options.loadMore?.()
   }
 

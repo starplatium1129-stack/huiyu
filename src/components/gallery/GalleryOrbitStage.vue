@@ -5,7 +5,7 @@
       :class="{ 'is-current': entry.index === index }" :aria-hidden="entry.index !== index">
       <ZoomableImageViewer v-if="entry.index === index && (currentSrc || previewSrc || preview(entry.item) || loadFailed)"
         wheel-on-image-only
-        :src="resolveRuntimeUrl(currentSrc || previewSrc || preview(entry.item))"
+        :src="resolveRuntimeUrl(currentSrc)"
         :preview-src="resolveRuntimeUrl(previewSrc || preview(entry.item))" :image-key="entry.item.id" :load-failed="loadFailed" :reload="reload" :alt="title(entry.item)" @load="onCurrentLoad(entry.item)" @error="emit('error')">
         <template #fallback><div class="viewer-fallback"><ArchiveIcon name="image" /></div></template>
       </ZoomableImageViewer>
@@ -456,12 +456,16 @@ function animateCard({ card, index, shade }: typeof cardNodes[number], motion: C
   }
 }
 watch(travel, async motion => {
-  cancelTravel()
-  if (!motion) return
+  if (!motion) {
+    cancelTravel()
+    return
+  }
   await nextTick()
   if (travel.value !== motion || !host.value) return
+  cancelTravel()
   refreshCards()
   try {
+    paint(motion.from)
     for (const node of cardNodes) animateCard(node, motion)
     const target = cardNodes.find(node => node.index === props.index) ?? cardNodes[0]
     const sentinel = target && cardAnimations.get(target.card)

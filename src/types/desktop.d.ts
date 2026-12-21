@@ -46,6 +46,9 @@ export interface CompanionDesktopBridge {
   toggleAlwaysOnTop(): Promise<boolean>
   isPackaged(): Promise<boolean>
   saveImage(payload: { data: Uint8Array; name?: string }): Promise<{ saved: boolean; filePath?: string; error?: string }>
+  pickExportDirectory?(): Promise<{ picked: boolean; token?: string; dirPath?: string; error?: string }>
+  saveImageToExportDir?(payload: { token: string; data: Uint8Array; name: string }): Promise<{ saved: boolean; filePath?: string; error?: string }>
+  finishExportDirectory?(token: string): Promise<void>
   openWorkspace(): Promise<boolean>
   getWorkspace(): Promise<DesktopAiWorkspace>
   setWorkspace(root: string): Promise<DesktopAiWorkspace>

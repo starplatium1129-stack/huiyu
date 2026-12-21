@@ -97,6 +97,7 @@ pub struct Live2DOverlayState {
     pub framing: Mutex<crate::live2d_framing::StageFraming>,
     pub visible: AtomicBool,
     pub revealed: AtomicBool,
+    pub capture_excluded: AtomicBool,
     pub first_frame_ready: AtomicBool,
     alpha_mask: RwLock<Option<alpha_mask::PaintedPixels>>,
     pub(crate) pointer_feedback: std::sync::OnceLock<PointerFeedback>,
@@ -149,6 +150,7 @@ impl Default for Live2DOverlayState {
             framing: Mutex::new(crate::live2d_framing::StageFraming::default()),
             visible: AtomicBool::new(false),
             revealed: AtomicBool::new(true),
+            capture_excluded: AtomicBool::new(false),
             first_frame_ready: AtomicBool::new(false),
             alpha_mask: RwLock::default(),
             pointer_feedback: std::sync::OnceLock::new(),
@@ -337,6 +339,7 @@ pub enum OverlayCommand {
         intensity: f32,
     },
     SetMaxFps(u32),
+    SetCaptureExcluded(bool),
     HitTest {
         x: f32,
         y: f32,

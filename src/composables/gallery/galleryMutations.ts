@@ -16,6 +16,7 @@ import { artworkRepository } from '@/storage/artworkRepository';
 import { buildArtworkFileName } from '@/utils/artworkDownload';
 import { formatA1111Parameters, injectPngMetadata } from '@/utils/pngMetadata';
 import { imageFormat } from '@/utils/imageMedia';
+import { buildStoreZip, type ZipStoreEntry } from '@/utils/zipStore';
 import type { useGalleryWorkspace } from './useGalleryWorkspace';
 type Context = Pick<ReturnType<typeof useGalleryWorkspace>, "showToast" | "deleting" | "deletingIds" | "viewerIndex" | "visible" | "indexOf" | "history" | "projects" | "releaseCardResources" | "pendingDeleteId" | "closeViewer" | "openViewer" | "bulkDeleting" | "selectedIds" | "loadGalleryStorage"> & {
     onDeleted?: (ids: Array<string | number>) => void;
@@ -446,11 +447,55 @@ export function useGalleryTrash({ trashMode, trashItems, trashBusy, showToast, l
     return { loadTrash, restoreTrashItem, clearTrash, trashClearing, trashLoading, trashError };
 }
 
-type ExportContext = Pick<ReturnType<typeof useGalleryWorkspace>, 'current' | 'stamp' | 'sceneTitle' | 'characterName' | 'showToast'>;
+type ExportContext = Pick<ReturnType<typeof useGalleryWorkspace>, 'current' | 'visible' | 'history' | 'selectedIds' | 'stamp' | 'sceneTitle' | 'characterName' | 'showToast'>;
 
-export function useGalleryExports({ current, stamp, sceneTitle, characterName, showToast }: ExportContext): {
+interface PreparedArtworkDownload {
+    data: Uint8Array;
+    fileName: string;
+    mime: string;
+    metadataWritten: boolean;
+    mtime: Date;
+}
+
+interface WritableDirectoryHandle {
+    getFileHandle(name: string, options?: { create?: boolean }): Promise<{
+        createWritable(): Promise<{ write(data: BufferSource | Blob): Promise<void>; close(): Promise<void> }>;
+    }>;
+}
+
+function buildBatchArchiveName(count: number): string {
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+    return `huiyu-artworks-${count}-${stamp}.zip`;
+}
+
+function uniqueDirectoryFileName(raw: string, used: Set<string>): string {
+    const lower = raw.toLowerCase();
+    if (!used.has(lower)) {
+        used.add(lower);
+        return raw;
+    }
+    const dot = raw.lastIndexOf('.');
+    const stem = dot > 0 ? raw.slice(0, dot) : raw;
+    const ext = dot > 0 ? raw.slice(dot) : '';
+    for (let i = 2; i < 10_000; i++) {
+        const candidate = `${stem} (${i})${ext}`;
+        const key = candidate.toLowerCase();
+        if (!used.has(key)) {
+            used.add(key);
+            return candidate;
+        }
+    }
+    return `${stem}-${Date.now()}${ext}`;
+}
+
+export function useGalleryExports({ current, visible, history, selectedIds, stamp, sceneTitle, characterName, showToast }: ExportContext): {
     downloading: Readonly<Ref<boolean>>;
+    bulkDownloading: Readonly<Ref<boolean>>;
+    bulkDownloadProgress: Readonly<Ref<{ done: number; total: number } | null>>;
     downloadCurrent: () => Promise<void>;
+    bulkDownload: () => Promise<void>;
     copyPrompt: () => Promise<boolean>;
 } {
     let disposed = false, viewActive = true;
@@ -460,6 +505,25 @@ export function useGalleryExports({ current, stamp, sceneTitle, characterName, s
         window.clearTimeout(downloadUrls.get(url));
         downloadUrls.delete(url);
         URL.revokeObjectURL(url);
+    }
+    function triggerBlobDownload(blob: Blob, fileName: string, signal: AbortSignal): boolean {
+        const url = URL.createObjectURL(blob);
+        let anchor: HTMLAnchorElement | undefined;
+        let started = false;
+        try {
+            anchor = document.createElement('a');
+            anchor.href = url;
+            anchor.download = fileName;
+            document.body.appendChild(anchor);
+            anchor.click();
+            started = true;
+            return true;
+        } finally {
+            try { anchor?.remove(); } finally {
+                if (started && !signal.aborted) downloadUrls.set(url, window.setTimeout(() => releaseDownloadUrl(url), 60_000));
+                else URL.revokeObjectURL(url);
+            }
+        }
     }
     function stopDownloads() {
         downloadController?.abort();
@@ -476,11 +540,71 @@ export function useGalleryExports({ current, stamp, sceneTitle, characterName, s
         if (!item?.prompt) return false;
         return await showCopyResult(copyText(item.prompt), 'Prompt 已复制') && !disposed && viewActive && current.value?.id === item.id;
     }
-    const downloading = ref(false);
-    async function downloadCurrent() {
-        const selected = current.value;
-        if (!selected || downloading.value || disposed || !viewActive) return;
+
+    async function prepareArtworkDownload(
+        selected: ArtworkRecord,
+        repository: typeof artworkRepository,
+        check: () => void,
+        signal: AbortSignal,
+    ): Promise<PreparedArtworkDownload> {
         let item = { ...selected };
+        if (item._gallerySummary) {
+            const complete = await repository.readArtwork(item.id, signal);
+            check();
+            if (!complete) throw new Error('这幅作品已不在作品册');
+            item = { ...complete };
+        }
+        let rawBlob: Blob | null = null;
+        let readError: Error | undefined;
+        try { rawBlob = item.image_id ? await repository.getImage(String(item.image_id), signal) : null; }
+        catch (error) {
+            check();
+            readError = error instanceof Error ? error : new Error('原图暂时无法读取，请重试');
+        }
+        check();
+        if (!rawBlob) {
+            const source = safeImageUrl(item.image_url) || (item.image_data?.startsWith('data:image/') ? item.image_data : '');
+            if (!source) throw readError ?? new Error('原图已丢失，无法下载；缩略图不能替代原图');
+            const response = await runtimeFetch(source, { signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]) });
+            check();
+            if (!response.ok) throw new Error(`原图读取失败（${response.status}），请稍后重试`);
+            rawBlob = await response.blob();
+        }
+        check();
+        const buffer = await rawBlob.arrayBuffer();
+        check();
+        const format = imageFormat(buffer);
+        const ts = stamp(item);
+        const fileName = buildArtworkFileName({
+            title: sceneTitle(item.scene, item),
+            character: item.character ? characterName(item.character, item) : undefined,
+            timestamp: ts > 0 ? ts : undefined, seed: item.seed, id: item.id, ext: format.ext,
+        });
+        const metaText = formatA1111Parameters({
+            prompt: item.prompt ? String(item.prompt) : undefined,
+            negative: item.negative ? String(item.negative) : undefined,
+            steps: item.steps != null ? Number(item.steps) : undefined,
+            sampler: item.sampler ? String(item.sampler) : undefined,
+            cfg: item.cfg != null ? Number(item.cfg) : undefined,
+            seed: item.seed ?? undefined,
+            size: item.size ? String(item.size) : undefined,
+            model: item.model ? String(item.model) : undefined,
+            character: item.character ? String(item.character) : undefined,
+        });
+        let data = new Uint8Array(buffer);
+        let metadataWritten = false;
+        if (format.ext === 'png' && metaText) {
+            try { data = injectPngMetadata(buffer, metaText); metadataWritten = true; } catch { /* 原始字节仍可保存 */ }
+        }
+        return { data, fileName, mime: format.mime, metadataWritten, mtime: ts > 0 ? new Date(ts) : new Date() };
+    }
+
+    const downloading = ref(false);
+    const bulkDownloading = ref(false);
+    const bulkDownloadProgress = ref<{ done: number; total: number } | null>(null);
+
+    async function downloadSingleArtwork(selected: ArtworkRecord) {
+        if (downloading.value || bulkDownloading.value || disposed || !viewActive) return;
         downloading.value = true;
         const controller = new AbortController();
         downloadController = controller;
@@ -498,62 +622,12 @@ export function useGalleryExports({ current, stamp, sceneTitle, characterName, s
         const canNotify = () => !disposed && viewActive && downloadController === controller;
         try {
             check();
-            if (item._gallerySummary) {
-                const complete = await repository.readArtwork(item.id, controller.signal);
-                check();
-                if (!complete) throw new Error('这幅作品已不在作品册');
-                item = { ...complete };
-            }
-            // 捕获作品记录；翻页后也不能拿另一张图的查看器 URL 配上本图文件名。
-            let rawBlob: Blob | null = null;
-            let readError: Error | undefined;
-            // 作品编号可能与别幅作品的媒体编号重合；无媒体引用的旧记录只读自身原图。
-            try { rawBlob = item.image_id ? await repository.getImage(String(item.image_id), controller.signal) : null; }
-            catch (error) {
-                check(); // A cancelled source cannot start its fallback against a new runtime.
-                readError = error instanceof Error ? error : new Error('原图暂时无法读取，请重试');
-            }
-            check();
-            if (!rawBlob) {
-                const source = safeImageUrl(item.image_url) || (item.image_data?.startsWith('data:image/') ? item.image_data : '');
-                if (!source) throw readError ?? new Error('原图已丢失，无法下载；缩略图不能替代原图');
-                const response = await runtimeFetch(source, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30_000)]) });
-                check();
-                if (!response.ok) throw new Error(`原图读取失败（${response.status}），请稍后重试`);
-                rawBlob = await response.blob();
-            }
-            check();
-            const buffer = await rawBlob.arrayBuffer();
-            check();
-            const format = imageFormat(buffer);
-            const ts = stamp(item);
-            const fileName = buildArtworkFileName({
-                title: sceneTitle(item.scene, item),
-                character: item.character ? characterName(item.character, item) : undefined,
-                timestamp: ts > 0 ? ts : undefined, seed: item.seed, id: item.id, ext: format.ext,
-            });
-            const metaText = formatA1111Parameters({
-                prompt: item.prompt ? String(item.prompt) : undefined,
-                negative: item.negative ? String(item.negative) : undefined,
-                steps: item.steps != null ? Number(item.steps) : undefined,
-                sampler: item.sampler ? String(item.sampler) : undefined,
-                cfg: item.cfg != null ? Number(item.cfg) : undefined,
-                seed: item.seed ?? undefined,
-                size: item.size ? String(item.size) : undefined,
-                model: item.model ? String(item.model) : undefined,
-                character: item.character ? String(item.character) : undefined,
-            });
-            let data = new Uint8Array(buffer);
-            let metadataWritten = false;
-            if (format.ext === 'png' && metaText) {
-                try { data = injectPngMetadata(buffer, metaText); metadataWritten = true; } catch { /* 原始字节仍可保存 */ }
-            }
-            const detail = metadataWritten ? '（已嵌入生成参数）' : '（保留原始格式）';
+            const prepared = await prepareArtworkDownload(selected, repository, check, controller.signal);
+            const detail = prepared.metadataWritten ? '（已嵌入生成参数）' : '（保留原始格式）';
             check();
             if (desktop) {
                 try {
-                    // The native handoff owns these bytes now; source invalidation cannot undo a file save.
-                    const result = await desktop.saveImage({ data, name: fileName });
+                    const result = await desktop.saveImage({ data: prepared.data, name: prepared.fileName });
                     if (!canNotify()) return;
                     if (result.saved) showToast(`已保存到 ${result.filePath || '所选位置'}${detail}`);
                     else if (result.error) showToast(`保存失败：${result.error}`, 'warning');
@@ -564,35 +638,188 @@ export function useGalleryExports({ current, stamp, sceneTitle, characterName, s
                         if (canNotify() && sourceChanged) showToast('本机保存回执尚未确认；图片连接已变化，请先核对所选位置', 'warning');
                         return;
                     }
-                    // Only the still-current operation may use the existing browser fallback.
                 }
             }
             check();
-            const url = URL.createObjectURL(new Blob([data], { type: format.mime }));
-            let anchor: HTMLAnchorElement | undefined;
-            let started = false;
-            try {
-                anchor = document.createElement('a');
-                anchor.href = url;
-                anchor.download = fileName;
-                document.body.appendChild(anchor);
-                anchor.click();
-                started = true;
-                showToast(`已发起原图下载${detail}`);
-            } finally {
-                try { anchor?.remove(); } finally {
-                    if (started && !controller.signal.aborted) downloadUrls.set(url, window.setTimeout(() => releaseDownloadUrl(url), 60_000));
-                    else URL.revokeObjectURL(url);
-                }
-            }
+            triggerBlobDownload(new Blob([prepared.data as Uint8Array<ArrayBuffer>], { type: prepared.mime }), prepared.fileName, controller.signal);
+            showToast(`已发起原图下载${detail}`);
         } catch (error) {
             if (canNotify() && (!controller.signal.aborted || sourceChanged))
                 showToast(error instanceof Error ? error.message : '原图下载失败，请重试', 'warning');
         } finally {
             stopRuntime(); stopResources();
-            downloadController = null;
+            if (downloadController === controller) downloadController = null;
             downloading.value = false;
         }
     }
-    return { downloading: readonly(downloading), downloadCurrent, copyPrompt };
+
+    async function downloadCurrent() {
+        const selected = current.value;
+        if (!selected) return;
+        await downloadSingleArtwork(selected);
+    }
+
+    async function bulkDownload() {
+        if (downloading.value || bulkDownloading.value || disposed || !viewActive) return;
+        const pickedIds = selectedIds.value;
+        if (!pickedIds.size) return;
+        const selectedItems: ArtworkRecord[] = [];
+        const seen = new Set<string>();
+        for (const item of visible.value) {
+            if (pickedIds.has(item.id)) {
+                const key = artworkIdKey(item.id);
+                if (!seen.has(key)) { seen.add(key); selectedItems.push(item); }
+            }
+        }
+        if (selectedItems.length < pickedIds.size) {
+            for (const item of history.value) {
+                if (pickedIds.has(item.id)) {
+                    const key = artworkIdKey(item.id);
+                    if (!seen.has(key)) { seen.add(key); selectedItems.push(item); }
+                }
+            }
+        }
+        if (!selectedItems.length) return;
+        if (selectedItems.length === 1) {
+            await downloadSingleArtwork(selectedItems[0]!);
+            return;
+        }
+
+        bulkDownloading.value = true;
+        bulkDownloadProgress.value = { done: 0, total: selectedItems.length };
+        const controller = new AbortController();
+        downloadController = controller;
+        const repository = artworkRepository, session = imageMediaSession(), desktop = getDesktopCapabilities();
+        let sourceChanged = false;
+        function checkSource() {
+            if (!controller.signal.aborted && (repository !== artworkRepository || session !== imageMediaSession())) {
+                sourceChanged = true;
+                controller.abort(new Error('图片连接已变化，批量下载已停止'));
+            }
+        }
+        const stopRuntime = onRuntimeChange(checkSource);
+        const stopResources = watch(runtimeResourceIdentity, checkSource, { flush: 'sync' });
+        const check = () => { checkSource(); controller.signal.throwIfAborted(); };
+        const canNotify = () => !disposed && viewActive && downloadController === controller;
+        let exportToken = '';
+
+        try {
+            check();
+            let dirHandle: WritableDirectoryHandle | null = null;
+            let desktopDirPath = '';
+
+            if (desktop?.pickExportDirectory && desktop.saveImageToExportDir) {
+                const picked = await desktop.pickExportDirectory();
+                check();
+                if (!picked.picked) {
+                    if (picked.error && canNotify()) showToast(`选择导出文件夹失败：${picked.error}`, 'warning');
+                    return;
+                }
+                if (!picked.token) throw new Error('未获得导出目录授权凭证，请重试');
+                exportToken = picked.token;
+                desktopDirPath = picked.dirPath || '所选文件夹';
+            } else if (!desktop && typeof window !== 'undefined') {
+                const picker = (window as Window & { showDirectoryPicker?: (opts?: { mode?: string }) => Promise<WritableDirectoryHandle> }).showDirectoryPicker;
+                if (typeof picker === 'function') {
+                    try {
+                        dirHandle = await picker({ mode: 'readwrite' });
+                        check();
+                    } catch (error) {
+                        if (error instanceof DOMException && error.name === 'AbortError') return;
+                        // Fall back to a single Store-mode ZIP archive when directory picking is blocked.
+                        dirHandle = null;
+                    }
+                }
+            }
+
+            let savedCount = 0;
+            let failedCount = 0;
+            const usedBrowserNames = new Set<string>();
+            const zipEntries: ZipStoreEntry[] = [];
+
+            for (let i = 0; i < selectedItems.length; i++) {
+                check();
+                const item = selectedItems[i]!;
+                try {
+                    const prepared = await prepareArtworkDownload(item, repository, check, controller.signal);
+                    check();
+                    if (exportToken && desktop?.saveImageToExportDir) {
+                        const result = await desktop.saveImageToExportDir({ token: exportToken, data: prepared.data, name: prepared.fileName });
+                        check();
+                        if (!result.saved) throw new Error(result.error || '保存失败');
+                        savedCount++;
+                    } else if (dirHandle) {
+                        const fileName = uniqueDirectoryFileName(prepared.fileName, usedBrowserNames);
+                        const fileHandle = await dirHandle.getFileHandle(fileName, { create: true });
+                        const writable = await fileHandle.createWritable();
+                        try {
+                            await writable.write(prepared.data as Uint8Array<ArrayBuffer>);
+                        } finally {
+                            await writable.close();
+                        }
+                        savedCount++;
+                    } else {
+                        zipEntries.push({ name: prepared.fileName, data: prepared.data, mtime: prepared.mtime });
+                        savedCount++;
+                    }
+                } catch (error) {
+                    if (controller.signal.aborted) throw error;
+                    failedCount++;
+                    console.warn('[gallery] bulk download skipped artwork', item.id, error);
+                }
+                bulkDownloadProgress.value = { done: i + 1, total: selectedItems.length };
+            }
+
+            check();
+            if (!savedCount) {
+                if (canNotify()) showToast('选中的作品原图暂时都无法读取，未导出任何文件', 'warning');
+                return;
+            }
+
+            if (zipEntries.length) {
+                const zipBlob = buildStoreZip(zipEntries);
+                triggerBlobDownload(zipBlob, buildBatchArchiveName(zipEntries.length), controller.signal);
+                if (canNotify()) {
+                    showToast(
+                        failedCount
+                            ? `已打包下载 ${savedCount} 幅原图（${failedCount} 幅原图缺失已跳过）`
+                            : `已打包下载 ${savedCount} 幅原图`,
+                        failedCount ? 'warning' : 'success',
+                    );
+                }
+                return;
+            }
+
+            if (canNotify()) {
+                const target = desktopDirPath ? `到 ${desktopDirPath}` : '到所选文件夹';
+                showToast(
+                    failedCount
+                        ? `已导出 ${savedCount} 幅原图${target}（${failedCount} 幅原图缺失已跳过）`
+                        : `已导出 ${savedCount} 幅原图${target}`,
+                    failedCount ? 'warning' : 'success',
+                );
+            }
+        } catch (error) {
+            if (canNotify() && (!controller.signal.aborted || sourceChanged)) {
+                showToast(error instanceof Error ? error.message : '批量下载失败，请重试', 'warning');
+            }
+        } finally {
+            if (exportToken) {
+                void desktop?.finishExportDirectory?.(exportToken).catch(() => {});
+            }
+            stopRuntime(); stopResources();
+            if (downloadController === controller) downloadController = null;
+            bulkDownloadProgress.value = null;
+            bulkDownloading.value = false;
+        }
+    }
+
+    return {
+        downloading: readonly(downloading),
+        bulkDownloading: readonly(bulkDownloading),
+        bulkDownloadProgress: readonly(bulkDownloadProgress),
+        downloadCurrent,
+        bulkDownload,
+        copyPrompt,
+    };
 }

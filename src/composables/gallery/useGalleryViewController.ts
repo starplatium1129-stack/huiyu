@@ -276,7 +276,7 @@ export function useGalleryViewController() {
   })
 
   watch([current, viewerIndex], ([value, index]) => {
-    if (value && index >= 0) {
+    if (value && index >= 0 && visible.value[index]?.id === value.id) {
       displayedCurrent.value = value
       displayedIndex.value = index
     }

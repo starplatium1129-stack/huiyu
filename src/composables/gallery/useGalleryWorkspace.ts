@@ -533,9 +533,10 @@ export function useGalleryWorkspace() {
         scheduleWallScan();
     });
     watch(masonryGroups, scheduleWallScan);
-    const actions = useGalleryExports({ current, stamp, sceneTitle, characterName, showToast });
+    const actions = useGalleryExports({ current, visible, history, selectedIds, stamp, sceneTitle, characterName, showToast });
     const { copyPrompt } = actions;
     function downloadCurrent(): Promise<void> { return actions.downloadCurrent(); }
+    function bulkDownload(): Promise<void> { return actions.bulkDownload(); }
     const trashActions = useGalleryTrash({ trashMode, trashItems, trashBusy, showToast, loadGalleryStorage });
     const { clearTrash, trashClearing, trashLoading, trashError } = trashActions;
     function loadTrash(): Promise<void> { return trashActions.loadTrash(); }
@@ -565,6 +566,6 @@ closeBtn, viewerEl, infoEl, infoToggleBtn, infoCloseBtn, sentinelEl, shellEl,
         measure, cardUrls, onHdLoad, missingImageIds, formatDate, stamp,
         hasMoreToRender, pagedVisible, viewerIndex, idleMediaSuspended, infoOpen, infoDrawerHidden, toggleInfoDrawer, closeInfoDrawer, closeViewer, onViewerClosed,
         compareMode, hasComparableImage, viewerUrl, viewerLoadFailed, retryViewerImage, neighborPreviews, parentImageUrl, parentImageLabel, parentImageStatus, retryParentImage, current, characterName,
-        facts, downloadCurrent, downloading: actions.downloading, copyPrompt, showToast, releaseCardResources,
+        facts, downloadCurrent, downloading: actions.downloading, bulkDownload, bulkDownloading: actions.bulkDownloading, bulkDownloadProgress: actions.bulkDownloadProgress, copyPrompt, showToast, releaseCardResources,
     };
 }

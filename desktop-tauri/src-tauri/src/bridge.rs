@@ -119,6 +119,15 @@ pub fn companion_set_static_mask(window: tauri::WebviewWindow, mask: Option<crat
 }
 
 #[tauri::command]
+pub async fn companion_set_capture_excluded(window: tauri::WebviewWindow, excluded: bool) -> Result<(), String> {
+    if !matches!(window.label(), "companion" | "companion-chat") {
+        return Err("仅桌宠与悬浮对白窗口可切换截屏隐身状态".into());
+    }
+    crate::companion_window::set_capture_excluded(window.app_handle(), window.label(), excluded).await;
+    Ok(())
+}
+
+#[tauri::command]
 pub fn hide(app: AppHandle) {
     crate::main_shared::hide_companion(&app);
 }

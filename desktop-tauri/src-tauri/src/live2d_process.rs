@@ -26,6 +26,7 @@ static GENERATION: AtomicU64 = AtomicU64::new(0);
 static EVENT_GENERATION: Mutex<u64> = Mutex::new(0);
 static SHUTTING_DOWN: AtomicBool = AtomicBool::new(false);
 static USER_ENABLED: AtomicBool = AtomicBool::new(false);
+static CAPTURE_EXCLUDED: AtomicBool = AtomicBool::new(false);
 const CHILD_ENV: &str = "AICS_LIVE2D_CHILD";
 const MAX_PENDING: usize = 32;
 
@@ -89,6 +90,17 @@ impl RendererProcess {
     pub(crate) fn hint_inference_pressure(&self, busy: bool) {
         let id = self.next_id.fetch_add(1, Ordering::Relaxed);
         let Ok(mut bytes) = serde_json::to_vec(&Request { id, command: Command::SetInferencePressure { busy } }) else { return; };
+        bytes.push(b'\n');
+        let Ok(_admission) = self.pending.try_lock() else { return; };
+        if self.stopped.load(Ordering::Acquire) || self.shutdown_requested.load(Ordering::Acquire) { return; }
+        if let Ok(writer) = self.writer.try_lock() {
+            if let Some(writer) = writer.as_ref() { let _ = writer.try_send(bytes); }
+        }
+    }
+
+    pub(crate) fn hint_capture_excluded(&self, excluded: bool) {
+        let id = self.next_id.fetch_add(1, Ordering::Relaxed);
+        let Ok(mut bytes) = serde_json::to_vec(&Request { id, command: Command::SetCaptureExcluded { excluded } }) else { return; };
         bytes.push(b'\n');
         let Ok(_admission) = self.pending.try_lock() else { return; };
         if self.stopped.load(Ordering::Acquire) || self.shutdown_requested.load(Ordering::Acquire) { return; }
@@ -276,6 +288,13 @@ fn spawn(emit: EventSink) -> Result<Starting, String> {
     Ok(Starting { process, accepted: false })
 }
 
+pub(crate) fn set_capture_excluded(excluded: bool) {
+    CAPTURE_EXCLUDED.store(excluded, Ordering::Release);
+    if let Some(process) = current() {
+        process.hint_capture_excluded(excluded);
+    }
+}
+
 pub(crate) fn release_hidden() {
     let Some(process) = current() else { return; };
     let id = process.next_id.fetch_add(1, Ordering::Relaxed);
@@ -323,6 +342,9 @@ pub async fn get_or_start(assets_root: PathBuf, local_root: Option<PathBuf>, emi
         assets_root: assets_root.to_string_lossy().into_owned(),
         local_root: local_root.map(|path| path.to_string_lossy().into_owned()),
     }, Duration::from_secs(35)).await?;
+    if CAPTURE_EXCLUDED.load(Ordering::Acquire) {
+        starting.process.hint_capture_excluded(true);
+    }
     if SHUTTING_DOWN.load(Ordering::SeqCst) {
         starting.process.stop("desktop exiting");
         return Err("desktop is shutting down".into());

@@ -153,6 +153,10 @@ impl ChildRuntime {
             Command::SetGaze { x, y } => self.state.publish_gaze(x, y),
             Command::SetInferencePressure { busy } => crate::live2d_renderer::render_budget::set_inference_pressure(busy),
             Command::SetMaxFps { fps } => send_command(&self.state, OverlayCommand::SetMaxFps(fps))?,
+            Command::SetCaptureExcluded { excluded } => {
+                self.state.capture_excluded.store(excluded, Ordering::Release);
+                send_command(&self.state, OverlayCommand::SetCaptureExcluded(excluded))?;
+            }
             Command::HitTest { x, y } => {
                 let areas = self.acknowledged(|reply| OverlayCommand::HitTest { x, y, reply })?;
                 return Ok(json!({ "areas": areas }));

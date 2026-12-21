@@ -5,9 +5,19 @@ use windows_sys::Win32::System::RemoteDesktop::{
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     GetCursorPos, GetWindowLongPtrW, PBT_APMRESUMEAUTOMATIC, PBT_APMRESUMESUSPEND,
-    PBT_APMSUSPEND, WM_POWERBROADCAST, WM_WTSSESSION_CHANGE, WTS_SESSION_LOCK,
-    WTS_SESSION_UNLOCK,
+    PBT_APMSUSPEND, SetWindowDisplayAffinity, WDA_EXCLUDEFROMCAPTURE, WDA_NONE,
+    WM_POWERBROADCAST, WM_WTSSESSION_CHANGE, WTS_SESSION_LOCK, WTS_SESSION_UNLOCK,
 };
+
+pub(super) fn apply_capture_excluded(hwnd: HWND, excluded: bool) {
+    if hwnd.is_null() {
+        return;
+    }
+    let affinity = if excluded { WDA_EXCLUDEFROMCAPTURE } else { WDA_NONE };
+    unsafe {
+        let _ = SetWindowDisplayAffinity(hwnd, affinity);
+    }
+}
 
 fn create_overlay_window() -> Option<HWND> {
     unsafe {
@@ -141,6 +151,9 @@ pub(crate) fn overlay_window_thread(
         );
     }
     *state.hwnd.recover_lock() = Some(hwnd as isize);
+    if state.capture_excluded.load(Ordering::Acquire) {
+        apply_capture_excluded(hwnd, true);
+    }
 
     let (tx, rx): (Sender<OverlayCommand>, Receiver<OverlayCommand>) = channel();
     *state.cmd_tx.recover_lock() = Some(tx);

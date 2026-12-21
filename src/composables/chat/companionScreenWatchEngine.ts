@@ -6,10 +6,12 @@ import {
   NativeScreenError,
   type NativeScreenSource,
 } from '@/api/desktopScreenApi'
+import { acquireCompanionCaptureExclusion } from '@/platform/desktop/capabilities'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { abortableTask } from '@/utils/abortableTask'
+import type { ChatEmotion } from '@/utils/emotionRuntime'
 
 const GRID_WIDTH = 48
 const GRID_HEIGHT = 27
@@ -143,7 +145,7 @@ export interface ScreenWatchOptions {
   quiet: () => boolean
   japaneseVoice?: () => boolean
   onGesture: () => void
-  onComment: (line: string, aloud: boolean, speech: string) => void
+  onComment: (line: string, aloud: boolean, speech: string, emotion?: ChatEmotion | null) => void
   onInterrupt: () => void
 }
 
@@ -202,15 +204,35 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
   let audioTimer: ReturnType<typeof setInterval> | undefined
   let browserBaseline: ScreenWatchFrame | null = null
   let nativeBaselineLuma: string | undefined
+  let lastActiveWindowTitle = ''
+  let releaseCaptureExclusion: (() => void) | undefined
   let changedSamples = 0
   let lastAudio = -Infinity
   let lastRequest = -Infinity
   let unanswered = 0
   const recent: string[] = []
+  const recentLines: string[] = []
+
+  function clearCaptureExclusion() {
+    const fn = releaseCaptureExclusion
+    releaseCaptureExclusion = undefined
+    fn?.()
+  }
+
+  async function ensureCaptureExclusion(current: AbortController) {
+    if (releaseCaptureExclusion) return
+    const releaseFn = await acquireCompanionCaptureExclusion()
+    if (owner !== current || state.value !== 'watching' || current.signal.aborted) {
+      releaseFn()
+      return
+    }
+    releaseCaptureExclusion = releaseFn
+  }
 
   function release(message = '') {
     clearTimeout(timer)
     clearInterval(audioTimer)
+    clearCaptureExclusion()
     owner?.abort()
     request?.abort()
     owner = undefined
@@ -221,8 +243,10 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     audio = undefined
     browserBaseline = null
     nativeBaselineLuma = undefined
+    lastActiveWindowTitle = ''
     activeSourceTitle.value = ''
     recent.length = 0
+    recentLines.length = 0
     changedSamples = 0
     audioAvailable.value = false
     audioBusy.value = false
@@ -307,12 +331,14 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       notice.value = ''
       comment.value = ''
       nativeBaselineLuma = undefined
+      lastActiveWindowTitle = ''
       changedSamples = 0
       lastRequest = -Infinity
       unanswered = 0
       frameAvailable.value = true
       state.value = 'watching'
-      if (owner === current) void sample(true)
+      await ensureCaptureExclusion(current)
+      if (owner === current && state.value === 'watching') void sample(true)
       return
     }
     const current = owner = new AbortController()
@@ -367,6 +393,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     if (state.value !== 'watching') return
     clearTimeout(timer)
     clearInterval(audioTimer)
+    clearCaptureExclusion()
     request?.abort()
     request = undefined
     inspecting.value = false
@@ -375,6 +402,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     void audio?.suspend().catch(() => {})
     browserBaseline = null
     nativeBaselineLuma = undefined
+    lastActiveWindowTitle = ''
     changedSamples = 0
     notice.value = message
     options.onInterrupt()
@@ -392,6 +420,12 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       if (owner === current && state.value === 'watching') pause('共享画面还未恢复，请检查共享窗口。')
     })
     startAudioMeter()
+    if (nativeMode.value) {
+      void ensureCaptureExclusion(current).then(() => {
+        if (owner === current && state.value === 'watching') schedule()
+      })
+      return
+    }
     schedule()
   }
 
@@ -401,6 +435,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     manual: boolean,
     current: AbortController,
     active: AbortController,
+    activeWindowTitle = '',
   ) {
     const character = options.character()
     const signal = AbortSignal.any([active.signal, current.signal, AbortSignal.timeout(25_000)])
@@ -408,8 +443,10 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       connection,
       character,
       frame: frameDataUrl,
-      manual,
       previous: comment.value,
+      recentComments: recentLines,
+      activeWindowTitle,
+      manual,
       japaneseVoice: Boolean(options.japaneseVoice?.()),
       signal,
     })
@@ -423,10 +460,12 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     if (!normalized || !manual && recent.includes(normalized)) return
     recent.push(normalized)
     if (recent.length > 4) recent.shift()
+    recentLines.push(line)
+    if (recentLines.length > 3) recentLines.shift()
     if (!manual) unanswered++
     comment.value = line
     trackAudio()
-    options.onComment(line, !options.quiet() && !audioBusy.value, result.speech)
+    options.onComment(line, !options.quiet() && !audioBusy.value, result.speech, result.emotion)
   }
 
   async function sampleNative(manual: boolean, current: AbortController) {
@@ -434,8 +473,9 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     try {
       if (options.chatting() || !manual && (options.drafting() || options.quiet())) return
       const now = performance.now()
-      const cooldown = PACE_MS[pace.value] * (1 + Math.min(2, unanswered) * 0.25)
-      if (!manual && now - lastRequest < cooldown) return
+      const baseCooldown = PACE_MS[pace.value] * (1 + Math.min(2, unanswered) * 0.25)
+      const fastWindowCooldown = Math.max(5_000, PACE_MS[pace.value] * 0.5)
+      if (!manual && now - lastRequest < fastWindowCooldown) return
       const probeSignal = AbortSignal.any([current.signal, AbortSignal.timeout(8_000)])
       const frame = await captureNativeScreenFrame({
         sourceId: selectedSourceId.value,
@@ -447,15 +487,32 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       if (owner !== current || state.value !== 'watching' || current.signal.aborted) return
       frameAvailable.value = true
       activeSourceTitle.value = frame.sourceTitle
+      const activeWindowTitle = frame.activeWindowTitle || ''
+      const windowSwitched = Boolean(activeWindowTitle && lastActiveWindowTitle && activeWindowTitle !== lastActiveWindowTitle)
+      if (activeWindowTitle) lastActiveWindowTitle = activeWindowTitle
       if (!nativeBaselineLuma) nativeBaselineLuma = frame.luma
       if (frame.changed) changedSamples++
       else changedSamples = 0
-      if (!manual && (!frame.changed || changedSamples < 1)) return
-      const imageDataUrl = frame.imageDataUrl
+      const requiredCooldown = windowSwitched ? fastWindowCooldown : baseCooldown
+      if (!manual && (now - lastRequest < requiredCooldown || (!frame.changed && !windowSwitched) || (!windowSwitched && changedSamples < 1))) return
+      let imageDataUrl = frame.imageDataUrl
+      let nextLuma = frame.luma
+      if (!imageDataUrl && windowSwitched) {
+        const forced = await captureNativeScreenFrame({
+          sourceId: selectedSourceId.value,
+          baselineLuma: nativeBaselineLuma,
+          forceImage: true,
+          maxDim: 1024,
+          quality: 78,
+        }, probeSignal)
+        if (owner !== current || state.value !== 'watching' || current.signal.aborted) return
+        imageDataUrl = forced.imageDataUrl
+        nextLuma = forced.luma
+      }
       if (!imageDataUrl) return
       const connection = options.connection()
       if (!connection) { release('视觉聊天连接已改变，请重新开启看屏。'); return }
-      nativeBaselineLuma = frame.luma
+      nativeBaselineLuma = nextLuma
       changedSamples = 0
       lastRequest = now
       if (manual) unanswered = 0
@@ -463,7 +520,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       active = request = new AbortController()
       inspecting.value = true
       notice.value = ''
-      await requestComment(connection, imageDataUrl, manual, current, active)
+      await requestComment(connection, imageDataUrl, manual, current, active, activeWindowTitle)
     } catch (error) {
       if (owner !== current || current.signal.aborted || active?.signal.aborted) return
       if (error instanceof NativeScreenError) {

@@ -30,6 +30,8 @@ pub(super) struct ScreenFrameResponse {
     pub luma: String,
     pub source_title: String,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_window_title: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub image_data_url: Option<String>,
 }
 
@@ -129,9 +131,9 @@ mod win {
                     SetThreadDpiAwarenessContext,
                 },
                 WindowsAndMessaging::{
-                    EnumWindows, GWL_EXSTYLE, GetWindowLongW, GetWindowRect, GetWindowTextLengthW,
-                    GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible,
-                    MONITORINFOF_PRIMARY, WS_EX_TOOLWINDOW,
+                    EnumWindows, GWL_EXSTYLE, GetForegroundWindow, GetWindowLongW, GetWindowRect,
+                    GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic,
+                    IsWindow, IsWindowVisible, MONITORINFOF_PRIMARY, WS_EX_TOOLWINDOW,
                 },
             },
         },
@@ -257,9 +259,24 @@ mod win {
             "Program Manager"
                 | "Windows Input Experience"
                 | "Microsoft Text Input Application"
+                | "Task Switching"
+                | "任务切换"
                 | "绘遇 Companion"
                 | "绘遇对白"
+                | "aics-live2d-overlay"
         )
+    }
+
+    pub(super) fn foreground_window_title() -> Option<String> {
+        let hwnd = unsafe { GetForegroundWindow() };
+        if hwnd.is_null() || unsafe { IsWindowVisible(hwnd) } == 0 {
+            return None;
+        }
+        let title = window_title(hwnd)?;
+        if skip_window_title(&title) {
+            return None;
+        }
+        Some(title.chars().take(80).collect())
     }
 
     unsafe extern "system" fn enum_window_cb(hwnd: HWND, data: LPARAM) -> BOOL {
@@ -531,6 +548,11 @@ pub(super) fn capture_frame(
     #[cfg(windows)]
     {
         let (bgra, width, height, source_title) = win::capture_source_bgra(source_id)?;
+        let active_window_title = if source_id.is_some_and(|s| s.starts_with("window:")) {
+            Some(source_title.chars().take(80).collect())
+        } else {
+            win::foreground_window_title()
+        };
         let (luma, has_picture) = compute_luma(&bgra, width as usize, height as usize);
         if !has_picture {
             return Err(Error::coded(
@@ -557,6 +579,7 @@ pub(super) fn capture_frame(
             changed,
             luma: STANDARD.encode(&luma),
             source_title,
+            active_window_title,
             image_data_url,
         })
     }

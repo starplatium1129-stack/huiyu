@@ -1,7 +1,7 @@
 import { browserFetch } from '@/api/client'
 import { executeCompanionTool } from '@/composables/chat/executeCompanionTool'
 import { confirmAction } from '@/composables/useConfirm'
-import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
+import { acquireCompanionCaptureExclusion, getDesktopCapabilities } from '@/platform/desktop/capabilities'
 /**
  * 桌宠屏幕感知与多模态视觉工具集
  *
@@ -11,15 +11,17 @@ import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
  * 3. 角色专属看屏锐评 Prompt 生成
  */
 
+const SCREEN_SELF_AWARENESS_HINT = '（你正以桌面伙伴的身份陪在我屏幕旁边，直接用自然口语简短回应 1–2 句即可，别长篇大论播报界面；若画面里偶尔带到你自己的桌宠立绘或绘遇窗口，那是你自己，直接略过别说成陌生小人）'
+
 /** 根据角色生成看屏锐评的 Prompt */
 export function getCharacterInspectionPrompt(character: string): string {
   if (character === 'natsume') {
-    return '（这是我当前的屏幕截图）夏目，帮我看看我现在的屏幕，用你的毒舌或傲娇口吻犀利锐评一下吧～'
+    return `${SCREEN_SELF_AWARENESS_HINT}夏目，帮我瞄一眼现在屏幕上的东西，用你平时的口吻简短锐评一两句吧～`
   }
   if (character === 'nene') {
-    return '（这是我当前的屏幕截图）宁宁学姐，快来看看我现在的屏幕，觉得怎么样呢？'
+    return `${SCREEN_SELF_AWARENESS_HINT}宁宁，看看我现在的屏幕，觉得怎么样呀？`
   }
-  return '（这是我当前的屏幕截图）帮我看看我现在的屏幕画面，并给出你的评价与互动～'
+  return `${SCREEN_SELF_AWARENESS_HINT}帮我看看现在的屏幕画面，随口聊一两句吧～`
 }
 
 /**
@@ -28,17 +30,23 @@ export function getCharacterInspectionPrompt(character: string): string {
 export async function captureScreenFrame(origin: string, signal: AbortSignal): Promise<string | null> {
   signal.throwIfAborted()
   if (getDesktopCapabilities()) {
-    const result = await executeCompanionTool('capture_screen', {}, signal, origin)
-    signal.throwIfAborted()
-    if (result.cancelled) return null
-    if (!result.ok) throw new Error(result.output || '没有截取到屏幕，请重试。')
-    if (!result.imageDataUrl) throw new Error('没有收到有效的屏幕图片，请重试。')
+    const releaseCaptureExclusion = await acquireCompanionCaptureExclusion()
     try {
-      const frame = await browserFetch(result.imageDataUrl, { signal }).then(response => response.blob())
-      return await imageForInspection(frame, signal)
-    } catch {
       signal.throwIfAborted()
-      throw new Error('屏幕图片无法读取，请重新截图。')
+      const result = await executeCompanionTool('capture_screen', {}, signal, origin)
+      signal.throwIfAborted()
+      if (result.cancelled) return null
+      if (!result.ok) throw new Error(result.output || '没有截取到屏幕，请重试。')
+      if (!result.imageDataUrl) throw new Error('没有收到有效的屏幕图片，请重试。')
+      try {
+        const frame = await browserFetch(result.imageDataUrl, { signal }).then(response => response.blob())
+        return await imageForInspection(frame, signal)
+      } catch {
+        signal.throwIfAborted()
+        throw new Error('屏幕图片无法读取，请重新截图。')
+      }
+    } finally {
+      releaseCaptureExclusion()
     }
   }
   // Browser sharing starts in the original click, before any network await.

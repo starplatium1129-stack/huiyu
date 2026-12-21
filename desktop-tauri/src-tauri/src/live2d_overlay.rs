@@ -34,8 +34,10 @@ pub fn ensure_overlay(app: &AppHandle, assets_root: std::path::PathBuf) -> Arc<L
         state.inner().clone()
     } else {
         let state = Arc::new(Live2DOverlayState::default());
-        let shown = app.state::<crate::state::AppState>().companion_presentation.recover_lock().shown;
+        let app_state = app.state::<crate::state::AppState>();
+        let shown = app_state.companion_presentation.recover_lock().shown;
         state.revealed.store(shown, Ordering::Release);
+        state.capture_excluded.store(app_state.companion_capture_excluded(), Ordering::Release);
         app.manage(state.clone());
         state
     };
@@ -113,6 +115,14 @@ pub fn set_revealed(app: &AppHandle, visible: bool) {
     if !visible && crate::live2d_process::enabled() {
         crate::live2d_process::release_hidden();
     }
+}
+
+pub fn set_capture_excluded(app: &AppHandle, excluded: bool) {
+    if let Some(state) = app.try_state::<Arc<Live2DOverlayState>>() {
+        state.capture_excluded.store(excluded, Ordering::Release);
+        let _ = send_command(&state, OverlayCommand::SetCaptureExcluded(excluded));
+    }
+    crate::live2d_process::set_capture_excluded(excluded);
 }
 
 fn overlay_assets_root(app: &AppHandle) -> std::path::PathBuf {

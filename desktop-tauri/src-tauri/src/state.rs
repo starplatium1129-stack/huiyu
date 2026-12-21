@@ -16,6 +16,8 @@ pub struct AppState {
     pub startup_dispatched: AtomicBool,
     pub companion_presentation: Mutex<crate::companion_window::Presentation>,
     pub companion_input: Mutex<crate::companion_window::InputRegions>,
+    pub companion_capture_excluded_pet: AtomicBool,
+    pub companion_capture_excluded_chat: AtomicBool,
     pub live2d_enabled: Mutex<Option<bool>>,
     pub preferences: Mutex<CompanionPreferences>,
     pub workspace_root: Mutex<String>,
@@ -39,6 +41,8 @@ impl AppState {
             startup_dispatched: AtomicBool::new(false),
             companion_presentation: Mutex::default(),
             companion_input: Mutex::default(),
+            companion_capture_excluded_pet: AtomicBool::new(false),
+            companion_capture_excluded_chat: AtomicBool::new(false),
             live2d_enabled: Mutex::new(preferences.live2d_enabled),
             preferences: Mutex::new(preferences),
             workspace_root: Mutex::new(workspace_root),
@@ -48,6 +52,12 @@ impl AppState {
 
     pub fn gateway_url(&self) -> String {
         self.gateway_endpoint.recover_lock().url.clone()
+    }
+
+    pub fn companion_capture_excluded(&self) -> bool {
+        use std::sync::atomic::Ordering;
+        self.companion_capture_excluded_pet.load(Ordering::Acquire)
+            || self.companion_capture_excluded_chat.load(Ordering::Acquire)
     }
 
     pub fn save_preferences(&self) {

@@ -15,6 +15,7 @@ export interface NativeScreenFrame {
   changed: boolean
   luma: string
   sourceTitle: string
+  activeWindowTitle?: string
   imageDataUrl?: string
 }
 
@@ -82,6 +83,7 @@ export async function captureNativeScreenFrame(
     changed?: boolean
     luma?: string
     sourceTitle?: string
+    activeWindowTitle?: string
     imageDataUrl?: string
     error?: string
     output?: string
@@ -96,6 +98,8 @@ export async function captureNativeScreenFrame(
     changed: value.changed === true,
     luma: value.luma,
     sourceTitle: typeof value.sourceTitle === 'string' ? value.sourceTitle : '主屏幕',
+    ...(typeof value.activeWindowTitle === 'string' && value.activeWindowTitle.trim()
+      ? { activeWindowTitle: value.activeWindowTitle.trim() } : {}),
     ...(typeof value.imageDataUrl === 'string' && value.imageDataUrl.startsWith('data:image/')
       ? { imageDataUrl: value.imageDataUrl } : {}),
   }

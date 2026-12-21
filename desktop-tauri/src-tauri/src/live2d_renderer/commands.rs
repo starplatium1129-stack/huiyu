@@ -14,6 +14,10 @@ pub(super) fn handle_command(
     match cmd {
         OverlayCommand::Shutdown => state.shutdown.store(true, Ordering::SeqCst),
         OverlayCommand::SetMaxFps(fps) => state.fps_limit.store(fps.min(1000), Ordering::Relaxed),
+        OverlayCommand::SetCaptureExcluded(excluded) => {
+            state.capture_excluded.store(excluded, Ordering::Release);
+            window::apply_capture_excluded(hwnd, excluded);
+        }
         OverlayCommand::Destroy { reply } => {
             unload_model(state, context, hwnd);
             reply.send(());
@@ -193,6 +197,7 @@ fn handle_model_command(
         | OverlayCommand::ReleaseHidden
         | OverlayCommand::SyncPlacement { .. }
         | OverlayCommand::SetMaxFps(_)
+        | OverlayCommand::SetCaptureExcluded(_)
         | OverlayCommand::Destroy { .. } => unreachable!(),
     }
     true

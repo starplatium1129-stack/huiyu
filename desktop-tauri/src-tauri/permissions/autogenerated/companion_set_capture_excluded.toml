@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-companion-set-capture-excluded"
+description = "Enables the companion_set_capture_excluded command without any pre-configured scope."
+commands.allow = ["companion_set_capture_excluded"]
+
+[[permission]]
+identifier = "deny-companion-set-capture-excluded"
+description = "Denies the companion_set_capture_excluded command without any pre-configured scope."
+commands.deny = ["companion_set_capture_excluded"]

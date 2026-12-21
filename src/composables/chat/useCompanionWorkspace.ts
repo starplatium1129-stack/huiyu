@@ -140,12 +140,23 @@ export function useCompanionWorkspace() {
         chatReady: computed(() => chatReady.value && !textOnlyChatProvider(chatProvider.value, strataVision.value)),
     });
     let screenVoiceMid = '';
+    let screenEmotionTimer = 0;
+    function clearScreenEmotion(reset = false) {
+        if (screenEmotionTimer) {
+            window.clearTimeout(screenEmotionTimer);
+            screenEmotionTimer = 0;
+        }
+        if (reset && !busy.value && !voice.isActive()) {
+            characterStageRef.value?.setEmotion('neutral');
+        }
+    }
     function releaseScreenVoice(stop = false) {
         if (!screenVoiceMid) return;
         const mid = screenVoiceMid;
         screenVoiceMid = '';
         if (stop && voice.ownsTurn(mid)) voice.stop({ preserveMessageAudio: true, silent: true });
         voice.clearMessages([mid]);
+        clearScreenEmotion(true);
     }
     const screenWatch = useCompanionScreenWatch({
         connection: () => screenWatchTarget.value,
@@ -159,18 +170,40 @@ export function useCompanionWorkspace() {
         quiet: () => dnd.value || inQuietHours.value,
         japaneseVoice: () => voice.wantsJapanese(currentCharacter.value.voice),
         onGesture: () => { if (autoVoice.value) voice.ensureAudioContext(); },
-        onComment: (line, aloud, speech) => {
+        onComment: (line, aloud, speech, emotion) => {
+            const targetEmotion = emotion || null;
+            if (targetEmotion && targetEmotion !== 'neutral') {
+                clearScreenEmotion(false);
+                characterStageRef.value?.setEmotion(targetEmotion);
+            }
             const voiceId = currentCharacter.value.voice;
-            if (!aloud || !autoVoice.value || voice.isActive() || !voice.readyFor(voiceId)) return;
+            const willSpeak = aloud && autoVoice.value && !voice.isActive() && voice.readyFor(voiceId);
+            if (!willSpeak) {
+                if (targetEmotion && targetEmotion !== 'neutral') {
+                    screenEmotionTimer = window.setTimeout(() => clearScreenEmotion(true), 5500);
+                }
+                return;
+            }
             releaseScreenVoice();
             screenVoiceMid = `screen-watch-${crypto.randomUUID()}`;
             const directJa = Boolean(speech) && voice.wantsJapanese(voiceId);
-            voice.startTurn({ mid: screenVoiceMid, character: activeChar.value, voice: voiceId, directJapanese: directJa });
+            voice.startTurn({ mid: screenVoiceMid, character: activeChar.value, voice: voiceId, emotion: targetEmotion ?? undefined, directJapanese: directJa });
             if (directJa) voice.appendJapanese(speech);
             else voice.append(line);
             voice.finishTurn();
         },
-        onInterrupt: () => releaseScreenVoice(true),
+        onInterrupt: () => {
+            clearScreenEmotion(true);
+            releaseScreenVoice(true);
+        },
+    });
+    watch(() => screenWatch.inspecting.value, inspecting => {
+        if (!inspecting || !desktopBridge || !desktopWindowVisible.value) return;
+        const bounds = desktopWindowBounds.value;
+        if (!bounds || typeof window === 'undefined' || !window.screen?.width || !window.screen?.height) return;
+        const screenCenterX = window.screen.width * 0.5;
+        const screenCenterY = window.screen.height * 0.45;
+        characterStageRef.value?.setGlobalPointer?.(screenCenterX, screenCenterY, bounds);
     });
     watch(voiceActive, playing => { if (!playing && !voice.isActive()) releaseScreenVoice(); });
     useCompanionPerformance({ activeChar, reminders: pendingReminders, stage: characterStageRef, voice, autoVoice, voiceActive,
@@ -391,6 +424,7 @@ export function useCompanionWorkspace() {
     });
     onUnmounted(() => {
         viewAlive = false;
+        clearScreenEmotion(false);
         cancelConversationIdle?.();
         stopCompanionSignals.forEach(stop => stop());
         window.removeEventListener('pointerdown', noteActivity);
