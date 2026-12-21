@@ -191,4 +191,9 @@ export const completed: readonly string[] = [
   'src/views/PopularSceneExplorerView.vue',
   'src/views/SceneManagerView.vue',
   'src/views/StudioProjectsView.vue',
+  // Desktop shell components.
+  'src/components/DesktopShellPreferences.vue',
+  'src/components/DesktopTitleBar.vue',
+  'src/components/DesktopUpdateBanner.vue',
+  'src/components/DesktopWindowControls.vue',
 ]
