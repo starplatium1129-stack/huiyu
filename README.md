@@ -1,144 +1,233 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo.svg">
-    <img src="assets/logo-light.svg" width="198" alt="HUIYU · 绘遇">
+    <img src="assets/logo-light.svg" width="196" alt="HUIYU · 绘遇">
   </picture>
 </p>
 
 <h1 align="center">Bring your favorite characters into your story.</h1>
 
 <p align="center">
-  HUIYU is a local AI character studio for Windows.<br>
-  Draw from a character profile, illustrate a line of dialogue, or turn a still into a short film.
+  <strong>HUIYU</strong> is a zero-Python native AI character studio for Windows.<br>
+  Cast from a character archive, illustrate a line of dialogue, or turn a still into a short film — all locally.
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">Download for Windows</a></strong> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#studio-tour">Studio tour</a> ·
-  <a href="#models-and-hardware">Models and hardware</a> ·
-  <a href="docs/INDEX.md">Docs</a> ·
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-1b1f2a?style=flat-square" alt="Windows 10/11 x64">
+  <img src="https://img.shields.io/badge/Stack-Tauri%202%20%C2%B7%20Rust%20%C2%B7%20Vue%203-262230?style=flat-square" alt="Tauri 2 · Rust · Vue 3">
+  <img src="https://img.shields.io/badge/Runtime-Zero--Python%20Native-3a2835?style=flat-square&color=c46d86" alt="Zero-Python Native">
+  <img src="https://img.shields.io/badge/License-MIT%20%2F%20AGPL--3.0-1b1f2a?style=flat-square" alt="License MIT / AGPL-3.0">
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/starplatium1129-stack/huiyu/releases/latest">Download for Windows</a></strong> &nbsp;·&nbsp;
+  <a href="#three-themes-one-click">Themes</a> &nbsp;·&nbsp;
+  <a href="#studio-tour">Studio Tour</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#models-and-hardware">Models &amp; Hardware</a> &nbsp;·&nbsp;
+  <a href="docs/INDEX.md">Docs</a> &nbsp;·&nbsp;
   <a href="README_zh.md">中文说明</a>
 </p>
 
-## What makes HUIYU different?
+<br>
 
-General-purpose image tools often start with prompts or nodes. Character chat apps start with cards and conversations. HUIYU brings both together so you can keep working with the same cast across illustrations, conversations and short films.
+<p align="center">
+  <a href="docs/images/software-preview/drawing-studio.jpg">
+    <img src="docs/images/software-preview/drawing-studio.jpg" alt="HUIYU Drawing Studio — Character picker, scene reference canvas, and native Anima controls" width="100%">
+  </a>
+</p>
 
-- **Start with a character.** Pick a character, outfit and scene. HUIYU builds the prompt for your chosen engine. You can still tune the checkpoint, style and sampling settings.
-- **Borrow just the camera angle.** Like the framing of an older piece but want a different lead? In drawing history, select **Choose what to reuse → Camera and composition**. Your current character and engine stay in place. You can bring over style, lighting and color separately.
-- **Illustrate a conversation.** Pick a message in the character room and draw that moment. Link an imported character card to a library entry to reuse its appearance for six portraits that change with the mood of the conversation.
+---
 
-[![Drawing studio with character and scene choices on the left, a central canvas and generation settings on the right](docs/images/software-preview/drawing-studio.jpg)](docs/images/software-preview/drawing-studio.jpg)
+## Why HUIYU?
 
-## Quick start
+General-purpose image generators start from raw prompts or node graphs. Character chat apps start from cards and dialogue. **HUIYU unites both into one cohesive desktop atelier** so the same cast flows naturally across illustrations, Live2D conversations, and storyboard short films.
 
-**The desktop app needs neither Node.js nor Rust.** The installer includes character thumbnails. Model weights are separate. You can browse local artwork and downloaded assets offline.
+<table>
+  <tr>
+    <td width="33.3%" valign="top">
+      <strong>Start with a Character</strong><br>
+      <sub>Pick a lead, outfit, and scene card. HUIYU compiles tailored prompts for your chosen engine while keeping checkpoints, styles, and sampling fully tunable.</sub>
+    </td>
+    <td width="33.3%" valign="top">
+      <strong>Borrow Only the Camera</strong><br>
+      <sub>Love an older composition with a new lead? Use <strong>Choose what to reuse → Camera &amp; composition</strong> — your current character and model stay untouched.</sub>
+    </td>
+    <td width="33.3%" valign="top">
+      <strong>Illustrate Any Dialogue</strong><br>
+      <sub>Turn any reply in the character room into a scene, complete with Live2D presence, expressive Japanese voice, and mood-reactive portraits.</sub>
+    </td>
+  </tr>
+</table>
 
-1. **Install HUIYU.** For a first install or repair, choose the file ending in `_x64-full-setup.exe` from [Windows releases](https://github.com/starplatium1129-stack/huiyu/releases/latest). Existing installations can use the upgrade package.
-2. **Choose where to draw.** For local generation, follow the [first-run guide](docs/guides/minimal-first-run.md) to select an AI workspace and prepare the Anima Base v1.0 image pack. Restart if prompted. You can also connect to [another HUIYU computer](docs/guides/independent-inference.md#在另一台绘遇上使用原生绘图) or an existing ComfyUI server.
-3. **Make your first image.** Open a character's inspiration gallery, pick a card and select **Draw this scene**. Check the outfit and camera, then generate. Open **My artwork** to see the result and its saved settings.
+---
+
+## Three Themes, One Click
+
+Switch visual moods anytime — from translucent **Liquid Glass**, to bold halftone **Indie Manga**, to zero-blur hand-painted **Terraria Pixel Adventure** crafted for smooth 60 FPS even on integrated GPUs.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/home.jpg">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="docs/images/software-preview/theme-atelier-light.jpg">
+          <img src="docs/images/software-preview/home.jpg" alt="Atelier Liquid Glass home screen" width="100%">
+        </picture>
+      </a>
+      <br><strong>Atelier · Liquid Glass</strong> &nbsp;<sub>Soft ambient light &amp; translucent glass</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/theme-manga-dark.jpg">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="docs/images/software-preview/theme-manga-light.jpg">
+          <img src="docs/images/software-preview/theme-manga-dark.jpg" alt="Indie Manga home screen" width="100%">
+        </picture>
+      </a>
+      <br><strong>Manga · Indie Comic</strong> &nbsp;<sub>Editorial panels &amp; crisp halftone ink</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/theme-pixel-day.jpg">
+        <img src="docs/images/software-preview/theme-pixel-day.jpg" alt="Terraria Pixel theme in Daylight Parchment mode" width="100%">
+      </a>
+      <br><strong>Pixel Adventure · Daylight Parchment</strong> &nbsp;<sub>Zero-blur pixel camp (Light)</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/theme-pixel-night.jpg">
+        <img src="docs/images/software-preview/theme-pixel-night.jpg" alt="Terraria Pixel theme in Campfire Night mode" width="100%">
+      </a>
+      <br><strong>Pixel Adventure · Campfire Night</strong> &nbsp;<sub>Zero-blur pixel camp (Dark)</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Studio Tour
+
+> Imagine a rainy-night reunion: **“The last train pulled away. Someone was waiting at the end of the platform under an umbrella.”**  
+> Start from the illustration — or from what the character says next. Click any preview to inspect full size.
+
+### <img src="docs/images/icons/character.svg" width="20" alt=""> &nbsp;01 · Cast the Scene
+
+Browse **310+ characters** across series bookshelves, open a profile for portraits and backstory, and pick from **3,800+ scene blueprints**. Scene mode recommends balanced framing and parameters; Expert mode unlocks artist styles, prompt editing, and masked outfit swaps.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/character-profile.jpg"><img src="docs/images/software-preview/character-profile.jpg" alt="Character profile with portrait, biography and drawing shortcut" width="100%"></a>
+      <br><strong>Character Profile</strong> &nbsp;<sub>Portraits, lore &amp; one-click cast</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/character-inspiration.jpg"><img src="docs/images/software-preview/character-inspiration.jpg" alt="Scene cards filtered by character and theme" width="100%"></a>
+      <br><strong>Scene Inspiration</strong> &nbsp;<sub>Curated framing &amp; mood cards</sub>
+    </td>
+  </tr>
+</table>
+
+More views: [Series Bookshelf](docs/images/software-preview/character-library.jpg) · [Reference Lookbook](docs/images/software-preview/reference-album.jpg)
+
+### <img src="docs/images/icons/chat.svg" width="20" alt=""> &nbsp;02 · From a Line of Dialogue to a Short Film
+
+**“I knew you'd take this train.”** Illustrate the reply right inside the Live2D character room, then send the saved frame straight into the storyboard workbench. Keep a consistent aspect ratio, chain each shot's tail frame into the next, and export MP4 locally.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/character-room.jpg"><img src="docs/images/software-preview/character-room.jpg" alt="Live2D character room beside a conversation" width="100%"></a>
+      <br><strong>Character Room</strong> &nbsp;<sub>Live2D, expressive voice &amp; scene illustration</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/video-studio.jpg"><img src="docs/images/software-preview/video-studio.jpg" alt="Video studio storyboard controls and monitor" width="100%"></a>
+      <br><strong>Video Studio</strong> &nbsp;<sub>Native MiniMax H3 / Wan storyboards</sub>
+    </td>
+  </tr>
+</table>
+
+For longer interactive fiction, the [Tavern Workbench](docs/guides/tavern-workbench.md) supports Tavern V2 cards (JSON / PNG), lorebooks, persona switching, and rolling summaries. The desktop companion also adds a frameless Live2D pet with native screen-awareness.
+
+### <img src="docs/images/icons/gallery.svg" width="20" alt=""> &nbsp;03 · Keep Every Recipe for Tomorrow
+
+Organize creations by character or album and inspect originals in the 3D coverflow viewer. Want to revisit the same station at dawn? Load the saved recipe, adjust the lighting, and compare changes with **Recipe Check** — loading a recipe never triggers an accidental render.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/my-works.jpg"><img src="docs/images/software-preview/my-works.jpg" alt="Artwork collection with search and filters" width="100%"></a>
+      <br><strong>My Artwork</strong> &nbsp;<sub>Organize &amp; search by character</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/images/software-preview/artwork-viewer.jpg"><img src="docs/images/software-preview/artwork-viewer.jpg" alt="3D artwork viewer with saved recipe details" width="100%"></a>
+      <br><strong>3D Artwork Viewer</strong> &nbsp;<sub>Inspect details &amp; reuse recipes</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Quick Start
+
+**No Node.js, Rust, or Python required for the desktop app.** The Windows installer bundles character thumbnails and native engines; model weights download on demand in the Control Room. Local artwork and downloaded packs work completely offline.
+
+1. **Install HUIYU** — Grab the `_x64-full-setup.exe` installer from [Windows Releases](https://github.com/starplatium1129-stack/huiyu/releases/latest) (existing users can use the compact upgrade package).
+2. **Prepare an Engine** — Follow the [First-Run Guide](docs/guides/minimal-first-run.md) to pick an AI workspace and set up the native Anima Base v1.0 pack — or connect to [another HUIYU PC](docs/guides/independent-inference.md#在另一台绘遇上使用原生绘图) or an existing ComfyUI server.
+3. **Draw Your First Scene** — Open **Inspiration**, choose a card, click **Draw this scene**, and generate. Your result and full recipe appear automatically in **My Artwork**.
 
 <details>
-<summary><strong>Which assets and voice packs can wait?</strong></summary>
+<summary><strong>Control Room · Optional assets, HD portraits &amp; offline packs</strong></summary>
 
-You don't need a character LoRA for your first Anima image. The first-run wizard checks both the image pack and the GPT-SoVITS Japanese voice pack before marking the full starter setup as ready.
+<br>
 
-Add HD portraits (`portraits`) and sample scenes (`showcase`) later under **Control Room → Resources & Assets**, or [import an offline ZIP](docs/guides/offline-resources.md). The control panel checks runtimes, verifies models and resumes interrupted downloads.
+You don't need a character LoRA for your first Anima image. Add HD portraits (`portraits`), scene showcases (`showcase`), or voice packs anytime under **Control Room → Resources &amp; Assets**, or [import an offline ZIP](docs/guides/offline-resources.md). The Control Room verifies runtimes, validates checksums, and resumes interrupted downloads automatically.
 
-[![Control panel with drawing setup and optional modules](docs/images/software-preview/control-panel.jpg)](docs/images/software-preview/control-panel.jpg)
+[![Control panel with native runtime readiness and optional modules](docs/images/software-preview/control-panel.jpg)](docs/images/software-preview/control-panel.jpg)
 
 </details>
 
 <details>
-<summary><strong>Ask an AI assistant to help with installation</strong></summary>
+<summary><strong>Let an AI coding assistant set up HUIYU for you (CLI + MCP)</strong></summary>
 
-Send this to Antigravity, Claude Code, Codex CLI or Cursor:
+<br>
+
+Paste this prompt into Antigravity, Claude Code, Codex CLI, or Cursor:
 
 > Follow `https://raw.githubusercontent.com/starplatium1129-stack/huiyu/main/AGENT_INSTALL.md` to check my GPU and disk space, then recommend an installation directory and model packs for HUIYU. Show me the download size and wait for my approval before installing. Ask separately before configuring MCP.
 
-See the [agent installation guide](AGENT_INSTALL.md) for the full procedure and approval steps.
+See [AGENT_INSTALL.md](AGENT_INSTALL.md) for the complete safety checklist and approval steps.
 
 </details>
 
-## Studio tour
+---
 
-Imagine a reunion on a rainy night. **“The last train pulled away. Someone was waiting at the end of the platform under an umbrella.”** Start with the image or with what the character says next. Click any screenshot to open it full size.
+## Models and Hardware
 
-### <img src="docs/images/icons/character.svg" width="22" alt=""> Cast the scene
+Low on VRAM? Compose characters and scenes on a thin laptop, then offload rendering to another HUIYU desktop on your LAN. Before downloading weights locally, review the [VRAM &amp; Model Guide](docs/guides/setup-and-models.md) and [Independent Inference Guide](docs/guides/independent-inference.md).
 
-Browse the library by series, then open a character profile for portraits and backstory. Pick a scene card and try moving from a wide shot of the platform to a close-up under the umbrella. Scene mode suggests settings. Expert mode lets you adjust artist styles, edit prompts and mask part of an outfit for changes.
-
-<table>
-  <tr>
-    <td width="50%"><a href="docs/images/software-preview/character-profile.jpg"><img src="docs/images/software-preview/character-profile.jpg" alt="Character profile with portrait, biography and drawing shortcut" width="100%"></a><br><strong>Character profile</strong> · Pick a lead</td>
-    <td width="50%"><a href="docs/images/software-preview/character-inspiration.jpg"><img src="docs/images/software-preview/character-inspiration.jpg" alt="Scene cards filtered by character and theme" width="100%"></a><br><strong>Inspiration</strong> · Choose a scene</td>
-  </tr>
-</table>
-
-More views: [Series bookshelf](docs/images/software-preview/character-library.jpg) · [Reference album](docs/images/software-preview/reference-album.jpg)
-
-### <img src="docs/images/icons/chat.svg" width="22" alt=""> Turn a line of dialogue into a short film
-
-**“I knew you'd take this train.”** Illustrate the reply and use the saved image as a reference. Plan three shots: the train pulls away, the umbrella tilts up, their eyes meet. Set one aspect ratio for the storyboard and use the last frame of each shot to start the next. Preview the sequence and export an MP4 on desktop.
-
-<table>
-  <tr>
-    <td width="50%"><a href="docs/images/software-preview/character-room.jpg"><img src="docs/images/software-preview/character-room.jpg" alt="Character portrait beside a conversation" width="100%"></a><br><strong>Character room</strong> · Dialogue and illustrations</td>
-    <td width="50%"><a href="docs/images/software-preview/video-studio.jpg"><img src="docs/images/software-preview/video-studio.jpg" alt="Storyboard controls, aspect ratios and film monitor" width="100%"></a><br><strong>Video studio</strong> · Shots and previews</td>
-  </tr>
-</table>
-
-For longer stories, the [Tavern workbench](docs/guides/tavern-workbench.md) lets you import and export Tavern V2 cards (JSON or PNG), keep world details in lorebooks, switch personas and track events with rolling summaries. The desktop companion also supports Live2D, voice and screen sharing.
-
-### <img src="docs/images/icons/gallery.svg" width="22" alt=""> Save the scene for another day
-
-Organize artwork by character or album, search your favorites and zoom into originals in the 3D viewer. To revisit the station at dawn, load the old recipe, change the lighting and compare your draft with the original using **Recipe check**. Loading a recipe doesn't start a generation.
-
-<table>
-  <tr>
-    <td width="50%"><a href="docs/images/software-preview/my-works.jpg"><img src="docs/images/software-preview/my-works.jpg" alt="Artwork collection with search and filters" width="100%"></a><br><strong>My artwork</strong> · Browse by character</td>
-    <td width="50%"><a href="docs/images/software-preview/artwork-viewer.jpg"><img src="docs/images/software-preview/artwork-viewer.jpg" alt="3D artwork viewer with image details" width="100%"></a><br><strong>Artwork viewer</strong> · Inspect saved settings</td>
-  </tr>
-</table>
+| Domain | Supported Engines &amp; Capabilities |
+| :--- | :--- |
+| **Drawing** | **Anima** (native zero-Python CUDA), **Krea 2**, **Qwen-Image 2.1**, **MOSS** |
+| **Video &amp; Storyboard** | **MiniMax H3** (native), **Wan 2.2** (5B / 14B), **HunyuanVideo 1.5**, **LTX-2.3 / 2.5**, **Kandinsky 6**, **Wan-Animate-2**, **LongCat** |
+| **Chat &amp; Voice** | **llama.cpp (GGUF)**, **Ollama**, OpenAI-compatible APIs · Native **Irodori-TTS** (expressive JA), **VoxCPM2** (native CUDA), **GPT-SoVITS** |
+| **Image Tools** | Local **PixAI** reverse-prompt tagging, **MangaScreen** halftones &amp; line art, **Remacri** / **UltraSharp** upscaling |
 
 <details>
-<summary><strong>Interface themes · Liquid Glass and Terraria Pixel Adventure</strong></summary>
+<summary><strong>Anima checkpoints &amp; character LoRA details</strong></summary>
 
-Liquid Glass, the default, uses translucent panels and soft ambient light. Pixel Adventure pairs wooden navigation frames with hand-drawn pixel illustrations. Both themes have light and dark modes.
+<br>
 
-<table>
-  <tr>
-    <td width="50%"><a href="docs/images/software-preview/theme-pixel-day.jpg"><img src="docs/images/software-preview/theme-pixel-day.jpg" alt="Home screen in the light pixel theme" width="100%"></a><br><strong>Daylight Parchment</strong></td>
-    <td width="50%"><a href="docs/images/software-preview/theme-pixel-night.jpg"><img src="docs/images/software-preview/theme-pixel-night.jpg" alt="Home screen in the dark pixel theme" width="100%"></a><br><strong>Campfire Night</strong></td>
-  </tr>
-</table>
+- **Anima checkpoints:** Base 1.0, Aesthetic 1.1, Yume 1.0, MiaoMiao 1.2, MiaoMiao Harem 1.6, and 2.9B.
+- **Character LoRAs:** Author-trained Anima v21 LoRAs for Ayachi Nene and Shiki Natsume, plus the Endfield character collection.
+- **Legacy note:** SD and WAI no longer accept new generations; historical tasks and artworks remain viewable.
 
 </details>
 
-## Models and hardware
+---
 
-Short on VRAM? Compose a scene on your laptop and send the drawing job to another computer running HUIYU. For local generation, check the [VRAM recommendations](docs/guides/setup-and-models.md) and [inference guide](docs/guides/independent-inference.md) before downloading weights and runtimes.
+## Run from Source
 
-- **Drawing:** Anima, Krea 2, Qwen-Image 2.1 and MOSS.
-- **Video:** Text-to-video, image-to-video, first/last-frame transitions and storyboards. Available modes depend on the model.
-- **Chat and voice:** Connect llama.cpp (GGUF), Ollama or a compatible API. Add speech with GPT-SoVITS or VoxCPM2.
-- **Image tools:** Local PixAI image tagging, MangaScreen halftones and line art, and Remacri or UltraSharp upscaling.
-
-<details>
-<summary><strong>Anima checkpoints, character LoRAs and video engines</strong></summary>
-
-- **Anima checkpoints:** Base 1.0, Aesthetic 1.1, Yume 1.0, MiaoMiao 1.2, MiaoMiao Harem 1.6 and 2.9B.
-- **Character LoRAs:** The author's Anima v21 models for Ayachi Nene and Shiki Natsume, plus the Endfield collection.
-- **Video engines:** Wan 2.2 (5B / 14B), MiniMax H3, HunyuanVideo 1.5, LTX-2.3 / 2.5, Kandinsky 6, Wan-Animate-2 and LongCat.
-
-SD and WAI no longer accept new generations. You can still view historical tasks and artwork.
-
-</details>
-
-## Run from source
-
-Source builds on Windows require Node.js ≥22.18, npm and the Rust MSVC toolchain:
+Building from source on Windows requires **Node.js ≥ 22.18**, **npm**, and the **Rust MSVC** toolchain:
 
 ```powershell
 git clone https://github.com/starplatium1129-stack/huiyu.git
@@ -148,32 +237,35 @@ npm run build
 npm run start:run
 ```
 
-See [startup and troubleshooting](STARTUP.md) for development modes. Run `npm run wf -- --help` for maintenance commands.
+See [Startup &amp; Troubleshooting](STARTUP.md) for dev modes, or run `npm run wf -- --help` for maintenance workflows.
 
 <details>
-<summary><strong>Project structure and automation</strong></summary>
+<summary><strong>Repository layout &amp; CLI / MCP automation</strong></summary>
 
-- `src/` — Vue studio, prompt compiler and platform adapters. Web mode uses IndexedDB.
-- `desktop-tauri/` — Tauri 2 desktop host, tray, native Live2D and installer.
-- `runtime-rs/` — Rust gateway, persistent tasks, SQLite workspace and model connections.
-- `types/`, `tools/`, `scripts/` — Shared types, Python inference workers, build and maintenance tools.
+<br>
 
-The runtime reads characters, outfits, scenes and blueprints from `content/catalog.sqlite`. The `data/catalog/` directory holds explicitly exported snapshots.
+- `src/` — Vue 3 studio, prompt compiler, theme system, and platform adapters (IndexedDB in Web mode).
+- `desktop-tauri/` — Tauri 2 desktop host, tray, native Live2D companion, and Windows installer.
+- `runtime-rs/` — Rust gateway, persistent job queue, SQLite catalog &amp; workspace, native inference/voice orchestration.
+- `types/`, `tools/`, `scripts/` — Shared contracts, native C++/CUDA runners, optional Python adapters, build and maintenance tools.
 
-[Muse and local agents](docs/guides/remote-and-muse.md) can use the CLI to search the catalog, submit drawings, render videos and synthesize speech. A batch key lets another agent pick up the job or check errors. The guide also covers MCP, QQ and WeChat.
+The runtime reads characters, outfits, scenes, and blueprints from `content/catalog.sqlite`; `data/catalog/` stores explicitly exported snapshots.  
+[Muse &amp; Local Agents](docs/guides/remote-and-muse.md) can search the catalog, submit drawings, render videos, and synthesize speech via the zero-dependency native CLI, MCP server, QQ, or WeChat bridges.
 
 </details>
 
-## Project and licensing
+---
 
-HUIYU is a personal, non-commercial hobby project shared with friends. It is not affiliated with any anime or game rights holders.
+## Project &amp; Licensing
 
-- Original HUIYU code is available under the [MIT license](LICENSE).
-- The Rust runtime links [RustXNG](https://github.com/sahenjp/RustXNG/tree/08338038491d57adcfa4990ddf3d8925af292f4e). The combined runtime falls under [AGPL-3.0-or-later](assets/licenses/rustxng-AGPL-3.0.txt). Releases must provide corresponding source and retain the [notice](assets/licenses/rustxng-NOTICE.txt).
-- Models, characters, Live2D assets and images retain their respective licenses.
+HUIYU is a personal, non-commercial hobby project shared with friends, with no affiliation to any anime or game rights holders.
+
+- Original HUIYU source code is licensed under the [MIT License](LICENSE).
+- The Rust runtime links [RustXNG](https://github.com/sahenjp/RustXNG/tree/08338038491d57adcfa4990ddf3d8925af292f4e); the combined runtime falls under [AGPL-3.0-or-later](assets/licenses/rustxng-AGPL-3.0.txt). Redistributions must provide corresponding source and retain the [notice](assets/licenses/rustxng-NOTICE.txt).
+- Third-party models, characters, Live2D assets, and reference images retain their respective licenses.
 
 <p align="center">
-  <a href="docs/INDEX.md">Documentation</a> ·
-  <a href="https://github.com/starplatium1129-stack/huiyu/releases">Release notes</a> ·
-  <a href="https://github.com/starplatium1129-stack/huiyu/issues">Report an issue</a>
+  <a href="docs/INDEX.md">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://github.com/starplatium1129-stack/huiyu/releases">Release Notes</a> &nbsp;·&nbsp;
+  <a href="https://github.com/starplatium1129-stack/huiyu/issues">Report an Issue</a>
 </p>
