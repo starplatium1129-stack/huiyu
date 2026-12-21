@@ -197,6 +197,7 @@ function useDesktopUpdater() {
  * 审计 2026-09-05 P2-04：横幅只在桌面壳内渲染；普通浏览器既不检查也不显示，
  * 不会再看到与自己无关的「仅桌面端支持自动更新」报错。
  */
+import { desktopShellText as t } from '@/i18n/desktopShell'
 import { onDesktopShellMenuAction } from '@/platform/desktop/shell'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 
@@ -238,20 +239,20 @@ onScopeDispose(() => {
 </script>
 
 <template>
-  <section v-if="supported && (availableVersion || installing || checking || statusText || errorText || latestNotice)" class="desktop-update-banner tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-s-3 tw:rounded-md tw:text-primary tw:text-body-sm tw:leading-body" aria-label="桌面更新">
+  <section v-if="supported && (availableVersion || installing || checking || statusText || errorText || latestNotice)" class="desktop-update-banner tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-s-3 tw:rounded-md tw:text-primary tw:text-body-sm tw:leading-body" :aria-label="t('desktopUpdate')">
     <div class="desktop-update-text">
       <p role="status">
-        <strong v-if="availableVersion">{{ installing ? '正在更新到' : '可更新至' }} {{ availableVersion }}</strong>
-        <strong v-else-if="checking">正在检查更新…</strong>
-        <strong v-else-if="latestNotice">已是最新版本</strong>
-        <strong v-else>{{ statusText || '桌面更新' }}</strong>
-        <span v-if="currentVersion"> · 当前 {{ currentVersion }}</span>
+        <strong v-if="availableVersion">{{ t(installing ? 'updatingTo' : 'updateAvailable', { version: availableVersion }) }}</strong>
+        <strong v-else-if="checking">{{ t('checkingUpdates') }}</strong>
+        <strong v-else-if="latestNotice">{{ t('upToDate') }}</strong>
+        <strong v-else>{{ statusText || t('desktopUpdate') }}</strong>
+        <span v-if="currentVersion"> {{ t('currentVersion', { version: currentVersion }) }}</span>
       </p>
-      <progress v-if="installing" class="desktop-update-meter" :value="progress ?? undefined" max="1" aria-label="安装包下载进度" />
+      <progress v-if="installing" class="desktop-update-meter" :value="progress ?? undefined" max="1" :aria-label="t('installerDownloadProgress')" />
       <p v-if="statusText && (installing || availableVersion)" class="desktop-update-progress">{{ statusText }}</p>
       <p v-if="errorText" class="desktop-update-error" role="alert">{{ errorText }}</p>
       <details v-if="releaseNotes && !installing">
-        <StudioDisclosureSummary>版本更新说明</StudioDisclosureSummary>
+        <StudioDisclosureSummary>{{ t('releaseNotes') }}</StudioDisclosureSummary>
         <p class="desktop-update-notes">{{ releaseNotes }}</p>
       </details>
     </div>
@@ -259,14 +260,14 @@ onScopeDispose(() => {
       <button v-if="availableVersion || installing || errorText" class="btn btn-primary btn-sm" type="button"
         :disabled="starting || cancelling || checking || reminderPending || (installing && !canCancel)"
         @click="installing ? cancelUpdate() : availableVersion ? installUpdate() : checkForUpdate()">
-        {{ starting || cancelling ? '请稍候…' : installing ? canCancel ? '取消更新' : '正在安装…' : checking ? '正在检查…' : !availableVersion ? '重新检查' : errorText ? '重试下载并安装' : '下载并安装' }}
+        {{ t(starting || cancelling ? 'pleaseWait' : installing ? canCancel ? 'cancelUpdate' : 'installingUpdate' : checking ? 'checking' : !availableVersion ? 'checkAgain' : errorText ? 'retryDownloadInstall' : 'downloadInstall') }}
       </button>
       <template v-if="availableVersion && !installing">
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="reminderPending || starting" @click="remind('later')">稍后提醒</button>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="reminderPending || starting" @click="remind('skip')">跳过此版本</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="reminderPending || starting" @click="remind('later')">{{ t('remindLater') }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="reminderPending || starting" @click="remind('skip')">{{ t('skipVersion') }}</button>
       </template>
-      <button v-if="errorText || availableVersion && !installing" class="btn btn-ghost btn-sm" type="button" @click="openReleasePage">在浏览器打开下载页</button>
-      <button v-if="latestNotice && !availableVersion && !installing" class="btn btn-quiet btn-sm" type="button" @click="dismissLatest">关闭</button>
+      <button v-if="errorText || availableVersion && !installing" class="btn btn-ghost btn-sm" type="button" @click="openReleasePage">{{ t('openDownloadPage') }}</button>
+      <button v-if="latestNotice && !availableVersion && !installing" class="btn btn-quiet btn-sm" type="button" @click="dismissLatest">{{ t('close') }}</button>
     </div>
   </section>
 </template>

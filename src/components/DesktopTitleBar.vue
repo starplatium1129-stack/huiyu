@@ -1,34 +1,34 @@
 <template>
-  <header class="desktop-titlebar" aria-label="窗口标题栏">
-    <div class="titlebar-history" role="group" aria-label="页面历史">
-      <StudioTooltip anchor content="后退">
-        <button type="button" aria-label="后退" :disabled="!canBack" @click="navigate(-1)"><ArchiveIcon name="history-back" /></button>
+  <header class="desktop-titlebar" :aria-label="t('titleBar')">
+    <div class="titlebar-history" role="group" :aria-label="t('pageHistory')">
+      <StudioTooltip anchor :content="t('goBack')">
+        <button type="button" :aria-label="t('goBack')" :disabled="!canBack" @click="navigate(-1)"><ArchiveIcon name="history-back" /></button>
       </StudioTooltip>
-      <StudioTooltip anchor content="前进">
-        <button type="button" aria-label="前进" :disabled="!canForward" @click="navigate(1)"><ArchiveIcon name="history-forward" /></button>
+      <StudioTooltip anchor :content="t('goForward')">
+        <button type="button" :aria-label="t('goForward')" :disabled="!canForward" @click="navigate(1)"><ArchiveIcon name="history-forward" /></button>
       </StudioTooltip>
     </div>
     <div class="titlebar-drag" data-tauri-drag-region>
       <img src="../../desktop-tauri/src-tauri/icons/icon-32.png?no-inline"
         srcset="../../desktop-tauri/src-tauri/icons/icon-32.png?no-inline 32w, ../../desktop-tauri/src-tauri/icons/icon-64.png?no-inline 64w, ../../desktop-tauri/src-tauri/icons/icon-128.png?no-inline 128w, ../../desktop-tauri/src-tauri/icons/icon-256.png?no-inline 256w"
         sizes="22px" width="22" height="22" alt="" draggable="false" />
-      <strong>绘遇 · HUIYU</strong>
+      <strong>{{ t('brandTitle') }}</strong>
       <span v-if="pageTitle" class="titlebar-page">{{ pageTitle }}</span>
     </div>
-    <div class="titlebar-tools" role="group" aria-label="画室快捷操作">
-      <StudioTooltip content="全局搜索（Ctrl/Cmd+Shift+K）">
-        <button type="button" aria-label="全局搜索" aria-keyshortcuts="Control+Shift+K Meta+Shift+K" @click="search"><ArchiveIcon name="search" /></button>
+    <div class="titlebar-tools" role="group" :aria-label="t('studioQuickActions')">
+      <StudioTooltip :content="t('globalSearchShortcut')">
+        <button type="button" :aria-label="t('globalSearch')" aria-keyshortcuts="Control+Shift+K Meta+Shift+K" @click="search"><ArchiveIcon name="search" /></button>
       </StudioTooltip>
       <div class="titlebar-status">
         <StudioTooltip :content="statusLabel">
-          <button class="titlebar-task-count" type="button" :aria-label="`${statusLabel}，打开任务中心`" @click="openRuntimeTasks">
+          <button class="titlebar-task-count" type="button" :aria-label="t('openTaskCenterLabel', { status: statusLabel })" @click="openRuntimeTasks">
             <ArchiveIcon :name="connection === 'ready' ? 'success' : connection === 'starting' ? 'info' : 'warning'" />
             <span class="titlebar-connection">{{ connectionLabel }}</span>
             <span v-if="activeCount" class="titlebar-active-count">{{ activeCount > 99 ? '99+' : activeCount }}</span>
           </button>
         </StudioTooltip>
-        <StudioTooltip anchor :content="companionVisible ? '隐藏桌宠' : '显示桌宠'">
-          <button type="button" aria-label="显示桌宠" :aria-pressed="companionVisible ?? undefined" :disabled="companionVisible === null || companionBusy"
+        <StudioTooltip anchor :content="t(companionVisible ? 'hideCompanion' : 'showCompanion')">
+          <button type="button" :aria-label="t('showCompanion')" :aria-pressed="companionVisible ?? undefined" :disabled="companionVisible === null || companionBusy"
             @click="toggleCompanion"><ArchiveIcon name="character" /></button>
         </StudioTooltip>
       </div>
@@ -49,6 +49,7 @@ import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import { openGlobalSearch } from '@/router/navigationRequests'
 import { useTaskCenter } from '@/composables/useTaskCenter'
 import { useToast } from '@/composables/useToast'
+import { desktopShellText as t } from '@/i18n/desktopShell'
 import { getDesktopRuntime, onDesktopRuntime, desktopRuntimeIdentity } from '@/platform/desktop/runtime'
 import { desktopShell } from '@/platform/desktop/shell'
 import DesktopWindowControls from './DesktopWindowControls.vue'
@@ -127,8 +128,8 @@ useDesktopTaskFeedback()
 const pageTitle = computed(() => route.meta.titleKey ? routeTitle(route) : '')
 const canBack = computed(() => Boolean(route.fullPath && router.options.history.state.back))
 const canForward = computed(() => Boolean(route.fullPath && router.options.history.state.forward))
-const connectionLabel = computed(() => connection.value === 'ready' ? '网关已连接' : connection.value === 'starting' ? '正在连接网关' : '网关未连接')
-const statusLabel = computed(() => activeCount.value ? `${connectionLabel.value}，${activeCount.value} 项进行中` : `${connectionLabel.value} · 任务中心`)
+const connectionLabel = computed(() => t(connection.value === 'ready' ? 'gatewayConnected' : connection.value === 'starting' ? 'gatewayConnecting' : 'gatewayDisconnected'))
+const statusLabel = computed(() => activeCount.value ? t('statusActive', { connection: connectionLabel.value, count: activeCount.value }) : t('statusIdle', { connection: connectionLabel.value }))
 
 function search(event: MouseEvent) {
   openGlobalSearch(event.detail ? 'pointer' : 'keyboard')
@@ -158,7 +159,7 @@ async function toggleCompanion() {
   if (companionBusy.value) return
   companionBusy.value = true
   try { await desktopShell.toggleCompanion(); await readCompanion() }
-  catch { toast.warning('桌宠暂时无法切换。') }
+  catch { toast.warning(t('companionToggleFailed')) }
   finally { companionBusy.value = false }
 }
 
