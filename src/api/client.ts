@@ -1,4 +1,5 @@
 import type { ApiClientErrorKind, ApiClientErrorOptions, ApiResponseObject } from '../types/api.ts'
+import { apiErrorsText, localizeApiErrorMessage, preloadApiErrorsLocale } from '../i18n/apiErrors.ts'
 import { isRecord as isResponseObject } from '../utils/dataRecords.ts'
 import { startDiagnosticRequest } from '../utils/localDiagnostics.ts'
 
@@ -55,42 +56,55 @@ function invalidResponse(
 
 function httpFailure(response: Response, body: ApiResponseObject | null = null): ApiClientError {
   const fields = body ?? {}
+  const code = stringField(fields, 'code')
   const detail = stringField(fields, 'detail')
-  const fallback = response.ok ? '请求返回了失败状态' : `请求失败（HTTP ${response.status}）`
-  const primary = stringField(fields, 'error') || fallback
-  return new ApiClientError(detail && detail !== primary ? `${primary}：${detail}` : primary, {
-    // An unstructured 4xx does not establish whether a write was admitted.
-    kind: body || response.status >= 500 ? 'http' : 'invalid-response',
-    status: response.status,
-    code: stringField(fields, 'code'),
-    detail,
-    retryAfterSeconds: retryAfter(fields, response),
-    responseBody: body,
-  })
+  const rawError = stringField(fields, 'error')
+  const fallback = response.ok
+    ? apiErrorsText('requestFailedStatus')
+    : apiErrorsText('httpStatusFailed', { status: response.status })
+  const primary = rawError ? localizeApiErrorMessage(rawError, code) : fallback
+  const hasDistinctDetail = Boolean(detail && detail !== rawError && detail !== primary)
+  return new ApiClientError(
+    hasDistinctDetail ? apiErrorsText('withDetail', { primary, detail: detail! }) : primary,
+    {
+      // An unstructured 4xx does not establish whether a write was admitted.
+      kind: body || response.status >= 500 ? 'http' : 'invalid-response',
+      status: response.status,
+      code,
+      detail,
+      retryAfterSeconds: retryAfter(fields, response),
+      responseBody: body,
+    },
+  )
 }
 
 export async function readResponse(response: Response, signal: AbortSignal): Promise<ApiResponseObject> {
-  const invalidBody = (detail: string) => response.ok
-    ? invalidResponse(response.status, detail)
-    : httpFailure(response)
+  const invalidBody = async (detail: string) => {
+    if (response.ok) return invalidResponse(response.status, detail)
+    await preloadApiErrorsLocale()
+    return httpFailure(response)
+  }
   let text: string
   try {
     text = await response.text()
   } catch {
     signal.throwIfAborted()
-    throw invalidBody('响应正文未能完整读取')
+    throw await invalidBody('响应正文未能完整读取')
   }
   signal.throwIfAborted()
-  if (!text.trim()) throw invalidBody('响应正文为空')
+  if (!text.trim()) throw await invalidBody('响应正文为空')
 
   let parsed: unknown
   try {
     parsed = JSON.parse(text)
   } catch {
-    throw invalidBody('响应正文不是完整、有效的 JSON')
+    throw await invalidBody('响应正文不是完整、有效的 JSON')
   }
-  if (!isResponseObject(parsed)) throw invalidBody('JSON 顶层必须是对象')
-  if (!response.ok || parsed.ok === false) throw httpFailure(response, parsed)
+  if (!isResponseObject(parsed)) throw await invalidBody('JSON 顶层必须是对象')
+  if (!response.ok || parsed.ok === false) {
+    await preloadApiErrorsLocale()
+    throw httpFailure(response, parsed)
+  }
   return parsed
 }
 

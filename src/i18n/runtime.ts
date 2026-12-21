@@ -1,5 +1,5 @@
 import { readonly, shallowRef } from 'vue'
-import { DEFAULT_UI_LOCALE, isUiLocale, type UiLocale } from './locales'
+import { DEFAULT_UI_LOCALE, isUiLocale, type UiLocale } from './locales.ts'
 
 const initialLocale = typeof document !== 'undefined' ? document.documentElement.lang : undefined
 const currentLocale = shallowRef(isUiLocale(initialLocale) ? initialLocale : DEFAULT_UI_LOCALE)
@@ -33,8 +33,15 @@ export function createTranslator<const Book extends Record<string, Message>>(boo
 
 type LazyLocale = Exclude<UiLocale, 'zh-CN'>
 type Messages<Key extends string> = Readonly<Record<Key, string>>
-type Loaders<Key extends string> = Readonly<Record<LazyLocale, () => Promise<{ default: Messages<Key> }>>>
+type LoadedModule<Key extends string> = { default: Messages<Key> } | { default: { default: Messages<Key> } }
+type Loaders<Key extends string> = Readonly<Record<LazyLocale, () => Promise<LoadedModule<Key>>>>
 type Loaded<Key extends string> = { messages: Messages<Key> } | { failedSelection: number }
+type LocalePreloader = (locale?: UiLocale) => Promise<void>
+const preloaders = new WeakMap<object, LocalePreloader>()
+
+export function preloadLocaleBook(book: object, locale?: UiLocale): Promise<void> {
+  return preloaders.get(book)?.(locale) ?? Promise.resolve()
+}
 
 /**
  * The Chinese source and its keys belong to the calling domain. Reading a phrase (not merely
@@ -43,26 +50,43 @@ type Loaded<Key extends string> = { messages: Messages<Key> } | { failedSelectio
  */
 export function createLocaleBook<const Key extends string>(domain: string, zh: Messages<Key>, loaders: Loaders<NoInfer<Key>>) {
   const pages = { en: shallowRef<Loaded<Key>>(), ja: shallowRef<Loaded<Key>>() }
-  const pending = new Set<LazyLocale>()
+  const pending = new Map<LazyLocale, Promise<void>>()
 
-  async function load(locale: LazyLocale): Promise<void> {
-    pending.add(locale)
+  function load(locale: LazyLocale): Promise<void> {
+    const existing = pending.get(locale)
+    if (existing) return existing
     const attempt = selection
-    let page: Loaded<Key>
-    try {
-      const { default: messages } = await loaders[locale]()
-      if (!messages || typeof messages !== 'object') throw new TypeError('Invalid locale module')
-      page = { messages }
-    } catch (error) {
-      page = { failedSelection: attempt }
-      console.warn(`[i18n] ${domain}/${locale} unavailable; using zh-CN.`, error)
-    } finally {
-      pending.delete(locale)
-    }
-    pages[locale].value = page
+    const task = (async () => {
+      let page: Loaded<Key>
+      try {
+        const loaded = await loaders[locale]()
+        const candidate = loaded && typeof loaded === 'object' ? loaded.default : undefined
+        const messages = (candidate && typeof candidate === 'object' && 'default' in candidate
+          && candidate.default && typeof candidate.default === 'object'
+          ? candidate.default
+          : candidate) as Messages<Key> | undefined
+        if (!messages || typeof messages !== 'object') throw new TypeError('Invalid locale module')
+        page = { messages }
+      } catch (error) {
+        page = { failedSelection: attempt }
+        console.warn(`[i18n] ${domain}/${locale} unavailable; using zh-CN.`, error)
+      } finally {
+        pending.delete(locale)
+      }
+      pages[locale].value = page
+    })()
+    pending.set(locale, task)
+    return task
   }
 
-  return (key: Key, values?: Values): string => {
+  function preload(locale: UiLocale = currentLocale.value): Promise<void> {
+    if (locale === 'zh-CN') return Promise.resolve()
+    const page = pages[locale].value
+    if (page && ('messages' in page || page.failedSelection === selection)) return Promise.resolve()
+    return load(locale)
+  }
+
+  const translate = (key: Key, values?: Values): string => {
     const locale = currentLocale.value
     if (locale !== 'zh-CN') {
       // Access the slot even on a cold read so computed/template consumers subscribe to completion.
@@ -75,4 +99,7 @@ export function createLocaleBook<const Key extends string>(domain: string, zh: M
     }
     return format(zh[key], values)
   }
+
+  preloaders.set(translate, preload)
+  return translate
 }
