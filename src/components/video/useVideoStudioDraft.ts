@@ -6,6 +6,7 @@ import { tempResultOwner } from '@/utils/tempResult'
 import { VIDEO_DRAFT_KEY } from '@/utils/storageKeys'
 import { ownsVideoDraft, registerVideoDraftCloseGuard } from '@/storage/videoDraftStorage'
 import type { VideoPromptDrafts } from '../../../types/videoPrompt'
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic'
 
 /** Editable frame references and parameters; admission belongs to useVideoRequest. */
 interface VideoStudioDraftDeps {
@@ -50,14 +51,14 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
 
   function checkOwner() {
     if (ownsVideoDraft(owner)) return
-    throw new Error('视频所属资料已变化，请回到原工作区保存')
+    throw new Error(t('videoDraftOwnerChangedSave'))
   }
 
   function persistDraft(sourceImageId?: string): boolean {
     if (disposed || restoring) return false
     try { checkOwner() } catch {
       saveFailed = true
-      deps.onPersistError('视频草稿所属资料已变化，原内容仍在页面中；请恢复原工作区后保存')
+      deps.onPersistError(t('videoDraftOwnerChangedKept'))
       return false
     }
     if (sourceImageId) importSourceImageId = sourceImageId
@@ -88,14 +89,14 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
     }
     saveFailed = !videoStore.saveVideoDraft(draft)
     if (saveFailed) {
-      deps.onPersistError(videoStore.draftIssue || '视频草稿尚未保存：内容仍在页面中，请保持窗口打开并重试')
+      deps.onPersistError(videoStore.draftIssue || t('videoDraftNotSaved'))
     }
     return !saveFailed
   }
 
   async function persistAndConfirm(sourceImageId?: string) {
     checkOwner()
-    if (!persistDraft(sourceImageId)) throw new Error('视频草稿保存失败')
+    if (!persistDraft(sourceImageId)) throw new Error(t('videoDraftSaveFailed'))
     await videoStore.confirmDrafts([VIDEO_DRAFT_KEY])
     checkOwner()
   }
@@ -132,7 +133,7 @@ export function useVideoStudioDraft(deps: VideoStudioDraftDeps) {
   function restoreDraft(): void {
     if (disposed) return
     try { checkOwner() } catch {
-      deps.onPersistError('视频草稿所属资料尚未确认，请恢复原工作区连接后重新进入页面')
+      deps.onPersistError(t('videoDraftOwnerUnconfirmed'))
       return
     }
     const draft = videoStore.videoDraft

@@ -243,6 +243,7 @@ export interface PromptReport {
   negativeCount: number
   level: 'ok' | 'warn' | 'over'
   label: string
+  statusCode?: 'balanced' | 'overloaded' | 'tooLong' | 'sparse'
   warnings: string[]
 }
 
@@ -349,15 +350,16 @@ export function analyzeParts(parts: PromptPart[], engine?: PromptEngine, profile
 
   let level: 'ok' | 'warn' | 'over' = 'ok'
   let label = '结构均衡'
+  let statusCode: PromptReport['statusCode'] = 'balanced'
   // Krea 是纯散文：逗号切分出的「片段数」不是 token 数，跳过数量阈值，避免误报信息偏少/过载。
   if (!isNaturalLanguage) {
-    if (positive.length > 90) { level = 'over'; label = '标签过载'; warnings.push('正向标签超过 90 个，模型容易忽略后段。') }
-    else if (positive.length > 72) { level = 'warn'; label = '偏长'; warnings.push('正向标签超过 72 个，建议精简。') }
-    else if (positive.length < 8) { level = 'warn'; label = '信息偏少'; warnings.push('正向标签过少，画面可能缺少细节。') }
+    if (positive.length > 90) { level = 'over'; label = '标签过载'; statusCode = 'overloaded'; warnings.push('正向标签超过 90 个，模型容易忽略后段。') }
+    else if (positive.length > 72) { level = 'warn'; label = '偏长'; statusCode = 'tooLong'; warnings.push('正向标签超过 72 个，建议精简。') }
+    else if (positive.length < 8) { level = 'warn'; label = '信息偏少'; statusCode = 'sparse'; warnings.push('正向标签过少，画面可能缺少细节。') }
   }
   const violations = checkArtDirection(parts.map(p => p.text).join(', '), profile)
   if (violations.length) warnings.push('违反美术规范：' + violations.join(', '))
-  if (warnings.length && level === 'ok') { level = 'warn'; label = warnings[0] }
+  if (warnings.length && level === 'ok') { level = 'warn'; label = warnings[0]; statusCode = undefined }
   if (warnings.length > 2) level = 'over'
-  return { positiveCount: positive.length, negativeCount: negative.length, level, label, warnings }
+  return { positiveCount: positive.length, negativeCount: negative.length, level, label, statusCode, warnings }
 }

@@ -1,21 +1,21 @@
 <template>
-  <nav class="shot-storyboard tw:min-w-0 tw:max-w-full tw:p-s-4 tw:rounded-lg" aria-label="镜头首帧总览">
-    <header><div><span class="storyboard-kicker tw:text-accent tw:text-body-sm">STORYBOARD / 镜头手帖</span><h3>先看顺序，再推敲每一镜。</h3></div><span class="storyboard-total tw:text-secondary tw:text-body-sm">{{ shots.length }} 镜 · {{ totalDuration }} 秒</span></header>
+  <nav class="shot-storyboard tw:min-w-0 tw:max-w-full tw:p-s-4 tw:rounded-lg" :aria-label="videoShotEditorText('stripNavAria')">
+    <header><div><span class="storyboard-kicker tw:text-accent tw:text-body-sm">{{ videoShotEditorText('stripKicker') }}</span><h3>{{ videoShotEditorText('stripHeading') }}</h3></div><span class="storyboard-total tw:text-secondary tw:text-body-sm">{{ videoShotEditorText('stripTotal', { count: shots.length, seconds: totalDuration }) }}</span></header>
     <div class="storyboard-frames tw:flex tw:min-w-0 tw:max-w-full tw:gap-s-3 tw:overflow-x-auto">
-      <button v-for="(shot, index) in shots" :key="shotKey(shot)" type="button" class="storyboard-frame tw:flex tw:min-w-0 tw:p-0 tw:rounded-md tw:overflow-hidden tw:text-primary tw:cursor-pointer tw:text-left" :aria-label="`查看镜头 ${index + 1}`" @click="emit('locate', index)">
+      <button v-for="(shot, index) in shots" :key="shotKey(shot)" type="button" class="storyboard-frame tw:flex tw:min-w-0 tw:p-0 tw:rounded-md tw:overflow-hidden tw:text-primary tw:cursor-pointer tw:text-left" :aria-label="videoShotEditorText('stripViewShotAria', { index: index + 1 })" @click="emit('locate', index)">
         <span class="storyboard-sprocket" aria-hidden="true" />
         <span class="storyboard-media tw:block tw:w-full tw:overflow-hidden">
-          <img :crossorigin="runtimeResourceCors()" v-if="shot.imageUrl && !failedSources.has(shot.imageUrl)" :key="shot.imageUrl" :src="resolveRuntimeUrl(shot.imageUrl)" :alt="`镜头 ${index + 1} 首帧`" loading="lazy" decoding="async" @error="markFailed" />
-          <span v-else class="storyboard-placeholder tw:flex tw:h-full tw:items-center tw:justify-center tw:flex-col tw:gap-s-2 tw:text-secondary tw:text-body-sm"><ArchiveIcon :name="shot.shotSize === 'wide' ? 'wideshot' : shot.shotSize === 'closeup' ? 'closeup' : 'midshot'" /><span>{{ shot.imageUrl ? '首帧暂不可读' : '待补首帧' }}</span></span>
+          <img :crossorigin="runtimeResourceCors()" v-if="shot.imageUrl && !failedSources.has(shot.imageUrl)" :key="shot.imageUrl" :src="resolveRuntimeUrl(shot.imageUrl)" :alt="videoShotEditorText('stripFirstFrameAlt', { index: index + 1 })" loading="lazy" decoding="async" @error="markFailed" />
+          <span v-else class="storyboard-placeholder tw:flex tw:h-full tw:items-center tw:justify-center tw:flex-col tw:gap-s-2 tw:text-secondary tw:text-body-sm"><ArchiveIcon :name="shot.shotSize === 'wide' ? 'wideshot' : shot.shotSize === 'closeup' ? 'closeup' : 'midshot'" /><span>{{ videoShotEditorText(shot.imageUrl ? 'stripFrameUnreadable' : 'stripFrameMissing') }}</span></span>
         </span>
-        <span class="storyboard-caption tw:flex tw:flex-wrap tw:justify-between tw:gap-s-2 tw:text-body-sm"><strong><em class="storyboard-cut">CUT {{ String(index + 1).padStart(2, '0') }}</em> · 镜头 {{ index + 1 }}</strong><span>{{ shot.duration }} 秒 · {{ sizeLabel(shot.shotSize) }}</span></span>
-        <span class="storyboard-description tw:overflow-hidden tw:text-secondary tw:text-body-sm tw:leading-body">{{ shot.prompt.trim() || '还没有画面描述' }}</span>
+        <span class="storyboard-caption tw:flex tw:flex-wrap tw:justify-between tw:gap-s-2 tw:text-body-sm"><strong><em class="storyboard-cut">CUT {{ String(index + 1).padStart(2, '0') }}</em> · {{ videoShotEditorText('shotNumber', { index: index + 1 }) }}</strong><span>{{ videoShotEditorText('stripShotMeta', { seconds: shot.duration, size: sizeLabel(shot.shotSize) }) }}</span></span>
+        <span class="storyboard-description tw:overflow-hidden tw:text-secondary tw:text-body-sm tw:leading-body">{{ shot.prompt.trim() || videoShotEditorText('stripEmptyPrompt') }}</span>
         <span class="storyboard-sprocket is-bottom" aria-hidden="true" />
       </button>
     </div>
     <div v-if="origins.length" class="tw:flex tw:flex-wrap tw:gap-s-3 tw:mt-s-3">
       <RouterLink v-for="origin in origins" :key="`${origin.scenarioId}:${origin.actId}`" class="btn btn-ghost btn-sm"
-        :to="storyOriginRoute(origin)">返回 {{ origin.title }}</RouterLink>
+        :to="storyOriginRoute(origin)">{{ videoShotEditorText('stripReturnOrigin', { title: origin.title }) }}</RouterLink>
     </div>
   </nav>
 </template>
@@ -26,13 +26,19 @@ import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
 import { computed, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { readStoryOrigin, storyOriginRoute } from '@/utils/artworkNavigation'
+import { videoShotEditorText } from '@/i18n/videoShotEditor'
 import type { ShotDraft } from './shotListTypes'
 const props = defineProps<{ shots: readonly ShotDraft[]; shotKey: (shot: ShotDraft) => symbol }>()
 const origins = computed(() => [...new Map(props.shots.flatMap(shot => { const origin = readStoryOrigin(shot.storyOrigin); return origin ? [[`${origin.scenarioId}:${origin.actId}`, origin] as const] : [] })).values()])
 const emit = defineEmits<{ locate: [index: number] }>()
 const failedSources = ref(new Set<string>())
 const totalDuration = computed(() => props.shots.reduce((sum, shot) => sum + shot.duration, 0))
-function sizeLabel(value: string) { return ({ wide:'全景', medium:'中景', closeup:'特写' } as Record<string, string>)[value] || '默认景别' }
+function sizeLabel(value: string) {
+  if (value === 'wide') return videoShotEditorText('shotSizeWide')
+  if (value === 'medium') return videoShotEditorText('shotSizeMedium')
+  if (value === 'closeup') return videoShotEditorText('shotSizeCloseup')
+  return videoShotEditorText('stripSizeDefault')
+}
 function markFailed(event: Event) {
   const src = (event.currentTarget as HTMLImageElement).getAttribute('src')
   if (src) failedSources.value.add(src)

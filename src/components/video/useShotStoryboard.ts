@@ -3,6 +3,7 @@ import { createVideoStoryboard } from '@/api/videoApi'
 import { useCharacterBlueprints } from '@/composables/scene/useCharacterBlueprints'
 import type { ShotDraft } from './shotListTypes'
 import { inferShotParams } from './useShotImport'
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic'
 
 export function useShotStoryboard(shots: Ref<ShotDraft[]>, routeActive: Ref<boolean>, isLocked: () => boolean, batchError: Ref<string>,
   inferDraft = (shot: ShotDraft) => inferShotParams(shot.prompt)) {
@@ -28,7 +29,7 @@ export function useShotStoryboard(shots: Ref<ShotDraft[]>, routeActive: Ref<bool
           if (!current()) return;
           if (isLocked() || storyboardBlueprintId.value !== blueprintId || storyboardIntent.value.trim() !== intent
               || JSON.stringify(shots.value) !== originalText || shots.value.some((shot, index) => shot !== originalShots[index])) {
-              batchError.value = '生成期间工作区已变化，已保留当前内容；请确认后重新生成剧本';
+              batchError.value = t('storyboardWorkspaceChanged');
               return;
           }
           shots.value.forEach(shot => { if (shot.imageUrl) URL.revokeObjectURL(shot.imageUrl); });
@@ -44,7 +45,7 @@ export function useShotStoryboard(shots: Ref<ShotDraft[]>, routeActive: Ref<bool
           storyboardIntent.value = '';
       }
       catch (error) {
-          if (current()) batchError.value = error instanceof Error ? error.message : '剧本生成失败，请稍后重试';
+          if (current()) batchError.value = error instanceof Error ? error.message : t('storyboardGenerateFailed');
       }
       finally {
           if (storyboardRequest === controller) { storyboardRequest = null; storyboardBusy.value = false; }

@@ -45,4 +45,8 @@ export default {
   visualHint: "Describe actions, expressions, outfits, and lighting…",
   detach: "Unlink scene",
   detached: "Scene unlinked; the current story was kept.",
+  storyChip1: "Nene waiting under cherry blossoms after school",
+  storyChip2: "Natsume watching her first sunrise by the sea",
+  storyChip3: "Watching summer festival fireworks in a yukata",
+  storyChip4: "A gentle moment wrapped in a scarf on a snowy day",
 } satisfies Readonly<Record<DrawingScenePanelsMessageKey, string>>

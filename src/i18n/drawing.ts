@@ -67,7 +67,7 @@ export const drawingText = createTranslator({
   materialTabs: ["素材分类", "Material categories", "素材カテゴリ"],
   charactersTab: ["角色", "Characters", "キャラクター"],
   scenesTab: ["场景", "Scenes", "シーン"],
-  descriptionTab: ["描述", "Description", "説明"],
+  descriptionTab: ["描述", "Story", "説明"],
   historyTab: ["历史", "History", "履歴"],
   creationSettings: ["创作参数", "Creation settings", "制作設定"],
   drawingTools: ["绘制工具", "Drawing tools", "描画ツール"],

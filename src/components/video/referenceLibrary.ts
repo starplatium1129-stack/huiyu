@@ -7,6 +7,7 @@ import { imageTaskArtworkId } from '@/composables/tasks/useImageTaskSession'
 import { isRecord } from '@/utils/dataRecords'
 import { withinImageDecodeBudget } from '@/utils/imageThumb'
 import { REFERENCE_TAG, referenceIdentity } from './videoReferenceRecipe'
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic'
 
 export function referenceEntry(record: ArtworkRecord) {
   const marker = referenceIdentity(record)
@@ -45,22 +46,22 @@ export async function readReferences(repository: ArtworkRepository, signal: Abor
 }
 
 async function decode(blob: Blob) {
-  if (!await withinImageDecodeBudget(blob)) throw new Error('参考图不完整或尺寸过大，请重新选择。')
+  if (!await withinImageDecodeBudget(blob)) throw new Error(t('refIncompleteOrTooLarge'))
   try {
     const bitmap = await createImageBitmap(blob)
     const { width, height } = bitmap
     bitmap.close()
     return { width, height }
-  } catch { throw new Error('参考图无法解码，请重新选择。') }
+  } catch { throw new Error(t('refDecodeFailed')) }
 }
 
 export async function checkReference(entry: ReferenceEntry, repository: ArtworkRepository, signal: AbortSignal, validated?: Blob) {
   const record = await repository.readArtwork(entry.id, signal)
   if (!record || record.image_id !== entry.imageId || referenceIdentity(record)?.key !== entry.key)
-    throw new Error('这张参考图已更改或移除，请重新选择。')
+    throw new Error(t('refChangedOrRemoved'))
   if (validated) return validated
   const blob = await repository.getImage(entry.imageId, signal)
-  if (!blob?.size) throw new Error('参考图无法读取，请重新选择。')
+  if (!blob?.size) throw new Error(t('refReadFailed'))
   await decode(blob)
   return blob
 }
@@ -72,7 +73,7 @@ export async function saveReference(task: ImageTask, context: Record<string, unk
   const existing = await repository.readArtwork(id, signal)
   check()
   if (existing) {
-    if (!isRecord(existing.postprocess) || existing.postprocess.directJobId !== task.taskId) throw new Error('作品编号已被占用，请核对作品册。')
+    if (!isRecord(existing.postprocess) || existing.postprocess.directJobId !== task.taskId) throw new Error(t('artworkIdTaken'))
     return { record: existing }
   }
   const blob = await fetchImageTaskResult(task, signal)

@@ -1,4 +1,6 @@
 import { drawingText as t } from '@/i18n/drawing'
+import { drawingCastEditorText } from '@/i18n/drawingCastEditor'
+import { drawingCastRosterText } from '@/i18n/drawingCastRoster'
 import { isMossLayoutInput } from '@/utils/mossLayout'
 import type { useDrawingCanvas } from './useNativeDrawing'
 import {
@@ -143,11 +145,11 @@ export function useDrawingWorkspaceControls(params: {
     const subject = pb.subject
     if (subject.kind === 'popular') {
       const found = pb.popularCharacters.find(item => item.id === subject.characterId)
-      return found?.displayName || '热门角色'
+      return found?.displayName || drawingCastEditorText('popular')
     }
-    if (pb.castLead?.source === 'custom') return pb.castLead.name || '原创角色'
-    if (pb.isUnbound) return '无角色'
-    return pb.char === 'natsume' ? '四季夏目' : pb.char === 'triad' ? '宁宁与夏目' : '绫地宁宁'
+    if (pb.castLead?.source === 'custom') return pb.castLead.name || drawingCastRosterText('original')
+    if (pb.isUnbound) return drawingCastEditorText('unbound')
+    return pb.char === 'natsume' ? drawingCastEditorText('natsumeFull') : pb.char === 'triad' ? drawingCastEditorText('bothStudioNames') : drawingCastEditorText('neneFull')
   })
 
   const dataToolsComp = shallowRef<Awaited<ReturnType<typeof loadDataTools>>['default']>()

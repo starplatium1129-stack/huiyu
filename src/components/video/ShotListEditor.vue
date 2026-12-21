@@ -1,27 +1,27 @@
 <template>
   <section ref="editorRoot" class="shot-editor">
     <p v-if="pendingScenarioCount" class="video-panel" role="status">
-      剧本导入待办 {{ pendingScenarioCount }} 幕。{{ scenarioImportBlocked ? '当前镜头已保留；如需导入，请先确认并清空当前镜头。' : '可继续导入或确认已保留的剧本。' }}
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="scenarioImportBlocked || batchActive || submitting" @click="retryScenarioImport">导入待办剧本</button>
+      {{ videoShotEditorText(scenarioImportBlocked ? 'scenarioPendingBlocked' : 'scenarioPendingReady', { count: pendingScenarioCount }) }}
+      <button class="btn btn-ghost btn-sm" type="button" :disabled="scenarioImportBlocked || batchActive || submitting" @click="retryScenarioImport">{{ videoShotEditorText('scenarioImportBtn') }}</button>
     </p>
     <p v-if="batchError" class="video-panel" role="status">{{ batchError }}</p>
     <p v-if="batchReadError || batchRecoveryPending" class="video-panel" role="status">
-      {{ batchReading ? '正在读取分镜批次…' : batchReadError || '原分镜请求尚未结束，不能重复提交。' }}
-      <template v-if="batchReadRetryable">仅查询已有任务，不会重新生成。
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="batchReading || submitting || cancelling || retrying || concating" :aria-busy="batchReading" @click="retryBatchRead">重新读取批次</button>
+      {{ batchReading ? videoShotEditorText('batchReading') : batchReadError || videoShotEditorText('batchOriginalPending') }}
+      <template v-if="batchReadRetryable">{{ videoShotEditorText('batchReadOnlyHint') }}
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="batchReading || submitting || cancelling || retrying || concating" :aria-busy="batchReading" @click="retryBatchRead">{{ videoShotEditorText('batchRetryRead') }}</button>
       </template>
-      <button v-if="requestPending" class="btn btn-ghost btn-sm" type="button" :disabled="cancelling || submitting || retrying" @click="cancelOriginalRequest">{{ cancelling ? '请求取消…' : '取消原请求' }}</button>
+      <button v-if="requestPending" class="btn btn-ghost btn-sm" type="button" :disabled="cancelling || submitting || retrying" @click="cancelOriginalRequest">{{ videoShotEditorText(cancelling ? 'batchAskingCancel' : 'batchCancelOriginal') }}</button>
     </p>
     <div v-if="!h3Ready" class="video-panel shot-blocked">
-      <p>{{ nativeVideo ? '原生分镜需要本机 H3 量化模型包，准备后点击「重新检测」。' : '可先编辑镜头、读取已有首帧。生成分镜短片需要 MiniMax H3 权重就绪，安装后点击「重新检测」。' }}</p>
+      <p>{{ videoShotEditorText(nativeVideo ? 'h3NotReadyNative' : 'h3NotReadyComfy') }}</p>
     </div>
 
       <ShotStoryboardStrip v-if="shots.length" :shots="shots" :shot-key="shotKey" @locate="locateShot" />
       <section class="video-panel">
         <div class="video-panel-heading">
           <div>
-            <span class="video-step">01 · 整批方向</span>
-            <h2>画幅统一，镜头自由</h2>
+            <span class="video-step">{{ videoShotEditorText('stepDirection') }}</span>
+            <h2>{{ videoShotEditorText('stepDirectionTitle') }}</h2>
           </div>
         </div>
 
@@ -57,39 +57,39 @@
       <section class="video-panel">
         <div class="video-panel-heading">
           <div>
-            <span class="video-step">02 · 分镜清单</span>
-            <h2>{{ shots.length }} 个镜头</h2>
+            <span class="video-step">{{ videoShotEditorText('stepShotList') }}</span>
+            <h2>{{ videoShotEditorText('shotListCount', { count: shots.length }) }}</h2>
           </div>
         </div>
         <div class="shot-toolbar-shell">
           <div class="shot-toolbar shot-toolbar-primary tw:p-s-2 tw:rounded-lg">
-            <button ref="addShotButton" class="btn btn-primary btn-sm" type="button" :disabled="batchActive || submitting" @click="addShot"><ArchiveIcon name="plus" />添加镜头</button>
-            <button class="btn btn-ghost btn-sm" type="button" :disabled="!shots.length || submitting || firstFrameBusy" @click="openProjectImport"><ArchiveIcon name="folder" />转入创作项目</button>
-            <StudioTooltip anchor content="写个故事梗概，AI 直接生成完整分镜表（无首帧纯文字 T2VA 也可生成）">
-              <button class="btn btn-ghost btn-sm" type="button" :disabled="scriptBusy || batchActive || submitting" @click="scriptOpen = true"><ArchiveIcon name="wand" /> AI 生成脚本</button>
+            <button ref="addShotButton" class="btn btn-primary btn-sm" type="button" :disabled="batchActive || submitting" @click="addShot"><ArchiveIcon name="plus" />{{ videoShotEditorText('addShot') }}</button>
+            <button class="btn btn-ghost btn-sm" type="button" :disabled="!shots.length || submitting || firstFrameBusy" @click="openProjectImport"><ArchiveIcon name="folder" />{{ videoShotEditorText('importToProject') }}</button>
+            <StudioTooltip anchor :content="videoShotEditorText('aiScriptTooltip')">
+              <button class="btn btn-ghost btn-sm" type="button" :disabled="scriptBusy || batchActive || submitting" @click="scriptOpen = true"><ArchiveIcon name="wand" /> {{ videoShotEditorText('aiScriptBtn') }}</button>
             </StudioTooltip>
-            <StudioTooltip anchor content="逐镜自动生成高质量首帧画面并回填；已有首帧的镜头将自动跳过，角色形象由参考卡锁定">
-              <button class="btn btn-ghost btn-sm" type="button" :disabled="firstFrameBusy || storyboardBusy || batchActive || shots.length === 0 || submitting" @click="generateFirstFrames(shots, aspectRatio)"><ArchiveIcon name="image" />{{ firstFrameBusy ? `首帧 ${firstFrameProgress}…` : '一键首帧' }}</button>
+            <StudioTooltip anchor :content="videoShotEditorText('firstFrameTooltip')">
+              <button class="btn btn-ghost btn-sm" type="button" :disabled="firstFrameBusy || storyboardBusy || batchActive || shots.length === 0 || submitting" @click="generateFirstFrames(shots, aspectRatio)"><ArchiveIcon name="image" />{{ firstFrameBusy ? videoShotEditorText('firstFrameProgress', { progress: firstFrameProgress }) : videoShotEditorText('firstFrameBtn') }}</button>
             </StudioTooltip>
-            <StudioTooltip anchor content="第 1 步：逐镜把静态绘图提示词改写成视频分镜描述，并推断景别/镜头/运动/对白（复用聊天 LLM 配置）">
-              <button class="btn btn-ghost btn-sm" type="button" :disabled="aiBusy || batchActive || !shots.length || submitting" @click="runAiRewrite"><ArchiveIcon name="spark" /> AI 整理分镜</button>
+            <StudioTooltip anchor :content="videoShotEditorText('aiRewriteTooltip')">
+              <button class="btn btn-ghost btn-sm" type="button" :disabled="aiBusy || batchActive || !shots.length || submitting" @click="runAiRewrite"><ArchiveIcon name="spark" /> {{ videoShotEditorText('aiRewriteBtn') }}</button>
             </StudioTooltip>
-            <StudioDropdownMenu label="分镜编排与质检工具">
+            <StudioDropdownMenu :label="videoShotEditorText('arrangeMenuLabel')">
               <template #trigger>
-                <button class="btn btn-ghost btn-sm shot-more-trigger" type="button" :disabled="batchActive || submitting" aria-label="更多分镜编排与质检操作">
+                <button class="btn btn-ghost btn-sm shot-more-trigger" type="button" :disabled="batchActive || submitting" :aria-label="videoShotEditorText('arrangeMenuAria')">
                   <ArchiveIcon name="filter" />
-                  <span>编排与质检</span>
+                  <span>{{ videoShotEditorText('arrangeMenuTrigger') }}</span>
                 </button>
               </template>
               <template #default="{ run }">
-                <div class="studio-dropdown-label">AI 全局编排与审查</div>
+                <div class="studio-dropdown-label">{{ videoShotEditorText('arrangeMenuGroup') }}</div>
                 <DropdownMenuItem
                   class="studio-dropdown-item"
                   :disabled="aiBusy || batchActive || shots.length < 2 || submitting"
                   @select.prevent="run(runAiPolish)"
                 >
                   <ArchiveIcon name="filter" />
-                  <span>AI 整批编排（调景别与节奏）</span>
+                  <span>{{ videoShotEditorText('aiPolishItem') }}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   class="studio-dropdown-item"
@@ -97,7 +97,7 @@
                   @select.prevent="run(runAiReview)"
                 >
                   <ArchiveIcon name="search" />
-                  <span>质量检查（排查矛盾与跳接）</span>
+                  <span>{{ videoShotEditorText('aiReviewItem') }}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   v-if="aiSnapshot"
@@ -106,7 +106,7 @@
                   @select.prevent="run(restoreAiSnapshot)"
                 >
                   <ArchiveIcon name="refresh" />
-                  <span>撤销 AI 整理</span>
+                  <span>{{ videoShotEditorText('undoAiRewrite') }}</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   v-if="polishSnapshot"
@@ -115,7 +115,7 @@
                   @select.prevent="run(restorePolishSnapshot)"
                 >
                   <ArchiveIcon name="refresh" />
-                  <span>撤销 AI 编排</span>
+                  <span>{{ videoShotEditorText('undoAiPolish') }}</span>
                 </DropdownMenuItem>
                 <div class="studio-dropdown-separator" role="separator" />
                 <DropdownMenuItem
@@ -124,7 +124,7 @@
                   @select.prevent="run(clearShots)"
                 >
                   <ArchiveIcon name="close" />
-                  <span>清空全部镜头</span>
+                  <span>{{ videoShotEditorText('clearAllShots') }}</span>
                 </DropdownMenuItem>
               </template>
             </StudioDropdownMenu>
@@ -132,28 +132,28 @@
 
           <details class="shot-blueprint-drawer">
             <StudioDisclosureSummary class="shot-blueprint-summary">
-              <span><ArchiveIcon name="clap" />从角色场景蓝图填入镜头或生成四镜剧本</span>
+              <span><ArchiveIcon name="clap" />{{ videoShotEditorText('blueprintDrawerSummary') }}</span>
             </StudioDisclosureSummary>
             <div class="shot-toolbar shot-toolbar-blueprint" data-disclosure-content>
-              <StudioSelect virtualize size="sm" label="蓝图角色" v-model="blueprintCharacter" :options="blueprintCharacters" :disabled="storyboardBusy || batchActive || submitting" />
-              <span v-if="directoryFailed" role="status">角色目录读取失败 <button class="btn btn-ghost btn-sm" type="button" @click="readCharacters">重试</button></span>
-              <span v-if="blueprintCharacter && !blueprintReady" role="status">{{ blueprintError || '正在读取角色蓝图…' }}
-                <button v-if="blueprintError" class="btn btn-ghost btn-sm" type="button" @click="retryBlueprints">重试</button>
+              <StudioSelect virtualize size="sm" :label="videoShotEditorText('blueprintCharLabel')" v-model="blueprintCharacter" :options="blueprintCharacters" :disabled="storyboardBusy || batchActive || submitting" />
+              <span v-if="directoryFailed" role="status">{{ videoShotEditorText('charDirectoryFailed') }} <button class="btn btn-ghost btn-sm" type="button" @click="readCharacters">{{ videoShotEditorText('retryBtn') }}</button></span>
+              <span v-if="blueprintCharacter && !blueprintReady" role="status">{{ blueprintError || videoShotEditorText('blueprintLoading') }}
+                <button v-if="blueprintError" class="btn btn-ghost btn-sm" type="button" @click="retryBlueprints">{{ videoShotEditorText('retryBtn') }}</button>
               </span>
-              <span v-else-if="blueprintCharacter && !sceneBlueprints.length" role="status">这个角色暂无蓝图</span>
-              <StudioSelect virtualize size="sm" label="从场景蓝图快速填充镜头描述" v-model="sceneFillId" :options="sceneFillOptions" :disabled="!sceneBlueprints.length || batchActive || submitting" />
-              <StudioSelect virtualize size="sm" label="选择场景蓝图生成四镜剧本" v-model="storyboardBlueprintId" :options="storyboardOptions" :disabled="!sceneBlueprints.length || storyboardBusy || batchActive || submitting" />
+              <span v-else-if="blueprintCharacter && !sceneBlueprints.length" role="status">{{ videoShotEditorText('blueprintEmpty') }}</span>
+              <StudioSelect virtualize size="sm" :label="videoShotEditorText('sceneFillLabel')" v-model="sceneFillId" :options="sceneFillOptions" :disabled="!sceneBlueprints.length || batchActive || submitting" />
+              <StudioSelect virtualize size="sm" :label="videoShotEditorText('storyboardBlueprintLabel')" v-model="storyboardBlueprintId" :options="storyboardOptions" :disabled="!sceneBlueprints.length || storyboardBusy || batchActive || submitting" />
               <input
                 v-model="storyboardIntent"
                 class="input shot-intent-input"
                 type="text"
                 maxlength="120"
                 :disabled="storyboardBusy || batchActive || submitting"
-                placeholder="可选 · 这一幕想发生什么"
-                aria-label="剧本创作意图（可选）"
+                :placeholder="videoShotEditorText('storyboardIntentPlaceholder')"
+                :aria-label="videoShotEditorText('storyboardIntentAria')"
               />
-              <StudioTooltip anchor content="选择场景蓝图，按起承转合即时生成四镜分镜剧本（自动提取经典台词并替换当前清单）">
-                <button class="btn btn-ghost btn-sm" type="button" :disabled="!storyboardBlueprintId || storyboardBusy || batchActive || submitting" @click="runStoryboard"><ArchiveIcon name="gallery" /> {{ storyboardBusy ? '生成中…' : '生成剧本' }}</button>
+              <StudioTooltip anchor :content="videoShotEditorText('generateStoryboardTooltip')">
+                <button class="btn btn-ghost btn-sm" type="button" :disabled="!storyboardBlueprintId || storyboardBusy || batchActive || submitting" @click="runStoryboard"><ArchiveIcon name="gallery" /> {{ videoShotEditorText(storyboardBusy ? 'generating' : 'generateScriptBtn') }}</button>
               </StudioTooltip>
             </div>
           </details>
@@ -167,26 +167,26 @@
           @apply="applyReviewSuggestion"
         />
 
-        <article v-for="(shot, index) in shots" :key="shotKey(shot)" class="shot-row" :data-shot-index="index" :data-cast-character="shotCastCharacter(shot.cast)" tabindex="-1" :aria-label="`镜头 ${index + 1} 编辑`" :data-issue="shotIssueCount(index) || undefined">
+        <article v-for="(shot, index) in shots" :key="shotKey(shot)" class="shot-row" :data-shot-index="index" :data-cast-character="shotCastCharacter(shot.cast)" tabindex="-1" :aria-label="videoShotEditorText('shotEditAria', { index: index + 1 })" :data-issue="shotIssueCount(index) || undefined">
           <header class="shot-row-head">
             <span class="shot-slate-badge"><ArchiveIcon name="clap" />CUT {{ String(index + 1).padStart(2, '0') }}</span>
-            <span class="shot-index">镜头 {{ index + 1 }}</span>
+            <span class="shot-index">{{ videoShotEditorText('shotNumber', { index: index + 1 }) }}</span>
             <span v-if="shotIssueCount(index)" class="shot-issue-badge" :data-count="shotIssueCount(index)">
-              {{ shotIssueCount(index) }} 个问题
+              {{ videoShotEditorText('shotIssueCount', { count: shotIssueCount(index) }) }}
             </span>
             <span v-if="serverShot(index)" class="shot-row-status" :data-state="serverShot(index)?.status">
               {{ shotStatusLabel(serverShot(index)?.status) }}
               <template v-if="serverShot(index)?.execution?.decoder"> · {{ serverShot(index)?.execution?.decoder }}</template>
             </span>
             <div class="shot-row-actions">
-              <StudioTooltip anchor content="上移镜头">
-                <button type="button" :disabled="index === 0 || batchActive || submitting" aria-label="上移镜头" @click="moveShotWithFocus(index, -1)"><ArchiveIcon name="chevron-down" class="shot-move-up" /></button>
+              <StudioTooltip anchor :content="videoShotEditorText('shotMoveUp')">
+                <button type="button" data-shot-move="up" :disabled="index === 0 || batchActive || submitting" :aria-label="videoShotEditorText('shotMoveUp')" @click="moveShotWithFocus(index, -1)"><ArchiveIcon name="chevron-down" class="shot-move-up" /></button>
               </StudioTooltip>
-              <StudioTooltip anchor content="下移镜头">
-                <button type="button" :disabled="index === shots.length - 1 || batchActive || submitting" aria-label="下移镜头" @click="moveShotWithFocus(index, 1)"><ArchiveIcon name="chevron-down" /></button>
+              <StudioTooltip anchor :content="videoShotEditorText('shotMoveDown')">
+                <button type="button" data-shot-move="down" :disabled="index === shots.length - 1 || batchActive || submitting" :aria-label="videoShotEditorText('shotMoveDown')" @click="moveShotWithFocus(index, 1)"><ArchiveIcon name="chevron-down" /></button>
               </StudioTooltip>
-              <StudioTooltip anchor content="删除镜头">
-                <button type="button" :disabled="batchActive || submitting" aria-label="删除镜头" @click="removeShotWithFocus(index)"><ArchiveIcon name="close" /></button>
+              <StudioTooltip anchor :content="videoShotEditorText('shotDelete')">
+                <button type="button" :disabled="batchActive || submitting" :aria-label="videoShotEditorText('shotDelete')" @click="removeShotWithFocus(index)"><ArchiveIcon name="close" /></button>
               </StudioTooltip>
             </div>
           </header>
@@ -194,7 +194,7 @@
           <div class="shot-fields">
             <label class="field shot-field-prompt">
               <span class="shot-field-head">
-                <span class="field-label">画面描述</span>
+                <span class="field-label">{{ videoShotEditorText('shotPromptLabel') }}</span>
                 <span class="shot-count" :data-warning="shot.prompt.length > 900 || undefined">{{ shot.prompt.length }} / 4000</span>
               </span>
               <textarea
@@ -203,7 +203,7 @@
                 rows="3"
                 maxlength="4000"
                 :disabled="batchActive || submitting"
-                placeholder="写清：主体动作、环境、光线、镜头意图；身份细节交给角色锚点。"
+                :placeholder="videoShotEditorText('shotPromptPlaceholder')"
                 spellcheck="false"
                 autocorrect="off"
                 autocapitalize="off"
@@ -216,22 +216,22 @@
               @draft="setComposerDraft(shot, $event)" @apply="Object.assign(shot, $event)" />
 
             <label class="field shot-field-dialogue">
-              <span class="field-label">对白（H3 原生语音 · 口型同步）</span>
+              <span class="field-label">{{ videoShotEditorText('shotDialogueLabel') }}</span>
               <div class="shot-dialogue-row">
                 <input
                   v-model="shot.dialogue"
                   class="input"
                   maxlength="300"
                   :disabled="batchActive || submitting"
-                  placeholder="可选。单句 ≤20 字更稳，例如：我在这站下车。"
+                  :placeholder="videoShotEditorText('shotDialoguePlaceholder')"
                 />
-                <StudioTooltip anchor content="AI 给 3 条台词备选（或润色你写的）">
+                <StudioTooltip anchor :content="videoShotEditorText('aiDialogueTooltip')">
                   <button
                     class="btn btn-ghost btn-sm"
                     type="button"
                     :disabled="batchActive || dialogueBusy || submitting"
                     @click="runAiDialogue(index)"
-                  ><ArchiveIcon name="chat" /> AI 台词</button>
+                  ><ArchiveIcon name="chat" /> {{ videoShotEditorText('aiDialogueBtn') }}</button>
                 </StudioTooltip>
               </div>
               <div v-if="dialogueIndex === index" class="shot-dialogue-options">
@@ -242,56 +242,56 @@
                   type="button"
                   :disabled="batchActive || submitting"
                   @click="applyDialogueOption(index, option.text)"
-                >{{ option.label }}：{{ option.text }}</button>
+                >{{ videoShotEditorText('dialogueOptionItem', { label: option.label, text: option.text }) }}</button>
                 <button
                   class="btn btn-ghost btn-sm"
                   type="button"
                   @click="dialogueIndex = -1"
-                >收起</button>
+                >{{ videoShotEditorText('collapseBtn') }}</button>
               </div>
             </label>
 
             <div class="shot-selects">
               <label class="field">
-                <span class="field-label">角色</span>
-              <StudioSelect size="sm" label="本镜出场角色" hint="选择出场角色，已上传的参考图会随镜头带入" v-model="shot.cast" :options="castOptions" :disabled="batchActive || submitting" />
+                <span class="field-label">{{ videoShotEditorText('shotCastLabel') }}</span>
+              <StudioSelect size="sm" :label="videoShotEditorText('shotCastSelectLabel')" :hint="videoShotEditorText('shotCastSelectHint')" v-model="shot.cast" :options="castOptions" :disabled="batchActive || submitting" />
               </label>
               <label class="field">
-                <span class="field-label">景别</span>
-                <StudioSelect size="sm" label="景别" v-model="shot.shotSize" :options="shotSizeOptions" :disabled="batchActive || submitting" />
+                <span class="field-label">{{ videoShotEditorText('shotSizeLabel') }}</span>
+                <StudioSelect size="sm" :label="videoShotEditorText('shotSizeLabel')" v-model="shot.shotSize" :options="shotSizeOptions" :disabled="batchActive || submitting" />
               </label>
               <label class="field">
-                <span class="field-label">镜头运动</span>
-                <StudioSelect size="sm" label="镜头运动" v-model="shot.camera" :options="cameraOptions" :disabled="batchActive || submitting" />
+                <span class="field-label">{{ videoShotEditorText('cameraMotionLabel') }}</span>
+                <StudioSelect size="sm" :label="videoShotEditorText('cameraMotionLabel')" v-model="shot.camera" :options="cameraOptions" :disabled="batchActive || submitting" />
               </label>
               <label class="field">
-                <span class="field-label">主体运动</span>
-              <StudioSelect size="sm" label="主体运动" v-model="shot.motion" :options="motionOptions" :disabled="batchActive || submitting" />
+                <span class="field-label">{{ videoShotEditorText('subjectMotionLabel') }}</span>
+              <StudioSelect size="sm" :label="videoShotEditorText('subjectMotionLabel')" v-model="shot.motion" :options="motionOptions" :disabled="batchActive || submitting" />
               </label>
               <label class="field">
-                <span class="field-label">时长</span>
-                <StudioSelect size="sm" label="时长" v-model="shot.duration" :options="shotDurationOptions" :disabled="batchActive || submitting" />
+                <span class="field-label">{{ videoShotEditorText('shotDurationLabel') }}</span>
+                <StudioSelect size="sm" :label="videoShotEditorText('shotDurationLabel')" v-model="shot.duration" :options="shotDurationOptions" :disabled="batchActive || submitting" />
               </label>
               <label class="field">
                 <span class="field-label">Seed</span>
-                <input v-model="shot.seedText" class="input input-mono" inputmode="numeric" :disabled="batchActive || submitting" placeholder="留空随机" />
+                <input v-model="shot.seedText" class="input input-mono" inputmode="numeric" :disabled="batchActive || submitting" :placeholder="videoShotEditorText('seedPlaceholder')" />
               </label>
             </div>
 
             <div class="shot-frame-row">
-              <img v-if="shot.imageUrl" class="shot-frame" :src="shot.imageUrl" alt="本镜首帧" loading="lazy" decoding="async" />
+              <img v-if="shot.imageUrl" class="shot-frame" :src="shot.imageUrl" :alt="videoShotEditorText('shotFirstFrameAlt')" loading="lazy" decoding="async" />
               <button v-else class="btn btn-ghost" type="button" :disabled="batchActive || submitting" @click="pickFrame(index)">
-                上传首帧（可选 · 锁定本镜构图）
+                {{ videoShotEditorText('uploadFirstFrameBtn') }}
               </button>
               <!-- F4：首帧挂载失败/恢复失效的镜头有 IndexedDB 凭据但无受控名，给精确重试入口 -->
               <button v-if="!shot.imageUrl && shot.imageId" class="btn btn-ghost" type="button" :disabled="batchActive || submitting" @click="retryShotFrame(index)">
-                重试首帧挂载
+                {{ videoShotEditorText('retryFirstFrameBtn') }}
               </button>
-              <span v-if="!shot.imageUrl && shot.imageId" class="shot-chain-note">首帧待处理（原图在暂存库）</span>
+              <span v-if="!shot.imageUrl && shot.imageId" class="shot-chain-note">{{ videoShotEditorText('firstFramePendingNote') }}</span>
               <button v-if="shot.imageUrl || shot.imageId" class="btn btn-ghost" type="button" :disabled="batchActive || submitting" @click="clearFrame(index)">
-                移除首帧
+                {{ videoShotEditorText('removeFirstFrameBtn') }}
               </button>
-              <span v-if="index > 0 && linkLastFrame" class="shot-chain-note">自动衔接镜头 {{ index }} 尾帧</span>
+              <span v-if="index > 0 && linkLastFrame" class="shot-chain-note">{{ videoShotEditorText('chainPrevLastFrame', { index }) }}</span>
               <input :ref="element => setFrameInput(shot, element)" type="file" accept="image/png,image/jpeg,image/webp" class="shot-frame-input" @change="onFramePicked(index, $event)" />
             </div>
           </div>
@@ -299,14 +299,14 @@
           <p v-if="serverShot(index)?.error" class="shot-error">{{ serverShot(index)?.error }}</p>
           <StudioMediaPlayer v-if="serverShot(index)?.resultUrl" :key="serverShot(index)?.resultUrl ?? undefined"
             class="shot-result" kind="video" :deferred-preview-ratio="previewRatio"
-            :src="serverShot(index)?.resultUrl ?? ''" label="本镜生成结果" :transcript="(serverShot(index)?.dialogue || '').trim()" />
+            :src="serverShot(index)?.resultUrl ?? ''" :label="videoShotEditorText('shotResultLabel')" :transcript="(serverShot(index)?.dialogue || '').trim()" />
           <div v-if="serverShot(index)?.status === 'failed' || serverShot(index)?.status === 'cancelled'" class="shot-retry">
-            <button class="btn btn-primary" type="button" :disabled="batchActive || batchRecoveryPending || retrying || cancelling || concating || submitting" @click="retryShotAt(index)">{{ retrying ? '正在重试…' : '重抽本镜（同 Seed）' }}</button>
+            <button class="btn btn-primary" type="button" :disabled="batchActive || batchRecoveryPending || retrying || cancelling || concating || submitting" @click="retryShotAt(index)">{{ videoShotEditorText(retrying ? 'retrying' : 'retryShotBtn') }}</button>
           </div>
         </article>
 
         <p v-if="shots.length === 0" class="shot-empty">
-          暂无镜头
+          {{ videoShotEditorText('emptyShots') }}
         </p>
       </section>
 
@@ -334,7 +334,7 @@
         </div>
         <div class="shot-submit-actions">
           <button v-if="batchActive" class="btn btn-danger" type="button" :disabled="batchSelectionPending || cancelling" @click="handleCancelBatch($event)">
-            {{ cancelling ? '正在取消…' : '取消整批' }}
+            {{ videoShotEditorText(cancelling ? 'cancellingBatch' : 'cancelBatchBtn') }}
           </button>
           <template v-else>
             <button
@@ -343,16 +343,16 @@
               type="button"
               :disabled="batchRecoveryPending || retrying || concating || cancelling || submitting"
               @click="retryAllFailed"
-            >{{ retrying ? '正在重试…' : '重抽失败镜头' }}</button>
+            >{{ videoShotEditorText(retrying ? 'retrying' : 'retryFailedShotsBtn') }}</button>
             <button
               v-if="batch && canConcat"
               class="btn btn-primary"
               type="button"
               :disabled="batchRecoveryPending || concating || retrying || cancelling || submitting"
               @click="concatBatch"
-            >{{ concating ? '正在拼接…' : '拼接成片' }}</button>
+            >{{ videoShotEditorText(concating ? 'concating' : 'concatBatchBtn') }}</button>
             <button class="btn btn-primary btn-lg" type="button" :disabled="!canSubmit" @click="submitBatch">
-              {{ submitting ? '正在提交…' : '生成全部镜头' }}
+              {{ videoShotEditorText(submitting ? 'submitting' : 'submitBatchBtn') }}
             </button>
           </template>
         </div>
@@ -385,6 +385,7 @@ import type { ShotDraft } from './shotListTypes'
 import { characterSelectGroups, durationOptions, scriptCountOptions, scriptTotalOptions, shotSizeOptions } from './shotListEditorOptions'
 import { useShotWorkspace } from "@/components/video/useShotWorkspace"
 import type { VideoStatusResponse } from '@/api/videoApi'
+import { videoShotEditorText } from '@/i18n/videoShotEditor'
 const props = defineProps<{ status: VideoStatusResponse | null }>()
 const editorRoot = ref<HTMLElement | null>(null)
 function locateShot(index: number) {
@@ -418,7 +419,7 @@ const previewRatio = computed(() => {
   if (Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0) return width / height
   return aspect === 'portrait' ? 9 / 16 : aspect === 'square' ? 1 : 16 / 9
 })
-const shotDurationOptions = computed(() => durationOptions.map(option => ({ ...option,
+const shotDurationOptions = computed(() => durationOptions.value.map(option => ({ ...option,
   disabled: nativeVideo.value && !!h3Model.value?.durations && !h3Model.value.durations.some(duration => duration === option.value),
 })))
 
@@ -453,7 +454,7 @@ async function moveShotWithFocus(index: number, delta: number) {
   moveShot(index, delta)
   await nextTick()
   const row = editorRoot.value?.querySelector<HTMLElement>(`[data-shot-index="${index + delta}"]`)
-  const focusTarget = row?.querySelector<HTMLButtonElement>(`[aria-label="${delta < 0 ? '上移镜头' : '下移镜头'}"]:not(:disabled)`) ?? row
+  const focusTarget = row?.querySelector<HTMLButtonElement>(`[data-shot-move="${delta < 0 ? 'up' : 'down'}"]:not(:disabled)`) ?? row
   row?.scrollIntoView({ block: 'start', behavior: 'instant' })
   focusTarget?.focus({ preventScroll: true })
 }
@@ -465,27 +466,32 @@ const concatTranscript = computed(() => (batch.value?.shots ?? [])
 
 // —— 原生 <select> → StudioSelect 选项构造（2026-09-22 去原生化）——
 const cardCharacterGroups = computed(() => characterSelectGroups(popularCharacters.value))
-const blueprintCharacters = computed(() => [{ value: '', label: '选择蓝图角色' },
+const blueprintCharacters = computed(() => [{ value: '', label: videoShotEditorText('blueprintCharPlaceholder') },
   ...popularCharacters.value.map(character => ({ value: character.id, label: character.displayName }))])
 
 const sceneFillOptions = computed<StudioSelectOption[]>(() => [
-  { value: '', label: '场景蓝图 → 填入空镜头' },
+  { value: '', label: videoShotEditorText('sceneFillPlaceholder') },
   ...sceneBlueprints.value.map(b => ({ value: b.id, label: b.title })),
 ])
 
 const storyboardOptions = computed<StudioSelectOption[]>(() => [
-  { value: '', label: '蓝图一键剧本 · 起承转合四镜' },
+  { value: '', label: videoShotEditorText('storyboardPlaceholder') },
   ...sceneBlueprints.value.map(b => ({ value: b.id, label: b.title })),
 ])
 
 const castOptions = computed<StudioSelectOption[]>(() => {
-  const options: StudioSelectOption[] = [{ value: '', label: '无指定角色' }]
+  const options: StudioSelectOption[] = [{ value: '', label: videoShotEditorText('castNone') }]
   referenceCards.value.forEach((card, cardIdx) => {
-    options.push({ value: String(cardIdx + 1), label: `角色 ${cardIdx + 1}${card.label ? ' · ' + card.label : ''}` })
+    options.push({
+      value: String(cardIdx + 1),
+      label: card.label
+        ? videoShotEditorText('castRoleNamed', { index: cardIdx + 1, label: card.label })
+        : videoShotEditorText('castRole', { index: cardIdx + 1 }),
+    })
   })
-  if (referenceCards.value.length >= 2) options.push({ value: '12', label: '双人（角色 1 + 2）' })
-  if (referenceCards.value.length >= 3) options.push({ value: '123', label: '三人（角色 1 + 2 + 3）' })
-  options.push({ value: 'all', label: '全员出场' })
+  if (referenceCards.value.length >= 2) options.push({ value: '12', label: videoShotEditorText('castDuo') })
+  if (referenceCards.value.length >= 3) options.push({ value: '123', label: videoShotEditorText('castTrio') })
+  options.push({ value: 'all', label: videoShotEditorText('castAll') })
   return options
 })
 

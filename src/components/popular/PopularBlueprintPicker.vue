@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { popularPickersText as t } from '@/i18n/popularPickers'
 import { computed, nextTick, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { SceneBlueprint } from '@/utils/popularContent'
@@ -51,20 +52,20 @@ const categoryChips = computed(() => {
       const adult = name === '成人'
       return {
         id: name,
-        label: name,
+        label: adult ? t('adultCategory') : name,
         count: props.pool.filter(bp => (bp.adult ? '成人' : bp.category) === name).length,
         adult,
       }
     })
     .filter(chip => chip.count > 0)
   chips.sort((a, b) => (a.adult ? 1 : b.adult ? -1 : b.count - a.count))
-  return [{ id: 'all', label: '全部', count: props.pool.length, adult: false }, ...chips]
+  return [{ id: 'all', label: t('all'), count: props.pool.length, adult: false }, ...chips]
 })
 </script>
 
 <template>
   <div ref="picker" class="blueprint-picker tw:contents">
-    <div class="blueprint-cats tw:flex tw:gap-[6px] tw:flex-wrap" role="group" aria-label="蓝图分类">
+    <div class="blueprint-cats tw:flex tw:gap-[6px] tw:flex-wrap" role="group" :aria-label="t('blueprintCategoriesAria')">
       <button v-for="chip in categoryChips" :key="chip.id"
         type="button" class="blueprint-cat-btn tw:inline-flex tw:items-center tw:gap-[5px] tw:rounded-pill tw:text-secondary tw:cursor-pointer"
         :class="{ active: props.category === chip.id, adult: chip.adult }"
@@ -75,25 +76,25 @@ const categoryChips = computed(() => {
       </button>
     </div>
     <div class="blueprint-reco-head">
-      <span v-if="!props.dataReady || props.loading" class="blueprint-reco-note"><i class="blueprint-reco-dot" aria-hidden="true" />场景建议</span>
-      <span v-else class="blueprint-reco-note" role="status"><i class="blueprint-reco-dot" aria-hidden="true" />{{ props.showAll ? `全部 ${props.filtered.length} 个场景` : `精选推荐 ${props.recommended.length} 项` }}</span>
-      <div class="blueprint-reco-actions" role="group" aria-label="场景建议操作">
+      <span v-if="!props.dataReady || props.loading" class="blueprint-reco-note"><i class="blueprint-reco-dot" aria-hidden="true" />{{ t('sceneSuggestions') }}</span>
+      <span v-else class="blueprint-reco-note" role="status"><i class="blueprint-reco-dot" aria-hidden="true" />{{ props.showAll ? t('allScenesCount', { count: props.filtered.length }) : t('curatedCount', { count: props.recommended.length }) }}</span>
+      <div class="blueprint-reco-actions" role="group" :aria-label="t('suggestionActionsAria')">
         <button v-if="!props.showAll" type="button" class="btn btn-quiet btn-sm blueprint-reco-btn" :disabled="!props.dataReady || props.loading" @click="emit('rotate')">
-          <ArchiveIcon name="refresh" /><span>换一批</span>
+          <ArchiveIcon name="refresh" /><span>{{ t('rotateBatch') }}</span>
         </button>
         <button type="button" class="btn btn-quiet btn-sm blueprint-reco-btn blueprint-reco-btn--toggle" :disabled="!props.dataReady || props.loading" @click="emit('toggle')">
-          {{ props.showAll ? '收起推荐' : '查看全部' }}
+          {{ props.showAll ? t('collapseSuggestions') : t('viewAll') }}
         </button>
       </div>
     </div>
-    <div ref="results" class="blueprint-results" tabindex="-1" role="region" aria-label="当前角色场景建议" :aria-busy="props.loading || (!props.dataReady && !props.error)">
+    <div ref="results" class="blueprint-results" tabindex="-1" role="region" :aria-label="t('currentCharSuggestionsAria')" :aria-busy="props.loading || (!props.dataReady && !props.error)">
       <div v-if="props.error" class="blueprint-feedback">
         <ArchiveIcon name="book" aria-hidden="true" />
-        <div><strong>场景建议暂未读取</strong><p role="alert">{{ props.error }}</p></div>
-        <button class="btn btn-ghost btn-sm" type="button" @click="retry">重新读取场景</button>
+        <div><strong>{{ t('suggestionsLoadFailed') }}</strong><p role="alert">{{ props.error }}</p></div>
+        <button class="btn btn-ghost btn-sm" type="button" @click="retry">{{ t('reloadScenes') }}</button>
       </div>
-      <div v-else-if="!props.dataReady || props.loading" class="scene-loading" role="status">正在读取当前角色场景建议…</div>
-      <div v-else-if="!props.filtered.length" class="scene-empty" role="status">没有符合条件的场景建议</div>
+      <div v-else-if="!props.dataReady || props.loading" class="scene-loading" role="status">{{ t('loadingSuggestions') }}</div>
+      <div v-else-if="!props.filtered.length" class="scene-empty" role="status">{{ t('noMatchingSuggestions') }}</div>
       <div v-else v-content-motion:right="`${props.category}:${props.showAll}:${props.recommended[0]?.id}`" class="blueprint-list tw:flex tw:flex-col tw:gap-s-2 tw:p-s-1">
         <button v-for="blueprint in (props.showAll ? props.filtered : props.recommended)"
           :key="blueprint.id" type="button" data-control-motion class="blueprint-card tw:flex tw:flex-col tw:gap-s-2 tw:text-left tw:p-s-3 tw:cursor-pointer"

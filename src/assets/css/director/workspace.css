@@ -64,10 +64,11 @@
 .pb.journal-workspace .drawing-jump-links { @apply tw:hidden; }
 /* Materials and parameters use the same tabs; AnimatedSelection owns motion. */
 .pb .workbench-tabs { position:relative; display:flex; flex-shrink:0; gap:var(--s-1); margin:0 var(--s-4); padding:0; border-bottom:1px solid var(--border-soft); }
-.pb .workbench-tabs button { display:flex; flex:1; min-width:0; min-height:var(--control-height); align-items:center; justify-content:center; gap:var(--s-2); padding:var(--s-2) var(--s-1); border:0; border-bottom:2px solid transparent; border-radius:var(--r-sm); background:transparent; color:var(--text-secondary); font:500 var(--fs-label)/var(--lh-label) var(--font-sans); white-space:nowrap; cursor:pointer; }
+.pb .workbench-tabs button { display:flex; flex:1 1 auto; min-width:0; min-height:var(--control-height); align-items:center; justify-content:center; gap:var(--s-2); padding:var(--s-2) var(--s-1); border:0; border-bottom:2px solid transparent; border-radius:var(--r-sm); background:transparent; color:var(--text-secondary); font:500 var(--fs-label)/var(--lh-label) var(--font-sans); white-space:nowrap; overflow:hidden; cursor:pointer; }
 .pb .workbench-tabs button[data-state='active'] { color:var(--text-primary); font-weight:600; }
 .pb .workbench-tabs button:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
-.pb .workbench-tabs .archive-icon { width:16px; height:16px; }
+.pb .workbench-tabs .archive-icon { flex-shrink:0; width:16px; height:16px; }
+.pb .workbench-tabs .studio-control-label { min-width:0; overflow:hidden; text-overflow:ellipsis; }
 @media (hover:hover) and (pointer:fine) { .pb .workbench-tabs button:hover { color:var(--text-primary); } }
 @media (max-width: 1023px) {
   .pb.journal-workspace .drawing-jump-links { @apply tw:flex tw:gap-s-2 tw:mb-s-3; border-bottom: 1px solid var(--border-soft); }

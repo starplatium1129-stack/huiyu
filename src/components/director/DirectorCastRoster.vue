@@ -131,10 +131,10 @@ const formationOptions = computed(() => Object.entries(formations.value)
   .filter(([value]) => value !== 'staggered' || pb.cast.length >= 4).map(([value, label]) => ({ value, label })))
 const displayedFormation = computed(() => pb.effectiveCastFormation === 'staggered' && pb.cast.length < 4 ? 'row' : pb.effectiveCastFormation)
 const showRoster = computed(() => pb.cast.length > 1 || pb.cast.some(member => member.source === 'custom' || isCustomCastOutfit(member.outfitId)))
-const studioCharacters = [
-  { id: 'nene', name: '绫地宁宁', aliases: ['宁宁', 'Ayachi Nene', '綾地寧々'] },
-  { id: 'natsume', name: '四季夏目', aliases: ['夏目', 'Shiki Natsume', '四季ナツメ'] },
-] as const
+const studioCharacters = computed(() => [
+  { id: 'nene', name: panelText('neneFull'), aliases: ['宁宁', '绫地宁宁', 'Ayachi Nene', '綾地寧々'] },
+  { id: 'natsume', name: panelText('natsumeFull'), aliases: ['夏目', '四季夏目', 'Shiki Natsume', '四季ナツメ'] },
+] as const)
 const outfitNames = computed(() => ({
   neneWitch: panelText('witch'),
   neneSchool: panelText('school'),
@@ -155,7 +155,7 @@ const outfitNames = computed(() => ({
 type ActorDirectoryEntry = DirectoryCharacter & { characterId: string; kind: CastMember['source'] }
 function actorKey(source: CastMember['source'], id: string) { return `${source}:${id}` }
 const catalog = computed<ActorDirectoryEntry[]>(() => [
-  ...studioCharacters.map(item => ({
+  ...studioCharacters.value.map(item => ({
     id: actorKey('studio', item.id),
     characterId: item.id,
     kind: 'studio' as const,

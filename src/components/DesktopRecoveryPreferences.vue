@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { desktopShellText as t, type DesktopShellMessageKey } from '@/i18n/desktopShell'
 import { onMounted, ref } from 'vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -12,7 +13,7 @@ const { exporting, exportDiagnostics } = useDesktopDiagnostics()
 const isolation = ref<boolean>()
 const clipboard = ref<boolean>()
 const pending = ref(false)
-const feedback = ref('')
+const feedbackKey = ref<DesktopShellMessageKey | ''>('')
 const version = ref('')
 
 onMounted(async () => {
@@ -25,7 +26,7 @@ onMounted(async () => {
   if (state[0].status === 'fulfilled') isolation.value = state[0].value
   if (state[1].status === 'fulfilled') clipboard.value = state[1].value
   if (state[2].status === 'fulfilled') version.value = state[2].value
-  if (isolation.value === undefined || clipboard.value === undefined) feedback.value = '部分桌面偏好暂时无法读取'
+  if (isolation.value === undefined || clipboard.value === undefined) feedbackKey.value = 'partialPrefsUnavailable'
 })
 
 async function save(part: 'isolation' | 'clipboard', value: boolean) {
@@ -35,14 +36,14 @@ async function save(part: 'isolation' | 'clipboard', value: boolean) {
     if (part === 'isolation') {
       await recovery.setRendererIsolation(value)
       isolation.value = value
-      feedback.value = '独立渲染将在下次启动时生效'
+      feedbackKey.value = 'isolationRestartNotice'
     } else {
       await recovery.setClipboardAwareness(value)
       clipboard.value = value
-      feedback.value = value ? '已开启桌宠剪贴板感知' : '已关闭桌宠剪贴板感知'
+      feedbackKey.value = value ? 'clipboardEnabledNotice' : 'clipboardDisabledNotice'
     }
   } catch {
-    feedback.value = '设置暂时无法保存，请重试'
+    feedbackKey.value = 'recoverySaveFailed'
   } finally {
     pending.value = false
   }
@@ -58,21 +59,21 @@ function checkUpdates() { window.dispatchEvent(new Event('aics:check-desktop-upd
         <ToggleSwitch :model-value="isolation === true" :disabled="isolation === undefined || pending"
           @update:model-value="save('isolation', $event)">
           <span class="desktop-recovery-label">
-            <span>Live2D 独立渲染</span>
-            <span class="desktop-recovery-badge">实验 · 重启生效</span>
+            <span>{{ t('live2dIsolatedRender') }}</span>
+            <span class="desktop-recovery-badge">{{ t('experimentalRestartBadge') }}</span>
           </span>
         </ToggleSwitch>
       </div>
       <div class="desktop-recovery-toggle">
         <ToggleSwitch :model-value="clipboard === true" :disabled="clipboard === undefined || pending"
-          @update:model-value="save('clipboard', $event)">桌宠剪贴板感知</ToggleSwitch>
+          @update:model-value="save('clipboard', $event)">{{ t('clipboardAwareness') }}</ToggleSwitch>
       </div>
     </div>
-    <p v-if="feedback" class="desktop-recovery-note" role="status">{{ feedback }}</p>
+    <p v-if="feedbackKey" class="desktop-recovery-note" role="status">{{ t(feedbackKey) }}</p>
     <div class="desktop-recovery-actions">
-      <button class="btn btn-ghost btn-sm" type="button" @click="checkUpdates"><ArchiveIcon name="refresh" />检查更新</button>
+      <button class="btn btn-ghost btn-sm" type="button" @click="checkUpdates"><ArchiveIcon name="refresh" />{{ t('checkForUpdates') }}</button>
       <button class="btn btn-ghost btn-sm" type="button" :disabled="exporting" @click="exportDiagnostics">
-        {{ exporting ? '正在导出…' : '导出脱敏诊断包' }}
+        {{ exporting ? t('exportingDiagnostics') : t('exportDiagnostics') }}
       </button>
       <span v-if="version" class="desktop-recovery-version">v{{ version }}</span>
     </div>

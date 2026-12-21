@@ -5,21 +5,21 @@
         <section ref="dialogEl" class="shot-script-panel" role="dialog" aria-modal="true" aria-labelledby="shot-script-title">
           <header class="shot-script-head">
             <div>
-              <span class="shot-script-kicker"><ArchiveIcon name="wand" /> 脚本生成</span>
-              <h2 id="shot-script-title">生成分镜表</h2>
+              <span class="shot-script-kicker"><ArchiveIcon name="wand" /> {{ videoShotEditorText('scriptDialogKicker') }}</span>
+              <h2 id="shot-script-title">{{ videoShotEditorText('scriptDialogTitle') }}</h2>
             </div>
-            <button class="btn btn-quiet btn-icon" type="button" aria-label="关闭分镜脚本窗口" @click="emit('close')"><ArchiveIcon name="close" /></button>
+            <button class="btn btn-quiet btn-icon" type="button" :aria-label="videoShotEditorText('scriptDialogCloseAria')" @click="emit('close')"><ArchiveIcon name="close" /></button>
           </header>
           <div class="shot-script-body">
             <label class="field">
-              <span class="field-label">故事梗概</span>
+              <span class="field-label">{{ videoShotEditorText('scriptStoryLabel') }}</span>
               <textarea
                 ref="storyInputEl"
                 :value="story"
                 class="textarea"
                 rows="5"
                 maxlength="2000"
-                placeholder="输入故事梗概，如：角色在咖啡店值班，打烊前收到旧信并决定寻找来信者……"
+                :placeholder="videoShotEditorText('scriptStoryPlaceholder')"
                 spellcheck="false"
                 autocorrect="off"
                 autocapitalize="off"
@@ -28,22 +28,22 @@
             </label>
             <div class="shot-script-row">
               <label class="field">
-                <span class="field-label">镜头数</span>
-                <StudioSelect label="镜头数" :model-value="count ?? ''" :options="countOptions" @update:model-value="emit('update:count', nullableNumber($event))" />
+                <span class="field-label">{{ videoShotEditorText('scriptCountLabel') }}</span>
+                <StudioSelect :label="videoShotEditorText('scriptCountLabel')" :model-value="count ?? ''" :options="countOptions" @update:model-value="emit('update:count', nullableNumber($event))" />
               </label>
               <label class="field">
-                <span class="field-label">总时长（秒）</span>
-                <StudioSelect label="总时长（秒）" :model-value="total ?? ''" :options="totalOptions" @update:model-value="emit('update:total', nullableNumber($event))" />
+                <span class="field-label">{{ videoShotEditorText('scriptTotalLabel') }}</span>
+                <StudioSelect :label="videoShotEditorText('scriptTotalLabel')" :model-value="total ?? ''" :options="totalOptions" @update:model-value="emit('update:total', nullableNumber($event))" />
               </label>
             </div>
-            <details class="shot-script-help"><StudioDisclosureSummary>分镜说明</StudioDisclosureSummary><p data-disclosure-content>自动规划景别、运镜、台词与时长，支持纯文本（T2VA）及图生视频。</p></details>
-            <p v-if="referenceLabels.length" class="shot-script-hint">参考角色：{{ referenceLabels.join('、') }}</p>
+            <details class="shot-script-help"><StudioDisclosureSummary>{{ videoShotEditorText('scriptHelpSummary') }}</StudioDisclosureSummary><p data-disclosure-content>{{ videoShotEditorText('scriptHelpBody') }}</p></details>
+            <p v-if="referenceLabels.length" class="shot-script-hint">{{ videoShotEditorText('scriptRefChars', { names: referenceLabels.join(videoShotEditorText('listSeparator')) }) }}</p>
           </div>
           <footer class="shot-script-foot">
             <p class="shot-script-feedback" role="status">{{ note }}</p>
-            <button class="btn btn-ghost" type="button" @click="emit('close')">{{ busy ? '关闭' : '取消' }}</button>
+            <button class="btn btn-ghost" type="button" @click="emit('close')">{{ videoShotEditorText(busy ? 'closeBtn' : 'cancelBtn') }}</button>
             <button class="btn btn-primary" type="button" :disabled="!story.trim()" :aria-disabled="busy || undefined" :aria-busy="busy" @click="!busy && emit('submit')">
-              {{ busy ? '生成中…' : '生成分镜表' }}
+              {{ videoShotEditorText(busy ? 'generating' : 'scriptDialogTitle') }}
             </button>
           </footer>
         </section>
@@ -60,6 +60,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import { useFocusTrap } from '@/composables/useFocusTrap'
+import { videoShotEditorText } from '@/i18n/videoShotEditor'
 
 const props = defineProps<{
   open: boolean

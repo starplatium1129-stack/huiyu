@@ -18,6 +18,7 @@ import { useShotFirstFrames } from './useShotFirstFrames';
 import { inferShotParams, useShotImport } from './useShotImport';
 import { useScenarioShotImport } from './useScenarioShotImport';
 import { confirmShotDraft } from '@/storage/videoDraftStorage';
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic';
 /** Owns workspace state and lifecycle; the view only binds presentation. */
 export function useShotWorkspace(props: {
     status: VideoStatusResponse | null;
@@ -29,24 +30,24 @@ export function useShotWorkspace(props: {
     const nativeVideo = computed(() => props.status?.provider === 'native')
     const h3 = useNativeH3Recipe(h3Model)
     const h3Ready = computed(() => h3Model.value?.available === true && (!nativeVideo.value || h3Model.value.h3Dwd !== undefined))
-    const cameraOptions: Array<{
+    const cameraOptions = computed<Array<{
         value: VideoDefaults['camera'];
         label: string;
-    }> = [
-        { value: 'still', label: '固定镜头 · 最稳' },
-        { value: 'push', label: '缓慢推进' },
-        { value: 'pull', label: '缓慢拉远' },
-        { value: 'pan', label: '平稳横移' },
-        { value: 'orbit', label: '轻微环绕' },
-    ];
-    const motionOptions: Array<{
+    }>>(() => [
+        { value: 'still', label: t('cameraStill') },
+        { value: 'push', label: t('cameraPush') },
+        { value: 'pull', label: t('cameraPull') },
+        { value: 'pan', label: t('cameraPan') },
+        { value: 'orbit', label: t('cameraOrbit') },
+    ]);
+    const motionOptions = computed<Array<{
         value: VideoDefaults['motion'];
         label: string;
-    }> = [
-        { value: 'subtle', label: '细微运动 · 最稳' },
-        { value: 'natural', label: '自然动作' },
-        { value: 'expressive', label: '表现动作' },
-    ];
+    }>>(() => [
+        { value: 'subtle', label: t('motionSubtle') },
+        { value: 'natural', label: t('motionNatural') },
+        { value: 'expressive', label: t('motionExpressive') },
+    ]);
     const aspectRatio = ref<VideoBatch['aspectRatio']>('landscape');
     const quality = ref<VideoQuality>('standard');
     const steps = ref<4 | 8>(8);
@@ -107,7 +108,7 @@ export function useShotWorkspace(props: {
     // ── 一键首帧（2026-08-23）：逐镜 Krea2 增强链路出图 → 上传受控文件 → 回填 ──
     const { firstFrameBusy, firstFrameProgress, generateFirstFrames } = useShotFirstFrames({
         shots, frameRequests,
-        persist: async () => { if (!persistShotsDraft()) throw new Error('首帧请求尚未保存，未提交生成。'); await confirmShotDraft(); },
+        persist: async () => { if (!persistShotsDraft()) throw new Error(t('firstFrameRequestNotSaved')); await confirmShotDraft(); },
         onError: (message) => { batchError.value = message; },
     });
     // ── 角色参考卡（Ref2VA）编排已下沉 useReferenceCards ─────────────────────
@@ -117,7 +118,7 @@ export function useShotWorkspace(props: {
         batchError,
         uploadVideoImage,
         confirmReferenceDraft: async () => {
-            if (!persistShotsDraft()) throw new Error('参考图尚未写入草稿');
+            if (!persistShotsDraft()) throw new Error(t('refNotWrittenToDraft'));
             await confirmShotDraft();
         },
         onCardRemoved: index => { shots.value.forEach(shot => { shot.cast = removeCastSlot(shot.cast, index); }); },
@@ -129,11 +130,11 @@ export function useShotWorkspace(props: {
         const durations = h3Model.value?.durations
         for (const [index, shot] of shots.value.entries()) {
             if (durations && !durations.includes(shot.duration))
-                return `请将第 ${index + 1} 镜调整为本机支持的时长（${durations.join(' / ')} 秒）。`
+                return t('nativeDurationUnsupported', { index: index + 1, durations: durations.join(' / ') })
             if (shot.dialogue.trim() || shot.shotSize)
-                return `请将第 ${index + 1} 镜的台词与景别写入镜头描述，并清空对应单独选项。`
+                return t('nativeDialogueShotSizeUnsupported', { index: index + 1 })
             if (referencesReady(shot) && shotReferences(shot)?.length)
-                return `本机 H3 支持首帧条件，请移除第 ${index + 1} 镜选用的角色参考图。`
+                return t('nativeReferencesUnsupported', { index: index + 1 })
         }
         return ''
     })
@@ -198,59 +199,60 @@ export function useShotWorkspace(props: {
         if (!shot?.imageId || shot.imageName)
             return;
         const ok = await mountShotFrame(shot, shot.imageId);
-        if (ok !== undefined) batchError.value = ok ? '' : `镜头 ${index + 1} 首帧暂未挂载：请重试，或重新上传图片`;
+        if (ok !== undefined) batchError.value = ok ? '' : t('shotFrameNotMounted', { index: index + 1 });
     }
     const submitTitle = computed(() => {
-        if (batchRecoveryPending.value) return batchReading.value ? '正在恢复已有批次' : '已有批次状态尚未确认';
+        if (batchRecoveryPending.value) return batchReading.value ? t('submitRecoveringBatch') : t('submitBatchUnconfirmed');
         if (batchActive.value)
-            return '整批正在生成中';
+            return t('submitBatchGenerating');
         if (!props.status?.online)
-            return nativeVideo.value ? '先准备本机视频运行环境' : '先启动 ComfyUI';
+            return nativeVideo.value ? t('submitNeedNativeEnv') : t('submitNeedComfy');
         if (!h3Ready.value)
-            return nativeVideo.value ? '先准备原生 H3 量化模型包' : '先安装 MiniMax H3 权重';
+            return nativeVideo.value ? t('submitNeedNativeH3Weights') : t('submitNeedH3Weights');
         if (recipeIssue.value) return recipeIssue.value
         if (shots.value.length === 0)
-            return '先添加镜头';
-        if (submitting.value) return '正在提交镜头';
-        if (retrying.value) return '正在重新提交失败镜头';
-        if (cancelling.value) return '正在取消整批';
-        if (concating.value) return '正在拼接成片';
-        if (storyboardBusy.value) return '正在生成剧本';
-        if (loadingRefAssets.value || firstFrameBusy.value || frameUploads.value > 0) return '正在准备参考图与首帧';
-        if (shots.value.some(shot => !referencesReady(shot))) return '请重试上传或移除所选角色的待处理参考图';
-        if (shots.value.some(shot => shot.imageId && !shot.imageName)) return '请重试挂载或移除待处理首帧';
-        if (shots.value.some(shot => shot.seedText.trim() && (!Number.isSafeInteger(Number(shot.seedText)) || Number(shot.seedText) < 0 || Number(shot.seedText) > 0x7fffffff))) return '请检查镜头 Seed：需为 0–2147483647 的整数';
+            return t('submitNeedShots');
+        if (submitting.value) return t('submitSubmitting');
+        if (retrying.value) return t('submitRetrying');
+        if (cancelling.value) return t('submitCancelling');
+        if (concating.value) return t('submitConcating');
+        if (storyboardBusy.value) return t('submitStoryboardBusy');
+        if (loadingRefAssets.value || firstFrameBusy.value || frameUploads.value > 0) return t('submitPreparingMedia');
+        if (shots.value.some(shot => !referencesReady(shot))) return t('submitPendingRefs');
+        if (shots.value.some(shot => shot.imageId && !shot.imageName)) return t('submitPendingFrames');
+        if (shots.value.some(shot => shot.seedText.trim() && (!Number.isSafeInteger(Number(shot.seedText)) || Number(shot.seedText) < 0 || Number(shot.seedText) > 0x7fffffff))) return t('submitInvalidSeed');
         if (!canSubmit.value)
-            return `${shots.value.filter(shot => shot.prompt.trim().length < 8 || shot.prompt.trim().length > 4000).length} 个镜头描述需调整（8–4000 字）`;
-        return `${shots.value.length} 镜 · ${aspectRatio.value === 'landscape' ? '横屏' : aspectRatio.value === 'portrait' ? '竖屏' : '方形'} · ${qualityLabel.value}`;
+            return t('submitInvalidPrompts', { count: shots.value.filter(shot => shot.prompt.trim().length < 8 || shot.prompt.trim().length > 4000).length });
+        const aspect = aspectRatio.value === 'landscape' ? t('aspectLandscape') : aspectRatio.value === 'portrait' ? t('aspectPortrait') : t('aspectSquare');
+        return t('submitSummary', { count: shots.value.length, aspect, quality: qualityLabel.value });
     });
     const submitDescription = computed(() => {
-        if (batchRecoveryPending.value) return '正在核对已有批次；确认后才能生成、重抽或拼接。';
+        if (batchRecoveryPending.value) return t('submitDescVerifying');
         if (batchActive.value)
-            return '逐镜串行排队，可离开页面；失败镜头可单独重抽。';
+            return t('submitDescRunning');
         if (props.status?.provider === 'native') return '';
         if (!props.status?.online)
-            return '在控制面板启动 ComfyUI 后，回到这里重新检测。';
+            return t('submitDescStartComfy');
         return '';
     });
-    const batchStatusLabel = computed(() => batch.value?.needsReview ? '状态待核对' : batch.value?.resultDiscarded ? '已移出收件箱' : ({
-        running: '正在逐镜生成…',
-        paused: '有镜头失败，可单独重抽',
-        done: concating.value ? '正在拼接成片…'
-            : !batch.value?.concatAvailable && (batch.value?.concatStage === 'processing' || batch.value?.concatStage === 'available') ? '拼接结果待核对'
-            : batchReadError.value && !batchReadRetryable.value ? '镜头已完成，拼接未完成' : '全部完成',
-        cancelled: '已取消',
+    const batchStatusLabel = computed(() => batch.value?.needsReview ? t('batchStatusReview') : batch.value?.resultDiscarded ? t('batchStatusDiscarded') : ({
+        running: t('batchStatusRunning'),
+        paused: t('batchStatusPaused'),
+        done: concating.value ? t('batchStatusConcating')
+            : !batch.value?.concatAvailable && (batch.value?.concatStage === 'processing' || batch.value?.concatStage === 'available') ? t('batchStatusConcatReview')
+            : batchReadError.value && !batchReadRetryable.value ? t('batchStatusConcatIncomplete') : t('batchStatusDone'),
+        cancelled: t('batchStatusCancelled'),
     })[batch.value?.status ?? 'running']);
     const qualityLabel = computed(() => props.status?.qualities.find((item) => item.id === quality.value)?.label ?? quality.value);
     function shotStatusLabel(status: string | undefined) {
         return ({
-            pending: '等待中',
-            queued: '排队中',
-            running: '生成中',
-            succeeded: '已完成',
-            failed: '失败',
-            cancelled: '已取消',
-        })[status ?? 'pending'] ?? '等待中';
+            pending: t('shotStatusPending'),
+            queued: t('shotStatusQueued'),
+            running: t('shotStatusRunning'),
+            succeeded: t('shotStatusSucceeded'),
+            failed: t('shotStatusFailed'),
+            cancelled: t('shotStatusCancelled'),
+        })[status ?? 'pending'] ?? t('shotStatusPending');
     }
     function addShot() {
         shots.value.push({
@@ -284,9 +286,9 @@ export function useShotWorkspace(props: {
             || shot.imageId || shot.firstFramePrompt?.trim() || shot.firstFrameRequest);
         if (hasContent) {
             const ok = await confirmAction({
-                title: `删除第 ${index + 1} 镜？`,
-                message: '这一镜的描述、组装片段、台词与首帧会一起删掉，且无法撤销。',
-                confirmLabel: '删除',
+                title: t('confirmDeleteShotTitle', { index: index + 1 }),
+                message: t('confirmDeleteShotMessage'),
+                confirmLabel: t('confirmDeleteLabel'),
                 danger: true,
                 signal: workspaceAbort.signal,
             });
@@ -301,9 +303,9 @@ export function useShotWorkspace(props: {
         if (!shots.value.length)
             return;
         const ok = await confirmAction({
-            title: `清空全部 ${shots.value.length} 个镜头？`,
-            message: '所有镜头的描述、台词与首帧会一起清掉，且无法撤销。',
-            confirmLabel: '清空',
+            title: t('confirmClearShotsTitle', { count: shots.value.length }),
+            message: t('confirmClearShotsMessage'),
+            confirmLabel: t('confirmClearLabel'),
             danger: true,
         });
         if (!ok)
@@ -348,7 +350,7 @@ export function useShotWorkspace(props: {
             }
             await router.replace({ query: { ...route.query, character: undefined, outfit: undefined }, hash: route.hash });
         } catch (error) {
-            if (!controller.signal.aborted && routeCharacter() === id && routeOutfit() === outfit) batchError.value = error instanceof Error ? error.message : '角色资料载入失败，请重试';
+            if (!controller.signal.aborted && routeCharacter() === id && routeOutfit() === outfit) batchError.value = error instanceof Error ? error.message : t('characterProfileLoadFailed');
         } finally { if (routeLoad === controller) routeLoad = null; }
     });
     onActivated(() => {
@@ -361,7 +363,7 @@ export function useShotWorkspace(props: {
         const shot = shots.value[index], input = shot && frameInputs.get(shot);
         if (!shot || !input || !workspaceCurrent(workspaceVisit) || batchActive.value || submitting.value) return;
         // A native change has no request ID: do not reuse its input before change/cancel settles.
-        if (framePickers.has(input)) { batchError.value = '请先完成或取消上一次文件选择，再重新选择首帧'; return; }
+        if (framePickers.has(input)) { batchError.value = t('framePickerPending'); return; }
         invalidateFramePickers();
         let stopWatch = () => {};
         const selected: FramePicker = { shot, visit: workspaceVisit, revision: frameRevision.value, repository: artworkRepository, mediaSession: imageMediaSession(),
@@ -371,7 +373,7 @@ export function useShotWorkspace(props: {
             () => { selected.invalid = true; }, { flush: 'sync' });
         framePickers.set(input, selected);
         input.value = ''; input.addEventListener('cancel', selected.release, { once: true });
-        try { input.click(); } catch { selected.release(); batchError.value = '文件选择未能打开，请重试'; }
+        try { input.click(); } catch { selected.release(); batchError.value = t('framePickerOpenFailed'); }
     }
     async function onFramePicked(index: number, event: Event) {
         const input = event.target as HTMLInputElement, selected = framePickers.get(input);
@@ -380,8 +382,8 @@ export function useShotWorkspace(props: {
         const { shot, repository, mediaSession, revision, visit, previous } = selected;
         const sameSource = () => revision === frameRevision.value && repository === artworkRepository && mediaSession === imageMediaSession();
         if (selected.invalid || shots.value[index] !== shot || batchActive.value || submitting.value || !sameSource()
-            || ![shot.imageId, shot.imageName, shot.imageUrl].every((value, i) => value === previous[i])) { batchError.value = '镜头、首帧或连接已变化，请重新选择首帧'; return; }
-        if (file.size > 20 * 1024 * 1024) { batchError.value = '首帧图片需 ≤20MB'; return; }
+            || ![shot.imageId, shot.imageName, shot.imageUrl].every((value, i) => value === previous[i])) { batchError.value = t('frameSourceChanged'); return; }
+        if (file.size > 20 * 1024 * 1024) { batchError.value = t('firstFrameMaxSize'); return; }
         frameRequests.get(shot)?.abort();
         const controller = new AbortController();
         frameRequests.set(shot, controller);
@@ -404,7 +406,7 @@ export function useShotWorkspace(props: {
                     shot.imageId = imageId;
                     if (shot.firstFrameRequest?.state !== 'pending') shot.firstFrameRequest = undefined;
                     attached = true;
-                    if (!persistShotsDraft()) throw new Error('首帧已挂载，草稿尚未保存；请保留当前页面并重试保存。');
+                    if (!persistShotsDraft()) throw new Error(t('firstFrameMountedDraftUnsaved'));
                     await confirmShotDraft();
                     if (sameSource() && workspaceCurrent(visit) && frameRequests.get(shot) === controller) batchError.value = '';
                 } finally {
@@ -414,7 +416,7 @@ export function useShotWorkspace(props: {
             });
         } catch (error) {
             if (sameSource() && workspaceCurrent(visit) && frameRequests.get(shot) === controller && !controller.signal.aborted)
-                batchError.value = error instanceof Error ? error.message : '首帧上传或草稿保存失败，请保留当前页面重试';
+                batchError.value = error instanceof Error ? error.message : t('firstFrameUploadOrSaveFailed');
         } finally {
             if (frameRequests.get(shot) === controller) frameRequests.delete(shot);
             frameUploads.value--;
@@ -439,12 +441,12 @@ export function useShotWorkspace(props: {
         const outcome = await importShotsFromDrawing().finally(() => { frameUploads.value--; });
         if (!outcome || !workspaceCurrent(visit))
             return;
-        const parts = [`已从绘图页带入 ${outcome.imported} 个镜头`, `首帧就绪 ${outcome.framesReady} 张`];
+        const parts = [t('importOutcomeShots', { count: outcome.imported }), t('importOutcomeFramesReady', { count: outcome.framesReady })];
         if (outcome.framesPending)
-            parts.push(`${outcome.framesPending} 张待处理（可在镜头上单独重试）`);
+            parts.push(t('importOutcomeFramesPending', { count: outcome.framesPending }));
         if (outcome.charactersFailed)
-            parts.push(`${outcome.charactersFailed} 位角色资料读取失败，请在对应角色卡重试`);
-        batchError.value = parts.join('，') + '。';
+            parts.push(t('importOutcomeCharactersFailed', { count: outcome.charactersFailed }));
+        batchError.value = parts.join(t('listSeparator')) + t('sentenceEnd');
         aiFlowStep.value = 0;
     }
     // ── 分镜草稿持久化（2026-09-06 体验报告 F1）────────────────────────────────
@@ -484,7 +486,7 @@ export function useShotWorkspace(props: {
             await importScenarioActs();
             routeReady.value = true;
             await reconnectShotsBatch();
-        })().catch(error => { if (workspaceCurrent(visit)) batchError.value = error instanceof Error ? error.message : '分镜工作区恢复失败，请重新进入分镜重试'; }).finally(() => {
+        })().catch(error => { if (workspaceCurrent(visit)) batchError.value = error instanceof Error ? error.message : t('workspaceRestoreFailed'); }).finally(() => {
             workspaceRead = null;
             // Keep one import owner until it settles; a quick return then resumes the new visit.
             if (workspaceVisit !== visit) resumeWorkspace();
@@ -509,10 +511,10 @@ export function useShotWorkspace(props: {
     });
     async function openProjectImport() {
         try {
-            if (!persistShotsDraft()) throw new Error('请先保存当前分镜草稿');
+            if (!persistShotsDraft()) throw new Error(t('saveCurrentDraftFirst'));
             await confirmShotDraft();
             await router.push({ path: '/studio-projects', query: { import: 'storyboard' } });
-        } catch (error) { batchError.value = error instanceof Error ? error.message : '分镜草稿交接失败'; }
+        } catch (error) { batchError.value = error instanceof Error ? error.message : t('draftHandoffFailed'); }
     }
     return {
 setFrameInput, openProjectImport,

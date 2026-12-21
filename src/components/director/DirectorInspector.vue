@@ -5,7 +5,7 @@
     <TabsList class="workbench-tabs inspector-tabs" :aria-label="t('settingsTabs')">
       <AnimatedSelection variant="underline" />
       <TabsTrigger v-for="tab in tabs" :key="tab.id" :value="tab.id" as-child>
-        <button :id="`inspector-tab-${tab.id}`" type="button" data-spring-button :aria-controls="`inspector-${tab.id}`"
+        <button :id="`inspector-tab-${tab.id}`" type="button" data-spring-button :aria-controls="`inspector-${tab.id}`" :title="t(tab.key)"
           @pointerenter="warmTab(tab.id)" @focus="warmTab(tab.id)">
           <span class="studio-control-label">{{ t(tab.key) }}</span><span v-if="tab.id === 'delivery' && queueCount" class="inspector-count">{{ queueCount }}</span>
         </button>

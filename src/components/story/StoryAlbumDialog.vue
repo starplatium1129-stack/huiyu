@@ -1,60 +1,61 @@
 <template>
-  <StudioDialog v-model:open="open" :title="chapter?.title || '剧情回放 / 成册'"
-    :subtitle="chapter ? '视觉小说回放' : '整理当前会话或打开本地章节'"
+  <StudioDialog v-model:open="open" :title="chapter?.title || t('albumTitleFallback')"
+    :subtitle="chapter ? t('albumSubtitleReplay') : t('albumSubtitleSetup')"
     size="lg" :closedby="busy || hidden ? 'none' : 'closerequest'" @cancel="hidden = false" :show-close="!busy && !hidden"
     :dialog-class="hidden ? 'story-album-dialog story-album-capture' : 'story-album-dialog'">
     <div class="story-album">
       <template v-if="chapter">
         <StoryReplayPlayer v-model:hidden="hidden" :chapter="chapter" @back="chapter = null" />
-        <p v-if="!hidden && chapter.omittedMedia" class="story-album-note">{{ chapter.omittedMedia }} 项原素材无法读取或超出上限，回放已保留可用内容。</p>
+        <p v-if="!hidden && chapter.omittedMedia" class="story-album-note">{{ t('omittedMediaNote', { count: chapter.omittedMedia }) }}</p>
         <div v-if="!hidden" class="story-album-actions">
           <button type="button" class="btn btn-primary btn-sm" :disabled="busy || savedIds.has(chapter.id)" @click="save">
-            {{ savedIds.has(chapter.id) ? '已收藏' : '收藏本章' }}
+            {{ savedIds.has(chapter.id) ? t('savedBadge') : t('saveChapter') }}
           </button>
-          <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="exportChapter('html')">导出离线 HTML</button>
-          <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="exportChapter('comic')">导出连环画</button>
+          <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="exportChapter('html')">{{ t('exportOfflineHtml') }}</button>
+          <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="exportChapter('comic')">{{ t('exportComic') }}</button>
         </div>
       </template>
       <template v-else>
         <form class="story-album-form" @submit.prevent="prepare">
-          <label for="story-album-title">章节名</label>
+          <label for="story-album-title">{{ t('chapterTitleLabel') }}</label>
           <input id="story-album-title" v-model="title" class="story-album-title" type="text" maxlength="120" :disabled="busy">
           <div class="story-album-range">
-            <label>起始消息
-              <StudioSelect v-model="from" label="起始消息" :options="fromOptions" searchable :disabled="busy || !messages.length" />
+            <label>{{ t('startMessageLabel') }}
+              <StudioSelect v-model="from" :label="t('startMessageLabel')" :options="fromOptions" searchable :disabled="busy || !messages.length" />
             </label>
-            <label>结束消息
-              <StudioSelect v-model="to" label="结束消息" :options="toOptions" searchable :disabled="busy || !messages.length" />
+            <label>{{ t('endMessageLabel') }}
+              <StudioSelect v-model="to" :label="t('endMessageLabel')" :options="toOptions" searchable :disabled="busy || !messages.length" />
             </label>
           </div>
-          <p class="story-album-note">保留这段对白与能读取的本地素材。语音只使用已有缓存，不会重新合成。</p>
+          <p class="story-album-note">{{ t('keepDialogueNote') }}</p>
           <div class="story-album-actions">
             <button type="submit" class="btn btn-primary" :disabled="busy || !messages.length || !title.trim()">
-              {{ busy ? '正在整理…' : '生成回放' }}
+              {{ busy ? t('preparingEllipsis') : t('generateReplay') }}
             </button>
           </div>
         </form>
         <section class="story-album-shelf" aria-labelledby="story-shelf-label">
-          <h3 id="story-shelf-label">本地章节收藏</h3>
-          <p v-if="!cards.length" class="story-album-note">暂时没有收藏。整理好剧情后，可把这一章留在本机。</p>
+          <h3 id="story-shelf-label">{{ t('localShelfHeading') }}</h3>
+          <p v-if="!cards.length" class="story-album-note">{{ t('emptyShelfNote') }}</p>
           <ul v-else>
             <li v-for="card in cards" :key="card.id">
               <button type="button" class="btn btn-ghost" :disabled="busy" @click="load(card.id)">
-                {{ card.title }} · {{ card.lines }} 句
+                {{ t('cardLinesCount', { title: card.title, lines: card.lines }) }}
               </button>
-              <button type="button" class="btn btn-quiet btn-sm" :disabled="busy" :aria-label="'移除 ' + card.title" @click="remove(card.id)">移除</button>
+              <button type="button" class="btn btn-quiet btn-sm" :disabled="busy" :aria-label="t('removeCardAria', { title: card.title })" @click="remove(card.id)">{{ t('removeButton') }}</button>
             </li>
           </ul>
         </section>
       </template>
       <p v-if="!hidden && notice" role="status" class="story-album-note">{{ notice }}</p>
       <p v-if="!hidden && error" role="alert" class="story-album-error">{{ error }}</p>
-      <button v-if="busy && canStop" type="button" class="btn btn-ghost btn-sm" @click="cancel">停止当前操作</button>
+      <button v-if="busy && canStop" type="button" class="btn btn-ghost btn-sm" @click="cancel">{{ t('stopOperation') }}</button>
     </div>
   </StudioDialog>
 </template>
 
 <script setup lang="ts">
+import { storyAlbumText as t } from '@/i18n/storyAlbum'
 import { computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
@@ -94,17 +95,17 @@ let album: ReturnType<typeof captureStoryAlbum> | undefined
 let request: AbortController | undefined
 let opening = 0
 const options = computed(() => props.messages.map((row, index) => ({
-  value: row.mid, label: `${index + 1} · ${row.role === 'assistant' ? props.characterName : props.userName} · ${row.content.replace(/\s+/g, ' ').slice(0, 45) || '〔画面〕'}`,
+  value: row.mid, label: `${index + 1} · ${row.role === 'assistant' ? props.characterName : props.userName} · ${row.content.replace(/\s+/g, ' ').slice(0, 45) || t('scenePlaceholder')}`,
 })))
-const fromOptions = computed(() => [{ value: '', label: '会话开头' }, ...options.value])
-const toOptions = computed(() => [{ value: '', label: '会话末尾' }, ...options.value])
+const fromOptions = computed(() => [{ value: '', label: t('conversationStart') }, ...options.value])
+const toOptions = computed(() => [{ value: '', label: t('conversationEnd') }, ...options.value])
 const problem = (value: unknown) => value instanceof Error ? value.message : String(value)
 function reset() {
   request?.abort(); request = undefined
   busy.value = false; canStop.value = false; hidden.value = false
   chapter.value = null; cards.value = []; album = undefined
   notice.value = ''; error.value = ''
-  title.value = `${props.characterName} · 剧情章节`
+  title.value = t('defaultChapterTitle', { name: props.characterName })
   from.value = ''; to.value = ''
 }
 watch([open, () => props.characterId, () => props.branchId], async ([shown]) => {
@@ -136,7 +137,7 @@ async function perform(cancellable: boolean, work: (access: ReturnType<typeof ca
     await work(access, current.signal)
   } catch (cause) {
     if (request === current) {
-      if (current.signal.aborted) notice.value = '操作已停止。'
+      if (current.signal.aborted) notice.value = t('operationStopped')
       else error.value = problem(cause)
     }
   } finally {
@@ -170,7 +171,7 @@ function save() {
     await access.save(value)
     const items = await access.list()
     signal.throwIfAborted()
-    cards.value = items; notice.value = '已收藏到本机。'
+    cards.value = items; notice.value = t('savedLocally')
   })
 }
 function exportChapter(format: 'html' | 'comic') {
@@ -180,22 +181,22 @@ function exportChapter(format: 'html' | 'comic') {
     access.assertCurrent()
     if (format === 'html') {
       await downloadStoryHtml(value, signal, access.assertCurrent, { style: themeStyle.value, theme: displayTheme.value })
-      notice.value = '已生成单文件 HTML，可离线打开。'
+      notice.value = t('exportedHtmlNotice')
     } else {
       const pages = await downloadStoryComic(value, signal, themeStyle.value === 'terraria', access.assertCurrent)
-      notice.value = pages === 1 ? '已生成连环画长图。' : `内容较长，已分为 ${pages} 张连环画。`
+      notice.value = pages === 1 ? t('exportedComicSingle') : t('exportedComicMulti', { pages })
     }
   })
 }
 function remove(id: string) {
   return perform(false, async (access, signal) => {
-    const confirmed = await confirmAction({ title: '移除本地章节？', message: '不会变更原聊天或作品。', confirmLabel: '移除章节', signal })
+    const confirmed = await confirmAction({ title: t('removeConfirmTitle'), message: t('removeConfirmMessage'), confirmLabel: t('removeConfirmButton'), signal })
     if (!confirmed) return
     access.assertCurrent()
     await access.remove(id)
     const items = await access.list()
     signal.throwIfAborted()
-    cards.value = items; notice.value = '章节已从本地收藏移除。'
+    cards.value = items; notice.value = t('removedNotice')
   })
 }
 </script>

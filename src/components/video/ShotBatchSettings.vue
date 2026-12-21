@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { VideoBatch, VideoQuality, VideoQualityOption } from '@/api/videoApi'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
+import { videoShotEditorText } from '@/i18n/videoShotEditor'
 
 defineProps<{ disabled: boolean; qualities: VideoQualityOption[] }>()
 const aspectRatio = defineModel<VideoBatch['aspectRatio']>('aspectRatio', { required: true })
@@ -10,20 +12,20 @@ const linkLastFrame = defineModel<boolean>('linkLastFrame', { required: true })
 const steps = defineModel<4 | 8>('steps', { required: true })
 const identityCard = defineModel<string>('identityCard', { required: true })
 
-const aspectOptions: Array<{
-    id: VideoBatch['aspectRatio'];
-    label: string;
-}> = [
-    { id: 'landscape', label: '横屏 16:9' },
-    { id: 'portrait', label: '竖屏 9:16' },
-    { id: 'square', label: '方形 1:1' },
-];
+const aspectOptions = computed<Array<{
+  id: VideoBatch['aspectRatio']
+  label: string
+}>>(() => [
+  { id: 'landscape', label: videoShotEditorText('aspectLandscape') },
+  { id: 'portrait', label: videoShotEditorText('aspectPortrait') },
+  { id: 'square', label: videoShotEditorText('aspectSquare') },
+])
 </script>
 
 <template>
   <div class="video-choice-group">
-    <span class="field-label">统一画幅</span>
-    <div class="video-segmented studio-segments studio-segments--compact" role="group" aria-label="选择分镜画幅">
+    <span class="field-label">{{ videoShotEditorText('settingsAspectLabel') }}</span>
+    <div class="video-segmented studio-segments studio-segments--compact" role="group" :aria-label="videoShotEditorText('settingsAspectAria')">
       <AnimatedSelection />
       <button
         v-for="item in aspectOptions"
@@ -38,8 +40,8 @@ const aspectOptions: Array<{
   </div>
 
   <div class="video-quality-row">
-    <span class="field-label">画质档位</span>
-    <div class="video-quality-grid" role="group" aria-label="选择视频画质档位">
+    <span class="field-label">{{ videoShotEditorText('settingsQualityLabel') }}</span>
+    <div class="video-quality-grid" role="group" :aria-label="videoShotEditorText('settingsQualityAria')">
       <button
         v-for="item in qualities"
         :key="item.id"
@@ -59,11 +61,11 @@ const aspectOptions: Array<{
     <ToggleSwitch
       :model-value="linkLastFrame"
       :disabled="disabled"
-      label="自动衔接上一镜尾帧"
+      :label="videoShotEditorText('settingsLinkLastFrame')"
       @update:model-value="linkLastFrame = $event"
     >
       <span>
-        <strong>自动衔接上一镜尾帧</strong>
+        <strong>{{ videoShotEditorText('settingsLinkLastFrame') }}</strong>
       </span>
     </ToggleSwitch>
 
@@ -71,26 +73,26 @@ const aspectOptions: Array<{
     <ToggleSwitch
       :model-value="steps === 4"
       :disabled="disabled"
-      label="极速 4 步（整批）"
+      :label="videoShotEditorText('settingsFast4Batch')"
       @update:model-value="steps = $event ? 4 : 8"
     >
       <span>
-        <strong>极速 4 步（整批）</strong>
-        <small>更快生成预览，画面细节会略有减少。</small>
+        <strong>{{ videoShotEditorText('settingsFast4Batch') }}</strong>
+        <small>{{ videoShotEditorText('settingsFast4BatchHint') }}</small>
       </span>
     </ToggleSwitch>
     </slot>
   </div>
 
   <label class="field shot-identity-field">
-    <span class="field-label">各镜头共用的角色描述</span>
+    <span class="field-label">{{ videoShotEditorText('settingsIdentityLabel') }}</span>
     <textarea
       v-model="identityCard"
       :disabled="disabled"
       class="textarea"
       rows="2"
       maxlength="600"
-      placeholder="英文身份锚点：a girl with long silver hair and red eyes, wearing a dark coat …"
+      :placeholder="videoShotEditorText('settingsIdentityPlaceholder')"
       spellcheck="false"
       autocorrect="off"
       autocapitalize="off"

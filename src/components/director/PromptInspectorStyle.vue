@@ -23,7 +23,7 @@
       <div class="inspector-atmosphere-row" role="group" :aria-label="panelText('enhance')">
         <span class="inspector-era-label">{{ panelText('atmosphere') }}</span>
         <div class="inspector-atmosphere-chips">
-          <StudioTooltip v-for="boost in ATMOSPHERE_BOOSTS" :key="boost.id" :content="boost.tip" anchor>
+          <StudioTooltip v-for="boost in atmosphereBoosts" :key="boost.id" :content="boost.tip" anchor>
             <button
               type="button"
               class="inspector-atmosphere-chip"
@@ -42,6 +42,7 @@
 
 <script setup lang="ts">
 import { drawingInspectorText as panelText } from '@/i18n/drawingInspector'
+import { drawingToolsText as toolsText, type DrawingToolsMessageKey } from '@/i18n/drawingTools'
 import { computed, ref, useId } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
@@ -56,7 +57,26 @@ import type { PromptStyleBindings } from '@/composables/prompt/promptPanelBindin
 const loadArtistStyles = () => import('@/components/ArtistStylePicker.vue')
 const host = ref<HTMLElement | null>(null)
 const eraId = useId()
-const eraOptions = STYLE_ERAS.map(item => ({ value: item.id, label: item.name }))
+const eraLabelKeys: Record<string, DrawingToolsMessageKey> = {
+  '': 'eraDefault',
+  modern: 'eraModern',
+  '2010s': 'era2010s',
+  '2000s': 'era2000s',
+  '1990s': 'era1990s',
+}
+const eraOptions = computed(() => STYLE_ERAS.map(item => ({
+  value: item.id,
+  label: eraLabelKeys[item.id] ? toolsText(eraLabelKeys[item.id]) : item.name,
+})))
+const atmosphereBoostKeys: Record<typeof ATMOSPHERE_BOOSTS[number]['id'], { label: DrawingToolsMessageKey; tip: DrawingToolsMessageKey }> = {
+  blurred_bg: { label: 'atmosphereBlurredLabel', tip: 'atmosphereBlurredTip' },
+  photo_bg: { label: 'atmospherePhotoLabel', tip: 'atmospherePhotoTip' },
+}
+const atmosphereBoosts = computed(() => ATMOSPHERE_BOOSTS.map(boost => ({
+  id: boost.id,
+  label: toolsText(atmosphereBoostKeys[boost.id].label),
+  tip: toolsText(atmosphereBoostKeys[boost.id].tip),
+})))
 const activeEra = computed(() => findStyleEra(drawingStyleEra.value))
 function onEraChange(value: string | number) {
   setDrawingStyleEra(String(value))

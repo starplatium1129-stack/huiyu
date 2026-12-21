@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawingToolsText as t, type DrawingToolsMessageKey } from '@/i18n/drawingTools'
 import { nextTick, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { contentMotion as vContentMotion } from '@/directives/contentMotion'
@@ -11,12 +12,12 @@ const props = defineProps<{ session: AnimaCompositionSession }>()
 const { regions, selectedId, selectedRegion, locked, regionIssue } = props.session
 const promptInput = ref<HTMLTextAreaElement | null>(null)
 const addButton = ref<HTMLButtonElement | null>(null)
-const presets: { id: AnimaRegionPreset; label: string }[] = [
-  { id: 'left', label: '左半' }, { id: 'right', label: '右半' }, { id: 'top', label: '上半' },
-  { id: 'bottom', label: '下半' }, { id: 'center', label: '居中' },
+const presets: { id: AnimaRegionPreset; labelKey: DrawingToolsMessageKey }[] = [
+  { id: 'left', labelKey: 'presetLeft' }, { id: 'right', labelKey: 'presetRight' }, { id: 'top', labelKey: 'presetTop' },
+  { id: 'bottom', labelKey: 'presetBottom' }, { id: 'center', labelKey: 'presetCenter' },
 ]
-const bounds = [{ key: 'x', label: '左侧位置', min: 0 }, { key: 'y', label: '顶部位置', min: 0 },
-  { key: 'width', label: '宽度', min: .1 }, { key: 'height', label: '高度', min: .1 }] as const
+const bounds = [{ key: 'x', labelKey: 'boundLeft', min: 0 }, { key: 'y', labelKey: 'boundTop', min: 0 },
+  { key: 'width', labelKey: 'boundWidth', min: .1 }, { key: 'height', labelKey: 'boundHeight', min: .1 }] as const
 async function add() {
   props.session.addRegion()
   await nextTick()
@@ -32,32 +33,32 @@ async function remove() {
 
 <template>
   <section class="composition-regions" aria-labelledby="composition-regions-title">
-    <div class="composition-section-heading"><h3 id="composition-regions-title">区域提示词</h3><span>{{ regions.length }} / {{ MAX_ANIMA_REGIONS }}</span></div>
-    <p class="composition-help">全局描述继续生效；每个矩形补充自己的正向提示词。区域可以重叠。</p>
+    <div class="composition-section-heading"><h3 id="composition-regions-title">{{ t('regionsTitle') }}</h3><span>{{ regions.length }} / {{ MAX_ANIMA_REGIONS }}</span></div>
+    <p class="composition-help">{{ t('regionsHelp') }}</p>
     <p v-if="regionIssue" class="composition-help" role="status">{{ regionIssue }}</p>
-    <div class="composition-region-tabs" role="group" aria-label="选择编辑区域">
+    <div class="composition-region-tabs" role="group" :aria-label="t('selectRegionAria')">
       <button v-for="(region, index) in regions" :key="region.id" class="btn btn-ghost btn-sm" type="button"
-        :aria-pressed="selectedId === region.id" :disabled="locked" @click="selectedId = region.id"><ArchiveIcon v-if="selectedId === region.id" name="success" />区域 {{ index + 1 }}</button>
-      <button ref="addButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked || !!regionIssue || regions.length >= MAX_ANIMA_REGIONS" @click="add"><ArchiveIcon name="plus" />添加区域</button>
+        :aria-pressed="selectedId === region.id" :disabled="locked" @click="selectedId = region.id"><ArchiveIcon v-if="selectedId === region.id" name="success" />{{ t('regionTabLabel', { index: index + 1 }) }}</button>
+      <button ref="addButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked || !!regionIssue || regions.length >= MAX_ANIMA_REGIONS" @click="add"><ArchiveIcon name="plus" />{{ t('addRegion') }}</button>
     </div>
     <div v-if="selectedRegion" v-content-motion:fade="selectedId" class="composition-region-form">
-      <label class="composition-field"><span>区域 {{ regions.indexOf(selectedRegion) + 1 }} 的正向提示词</span>
+      <label class="composition-field"><span>{{ t('regionPromptLabel', { index: regions.indexOf(selectedRegion) + 1 }) }}</span>
         <textarea ref="promptInput" v-model="selectedRegion.prompt" :disabled="locked" rows="4" :maxlength="ANIMA_REGION_PROMPT_LIMIT"
-          placeholder="描述这个区域里的人物、物体或背景…" spellcheck="false" autocorrect="off" autocapitalize="off" />
+          :placeholder="t('regionPromptPlaceholder')" spellcheck="false" autocorrect="off" autocapitalize="off" />
       </label>
-      <div class="composition-presets" role="group" aria-label="快速设置区域位置">
+      <div class="composition-presets" role="group" :aria-label="t('regionPresetsAria')">
         <button v-for="preset in presets" :key="preset.id" class="btn btn-quiet btn-sm" type="button" :disabled="locked"
-          @click="session.applyPreset(preset.id)">{{ preset.label }}</button>
+          @click="session.applyPreset(preset.id)">{{ t(preset.labelKey) }}</button>
       </div>
       <div class="composition-bounds">
-        <label v-for="bound in bounds" :key="bound.key" class="composition-field"><span>{{ bound.label }} %</span>
+        <label v-for="bound in bounds" :key="bound.key" class="composition-field"><span>{{ t(bound.labelKey) }} %</span>
           <input type="number" :value="Math.round(selectedRegion[bound.key] * 10000) / 100" :min="bound.min" max="100" step="1" :disabled="locked"
             @input="session.updateBounds(bound.key, ($event.target as HTMLInputElement).valueAsNumber)" />
         </label>
       </div>
-      <button class="btn btn-quiet btn-sm composition-remove-region" type="button" :disabled="locked" @click="remove"><ArchiveIcon name="close" />移除这个区域</button>
+      <button class="btn btn-quiet btn-sm composition-remove-region" type="button" :disabled="locked" @click="remove"><ArchiveIcon name="close" />{{ t('removeRegion') }}</button>
     </div>
-    <p v-else class="composition-help">添加区域后，在预览中选择它，用数值或位置预设调整范围。</p>
+    <p v-else class="composition-help">{{ t('regionsEmptyHelp') }}</p>
   </section>
 </template>
 

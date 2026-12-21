@@ -7,7 +7,7 @@
     <TabsList class="workbench-tabs material-switch" :aria-label="t('materialTabs')">
       <AnimatedSelection variant="underline" />
       <TabsTrigger v-for="item in sections" :key="item.id" :value="item.id" as-child><button type="button" data-spring-button
-        :id="`material-tab-${item.id}`" :aria-controls="`material-${item.id}`"
+        :id="`material-tab-${item.id}`" :aria-controls="`material-${item.id}`" :title="item.label"
         @pointerenter="warmSection(item.id)" @focus="warmSection(item.id)">
         <ArchiveIcon :name="item.icon" /><span class="studio-control-label">{{ item.label }}</span>
       </button></TabsTrigger>

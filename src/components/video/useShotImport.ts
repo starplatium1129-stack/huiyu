@@ -6,6 +6,7 @@ import { useVideoStore, type VideoCtxPayload } from '@/stores/videoStore'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { importWorkspaceVideoImage, uploadVideoImage } from '@/api/videoApi'
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic'
 
 /**
  * 分镜编辑器·绘图页镜头导入（2026-09-06 自 ShotListEditor 下沉，体验报告 F4）。
@@ -162,7 +163,7 @@ export function useShotImport(deps: ShotImportDeps) {
     if (index < 0) return true
     pending.splice(index, 1)
     if (videoStore.stageShotCtxs(pending)) return true
-    deps.onError('镜头草稿已保存，导入待办更新失败；剩余待办已保留，请重新进入分镜继续处理。')
+    deps.onError(t('shotImportPendingUpdateFailed'))
     return false
   }
 
@@ -283,7 +284,7 @@ export function useShotImport(deps: ShotImportDeps) {
           imageUrl: previous?.imageUrl, importSourceImageId: previous?.importSourceImageId })
         else shots.value.pop()
         if (draft.imageUrl) URL.revokeObjectURL(draft.imageUrl)
-        deps.onError('分镜草稿保存失败，当前镜头未导入，待办已保留，请重新进入分镜重试。')
+        deps.onError(t('shotImportDraftSaveFailed'))
         return null
       }
       if (!consumePendingShot(ctx)) return null

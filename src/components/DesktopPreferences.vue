@@ -1,16 +1,16 @@
 <template>
   <section v-if="isDesktop" ref="preferences" id="control-personalization" class="desktop-preferences" aria-labelledby="desktop-preferences-title">
     <header class="desktop-pref-head">
-      <h2 id="desktop-preferences-title">桌面偏好</h2>
+      <h2 id="desktop-preferences-title">{{ t('desktopPreferencesTitle') }}</h2>
     </header>
 
     <div class="desktop-pref-card">
       <fieldset class="desktop-pref-group">
         <legend class="desktop-pref-legend">
-          <span>启动方式</span>
-          <span class="desktop-pref-tag" role="status" aria-label="启动方式" :data-state="startupStatus">{{ labels[startupStatus] }}</span>
+          <span>{{ t('startupMode') }}</span>
+          <span class="desktop-pref-tag" role="status" :aria-label="t('startupMode')" :data-state="startupStatus">{{ t(statusKeys[startupStatus]) }}</span>
         </legend>
-        <div class="studio-segments desktop-mode-grid" role="radiogroup" aria-label="启动方式" :aria-busy="startupBusy">
+        <div class="studio-segments desktop-mode-grid" role="radiogroup" :aria-label="t('startupMode')" :aria-busy="startupBusy">
           <AnimatedSelection target="[aria-checked='true']" />
           <button
             v-for="mode in startupModes"
@@ -22,18 +22,18 @@
             :disabled="startupMode === undefined"
             :aria-disabled="startupBusy || undefined"
             @click="saveStartupMode(mode.value)"
-          >{{ mode.label }}</button>
+          >{{ t(mode.labelKey) }}</button>
         </div>
         <button v-if="startupReadFailed" class="btn btn-ghost btn-sm" type="button"
-          :aria-disabled="startupBusy || undefined" @click="readStartupMode">重读启动方式</button>
+          :aria-disabled="startupBusy || undefined" @click="readStartupMode">{{ t('rereadStartupMode') }}</button>
       </fieldset>
 
       <fieldset class="desktop-pref-group">
         <legend class="desktop-pref-legend">
-          <span>默认启动页</span>
-          <span class="desktop-pref-tag" role="status" aria-label="默认启动页" :data-state="pageStatus">{{ labels[pageStatus] }}</span>
+          <span>{{ t('defaultStartPage') }}</span>
+          <span class="desktop-pref-tag" role="status" :aria-label="t('defaultStartPage')" :data-state="pageStatus">{{ t(statusKeys[pageStatus]) }}</span>
         </legend>
-        <div class="studio-segments studio-segments--compact desktop-page-grid" role="radiogroup" aria-label="画室默认启动页">
+        <div class="studio-segments studio-segments--compact desktop-page-grid" role="radiogroup" :aria-label="t('defaultStartPageAria')">
           <AnimatedSelection target="[aria-checked='true']" />
           <button
             v-for="page in startPageOptions"
@@ -43,9 +43,9 @@
             :tabindex="startPage === page.value ? 0 : -1"
             :aria-checked="startPage === page.value"
             @click="saveStartPageValue(page.value)"
-          >{{ page.label }}</button>
+          >{{ t(page.labelKey) }}</button>
         </div>
-        <button v-if="pageStatus === 'failed' || pageStatus === 'unconfirmed'" type="button" class="btn btn-ghost btn-sm" @click="retrySave">重试保存</button>
+        <button v-if="pageStatus === 'failed' || pageStatus === 'unconfirmed'" type="button" class="btn btn-ghost btn-sm" @click="retrySave">{{ t('retrySave') }}</button>
       </fieldset>
     </div>
 
@@ -55,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import { desktopShellText as t, type DesktopShellMessageKey } from '@/i18n/desktopShell'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -67,20 +68,29 @@ import type { DesktopStartupMode } from '@/types/desktop'
 
 const bridge = getDesktopCapabilities()
 const isDesktop = Boolean(bridge)
-const startupModes: { value: DesktopStartupMode; label: string }[] = [
-  { value: 'companion', label: '仅桌宠' },
-  { value: 'atelier', label: '仅主画室' },
-  { value: 'both', label: '桌宠 + 画室' },
-  { value: 'tray', label: '托盘静默' },
+const startupModes: { value: DesktopStartupMode; labelKey: DesktopShellMessageKey }[] = [
+  { value: 'companion', labelKey: 'modeCompanionOnly' },
+  { value: 'atelier', labelKey: 'modeAtelierOnly' },
+  { value: 'both', labelKey: 'modeBoth' },
+  { value: 'tray', labelKey: 'modeTray' },
 ]
-const startPageOptions = [...desktopPages, { value: 'last', label: '上次工作页' }] as const
-const labels = {
-  idle: '下次启动生效', reading: '读取中…', readFailed: '读取失败',
-  saving: '保存中…', saved: '已保存 · 下次启动生效', failed: '未保存，请重试', unconfirmed: '保存待确认，请重试',
+const pageLabelKeys: Record<typeof desktopPages[number]['value'], DesktopShellMessageKey> = {
+  '/': 'pageHome',
+  '/prompt-builder': 'pageDrawing',
+  '/gallery': 'pageGallery',
+  '/video-studio': 'pageVideo',
 }
+const startPageOptions = [
+  ...desktopPages.map(page => ({ value: page.value, labelKey: pageLabelKeys[page.value] })),
+  { value: 'last' as const, labelKey: 'pageLast' as const },
+] as const
+const statusKeys = {
+  idle: 'statusIdle', reading: 'statusReading', readFailed: 'statusReadFailed',
+  saving: 'statusSaving', saved: 'statusSaved', failed: 'statusFailed', unconfirmed: 'statusUnconfirmed',
+} as const
 const preferences = ref<HTMLElement | null>(null)
 const startupMode = ref<DesktopStartupMode>()
-const startupStatus = ref<keyof typeof labels>('idle')
+const startupStatus = ref<keyof typeof statusKeys>('idle')
 const startupBusy = computed(() => startupStatus.value === 'reading' || startupStatus.value === 'saving')
 const startupReadFailed = ref(false)
 
@@ -209,6 +219,11 @@ async function saveStartPageValue(value: string | number) {
 .desktop-preferences .desktop-page-grid.studio-segments[role] {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.desktop-preferences :is(.desktop-mode-grid, .desktop-page-grid).studio-segments[role] > button {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
 }
 .desktop-preferences .btn { justify-self: start; }
 @container (max-width: 280px) {

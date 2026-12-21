@@ -6,11 +6,11 @@
         旧算法 total（等待+在途）随完成缩水，运行中恒显示「第 1 张」。
         运行中：第 done+1 / 共 done+total；暂停空闲：已完成 done · 等待 N。
       -->
-      <span>旧 SD 任务 · {{ headerText }}</span>
+      <span>{{ t('queueLegacyTitle', { summary: headerText }) }}</span>
       <span class="row-tight">
-        <button v-if="paused" class="btn btn-ghost btn-sm" type="button" @click="emit('resume')">核对原任务</button>
-        <button v-else class="btn btn-ghost btn-sm" type="button" @click="emit('pause')">暂停</button>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="!queue.length" @click="clearWaiting">清空等待</button>
+        <button v-if="paused" class="btn btn-ghost btn-sm" type="button" @click="emit('resume')">{{ t('queueCheckOriginal') }}</button>
+        <button v-else class="btn btn-ghost btn-sm" type="button" @click="emit('pause')">{{ t('queuePause') }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="!queue.length" @click="clearWaiting">{{ t('queueClearWaiting') }}</button>
       </span>
     </div>
     <p v-if="pausedReason" class="sd-queue-reason">{{ pausedReason }}</p>
@@ -19,7 +19,7 @@
         <BorderBeam size="sm" color-variant="accent" border-radius="var(--r-md)" />
         <!-- 速度线：斜向细线持续流动，一眼看出"这条在跑" -->
         <span class="fx-speed-lines" aria-hidden="true"></span>
-        <span class="sd-queue-index">核对中</span>
+        <span class="sd-queue-index">{{ t('queueChecking') }}</span>
         <div class="sd-queue-copy">
           <div class="sd-queue-title">{{ activeJob.title }}</div>
           <div class="sd-queue-meta">{{ activeJob.size }} · seed {{ seedLabel(activeJob.seed) }}</div>
@@ -31,12 +31,12 @@
             :aria-valuenow="progressKnown ? progressPercent : undefined"
             aria-valuemin="0"
             aria-valuemax="100"
-            :aria-label="progressKnown ? '当前任务生成进度' : '当前任务生成进行中'"
+            :aria-label="progressKnown ? t('queueProgressKnownAria') : t('queueProgressRunningAria')"
           >
             <i :class="{ 'is-indeterminate': !progressKnown }" :style="barStyle"></i>
           </div>
         </div>
-        <strong class="sd-queue-percent">{{ progressKnown ? progressPercent + '%' : '进行中' }}</strong>
+        <strong class="sd-queue-percent">{{ progressKnown ? progressPercent + '%' : t('queueRunning') }}</strong>
       </div>
       <!-- 出完一张的瞬间演出：集中线 + 拟声词。
            纯装饰（aria-hidden），不承载信息，删掉不影响可用性。 -->
@@ -50,13 +50,14 @@
           <div class="sd-queue-title">{{ job.title }}</div>
           <div class="sd-queue-meta">{{ job.size }} · seed {{ seedLabel(job.seed) }}</div>
         </div>
-        <button class="sd-queue-remove" type="button" aria-label="移出队列" @click="emit('remove', job.id)"><ArchiveIcon name="close" /></button>
+        <button class="sd-queue-remove" type="button" :aria-label="t('queueRemoveAria')" @click="emit('remove', job.id)"><ArchiveIcon name="close" /></button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { drawingPanelsText as t } from '@/i18n/drawingPanels'
 import '@/assets/css/director/generation-fx.css'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -86,12 +87,12 @@ const emit = defineEmits<{
 
 async function clearWaiting() {
   const ids = props.queue.map(job => job.id)
-  if (!ids.length || !await confirmAction({ title: `移出 ${ids.length} 项等待任务？`, confirmLabel: '清空等待' })) return
+  if (!ids.length || !await confirmAction({ title: t('queueClearConfirmTitle', { count: ids.length }), confirmLabel: t('queueClearWaiting') })) return
   if (ids.length === props.queue.length && ids.every((id, index) => props.queue[index]?.id === id)) emit('clear')
 }
 
 function seedLabel(seed: number) {
-  return seed < 0 ? '随机' : seed
+  return seed < 0 ? t('queueSeedRandom') : seed
 }
 
 /** 本轮总量固定为 done+total（total=等待+在途），分母不再随完成漂移（F6）。 */
@@ -99,9 +100,9 @@ const batchTotal = computed(() => props.done + props.total)
 
 /** 头部进度文案：运行中报「第几/共几」，暂停空闲时如实报「已完成·等待」。 */
 const headerText = computed(() => {
-  const pausedSuffix = props.paused ? '（已暂停）' : ''
-  if (props.activeJob) return `第 ${props.done + 1} / 共 ${batchTotal.value}${pausedSuffix}`
-  return `已完成 ${props.done} · 等待 ${props.queue.length} 张${pausedSuffix}`
+  const paused = props.paused ? t('queuePausedSuffix') : ''
+  if (props.activeJob) return t('queueHeaderActive', { current: props.done + 1, total: batchTotal.value, paused })
+  return t('queueHeaderIdle', { done: props.done, waiting: props.queue.length, paused })
 })
 
 /** 等待列表的绝对序号：接续「已完成 + 在途」之后，不再是每行都从 1 数起。 */

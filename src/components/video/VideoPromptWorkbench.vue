@@ -3,6 +3,7 @@ import './videoPromptWorkbenchControls.css'
 import { computed, nextTick, ref, shallowRef, toRaw, useId, watch } from 'vue'
 import type { VideoPromptAudio, VideoPromptMode, VideoPromptRecipe, VideoVisualSlot } from '../../../types/videoPrompt'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 import { summarizeVideoRecipe, type VideoPromptBlockOption, type VideoPromptPreset, type VideoPromptSlotGroup, type VideoRecipeSummaryItem } from './videoPromptPresets'
 import VideoPromptAudioFields from './VideoPromptAudioFields.vue'
 import VideoPromptBlockBrowser from './VideoPromptBlockBrowser.vue'
@@ -47,7 +48,7 @@ function applyPreset(preset: VideoPromptPreset, button: HTMLElement | null) {
   const next = withAudio({ ...preset.recipe }, audio)
   previous.value = { recipe: recipe.value, applied: next, button, kind: 'preset' }
   recipe.value = next
-  notice.value = `已载入「${preset.title}」。`
+  notice.value = t('workbenchPresetLoaded', { title: preset.title })
 }
 
 function clearRecipe(event: MouseEvent) {
@@ -55,7 +56,7 @@ function clearRecipe(event: MouseEvent) {
   const next: VideoPromptRecipe = {}
   previous.value = { recipe: recipe.value, applied: next, button: event.currentTarget as HTMLButtonElement, kind: 'clear' }
   recipe.value = next
-  notice.value = '已清空已选积木。'
+  notice.value = t('workbenchCleared')
 }
 
 async function undoPrevious() {
@@ -63,7 +64,7 @@ async function undoPrevious() {
   if (!edit) return
   recipe.value = edit.recipe
   previous.value = undefined
-  notice.value = edit.kind === 'clear' ? '已恢复清空前的积木。' : '已恢复选预设前的积木。'
+  notice.value = edit.kind === 'clear' ? t('workbenchRestoredClear') : t('workbenchRestoredPreset')
   await nextTick()
   if (document.activeElement === document.body) {
     const target = edit.button?.isConnected ? edit.button : document.getElementById(ratingId)
@@ -83,17 +84,17 @@ function toggleSlotOption(group: VideoPromptSlotGroup, option: VideoPromptBlockO
   const alreadySelected = (recipe.value[group.slot] ?? '') === option.value
   if (alreadySelected) {
     setSlot(group.slot, '')
-    notice.value = `已取消${group.label}「${option.label}」。`
+    notice.value = t('workbenchOptionDeselected', { slot: group.label, label: option.label })
     return
   }
   setSlot(group.slot, option.value)
-  notice.value = `已选择${group.label}「${option.label}」。`
+  notice.value = t('workbenchOptionSelected', { slot: group.label, label: option.label })
 }
 
 function clearSlot(group: VideoPromptSlotGroup) {
   if (!recipe.value[group.slot]) return
   setSlot(group.slot, '')
-  notice.value = `已重置${group.label}为${group.emptyLabel}。`
+  notice.value = t('workbenchSlotReset', { slot: group.label, target: group.emptyLabel })
 }
 
 function setAudio<K extends keyof VideoPromptAudio>(key: K, value: VideoPromptAudio[K]) {
@@ -106,26 +107,26 @@ function setAudio<K extends keyof VideoPromptAudio>(key: K, value: VideoPromptAu
 
 function toggleAudioOption(key: 'sound' | 'music', option: VideoPromptBlockOption) {
   const alreadySelected = (recipe.value.audio?.[key] ?? '') === option.value
-  const label = key === 'sound' ? '声景' : '配乐'
+  const label = key === 'sound' ? t('audioSoundTitle') : t('audioMusicTitle')
   if (alreadySelected) {
     setAudio(key, undefined)
-    notice.value = `已取消${label}「${option.label}」。`
+    notice.value = t('workbenchOptionDeselected', { slot: label, label: option.label })
     return
   }
   setAudio(key, option.value)
-  notice.value = `已选择${label}「${option.label}」。`
+  notice.value = t('workbenchOptionSelected', { slot: label, label: option.label })
 }
 
 
 function removeSummaryItem(item: VideoRecipeSummaryItem) {
   if (item.slot) {
     setSlot(item.slot, '')
-    notice.value = `已移除${item.slotLabel}「${item.label}」。`
+    notice.value = t('workbenchItemRemoved', { slot: item.slotLabel, label: item.label })
     return
   }
   if (item.audioKey) {
     setAudio(item.audioKey, undefined)
-    notice.value = `已移除${item.slotLabel}「${item.label}」。`
+    notice.value = t('workbenchItemRemoved', { slot: item.slotLabel, label: item.label })
   }
 }
 </script>
@@ -135,21 +136,21 @@ function removeSummaryItem(item: VideoRecipeSummaryItem) {
     <VideoPromptPresetPicker v-model:rating="rating" :rating-id="ratingId" :mode="mode" :recipe="recipe"
       :disabled="disabled" @apply="applyPreset" />
 
-    <div v-if="summary.items.length || restorable" class="workbench-summary-card" aria-label="当前积木组合">
+    <div v-if="summary.items.length || restorable" class="workbench-summary-card" :aria-label="t('workbenchCurrentBlocks')">
       <div class="workbench-summary-head">
-        <span class="field-label">当前积木组合</span>
+        <span class="field-label">{{ t('workbenchCurrentBlocks') }}</span>
         <div class="workbench-summary-actions">
           <button v-if="restorable" class="btn btn-quiet btn-sm" type="button" :disabled="disabled" @click="undoPrevious">
-            {{ restorable.kind === 'clear' ? '恢复已清空积木' : '撤销预设' }}
+            {{ restorable.kind === 'clear' ? t('workbenchUndoClear') : t('workbenchUndoPreset') }}
           </button>
           <button v-if="summary.items.length" class="btn btn-quiet btn-sm" type="button" :disabled="disabled" @click="clearRecipe">
-            清空积木
+            {{ t('workbenchClearBlocks') }}
           </button>
         </div>
       </div>
       <div v-if="summary.items.length" class="workbench-summary-tags">
         <button v-for="item in summary.items" :key="item.key" type="button" class="workbench-summary-tag"
-          :disabled="disabled" :aria-label="`移除 ${item.slotLabel}：${item.label}`" @click="removeSummaryItem(item)">
+          :disabled="disabled" :aria-label="t('workbenchRemoveItemAria', { slot: item.slotLabel, label: item.label })" @click="removeSummaryItem(item)">
           <span>{{ item.slotLabel }} · {{ item.label }}</span>
           <ArchiveIcon name="close" class="workbench-tag-remove" />
         </button>
@@ -203,7 +204,9 @@ function removeSummaryItem(item: VideoRecipeSummaryItem) {
   background: var(--bg-surface);
   color: var(--text-primary);
   font-size: var(--fs-label-xs);
-  line-height: var(--lh-label);
+  line-height: 1.3;
+  white-space: normal;
+  text-align: start;
   cursor: pointer;
 }
 .workbench-tag-remove { inline-size: 0.875rem; block-size: 0.875rem; color: var(--text-secondary); }

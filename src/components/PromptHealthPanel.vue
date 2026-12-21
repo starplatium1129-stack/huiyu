@@ -1,34 +1,35 @@
 <template>
   <section class="advanced-decision prompt-health-panel" id="promptMonitor" aria-labelledby="prompt-preview-heading">
     <header class="prompt-preview-heading">
-      <div class="prompt-preview-title"><span class="prompt-preview-mark"><ArchiveIcon name="spark" /></span><h3 id="prompt-preview-heading">提示词预览</h3></div>
-      <p class="prompt-health-status" :class="report.level">{{ report.label }}</p>
+      <div class="prompt-preview-title"><span class="prompt-preview-mark"><ArchiveIcon name="spark" /></span><h3 id="prompt-preview-heading">{{ t('promptPreviewTitle') }}</h3></div>
+      <p class="prompt-health-status" :class="report.level">{{ healthLabel }}</p>
     </header>
     <div class="prompt-preview-actions">
-      <StudioCopyButton class="btn btn-primary btn-sm" label="复制" aria-label="复制提示词" :action="copyAction" :content-key="prompt" :disabled="!prompt" />
-      <button class="btn btn-quiet btn-sm" type="button" aria-label="保存提示词草稿" @click="emit('save')">保存</button>
-      <button class="btn btn-quiet btn-sm" type="button" :disabled="!prompt" aria-label="展开阅读完整提示词" @click="openReader"><ArchiveIcon name="expand" />阅读</button>
+      <StudioCopyButton class="btn btn-primary btn-sm" :label="t('copyShort')" :aria-label="t('copyPromptAria')" :action="copyAction" :content-key="prompt" :disabled="!prompt" />
+      <button class="btn btn-quiet btn-sm" type="button" :aria-label="t('savePromptDraftAria')" @click="emit('save')">{{ t('saveShort') }}</button>
+      <button class="btn btn-quiet btn-sm" type="button" :disabled="!prompt" :aria-label="t('openFullPromptAria')" @click="openReader"><ArchiveIcon name="expand" />{{ t('readShort') }}</button>
     </div>
-    <ul v-if="warnings.length" class="prompt-health-warnings" aria-label="提示词优化建议">
+    <ul v-if="warnings.length" class="prompt-health-warnings" :aria-label="t('promptWarningsAria')">
       <li v-for="warning in warnings" :key="warning">{{ warning }}</li>
     </ul>
     <PromptPreviewContent :prompt="prompt" :scopes="scopes" :negative-text="negativeText" :positive-count="report.positiveCount" :negative-count="report.negativeCount" />
     <details v-if="modelName || loraText" class="prompt-preview-details">
-      <StudioDisclosureSummary>模型信息</StudioDisclosureSummary>
+      <StudioDisclosureSummary>{{ t('modelInfoSummary') }}</StudioDisclosureSummary>
       <dl class="prompt-model-info">
-        <div v-if="modelName"><dt>基础模型</dt><dd>{{ modelName }}</dd></div>
+        <div v-if="modelName"><dt>{{ t('baseModelTerm') }}</dt><dd>{{ modelName }}</dd></div>
         <div v-if="loraText"><dt>LoRA</dt><dd>{{ loraText }}</dd></div>
       </dl>
     </details>
     <dialog ref="readerDialog" class="prompt-reader" aria-labelledby="prompt-reader-heading" @cancel.prevent="reader.close()" @click="onReaderClick">
-      <header class="prompt-reader-heading"><h2 id="prompt-reader-heading">完整提示词</h2><button class="btn btn-quiet btn-icon" type="button" aria-label="关闭提示词阅读" @click="reader.close()"><ArchiveIcon name="close" /></button></header>
-      <div class="prompt-reader-content" tabindex="0" role="region" aria-label="提示词正文"><PromptPreviewContent v-if="readerLoaded" :prompt="prompt" :scopes="scopes" :negative-text="negativeText" :positive-count="report.positiveCount" :negative-count="report.negativeCount" /></div>
-      <footer class="prompt-reader-actions"><StudioCopyButton class="btn btn-primary" label="复制提示词" :action="copyAction" :content-key="prompt" :disabled="!prompt" /><button class="btn btn-ghost" type="button" @click="emit('save')">保存草稿</button></footer>
+      <header class="prompt-reader-heading"><h2 id="prompt-reader-heading">{{ t('fullPromptTitle') }}</h2><button class="btn btn-quiet btn-icon" type="button" :aria-label="t('closePromptReaderAria')" @click="reader.close()"><ArchiveIcon name="close" /></button></header>
+      <div class="prompt-reader-content" tabindex="0" role="region" :aria-label="t('promptBodyRegionAria')"><PromptPreviewContent v-if="readerLoaded" :prompt="prompt" :scopes="scopes" :negative-text="negativeText" :positive-count="report.positiveCount" :negative-count="report.negativeCount" /></div>
+      <footer class="prompt-reader-actions"><StudioCopyButton class="btn btn-primary" :label="t('copyPromptLabel')" :action="copyAction" :content-key="prompt" :disabled="!prompt" /><button class="btn btn-ghost" type="button" @click="emit('save')">{{ t('saveDraftLabel') }}</button></footer>
     </dialog>
   </section>
 </template>
 
 <script setup lang="ts">
+import { drawingToolsText as t } from '@/i18n/drawingTools'
 import { computed, nextTick, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
@@ -68,10 +69,17 @@ const splitPrompt = computed(() => {
 })
 const scopes = computed(() => props.prompt ? promptPreviewScopes(splitPrompt.value.positive, props.context) : [])
 const negativeText = computed(() => splitPrompt.value.negative.trim())
+const statusLabelKeys = {
+  balanced: 'healthBalanced',
+  overloaded: 'healthOverloaded',
+  tooLong: 'healthTooLong',
+  sparse: 'healthSparse',
+} as const
+const healthLabel = computed(() => props.report.statusCode ? t(statusLabelKeys[props.report.statusCode]) : props.report.label)
 const warnings = computed(() => {
   const result = [...props.report.warnings]
-  if (props.artViolations.length && !result.some(item => item.startsWith('违反美术规范'))) {
-    result.push(`违反美术规范：${props.artViolations.join(', ')}`)
+  if (props.artViolations.length && !result.some(item => item.startsWith(t('artViolationPrefix')))) {
+    result.push(t('artViolationLine', { items: props.artViolations.join(', ') }))
   }
   return [...new Set(result)]
 })

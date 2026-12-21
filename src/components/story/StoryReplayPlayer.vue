@@ -1,9 +1,9 @@
 <template>
   <div class="story-player" :data-ui-hidden="hidden" @keydown="handleKey">
     <header v-if="!hidden" class="story-controls">
-      <button type="button" class="btn btn-ghost btn-sm" @click="emit('back')">返回成册</button>
+      <button type="button" class="btn btn-ghost btn-sm" @click="emit('back')">{{ t('backToAlbum') }}</button>
       <span class="story-position" aria-live="polite">{{ index + 1 }} / {{ chapter.lines.length }}</span>
-      <button type="button" class="btn btn-ghost btn-sm" @click="hide">隐藏界面</button>
+      <button type="button" class="btn btn-ghost btn-sm" @click="hide">{{ t('hideUi') }}</button>
     </header>
     <div class="story-stage">
       <img v-if="background" class="story-backdrop" alt="" :src="background" />
@@ -11,38 +11,39 @@
       <div v-if="illustrations.length" class="story-illustrations" aria-hidden="true">
         <img v-for="url in illustrations" :key="url" :src="url" alt="" />
       </div>
-      <button ref="advanceButton" type="button" class="story-advance" aria-label="下一句" @click="advance">
+      <button ref="advanceButton" type="button" class="story-advance" :aria-label="t('nextLine')" @click="advance">
         <span v-if="!hidden && line" class="story-bubble">
           <strong>{{ line.speaker }}</strong>
-          <span class="story-line">{{ line.text || (illustrations.length ? '〔画面〕' : '') }}</span>
+          <span class="story-line">{{ line.text || (illustrations.length ? t('scenePlaceholder') : '') }}</span>
           <small v-if="note">{{ note }}</small>
         </span>
       </button>
     </div>
     <template v-if="!hidden">
-      <div class="story-controls" aria-label="回放操作">
-        <button type="button" class="btn btn-ghost btn-sm" :disabled="index === 0" @click="go(index - 1)">上一句</button>
-        <button type="button" class="btn btn-ghost btn-sm" :disabled="index === chapter.lines.length - 1" @click="advance">下一句</button>
-        <button type="button" class="btn btn-primary btn-sm" :aria-pressed="automatic" @click="toggleAuto">{{ automatic ? '暂停自动播放' : '自动播放' }}</button>
-        <button type="button" class="btn btn-ghost btn-sm" :disabled="!line?.audioIds.length" @click="say(true)">本句语音</button>
-        <span class="story-hint">空格推进；隐藏后按 Esc 恢复。</span>
+      <div class="story-controls" :aria-label="t('replayControlsAria')">
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="index === 0" @click="go(index - 1)">{{ t('prevLine') }}</button>
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="index === chapter.lines.length - 1" @click="advance">{{ t('nextLine') }}</button>
+        <button type="button" class="btn btn-primary btn-sm" :aria-pressed="automatic" @click="toggleAuto">{{ automatic ? t('pauseAutoplay') : t('autoplay') }}</button>
+        <button type="button" class="btn btn-ghost btn-sm" :disabled="!line?.audioIds.length" @click="say(true)">{{ t('playLineVoice') }}</button>
+        <span class="story-hint">{{ t('keyboardHint') }}</span>
       </div>
       <details class="story-history">
-        <summary>历史对白</summary>
+        <summary>{{ t('dialogueHistory') }}</summary>
         <ol>
           <li v-for="(item, i) in chapter.lines" :key="item.id">
             <button type="button" class="btn btn-quiet btn-sm" :aria-current="i === index ? 'step' : undefined" @click="go(i)">
-              <strong>{{ item.speaker }}</strong><span>{{ item.text.slice(0, 100) || '〔画面〕' }}</span>
+              <strong>{{ item.speaker }}</strong><span>{{ item.text.slice(0, 100) || t('scenePlaceholder') }}</span>
             </button>
           </li>
         </ol>
       </details>
     </template>
-    <button v-else type="button" class="sr-only" @click="show">恢复界面</button>
+    <button v-else type="button" class="sr-only" @click="show">{{ t('restoreUi') }}</button>
   </div>
 </template>
 
 <script setup lang="ts">
+import { storyAlbumText as t } from '@/i18n/storyAlbum'
 import { computed, nextTick, onScopeDispose, ref, shallowRef, watch } from 'vue'
 import { storyReadingTime, type StoryChapter } from '@/application/story/storyChapter'
 
@@ -60,8 +61,8 @@ const note = computed(() => {
   const item = line.value
   if (!item) return ''
   return [item.location, item.outfit, item.mood,
-    item.affectionScore === undefined ? '' : `当时好感 ${item.affectionScore}`,
-    item.affectionDelta === undefined ? '' : `好感变化 ${item.affectionDelta >= 0 ? '+' : ''}${item.affectionDelta}`,
+    item.affectionScore === undefined ? '' : t('affectionThen', { score: item.affectionScore }),
+    item.affectionDelta === undefined ? '' : t('affectionDelta', { delta: `${item.affectionDelta >= 0 ? '+' : ''}${item.affectionDelta}` }),
   ].filter(Boolean).join(' · ')
 })
 let generation = 0

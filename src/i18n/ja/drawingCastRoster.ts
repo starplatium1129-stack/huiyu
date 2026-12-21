@@ -72,4 +72,6 @@ export default {
   leadSet: "{name}を主役にしました。",
   position: "{name}は{value2}番目です。",
   removed: "{name}を外しました。残りの出演者は{count}人です。",
+  neneFull: "綾地寧々",
+  natsumeFull: "四季ナツメ",
 } satisfies Readonly<Record<DrawingCastRosterMessageKey, string>>

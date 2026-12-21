@@ -72,4 +72,6 @@ export default {
   leadSet: "{name} is now the lead.",
   position: "{name} is in position {value2}.",
   removed: "Removed {name}. Cast remaining: {count}.",
+  neneFull: "Ayachi Nene",
+  natsumeFull: "Shiki Natsume",
 } satisfies Readonly<Record<DrawingCastRosterMessageKey, string>>

@@ -2,99 +2,100 @@
   <Teleport to="body">
     <dialog ref="dialog" class="manga-dialog" aria-labelledby="manga-title" aria-describedby="manga-description" @cancel.prevent="requestClose" @keydown.stop>
       <header class="manga-heading">
-        <div><h2 id="manga-title"><ArchiveIcon name="book" />漫画化</h2>
-          <p id="manga-description">黑白漫画与线稿</p></div>
-        <button class="btn btn-quiet btn-icon" type="button" aria-label="关闭漫画化窗口" @click="requestClose"><ArchiveIcon name="close" /></button>
+        <div><h2 id="manga-title"><ArchiveIcon name="book" />{{ t('mangaTitle') }}</h2>
+          <p id="manga-description">{{ t('mangaSubtitle') }}</p></div>
+        <button class="btn btn-quiet btn-icon" type="button" :aria-label="t('closeMangaDialogAria')" @click="requestClose"><ArchiveIcon name="close" /></button>
       </header>
       <div class="manga-body">
-        <section class="manga-canvas" aria-label="漫画预览">
+        <section class="manga-canvas" :aria-label="t('mangaPreviewAria')">
           <div class="manga-preview-bar">
-            <div class="studio-segments" role="group" aria-label="预览方式"><AnimatedSelection />
+            <div class="studio-segments" role="group" :aria-label="t('previewModeAria')"><AnimatedSelection />
               <button v-for="view in views" :key="view.value" type="button" :class="{active:preview === view.value}" :aria-pressed="preview === view.value"
                 :disabled="view.value === 'original' ? !source : view.value === 'lineart' ? !linePreviewAvailable : view.value === 'compare' ? !source || !resultUrl : !result" @click="preview = view.value">{{ view.label }}</button>
             </div>
-            <button ref="importButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="picker?.click()"><ArchiveIcon name="upload" />{{ source ? '换一张' : '导入图片' }}</button>
+            <button ref="importButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="picker?.click()"><ArchiveIcon name="upload" />{{ source ? t('changeImage') : t('importImage') }}</button>
             <input ref="picker" type="file" class="manga-file" accept="image/png,image/jpeg,image/webp" @change="pickImage" />
             <div v-if="preview === 'lineart'" class="manga-line-preview-bar">
-              <StudioSelect v-if="lineChoices.length > 1" v-model="lineSelected" label="查看哪张线稿" :options="lineChoices" size="sm" inline />
+              <StudioSelect v-if="lineChoices.length > 1" v-model="lineSelected" :label="t('selectLineartAria')" :options="lineChoices" size="sm" inline />
               <span v-else>{{ lineChoices[0]?.label }}</span>
               <div class="manga-line-actions">
-                <button class="btn btn-ghost btn-sm" type="button" :disabled="locked || !linePreviewUrl" @click="lines.download"><ArchiveIcon name="download" />导出线稿 PNG</button>
-                <button class="btn btn-ghost btn-sm" type="button" :disabled="lineSaveDisabled" @click="lines.save"><ArchiveIcon name="gallery" />{{ lineSaved ? '已存入我的作品' : '存入我的作品' }}</button>
+                <button class="btn btn-ghost btn-sm" type="button" :disabled="locked || !linePreviewUrl" @click="lines.download"><ArchiveIcon name="download" />{{ t('exportLineartPng') }}</button>
+                <button class="btn btn-ghost btn-sm" type="button" :disabled="lineSaveDisabled" @click="lines.save"><ArchiveIcon name="gallery" />{{ lineSaved ? t('savedToMyWorks') : t('saveToMyWorks') }}</button>
               </div>
             </div>
           </div>
           <div class="manga-stage" :class="{'has-image':!!sourcePreviewUrl}">
-            <ImageCompareSlider v-if="preview === 'compare' && resultUrl" :before-src="sourcePreviewUrl" :after-src="resultUrl" before-label="原图" after-label="漫画副本" />
+            <ImageCompareSlider v-if="preview === 'compare' && resultUrl" :before-src="sourcePreviewUrl" :after-src="resultUrl" :before-label="t('viewOriginal')" :after-label="t('compareAfterLabel')" />
             <template v-else-if="preview === 'lineart'">
-              <ZoomableImageViewer v-if="linePreviewUrl" :src="linePreviewUrl" :alt="lineCaption + '，黑线白底'" />
-              <div v-else class="manga-empty"><ArchiveIcon name="book" /><h3>{{ lineLoading ? '正在读取线稿…' : '线稿尚未读取' }}</h3>
-                <p>{{ lineSelected === 'output' ? '重新读取已生成的线稿，无需再次运行模型。' : '请按原文件黑白极性生成线稿预览。' }}</p>
-                <button class="btn btn-ghost" type="button" :disabled="locked" @click="lineSelected === 'output' ? lines.readOutput() : retryImportedLine()">重新读取线稿</button>
+              <ZoomableImageViewer v-if="linePreviewUrl" :src="linePreviewUrl" :alt="t('lineartAlt', { caption: lineCaption })" />
+              <div v-else class="manga-empty"><ArchiveIcon name="book" /><h3>{{ lineLoading ? t('lineLoadingTitle') : t('lineNotLoadedTitle') }}</h3>
+                <p>{{ lineSelected === 'output' ? t('lineOutputReloadHint') : t('lineInputReloadHint') }}</p>
+                <button class="btn btn-ghost" type="button" :disabled="locked" @click="lineSelected === 'output' ? lines.readOutput() : retryImportedLine()">{{ t('reloadLineart') }}</button>
               </div>
             </template>
-            <ZoomableImageViewer v-else-if="preview === 'result' ? resultUrl : sourcePreviewUrl" :src="preview === 'original' ? sourcePreviewUrl : resultUrl" :alt="preview === 'original' ? '漫画处理原图' : '漫画处理结果'" />
-            <div v-else class="manga-empty"><ArchiveIcon name="book" /><h3>{{ preview === 'result' && result ? '漫画预览尚未读取' : loading ? '正在读取原图…' : '从一张画开始' }}</h3>
-              <p v-if="preview === 'result' && result">结果已保存在任务中，可直接入册，或重新读取预览后导出 PNG。</p>
-              <p v-else>导入 PNG、JPEG 或 WebP 图片<br />调整明暗、网点与纸张，留下漫画质感。</p>
-              <button class="btn btn-primary" type="button" :disabled="locked" @click="picker?.click()">选择图片</button>
-              <button v-if="error && (props.sourceUrl || props.artwork?.image_id)" class="btn btn-ghost" type="button" :disabled="locked" @click="loadInitialSource">重新读取原图</button>
+            <ZoomableImageViewer v-else-if="preview === 'result' ? resultUrl : sourcePreviewUrl" :src="preview === 'original' ? sourcePreviewUrl : resultUrl" :alt="preview === 'original' ? t('sourceAlt') : t('resultAlt')" />
+            <div v-else class="manga-empty"><ArchiveIcon name="book" /><h3>{{ preview === 'result' && result ? t('resultNotLoadedTitle') : loading ? t('sourceLoadingTitle') : t('emptyStartTitle') }}</h3>
+              <p v-if="preview === 'result' && result">{{ t('resultReadyHint') }}</p>
+              <p v-else>{{ t('emptyFormatLine1') }}<br />{{ t('emptyFormatLine2') }}</p>
+              <button class="btn btn-primary" type="button" :disabled="locked" @click="picker?.click()">{{ t('chooseImage') }}</button>
+              <button v-if="error && (props.sourceUrl || props.artwork?.image_id)" class="btn btn-ghost" type="button" :disabled="locked" @click="loadInitialSource">{{ t('reloadSourceImage') }}</button>
             </div>
           </div>
           <div class="manga-caption">
-            <span v-if="preview === 'lineart'">{{ lineCaption }} · 黑线白底</span>
+            <span v-if="preview === 'lineart'">{{ t('lineartCaptionSuffix', { caption: lineCaption }) }}</span>
             <span v-else-if="source">{{ source.name }} · {{ source.width }} × {{ source.height }}</span>
-            <span v-else>单张静态图片 · 文件不超过 16 MB</span>
-            <span v-if="preview === 'lineart' && lineSelected === 'output' && lineDirty">这是上一次线稿结果，新任务或漫画参数不会改写这张预览</span>
-            <span v-else-if="preview !== 'lineart' && dirty">当前漫画为上一次结果；新参数需重新处理</span>
+            <span v-else>{{ t('singleImageLimitHint') }}</span>
+            <span v-if="preview === 'lineart' && lineSelected === 'output' && lineDirty">{{ t('lineDirtyHint') }}</span>
+            <span v-else-if="preview !== 'lineart' && dirty">{{ t('resultDirtyHint') }}</span>
           </div>
         </section>
-        <aside class="manga-controls" aria-label="漫画处理设置">
+        <aside class="manga-controls" :aria-label="t('mangaControlsAria')">
           <section class="manga-readiness" :aria-busy="checking">
-            <div><strong>{{ checking ? '正在读取服务状态…' : status?.available ? '原生漫画处理' : '漫画服务尚未就绪' }}</strong>
-              <button class="btn btn-quiet btn-sm" type="button" :disabled="checking || submitting || pending" @click="refreshStatus">重新检查</button></div>
-            <details v-if="statusError || status?.unavailableReason"><StudioDisclosureSummary>查看原因</StudioDisclosureSummary><p data-disclosure-content>{{ statusError || status?.unavailableReason }}</p></details>
+            <div><strong>{{ checking ? t('checkingService') : status?.available ? t('nativeMangaReady') : t('mangaServiceNotReady') }}</strong>
+              <button class="btn btn-quiet btn-sm" type="button" :disabled="checking || submitting || pending" @click="refreshStatus">{{ t('recheckStatus') }}</button></div>
+            <details v-if="statusError || status?.unavailableReason"><StudioDisclosureSummary>{{ t('viewReason') }}</StudioDisclosureSummary><p data-disclosure-content>{{ statusError || status?.unavailableReason }}</p></details>
           </section>
           <div v-if="inputSize?.resized" class="manga-resize">
-            <StudioCheckbox :checked="resize" :disabled="locked" label="缩小处理副本" @update:checked="resize = $event">缩小处理副本</StudioCheckbox>
-            <p v-if="resizeInWorker">勾选后，漫画重绘会直接将原图缩放到 {{ rewrite.width }} × {{ rewrite.height }}。原图保留。</p>
-            <p v-else>本次按 {{ inputSize.width }} × {{ inputSize.height }} 处理，以满足约 200 万像素上限。原图保留。</p>
+            <StudioCheckbox :checked="resize" :disabled="locked" :label="t('downscaleCopy')" @update:checked="resize = $event">{{ t('downscaleCopy') }}</StudioCheckbox>
+            <p v-if="resizeInWorker">{{ t('resizeInWorkerHint', { width: rewrite.width, height: rewrite.height }) }}</p>
+            <p v-else>{{ t('resizeLimitHint', { width: inputSize.width, height: inputSize.height }) }}</p>
           </div>
           <MangaModels v-model:redraw="redraw" v-model:random-seed="randomSeed" :reuse-redraw="reuseRedraw" :can-redraw="!startIssue" :external-lines="lineMode === 'external'" :rewrite="rewrite" :status="status" :issue="modelIssue" :disabled="locked" @redraw="run('manga', true)" />
           <MangaLineControls v-model:mode="lineMode" v-model:polarity="linePolarity" v-model:stretch="lineStretch" :redraw="redraw" :disabled="locked"
             :status="status" :imported="lineImported" :target-size="inputSize" :mismatch="lineMismatch" :input-ready="lineInputReady" :issue="lineIssue"
             :extraction-issue="extractionIssue" @extract="run('lineart')" @import="importLine" @remove="lines.remove" @preview="showImportedLine" @retry="retryImportedLine" />
           <MangaParameters v-model:operation="operation" :parameters="parameters" :disabled="locked" @reset="resetParameters" />
-          <details class="manga-scope"><StudioDisclosureSummary>支持功能与说明</StudioDisclosureSummary><p data-disclosure-content>支持单图漫画重绘、自动与外部线稿、色阶网点与导出保存。任务在后台运行，可在任务中心查看；不支持断点续算与多格排版。</p></details>
+          <details class="manga-scope"><StudioDisclosureSummary>{{ t('scopeSummary') }}</StudioDisclosureSummary><p data-disclosure-content>{{ t('scopeDescription') }}</p></details>
         </aside>
       </div>
       <footer class="manga-footer">
         <div class="manga-feedback" aria-live="polite">
-          <p v-if="exporting">正在保存图片…</p>
-          <p v-else-if="lineLoading">正在读取线稿…</p>
-          <p v-else-if="submitting || pending || observing">{{ notice || (submitting ? '正在准备并提交图片…' : job?.progressText || '正在读取任务…') }}<span v-if="progress !== null"> · {{ progress }}%</span></p>
+          <p v-if="exporting">{{ t('savingImage') }}</p>
+          <p v-else-if="lineLoading">{{ t('lineLoadingTitle') }}</p>
+          <p v-else-if="submitting || pending || observing">{{ notice || (submitting ? t('submittingImage') : job?.progressText || t('readingJob')) }}<span v-if="progress !== null"> · {{ progress }}%</span></p>
           <p v-else-if="lineNotice && preview === 'lineart'">{{ lineNotice }}</p><p v-else-if="notice">{{ notice }}</p>
           <p v-else-if="startIssue && !locked && !statusError && !status?.unavailableReason" id="manga-start-issue">{{ startIssue }}</p>
           <p v-if="error" class="manga-error" role="alert">{{ error }}</p>
           <p v-if="lineError" class="manga-error" role="alert">{{ lineError }}</p>
-          <span v-if="job && error" class="manga-job-id">任务 {{ job.id }}</span>
-          <span v-if="lineError && lineExpected" class="manga-job-id">线稿任务 {{ lineExpected.id }}</span>
+          <span v-if="job && error" class="manga-job-id">{{ t('jobIdLabel', { id: job.id }) }}</span>
+          <span v-if="lineError && lineExpected" class="manga-job-id">{{ t('lineJobIdLabel', { id: lineExpected.id }) }}</span>
         </div>
         <div class="manga-actions">
-          <button class="btn btn-ghost" type="button" :disabled="exporting" @click="openTasks">任务中心</button>
-          <button v-if="canStartNew" class="btn btn-ghost" type="button" @click="beginNew">开始新的处理</button>
-          <button v-if="!observing && !submitting && (acceptanceUnknown || job)" class="btn btn-ghost" type="button" :disabled="loading" @click="observe">{{ acceptanceUnknown ? '查询接收状态' : job?.status === 'succeeded' ? '重新读取结果' : '重新连接原任务' }}</button>
-          <button v-if="pending || submitting || acceptanceUnknown" class="btn btn-ghost" type="button" :disabled="cancelling" @click="cancel">{{ cancelling ? '请求取消…' : '取消处理' }}</button>
-          <button v-if="result" class="btn btn-ghost" type="button" :disabled="locked || !resultBlob" @click="exportResult('download')"><ArchiveIcon name="download" />导出漫画 PNG</button>
-          <button v-if="result" class="btn btn-ghost" type="button" :disabled="saveLocked || saved" @click="exportResult('save')"><ArchiveIcon name="gallery" />{{ saved ? '已存入我的作品' : '另存到我的作品' }}</button>
-          <button class="btn btn-primary" type="button" :disabled="!!startIssue" @click="run('manga')"><ArchiveIcon name="spark" />{{ submitting || pending ? '处理中…' : reuseRedraw ? '应用漫画效果' : result ? '重新处理漫画' : '处理为漫画' }}</button>
+          <button class="btn btn-ghost" type="button" :disabled="exporting" @click="openTasks">{{ t('taskCenter') }}</button>
+          <button v-if="canStartNew" class="btn btn-ghost" type="button" @click="beginNew">{{ t('startNewProcessing') }}</button>
+          <button v-if="!observing && !submitting && (acceptanceUnknown || job)" class="btn btn-ghost" type="button" :disabled="loading" @click="observe">{{ acceptanceUnknown ? t('checkAcceptance') : job?.status === 'succeeded' ? t('reloadResult') : t('reconnectOriginalJob') }}</button>
+          <button v-if="pending || submitting || acceptanceUnknown" class="btn btn-ghost" type="button" :disabled="cancelling" @click="cancel">{{ cancelling ? t('cancellingRequest') : t('cancelProcessing') }}</button>
+          <button v-if="result" class="btn btn-ghost" type="button" :disabled="locked || !resultBlob" @click="exportResult('download')"><ArchiveIcon name="download" />{{ t('exportMangaPng') }}</button>
+          <button v-if="result" class="btn btn-ghost" type="button" :disabled="saveLocked || saved" @click="exportResult('save')"><ArchiveIcon name="gallery" />{{ saved ? t('savedToMyWorks') : t('saveAsToMyWorks') }}</button>
+          <button class="btn btn-primary" type="button" :disabled="!!startIssue" @click="run('manga')"><ArchiveIcon name="spark" />{{ submitting || pending ? t('processingEllipsis') : reuseRedraw ? t('applyMangaEffects') : result ? t('reprocessManga') : t('processAsManga') }}</button>
         </div>
       </footer>
     </dialog>
   </Teleport>
 </template>
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from 'vue'
+import { mangaToolsText as t } from '@/i18n/mangaTools'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -125,7 +126,12 @@ const { parameters, operation, redraw, randomSeed, rewrite, reuseRedraw, modelIs
 const {mode:lineMode, polarity:linePolarity, stretch:lineStretch, imported:lineImported, inputReady:lineInputReady,
   selected:lineSelected, previewUrl:linePreviewUrl, previewAvailable:linePreviewAvailable, caption:lineCaption,
   choices:lineChoices, error:lineError, notice:lineNotice, saved:lineSaved, saveDisabled:lineSaveDisabled, expected:lineExpected} = lines
-const views = [{value:'original',label:'原图'},{value:'lineart',label:'线稿'},{value:'result',label:'漫画'},{value:'compare',label:'对比'}] as const
+const views = computed(() => [
+  { value: 'original' as const, label: t('viewOriginal') },
+  { value: 'lineart' as const, label: t('viewLineart') },
+  { value: 'result' as const, label: t('viewResult') },
+  { value: 'compare' as const, label: t('viewCompare') },
+])
 async function beginNew(event: MouseEvent) {
   const origin = event.currentTarget as HTMLButtonElement
   const ownedFocus = document.activeElement === origin
@@ -139,8 +145,8 @@ function showImportedLine() { lineSelected.value = 'input'; preview.value = 'lin
 async function retryImportedLine() { if (await lines.prepare()) showImportedLine() }
 let closing = false
 async function mayClose() {
-  if (exporting.value) { error.value = '正在保存，请稍候再关闭'; return false }
-  if (lines.unsaved.value) return confirmAction({title:'导入线稿保存尚未确认',message:'导入的线稿预览尚未确认入册，可先重试保存或导出 PNG。已接收的任务与结果会保留在任务中心。',confirmLabel:'关闭',cancelLabel:'继续查看'})
+  if (exporting.value) { error.value = t('savingWaitCloseError'); return false }
+  if (lines.unsaved.value) return confirmAction({title:t('unsavedLineartCloseTitle'),message:t('unsavedLineartCloseMessage'),confirmLabel:t('closeButton'),cancelLabel:t('keepViewing')})
   return true
 }
 async function openTasks() {
@@ -159,7 +165,7 @@ function resetParameters() { Object.assign(parameters, defaultMangaParameters())
 async function pickImage(event: Event) {
   const input = event.target as HTMLInputElement, file = input.files?.[0]; input.value = ''
   if (!file || locked.value) return
-  if (lines.unsaved.value && !await confirmAction({title:'更换图片？',message:'导入线稿保存尚未确认，更换后将释放导入预览；已接收的任务与结果会保留。',confirmLabel:'更换图片',cancelLabel:'保留当前'})) return
+  if (lines.unsaved.value && !await confirmAction({title:t('replaceImageConfirmTitle'),message:t('replaceImageConfirmMessage'),confirmLabel:t('replaceImageConfirmButton'),cancelLabel:t('keepCurrentImage')})) return
   await loadSource(file)
 }
 onMounted(() => {

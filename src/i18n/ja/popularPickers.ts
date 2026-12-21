@@ -1,0 +1,30 @@
+import type { PopularPickersMessageKey } from '../popularPickers'
+
+export default {
+  all: 'すべて',
+  adultCategory: 'R18',
+  blueprintCategoriesAria: 'シーンカテゴリ',
+  sceneSuggestions: 'おすすめシーン',
+  allScenesCount: '全 {count} 件のシーン',
+  curatedCount: 'おすすめ {count} 件',
+  suggestionActionsAria: 'おすすめシーンの操作',
+  rotateBatch: '入れ替える',
+  collapseSuggestions: 'おすすめに戻す',
+  viewAll: 'すべて表示',
+  currentCharSuggestionsAria: '現在のキャラクター向けおすすめシーン',
+  suggestionsLoadFailed: 'おすすめシーンを読み込めませんでした',
+  reloadScenes: 'シーンを再読み込み',
+  loadingSuggestions: 'このキャラクターのおすすめシーンを読み込み中…',
+  noMatchingSuggestions: '条件に一致するおすすめシーンがありません',
+
+  chooseFromFranchiseAndPortrait: '作品と肖像から選ぶ',
+  characterFallback: 'キャラクター',
+  leadKicker: 'このシーンの主役',
+  selectCharacterPrompt: 'キャラクターを選択',
+  browseAllCharacters: '全 {count} 人のキャラクターを見る',
+  pickLeadTitle: 'このシーンの主役を選ぶ',
+  pickLeadDescription: 'まず作品で絞り込み、肖像をクリックすると作業台に反映されます。',
+  outfitBookTitle: '衣装ブック',
+  officialOutfitsCount: '公式衣装 {count} 着',
+  officialOutfitsAria: '公式衣装',
+} satisfies Readonly<Record<PopularPickersMessageKey, string>>

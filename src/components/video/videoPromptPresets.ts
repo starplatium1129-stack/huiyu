@@ -1,6 +1,8 @@
 import library from '#contracts/video-prompts.json'
 import { videoVisualSlots, type VideoPromptMode, type VideoPromptRecipe, type VideoVisualSlot } from '../../../types/videoPrompt'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
+import { uiLocale } from '@/i18n/runtime'
+import { videoPromptToolsText as t, type VideoPromptToolsMessageKey } from '@/i18n/videoPromptTools'
 import type { SceneRating } from '@/types/api'
 
 export type VideoPresetCategory = keyof typeof library.presetCategories
@@ -12,6 +14,7 @@ interface PromptOption {
   rating?: SceneRating
   motion?: VideoActionMotion
   zh?: string
+  en?: string
 }
 
 export interface VideoPromptPreset {
@@ -62,20 +65,37 @@ export interface VideoRecipeSummaryItem {
 
 interface SectionSpec {
   id: string
-  label: string
+  labelKey: VideoPromptToolsMessageKey
   keys: readonly string[]
 }
 
 const videoPresetCategories = library.presetCategories as Record<VideoPresetCategory, string>
 
-const slots = library.slots as Record<VideoVisualSlot, PromptOption & { options: Record<string, PromptOption & { zh: string }> }>
-const sounds = library.sounds as Record<string, { label: string; zh: string }>
-const musicMap = library.music as Record<string, { label: string; zh: string }>
+const PRESET_CATEGORY_KEYS: Record<VideoPresetCategory, VideoPromptToolsMessageKey> = {
+  portrait: 'categoryPortrait',
+  dance: 'categoryDance',
+  narrative: 'categoryNarrative',
+  atmosphere: 'categoryAtmosphere',
+  intimate: 'categoryIntimate',
+}
+
+const SLOT_LABEL_KEYS: Record<VideoVisualSlot, VideoPromptToolsMessageKey> = {
+  framing: 'slotFraming',
+  subject: 'slotSubject',
+  action: 'slotAction',
+  camera: 'slotCamera',
+  atmosphere: 'slotAtmosphere',
+  ending: 'slotEnding',
+}
+
+const slots = library.slots as Record<VideoVisualSlot, PromptOption & { options: Record<string, PromptOption & { zh: string; en?: string }> }>
+const sounds = library.sounds as Record<string, { label: string; zh: string; en?: string }>
+const musicMap = library.music as Record<string, { label: string; zh: string; en?: string }>
 
 export const videoPromptPresets = library.presets as Record<VideoPromptMode, readonly VideoPromptPreset[]>
 export const videoPresetRatings = [
-  { value: 'all', label: '全部分级' },
-  { value: 'All', label: '全年龄' },
+  { value: 'all', get label() { return t('ratingAll') } },
+  { value: 'All', get label() { return t('ratingAllAges') } },
   { value: 'R15', label: 'R15' },
   { value: 'R18', label: 'R18' },
 ]
@@ -83,29 +103,29 @@ export const videoPresetRatings = [
 const RATING_ORDER: Record<SceneRating, number> = { All: 0, R15: 1, R18: 2 }
 
 const FRAMING_SECTIONS: readonly SectionSpec[] = [
-  { id: 'distance', label: '景别距离', keys: ['wide', 'medium', 'medium-closeup', 'close', 'closeup'] },
-  { id: 'angle', label: '机位视角', keys: ['low-angle', 'high-angle', 'over-shoulder', 'back-silhouette', 'pov'] },
+  { id: 'distance', labelKey: 'sectionFramingDistance', keys: ['wide', 'medium', 'medium-closeup', 'close', 'closeup'] },
+  { id: 'angle', labelKey: 'sectionFramingAngle', keys: ['low-angle', 'high-angle', 'over-shoulder', 'back-silhouette', 'pov'] },
 ]
 
 const SUBJECT_SECTIONS: readonly SectionSpec[] = [
   {
     id: 'daily',
-    label: '日常与城景',
+    labelKey: 'sectionSubjectDaily',
     keys: ['traveler', 'reader', 'lantern', 'bookshop', 'cafe-window', 'train-window', 'tatami-veranda', 'library-aisle', 'neon-crosswalk', 'snow-lamp'],
   },
   {
     id: 'nature',
-    label: '自然与天台',
+    labelKey: 'sectionSubjectNature',
     keys: ['rooftop-dusk', 'sakura-path', 'ginkgo-avenue', 'starry-terrace', 'beach-sunset'],
   },
   {
     id: 'dance',
-    label: '舞台与舞者',
+    labelKey: 'sectionSubjectDance',
     keys: ['stage-idol-dancer', 'flowing-hanfu-dancer', 'ballet-studio-dancer', 'cyber-popping-dancer', 'jazz-club-dancer'],
   },
   {
     id: 'intimate',
-    label: '亲密与写真',
+    labelKey: 'sectionSubjectIntimate',
     keys: ['adult-couple', 'onsen-mist', 'moonlit-bath', 'private-sitter', 'bedroom-silk', 'midnight-wine-sofa'],
   },
 ]
@@ -113,17 +133,17 @@ const SUBJECT_SECTIONS: readonly SectionSpec[] = [
 const ACTION_STANDARD_SECTIONS: readonly SectionSpec[] = [
   {
     id: 'portrait',
-    label: '角色微动',
+    labelKey: 'sectionActionPortrait',
     keys: ['blink', 'glance-back', 'breeze', 'tuck-hair', 'gentle-smile', 'shy-blush', 'look-up-sky', 'hair-flip-breeze', 'reach-lens', 'stretch-waking', 'turn-dress-sway'],
   },
   {
     id: 'narrative',
-    label: '日常叙事',
+    labelKey: 'sectionActionNarrative',
     keys: ['raise-umbrella', 'look-up-from-letter', 'swaying-lantern', 'reach-for-book', 'two-steps', 'sip-warm-cup', 'catch-petal', 'turn-in-wind', 'adjust-scarf', 'turn-page', 'lean-window', 'tiptoe-water', 'lift-hem-step'],
   },
   {
     id: 'dance',
-    label: '舞蹈律动',
+    labelKey: 'sectionActionDance',
     keys: [
       'idol-step-wink', 'finger-heart-sway', 'waltz-spin-skirt', 'ribbon-sleeve-dance',
       'shoulder-groove-hair', 'hand-gesture-beat', 'ballet-pirouette', 'cyber-popping-hit',
@@ -133,7 +153,7 @@ const ACTION_STANDARD_SECTIONS: readonly SectionSpec[] = [
   },
   {
     id: 'intimate',
-    label: '亲密写真',
+    labelKey: 'sectionActionIntimate',
     keys: [
       'forehead-touch', 'lean-on-shoulder', 'near-kiss', 'onsen-soak',
       'robe-edge', 'profile-light', 'slip-shoulder-strap', 'unfasten-ribbon',
@@ -145,17 +165,17 @@ const ACTION_STANDARD_SECTIONS: readonly SectionSpec[] = [
 const ACTION_TRANSITION_SECTIONS: readonly SectionSpec[] = [
   {
     id: 'pose',
-    label: '姿态与神情',
+    labelKey: 'sectionTransitionPose',
     keys: ['shift-weight', 'soft-breath', 'eyes-open-fl', 'back-to-turn-fl', 'skirt-settle-fl', 'smile-bloom', 'turn-to-camera', 'dance-pose-bridge'],
   },
   {
     id: 'space',
-    label: '空间与光影',
+    labelKey: 'sectionTransitionSpace',
     keys: ['depth-transition', 'profile-shift', 'dusk-to-lamps-fl', 'step-closer'],
   },
   {
     id: 'intimate',
-    label: '亲密过渡',
+    labelKey: 'sectionTransitionIntimate',
     keys: ['shared-lean', 'robe-loosen-transition'],
   },
 ]
@@ -163,45 +183,45 @@ const ACTION_TRANSITION_SECTIONS: readonly SectionSpec[] = [
 const ACTION_DRIVER_SECTIONS: readonly SectionSpec[] = [
   {
     id: 'natural',
-    label: '自然神态',
+    labelKey: 'sectionDriverNatural',
     keys: ['focused', 'bright', 'soft-eye-contact', 'gentle-warm', 'thoughtful-calm', 'whispering-lips', 'shy-glance', 'playful-lively'],
   },
   {
     id: 'stage',
-    label: '舞台表现',
+    labelKey: 'sectionDriverStage',
     keys: ['stage-idol-expression', 'motion-jazz-charm'],
   },
   {
     id: 'intimate',
-    label: '亲密神态',
+    labelKey: 'sectionDriverIntimate',
     keys: ['tender-gaze', 'intimate-haze'],
   },
 ]
 
 const CAMERA_SECTIONS: readonly SectionSpec[] = [
-  { id: 'basic', label: '基础运镜', keys: ['still', 'push', 'zoom-slow-in', 'pull', 'pan', 'orbit'] },
-  { id: 'dynamic', label: '摇移与跟拍', keys: ['tilt-up', 'tilt-down', 'follow', 'low-glide', 'handheld'] },
+  { id: 'basic', labelKey: 'sectionCameraBasic', keys: ['still', 'push', 'zoom-slow-in', 'pull', 'pan', 'orbit'] },
+  { id: 'dynamic', labelKey: 'sectionCameraDynamic', keys: ['tilt-up', 'tilt-down', 'follow', 'low-glide', 'handheld'] },
 ]
 
 const ATMOSPHERE_SECTIONS: readonly SectionSpec[] = [
   {
     id: 'indoor',
-    label: '窗光与室内',
+    labelKey: 'sectionAtmosphereIndoor',
     keys: ['sheer-curtain', 'lantern-shadows', 'warm-window', 'cool-fill', 'dusk-softness', 'linen-light', 'blinds-stripes', 'candle-bokeh', 'sunlit-dance-studio'],
   },
   {
     id: 'nature',
-    label: '季节与自然',
+    labelKey: 'sectionAtmosphereNature',
     keys: ['sakura-drift', 'ginkgo-leaves', 'golden-sunset', 'snow-fall', 'moonlit-mist', 'firefly-night', 'dappled-shade', 'sea-breeze', 'depth-parallax', 'rising-light'],
   },
   {
     id: 'stage',
-    label: '夜景与舞台',
+    labelKey: 'sectionAtmosphereStage',
     keys: ['tram-lights', 'neon-rain', 'fireworks-glow', 'stage-spotlight', 'neon-beat-glow'],
   },
   {
     id: 'intimate',
-    label: '亲密氛围',
+    labelKey: 'sectionAtmosphereIntimate',
     keys: ['warm-steam', 'pool-caustics', 'velvet-club-glow', 'dim-amber-glow'],
   },
 ]
@@ -209,38 +229,45 @@ const ATMOSPHERE_SECTIONS: readonly SectionSpec[] = [
 const ENDING_SECTIONS: readonly SectionSpec[] = [
   {
     id: 'emotion',
-    label: '情绪定格',
+    labelKey: 'sectionEndingEmotion',
     keys: ['settle-gaze', 'rest', 'smile-hold', 'slow-fade', 'look-into-lens', 'turn-away-calm', 'eyes-flutter-rest'],
   },
   {
     id: 'story',
-    label: '剧情与衔接',
+    labelKey: 'sectionEndingStory',
     keys: ['offer-book', 'match-first', 'match-last', 'loop-ready-sway'],
   },
   {
     id: 'dance',
-    label: '舞蹈收拍',
+    labelKey: 'sectionEndingDance',
     keys: ['dance-pose-hold', 'dance-camera-smile'],
   },
   {
     id: 'intimate',
-    label: '亲密余韵',
+    labelKey: 'sectionEndingIntimate',
     keys: ['hold-contact', 'close-warm-embrace', 'soft-breath-close'],
   },
 ]
 
 const SOUND_SECTIONS: readonly SectionSpec[] = [
-  { id: 'indoor', label: '室内与日常', keys: ['room', 'paper', 'library-hush', 'fireplace-crackle', 'cafe-murmur', 'footsteps'] },
-  { id: 'nature', label: '天气与自然', keys: ['rain-glass', 'wet-platform', 'alley-wind', 'autumn-leaves', 'cicada-chime', 'sea-waves', 'sakura-breeze', 'snow-quiet'] },
-  { id: 'stage', label: '城市与舞台', keys: ['train-hum', 'city-night', 'dance-floor-steps', 'sleeve-and-chime', 'finger-snap-clap', 'studio-pointe-floor'] },
-  { id: 'intimate', label: '贴近与水声', keys: ['breath-and-knit', 'silk-rustle', 'onsen-water', 'warm-heartbeat'] },
+  { id: 'indoor', labelKey: 'sectionSoundIndoor', keys: ['room', 'paper', 'library-hush', 'fireplace-crackle', 'cafe-murmur', 'footsteps'] },
+  { id: 'nature', labelKey: 'sectionSoundNature', keys: ['rain-glass', 'wet-platform', 'alley-wind', 'autumn-leaves', 'cicada-chime', 'sea-waves', 'sakura-breeze', 'snow-quiet'] },
+  { id: 'stage', labelKey: 'sectionSoundStage', keys: ['train-hum', 'city-night', 'dance-floor-steps', 'sleeve-and-chime', 'finger-snap-clap', 'studio-pointe-floor'] },
+  { id: 'intimate', labelKey: 'sectionSoundIntimate', keys: ['breath-and-knit', 'silk-rustle', 'onsen-water', 'warm-heartbeat'] },
 ]
 
 const MUSIC_SECTIONS: readonly SectionSpec[] = [
-  { id: 'calm', label: '舒缓纯乐', keys: ['none', 'piano', 'strings', 'guitar', 'piano-guitar', 'music-box', 'harp-dream', 'ambient-pad'] },
-  { id: 'mood', label: '爵士与日常', keys: ['jazz-night', 'bright-anime', 'waltz-strings'] },
-  { id: 'dance', label: '舞曲与卡点', keys: ['idol-pop-beat', 'synth-dance-groove', 'hiphop-bass-hit', 'latin-guitar-percussion', 'viral-phonk-groove'] },
+  { id: 'calm', labelKey: 'sectionMusicCalm', keys: ['none', 'piano', 'strings', 'guitar', 'piano-guitar', 'music-box', 'harp-dream', 'ambient-pad'] },
+  { id: 'mood', labelKey: 'sectionMusicMood', keys: ['jazz-night', 'bright-anime', 'waltz-strings'] },
+  { id: 'dance', labelKey: 'sectionMusicDance', keys: ['idol-pop-beat', 'synth-dance-groove', 'hiphop-bass-hit', 'latin-guitar-percussion', 'viral-phonk-groove'] },
 ]
+
+function localizedOptionText(option: { zh?: string; en?: string }): string {
+  if (uiLocale.value === 'en' && option.en) {
+    return option.en === 'N/A' ? t('musicNoneProse') : option.en
+  }
+  return option.zh ?? ''
+}
 
 function sectionSpecsFor(slot: VideoVisualSlot, mode: VideoPromptMode): readonly SectionSpec[] {
   if (slot === 'framing') return FRAMING_SECTIONS
@@ -254,14 +281,14 @@ function sectionSpecsFor(slot: VideoVisualSlot, mode: VideoPromptMode): readonly
 }
 
 function slotHint(slot: VideoVisualSlot, mode: VideoPromptMode): string {
-  if (slot === 'framing') return '选定取景范围或机位视角；再次点击已选词条可取消。'
-  if (slot === 'subject') return '交代开场的人物与所在空间；再次点击已选词条可取消。'
-  if (slot === 'camera') return '决定机位如何移动；不选则由模型按镜头自动运镜。'
-  if (slot === 'atmosphere') return '补充光线、天气或舞台光效；再次点击已选词条可取消。'
-  if (slot === 'ending') return '指定镜头最后如何收束与停顿；再次点击已选词条可取消。'
-  if (mode === 'first-last-frame') return '决定首帧与尾帧之间的姿态、光线或空间过渡方式。'
-  if (mode.endsWith('-driver')) return '动作或口型由驱动素材决定，这里只需补充眼神和神态。'
-  return '选择一个清晰的主要动作或舞段；再次点击已选词条可取消。'
+  if (slot === 'framing') return t('slotHintFraming')
+  if (slot === 'subject') return t('slotHintSubject')
+  if (slot === 'camera') return t('slotHintCamera')
+  if (slot === 'atmosphere') return t('slotHintAtmosphere')
+  if (slot === 'ending') return t('slotHintEnding')
+  if (mode === 'first-last-frame') return t('slotHintActionTransition')
+  if (mode.endsWith('-driver')) return t('slotHintActionDriver')
+  return t('slotHintActionStandard')
 }
 
 function buildSections(
@@ -281,11 +308,23 @@ function buildSections(
         assigned.add(key)
       }
     }
-    if (matched.length) sections.push({ id: spec.id, label: spec.label, options: matched })
+    if (matched.length) {
+      sections.push({
+        id: spec.id,
+        get label() { return t(spec.labelKey) },
+        options: matched,
+      })
+    }
   }
 
   const remaining = options.filter(option => !assigned.has(option.value))
-  if (remaining.length) sections.push({ id: 'other', label: '其他', options: remaining })
+  if (remaining.length) {
+    sections.push({
+      id: 'other',
+      get label() { return t('sectionOther') },
+      options: remaining,
+    })
+  }
   return sections
 }
 
@@ -305,7 +344,7 @@ export function matchesVideoBlockQuery(
 ): boolean {
   const tokens = rawQuery.trim().toLowerCase().split(/\s+/).filter(Boolean)
   if (!tokens.length) return true
-  const haystack = `${option.label} ${option.text} ${option.rating ?? '全年龄'}`.toLowerCase()
+  const haystack = `${option.label} ${option.text} ${option.rating ?? t('ratingAllAges')}`.toLowerCase()
   return tokens.every(token => haystack.includes(token))
 }
 
@@ -316,33 +355,41 @@ export function presetCategoriesFor(mode: VideoPromptMode, rating: string | numb
       .map(preset => preset.category),
   )
   return [
-    { id: 'all' as const, label: '全部' },
+    { id: 'all' as const, label: t('categoryAll') },
     ...(Object.entries(videoPresetCategories) as [VideoPresetCategory, string][])
       .filter(([id]) => present.has(id))
-      .map(([id, label]) => ({ id, label })),
+      .map(([id, label]) => ({ id, label: PRESET_CATEGORY_KEYS[id] ? t(PRESET_CATEGORY_KEYS[id]) : label })),
   ]
 }
 
 const soundBlockOptions: readonly VideoPromptBlockOption[] = Object.entries(sounds).map(([value, option]) => ({
   value,
   label: option.label,
-  text: option.zh,
+  get text() { return localizedOptionText(option) },
 }))
 
 const musicBlockOptions: readonly VideoPromptBlockOption[] = Object.entries(musicMap).map(([value, option]) => ({
   value,
   label: option.label,
-  text: option.zh,
+  get text() { return localizedOptionText(option) },
 }))
 
 export const videoSoundChoices: readonly VideoAudioChoice[] = [
-  { value: '', label: '随场景', text: '按镜头描述与场景自动匹配环境声。' },
-  ...soundBlockOptions.map(({ value, label, text }) => ({ value, label, text })),
+  {
+    value: '',
+    get label() { return t('audioSoundAuto') },
+    get text() { return t('audioSoundAutoText') },
+  },
+  ...soundBlockOptions,
 ]
 
 export const videoMusicChoices: readonly VideoAudioChoice[] = [
-  { value: '', label: '随描述', text: '按镜头情绪自动匹配或由文字决定。' },
-  ...musicBlockOptions.map(({ value, label, text }) => ({ value, label, text })),
+  {
+    value: '',
+    get label() { return t('audioMusicAuto') },
+    get text() { return t('audioMusicAutoText') },
+  },
+  ...musicBlockOptions,
 ]
 
 export const videoSoundSections: readonly VideoPromptBlockSection[] = buildSections(soundBlockOptions, SOUND_SECTIONS)
@@ -355,9 +402,9 @@ function supportsMode(option: PromptOption, mode: VideoPromptMode) {
 }
 
 function slotDisplayLabel(slot: VideoVisualSlot, mode: VideoPromptMode) {
-  if (slot === 'action' && mode.endsWith('-driver')) return '神态'
-  if (slot === 'action' && mode === 'first-last-frame') return '过渡动作'
-  return slots[slot].label
+  if (slot === 'action' && mode.endsWith('-driver')) return t('slotActionDriver')
+  if (slot === 'action' && mode === 'first-last-frame') return t('slotActionTransition')
+  return t(SLOT_LABEL_KEYS[slot])
 }
 
 export function videoPromptGroups(
@@ -366,11 +413,11 @@ export function videoPromptGroups(
   currentRecipe?: VideoPromptRecipe,
 ): VideoPromptSlotGroup[] {
   return videoVisualSlots.filter(slot => supportsMode(slots[slot], mode)).map(slot => {
-    const emptyLabel = slot === 'camera' ? '自动' : '未选'
+    const emptyLabel = slot === 'camera' ? t('slotEmptyAuto') : t('slotEmptyUnselected')
     const selectableOptions: VideoPromptBlockOption[] = Object.entries(slots[slot].options)
       .filter(([value, option]) => supportsMode(option, mode)
         && (matchesBlockRating(option, ratingFilter) || currentRecipe?.[slot] === value))
-      .map(([value, option]) => ({ value, label: option.label, text: option.zh, rating: option.rating }))
+      .map(([value, option]) => ({ value, label: option.label, text: localizedOptionText(option), rating: option.rating }))
 
     return {
       slot,
@@ -399,29 +446,30 @@ export function summarizeVideoRecipe(
     const option = id ? slots[slot].options[id] : undefined
     if (!option || !supportsMode(slots[slot], mode) || !supportsMode(option, mode)) continue
     items.push({ key: slot, slot, slotLabel: slotDisplayLabel(slot, mode), label: option.label })
-    if (option.zh) sentences.push(option.zh)
+    const text = localizedOptionText(option)
+    if (text) sentences.push(text)
   }
   if (supportsAudio && recipe.audio) {
     const sound = recipe.audio.sound ? sounds[recipe.audio.sound] : undefined
     if (sound && recipe.audio.sound) {
-      items.push({ key: 'audio:sound', audioKey: 'sound', slotLabel: '声景', label: sound.label })
-      sentences.push(sound.zh)
+      items.push({ key: 'audio:sound', audioKey: 'sound', slotLabel: t('audioSoundTitle'), label: sound.label })
+      sentences.push(localizedOptionText(sound))
     }
     if (supportsDialogueAndMusic) {
       const music = recipe.audio.music ? musicMap[recipe.audio.music] : undefined
       if (music && recipe.audio.music) {
-        items.push({ key: 'audio:music', audioKey: 'music', slotLabel: '配乐', label: music.label })
-        sentences.push(music.zh)
+        items.push({ key: 'audio:music', audioKey: 'music', slotLabel: t('audioMusicTitle'), label: music.label })
+        sentences.push(localizedOptionText(music))
       }
       const dialogue = recipe.audio.dialogue?.trim()
       if (dialogue) {
         const preview = dialogue.length > 16 ? `${dialogue.slice(0, 16)}…` : dialogue
-        items.push({ key: 'audio:dialogue', audioKey: 'dialogue', slotLabel: '对白', label: preview })
-        sentences.push(`对白：「${dialogue}」`)
+        items.push({ key: 'audio:dialogue', audioKey: 'dialogue', slotLabel: t('summaryDialogueSlot'), label: preview })
+        sentences.push(t('summaryDialogueProse', { dialogue }))
       }
     }
   }
-  return { items, prose: sentences.join('') }
+  return { items, prose: sentences.join(uiLocale.value === 'en' ? ' ' : '') }
 }
 
 export function pickRandomVideoPreset(

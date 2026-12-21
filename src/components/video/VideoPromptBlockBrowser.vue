@@ -4,6 +4,7 @@ import type { VideoPromptMode, VideoPromptRecipe, VideoVisualSlot } from '../../
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 import {
   matchesVideoBlockQuery, videoPromptGroups,
   type VideoPromptBlockOption, type VideoPromptSlotGroup,
@@ -126,17 +127,17 @@ function selectedSlotLabel(group: VideoPromptSlotGroup) {
 <template>
   <details class="workbench-details" open>
     <StudioDisclosureSummary class="workbench-summary">
-      <span>调整积木</span>
-      <small v-if="selectedVisualCount" class="workbench-disclosure-meta">已选 {{ selectedVisualCount }} / {{ groups.length }}</small>
+      <span>{{ t('blocksTitle') }}</span>
+      <small v-if="selectedVisualCount" class="workbench-disclosure-meta">{{ t('blocksSelectedCount', { selected: selectedVisualCount, total: groups.length }) }}</small>
     </StudioDisclosureSummary>
 
     <fieldset class="workbench-group workbench-builder" :disabled="disabled" data-disclosure-content>
       <div class="workbench-builder-toolbar">
         <StudioSearch :id="`${idPrefix}-block-search`" v-model="blockSearch" class="workbench-search" size="sm"
-          label="搜索视频词条" placeholder="搜词条或画面，如 樱花、舞步、推进、雨夜…" />
+          :label="t('blocksSearchLabel')" :placeholder="t('blocksSearchPlaceholder')" />
       </div>
 
-      <div class="workbench-slot-tabs" role="tablist" aria-label="视频积木维度">
+      <div class="workbench-slot-tabs" role="tablist" :aria-label="t('blocksDimensionTabsAria')">
         <button
           v-for="(group, index) in groups"
           :key="group.slot"
@@ -162,11 +163,11 @@ function selectedSlotLabel(group: VideoPromptSlotGroup) {
         </button>
       </div>
 
-      <div v-if="trimmedSearch" class="workbench-panel workbench-search-panel" role="region" aria-label="词条搜索结果">
+      <div v-if="trimmedSearch" class="workbench-panel workbench-search-panel" role="region" :aria-label="t('blocksSearchResultsAria')">
         <div class="workbench-panel-head">
-          <span class="workbench-panel-title">搜索「{{ trimmedSearch }}」</span>
-          <small class="workbench-panel-count">{{ totalSearchMatches }} 个匹配</small>
-          <button class="btn btn-quiet btn-sm workbench-panel-reset" type="button" @click="blockSearch = ''">返回槽位浏览</button>
+          <span class="workbench-panel-title">{{ t('blocksSearchHeading', { query: trimmedSearch }) }}</span>
+          <small class="workbench-panel-count">{{ t('blocksSearchMatchCount', { count: totalSearchMatches }) }}</small>
+          <button class="btn btn-quiet btn-sm workbench-panel-reset" type="button" @click="blockSearch = ''">{{ t('blocksBackToSlots') }}</button>
         </div>
 
         <div v-if="searchMatchesBySlot.length" class="workbench-sections">
@@ -175,7 +176,7 @@ function selectedSlotLabel(group: VideoPromptSlotGroup) {
               <span class="workbench-section-label">{{ entry.group.label }}</span>
               <small class="workbench-section-count">{{ entry.options.length }}</small>
               <button v-if="recipe[entry.group.slot]" class="btn btn-quiet btn-sm workbench-section-clear" type="button"
-                @click="emit('clear', entry.group)">恢复{{ entry.group.emptyLabel }}</button>
+                @click="emit('clear', entry.group)">{{ t('resetToEmpty', { target: entry.group.emptyLabel }) }}</button>
             </header>
             <div class="workbench-search-grid">
               <button
@@ -198,8 +199,8 @@ function selectedSlotLabel(group: VideoPromptSlotGroup) {
         </div>
 
         <div v-else class="workbench-empty-search" role="status">
-          <span>当前分级下没有找到与「{{ trimmedSearch }}」相关的词条。</span>
-          <button class="btn btn-ghost btn-sm" type="button" @click="blockSearch = ''">清空搜索</button>
+          <span>{{ t('blocksSearchEmpty', { query: trimmedSearch }) }}</span>
+          <button class="btn btn-ghost btn-sm" type="button" @click="blockSearch = ''">{{ t('blocksClearSearch') }}</button>
         </div>
       </div>
 
@@ -211,25 +212,25 @@ function selectedSlotLabel(group: VideoPromptSlotGroup) {
       >
         <div class="workbench-panel-head">
           <span class="workbench-panel-title">{{ activeGroup.label }}</span>
-          <small class="workbench-panel-count">{{ activeGroup.options.length - 1 }} 项</small>
+          <small class="workbench-panel-count">{{ t('blocksOptionCount', { count: activeGroup.options.length - 1 }) }}</small>
           <button
             v-if="activeSelectedOption"
             class="btn btn-quiet btn-sm workbench-panel-reset"
             type="button"
             @click="emit('clear', activeGroup)"
           >
-            恢复{{ activeGroup.emptyLabel }}
+            {{ t('resetToEmpty', { target: activeGroup.emptyLabel }) }}
           </button>
         </div>
 
-        <div v-if="activeGroup.sections.length > 1" class="workbench-theme-pills" role="group" :aria-label="`${activeGroup.label}主题筛选`">
+        <div v-if="activeGroup.sections.length > 1" class="workbench-theme-pills" role="group" :aria-label="t('blocksThemeFilterAria', { group: activeGroup.label })">
           <button
             type="button"
             class="workbench-theme-pill"
             :aria-pressed="activeSectionId === 'all'"
             @click="activeSectionId = 'all'"
           >
-            全部
+            {{ t('categoryAll') }}
           </button>
           <button
             v-for="section in activeGroup.sections"
@@ -274,7 +275,7 @@ function selectedSlotLabel(group: VideoPromptSlotGroup) {
 
         <p class="workbench-effect-strip" :class="{ 'is-active': Boolean(previewOption) }">
           <template v-if="previewOption">
-            <span class="workbench-effect-tag">{{ hoveredOption && hoveredOption.value !== activeSelectedOption?.value ? '预览' : '已选' }} · {{ previewOption.label }}</span>
+            <span class="workbench-effect-tag">{{ hoveredOption && hoveredOption.value !== activeSelectedOption?.value ? t('blocksEffectPreview') : t('blocksEffectSelected') }} · {{ previewOption.label }}</span>
             <span>{{ previewOption.text }}</span>
           </template>
           <span v-else>{{ activeGroup.hint }}</span>
@@ -285,3 +286,17 @@ function selectedSlotLabel(group: VideoPromptSlotGroup) {
 </template>
 
 <style scoped src="./videoPromptBlockBrowser.css"></style>
+<style scoped>
+.workbench-slot-tab {
+  max-inline-size: 12rem;
+}
+.workbench-slot-tab-name {
+  white-space: normal;
+  line-height: 1.3;
+}
+.workbench-theme-pill {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
+</style>

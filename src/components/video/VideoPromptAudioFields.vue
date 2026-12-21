@@ -4,6 +4,7 @@ import type { VideoPromptAudio } from '../../../types/videoPrompt'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 import { videoMusicChoices, videoMusicSections, videoSoundChoices, videoSoundSections, type VideoPromptBlockOption } from './videoPromptPresets'
 
 const props = defineProps<{ idPrefix: string; audio?: VideoPromptAudio; supportsDialogueAndMusic: boolean; disabled: boolean }>()
@@ -14,14 +15,17 @@ const emit = defineEmits<{
   language: [value: VideoPromptAudio['language']]
 }>()
 
-const tracks = [
-  { key: 'sound', title: '声景', emptyLabel: '随场景', choices: videoSoundChoices, sections: videoSoundSections },
-  { key: 'music', title: '配乐', emptyLabel: '随描述', choices: videoMusicChoices, sections: videoMusicSections },
-] as const
-const visibleTracks = computed(() => props.supportsDialogueAndMusic ? tracks : tracks.slice(0, 1))
-const languages = [
-  { value: '', label: '自动识别' }, { value: 'zh', label: '中文' }, { value: 'en', label: '英文' }, { value: 'ja', label: '日文' },
-]
+const tracks = computed(() => [
+  { key: 'sound' as const, title: t('audioSoundTitle'), emptyLabel: t('audioSoundAuto'), choices: videoSoundChoices, sections: videoSoundSections },
+  { key: 'music' as const, title: t('audioMusicTitle'), emptyLabel: t('audioMusicAuto'), choices: videoMusicChoices, sections: videoMusicSections },
+])
+const visibleTracks = computed(() => props.supportsDialogueAndMusic ? tracks.value : tracks.value.slice(0, 1))
+const languages = computed(() => [
+  { value: '', label: t('audioLangAuto') },
+  { value: 'zh', label: t('audioLangZh') },
+  { value: 'en', label: t('audioLangEn') },
+  { value: 'ja', label: t('audioLangJa') },
+])
 
 const audioSummaryText = computed(() => {
   const parts: string[] = []
@@ -30,7 +34,7 @@ const audioSummaryText = computed(() => {
   if (props.supportsDialogueAndMusic) {
     const musicLabel = selectedChoiceLabel(videoMusicChoices, props.audio?.music)
     if (musicLabel) parts.push(musicLabel)
-    if (props.audio?.dialogue?.trim()) parts.push('含对白')
+    if (props.audio?.dialogue?.trim()) parts.push(t('audioSummaryWithDialogue'))
   }
   return parts.join(' · ')
 })
@@ -53,7 +57,7 @@ function selectedChoiceText(choices: readonly { value: string; text: string }[],
 <template>
   <details class="workbench-details">
     <StudioDisclosureSummary class="workbench-summary">
-      <span>{{ supportsDialogueAndMusic ? '声音与配乐' : '声景' }}</span>
+      <span>{{ supportsDialogueAndMusic ? t('audioDisclosureFull') : t('audioSoundTitle') }}</span>
       <small v-if="audioSummaryText" class="workbench-disclosure-meta">{{ audioSummaryText }}</small>
     </StudioDisclosureSummary>
     <div class="workbench-audio-stack" data-disclosure-content>
@@ -62,7 +66,7 @@ function selectedChoiceText(choices: readonly { value: string; text: string }[],
           <legend class="workbench-panel-title">{{ track.title }}</legend>
           <small class="workbench-panel-count">{{ selectedChoiceLabel(track.choices, audio?.[track.key]) || track.emptyLabel }}</small>
           <button v-if="audio?.[track.key]" class="btn btn-quiet btn-sm workbench-panel-reset" type="button"
-            @click="emit('clear', track.key)">恢复{{ track.emptyLabel }}</button>
+            @click="emit('clear', track.key)">{{ t('resetToEmpty', { target: track.emptyLabel }) }}</button>
         </div>
         <div class="workbench-sections">
           <section v-for="section in track.sections" :key="section.id" class="workbench-section">
@@ -92,14 +96,14 @@ function selectedChoiceText(choices: readonly { value: string; text: string }[],
       </fieldset>
       <div v-if="supportsDialogueAndMusic" class="workbench-dialogue-row">
         <div class="field">
-          <label :for="`${idPrefix}-dialogue`" class="field-label">一句对白（可选）</label>
+          <label :for="`${idPrefix}-dialogue`" class="field-label">{{ t('audioDialogueLabel') }}</label>
           <input :id="`${idPrefix}-dialogue`" :name="`${idPrefix}-dialogue`" class="input" maxlength="300" :disabled="disabled"
-            placeholder="如：等雨停了再走吧。"
+            :placeholder="t('audioDialoguePlaceholder')"
             :value="audio?.dialogue ?? ''" @input="emit('dialogue', ($event.target as HTMLInputElement).value)" />
         </div>
         <div class="field">
-          <label :for="`${idPrefix}-dialogue-language`" class="field-label">对白语言</label>
-          <StudioSelect :id="`${idPrefix}-dialogue-language`" label="对白语言" :options="languages" :disabled="disabled"
+          <label :for="`${idPrefix}-dialogue-language`" class="field-label">{{ t('audioDialogueLanguage') }}</label>
+          <StudioSelect :id="`${idPrefix}-dialogue-language`" :label="t('audioDialogueLanguage')" :options="languages" :disabled="disabled"
             :model-value="audio?.language ?? ''" @update:model-value="setLanguage" />
         </div>
       </div>

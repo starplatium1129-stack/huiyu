@@ -3,10 +3,10 @@
     <div class="shot-reference-section">
       <div class="shot-reference-header-row">
         <div class="shot-reference-title-group">
-          <h2 id="shotReferencesTitle">角色参考卡</h2>
-          <span class="field-hint">角色与服装设定 · 参考图片按需上传</span>
+          <h2 id="shotReferencesTitle">{{ videoShotEditorText('refCardsTitle') }}</h2>
+          <span class="field-hint">{{ videoShotEditorText('refCardsHint') }}</span>
           <span v-if="loadingCardIndex !== null" class="shot-ref-loading">
-            <ArchiveIcon name="spark" /> 正在为角色 {{ (loadingCardIndex ?? 0) + 1 }} 读取角色资料或上传参考图片…
+            <ArchiveIcon name="spark" /> {{ videoShotEditorText('refCardsLoading', { index: (loadingCardIndex ?? 0) + 1 }) }}
           </span>
         </div>
         <button
@@ -15,49 +15,49 @@
           type="button"
           :disabled="disabled"
           @click="emit('addCard')"
-        ><ArchiveIcon name="gallery" />添加角色</button>
+        ><ArchiveIcon name="gallery" />{{ videoShotEditorText('refCardsAddChar') }}</button>
       </div>
       <div class="shot-reference-grid">
         <div v-for="(card, cardIndex) in cards" :key="cardIndex" class="shot-reference-card">
           <div class="shot-reference-head">
-            <strong>角色 {{ cardIndex + 1 }}</strong>
+            <strong>{{ videoShotEditorText('castRole', { index: cardIndex + 1 }) }}</strong>
             <input
               :value="card.label"
               :disabled="disabled"
-              :aria-label="`角色 ${cardIndex + 1} 名称`"
+              :aria-label="videoShotEditorText('refCardNameAria', { index: cardIndex + 1 })"
               class="input input-tight"
               maxlength="20"
-              placeholder="角色名（如 宁宁 / 夏目）"
+              :placeholder="videoShotEditorText('refCardNamePlaceholder')"
               @input="emit('updateLabel', cardIndex, ($event.target as HTMLInputElement).value)"
             />
             <StudioSelect
               class="shot-card-quick-select"
               size="sm"
-              label="选择角色资料"
+              :label="videoShotEditorText('refCardProfileSelectLabel')"
               :groups="characterGroups"
               :model-value="card.characterId || ''"
               :disabled="disabled"
               @update:model-value="(value) => emit('selectCharacter', cardIndex, String(value))"
             />
-            <StudioTooltip v-if="cards.length > 1" anchor content="移除此角色卡">
+            <StudioTooltip v-if="cards.length > 1" anchor :content="videoShotEditorText('refCardRemoveTooltip')">
               <button
                 class="btn btn-ghost btn-xs shot-card-remove-btn"
                 type="button"
                 :disabled="disabled"
-                :aria-label="`移除角色 ${cardIndex + 1} 参考卡`"
+                :aria-label="videoShotEditorText('refCardRemoveAria', { index: cardIndex + 1 })"
                 @click="emit('removeCard', cardIndex)"
               ><ArchiveIcon name="close" /></button>
             </StudioTooltip>
           </div>
 
           <p v-if="profileFailed(card)" class="shot-reference-hint" role="status">
-            角色资料尚未读取。
+            {{ videoShotEditorText('refCardProfileUnread') }}
             <button
               class="btn btn-ghost btn-sm"
               type="button"
               :disabled="disabled || loadingAssets"
               @click="emit('retryProfile', cardIndex)"
-            >重试角色资料</button>
+            >{{ videoShotEditorText('refCardRetryProfile') }}</button>
           </p>
           <!-- 服装形态药丸选择器 (Outfit Pills) -->
           <div v-if="getCharOutfits(card.characterId).length > 1" class="shot-card-outfit-pills">
@@ -81,23 +81,23 @@
               v-for="(image, imageIndex) in card.images"
               :key="image.id"
               anchor
-              content="移除参考图"
+              :content="videoShotEditorText('refImageRemoveTooltip')"
             >
               <button
                 type="button"
                 class="shot-reference-remove"
                 :disabled="disabled"
-                :aria-label="`移除角色 ${cardIndex + 1} 的第 ${imageIndex + 1} 张参考图`"
+                :aria-label="videoShotEditorText('refImageRemoveAria', { cardIndex: cardIndex + 1, imageIndex: imageIndex + 1 })"
                 @click="removeReferenceWithFocus(cardIndex, imageIndex, $event)"
               >
                 <img
                   v-if="image.url"
                   class="shot-reference-thumb"
                   :src="image.url"
-                  :alt="`角色 ${cardIndex + 1} 参考图 ${imageIndex + 1}`"
+                  :alt="videoShotEditorText('refImageAlt', { cardIndex: cardIndex + 1, imageIndex: imageIndex + 1 })"
                   loading="lazy"
                 />
-                <span v-else class="shot-reference-hint">{{ image.sourceName || '待恢复参考图' }}</span>
+                <span v-else class="shot-reference-hint">{{ image.sourceName || videoShotEditorText('refImagePendingRestore') }}</span>
               </button>
             </StudioTooltip>
             <button
@@ -106,7 +106,7 @@
               type="button"
               :disabled="disabled"
               @click="emit('pickReference', cardIndex)"
-            ><ArchiveIcon name="upload" />本地上传</button>
+            ><ArchiveIcon name="upload" />{{ videoShotEditorText('refImageUploadBtn') }}</button>
             <button
               v-if="card.images.some(image => !image.name)"
               class="btn btn-ghost btn-sm"
@@ -114,14 +114,14 @@
               :disabled="disabled || loadingAssets"
               @click="emit('retryReferences', cardIndex)"
             >
-              重试参考图上传
+              {{ videoShotEditorText('refImageRetryUpload') }}
             </button>
           </div>
           <p class="shot-reference-hint">
-            参考图 {{ card.images.length }} / 4<span v-if="card.images.some(image => !image.name)"> · 有图片待上传</span>
+            {{ videoShotEditorText(card.images.some(image => !image.name) ? 'refImageCountPending' : 'refImageCount', { count: card.images.length }) }}
           </p>
           <p v-if="card.images.some(image => image.issue)" class="shot-reference-hint" role="status">{{ card.images.find(image => image.issue)?.issue }}</p>
-          <p v-if="card.images.some(image => !image.imageId || image.needsSave)" class="shot-reference-hint">部分原图尚未保存，刷新前请完成准备或重试。</p>
+          <p v-if="card.images.some(image => !image.imageId || image.needsSave)" class="shot-reference-hint">{{ videoShotEditorText('refImageUnsavedHint') }}</p>
           <input
             :ref="(el) => setReferenceInput(el, cardIndex)"
             type="file"
@@ -142,6 +142,7 @@ import StudioSelect, { type StudioSelectGroup } from '@/components/ui/StudioSele
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import type { PopularOutfit } from '@/types/character'
 import type { ReferenceCard } from './useReferenceCards'
+import { videoShotEditorText } from '@/i18n/videoShotEditor'
 
 defineProps<{
   cards: ReferenceCard[]

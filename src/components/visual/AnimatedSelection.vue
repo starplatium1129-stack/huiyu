@@ -552,9 +552,9 @@ html body .studio-segments[role] {
   background: var(--bg-surface);
   box-shadow: none;
 }
-html body .studio-segments[role] > :is(button, a, .studio-tooltip-anchor) { flex: 1 1 auto; }
-html body :is(.appearance-segments, .preferences-tabs).studio-segments[role] > button { flex: 1 1 0; }
-html body .char-source.studio-segments[role] button { white-space: normal; }
+html body .studio-segments[role] > :is(button, a, .studio-tooltip-anchor) { flex: 1 1 auto; min-width: 0; }
+html body :is(.appearance-segments, .preferences-tabs).studio-segments[role] > button { flex: 1 1 0; white-space: normal; text-align: center; line-height: 1.3; }
+html body .char-source.studio-segments[role] button { white-space: normal; line-height: 1.25; }
 html body .studio-segments[role] .animated-selection {
   border-color: var(--border-strong);
   border-radius: var(--selection-radius);
@@ -568,6 +568,7 @@ html body .studio-segments[role] :is(button, a) {
   justify-content: center;
   gap: var(--s-2);
   z-index: var(--z-raised);
+  min-width: 0;
   min-height: var(--control-height);
   padding: var(--s-2) var(--s-3);
   border: 1px solid transparent;
@@ -578,10 +579,13 @@ html body .studio-segments[role] :is(button, a) {
   font: 500 var(--fs-label)/var(--lh-label) var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
+  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
   transition:none;
 }
+html body .studio-segments[role] :is(button, a) > .studio-control-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html body :is(.appearance-segments, .preferences-tabs, .char-source).studio-segments[role] :is(button, a) > .studio-control-label { overflow: visible; text-overflow: clip; }
 html body .studio-segments--compact[role] :is(button, a) { min-height: var(--control-height-sm); padding: var(--s-1) var(--s-2); }
 html body .studio-segments[role] :is(button, a):is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current='page']) { color: var(--text-primary); background: transparent; border-color: transparent; box-shadow: none; }
 html body .studio-segments[role] :is(button, a):hover:not(:disabled):not([aria-disabled='true']) { color: var(--text-primary); background: transparent; }

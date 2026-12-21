@@ -72,6 +72,8 @@ const messages = {
   leadSet: "{name}已设为主角。",
   position: "{name}位于第 {value2} 位。",
   removed: "已移除{name}，剩余 {count} 位角色。",
+  neneFull: "绫地宁宁",
+  natsumeFull: "四季夏目",
 } as const
 
 export type DrawingCastRosterMessageKey = keyof typeof messages

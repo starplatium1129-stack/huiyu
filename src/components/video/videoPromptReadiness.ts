@@ -1,12 +1,13 @@
 import slotModes from '#contracts/video-prompts.json?slot-modes'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 import { videoPromptModes, type VideoPromptMode, type VideoPromptRecipe, type VideoVisualSlot } from '../../../types/videoPrompt'
 
 export const videoPromptGuidance: Record<VideoPromptMode, string> = {
-  text: '交代谁在什么地方，再写一个清楚的动作和收尾。',
-  image: '从首帧接着写，描述接下来怎么动。',
-  'first-last-frame': '写清姿态、机位或光线怎么从首帧过渡到尾帧。',
-  'motion-driver': '动作由参考视频决定。可以补充光影、画风和神态。',
-  'voice-driver': '口型跟随配音。可以补充说话时的情绪、眼神和光影。',
+  get text() { return t('guidanceText') },
+  get image() { return t('guidanceImage') },
+  get 'first-last-frame'() { return t('guidanceFirstLastFrame') },
+  get 'motion-driver'() { return t('guidanceMotionDriver') },
+  get 'voice-driver'() { return t('guidanceVoiceDriver') },
 }
 
 // The route can validate a restored recipe immediately, even before its optional

@@ -8,6 +8,7 @@ import { readReferenceCharacter } from './referenceCharacter'
 import { everyNonEmpty } from '@/utils/concurrencyContract'
 import type { PopularOutfit } from '../../types/character'
 import type { VideoImageUploadResponse } from '../../api/videoApi.ts'
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic'
 
 /**
  * 分镜编辑器·角色参考卡（Ref2VA）编排（2026-08-22 自 ShotListEditor 下沉）。
@@ -208,7 +209,7 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
       }
       // Profile reads may finish after typing, or another card's automatic merge.
       if (!options.preserveIdentity && (deps.identityCard.value === identityAtRead || deps.identityCard.value === lastAutoIdentity)) updateMultiCharacterIdentity()
-      if (outfitId && !outfit) { profileFailures.value.delete(card); deps.batchError.value = '该服装不存在，请重新选择'; return false }
+      if (outfitId && !outfit) { profileFailures.value.delete(card); deps.batchError.value = t('outfitNotFound'); return false }
       profileFailures.value.delete(card)
       deps.batchError.value = ''
       return true
@@ -218,7 +219,7 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
           outfitId, label: card.label, identity: identityAtRead,
           restoreLabel: !options.preserveIdentity && !labelEdited, restoreIdentity: !options.preserveIdentity,
         })
-        deps.batchError.value = '角色资料读取失败，可在对应角色卡重试'
+        deps.batchError.value = t('profileReadFailedRetry')
       }
       return false
     } finally {
@@ -300,14 +301,14 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
     const card = referenceCards.value[cardIndex]
     if (!card || !available()) return
     if (card.images.length >= MAX_IMAGES_PER_CARD) {
-      deps.batchError.value = '每个角色最多上传 4 张参考图'
+      deps.batchError.value = t('refMaxPerCharacter')
       return
     }
     if (!file.size || file.size > 20 * 1024 * 1024) {
-      deps.batchError.value = '参考图需 ≤20MB'
+      deps.batchError.value = t('refMaxSize')
       return
     }
-    if (!file.type.startsWith('image/')) { deps.batchError.value = '请选择图片文件'; return }
+    if (!file.type.startsWith('image/')) { deps.batchError.value = t('selectImageFile'); return }
     // The card owns the original before the first request, including failed uploads.
     card.images.push({ id: crypto.randomUUID(), blob: file, sourceName: file.name, name: '', url: URL.createObjectURL(file) })
     await prepareReference(card, card.images[card.images.length - 1]!)
@@ -339,7 +340,7 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
       }
       const blob = image.blob ?? (image.imageId ? await repository.getImage(image.imageId, controller.signal) : null)
       if (!currentImage()) return
-      if (!blob?.size) throw new Error('无法读取原图，请移除后重新选择')
+      if (!blob?.size) throw new Error(t('originalImageUnreadable'))
       image.blob = blob
       if (!image.url) image.url = URL.createObjectURL(blob)
       const upload = await deps.uploadVideoImage(blob, 'reference', controller.signal)
@@ -348,9 +349,10 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
       if (everyNonEmpty(referenceCards.value, card => everyNonEmpty(card.images, img => Boolean(img.name)))) deps.batchError.value = ''
     } catch (error) {
       if (currentImage()) {
-        image.issue = error instanceof Error ? error.message : '参考图准备失败'
-        deps.batchError.value = image.issue + (image.imageId && !image.needsSave
-          ? '；草稿中的图片引用已保留' : '；原图尚未写入草稿，请保持页面打开并重试')
+        image.issue = error instanceof Error ? error.message : t('refPrepareFailed')
+        deps.batchError.value = image.imageId && !image.needsSave
+          ? t('refPrepareFailedKept', { issue: image.issue })
+          : t('refPrepareFailedUnsaved', { issue: image.issue })
       }
     } finally {
       if (imageRequests.get(image) === controller) imageRequests.delete(image)
@@ -410,7 +412,7 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
   }
   /** Readiness and submission use exactly the same selected cards. */
   function shotReferences(shot: ShotCastRef): string[] | undefined {
-    if (!referencesReady(shot)) throw new Error('所选角色参考图尚未就绪，请重试上传或移除后再提交')
+    if (!referencesReady(shot)) throw new Error(t('selectedRefsNotReady'))
     const unique = Array.from(new Set(selectedImages(shot).map(image => image.name))).slice(0, 9)
     return unique.length ? unique : undefined
   }
@@ -419,7 +421,7 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
     const card = referenceCards.value[index]
     if (!card || !card.characterId || !prose.trim()) return
     card.outfitProseOverride = prose.trim().slice(0, 2000)
-    card.label = `${profiles.value[card.characterId]?.displayName || card.label} · 剧本衣装`
+    card.label = t('scriptOutfitCardLabel', { name: profiles.value[card.characterId]?.displayName || card.label })
     updateMultiCharacterIdentity()
   }
   return {

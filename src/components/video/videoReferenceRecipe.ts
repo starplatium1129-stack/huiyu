@@ -6,16 +6,17 @@ import { mergeInterrogatedTags } from '@/utils/interrogateMerge'
 import { isOutfitToken, standaloneIdentityTokens, standaloneIdentityProse } from '@/utils/wardrobeContent'
 import { isRecord } from '@/utils/dataRecords'
 import type { PopularOutfit } from '@/types/character'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 import type { ReferenceCharacter } from './referenceCharacter'
 
 export const referenceViews = [
-  { value: 'ref_03_full_dynamic', label: '正面全身立姿' },
-  { value: 'ref_02_half_medium', label: '3/4 半身定妆' },
-  { value: 'ref_01_face_closeup', label: '面部特写' },
-  { value: 'ref_04_back_rear', label: '45° 侧后背影' },
-  { value: 'ref_design_front', label: '设计图 · 正面' },
-  { value: 'ref_design_side', label: '设计图 · 侧面' },
-  { value: 'ref_design_back', label: '设计图 · 背面' },
+  { value: 'ref_03_full_dynamic', get label() { return t('refViewFullDynamic') } },
+  { value: 'ref_02_half_medium', get label() { return t('refViewHalfMedium') } },
+  { value: 'ref_01_face_closeup', get label() { return t('refViewFaceCloseup') } },
+  { value: 'ref_04_back_rear', get label() { return t('refViewBackRear') } },
+  { value: 'ref_design_front', get label() { return t('refViewDesignFront') } },
+  { value: 'ref_design_side', get label() { return t('refViewDesignSide') } },
+  { value: 'ref_design_back', get label() { return t('refViewDesignBack') } },
 ]
 export const REFERENCE_TAG = '视频参考图'
 export interface ReferenceIdentity {
@@ -59,13 +60,13 @@ export function makeReferenceRecipe(characterId: string, character: ReferenceCha
   const teaCache = model?.capabilities?.teaCache === true && model.teaCacheProfile?.readiness === 'builtin'
   const input = { modelId, prompt, negative, ...size, cfg: 4.5, ...(binding ?? { character: null }), ...(teaCache ? { teaCache, teaCacheThresh: 0.10 } : {}) }
   const provider = status?.provider
-  const issue = !model || !provider ? '请在控制室准备 Anima · MiaoMiao 1.6 完整模型。'
-    : prompt.length > 12000 ? '参考图提示词过长，请精简场景或更换服装。'
-    : !status?.online && !(provider === 'comfy' && status.managedStartAvailable) ? '绘图服务未就绪，请先在控制室检查。'
-    : model.sizes?.length && !model.sizes.includes(size.width + 'x' + size.height) ? '当前底模不支持这个模板的尺寸。'
+  const issue = !model || !provider ? t('refRecipeModelMissing')
+    : prompt.length > 12000 ? t('refRecipePromptTooLong')
+    : !status?.online && !(provider === 'comfy' && status.managedStartAvailable) ? t('refRecipeServiceNotReady')
+    : model.sizes?.length && !model.sizes.includes(size.width + 'x' + size.height) ? t('refRecipeSizeUnsupported')
     : binding && (model.capabilities?.lora === false || !status.loras?.some(l => l.id === binding.loraId && l.available !== false))
-      ? '请在控制室准备该人物的 LoRA，或换一个人物。'
-      : !binding && model.capabilities?.noLora === false ? '当前底模不支持此人物。' : ''
+      ? t('refRecipeLoraMissing')
+      : !binding && model.capabilities?.noLora === false ? t('refRecipeCharacterUnsupported') : ''
   const outfitName = studio ? outfit.name.replace(/^(宁宁|夏目)\s*·\s*/, '') : outfit.name
   const label = [character.displayName, outfitName, view.label].join(' · ')
   return { input, provider, issue, removed, label, studio, accepted: merged.accepted, characterId, outfitId: outfit.id, viewId }

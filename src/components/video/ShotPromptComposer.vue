@@ -12,6 +12,7 @@ import {
   assembleVideoPrompt, blankVideoPromptFields, videoPromptGuidance, videoPromptPresets,
   type ShotPromptMode, type VideoPromptEdit, type VideoPromptFields,
 } from './shotPromptComposer'
+import { videoShotEditorText } from '@/i18n/videoShotEditor'
 
 const PRESET_COLLAPSED_LIMIT = 6
 
@@ -34,11 +35,17 @@ const presetsExpanded = ref(false)
 const fields = ref(blankVideoPromptFields())
 const camera = ref<VideoPromptEdit['camera'] | ''>('')
 const motion = ref<VideoPromptEdit['motion'] | ''>('')
-const notice = ref('')
+const noticeState = ref<{ key: 'composerLoadedPreset'; title: string } | { key: 'composerAppliedNotice' | 'composerUndoneNotice' } | null>(null)
+const notice = computed(() => {
+  if (!noticeState.value) return ''
+  if (noticeState.value.key === 'composerLoadedPreset') {
+    return videoShotEditorText('composerLoadedPreset', { title: noticeState.value.title })
+  }
+  return videoShotEditorText(noticeState.value.key)
+})
 const lastEdit = shallowRef<{ before: VideoPromptEdit; after: VideoPromptEdit; replace: boolean } | null>(null)
-const keepCurrent = { value: '', label: '沿用当前' }
-const cameraOptions = computed(() => [keepCurrent, ...props.cameraOptions])
-const motionOptions = computed(() => [keepCurrent, ...props.motionOptions])
+const cameraOptions = computed(() => [{ value: '', label: videoShotEditorText('composerKeepCurrent') }, ...props.cameraOptions])
+const motionOptions = computed(() => [{ value: '', label: videoShotEditorText('composerKeepCurrent') }, ...props.motionOptions])
 const categories = computed(() => presetCategoriesFor(props.mode, rating.value))
 const ratingPresets = computed(() => videoPromptPresets[props.mode].filter(preset => matchesVideoPresetRating(preset, rating.value)))
 const presets = computed(() => category.value === 'all'
@@ -56,11 +63,11 @@ watch([() => props.mode, rating, categories], ([, , nextCategories]) => {
 type PromptField = { key: keyof VideoPromptFields; label: string; placeholder: string }
 const promptFields = computed<PromptField[]>(() => [
   ...(props.mode === 'text'
-    ? [{ key: 'setup' as const, label: '开场画面', placeholder: '谁在什么地方？开场是什么景别？' }]
+    ? [{ key: 'setup' as const, label: videoShotEditorText('composerFieldSetupLabel'), placeholder: videoShotEditorText('composerFieldSetupPlaceholder') }]
     : []),
-  { key: 'action', label: '主要动作', placeholder: '接下来谁做了什么？' },
-  { key: 'atmosphere', label: '环境变化', placeholder: '光线、风、雨或背景如何变化？' },
-  { key: 'ending', label: '动作收尾', placeholder: '动作停在哪里？最后留下什么画面？' },
+  { key: 'action', label: videoShotEditorText('composerFieldActionLabel'), placeholder: videoShotEditorText('composerFieldActionPlaceholder') },
+  { key: 'atmosphere', label: videoShotEditorText('composerFieldAtmosphereLabel'), placeholder: videoShotEditorText('composerFieldAtmospherePlaceholder') },
+  { key: 'ending', label: videoShotEditorText('composerFieldEndingLabel'), placeholder: videoShotEditorText('composerFieldEndingPlaceholder') },
 ])
 
 function readPrompt(): VideoPromptEdit {
@@ -75,14 +82,16 @@ function loadPreset(preset: (typeof presets.value)[number]) {
   fields.value = { ...blankVideoPromptFields(), ...preset.fields }
   camera.value = preset.camera
   motion.value = preset.motion
-  notice.value = `已载入「${preset.title}」，可以修改后应用。`
+  noticeState.value = { key: 'composerLoadedPreset', title: preset.title }
 }
 
 const appliedEdit = computed(() => lastEdit.value && sameEdit(lastEdit.value.after, props) ? lastEdit.value : null)
 const basePrompt = computed(() => appliedEdit.value?.before.prompt ?? props.prompt)
 const fragment = computed(() => assembleVideoPrompt(props.mode, fields.value))
 const replaceOnApply = computed(() => appliedEdit.value?.replace ?? !basePrompt.value.trim())
-const primaryLabel = computed(() => appliedEdit.value ? '更新已应用片段' : replaceOnApply.value ? '填入镜头描述' : '追加到镜头描述')
+const primaryLabel = computed(() => videoShotEditorText(
+  appliedEdit.value ? 'composerUpdateApplied' : replaceOnApply.value ? 'composerFillPrompt' : 'composerAppendPrompt',
+))
 
 function buildEdit(replace: boolean): VideoPromptEdit {
   const original = basePrompt.value.trimEnd()
@@ -106,7 +115,7 @@ function apply(replace: boolean) {
   const usedReplaceButton = replace && canReplace.value
   lastEdit.value = { before: appliedEdit.value?.before ?? readPrompt(), after: edit, replace }
   emit('apply', edit)
-  notice.value = '镜头描述和运动设置已更新。'
+  noticeState.value = { key: 'composerAppliedNotice' }
   if (usedReplaceButton) void focusPrimaryAction()
 }
 
@@ -114,7 +123,7 @@ function undo() {
   if (!appliedEdit.value || props.disabled) return
   emit('apply', appliedEdit.value.before)
   lastEdit.value = null
-  notice.value = '已恢复应用前的镜头描述和运动设置。'
+  noticeState.value = { key: 'composerUndoneNotice' }
   void focusPrimaryAction()
 }
 
@@ -130,15 +139,15 @@ async function focusPrimaryAction() {
 <template>
   <details ref="disclosure" class="video-prompt-workbench" @toggle="revealed ||= !!disclosure?.open">
     <StudioDisclosureSummary class="workbench-summary">
-      <ArchiveIcon name="wand" />场景预设与提示词组装
+      <ArchiveIcon name="wand" />{{ videoShotEditorText('composerSummary') }}
     </StudioDisclosureSummary>
     <div class="workbench-body" data-disclosure-content>
       <template v-if="revealed">
         <fieldset class="workbench-group" :disabled="disabled">
-          <legend class="field-label">场景预设</legend>
+          <legend class="field-label">{{ videoShotEditorText('composerPresetsLegend') }}</legend>
           <p class="field-hint">{{ videoPromptGuidance[mode] }}</p>
-          <StudioSelect v-model="rating" class="workbench-rating" label="预设分级" size="sm" inline :options="videoPresetRatings" :disabled="disabled" />
-          <div v-if="categories.length > 2" class="workbench-categories studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="预设分类">
+          <StudioSelect v-model="rating" class="workbench-rating" :label="videoShotEditorText('composerRatingLabel')" size="sm" inline :options="videoPresetRatings" :disabled="disabled" />
+          <div v-if="categories.length > 2" class="workbench-categories studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="videoShotEditorText('composerCategoryAria')">
             <AnimatedSelection />
             <button v-for="cat in categories" :key="cat.id" type="button" :aria-pressed="category === cat.id" :disabled="disabled" @click="category = cat.id">
               {{ cat.label }}
@@ -152,13 +161,13 @@ async function focusPrimaryAction() {
           </div>
           <div v-if="presets.length > PRESET_COLLAPSED_LIMIT" class="workbench-preset-more">
             <button class="btn btn-quiet btn-sm" type="button" :aria-expanded="presetsExpanded" @click="presetsExpanded = !presetsExpanded">
-              {{ presetsExpanded ? '收起部分预设' : `展开全部 ${presets.length} 套预设` }}
+              {{ presetsExpanded ? videoShotEditorText('composerCollapsePresets') : videoShotEditorText('composerExpandPresets', { count: presets.length }) }}
             </button>
           </div>
         </fieldset>
 
         <fieldset class="workbench-group" :disabled="disabled">
-          <legend class="field-label">组装片段</legend>
+          <legend class="field-label">{{ videoShotEditorText('composerAssembleLegend') }}</legend>
           <div class="workbench-fields">
             <label v-for="field in promptFields" :key="field.key" class="field">
               <span class="field-label">{{ field.label }}</span>
@@ -168,30 +177,30 @@ async function focusPrimaryAction() {
           </div>
           <div class="workbench-parameters">
             <div class="field">
-              <label :for="`${id}-camera`" class="field-label">镜头运动</label>
-              <StudioSelect :id="`${id}-camera`" v-model="camera" label="镜头运动" :options="cameraOptions" :disabled="disabled" />
+              <label :for="`${id}-camera`" class="field-label">{{ videoShotEditorText('cameraMotionLabel') }}</label>
+              <StudioSelect :id="`${id}-camera`" v-model="camera" :label="videoShotEditorText('cameraMotionLabel')" :options="cameraOptions" :disabled="disabled" />
             </div>
             <div class="field">
-              <label :for="`${id}-motion`" class="field-label">主体运动</label>
-              <StudioSelect :id="`${id}-motion`" v-model="motion" label="主体运动" :options="motionOptions" :disabled="disabled" />
+              <label :for="`${id}-motion`" class="field-label">{{ videoShotEditorText('subjectMotionLabel') }}</label>
+              <StudioSelect :id="`${id}-motion`" v-model="motion" :label="videoShotEditorText('subjectMotionLabel')" :options="motionOptions" :disabled="disabled" />
             </div>
           </div>
-          <p class="field-hint workbench-parameter-hint">描述已写清动作或运镜时，优先按文字生成。</p>
+          <p class="field-hint workbench-parameter-hint">{{ videoShotEditorText('composerParameterHint') }}</p>
         </fieldset>
 
         <div v-if="fragment" class="workbench-preview">
           <div class="workbench-preview-heading">
-            <label :for="`${id}-preview`" class="field-label">{{ replaceOnApply ? '描述预览' : '追加后的描述' }}</label>
+            <label :for="`${id}-preview`" class="field-label">{{ videoShotEditorText(replaceOnApply ? 'composerPreviewLabel' : 'composerAppendedPreviewLabel') }}</label>
             <span class="field-hint" :class="{ 'workbench-limit': preview.prompt.length > maxLength }">{{ preview.prompt.length }} / {{ maxLength }}</span>
           </div>
           <textarea :id="`${id}-preview`" class="textarea" rows="4" readonly :value="preview.prompt" />
-          <p v-if="preview.prompt.length > maxLength" class="field-hint workbench-limit">描述超长，请删减内容<span v-if="canReplace">，或改用替换</span>。</p>
+          <p v-if="preview.prompt.length > maxLength" class="field-hint workbench-limit">{{ videoShotEditorText(canReplace ? 'composerTooLongOrReplace' : 'composerTooLong') }}</p>
         </div>
         <div v-if="fragment || appliedEdit" class="workbench-actions">
           <button v-if="fragment" ref="primaryAction" class="btn btn-primary btn-sm" type="button"
             :aria-disabled="!canApply(preview)" @click="apply(replaceOnApply)">{{ primaryLabel }}</button>
-          <button v-if="fragment && canReplace" class="btn btn-ghost btn-sm" type="button" :disabled="!canApply(buildEdit(true))" @click="apply(true)">替换镜头描述</button>
-          <button v-if="appliedEdit" class="btn btn-ghost btn-sm" type="button" :disabled="disabled" @click="undo">撤销应用</button>
+          <button v-if="fragment && canReplace" class="btn btn-ghost btn-sm" type="button" :disabled="!canApply(buildEdit(true))" @click="apply(true)">{{ videoShotEditorText('composerReplaceBtn') }}</button>
+          <button v-if="appliedEdit" class="btn btn-ghost btn-sm" type="button" :disabled="disabled" @click="undo">{{ videoShotEditorText('composerUndoBtn') }}</button>
         </div>
         <p class="field-hint workbench-notice" role="status">{{ notice }}</p>
       </template>

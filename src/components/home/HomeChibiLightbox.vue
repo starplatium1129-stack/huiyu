@@ -7,7 +7,7 @@
     :character="activeEntry?.id"
     :title="activeEntry?.name"
     :subtitle="activeEntry?.subtitle"
-    close-label="关闭拍立得灯箱"
+    :close-label="t('closeLightboxLabel')"
     @close="onDialogClose"
   >
     <div v-if="activeEntry" class="chibi-lightbox" :data-character="activeEntry.id">
@@ -41,20 +41,21 @@
         :to="`/character?character=${activeEntry.id}`"
         @click="close('navigate')"
       >
-        <ArchiveIcon name="character" />角色档案
+        <ArchiveIcon name="character" />{{ t('characterProfileLink') }}
       </RouterLink>
       <RouterLink
         class="btn btn-primary"
         :to="`/chat?character=${activeEntry.id}`"
         @click="close('navigate')"
       >
-        <ArchiveIcon name="chat" />进入角色房间
+        <ArchiveIcon name="chat" />{{ t('enterCharacterRoomLink') }}
       </RouterLink>
     </template>
   </StudioDialog>
 </template>
 
 <script setup lang="ts">
+import { homeCampText as t } from '@/i18n/homeCamp'
 import { defineAsyncComponent, onDeactivated, ref, shallowRef, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { ChibiPolaroidEntry } from './chibiPolaroidData'

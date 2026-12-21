@@ -15,4 +15,7 @@ export default {
   cancel: "Cancel",
   outfit: "Outfit changed to “{outfitOverrideLabel}”",
   restoreOutfit: "Restore original outfit",
+  studioArtworkName: "{character} · Studio artwork",
+  neneShort: "Nene",
+  natsumeShort: "Natsume",
 } satisfies Readonly<Record<DrawingCanvasActionsMessageKey, string>>

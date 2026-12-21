@@ -6,9 +6,9 @@
       class="shot-review-item"
       :data-severity="issue.severity"
     >
-      <span class="shot-review-tag">{{ issue.severity === 'error' ? '必须修' : '建议' }}</span>
+      <span class="shot-review-tag">{{ videoShotEditorText(issue.severity === 'error' ? 'reviewSeverityError' : 'reviewSeverityWarn') }}</span>
       <span class="shot-review-copy">
-        镜头 {{ issue.index + 1 }} · {{ issue.message }}
+        {{ videoShotEditorText('reviewIssuePrefix', { index: issue.index + 1, message: issue.message }) }}
         <em v-if="issue.suggestion">→ {{ issue.suggestion }}</em>
       </span>
       <button
@@ -17,13 +17,14 @@
         type="button"
         :disabled="disabled"
         @click="emit('apply', issue)"
-      >应用建议</button>
+      >{{ videoShotEditorText('reviewApplySuggestion') }}</button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { VideoAiIssue } from '@/api/videoAiApi'
+import { videoShotEditorText } from '@/i18n/videoShotEditor'
 
 defineProps<{
   issues: VideoAiIssue[]

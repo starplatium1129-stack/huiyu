@@ -1,14 +1,15 @@
 <template>
   <span class="manga-launcher">
     <button class="btn" :class="variant === 'row' ? 'btn-quiet image-tool-action' : 'btn-ghost'" type="button" :disabled="disabled" :aria-busy="loading" @click="open">
-      <ArchiveIcon name="book" /><span>{{ loading ? '打开中…' : loadError ? '重试打开漫画化' : '漫画化' }}</span>
+      <ArchiveIcon name="book" /><span>{{ loading ? t('opening') : loadError ? t('retryOpenManga') : t('mangaTitle') }}</span>
       <ArchiveIcon v-if="variant === 'row'" name="chevron-down" class="image-tool-chevron" />
     </button>
-    <span v-if="loadError" class="manga-launcher-error" role="alert">面板加载失败，请重试。</span>
+    <span v-if="loadError" class="manga-launcher-error" role="alert">{{ t('launcherLoadFailed') }}</span>
     <component :is="panel" v-if="shown && panel" :source-url="capturedUrl" :artwork="capturedArtwork" :opener="opener" @closed="shown = false" @saved="emit('saved')" />
   </span>
 </template>
 <script setup lang="ts">
+import { mangaToolsText as t } from '@/i18n/mangaTools'
 import { onDeactivated, onScopeDispose, ref, shallowRef, toRaw } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { ArtworkRecord } from '@/types/artwork'

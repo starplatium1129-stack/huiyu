@@ -5,6 +5,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import { VIDEO_REFERENCE_IMAGE_REQUEST_KEY } from '@/utils/storageKeys'
 import { readRequestDraft } from '@/storage/requestDraft'
 import type { VideoReferenceImage } from '@/stores/videoStore'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 
 defineProps<{
   images: VideoReferenceImage[]
@@ -37,9 +38,9 @@ function toggle(event: Event) {
 
 <template>
   <details class="reference-tools" :open="open" @toggle="toggle">
-    <StudioDisclosureSummary class="reference-summary">生成人物参考图 · 历史复用</StudioDisclosureSummary>
+    <StudioDisclosureSummary class="reference-summary">{{ t('refToolsSummary') }}</StudioDisclosureSummary>
     <div v-if="active && loaded" data-disclosure-content>
-      <AsyncPanel :loader="loadCreator" cache-key="video:reference-images" label="人物参考图" v-slot="{ component }">
+      <AsyncPanel :loader="loadCreator" cache-key="video:reference-images" :label="t('refToolsPanelLabel')" v-slot="{ component }">
         <p v-if="recoveryNote" class="field-hint" role="status">{{ recoveryNote }}</p>
         <component :is="component" :key="generation" @recovered="recovered" :images="images" :model-id="modelId" :disabled="disabled" :append="append" :open="open" />
       </AsyncPanel>

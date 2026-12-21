@@ -16,6 +16,7 @@ import type { ShotDraft } from './shotListTypes'
 import type { ShotCastRef } from './useReferenceCards'
 import { dispatchTransition } from '@/utils/stateMachine'
 import { initialStudioQueueState, isQueueWrite, ownsQueueCommand, ownsQueueView, transitionStudioQueue, type QueueCommand, type StudioQueueEvent } from '@/utils/studioQueueState'
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic'
 
 interface ShotBatchMachineDeps {
   shots: Ref<ShotDraft[]>
@@ -76,7 +77,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   let admitted: { key: string; id: string; session: string } | undefined
   function check() {
     submission.check()
-    if (!sameTempResultOwner(pageOwner)) throw new Error('分镜所属工作区已变化，请回到原连接核对')
+    if (!sameTempResultOwner(pageOwner)) throw new Error(t('batchWorkspaceChanged'))
     if (videoStore.shotsBatchIssue) throw new Error(videoStore.shotsBatchIssue)
   }
   watchVideoDiscard(batch, check)
@@ -139,7 +140,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     const details = owned.details
     if (details?.retrySource) {
       const source = details.retrySource as { batchId: string }
-      if (value.id !== source.batchId) batchError.value = '重抽任务独立保留在任务中心，未替换原镜头或自动续拼接。'
+      if (value.id !== source.batchId) batchError.value = t('batchRetryKeptInTaskCenter')
       return
     }
     if (details?.adopted === true) return
@@ -163,7 +164,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
   async function recoverRequest(signal: AbortSignal): Promise<VideoBatch | null> {
     if (!submission.request.value) { check(); return null }
     const value = await submission.observe(signal)
-    if (!value || !('shots' in value)) throw new Error('原分镜请求返回了错误的任务类型')
+    if (!value || !('shots' in value)) throw new Error(t('batchRequestWrongTaskType'))
     await adopt(value)
     return value
   }
@@ -175,7 +176,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     showBatch(null); unboundTaskStatus.value = 'interrupted'
     const targets = shots.value.slice()
     const controller = new AbortController(), mediaSession = imageMediaSession()
-    const stopRuntime = onRuntimeChange(() => { if (mediaSession !== imageMediaSession()) controller.abort(new Error('首帧连接已变化，请重新挂载后提交')) })
+    const stopRuntime = onRuntimeChange(() => { if (mediaSession !== imageMediaSession()) controller.abort(new Error(t('batchFrameConnectionChanged'))) })
     batchError.value = ''
     ownsTrackedTask.value = true
     try {
@@ -191,7 +192,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       if (videoStore.shotsBatch) { videoStore.clearShotsBatch(); await flushVideoWrites() }
       if (disposed || !pageActive || !ownsQueueView(operations.value, ticket)) return
       const value = await submission.submit(input, controller.signal, undefined, { tokens })
-      if (!('shots' in value)) throw new Error('原分镜请求类型不符')
+      if (!('shots' in value)) throw new Error(t('batchRequestTypeMismatch'))
       // Adoption must finish even after a deep link changes the displayed batch,
       // unless cancellation or unmount already superseded this ticket.
       if (!ownsQueueCommand(operations.value, ticket)) return
@@ -201,7 +202,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) { showBatch(value); ownsTrackedTask.value = true }
     } catch (error) {
       if ((ownsQueueCommand(operations.value, ticket) || disposed) && !submission.pending.value) { await deps.onSubmissionRejected(targets); unboundTaskStatus.value = 'failed' }
-      if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) { batchError.value = error instanceof Error ? error.message : '分镜接收状态待核对'; batchReadRetryable.value = true; batchReadError.value = batchError.value }
+      if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) { batchError.value = error instanceof Error ? error.message : t('batchReceiptPendingReview'); batchReadRetryable.value = true; batchReadError.value = batchError.value }
     } finally { stopRuntime(); dispatch({ type: 'settle', ticket }); schedulePoll() }
   }
   function needsPoll() {
@@ -249,10 +250,10 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       if (disposed || controller.signal.aborted || !ownsQueueView(operations.value, ticket)) return
       check(); submission.update(value)
       if (value.retrySource) {
-        if (value.retrySource.batchId === value.id) throw new Error('重抽来源无法确认，请到任务中心查看结果')
+        if (value.retrySource.batchId === value.id) throw new Error(t('batchRetrySourceUnknown'))
         value = (await fetchVideoBatch(value.retrySource.batchId, controller.signal)).batch
         if (disposed || controller.signal.aborted || !ownsQueueView(operations.value, ticket)) return
-        check(); batchError.value = '当前显示原分镜批次；独立重抽结果保留在任务中心。'
+        check(); batchError.value = t('batchShowingOriginalRetryInTasks')
       }
       if (disposed || controller.signal.aborted || !ownsQueueView(operations.value, ticket)) return
       legacyVerified.value = !videoStore.shotsBatch || value.id === videoStore.shotsBatch.batchId && videoRequestSettled(value)
@@ -263,24 +264,24 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       ownsTrackedTask.value = true
       restoringConcat.value = false
       if (missingConcat.value && !submission.pending.value && value.upstreamSettled && !value.needsReview && !value.unknown) {
-        if (value.concatStage === 'available') throw new Error('拼接回执缺少整片文件，请重新读取原批次核对。')
+        if (value.concatStage === 'available') throw new Error(t('batchConcatMissingFile'))
         if (!following) concatDeadline = performance.now() + CONCAT_READ_TIMEOUT_MS
         if (performance.now() < concatDeadline) restoringConcat.value = true
         else {
-          batchReadError.value = '等待拼接结果超时，原拼接可能仍在进行。请先重新读取批次核对。'
+          batchReadError.value = t('batchConcatTimeout')
           batchReadRetryable.value = true
         }
       } else if (following && value.status === 'done' && !value.needsReview && value.concatStage === 'none'
         && !value.concatAvailable && value.shots.some(shot => shot.resultAvailable)) {
-        batchReadError.value = '拼接未生成整片，已保留原镜头。可手动再次拼接。'
+        batchReadError.value = t('batchConcatNotProduced')
       }
     } catch (error) {
       if (disposed || controller.signal.aborted || !ownsQueueView(operations.value, ticket)) return
-      batchReadError.value = error instanceof Error ? error.message : '原批次暂时无法读取；身份已保留，不会重新提交'
+      batchReadError.value = error instanceof Error ? error.message : t('batchReadFailedRetained')
       if (missingConcat.value && batch.value && !batchSelectionPending.value) {
         reconnectTarget.value = batch.value.id
         if (error instanceof ApiClientError && (error.status === 404 || error.status === 410)) {
-          batchReadError.value = '暂未找到原分镜批次，可能已移除。草稿已保留，未再次发起拼接。'
+          batchReadError.value = t('batchNotFoundDuringConcat')
         }
       }
       restoringConcat.value = false
@@ -310,11 +311,11 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) {
         if (value && 'shots' in value && (!batch.value || value.id === batch.value.id)) showBatch(value)
         if (!value) {
-          reconnectTarget.value = ''; batchReadError.value = ''; batchError.value = '取消意图已写稳，原请求不会再执行'
+          reconnectTarget.value = ''; batchReadError.value = ''; batchError.value = t('batchCancelRecorded')
           if (!batch.value) unboundTaskStatus.value = 'cancelled'
         }
       }
-    } catch (error) { if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) batchError.value = error instanceof Error ? error.message : '整批取消状态待确认' }
+    } catch (error) { if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) batchError.value = error instanceof Error ? error.message : t('batchCancelPendingConfirm') }
     finally { dispatch({ type: 'settle', ticket }); schedulePoll() }
   }
   async function retryIndices(indices: number[]) {
@@ -326,20 +327,20 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     ownsTrackedTask.value = true
     try {
       check()
-      if (isRuntimeTaskId(id) !== hasRuntimeTasks()) throw new Error('请回到原任务所属连接重抽')
+      if (isRuntimeTaskId(id) !== hasRuntimeTasks()) throw new Error(t('batchRetryConnectionRequired'))
       const prepared = isRuntimeTaskId(id) ? await prepareRuntimeVideoRetry(id, indices) : { input: { indices }, context: undefined }
       check()
       // The inbox may have removed the source during the retry's preparatory read.
       if (disposed || !pageActive || !ownsQueueView(operations.value, ticket) || batch.value?.id !== id || batch.value.resultDiscarded) return
       const value = await submission.submit(prepared.input, new AbortController().signal, prepared.context, { retrySource: { batchId: id, indices } })
-      if (!('shots' in value)) throw new Error('重抽任务类型不符')
+      if (!('shots' in value)) throw new Error(t('batchRetryTypeMismatch'))
       if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) {
         if (value.id === id) showBatch(value)
-        else batchError.value = '重抽任务独立保留在任务中心，未替换原镜头或自动续拼接。'
+        else batchError.value = t('batchRetryKeptInTaskCenter')
       }
     } catch (error) {
       if (!disposed && pageActive && ownsQueueView(operations.value, ticket)) {
-        batchError.value = error instanceof Error ? error.message : '重抽接收状态待核对'
+        batchError.value = error instanceof Error ? error.message : t('batchRetryReceiptPending')
         batchReadError.value = batchError.value; batchReadRetryable.value = true
       }
     } finally { dispatch({ type: 'settle', ticket }); schedulePoll() }
@@ -378,10 +379,10 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
       }
       if (!current()) return
       check()
-      if (!value) throw new Error('尚未确认拼接结果；已保留原分镜，可重新读取原批次。')
+      if (!value) throw new Error(t('batchConcatUnconfirmed'))
       submission.update(value)
       showBatch(value)
-    } catch (error) { if (current()) batchError.value = error instanceof Error ? error.message : '拼接未确认，请重新读取原批次后核对' }
+    } catch (error) { if (current()) batchError.value = error instanceof Error ? error.message : t('batchConcatUnconfirmedRead') }
     finally { if (concatReadback === controller) concatReadback = undefined; dispatch({ type: 'settle', ticket }); if (pageActive) void readBatch() }
   }
   async function reconnectBatch(id = '') {
@@ -401,7 +402,7 @@ export function useShotBatchMachine(deps: ShotBatchMachineDeps) {
     const unconfirmed = !current ? batchRecoveryPending.value : current.needsReview
       || missingConcat.value
       || submission.pending.value && submission.request.value?.taskId === current.id
-    return { kind: 'video', title: '分镜批量视频', backend: current ? { kind: 'video-batch', id: current.id } : undefined,
+    return { kind: 'video', title: t('batchTaskTitle'), backend: current ? { kind: 'video-batch', id: current.id } : undefined,
       route: current ? '/video-studio?mode=shots&batch=' + encodeURIComponent(current.id) : '/video-studio?mode=shots',
       resultRoute: current && !current.resultDiscarded ? '/video-studio?mode=shots&batch=' + encodeURIComponent(current.id) : undefined,
       status: submitting.value || retrying.value || concating.value || current?.status === 'running' ? 'running' : !current ? unboundTaskStatus.value : unconfirmed ? 'interrupted'

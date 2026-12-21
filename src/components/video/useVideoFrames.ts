@@ -13,6 +13,7 @@ import {
 } from '@/api/videoApi'
 import { useVideoStore, type VideoCtxPayload } from '@/stores/videoStore'
 import { useSceneStore } from '@/stores/sceneStore'
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic'
 
 /** Single-video sources live here; useOriginalImage owns both preview lifecycles.
  * Durable IDs can be reread. Only undurable inputs retain original Blobs between visits. */
@@ -33,11 +34,11 @@ interface VideoFramesDeps {
 export function useVideoFrames(deps: VideoFramesDeps) {
   const videoStore = useVideoStore(), sceneStore = useSceneStore()
   const owner = tempResultOwner()
-  function createSlot(id: Ref<string>, label: string) {
-    return { id, label, preview: useOriginalImage(), blob: shallowRef<Blob | null>(null),
+  function createSlot(id: Ref<string>, labelKey: 'firstFrame' | 'lastFrame') {
+    return { id, labelKey, preview: useOriginalImage(), blob: shallowRef<Blob | null>(null),
       pending: shallowRef<Blob | null>(null), version: 0, upload: null as AbortController | null }
   }
-  const first = createSlot(deps.videoImageId, '首帧'), last = createSlot(deps.lastFrameImageId, '尾帧')
+  const first = createSlot(deps.videoImageId, 'firstFrame'), last = createSlot(deps.lastFrameImageId, 'lastFrame')
   type Slot = typeof first
   let active = true, disposed = false, contextVersion = 0, session = imageMediaSession()
   let preparation: AbortController | null = null
@@ -93,13 +94,13 @@ export function useVideoFrames(deps: VideoFramesDeps) {
       if (!image?.size) {
         slot.preview.release()
         slot.id.value = ''
-        deps.statusError.value = `${slot.label}原图已失效，请重新选择图片`
+        deps.statusError.value = t('frameOriginalLost', { frame: t(slot.labelKey) })
       }
       return image
     } })
   }
   watch([first.preview.error, last.preview.error], ([firstError, lastError]) => {
-    if (available() && (firstError || lastError)) deps.statusError.value = '帧图暂时无法读取，原输入已保留；请重新进入页面重试'
+    if (available() && (firstError || lastError)) deps.statusError.value = t('framePreviewReadFailed')
   })
 
   /** Validate a new selection before replacing the previous source. An interrupted
@@ -123,13 +124,13 @@ export function useVideoFrames(deps: VideoFramesDeps) {
         if (!current()) return
         slot.id.value = imageId; slot.blob.value = imageId ? null : file; slot.pending.value = null
         published = true
-        if (!imageId) deps.statusError.value = '原图本地保存失败，当前窗口会保留图片；刷新前请重新选择图片或明确移除'
+        if (!imageId) deps.statusError.value = t('frameLocalSaveFailed')
         await restorePreview(slot, file)
       })
     } catch (error) {
       if (current()) {
-        const message = error instanceof Error ? error.message : '图片上传失败'
-        deps.statusError.value = `${message}；所选图片已保留，重新进入页面可重试，也可明确移除`
+        const message = error instanceof Error ? error.message : t('imageUploadFailed')
+        deps.statusError.value = t('frameUploadFailedKept', { message })
       }
     } finally {
       // The desktop adapter is reused across workspaces. Never release an old
@@ -144,7 +145,7 @@ export function useVideoFrames(deps: VideoFramesDeps) {
     const input = event.target as HTMLInputElement, file = input.files?.[0]
     input.value = ''
     if (!file || !available()) return
-    if (!file.type.startsWith('image/')) { deps.statusError.value = '仅支持图片文件（PNG / JPEG / WebP）'; return }
+    if (!file.type.startsWith('image/')) { deps.statusError.value = t('onlyImageFilesSupported'); return }
     const slot = target === 'first' ? first : last
     preparation?.abort(); stopSlot(slot); slot.preview.stop()
     // Retain/register the actual File before the first lock or network await.
@@ -185,8 +186,12 @@ export function useVideoFrames(deps: VideoFramesDeps) {
     await deps.persistImportedCtx(ctx.imageId)
     return available() && version === contextVersion && owned()
   }
-  const importPending = '视频草稿尚未写稳，绘图导入待办已保留；请保持原工作区连接并重试'
-  const ackPending = '视频草稿已保存，导入待办尚未确认；请回到原工作区后重新进入页面重试'
+  let lastImportNotice = ''
+  const setImportNotice = (key: 'videoDraftImportPending' | 'videoDraftAckPending') => {
+    const message = t(key)
+    lastImportNotice = message
+    deps.statusError.value = message
+  }
   async function consumeVideoCtx() {
     if (!available()) return
     const ctx = videoStore.pendingImageCtx
@@ -202,12 +207,15 @@ export function useVideoFrames(deps: VideoFramesDeps) {
       if (!current()) return
       // The draft is durable; showing its frame need not wait for the inbox acknowledgement.
       void videoStore.consumeImageCtx(ctx).then(consumed => {
-        if (!consumed && current()) deps.statusError.value = ackPending
+        if (!consumed && current()) setImportNotice('videoDraftAckPending')
         if (consumed && available() && version === contextVersion
-          && [importPending, ackPending].includes(deps.statusError.value)) deps.statusError.value = ''
+          && lastImportNotice && deps.statusError.value === lastImportNotice) {
+          deps.statusError.value = ''
+          lastImportNotice = ''
+        }
       })
     } catch {
-      if (current()) deps.statusError.value = importPending
+      if (current()) setImportNotice('videoDraftImportPending')
     }
   }
 
@@ -223,10 +231,10 @@ export function useVideoFrames(deps: VideoFramesDeps) {
     const sources = slots.map(slot => ({ slot, id: slot.id.value, blob: slot.blob.value, version: slot.version }))
     const check = () => {
       combined.throwIfAborted()
-      if (!available() || repository !== artworkRepository || mediaSession !== imageMediaSession()) throw new Error('图片连接已变化，请确认后重新生成')
-      if (sources.some(source => source.slot.pending.value)) throw new Error('所选帧图尚未准备完成，请重新进入页面重试或移除后重新选择')
+      if (!available() || repository !== artworkRepository || mediaSession !== imageMediaSession()) throw new Error(t('imageConnectionChanged'))
+      if (sources.some(source => source.slot.pending.value)) throw new Error(t('selectedFramesNotReady'))
       if (sources.some(source => source.slot.version !== source.version || source.slot.id.value !== source.id
-        || source.slot.blob.value !== source.blob)) throw new Error('准备期间帧图已更换，请确认后重新生成')
+        || source.slot.blob.value !== source.blob)) throw new Error(t('framesChangedDuringPrep'))
     }
     async function resolve(source: typeof sources[number]) {
       check()
@@ -238,7 +246,7 @@ export function useVideoFrames(deps: VideoFramesDeps) {
       }
       const blob = source.blob || (source.id ? await repository.getImage(source.id, combined) : null)
       check()
-      if (!blob?.size) throw new Error(`${source.slot.label}图片读取失败，请重新选择`)
+      if (!blob?.size) throw new Error(t('frameReadFailed', { frame: t(source.slot.labelKey) }))
       const uploaded = await uploadVideoImage(blob, undefined, combined)
       check(); return uploaded.name
     }

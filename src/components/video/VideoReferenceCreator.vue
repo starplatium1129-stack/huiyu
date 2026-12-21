@@ -13,6 +13,7 @@ import { makeReferenceRecipe, referenceKey, referenceViews } from './videoRefere
 import { MAX_VIDEO_REFERENCES } from './useVideoReferences'
 import { useVideoReferenceRequest } from './useVideoReferenceRequest'
 import ArtworkHistoryThumbnails from '@/components/gallery/ArtworkHistoryThumbnails.vue'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 
 const emit = defineEmits<{ recovered: [notice: string] }>()
 const props = defineProps<{
@@ -44,7 +45,7 @@ const { signal, check, busy, stopArchiving, recoveringDirect, blocked, cancellin
 watch([pending, busy, cancelling], ([stillPending, reading, stopping]) => {
   confirmStop.value = false
   if (recoveringDirect && !stillPending && !reading && !stopping && !blocked.value)
-    emit('recovered', issue.value || notice.value || '原直连请求已核对。')
+    emit('recovered', issue.value || notice.value || t('refCreatorDirectVerified'))
 })
 const match = computed(() => history.value.find(entry => key.value && entry.matchesProvider && entry.key === key.value))
 const visibleHistory = computed(() => history.value.slice(0, shown.value))
@@ -70,8 +71,8 @@ watch([characterId, reload], async ([id], _, invalidate) => {
     if (controller.signal.aborted) return
     profile.value = result
     outfitId.value = (result.outfits.find(o => o.default) || result.outfits[0])?.id || ''
-    if (!outfitId.value) profileIssue.value = '当前人物没有可选服装，请换一个人物。'
-  } catch { if (!controller.signal.aborted && !signal.aborted) profileIssue.value = '人物资料读取失败，请重新读取或更换人物。' }
+    if (!outfitId.value) profileIssue.value = t('refCreatorNoOutfits')
+  } catch { if (!controller.signal.aborted && !signal.aborted) profileIssue.value = t('refCreatorProfileFailed') }
 }, { immediate: true, flush: 'sync' })
 
 watch(recipe, async (value, _, invalidate) => {
@@ -82,7 +83,7 @@ watch(recipe, async (value, _, invalidate) => {
   try {
     const signature = await referenceKey(value)
     if (current) key.value = signature
-  } catch { if (current) keyIssue.value = '无法核对参考图配方，请重新读取。' }
+  } catch { if (current) keyIssue.value = t('refCreatorRecipeCheckFailed') }
 }, { immediate: true, flush: 'sync' })
 
 async function prepare() {
@@ -95,13 +96,13 @@ async function prepare() {
     })
     check()
     status.value = data
-  } catch { if (!signal.aborted) setupIssue.value = '暂时无法连接绘图服务，仍可添加历史图或上传。' }
+  } catch { if (!signal.aborted) setupIssue.value = t('refCreatorServiceOffline') }
   finally { checking.value = false }
 }
 
 function loadDirectory() {
   void scenes.loadCharacterDirectory().then(() => { directoryReady.value = true })
-    .catch(() => { if (!signal.aborted) profileIssue.value = '人物目录读取失败，请重新读取。' })
+    .catch(() => { if (!signal.aborted) profileIssue.value = t('refCreatorDirectoryFailed') })
 }
 function generate() {
   if (canGenerate.value && recipe.value) void run(recipe.value, key.value)
@@ -119,85 +120,87 @@ onMounted(() => {
   <div class="reference-creator">
     <div class="reference-fields">
       <div class="field">
-        <label class="field-label" for="reference-person">人物</label>
-        <StudioSelect id="reference-person" v-model="characterId" :groups="groups" label="参考图人物" size="sm" searchable />
+        <label class="field-label" for="reference-person">{{ t('refCreatorCharacter') }}</label>
+        <StudioSelect id="reference-person" v-model="characterId" :groups="groups" :label="t('refCreatorCharacterAria')" size="sm" searchable />
       </div>
       <div class="field">
-        <label class="field-label" for="reference-outfit">服装</label>
-        <StudioSelect id="reference-outfit" v-model="outfitId" :options="outfits" label="参考图服装" size="sm"
-          :disabled="!outfits.length" :placeholder="characterId && !profileIssue ? '读取中…' : '请先选择人物'" />
+        <label class="field-label" for="reference-outfit">{{ t('refCreatorOutfit') }}</label>
+        <StudioSelect id="reference-outfit" v-model="outfitId" :options="outfits" :label="t('refCreatorOutfitAria')" size="sm"
+          :disabled="!outfits.length" :placeholder="characterId && !profileIssue ? t('commonLoading') : t('refCreatorSelectCharacterFirst')" />
       </div>
       <div class="field">
-        <label class="field-label" for="reference-view">视角模板</label>
-        <StudioSelect id="reference-view" v-model="viewId" :options="referenceViews" label="视角模板" size="sm" />
+        <label class="field-label" for="reference-view">{{ t('refCreatorViewTemplate') }}</label>
+        <StudioSelect id="reference-view" v-model="viewId" :options="referenceViews" :label="t('refCreatorViewTemplate')" size="sm" />
       </div>
     </div>
     <details>
-      <StudioDisclosureSummary>调整场景与反推词 · 查看提示词</StudioDisclosureSummary>
+      <StudioDisclosureSummary>{{ t('refCreatorAdjustPrompts') }}</StudioDisclosureSummary>
       <div class="reference-prompts" data-disclosure-content>
-        <label class="field-label" for="reference-tags">补充构图、动作和背景（可选）</label>
+        <label class="field-label" for="reference-tags">{{ t('refCreatorExtraTagsLabel') }}</label>
         <textarea id="reference-tags" v-model="extra" class="textarea input-mono" rows="2" maxlength="1600" spellcheck="false"
-          placeholder="粘贴逗号分隔的反推标签，例如 looking_at_viewer, river, evening" />
-        <p class="field-hint">人物和服装以当前选择为准，切换时保留场景标签。</p>
+          :placeholder="t('refCreatorExtraTagsPlaceholder')" />
+        <p class="field-hint">{{ t('refCreatorExtraTagsHint') }}</p>
         <template v-if="recipe">
-          <p v-if="recipe.removed.length" class="field-hint">已排除身份、服饰、重复或无法确认的标签：{{ recipe.removed.join('、') }}</p>
-          <textarea readonly aria-label="参考图正向提示词" class="textarea input-mono" rows="4" :value="recipe.input.prompt" />
-          <textarea readonly aria-label="参考图负向提示词" class="textarea input-mono" rows="2" :value="recipe.input.negative" />
+          <p v-if="recipe.removed.length" class="field-hint">{{ t('refCreatorExcludedTags', { tags: recipe.removed.join(t('listSeparator')) }) }}</p>
+          <textarea readonly :aria-label="t('refCreatorPositivePromptAria')" class="textarea input-mono" rows="4" :value="recipe.input.prompt" />
+          <textarea readonly :aria-label="t('refCreatorNegativePromptAria')" class="textarea input-mono" rows="2" :value="recipe.input.negative" />
         </template>
       </div>
     </details>
-    <p class="field-hint">Anima · MiaoMiao 1.6
-      <template v-if="recipe"> · {{ recipe.input.width }} × {{ recipe.input.height }} · {{ recipe.input.steps }} 步</template>
-      · 仅生成一张图，保存到作品册并追加到视频参考图。</p>
+    <p class="field-hint">
+      {{ recipe
+        ? t('refCreatorModelMetaWithRecipe', { width: recipe.input.width, height: recipe.input.height, steps: recipe.input.steps })
+        : t('refCreatorModelMeta') }}
+    </p>
     <div v-if="unavailable && !blocked" class="reference-actions">
       <span class="field-hint">{{ unavailable }}</span>
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="checking || busy" @click="reload++; loadDirectory(); prepare()">重新读取</button>
+      <button class="btn btn-ghost btn-sm" type="button" :disabled="checking || busy" @click="reload++; loadDirectory(); prepare()">{{ t('commonReload') }}</button>
     </div>
-    <p v-if="status?.provider === 'comfy' && !status.online && status.managedStartAvailable" class="field-hint">生成时将启动受管 ComfyUI。</p>
-    <p v-if="full" class="field-hint">已满 9 张，移除一张后再添加。</p>
+    <p v-if="status?.provider === 'comfy' && !status.online && status.managedStartAvailable" class="field-hint">{{ t('refCreatorManagedComfyHint') }}</p>
+    <p v-if="full" class="field-hint">{{ t('refCreatorLimitReached', { max: MAX_VIDEO_REFERENCES }) }}</p>
     <div class="reference-actions">
       <template v-if="pending">
-        <button v-if="!busy" class="btn btn-primary btn-sm" type="button" :disabled="blocked || cancelling" @click="run()">核对原任务</button>
-        <button v-if="!settled" class="btn btn-quiet btn-sm" type="button" :disabled="blocked || cancelling" @click="cancel()">取消生成参考图</button>
+        <button v-if="!busy" class="btn btn-primary btn-sm" type="button" :disabled="blocked || cancelling" @click="run()">{{ t('refCreatorCheckTask') }}</button>
+        <button v-if="!settled" class="btn btn-quiet btn-sm" type="button" :disabled="blocked || cancelling" @click="cancel()">{{ t('refCreatorCancelGenerate') }}</button>
         <template v-else-if="!busy && !cancelling && issue && !blocked">
-          <button v-if="!confirmStop" class="btn btn-quiet btn-sm" type="button" @click="confirmStop = true">停止自动入册</button>
+          <button v-if="!confirmStop" class="btn btn-quiet btn-sm" type="button" @click="confirmStop = true">{{ t('refCreatorStopArchiving') }}</button>
           <template v-else>
-            <span class="field-hint">不删除原图，但未入册的结果可能过期，此页将不能再取回。</span>
-            <button class="btn btn-quiet btn-sm" type="button" @click="confirmStop = false">返回</button>
-            <button class="btn btn-ghost btn-sm" type="button" @click="stopArchiving">确认停止入册</button>
+            <span class="field-hint">{{ t('refCreatorStopArchivingHint') }}</span>
+            <button class="btn btn-quiet btn-sm" type="button" @click="confirmStop = false">{{ t('commonBack') }}</button>
+            <button class="btn btn-ghost btn-sm" type="button" @click="stopArchiving">{{ t('refCreatorConfirmStopArchiving') }}</button>
           </template>
         </template>
       </template>
       <template v-else>
         <button v-if="match" class="btn btn-primary btn-sm" type="button" :disabled="locked || !!added(match.imageId)" @click="reuse(match)">
-          {{ added(match.imageId) ? '同配方已在图 ' + added(match.imageId) : '复用同配方参考图' }}
+          {{ added(match.imageId) ? t('refCreatorSameRecipeAdded', { index: added(match.imageId) }) : t('refCreatorReuseSameRecipe') }}
         </button>
         <button type="button" class="btn btn-sm" :class="match ? 'btn-ghost' : 'btn-primary'" :disabled="!canGenerate" @click="generate">
-          {{ match ? '另生成一张' : '生成参考图并添加' }}
+          {{ match ? t('refCreatorGenerateAnother') : t('refCreatorGenerateAndAdd') }}
         </button>
       </template>
     </div>
     <p v-if="cancelling || busy || notice" class="field-hint" role="status">
-      {{ cancelling ? '正在确认取消…' : busy ? pending ? progress : '正在保存参考图…' : notice }}
+      {{ cancelling ? t('refCreatorConfirmingCancel') : busy ? pending ? progress : t('refCreatorSaving') : notice }}
     </p>
     <p v-if="issue" class="reference-error" role="alert">{{ issue }}</p>
     <details @toggle="historyOpen = ($event.currentTarget as HTMLDetailsElement).open">
-      <StudioDisclosureSummary>历史参考图 · {{ loading ? '读取中…' : history.length }}</StudioDisclosureSummary>
+      <StudioDisclosureSummary>{{ loading ? t('refCreatorHistoryLoading') : t('refCreatorHistoryCount', { count: history.length }) }}</StudioDisclosureSummary>
       <div v-if="historyOpen && open" class="reference-prompts" data-disclosure-content>
-        <p v-if="!history.length && !loading && !historyIssue" class="field-hint">还没有生成的参考图，也可以直接上传图片。</p>
+        <p v-if="!history.length && !loading && !historyIssue" class="field-hint">{{ t('refCreatorHistoryEmpty') }}</p>
         <div v-if="history.length" class="reference-history">
           <ArtworkHistoryThumbnails :items="thumbnails" :active="historyOpen && open" v-slot="{ thumbs }">
             <button v-for="item in visibleHistory" :key="item.id" class="btn btn-quiet history-card" type="button"
               :disabled="locked || !!added(item.imageId)" @click="reuse(item)">
               <img v-if="thumbs.has(String(item.id))" :src="thumbs.get(String(item.id))" alt="" decoding="async" loading="lazy" />
               <span>{{ item.name }}</span>
-              <small>{{ added(item.imageId) ? '已在图 ' + added(item.imageId) : '添加到末尾' }}</small>
+              <small>{{ added(item.imageId) ? t('refCreatorHistoryAddedAt', { index: added(item.imageId) }) : t('refCreatorAddToEnd') }}</small>
             </button>
           </ArtworkHistoryThumbnails>
         </div>
         <div class="reference-actions">
-          <button v-if="shown < history.length" type="button" class="btn btn-ghost btn-sm" @click="shown += 6">显示更多</button>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="loading || busy" @click="refresh">刷新历史</button>
+          <button v-if="shown < history.length" type="button" class="btn btn-ghost btn-sm" @click="shown += 6">{{ t('refCreatorShowMore') }}</button>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="loading || busy" @click="refresh">{{ t('refCreatorRefreshHistory') }}</button>
         </div>
       </div>
     </details>

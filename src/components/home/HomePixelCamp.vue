@@ -3,7 +3,7 @@
     <div class="pixel-camp-head">
       <div class="pixel-camp-title-group">
         <ArchiveIcon name="spark" />
-        <h2 id="pixel-camp-title">创作营地</h2>
+        <h2 id="pixel-camp-title">{{ t('campTitle') }}</h2>
         <p class="pixel-camp-mood">{{ moodSummary }}</p>
       </div>
       <div class="pixel-camp-controls">
@@ -14,15 +14,15 @@
           @click="openTaskCenter"
         >
           <ArchiveIcon :name="activeTask.kind === 'video' ? 'clap' : 'spark'" />
-          <span>{{ activeTask.kind === 'video' ? '短片合成中' : '工坊绘制中' }}{{ activeTask.progress !== null ? ` · ${activeTask.progress}%` : '' }}</span>
+          <span>{{ activeTask.kind === 'video' ? t('videoComposing') : t('studioDrawing') }}{{ activeTask.progress !== null ? ` · ${activeTask.progress}%` : '' }}</span>
         </button>
         <button
           type="button"
           class="btn btn-ghost btn-sm pixel-sky-toggle"
-          :aria-label="`切换营地天光预览，当前为${skyOverrideLabel}`"
+          :aria-label="t('toggleSkyAria', { sky: skyOverrideLabel })"
           @click="cycleSkyMode"
         >
-          <span>天光：{{ skyOverrideLabel }}</span>
+          <span>{{ t('skyButtonLabel', { sky: skyOverrideLabel }) }}</span>
         </button>
       </div>
     </div>
@@ -35,15 +35,15 @@
       :unlocks="unlocks"
       :featured="featuredCharacter"
       :artwork-count="wallWorks.length"
-      :speech="speech"
+      :speech="renderedSpeech"
       @building="onBuildingClick"
       @character="onCharacterGreet"
     />
 
-    <div v-if="wallWorks.length" class="pixel-camp-wall" aria-label="营地挂画墙">
+    <div v-if="wallWorks.length" class="pixel-camp-wall" :aria-label="t('wallAria')">
       <div class="pixel-wall-head">
-        <strong>营地挂画墙</strong>
-        <span>最近落笔的 {{ wallWorks.length }} 幅作品已挂上木屋展板</span>
+        <strong>{{ t('wallTitle') }}</strong>
+        <span>{{ t('wallSubtitle', { count: wallWorks.length }) }}</span>
       </div>
       <div class="pixel-wall-frames">
         <button
@@ -51,26 +51,26 @@
           :key="item.id"
           type="button"
           class="pixel-wall-frame"
-          :aria-label="`欣赏营地挂画：${item.sceneTitle || item.scene || '未命名'}`"
+          :aria-label="t('wallOpenArtworkAria', { title: item.sceneTitle || item.scene || t('untitled') })"
           @click="onOpenArtwork(item, $event)"
         >
           <span class="pixel-wall-thumb">
             <HomeArtworkCover :key="item.image_id" :src="coverUrl?.(item) ?? ''" />
           </span>
-          <span class="pixel-wall-label">{{ item.sceneTitle || item.scene || '未命名' }}</span>
+          <span class="pixel-wall-label">{{ item.sceneTitle || item.scene || t('untitled') }}</span>
         </button>
       </div>
     </div>
 
     <dl class="pixel-metrics">
       <div v-for="metric in metrics" :key="metric.id">
-        <dt>{{ metric.label }}</dt>
+        <dt>{{ t(metric.labelKey) }}</dt>
         <dd>{{ stats[metric.id] ?? '—' }}</dd>
       </div>
     </dl>
 
     <details class="pixel-camp-badges">
-      <summary>成就与营地摆件 <span>{{ unlockedCount }} / {{ CAMP_BADGES.length }}</span></summary>
+      <summary>{{ t('badgesSummary') }} <span>{{ unlockedCount }} / {{ CAMP_BADGES.length }}</span></summary>
       <ul>
         <li
           v-for="badge in badgeRows"
@@ -81,7 +81,7 @@
             <ArchiveIcon :name="badge.icon" />
             <strong>{{ badge.label }}</strong>
             <span class="pixel-badge-state">
-              {{ badge.progress.unlocked ? '已解锁' : badge.progress.current !== null ? `${badge.progress.current} / ${badge.progress.target}` : `${badge.threshold} 解锁` }}
+              {{ badge.progress.unlocked ? t('badgeUnlocked') : badge.progress.current !== null ? `${badge.progress.current} / ${badge.progress.target}` : t('badgeThresholdUnlock', { threshold: badge.threshold }) }}
             </span>
           </div>
           <span class="pixel-badge-reward">{{ badge.reward }}</span>
@@ -92,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+import { homeCampText as t, type HomeCampMessageKey } from '@/i18n/homeCamp'
 import { computed, onActivated, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useEventListener, useIntersectionObserver } from '@vueuse/core'
@@ -110,16 +111,14 @@ import type { ArtworkRecord } from '@/types/artwork'
 import { terrariaSkyPhase, type TerrariaSkyPhase } from '@/utils/terrariaDaylight'
 import {
   CAMP_BADGES,
-  CAMP_BADGE_REWARDS,
-  CAMP_SKY_LABELS,
   campAffectionStats,
   campBadgeProgress,
   campBadgeUnlocked,
-  campCharacterLine,
   campCompanion,
   campUnlocks,
   resolveCampActiveTask,
   type CampActivityKind,
+  type CampBadge,
   type CampBuildingId,
   type CampCharacter,
   type CampMetric,
@@ -158,9 +157,16 @@ const skyPhase = computed<TerrariaSkyPhase>(() => {
   return terrariaSkyPhase(new Date(clockMinute.value), displayTheme.value)
 })
 
+const skyKeys: Record<TerrariaSkyPhase, { badge: HomeCampMessageKey; mood: HomeCampMessageKey }> = {
+  dawn: { badge: 'skyDawnBadge', mood: 'skyDawnMood' },
+  day: { badge: 'skyDayBadge', mood: 'skyDayMood' },
+  dusk: { badge: 'skyDuskBadge', mood: 'skyDuskMood' },
+  night: { badge: 'skyNightBadge', mood: 'skyNightMood' },
+}
+
 const skyOverrideLabel = computed(() => {
-  if (skyMode.value === 'auto') return `实时 · ${CAMP_SKY_LABELS[skyPhase.value].badge}`
-  return CAMP_SKY_LABELS[skyMode.value].badge
+  if (skyMode.value === 'auto') return t('skyRealtime', { badge: t(skyKeys[skyPhase.value].badge) })
+  return t(skyKeys[skyMode.value].badge)
 })
 
 function cycleSkyMode() {
@@ -175,7 +181,7 @@ const activeTask = computed(() => {
     .map(task => ({
       kind: task.kind,
       status: 'running',
-      title: task.liveProgress?.message || (task.kind === 'video' || task.kind === 'batch' ? '短片合成中' : '画架绘制中'),
+      title: task.liveProgress?.message || (task.kind === 'video' || task.kind === 'batch' ? t('videoComposing') : t('easelDrawing')),
       progress: task.liveProgress?.value ?? null,
     }))
   const pageList = localTasks.value
@@ -204,46 +210,88 @@ const wallWorks = computed(() => props.recentWorks.slice(0, 3))
 const moodSummary = computed(() => {
   if (activeTask.value) {
     return activeTask.value.kind === 'video'
-      ? `放映机运转中 · ${activeTask.value.title}`
-      : `画架工坊灯亮 · ${activeTask.value.title}`
+      ? t('moodVideoRunning', { title: activeTask.value.title })
+      : t('moodDrawingRunning', { title: activeTask.value.title })
   }
-  if (celebrating.value) return '新作品已落入宝箱 · 营地欢呼中'
-  const sky = CAMP_SKY_LABELS[skyPhase.value]
-  return `${sky.badge} · ${sky.mood}`
+  if (celebrating.value) return t('moodCelebrating')
+  const sky = skyKeys[skyPhase.value]
+  return `${t(sky.badge)} · ${t(sky.mood)}`
 })
 
-const metricLabel: Record<CampMetric, string> = { artworks: '累计作品', characters: '互动角色', affection: '最高好感', clips: '完成短片' }
-const metrics = Object.entries(metricLabel).map(([id, label]) => ({ id: id as CampMetric, label }))
+const metrics: ReadonlyArray<{ id: CampMetric; labelKey: HomeCampMessageKey }> = [
+  { id: 'artworks', labelKey: 'metricArtworks' },
+  { id: 'characters', labelKey: 'metricCharacters' },
+  { id: 'affection', labelKey: 'metricAffection' },
+  { id: 'clips', labelKey: 'metricClips' },
+]
+const badgeTextKeys: Record<CampBadge['id'], { label: HomeCampMessageKey; reward: HomeCampMessageKey }> = {
+  'first-art': { label: 'badgeFirstArtLabel', reward: 'badgeFirstArtReward' },
+  'art-ten': { label: 'badgeArtTenLabel', reward: 'badgeArtTenReward' },
+  'meet-three': { label: 'badgeMeetThreeLabel', reward: 'badgeMeetThreeReward' },
+  'affection-fifty': { label: 'badgeAffectionFiftyLabel', reward: 'badgeAffectionFiftyReward' },
+  'first-clip': { label: 'badgeFirstClipLabel', reward: 'badgeFirstClipReward' },
+  'five-clips': { label: 'badgeFiveClipsLabel', reward: 'badgeFiveClipsReward' },
+}
 const unlockedCount = computed(() => CAMP_BADGES.filter(badge => campBadgeUnlocked(stats.value, badge)).length)
 const badgeRows = computed(() =>
   CAMP_BADGES.map(badge => ({
     ...badge,
-    reward: CAMP_BADGE_REWARDS[badge.id],
+    label: t(badgeTextKeys[badge.id].label),
+    reward: t(badgeTextKeys[badge.id].reward),
     progress: campBadgeProgress(stats.value, badge),
   })),
 )
 
+const characterLineKeys: Record<CampCharacter, Record<CampActivityKind, readonly HomeCampMessageKey[]>> = {
+  nene: {
+    idle: ['lineNeneIdle1', 'lineNeneIdle2', 'lineNeneIdle3'],
+    drawing: ['lineNeneDrawing1', 'lineNeneDrawing2'],
+    video: ['lineNeneVideo1', 'lineNeneVideo2'],
+    celebrating: ['lineNeneCelebrating1', 'lineNeneCelebrating2'],
+  },
+  natsume: {
+    idle: ['lineNatsumeIdle1', 'lineNatsumeIdle2', 'lineNatsumeIdle3'],
+    drawing: ['lineNatsumeDrawing1', 'lineNatsumeDrawing2'],
+    video: ['lineNatsumeVideo1', 'lineNatsumeVideo2'],
+    celebrating: ['lineNatsumeCelebrating1', 'lineNatsumeCelebrating2'],
+  },
+}
+const skyLineKeys: Record<CampCharacter, Record<TerrariaSkyPhase, HomeCampMessageKey>> = {
+  nene: { dawn: 'lineNeneDawn', day: 'lineNeneDay', dusk: 'lineNeneDusk', night: 'lineNeneNight' },
+  natsume: { dawn: 'lineNatsumeDawn', day: 'lineNatsumeDay', dusk: 'lineNatsumeDusk', night: 'lineNatsumeNight' },
+}
+
+function pickCharacterLineKey(character: CampCharacter, phase: TerrariaSkyPhase, activity: CampActivityKind, tapCount: number): HomeCampMessageKey {
+  const pool = activity === 'idle'
+    ? [skyLineKeys[character][phase], ...characterLineKeys[character].idle]
+    : characterLineKeys[character][activity]
+  return pool[Math.abs(tapCount) % pool.length]!
+}
+
 const tapCounter = ref<Record<CampCharacter, number>>({ nene: 0, natsume: 0 })
-const speech = ref<{ speaker: string; text: string } | null>(null)
+const speechState = ref<{ character: CampCharacter; key: HomeCampMessageKey } | null>(null)
+const renderedSpeech = computed(() => speechState.value
+  ? { speaker: t(speechState.value.character === 'nene' ? 'neneFull' : 'natsumeFull'), text: t(speechState.value.key) }
+  : null)
 let speechTimer: ReturnType<typeof setTimeout> | undefined
 
-function showSpeech(character: CampCharacter, text: string) {
-  speech.value = { speaker: character === 'nene' ? '绫地宁宁' : '四季夏目', text }
+function showSpeech(character: CampCharacter, key: HomeCampMessageKey) {
+  speechState.value = { character, key }
   if (speechTimer) clearTimeout(speechTimer)
-  speechTimer = setTimeout(() => { speech.value = null }, 6500)
+  speechTimer = setTimeout(() => { speechState.value = null }, 6500)
 }
 
 function onCharacterGreet(character: CampCharacter) {
   const count = tapCounter.value[character]++
   playInterfaceTone('tap')
-  showSpeech(character, campCharacterLine(character, skyPhase.value, campActivity.value, count))
+  showSpeech(character, pickCharacterLineKey(character, skyPhase.value, campActivity.value, count))
 }
 
 function onBuildingClick(id: CampBuildingId) {
   playInterfaceTone(id === 'campfire' ? 'confirm' : 'tap')
   if (id === 'campfire') {
     const speaker = featuredCharacter.value ?? 'natsume'
-    showSpeech(speaker, speaker === 'nene' ? '火星跳得好高！篝火暖洋洋的。' : '火拨旺了，今晚画图不会冷。')
+    showSpeech(speaker, speaker === 'nene' ? 'campfireLineNene' : 'campfireLineNatsume')
     return
   }
   if (id === 'easel') { void router.push('/prompt-builder'); return }
@@ -276,7 +324,7 @@ watch(activeCount, (next, prev) => {
       stageRef.value?.celebrate()
       playInterfaceTone('success')
       const speaker = featuredCharacter.value ?? 'nene'
-      showSpeech(speaker, campCharacterLine(speaker, skyPhase.value, 'celebrating', 0))
+      showSpeech(speaker, pickCharacterLineKey(speaker, skyPhase.value, 'celebrating', 0))
       if (celebrateTimer) clearTimeout(celebrateTimer)
       celebrateTimer = setTimeout(() => { celebrating.value = false }, 8500)
       void refreshCamp()

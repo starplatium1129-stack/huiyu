@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import type { VideoModelStatus, VideoStatusResponse } from '@/api/videoApi'
 import type { StudioMode } from '@/composables/video/useVideoRequest'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 
 const props = defineProps<{
   open: boolean
@@ -36,8 +37,8 @@ defineExpose({ focusPanel: () => panel.value?.focus() })
   <section v-if="open" id="video-environment" ref="panel" class="video-panel video-env-drawer" tabindex="-1"
     aria-labelledby="video-environment-title" @keydown.esc.stop="emit('close')">
     <header class="video-panel-heading video-panel-heading--compact">
-      <h2 id="video-environment-title">视频环境诊断</h2>
-      <button type="button" class="btn btn-ghost btn-sm" @click="emit('close')"><ArchiveIcon name="close" />收起</button>
+      <h2 id="video-environment-title">{{ t('envDrawerTitle') }}</h2>
+      <button type="button" class="btn btn-ghost btn-sm" @click="emit('close')"><ArchiveIcon name="close" />{{ t('envDrawerCollapse') }}</button>
     </header>
     <div class="video-env-drawer-grid">
       <div>
@@ -48,17 +49,17 @@ defineExpose({ focusPanel: () => panel.value?.focus() })
           <p v-if="activeModel.reason" class="video-diagnostic-error">{{ activeModel.reason }}</p>
         </template>
         <div class="video-env-links">
-          <RouterLink v-if="status && !nativeVideo" class="btn btn-ghost btn-sm" :to="comfyControlTarget">打开服务与连接</RouterLink>
+          <RouterLink v-if="status && !nativeVideo" class="btn btn-ghost btn-sm" :to="comfyControlTarget">{{ t('envOpenServices') }}</RouterLink>
           <RouterLink class="btn btn-ghost btn-sm" :to="videoControlTarget">
-            {{ nativeVideo && !activeModel?.available ? '准备原生权重与环境' : '视频引擎设置' }}
+            {{ nativeVideo && !activeModel?.available ? t('envPrepareNative') : t('envEngineSettings') }}
           </RouterLink>
         </div>
       </div>
       <div v-if="activeModel?.requirements.length">
-        <h3 class="field-label">运行所需资源</h3>
+        <h3 class="field-label">{{ t('envRequiredResources') }}</h3>
         <ul class="video-resource-list">
           <li v-for="item in activeModel.requirements" :key="item">
-            <code>{{ item }}</code><span v-if="activeModel.missing.includes(item)" class="video-diagnostic-error">缺少</span>
+            <code>{{ item }}</code><span v-if="activeModel.missing.includes(item)" class="video-diagnostic-error">{{ t('envResourceMissing') }}</span>
           </li>
         </ul>
       </div>

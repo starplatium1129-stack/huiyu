@@ -28,14 +28,10 @@
 <script setup lang="ts">
 import { drawingScenePanelsText as panelText } from '@/i18n/drawingScenePanels'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
-import { onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-const storyChips = [
-  '放学后在樱花树下等人的宁宁',
-  '第一次在海边看日出的夏目',
-  '夏夜祭典穿浴衣看烟花',
-  '雪天围围巾的温柔一瞬',
-]
+const storyChipKeys = ['storyChip1', 'storyChip2', 'storyChip3', 'storyChip4'] as const
+const storyChips = computed(() => storyChipKeys.map(key => panelText(key)))
 
 const pb = usePromptBuilderStore()
 const emit = defineEmits<{ ready: [] }>()

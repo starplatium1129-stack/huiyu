@@ -4,6 +4,7 @@ import { videoVisualSlots, type VideoPromptMode, type VideoPromptRecipe } from '
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 import {
   matchesVideoPresetRating, pickRandomVideoPreset, presetCategoriesFor, videoPresetRatings, videoPromptPresets,
   type VideoPresetCategory, type VideoPromptPreset,
@@ -62,16 +63,16 @@ function pickRandomPreset(event: MouseEvent) {
 <template>
   <fieldset class="workbench-group" :disabled="disabled">
     <div class="workbench-preset-bar">
-      <legend class="field-label">精选场景预设</legend>
+      <legend class="field-label">{{ t('presetsHeading') }}</legend>
       <div class="workbench-preset-controls">
         <button class="btn btn-quiet btn-sm" type="button" :disabled="disabled || !filteredPresets.length" @click="pickRandomPreset">
-          <ArchiveIcon name="dice" />随机搭一组
+          <ArchiveIcon name="dice" />{{ t('presetsRandom') }}
         </button>
-        <StudioSelect :id="ratingId" v-model="rating" label="预设分级" size="sm" inline :options="videoPresetRatings" :disabled="disabled" />
+        <StudioSelect :id="ratingId" v-model="rating" :label="t('presetsRatingLabel')" size="sm" inline :options="videoPresetRatings" :disabled="disabled" />
       </div>
     </div>
 
-    <div v-if="categories.length > 2" class="workbench-categories studio-segments studio-segments--compact" data-fluid-glass role="group" aria-label="预设分类">
+    <div v-if="categories.length > 2" class="workbench-categories studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="t('presetsCategoryAria')">
       <AnimatedSelection />
       <button v-for="cat in categories" :key="cat.id" type="button" :aria-pressed="category === cat.id" :disabled="disabled" @click="category = cat.id">
         {{ cat.label }}
@@ -89,11 +90,11 @@ function pickRandomPreset(event: MouseEvent) {
         <ArchiveIcon class="workbench-check" name="success" />
       </button>
     </div>
-    <p v-else class="field-hint workbench-empty-hint">当前筛选下暂无预设，试试切换分级或直接点选下方积木。</p>
+    <p v-else class="field-hint workbench-empty-hint">{{ t('presetsEmptyHint') }}</p>
 
     <div v-if="hasMorePresets" class="workbench-preset-more">
       <button class="btn btn-quiet btn-sm" type="button" :aria-expanded="presetsExpanded" @click="presetsExpanded = !presetsExpanded">
-        {{ presetsExpanded ? '收起部分预设' : `展开全部 ${filteredPresets.length} 套预设` }}
+        {{ presetsExpanded ? t('presetsCollapse') : t('presetsExpandAll', { count: filteredPresets.length }) }}
       </button>
     </div>
   </fieldset>
@@ -118,6 +119,11 @@ function pickRandomPreset(event: MouseEvent) {
 .workbench-categories {
   flex-wrap: wrap;
   margin-block-end: var(--s-2);
+}
+.workbench-categories button {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
 }
 .workbench-presets {
   display: grid;

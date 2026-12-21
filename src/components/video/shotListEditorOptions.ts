@@ -1,43 +1,45 @@
+import { computed } from 'vue'
 import type { StudioSelectOption, StudioSelectGroup } from '@/components/ui/StudioSelect.vue'
+import { videoShotEditorText } from '@/i18n/videoShotEditor'
 
 /** 镜头级参数与剧本档位的选项：原先内联在 <option> 里，抽出来让模板保持单行。 */
-export const shotSizeOptions: StudioSelectOption[] = [
-  { value: '', label: '默认' },
-  { value: 'wide', label: '全景' },
-  { value: 'medium', label: '中景' },
-  { value: 'closeup', label: '特写' },
-]
+export const shotSizeOptions = computed<StudioSelectOption[]>(() => [
+  { value: '', label: videoShotEditorText('optionDefault') },
+  { value: 'wide', label: videoShotEditorText('shotSizeWide') },
+  { value: 'medium', label: videoShotEditorText('shotSizeMedium') },
+  { value: 'closeup', label: videoShotEditorText('shotSizeCloseup') },
+])
 
 /** 时长是数字值：shot.duration 为 number，保持类型不要字符串化。 */
-export const durationOptions: StudioSelectOption[] = [
-  { value: 3, label: '3 秒' },
-  { value: 5, label: '5 秒（推荐）' },
-  { value: 10, label: '10 秒 · 长镜' },
-  { value: 15, label: '15 秒 · 长镜' },
-]
+export const durationOptions = computed<StudioSelectOption[]>(() => [
+  { value: 3, label: videoShotEditorText('duration3s') },
+  { value: 5, label: videoShotEditorText('duration5sRecommended') },
+  { value: 10, label: videoShotEditorText('duration10sLong') },
+  { value: 15, label: videoShotEditorText('duration15sLong') },
+])
 
-export const scriptCountOptions: StudioSelectOption[] = [
-  { value: '', label: '自动' },
-  { value: 8, label: '8 镜' },
-  { value: 10, label: '10 镜' },
-  { value: 12, label: '12 镜' },
-]
+export const scriptCountOptions = computed<StudioSelectOption[]>(() => [
+  { value: '', label: videoShotEditorText('optionAuto') },
+  { value: 8, label: videoShotEditorText('scriptCountShots', { count: 8 }) },
+  { value: 10, label: videoShotEditorText('scriptCountShots', { count: 10 }) },
+  { value: 12, label: videoShotEditorText('scriptCountShots', { count: 12 }) },
+])
 
-export const scriptTotalOptions: StudioSelectOption[] = [
-  { value: '', label: '自动' },
-  { value: 40, label: '约 40s' },
-  { value: 60, label: '约 60s' },
-  { value: 90, label: '约 90s' },
-]
+export const scriptTotalOptions = computed<StudioSelectOption[]>(() => [
+  { value: '', label: videoShotEditorText('optionAuto') },
+  { value: 40, label: videoShotEditorText('scriptTotalSeconds', { seconds: 40 }) },
+  { value: 60, label: videoShotEditorText('scriptTotalSeconds', { seconds: 60 }) },
+  { value: 90, label: videoShotEditorText('scriptTotalSeconds', { seconds: 90 }) },
+])
 
 /** 角色资料选择与其他分镜选项共用此模块，保留页面体量边界。 */
 export function characterSelectGroups(characters: readonly { id: string; displayName: string }[]): StudioSelectGroup[] {
   return [
-    { label: '角色预设', options: [{ value: '', label: '选择角色预设...' }] },
-    { label: '专属角色', options: [
-      { value: 'nene', label: '绫地宁宁' },
-      { value: 'natsume', label: '四季夏目' },
+    { label: videoShotEditorText('charGroupPreset'), options: [{ value: '', label: videoShotEditorText('charSelectPresetPlaceholder') }] },
+    { label: videoShotEditorText('charGroupExclusive'), options: [
+      { value: 'nene', label: videoShotEditorText('charNeneFull') },
+      { value: 'natsume', label: videoShotEditorText('charNatsumeFull') },
     ] },
-    { label: '热门角色', options: characters.map(c => ({ value: c.id, label: c.displayName })) },
+    { label: videoShotEditorText('charGroupPopular'), options: characters.map(c => ({ value: c.id, label: c.displayName })) },
   ]
 }

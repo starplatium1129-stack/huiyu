@@ -1,45 +1,46 @@
 <template>
-  <div class="random-inspiration" role="group" aria-label="灵感工具">
+  <div class="random-inspiration" role="group" :aria-label="t('randomGroupAria')">
     <button class="btn btn-ghost btn-sm random-roll" type="button" :disabled="disabled"
-      aria-label="夏目的灵感笔记，随机一组提示词" @click="roll()">
-      <ArchiveIcon name="dice" />夏目的灵感笔记
+      :aria-label="t('randomRollAria')" @click="roll()">
+      <ArchiveIcon name="dice" />{{ t('randomRollLabel') }}
     </button>
-    <StudioPopover v-model:open="menuOpen" label="灵感设置" content-class="random-popover" prioritize-position>
+    <StudioPopover v-model:open="menuOpen" :label="t('randomSettingsLabel')" content-class="random-popover" prioritize-position>
       <template #trigger>
-        <button class="btn btn-quiet btn-icon btn-sm random-menu-trigger" type="button" :disabled="disabled" aria-label="灵感设置">
+        <button class="btn btn-quiet btn-icon btn-sm random-menu-trigger" type="button" :disabled="disabled" :aria-label="t('randomSettingsLabel')">
           <StudioToggleIcon :active="menuOpen" />
         </button>
       </template>
       <header class="random-popover-heading">
-        <h3>灵感设置</h3>
-        <button type="button" class="btn btn-quiet btn-icon" aria-label="关闭灵感设置" @click="menuOpen = false"><ArchiveIcon name="close" /></button>
+        <h3>{{ t('randomSettingsLabel') }}</h3>
+        <button type="button" class="btn btn-quiet btn-icon" :aria-label="t('randomCloseSettingsAria')" @click="menuOpen = false"><ArchiveIcon name="close" /></button>
       </header>
       <div ref="body" class="random-popover-body">
-        <ToggleSwitch v-model="includeArtists" :disabled="disabled">随机加入画师风格</ToggleSwitch>
-        <label class="random-seed">灵感种子
-          <input v-model="seedText" class="input" type="text" inputmode="numeric" :disabled="disabled" placeholder="留空则随机" />
+        <ToggleSwitch v-model="includeArtists" :disabled="disabled">{{ t('randomIncludeArtists') }}</ToggleSwitch>
+        <label class="random-seed">{{ t('randomSeedLabel') }}
+          <input v-model="seedText" class="input" type="text" inputmode="numeric" :disabled="disabled" :placeholder="t('randomSeedPlaceholder')" />
         </label>
-        <button class="btn btn-ghost" type="button" :disabled="disabled" @click="onRoll"><ArchiveIcon name="dice" />{{ seedText.trim() ? '按种子抽取' : '再抽一次' }}</button>
-        <button class="btn btn-ghost" type="button" :disabled="disabled" @click="previewCandidates">预览 3 组候选</button>
-        <ol v-if="candidates.length" v-content-motion="candidates" class="random-candidates" aria-label="灵感候选">
+        <button class="btn btn-ghost" type="button" :disabled="disabled" @click="onRoll"><ArchiveIcon name="dice" />{{ seedText.trim() ? t('randomRollBySeed') : t('randomRollAgain') }}</button>
+        <button class="btn btn-ghost" type="button" :disabled="disabled" @click="previewCandidates">{{ t('randomPreviewThree') }}</button>
+        <ol v-if="candidates.length" v-content-motion="candidates" class="random-candidates" :aria-label="t('randomCandidatesAria')">
           <li v-for="(candidate, index) in candidates" :key="candidate.recipe.seed" class="random-candidate">
-            <div class="random-candidate-heading"><h4>候选 {{ index + 1 }}</h4><small>种子 {{ candidate.recipe.seed }}</small></div>
-            <p>{{ candidate.draw.manualTags.join(' · ') || '镜头与情绪组合' }}</p>
-            <small v-if="candidate.draw.kept.length">本次保持：{{ candidate.draw.kept.join('、') }}</small>
-            <button class="btn btn-ghost" type="button" :disabled="disabled" @click="applyCandidate(index)">应用候选 {{ index + 1 }}</button>
+            <div class="random-candidate-heading"><h4>{{ t('randomCandidateTitle', { index: index + 1 }) }}</h4><small>{{ t('randomCandidateSeed', { seed: candidate.recipe.seed }) }}</small></div>
+            <p>{{ candidate.draw.manualTags.join(' · ') || t('randomCandidateFallback') }}</p>
+            <small v-if="candidate.draw.kept.length">{{ t('randomCandidateKept', { kept: candidate.draw.kept.join(t('randomListSeparator')) }) }}</small>
+            <button class="btn btn-ghost" type="button" :disabled="disabled" @click="applyCandidate(index)">{{ t('randomApplyCandidate', { index: index + 1 }) }}</button>
           </li>
         </ol>
-        <button v-if="pb.randomVariation?.generated" class="btn btn-quiet" type="button" :disabled="disabled" @click="clearInspiration">仅清空灵感</button>
-        <button v-if="lastRecipe" class="btn btn-ghost" type="button" @click="exportRecipe">保存种子与配置快照</button>
+        <button v-if="pb.randomVariation?.generated" class="btn btn-quiet" type="button" :disabled="disabled" @click="clearInspiration">{{ t('randomClearOnly') }}</button>
+        <button v-if="lastRecipe" class="btn btn-ghost" type="button" @click="exportRecipe">{{ t('randomExportRecipe') }}</button>
       </div>
       <footer class="random-popover-footer">
-        <button class="btn btn-quiet" type="button" :disabled="disabled || !hasUndo" @click="onUndo">撤销上一次抽取</button>
+        <button class="btn btn-quiet" type="button" :disabled="disabled || !hasUndo" @click="onUndo">{{ t('randomUndo') }}</button>
       </footer>
     </StudioPopover>
   </div>
 </template>
 
 <script lang="ts">
+import { drawingPanelsText as t } from '@/i18n/drawingPanels'
 import {
   randomVariationContext, randomVariationSource, type RandomSceneContext,
 } from '@/utils/randomVariationContext'
@@ -155,12 +156,12 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
   function prepareCandidates(count = 1, seed = Math.floor(Math.random() * 4294967296)): boolean {
     clearCandidates()
     if (!pb.dataReady || !pb.tags.length) {
-      pb.flash('随机灵感需要数据就绪，请稍候再试', 2500, 'warning')
+      pb.flash(t('randomNeedDataReady'), 2500, 'warning')
       return false
     }
     const identityExclude = pb.isPopular ? popularIdentityExclude() : null
     if (pb.isPopular && !identityExclude) {
-      pb.flash('当前热门角色数据缺失，无法随机', 2500, 'warning')
+      pb.flash(t('randomPopularMissing'), 2500, 'warning')
       return false
     }
     let scene: RandomSceneContext | undefined
@@ -176,7 +177,7 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
       if (pb.subject.blueprintId) {
         const blueprintId = pb.subject.blueprintId
         const blueprint = pb.sceneBlueprints.find(item => item.id === blueprintId && (!item.characterId || item.characterId === character.id))
-        if (!blueprint) { pb.flash('当前场景尚未就绪，无法随机', 2500, 'warning'); return false }
+        if (!blueprint) { pb.flash(t('randomSceneNotReady'), 2500, 'warning'); return false }
         allowClothing = canChangeOutfit && !pb.subject.outfitExplicit && (!selectedOutfit || selectedOutfit.id === defaultOutfit(character)?.id || selectedOutfit.id === blueprint.outfitId)
         const decisions = inferBlueprintDecisions(blueprint)
         negative.push(...blueprint.negativeTokens)
@@ -188,7 +189,7 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
       }
     } else if (pb.sceneId) {
       const active = pb.activeScene
-      if (!active || !sceneSupportsCharacter(active, pb.char)) { pb.flash('当前场景不支持此角色，无法随机', 2500, 'warning'); return false }
+      if (!active || !sceneSupportsCharacter(active, pb.char)) { pb.flash(t('randomSceneUnsupported'), 2500, 'warning'); return false }
       negative.push(active.negative ?? '')
       scene = { source: randomVariationSource(active), prompt: active.prompt ?? '', prose: active.animaCaption ?? '', tags: active.tags ?? [],
         action: typeof active.action === 'string' ? active.action : '', time: active.timeOfDay ?? active.time ?? '',
@@ -228,7 +229,7 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
     lastRecipe.value = recipe
 
     onApplied?.()
-    pb.flash(draw.kept.length ? `随机灵感已应用；本次保持：${draw.kept.join('、')}` : '自由随机灵感已应用，可继续手改或再掷', 4000, 'info')
+    pb.flash(draw.kept.length ? t('randomAppliedKept', { kept: draw.kept.join(t('randomListSeparator')) }) : t('randomAppliedFree'), 4000, 'info')
     return true
   }
 
@@ -251,7 +252,7 @@ function useRandomInspiration(mossNegative: () => string | undefined, onApplied?
     lastRecipe.value = snapshotRecipe
     snapshotRecipe = null
     clearCandidates()
-    pb.flash('已撤销上一组随机灵感', 2000, 'info')
+    pb.flash(t('randomUndone'), 2000, 'info')
     return true
   }
 
@@ -290,7 +291,7 @@ function clearInspiration() {
   if (!pb.randomVariation?.generated) return
   menuOpen.value = false
   pb.clearRandomVariation()
-  pb.flash('已清空灵感，保留手选内容')
+  pb.flash(t('randomCleared'))
 }
 function onUndo() {
   menuOpen.value = false

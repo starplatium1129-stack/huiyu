@@ -45,6 +45,10 @@ const messages = {
   visualHint: "描述动作、表情、服装与光影…",
   detach: "解除绑定",
   detached: "已解除场景绑定，保留当前故事",
+  storyChip1: "放学后在樱花树下等人的宁宁",
+  storyChip2: "第一次在海边看日出的夏目",
+  storyChip3: "夏夜祭典穿浴衣看烟花",
+  storyChip4: "雪天围围巾的温柔一瞬",
 } as const
 
 export type DrawingScenePanelsMessageKey = keyof typeof messages

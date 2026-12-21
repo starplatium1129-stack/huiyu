@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { popularPickersText as t } from '@/i18n/popularPickers'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
@@ -49,7 +50,7 @@ const selectedOutfit = computed<PopularOutfit | null>(() => {
 /** 作品展示名与角色弹窗组同一口径（中文优先）；无中文字段时回退原文，不编造翻译。 */
 const sourceLabel = computed(() => {
   const franchise = String(selectedCharacter.value?.franchise || '').trim()
-  if (!franchise) return '从作品与肖像中挑选'
+  if (!franchise) return t('chooseFromFranchiseAndPortrait')
   return franchiseLabel(franchiseKey(franchise)) || franchise
 })
 </script>
@@ -60,27 +61,27 @@ const sourceLabel = computed(() => {
          不再让卡片和浏览按钮各自成框、各自打开同一个弹窗。 -->
     <button type="button" class="character-browse-button tw:grid tw:gap-0 tw:w-full tw:min-w-0 tw:p-0 tw:rounded-lg tw:overflow-hidden tw:text-left tw:cursor-pointer" aria-haspopup="dialog" @click="openBrowser">
       <span class="character-browse-trigger tw:flex tw:items-center tw:gap-s-3 tw:min-w-0 tw:p-s-3">
-        <CharacterPortrait :src="resolveRuntimeUrl(selectedCharacter ? popularPortraitSrc(selectedCharacter.id) : undefined)" :name="selectedCharacter?.displayName || '角色'" />
+        <CharacterPortrait :src="resolveRuntimeUrl(selectedCharacter ? popularPortraitSrc(selectedCharacter.id) : undefined)" :name="selectedCharacter?.displayName || t('characterFallback')" />
         <span v-content-motion:fade="selectedCharacterId" class="character-current-text tw:min-w-0 tw:grid tw:gap-s-2">
-          <small class="character-current-kicker">这一幕的主角</small>
-          <strong>{{ selectedCharacter?.displayName || '选择创作角色' }}</strong>
+          <small class="character-current-kicker">{{ t('leadKicker') }}</small>
+          <strong>{{ selectedCharacter?.displayName || t('selectCharacterPrompt') }}</strong>
           <StudioTooltip :content="sourceLabel">
             <small>{{ sourceLabel }}</small>
           </StudioTooltip>
         </span>
       </span>
-      <span class="character-browse-all tw:flex tw:justify-center tw:items-center tw:gap-s-2 tw:min-h-[44px] tw:text-accent"><ArchiveIcon name="search" />浏览全部 {{ characters.length }} 位角色</span>
+      <span class="character-browse-all tw:flex tw:justify-center tw:items-center tw:gap-s-2 tw:min-h-[44px] tw:text-accent"><ArchiveIcon name="search" />{{ t('browseAllCharacters', { count: characters.length }) }}</span>
     </button>
-    <CharacterDirectoryDialog ref="browser" v-model:search="searchProxy" title="挑选这一幕的主角"
-      description="先按作品缩小范围，再点击肖像即可带回工作台。" :items="directoryItems" :selected-id="selectedCharacterId"
+    <CharacterDirectoryDialog ref="browser" v-model:search="searchProxy" :title="t('pickLeadTitle')"
+      :description="t('pickLeadDescription')" :items="directoryItems" :selected-id="selectedCharacterId"
       @select="selectFromDirectory" />
     <div v-if="selectedCharacter" v-content-motion:fade="selectedCharacterId" class="popular-outfits tw:grid tw:gap-s-2">
       <div class="popular-outfits-head tw:flex tw:items-center tw:gap-s-2 tw:flex-wrap tw:text-label-sm">
         <ArchiveIcon name="wardrobe" class="outfits-head-icon" />
-        <strong>造型手帖</strong>
-        <span class="outfits-count tw:ml-auto tw:text-secondary tw:text-label-xs">{{ selectedCharacter.outfits.length }} 套官方服装</span>
+        <strong>{{ t('outfitBookTitle') }}</strong>
+        <span class="outfits-count tw:ml-auto tw:text-secondary tw:text-label-xs">{{ t('officialOutfitsCount', { count: selectedCharacter.outfits.length }) }}</span>
       </div>
-      <div class="outfit-chips tw:grid tw:gap-s-2" role="group" aria-label="官方服装">
+      <div class="outfit-chips tw:grid tw:gap-s-2" role="group" :aria-label="t('officialOutfitsAria')">
         <button v-for="outfit in selectedCharacter.outfits" :key="outfit.id"
           type="button" class="outfit-chip"
           :class="{ active: selectedOutfit?.id === outfit.id }"

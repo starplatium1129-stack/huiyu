@@ -35,12 +35,12 @@
                 <strong class="chibi-char-name">{{ t(entry.id) }}</strong>
                 <span class="chibi-index">{{ entry.noteCode }}</span>
               </span>
-              <span class="chibi-caption" lang="zh-CN">{{ entry.caption }}</span>
+              <span class="chibi-caption">{{ entry.caption }}</span>
             </span>
           </button>
           <button v-if="campFeatured === entry.id" class="camp-chibi-bubble" type="button"
             :aria-label="t('campNote', { name: t(entry.id) })" @click="cycleNote(entry.id)">
-            <span lang="zh-CN" aria-live="polite">{{ campNotes[entry.id][alternateNote ? 1 : 0] }}</span>
+            <span aria-live="polite">{{ campText(campNoteKeys[entry.id][alternateNote ? 1 : 0]) }}</span>
           </button>
         </div>
       </div>
@@ -52,6 +52,7 @@
 
 <script setup lang="ts">
 import { homeText as t } from '@/i18n/home'
+import { homeCampText as campText } from '@/i18n/homeCamp'
 import { ref, watch } from 'vue'
 import { useIntersectionObserver } from '@vueuse/core'
 import type { CampCharacter } from '@/utils/terrariaCamp'
@@ -67,9 +68,9 @@ const { stop } = useIntersectionObserver(strip, changes => {
 function reveal() { ready.value = true; stop() }
 
 const alternateNote = ref(false)
-const campNotes = {
-  nene: ['今天的灯还亮着呢。要不要再画一笔？', '嘘，画架背后藏了一颗糖。'],
-  natsume: ['咖啡还温着。下一幕慢慢想就好。', '找到角落这颗豆子了？今晚给你加一杯。'],
+const campNoteKeys = {
+  nene: ['campNoteNene1', 'campNoteNene2'],
+  natsume: ['campNoteNatsume1', 'campNoteNatsume2'],
 } as const
 watch(() => props.campFeatured, () => { alternateNote.value = false })
 function cycleNote(id: CampCharacter) {

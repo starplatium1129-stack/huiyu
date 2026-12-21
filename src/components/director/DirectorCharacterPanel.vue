@@ -4,11 +4,15 @@
     <div class="char-source studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="panelText('source')">
       <AnimatedSelection />
       <button type="button" class="char-source-btn"
+        :title="panelText('studio')"
+        :aria-label="panelText('studio')"
         :aria-pressed="!pb.isPopular && !pb.isUnbound && pb.castLead?.source !== 'custom'" @click="selectStudio">
         <ArchiveIcon name="character" class="char-source-icon" />
-        <span class="char-source-label studio-control-label">{{ panelText('studio') }}</span>
+        <span class="char-source-label studio-control-label">{{ panelText('studioTab') }}</span>
       </button>
       <button type="button" class="char-source-btn"
+        :title="panelText('popular')"
+        :aria-label="panelText('popular')"
         :aria-pressed="pb.isPopular"
         :aria-busy="popularSourceState === 'loading' || undefined"
         :aria-disabled="popularSourceState === 'loading' || undefined"
@@ -16,12 +20,14 @@
         @focus="warmPopularSource"
         @click="$emit('selectSource', 'popular')">
         <ArchiveIcon name="spark" class="char-source-icon" />
-        <span class="studio-control-label"><span class="char-source-label">{{ panelText('popular') }}</span></span>
+        <span class="studio-control-label"><span class="char-source-label">{{ panelText('popularTab') }}</span></span>
       </button>
       <button type="button" class="char-source-btn"
+        :title="panelText('unbound')"
+        :aria-label="panelText('unbound')"
         :aria-pressed="pb.isUnbound" @click="$emit('selectSource', 'none')">
         <ArchiveIcon name="image" class="char-source-icon" />
-        <span class="char-source-label studio-control-label">{{ panelText('unbound') }}</span>
+        <span class="char-source-label studio-control-label">{{ panelText('unboundTab') }}</span>
       </button>
     </div>
 
@@ -42,10 +48,10 @@
           :aria-pressed="pb.char === c.id"
           @click="selectStudioCharacter(c.id)">
           <span class="studio-character-art" aria-hidden="true">
-            <CharacterPortrait v-if="c.id !== 'natsume'" :src="characterArtEntry('nene')?.thumbnailUrl || neneShelfPortrait" fallback="/assets/characters/nene-portrait.webp" name="宁宁" />
-            <CharacterPortrait v-if="c.id !== 'nene'" :src="characterArtEntry('natsume')?.thumbnailUrl || natsumeShelfPortrait" fallback="/assets/characters/natsume-portrait.webp" name="夏目" />
+            <CharacterPortrait v-if="c.id !== 'natsume'" :src="characterArtEntry('nene')?.thumbnailUrl || neneShelfPortrait" fallback="/assets/characters/nene-portrait.webp" :name="panelText('neneShort')" />
+            <CharacterPortrait v-if="c.id !== 'nene'" :src="characterArtEntry('natsume')?.thumbnailUrl || natsumeShelfPortrait" fallback="/assets/characters/natsume-portrait.webp" :name="panelText('natsumeShort')" />
           </span>
-          <span class="studio-character-copy"><strong>{{ c.label }}</strong><small>{{ c.id === 'nene' ? '绫地宁宁' : c.id === 'natsume' ? '四季夏目' : '宁宁与夏目' }}</small></span>
+          <span class="studio-character-copy"><strong>{{ c.label }}</strong><small>{{ c.fullName }}</small></span>
           <Transition name="studio-character-check">
             <ArchiveIcon v-if="pb.char === c.id" name="success" class="studio-character-check" />
           </Transition>
@@ -85,7 +91,7 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import neneShelfPortrait from '@/assets/illustrations/nene-portrait-384.webp'
 import natsumeShelfPortrait from '@/assets/illustrations/natsume-portrait-384.webp'
 import { characterArtEntry } from '@/platform/characterArtState'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CharacterPortrait from '@/components/library/CharacterPortrait.vue'
@@ -119,16 +125,16 @@ function warmPopularSource() {
     .catch(() => { popularWarmed = false })
 }
 
-function selectStudioCharacter(id: typeof charOptions[number]['id']) {
+function selectStudioCharacter(id: 'nene' | 'natsume') {
   if (props.popularSourceState !== 'idle') emit('selectSource', 'studio')
   const slot = pb.cast.findIndex(member => member.source === 'studio' && member.characterId === id)
   if (slot >= 0) pb.selectCastLead(slot)
   else pb.setChar(id)
 }
-const charOptions = [
-  { id: 'nene', iconName: 'nene', label: '宁宁' },
-  { id: 'natsume', iconName: 'natsume', label: '夏目' },
-] as const
+const charOptions = computed(() => [
+  { id: 'nene' as const, iconName: 'nene' as const, label: panelText('neneShort'), fullName: panelText('neneFull') },
+  { id: 'natsume' as const, iconName: 'natsume' as const, label: panelText('natsumeShort'), fullName: panelText('natsumeFull') },
+])
 const popularSearch = ref('')
 
 function selectStudio() {
@@ -151,8 +157,8 @@ function selectStudio() {
   .pb .trait-chip:hover:not(:focus-visible) { @apply tw:border-strong tw:text-primary; background: transparent; box-shadow: none; }
   .pb .traits-row:empty { @apply tw:mt-0; }
   .pb .char-source { width:fit-content; max-width:100%; margin-bottom:var(--s-3); }
-  .pb .char-source-btn { min-width:0; text-align:center; }
-  .pb .char-source-label { @apply tw:whitespace-nowrap; }
+  .pb .char-source-btn { min-width:0; overflow:hidden; text-align:center; }
+  .pb .char-source-label { white-space:normal; line-height:1.25; text-wrap:balance; overflow-wrap:anywhere; }
   .pb .char-source-btn > span { @apply tw:min-w-0; }
   .pb .char-source-icon {
     @apply tw:w-[16px] tw:h-[16px] tw:shrink-0;

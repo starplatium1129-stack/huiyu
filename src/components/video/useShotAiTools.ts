@@ -13,6 +13,7 @@ import {
 import { isVideoShotSize, isVideoCamera, isVideoMotion } from '@/api/videoRequests'
 import type { ShotDraft } from './shotListTypes'
 import type { ReferenceCard } from './useReferenceCards'
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic'
 
 interface ShotAiToolsDeps {
   shots: Ref<ShotDraft[]>
@@ -44,7 +45,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     aiBusy.value = scriptBusy.value = dialogueBusy.value = reviewBusy.value = false
     scriptOpen.value = false
     dialogueIndex.value = -1; dialogueOptions.value = []; dialogueTarget = null
-    if (wasBusy) aiNote.value = '已停止本次 AI 操作，当前镜头与输入已保留'
+    if (wasBusy) aiNote.value = t('aiStopped')
   }
   onDeactivated(stopAi)
   onActivated(() => { if (controller.signal.aborted) controller = new AbortController() })
@@ -74,9 +75,9 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
   const aiFlowStep = ref(0)
   const flowHint = computed(() => {
     if (!shots.value.length) return ''
-    if (aiFlowStep.value === 0) return '推荐流程：先点 ① AI 整理分镜（逐镜改写描述 + 推断台词/景别/镜头/运动）'
-    if (aiFlowStep.value === 1) return '推荐流程：再点 ② AI 整批编排（统稿全片节奏：景别/镜头/台词分布）'
-    return '镜头已整理并编排，可以直接「生成全部镜头」，或逐镜微调后生成。'
+    if (aiFlowStep.value === 0) return t('aiFlowStep0')
+    if (aiFlowStep.value === 1) return t('aiFlowStep1')
+    return t('aiFlowStep2')
   })
 
   // ── 「AI 整理分镜」：逐镜把静态绘图提示词改写成视频分镜描述 ──────────────
@@ -95,12 +96,12 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     } catch (error) {
       if (signal.aborted) return
       aiBusy.value = false
-      aiNote.value = 'AI 状态读取失败：' + (error instanceof Error ? error.message : String(error))
+      aiNote.value = t('aiStatusReadFailed', { error: error instanceof Error ? error.message : String(error) })
       return
     }
     if (!status.available) {
       aiBusy.value = false
-      aiNote.value = status.reason || 'AI 整理暂不可用'
+      aiNote.value = status.reason || t('aiRewriteUnavailable')
       return
     }
     const total = shots.value.length
@@ -110,7 +111,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     aiTotal.value = total
     aiProgress.value = 0
     aiBusy.value = true
-    aiNote.value = `AI 整理中 0/${total}（${status.label}）…`
+    aiNote.value = t('aiRewriteProgress', { current: 0, total, label: status.label })
     let failed = 0
     let cursor = 0
     const worker = async () => {
@@ -128,7 +129,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
           }, signal)
           if (signal.aborted) return
           const shot = rewriteTargets[index]
-          if (!shots.value.includes(shot) || !unchanged(shot, originals[index])) throw new Error('镜头已编辑，保留用户改动')
+          if (!shots.value.includes(shot) || !unchanged(shot, originals[index])) throw new Error(t('aiShotEditedKept'))
           if (response.shot.prompt) shot.prompt = response.shot.prompt
           if (response.shot.shotSize) shot.shotSize = response.shot.shotSize
           shot.camera = response.shot.camera
@@ -140,7 +141,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
         } finally {
           if (!signal.aborted && signal === controller.signal) {
             aiProgress.value += 1
-            aiNote.value = `AI 整理中 ${aiProgress.value}/${total}（${status.label}）…`
+            aiNote.value = t('aiRewriteProgress', { current: aiProgress.value, total, label: status.label })
           }
         }
       }
@@ -150,8 +151,8 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     aiBusy.value = false
     if (failed < total) aiFlowStep.value = Math.max(aiFlowStep.value, 1)
     aiNote.value = failed
-      ? `AI 整理完成：${total - failed}/${total} 镜已改写，${failed} 镜失败（保留原描述，可再点一次重试）`
-      : `AI 整理完成：${total} 镜全部改写，可逐镜微调或直接生成。`
+      ? t('aiRewritePartial', { succeeded: total - failed, total, failed })
+      : t('aiRewriteDone', { total })
   }
 
   function restoreAiSnapshot() {
@@ -159,7 +160,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     restoreText(aiSnapshot.value, rewriteTargets)
     aiSnapshot.value = null
     aiFlowStep.value = 0
-    aiNote.value = '已撤销 AI 整理，恢复整理前内容。'
+    aiNote.value = t('aiRewriteUndone')
   }
 
   // ── 「AI 整批编排」：全局视角审整批镜头，只调构图字段（不动描述）──────
@@ -177,19 +178,19 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     } catch (error) {
       if (signal.aborted) return
       aiBusy.value = false
-      aiNote.value = 'AI 状态读取失败：' + (error instanceof Error ? error.message : String(error))
+      aiNote.value = t('aiStatusReadFailed', { error: error instanceof Error ? error.message : String(error) })
       return
     }
     if (!status.available) {
       aiBusy.value = false
-      aiNote.value = status.reason || 'AI 编排暂不可用'
+      aiNote.value = status.reason || t('aiPolishUnavailable')
       return
     }
     polishSnapshot.value = shots.value.map((shot) => ({ ...shot }))
     polishTargets = shots.value.slice()
     const originals = polishSnapshot.value
     aiBusy.value = true
-    aiNote.value = `AI 整批编排中（${status.label}）…`
+    aiNote.value = t('aiPolishProgress', { label: status.label })
     try {
       const response = await polishVideoShots({
         identity: identityCard.value.trim() || undefined,
@@ -224,13 +225,13 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
         }
       })
       aiNote.value = changed
-        ? `AI 整批编排完成：调整 ${changed} 处（景别/镜头/运动/对白分布），可逐镜微调或「撤销编排」恢复`
-        : 'AI 整批编排完成：当前镜头语言已比较均衡，未做调整。'
+        ? t('aiPolishDoneChanged', { changed })
+        : t('aiPolishDoneBalanced')
       aiFlowStep.value = 2
     } catch (error) {
       if (signal.aborted) return
       polishSnapshot.value = null
-      aiNote.value = 'AI 整批编排失败：' + (error instanceof Error ? error.message : String(error))
+      aiNote.value = t('aiPolishFailed', { error: error instanceof Error ? error.message : String(error) })
     } finally {
       if (!signal.aborted && signal === controller.signal) aiBusy.value = false
     }
@@ -241,7 +242,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     restoreText(polishSnapshot.value, polishTargets)
     polishSnapshot.value = null
     aiFlowStep.value = Math.min(aiFlowStep.value, 1)
-    aiNote.value = '已撤销 AI 整批编排，恢复编排前内容。'
+    aiNote.value = t('aiPolishUndone')
   }
 
   // ── 「✎ AI 生成脚本」：故事梗概 → 完整分镜表（T2VA 可直接生成）─────────
@@ -264,7 +265,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     scriptBusy.value = true
     const originalShots = shots.value.slice()
     const originalText = JSON.stringify(shots.value)
-    setScriptNote('AI 生成分镜脚本中…')
+    setScriptNote(t('aiScriptGenerating'))
     try {
       const cardLabels = input.labels.map(label => label.trim()).filter(Boolean)
       const response = await generateVideoScript({
@@ -278,15 +279,15 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
       if (scriptStory.value !== input.story || scriptCount.value !== input.count || scriptTotal.value !== input.total ||
         identityCard.value !== input.identity || referenceCards.value.length !== input.labels.length ||
         referenceCards.value.some((card, index) => card.label !== input.labels[index])) {
-        setScriptNote('生成期间故事设置或角色提示已更改，已保留当前输入与镜头；请确认后重新生成脚本')
+        setScriptNote(t('aiScriptSettingsChanged'))
         return
       }
       if (!response.shots.length) {
-        setScriptNote('AI 脚本生成为空，请调整故事梗概后重试')
+        setScriptNote(t('aiScriptEmpty'))
         return
       }
       if (JSON.stringify(shots.value) !== originalText || shots.value.some((shot, index) => shot !== originalShots[index])) {
-        setScriptNote('生成期间镜头已编辑，已保留当前内容；请确认后重新生成脚本')
+        setScriptNote(t('aiScriptShotsEdited'))
         return
       }
       aiSnapshot.value = null
@@ -311,10 +312,10 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
       aiFlowStep.value = 1
       scriptOpen.value = false
       scriptStory.value = ''
-      setScriptNote(`AI 脚本已生成：${shots.value.length} 镜（无首帧，纯文字 T2VA 可直接生成；也可逐镜上传首帧锁构图）`)
+      setScriptNote(t('aiScriptDone', { count: shots.value.length }))
     } catch (error) {
       if (signal.aborted) return
-      setScriptNote('AI 脚本生成失败：' + (error instanceof Error ? error.message : String(error)))
+      setScriptNote(t('aiScriptFailed', { error: error instanceof Error ? error.message : String(error) }))
     } finally {
       if (!signal.aborted && signal === controller.signal) scriptBusy.value = false
     }
@@ -345,12 +346,12 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
       dialogueOptions.value = response.options
       if (!response.options.length) {
         dialogueIndex.value = -1
-        aiNote.value = 'AI 台词未返回可用选项，请重试'
+        aiNote.value = t('aiDialogueEmpty')
       }
     } catch (error) {
       if (signal.aborted) return
       dialogueIndex.value = -1
-      aiNote.value = 'AI 台词失败：' + (error instanceof Error ? error.message : String(error))
+      aiNote.value = t('aiDialogueFailed', { error: error instanceof Error ? error.message : String(error) })
     } finally {
       if (!signal.aborted && signal === controller.signal) dialogueBusy.value = false
     }
@@ -379,7 +380,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     }
     if ((reviewBusy.value || reviewIssues.value.length) && !reviewOrderMatches()) {
       reviewIssues.value = []
-      aiNote.value = '镜头顺序已变化，请重新检查质量'
+      aiNote.value = t('aiReviewOrderChanged')
     }
   })
 
@@ -387,7 +388,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
     if (anyAiBusy() || !shots.value.length) return
     const { signal } = controller
     reviewBusy.value = true
-    aiNote.value = 'AI 质量检查中…'
+    aiNote.value = t('aiReviewProgress')
     reviewIssues.value = []
     reviewTargets = shots.value.slice()
     try {
@@ -399,14 +400,14 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
         dialogue: shot.dialogue || undefined,
       })), signal)
       if (signal.aborted) return
-      if (!reviewOrderMatches()) { aiNote.value = '镜头顺序已变化，请重新检查质量'; return }
+      if (!reviewOrderMatches()) { aiNote.value = t('aiReviewOrderChanged'); return }
       reviewIssues.value = response.issues
       aiNote.value = response.issues.length
-        ? `质量检查：发现 ${response.issues.length} 个问题（${response.issues.filter(i => i.severity === 'error').length} 个必须修），可点击建议应用`
-        : '质量检查：未发现问题，可以生成。'
+        ? t('aiReviewFound', { count: response.issues.length, required: response.issues.filter(i => i.severity === 'error').length })
+        : t('aiReviewClean')
     } catch (error) {
       if (signal.aborted) return
-      aiNote.value = 'AI 质量检查失败：' + (error instanceof Error ? error.message : String(error))
+      aiNote.value = t('aiReviewFailed', { error: error instanceof Error ? error.message : String(error) })
     } finally {
       if (!signal.aborted && signal === controller.signal) reviewBusy.value = false
     }
@@ -428,7 +429,7 @@ export function useShotAiTools(deps: ShotAiToolsDeps) {
       shot.prompt = issue.suggestion.slice(0, 4000)
     } else return
     reviewIssues.value = reviewIssues.value.filter(item => item !== issue)
-    aiNote.value = '已应用建议：' + issue.suggestion
+    aiNote.value = t('aiSuggestionApplied', { suggestion: issue.suggestion })
   }
 
   const issueCounts = computed(() => {

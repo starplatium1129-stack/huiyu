@@ -3,93 +3,93 @@
     <div v-if="backupStale" class="utility-note" role="status">
       <ArchiveIcon name="health" /> {{ backupReminder }}
     </div>
-    <div class="utility-label tw:text-muted">本地数据</div>
+    <div class="utility-label tw:text-muted">{{ t('localData') }}</div>
     <div v-if="backup.desktopActive.value && backup.portable.available" class="utility-actions tw:grid tw:gap-s-1">
-      <button type="button" class="btn btn-ghost wide" :disabled="backup.busy.value" @click="backup.portable.run('export')"><ArchiveIcon name="download" />保存完整备份包…</button>
-      <button type="button" class="btn btn-ghost wide" :disabled="backup.busy.value" @click="backup.portable.run('import')"><ArchiveIcon name="upload" />从完整备份包恢复…</button>
+      <button type="button" class="btn btn-ghost wide" :disabled="backup.busy.value" @click="backup.portable.run('export')"><ArchiveIcon name="download" />{{ t('saveFullBackupPackage') }}</button>
+      <button type="button" class="btn btn-ghost wide" :disabled="backup.busy.value" @click="backup.portable.run('import')"><ArchiveIcon name="upload" />{{ t('restoreFromFullBackupPackage') }}</button>
       <p v-if="backup.portable.detail.value" class="portable-backup-note" role="status">{{ backup.portable.detail.value }}</p>
-      <button v-if="backup.portable.progress.value" type="button" class="btn btn-ghost wide" :disabled="backup.portable.cancelling.value" @click="backup.portable.cancel">取消完整备份操作</button>
-      <button v-if="backup.portable.candidate.value" type="button" class="btn btn-primary wide" :disabled="backup.busy.value" @click="backup.portable.activate">切换到恢复的工作区</button>
+      <button v-if="backup.portable.progress.value" type="button" class="btn btn-ghost wide" :disabled="backup.portable.cancelling.value" @click="backup.portable.cancel">{{ t('cancelFullBackup') }}</button>
+      <button v-if="backup.portable.candidate.value" type="button" class="btn btn-primary wide" :disabled="backup.busy.value" @click="backup.portable.activate">{{ t('switchToRestoredWorkspace') }}</button>
     </div>
     <div class="utility-actions tw:grid tw:gap-s-1">
-      <StudioTooltip anchor :content="backup.desktopActive.value ? '完整备份保存在本机工作区，并下载恢复凭证' : '导出 JSON 恢复文件（含全部图片数据），用于日后「从备份恢复」'">
+      <StudioTooltip anchor :content="backup.desktopActive.value ? t('exportWorkspaceBackupTooltip') : t('exportJsonBackupTooltip')">
         <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="backup.exportBackup()">
-          <ArchiveIcon name="download" /> {{ backup.desktopActive.value ? '创建工作区备份' : '导出备份 JSON' }}
+          <ArchiveIcon name="download" /> {{ backup.desktopActive.value ? t('createWorkspaceBackup') : t('exportBackupJson') }}
         </button>
       </StudioTooltip>
       <div v-if="backup.exportProgress.value" class="utility-note wide" role="status" aria-live="polite">
-        {{ backup.workspaceProgress.value || `正在备份图片：${backup.exportProgress.value.completed} / ${backup.exportProgress.value.total}` }}
+        {{ backup.workspaceProgress.value || t('backingUpImagesProgress', { completed: backup.exportProgress.value.completed, total: backup.exportProgress.value.total }) }}
       </div>
-      <button v-if="backup.exportProgress.value" class="btn btn-ghost wide" type="button" @click="backup.cancelExport()">取消当前备份操作</button>
-      <StudioTooltip anchor :content="backup.desktopActive.value ? backup.nativeImageExport ? '选择目录，将作品原图保存到新的独立文件夹' : '将当前作品记录引用的本机原图逐张下载为独立图片文件' : '逐张下载已保存的全部原图（包含未入册与回收站图片）'">
+      <button v-if="backup.exportProgress.value" class="btn btn-ghost wide" type="button" @click="backup.cancelExport()">{{ t('cancelCurrentBackup') }}</button>
+      <StudioTooltip anchor :content="backup.desktopActive.value ? backup.nativeImageExport ? t('exportImagesDesktopNativeTooltip') : t('exportImagesDesktopFallbackTooltip') : t('exportImagesWebTooltip')">
         <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="backup.exportImages()">
-          <ArchiveIcon name="image" /> 导出作品图片
+          <ArchiveIcon name="image" /> {{ t('exportArtworkImages') }}
         </button>
       </StudioTooltip>
       <div v-if="backup.imageExportProgress.value" class="utility-note wide" role="status" aria-live="polite">
-        正在导出原图：{{ backup.imageExportProgress.value.completed }} / {{ backup.imageExportProgress.value.total }}{{ backup.desktopActive.value && backup.nativeImageExport ? '（已完成文件会保留）' : '（已开始的下载无法撤销）' }}
+        {{ t('exportingOriginalsProgress', { completed: backup.imageExportProgress.value.completed, total: backup.imageExportProgress.value.total, note: backup.desktopActive.value && backup.nativeImageExport ? t('exportingOriginalsDesktopNote') : t('exportingOriginalsWebNote') }) }}
       </div>
-      <button v-if="backup.imageExportProgress.value" class="btn btn-ghost wide" type="button" @click="backup.cancelExport()">停止后续图片导出</button>
+      <button v-if="backup.imageExportProgress.value" class="btn btn-ghost wide" type="button" @click="backup.cancelExport()">{{ t('stopRemainingImageExport') }}</button>
       <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="pickBackupFile">
-        <ArchiveIcon name="upload" /> 从备份恢复
+        <ArchiveIcon name="upload" /> {{ t('restoreFromBackup') }}
       </button>
     </div>
     <div class="utility-divider tw:h-[1px]"></div>
-    <p class="backup-scope">角色与场景 → <RouterLink to="/scene-manager">内容维护</RouterLink></p>
-    <div v-if="getBlueprint" class="utility-label tw:text-muted">创作蓝图</div>
+    <p class="backup-scope">{{ t('charactersAndScenesScope') }}<RouterLink to="/scene-manager">{{ t('contentMaintenanceLink') }}</RouterLink></p>
+    <div v-if="getBlueprint" class="utility-label tw:text-muted">{{ t('creativeBlueprint') }}</div>
     <div v-if="getBlueprint" class="utility-actions tw:grid tw:gap-s-1">
-      <StudioTooltip content="将当前工作台的所有场景、故事、提示词与出图参数导出为独立蓝图配置文件">
+      <StudioTooltip :content="t('exportBlueprintTooltip')">
         <button class="btn btn-ghost wide" type="button" @click="exportBlueprint">
-          <ArchiveIcon name="spark" /> 导出当前蓝图 JSON
+          <ArchiveIcon name="spark" /> {{ t('exportBlueprintJson') }}
         </button>
       </StudioTooltip>
-      <StudioTooltip content="从蓝图配置文件导入并回填工作台设置">
+      <StudioTooltip :content="t('importBlueprintTooltip')">
         <button class="btn btn-ghost wide" type="button" @click="pickBlueprintFile">
-          <ArchiveIcon name="upload" /> 导入蓝图配置
+          <ArchiveIcon name="upload" /> {{ t('importBlueprintConfig') }}
         </button>
       </StudioTooltip>
     </div>
     <div class="utility-divider tw:h-[1px]"></div>
-    <div class="utility-label tw:text-muted">存储维护</div>
+    <div class="utility-label tw:text-muted">{{ t('storageMaintenance') }}</div>
     <div class="utility-actions tw:grid tw:gap-s-1">
       <template v-if="migration.recoveryPending.value">
-        <p class="utility-note wide" role="status">迁移激活结果未确认，原资料保持只读。核对只读取本机身份；若无匹配记录，请保留备份并联系维护人员。</p>
-        <button class="btn btn-ghost wide" type="button" data-migration-control :disabled="migration.busy.value" @click="migration.reconcile()">只读核对激活结果</button>
+        <p class="utility-note wide" role="status">{{ t('migrationRecoveryPendingNote') }}</p>
+        <button class="btn btn-ghost wide" type="button" data-migration-control :disabled="migration.busy.value" @click="migration.reconcile()">{{ t('reconcileMigrationReadOnly') }}</button>
       </template>
-      <button v-if="migration.available.value" class="btn btn-ghost wide" type="button" :disabled="backup.busy.value || migration.busy.value" @click="migration.migrate()"><ArchiveIcon name="upload" /> 迁移至本机工作区</button>
-      <button v-if="migration.available.value" class="btn btn-ghost wide" type="button" :disabled="backup.busy.value || migration.busy.value" @click="migration.migrate(true)"><ArchiveIcon name="refresh" /> 继续已备份的迁移</button>
-      <StudioTooltip v-if="migration.bundledAvailable.value" anchor :content="migration.bundledVerified.value ? '完成备份核对后，下次启动使用程序内置界面' : '此版本尚未完成桌面启动验收，继续使用当前入口'">
-        <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value || migration.busy.value || !migration.bundledVerified.value" @click="migration.enableBundled()"><ArchiveIcon name="spark" /> 启用独立启动界面</button>
+      <button v-if="migration.available.value" class="btn btn-ghost wide" type="button" :disabled="backup.busy.value || migration.busy.value" @click="migration.migrate()"><ArchiveIcon name="upload" /> {{ t('migrateToLocalWorkspace') }}</button>
+      <button v-if="migration.available.value" class="btn btn-ghost wide" type="button" :disabled="backup.busy.value || migration.busy.value" @click="migration.migrate(true)"><ArchiveIcon name="refresh" /> {{ t('resumeBackedUpMigration') }}</button>
+      <StudioTooltip v-if="migration.bundledAvailable.value" anchor :content="migration.bundledVerified.value ? t('enableBundledTooltipReady') : t('enableBundledTooltipPending')">
+        <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value || migration.busy.value || !migration.bundledVerified.value" @click="migration.enableBundled()"><ArchiveIcon name="spark" /> {{ t('enableStandaloneUi') }}</button>
       </StudioTooltip>
       <div v-if="migration.progress.value" class="utility-note wide" role="status" aria-live="polite">{{ migration.progress.value }}</div>
-      <button v-if="migration.busy.value" class="btn btn-ghost wide" type="button" data-migration-control :disabled="!migration.canCancel.value" @click="migration.cancel()">取消迁移</button>
-      <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="backup.healthCheck()"><ArchiveIcon name="health" /> 存储体检</button>
-      <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="cleanOrphanImages"><ArchiveIcon name="broom" /> 清理未引用图片</button>
+      <button v-if="migration.busy.value" class="btn btn-ghost wide" type="button" data-migration-control :disabled="!migration.canCancel.value" @click="migration.cancel()">{{ t('cancelMigration') }}</button>
+      <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="backup.healthCheck()"><ArchiveIcon name="health" /> {{ t('storageHealthCheck') }}</button>
+      <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="cleanOrphanImages"><ArchiveIcon name="broom" /> {{ t('cleanOrphanImages') }}</button>
     </div>
   </DefineDataToolsBody>
 
   <StudioDialog
     v-if="dialogMode"
     v-model:open="utilityOpen"
-    :title="launcherLabel || '数据工具'"
+    :title="launcherLabel || t('dataToolsDefaultTitle')"
     size="sm"
   >
     <DataToolsBody />
   </StudioDialog>
   <div v-else class="utility-menu">
-  <StudioPopover v-model:open="utilityOpen" :label="launcherLabel || '数据工具'" content-class="studio-data-tools"
+  <StudioPopover v-model:open="utilityOpen" :label="launcherLabel || t('dataToolsDefaultTitle')" content-class="studio-data-tools"
     @close-auto-focus="onMenuCloseAutoFocus">
     <template #trigger>
       <button type="button" data-migration-control data-control-motion @focus="utilityTrigger = $event.currentTarget as HTMLButtonElement"
         :class="launcherLabel ? 'btn btn-ghost btn-sm' : 'utility-trigger'"
-        :aria-label="launcherLabel || (backupStale ? `数据工具（${backupReminder}）` : '数据工具')"
+        :aria-label="launcherLabel || (backupStale ? t('dataToolsWithReminderAria', { reminder: backupReminder }) : t('dataToolsDefaultTitle'))"
       >
         <template v-if="launcherLabel"><ArchiveIcon name="download" /><span class="studio-control-label">{{ launcherLabel }}</span></template>
         <span v-else class="utility-trigger-dots tw:inline-flex tw:items-center tw:justify-center tw:mt-[-2px]" aria-hidden="true">···</span>
         <span v-if="backupStale && !launcherLabel" class="utility-dot tw:absolute tw:top-[3px] tw:right-[3px] tw:w-[6px] tw:h-[6px]" aria-hidden="true"></span>
       </button>
     </template>
-    <div class="utility-heading tw:flex tw:items-center tw:justify-between tw:gap-s-3 tw:mb-s-3 tw:text-primary tw:font-semibold">{{ launcherLabel || '数据工具' }}<button type="button" data-migration-control class="btn btn-ghost btn-icon" :aria-label="`关闭${launcherLabel || '数据工具'}`" @click="utilityOpen = false"><ArchiveIcon name="close" /></button></div>
+    <div class="utility-heading tw:flex tw:items-center tw:justify-between tw:gap-s-3 tw:mb-s-3 tw:text-primary tw:font-semibold">{{ launcherLabel || t('dataToolsDefaultTitle') }}<button type="button" data-migration-control class="btn btn-ghost btn-icon" :aria-label="t('closeLabelAria', { label: launcherLabel || t('dataToolsDefaultTitle') })" @click="utilityOpen = false"><ArchiveIcon name="close" /></button></div>
     <DataToolsBody />
   </StudioPopover>
   </div>
@@ -107,32 +107,28 @@
         aria-modal="true"
         aria-labelledby="backup-restore-title"
       >
-        <h3 id="backup-restore-title">从备份恢复</h3>
-        <div class="pb-backup-body" role="region" aria-label="备份文件与恢复说明" tabindex="0">
-        <p v-if="backup.pendingWorkspace.value">先创建并核验独立恢复副本，当前工作区继续保留。</p>
-        <p v-else>选择恢复方式。覆盖会替换现有数据，合并会按 id 保留较新的记录。</p>
+        <h3 id="backup-restore-title">{{ t('restoreFromBackup') }}</h3>
+        <div class="pb-backup-body" role="region" :aria-label="t('restoreDialogRegionAria')" tabindex="0">
+        <p v-if="backup.pendingWorkspace.value">{{ t('restoreWorkspaceDesc') }}</p>
+        <p v-else>{{ t('restoreJsonDesc') }}</p>
         <div class="pb-backup-summary">
           <strong>{{ backup.pendingName.value }}</strong>
-          <span v-if="backup.pendingWorkspace.value">{{ backup.pendingWorkspace.value.mediaCount }} 个原始媒体 · 备份于 {{ backup.pendingWorkspace.value.createdAt }}</span>
+          <span v-if="backup.pendingWorkspace.value">{{ t('restoreWorkspaceSummary', { mediaCount: backup.pendingWorkspace.value.mediaCount, createdAt: backup.pendingWorkspace.value.createdAt }) }}</span>
           <span v-else>
-            {{ pendingSummary?.history ?? 0 }} 条历史 ·
-            {{ pendingSummary?.projects ?? 0 }} 个项目 ·
-            {{ pendingSummary?.images ?? 0 }} 张图片 ·
-            {{ pendingSummary?.missingImages ? `缺 ${pendingSummary.missingImages} 张原图 · ` : '' }}
-            数据版本 v{{ backup.pending.value?.schemaVersion ?? '1.0' }}
+            {{ t('restoreJsonSummary', { history: pendingSummary?.history ?? 0, projects: pendingSummary?.projects ?? 0, images: pendingSummary?.images ?? 0, missing: pendingSummary?.missingImages ? t('restoreMissingImagesSegment', { count: pendingSummary.missingImages }) : '', schemaVersion: backup.pending.value?.schemaVersion ?? '1.0' }) }}
           </span>
           <small v-if="pendingSummary?.missingImages" class="pb-backup-warning">
-            缺少的原图不会被伪造关联；对应记录仍会保留并以无图状态恢复。
+            {{ t('restoreMissingImagesWarning') }}
           </small>
         </div>
         <p v-if="backup.pendingWorkspace.value && backup.workspaceProgress.value" class="utility-note" role="status" aria-live="polite">{{ backup.workspaceProgress.value }}</p>
         </div>
         <div class="pb-backup-actions">
-          <button v-if="backup.pendingWorkspace.value && backup.busy.value" class="btn btn-ghost" type="button" @click="backup.cancelExport()">取消副本校验</button>
-          <button ref="backupCancelEl" class="btn btn-ghost" type="button" :disabled="backup.busy.value" @click="discard">取消</button>
-          <button v-if="backup.pendingWorkspace.value" class="btn btn-ghost" type="button" :disabled="backup.busy.value" @click="backup.restore('merge')">验证恢复副本</button>
-          <template v-else><button class="btn btn-ghost" type="button" :disabled="backup.busy.value" @click="backup.restore('merge')">合并恢复</button>
-          <button class="btn btn-danger" type="button" :disabled="backup.busy.value" @click="backup.restore('replace')">覆盖本地</button></template>
+          <button v-if="backup.pendingWorkspace.value && backup.busy.value" class="btn btn-ghost" type="button" @click="backup.cancelExport()">{{ t('cancelCopyVerification') }}</button>
+          <button ref="backupCancelEl" class="btn btn-ghost" type="button" :disabled="backup.busy.value" @click="discard">{{ t('cancel') }}</button>
+          <button v-if="backup.pendingWorkspace.value" class="btn btn-ghost" type="button" :disabled="backup.busy.value" @click="backup.restore('merge')">{{ t('verifyRestoreCopy') }}</button>
+          <template v-else><button class="btn btn-ghost" type="button" :disabled="backup.busy.value" @click="backup.restore('merge')">{{ t('mergeRestore') }}</button>
+          <button class="btn btn-danger" type="button" :disabled="backup.busy.value" @click="backup.restore('replace')">{{ t('replaceLocal') }}</button></template>
         </div>
       </div>
     </div>
@@ -141,6 +137,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingToolsText as t } from '@/i18n/drawingTools'
 import FluidTransition from '@/components/visual/FluidTransition.vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
@@ -219,11 +216,11 @@ function cleanOrphanImages() {
 function exportBlueprint() {
   const blueprint = props.getBlueprint?.()
   if (!blueprint) {
-    emit('flash', '当前没有可导出的蓝图数据')
+    emit('flash', t('noBlueprintDataToExport'))
     return
   }
   exportDirectorBlueprint(blueprint)
-  emit('flash', '蓝图 JSON 已导出')
+  emit('flash', t('blueprintExported'))
   utilityOpen.value = false
 }
 
@@ -245,10 +242,10 @@ async function onBlueprintFilePicked(event: Event) {
     if (parsed && typeof parsed === 'object') {
       emit('loadBlueprint', parsed as Record<string, unknown>, request.signal)
     } else {
-      emit('flash', '无效的蓝图文件格式')
+      emit('flash', t('invalidBlueprintFormat'))
     }
   } catch {
-    if (current()) emit('flash', '读取蓝图 JSON 失败')
+    if (current()) emit('flash', t('readBlueprintFailed'))
   }
   if (current()) utilityOpen.value = false
 }

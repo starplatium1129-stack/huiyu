@@ -1,42 +1,42 @@
 <template>
   <div v-if="isDismissed">
-    <StudioTooltip content="重新打开推荐配方与复用">
+    <StudioTooltip :content="t('routeReopenTooltip')">
       <button ref="reopenButton" class="btn btn-quiet btn-sm managed-route-reopen-btn" type="button" @click="restoreBanner">
-        <ArchiveIcon name="info" /><span class="studio-control-label">推荐配方：{{ route.title }}</span>
+        <ArchiveIcon name="info" /><span class="studio-control-label">{{ t('routeReopenLabel', { title: route.title }) }}</span>
       </button>
     </StudioTooltip>
   </div>
   <details v-else ref="routeCard" class="managed-route-card" :open="!isCollapsed" @toggle="onToggle">
     <StudioDisclosureSummary class="managed-route-summary">
-      <span class="managed-route-heading"><span>推荐配方与复用<small v-if="route.experimental">实验路线</small></span><strong aria-live="polite">{{ route.title }}</strong></span>
+      <span class="managed-route-heading"><span>{{ t('routeHeading') }}<small v-if="route.experimental">{{ t('routeExperimental') }}</small></span><strong aria-live="polite">{{ route.title }}</strong></span>
     </StudioDisclosureSummary>
     <div data-disclosure-content class="managed-route-body">
-      <p class="managed-route-kicker">{{ route.engine === 'sd' ? '旧作品配方' : '系统推荐路线' }}</p>
+      <p class="managed-route-kicker">{{ route.engine === 'sd' ? t('routeLegacyKicker') : t('routeSystemKicker') }}</p>
       <p>{{ route.summary }}</p>
       <div class="managed-route-facts">
         <span>{{ promptFormatLabel(route.promptFormat) }}</span>
-        <span class="managed-route-status" :data-experimental="route.experimental || undefined">{{ route.experimental ? '实验路线' : '稳定路线' }}</span>
-        <span>{{ route.engine === 'sd' ? '双角色工作流' : '托管高质量工作流' }}</span>
+        <span class="managed-route-status" :data-experimental="route.experimental || undefined">{{ route.experimental ? t('routeExperimental') : t('routeStable') }}</span>
+        <span>{{ route.engine === 'sd' ? t('routeDualWorkflow') : t('routeManagedWorkflow') }}</span>
       </div>
       <ul class="managed-route-reasons">
         <li v-for="reason in route.reasons" :key="reason">{{ reason }}</li>
       </ul>
       <div v-if="recipes.length" class="successful-recipes">
-        <span>最近成功成片</span>
-        <StudioTooltip v-for="recipe in recipes" :key="recipe.id" anchor :content="busy ? '生成中，完成后可复用配方' : '复用这张作品的绘制设置'">
+        <span>{{ t('routeRecentSuccess') }}</span>
+        <StudioTooltip v-for="recipe in recipes" :key="recipe.id" anchor :content="busy ? t('routeReuseBusyTooltip') : t('routeReuseTooltip')">
           <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="$emit('reuse', recipe.id)">
             <span class="studio-control-label">{{ recipe.label }}</span>
           </button>
         </StudioTooltip>
       </div>
-      <div class="managed-route-actions" role="group" aria-label="推荐配方操作">
-        <StudioTooltip v-if="route.engine !== 'sd'" anchor :content="busy ? '生成中，完成后可采用推荐路线' : '用推荐配方更新当前绘制设置'">
+      <div class="managed-route-actions" role="group" :aria-label="t('routeActionsAria')">
+        <StudioTooltip v-if="route.engine !== 'sd'" anchor :content="busy ? t('routeApplyBusyTooltip') : t('routeApplyTooltip')">
           <button class="btn btn-primary btn-sm" type="button" :disabled="busy" @click="$emit('apply')">
-            <ArchiveIcon name="spark" /><span class="studio-control-label">采用推荐路线</span>
+            <ArchiveIcon name="spark" /><span class="studio-control-label">{{ t('routeApplyButton') }}</span>
           </button>
         </StudioTooltip>
-        <StudioTooltip content="关闭推荐，可从此处重新打开">
-          <button class="btn btn-quiet btn-icon btn-sm managed-route-dismiss" type="button" aria-label="关闭路线推荐" @click="dismissBanner">
+        <StudioTooltip :content="t('routeDismissTooltip')">
+          <button class="btn btn-quiet btn-icon btn-sm managed-route-dismiss" type="button" :aria-label="t('routeDismissAria')" @click="dismissBanner">
             <ArchiveIcon name="close" />
           </button>
         </StudioTooltip>
@@ -46,6 +46,7 @@
 </template>
 
 <script setup lang="ts">
+import { drawingToolsText as t } from '@/i18n/drawingTools'
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { computed, nextTick, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -122,7 +123,7 @@ const recipes = computed(() => props.history.toReversed()
   })
   .slice(0, 3)
   .map(entry => {
-    const title = entry.sceneTitle || (entry.story ? entry.story.slice(0, 12) : '自由创作')
+    const title = entry.sceneTitle || (entry.story ? entry.story.slice(0, 12) : t('routeFreeCreation'))
     const engine = entry.engine === 'krea2' ? 'Krea' : entry.engine === 'anima' ? 'Anima' : 'WAI'
     return { id: entry.id, label: `${title} · ${engine}` }
   }))

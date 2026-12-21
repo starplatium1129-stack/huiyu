@@ -49,8 +49,10 @@
 /* A compact workspace can lend its full canvas column to materials. Use that
    width for the scene context; character controls still query their own column. */
 .pb.atelier-workspace .material-content #stepChar { min-width:0; container-type:inline-size; }
-/* Keep all four expert tabs readable at the rail's minimum width. */
-@container materials (max-width:20rem) {
+/* Keep all four expert tabs readable across Chinese, English and Japanese labels at rail width. */
+@container materials (max-width:26rem) {
+  .pb.atelier-workspace .material-switch { margin-inline:var(--s-2); gap:2px; }
+  .pb.atelier-workspace .material-switch button { gap:var(--s-1); padding-inline:2px; font-size:var(--fs-label-sm); }
   .pb.atelier-workspace .material-switch .archive-icon { display:none; }
 }
 @container materials (min-width:640px) {

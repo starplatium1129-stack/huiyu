@@ -10,6 +10,7 @@ import { artworkRepository } from '@/storage/artworkRepository'
 import { clearRequestDraft } from '@/storage/requestDraft'
 import { VIDEO_REFERENCE_IMAGE_REQUEST_KEY as slot } from '@/utils/storageKeys'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
+import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 import { REFERENCE_TAG, referenceIdentity, type ReferenceRecipe } from './videoReferenceRecipe'
 import { checkReference, readReferences, referenceEntry, saveReference, type ReferenceEntry } from './referenceLibrary'
 
@@ -42,7 +43,7 @@ export function useVideoReferenceRequest(options: {
   function check() {
     signal.throwIfAborted()
     if (sameTempResultOwner(owner) && media === imageMediaSession() && repository === artworkRepository) return
-    issue.value = '工作区已变化，请返回原工作区核对参考图。'
+    issue.value = t('refReqWorkspaceChanged')
     blocked.value = true; history.value = []
     lifetime.abort()
     throw new Error(issue.value)
@@ -58,20 +59,22 @@ export function useVideoReferenceRequest(options: {
       if (!request || !mark || task.kind !== 'anima' || task.requestKey !== request.key
         || task.metadata.id && task.metadata.id !== task.taskId && !task.runtimeTask
         || task.input.modelId && task.input.modelId !== request.input.modelId)
-        throw new Error('参考图回执与原请求不符，请核对原任务。')
+        throw new Error(t('refReqReceiptMismatch'))
     },
   })
   const pending = computed(() => !!session.request.value)
   const progress = computed(() => {
     const label = referenceIdentity(session.request.value?.context?.history)?.label
-    return [label, session.task.value ? imageTaskMessage(session.task.value) : '正在确认参考图请求…'].filter(Boolean).join('：')
+    const statusText = session.task.value ? imageTaskMessage(session.task.value) : t('refReqConfirming')
+    if (label && statusText) return t('refReqProgressWithLabel', { label, message: statusText })
+    return label || statusText
   })
   function restore() {
     try {
       const request = session.restore()
-      if (request && (!request.submitted || !referenceIdentity(request.context?.history))) throw new Error('参考图请求不完整，已保留原记录。')
+      if (request && (!request.submitted || !referenceIdentity(request.context?.history))) throw new Error(t('refReqIncomplete'))
       if (recoverDirect) {
-        notice.value = '发现迁移前的直连请求。请手动核对原任务或请求取消，不会重新提交。'
+        notice.value = t('refReqMigratedNotice')
         return false
       }
       return !!request
@@ -79,7 +82,7 @@ export function useVideoReferenceRequest(options: {
       blocked.value = true; issue.value = message(error); return true
     }
   }
-  function message(error: unknown) { return error instanceof Error ? error.message : '参考图暂时不可用，请重试。' }
+  function message(error: unknown) { return error instanceof Error ? error.message : t('refReqUnavailableFallback') }
 
   async function refresh() {
     const read = ++serial
@@ -90,7 +93,7 @@ export function useVideoReferenceRequest(options: {
       check()
       if (serial === read) history.value = items
     } catch (error) {
-      if (!signal.aborted && serial === read) historyIssue.value = '历史读取失败：' + message(error)
+      if (!signal.aborted && serial === read) historyIssue.value = t('refReqHistoryReadFailed', { error: message(error) })
     } finally { if (serial === read) loading.value = false }
   }
 
@@ -101,10 +104,10 @@ export function useVideoReferenceRequest(options: {
       throw error
     })
     check()
-    if (revision !== options.revision()) { notice.value = '选择已变化，参考图保留在历史中。'; return }
+    if (revision !== options.revision()) { notice.value = t('refReqSelectionChanged'); return }
     await options.append(entry, blob)
     check()
-    notice.value = '已将「' + entry.name + '」添加到参考图末尾。'
+    notice.value = t('refReqAddedToEnd', { name: entry.name })
   }
 
   async function reuse(entry: ReferenceEntry) {
@@ -119,24 +122,24 @@ export function useVideoReferenceRequest(options: {
     check()
     const owned = session.request.value, task = session.task.value
     if (!owned) return
-    if (!task || !session.settled.value) throw new Error('原任务仍待确认，请稍后核对，不会重复提交。')
+    if (!task || !session.settled.value) throw new Error(t('refReqStillPending'))
     if (task.status !== 'succeeded') {
       await session.release()
-      if (task.status === 'cancelled') notice.value = '已取消参考图生成。'
+      if (task.status === 'cancelled') notice.value = t('refReqCancelled')
       else issue.value = imageTaskMessage(task)
       return
     }
     const marker = referenceIdentity(owned.context?.history)
-    if (!owned.context || !marker || !task.resultAvailable) throw new Error('原图尚未就绪，已保留任务，请稍后核对。')
+    if (!owned.context || !marker || !task.resultAvailable) throw new Error(t('refReqResultNotReady'))
     const { record, validated } = await saveReference(task, owned.context, repository, signal, check)
     check()
     const entry = referenceEntry(record)
-    if (!entry || entry.key !== marker.key) throw new Error('入册信息与原任务不符，已保留请求。')
+    if (!entry || entry.key !== marker.key) throw new Error(t('refReqArchiveMismatch'))
     await session.release()
     check()
     history.value = [entry, ...history.value.filter(item => item.id !== entry.id)]
     if (loading.value) void refresh()
-    notice.value = '参考图已保存，可从历史中添加。'
+    notice.value = t('refReqSavedToHistory')
     if (autoFill?.key === owned.key && autoFill.revision === options.revision() && !cancelling.value && entry.matchesProvider)
       await fill(entry, autoFill.revision, validated)
   }
@@ -149,7 +152,7 @@ export function useVideoReferenceRequest(options: {
       try {
         check()
         if (recipe) {
-          if (!key || !recipe.provider || recipe.issue) throw new Error('请先确认人物、服装和绘图服务。')
+          if (!key || !recipe.provider || recipe.issue) throw new Error(t('refReqConfirmInputs'))
           const { characterId, outfitId, viewId, provider, label } = recipe
           const context = { ...(recipe.studio ? { char: characterId } : { characterId }), outfitId,
             history: { sceneTitle: label, tags: [REFERENCE_TAG], manual_tags: recipe.accepted, outfitExplicit: true,
@@ -188,9 +191,9 @@ export function useVideoReferenceRequest(options: {
       reading?.abort()
       await active
       check()
-      if (!session.request.value || !await session.cancel()) notice.value = '已取消参考图生成。'
+      if (!session.request.value || !await session.cancel()) notice.value = t('refReqCancelled')
       else if (session.settled.value) await finish()
-      else notice.value = '已请求取消，请稍后核对原任务。'
+      else notice.value = t('refReqCancelRequested')
     } catch (error) { if (!signal.aborted) issue.value = message(error) }
     finally { cancelling.value = false }
   }
@@ -203,7 +206,7 @@ export function useVideoReferenceRequest(options: {
     try {
       check()
       await session.release()
-      issue.value = ''; notice.value = '已停止自动入册，没有删除原任务或原图。'
+      issue.value = ''; notice.value = t('refReqStoppedArchiving')
     } catch (error) { if (!signal.aborted) issue.value = message(error) }
     finally { busy.value = false }
   }

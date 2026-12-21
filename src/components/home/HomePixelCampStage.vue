@@ -12,7 +12,7 @@
         @pointerleave="onCanvasLeave"
         @click="onCanvasClick"
       />
-      <div class="camp-hotspots" role="group" aria-label="营地建筑入口">
+      <div class="camp-hotspots" role="group" :aria-label="t('hotspotsAria')">
         <button
           v-for="spot in buildingButtons"
           :key="spot.id"
@@ -37,11 +37,11 @@
 
     <div class="camp-stage-footer">
       <p class="camp-stage-caption" role="status">{{ captionText }}</p>
-      <div class="camp-actor-bar" role="group" aria-label="营地角色互动">
+      <div class="camp-actor-bar" role="group" :aria-label="t('actorBarAria')">
         <button
           type="button"
           class="btn btn-ghost btn-sm camp-actor-btn"
-          :aria-label="'与绫地宁宁打招呼'"
+          :aria-label="t('greetNeneAria')"
           @pointerenter="setHovered('nene')"
           @pointerleave="clearHovered('nene')"
           @focus="setHovered('nene')"
@@ -49,12 +49,12 @@
           @click="greetActor('nene')"
         >
           <span class="camp-actor-dot camp-actor-dot-nene" aria-hidden="true"></span>
-          <span>宁宁</span>
+          <span>{{ t('neneShort') }}</span>
         </button>
         <button
           type="button"
           class="btn btn-ghost btn-sm camp-actor-btn"
-          :aria-label="'与四季夏目打招呼'"
+          :aria-label="t('greetNatsumeAria')"
           @pointerenter="setHovered('natsume')"
           @pointerleave="clearHovered('natsume')"
           @focus="setHovered('natsume')"
@@ -62,7 +62,7 @@
           @click="greetActor('natsume')"
         >
           <span class="camp-actor-dot camp-actor-dot-natsume" aria-hidden="true"></span>
-          <span>夏目</span>
+          <span>{{ t('natsumeShort') }}</span>
         </button>
       </div>
     </div>
@@ -70,17 +70,17 @@
 </template>
 
 <script setup lang="ts">
+import { homeCampText as t, type HomeCampMessageKey } from '@/i18n/homeCamp'
 import { computed, onActivated, onDeactivated, onMounted, onScopeDispose, ref, watch } from 'vue'
 import { useIntersectionObserver } from '@vueuse/core'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { useMotionPreference } from '@/composables/useMotionPreference'
 import type { TerrariaSkyPhase } from '@/utils/terrariaDaylight'
-import {
-  CAMP_SKY_LABELS,
-  type CampActivityKind,
-  type CampBuildingId,
-  type CampCharacter,
-  type CampUnlocks,
+import type {
+  CampActivityKind,
+  CampBuildingId,
+  CampCharacter,
+  CampUnlocks,
 } from '@/utils/terrariaCamp'
 import {
   CAMP_BUILDING_RECTS,
@@ -123,30 +123,37 @@ const sim = createCampSimulation()
 let rafId = 0
 let lastTick = 0
 
+const skyBadgeKeys: Record<TerrariaSkyPhase, HomeCampMessageKey> = {
+  dawn: 'skyDawnBadge',
+  day: 'skyDayBadge',
+  dusk: 'skyDuskBadge',
+  night: 'skyNightBadge',
+}
+
 const buildingMeta = computed<Record<CampBuildingId, { label: string; hint: string }>>(() => ({
   easel: {
-    label: '林间画架',
-    hint: props.activity === 'drawing' ? '画架正亮灯作画中 · 点击前往绘制工作台' : '林间画架 · 点击进入绘制工作台',
+    label: t('buildingEaselLabel'),
+    hint: props.activity === 'drawing' ? t('buildingEaselHintDrawing') : t('buildingEaselHintIdle'),
   },
   cabin: {
-    label: '营地木屋',
-    hint: props.unlocks.cozyBench ? '营地木屋与长椅 · 点击走进角色房间' : '营地木屋 · 点击走进角色房间',
+    label: t('buildingCabinLabel'),
+    hint: props.unlocks.cozyBench ? t('buildingCabinHintBench') : t('buildingCabinHintIdle'),
   },
   campfire: {
-    label: '营地篝火',
-    hint: '中央篝火 · 点击拨旺火星并听听角色反应',
+    label: t('buildingCampfireLabel'),
+    hint: t('buildingCampfireHint'),
   },
   projector: {
-    label: '露天放映机',
+    label: t('buildingProjectorLabel'),
     hint: props.activity === 'video'
-      ? '放映机正在合成短片 · 点击查看故事短片'
+      ? t('buildingProjectorHintVideo')
       : props.unlocks.goldenProjector
-        ? '金色放映机 · 点击前往故事短片项目'
-        : '露天放映机 · 点击前往故事短片项目',
+        ? t('buildingProjectorHintGold')
+        : t('buildingProjectorHintIdle'),
   },
   chest: {
-    label: '作品宝箱',
-    hint: props.activity === 'celebrating' ? '新成片已入箱 · 点击打开我的作品' : '木质宝箱 · 点击翻看我的作品',
+    label: t('buildingChestLabel'),
+    hint: props.activity === 'celebrating' ? t('buildingChestHintCelebrating') : t('buildingChestHintIdle'),
   },
 }))
 
@@ -168,20 +175,17 @@ const buildingButtons = computed(() =>
   }),
 )
 
-const stageSummary = computed(() => {
-  const sky = CAMP_SKY_LABELS[props.phase]
-  return `绘遇像素创作营地，当前为${sky.badge}，包含画架、木屋、篝火、放映机与宝箱。`
-})
+const stageSummary = computed(() => t('stageSummary', { sky: t(skyBadgeKeys[props.phase]) }))
 
 const captionText = computed(() => {
   const target = hoveredId.value
-  if (target === 'nene') return '绫地宁宁 · 点击互动并听她讲一句营地近况'
-  if (target === 'natsume') return '四季夏目 · 点击互动并听她讲一句营地近况'
+  if (target === 'nene') return t('captionNene')
+  if (target === 'natsume') return t('captionNatsume')
   if (target) return buildingMeta.value[target].hint
-  if (props.activity === 'drawing') return `工坊灯已亮起 · ${props.activeTaskLabel || '画架正在绘图中'}`
-  if (props.activity === 'video') return `胶片卷盘转动中 · ${props.activeTaskLabel || '放映机正在合成短片'}`
-  if (props.activity === 'celebrating') return '新作品已经落进木质宝箱 · 点击宝箱前往作品馆'
-  return '点击画架、木屋、放映机、宝箱或草地小人，直接进入工作台或互动'
+  if (props.activity === 'drawing') return t('captionDrawing', { task: props.activeTaskLabel || t('captionDrawingFallback') })
+  if (props.activity === 'video') return t('captionVideo', { task: props.activeTaskLabel || t('captionVideoFallback') })
+  if (props.activity === 'celebrating') return t('captionCelebrating')
+  return t('captionDefault')
 })
 
 function drawNow() {

@@ -1,18 +1,19 @@
 <template>
-  <StudioDialog v-model:open="choosing" size="sm" title="使用拖入的图片" closedby="closerequest"
+  <StudioDialog v-model:open="choosing" size="sm" :title="t('dropImageTitle')" closedby="closerequest"
     :described-by="descriptionId" @close="closed">
     <p :id="descriptionId" class="drop-file-name">{{ selection?.name }}</p>
     <template #footer>
       <div class="drop-actions">
-        <button class="btn btn-ghost" type="button" @click="choosing = false">取消</button>
-        <button class="btn btn-ghost" type="button" @click="useImage('edit-image')">用作图生图原图</button>
-        <button class="btn btn-primary" type="button" autofocus @click="useImage('interrogate')">反推提示词</button>
+        <button class="btn btn-ghost" type="button" @click="choosing = false">{{ t('cancel') }}</button>
+        <button class="btn btn-ghost" type="button" @click="useImage('edit-image')">{{ t('useAsImg2Img') }}</button>
+        <button class="btn btn-primary" type="button" autofocus @click="useImage('interrogate')">{{ t('interrogatePrompt') }}</button>
       </div>
     </template>
   </StudioDialog>
 </template>
 
 <script setup lang="ts">
+import { desktopShellText as t } from '@/i18n/desktopShell'
 import { onMounted, onUnmounted, ref, shallowRef, useId, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
@@ -45,7 +46,7 @@ function refreshOwner() {
     imageAction = null
     choosing.value = false
     discardDesktopFiles()
-    toast.warning('工作区已切换，请重新拖入文件。')
+    toast.warning(t('workspaceSwitchedDrop'))
   }
 }
 const stopRuntime = onRuntimeChange(refreshOwner)
@@ -66,11 +67,11 @@ async function deliver(action: DesktopFileAction, files: File[], authority = own
     if (route.path !== target) await router.push(target)
     if (disposed || route.path !== target) return
     if (authority !== owner) {
-      toast.warning('工作区已切换，请重新拖入文件。')
+      toast.warning(t('workspaceSwitchedDrop'))
       return
     }
-    queueDesktopFiles(action, files, () => toast.warning('当前页面无法接收文件，请用页面的导入入口重试。'))
-  } catch { toast.warning('无法打开目标页面，请重试。') }
+    queueDesktopFiles(action, files, () => toast.warning(t('pageCannotReceiveFile')))
+  } catch { toast.warning(t('cannotOpenTargetPage')) }
 }
 
 function useImage(action: 'interrogate' | 'edit-image') {
@@ -93,7 +94,7 @@ async function drop(event: DragEvent) {
   if (working || choosing.value || selection.value || document.querySelector('dialog[open]')) return
   const files = Array.from(event.dataTransfer?.files ?? [])
   if (!files.length) return
-  if (files.length > 12) { toast.warning('一次最多导入 12 份文件。'); return }
+  if (files.length > 12) { toast.warning(t('tooManyFiles')); return }
   working = true
   const authority = owner
   try {
@@ -104,8 +105,8 @@ async function drop(event: DragEvent) {
     else if (kinds[0] === 'image' && files.length === 1) {
       selection.value = files[0]
       choosing.value = true
-    } else toast.warning('请分别拖入 Tavern 角色卡，或拖入一张不超过 16 MiB 的 PNG、JPEG 或 WebP。')
-  } catch { toast.warning('无法读取拖入的文件，请重试。') }
+    } else toast.warning(t('unsupportedDropFiles'))
+  } catch { toast.warning(t('cannotReadDropFiles')) }
   finally { working = false }
 }
 

@@ -575,14 +575,14 @@ async function transferToRoom(kind: 'chat' | 'background') {
     const entry = await repository.readArtwork(historyId, signal)
     if (!current() || workspace.displayedResultHistoryId.value !== historyId) return
     const sceneTitle = typeof entry?.sceneTitle === 'string' ? entry.sceneTitle.trim() || undefined : undefined
-    const name = (sceneTitle || currentCharacterLabel.value + ' · 画室成片').slice(0, 240)
+    const name = (sceneTitle || panelText('studioArtworkName', { character: currentCharacterLabel.value })).slice(0, 240)
     const image = parseCompanionChatImage({ path: entry?.image_id, imageId: entry?.image_id, name })
     if (!entry || String(entry.id) !== String(historyId) || !image?.imageId) { pb.flash(failure); return }
 
     if (kind === 'background') {
       failure = panelText('backgroundFailed')
       const confirmed = await setConfirmedChatRoomBackground(character, image)
-      if (current()) pb.flash(confirmed ? panelText('backgroundSet', { value1: character === 'nene' ? '宁宁' : '夏目' }) : failure)
+      if (current()) pb.flash(confirmed ? panelText('backgroundSet', { value1: character === 'nene' ? panelText('neneShort') : panelText('natsumeShort') }) : failure)
       return
     }
     failure = panelText('roomFailed')

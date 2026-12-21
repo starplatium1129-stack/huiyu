@@ -15,6 +15,9 @@ const messages = {
   cancel: "取消",
   outfit: "已换装为「{outfitOverrideLabel}」",
   restoreOutfit: "恢复原服装",
+  studioArtworkName: "{character} · 画室成片",
+  neneShort: "宁宁",
+  natsumeShort: "夏目",
 } as const
 
 export type DrawingCanvasActionsMessageKey = keyof typeof messages

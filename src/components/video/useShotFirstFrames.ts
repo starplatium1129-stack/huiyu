@@ -17,6 +17,7 @@ import { hasRuntimeTasks, submitRuntimeTask, recoverRuntimeTaskRequest, waitForR
 import { readFirstFrameRequest } from '@/application/studio/videoInputs'
 import type { FirstFrameRequest } from '@/types/generation'
 import type { ShotDraft } from './shotListTypes'
+import { videoWorkspaceLogicText as t } from '@/i18n/videoWorkspaceLogic'
 
 const KREA2_SIZE_BY_ASPECT = {
   landscape: { width: 1536, height: 1024 }, portrait: { width: 1024, height: 1536 }, square: { width: 1024, height: 1024 },
@@ -31,7 +32,7 @@ async function firstFrameModel(signal: AbortSignal): Promise<FirstFrameModel> {
   })
   const id = status.provider === 'native' ? 'krea2-turbo' : 'krea2-turbo-fp8'
   const model = status.models?.find(entry => entry?.id === id && entry.family === 'krea2')
-  if (!model?.available) throw new Error(model?.unavailableReason || '请在控制室准备 Krea 2 Turbo，再生成分镜首帧。')
+  if (!model?.available) throw new Error(model?.unavailableReason || t('firstFrameNeedKrea2'))
   return id
 }
 
@@ -56,14 +57,14 @@ export function useShotFirstFrames(options: {
     const request = active
     if (!request) return
     try {
-      if (request.authority !== authority(request.transport)) throw new Error('首帧连接已更换，未向新连接发送取消，请核对原请求。')
+      if (request.authority !== authority(request.transport)) throw new Error(t('firstFrameCancelConnectionChanged'))
       if (request.transport === 'runtime') await cancelRuntimeTaskKey(request.key)
       else await cancelDirectImageRequest('krea2', request.key, runtimeResourceIdentity())
-    } catch (error) { options.onError(error instanceof Error ? error.message : '取消意图尚未确认，请重新查询原请求；不会重新生成。') }
+    } catch (error) { options.onError(error instanceof Error ? error.message : t('firstFrameCancelUnconfirmed')) }
   }
   // Leaving only releases observations. The saved request remains recoverable.
   onScopeDispose(() => { disposed = true; controller?.abort() })
-  useTrackedTask(() => ({ kind: 'image', title: '分镜首帧生成', route: '/video-studio?mode=shots', status: taskStatus.value, message: firstFrameProgress.value }), { cancel: cancelFirstFrames })
+  useTrackedTask(() => ({ kind: 'image', title: t('firstFrameTaskTitle'), route: '/video-studio?mode=shots', status: taskStatus.value, message: firstFrameProgress.value }), { cancel: cancelFirstFrames })
 
   async function generateFirstFrames(shots: ShotDraft[], aspect: VideoAspect) {
     if (disposed || firstFrameBusy.value) return
@@ -76,7 +77,7 @@ export function useShotFirstFrames(options: {
         return { ...item, owner, previous: [item.shot.imageId, item.shot.imageName, item.shot.imageUrl] }
       })
     if (!pending.length) {
-      options.onError('没有待生成首帧的镜头；已有图片但尚未挂载时，请在镜头上重试读取，不会重新生成。')
+      options.onError(t('firstFrameNonePending'))
       return
     }
     firstFrameBusy.value = true; taskStatus.value = 'running'
@@ -95,7 +96,7 @@ export function useShotFirstFrames(options: {
         for (let i = 0; i < pending.length; i++) {
           signal.throwIfAborted()
           if (runtime !== runtimeResourceIdentity() || !sameSource())
-            throw new Error('首帧连接已更换，已停止后续镜头；请在原连接核对原请求。')
+            throw new Error(t('firstFrameConnectionChangedStopped'))
           const { shot, owner, previous } = pending[i]
           const current = () => !disposed && !signal.aborted && !owner.signal.aborted
             && sameSource() && runtime === runtimeResourceIdentity()
@@ -121,7 +122,7 @@ export function useShotFirstFrames(options: {
             }
             active = request
             if (request.authority !== authority(request.transport) || (request.transport === 'runtime') !== hasRuntimeTasks())
-              throw new Error('首帧请求属于原工作区或连接，请返回原连接核对；不会创建替代任务。')
+              throw new Error(t('firstFrameRequestOtherWorkspace'))
             frameSignal.throwIfAborted()
             if (!current()) continue
             let blob: Blob, upload: VideoImageUploadResponse, resultAlias = ''
@@ -136,7 +137,7 @@ export function useShotFirstFrames(options: {
               if (!current()) continue
               blob = await fetchRuntimeResult(runtimeResultPath(task), frameSignal, task)
               resultAlias = task.resultRefs.find(value => value.index === 0)?.alias || ''
-              if (!resultAlias) throw new Error('首帧任务缺少图片凭据')
+              if (!resultAlias) throw new Error(t('firstFrameMissingAlias'))
               if (!current()) continue
               upload = await importVideoImage(task.taskId, resultAlias, 0, frameSignal)
             } else {
@@ -188,12 +189,12 @@ export function useShotFirstFrames(options: {
         }
         if (!disposed && !signal.aborted) {
           if (failed || completed || cancelledCount) options.onError(failed || cancelledCount
-            ? `${failed} 个镜头首帧失败，${cancelledCount} 个已安全取消；再次生成只重试这些已结算项，其余先核对原任务。` : '')
+            ? t('firstFrameBatchSummary', { failed, cancelled: cancelledCount }) : '')
           taskStatus.value = failed ? 'failed' : completed ? 'succeeded' : 'cancelled'
         }
       })
     } catch (error) {
-      if (!disposed && !signal.aborted) { taskStatus.value = 'failed'; options.onError(error instanceof Error ? error.message : '首帧生成失败') }
+      if (!disposed && !signal.aborted) { taskStatus.value = 'failed'; options.onError(error instanceof Error ? error.message : t('firstFrameFailed')) }
     } finally {
       stopRuntime()
       for (const { shot, owner } of pending) if (options.frameRequests.get(shot) === owner) options.frameRequests.delete(shot)

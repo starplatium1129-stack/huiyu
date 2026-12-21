@@ -1,0 +1,30 @@
+import type { PopularPickersMessageKey } from '../popularPickers'
+
+export default {
+  all: 'All',
+  adultCategory: 'R18',
+  blueprintCategoriesAria: 'Blueprint categories',
+  sceneSuggestions: 'Scene suggestions',
+  allScenesCount: 'All {count} scenes',
+  curatedCount: '{count} curated picks',
+  suggestionActionsAria: 'Scene suggestion actions',
+  rotateBatch: 'Shuffle',
+  collapseSuggestions: 'Show picks',
+  viewAll: 'View all',
+  currentCharSuggestionsAria: 'Scene suggestions for current character',
+  suggestionsLoadFailed: 'Could not load scene suggestions',
+  reloadScenes: 'Reload scenes',
+  loadingSuggestions: 'Loading scene suggestions for this character…',
+  noMatchingSuggestions: 'No matching scene suggestions',
+
+  chooseFromFranchiseAndPortrait: 'Pick by series and portrait',
+  characterFallback: 'Character',
+  leadKicker: 'Lead for this scene',
+  selectCharacterPrompt: 'Choose a character',
+  browseAllCharacters: 'Browse all {count} characters',
+  pickLeadTitle: 'Choose the lead character',
+  pickLeadDescription: 'Filter by series first, then select a portrait to bring them into the studio.',
+  outfitBookTitle: 'Outfit lookbook',
+  officialOutfitsCount: '{count} official outfits',
+  officialOutfitsAria: 'Official outfits',
+} satisfies Readonly<Record<PopularPickersMessageKey, string>>

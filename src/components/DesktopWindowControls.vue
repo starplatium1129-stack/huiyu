@@ -1,17 +1,17 @@
 <template>
-  <div v-if="bridge" class="window-controls" role="group" aria-label="窗口操作">
-    <StudioTooltip content="最小化">
-      <button type="button" aria-label="最小化" @click="run('minimizeWindow')">
+  <div v-if="bridge" class="window-controls" role="group" :aria-label="t('windowControlsAria')">
+    <StudioTooltip :content="t('minimize')">
+      <button type="button" :aria-label="t('minimize')" @click="run('minimizeWindow')">
         <ArchiveIcon name="window-minimize" />
       </button>
     </StudioTooltip>
-    <StudioTooltip :content="maximized ? '还原' : '最大化'">
-      <button type="button" :aria-label="maximized ? '还原' : '最大化'" @click="run('toggleMaximizeWindow')">
+    <StudioTooltip :content="maximized ? t('restore') : t('maximize')">
+      <button type="button" :aria-label="maximized ? t('restore') : t('maximize')" @click="run('toggleMaximizeWindow')">
         <ArchiveIcon :name="maximized ? 'window-restore' : 'window-maximize'" />
       </button>
     </StudioTooltip>
-    <StudioTooltip content="关闭">
-      <button class="window-close" type="button" aria-label="关闭" @click="run('closeWindow')">
+    <StudioTooltip :content="t('close')">
+      <button class="window-close" type="button" :aria-label="t('close')" @click="run('closeWindow')">
         <ArchiveIcon name="window-close" />
       </button>
     </StudioTooltip>
@@ -19,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import { desktopShellText as t } from '@/i18n/desktopShell'
 import { onActivated, onDeactivated, onMounted, onUnmounted, ref } from 'vue'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { useToast } from '@/composables/useToast'
@@ -32,7 +33,7 @@ let subscription: number | null = null
 
 async function run(action: 'minimizeWindow' | 'toggleMaximizeWindow' | 'closeWindow') {
   try { await bridge?.[action]() }
-  catch { if (subscription !== null) toast.warning('窗口操作未完成，请重试。') }
+  catch { if (subscription !== null) toast.warning(t('windowActionFailed')) }
 }
 
 async function start() {

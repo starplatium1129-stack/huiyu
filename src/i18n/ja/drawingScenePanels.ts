@@ -45,4 +45,8 @@ export default {
   visualHint: "動作・表情・衣装・光と影を入力…",
   detach: "シーンのリンクを解除",
   detached: "リンクを解除しました。現在のストーリーは保持されています。",
+  storyChip1: "放課後、桜の木の下で待っている寧々",
+  storyChip2: "海辺で初めて日の出を見るナツメ",
+  storyChip3: "夏祭りで浴衣を着て花火を見上げる夜",
+  storyChip4: "雪の日にマフラーを巻く優しい一瞬",
 } satisfies Readonly<Record<DrawingScenePanelsMessageKey, string>>

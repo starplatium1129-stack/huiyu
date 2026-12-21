@@ -1,17 +1,16 @@
 <template>
   <section class="video-panel shot-progress-panel" aria-live="polite">
     <div class="video-panel-heading">
-      <div><span class="video-step">03 · 批量进度</span><h2>{{ statusLabel }}</h2></div>
-      <span class="shot-progress-stats">{{ succeeded }} / {{ total }} 镜成功 · {{ failed }} 失败</span>
+      <div><span class="video-step">{{ videoShotEditorText('progressStep') }}</span><h2>{{ statusLabel }}</h2></div>
+      <span class="shot-progress-stats">{{ videoShotEditorText('progressStats', { succeeded, total, failed }) }}</span>
     </div>
-    <div class="video-progress" role="progressbar" aria-label="分镜批次进度" :aria-valuenow="progressPercent" aria-valuemin="0" aria-valuemax="100"><i :style="{ '--progress': progressPercent + '%' }"></i></div>
+    <div class="video-progress" role="progressbar" :aria-label="videoShotEditorText('progressBarAria')" :aria-valuenow="progressPercent" aria-valuemin="0" aria-valuemax="100"><i :style="{ '--progress': progressPercent + '%' }"></i></div>
     <p class="video-install-note">
-      {{ linkLastFrame ? '镜头间已自动衔接上一镜尾帧；' : '已关闭尾帧衔接；' }}
-      单镜约 2.5–6 分钟（standard 档），可离开页面，任务在后台继续。
+      {{ videoShotEditorText(linkLastFrame ? 'progressNoteLinked' : 'progressNoteUnlinked') }}
     </p>
     <template v-if="concatUrl">
-      <div class="shot-concat-heading"><strong>整片预览</strong><TaskMediaDownload class="btn btn-ghost" :src="concatUrl">下载整片 MP4</TaskMediaDownload></div>
-      <StudioMediaPlayer :key="concatUrl" class="shot-concat-player" kind="video" :deferred-preview-ratio="previewRatio" :src="concatUrl" label="整片预览" :transcript="transcript" />
+      <div class="shot-concat-heading"><strong>{{ videoShotEditorText('progressFullPreview') }}</strong><TaskMediaDownload class="btn btn-ghost" :src="concatUrl">{{ videoShotEditorText('progressDownloadMp4') }}</TaskMediaDownload></div>
+      <StudioMediaPlayer :key="concatUrl" class="shot-concat-player" kind="video" :deferred-preview-ratio="previewRatio" :src="concatUrl" :label="videoShotEditorText('progressFullPreview')" :transcript="transcript" />
     </template>
   </section>
 </template>
@@ -19,6 +18,7 @@
 <script setup lang="ts">
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import TaskMediaDownload from '@/components/tasks/TaskMediaDownload.vue'
+import { videoShotEditorText } from '@/i18n/videoShotEditor'
 
 defineProps<{
   statusLabel: string
