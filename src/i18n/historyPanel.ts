@@ -1,0 +1,45 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  sectionLabel: "作品历史",
+  title: "最近作品",
+  batchActions: "已选作品操作",
+  addToStoryboardCount: "加入分镜 ({length})",
+  cancel: "取消",
+  loadingRecent: "正在读取最近作品…",
+  loading: "正在读取…",
+  retry: "重新读取",
+  emptyHint: "还没有保存的作品。生成后点“存入作品册”，把喜欢的这一刻留在这里。",
+  browseFeaturedScenes: "浏览精选场景",
+  viewArtwork: "查看完整作品：{title}",
+  untitled: "未命名作品",
+  thumbnailAlt: "历史作品缩略图",
+  previewNotLoaded: "暂未载入预览",
+  selectArtwork: "选择作品：{title}",
+  favorited: "已收藏",
+  previewBadge: "预览",
+  seed: "Seed {seed}",
+  itemActions: "历史操作",
+  addToStoryboardHint: "把这张图加入分镜短片待带入列表",
+  addToStoryboard: "加入分镜",
+  copyRecipe: "复制配方",
+  deleteHistory: "删除历史",
+  mossJob: "查看 MOSS 原任务",
+  qwenJob: "查看 Qwen 原任务",
+  qwenEdit: "用 Qwen 编辑",
+  remix: "沿用配方",
+  continueArtwork: "继续创作",
+  galleryItem: "在作品册查看",
+  finishCurrentBeforeQwen: "请先完成当前操作，再打开 Qwen 作品",
+  artworkOpenFailed: "作品尚未打开，请重试",
+  popularCharacter: "热门角色",
+  characterNene: "宁宁",
+  characterNatsume: "夏目",
+  characterBoth: "宁宁与夏目",
+} as const
+
+export type HistoryPanelMessageKey = keyof typeof messages
+export const historyPanelText = createLocaleBook('historyPanel', messages, {
+  en: () => import('./en/historyPanel'),
+  ja: () => import('./ja/historyPanel'),
+})

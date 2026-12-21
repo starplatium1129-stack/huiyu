@@ -1,77 +1,77 @@
 <template>
-  <section class="history-wrap" aria-label="作品历史">
+  <section class="history-wrap" :aria-label="t('sectionLabel')">
     <div class="history-head">
       <div class="history-heading">
-        <h3 class="panel-title">最近作品</h3>
+        <h3 class="panel-title">{{ t('title') }}</h3>
         <span v-if="items.length" class="history-count">{{ items.length }}</span>
       </div>
-      <span v-if="selectedEntries.length" class="history-batch" role="group" aria-label="已选作品操作">
+      <span v-if="selectedEntries.length" class="history-batch" role="group" :aria-label="t('batchActions')">
         <button class="btn btn-primary btn-sm" type="button" :disabled="transferBusy" :aria-busy="transferBusy" @click="$emit('to-shots-batch', selectedEntries)">
-          <ArchiveIcon name="gallery" />加入分镜 ({{ selectedEntries.length }})
+          <ArchiveIcon name="gallery" />{{ t('addToStoryboardCount', { length: selectedEntries.length }) }}
         </button>
-        <button class="btn btn-quiet btn-sm" type="button" @click="clearSelection">取消</button>
+        <button class="btn btn-quiet btn-sm" type="button" @click="clearSelection">{{ t('cancel') }}</button>
       </span>
     </div>
-    <div v-if="loading && !items.length" class="history-empty" role="status">正在读取最近作品…</div>
+    <div v-if="loading && !items.length" class="history-empty" role="status">{{ t('loadingRecent') }}</div>
     <div v-else-if="error && !items.length" class="history-empty" role="status">
-      <span>{{ error }}</span><button class="btn btn-ghost btn-sm" type="button" @click="$emit('retry')">重新读取</button>
+      <span>{{ error }}</span><button class="btn btn-ghost btn-sm" type="button" @click="$emit('retry')">{{ t('retry') }}</button>
     </div>
     <div v-else-if="!items.length" class="history-empty" role="status">
       <ArchiveIcon name="image" class="history-empty-icon" />
-      <span>还没有保存的作品。生成后点“存入作品册”，把喜欢的这一刻留在这里。</span>
-      <RouterLink to="/popular-scenes" class="btn btn-primary btn-sm tw:mt-s-2"><ArchiveIcon name="spark" />浏览精选场景</RouterLink>
+      <span>{{ t('emptyHint') }}</span>
+      <RouterLink to="/popular-scenes" class="btn btn-primary btn-sm tw:mt-s-2"><ArchiveIcon name="spark" />{{ t('browseFeaturedScenes') }}</RouterLink>
     </div>
     <div v-if="error && items.length" class="history-empty" role="status">
-      <span>{{ error }}</span><button class="btn btn-ghost btn-sm" type="button" :disabled="loading" @click="$emit('retry')">{{ loading ? '正在读取…' : '重新读取' }}</button>
+      <span>{{ error }}</span><button class="btn btn-ghost btn-sm" type="button" :disabled="loading" @click="$emit('retry')">{{ loading ? t('loading') : t('retry') }}</button>
     </div>
     <ArtworkHistoryThumbnails v-slot="{ thumbs, rejectThumbnail }" :items="items" :active="active" :demand="thumbnailDemand">
       <div v-if="items.length" ref="historyList" class="history-list">
         <article v-for="item in items" :key="item.id" ref="cards" class="history-item"
           @focusin="focused = String(item.id)" @focusout="focused = null" :data-artwork-id="item.id" :data-selected="selectedSet.has(item.id) || undefined">
           <div class="history-thumb">
-            <button class="history-preview" type="button" :aria-label="'查看完整作品：' + (item.sceneTitle || item.story || '未命名作品')" @click="openPreview(item, $event)">
-              <img :crossorigin="runtimeResourceCors()" v-if="thumbs.get(String(item.id))" :src="resolveRuntimeUrl(thumbs.get(String(item.id)))" alt="历史作品缩略图"
+            <button class="history-preview" type="button" :aria-label="t('viewArtwork', { title: item.sceneTitle || item.story || t('untitled') })" @click="openPreview(item, $event)">
+              <img :crossorigin="runtimeResourceCors()" v-if="thumbs.get(String(item.id))" :src="resolveRuntimeUrl(thumbs.get(String(item.id)))" :alt="t('thumbnailAlt')"
                 :loading="isSupported && !previewItem && thumbnailDemand.has(String(item.id)) ? 'eager' : 'lazy'" @error="rejectThumbnail(item.id, $event)">
-              <div v-else class="history-placeholder"><ArchiveIcon name="image" /><span>暂未载入预览</span></div>
+              <div v-else class="history-placeholder"><ArchiveIcon name="image" /><span>{{ t('previewNotLoaded') }}</span></div>
               <span class="history-thumb-scrim" aria-hidden="true" />
             </button>
             <StudioCheckbox class="history-pick" :checked="selectedSet.has(item.id)"
-              :label="'选择作品：' + (item.sceneTitle || item.story || item.id)"
+              :label="t('selectArtwork', { title: item.sceneTitle || item.story || item.id })"
               @update:checked="setSelected(item.id, $event)" />
             <div class="history-thumb-pills" aria-hidden="true">
-              <span v-if="item.favorite" class="history-fav-pill" title="已收藏"><ArchiveIcon name="love" /></span>
-              <span v-if="item.engine === 'anima' && item.preview" class="history-preview-pill">预览</span>
+              <span v-if="item.favorite" class="history-fav-pill" :title="t('favorited')"><ArchiveIcon name="love" /></span>
+              <span v-if="item.engine === 'anima' && item.preview" class="history-preview-pill">{{ t('previewBadge') }}</span>
               <span class="history-version-pill">v{{ item.version || 1 }}</span>
             </div>
           </div>
           <div class="history-main">
             <div class="history-title-row">
-              <div class="history-card-title">{{ item.sceneTitle || item.story || '未命名作品' }}</div>
-              <span v-if="item.favorite" class="sr-only">已收藏</span>
+              <div class="history-card-title">{{ item.sceneTitle || item.story || t('untitled') }}</div>
+              <span v-if="item.favorite" class="sr-only">{{ t('favorited') }}</span>
             </div>
             <div class="history-meta">
               <span v-if="item.engine === 'anima' || item.engine === 'krea2'" class="history-chip history-chip--engine">
                 <i class="history-chip-dot" aria-hidden="true" />{{ engineSummary(item) }}
               </span>
               <span v-if="item.size" class="history-chip history-chip--mono">{{ item.size.replace('x', ' × ') }}</span>
-              <span class="history-seed">Seed {{ item.seed ?? -1 }}</span>
+              <span class="history-seed">{{ t('seed', { seed: item.seed ?? -1 }) }}</span>
             </div>
-            <div class="history-footer" role="group" aria-label="历史操作">
+            <div class="history-footer" role="group" :aria-label="t('itemActions')">
               <button class="btn btn-ghost btn-sm history-resume-btn" type="button" :disabled="item.engine === 'qwen-image' && !canOpenQwen" @click="resume(item, true)">
                 <ArchiveIcon name="spark" /><span>{{ resumeLabel(item) }}</span>
               </button>
               <div class="history-tool-group">
-                <StudioTooltip anchor content="把这张图加入分镜短片待带入列表">
-                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" aria-label="加入分镜" :disabled="transferBusy" :aria-busy="transferBusy" @click="$emit('to-shots', item)"><ArchiveIcon name="gallery" /></button>
+                <StudioTooltip anchor :content="t('addToStoryboardHint')">
+                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" :aria-label="t('addToStoryboard')" :disabled="transferBusy" :aria-busy="transferBusy" @click="$emit('to-shots', item)"><ArchiveIcon name="gallery" /></button>
                 </StudioTooltip>
-                <StudioTooltip v-if="item.engine !== 'qwen-image'" content="复制配方">
-                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" aria-label="复制配方" @click="$emit('duplicate', item)"><ArchiveIcon name="copy" /></button>
+                <StudioTooltip v-if="item.engine !== 'qwen-image'" :content="t('copyRecipe')">
+                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" :aria-label="t('copyRecipe')" @click="$emit('duplicate', item)"><ArchiveIcon name="copy" /></button>
                 </StudioTooltip>
-                <StudioTooltip v-else-if="item.image_id && originalTask(item)" anchor content="查看 Qwen 原任务">
-                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" aria-label="查看 Qwen 原任务" :disabled="!canOpenQwen" @click="resume(item)"><ArchiveIcon name="queue" /></button>
+                <StudioTooltip v-else-if="item.image_id && originalTask(item)" anchor :content="t('qwenJob')">
+                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn" type="button" :aria-label="t('qwenJob')" :disabled="!canOpenQwen" @click="resume(item)"><ArchiveIcon name="queue" /></button>
                 </StudioTooltip>
-                <StudioTooltip content="删除历史">
-                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn history-delete-btn" type="button" aria-label="删除历史" @click="$emit('delete', item)"><ArchiveIcon name="trash" /></button>
+                <StudioTooltip :content="t('deleteHistory')">
+                  <button class="btn btn-quiet btn-icon btn-sm history-tool-btn history-delete-btn" type="button" :aria-label="t('deleteHistory')" @click="$emit('delete', item)"><ArchiveIcon name="trash" /></button>
                 </StudioTooltip>
               </div>
             </div>
@@ -86,6 +86,7 @@
 
 <script setup lang="ts">
 import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl'
+import { historyPanelText as t } from '@/i18n/historyPanel'
 
 import { computed, defineAsyncComponent, nextTick, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
 import { useIntersectionObserver } from '@vueuse/core'
@@ -127,13 +128,13 @@ function originalTask(item: ArtworkRecord) {
   return typeof item.taskId === 'string' && item.taskId.trim() ? item.taskId : ''
 }
 function resumeLabel(item: ArtworkRecord) {
-  if (item.engine !== 'qwen-image') return '继续创作'
-  return item.image_id ? '用 Qwen 编辑' : artworkContinueTarget(item).label
+  if (item.engine !== 'qwen-image') return t('continueArtwork')
+  return item.image_id ? t('qwenEdit') : artworkContinueTarget(item, 'regen', t).label
 }
 async function resume(item: ArtworkRecord, editImage = false) {
   if (item.engine !== 'qwen-image') { emit('resume', item); return }
   if (openingQwen.value) return
-  if (!canOpenQwen.value) { toast.show('请先完成当前操作，再打开 Qwen 作品', 'warning'); return }
+  if (!canOpenQwen.value) { toast.show(t('finishCurrentBeforeQwen'), 'warning'); return }
   openingQwen.value = true
   try {
     const job = originalTask(item)
@@ -145,7 +146,7 @@ async function resume(item: ArtworkRecord, editImage = false) {
     } else if (!await router.push(artworkContinueTarget(item).to)) return
   } catch { /* A failed navigation is reported below, just like an aborted one. */ }
   finally { openingQwen.value = false }
-  toast.show('作品尚未打开，请重试', 'warning')
+  toast.show(t('artworkOpenFailed'), 'warning')
 }
 
 const selectedSet = ref(new Set<string | number>())
@@ -213,9 +214,9 @@ function engineSummary(item: ArtworkRecord): string {
   const engineName = item.engine === 'krea2' ? 'Krea 2' : 'Anima'
   if (item.subject === 'popular' || item.characterId) {
     const popChar = sceneStore.popularCharacters.find(c => c.id === (item.characterId || item.character))
-    return `${engineName} · ${popChar?.displayName || '热门角色'}`
+    return `${engineName} · ${popChar?.displayName || t('popularCharacter')}`
   }
-  const charLabel = item.character === 'natsume' ? '夏目' : item.character === 'triad' ? '宁宁与夏目' : '宁宁'
+  const charLabel = item.character === 'natsume' ? t('characterNatsume') : item.character === 'triad' ? t('characterBoth') : t('characterNene')
   return `${engineName} · ${charLabel}`
 }
 
