@@ -3,11 +3,10 @@ import path from 'node:path';
 import * as safe from './delivery-paths.ts';
 import { writeStoreZip } from '../maintenance/pack-media-packs.ts';
 
-// These small, app-owned entry points ship with every gateway. The Python
-// interpreter, libraries and models remain in the user's AI workspace.
+// These small, app-owned entry points ship with every gateway. Python scripts
+// (including native_gpt_sovits.py) live in the optional Python extension pack.
 export const bundledVoiceFiles = [
   'scripts/lib/managed-voice.ps1',
-  'tools/voice/native_gpt_sovits.py',
 ] as const;
 
 // Keep the existing extension inventory stable for users of optional inference.
@@ -105,7 +104,7 @@ export function assertNativeDesktopFiles(paths: string[]) {
   for (const name of voicePaths) {
     if (!paths.includes(name)) throw Error('Missing bundled desktop voice file: ' + name);
   }
-  const pythonFile = paths.find(name => !voicePaths.has(name) && /(?:\.(?:py[cdow]?|whl)(?:\.(?:br|gz))?$|(?:^|\/)(?:python[^/]*\.(?:exe|dll|zip)|(?:lib)?torch[^/]*\.dll)$)/i.test(name));
+  const pythonFile = paths.find(name => /(?:\.(?:py[cdow]?|whl)(?:\.(?:br|gz))?$|(?:^|\/)(?:python[^/]*\.(?:exe|dll|zip)|(?:lib)?torch[^/]*\.dll)$)/i.test(name));
   if (pythonFile) throw Error('Python payload in the default desktop installer: ' + pythonFile);
 }
 

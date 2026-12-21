@@ -5,18 +5,21 @@ import { noLinks, child, within, readBytes, digest, writeAtomic } from '../lib/r
 import { errorMessage } from '../lib/runtime-errors.ts';
 
 const isPortrait = (relative: string) => /^characters\/popular-[a-z0-9_-]+\.(png|jpe?g|webp)$/i.test(relative);
+const isParticle = (relative: string) => /^particles\/p_[a-z0-9_-]+\.json$/i.test(relative);
+const isDeferredPortraitAsset = (relative: string) => isPortrait(relative) || isParticle(relative);
 const isBuiltinLive2d = (relative: string) => /^live2d(?:\/|$)/i.test(relative);
 /** Brand masters produce the shipped SVG/ICO/tray assets; they are not runtime URLs.
- * Slim installers omit full-res popular portraits (media packs) and built-in Live2D
- * character packs (optional Live2D extension, unless AICS_BUNDLE_LIVE2D=1) while
- * retaining thumbnails, core hero art, and particle clouds. */
+ * Slim installers omit full-res popular portraits and their particle point clouds
+ * (bundled in the on-demand portraits media pack) plus built-in Live2D character
+ * packs (optional Live2D extension, unless AICS_BUNDLE_LIVE2D=1) while retaining
+ * thumbnails and core hero art. */
 function includeAsset(relative: string, profile = 'full'): boolean {
   if (relative === 'app-icon.png' || relative === 'brand-mark.svg'
     || /\.(?:[cm]?ts|map)$/i.test(relative)
     || /^(?:character-references|live2d-candidates)(?:\/|$)/i.test(relative)) {
     return false;
   }
-  if (profile === 'slim' && isPortrait(relative)) return false;
+  if (profile === 'slim' && isDeferredPortraitAsset(relative)) return false;
   if (profile === 'slim' && process.env.AICS_BUNDLE_LIVE2D !== '1' && isBuiltinLive2d(relative)) return false;
   return true;
 }
@@ -58,7 +61,7 @@ async function applyResourceProfile({ root, gatewayRoot, profile = 'full', local
       const rel = prefix + name;
       const file = child(directory, name);
       const stat = noLinks(fs, file);
-      if (profile === 'slim' && stat?.isFile() && isPortrait(rel)) {
+      if (profile === 'slim' && stat?.isFile() && isDeferredPortraitAsset(rel)) {
         deferredPortraits.push({ path: 'assets/' + rel, bytes: stat.size });
         continue;
       }
@@ -69,12 +72,13 @@ async function applyResourceProfile({ root, gatewayRoot, profile = 'full', local
   }
   if (!local) walk(source);
   else if (profile === 'slim') {
-    const charsDir = path.join(source, 'characters');
-    if (fs.existsSync(charsDir)) {
-      for (const name of fs.readdirSync(charsDir).sort()) {
-        const rel = 'characters/' + name;
-        if (!isPortrait(rel)) continue;
-        const stat = noLinks(fs, child(charsDir, name));
+    for (const subdir of ['characters', 'particles']) {
+      const targetDir = path.join(source, subdir);
+      if (!fs.existsSync(targetDir)) continue;
+      for (const name of fs.readdirSync(targetDir).sort()) {
+        const rel = `${subdir}/${name}`;
+        if (!isDeferredPortraitAsset(rel)) continue;
+        const stat = noLinks(fs, child(targetDir, name));
         if (stat?.isFile()) deferredPortraits.push({ path: 'assets/' + rel, bytes: stat.size });
       }
     }

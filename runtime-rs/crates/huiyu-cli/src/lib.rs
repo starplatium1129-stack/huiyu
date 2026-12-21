@@ -5,6 +5,8 @@ pub mod files;
 pub mod media;
 pub mod query;
 pub mod receipt;
+#[path = "../../../../tools/cli-anything-huiyu/runner.rs"]
+pub mod runner;
 pub mod transport;
 
 use arguments::{Call, key};

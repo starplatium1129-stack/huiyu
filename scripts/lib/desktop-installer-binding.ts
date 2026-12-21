@@ -40,7 +40,7 @@ type FileIdentity = Pick<SnapshotFile, 'path' | 'bytes' | 'sha256'>;
 type DeploymentManifest = { schemaVersion: 1; kind: 'desktop-installer-deployment'; sourceSha256: string; installer: FileIdentity; files: FileIdentity[] };
 const RESOURCE_PREFIX = 'desktop-tauri/src-tauri/resources/';
 const LEGACY_REQUIRED = ['ai-cg-studio-desktop.exe', 'gateway/huiyu-runtime.exe', 'gateway/native/libvips-42.dll'];
-export const REQUIRED = ['Huiyu.exe', 'Engine/huiyu-runtime.exe', 'Engine/native/libvips-42.dll',
+export const REQUIRED = ['Huiyu.exe', 'Engine/huiyu-runtime.exe',
   'System/Installer/ResourceCleanup.exe', 'System/Manifests/bundled-resource-inventory.json',
   'Bin/huiyu-cli.exe', 'Bin/huiyu-mcp.exe', 'Bin/cli-anything-huiyu.exe', 'Tools/CLI/engine-manifest.json',
   'Tools/CLI/tool.json', 'Tools/CLI/mcp-tools.json'];

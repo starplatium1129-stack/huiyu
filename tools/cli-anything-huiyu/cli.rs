@@ -303,7 +303,9 @@ async fn command(args: &[&str], small: bool) -> Result<Value> {
     let (v, o) = parse(spec, a, &display, &args[start..])?;
     match a {
         "mcp-config" => {
-            let exe = std::env::current_exe().map_err(err)?;
+            let exe = env("HUIYU_CLI_INVOKED_EXE")
+                .map(PathBuf::from)
+                .unwrap_or(std::env::current_exe().map_err(err)?);
             let m = exe.with_file_name("huiyu-mcp.exe");
             let mut entry = if m.exists() { json!({"command":m}) } else { json!({"command":exe,"args":["mcp"]}) };
             entry["env"] = json!({"HUIYU_CLI_TOKEN":"<本机连接密钥>","HUIYU_CLI_AGENT":"assistant"});

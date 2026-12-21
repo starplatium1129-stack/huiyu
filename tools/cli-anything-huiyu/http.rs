@@ -1,7 +1,7 @@
 use super::*;
 use futures_util::{StreamExt, future::BoxFuture};
 use http_body_util::{Empty, StreamBody};
-use huiyu_cli::{
+use crate::{
     body::{Response, boxed},
     transport::{Transport, checked, parse_json},
 };

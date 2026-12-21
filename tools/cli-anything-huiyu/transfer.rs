@@ -1,6 +1,6 @@
 use super::*;
 use huiyu_core::checked_fs;
-use huiyu_cli::{
+use crate::{
     files::{Output, image_meta, image_mismatch, valid_hash, with_batch_preview},
     transport::checked,
 };
@@ -54,7 +54,7 @@ pub async fn batch(h: &Http, v: &Value, o: &Value, initial: Option<Value>) -> Re
     let poll = async {
         loop {
             if r.is_null() {
-                r = huiyu_cli::batch_action(&client, "job", k, None, Path::new("."), None).await?
+                r = crate::batch_action(&client, "job", k, None, Path::new("."), None).await?
             }
             if v.get("item").is_some() && rows(&r["items"]).len() < n {
                 return Err(Failure::new("MUSE_ITEM_NOT_FOUND", "item 超出批次数量"));
@@ -75,7 +75,7 @@ pub async fn batch(h: &Http, v: &Value, o: &Value, initial: Option<Value>) -> Re
                 break;
             }
             tokio::time::sleep(Duration::from_secs(delay.min(2147483))).await;
-            r = huiyu_cli::batch_action(&client, "job", k, None, Path::new("."), None).await?;
+            r = crate::batch_action(&client, "job", k, None, Path::new("."), None).await?;
         }
         Ok::<_, Failure>(())
     };
@@ -195,7 +195,7 @@ impl Asset<'_> {
         {
             return Err(image_mismatch());
         }
-        let data = huiyu_cli::body::to_bytes(res.into_body(), len).await.map_err(|_| image_mismatch())?;
+        let data = crate::body::to_bytes(res.into_body(), len).await.map_err(|_| image_mismatch())?;
         if mode == "parts" && digest(&data) != part {
             return Err(image_mismatch());
         }

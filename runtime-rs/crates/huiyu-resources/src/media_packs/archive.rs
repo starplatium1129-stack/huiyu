@@ -20,6 +20,9 @@ const MAX_FILE_BYTES: u64 = 512 * 1024 * 1024;
 static PORTRAIT_NAME: LazyLock<regex::Regex> = LazyLock::new(|| {
     regex::Regex::new(r"(?i)^popular-[a-z0-9_-]+\.(?:png|jpe?g|webp)$").unwrap()
 });
+static PARTICLE_NAME: LazyLock<regex::Regex> = LazyLock::new(|| {
+    regex::Regex::new(r"(?i)^p_[a-z0-9_-]+\.json$").unwrap()
+});
 static SHOWCASE_NAME: LazyLock<regex::Regex> = LazyLock::new(|| {
     regex::Regex::new(r"(?i)^(?:sc[0-9]{3,}|artist_[a-z0-9_-]+|pc_[a-z0-9_-]+|lora_[a-z0-9_-]+)\.(?:jpg|png|webp)$").unwrap()
 });
@@ -40,6 +43,15 @@ pub(super) fn sanitize_target(kind: PackKind, raw_name: &str) -> Result<Option<P
             let normalized = raw_name
                 .strip_prefix("pack/")
                 .unwrap_or(raw_name);
+            if let Some(tail) = normalized
+                .strip_prefix("assets/particles/")
+                .or_else(|| normalized.strip_prefix("particles/"))
+            {
+                if PARTICLE_NAME.is_match(tail) {
+                    return Ok(Some(PathBuf::from("assets").join("particles").join(tail)));
+                }
+                return Ok(None);
+            }
             let file_name = if let Some(tail) = normalized.strip_prefix("assets/characters/") {
                 tail
             } else if let Some(tail) = normalized.strip_prefix("characters/") {

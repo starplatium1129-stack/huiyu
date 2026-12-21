@@ -87,15 +87,13 @@ function stageDesktopCli(root: string, destination: string, io = directIO, trace
   // Use the gateway's incremental profile only for local deployments. Cargo
   // still checks the package graph, and every staged alias is self-tested.
   const profile = buildProfile === 'desktop-local' && env.AICS_DESKTOP_CLI_RELEASE !== '1' ? 'desktop-local' : 'release';
-  const build = () => execFileSync('cargo', ['build', '--locked', '--profile', profile, '-p', 'huiyu-cli', '--bin', 'huiyu-cli', '--bin', 'huiyu-cli-shim'],
+  const build = () => execFileSync('cargo', ['build', '--locked', '--profile', profile, '-p', 'huiyu-cli', '--bin', 'huiyu-cli-shim'],
     { cwd, env, windowsHide: true, stdio: 'inherit' });
   if (trace) trace.time('cliCargoBuild', build); else build();
-  const binary = safe.resolveSafe(root, `runtime-rs/target/${profile}/huiyu-cli.exe`);
   const shim = safe.resolveSafe(root, `runtime-rs/target/${profile}/huiyu-cli-shim.exe`);
   const bin = path.join(destination, 'Bin');
   io.directory(bin);
-  io.copy(binary, path.join(bin, 'huiyu-cli.exe'));
-  for (const name of ['huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(shim, path.join(bin, name));
+  for (const name of ['huiyu-cli.exe', 'huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(shim, path.join(bin, name));
   const target = path.join(destination, 'Tools/CLI');
   io.directory(target);
   for (const name of ['LICENSE', 'tool.json', 'mcp-tools.json', 'engine-manifest.json']) {

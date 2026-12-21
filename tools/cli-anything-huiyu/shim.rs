@@ -8,6 +8,37 @@ use std::{
 const TARGET: &str = "huiyu-cli.exe";
 #[cfg(not(windows))]
 const TARGET: &str = "huiyu-cli";
+#[cfg(windows)]
+const RUNTIME_TARGET: &str = "huiyu-runtime.exe";
+#[cfg(not(windows))]
+const RUNTIME_TARGET: &str = "huiyu-runtime";
+
+enum DispatchTarget {
+    Runtime(PathBuf),
+    Standalone(PathBuf),
+}
+
+fn runtime_target(exe: &Path) -> Option<PathBuf> {
+    let bin = exe.parent()?;
+    let root = bin.parent()?;
+    let candidate = root.join("Engine").join(RUNTIME_TARGET);
+    if candidate != exe && candidate.is_file() {
+        return Some(candidate);
+    }
+    let tools = root;
+    let gateway = tools.parent()?;
+    let legacy_root = gateway.parent()?;
+    if bin.file_name()?.eq_ignore_ascii_case("cli-anything-huiyu")
+        && tools.file_name()?.eq_ignore_ascii_case("tools")
+        && gateway.file_name()?.eq_ignore_ascii_case("gateway")
+    {
+        let migrated = legacy_root.join("Engine").join(RUNTIME_TARGET);
+        if migrated != exe && migrated.is_file() {
+            return Some(migrated);
+        }
+    }
+    None
+}
 
 fn legacy_migrated_target(exe: &Path) -> Option<PathBuf> {
     let dir = exe.parent()?;
@@ -23,14 +54,17 @@ fn legacy_migrated_target(exe: &Path) -> Option<PathBuf> {
     None
 }
 
-fn resolve_target(exe: &Path) -> Option<PathBuf> {
+fn resolve_target(exe: &Path) -> Option<DispatchTarget> {
+    if let Some(runtime) = runtime_target(exe) {
+        return Some(DispatchTarget::Runtime(runtime));
+    }
     let sibling = exe.with_file_name(TARGET);
     if sibling != exe && sibling.is_file() {
-        return Some(sibling);
+        return Some(DispatchTarget::Standalone(sibling));
     }
     let migrated = legacy_migrated_target(exe)?;
     if migrated != exe && migrated.is_file() {
-        return Some(migrated);
+        return Some(DispatchTarget::Standalone(migrated));
     }
     None
 }
@@ -141,7 +175,15 @@ fn main() {
         && exe
             .file_stem()
             .is_some_and(|stem| stem.eq_ignore_ascii_case("huiyu-mcp"));
-    let mut cmd = Command::new(target);
+    let mut cmd = match target {
+        DispatchTarget::Runtime(runtime) => {
+            let mut c = Command::new(runtime);
+            c.env("HUIYU_CLI_DISPATCH", "1")
+                .env("HUIYU_CLI_INVOKED_EXE", &exe);
+            c
+        }
+        DispatchTarget::Standalone(standalone) => Command::new(standalone),
+    };
     if mcp_default {
         cmd.arg("mcp");
     } else {

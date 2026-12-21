@@ -1,5 +1,5 @@
 use super::*;
-use huiyu_cli::files::{Output, valid_hash};
+use crate::files::{Output, valid_hash};
 use tokio_util::sync::CancellationToken;
 const M: u64 = 1048576;
 fn bytes(path: &str, max: u64) -> Result<Vec<u8>> {

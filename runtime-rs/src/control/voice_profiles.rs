@@ -183,7 +183,7 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
                 "gptSovitsEnv": ai_root.join("GPT-SoVITS-env").join("python.exe").is_file(),
                 "ttsInferConfig": ai_root.join("Voice/config/tts_infer.yaml").is_file(),
                 "profilesJson": ai_root.join("Voice/config/profiles.json").is_file(),
-                "nativeScript": tools.join("voice/native_gpt_sovits.py").is_file(),
+                "nativeScript": crate::voice::config::resolve_native_script(&app_root, &ai_root).is_file(),
                 "gsvNativeBin": gsv_native_bin,
                 "gsvOrtRuntime": gsv_ort_runtime,
                 "gsvBaseModels": gsv_base_models,

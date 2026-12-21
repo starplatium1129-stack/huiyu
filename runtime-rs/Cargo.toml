@@ -166,10 +166,22 @@ debug = "line-tables-only"
 debug = false
 
 [profile.release]
-opt-level = 3
+opt-level = "s"
 lto = "fat"
 codegen-units = 1
 strip = "symbols"
+
+# Preserve peak throughput for image/compression hot loops while shrinking gateway .text.
+[profile.release.package.huiyu-core]
+opt-level = 3
+[profile.release.package.image]
+opt-level = 3
+[profile.release.package.png]
+opt-level = 3
+[profile.release.package.flate2]
+opt-level = 3
+[profile.release.package.brotli]
+opt-level = 3
 
 [profile.desktop-local]
 inherits = "release"

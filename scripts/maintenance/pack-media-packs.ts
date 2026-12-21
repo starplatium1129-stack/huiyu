@@ -249,6 +249,16 @@ function collectPortraits(root: string): PackEntry[] {
     if (!stat.isFile() || stat.isSymbolicLink()) continue;
     out.push({ source: full, archivePath: `assets/characters/${name}`, bytes: stat.size });
   }
+  const particlesDir = path.join(root, 'assets', 'particles');
+  if (fs.existsSync(particlesDir)) {
+    for (const name of fs.readdirSync(particlesDir).sort()) {
+      if (!/^p_[a-z0-9_-]+\.json$/i.test(name)) continue;
+      const full = path.join(particlesDir, name);
+      const stat = fs.lstatSync(full);
+      if (!stat.isFile() || stat.isSymbolicLink()) continue;
+      out.push({ source: full, archivePath: `assets/particles/${name}`, bytes: stat.size });
+    }
+  }
   if (!out.length) throw new Error('未找到可打包的 popular-* 高清立绘文件');
   return out;
 }

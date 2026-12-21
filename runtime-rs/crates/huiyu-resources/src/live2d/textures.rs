@@ -1,11 +1,18 @@
 use super::{Live2dService, catalog, manifest};
 use crate::error::{ApiError, Result};
 use axum::body::Bytes;
+use huiyu_core::image_resize::{self, Filter, Workers};
+use image::{
+    DynamicImage, ExtendedColorType, ImageDecoder, ImageReader, RgbaImage,
+    codecs::webp::WebPEncoder,
+};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::{
     collections::{HashMap, VecDeque},
-    path::PathBuf,
+    fs::File,
+    io::BufReader,
+    path::{Path, PathBuf},
     sync::{
         Arc, Mutex,
         atomic::{AtomicUsize, Ordering},
@@ -14,6 +21,119 @@ use std::{
 };
 use tokio::sync::{Notify, Semaphore};
 use tokio_util::sync::CancellationToken;
+
+const MAX_ATLAS_PIXELS: u64 = 268_402_689;
+
+fn encode_atlas_rust(
+    path: &Path,
+    scale: i32,
+    cancel: &CancellationToken,
+) -> std::result::Result<Bytes, String> {
+    if ![2, 4].contains(&scale) {
+        return Err("Invalid texture scale".into());
+    }
+    if cancel.is_cancelled() {
+        return Err("Texture request cancelled".into());
+    }
+    let file = File::open(path).map_err(|error| format!("Cannot open Live2D texture: {error}"))?;
+    let reader = ImageReader::new(BufReader::new(file))
+        .with_guessed_format()
+        .map_err(|error| format!("Cannot detect Live2D texture format: {error}"))?;
+    let decoder = reader
+        .into_decoder()
+        .map_err(|error| format!("Cannot decode Live2D texture: {error}"))?;
+    let (width, height) = decoder.dimensions();
+    if width < 1 || height < 1 || u64::from(width) * u64::from(height) > MAX_ATLAS_PIXELS {
+        return Err("Invalid atlas dimensions".into());
+    }
+    let decoded = DynamicImage::from_decoder(decoder)
+        .map_err(|error| format!("Cannot decode Live2D texture pixels: {error}"))?;
+    if cancel.is_cancelled() {
+        return Err("Texture request cancelled".into());
+    }
+    let target_w = (width / scale as u32).max(1);
+    let target_h = (height / scale as u32).max(1);
+    let has_alpha = decoded.color().has_alpha();
+    let mut output = Vec::new();
+    if has_alpha {
+        let mut rgba = decoded.into_rgba8();
+        let resized = if (target_w, target_h) == (width, height) {
+            rgba
+        } else {
+            // Premultiply alpha before filtering to avoid dark/light fringes around Live2D edges.
+            for pixel in rgba.pixels_mut() {
+                let a = u16::from(pixel[3]);
+                if a == 0 {
+                    pixel[0] = 0;
+                    pixel[1] = 0;
+                    pixel[2] = 0;
+                } else if a < 255 {
+                    for channel in &mut pixel.0[..3] {
+                        *channel = ((u16::from(*channel) * a + 127) / 255) as u8;
+                    }
+                }
+            }
+            let mut down = image_resize::resize::<4, _>(
+                &rgba,
+                (target_w, target_h),
+                Filter::Triangle,
+                Workers::Serial,
+                cancel,
+            )
+            .ok_or_else(|| "Texture request cancelled".to_owned())?;
+            for pixel in down.pixels_mut() {
+                let a = u16::from(pixel[3]);
+                if a > 0 && a < 255 {
+                    for channel in &mut pixel.0[..3] {
+                        *channel = (((u16::from(*channel) * 255) + a / 2) / a).min(255) as u8;
+                    }
+                }
+            }
+            down
+        };
+        if cancel.is_cancelled() {
+            return Err("Texture request cancelled".into());
+        }
+        encode_webp_rgba(&resized, &mut output)?;
+    } else {
+        let rgb = decoded.into_rgb8();
+        let resized = if (target_w, target_h) == (width, height) {
+            rgb
+        } else {
+            image_resize::resize::<3, _>(
+                &rgb,
+                (target_w, target_h),
+                Filter::Triangle,
+                Workers::Serial,
+                cancel,
+            )
+            .ok_or_else(|| "Texture request cancelled".to_owned())?
+        };
+        if cancel.is_cancelled() {
+            return Err("Texture request cancelled".into());
+        }
+        WebPEncoder::new_lossless(&mut output)
+            .encode(
+                resized.as_raw(),
+                resized.width(),
+                resized.height(),
+                ExtendedColorType::Rgb8,
+            )
+            .map_err(|error| format!("Cannot encode Live2D WebP texture: {error}"))?;
+    }
+    Ok(Bytes::from(output))
+}
+
+fn encode_webp_rgba(image: &RgbaImage, output: &mut Vec<u8>) -> std::result::Result<(), String> {
+    WebPEncoder::new_lossless(output)
+        .encode(
+            image.as_raw(),
+            image.width(),
+            image.height(),
+            ExtendedColorType::Rgba8,
+        )
+        .map_err(|error| format!("Cannot encode Live2D WebP texture: {error}"))
+}
 
 #[derive(Clone)]
 pub(super) struct Entry {
@@ -212,11 +332,15 @@ impl Textures {
                     let path=key.path.clone();let cancel=work.cancel.clone();let scale=key.scale;
                     tokio::task::spawn_blocking(move || {
                         let _permit = permit;
-                        crate::native_images::atlas(&path, &library, scale, &cancel)
-                            .map(|bytes| Entry {
-                                etag: format!("\"{:x}\"", Sha256::digest(&bytes)),
-                                bytes,
-                            })
+                        let bytes = if library.is_file() {
+                            crate::native_images::atlas(&path, &library, scale, &cancel)
+                        } else {
+                            encode_atlas_rust(&path, scale, &cancel)
+                        };
+                        bytes.map(|bytes| Entry {
+                            etag: format!("\"{:x}\"", Sha256::digest(&bytes)),
+                            bytes,
+                        })
                     })
                     .await
                     .map_err(|_| "Texture decoder failed".to_owned())?

@@ -367,7 +367,6 @@ impl Settings {
         let profiles = read_profiles(&saved["voices"]);
         let irodori_profiles = read_profiles(&saved["irodoriVoices"]);
         let ai_root = &config.ai_workspace_root;
-        let tools = tools_root(root);
         let has_local_profiles = profiles.values().any(|profile| profile.configured());
         let engine = match saved["ttsEngine"].as_str() {
             Some("off") => Engine::Off,
@@ -390,7 +389,7 @@ impl Settings {
             native_python: ai_root.join("GPT-SoVITS-env/python.exe"),
             native_source: ai_root.join("GPT-SoVITS"),
             native_config: ai_root.join("Voice/config/tts_infer.yaml"),
-            native_script: tools.join("voice/native_gpt_sovits.py"),
+            native_script: resolve_native_script(root, ai_root),
             native_temp: runtime.join("temp/voice"),
             native_log: runtime.join("logs/voice-native.log"),
             voxcpm_app_root: root.clone(),
@@ -399,4 +398,17 @@ impl Settings {
             voxcpm_native_log: runtime.join("logs/voxcpm2-native.log"),
         }
     }
+}
+
+pub fn resolve_native_script(app_root: &Path, ai_root: &Path) -> PathBuf {
+    let local = tools_root(app_root).join("voice/native_gpt_sovits.py");
+    if local.is_file() {
+        return local;
+    }
+    let extension = huiyu_inference::python_extension::root(app_root, ai_root)
+        .join("tools/voice/native_gpt_sovits.py");
+    if extension.is_file() {
+        return extension;
+    }
+    local
 }

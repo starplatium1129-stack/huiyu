@@ -291,7 +291,7 @@ pub(super) async fn read_binary(
         if cancelled.is_cancelled() {
             return Ok(None);
         }
-        let encoded = if let Some(library) = native {
+        let encoded = if let Some(library) = native.filter(|path| path.is_file()) {
             crate::native_images::thumbnail(&source.path, &library, width, preview, &cancelled)
                 .map_err(|error| ApiError::new(422, "THUMBNAIL_FAILED", error))?
         } else {

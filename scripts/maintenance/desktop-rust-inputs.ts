@@ -28,7 +28,9 @@ function digest(bytes: Buffer) { return crypto.createHash('sha256').update(bytes
 function nativeManifest(bytes: Buffer) {
   const manifest = JSON.parse(bytes.toString('utf8'));
   if (manifest.schemaVersion !== 1 || manifest.platform !== 'win32-x64' || !Array.isArray(manifest.files)
-    || manifest.files.length !== 1 || manifest.files[0]?.name !== 'libvips-42.dll') throw Error('Invalid Windows native manifest');
+    || manifest.files.length > 1 || (manifest.files.length === 1 && manifest.files[0]?.name !== 'libvips-42.dll')) {
+    throw Error('Invalid Windows native manifest');
+  }
   return manifest;
 }
 function nativeReleaseState(manifest: any) {
@@ -57,7 +59,8 @@ function developmentNativeEnvironment(root:string, supplied:NodeJS.ProcessEnv=pr
   const env={...supplied};
   if(process.platform!=='win32'||env.AICS_VIPS_DYLIB_PATH!==undefined)return env;
   const manifest=JSON.parse(fs.readFileSync(safe.resolveSafe(root,NATIVE_MANIFEST),'utf8'));
-  const entry=manifest.files?.find((file:any)=>file.name==='libvips-42.dll');if(!entry)throw Error('Native manifest lacks libvips-42.dll');
+  const entry=manifest.files?.find((file:any)=>file.name==='libvips-42.dll');
+  if(!entry)return env;
   checkedBytes(root,entry.source,entry);env.AICS_VIPS_DYLIB_PATH=safe.resolveSafe(root,entry.source);
   return env;
 }
@@ -65,20 +68,24 @@ function copyRustPayload(root: string, gateway: string, profile: DesktopBuildPro
   fs.writeFileSync(path.join(gateway, 'huiyu-runtime.exe'), bytes);
   const manifestBytes=fs.readFileSync(safe.resolveSafe(root,NATIVE_MANIFEST));
   const manifest = nativeManifest(manifestBytes);
-  fs.mkdirSync(path.join(gateway, 'native'), { recursive: true });
-  for (const file of manifest.files) fs.writeFileSync(path.join(gateway, 'native', file.name), checkedBytes(root, file.source, file));
-  const readMaterial = readNativeMaterialFromWorktree(root);
-  const materials = loadNativeLicenseMaterials(file => file === NATIVE_MANIFEST ? manifestBytes : readMaterial(file));
-  for (const [file] of materials) {
-    const content = readMaterial(file);
-    verifyNativeLicenseMaterial(materials, file, content);
-    const destination = safe.resolveSafe(gateway, file.slice('runtime-rs/'.length), true);
-    fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.writeFileSync(destination, content!);
+  let nativeMaterialCount = 0;
+  if (manifest.files.length > 0) {
+    fs.mkdirSync(path.join(gateway, 'native'), { recursive: true });
+    for (const file of manifest.files) fs.writeFileSync(path.join(gateway, 'native', file.name), checkedBytes(root, file.source, file));
+    const readMaterial = readNativeMaterialFromWorktree(root);
+    const materials = loadNativeLicenseMaterials(file => file === NATIVE_MANIFEST ? manifestBytes : readMaterial(file));
+    nativeMaterialCount = materials.size;
+    for (const [file] of materials) {
+      const content = readMaterial(file);
+      verifyNativeLicenseMaterial(materials, file, content);
+      const destination = safe.resolveSafe(gateway, file.slice('runtime-rs/'.length), true);
+      fs.mkdirSync(path.dirname(destination), { recursive: true });
+      fs.writeFileSync(destination, content!);
+    }
   }
   fs.writeFileSync(path.join(gateway, 'native-dependencies.windows-x64.json'),manifestBytes);
   const report = { schemaVersion: 1, buildProfile: profile, runtime: receipt.binary, source: receipt.source.sha256,
-    nativeManifestSha256: digest(manifestBytes), nativeMaterialCount: materials.size,
+    nativeManifestSha256: digest(manifestBytes), nativeMaterialCount,
     ...nativeReleaseState(manifest) };
   fs.writeFileSync(path.join(gateway, 'rust-runtime-build.json'), JSON.stringify(report, null, 2) + '\n');
   return report;
@@ -91,9 +98,13 @@ function assertNativeReleaseIntegrity(gateway: string): void {
   if (!manifestBytes || !reportBytes) throw Error('Native release manifest/build report is missing');
   const manifest = nativeManifest(manifestBytes), report = JSON.parse(reportBytes.toString('utf8'));
   if (report.schemaVersion !== 1 || report.nativeManifestSha256 !== digest(manifestBytes)) throw Error('Native release manifest differs from build binding');
-  const materials = loadNativeLicenseMaterials(file => file === NATIVE_MANIFEST ? manifestBytes : read(file.slice('runtime-rs/'.length)));
-  if (materials.size !== report.nativeMaterialCount) throw Error('Native release material inventory differs from build binding');
+  if (manifest.files.length > 0) {
+    const materials = loadNativeLicenseMaterials(file => file === NATIVE_MANIFEST ? manifestBytes : read(file.slice('runtime-rs/'.length)));
+    if (materials.size !== report.nativeMaterialCount) throw Error('Native release material inventory differs from build binding');
+    for (const file of manifest.files) checkedBytes(gateway, `native/${file.name}`, file);
+  } else if (report.nativeMaterialCount !== 0) {
+    throw Error('Native release material inventory differs from build binding');
+  }
   checkedBytes(gateway, 'huiyu-runtime.exe', report.runtime);
-  for (const file of manifest.files) checkedBytes(gateway, `native/${file.name}`, file);
 }
 export { SOURCES, runtimeBuild, copyRustPayload, developmentNativeEnvironment, assertNativeReleaseIntegrity };
