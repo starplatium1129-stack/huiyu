@@ -8,8 +8,9 @@
   --elevation-media-dialog: var(--shadow-glass-md);
   --elevation-polaroid: var(--shadow-glass-md);
   --elevation-popover: var(--shadow-glass-md);
-  --glass-atmosphere-aura: 24%;
-  --glass-atmosphere-aura-secondary: 18%;
+  --glass-atmosphere-display: none;
+  --glass-atmosphere-aura: 0%;
+  --glass-atmosphere-aura-secondary: 0%;
   --glass-atmosphere-highlight: color-mix(in srgb, var(--bg-surface) 70%, transparent);
   --glass-atmosphere-highlight-stop: 72%;
   --atmosphere-mote-opacity: 0.48;

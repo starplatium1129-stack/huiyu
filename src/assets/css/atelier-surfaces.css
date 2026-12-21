@@ -16,6 +16,7 @@
   --folio-paper:linear-gradient(120deg,var(--folio-tint),var(--bg-surface) 65%);
   --folio-halo:radial-gradient(ellipse at 14% 0%,var(--accent-soft),transparent 58%);
   & .page-root { background:var(--folio-halo) top / 100% 55vh no-repeat; }
+  &[data-theme='light'] .page-root { background:none; }
   & :is(.page-main,.control-page,.appearance-dialog) :is(.btn,.studio-select-trigger,.studio-search-input,.studio-segments button) {
     font-size:var(--folio-label);
   }
@@ -46,7 +47,7 @@
   @media(min-width:1201px) {
     & .nav .nav-inner :is(.nav-brand,.nav-links,.nav-utilities) {
       border:1px solid var(--workspace-edge);
-      box-shadow:var(--workspace-inset),0 6px 20px -14px var(--border-strong);
+      box-shadow:var(--workspace-inset);
       border-radius:16px;
     }
     & .nav .nav-inner .nav-links { --selection-radius:12px; }
