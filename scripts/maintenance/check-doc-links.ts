@@ -39,7 +39,7 @@ export function checkDocCommandContracts(rootDir = root): string[] {
 
   const mdFiles = [
     ...(fs.existsSync(path.join(rootDir, 'docs')) ? documents(path.join(rootDir, 'docs')) : []),
-    ...['README.md', 'README_zh.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(rootDir, file)).filter(file => fs.existsSync(file)),
+    ...['README.md', 'README_zh.md', 'README_ja.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(rootDir, file)).filter(file => fs.existsSync(file)),
   ].filter(file => file.endsWith('.md') && !file.replaceAll('\\', '/').includes('/docs/releases/'));
 
   for (const file of mdFiles) {
@@ -64,7 +64,7 @@ export function checkDocCommandContracts(rootDir = root): string[] {
 export function checkHtmlPlaceholderLinks(rootDir = root): string[] {
   const files = [
     ...(fs.existsSync(path.join(rootDir, 'docs')) ? documents(path.join(rootDir, 'docs')) : []),
-    ...['README.md', 'README_zh.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(rootDir, file)).filter(file => fs.existsSync(file)),
+    ...['README.md', 'README_zh.md', 'README_ja.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(rootDir, file)).filter(file => fs.existsSync(file)),
   ];
   const errors: string[] = [];
   for (const file of files) {
@@ -94,7 +94,7 @@ export function checkReleaseIndexParity(rootDir = root): string[] {
 
 function check() {
   const files = [...documents(path.join(root, 'docs')),
-    ...['README.md', 'README_zh.md', 'DESIGN.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(root, file)).filter(file => fs.existsSync(file))];
+    ...['README.md', 'README_zh.md', 'README_ja.md', 'DESIGN.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(root, file)).filter(file => fs.existsSync(file))];
   const errors: string[] = [];
   const repositoryLinks = new Map<string, string[]>();
   const appPaths = new Set([...fs.readFileSync(path.join(root, 'src/router/index.ts'), 'utf8').matchAll(/path:\s*['"]([^'"]*)['"]/g)].map(match => '/' + match[1].replace(/^\//, '')));

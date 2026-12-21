@@ -26,7 +26,8 @@
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
   <a href="#models-and-hardware">Models &amp; Hardware</a> &nbsp;·&nbsp;
   <a href="docs/INDEX.md">Docs</a> &nbsp;·&nbsp;
-  <a href="README_zh.md">中文说明</a>
+  <a href="README_zh.md">中文说明</a> &nbsp;·&nbsp;
+  <a href="README_ja.md">日本語</a>
 </p>
 
 <br>

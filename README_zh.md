@@ -26,7 +26,8 @@
   <a href="#快速上手">快速上手</a> &nbsp;·&nbsp;
   <a href="#模型与硬件">模型与硬件</a> &nbsp;·&nbsp;
   <a href="docs/INDEX.md">文档</a> &nbsp;·&nbsp;
-  <a href="README.md">English</a>
+  <a href="README.md">English</a> &nbsp;·&nbsp;
+  <a href="README_ja.md">日本語</a>
 </p>
 
 <br>
