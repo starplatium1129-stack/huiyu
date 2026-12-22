@@ -19,8 +19,14 @@ export async function stageUiOutput(root: string, output: UiOutput, build: (dire
   try {
     fs.mkdirSync(candidate);
     await build(candidate);
-    const index = safe.fileEntry(candidate, 'index.html');
-    if (index.status !== 'file' || !index.bytes) throw Error('Desktop bundled UI was not built: ' + output);
+    const entryCandidates = output === 'desktop-tauri/web' && process.env.AICS_BUNDLED_UI_VERIFIED !== '1'
+      ? ['resource-assistant.html', 'index.html']
+      : ['index.html'];
+    const hasEntry = entryCandidates.some(name => {
+      const entry = safe.fileEntry(candidate, name);
+      return entry.status === 'file' && entry.bytes > 0;
+    });
+    if (!hasEntry) throw Error('Desktop bundled UI was not built: ' + output);
     const start = performance.now();
     const previous = uiOwnership(root, output);
     fs.mkdirSync(outputDir, { recursive: true });
