@@ -76,6 +76,16 @@
 }
 .pb .stage-feedback-enter-active,.pb .stage-feedback-leave-active { transition:opacity var(--motion-control) var(--ease-out); }
 .pb .stage-feedback-enter-from,.pb .stage-feedback-leave-to { opacity:0; }
+.pb .stage-idle-copy-slot { display:grid; justify-items:center; }
+.pb .stage-idle-copy-frame { grid-area:1/1; width:100%; }
+.pb .stage-copy-swap-enter-active { transition:opacity 200ms var(--ease-out), transform 220ms var(--ease-out); }
+.pb .stage-copy-swap-leave-active { transition:opacity 160ms var(--ease-out), transform 180ms var(--ease-out); }
+.pb .stage-copy-swap-enter-from { opacity:0; transform:translateY(5px); }
+.pb .stage-copy-swap-leave-to { opacity:0; transform:translateY(-4px); }
+:root[data-reduced-motion='true'] .pb :is(.stage-copy-swap-enter-active,.stage-copy-swap-leave-active) { transition:none; }
+@media (prefers-reduced-motion:reduce) {
+  :root:not([data-motion='full']) .pb :is(.stage-copy-swap-enter-active,.stage-copy-swap-leave-active) { transition:none; }
+}
 .pb .result-art-plane .result-image.is-arriving { animation:stage-result-arrival 460ms cubic-bezier(.16,1,.3,1) both; }
 @keyframes stage-result-arrival {
   from { opacity:.22; transform:scale(.978) translateY(6px); }

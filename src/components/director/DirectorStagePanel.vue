@@ -77,8 +77,14 @@
         </div>
         <div v-else class="stage-idle stage-idle-guide">
           <AtelierEmptyArt :variant="themeStyle === 'terraria' ? 'auto' : 'illustration'" :character="emptyCharacterId" class="atelier-canvas-illustration" />
-          <div class="stage-placeholder-title">{{ emptyStageTitle }}</div>
-          <p class="stage-character-quote">「{{ emptyStageQuote }}」</p>
+          <div class="stage-idle-copy-slot">
+            <Transition name="stage-copy-swap">
+              <div :key="`${emptyStageTitle}:${emptyStageQuote}`" class="stage-idle-copy-frame">
+                <div class="stage-placeholder-title">{{ emptyStageTitle }}</div>
+                <p class="stage-character-quote">「{{ emptyStageQuote }}」</p>
+              </div>
+            </Transition>
+          </div>
           <div class="stage-placeholder-copy">
             {{ t('chooseOrDescribe') }}
           </div>

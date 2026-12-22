@@ -10,6 +10,10 @@ import {
 import { useEventListener } from '@vueuse/core'
 import { cancelFrame, frame } from 'motion'
 import { directorPreferences } from '@/storage/directorPreferences'
+import { loadAsyncPanel, peekAsyncPanel } from '@/utils/asyncPanelCache'
+
+const loadPopularCharacterPicker = () => import('@/components/popular/PopularCharacterPicker.vue')
+const POPULAR_PICKER_CACHE_KEY = 'director:popular-picker'
 import { DIRECTOR_LAYOUT_KEY } from '@/utils/storageKeys'
 import { confirmAction } from '@/composables/useConfirm'
 
@@ -79,17 +83,19 @@ export function useDrawingWorkspaceControls(params: {
     if (source === 'popular' && (popularSourceState.value === 'loading' || route.path !== '/prompt-builder')) return
     cancelCharacterSelection()
     if (source === 'popular') {
-      const request = characterSelection
-      popularSourceState.value = 'loading'
-      try {
-        await Promise.all([pb.loadPopularCatalog(), import('@/components/popular/PopularCharacterPicker.vue')])
-      } catch {
-        if (request === characterSelection) popularSourceState.value = 'failed'
-        return
+      if (!pb.popularCharacters.length || !peekAsyncPanel(loadPopularCharacterPicker, POPULAR_PICKER_CACHE_KEY)) {
+        const request = characterSelection
+        popularSourceState.value = 'loading'
+        try {
+          await Promise.all([pb.loadPopularCatalog(), loadAsyncPanel(loadPopularCharacterPicker, POPULAR_PICKER_CACHE_KEY)])
+        } catch {
+          if (request === characterSelection) popularSourceState.value = 'failed'
+          return
+        }
+        if (request !== characterSelection) return
+        if (!pb.popularCharacters.length) { popularSourceState.value = 'empty'; return }
+        popularSourceState.value = 'idle'
       }
-      if (request !== characterSelection) return
-      if (!pb.popularCharacters.length) { popularSourceState.value = 'empty'; return }
-      popularSourceState.value = 'idle'
     }
     selectPopularSource(source)
   }

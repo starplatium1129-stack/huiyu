@@ -1,24 +1,48 @@
 <template>
-  <Transition name="atelier-art-fade" mode="out-in">
-    <img
-      :key="artSrc"
-      class="atelier-empty-art"
-      :class="{ 'is-chibi': isChibiMode }"
-      :src="artSrc"
-      :width="dimensions.width"
-      :height="dimensions.height"
-      alt=""
-      aria-hidden="true"
-      draggable="false"
-    />
-  </Transition>
+  <span
+    class="atelier-empty-art"
+    :class="{ 'is-chibi': isChibiMode, 'is-illustration': !isChibiMode }"
+    aria-hidden="true"
+  >
+    <span class="atelier-empty-art-stage">
+      <Transition name="atelier-art-fade">
+        <img
+          :key="artSrc"
+          class="atelier-empty-art-img"
+          :src="artSrc"
+          :width="dimensions.width"
+          :height="dimensions.height"
+          alt=""
+          decoding="async"
+          draggable="false"
+        />
+      </Transition>
+    </span>
+  </span>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue'
+<script lang="ts">
 import studioOriginal from '@/assets/illustrations/chapters/atelier-studio-1200.avif'
 import neneHeader from '@/assets/illustrations/nene-moonlit-study-header-1024.webp'
 import natsumeHeader from '@/assets/illustrations/natsume-rainy-cafe-header-1024.webp'
+
+let illustrationsWarmed = false
+function warmAtelierIllustrations() {
+  if (illustrationsWarmed || typeof Image === 'undefined') return
+  illustrationsWarmed = true
+  for (const src of [studioOriginal, neneHeader, natsumeHeader]) {
+    const img = new Image()
+    img.decoding = 'async'
+    img.setAttribute('fetchpriority', 'low')
+    img.src = src
+    if (typeof img.decode === 'function') void img.decode().catch(() => {})
+  }
+}
+</script>
+
+<script setup lang="ts">
+import { computed, onMounted } from 'vue'
+import { scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 import neneStudyChibi from '../../../assets/chibi/nene-study.webp'
 import neneHappyChibi from '../../../assets/chibi/nene-happy.webp'
 import neneNightChibi from '../../../assets/chibi/nene-night.webp'
@@ -93,6 +117,10 @@ const dimensions = computed(() => {
   }
   return { width: 768, height: 512 }
 })
+
+onMounted(() => {
+  if (!isChibiMode.value) scheduleIdlePrewarm([warmAtelierIllustrations], 120)
+})
 </script>
 
 <style scoped>
@@ -100,30 +128,60 @@ const dimensions = computed(() => {
 .atelier-empty-art {
   display: block;
   width: min(336px, 100%);
-  height: auto;
   margin: 0 auto;
   pointer-events: none;
+  object-fit: cover;
+  object-position: 50% 36%;
+}
+
+.atelier-empty-art.is-illustration {
+  aspect-ratio: 16 / 10;
 }
 
 .atelier-empty-art.is-chibi {
   width: min(192px, 100%);
+  aspect-ratio: 1;
   border-radius: var(--r-lg);
   object-fit: contain;
+  object-position: center;
 }
 
-.atelier-art-fade-enter-active,
+.atelier-empty-art-stage {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  object-fit: inherit;
+  object-position: inherit;
+}
+
+.atelier-empty-art-img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: inherit;
+  object-position: inherit;
+  pointer-events: none;
+}
+
+.atelier-art-fade-enter-active {
+  transition: opacity 220ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
 .atelier-art-fade-leave-active {
-  transition: opacity var(--motion-surface) var(--ease-out), transform var(--motion-surface) var(--ease-out);
+  transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out);
 }
 
 .atelier-art-fade-enter-from {
   opacity: 0;
-  transform: translateY(4px);
+  transform: scale(1.022);
 }
 
 .atelier-art-fade-leave-to {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: scale(.986);
 }
 
 @media (prefers-reduced-motion: reduce) {

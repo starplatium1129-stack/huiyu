@@ -36,10 +36,10 @@
       <template v-else-if="popularSourceState === 'failed'">{{ panelText('loadFailed') }}</template>
       <template v-else>{{ panelText('noneAvailable') }}</template>
     </p>
-    <div v-if="pb.isUnbound" class="character-source-content">
+    <div v-if="pb.isUnbound" v-content-motion:[sourceMotionDir]="'none'" class="character-source-content">
       <p class="tw:text-secondary tw:text-body-sm">{{ panelText('freeCreation') }}</p>
     </div>
-    <div v-else-if="!pb.isPopular && pb.cast.length <= 1 && pb.castLead?.source !== 'custom'" v-content-motion:right="!pb.isPopular" class="character-source-content">
+    <div v-else-if="!pb.isPopular && pb.cast.length <= 1 && pb.castLead?.source !== 'custom'" v-content-motion:[sourceMotionDir]="'studio'" class="character-source-content">
       <div class="char-row studio-character-gallery" role="group" :aria-label="panelText('studio')">
         <button v-for="c in charOptions" :key="c.id"
           class="char-btn studio-character-choice" type="button"
@@ -68,8 +68,8 @@
       </div>
     </div>
 
-    <div v-else-if="pb.isPopular && pb.cast.length <= 1" v-content-motion:right="pb.isPopular" class="character-source-content">
-      <AsyncPanel :loader="loadPopularCharacterPicker" :label="panelText('popular')" v-slot="{ component }">
+    <div v-else-if="pb.isPopular && pb.cast.length <= 1" v-content-motion:[sourceMotionDir]="'popular'" class="character-source-content">
+      <AsyncPanel :loader="loadPopularCharacterPicker" cache-key="director:popular-picker" :label="panelText('popular')" v-slot="{ component }">
       <component :is="component"
         v-model:search="popularSearch"
         :characters="pb.popularCharacters"
@@ -91,11 +91,12 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import neneShelfPortrait from '@/assets/illustrations/nene-portrait-384.webp'
 import natsumeShelfPortrait from '@/assets/illustrations/natsume-portrait-384.webp'
 import { characterArtEntry } from '@/platform/characterArtState'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CharacterPortrait from '@/components/library/CharacterPortrait.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
+import { loadAsyncPanel } from '@/utils/asyncPanelCache'
 const loadPopularCharacterPicker = () => import('@/components/popular/PopularCharacterPicker.vue')
 import type { PopularCharacter } from '@/utils/popularContent'
 
@@ -115,13 +116,19 @@ const emit = defineEmits<{
 }>()
 
 const pb = usePromptBuilderStore()
+const sourceKey = computed<'studio' | 'popular' | 'none'>(() => pb.isUnbound ? 'none' : pb.isPopular ? 'popular' : 'studio')
+const sourceMotionDir = ref<'left' | 'right'>('right')
+watch(sourceKey, (next, prev) => {
+  const rank = { studio: 0, popular: 1, none: 2 } as const
+  sourceMotionDir.value = rank[next] >= rank[prev] ? 'right' : 'left'
+}, { flush: 'sync' })
 let popularWarmed = false
 
 // A studio scene needs neither the full catalog nor the picker until intent.
 function warmPopularSource() {
   if (popularWarmed || props.popularSourceState !== 'idle') return
   popularWarmed = true
-  void Promise.all([pb.loadPopularCatalog(), loadPopularCharacterPicker()])
+  void Promise.all([pb.loadPopularCatalog(), loadAsyncPanel(loadPopularCharacterPicker, 'director:popular-picker')])
     .catch(() => { popularWarmed = false })
 }
 
