@@ -21,18 +21,20 @@
       :title="t('noCharacters')"
     />
     <template v-else>
-        <CharacterBookshelf v-if="showShelf || shelfVisited" v-show="showShelf" v-content-motion:up="showShelf" ref="bookshelf" :items="directoryItems" :selected-id="lastViewedId" :initial-state="initialShelf" @vue:mounted="shelfVisited = true" @select="selectCharacter" />
-      <div v-if="!showShelf" class="library-layout" v-content-motion:up="!showShelf">
+        <CharacterBookshelf v-if="showShelf || shelfVisited" v-show="showShelf" v-content-motion:left="showShelf" ref="bookshelf" :items="directoryItems" :selected-id="lastViewedId" :initial-state="initialShelf" @vue:mounted="shelfVisited = true" @select="selectCharacter" />
+      <div v-if="!showShelf" class="library-layout" v-content-motion:right="!showShelf">
         <BrowsingCharacterDirectory v-model:search="directorySearch" :items="directoryItems" :selected-id="current?.id || ''" @select="selectCharacter" />
         <div ref="profileAnchor" tabindex="-1" class="library-detail" data-route-arrive>
           <div class="archive-view-switch studio-segments" role="group" :aria-label="t('profileSections')"><AnimatedSelection />
             <button type="button" :aria-pressed="archiveSection === 'profile'" @click="archiveSection = 'profile'">{{ t('profileTab') }}</button>
             <button type="button" :aria-pressed="archiveSection === 'relations'" @pointerenter="prewarmRelations" @focus="prewarmRelations" @click="archiveSection = 'relations'">{{ t('relationsTab') }}</button>
           </div>
-          <AsyncPanel v-if="archiveSection === 'relations' && current" :key="sceneStore.version" :loader="loadRelationsPanel" :label="t('relationMap')" v-slot="{ component }">
-            <component :is="component" :profiles="relationProfiles" :character-id="current.id" @open-profile="openRelatedProfile" />
-          </AsyncPanel>
-          <div v-else v-content-motion:up="current?.id">
+          <div v-if="archiveSection === 'relations' && current" v-content-motion:right="archiveSection">
+            <AsyncPanel :key="sceneStore.version" :loader="loadRelationsPanel" :label="t('relationMap')" v-slot="{ component }">
+              <component :is="component" :profiles="relationProfiles" :character-id="current.id" @open-profile="openRelatedProfile" />
+            </AsyncPanel>
+          </div>
+          <div v-else v-content-motion:[profileMotionDir]="`${archiveSection}:${current?.id}`">
       <section v-if="current" :aria-label="t('namedProfile', { name: current.name })" class="character-hero">
         <CharacterParticleStage :character-id="current.id" :name="current.name" :initial-original="preferOriginal">
           <div class="portrait" :class="{ natsume: current.id === 'natsume' }" :data-portrait-state="paintedPortrait?.state || portraitView.state" :aria-busy="portraitPending">
@@ -232,6 +234,10 @@ const sceneStore = useSceneStore()
 const characters = computed(() => parseCharacterProfiles(sceneStore.archiveProfiles))
 const relationProfiles = computed(() => parseCharacterProfiles(toRaw(sceneStore.characters)))
 const archiveSection = ref<'profile' | 'relations'>('profile')
+const profileMotionDir = ref<'left' | 'up'>('up')
+watch(archiveSection, (next, prev) => {
+  profileMotionDir.value = next === 'profile' && prev === 'relations' ? 'left' : 'up'
+}, { flush: 'sync' })
 async function loadRelationsPanel() {
   const [panel] = await Promise.all([import('@/components/library/CharacterRelationsPanel.vue'), sceneStore.loadCharacterProfiles()])
   return panel

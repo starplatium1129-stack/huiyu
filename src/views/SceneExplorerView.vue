@@ -21,7 +21,7 @@
           </template>
         </figure>
         <div class="companion-choices">
-          <p class="scene-atlas-caption companion-speech" aria-live="polite">{{ companionId === 'nene' ? t('quoteNene') : t('quoteNatsume') }}</p>
+          <p v-content-motion:fade="companionId" class="scene-atlas-caption companion-speech" aria-live="polite">{{ companionId === 'nene' ? t('quoteNene') : t('quoteNatsume') }}</p>
           <div class="companion-switch studio-segments" data-fluid-glass role="group" :aria-label="t('chooseCompanion')">
             <AnimatedSelection />
             <button v-for="character in companions" :key="character" type="button" class="companion-pill" :aria-pressed="companionId === character" @click="manualCompanion = character">

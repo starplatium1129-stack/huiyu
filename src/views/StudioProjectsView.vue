@@ -78,6 +78,7 @@
           <button type="button" :aria-pressed="videoOpen" @pointerenter="prewarmVideoPanel" @focus="prewarmVideoPanel" @click="setVideoOpen(true)"><ArchiveIcon name="clap" />{{ projectsPageText('storyboard') }}</button>
         </div>
         <KeyframeWorkbench
+          v-content-motion:left="!videoOpen"
           :active="!videoOpen"
           :key="workbenchKey"
           ref="workbench"
@@ -92,7 +93,7 @@
           @reload="reloadWorkbench"
         />
         <KeepAlive>
-          <StudioShotVideoPanel v-if="videoOpen" :repo="repo" :data="snapshot" :target="target"
+          <StudioShotVideoPanel v-if="videoOpen" v-content-motion:right="videoOpen" :repo="repo" :data="snapshot" :target="target"
             :refresh="refresh" :save-shot="saveCurrentShot" :workbench-references="() => workbench?.currentReferences() || []"
             :choose-shot="openVideoShot" :open-inputs="() => timeline?.openInputs()" />
         </KeepAlive>

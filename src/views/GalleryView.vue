@@ -35,10 +35,10 @@
         :directory-loading="galleryDirectoryPending" :disabled="galleryLoading || !!galleryError || saving" :project-unavailable="projectUnavailable"
         @apply="applyFilterSnapshot" @reset="resetGalleryFilters" @save="newSmartAlbum" @edit="editSmartAlbum(projectFilter)" />
     </div>
-    <div v-show="albumsOpen" v-content-motion:up.defer="albumsOpen && albumSection" ref="albumRoot" class="gallery-album-overview" tabindex="-1">
+    <div v-show="albumsOpen" v-content-motion:[albumMotionDir].defer="albumsOpen && albumSection" ref="albumRoot" class="gallery-album-overview" tabindex="-1">
       <AsyncPanel v-if="visitedPanels.albums" :loader="loadAlbumOverview" cache-key="gallery:albums" skeleton="cards" :label="g('albumOverview')" v-slot="{ component }"><component :is="component" @vue:mounted="collections.albumPanelMounted" :albums="albumSection === 'characters' ? characterAlbums : albums" :selected-id="selection" :characters="albumSection === 'characters'" :loading="galleryLoading" :index-loading="galleryIndexLoading" :error="galleryError" :busy="saving" :has-history="!!libraryTotal" @select="openCollection" @edit="editSmartAlbum" @remove="removeSmartAlbum" @smart="newSmartAlbum" @manual="startAlbumSelection" @retry="loadGalleryStorage" @images="showAllWorks" @visible="visibleAlbumIds = $event" /></AsyncPanel>
     </div>
-    <div v-show="!albumsOpen" v-content-motion:fade.defer="!albumsOpen && (trashMode ? 'trash' : 'works')" class="gallery-image-browse">
+    <div v-show="!albumsOpen" v-content-motion:[browseMotionDir].defer="!albumsOpen && (trashMode ? 'trash' : 'works')" class="gallery-image-browse">
     <div ref="imageHeading" class="gallery-summary" aria-live="polite" tabindex="-1">
       <span class="gallery-count"><strong>{{ trashMode ? g('trash') : collectionTitle }}</strong><template v-if="galleryCountParts">{{ galleryCountParts.before }}<StudioRollingNumber :value="galleryCountParts.value" />{{ galleryCountParts.after }}</template><template v-else>{{ galleryCountText }}</template></span>
       <div class="gallery-manage-controls" role="group" :aria-label="g('manage')">
@@ -285,7 +285,7 @@
 import { galleryText as g, galleryWorkCount } from '@/i18n/gallery'
 import type { galleryViewerText } from '@/i18n/galleryViewer'
 import '@/assets/css/viewer.css'
-import { computed, defineAsyncComponent, onMounted, onUnmounted, shallowRef, watch, type Component } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, shallowRef, watch, type Component } from 'vue'
 import type { ArtworkRecord } from '@/types/artwork'
 import { runtimeResourceCors } from '@/platform/runtimeUrl'
 import { contentMotion as vContentMotion } from '@/directives/contentMotion'
@@ -467,6 +467,15 @@ const {
   editorOpen, editorTitle, editorRule, editing, saving, error: albumError, previewCount, previewLoading,
   previewError, previewCovers, newSmartAlbum, editSmartAlbum, removeSmartAlbum, save: saveSmartAlbum,
 } = collections
+const albumMotionDir = ref<'left' | 'right'>('right')
+const browseMotionDir = ref<'left' | 'fade'>('fade')
+watch([albumsOpen, albumSection], ([nextOpen, nextSection], [prevOpen, prevSection]) => {
+  const rank = (open: boolean, section: string) => (!open ? 0 : section === 'characters' ? 1 : 2)
+  const nextRank = rank(nextOpen, nextSection)
+  const prevRank = rank(prevOpen, prevSection)
+  if (nextOpen) albumMotionDir.value = nextRank >= prevRank ? 'right' : 'left'
+  else browseMotionDir.value = prevOpen ? 'left' : 'fade'
+}, { flush: 'sync' })
 </script>
 
 <style scoped src="@/assets/css/gallery-view.css"></style>

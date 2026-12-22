@@ -1,11 +1,18 @@
 /* A working artbook: short bookmarks, full artwork, and a continuous story-to-drawing path. */
+@property --scene-companion-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
 .page.scene-discovery { --page-max:1680px; padding:var(--workspace-pad-top,var(--s-5)) var(--workspace-gutter,var(--s-5)) var(--s-7); }
 .scene-atlas {
-  --companion-accent:var(--nene-violet);
+  --scene-companion-accent:var(--nene-violet);
+  --companion-accent:var(--scene-companion-accent);
+  transition:--scene-companion-accent var(--motion-atmosphere) var(--ease-out);
   display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'copy choices' 'moods moods'; align-items:center; gap:var(--s-4); margin-bottom:var(--s-4);
 }
-.scene-atlas[data-companion='nene'] { --companion-accent:var(--nene-violet); }
-.scene-atlas[data-companion='natsume'] { --companion-accent:var(--natsume-amber); }
+.scene-atlas[data-companion='nene'] { --scene-companion-accent:var(--nene-violet); }
+.scene-atlas[data-companion='natsume'] { --scene-companion-accent:var(--natsume-amber); }
 .scene-atlas-copy { grid-area:copy; min-width:0; }
 .scene-atlas .title { margin:0; color:var(--text-primary); font:500 var(--fs-title)/var(--lh-tight) var(--font-serif); letter-spacing:0; }
 :root[data-theme-style='terraria'] .scene-atlas .title { font-family:var(--font-display); }
@@ -174,6 +181,6 @@
   .curation-intro { flex-wrap:wrap; }
   .scene-personal-nav { flex-wrap:wrap; }
 }
-@media (prefers-reduced-motion:reduce) { :global(:root:not([data-motion='full']) .scene-atlas-portrait :is(img,.companion-fallback)) { transition:none; } }
-:global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .scene-atlas-portrait :is(img,.companion-fallback)) { transition:none; }
+@media (prefers-reduced-motion:reduce) { :global(:root:not([data-motion='full']) .scene-atlas), :global(:root:not([data-motion='full']) .scene-atlas-portrait :is(img,.companion-fallback)) { transition:none; } }
+:global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true'],[data-theme-changing]) .scene-atlas), :global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .scene-atlas-portrait :is(img,.companion-fallback)) { transition:none; }
 .scene-atlas:has(.companion-pill:focus-visible) .scene-atlas-portrait :is(img,.companion-fallback) { transition:none; }

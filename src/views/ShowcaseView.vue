@@ -38,12 +38,12 @@
 
     <!-- Cached entries stay in place during background revalidation. -->
     <div v-if="entries.length && reloadError" class="showcase-load-status" role="status"><ArchiveIcon name="warning" /><span>{{ reloadError }}</span><button v-if="!manifestLoading" class="btn btn-quiet btn-sm" type="button" @click="loadManifest(true)">{{ t('retry') }}</button></div>
-    <div v-show="albumsOpen" v-content-motion:up.defer="albumsOpen" ref="albumRoot" class="showcase-album-overview" tabindex="-1">
+    <div v-show="albumsOpen" v-content-motion:right.defer="albumsOpen" ref="albumRoot" class="showcase-album-overview" tabindex="-1">
       <ShowcaseAlbums v-if="albumsOpen && albums.length && !unavailable" :albums="albums" :selected="albumSelection" :thumb-src="thumbSrc" :image-src="entry => assets.imageUrl(entry.id)" :aria-busy="manifestLoading" @select="openAlbum" />
       <ShowcaseLoadingGrid v-if="manifestLoading && !entries.length" albums />
       <ArchiveStatePanel v-else-if="unavailable || (!manifestLoading && !albums.length)" compact heading-level="h3" :character="activeStudioCharacter" :kind="unavailable ? 'error' : 'empty'" :title="unavailable ? t('albumReadFailed') : t('noAlbums')"><button class="btn btn-ghost" type="button" @click="showImages">{{ t('backToWall') }}</button></ArchiveStatePanel>
     </div>
-    <div v-show="!albumsOpen" v-content-motion:up.defer="!albumsOpen" class="showcase-image-browse">
+    <div v-show="!albumsOpen" v-content-motion:left.defer="!albumsOpen" class="showcase-image-browse">
     <div ref="imageHeading" class="showcase-results-heading" tabindex="-1"><div class="showcase-result-location"><button v-if="selectedAlbum || typeFilter !== 'all'" type="button" class="showcase-album-back" @click="showAlbums"><ArchiveIcon name="chevron-down" />{{ t('backToAlbums') }}</button><h2>{{ selectedAlbum?.title || (typeFilter === 'all' ? t('allSamples') : typeLabel(typeFilter)) }}</h2></div><span class="result-meta" id="resultMeta" role="status"><strong>{{ paged.length }}</strong> / {{ filtered.length }}</span></div>
     <ArchiveStatePanel
       v-if="unavailable"

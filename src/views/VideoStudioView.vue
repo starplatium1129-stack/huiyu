@@ -63,7 +63,7 @@
       :selected-model-id="displayedModel?.id ?? selectedModelId" :selected-mode="selectedMode"
       :native-video="nativeVideo" :status-error="statusError" @close="closeEnvironment"
     />
-    <div class="video-workspace" data-route-arrive :class="{ 'video-workspace--shots': selectedMode === 'shots' }" v-content-motion:up="selectedMode">
+    <div class="video-workspace" data-route-arrive :class="{ 'video-workspace--shots': selectedMode === 'shots' }" v-content-motion:[modeMotionDir]="selectedMode">
       <div class="video-creation-column">
         <KeepAlive><AsyncPanel v-if="selectedMode === 'shots'" :loader="loadShotListEditor" cache-key="video:shots" :label="t('storyboardWorkbench')" v-slot="{ component }"><component :is="component" :status="status" /></AsyncPanel></KeepAlive>
         <template v-if="selectedMode !== 'shots'">
@@ -568,6 +568,14 @@ reconnectState, reconnectVideo, requestPending,
 jobReading, refreshJob,
 jobSelectionPending, selectedJobReading, selectedJobError, retrySelectedJob,
 } = useVideoWorkspace()
+const modeMotionDir = ref<'left' | 'right'>('right')
+watch(selectedMode, (next, prev) => {
+  const nextIdx = modes.findIndex(m => m.id === next)
+  const prevIdx = modes.findIndex(m => m.id === prev)
+  if (nextIdx >= 0 && prevIdx >= 0 && nextIdx !== prevIdx) {
+    modeMotionDir.value = nextIdx > prevIdx ? 'right' : 'left'
+  }
+}, { flush: 'sync' })
 const videoFrameSlots = computed(() => {
   const slots: Array<{ slot: FrameSlot; label: string; present: boolean; url: string }> = [
     { slot: 'first', label: t('firstFrame'), present: hasFirstFrame.value, url: videoImageUrl.value },
