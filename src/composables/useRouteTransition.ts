@@ -6,8 +6,11 @@ import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPrefere
 import { markUiFluidityForPath } from '@/utils/uiFluidityMeasurement'
 
 const MAX_STAGGER_SURFACES = 4
-const ENTER_OFFSET_X = 16
-const ENTER_OFFSET_Y = 8
+const ENTER_OFFSET_X = 28
+const ENTER_OFFSET_Y = 14
+const ENTER_VERTICAL_Y = 22
+const LEAVE_OFFSET_X = 15
+const LEAVE_OFFSET_Y = 12
 /** Critically-damped route arrival frequency (Hz): crisp desktop glide without bouncing text. */
 const ROUTE_SPRING_FREQUENCY = 2.8
 // Match --motion-route and --ease-out in design/tokens.css. Reading computed
@@ -212,10 +215,10 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
       for (let index = 0; index < surfaces.length; index++) {
         const surface = surfaces[index]!
         // Manga keeps slanted comic gutters; Atelier glides like turning an illustrated folio.
-        const startX = horizontal ? relation.direction * (manga ? 22 : ENTER_OFFSET_X) : manga ? 6 : 0
+        const startX = horizontal ? relation.direction * (manga ? 34 : ENTER_OFFSET_X) : manga ? 8 : 0
         const startY = horizontal
           ? (manga ? 4 + index * 2 : 3 + index * 2)
-          : (relation.direction < 0 ? (manga ? -8 : -12) : (manga ? ENTER_OFFSET_Y : 14)) + index * (manga ? 2 : 4)
+          : (relation.direction < 0 ? (manga ? -13 : -18) : (manga ? ENTER_OFFSET_Y : ENTER_VERTICAL_Y)) + index * (manga ? 2 : 4)
         const frames = samples.map(progress => {
           const remaining = 1 - progress
           const frame: Keyframe = {
@@ -267,16 +270,16 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
       return
     }
 
-    const leaveDuration = isShell ? 165 : 120
+    const leaveDuration = isShell ? 165 : 155
     const capturedScrollY = leaveScrollY
     let cleaned = false
-    let effect: Animation | undefined
+    const leaveEffects: Animation[] = []
 
     const cleanup = () => {
       if (cleaned) return
       cleaned = true
       leaving.delete(root)
-      effect?.cancel()
+      for (const effect of leaveEffects) effect.cancel()
       delete root.dataset.routeLeaving
       root.style.top = ''
       done()
@@ -295,10 +298,35 @@ export function useRouteTransition(options: RouteTransitionOptions = {}) {
     }
 
     try {
-      effect = root.animate([{ opacity: 1 }, { opacity: 0 }], {
+      // Keep the route root opacity-only so fixed/sticky descendants keep viewport anchoring.
+      leaveEffects.push(root.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: leaveDuration, easing: ROUTE_EASING, fill: 'both',
-      })
-      void effect.finished.then(cleanup, cleanup)
+      }))
+
+      const isControlPage = root.classList.contains('control-page')
+      const isPageRoot = root.classList.contains('page-root')
+      const surfaceContainer = isControlPage ? root.querySelector<HTMLElement>('#control-main') : root
+      const surfaces = (!isPageRoot && surfaceContainer) ? collectArrivalSurfaces(surfaceContainer) : []
+      if (surfaces.length) {
+        const manga = (document.documentElement.dataset.themeStyle || 'atelier') === 'manga'
+        const horizontal = !isControlPage && relation.axis === 'horizontal' && relation.direction !== 0
+        const endX = horizontal ? -relation.direction * (manga ? 18 : LEAVE_OFFSET_X) : 0
+        const endY = horizontal ? 0 : (relation.direction < 0 ? LEAVE_OFFSET_Y : -LEAVE_OFFSET_Y)
+        const endFrame: Keyframe = manga
+          ? { translate: `${endX}px ${endY}px` }
+          : { translate: `${endX}px ${endY}px`, scale: '0.99' }
+        const startFrame: Keyframe = manga
+          ? { translate: '0px 0px' }
+          : { translate: '0px 0px', scale: '1' }
+        for (const surface of surfaces) {
+          if (typeof surface.animate !== 'function') continue
+          leaveEffects.push(surface.animate([startFrame, endFrame], {
+            duration: leaveDuration, easing: ROUTE_EASING, fill: 'both',
+          }))
+        }
+      }
+
+      void Promise.all(leaveEffects.map(effect => effect.finished)).then(cleanup, cleanup)
     } catch {
       cleanup()
     }
